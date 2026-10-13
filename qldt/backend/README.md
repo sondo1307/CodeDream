@@ -35,6 +35,20 @@ API chạy tại `http://localhost:8080`. Tài khoản admin khởi tạo:
 
 Dừng DB: `./scripts/db.sh stop` · Trạng thái: `./scripts/db.sh status`
 
+### Nạp dữ liệu mẫu (demo)
+
+Tạo bộ dữ liệu mẫu thực tế (nhân viên, khóa, lớp, học viên, phụ huynh, điểm danh,
+học phí, CRM) để xem giao diện có nội dung:
+
+```bash
+go run ./cmd/seed          # XÓA sạch dữ liệu nghiệp vụ rồi nạp mới (~42 HV, 10 lớp)
+go run ./cmd/seed -giu     # chỉ thêm, giữ dữ liệu cũ
+```
+
+> ⚠️ Chạy `./cmd/seed` (không cờ) sẽ xóa toàn bộ dữ liệu hiện có rồi tạo lại
+> admin + dữ liệu mẫu. Mật khẩu: admin `admin123`; nhân viên & phụ huynh có tài
+> khoản dùng `123456`.
+
 ## Cấu trúc thư mục
 
 ```
