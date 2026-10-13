@@ -5,9 +5,11 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import { HocVien } from "@/lib/types";
-import { Card, Badge, Spinner } from "@/components/ui";
+import { Card, Badge, Spinner, Button, Input, Select } from "@/components/ui";
+import { Modal } from "@/components/Modal";
 import { Table, Th, Td, Tr } from "@/components/Table";
 import { dinhDangNgay, nhan } from "@/lib/format";
+import { layBo, layMe } from "../page";
 
 interface ChuyenCan {
   tong_buoi: number;
@@ -23,6 +25,7 @@ export default function HocVienChiTiet() {
   const [hv, setHv] = useState<HocVien | null>(null);
   const [cc, setCc] = useState<ChuyenCan | null>(null);
   const [loading, setLoading] = useState(true);
+  const [moSua, setMoSua] = useState(false);
 
   const tai = useCallback(() => {
     setLoading(true);
@@ -41,9 +44,12 @@ export default function HocVienChiTiet() {
   return (
     <div>
       <Link href="/hoc-vien" className="text-sm text-brand hover:underline">← Danh sách học viên</Link>
-      <div className="mb-5 mt-2 flex items-center gap-3">
-        <h1 className="text-xl font-bold text-slate-800">{hv.ho_ten}</h1>
-        <Badge tt={hv.trang_thai} />
+      <div className="mb-5 mt-2 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <h1 className="text-xl font-bold text-slate-800">{hv.ho_ten}</h1>
+          <Badge tt={hv.trang_thai} />
+        </div>
+        <Button variant="secondary" onClick={() => setMoSua(true)}>✎ Sửa hồ sơ</Button>
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -108,7 +114,103 @@ export default function HocVienChiTiet() {
           <p className="text-sm text-slate-400">Chưa ghi danh lớp nào.</p>
         )}
       </div>
+
+      {moSua && <SuaHocVienModal hv={hv} onClose={() => setMoSua(false)} onDone={tai} />}
     </div>
+  );
+}
+
+function SuaHocVienModal({ hv, onClose, onDone }: { hv: HocVien; onClose: () => void; onDone: () => void }) {
+  const bo = layBo(hv);
+  const me = layMe(hv);
+  const [f, setF] = useState({
+    ho_ten: hv.ho_ten,
+    truong: hv.truong || "",
+    so_dien_thoai: hv.so_dien_thoai || "",
+    gioi_tinh: hv.gioi_tinh || "",
+    ngay_sinh: hv.ngay_sinh ? hv.ngay_sinh.slice(0, 10) : "",
+    trang_thai: hv.trang_thai,
+    bo_ho_ten: bo?.ho_ten || "",
+    bo_sdt: bo?.so_dien_thoai || "",
+    me_ho_ten: me?.ho_ten || "",
+    me_sdt: me?.so_dien_thoai || "",
+  });
+  const [loi, setLoi] = useState("");
+  const [luu, setLuu] = useState(false);
+
+  async function submit() {
+    setLoi("");
+    setLuu(true);
+    try {
+      await api.put(`/hoc-vien/${hv.id}`, {
+        ho_ten: f.ho_ten,
+        truong: f.truong,
+        so_dien_thoai: f.so_dien_thoai,
+        gioi_tinh: f.gioi_tinh,
+        trang_thai: f.trang_thai,
+        ngay_sinh: f.ngay_sinh ? new Date(f.ngay_sinh).toISOString() : null,
+        bo_ho_ten: f.bo_ho_ten,
+        bo_sdt: f.bo_sdt,
+        me_ho_ten: f.me_ho_ten,
+        me_sdt: f.me_sdt,
+      });
+      onClose();
+      onDone();
+    } catch (e) {
+      setLoi(e instanceof Error ? e.message : "Lỗi");
+    } finally {
+      setLuu(false);
+    }
+  }
+
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title="Sửa hồ sơ học viên"
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose}>
+            Hủy
+          </Button>
+          <Button onClick={submit} disabled={luu || !f.ho_ten}>
+            {luu ? "Đang lưu..." : "Lưu"}
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-3">
+        <Input label="Họ tên học viên *" value={f.ho_ten} onChange={(e) => setF({ ...f, ho_ten: e.target.value })} />
+        <div className="grid grid-cols-2 gap-3">
+          <Input label="Trường" value={f.truong} onChange={(e) => setF({ ...f, truong: e.target.value })} />
+          <Input label="SĐT học viên" value={f.so_dien_thoai} onChange={(e) => setF({ ...f, so_dien_thoai: e.target.value })} />
+        </div>
+        <div className="grid grid-cols-3 gap-3">
+          <Select label="Giới tính" value={f.gioi_tinh} onChange={(e) => setF({ ...f, gioi_tinh: e.target.value })}>
+            <option value="">—</option>
+            <option value="nam">Nam</option>
+            <option value="nu">Nữ</option>
+          </Select>
+          <Input label="Ngày sinh" type="date" value={f.ngay_sinh} onChange={(e) => setF({ ...f, ngay_sinh: e.target.value })} />
+          <Select label="Trạng thái" value={f.trang_thai} onChange={(e) => setF({ ...f, trang_thai: e.target.value })}>
+            <option value="tiem_nang">Tiềm năng</option>
+            <option value="dang_hoc">Đang học</option>
+            <option value="bao_luu">Bảo lưu</option>
+            <option value="nghi">Nghỉ</option>
+          </Select>
+        </div>
+        <div className="rounded-lg bg-slate-50 p-3">
+          <div className="mb-2 text-sm font-semibold text-slate-600">Thông tin phụ huynh</div>
+          <div className="grid grid-cols-2 gap-3">
+            <Input label="Họ tên bố" value={f.bo_ho_ten} onChange={(e) => setF({ ...f, bo_ho_ten: e.target.value })} />
+            <Input label="SĐT bố" value={f.bo_sdt} onChange={(e) => setF({ ...f, bo_sdt: e.target.value })} />
+            <Input label="Họ tên mẹ" value={f.me_ho_ten} onChange={(e) => setF({ ...f, me_ho_ten: e.target.value })} />
+            <Input label="SĐT mẹ" value={f.me_sdt} onChange={(e) => setF({ ...f, me_sdt: e.target.value })} />
+          </div>
+        </div>
+        {loi && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{loi}</p>}
+      </div>
+    </Modal>
   );
 }
 

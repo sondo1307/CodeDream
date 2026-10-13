@@ -7,7 +7,7 @@ import { Button, Input } from "@/components/ui";
 import { ApiError } from "@/lib/api";
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { login, trangChinh } = useAuth();
   const router = useRouter();
   const [taiKhoan, setTaiKhoan] = useState("");
   const [matKhau, setMatKhau] = useState("");
@@ -20,7 +20,7 @@ export default function LoginPage() {
     setDangXuLy(true);
     try {
       await login(taiKhoan, matKhau);
-      router.push("/dashboard");
+      router.push(trangChinh());
     } catch (err) {
       setLoi(err instanceof ApiError ? err.message : "Đăng nhập thất bại");
     } finally {

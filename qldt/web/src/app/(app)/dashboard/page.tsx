@@ -5,6 +5,8 @@ import { api } from "@/lib/api";
 import { TongQuan } from "@/lib/types";
 import { Card, Spinner } from "@/components/ui";
 import { dinhDangTien } from "@/lib/format";
+import { useAuth } from "@/lib/auth";
+import { useRouter } from "next/navigation";
 
 function TheSoLieu({ nhan, giaTri, mau, phu }: { nhan: string; giaTri: string; mau: string; phu?: string }) {
   return (
@@ -17,15 +19,22 @@ function TheSoLieu({ nhan, giaTri, mau, phu }: { nhan: string; giaTri: string; m
 }
 
 export default function DashboardPage() {
+  const { coQuyen, trangChinh } = useAuth();
+  const router = useRouter();
   const [data, setData] = useState<TongQuan | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Giáo viên không có quyền xem báo cáo → chuyển về trang chủ phù hợp.
+    if (!coQuyen("bao_cao", "view")) {
+      router.replace(trangChinh());
+      return;
+    }
     api
       .get<TongQuan>("/bao-cao/tong-quan")
       .then((r) => setData(r.data ?? null))
       .finally(() => setLoading(false));
-  }, []);
+  }, [coQuyen, trangChinh, router]);
 
   if (loading) return <Spinner />;
   if (!data) return <p className="text-slate-500">Không tải được dữ liệu.</p>;

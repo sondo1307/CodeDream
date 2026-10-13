@@ -16,7 +16,6 @@ interface NavItem {
 const NAV: NavItem[] = [
   { href: "/dashboard", label: "Tổng quan", icon: "📊", module: "bao_cao" },
   { href: "/hoc-vien", label: "Học viên", icon: "🎓", module: "hoc_vien" },
-  { href: "/phu-huynh", label: "Phụ huynh", icon: "👪", module: "hoc_vien" },
   { href: "/khoa-hoc", label: "Khóa học", icon: "📚", module: "lop_lich" },
   { href: "/lop-hoc", label: "Lớp học", icon: "🏫", module: "lop_lich" },
   { href: "/lich", label: "Lịch dạy", icon: "🗓️", module: "lop_lich" },

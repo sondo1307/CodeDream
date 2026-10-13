@@ -10,6 +10,7 @@ interface AuthState {
   login: (taiKhoan: string, matKhau: string) => Promise<void>;
   logout: () => void;
   coQuyen: (module: string, action: string) => boolean;
+  trangChinh: () => string;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -59,8 +60,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return false;
   }
 
+  // Trang chủ phù hợp theo quyền (giáo viên không có dashboard → vào Lịch dạy).
+  function trangChinh(): string {
+    if (coQuyen("bao_cao", "view")) return "/dashboard";
+    if (coQuyen("lop_lich", "view")) return "/lich";
+    if (coQuyen("hoc_vien", "view")) return "/hoc-vien";
+    if (coQuyen("hoc_phi", "view")) return "/hoc-phi";
+    if (coQuyen("crm", "view")) return "/crm";
+    return "/lich";
+  }
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, coQuyen }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, coQuyen, trangChinh }}>
       {children}
     </AuthContext.Provider>
   );

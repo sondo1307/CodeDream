@@ -3,12 +3,19 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api, qs } from "@/lib/api";
-import { HocVien, PhanTrang } from "@/lib/types";
+import { HocVien, PhanTrang, PhuHuynh } from "@/lib/types";
 import { Button, Input, Select, Badge, Spinner, EmptyState } from "@/components/ui";
 import { Table, Th, Td, Tr, Pagination } from "@/components/Table";
 import { Modal } from "@/components/Modal";
-import { dinhDangNgay } from "@/lib/format";
 import { useAuth } from "@/lib/auth";
+
+// Lấy bố / mẹ từ danh sách phụ huynh của học viên theo quan hệ.
+export function layBo(hv: HocVien): PhuHuynh | undefined {
+  return hv.phu_huynhs?.find((p) => p.quan_he === "bo");
+}
+export function layMe(hv: HocVien): PhuHuynh | undefined {
+  return hv.phu_huynhs?.find((p) => p.quan_he === "me");
+}
 
 export default function HocVienPage() {
   const router = useRouter();
@@ -41,7 +48,7 @@ export default function HocVienPage() {
       <div className="mb-5 flex items-center justify-between">
         <div>
           <h1 className="text-xl font-bold text-slate-800">Học viên</h1>
-          <p className="text-sm text-slate-500">Quản lý hồ sơ học viên của trung tâm.</p>
+          <p className="text-sm text-slate-500">Hồ sơ học viên & thông tin phụ huynh.</p>
         </div>
         {coQuyen("hoc_vien", "create") && <Button onClick={() => setMoTao(true)}>+ Thêm học viên</Button>}
       </div>
@@ -83,24 +90,30 @@ export default function HocVienPage() {
             head={
               <tr>
                 <Th>Họ tên</Th>
-                <Th>Trường</Th>
-                <Th>Điện thoại</Th>
-                <Th>Ngày sinh</Th>
+                <Th>Bố</Th>
+                <Th>SĐT bố</Th>
+                <Th>Mẹ</Th>
+                <Th>SĐT mẹ</Th>
                 <Th>Trạng thái</Th>
               </tr>
             }
           >
-            {ds.map((hv) => (
-              <Tr key={hv.id} onClick={() => router.push(`/hoc-vien/${hv.id}`)}>
-                <Td className="font-medium text-slate-800">{hv.ho_ten}</Td>
-                <Td>{hv.truong || "—"}</Td>
-                <Td>{hv.so_dien_thoai || "—"}</Td>
-                <Td>{dinhDangNgay(hv.ngay_sinh)}</Td>
-                <Td>
-                  <Badge tt={hv.trang_thai} />
-                </Td>
-              </Tr>
-            ))}
+            {ds.map((hv) => {
+              const bo = layBo(hv);
+              const me = layMe(hv);
+              return (
+                <Tr key={hv.id} onClick={() => router.push(`/hoc-vien/${hv.id}`)}>
+                  <Td className="font-medium text-slate-800">{hv.ho_ten}</Td>
+                  <Td>{bo?.ho_ten || "—"}</Td>
+                  <Td>{bo?.so_dien_thoai || "—"}</Td>
+                  <Td>{me?.ho_ten || "—"}</Td>
+                  <Td>{me?.so_dien_thoai || "—"}</Td>
+                  <Td>
+                    <Badge tt={hv.trang_thai} />
+                  </Td>
+                </Tr>
+              );
+            })}
           </Table>
           <Pagination trang={pt.trang} kichThuoc={pt.kich_thuoc} tong={pt.tong} onChange={setTrang} />
         </>
@@ -112,7 +125,17 @@ export default function HocVienPage() {
 }
 
 function TaoHocVienModal({ open, onClose, onDone }: { open: boolean; onClose: () => void; onDone: () => void }) {
-  const [form, setForm] = useState({ ho_ten: "", truong: "", so_dien_thoai: "", gioi_tinh: "", ngay_sinh: "" });
+  const [form, setForm] = useState({
+    ho_ten: "",
+    truong: "",
+    so_dien_thoai: "",
+    gioi_tinh: "",
+    ngay_sinh: "",
+    bo_ho_ten: "",
+    bo_sdt: "",
+    me_ho_ten: "",
+    me_sdt: "",
+  });
   const [loi, setLoi] = useState("");
   const [luu, setLuu] = useState(false);
 
@@ -124,7 +147,7 @@ function TaoHocVienModal({ open, onClose, onDone }: { open: boolean; onClose: ()
         ...form,
         ngay_sinh: form.ngay_sinh ? new Date(form.ngay_sinh).toISOString() : null,
       });
-      setForm({ ho_ten: "", truong: "", so_dien_thoai: "", gioi_tinh: "", ngay_sinh: "" });
+      setForm({ ho_ten: "", truong: "", so_dien_thoai: "", gioi_tinh: "", ngay_sinh: "", bo_ho_ten: "", bo_sdt: "", me_ho_ten: "", me_sdt: "" });
       onClose();
       onDone();
     } catch (e) {
@@ -151,10 +174,10 @@ function TaoHocVienModal({ open, onClose, onDone }: { open: boolean; onClose: ()
       }
     >
       <div className="space-y-3">
-        <Input label="Họ tên *" value={form.ho_ten} onChange={(e) => setForm({ ...form, ho_ten: e.target.value })} autoFocus />
+        <Input label="Họ tên học viên *" value={form.ho_ten} onChange={(e) => setForm({ ...form, ho_ten: e.target.value })} autoFocus />
         <div className="grid grid-cols-2 gap-3">
           <Input label="Trường" value={form.truong} onChange={(e) => setForm({ ...form, truong: e.target.value })} />
-          <Input label="Số điện thoại" value={form.so_dien_thoai} onChange={(e) => setForm({ ...form, so_dien_thoai: e.target.value })} />
+          <Input label="SĐT học viên" value={form.so_dien_thoai} onChange={(e) => setForm({ ...form, so_dien_thoai: e.target.value })} />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Select label="Giới tính" value={form.gioi_tinh} onChange={(e) => setForm({ ...form, gioi_tinh: e.target.value })}>
@@ -163,6 +186,16 @@ function TaoHocVienModal({ open, onClose, onDone }: { open: boolean; onClose: ()
             <option value="nu">Nữ</option>
           </Select>
           <Input label="Ngày sinh" type="date" value={form.ngay_sinh} onChange={(e) => setForm({ ...form, ngay_sinh: e.target.value })} />
+        </div>
+
+        <div className="rounded-lg bg-slate-50 p-3">
+          <div className="mb-2 text-sm font-semibold text-slate-600">Thông tin phụ huynh</div>
+          <div className="grid grid-cols-2 gap-3">
+            <Input label="Họ tên bố" value={form.bo_ho_ten} onChange={(e) => setForm({ ...form, bo_ho_ten: e.target.value })} />
+            <Input label="SĐT bố" value={form.bo_sdt} onChange={(e) => setForm({ ...form, bo_sdt: e.target.value })} />
+            <Input label="Họ tên mẹ" value={form.me_ho_ten} onChange={(e) => setForm({ ...form, me_ho_ten: e.target.value })} />
+            <Input label="SĐT mẹ" value={form.me_sdt} onChange={(e) => setForm({ ...form, me_sdt: e.target.value })} />
+          </div>
         </div>
         {loi && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{loi}</p>}
       </div>

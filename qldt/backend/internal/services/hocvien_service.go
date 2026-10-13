@@ -49,6 +49,13 @@ func (s *HocVienService) Tao(in dto.TaoHocVienInput) (*models.HocVien, error) {
 				return err
 			}
 		}
+		// Bố/mẹ nhập trực tiếp cùng hồ sơ.
+		if err := s.upsertPhuHuynh(tx, &hv, "bo", in.BoHoTen, in.BoSdt); err != nil {
+			return err
+		}
+		if err := s.upsertPhuHuynh(tx, &hv, "me", in.MeHoTen, in.MeSdt); err != nil {
+			return err
+		}
 		return nil
 	})
 	if err != nil {
@@ -136,10 +143,59 @@ func (s *HocVienService) CapNhat(id uuid.UUID, in dto.CapNhatHocVienInput) (*mod
 	}
 	updates["updated_at"] = time.Now()
 
-	if err := s.db.Model(&hv).Updates(updates).Error; err != nil {
+	err := s.db.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Model(&hv).Updates(updates).Error; err != nil {
+			return err
+		}
+		if in.BoHoTen != nil || in.BoSdt != nil {
+			if err := s.upsertPhuHuynh(tx, &hv, "bo", strVal(in.BoHoTen), strVal(in.BoSdt)); err != nil {
+				return err
+			}
+		}
+		if in.MeHoTen != nil || in.MeSdt != nil {
+			if err := s.upsertPhuHuynh(tx, &hv, "me", strVal(in.MeHoTen), strVal(in.MeSdt)); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	if err != nil {
 		return nil, err
 	}
 	return s.LayTheoID(id)
+}
+
+// upsertPhuHuynh tạo mới hoặc cập nhật phụ huynh (bố/mẹ) liên kết với học viên.
+// Bỏ qua nếu cả tên và sđt đều rỗng.
+func (s *HocVienService) upsertPhuHuynh(tx *gorm.DB, hv *models.HocVien, quanHe, hoTen, sdt string) error {
+	if hoTen == "" && sdt == "" {
+		return nil
+	}
+	var existing models.PhuHuynh
+	err := tx.Model(&models.PhuHuynh{}).
+		Joins("JOIN hocvien_phuhuynh hp ON hp.phu_huynh_id = phu_huynh.id").
+		Where("hp.hoc_vien_id = ? AND phu_huynh.quan_he = ?", hv.ID, quanHe).
+		First(&existing).Error
+	if err == nil {
+		return tx.Model(&existing).Updates(map[string]interface{}{
+			"ho_ten": hoTen, "so_dien_thoai": sdt,
+		}).Error
+	}
+	if !errors.Is(err, gorm.ErrRecordNotFound) {
+		return err
+	}
+	ph := models.PhuHuynh{HoTen: hoTen, SoDienThoai: sdt, QuanHe: quanHe}
+	if err := tx.Create(&ph).Error; err != nil {
+		return err
+	}
+	return tx.Model(hv).Association("PhuHuynhs").Append(&ph)
+}
+
+func strVal(p *string) string {
+	if p == nil {
+		return ""
+	}
+	return *p
 }
 
 // Xoa xóa mềm hồ sơ học viên.
