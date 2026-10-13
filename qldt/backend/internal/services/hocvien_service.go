@@ -1,0 +1,165 @@
+package services
+
+import (
+	"errors"
+	"time"
+
+	"github.com/codedream/qldt-backend/internal/dto"
+	"github.com/codedream/qldt-backend/internal/models"
+	"github.com/google/uuid"
+	"gorm.io/gorm"
+)
+
+var ErrKhongTimThay = errors.New("không tìm thấy dữ liệu")
+
+type HocVienService struct {
+	db *gorm.DB
+}
+
+func NewHocVienService(db *gorm.DB) *HocVienService {
+	return &HocVienService{db: db}
+}
+
+// Tao tạo hồ sơ học viên, liên kết phụ huynh nếu có (FR-HV-01/02).
+func (s *HocVienService) Tao(in dto.TaoHocVienInput) (*models.HocVien, error) {
+	hv := models.HocVien{
+		HoTen:       in.HoTen,
+		NgaySinh:    in.NgaySinh,
+		GioiTinh:    in.GioiTinh,
+		Truong:      in.Truong,
+		SoDienThoai: in.SoDienThoai,
+		GhiChu:      in.GhiChu,
+		TrangThai:   in.TrangThai,
+	}
+	if hv.TrangThai == "" {
+		hv.TrangThai = models.HVTiemNang
+	}
+
+	err := s.db.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Create(&hv).Error; err != nil {
+			return err
+		}
+		if len(in.PhuHuynhIDs) > 0 {
+			var phs []models.PhuHuynh
+			ids := parseUUIDs(in.PhuHuynhIDs)
+			if err := tx.Where("id IN ?", ids).Find(&phs).Error; err != nil {
+				return err
+			}
+			if err := tx.Model(&hv).Association("PhuHuynhs").Replace(phs); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return s.LayTheoID(hv.ID)
+}
+
+// LayTheoID lấy hồ sơ kèm phụ huynh & lịch sử ghi danh (FR-HV-03).
+func (s *HocVienService) LayTheoID(id uuid.UUID) (*models.HocVien, error) {
+	var hv models.HocVien
+	err := s.db.
+		Preload("PhuHuynhs").
+		Preload("GhiDanhs.LopHoc.KhoaHoc").
+		First(&hv, "id = ?", id).Error
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrKhongTimThay
+		}
+		return nil, err
+	}
+	return &hv, nil
+}
+
+// DanhSach tìm kiếm, lọc, phân trang (FR-HV-04).
+func (s *HocVienService) DanhSach(q dto.LocHocVienQuery) ([]models.HocVien, int64, error) {
+	if q.Trang < 1 {
+		q.Trang = 1
+	}
+	if q.KichThuoc < 1 || q.KichThuoc > 200 {
+		q.KichThuoc = 20
+	}
+
+	tx := s.db.Model(&models.HocVien{})
+	if q.TuKhoa != "" {
+		kw := "%" + q.TuKhoa + "%"
+		tx = tx.Where("ho_ten ILIKE ? OR so_dien_thoai ILIKE ?", kw, kw)
+	}
+	if q.TrangThai != "" {
+		tx = tx.Where("trang_thai = ?", q.TrangThai)
+	}
+
+	var tong int64
+	if err := tx.Count(&tong).Error; err != nil {
+		return nil, 0, err
+	}
+
+	var ds []models.HocVien
+	err := tx.Preload("PhuHuynhs").
+		Order("created_at DESC").
+		Limit(q.KichThuoc).
+		Offset((q.Trang - 1) * q.KichThuoc).
+		Find(&ds).Error
+	return ds, tong, err
+}
+
+// CapNhat cập nhật các trường được gửi (FR-HV-01/05).
+func (s *HocVienService) CapNhat(id uuid.UUID, in dto.CapNhatHocVienInput) (*models.HocVien, error) {
+	var hv models.HocVien
+	if err := s.db.First(&hv, "id = ?", id).Error; err != nil {
+		return nil, ErrKhongTimThay
+	}
+
+	updates := map[string]interface{}{}
+	if in.HoTen != nil {
+		updates["ho_ten"] = *in.HoTen
+	}
+	if in.NgaySinh != nil {
+		updates["ngay_sinh"] = *in.NgaySinh
+	}
+	if in.GioiTinh != nil {
+		updates["gioi_tinh"] = *in.GioiTinh
+	}
+	if in.Truong != nil {
+		updates["truong"] = *in.Truong
+	}
+	if in.SoDienThoai != nil {
+		updates["so_dien_thoai"] = *in.SoDienThoai
+	}
+	if in.GhiChu != nil {
+		updates["ghi_chu"] = *in.GhiChu
+	}
+	if in.TrangThai != nil {
+		updates["trang_thai"] = *in.TrangThai
+	}
+	updates["updated_at"] = time.Now()
+
+	if err := s.db.Model(&hv).Updates(updates).Error; err != nil {
+		return nil, err
+	}
+	return s.LayTheoID(id)
+}
+
+// Xoa xóa mềm hồ sơ học viên.
+func (s *HocVienService) Xoa(id uuid.UUID) error {
+	res := s.db.Delete(&models.HocVien{}, "id = ?", id)
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return ErrKhongTimThay
+	}
+	return nil
+}
+
+func parseUUIDs(ss []string) []uuid.UUID {
+	out := make([]uuid.UUID, 0, len(ss))
+	for _, s := range ss {
+		if id, err := uuid.Parse(s); err == nil {
+			out = append(out, id)
+		}
+	}
+	return out
+}
