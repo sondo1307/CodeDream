@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api, qs } from "@/lib/api";
 import { BuoiHoc, NguoiDung } from "@/lib/types";
-import { Spinner, Select } from "@/components/ui";
+import { Spinner, Select, Badge } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 
 const GIO_BAT_DAU = 7; // 07:00
@@ -97,6 +97,7 @@ export default function LichPage() {
   const [gvs, setGvs] = useState<NguoiDung[]>([]);
   const [gvFilter, setGvFilter] = useState("");
   const [loading, setLoading] = useState(true);
+  const [hover, setHover] = useState<{ b: BuoiHoc; x: number; y: number } | null>(null);
 
   const roles = useMemo(() => (user?.vai_tros || []).map((v) => v.ma), [user]);
   // Admin / Quản lý xem tất cả lớp; giáo viên chỉ xem lớp mình phụ trách.
@@ -232,7 +233,9 @@ export default function LichPage() {
                       <button
                         key={b.id}
                         onClick={() => router.push(`/lop-hoc/${b.lop_hoc_id}`)}
-                        title={`${start.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })} · ${b.lop_hoc?.ten || "Lớp"}${b.phong ? " · Phòng " + b.phong : ""}${b.lop_hoc?.giao_vien?.ho_ten ? " · " + b.lop_hoc.giao_vien.ho_ten : ""}`}
+                        onMouseEnter={(e) => setHover({ b, x: e.clientX, y: e.clientY })}
+                        onMouseMove={(e) => setHover({ b, x: e.clientX, y: e.clientY })}
+                        onMouseLeave={() => setHover(null)}
                         className="absolute overflow-hidden rounded-md border border-white/70 px-1 py-0.5 text-left text-white shadow-sm transition hover:z-10 hover:brightness-95 hover:ring-2 hover:ring-slate-400"
                         style={{
                           top: topPx,
@@ -267,6 +270,63 @@ export default function LichPage() {
       {!loading && buois.length === 0 && (
         <p className="mt-4 text-center text-sm text-slate-400">Không có buổi học trong tuần này.</p>
       )}
+
+      {hover && <TheTomTat hover={hover} />}
+    </div>
+  );
+}
+
+// Thẻ tóm tắt lớp hiện khi rê chuột vào một buổi học.
+function TheTomTat({ hover }: { hover: { b: BuoiHoc; x: number; y: number } }) {
+  const b = hover.b;
+  const start = new Date(b.ngay_gio);
+  const end = new Date(start.getTime() + (b.thoi_luong || 90) * 60000);
+  const hhmm = (d: Date) => d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+  const W = 264;
+  const vw = typeof window !== "undefined" ? window.innerWidth : 1200;
+  const vh = typeof window !== "undefined" ? window.innerHeight : 800;
+  const left = Math.min(hover.x + 14, vw - W - 8);
+  const top = Math.min(hover.y + 14, vh - 180);
+
+  return (
+    <div
+      className="pointer-events-none fixed z-50 rounded-xl border border-slate-200 bg-white p-3.5 shadow-xl"
+      style={{ left, top, width: W }}
+    >
+      <div className="flex items-start gap-2">
+        <span className="mt-1 h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: mauLop(b.lop_hoc_id) }} />
+        <div className="min-w-0">
+          <div className="font-semibold text-slate-800">{b.lop_hoc?.ten || "Lớp học"}</div>
+          {b.lop_hoc?.khoa_hoc && (
+            <div className="text-xs text-slate-500">
+              {b.lop_hoc.khoa_hoc.ten}
+              {b.lop_hoc.khoa_hoc.cap_do ? ` · ${b.lop_hoc.khoa_hoc.cap_do}` : ""}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-2.5 space-y-1.5 text-xs text-slate-600">
+        <div className="flex items-center gap-2">
+          <span className="w-4 text-center">🕐</span>
+          <span>
+            {hhmm(start)} – {hhmm(end)} · {start.toLocaleDateString("vi-VN", { weekday: "short", day: "2-digit", month: "2-digit" })}
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="w-4 text-center">🏫</span>
+          <span>Phòng {b.phong || "—"}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="w-4 text-center">👩‍🏫</span>
+          <span>{b.lop_hoc?.giao_vien?.ho_ten || "Chưa gán giáo viên"}</span>
+        </div>
+      </div>
+
+      <div className="mt-2.5 flex items-center justify-between">
+        <Badge tt={b.trang_thai} />
+        <span className="text-[11px] text-slate-400">Nhấp để mở lớp</span>
+      </div>
     </div>
   );
 }
