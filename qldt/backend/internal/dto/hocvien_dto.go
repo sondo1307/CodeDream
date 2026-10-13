@@ -9,6 +9,8 @@ type TaoHocVienInput struct {
 	GioiTinh    string     `json:"gioi_tinh"`
 	Truong      string     `json:"truong"`
 	SoDienThoai string     `json:"so_dien_thoai"`
+	Email       string     `json:"email" validate:"omitempty,email"`
+	TaiKhoanOJ  string     `json:"tai_khoan_oj"`
 	GhiChu      string     `json:"ghi_chu"`
 	TrangThai   string     `json:"trang_thai"`
 	// Liên kết phụ huynh sẵn có (FR-HV-02).
@@ -27,6 +29,8 @@ type CapNhatHocVienInput struct {
 	GioiTinh    *string    `json:"gioi_tinh"`
 	Truong      *string    `json:"truong"`
 	SoDienThoai *string    `json:"so_dien_thoai"`
+	Email       *string    `json:"email"`
+	TaiKhoanOJ  *string    `json:"tai_khoan_oj"`
 	GhiChu      *string    `json:"ghi_chu"`
 	TrangThai   *string    `json:"trang_thai"`
 	// Thông tin bố/mẹ (nil = không đổi). Có giá trị thì upsert phụ huynh tương ứng.

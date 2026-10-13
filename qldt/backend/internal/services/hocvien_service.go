@@ -28,6 +28,8 @@ func (s *HocVienService) Tao(in dto.TaoHocVienInput) (*models.HocVien, error) {
 		GioiTinh:    in.GioiTinh,
 		Truong:      in.Truong,
 		SoDienThoai: in.SoDienThoai,
+		Email:       in.Email,
+		TaiKhoanOJ:  in.TaiKhoanOJ,
 		GhiChu:      in.GhiChu,
 		TrangThai:   in.TrangThai,
 	}
@@ -92,7 +94,15 @@ func (s *HocVienService) DanhSach(q dto.LocHocVienQuery) ([]models.HocVien, int6
 	tx := s.db.Model(&models.HocVien{})
 	if q.TuKhoa != "" {
 		kw := "%" + q.TuKhoa + "%"
-		tx = tx.Where("ho_ten ILIKE ? OR so_dien_thoai ILIKE ?", kw, kw)
+		// Tìm trên mọi trường của học viên + thông tin phụ huynh liên kết.
+		phSub := s.db.Table("hocvien_phuhuynh hp").
+			Select("hp.hoc_vien_id").
+			Joins("JOIN phu_huynh ph ON ph.id = hp.phu_huynh_id").
+			Where("ph.ho_ten ILIKE ? OR ph.so_dien_thoai ILIKE ? OR ph.email ILIKE ?", kw, kw, kw)
+		tx = tx.Where(
+			"ho_ten ILIKE ? OR so_dien_thoai ILIKE ? OR email ILIKE ? OR tai_khoan_oj ILIKE ? OR truong ILIKE ? OR id IN (?)",
+			kw, kw, kw, kw, kw, phSub,
+		)
 	}
 	if q.TrangThai != "" {
 		tx = tx.Where("trang_thai = ?", q.TrangThai)
@@ -134,6 +144,12 @@ func (s *HocVienService) CapNhat(id uuid.UUID, in dto.CapNhatHocVienInput) (*mod
 	}
 	if in.SoDienThoai != nil {
 		updates["so_dien_thoai"] = *in.SoDienThoai
+	}
+	if in.Email != nil {
+		updates["email"] = *in.Email
+	}
+	if in.TaiKhoanOJ != nil {
+		updates["tai_khoan_oj"] = *in.TaiKhoanOJ
 	}
 	if in.GhiChu != nil {
 		updates["ghi_chu"] = *in.GhiChu

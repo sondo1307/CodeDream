@@ -22,7 +22,9 @@ type HocVien struct {
 	NgaySinh    *time.Time `json:"ngay_sinh"`
 	GioiTinh    string     `gorm:"size:10" json:"gioi_tinh"`
 	Truong      string     `gorm:"size:200" json:"truong"`
-	SoDienThoai string     `gorm:"column:so_dien_thoai;size:20;index" json:"so_dien_thoai"` // tùy chọn
+	SoDienThoai string     `gorm:"column:so_dien_thoai;size:20;index" json:"so_dien_thoai"` // sđt học viên (tùy chọn)
+	Email       string     `gorm:"size:150;index" json:"email"`
+	TaiKhoanOJ  string     `gorm:"column:tai_khoan_oj;size:100" json:"tai_khoan_oj"` // tên tài khoản oj.codedream
 	GhiChu      string     `gorm:"type:text" json:"ghi_chu"`
 	TrangThai   string     `gorm:"size:20;not null;default:'tiem_nang';index" json:"trang_thai"`
 

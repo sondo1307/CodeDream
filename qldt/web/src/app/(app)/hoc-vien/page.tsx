@@ -1,24 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { api, qs } from "@/lib/api";
-import { HocVien, PhanTrang, PhuHuynh } from "@/lib/types";
+import { HocVien, PhanTrang } from "@/lib/types";
 import { Button, Input, Select, Badge, Spinner, EmptyState } from "@/components/ui";
 import { Table, Th, Td, Tr, Pagination } from "@/components/Table";
 import { Modal } from "@/components/Modal";
+import { layBo, layMe } from "@/lib/hocvien";
+import HocVienDetail from "@/components/HocVienDetail";
 import { useAuth } from "@/lib/auth";
 
-// Lấy bố / mẹ từ danh sách phụ huynh của học viên theo quan hệ.
-export function layBo(hv: HocVien): PhuHuynh | undefined {
-  return hv.phu_huynhs?.find((p) => p.quan_he === "bo");
-}
-export function layMe(hv: HocVien): PhuHuynh | undefined {
-  return hv.phu_huynhs?.find((p) => p.quan_he === "me");
-}
-
 export default function HocVienPage() {
-  const router = useRouter();
   const { coQuyen } = useAuth();
   const [ds, setDs] = useState<HocVien[]>([]);
   const [pt, setPt] = useState<PhanTrang>({ tong: 0, trang: 1, kich_thuoc: 20 });
@@ -27,6 +19,7 @@ export default function HocVienPage() {
   const [trang, setTrang] = useState(1);
   const [loading, setLoading] = useState(true);
   const [moTao, setMoTao] = useState(false);
+  const [chiTietId, setChiTietId] = useState<string | null>(null);
 
   const taiDanhSach = useCallback(() => {
     setLoading(true);
@@ -48,7 +41,7 @@ export default function HocVienPage() {
       <div className="mb-5 flex items-center justify-between">
         <div>
           <h1 className="text-xl font-bold text-slate-800">Học viên</h1>
-          <p className="text-sm text-slate-500">Hồ sơ học viên & thông tin phụ huynh.</p>
+          <p className="text-sm text-slate-500">Nhấp đúp vào một dòng để xem chi tiết.</p>
         </div>
         {coQuyen("hoc_vien", "create") && <Button onClick={() => setMoTao(true)}>+ Thêm học viên</Button>}
       </div>
@@ -62,7 +55,11 @@ export default function HocVienPage() {
             taiDanhSach();
           }}
         >
-          <Input placeholder="Tìm theo tên hoặc số điện thoại..." value={tuKhoa} onChange={(e) => setTuKhoa(e.target.value)} />
+          <Input
+            placeholder="Tìm theo tên, SĐT, email, TK OJ, trường, phụ huynh..."
+            value={tuKhoa}
+            onChange={(e) => setTuKhoa(e.target.value)}
+          />
         </form>
         <Select
           value={trangThai}
@@ -83,13 +80,16 @@ export default function HocVienPage() {
       {loading ? (
         <Spinner />
       ) : ds.length === 0 ? (
-        <EmptyState>Chưa có học viên nào.</EmptyState>
+        <EmptyState>Không tìm thấy học viên phù hợp.</EmptyState>
       ) : (
         <>
           <Table
             head={
               <tr>
                 <Th>Họ tên</Th>
+                <Th>SĐT học viên</Th>
+                <Th>Email</Th>
+                <Th>TK oj.codedream</Th>
                 <Th>Bố</Th>
                 <Th>SĐT bố</Th>
                 <Th>Mẹ</Th>
@@ -102,8 +102,16 @@ export default function HocVienPage() {
               const bo = layBo(hv);
               const me = layMe(hv);
               return (
-                <Tr key={hv.id} onClick={() => router.push(`/hoc-vien/${hv.id}`)}>
+                <tr
+                  key={hv.id}
+                  onDoubleClick={() => setChiTietId(hv.id)}
+                  className="cursor-pointer select-none hover:bg-slate-50"
+                  title="Nhấp đúp để xem chi tiết"
+                >
                   <Td className="font-medium text-slate-800">{hv.ho_ten}</Td>
+                  <Td>{hv.so_dien_thoai || "—"}</Td>
+                  <Td>{hv.email || "—"}</Td>
+                  <Td>{hv.tai_khoan_oj || "—"}</Td>
                   <Td>{bo?.ho_ten || "—"}</Td>
                   <Td>{bo?.so_dien_thoai || "—"}</Td>
                   <Td>{me?.ho_ten || "—"}</Td>
@@ -111,7 +119,7 @@ export default function HocVienPage() {
                   <Td>
                     <Badge tt={hv.trang_thai} />
                   </Td>
-                </Tr>
+                </tr>
               );
             })}
           </Table>
@@ -120,6 +128,10 @@ export default function HocVienPage() {
       )}
 
       <TaoHocVienModal open={moTao} onClose={() => setMoTao(false)} onDone={taiDanhSach} />
+
+      <Modal open={!!chiTietId} onClose={() => setChiTietId(null)} title="Chi tiết học viên" size="xl">
+        {chiTietId && <HocVienDetail id={chiTietId} onUpdated={taiDanhSach} />}
+      </Modal>
     </div>
   );
 }
@@ -129,6 +141,8 @@ function TaoHocVienModal({ open, onClose, onDone }: { open: boolean; onClose: ()
     ho_ten: "",
     truong: "",
     so_dien_thoai: "",
+    email: "",
+    tai_khoan_oj: "",
     gioi_tinh: "",
     ngay_sinh: "",
     bo_ho_ten: "",
@@ -147,7 +161,7 @@ function TaoHocVienModal({ open, onClose, onDone }: { open: boolean; onClose: ()
         ...form,
         ngay_sinh: form.ngay_sinh ? new Date(form.ngay_sinh).toISOString() : null,
       });
-      setForm({ ho_ten: "", truong: "", so_dien_thoai: "", gioi_tinh: "", ngay_sinh: "", bo_ho_ten: "", bo_sdt: "", me_ho_ten: "", me_sdt: "" });
+      setForm({ ho_ten: "", truong: "", so_dien_thoai: "", email: "", tai_khoan_oj: "", gioi_tinh: "", ngay_sinh: "", bo_ho_ten: "", bo_sdt: "", me_ho_ten: "", me_sdt: "" });
       onClose();
       onDone();
     } catch (e) {
@@ -178,6 +192,8 @@ function TaoHocVienModal({ open, onClose, onDone }: { open: boolean; onClose: ()
         <div className="grid grid-cols-2 gap-3">
           <Input label="Trường" value={form.truong} onChange={(e) => setForm({ ...form, truong: e.target.value })} />
           <Input label="SĐT học viên" value={form.so_dien_thoai} onChange={(e) => setForm({ ...form, so_dien_thoai: e.target.value })} />
+          <Input label="Email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+          <Input label="TK oj.codedream" value={form.tai_khoan_oj} onChange={(e) => setForm({ ...form, tai_khoan_oj: e.target.value })} />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Select label="Giới tính" value={form.gioi_tinh} onChange={(e) => setForm({ ...form, gioi_tinh: e.target.value })}>

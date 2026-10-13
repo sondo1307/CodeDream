@@ -276,9 +276,11 @@ func (s *seeder) taoHocVienVaPhuHuynh(lops []models.LopHoc) {
 
 		hv := models.HocVien{
 			HoTen: hoTen, NgaySinh: &ns,
-			GioiTinh:  map[bool]string{true: "nam", false: "nu"}[nam],
-			Truong:    truongs[rng.Intn(len(truongs))],
-			TrangThai: models.HVTiemNang,
+			GioiTinh:   map[bool]string{true: "nam", false: "nu"}[nam],
+			Truong:     truongs[rng.Intn(len(truongs))],
+			Email:      fmt.Sprintf("hocvien%04d@email.com", i+1),
+			TaiKhoanOJ: fmt.Sprintf("cd%05d", 10001+i),
+			TrangThai:  models.HVTiemNang,
 		}
 		// Học viên lớn (>=13) có thể có sđt riêng.
 		if tuoi >= 13 && rng.Intn(2) == 0 {

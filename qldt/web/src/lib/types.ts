@@ -23,6 +23,8 @@ export interface HocVien {
   gioi_tinh?: string;
   truong?: string;
   so_dien_thoai?: string;
+  email?: string;
+  tai_khoan_oj?: string;
   ghi_chu?: string;
   trang_thai: string;
   phu_huynhs?: PhuHuynh[];
