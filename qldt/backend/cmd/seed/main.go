@@ -245,8 +245,70 @@ func (s *seeder) taoLopVaSinhLich() []models.LopHoc {
 		lop.TrangThai = trangThaiCuoi // đồng bộ struct trong bộ nhớ
 		out = append(out, *lop)
 	}
+
+	// Các cụm lớp CỐ TÌNH TRÙNG GIỜ (cùng thứ + giờ, khác phòng + khác GV) để
+	// kiểm thử hiển thị lịch chồng giờ dạng cột cạnh nhau.
+	out = append(out, s.taoLopTrungGio()...)
+
 	log.Printf("  + %d lớp học (đã sinh lịch buổi học)", len(out))
 	return out
+}
+
+// taoLopTrungGio tạo các lớp chạy đúng cùng khung giờ để test lịch chồng.
+func (s *seeder) taoLopTrungGio() []models.LopHoc {
+	if len(s.giaoViens) == 0 || len(s.khoas) == 0 {
+		return nil
+	}
+	bd := time.Now().AddDate(0, 0, -21) // 3 tuần trước để có buổi trong tuần này
+	bd = time.Date(bd.Year(), bd.Month(), bd.Day(), 0, 0, 0, 0, time.Local)
+	kt := bd.AddDate(0, 0, 7*10)
+	phongCum := []string{"P1", "P2", "P3", "Lab A"}
+
+	// Mỗi cụm: 1 thứ + 1 giờ, tạo soLop lớp song song (mỗi lớp 1 GV + 1 phòng riêng).
+	cums := []struct {
+		thu   int
+		gio   string
+		soLop int
+	}{
+		{3, "18:00", len(s.giaoViens)}, // Thứ 4, 18:00 — 4 lớp trùng giờ
+		{6, "09:00", 3},                // Thứ 7, 09:00 — 3 lớp trùng giờ
+	}
+
+	var out []models.LopHoc
+	idx := 0
+	for _, c := range cums {
+		for k := 0; k < c.soLop && k < len(s.giaoViens); k++ {
+			khoa := s.khoas[idx%len(s.khoas)]
+			gv := s.giaoViens[k]
+			phong := phongCum[k%len(phongCum)]
+			in := dto.TaoLopHocInput{
+				KhoaHocID:   khoa.ID.String(),
+				Ten:         fmt.Sprintf("%s - %s (%s)", khoa.Mon, tenThuNgan(c.thu), phong),
+				GiaoVienID:  gv.ID.String(),
+				Phong:       phong,
+				SiSoToiDa:   10,
+				NgayBatDau:  &bd,
+				NgayKetThuc: &kt,
+				Lich:        []models.KhungLich{{Thu: c.thu, GioBatDau: c.gio, GioKetThuc: dongGio(c.gio, 90)}},
+			}
+			lop, err := s.lopSvc.Tao(in)
+			if err != nil {
+				continue
+			}
+			s.lopSvc.SinhLich(lop.ID, dto.SinhLichInput{XoaBuoiCu: true})
+			s.db.Model(&models.LopHoc{}).Where("id = ?", lop.ID).Update("trang_thai", models.LopDangHoc)
+			lop.TrangThai = models.LopDangHoc
+			out = append(out, *lop)
+			idx++
+		}
+	}
+	log.Printf("  + %d lớp trùng giờ (test lịch chồng)", len(out))
+	return out
+}
+
+func tenThuNgan(thu int) string {
+	m := map[int]string{1: "T2", 2: "T3", 3: "T4", 4: "T5", 5: "T6", 6: "T7", 7: "CN"}
+	return m[thu]
 }
 
 // ===== Học viên + phụ huynh + ghi danh + học phí =====
