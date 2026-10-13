@@ -19,6 +19,67 @@ function mauLop(id: string): string {
   return BANG_MAU[h % BANG_MAU.length];
 }
 
+// Vị trí hiển thị 1 buổi sau khi xếp chống chồng giờ.
+interface ViTri {
+  b: BuoiHoc;
+  topPx: number;
+  heightPx: number;
+  col: number; // cột thứ mấy trong nhóm trùng giờ
+  cols: number; // tổng số cột của nhóm
+}
+
+// xepChong chia các buổi trùng giờ thành cột cạnh nhau (như Google Calendar).
+// Thuật toán: gom thành cụm các buổi chồng lấn nhau, trong mỗi cụm gán cột theo
+// kiểu "phân hoạch khoảng" (greedy), bề rộng mỗi buổi = 1/số-cột của cụm.
+function xepChong(buois: BuoiHoc[]): ViTri[] {
+  const evs = buois
+    .map((b) => {
+      const d = new Date(b.ngay_gio);
+      const batDau = d.getHours() * 60 + d.getMinutes();
+      const ketThuc = batDau + (b.thoi_luong || 90);
+      return { b, batDau, ketThuc, col: 0 };
+    })
+    .sort((a, z) => a.batDau - z.batDau || a.ketThuc - z.ketThuc);
+
+  const out: ViTri[] = [];
+  let cum: typeof evs = [];
+  let colEnds: number[] = []; // thời điểm kết thúc của buổi cuối trong mỗi cột
+  let cumEnd = -1;
+
+  const flush = () => {
+    const cols = colEnds.length;
+    for (const e of cum) {
+      const top = ((e.batDau - GIO_BAT_DAU * 60) / 60) * PX_GIO;
+      const height = Math.max(((e.ketThuc - e.batDau) / 60) * PX_GIO, 22);
+      out.push({ b: e.b, topPx: Math.max(top, 0), heightPx: height, col: e.col, cols });
+    }
+    cum = [];
+    colEnds = [];
+    cumEnd = -1;
+  };
+
+  for (const e of evs) {
+    if (cum.length > 0 && e.batDau >= cumEnd) flush(); // không còn chồng cụm cũ
+    let datCot = false;
+    for (let c = 0; c < colEnds.length; c++) {
+      if (colEnds[c] <= e.batDau) {
+        e.col = c;
+        colEnds[c] = e.ketThuc;
+        datCot = true;
+        break;
+      }
+    }
+    if (!datCot) {
+      e.col = colEnds.length;
+      colEnds.push(e.ketThuc);
+    }
+    cumEnd = Math.max(cumEnd, e.ketThuc);
+    cum.push(e);
+  }
+  flush();
+  return out;
+}
+
 // Thứ Hai đầu tuần của tuần chứa `base` + offset tuần.
 function dauTuan(offset: number): Date {
   const d = new Date();
@@ -119,13 +180,16 @@ export default function LichPage() {
         </div>
       </div>
 
-      <div className="mb-3 text-sm font-medium text-slate-600">Tuần {nhanTuan}</div>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm font-medium text-slate-600">Tuần {nhanTuan}</span>
+        <span className="text-xs text-slate-400">Lớp trùng giờ được xếp cạnh nhau · di chuột để xem đầy đủ</span>
+      </div>
 
       {loading ? (
         <Spinner />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-          <div className="min-w-[760px]">
+          <div className="min-w-[960px]">
             {/* Header các ngày */}
             <div className="grid border-b border-slate-200" style={{ gridTemplateColumns: "56px repeat(7, 1fr)" }}>
               <div />
@@ -157,36 +221,38 @@ export default function LichPage() {
                   {gioLabels.map((g) => (
                     <div key={g} className="absolute w-full border-t border-slate-100" style={{ top: (g - GIO_BAT_DAU) * PX_GIO }} />
                   ))}
-                  {/* sự kiện */}
-                  {theoNgay[i].map((b) => {
+                  {/* sự kiện — xếp cột cạnh nhau khi trùng giờ */}
+                  {xepChong(theoNgay[i]).map(({ b, topPx, heightPx, col, cols }) => {
                     const start = new Date(b.ngay_gio);
-                    const phutTuDau = (start.getHours() - GIO_BAT_DAU) * 60 + start.getMinutes();
-                    const top = (phutTuDau / 60) * PX_GIO;
-                    const height = Math.max(((b.thoi_luong || 90) / 60) * PX_GIO, 24);
                     const mau = mauLop(b.lop_hoc_id);
                     const huy = b.trang_thai === "huy";
+                    const hep = cols >= 3; // cột rất hẹp khi ≥3 lớp trùng giờ
+                    const gap = 2;
                     return (
                       <button
                         key={b.id}
                         onClick={() => router.push(`/lop-hoc/${b.lop_hoc_id}`)}
-                        title={`${b.lop_hoc?.ten || ""} · ${b.lop_hoc?.giao_vien?.ho_ten || ""}`}
-                        className="absolute left-0.5 right-0.5 overflow-hidden rounded-md px-1.5 py-1 text-left text-white shadow-sm transition hover:brightness-95"
+                        title={`${start.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })} · ${b.lop_hoc?.ten || "Lớp"}${b.phong ? " · Phòng " + b.phong : ""}${b.lop_hoc?.giao_vien?.ho_ten ? " · " + b.lop_hoc.giao_vien.ho_ten : ""}`}
+                        className="absolute overflow-hidden rounded-md border border-white/70 px-1 py-0.5 text-left text-white shadow-sm transition hover:z-10 hover:brightness-95 hover:ring-2 hover:ring-slate-400"
                         style={{
-                          top,
-                          height,
+                          top: topPx,
+                          height: heightPx,
+                          left: `calc(${(col / cols) * 100}% + ${gap}px)`,
+                          width: `calc(${100 / cols}% - ${gap * 2}px)`,
                           backgroundColor: mau,
                           opacity: huy ? 0.45 : 1,
                           textDecoration: huy ? "line-through" : "none",
                         }}
                       >
-                        <div className="text-[11px] font-semibold leading-tight">
-                          {start.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}
+                        <div className="flex items-center gap-1 text-[10px] font-semibold leading-tight">
+                          <span>{start.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}</span>
+                          {b.phong && (
+                            <span className="rounded bg-white/25 px-1 leading-none">{b.phong}</span>
+                          )}
                         </div>
-                        <div className="truncate text-[11px] leading-tight">{b.lop_hoc?.ten || "Lớp"}</div>
-                        {height > 44 && (
-                          <div className="truncate text-[10px] leading-tight opacity-90">
-                            {b.phong ? `P.${b.phong}` : ""} {b.lop_hoc?.giao_vien?.ho_ten ? `· ${b.lop_hoc.giao_vien.ho_ten}` : ""}
-                          </div>
+                        <div className="truncate text-[10px] leading-tight">{b.lop_hoc?.ten || "Lớp"}</div>
+                        {!hep && heightPx > 46 && b.lop_hoc?.giao_vien?.ho_ten && (
+                          <div className="truncate text-[9px] leading-tight opacity-90">{b.lop_hoc.giao_vien.ho_ten}</div>
                         )}
                       </button>
                     );
