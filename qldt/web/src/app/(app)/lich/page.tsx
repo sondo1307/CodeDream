@@ -147,9 +147,9 @@ export default function LichPage() {
 
   const gioLabels = Array.from({ length: GIO_KET_THUC - GIO_BAT_DAU }, (_, i) => GIO_BAT_DAU + i);
 
-  const nhanTuan = `${batDau.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" })} – ${new Date(
-    ketThuc.getTime() - 86400000,
-  ).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" })}`;
+  const dm = (d: Date) => `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const cuoiTuanD = new Date(ketThuc.getTime() - 86400000);
+  const nhanTuan = `${dm(batDau)} – ${dm(cuoiTuanD)}/${cuoiTuanD.getFullYear()}`;
 
   return (
     <div>
