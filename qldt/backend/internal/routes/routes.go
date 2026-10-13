@@ -60,6 +60,8 @@ func Setup(app *fiber.App, db *gorm.DB, cfg *config.Config) {
 	ag.Get("/me", auth, authH.ThongTinCuaToi)
 	ag.Post("/doi-mat-khau", auth, authH.DoiMatKhau)
 	ag.Post("/nhan-vien", auth, can(models.ModuleCauHinh, models.ActionManage), authH.TaoNhanVien)
+	// Liệt kê nhân viên (chọn GV cho lớp, chọn sale cho lead) — cần quyền xem lớp hoặc CRM.
+	ag.Get("/nhan-vien", auth, authH.DanhSachNhanVien)
 
 	// === 4.1 Học viên & phụ huynh (module hoc_vien) ===
 	hv := api.Group("/hoc-vien", auth)

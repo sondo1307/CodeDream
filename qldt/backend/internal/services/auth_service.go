@@ -96,6 +96,23 @@ func (s *AuthService) DoiMatKhau(userID uuid.UUID, in dto.DoiMatKhauInput) error
 	return s.db.Model(&user).Update("mat_khau", hash).Error
 }
 
+// DanhSachNhanVien liệt kê người dùng nội bộ, tùy chọn lọc theo mã vai trò.
+func (s *AuthService) DanhSachNhanVien(vaiTro string) ([]models.NguoiDung, error) {
+	tx := s.db.Preload("VaiTros").
+		Where("trang_thai = ?", models.UserStatusActive)
+	if vaiTro != "" {
+		tx = tx.Where("id IN (?)",
+			s.db.Table("nguoidung_vaitro nv").
+				Select("nv.nguoi_dung_id").
+				Joins("JOIN vai_tro vt ON vt.id = nv.vai_tro_id").
+				Where("vt.ma = ?", vaiTro),
+		)
+	}
+	var ds []models.NguoiDung
+	err := tx.Order("ho_ten ASC").Find(&ds).Error
+	return ds, err
+}
+
 func (s *AuthService) phatToken(user *models.NguoiDung) (*dto.TokenOutput, error) {
 	vaiTros := make([]string, 0, len(user.VaiTros))
 	for _, vt := range user.VaiTros {

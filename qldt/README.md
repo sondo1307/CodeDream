@@ -11,21 +11,30 @@ Một backend/API + một CSDL dùng chung, phục vụ ba giao diện:
 
 | Thành phần        | Công nghệ                | Thư mục     | Trạng thái              |
 | ----------------- | ------------------------ | ----------- | ----------------------- |
-| Backend / API     | Golang (Fiber) + GORM    | `backend/`  | ✅ Giai đoạn 0 xong      |
+| Backend / API     | Golang (Fiber) + GORM    | `backend/`  | ✅ 7 module + cổng PH    |
 | Cơ sở dữ liệu     | PostgreSQL 16            | —           | ✅ Chạy (portable)       |
-| Web nhân viên     | Next.js / React          | `web/`      | ⏳ Chưa bắt đầu          |
+| Web nhân viên     | Next.js 16 / React 19    | `web/`      | ✅ 9 trang nghiệp vụ     |
 | App di động       | Flutter (iOS + Android)  | `mobile/`   | ⏳ Chưa bắt đầu          |
-| Thông báo đẩy     | Firebase Cloud Messaging | —           | ⏳ Giai đoạn 1           |
+| Thông báo đẩy     | Firebase Cloud Messaging | —           | ⏳ FCM thật (đang stub)  |
 
 ## Bắt đầu
 
-Xem [backend/README.md](backend/README.md) để chạy API + database.
+**1. Backend + database** (xem [backend/README.md](backend/README.md)):
 
 ```bash
 cd backend
 ./scripts/db.sh start      # khởi động PostgreSQL
-go run ./cmd/api           # chạy API tại http://localhost:8080
+go run ./cmd/api           # API tại http://localhost:8080
 ```
+
+**2. Web nhân viên** (xem [web/README.md](web/README.md)):
+
+```bash
+cd web
+npm run dev                # web tại http://localhost:3000
+```
+
+Đăng nhập: `0900000000` / `admin123` (đổi mật khẩu sau khi vào).
 
 ## Lộ trình theo giai đoạn (SRS mục 10)
 
