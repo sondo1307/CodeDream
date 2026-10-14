@@ -43,7 +43,8 @@ export default function LopHocPage() {
             <tr>
               <Th>Tên lớp</Th>
               <Th>Khóa</Th>
-              <Th>Giáo viên</Th>
+              <Th>Giáo viên dạy</Th>
+              <Th>Quản lý lớp</Th>
               <Th>Phòng</Th>
               <Th>Lịch</Th>
               <Th>Trạng thái</Th>
@@ -55,6 +56,7 @@ export default function LopHocPage() {
               <Td className="font-medium text-slate-800">{l.ten}</Td>
               <Td>{l.khoa_hoc?.ten || "—"}</Td>
               <Td>{l.giao_vien?.ho_ten || "—"}</Td>
+              <Td>{l.quan_ly?.ho_ten || "—"}</Td>
               <Td>{l.phong || "—"}</Td>
               <Td className="text-xs">{(l.lich || []).map((k) => `${tenThu(k.thu)} ${k.gio_bat_dau}`).join(", ") || "—"}</Td>
               <Td>
@@ -73,10 +75,12 @@ export default function LopHocPage() {
 function TaoLopModal({ open, onClose, onDone }: { open: boolean; onClose: () => void; onDone: () => void }) {
   const [khoas, setKhoas] = useState<KhoaHoc[]>([]);
   const [gvs, setGvs] = useState<NguoiDung[]>([]);
+  const [qls, setQls] = useState<NguoiDung[]>([]);
   const [f, setF] = useState({
     khoa_hoc_id: "",
     ten: "",
     giao_vien_id: "",
+    quan_ly_id: "",
     phong: "",
     si_so_toi_da: 12,
     ngay_bat_dau: "",
@@ -90,6 +94,7 @@ function TaoLopModal({ open, onClose, onDone }: { open: boolean; onClose: () => 
     if (!open) return;
     api.get<KhoaHoc[]>("/khoa-hoc").then((r) => setKhoas(r.data ?? []));
     api.get<NguoiDung[]>("/auth/nhan-vien?vai_tro=giao_vien").then((r) => setGvs(r.data ?? []));
+    api.get<NguoiDung[]>("/auth/nhan-vien?vai_tro=quan_ly").then((r) => setQls(r.data ?? []));
   }, [open]);
 
   function doiKhung(i: number, patch: Partial<KhungLich>) {
@@ -144,7 +149,7 @@ function TaoLopModal({ open, onClose, onDone }: { open: boolean; onClose: () => 
         </Select>
         <Input label="Tên lớp *" value={f.ten} onChange={(e) => setF({ ...f, ten: e.target.value })} />
         <div className="grid grid-cols-2 gap-3">
-          <Select label="Giáo viên" value={f.giao_vien_id} onChange={(e) => setF({ ...f, giao_vien_id: e.target.value })}>
+          <Select label="Giáo viên dạy" value={f.giao_vien_id} onChange={(e) => setF({ ...f, giao_vien_id: e.target.value })}>
             <option value="">— Chưa gán —</option>
             {gvs.map((g) => (
               <option key={g.id} value={g.id}>
@@ -152,8 +157,16 @@ function TaoLopModal({ open, onClose, onDone }: { open: boolean; onClose: () => 
               </option>
             ))}
           </Select>
-          <Input label="Phòng" value={f.phong} onChange={(e) => setF({ ...f, phong: e.target.value })} />
+          <Select label="Quản lý lớp" value={f.quan_ly_id} onChange={(e) => setF({ ...f, quan_ly_id: e.target.value })}>
+            <option value="">— Chưa gán —</option>
+            {qls.map((q) => (
+              <option key={q.id} value={q.id}>
+                {q.ho_ten}
+              </option>
+            ))}
+          </Select>
         </div>
+        <Input label="Phòng" value={f.phong} onChange={(e) => setF({ ...f, phong: e.target.value })} />
         <div className="grid grid-cols-3 gap-3">
           <Input label="Sĩ số tối đa" type="number" value={f.si_so_toi_da} onChange={(e) => setF({ ...f, si_so_toi_da: Number(e.target.value) })} />
           <Input label="Ngày bắt đầu" type="date" value={f.ngay_bat_dau} onChange={(e) => setF({ ...f, ngay_bat_dau: e.target.value })} />

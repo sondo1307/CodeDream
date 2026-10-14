@@ -85,7 +85,10 @@ type seeder struct {
 
 	giaoViens []models.NguoiDung
 	sales     []models.NguoiDung
+	quanLys   []models.NguoiDung
 	khoas     []models.KhoaHoc
+	lops      []models.LopHoc
+	hocViens  []models.HocVien
 }
 
 func newSeeder(db *gorm.DB, cfg *config.Config) *seeder {
@@ -104,10 +107,11 @@ func newSeeder(db *gorm.DB, cfg *config.Config) *seeder {
 func (s *seeder) chay() {
 	s.taoNhanVien()
 	s.taoKhoaHoc()
-	lops := s.taoLopVaSinhLich()
-	s.taoHocVienVaPhuHuynh(lops)
+	s.lops = s.taoLopVaSinhLich()
+	s.taoHocVienVaPhuHuynh(s.lops)
 	s.diemDanhQuaKhu()
 	s.taoLead()
+	s.taoTaiKhoanTest() // tài khoản test cho từng vai trò (sau khi có lớp + học viên)
 }
 
 // ===== Nhân viên =====
@@ -146,6 +150,8 @@ func (s *seeder) taoNhanVien() {
 			s.giaoViens = append(s.giaoViens, u)
 		case models.RoleSale:
 			s.sales = append(s.sales, u)
+		case models.RoleQuanLy:
+			s.quanLys = append(s.quanLys, u)
 		}
 	}
 	log.Printf("  + %d giáo viên, %d sale + nhân viên khác", len(s.giaoViens), len(s.sales))
@@ -380,6 +386,7 @@ func (s *seeder) taoHocVienVaPhuHuynh(lops []models.LopHoc) {
 			s.db.Model(&ph).Association("HocViens").Append(&hv)
 		}
 	}
+	s.hocViens = hocViens
 	log.Printf("  + %d học viên + phụ huynh", len(hocViens))
 
 	// Ghi danh học viên vào lớp đang-học / hoàn-thành, kèm thanh toán.
@@ -516,6 +523,81 @@ func (s *seeder) taoLead() {
 	log.Printf("  + %d lead (CRM)", n)
 }
 
+// ===== Tài khoản test cho từng vai trò =====
+
+// taoTaiKhoanTest tạo tài khoản đăng nhập dễ nhớ cho mỗi vai trò, phân công lớp
+// cho quản lý/giáo viên test và liên kết con cho phụ huynh test.
+func (s *seeder) taoTaiKhoanTest() {
+	taoTK := func(hoTen, taiKhoan, vaiTro string) *models.NguoiDung {
+		var vt models.VaiTro
+		if err := s.db.Where("ma = ?", vaiTro).First(&vt).Error; err != nil {
+			return nil
+		}
+		hash, _ := utils.HashMatKhau("123456")
+		u := models.NguoiDung{
+			HoTen: hoTen, SoDienThoai: taiKhoan,
+			Email:   taiKhoan + "@codedream.edu.vn",
+			MatKhau: hash, TrangThai: models.UserStatusActive,
+			VaiTros: []models.VaiTro{vt},
+		}
+		if err := s.db.Create(&u).Error; err != nil {
+			return nil
+		}
+		return &u
+	}
+
+	quanly := taoTK("QL Nguyễn Văn Quản", "quanly", models.RoleQuanLy)
+	taoTK("Sale Trần Thị Thu", "sale", models.RoleSale)
+	taoTK("Lễ tân Lê Thị Hoa", "letan", models.RoleLeTanKeToan)
+	giaovien := taoTK("GV Phạm Văn Dạy", "giaovien", models.RoleGiaoVien)
+	phuhuynh := taoTK("PH Nguyễn Văn Bố", "phuhuynh", models.RolePhuHuynh)
+
+	// Phân công quản lý lớp: chia đều các lớp cho các quản lý (test + sẵn có).
+	managers := append([]models.NguoiDung{}, s.quanLys...)
+	if quanly != nil {
+		managers = append(managers, *quanly)
+	}
+	if len(managers) > 0 {
+		for i, lop := range s.lops {
+			m := managers[i%len(managers)]
+			s.db.Model(&models.LopHoc{}).Where("id = ?", lop.ID).Update("quan_ly_id", m.ID)
+		}
+	}
+
+	// Giáo viên test đảm nhiệm 3 lớp đang học đầu tiên.
+	if giaovien != nil {
+		dem := 0
+		for _, lop := range s.lops {
+			if lop.TrangThai != models.LopDangHoc {
+				continue
+			}
+			s.db.Model(&models.LopHoc{}).Where("id = ?", lop.ID).Update("giao_vien_id", giaovien.ID)
+			if dem++; dem >= 3 {
+				break
+			}
+		}
+	}
+
+	// Phụ huynh test liên kết 2 học viên đang học (để cổng PH có dữ liệu).
+	if phuhuynh != nil {
+		var hvIDs []uuid.UUID
+		s.db.Model(&models.GhiDanh{}).Where("trang_thai = ?", models.GhiDanhDangHoc).
+			Distinct("hoc_vien_id").Limit(2).Pluck("hoc_vien_id", &hvIDs)
+		if len(hvIDs) > 0 {
+			ph := models.PhuHuynh{HoTen: "PH Test", SoDienThoai: "0908888888", QuanHe: "bo", UserID: &phuhuynh.ID}
+			if s.db.Create(&ph).Error == nil {
+				var hvs []models.HocVien
+				s.db.Where("id IN ?", hvIDs).Find(&hvs)
+				for i := range hvs {
+					s.db.Model(&ph).Association("HocViens").Append(&hvs[i])
+				}
+			}
+		}
+	}
+
+	log.Printf("  + Tài khoản test: quanly / sale / letan / giaovien / phuhuynh (mật khẩu 123456)")
+}
+
 // ===== Helpers =====
 
 func pt() string {
@@ -586,8 +668,12 @@ func (s *seeder) inTomTat() {
 	fmt.Printf("  Lead (CRM):  %d\n", soLead)
 	fmt.Printf("  Thông báo:   %d\n", soTB)
 	fmt.Println("──────────────────────────────────────────")
-	fmt.Println("  Đăng nhập Admin:  admin / admin123")
-	fmt.Println("  Nhân viên khác:   SĐT ở trên / 123456")
-	fmt.Println("  Phụ huynh có TK:  SĐT PH / 123456")
+	fmt.Println("  TÀI KHOẢN TEST (mật khẩu 123456, trừ admin):")
+	fmt.Println("    admin      / admin123   — Admin / Chủ trung tâm")
+	fmt.Println("    quanly     / 123456     — Quản lý / Vận hành")
+	fmt.Println("    sale       / 123456     — Sale / Tư vấn")
+	fmt.Println("    letan      / 123456     — Lễ tân / Kế toán")
+	fmt.Println("    giaovien   / 123456     — Giáo viên (đảm nhiệm 3 lớp)")
+	fmt.Println("    phuhuynh   / 123456     — Phụ huynh (2 con)")
 	fmt.Println("──────────────────────────────────────────")
 }

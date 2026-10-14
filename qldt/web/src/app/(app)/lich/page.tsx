@@ -96,6 +96,8 @@ export default function LichPage() {
   const [buois, setBuois] = useState<BuoiHoc[]>([]);
   const [gvs, setGvs] = useState<NguoiDung[]>([]);
   const [gvFilter, setGvFilter] = useState("");
+  const [qls, setQls] = useState<NguoiDung[]>([]);
+  const [qlFilter, setQlFilter] = useState("");
   const [loading, setLoading] = useState(true);
   const [hover, setHover] = useState<{ b: BuoiHoc; x: number; y: number } | null>(null);
 
@@ -113,17 +115,23 @@ export default function LichPage() {
   }, [batDau]);
 
   useEffect(() => {
-    if (xemTatCa) api.get<NguoiDung[]>("/auth/nhan-vien?vai_tro=giao_vien").then((r) => setGvs(r.data ?? []));
+    if (xemTatCa) {
+      api.get<NguoiDung[]>("/auth/nhan-vien?vai_tro=giao_vien").then((r) => setGvs(r.data ?? []));
+      api.get<NguoiDung[]>("/auth/nhan-vien?vai_tro=quan_ly").then((r) => setQls(r.data ?? []));
+    }
   }, [xemTatCa]);
 
   const tai = useCallback(() => {
     setLoading(true);
     const gv = xemTatCa ? gvFilter : gvCuaToi;
+    const ql = xemTatCa ? qlFilter : "";
     api
-      .get<BuoiHoc[]>("/buoi-hoc" + qs({ giao_vien_id: gv, tu: batDau.toISOString(), den: ketThuc.toISOString() }))
+      .get<BuoiHoc[]>(
+        "/buoi-hoc" + qs({ giao_vien_id: gv, quan_ly_id: ql, tu: batDau.toISOString(), den: ketThuc.toISOString() }),
+      )
       .then((r) => setBuois(r.data ?? []))
       .finally(() => setLoading(false));
-  }, [batDau, ketThuc, gvFilter, gvCuaToi, xemTatCa]);
+  }, [batDau, ketThuc, gvFilter, qlFilter, gvCuaToi, xemTatCa]);
   useEffect(() => tai(), [tai]);
 
   // Nhóm buổi theo ngày trong tuần (0=T2..6=CN).
@@ -160,16 +168,26 @@ export default function LichPage() {
             {xemTatCa ? "Toàn bộ lớp của trung tâm." : "Các lớp bạn phụ trách."}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {xemTatCa && (
-            <Select value={gvFilter} onChange={(e) => setGvFilter(e.target.value)} className="w-48">
-              <option value="">Tất cả giáo viên</option>
-              {gvs.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g.ho_ten}
-                </option>
-              ))}
-            </Select>
+            <>
+              <Select value={qlFilter} onChange={(e) => setQlFilter(e.target.value)} className="w-44" title="Lọc theo quản lý lớp">
+                <option value="">Tất cả quản lý</option>
+                {qls.map((q) => (
+                  <option key={q.id} value={q.id}>
+                    QL: {q.ho_ten}
+                  </option>
+                ))}
+              </Select>
+              <Select value={gvFilter} onChange={(e) => setGvFilter(e.target.value)} className="w-44" title="Lọc theo giáo viên">
+                <option value="">Tất cả giáo viên</option>
+                {gvs.map((g) => (
+                  <option key={g.id} value={g.id}>
+                    GV: {g.ho_ten}
+                  </option>
+                ))}
+              </Select>
+            </>
           )}
           <div className="flex items-center gap-1 rounded-lg border border-slate-300 bg-white">
             <button onClick={() => setOffset(offset - 1)} className="px-3 py-2 text-slate-600 hover:bg-slate-50">‹</button>
@@ -321,6 +339,12 @@ function TheTomTat({ hover }: { hover: { b: BuoiHoc; x: number; y: number } }) {
           <span className="w-4 text-center">👩‍🏫</span>
           <span>{b.lop_hoc?.giao_vien?.ho_ten || "Chưa gán giáo viên"}</span>
         </div>
+        {b.lop_hoc?.quan_ly?.ho_ten && (
+          <div className="flex items-center gap-2">
+            <span className="w-4 text-center">📋</span>
+            <span>QL: {b.lop_hoc.quan_ly.ho_ten}</span>
+          </div>
+        )}
       </div>
 
       <div className="mt-2.5 flex items-center justify-between">

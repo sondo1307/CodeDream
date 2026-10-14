@@ -33,6 +33,7 @@ type TaoLopHocInput struct {
 	KhoaHocID   string             `json:"khoa_hoc_id" validate:"required,uuid4"`
 	Ten         string             `json:"ten" validate:"required"`
 	GiaoVienID  string             `json:"giao_vien_id" validate:"omitempty,uuid4"`
+	QuanLyID    string             `json:"quan_ly_id" validate:"omitempty,uuid4"`
 	Phong       string             `json:"phong"`
 	SiSoToiDa   int                `json:"si_so_toi_da" validate:"min=0"`
 	NgayBatDau  *time.Time         `json:"ngay_bat_dau"`
@@ -43,6 +44,7 @@ type TaoLopHocInput struct {
 type CapNhatLopHocInput struct {
 	Ten         *string            `json:"ten"`
 	GiaoVienID  *string            `json:"giao_vien_id"`
+	QuanLyID    *string            `json:"quan_ly_id"`
 	Phong       *string            `json:"phong"`
 	SiSoToiDa   *int               `json:"si_so_toi_da"`
 	NgayBatDau  *time.Time         `json:"ngay_bat_dau"`
@@ -68,6 +70,7 @@ type LocLopHocQuery struct {
 	TuKhoa     string `query:"tu_khoa"`
 	KhoaHocID  string `query:"khoa_hoc_id"`
 	GiaoVienID string `query:"giao_vien_id"`
+	QuanLyID   string `query:"quan_ly_id"`
 	TrangThai  string `query:"trang_thai"`
 	PhanTrang
 }

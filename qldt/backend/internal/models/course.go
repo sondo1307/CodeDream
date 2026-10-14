@@ -40,6 +40,8 @@ type LopHoc struct {
 	Ten        string     `gorm:"size:200;not null" json:"ten"`
 	GiaoVienID *uuid.UUID `gorm:"type:uuid;index" json:"giao_vien_id"` // -> NguoiDung (vai trò GV)
 	GiaoVien   *NguoiDung `gorm:"foreignKey:GiaoVienID" json:"giao_vien,omitempty"`
+	QuanLyID   *uuid.UUID `gorm:"type:uuid;index" json:"quan_ly_id"` // -> NguoiDung (vai trò Quản lý) phụ trách lớp
+	QuanLy     *NguoiDung `gorm:"foreignKey:QuanLyID" json:"quan_ly,omitempty"`
 
 	Phong       string     `gorm:"size:50" json:"phong"`
 	SiSoToiDa   int        `gorm:"default:0" json:"si_so_toi_da"`

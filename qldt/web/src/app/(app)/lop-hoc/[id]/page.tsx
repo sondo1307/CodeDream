@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { api, qs } from "@/lib/api";
-import { LopHoc, BuoiHoc, GhiDanh, HocVien, DiemDanh } from "@/lib/types";
-import { Button, Badge, Card, Spinner, Select, EmptyState } from "@/components/ui";
+import { LopHoc, BuoiHoc, GhiDanh, HocVien, DiemDanh, KhungLich, NguoiDung } from "@/lib/types";
+import { Button, Badge, Card, Spinner, Select, Input, EmptyState } from "@/components/ui";
 import { Table, Th, Td, Tr } from "@/components/Table";
 import { Modal } from "@/components/Modal";
 import { dinhDangNgayGio, tenThu, nhan } from "@/lib/format";
@@ -17,6 +17,7 @@ export default function LopHocChiTiet() {
   const [tab, setTab] = useState<"buoi" | "hv">("buoi");
   const [loading, setLoading] = useState(true);
   const [moGhiDanh, setMoGhiDanh] = useState(false);
+  const [moSua, setMoSua] = useState(false);
   const [diemDanhBuoi, setDiemDanhBuoi] = useState<BuoiHoc | null>(null);
   const [thongBao, setThongBao] = useState("");
 
@@ -58,13 +59,16 @@ export default function LopHocChiTiet() {
         <div>
           <h1 className="text-xl font-bold text-slate-800">{lop.ten}</h1>
           <p className="text-sm text-slate-500">
-            {lop.khoa_hoc?.ten} · GV: {lop.giao_vien?.ho_ten || "chưa gán"} · Phòng {lop.phong || "—"} · <Badge tt={lop.trang_thai} />
+            {lop.khoa_hoc?.ten} · GV: {lop.giao_vien?.ho_ten || "chưa gán"} · QL: {lop.quan_ly?.ho_ten || "chưa gán"} · Phòng {lop.phong || "—"} · <Badge tt={lop.trang_thai} />
           </p>
           <p className="mt-1 text-xs text-slate-400">
             Lịch: {(lop.lich || []).map((k) => `${tenThu(k.thu)} ${k.gio_bat_dau}-${k.gio_ket_thuc}`).join(", ") || "chưa có"}
           </p>
         </div>
-        <Button onClick={sinhLich}>⟳ Sinh lịch buổi học</Button>
+        <div className="flex gap-2">
+          <Button variant="secondary" onClick={() => setMoSua(true)}>✎ Sửa lớp</Button>
+          <Button onClick={sinhLich}>⟳ Sinh lịch buổi học</Button>
+        </div>
       </div>
 
       {thongBao && <p className="mb-4 rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-700">{thongBao}</p>}
@@ -119,7 +123,128 @@ export default function LopHocChiTiet() {
 
       {moGhiDanh && <GhiDanhModal lopId={id} dangCo={ghiDanhs} onClose={() => setMoGhiDanh(false)} onDone={tai} />}
       {diemDanhBuoi && <DiemDanhModal buoi={diemDanhBuoi} ghiDanhs={ghiDanhs} onClose={() => setDiemDanhBuoi(null)} onDone={tai} />}
+      {moSua && <SuaLopModal lop={lop} onClose={() => setMoSua(false)} onDone={tai} />}
     </div>
+  );
+}
+
+function SuaLopModal({ lop, onClose, onDone }: { lop: LopHoc; onClose: () => void; onDone: () => void }) {
+  const [gvs, setGvs] = useState<NguoiDung[]>([]);
+  const [qls, setQls] = useState<NguoiDung[]>([]);
+  const [f, setF] = useState({
+    ten: lop.ten,
+    giao_vien_id: lop.giao_vien_id || "",
+    quan_ly_id: lop.quan_ly_id || "",
+    phong: lop.phong || "",
+    si_so_toi_da: lop.si_so_toi_da,
+    trang_thai: lop.trang_thai,
+    ngay_bat_dau: lop.ngay_bat_dau ? lop.ngay_bat_dau.slice(0, 10) : "",
+    ngay_ket_thuc: lop.ngay_ket_thuc ? lop.ngay_ket_thuc.slice(0, 10) : "",
+  });
+  const [lich, setLich] = useState<KhungLich[]>(lop.lich && lop.lich.length ? lop.lich : [{ thu: 1, gio_bat_dau: "18:00", gio_ket_thuc: "19:30" }]);
+  const [loi, setLoi] = useState("");
+  const [luu, setLuu] = useState(false);
+
+  useEffect(() => {
+    api.get<NguoiDung[]>("/auth/nhan-vien?vai_tro=giao_vien").then((r) => setGvs(r.data ?? []));
+    api.get<NguoiDung[]>("/auth/nhan-vien?vai_tro=quan_ly").then((r) => setQls(r.data ?? []));
+  }, []);
+
+  function doiKhung(i: number, patch: Partial<KhungLich>) {
+    setLich((prev) => prev.map((k, idx) => (idx === i ? { ...k, ...patch } : k)));
+  }
+
+  async function submit() {
+    setLoi("");
+    setLuu(true);
+    try {
+      await api.put(`/lop-hoc/${lop.id}`, {
+        ten: f.ten,
+        giao_vien_id: f.giao_vien_id,
+        quan_ly_id: f.quan_ly_id,
+        phong: f.phong,
+        si_so_toi_da: Number(f.si_so_toi_da),
+        trang_thai: f.trang_thai,
+        ngay_bat_dau: f.ngay_bat_dau ? new Date(f.ngay_bat_dau).toISOString() : null,
+        ngay_ket_thuc: f.ngay_ket_thuc ? new Date(f.ngay_ket_thuc).toISOString() : null,
+        lich,
+      });
+      onClose();
+      onDone();
+    } catch (e) {
+      setLoi(e instanceof Error ? e.message : "Lỗi");
+    } finally {
+      setLuu(false);
+    }
+  }
+
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title="Sửa thông tin lớp học"
+      size="lg"
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose}>Hủy</Button>
+          <Button onClick={submit} disabled={luu || !f.ten}>{luu ? "Đang lưu..." : "Lưu"}</Button>
+        </>
+      }
+    >
+      <div className="space-y-3">
+        <Input label="Tên lớp *" value={f.ten} onChange={(e) => setF({ ...f, ten: e.target.value })} />
+        <div className="grid grid-cols-2 gap-3">
+          <Select label="Giáo viên dạy" value={f.giao_vien_id} onChange={(e) => setF({ ...f, giao_vien_id: e.target.value })}>
+            <option value="">— Chưa gán —</option>
+            {gvs.map((g) => (<option key={g.id} value={g.id}>{g.ho_ten}</option>))}
+          </Select>
+          <Select label="Quản lý lớp" value={f.quan_ly_id} onChange={(e) => setF({ ...f, quan_ly_id: e.target.value })}>
+            <option value="">— Chưa gán —</option>
+            {qls.map((q) => (<option key={q.id} value={q.id}>{q.ho_ten}</option>))}
+          </Select>
+        </div>
+        <div className="grid grid-cols-3 gap-3">
+          <Input label="Phòng" value={f.phong} onChange={(e) => setF({ ...f, phong: e.target.value })} />
+          <Input label="Sĩ số tối đa" type="number" value={f.si_so_toi_da} onChange={(e) => setF({ ...f, si_so_toi_da: Number(e.target.value) })} />
+          <Select label="Trạng thái" value={f.trang_thai} onChange={(e) => setF({ ...f, trang_thai: e.target.value })}>
+            <option value="sap_mo">Sắp mở</option>
+            <option value="dang_hoc">Đang học</option>
+            <option value="hoan_thanh">Hoàn thành</option>
+            <option value="tam_dung">Tạm dừng</option>
+          </Select>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <Input label="Ngày bắt đầu" type="date" value={f.ngay_bat_dau} onChange={(e) => setF({ ...f, ngay_bat_dau: e.target.value })} />
+          <Input label="Ngày kết thúc" type="date" value={f.ngay_ket_thuc} onChange={(e) => setF({ ...f, ngay_ket_thuc: e.target.value })} />
+        </div>
+
+        <div>
+          <div className="mb-1 flex items-center justify-between">
+            <span className="text-sm font-medium text-slate-700">Lịch lặp theo tuần</span>
+            <button type="button" className="text-sm text-brand hover:underline" onClick={() => setLich([...lich, { thu: 1, gio_bat_dau: "18:00", gio_ket_thuc: "19:30" }])}>
+              + Thêm khung
+            </button>
+          </div>
+          <div className="space-y-2">
+            {lich.map((k, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <select className="rounded-lg border border-slate-300 px-2 py-1.5 text-sm" value={k.thu} onChange={(e) => doiKhung(i, { thu: Number(e.target.value) })}>
+                  {[1, 2, 3, 4, 5, 6, 7].map((t) => (<option key={t} value={t}>{tenThu(t)}</option>))}
+                </select>
+                <input type="time" className="rounded-lg border border-slate-300 px-2 py-1.5 text-sm" value={k.gio_bat_dau} onChange={(e) => doiKhung(i, { gio_bat_dau: e.target.value })} />
+                <span className="text-slate-400">→</span>
+                <input type="time" className="rounded-lg border border-slate-300 px-2 py-1.5 text-sm" value={k.gio_ket_thuc} onChange={(e) => doiKhung(i, { gio_ket_thuc: e.target.value })} />
+                {lich.length > 1 && (
+                  <button type="button" className="text-red-500 hover:text-red-700" onClick={() => setLich(lich.filter((_, idx) => idx !== i))}>✕</button>
+                )}
+              </div>
+            ))}
+          </div>
+          <p className="mt-1 text-xs text-slate-400">Sau khi đổi lịch, bấm &quot;Sinh lịch buổi học&quot; để tạo lại buổi theo lịch mới.</p>
+        </div>
+        {loi && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{loi}</p>}
+      </div>
+    </Modal>
   );
 }
 

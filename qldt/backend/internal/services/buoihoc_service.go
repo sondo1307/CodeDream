@@ -18,10 +18,11 @@ func NewBuoiHocService(db *gorm.DB) *BuoiHocService {
 	return &BuoiHocService{db: db}
 }
 
-// LichQuery — lọc lịch tổng theo GV / phòng / lớp / khoảng ngày (FR-LH-04).
+// LichQuery — lọc lịch tổng theo GV / quản lý lớp / phòng / lớp / khoảng ngày (FR-LH-04).
 type LichQuery struct {
 	LopHocID   string
 	GiaoVienID string
+	QuanLyID   string
 	Phong      string
 	Tu         *time.Time
 	Den        *time.Time
@@ -31,13 +32,16 @@ type LichQuery struct {
 func (s *BuoiHocService) DanhSach(q LichQuery) ([]models.BuoiHoc, error) {
 	tx := s.db.Model(&models.BuoiHoc{}).
 		Joins("JOIN lop_hoc lh ON lh.id = buoi_hoc.lop_hoc_id").
-		Preload("LopHoc.KhoaHoc").Preload("LopHoc.GiaoVien")
+		Preload("LopHoc.KhoaHoc").Preload("LopHoc.GiaoVien").Preload("LopHoc.QuanLy")
 
 	if q.LopHocID != "" {
 		tx = tx.Where("buoi_hoc.lop_hoc_id = ?", q.LopHocID)
 	}
 	if q.GiaoVienID != "" {
 		tx = tx.Where("lh.giao_vien_id = ?", q.GiaoVienID)
+	}
+	if q.QuanLyID != "" {
+		tx = tx.Where("lh.quan_ly_id = ?", q.QuanLyID)
 	}
 	if q.Phong != "" {
 		tx = tx.Where("buoi_hoc.phong = ?", q.Phong)

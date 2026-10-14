@@ -150,6 +150,7 @@ func (h *BuoiHocHandler) DanhSach(c *fiber.Ctx) error {
 	q := services.LichQuery{
 		LopHocID:   c.Query("lop_hoc_id"),
 		GiaoVienID: c.Query("giao_vien_id"),
+		QuanLyID:   c.Query("quan_ly_id"),
 		Phong:      c.Query("phong"),
 	}
 	if v := c.Query("tu"); v != "" {

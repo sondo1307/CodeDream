@@ -44,6 +44,10 @@ func (s *LopHocService) Tao(in dto.TaoLopHocInput) (*models.LopHoc, error) {
 		gv := uuid.MustParse(in.GiaoVienID)
 		lop.GiaoVienID = &gv
 	}
+	if in.QuanLyID != "" {
+		ql := uuid.MustParse(in.QuanLyID)
+		lop.QuanLyID = &ql
+	}
 	// Kiểm tra khóa tồn tại.
 	var dem int64
 	s.db.Model(&models.KhoaHoc{}).Where("id = ?", lop.KhoaHocID).Count(&dem)
@@ -61,6 +65,7 @@ func (s *LopHocService) LayTheoID(id uuid.UUID) (*models.LopHoc, error) {
 	err := s.db.
 		Preload("KhoaHoc").
 		Preload("GiaoVien").
+		Preload("QuanLy").
 		First(&lop, "id = ?", id).Error
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -83,6 +88,9 @@ func (s *LopHocService) DanhSach(q dto.LocLopHocQuery) ([]models.LopHoc, int64, 
 	if q.GiaoVienID != "" {
 		tx = tx.Where("giao_vien_id = ?", q.GiaoVienID)
 	}
+	if q.QuanLyID != "" {
+		tx = tx.Where("quan_ly_id = ?", q.QuanLyID)
+	}
 	if q.TrangThai != "" {
 		tx = tx.Where("trang_thai = ?", q.TrangThai)
 	}
@@ -91,7 +99,7 @@ func (s *LopHocService) DanhSach(q dto.LocLopHocQuery) ([]models.LopHoc, int64, 
 		return nil, 0, err
 	}
 	var ds []models.LopHoc
-	err := tx.Preload("KhoaHoc").Preload("GiaoVien").
+	err := tx.Preload("KhoaHoc").Preload("GiaoVien").Preload("QuanLy").
 		Order("created_at DESC").Limit(kichThuoc).Offset(offset).Find(&ds).Error
 	return ds, tong, err
 }
@@ -114,6 +122,17 @@ func (s *LopHocService) CapNhat(id uuid.UUID, in dto.CapNhatLopHocInput) (*model
 				return nil, errors.New("giao_vien_id không hợp lệ")
 			}
 			updates["giao_vien_id"] = gv
+		}
+	}
+	if in.QuanLyID != nil {
+		if *in.QuanLyID == "" {
+			updates["quan_ly_id"] = nil
+		} else {
+			ql, err := uuid.Parse(*in.QuanLyID)
+			if err != nil {
+				return nil, errors.New("quan_ly_id không hợp lệ")
+			}
+			updates["quan_ly_id"] = ql
 		}
 	}
 	if in.Phong != nil {

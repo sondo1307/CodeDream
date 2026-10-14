@@ -65,6 +65,8 @@ export interface LopHoc {
   khoa_hoc?: KhoaHoc;
   giao_vien_id?: string | null;
   giao_vien?: NguoiDung | null;
+  quan_ly_id?: string | null;
+  quan_ly?: NguoiDung | null;
   phong?: string;
   si_so_toi_da: number;
   ngay_bat_dau?: string | null;
