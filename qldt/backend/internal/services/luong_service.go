@@ -1,6 +1,7 @@
 package services
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/codedream/qldt-backend/internal/models"
@@ -117,8 +118,117 @@ func (s *LuongService) BaoCaoThang(tu, den time.Time, giaoVienID string) ([]Luon
 	return out, nil
 }
 
-// CapNhatDonGia đặt đơn giá/buổi cho một giáo viên.
+// CapNhatDonGia đặt đơn giá cho một nhân viên (buổi/lead).
 func (s *LuongService) CapNhatDonGia(giaoVienID string, donGia float64) error {
 	return s.db.Model(&models.NguoiDung{}).Where("id = ?", giaoVienID).
 		Update("luong_moi_buoi", donGia).Error
+}
+
+// ChiTietLuong — một dòng cơ sở tính lương (buổi dạy hoặc lead chốt).
+type ChiTietLuong struct {
+	Ngay time.Time `json:"ngay"`
+	MoTa string    `json:"mo_ta"`
+}
+
+// LuongNhanVien — lương tháng của một nhân viên hưởng lương biến động (GV/Sale).
+type LuongNhanVien struct {
+	NguoiDungID string         `json:"nguoi_dung_id"`
+	HoTen       string         `json:"ho_ten"`
+	VaiTro      string         `json:"vai_tro"` // giao_vien | sale
+	DonVi       string         `json:"don_vi"`  // "buổi" | "lead chốt"
+	SoLuong     int            `json:"so_luong"`
+	DonGia      float64        `json:"don_gia"`
+	Luong       float64        `json:"luong"`
+	ChiTiet     []ChiTietLuong `json:"chi_tiet"`
+}
+
+// LuongNhanVienThang trả về lương tháng của giáo viên + sale.
+// vaiTro rỗng = cả hai; "giao_vien" hoặc "sale" = lọc.
+func (s *LuongService) LuongNhanVienThang(tu, den time.Time, vaiTro string) ([]LuongNhanVien, error) {
+	var out []LuongNhanVien
+
+	if vaiTro == "" || vaiTro == models.RoleGiaoVien {
+		gvs, err := s.BaoCaoThang(tu, den, "")
+		if err != nil {
+			return nil, err
+		}
+		for _, g := range gvs {
+			ct := make([]ChiTietLuong, 0, len(g.ChiTiet))
+			for _, b := range g.ChiTiet {
+				mo := fmt.Sprintf("%s · %s · %s", b.LopTen, chuoiMon(b.Mon, b.KhoaTen), phongHoacOnline(b.Phong))
+				if b.LaDayThay {
+					mo += " · (dạy thay)"
+				}
+				ct = append(ct, ChiTietLuong{Ngay: b.NgayGio, MoTa: mo})
+			}
+			out = append(out, LuongNhanVien{
+				NguoiDungID: g.GiaoVienID, HoTen: g.GiaoVienTen, VaiTro: models.RoleGiaoVien,
+				DonVi: "buổi", SoLuong: g.SoBuoiDay, DonGia: g.LuongMoiBuoi,
+				Luong: g.LuongThucNhan, ChiTiet: ct,
+			})
+		}
+	}
+
+	if vaiTro == "" || vaiTro == models.RoleSale {
+		out = append(out, s.luongSale(tu, den)...)
+	}
+	return out, nil
+}
+
+// luongSale tính lương sale = số lead chốt trong tháng × hoa hồng/lead (luong_moi_buoi).
+func (s *LuongService) luongSale(tu, den time.Time) []LuongNhanVien {
+	type saleRow struct {
+		ID    string
+		HoTen string
+		Rate  float64
+	}
+	var sales []saleRow
+	s.db.Raw(`
+		SELECT nd.id, nd.ho_ten, nd.luong_moi_buoi AS rate
+		FROM nguoi_dung nd
+		JOIN nguoidung_vaitro nv ON nv.nguoi_dung_id = nd.id
+		JOIN vai_tro vt ON vt.id = nv.vai_tro_id
+		WHERE vt.ma = ? AND nd.deleted_at IS NULL
+		ORDER BY nd.ho_ten ASC`, models.RoleSale).Scan(&sales)
+
+	var out []LuongNhanVien
+	for _, sl := range sales {
+		type leadRow struct {
+			Ten      string
+			Nguon    string
+			NgayChot time.Time
+		}
+		var leads []leadRow
+		s.db.Raw(`
+			SELECT ten, nguon, ngay_chot
+			FROM lead
+			WHERE sale_id = ? AND trang_thai = ? AND deleted_at IS NULL
+			  AND ngay_chot >= ? AND ngay_chot < ?
+			ORDER BY ngay_chot ASC`, sl.ID, models.LeadChot, tu, den).Scan(&leads)
+
+		ct := make([]ChiTietLuong, 0, len(leads))
+		for _, l := range leads {
+			ct = append(ct, ChiTietLuong{Ngay: l.NgayChot, MoTa: fmt.Sprintf("Chốt lead: %s (%s)", l.Ten, l.Nguon)})
+		}
+		out = append(out, LuongNhanVien{
+			NguoiDungID: sl.ID, HoTen: sl.HoTen, VaiTro: models.RoleSale,
+			DonVi: "lead chốt", SoLuong: len(leads), DonGia: sl.Rate,
+			Luong: float64(len(leads)) * sl.Rate, ChiTiet: ct,
+		})
+	}
+	return out
+}
+
+func chuoiMon(mon, khoa string) string {
+	if mon != "" {
+		return mon
+	}
+	return khoa
+}
+
+func phongHoacOnline(phong string) string {
+	if phong == "" {
+		return "Online"
+	}
+	return "P." + phong
 }

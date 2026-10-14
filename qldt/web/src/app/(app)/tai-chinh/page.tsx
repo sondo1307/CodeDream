@@ -5,7 +5,7 @@ import { api, qs } from "@/lib/api";
 import { Card, Input, Spinner, EmptyState, Badge } from "@/components/ui";
 import { Table, Th, Td, Tr } from "@/components/Table";
 import { dinhDangTien, dinhDangNgay, nhan } from "@/lib/format";
-import BaoCaoLuong from "@/components/finance/BaoCaoLuong";
+import LuongNhanVien from "@/components/finance/LuongNhanVien";
 import BangCongNo from "@/components/finance/BangCongNo";
 
 type Tab = "tong_quan" | "thu" | "chi" | "cong_no";
@@ -27,7 +27,7 @@ export default function TaiChinhPage() {
         {([
           ["tong_quan", "Tổng quan"],
           ["thu", "Thu"],
-          ["chi", "Chi (Lương GV)"],
+          ["chi", "Lương nhân viên"],
           ["cong_no", "Công nợ"],
         ] as [Tab, string][]).map(([k, label]) => (
           <button
@@ -44,7 +44,7 @@ export default function TaiChinhPage() {
 
       {tab === "tong_quan" && <TongQuan />}
       {tab === "thu" && <TabThu />}
-      {tab === "chi" && <BaoCaoLuong />}
+      {tab === "chi" && <LuongNhanVien />}
       {tab === "cong_no" && <BangCongNo />}
     </div>
   );

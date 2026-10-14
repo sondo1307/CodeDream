@@ -32,6 +32,16 @@ func (h *LuongHandler) BaoCaoThang(c *fiber.Ctx) error {
 	})
 }
 
+// GET /bao-cao/luong-nhan-vien?thang=YYYY-MM&vai_tro=  (giao_vien|sale|rỗng=cả hai)
+func (h *LuongHandler) LuongNhanVien(c *fiber.Ctx) error {
+	tu, den := khoangThang(c.Query("thang"))
+	ds, err := h.svc.LuongNhanVienThang(tu, den, c.Query("vai_tro"))
+	if err != nil {
+		return utils.ServerError(c, "Không lấy được bảng lương nhân viên")
+	}
+	return utils.OK(c, fiber.Map{"thang": tu.Format("2006-01"), "ds": ds})
+}
+
 // PUT /bao-cao/luong-gv/:id/don-gia  { "luong_moi_buoi": 200000 }
 func (h *LuongHandler) CapNhatDonGia(c *fiber.Ctx) error {
 	id := c.Params("id")

@@ -142,9 +142,12 @@ func (s *seeder) taoNhanVien() {
 			MatKhau: hash, TrangThai: models.UserStatusActive,
 			VaiTros: []models.VaiTro{vt},
 		}
-		// Đơn giá/buổi cho giáo viên: 150k–250k (bội 50k).
-		if x.vaiTro == models.RoleGiaoVien {
+		// Đơn giá: GV 150k–250k/buổi; Sale 300k–500k/lead chốt.
+		switch x.vaiTro {
+		case models.RoleGiaoVien:
 			u.LuongMoiBuoi = float64(150000 + rng.Intn(3)*50000)
+		case models.RoleSale:
+			u.LuongMoiBuoi = float64(300000 + rng.Intn(3)*100000)
 		}
 		if err := s.db.Create(&u).Error; err != nil {
 			continue
@@ -563,7 +566,15 @@ func (s *seeder) taoTaiKhoanTest() {
 
 	quanly := taoTK("QL Nguyễn Văn An", "quanly", models.RoleQuanLy)
 	quanly2 := taoTK("QL Trần Thị Bình", "quanly2", models.RoleQuanLy)
-	taoTK("Sale Trần Thị Thu", "sale", models.RoleSale)
+	if sale := taoTK("Sale Trần Thị Thu", "sale", models.RoleSale); sale != nil {
+		s.db.Model(&models.NguoiDung{}).Where("id = ?", sale.ID).Update("luong_moi_buoi", 400000)
+		// Chốt sẵn 6 lead trong tháng này cho sale test để có dữ liệu lương.
+		var leadIDs []uuid.UUID
+		s.db.Model(&models.Lead{}).Limit(6).Pluck("id", &leadIDs)
+		now := time.Now()
+		s.db.Model(&models.Lead{}).Where("id IN ?", leadIDs).
+			Updates(map[string]interface{}{"sale_id": sale.ID, "trang_thai": models.LeadChot, "ngay_chot": now})
+	}
 	taoTK("Lễ tân Lê Thị Hoa", "letan", models.RoleLeTanKeToan)
 	giaovien := taoTK("GV Phạm Văn Dạy", "giaovien", models.RoleGiaoVien)
 	if giaovien != nil {

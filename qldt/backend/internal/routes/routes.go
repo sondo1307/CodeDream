@@ -158,6 +158,7 @@ func Setup(app *fiber.App, db *gorm.DB, cfg *config.Config) {
 	// Báo cáo tài chính (lương, thu, tổng quan) — chỉ Admin & Lễ tân/Kế toán.
 	taiChinhGac := middleware.CoVaiTro(models.RoleAdmin, models.RoleLeTanKeToan)
 	bc.Get("/luong-gv", taiChinhGac, luongH.BaoCaoThang)
+	bc.Get("/luong-nhan-vien", taiChinhGac, luongH.LuongNhanVien)
 	bc.Put("/luong-gv/:id/don-gia", taiChinhGac, luongH.CapNhatDonGia)
 	bc.Get("/tai-chinh", taiChinhGac, taiChinhH.TongQuanThang)
 	bc.Get("/thu", taiChinhGac, taiChinhH.DanhSachThu)
