@@ -34,7 +34,7 @@ cd web
 npm run dev                # web tại http://localhost:3000
 ```
 
-Đăng nhập: `0900000000` / `admin123` (đổi mật khẩu sau khi vào).
+Đăng nhập: `admin` / `admin123` (đổi mật khẩu sau khi vào).
 
 ## Lộ trình theo giai đoạn (SRS mục 10)
 

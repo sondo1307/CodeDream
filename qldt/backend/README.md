@@ -26,9 +26,9 @@ go run ./cmd/api
 
 API chạy tại `http://localhost:8080`. Tài khoản admin khởi tạo:
 
-| Số điện thoại | Mật khẩu   |
+| Tài khoản | Mật khẩu   |
 | ------------- | ---------- |
-| `0900000000`  | `admin123` |
+| `admin`  | `admin123` |
 
 > ⚠️ Đổi mật khẩu admin ngay sau khi đăng nhập (`POST /api/v1/auth/doi-mat-khau`).
 > Có thể đặt `ADMIN_PHONE` / `ADMIN_PASSWORD` trong `.env` trước lần chạy đầu.
@@ -122,7 +122,7 @@ và được gác theo ma trận phân quyền (mục 7).
 ```bash
 curl -X POST http://localhost:8080/api/v1/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"tai_khoan":"0900000000","mat_khau":"admin123"}'
+  -d '{"tai_khoan":"admin","mat_khau":"admin123"}'
 ```
 
 Dùng token nhận được: `-H "Authorization: Bearer <access_token>"`.

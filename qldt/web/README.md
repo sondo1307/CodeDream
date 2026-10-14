@@ -14,7 +14,7 @@ npm install                     # (đã cài sẵn khi scaffold)
 npm run dev                     # http://localhost:3000
 ```
 
-Đăng nhập bằng tài khoản seed: `0900000000` / `admin123`.
+Đăng nhập bằng tài khoản seed: `admin` / `admin123`.
 
 ## Trang đã có
 

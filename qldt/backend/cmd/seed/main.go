@@ -586,7 +586,7 @@ func (s *seeder) inTomTat() {
 	fmt.Printf("  Lead (CRM):  %d\n", soLead)
 	fmt.Printf("  Thông báo:   %d\n", soTB)
 	fmt.Println("──────────────────────────────────────────")
-	fmt.Println("  Đăng nhập Admin:  0900000000 / admin123")
+	fmt.Println("  Đăng nhập Admin:  admin / admin123")
 	fmt.Println("  Nhân viên khác:   SĐT ở trên / 123456")
 	fmt.Println("  Phụ huynh có TK:  SĐT PH / 123456")
 	fmt.Println("──────────────────────────────────────────")

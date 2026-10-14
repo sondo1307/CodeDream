@@ -52,7 +52,7 @@ func seedAdmin(db *gorm.DB) error {
 		return err
 	}
 
-	phone := getenv("ADMIN_PHONE", "0900000000")
+	phone := getenv("ADMIN_PHONE", "admin")
 	var dem int64
 	db.Model(&models.NguoiDung{}).Where("so_dien_thoai = ?", phone).Count(&dem)
 	if dem > 0 {
