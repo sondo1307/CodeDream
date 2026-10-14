@@ -124,6 +124,76 @@ type GiaoVienChiTiet struct {
 	SoLopDangDay int64   `json:"so_lop_dang_day"`
 }
 
+// TaoGiaoVien tạo tài khoản giáo viên (vai trò giao_vien) + đơn giá/buổi.
+func (s *AuthService) TaoGiaoVien(in dto.TaoGiaoVienInput) (*models.NguoiDung, error) {
+	var dem int64
+	s.db.Model(&models.NguoiDung{}).Where("so_dien_thoai = ?", in.SoDienThoai).Count(&dem)
+	if dem > 0 {
+		return nil, ErrTaiKhoanTonTai
+	}
+	var vt models.VaiTro
+	if err := s.db.Where("ma = ?", models.RoleGiaoVien).First(&vt).Error; err != nil {
+		return nil, err
+	}
+	hash, err := utils.HashMatKhau(in.MatKhau)
+	if err != nil {
+		return nil, err
+	}
+	u := models.NguoiDung{
+		HoTen: in.HoTen, SoDienThoai: in.SoDienThoai, Email: in.Email,
+		MatKhau: hash, TrangThai: models.UserStatusActive,
+		LuongMoiBuoi: in.LuongMoiBuoi,
+		VaiTros:      []models.VaiTro{vt},
+	}
+	if err := s.db.Create(&u).Error; err != nil {
+		return nil, err
+	}
+	return &u, nil
+}
+
+// CapNhatGiaoVien cập nhật thông tin giáo viên.
+func (s *AuthService) CapNhatGiaoVien(id uuid.UUID, in dto.CapNhatGiaoVienInput) error {
+	updates := map[string]interface{}{}
+	if in.HoTen != nil {
+		updates["ho_ten"] = *in.HoTen
+	}
+	if in.SoDienThoai != nil {
+		updates["so_dien_thoai"] = *in.SoDienThoai
+	}
+	if in.Email != nil {
+		updates["email"] = *in.Email
+	}
+	if in.TrangThai != nil {
+		updates["trang_thai"] = *in.TrangThai
+	}
+	if in.LuongMoiBuoi != nil {
+		updates["luong_moi_buoi"] = *in.LuongMoiBuoi
+	}
+	if in.MatKhauMoi != nil && *in.MatKhauMoi != "" {
+		hash, err := utils.HashMatKhau(*in.MatKhauMoi)
+		if err != nil {
+			return err
+		}
+		updates["mat_khau"] = hash
+	}
+	if len(updates) == 0 {
+		return nil
+	}
+	return s.db.Model(&models.NguoiDung{}).Where("id = ?", id).Updates(updates).Error
+}
+
+// XoaGiaoVien xóa mềm tài khoản giáo viên.
+func (s *AuthService) XoaGiaoVien(id uuid.UUID) error {
+	res := s.db.Delete(&models.NguoiDung{}, "id = ?", id)
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return ErrKhongTimThay
+	}
+	return nil
+}
+
 // DanhSachGiaoVienChiTiet trả về thư mục giáo viên + số lớp đang dạy.
 func (s *AuthService) DanhSachGiaoVienChiTiet() ([]GiaoVienChiTiet, error) {
 	var ds []GiaoVienChiTiet

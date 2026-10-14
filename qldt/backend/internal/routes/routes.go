@@ -66,6 +66,11 @@ func Setup(app *fiber.App, db *gorm.DB, cfg *config.Config) {
 	ag.Get("/nhan-vien", auth, authH.DanhSachNhanVien)
 	// Thư mục giáo viên (chỉ nhân viên).
 	api.Get("/giao-vien", auth, middleware.LaNhanVien(), authH.DanhSachGiaoVien)
+	// CRUD giáo viên — chỉ Admin & Lễ tân/Kế toán.
+	gvCRUD := api.Group("/giao-vien", auth, middleware.CoVaiTro(models.RoleAdmin, models.RoleLeTanKeToan))
+	gvCRUD.Post("/", authH.TaoGiaoVien)
+	gvCRUD.Put("/:id", authH.CapNhatGiaoVien)
+	gvCRUD.Delete("/:id", authH.XoaGiaoVien)
 
 	// === 4.1 Học viên & phụ huynh (module hoc_vien) ===
 	hv := api.Group("/hoc-vien", auth)
@@ -150,9 +155,12 @@ func Setup(app *fiber.App, db *gorm.DB, cfg *config.Config) {
 	bc.Get("/tong-quan", can(models.ModuleBaoCao, models.ActionView), dashboardH.TongQuan)
 	bc.Get("/tuyen-sinh", can(models.ModuleBaoCao, models.ActionView), dashboardH.TuyenSinh)
 	bc.Get("/doanh-thu", can(models.ModuleHocPhi, models.ActionView), taiChinhH.DoanhThu)
-	// Báo cáo lương giáo viên — chỉ Admin & Lễ tân/Kế toán (nhạy cảm tài chính).
-	bc.Get("/luong-gv", middleware.CoVaiTro(models.RoleAdmin, models.RoleLeTanKeToan), luongH.BaoCaoThang)
-	bc.Put("/luong-gv/:id/don-gia", middleware.CoVaiTro(models.RoleAdmin, models.RoleLeTanKeToan), luongH.CapNhatDonGia)
+	// Báo cáo tài chính (lương, thu, tổng quan) — chỉ Admin & Lễ tân/Kế toán.
+	taiChinhGac := middleware.CoVaiTro(models.RoleAdmin, models.RoleLeTanKeToan)
+	bc.Get("/luong-gv", taiChinhGac, luongH.BaoCaoThang)
+	bc.Put("/luong-gv/:id/don-gia", taiChinhGac, luongH.CapNhatDonGia)
+	bc.Get("/tai-chinh", taiChinhGac, taiChinhH.TongQuanThang)
+	bc.Get("/thu", taiChinhGac, taiChinhH.DanhSachThu)
 
 	// === Thông báo (mọi người dùng — dữ liệu của chính mình) ===
 	tb := api.Group("/thong-bao", auth)

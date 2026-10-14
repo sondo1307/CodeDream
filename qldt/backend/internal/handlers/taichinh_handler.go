@@ -107,6 +107,26 @@ func (h *TaiChinhHandler) DoanhThu(c *fiber.Ctx) error {
 	return utils.OK(c, bc)
 }
 
+// GET /bao-cao/tai-chinh?thang=YYYY-MM — tổng quan tài chính tháng.
+func (h *TaiChinhHandler) TongQuanThang(c *fiber.Ctx) error {
+	tu, den := khoangThang(c.Query("thang"))
+	tq, err := h.svc.TongQuanThang(tu, den)
+	if err != nil {
+		return utils.ServerError(c, "Không lấy được báo cáo tài chính")
+	}
+	return utils.OK(c, tq)
+}
+
+// GET /bao-cao/thu?thang=YYYY-MM — danh sách giao dịch thu trong tháng.
+func (h *TaiChinhHandler) DanhSachThu(c *fiber.Ctx) error {
+	tu, den := khoangThang(c.Query("thang"))
+	ds, err := h.svc.DanhSachThanhToanThang(tu, den)
+	if err != nil {
+		return utils.ServerError(c, "Không lấy được danh sách thu")
+	}
+	return utils.OK(c, ds)
+}
+
 // khoangNgay đọc tu/den từ query (RFC3339 hoặc YYYY-MM-DD); mặc định 30 ngày gần nhất.
 func khoangNgay(c *fiber.Ctx) (time.Time, time.Time) {
 	den := time.Now()

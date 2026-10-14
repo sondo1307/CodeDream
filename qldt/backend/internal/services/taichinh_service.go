@@ -205,6 +205,75 @@ func (s *TaiChinhService) DoanhThuTheoKy(tu, den time.Time) (*BaoCaoDoanhThu, er
 	return bc, nil
 }
 
+// TongQuanTaiChinh — báo cáo tài chính tổng quan của tháng.
+type TongQuanTaiChinh struct {
+	Thang        string  `json:"thang"`
+	TongThu      float64 `json:"tong_thu"`       // doanh thu đã thu trong tháng
+	TongHoan     float64 `json:"tong_hoan"`      // hoàn phí trong tháng
+	ThucThu      float64 `json:"thuc_thu"`       // thu ròng
+	TongChiLuong float64 `json:"tong_chi_luong"` // lương GV phải trả trong tháng
+	TongChi      float64 `json:"tong_chi"`       // tổng chi (hiện = lương; mở rộng sau)
+	LoiNhuan     float64 `json:"loi_nhuan"`      // thực thu − tổng chi
+	TongCongNo   float64 `json:"tong_cong_no"`   // công nợ phải thu (hiện tại)
+	SoGiaoDich   int64   `json:"so_giao_dich"`
+	SoBuoiDay    int64   `json:"so_buoi_day"`
+}
+
+func (s *TaiChinhService) TongQuanThang(tu, den time.Time) (*TongQuanTaiChinh, error) {
+	dt, _ := s.DoanhThuTheoKy(tu, den)
+	tq := &TongQuanTaiChinh{
+		Thang:      tu.Format("2006-01"),
+		TongThu:    dt.TongDoanhThu,
+		TongHoan:   dt.TongHoan,
+		ThucThu:    dt.ThucThu,
+		SoGiaoDich: dt.SoGiaoDich,
+	}
+
+	// Lương GV phải trả = tổng đơn giá của GV hiệu lực trên các buổi đã dạy trong tháng.
+	s.db.Raw(`
+		SELECT COALESCE(SUM(nd.luong_moi_buoi),0)
+		FROM buoi_hoc bh
+		JOIN lop_hoc lh ON lh.id = bh.lop_hoc_id
+		JOIN nguoi_dung nd ON nd.id = COALESCE(bh.giao_vien_thay_id, lh.giao_vien_id)
+		WHERE bh.deleted_at IS NULL AND bh.ngay_gio >= ? AND bh.ngay_gio < ?
+		  AND bh.trang_thai IN (?, ?)`,
+		tu, den, models.BuoiDaDay, models.BuoiDayBu).Scan(&tq.TongChiLuong)
+	s.db.Model(&models.BuoiHoc{}).
+		Where("ngay_gio >= ? AND ngay_gio < ? AND trang_thai IN ?", tu, den,
+			[]string{models.BuoiDaDay, models.BuoiDayBu}).Count(&tq.SoBuoiDay)
+
+	tq.TongChi = tq.TongChiLuong
+	tq.LoiNhuan = tq.ThucThu - tq.TongChi
+
+	// Công nợ phải thu hiện tại (toàn trung tâm).
+	var tongHP, daThu, daHoan float64
+	s.db.Table("ghi_danh gd").
+		Joins("JOIN lop_hoc lh ON lh.id = gd.lop_hoc_id").
+		Joins("JOIN khoa_hoc kh ON kh.id = lh.khoa_hoc_id").
+		Where("gd.deleted_at IS NULL AND gd.trang_thai IN ?", []string{models.GhiDanhDangHoc, models.GhiDanhBaoLuu}).
+		Select("COALESCE(SUM(kh.hoc_phi),0)").Scan(&tongHP)
+	s.db.Model(&models.ThanhToan{}).Where("trang_thai = ?", models.TTDaThanhToan).
+		Select("COALESCE(SUM(so_tien),0)").Scan(&daThu)
+	s.db.Model(&models.ThanhToan{}).Where("trang_thai = ?", models.TTHoan).
+		Select("COALESCE(SUM(so_tien),0)").Scan(&daHoan)
+	tq.TongCongNo = tongHP - (daThu - daHoan)
+	if tq.TongCongNo < 0 {
+		tq.TongCongNo = 0
+	}
+
+	return tq, nil
+}
+
+// DanhSachThanhToanThang — các giao dịch thu trong tháng (cho tab Thu).
+func (s *TaiChinhService) DanhSachThanhToanThang(tu, den time.Time) ([]models.ThanhToan, error) {
+	var ds []models.ThanhToan
+	err := s.db.
+		Preload("GhiDanh.HocVien").Preload("GhiDanh.LopHoc").
+		Where("ngay >= ? AND ngay < ?", tu, den).
+		Order("ngay DESC").Find(&ds).Error
+	return ds, err
+}
+
 // formatTien định dạng số tiền nguyên với dấu chấm ngăn cách hàng nghìn.
 func formatTien(v float64) string {
 	n := int64(v)

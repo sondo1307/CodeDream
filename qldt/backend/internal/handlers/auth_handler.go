@@ -8,6 +8,7 @@ import (
 	"github.com/codedream/qldt-backend/internal/services"
 	"github.com/codedream/qldt-backend/internal/utils"
 	"github.com/gofiber/fiber/v2"
+	"github.com/google/uuid"
 )
 
 type AuthHandler struct {
@@ -80,6 +81,53 @@ func (h *AuthHandler) DanhSachGiaoVien(c *fiber.Ctx) error {
 		return utils.ServerError(c, "Không lấy được danh sách giáo viên")
 	}
 	return utils.OK(c, ds)
+}
+
+// POST /api/v1/giao-vien
+func (h *AuthHandler) TaoGiaoVien(c *fiber.Ctx) error {
+	var in dto.TaoGiaoVienInput
+	if err := c.BodyParser(&in); err != nil {
+		return utils.BadRequest(c, "Dữ liệu không hợp lệ")
+	}
+	if err := utils.Validate(in); err != nil {
+		return utils.BadRequest(c, err.Error())
+	}
+	u, err := h.svc.TaoGiaoVien(in)
+	if err != nil {
+		if errors.Is(err, services.ErrTaiKhoanTonTai) {
+			return utils.BadRequest(c, err.Error())
+		}
+		return utils.ServerError(c, "Không tạo được giáo viên")
+	}
+	return utils.Created(c, u)
+}
+
+// PUT /api/v1/giao-vien/:id
+func (h *AuthHandler) CapNhatGiaoVien(c *fiber.Ctx) error {
+	id, err := uuid.Parse(c.Params("id"))
+	if err != nil {
+		return utils.BadRequest(c, "ID không hợp lệ")
+	}
+	var in dto.CapNhatGiaoVienInput
+	if err := c.BodyParser(&in); err != nil {
+		return utils.BadRequest(c, "Dữ liệu không hợp lệ")
+	}
+	if err := h.svc.CapNhatGiaoVien(id, in); err != nil {
+		return utils.ServerError(c, "Không cập nhật được")
+	}
+	return utils.OKMsg(c, "Đã cập nhật giáo viên", nil)
+}
+
+// DELETE /api/v1/giao-vien/:id
+func (h *AuthHandler) XoaGiaoVien(c *fiber.Ctx) error {
+	id, err := uuid.Parse(c.Params("id"))
+	if err != nil {
+		return utils.BadRequest(c, "ID không hợp lệ")
+	}
+	if err := h.svc.XoaGiaoVien(id); err != nil {
+		return utils.ServerError(c, "Không xóa được")
+	}
+	return utils.OKMsg(c, "Đã xóa giáo viên", nil)
 }
 
 // POST /api/v1/auth/doi-mat-khau
