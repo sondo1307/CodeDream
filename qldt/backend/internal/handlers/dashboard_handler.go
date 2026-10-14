@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"github.com/codedream/qldt-backend/internal/middleware"
 	"github.com/codedream/qldt-backend/internal/services"
 	"github.com/codedream/qldt-backend/internal/utils"
 	"github.com/gofiber/fiber/v2"
@@ -16,7 +17,8 @@ func NewDashboardHandler(svc *services.DashboardService) *DashboardHandler {
 
 // GET /bao-cao/tong-quan
 func (h *DashboardHandler) TongQuan(c *fiber.Ctx) error {
-	tq, err := h.svc.TongQuan()
+	pv := middleware.PhamViLopCuaCtx(c)
+	tq, err := h.svc.TongQuan(pv.QuanLyID, pv.GiaoVienID)
 	if err != nil {
 		return utils.ServerError(c, "Không lấy được dashboard")
 	}

@@ -124,11 +124,21 @@ func (s *TaiChinhService) tinhCongNo(gd models.GhiDanh) *CongNo {
 }
 
 // DanhSachCongNo liệt kê công nợ còn > 0 (FR-TC-04).
-func (s *TaiChinhService) DanhSachCongNo(chiConNo bool) ([]CongNo, error) {
+// quanLyID/giaoVienID rỗng = toàn trung tâm; có giá trị = chỉ lớp của người đó.
+func (s *TaiChinhService) DanhSachCongNo(chiConNo bool, quanLyID, giaoVienID string) ([]CongNo, error) {
+	tx := s.db.Preload("HocVien").Preload("LopHoc.KhoaHoc").
+		Where("ghi_danh.trang_thai IN ?", []string{models.GhiDanhDangHoc, models.GhiDanhBaoLuu})
+	if quanLyID != "" || giaoVienID != "" {
+		tx = tx.Joins("JOIN lop_hoc lh ON lh.id = ghi_danh.lop_hoc_id")
+		if quanLyID != "" {
+			tx = tx.Where("lh.quan_ly_id = ?", quanLyID)
+		}
+		if giaoVienID != "" {
+			tx = tx.Where("lh.giao_vien_id = ?", giaoVienID)
+		}
+	}
 	var gds []models.GhiDanh
-	err := s.db.Preload("HocVien").Preload("LopHoc.KhoaHoc").
-		Where("trang_thai IN ?", []string{models.GhiDanhDangHoc, models.GhiDanhBaoLuu}).
-		Find(&gds).Error
+	err := tx.Find(&gds).Error
 	if err != nil {
 		return nil, err
 	}
@@ -152,7 +162,7 @@ func (s *TaiChinhService) DanhSachThanhToan(gdID uuid.UUID) ([]models.ThanhToan,
 
 // NhacPhiTuDong gửi thông báo nhắc phí tới phụ huynh các ghi danh còn nợ (FR-TC-04).
 func (s *TaiChinhService) NhacPhiTuDong() (int, error) {
-	ds, err := s.DanhSachCongNo(true)
+	ds, err := s.DanhSachCongNo(true, "", "")
 	if err != nil {
 		return 0, err
 	}

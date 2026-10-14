@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/codedream/qldt-backend/internal/dto"
+	"github.com/codedream/qldt-backend/internal/middleware"
 	"github.com/codedream/qldt-backend/internal/services"
 	"github.com/codedream/qldt-backend/internal/utils"
 	"github.com/gofiber/fiber/v2"
@@ -40,6 +41,17 @@ func (h *LopHocHandler) DanhSach(c *fiber.Ctx) error {
 	var q dto.LocLopHocQuery
 	if err := c.QueryParser(&q); err != nil {
 		return utils.BadRequest(c, "Tham số không hợp lệ")
+	}
+	// Scope theo vai trò: quản lý chỉ thấy lớp mình quản lý, GV lớp mình dạy.
+	pv := middleware.PhamViLopCuaCtx(c)
+	if pv.TuChoi {
+		return utils.Page(c, []interface{}{}, 0, 1, 20)
+	}
+	if pv.QuanLyID != "" {
+		q.QuanLyID = pv.QuanLyID // ép theo quản lý, bỏ qua filter client
+	}
+	if pv.GiaoVienID != "" {
+		q.GiaoVienID = pv.GiaoVienID
 	}
 	ds, tong, err := h.svc.DanhSach(q)
 	if err != nil {
@@ -162,6 +174,19 @@ func (h *BuoiHocHandler) DanhSach(c *fiber.Ctx) error {
 		if t, err := time.Parse(time.RFC3339, v); err == nil {
 			q.Den = &t
 		}
+	}
+	// Scope theo vai trò: quản lý/GV mặc định chỉ thấy lớp của mình.
+	pv := middleware.PhamViLopCuaCtx(c)
+	if pv.TuChoi {
+		return utils.OK(c, []interface{}{})
+	}
+	if pv.QuanLyID != "" {
+		q.QuanLyID = pv.QuanLyID
+		q.GiaoVienID = ""
+	}
+	if pv.GiaoVienID != "" {
+		q.GiaoVienID = pv.GiaoVienID
+		q.QuanLyID = ""
 	}
 	ds, err := h.svc.DanhSach(q)
 	if err != nil {

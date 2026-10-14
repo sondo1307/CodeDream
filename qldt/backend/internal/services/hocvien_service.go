@@ -107,6 +107,20 @@ func (s *HocVienService) DanhSach(q dto.LocHocVienQuery) ([]models.HocVien, int6
 	if q.TrangThai != "" {
 		tx = tx.Where("trang_thai = ?", q.TrangThai)
 	}
+	// Scope theo vai trò: chỉ học viên có ghi danh trong lớp của GV/quản lý.
+	if q.ScopeGiaoVienID != "" || q.ScopeQuanLyID != "" {
+		sub := s.db.Table("ghi_danh gd").
+			Select("gd.hoc_vien_id").
+			Joins("JOIN lop_hoc lh ON lh.id = gd.lop_hoc_id").
+			Where("gd.deleted_at IS NULL")
+		if q.ScopeGiaoVienID != "" {
+			sub = sub.Where("lh.giao_vien_id = ?", q.ScopeGiaoVienID)
+		}
+		if q.ScopeQuanLyID != "" {
+			sub = sub.Where("lh.quan_ly_id = ?", q.ScopeQuanLyID)
+		}
+		tx = tx.Where("id IN (?)", sub)
+	}
 
 	var tong int64
 	if err := tx.Count(&tong).Error; err != nil {

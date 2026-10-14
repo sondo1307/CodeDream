@@ -91,7 +91,7 @@ function dauTuan(offset: number): Date {
 
 export default function LichPage() {
   const router = useRouter();
-  const { user, coQuyen } = useAuth();
+  const { user } = useAuth();
   const [offset, setOffset] = useState(0);
   const [buois, setBuois] = useState<BuoiHoc[]>([]);
   const [gvs, setGvs] = useState<NguoiDung[]>([]);
@@ -102,10 +102,10 @@ export default function LichPage() {
   const [hover, setHover] = useState<{ b: BuoiHoc; x: number; y: number } | null>(null);
 
   const roles = useMemo(() => (user?.vai_tros || []).map((v) => v.ma), [user]);
-  // Admin / Quản lý xem tất cả lớp; giáo viên chỉ xem lớp mình phụ trách.
-  const xemTatCa = roles.includes("admin") || roles.includes("quan_ly") || coQuyen("cau_hinh", "manage");
-  const laGiaoVien = roles.includes("giao_vien");
-  const gvCuaToi = !xemTatCa && laGiaoVien ? user?.id || "" : "";
+  // Backend tự scope dữ liệu theo vai trò. Chỉ các vai trò "xem tất cả"
+  // (admin, lễ tân/kế toán, sale) mới cần bộ lọc; quản lý/GV thấy sẵn lớp của họ.
+  const xemTatCa = roles.includes("admin") || roles.includes("le_tan_ke_toan") || roles.includes("sale");
+  const laQuanLy = !xemTatCa && roles.includes("quan_ly");
 
   const batDau = useMemo(() => dauTuan(offset), [offset]);
   const ketThuc = useMemo(() => {
@@ -123,7 +123,7 @@ export default function LichPage() {
 
   const tai = useCallback(() => {
     setLoading(true);
-    const gv = xemTatCa ? gvFilter : gvCuaToi;
+    const gv = xemTatCa ? gvFilter : "";
     const ql = xemTatCa ? qlFilter : "";
     api
       .get<BuoiHoc[]>(
@@ -131,7 +131,7 @@ export default function LichPage() {
       )
       .then((r) => setBuois(r.data ?? []))
       .finally(() => setLoading(false));
-  }, [batDau, ketThuc, gvFilter, qlFilter, gvCuaToi, xemTatCa]);
+  }, [batDau, ketThuc, gvFilter, qlFilter, xemTatCa]);
   useEffect(() => tai(), [tai]);
 
   // Nhóm buổi theo ngày trong tuần (0=T2..6=CN).
@@ -165,7 +165,7 @@ export default function LichPage() {
         <div>
           <h1 className="text-xl font-bold text-slate-800">Lịch dạy</h1>
           <p className="text-sm text-slate-500">
-            {xemTatCa ? "Toàn bộ lớp của trung tâm." : "Các lớp bạn phụ trách."}
+            {xemTatCa ? "Toàn bộ lớp của trung tâm." : laQuanLy ? "Các lớp bạn quản lý." : "Các lớp bạn phụ trách."}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

@@ -546,16 +546,20 @@ func (s *seeder) taoTaiKhoanTest() {
 		return &u
 	}
 
-	quanly := taoTK("QL Nguyễn Văn Quản", "quanly", models.RoleQuanLy)
+	quanly := taoTK("QL Nguyễn Văn An", "quanly", models.RoleQuanLy)
+	quanly2 := taoTK("QL Trần Thị Bình", "quanly2", models.RoleQuanLy)
 	taoTK("Sale Trần Thị Thu", "sale", models.RoleSale)
 	taoTK("Lễ tân Lê Thị Hoa", "letan", models.RoleLeTanKeToan)
 	giaovien := taoTK("GV Phạm Văn Dạy", "giaovien", models.RoleGiaoVien)
 	phuhuynh := taoTK("PH Nguyễn Văn Bố", "phuhuynh", models.RolePhuHuynh)
 
-	// Phân công quản lý lớp: chia đều các lớp cho các quản lý (test + sẵn có).
-	managers := append([]models.NguoiDung{}, s.quanLys...)
+	// Phân công quản lý lớp: chia đều các lớp cho 2 quản lý test (để dễ test scope).
+	var managers []models.NguoiDung
 	if quanly != nil {
 		managers = append(managers, *quanly)
+	}
+	if quanly2 != nil {
+		managers = append(managers, *quanly2)
 	}
 	if len(managers) > 0 {
 		for i, lop := range s.lops {
@@ -670,10 +674,11 @@ func (s *seeder) inTomTat() {
 	fmt.Println("──────────────────────────────────────────")
 	fmt.Println("  TÀI KHOẢN TEST (mật khẩu 123456, trừ admin):")
 	fmt.Println("    admin      / admin123   — Admin / Chủ trung tâm")
-	fmt.Println("    quanly     / 123456     — Quản lý / Vận hành")
+	fmt.Println("    quanly     / 123456     — Quản lý lớp #1 (một nửa số lớp)")
+	fmt.Println("    quanly2    / 123456     — Quản lý lớp #2 (nửa còn lại)")
 	fmt.Println("    sale       / 123456     — Sale / Tư vấn")
 	fmt.Println("    letan      / 123456     — Lễ tân / Kế toán")
 	fmt.Println("    giaovien   / 123456     — Giáo viên (đảm nhiệm 3 lớp)")
-	fmt.Println("    phuhuynh   / 123456     — Phụ huynh (2 con)")
+	fmt.Println("    phuhuynh   / 123456     — Phụ huynh (app, không vào web)")
 	fmt.Println("──────────────────────────────────────────")
 }

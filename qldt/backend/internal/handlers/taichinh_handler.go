@@ -80,7 +80,8 @@ func (h *TaiChinhHandler) CongNoGhiDanh(c *fiber.Ctx) error {
 // GET /cong-no?chi_con_no=true
 func (h *TaiChinhHandler) DanhSachCongNo(c *fiber.Ctx) error {
 	chiConNo := c.Query("chi_con_no") == "true"
-	ds, err := h.svc.DanhSachCongNo(chiConNo)
+	pv := middleware.PhamViLopCuaCtx(c)
+	ds, err := h.svc.DanhSachCongNo(chiConNo, pv.QuanLyID, pv.GiaoVienID)
 	if err != nil {
 		return utils.ServerError(c, "Không lấy được công nợ")
 	}

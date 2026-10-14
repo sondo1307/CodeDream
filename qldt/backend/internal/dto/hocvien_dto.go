@@ -46,4 +46,9 @@ type LocHocVienQuery struct {
 	TrangThai string `query:"trang_thai"`
 	Trang     int    `query:"trang"`
 	KichThuoc int    `query:"kich_thuoc"`
+
+	// Scope theo vai trò (handler đặt, không nhận từ URL): chỉ lấy học viên có
+	// ghi danh trong lớp do GV/quản lý này phụ trách.
+	ScopeGiaoVienID string `query:"-"`
+	ScopeQuanLyID   string `query:"-"`
 }

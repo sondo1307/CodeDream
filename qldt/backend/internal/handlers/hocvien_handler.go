@@ -4,6 +4,7 @@ import (
 	"errors"
 
 	"github.com/codedream/qldt-backend/internal/dto"
+	"github.com/codedream/qldt-backend/internal/middleware"
 	"github.com/codedream/qldt-backend/internal/services"
 	"github.com/codedream/qldt-backend/internal/utils"
 	"github.com/gofiber/fiber/v2"
@@ -40,6 +41,13 @@ func (h *HocVienHandler) DanhSach(c *fiber.Ctx) error {
 	if err := c.QueryParser(&q); err != nil {
 		return utils.BadRequest(c, "Tham số không hợp lệ")
 	}
+	// Scope theo vai trò: GV/quản lý chỉ thấy học viên trong lớp của mình.
+	pv := middleware.PhamViLopCuaCtx(c)
+	if pv.TuChoi {
+		return utils.Page(c, []interface{}{}, 0, 1, 20)
+	}
+	q.ScopeGiaoVienID = pv.GiaoVienID
+	q.ScopeQuanLyID = pv.QuanLyID
 	ds, tong, err := h.svc.DanhSach(q)
 	if err != nil {
 		return utils.ServerError(c, "Không lấy được danh sách")
