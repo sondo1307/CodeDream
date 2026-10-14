@@ -30,10 +30,16 @@ func NewLopHocService(db *gorm.DB) *LopHocService {
 }
 
 func (s *LopHocService) Tao(in dto.TaoLopHocInput) (*models.LopHoc, error) {
+	hinhThuc := in.HinhThuc
+	if hinhThuc != models.HinhThucOnline {
+		hinhThuc = models.HinhThucOffline
+	}
 	lop := models.LopHoc{
 		KhoaHocID:   uuid.MustParse(in.KhoaHocID),
 		Ten:         in.Ten,
+		HinhThuc:    hinhThuc,
 		Phong:       in.Phong,
+		LinkHoc:     in.LinkHoc,
 		SiSoToiDa:   in.SiSoToiDa,
 		NgayBatDau:  in.NgayBatDau,
 		NgayKetThuc: in.NgayKetThuc,
@@ -135,8 +141,14 @@ func (s *LopHocService) CapNhat(id uuid.UUID, in dto.CapNhatLopHocInput) (*model
 			updates["quan_ly_id"] = ql
 		}
 	}
+	if in.HinhThuc != nil {
+		updates["hinh_thuc"] = *in.HinhThuc
+	}
 	if in.Phong != nil {
 		updates["phong"] = *in.Phong
+	}
+	if in.LinkHoc != nil {
+		updates["link_hoc"] = *in.LinkHoc
 	}
 	if in.SiSoToiDa != nil {
 		updates["si_so_toi_da"] = *in.SiSoToiDa

@@ -67,7 +67,9 @@ export interface LopHoc {
   giao_vien?: NguoiDung | null;
   quan_ly_id?: string | null;
   quan_ly?: NguoiDung | null;
+  hinh_thuc?: string; // offline | online
   phong?: string;
+  link_hoc?: string;
   si_so_toi_da: number;
   ngay_bat_dau?: string | null;
   ngay_ket_thuc?: string | null;

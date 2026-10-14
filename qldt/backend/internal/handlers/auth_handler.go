@@ -73,6 +73,15 @@ func (h *AuthHandler) DanhSachNhanVien(c *fiber.Ctx) error {
 	return utils.OK(c, ds)
 }
 
+// GET /api/v1/giao-vien — thư mục giáo viên kèm số lớp đang dạy.
+func (h *AuthHandler) DanhSachGiaoVien(c *fiber.Ctx) error {
+	ds, err := h.svc.DanhSachGiaoVienChiTiet()
+	if err != nil {
+		return utils.ServerError(c, "Không lấy được danh sách giáo viên")
+	}
+	return utils.OK(c, ds)
+}
+
 // POST /api/v1/auth/doi-mat-khau
 func (h *AuthHandler) DoiMatKhau(c *fiber.Ctx) error {
 	var in dto.DoiMatKhauInput

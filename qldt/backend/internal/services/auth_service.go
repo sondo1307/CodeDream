@@ -113,6 +113,33 @@ func (s *AuthService) DanhSachNhanVien(vaiTro string) ([]models.NguoiDung, error
 	return ds, err
 }
 
+// GiaoVienChiTiet — thông tin giáo viên kèm số lớp đang phụ trách.
+type GiaoVienChiTiet struct {
+	ID           string  `json:"id"`
+	HoTen        string  `json:"ho_ten"`
+	SoDienThoai  string  `json:"so_dien_thoai"`
+	Email        string  `json:"email"`
+	TrangThai    string  `json:"trang_thai"`
+	LuongMoiBuoi float64 `json:"luong_moi_buoi"`
+	SoLopDangDay int64   `json:"so_lop_dang_day"`
+}
+
+// DanhSachGiaoVienChiTiet trả về thư mục giáo viên + số lớp đang dạy.
+func (s *AuthService) DanhSachGiaoVienChiTiet() ([]GiaoVienChiTiet, error) {
+	var ds []GiaoVienChiTiet
+	err := s.db.Raw(`
+		SELECT nd.id, nd.ho_ten, nd.so_dien_thoai, nd.email, nd.trang_thai, nd.luong_moi_buoi,
+			(SELECT COUNT(*) FROM lop_hoc lh
+			 WHERE lh.giao_vien_id = nd.id AND lh.deleted_at IS NULL
+			   AND lh.trang_thai IN ('dang_hoc','sap_mo')) AS so_lop_dang_day
+		FROM nguoi_dung nd
+		JOIN nguoidung_vaitro nv ON nv.nguoi_dung_id = nd.id
+		JOIN vai_tro vt ON vt.id = nv.vai_tro_id
+		WHERE vt.ma = ? AND nd.deleted_at IS NULL
+		ORDER BY nd.ho_ten ASC`, models.RoleGiaoVien).Scan(&ds).Error
+	return ds, err
+}
+
 func (s *AuthService) phatToken(user *models.NguoiDung) (*dto.TokenOutput, error) {
 	vaiTros := make([]string, 0, len(user.VaiTros))
 	for _, vt := range user.VaiTros {

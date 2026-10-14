@@ -57,7 +57,13 @@ export default function LopHocPage() {
               <Td>{l.khoa_hoc?.ten || "—"}</Td>
               <Td>{l.giao_vien?.ho_ten || "—"}</Td>
               <Td>{l.quan_ly?.ho_ten || "—"}</Td>
-              <Td>{l.phong || "—"}</Td>
+              <Td>
+                {l.hinh_thuc === "online" ? (
+                  <span className="rounded bg-sky-100 px-1.5 py-0.5 text-xs font-medium text-sky-700">Online</span>
+                ) : (
+                  l.phong || "—"
+                )}
+              </Td>
               <Td className="text-xs">{(l.lich || []).map((k) => `${tenThu(k.thu)} ${k.gio_bat_dau}`).join(", ") || "—"}</Td>
               <Td>
                 <Badge tt={l.trang_thai} />
@@ -81,7 +87,9 @@ function TaoLopModal({ open, onClose, onDone }: { open: boolean; onClose: () => 
     ten: "",
     giao_vien_id: "",
     quan_ly_id: "",
+    hinh_thuc: "offline",
     phong: "",
+    link_hoc: "",
     si_so_toi_da: 12,
     ngay_bat_dau: "",
     ngay_ket_thuc: "",
@@ -166,7 +174,17 @@ function TaoLopModal({ open, onClose, onDone }: { open: boolean; onClose: () => 
             ))}
           </Select>
         </div>
-        <Input label="Phòng" value={f.phong} onChange={(e) => setF({ ...f, phong: e.target.value })} />
+        <div className="grid grid-cols-2 gap-3">
+          <Select label="Hình thức học" value={f.hinh_thuc} onChange={(e) => setF({ ...f, hinh_thuc: e.target.value })}>
+            <option value="offline">Offline (tại trung tâm)</option>
+            <option value="online">Online</option>
+          </Select>
+          {f.hinh_thuc === "online" ? (
+            <Input label="Link học" value={f.link_hoc} onChange={(e) => setF({ ...f, link_hoc: e.target.value })} placeholder="https://meet.google.com/..." />
+          ) : (
+            <Input label="Phòng học" value={f.phong} onChange={(e) => setF({ ...f, phong: e.target.value })} />
+          )}
+        </div>
         <div className="grid grid-cols-3 gap-3">
           <Input label="Sĩ số tối đa" type="number" value={f.si_so_toi_da} onChange={(e) => setF({ ...f, si_so_toi_da: Number(e.target.value) })} />
           <Input label="Ngày bắt đầu" type="date" value={f.ngay_bat_dau} onChange={(e) => setF({ ...f, ngay_bat_dau: e.target.value })} />

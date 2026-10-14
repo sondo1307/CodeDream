@@ -60,7 +60,13 @@ export default function LopHocChiTiet() {
         <div>
           <h1 className="text-xl font-bold text-slate-800">{lop.ten}</h1>
           <p className="text-sm text-slate-500">
-            {lop.khoa_hoc?.ten} · GV: {lop.giao_vien?.ho_ten || "chưa gán"} · QL: {lop.quan_ly?.ho_ten || "chưa gán"} · Phòng {lop.phong || "—"} · <Badge tt={lop.trang_thai} />
+            {lop.khoa_hoc?.ten} · GV: {lop.giao_vien?.ho_ten || "chưa gán"} · QL: {lop.quan_ly?.ho_ten || "chưa gán"} ·{" "}
+            {lop.hinh_thuc === "online" ? (
+              <>Online{lop.link_hoc ? <> · <a href={lop.link_hoc} target="_blank" rel="noreferrer" className="text-brand hover:underline">Link học ↗</a></> : ""}</>
+            ) : (
+              <>Phòng {lop.phong || "—"}</>
+            )}{" "}
+            · <Badge tt={lop.trang_thai} />
           </p>
           <p className="mt-1 text-xs text-slate-400">
             Lịch: {(lop.lich || []).map((k) => `${tenThu(k.thu)} ${k.gio_bat_dau}-${k.gio_ket_thuc}`).join(", ") || "chưa có"}
@@ -230,7 +236,9 @@ function SuaLopModal({ lop, onClose, onDone }: { lop: LopHoc; onClose: () => voi
     ten: lop.ten,
     giao_vien_id: lop.giao_vien_id || "",
     quan_ly_id: lop.quan_ly_id || "",
+    hinh_thuc: lop.hinh_thuc || "offline",
     phong: lop.phong || "",
+    link_hoc: lop.link_hoc || "",
     si_so_toi_da: lop.si_so_toi_da,
     trang_thai: lop.trang_thai,
     ngay_bat_dau: lop.ngay_bat_dau ? lop.ngay_bat_dau.slice(0, 10) : "",
@@ -257,7 +265,9 @@ function SuaLopModal({ lop, onClose, onDone }: { lop: LopHoc; onClose: () => voi
         ten: f.ten,
         giao_vien_id: f.giao_vien_id,
         quan_ly_id: f.quan_ly_id,
+        hinh_thuc: f.hinh_thuc,
         phong: f.phong,
+        link_hoc: f.link_hoc,
         si_so_toi_da: Number(f.si_so_toi_da),
         trang_thai: f.trang_thai,
         ngay_bat_dau: f.ngay_bat_dau ? new Date(f.ngay_bat_dau).toISOString() : null,
@@ -298,8 +308,18 @@ function SuaLopModal({ lop, onClose, onDone }: { lop: LopHoc; onClose: () => voi
             {qls.map((q) => (<option key={q.id} value={q.id}>{q.ho_ten}</option>))}
           </Select>
         </div>
-        <div className="grid grid-cols-3 gap-3">
-          <Input label="Phòng" value={f.phong} onChange={(e) => setF({ ...f, phong: e.target.value })} />
+        <div className="grid grid-cols-2 gap-3">
+          <Select label="Hình thức học" value={f.hinh_thuc} onChange={(e) => setF({ ...f, hinh_thuc: e.target.value })}>
+            <option value="offline">Offline (tại trung tâm)</option>
+            <option value="online">Online</option>
+          </Select>
+          {f.hinh_thuc === "online" ? (
+            <Input label="Link học" value={f.link_hoc} onChange={(e) => setF({ ...f, link_hoc: e.target.value })} placeholder="https://meet.google.com/..." />
+          ) : (
+            <Input label="Phòng học" value={f.phong} onChange={(e) => setF({ ...f, phong: e.target.value })} />
+          )}
+        </div>
+        <div className="grid grid-cols-2 gap-3">
           <Input label="Sĩ số tối đa" type="number" value={f.si_so_toi_da} onChange={(e) => setF({ ...f, si_so_toi_da: Number(e.target.value) })} />
           <Select label="Trạng thái" value={f.trang_thai} onChange={(e) => setF({ ...f, trang_thai: e.target.value })}>
             <option value="sap_mo">Sắp mở</option>

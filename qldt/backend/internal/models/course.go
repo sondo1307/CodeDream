@@ -22,6 +22,12 @@ type KhoaHoc struct {
 
 func (KhoaHoc) TableName() string { return "khoa_hoc" }
 
+// Hình thức học.
+const (
+	HinhThucOffline = "offline"
+	HinhThucOnline  = "online"
+)
+
 // Trạng thái lớp học.
 const (
 	LopSapMo     = "sap_mo"
@@ -43,7 +49,9 @@ type LopHoc struct {
 	QuanLyID   *uuid.UUID `gorm:"type:uuid;index" json:"quan_ly_id"` // -> NguoiDung (vai trò Quản lý) phụ trách lớp
 	QuanLy     *NguoiDung `gorm:"foreignKey:QuanLyID" json:"quan_ly,omitempty"`
 
-	Phong       string     `gorm:"size:50" json:"phong"`
+	HinhThuc    string     `gorm:"size:20;not null;default:'offline'" json:"hinh_thuc"` // offline | online
+	Phong       string     `gorm:"size:50" json:"phong"`                                // khi học offline
+	LinkHoc     string     `gorm:"size:500" json:"link_hoc"`                            // khi học online
 	SiSoToiDa   int        `gorm:"default:0" json:"si_so_toi_da"`
 	NgayBatDau  *time.Time `json:"ngay_bat_dau"`
 	NgayKetThuc *time.Time `json:"ngay_ket_thuc"`

@@ -34,7 +34,9 @@ type TaoLopHocInput struct {
 	Ten         string             `json:"ten" validate:"required"`
 	GiaoVienID  string             `json:"giao_vien_id" validate:"omitempty,uuid4"`
 	QuanLyID    string             `json:"quan_ly_id" validate:"omitempty,uuid4"`
+	HinhThuc    string             `json:"hinh_thuc"` // offline | online
 	Phong       string             `json:"phong"`
+	LinkHoc     string             `json:"link_hoc"`
 	SiSoToiDa   int                `json:"si_so_toi_da" validate:"min=0"`
 	NgayBatDau  *time.Time         `json:"ngay_bat_dau"`
 	NgayKetThuc *time.Time         `json:"ngay_ket_thuc"`
@@ -45,7 +47,9 @@ type CapNhatLopHocInput struct {
 	Ten         *string            `json:"ten"`
 	GiaoVienID  *string            `json:"giao_vien_id"`
 	QuanLyID    *string            `json:"quan_ly_id"`
+	HinhThuc    *string            `json:"hinh_thuc"`
 	Phong       *string            `json:"phong"`
+	LinkHoc     *string            `json:"link_hoc"`
 	SiSoToiDa   *int               `json:"si_so_toi_da"`
 	NgayBatDau  *time.Time         `json:"ngay_bat_dau"`
 	NgayKetThuc *time.Time         `json:"ngay_ket_thuc"`

@@ -20,9 +20,11 @@ const NAV: NavItem[] = [
   { href: "/khoa-hoc", label: "Khóa học", icon: "📚", module: "lop_lich" },
   { href: "/lop-hoc", label: "Lớp học", icon: "🏫", module: "lop_lich" },
   { href: "/lich", label: "Lịch dạy", icon: "🗓️", module: "lop_lich" },
+  { href: "/giao-vien", label: "Giáo viên", icon: "👨‍🏫", roles: ["admin", "quan_ly", "le_tan_ke_toan"] },
   { href: "/hoc-phi", label: "Học phí & công nợ", icon: "💰", module: "hoc_phi" },
   { href: "/luong-gv", label: "Lương giáo viên", icon: "🧾", roles: ["admin", "le_tan_ke_toan"] },
   { href: "/crm", label: "CRM & Sale", icon: "📞", module: "crm" },
+  { href: "/noi-quy", label: "Nội quy & Quy trình", icon: "📋" },
 ];
 
 export default function AppLayout({ children }: { children: ReactNode }) {

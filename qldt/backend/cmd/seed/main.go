@@ -230,11 +230,22 @@ func (s *seeder) taoLopVaSinhLich() []models.LopHoc {
 			{Thu: capThu[1], GioBatDau: gio, GioKetThuc: gioKt},
 		}
 
+		// ~1/3 lớp học online (có link), còn lại offline (có phòng).
+		hinhThuc := models.HinhThucOffline
+		phong := phongs[i%len(phongs)]
+		linkHoc := ""
+		if i%3 == 0 {
+			hinhThuc = models.HinhThucOnline
+			phong = ""
+			linkHoc = fmt.Sprintf("https://meet.google.com/cd-lop-%c", 'a'+rune(i))
+		}
 		in := dto.TaoLopHocInput{
 			KhoaHocID:   khoa.ID.String(),
 			Ten:         fmt.Sprintf("%s - Lớp %c", khoa.Mon, 'A'+rune(i)),
 			GiaoVienID:  gv.ID.String(),
-			Phong:       phongs[i%len(phongs)],
+			HinhThuc:    hinhThuc,
+			Phong:       phong,
+			LinkHoc:     linkHoc,
 			SiSoToiDa:   8 + rng.Intn(6),
 			NgayBatDau:  &batDau,
 			NgayKetThuc: &ketThuc,
