@@ -60,14 +60,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return false;
   }
 
-  // Trang chủ phù hợp theo quyền (giáo viên không có dashboard → vào Lịch dạy).
+  // Trang chủ phù hợp theo quyền (web chỉ dành cho nhân viên).
   function trangChinh(): string {
     if (coQuyen("bao_cao", "view")) return "/dashboard";
     if (coQuyen("lop_lich", "view")) return "/lich";
     if (coQuyen("hoc_vien", "view")) return "/hoc-vien";
     if (coQuyen("hoc_phi", "view")) return "/hoc-phi";
     if (coQuyen("crm", "view")) return "/crm";
-    return "/lich";
+    return "/dashboard";
   }
 
   return (
