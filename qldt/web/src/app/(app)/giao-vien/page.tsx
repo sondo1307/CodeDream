@@ -32,7 +32,7 @@ export default function GiaoVienPage() {
   useEffect(() => tai(), [tai]);
 
   const roles = (user?.vai_tros || []).map((v) => v.ma);
-  const quanTri = roles.includes("admin") || roles.includes("le_tan_ke_toan"); // được xem lương & CRUD
+  const quanTri = roles.includes("admin"); // chỉ Admin được xem đơn giá & CRUD giáo viên
 
   async function xoa(g: GiaoVien) {
     if (!confirm(`Xóa giáo viên "${g.ho_ten}"?`)) return;

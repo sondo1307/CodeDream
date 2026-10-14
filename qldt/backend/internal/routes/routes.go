@@ -66,8 +66,8 @@ func Setup(app *fiber.App, db *gorm.DB, cfg *config.Config) {
 	ag.Get("/nhan-vien", auth, authH.DanhSachNhanVien)
 	// Thư mục giáo viên (chỉ nhân viên).
 	api.Get("/giao-vien", auth, middleware.LaNhanVien(), authH.DanhSachGiaoVien)
-	// CRUD giáo viên — chỉ Admin & Lễ tân/Kế toán.
-	gvCRUD := api.Group("/giao-vien", auth, middleware.CoVaiTro(models.RoleAdmin, models.RoleLeTanKeToan))
+	// CRUD giáo viên — tạm thời chỉ Admin.
+	gvCRUD := api.Group("/giao-vien", auth, middleware.CoVaiTro(models.RoleAdmin))
 	gvCRUD.Post("/", authH.TaoGiaoVien)
 	gvCRUD.Put("/:id", authH.CapNhatGiaoVien)
 	gvCRUD.Delete("/:id", authH.XoaGiaoVien)
@@ -155,14 +155,15 @@ func Setup(app *fiber.App, db *gorm.DB, cfg *config.Config) {
 	bc.Get("/tong-quan", can(models.ModuleBaoCao, models.ActionView), dashboardH.TongQuan)
 	bc.Get("/tuyen-sinh", can(models.ModuleBaoCao, models.ActionView), dashboardH.TuyenSinh)
 	bc.Get("/doanh-thu", can(models.ModuleHocPhi, models.ActionView), taiChinhH.DoanhThu)
-	// Báo cáo tài chính (lương, thu, tổng quan) — chỉ Admin & Lễ tân/Kế toán.
-	taiChinhGac := middleware.CoVaiTro(models.RoleAdmin, models.RoleLeTanKeToan)
+	// Báo cáo tài chính (lương, thu, tổng quan) — tạm thời chỉ Admin.
+	taiChinhGac := middleware.CoVaiTro(models.RoleAdmin)
 	bc.Get("/luong-gv", taiChinhGac, luongH.BaoCaoThang)
 	bc.Get("/luong-nhan-vien", taiChinhGac, luongH.LuongNhanVien)
 	bc.Put("/luong-gv/:id/don-gia", taiChinhGac, luongH.CapNhatDonGia)
-	// Hộp thư xác nhận/phản hồi lương (admin & lễ tân).
-	bc.Get("/phan-hoi-luong", taiChinhGac, luongH.HopThuPhanHoi)
-	bc.Put("/phan-hoi-luong/:id/da-xem", taiChinhGac, luongH.DanhDauDaXem)
+	// Hộp thư xác nhận/phản hồi lương — Admin & Quản lý lớp.
+	phanHoiGac := middleware.CoVaiTro(models.RoleAdmin, models.RoleQuanLy)
+	bc.Get("/phan-hoi-luong", phanHoiGac, luongH.HopThuPhanHoi)
+	bc.Put("/phan-hoi-luong/:id/da-xem", phanHoiGac, luongH.DanhDauDaXem)
 
 	// Lương của tôi (giáo viên & sale tự xem + xác nhận/phản hồi).
 	luongToi := api.Group("/luong-cua-toi", auth, middleware.CoVaiTro(models.RoleGiaoVien, models.RoleSale, models.RoleAdmin))
