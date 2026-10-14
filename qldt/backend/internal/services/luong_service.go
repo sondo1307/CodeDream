@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/codedream/qldt-backend/internal/models"
+	"github.com/google/uuid"
 	"gorm.io/gorm"
 )
 
@@ -217,6 +218,76 @@ func (s *LuongService) luongSale(tu, den time.Time) []LuongNhanVien {
 		})
 	}
 	return out
+}
+
+// LuongMotNguoi trả về lương biến động của một nhân viên trong tháng (hoặc nil).
+func (s *LuongService) LuongMotNguoi(userID string, tu, den time.Time) *LuongNhanVien {
+	all, err := s.LuongNhanVienThang(tu, den, "")
+	if err != nil {
+		return nil
+	}
+	for i := range all {
+		if all[i].NguoiDungID == userID {
+			return &all[i]
+		}
+	}
+	return nil
+}
+
+// LayXacNhan lấy bản ghi xác nhận lương của 1 nhân viên theo tháng (nil nếu chưa có).
+func (s *LuongService) LayXacNhan(userID, thang string) *models.XacNhanLuong {
+	var x models.XacNhanLuong
+	if err := s.db.Where("nguoi_dung_id = ? AND thang = ?", userID, thang).First(&x).Error; err != nil {
+		return nil
+	}
+	return &x
+}
+
+// GhiXacNhan tạo/cập nhật xác nhận hoặc phản hồi lương.
+func (s *LuongService) GhiXacNhan(userID, thang, trangThai, noiDung string, luong float64, soLuong int) error {
+	uid, err := uuid.Parse(userID)
+	if err != nil {
+		return err
+	}
+	var x models.XacNhanLuong
+	err = s.db.Where("nguoi_dung_id = ? AND thang = ?", uid, thang).First(&x).Error
+	if err == gorm.ErrRecordNotFound {
+		x = models.XacNhanLuong{
+			NguoiDungID: uid, Thang: thang, TrangThai: trangThai,
+			LuongTinh: luong, SoLuong: soLuong, NoiDung: noiDung, DaXem: false,
+		}
+		return s.db.Create(&x).Error
+	} else if err != nil {
+		return err
+	}
+	return s.db.Model(&x).Updates(map[string]interface{}{
+		"trang_thai": trangThai, "luong_tinh": luong, "so_luong": soLuong,
+		"noi_dung": noiDung, "da_xem": false,
+	}).Error
+}
+
+// DanhSachPhanHoi trả về hộp thư xác nhận/phản hồi lương cho admin (mới nhất trước).
+func (s *LuongService) DanhSachPhanHoi(thang string) ([]models.XacNhanLuong, error) {
+	tx := s.db.Preload("NguoiDung.VaiTros").Order("created_at DESC")
+	if thang != "" {
+		tx = tx.Where("thang = ?", thang)
+	}
+	var ds []models.XacNhanLuong
+	err := tx.Find(&ds).Error
+	return ds, err
+}
+
+// DemPhanHoiChuaXem đếm số phản hồi (sai lương) admin chưa xem.
+func (s *LuongService) DemPhanHoiChuaXem() int64 {
+	var n int64
+	s.db.Model(&models.XacNhanLuong{}).
+		Where("trang_thai = ? AND da_xem = ?", models.XacNhanPhanHoi, false).Count(&n)
+	return n
+}
+
+// DanhDauDaXem đánh dấu một phản hồi đã xem.
+func (s *LuongService) DanhDauDaXem(id string) error {
+	return s.db.Model(&models.XacNhanLuong{}).Where("id = ?", id).Update("da_xem", true).Error
 }
 
 func chuoiMon(mon, khoa string) string {

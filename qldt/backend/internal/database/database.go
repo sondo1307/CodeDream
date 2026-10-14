@@ -56,6 +56,7 @@ func AllModels() []interface{} {
 		&models.ThongBao{},
 		&models.ThietBi{},
 		&models.DonBaoNghi{},
+		&models.XacNhanLuong{},
 	}
 }
 

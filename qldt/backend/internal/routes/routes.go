@@ -160,6 +160,15 @@ func Setup(app *fiber.App, db *gorm.DB, cfg *config.Config) {
 	bc.Get("/luong-gv", taiChinhGac, luongH.BaoCaoThang)
 	bc.Get("/luong-nhan-vien", taiChinhGac, luongH.LuongNhanVien)
 	bc.Put("/luong-gv/:id/don-gia", taiChinhGac, luongH.CapNhatDonGia)
+	// Hộp thư xác nhận/phản hồi lương (admin & lễ tân).
+	bc.Get("/phan-hoi-luong", taiChinhGac, luongH.HopThuPhanHoi)
+	bc.Put("/phan-hoi-luong/:id/da-xem", taiChinhGac, luongH.DanhDauDaXem)
+
+	// Lương của tôi (giáo viên & sale tự xem + xác nhận/phản hồi).
+	luongToi := api.Group("/luong-cua-toi", auth, middleware.CoVaiTro(models.RoleGiaoVien, models.RoleSale, models.RoleAdmin))
+	luongToi.Get("/", luongH.LuongCuaToi)
+	luongToi.Post("/xac-nhan", luongH.XacNhan)
+	luongToi.Post("/phan-hoi", luongH.PhanHoi)
 	bc.Get("/tai-chinh", taiChinhGac, taiChinhH.TongQuanThang)
 	bc.Get("/thu", taiChinhGac, taiChinhH.DanhSachThu)
 
