@@ -25,11 +25,12 @@ const (
 // NguoiDung — tài khoản đăng nhập. Một người dùng có 1..n vai trò (SRS mục 6).
 type NguoiDung struct {
 	Base
-	HoTen       string `gorm:"size:150;not null" json:"ho_ten"`
-	SoDienThoai string `gorm:"column:so_dien_thoai;size:20;uniqueIndex" json:"so_dien_thoai"`
-	Email       string `gorm:"size:150;index" json:"email"`
-	MatKhau     string `gorm:"size:255;not null" json:"-"` // bcrypt hash, không bao giờ trả ra JSON
-	TrangThai   string `gorm:"size:20;not null;default:'active';index" json:"trang_thai"`
+	HoTen        string  `gorm:"size:150;not null" json:"ho_ten"`
+	SoDienThoai  string  `gorm:"column:so_dien_thoai;size:20;uniqueIndex" json:"so_dien_thoai"`
+	Email        string  `gorm:"size:150;index" json:"email"`
+	MatKhau      string  `gorm:"size:255;not null" json:"-"` // bcrypt hash, không bao giờ trả ra JSON
+	TrangThai    string  `gorm:"size:20;not null;default:'active';index" json:"trang_thai"`
+	LuongMoiBuoi float64 `gorm:"type:numeric(12,2);default:0" json:"luong_moi_buoi"` // đơn giá/buổi (GV)
 
 	VaiTros []VaiTro `gorm:"many2many:nguoidung_vaitro;" json:"vai_tros,omitempty"`
 }

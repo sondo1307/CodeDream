@@ -11,6 +11,7 @@ interface NavItem {
   label: string;
   icon: string;
   module?: string;
+  roles?: string[]; // nếu đặt: chỉ hiện cho các vai trò này
 }
 
 const NAV: NavItem[] = [
@@ -20,6 +21,7 @@ const NAV: NavItem[] = [
   { href: "/lop-hoc", label: "Lớp học", icon: "🏫", module: "lop_lich" },
   { href: "/lich", label: "Lịch dạy", icon: "🗓️", module: "lop_lich" },
   { href: "/hoc-phi", label: "Học phí & công nợ", icon: "💰", module: "hoc_phi" },
+  { href: "/luong-gv", label: "Lương giáo viên", icon: "🧾", roles: ["admin", "le_tan_ke_toan"] },
   { href: "/crm", label: "CRM & Sale", icon: "📞", module: "crm" },
 ];
 
@@ -36,7 +38,11 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   if (loading) return <Spinner />;
   if (!user) return null;
 
-  const menu = NAV.filter((n) => !n.module || coQuyen(n.module, "view"));
+  const roles = (user.vai_tros || []).map((v) => v.ma);
+  const menu = NAV.filter((n) => {
+    if (n.roles) return n.roles.some((r) => roles.includes(r));
+    return !n.module || coQuyen(n.module, "view");
+  });
 
   return (
     <div className="flex min-h-screen">

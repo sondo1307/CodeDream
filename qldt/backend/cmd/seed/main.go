@@ -142,6 +142,10 @@ func (s *seeder) taoNhanVien() {
 			MatKhau: hash, TrangThai: models.UserStatusActive,
 			VaiTros: []models.VaiTro{vt},
 		}
+		// Đơn giá/buổi cho giáo viên: 150k–250k (bội 50k).
+		if x.vaiTro == models.RoleGiaoVien {
+			u.LuongMoiBuoi = float64(150000 + rng.Intn(3)*50000)
+		}
 		if err := s.db.Create(&u).Error; err != nil {
 			continue
 		}
@@ -551,6 +555,9 @@ func (s *seeder) taoTaiKhoanTest() {
 	taoTK("Sale Trần Thị Thu", "sale", models.RoleSale)
 	taoTK("Lễ tân Lê Thị Hoa", "letan", models.RoleLeTanKeToan)
 	giaovien := taoTK("GV Phạm Văn Dạy", "giaovien", models.RoleGiaoVien)
+	if giaovien != nil {
+		s.db.Model(&models.NguoiDung{}).Where("id = ?", giaovien.ID).Update("luong_moi_buoi", 200000)
+	}
 	phuhuynh := taoTK("PH Nguyễn Văn Bố", "phuhuynh", models.RolePhuHuynh)
 
 	// Phân công quản lý lớp: chia đều các lớp cho 2 quản lý test (để dễ test scope).
