@@ -69,6 +69,13 @@ export const NHAN_TRANG_THAI: Record<string, string> = {
   active: "Hoạt động",
   inactive: "Chưa kích hoạt",
   locked: "Đã khóa",
+  // thanh toán
+  tien_mat: "Tiền mặt",
+  chuyen_khoan: "Chuyển khoản",
+  online: "Online",
+  da_thanh_toan: "Đã thanh toán",
+  cho_xu_ly: "Chờ xử lý",
+  hoan: "Hoàn phí",
 };
 
 export function nhan(tt?: string): string {

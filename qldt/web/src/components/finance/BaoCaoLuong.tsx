@@ -35,7 +35,7 @@ function thangNay(): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 }
 
-export default function LuongGVPage() {
+export default function BaoCaoLuong() {
   const [thang, setThang] = useState(thangNay());
   const [gvId, setGvId] = useState("");
   const [gvs, setGvs] = useState<NguoiDung[]>([]);
