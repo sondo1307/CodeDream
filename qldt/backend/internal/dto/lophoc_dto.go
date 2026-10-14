@@ -58,12 +58,13 @@ type SinhLichInput struct {
 	XoaBuoiCu bool `json:"xoa_buoi_cu"` // xóa các buổi theo-kế-hoạch cũ trước khi sinh
 }
 
-// DoiLichBuoiInput — đổi lịch / dạy bù một buổi (FR-LH-05).
+// DoiLichBuoiInput — đổi lịch / dạy bù / gán GV dạy thay một buổi (FR-LH-05).
 type DoiLichBuoiInput struct {
-	NgayGio   *time.Time `json:"ngay_gio"`
-	Phong     *string    `json:"phong"`
-	TrangThai *string    `json:"trang_thai"`
-	NoiDung   *string    `json:"noi_dung"`
+	NgayGio        *time.Time `json:"ngay_gio"`
+	Phong          *string    `json:"phong"`
+	TrangThai      *string    `json:"trang_thai"`
+	NoiDung        *string    `json:"noi_dung"`
+	GiaoVienThayID *string    `json:"giao_vien_thay_id"` // "" = bỏ GV dạy thay
 }
 
 type LocLopHocQuery struct {

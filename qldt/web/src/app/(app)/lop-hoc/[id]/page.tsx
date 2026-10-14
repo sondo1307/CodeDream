@@ -19,6 +19,7 @@ export default function LopHocChiTiet() {
   const [moGhiDanh, setMoGhiDanh] = useState(false);
   const [moSua, setMoSua] = useState(false);
   const [diemDanhBuoi, setDiemDanhBuoi] = useState<BuoiHoc | null>(null);
+  const [suaBuoi, setSuaBuoi] = useState<BuoiHoc | null>(null);
   const [thongBao, setThongBao] = useState("");
 
   const tai = useCallback(() => {
@@ -86,15 +87,27 @@ export default function LopHocChiTiet() {
         buois.length === 0 ? (
           <EmptyState>Chưa có buổi học. Bấm &quot;Sinh lịch buổi học&quot; để tạo theo lịch lặp.</EmptyState>
         ) : (
-          <Table head={<tr><Th>Thời gian</Th><Th>Phòng</Th><Th>Nội dung</Th><Th>Trạng thái</Th><Th></Th></tr>}>
+          <Table head={<tr><Th>Thời gian</Th><Th>Phòng</Th><Th>Giáo viên</Th><Th>Nội dung</Th><Th>Trạng thái</Th><Th></Th></tr>}>
             {buois.map((b) => (
               <Tr key={b.id}>
                 <Td className="font-medium text-slate-800">{dinhDangNgayGio(b.ngay_gio)}</Td>
                 <Td>{b.phong || "—"}</Td>
+                <Td>
+                  {b.giao_vien_thay ? (
+                    <span className="text-orange-600">
+                      {b.giao_vien_thay.ho_ten} <span className="text-[10px]">(dạy thay)</span>
+                    </span>
+                  ) : (
+                    lop.giao_vien?.ho_ten || "—"
+                  )}
+                </Td>
                 <Td className="max-w-xs truncate">{b.noi_dung || "—"}</Td>
                 <Td><Badge tt={b.trang_thai} /></Td>
                 <Td className="text-right">
-                  <Button variant="secondary" onClick={() => setDiemDanhBuoi(b)}>Điểm danh</Button>
+                  <div className="flex justify-end gap-2">
+                    <Button variant="secondary" onClick={() => setSuaBuoi(b)}>Sửa</Button>
+                    <Button variant="secondary" onClick={() => setDiemDanhBuoi(b)}>Điểm danh</Button>
+                  </div>
                 </Td>
               </Tr>
             ))}
@@ -124,7 +137,89 @@ export default function LopHocChiTiet() {
       {moGhiDanh && <GhiDanhModal lopId={id} dangCo={ghiDanhs} onClose={() => setMoGhiDanh(false)} onDone={tai} />}
       {diemDanhBuoi && <DiemDanhModal buoi={diemDanhBuoi} ghiDanhs={ghiDanhs} onClose={() => setDiemDanhBuoi(null)} onDone={tai} />}
       {moSua && <SuaLopModal lop={lop} onClose={() => setMoSua(false)} onDone={tai} />}
+      {suaBuoi && <SuaBuoiModal buoi={suaBuoi} gvMacDinh={lop.giao_vien?.ho_ten} onClose={() => setSuaBuoi(null)} onDone={tai} />}
     </div>
+  );
+}
+
+function SuaBuoiModal({ buoi, gvMacDinh, onClose, onDone }: { buoi: BuoiHoc; gvMacDinh?: string; onClose: () => void; onDone: () => void }) {
+  const [gvs, setGvs] = useState<NguoiDung[]>([]);
+  // input datetime-local cần định dạng "YYYY-MM-DDTHH:mm" theo giờ địa phương.
+  const toLocal = (iso: string) => {
+    const d = new Date(iso);
+    const p = (n: number) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+  };
+  const [f, setF] = useState({
+    ngay_gio: toLocal(buoi.ngay_gio),
+    phong: buoi.phong || "",
+    trang_thai: buoi.trang_thai,
+    noi_dung: buoi.noi_dung || "",
+    giao_vien_thay_id: buoi.giao_vien_thay_id || "",
+  });
+  const [loi, setLoi] = useState("");
+  const [luu, setLuu] = useState(false);
+
+  useEffect(() => {
+    api.get<NguoiDung[]>("/auth/nhan-vien?vai_tro=giao_vien").then((r) => setGvs(r.data ?? []));
+  }, []);
+
+  async function submit() {
+    setLoi("");
+    setLuu(true);
+    try {
+      await api.put(`/buoi-hoc/${buoi.id}`, {
+        ngay_gio: f.ngay_gio ? new Date(f.ngay_gio).toISOString() : null,
+        phong: f.phong,
+        trang_thai: f.trang_thai,
+        noi_dung: f.noi_dung,
+        giao_vien_thay_id: f.giao_vien_thay_id,
+      });
+      onClose();
+      onDone();
+    } catch (e) {
+      setLoi(e instanceof Error ? e.message : "Lỗi");
+    } finally {
+      setLuu(false);
+    }
+  }
+
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title="Sửa buổi học"
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose}>Hủy</Button>
+          <Button onClick={submit} disabled={luu}>{luu ? "Đang lưu..." : "Lưu"}</Button>
+        </>
+      }
+    >
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 gap-3">
+          <Input label="Ngày giờ" type="datetime-local" value={f.ngay_gio} onChange={(e) => setF({ ...f, ngay_gio: e.target.value })} />
+          <Input label="Phòng" value={f.phong} onChange={(e) => setF({ ...f, phong: e.target.value })} />
+        </div>
+        <Select label="Trạng thái" value={f.trang_thai} onChange={(e) => setF({ ...f, trang_thai: e.target.value })}>
+          <option value="theo_ke_hoach">Theo kế hoạch</option>
+          <option value="da_day">Đã dạy</option>
+          <option value="day_bu">Dạy bù</option>
+          <option value="huy">Hủy</option>
+        </Select>
+        <Select label="Giáo viên dạy thay (buổi này)" value={f.giao_vien_thay_id} onChange={(e) => setF({ ...f, giao_vien_thay_id: e.target.value })}>
+          <option value="">— GV mặc định của lớp{gvMacDinh ? `: ${gvMacDinh}` : ""} —</option>
+          {gvs.map((g) => (
+            <option key={g.id} value={g.id}>{g.ho_ten}</option>
+          ))}
+        </Select>
+        <label className="block">
+          <span className="mb-1 block text-sm font-medium text-slate-700">Nội dung buổi học</span>
+          <textarea className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" rows={2} value={f.noi_dung} onChange={(e) => setF({ ...f, noi_dung: e.target.value })} />
+        </label>
+        {loi && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{loi}</p>}
+      </div>
+    </Modal>
   );
 }
 

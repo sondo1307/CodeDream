@@ -32,7 +32,7 @@ type LichQuery struct {
 func (s *BuoiHocService) DanhSach(q LichQuery) ([]models.BuoiHoc, error) {
 	tx := s.db.Model(&models.BuoiHoc{}).
 		Joins("JOIN lop_hoc lh ON lh.id = buoi_hoc.lop_hoc_id").
-		Preload("LopHoc.KhoaHoc").Preload("LopHoc.GiaoVien").Preload("LopHoc.QuanLy")
+		Preload("LopHoc.KhoaHoc").Preload("LopHoc.GiaoVien").Preload("LopHoc.QuanLy").Preload("GiaoVienThay")
 
 	if q.LopHocID != "" {
 		tx = tx.Where("buoi_hoc.lop_hoc_id = ?", q.LopHocID)
@@ -59,7 +59,8 @@ func (s *BuoiHocService) DanhSach(q LichQuery) ([]models.BuoiHoc, error) {
 
 func (s *BuoiHocService) LayTheoID(id uuid.UUID) (*models.BuoiHoc, error) {
 	var b models.BuoiHoc
-	err := s.db.Preload("LopHoc.KhoaHoc").Preload("DiemDanhs.HocVien").
+	err := s.db.Preload("LopHoc.KhoaHoc").Preload("LopHoc.GiaoVien").
+		Preload("GiaoVienThay").Preload("DiemDanhs.HocVien").
 		First(&b, "id = ?", id).Error
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -88,6 +89,17 @@ func (s *BuoiHocService) CapNhat(id uuid.UUID, in dto.DoiLichBuoiInput) (*models
 	}
 	if in.NoiDung != nil {
 		updates["noi_dung"] = *in.NoiDung
+	}
+	if in.GiaoVienThayID != nil {
+		if *in.GiaoVienThayID == "" {
+			updates["giao_vien_thay_id"] = nil
+		} else {
+			gv, err := uuid.Parse(*in.GiaoVienThayID)
+			if err != nil {
+				return nil, errors.New("giao_vien_thay_id không hợp lệ")
+			}
+			updates["giao_vien_thay_id"] = gv
+		}
 	}
 	if err := s.db.Model(&b).Updates(updates).Error; err != nil {
 		return nil, err

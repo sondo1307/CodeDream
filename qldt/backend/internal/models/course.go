@@ -79,6 +79,10 @@ type BuoiHoc struct {
 	TrangThai   string     `gorm:"size:20;not null;default:'theo_ke_hoach';index" json:"trang_thai"`
 	BuoiBuChoID *uuid.UUID `gorm:"type:uuid" json:"buoi_bu_cho_id,omitempty"` // nếu là buổi dạy bù cho buổi nào
 
+	// Giáo viên dạy thay riêng buổi này (nếu khác GV mặc định của lớp).
+	GiaoVienThayID *uuid.UUID `gorm:"type:uuid;index" json:"giao_vien_thay_id"`
+	GiaoVienThay   *NguoiDung `gorm:"foreignKey:GiaoVienThayID" json:"giao_vien_thay,omitempty"`
+
 	DiemDanhs []DiemDanh `gorm:"foreignKey:BuoiHocID" json:"diem_danhs,omitempty"`
 }
 

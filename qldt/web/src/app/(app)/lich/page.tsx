@@ -337,7 +337,11 @@ function TheTomTat({ hover }: { hover: { b: BuoiHoc; x: number; y: number } }) {
         </div>
         <div className="flex items-center gap-2">
           <span className="w-4 text-center">👩‍🏫</span>
-          <span>{b.lop_hoc?.giao_vien?.ho_ten || "Chưa gán giáo viên"}</span>
+          {b.giao_vien_thay ? (
+            <span className="text-orange-600">{b.giao_vien_thay.ho_ten} (dạy thay)</span>
+          ) : (
+            <span>{b.lop_hoc?.giao_vien?.ho_ten || "Chưa gán giáo viên"}</span>
+          )}
         </div>
         {b.lop_hoc?.quan_ly?.ho_ten && (
           <div className="flex items-center gap-2">

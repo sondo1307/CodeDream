@@ -84,6 +84,8 @@ export interface BuoiHoc {
   noi_dung?: string;
   phong?: string;
   trang_thai: string;
+  giao_vien_thay_id?: string | null;
+  giao_vien_thay?: NguoiDung | null;
   diem_danhs?: DiemDanh[];
 }
 
