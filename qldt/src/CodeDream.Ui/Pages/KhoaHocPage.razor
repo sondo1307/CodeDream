@@ -1,0 +1,80 @@
+@page "/khoa-hoc"
+
+<div>
+    <div class="mb-5 flex items-center justify-between">
+        <div>
+            <h1 class="text-xl font-bold text-slate-800">Khóa học</h1>
+            <p class="text-sm text-slate-500">Chương trình &amp; bảng giá. Nhấp vào một khóa để xem/sửa.</p>
+        </div>
+        @if (Auth.CoQuyen(Modules.LopLich, Actions.Create))
+        {
+            <Button OnClick="() => _mo = true">+ Thêm khóa</Button>
+        }
+    </div>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Chưa có khóa học nào.</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr>
+                    <Th>Tên khóa</Th>
+                    <Th>Môn</Th>
+                    <Th>Cấp độ</Th>
+                    <Th Class="text-right">Số buổi</Th>
+                    <Th Class="text-right">Học phí</Th>
+                    <Th>Trạng thái</Th>
+                </tr>
+            </Head>
+            <ChildContent>
+                @foreach (var kh in _ds)
+                {
+                    <Tr @key="kh.Id" OnClick="() => _chiTiet = kh">
+                        <Td Class="font-medium text-slate-800">@kh.Ten</Td>
+                        <Td>@Format.Gach(kh.Mon)</Td>
+                        <Td>@Format.Gach(kh.CapDo)</Td>
+                        <Td Class="text-right">@kh.SoBuoi</Td>
+                        <Td Class="text-right">@Format.Tien(kh.HocPhi)</Td>
+                        <Td><Badge Tt="@(kh.KichHoat == true ? "active" : "locked")" /></Td>
+                    </Tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+
+    <TaoKhoaModal Open="_mo" OnClose="() => _mo = false" OnDone="Tai" />
+    @if (_chiTiet is { } chiTiet)
+    {
+        <KhoaHocDetailModal Khoa="chiTiet" OnClose="() => _chiTiet = null" OnDone="Tai" />
+    }
+</div>
+
+@code {
+    private List<KhoaHoc> _ds = [];
+    private bool _loading = true;
+    private bool _mo;
+    private KhoaHoc? _chiTiet;
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            _ds = (await Api.Get<List<KhoaHoc>>("/khoa-hoc")).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

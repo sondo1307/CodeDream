@@ -1,0 +1,149 @@
+<div>
+    <h2 class="mb-1 text-lg font-bold text-slate-800">Lương nhân viên</h2>
+    <p class="mb-3 text-sm text-slate-500">
+        Lương tháng của giáo viên (theo buổi dạy) và sale (theo lead chốt). Đơn giá sửa ở tab <b>Giáo viên</b>.
+    </p>
+
+    <div class="mb-4 flex flex-wrap items-center gap-2">
+        <Input Type="month" Value="@_thang" ValueChanged="DoiThang" Class="w-40" />
+        <Select Value="@_vaiTro" ValueChanged="DoiVaiTro" Class="w-44">
+            <option value="">Tất cả nhân viên</option>
+            <option value="giao_vien">Giáo viên</option>
+            <option value="sale">Sale</option>
+        </Select>
+    </div>
+
+    <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Card>
+            <div class="text-sm text-slate-500">Tổng lương chi trả</div>
+            <div class="mt-1 text-2xl font-bold text-brand">@Tien(_ds.Sum(n => n.Luong))</div>
+        </Card>
+        <Card>
+            <div class="text-sm text-slate-500">Lương giáo viên</div>
+            <div class="mt-1 text-2xl font-bold text-slate-800">@Tien(_ds.Where(n => n.VaiTro == "giao_vien").Sum(n => n.Luong))</div>
+        </Card>
+        <Card>
+            <div class="text-sm text-slate-500">Lương sale</div>
+            <div class="mt-1 text-2xl font-bold text-slate-800">@Tien(_ds.Where(n => n.VaiTro == "sale").Sum(n => n.Luong))</div>
+        </Card>
+    </div>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Không có dữ liệu lương trong tháng này.</EmptyState>
+    }
+    else
+    {
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-sm">
+                <thead class="border-b border-slate-200 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+                    <tr>
+                        <Th>Nhân viên</Th>
+                        <Th>Vai trò</Th>
+                        <Th Class="text-right">Khối lượng</Th>
+                        <Th Class="text-right">Đơn giá</Th>
+                        <Th Class="text-right">Lương</Th>
+                        <Th></Th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    @foreach (var n in _ds)
+                    {
+                        var chiTiet = n.ChiTiet ?? [];
+                        var moRong = _moRong == n.NguoiDungId;
+                        <tr class="hover:bg-slate-50">
+                            <Td Class="font-medium text-slate-800">@n.HoTen</Td>
+                            <Td>
+                                <Badge Tt="@(n.VaiTro == "giao_vien" ? "active" : "moi")" />
+                                <span class="ml-1 text-xs text-slate-500">@(n.VaiTro == "giao_vien" ? "Giáo viên" : "Sale")</span>
+                            </Td>
+                            <Td Class="text-right">@n.SoLuong @n.DonVi</Td>
+                            <Td Class="text-right text-slate-600">@Tien(n.DonGia)</Td>
+                            <Td Class="text-right font-semibold text-brand">@Tien(n.Luong)</Td>
+                            <Td Class="text-right">
+                                @if (chiTiet.Count > 0)
+                                {
+                                    <button @onclick="@(() => _moRong = moRong ? null : n.NguoiDungId)" class="rounded-lg border border-slate-300 px-2 py-1 text-xs text-slate-600 hover:bg-slate-50">
+                                        @(moRong ? "Ẩn" : "Chi tiết")
+                                    </button>
+                                }
+                            </Td>
+                        </tr>
+                        @if (moRong)
+                        {
+                            <tr>
+                                <td colspan="6" class="bg-slate-50 px-4 py-3">
+                                    <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                                        <table class="w-full text-sm">
+                                            <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+                                                <tr>
+                                                    <th class="px-3 py-2 font-semibold">Ngày</th>
+                                                    <th class="px-3 py-2 font-semibold">Nội dung</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-slate-100">
+                                                @foreach (var c in chiTiet)
+                                                {
+                                                    <tr>
+                                                        <td class="w-32 px-3 py-2 text-slate-600">@Format.Ngay(c.Ngay)</td>
+                                                        <td class="px-3 py-2 text-slate-700">@c.MoTa</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private string _thang = Format.ThangNay();
+    private string _vaiTro = "";
+    private List<LuongNhanVien> _ds = [];
+    private bool _loading = true;
+    private string? _moRong;
+
+    private static string Tien(double v) => Format.Tien((decimal)v);
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private Task DoiThang(string v)
+    {
+        _thang = v;
+        return Tai();
+    }
+
+    private Task DoiVaiTro(string v)
+    {
+        _vaiTro = v;
+        return Tai();
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            var r = await Api.Get<BangLuongNhanVien>("/bao-cao/luong-nhan-vien" + ApiClient.Qs(("thang", _thang), ("vai_tro", _vaiTro)));
+            _ds = r.Data?.Ds ?? [];
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            // Bản cũ không báo lỗi tải bảng lương.
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

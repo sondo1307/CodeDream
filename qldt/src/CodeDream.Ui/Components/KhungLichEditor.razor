@@ -1,0 +1,39 @@
+<div>
+    <div class="mb-1 flex items-center justify-between">
+        <span class="text-sm font-medium text-slate-700">Lịch lặp theo tuần</span>
+        <button type="button" class="text-sm text-brand hover:underline" @onclick="Them">
+            + Thêm khung
+        </button>
+    </div>
+    <div class="space-y-2">
+        @for (var idx = 0; idx < Lich.Count; idx++)
+        {
+            var i = idx;
+            var k = Lich[i];
+            <div class="flex items-center gap-2">
+                <select class="rounded-lg border border-slate-300 px-2 py-1.5 text-sm" value="@k.Thu" @onchange="@(e => k.Thu = int.Parse(e.Value?.ToString() ?? "1"))">
+                    @for (var t = 1; t <= 7; t++)
+                    {
+                        <option value="@t">@Format.TenThu(t)</option>
+                    }
+                </select>
+                <input type="time" class="rounded-lg border border-slate-300 px-2 py-1.5 text-sm" value="@k.GioBatDau" @oninput="e => k.GioBatDau = e.Value?.ToString() ?? string.Empty" />
+                <span class="text-slate-400">→</span>
+                <input type="time" class="rounded-lg border border-slate-300 px-2 py-1.5 text-sm" value="@k.GioKetThuc" @oninput="e => k.GioKetThuc = e.Value?.ToString() ?? string.Empty" />
+                @if (Lich.Count > 1)
+                {
+                    <button type="button" class="text-red-500 hover:text-red-700" @onclick="() => Lich.RemoveAt(i)">✕</button>
+                }
+            </div>
+        }
+    </div>
+    @ChildContent
+</div>
+
+@code {
+    /// <summary>Danh sách khung; được sửa trực tiếp, nơi gọi đọc lại khi lưu.</summary>
+    [Parameter, EditorRequired] public List<KhungLich> Lich { get; set; } = [];
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private void Them() => Lich.Add(new KhungLich { Thu = 1, GioBatDau = "18:00", GioKetThuc = "19:30" });
+}

@@ -1,0 +1,400 @@
+@page "/lich"
+@using System.Globalization
+
+<div>
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h1 class="text-xl font-bold text-slate-800">Lịch dạy</h1>
+            <p class="text-sm text-slate-500">
+                @(XemTatCa ? "Toàn bộ lớp của trung tâm." : LaQuanLy ? "Các lớp bạn quản lý." : "Các lớp bạn phụ trách.")
+            </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            @if (XemTatCa)
+            {
+                <Select Value="@_qlFilter" ValueChanged="DoiQl" Class="w-44" Title="Lọc theo quản lý lớp">
+                    <option value="">Tất cả quản lý</option>
+                    @foreach (var q in _qls)
+                    {
+                        <option @key="q.Id" value="@q.Id">QL: @q.HoTen</option>
+                    }
+                </Select>
+                <Select Value="@_gvFilter" ValueChanged="DoiGv" Class="w-44" Title="Lọc theo giáo viên">
+                    <option value="">Tất cả giáo viên</option>
+                    @foreach (var g in _gvs)
+                    {
+                        <option @key="g.Id" value="@g.Id">GV: @g.HoTen</option>
+                    }
+                </Select>
+            }
+            <div class="flex items-center gap-1 rounded-lg border border-slate-300 bg-white">
+                <button @onclick="() => DoiTuan(_offset - 1)" class="px-3 py-2 text-slate-600 hover:bg-slate-50">‹</button>
+                <button @onclick="() => DoiTuan(0)" class="border-x border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    Hôm nay
+                </button>
+                <button @onclick="() => DoiTuan(_offset + 1)" class="px-3 py-2 text-slate-600 hover:bg-slate-50">›</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-sm font-medium text-slate-600">Tuần @NhanTuan</span>
+        <span class="text-xs text-slate-400">Lớp trùng giờ được xếp cạnh nhau · di chuột để xem đầy đủ</span>
+    </div>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else
+    {
+        var theoNgay = TheoNgay();
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <div class="min-w-[960px]">
+                @* Header các ngày *@
+                <div class="grid border-b border-slate-200" style="grid-template-columns: 56px repeat(7, 1fr)">
+                    <div></div>
+                    @for (var i = 0; i < 7; i++)
+                    {
+                        var d = _batDau.AddDays(i);
+                        <div class="border-l border-slate-100 py-2 text-center @(LaHomNay(d) ? "bg-blue-50" : "")">
+                            <div class="text-xs font-semibold text-slate-500">@ThuNgan[i]</div>
+                            <div class="text-sm font-bold @(LaHomNay(d) ? "text-brand" : "text-slate-700")">
+                                @($"{d.Day}/{d.Month}")
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                @* Lưới giờ + sự kiện *@
+                <div class="grid" style="grid-template-columns: 56px repeat(7, 1fr)">
+                    @* Cột nhãn giờ *@
+                    <div class="relative" style="@($"height: {ChieuCaoLuoi}px")">
+                        @foreach (var g in GioLabels)
+                        {
+                            <div @key="g" class="absolute -translate-y-1/2 pr-2 text-right text-xs text-slate-400" style="@($"top: {(g - GioBatDau) * PxGio}px; width: 56px")">
+                                @g.ToString("00", CultureInfo.InvariantCulture):00
+                            </div>
+                        }
+                    </div>
+
+                    @* 7 cột ngày *@
+                    @for (var i = 0; i < 7; i++)
+                    {
+                        var d = _batDau.AddDays(i);
+                        <div class="relative border-l border-slate-100 @(LaHomNay(d) ? "bg-blue-50/40" : "")" style="@($"height: {ChieuCaoLuoi}px")">
+                            @* đường kẻ giờ *@
+                            @foreach (var g in GioLabels)
+                            {
+                                <div @key="g" class="absolute w-full border-t border-slate-100" style="@($"top: {(g - GioBatDau) * PxGio}px")"></div>
+                            }
+                            @* sự kiện — xếp cột cạnh nhau khi trùng giờ *@
+                            @foreach (var v in XepChong(theoNgay[i]))
+                            {
+                                var b = v.B;
+                                var hep = v.Cols >= 3; // cột rất hẹp khi ≥3 lớp trùng giờ
+                                <button @key="b.Id"
+                                        @onclick="@(() => Nav.NavigateTo($"/lop-hoc/{b.LopHocId}"))"
+                                        @onmouseenter="e => _hover = new Hover(b, e.ClientX, e.ClientY)"
+                                        @onmousemove="e => _hover = new Hover(b, e.ClientX, e.ClientY)"
+                                        @onmouseleave="() => _hover = null"
+                                        class="absolute overflow-hidden rounded-md border border-white/70 px-1 py-0.5 text-left text-white shadow-sm transition hover:z-10 hover:brightness-95 hover:ring-2 hover:ring-slate-400"
+                                        style="@StyleBuoi(v)">
+                                    <div class="flex items-center gap-1 text-[10px] font-semibold leading-tight">
+                                        <span>@Format.Gio(VnTime(b.NgayGio))</span>
+                                        @if (!string.IsNullOrEmpty(b.Phong))
+                                        {
+                                            <span class="rounded bg-white/25 px-1 leading-none">@b.Phong</span>
+                                        }
+                                    </div>
+                                    <div class="truncate text-[10px] leading-tight">@(string.IsNullOrEmpty(b.LopHoc?.Ten) ? "Lớp" : b.LopHoc.Ten)</div>
+                                    @if (!hep && v.HeightPx > 46 && !string.IsNullOrEmpty(b.LopHoc?.GiaoVien?.HoTen))
+                                    {
+                                        <div class="truncate text-[9px] leading-tight opacity-90">@b.LopHoc.GiaoVien.HoTen</div>
+                                    }
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (!_loading && _buois.Count == 0)
+    {
+        <p class="mt-4 text-center text-sm text-slate-400">Không có buổi học trong tuần này.</p>
+    }
+
+    @if (_hover is not null)
+    {
+        // Thẻ tóm tắt lớp hiện khi rê chuột vào một buổi học.
+        var b = _hover.B;
+        var start = VnTime(b.NgayGio);
+        var end = start.AddMinutes(ThoiLuong(b));
+        <div class="pointer-events-none fixed z-50 rounded-xl border border-slate-200 bg-white p-3.5 shadow-xl"
+             style="@StyleHover(_hover)">
+            <div class="flex items-start gap-2">
+                <span class="mt-1 h-3 w-3 shrink-0 rounded-full" style="@($"background-color: {MauLop(b.LopHocId.ToString())}")"></span>
+                <div class="min-w-0">
+                    <div class="font-semibold text-slate-800">@(string.IsNullOrEmpty(b.LopHoc?.Ten) ? "Lớp học" : b.LopHoc.Ten)</div>
+                    @if (b.LopHoc?.KhoaHoc is { } khoa)
+                    {
+                        <div class="text-xs text-slate-500">
+                            @khoa.Ten@(string.IsNullOrEmpty(khoa.CapDo) ? "" : $" · {khoa.CapDo}")
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="mt-2.5 space-y-1.5 text-xs text-slate-600">
+                <div class="flex items-center gap-2">
+                    <span class="w-4 text-center">🕐</span>
+                    <span>
+                        @Format.Gio(start) – @Format.Gio(end) · @NgayNgan(start)
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-4 text-center">🏫</span>
+                    <span>Phòng @(string.IsNullOrEmpty(b.Phong) ? "—" : b.Phong)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-4 text-center">👩‍🏫</span>
+                    @if (b.GiaoVienThay is not null)
+                    {
+                        <span class="text-orange-600">@b.GiaoVienThay.HoTen (dạy thay)</span>
+                    }
+                    else
+                    {
+                        <span>@(string.IsNullOrEmpty(b.LopHoc?.GiaoVien?.HoTen) ? "Chưa gán giáo viên" : b.LopHoc.GiaoVien.HoTen)</span>
+                    }
+                </div>
+                @if (!string.IsNullOrEmpty(b.LopHoc?.QuanLy?.HoTen))
+                {
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 text-center">📋</span>
+                        <span>QL: @b.LopHoc.QuanLy.HoTen</span>
+                    </div>
+                }
+            </div>
+
+            <div class="mt-2.5 flex items-center justify-between">
+                <Badge Tt="@b.TrangThai" />
+                <span class="text-[11px] text-slate-400">Nhấp để mở lớp</span>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private const int GioBatDau = 7; // 07:00
+    private const int GioKetThuc = 22; // 22:00
+    private const int PxGio = 56; // chiều cao 1 giờ (px)
+    private const int ChieuCaoLuoi = (GioKetThuc - GioBatDau) * PxGio;
+    private static readonly string[] ThuNgan = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+    private static readonly string[] BangMau = ["#2563eb", "#059669", "#d97706", "#7c3aed", "#db2777", "#0891b2", "#dc2626", "#4f46e5"];
+    private static readonly int[] GioLabels = Enumerable.Range(GioBatDau, GioKetThuc - GioBatDau).ToArray();
+    private static readonly TimeSpan Vn = TimeSpan.FromHours(7);
+
+    private static string MauLop(string id)
+    {
+        uint h = 0;
+        foreach (var c in id) h = unchecked(h * 31 + c);
+        return BangMau[h % BangMau.Length];
+    }
+
+    private static DateTimeOffset VnTime(DateTimeOffset d) => d.ToOffset(Vn);
+
+    private static int ThoiLuong(BuoiHoc b) => b.ThoiLuong is null or 0 ? 90 : b.ThoiLuong.Value;
+
+    // Vị trí hiển thị 1 buổi sau khi xếp chống chồng giờ.
+    private sealed record ViTri(BuoiHoc B, double TopPx, double HeightPx, int Col, int Cols);
+
+    private sealed class SuKien(BuoiHoc b, int batDau, int ketThuc)
+    {
+        public BuoiHoc B { get; } = b;
+        public int BatDau { get; } = batDau;
+        public int KetThuc { get; } = ketThuc;
+        public int Col { get; set; }
+    }
+
+    private sealed record Hover(BuoiHoc B, double X, double Y);
+
+    // XepChong chia các buổi trùng giờ thành cột cạnh nhau (như Google Calendar).
+    // Thuật toán: gom thành cụm các buổi chồng lấn nhau, trong mỗi cụm gán cột theo
+    // kiểu "phân hoạch khoảng" (greedy), bề rộng mỗi buổi = 1/số-cột của cụm.
+    private static List<ViTri> XepChong(List<BuoiHoc> buois)
+    {
+        var evs = buois
+            .Select(b =>
+            {
+                var d = VnTime(b.NgayGio);
+                var batDau = d.Hour * 60 + d.Minute;
+                return new SuKien(b, batDau, batDau + ThoiLuong(b));
+            })
+            .OrderBy(e => e.BatDau).ThenBy(e => e.KetThuc)
+            .ToList();
+
+        var dauRa = new List<ViTri>();
+        var cum = new List<SuKien>();
+        var colEnds = new List<int>(); // thời điểm kết thúc của buổi cuối trong mỗi cột
+        var cumEnd = -1;
+
+        void Flush()
+        {
+            var cols = colEnds.Count;
+            foreach (var e in cum)
+            {
+                var top = (e.BatDau - GioBatDau * 60) / 60.0 * PxGio;
+                var height = Math.Max((e.KetThuc - e.BatDau) / 60.0 * PxGio, 22);
+                dauRa.Add(new ViTri(e.B, Math.Max(top, 0), height, e.Col, cols));
+            }
+            cum = [];
+            colEnds = [];
+            cumEnd = -1;
+        }
+
+        foreach (var e in evs)
+        {
+            if (cum.Count > 0 && e.BatDau >= cumEnd) Flush(); // không còn chồng cụm cũ
+            var datCot = false;
+            for (var c = 0; c < colEnds.Count; c++)
+            {
+                if (colEnds[c] <= e.BatDau)
+                {
+                    e.Col = c;
+                    colEnds[c] = e.KetThuc;
+                    datCot = true;
+                    break;
+                }
+            }
+            if (!datCot)
+            {
+                e.Col = colEnds.Count;
+                colEnds.Add(e.KetThuc);
+            }
+            cumEnd = Math.Max(cumEnd, e.KetThuc);
+            cum.Add(e);
+        }
+        Flush();
+        return dauRa;
+    }
+
+    // Thứ Hai đầu tuần của tuần hiện tại + offset tuần (00:00 giờ Việt Nam).
+    private static DateTimeOffset DauTuan(int offset)
+    {
+        var d = DateTimeOffset.UtcNow.ToOffset(Vn);
+        var dow = ((int)d.DayOfWeek + 6) % 7; // T2 = 0
+        return new DateTimeOffset(d.Year, d.Month, d.Day, 0, 0, 0, Vn).AddDays(-dow + offset * 7);
+    }
+
+    private static string Iso(DateTimeOffset d) => d.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fffZ", CultureInfo.InvariantCulture);
+
+    private int _offset;
+    private DateTimeOffset _batDau = DauTuan(0);
+    private DateTimeOffset KetThuc => _batDau.AddDays(7);
+    private List<BuoiHoc> _buois = [];
+    private List<NguoiDung> _gvs = [];
+    private string _gvFilter = "";
+    private List<NguoiDung> _qls = [];
+    private string _qlFilter = "";
+    private bool _loading = true;
+    private Hover? _hover;
+
+    // Backend tự scope dữ liệu theo vai trò. Chỉ các vai trò "xem tất cả"
+    // (admin, lễ tân/kế toán, sale) mới cần bộ lọc; quản lý/GV thấy sẵn lớp của họ.
+    private bool XemTatCa => Auth.CoVaiTro(Roles.Admin, Roles.LeTanKeToan, Roles.Sale);
+    private bool LaQuanLy => !XemTatCa && Auth.CoVaiTro(Roles.QuanLy);
+
+    private string NhanTuan
+    {
+        get
+        {
+            var cuoi = KetThuc.AddDays(-1);
+            return $"{Dm(_batDau)} – {Dm(cuoi)}/{cuoi.Year}";
+        }
+    }
+
+    private static string Dm(DateTimeOffset d) => d.ToString("dd/MM", CultureInfo.InvariantCulture);
+
+    private static bool LaHomNay(DateTimeOffset d) => d.Date == DateTimeOffset.UtcNow.ToOffset(Vn).Date;
+
+    // Như toLocaleDateString("vi-VN", { weekday: "short", day: "2-digit", month: "2-digit" }).
+    private static string NgayNgan(DateTimeOffset d)
+    {
+        var thu = d.DayOfWeek == DayOfWeek.Sunday ? "CN" : $"Thứ {(int)d.DayOfWeek + 1}";
+        return $"{thu}, {Dm(d)}";
+    }
+
+    private List<BuoiHoc>[] TheoNgay()
+    {
+        // Nhóm buổi theo ngày trong tuần (0=T2..6=CN).
+        var arr = Enumerable.Range(0, 7).Select(_ => new List<BuoiHoc>()).ToArray();
+        foreach (var b in _buois) arr[((int)VnTime(b.NgayGio).DayOfWeek + 6) % 7].Add(b);
+        return arr;
+    }
+
+    private static string StyleBuoi(ViTri v)
+    {
+        const int gap = 2;
+        var huy = v.B.TrangThai == "huy";
+        return FormattableString.Invariant(
+            $"top: {v.TopPx}px; height: {v.HeightPx}px; left: calc({(double)v.Col / v.Cols * 100}% + {gap}px); width: calc({100.0 / v.Cols}% - {gap * 2}px); background-color: {MauLop(v.B.LopHocId.ToString())}; opacity: {(huy ? 0.45 : 1)}; text-decoration: {(huy ? "line-through" : "none")}");
+    }
+
+    // Giữ thẻ trong màn hình bằng CSS min(), thay cho đọc window.innerWidth/innerHeight.
+    private static string StyleHover(Hover h) =>
+        FormattableString.Invariant($"left: min({h.X + 14}px, calc(100vw - 272px)); top: min({h.Y + 14}px, calc(100vh - 180px)); width: 264px");
+
+    protected override async Task OnInitializedAsync()
+    {
+        var tai = Tai();
+        if (XemTatCa) await Task.WhenAll(tai, TaiGv(), TaiQl());
+        else await tai;
+    }
+
+    private async Task TaiGv() => _gvs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=giao_vien") ?? _gvs;
+    private async Task TaiQl() => _qls = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=quan_ly") ?? _qls;
+
+    private async Task Tai()
+    {
+        _loading = true;
+        var gv = XemTatCa ? _gvFilter : "";
+        var ql = XemTatCa ? _qlFilter : "";
+        try
+        {
+            var r = await Api.Get<List<BuoiHoc>>("/buoi-hoc" + ApiClient.Qs(("giao_vien_id", gv), ("quan_ly_id", ql), ("tu", Iso(_batDau)), ("den", Iso(KetThuc))));
+            _buois = r.Data ?? [];
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            // Bản cũ không báo lỗi tải lịch.
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private Task DoiTuan(int offset)
+    {
+        // Bấm "Hôm nay" khi đang ở tuần này: state không đổi nên bản cũ không tải lại.
+        if (offset == _offset) return Task.CompletedTask;
+        _offset = offset;
+        _batDau = DauTuan(offset);
+        _hover = null;
+        return Tai();
+    }
+
+    private Task DoiQl(string v)
+    {
+        _qlFilter = v;
+        return Tai();
+    }
+
+    private Task DoiGv(string v)
+    {
+        _gvFilter = v;
+        return Tai();
+    }
+}

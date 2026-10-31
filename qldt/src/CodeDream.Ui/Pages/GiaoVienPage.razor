@@ -1,0 +1,138 @@
+@page "/giao-vien"
+@inject IJSRuntime JS
+
+<div>
+    <div class="mb-4 flex items-center justify-between">
+        <div>
+            <h1 class="text-xl font-bold text-slate-800">Thông tin giáo viên</h1>
+            <p class="text-sm text-slate-500">Danh sách giáo viên và số lớp đang phụ trách.</p>
+        </div>
+        @if (QuanTri)
+        {
+            <Button OnClick="() => _moTao = true">+ Thêm giáo viên</Button>
+        }
+    </div>
+
+    <div class="mb-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+        <Card>
+            <div class="text-sm text-slate-500">Tổng giáo viên</div>
+            <div class="mt-1 text-2xl font-bold text-slate-800">@_ds.Count</div>
+        </Card>
+        <Card>
+            <div class="text-sm text-slate-500">Đang phụ trách lớp</div>
+            <div class="mt-1 text-2xl font-bold text-slate-800">@_ds.Count(g => g.SoLopDangDay > 0)</div>
+        </Card>
+    </div>
+
+    @if (!string.IsNullOrEmpty(_loi))
+    {
+        <div class="mb-4"><ErrorText Text="@_loi" /></div>
+    }
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Chưa có giáo viên nào.</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr>
+                    <Th>Họ tên</Th>
+                    <Th>Điện thoại</Th>
+                    <Th>Email</Th>
+                    <Th Class="text-right">Số lớp đang dạy</Th>
+                    @if (QuanTri)
+                    {
+                        <Th Class="text-right">Đơn giá/buổi</Th>
+                    }
+                    <Th>Trạng thái</Th>
+                    @if (QuanTri)
+                    {
+                        <Th></Th>
+                    }
+                </tr>
+            </Head>
+            <ChildContent>
+                @foreach (var g in _ds)
+                {
+                    <tr @key="g.Id" class="hover:bg-slate-50">
+                        <Td Class="font-medium text-slate-800">@g.HoTen</Td>
+                        <Td>@Format.Gach(g.SoDienThoai)</Td>
+                        <Td>@Format.Gach(g.Email)</Td>
+                        <Td Class="text-right">@g.SoLopDangDay</Td>
+                        @if (QuanTri)
+                        {
+                            <Td Class="text-right">@Format.Tien((decimal)g.LuongMoiBuoi)</Td>
+                        }
+                        <Td><Badge Tt="@g.TrangThai" /></Td>
+                        @if (QuanTri)
+                        {
+                            <Td Class="text-right">
+                                <div class="flex justify-end gap-2">
+                                    <Button Variant="secondary" OnClick="() => _sua = g">Sửa</Button>
+                                    <Button Variant="danger" OnClick="() => Xoa(g)">Xóa</Button>
+                                </div>
+                            </Td>
+                        }
+                    </tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+
+    @if (_moTao)
+    {
+        <TaoGVModal OnClose="() => _moTao = false" OnDone="Tai" />
+    }
+    @if (_sua is { } sua)
+    {
+        <SuaGVModal Gv="sua" OnClose="() => _sua = null" OnDone="Tai" />
+    }
+</div>
+
+@code {
+    private List<GiaoVienChiTiet> _ds = [];
+    private bool _loading = true;
+    private bool _moTao;
+    private GiaoVienChiTiet? _sua;
+    private string _loi = "";
+
+    // Chỉ Admin được xem đơn giá & CRUD giáo viên.
+    private bool QuanTri => Auth.CoVaiTro(Roles.Admin);
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            _ds = (await Api.Get<List<GiaoVienChiTiet>>("/giao-vien")).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task Xoa(GiaoVienChiTiet g)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa giáo viên \"{g.HoTen}\"?")) return;
+        _loi = "";
+        try
+        {
+            await Api.Del($"/giao-vien/{g.Id}");
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+    }
+}

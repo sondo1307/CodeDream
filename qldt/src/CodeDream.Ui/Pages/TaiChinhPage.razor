@@ -1,0 +1,45 @@
+@page "/tai-chinh"
+
+<div>
+    <h1 class="mb-1 text-xl font-bold text-slate-800">Chi &amp; Thu</h1>
+    <p class="mb-4 text-sm text-slate-500">Báo cáo tài chính của trung tâm theo tháng.</p>
+
+    <div class="mb-5 flex gap-1 overflow-x-auto border-b border-slate-200">
+        @foreach (var (k, label) in Tabs)
+        {
+            <button @key="k" @onclick="() => _tab = k"
+                    class="whitespace-nowrap px-4 py-2 text-sm font-medium @(_tab == k ? "border-b-2 border-brand text-brand" : "text-slate-500")">
+                @label
+            </button>
+        }
+    </div>
+
+    @if (_tab == "tong_quan")
+    {
+        <TaiChinhTongQuanTab />
+    }
+    @if (_tab == "thu")
+    {
+        <TaiChinhThuTab />
+    }
+    @if (_tab == "chi")
+    {
+        <LuongNhanVienTab />
+    }
+    @if (_tab == "cong_no")
+    {
+        <BangCongNo />
+    }
+</div>
+
+@code {
+    private static readonly (string K, string Label)[] Tabs =
+    [
+        ("tong_quan", "Tổng quan"),
+        ("thu", "Thu"),
+        ("chi", "Lương nhân viên"),
+        ("cong_no", "Công nợ"),
+    ];
+
+    private string _tab = "tong_quan";
+}

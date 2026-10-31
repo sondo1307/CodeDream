@@ -1,0 +1,53 @@
+<Modal OnClose="OnClose" Title="Ghi danh học viên">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_chon == "")">Ghi danh</Button>
+    </Footer>
+    <ChildContent>
+        <Select Label="Chọn học viên" @bind-Value="_chon">
+            <option value="">— Chọn —</option>
+            @foreach (var h in _hvs)
+            {
+                <option @key="h.Id" value="@h.Id">@h.HoTen@(string.IsNullOrEmpty(h.SoDienThoai) ? "" : $" ({h.SoDienThoai})")</option>
+            }
+        </Select>
+        @if (_loi != "")
+        {
+            <p class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">@_loi</p>
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public string LopId { get; set; } = "";
+    [Parameter, EditorRequired] public List<GhiDanh> DangCo { get; set; } = [];
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private List<HocVien> _hvs = [];
+    private string _chon = "";
+    private string _loi = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var ds = await Api.DsHoacNull<HocVien>("/hoc-vien" + ApiClient.Qs(("kich_thuoc", 200)));
+        if (ds is null) return;
+        var daCoIds = DangCo.Select(g => g.HocVienId).ToHashSet();
+        _hvs = ds.Where(h => !daCoIds.Contains(h.Id)).ToList();
+    }
+
+    private async Task Submit()
+    {
+        _loi = "";
+        try
+        {
+            await Api.Post("/ghi-danh", new { hoc_vien_id = _chon, lop_hoc_id = LopId });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+    }
+}

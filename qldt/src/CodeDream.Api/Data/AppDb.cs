@@ -1,0 +1,356 @@
+using System.Linq.Expressions;
+using System.Text;
+using System.Text.Json;
+using CodeDream.Api.Infrastructure;
+using CodeDream.Shared.Models;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+
+namespace CodeDream.Api.Data;
+
+/// <summary>
+/// EF Core ánh xạ đúng lược đồ PostgreSQL sẵn có (bảng/cột snake_case, xóa mềm qua deleted_at,
+/// timestamptz đọc ra theo giờ Việt Nam).
+/// </summary>
+public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
+{
+    public DbSet<VaiTro> VaiTros => Set<VaiTro>();
+    public DbSet<NguoiDung> NguoiDungs => Set<NguoiDung>();
+    public DbSet<HocVien> HocViens => Set<HocVien>();
+    public DbSet<PhuHuynh> PhuHuynhs => Set<PhuHuynh>();
+    public DbSet<KhoaHoc> KhoaHocs => Set<KhoaHoc>();
+    public DbSet<LopHoc> LopHocs => Set<LopHoc>();
+    public DbSet<BuoiHoc> BuoiHocs => Set<BuoiHoc>();
+    public DbSet<GhiDanh> GhiDanhs => Set<GhiDanh>();
+    public DbSet<DiemDanh> DiemDanhs => Set<DiemDanh>();
+    public DbSet<ThanhToan> ThanhToans => Set<ThanhToan>();
+    public DbSet<BaiTapDanhGia> BaiTapDanhGias => Set<BaiTapDanhGia>();
+    public DbSet<Lead> Leads => Set<Lead>();
+    public DbSet<ThongBao> ThongBaos => Set<ThongBao>();
+    public DbSet<ThietBi> ThietBis => Set<ThietBi>();
+    public DbSet<DonBaoNghi> DonBaoNghis => Set<DonBaoNghi>();
+    public DbSet<XacNhanLuong> XacNhanLuongs => Set<XacNhanLuong>();
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder b)
+    {
+        b.Properties<DateTimeOffset>().HaveConversion<VnTimeConverter>();
+    }
+
+    private class VnTimeConverter() : ValueConverter<DateTimeOffset, DateTimeOffset>(
+        v => v.ToUniversalTime(), v => v.ToOffset(TimeSpan.FromHours(7)));
+
+    protected override void OnModelCreating(ModelBuilder m)
+    {
+        Entity<VaiTro>(m, "vai_tro", e =>
+        {
+            e.Property(x => x.Ma).HasMaxLength(50);
+            e.Property(x => x.Ten).HasMaxLength(100);
+            e.Property(x => x.MoTa).HasMaxLength(255);
+            e.Property(x => x.Quyen).HasColumnType("jsonb").HasConversion(JsonConverter<List<string>>(), JsonComparer<List<string>>());
+            e.Property(x => x.HeThong).HasDefaultValue(false);
+            e.HasIndex(x => x.Ma).IsUnique();
+        });
+
+        Entity<NguoiDung>(m, "nguoi_dung", e =>
+        {
+            e.Property(x => x.HoTen).HasMaxLength(150);
+            e.Property(x => x.SoDienThoai).HasMaxLength(20);
+            e.Property(x => x.Email).HasMaxLength(150);
+            e.Property(x => x.MatKhau).HasMaxLength(255);
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(UserStatus.Active);
+            e.Property(x => x.LuongMoiBuoi).HasColumnType("numeric(12,2)").HasDefaultValue(0m);
+            e.HasIndex(x => x.SoDienThoai).IsUnique();
+            e.HasIndex(x => x.Email);
+            e.HasIndex(x => x.TrangThai);
+            e.HasMany(x => x.VaiTros).WithMany(x => x.NguoiDungs).UsingEntity("nguoidung_vaitro",
+                l => l.HasOne(typeof(VaiTro)).WithMany().HasForeignKey("vai_tro_id"),
+                r => r.HasOne(typeof(NguoiDung)).WithMany().HasForeignKey("nguoi_dung_id"),
+                j => j.HasKey("nguoi_dung_id", "vai_tro_id"));
+        });
+
+        Entity<HocVien>(m, "hoc_vien", e =>
+        {
+            e.Property(x => x.HoTen).HasMaxLength(150);
+            e.Property(x => x.GioiTinh).HasMaxLength(10);
+            e.Property(x => x.Truong).HasMaxLength(200);
+            e.Property(x => x.SoDienThoai).HasMaxLength(20);
+            e.Property(x => x.Email).HasMaxLength(150);
+            e.Property(x => x.TaiKhoanOj).HasMaxLength(100);
+            e.Property(x => x.GhiChu).HasColumnType("text");
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(HocVienStatus.TiemNang);
+            e.HasIndex(x => x.HoTen);
+            e.HasIndex(x => x.SoDienThoai);
+            e.HasIndex(x => x.Email);
+            e.HasIndex(x => x.TrangThai);
+            e.HasIndex(x => x.UserId);
+            e.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId);
+            e.HasMany(x => x.PhuHuynhs).WithMany(x => x.HocViens).UsingEntity("hocvien_phuhuynh",
+                l => l.HasOne(typeof(PhuHuynh)).WithMany().HasForeignKey("phu_huynh_id"),
+                r => r.HasOne(typeof(HocVien)).WithMany().HasForeignKey("hoc_vien_id"),
+                j => j.HasKey("hoc_vien_id", "phu_huynh_id"));
+        });
+
+        Entity<PhuHuynh>(m, "phu_huynh", e =>
+        {
+            e.Property(x => x.HoTen).HasMaxLength(150);
+            e.Property(x => x.SoDienThoai).HasMaxLength(20);
+            e.Property(x => x.Email).HasMaxLength(150);
+            e.Property(x => x.QuanHe).HasMaxLength(50);
+            e.HasIndex(x => x.SoDienThoai);
+            e.HasIndex(x => x.UserId);
+            e.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId);
+        });
+
+        Entity<KhoaHoc>(m, "khoa_hoc", e =>
+        {
+            e.Property(x => x.Ten).HasMaxLength(200);
+            e.Property(x => x.Mon).HasMaxLength(100);
+            e.Property(x => x.CapDo).HasMaxLength(50);
+            e.Property(x => x.SoBuoi).HasDefaultValue(0);
+            e.Property(x => x.HocPhi).HasColumnType("numeric(12,2)").HasDefaultValue(0m);
+            e.Property(x => x.MoTa).HasColumnType("text");
+            e.Property(x => x.KichHoat).HasDefaultValue(true);
+            e.HasIndex(x => x.Ten);
+        });
+
+        Entity<LopHoc>(m, "lop_hoc", e =>
+        {
+            e.Property(x => x.Ten).HasMaxLength(200);
+            e.Property(x => x.HinhThuc).HasMaxLength(20).HasDefaultValue(HinhThuc.Offline);
+            e.Property(x => x.Phong).HasMaxLength(50);
+            e.Property(x => x.LinkHoc).HasMaxLength(500);
+            e.Property(x => x.SiSoToiDa).HasDefaultValue(0);
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(LopStatus.SapMo);
+            e.Property(x => x.Lich).HasColumnType("jsonb").HasConversion(JsonConverter<List<KhungLich>>(), JsonComparer<List<KhungLich>>());
+            e.HasIndex(x => x.KhoaHocId);
+            e.HasIndex(x => x.GiaoVienId);
+            e.HasIndex(x => x.QuanLyId);
+            e.HasIndex(x => x.TrangThai);
+            e.HasOne(x => x.KhoaHoc).WithMany(x => x.LopHocs).HasForeignKey(x => x.KhoaHocId);
+            e.HasOne(x => x.GiaoVien).WithMany().HasForeignKey(x => x.GiaoVienId);
+            e.HasOne(x => x.QuanLy).WithMany().HasForeignKey(x => x.QuanLyId);
+        });
+
+        Entity<BuoiHoc>(m, "buoi_hoc", e =>
+        {
+            e.Property(x => x.ThoiLuong).HasDefaultValue(90);
+            e.Property(x => x.NoiDung).HasColumnType("text");
+            e.Property(x => x.Phong).HasMaxLength(50);
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(BuoiStatus.TheoKeHoach);
+            e.HasIndex(x => x.LopHocId);
+            e.HasIndex(x => x.NgayGio);
+            e.HasIndex(x => x.TrangThai);
+            e.HasIndex(x => x.GiaoVienThayId);
+            e.HasOne(x => x.LopHoc).WithMany(x => x.BuoiHocs).HasForeignKey(x => x.LopHocId);
+            e.HasOne(x => x.GiaoVienThay).WithMany().HasForeignKey(x => x.GiaoVienThayId);
+        });
+
+        Entity<GhiDanh>(m, "ghi_danh", e =>
+        {
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(GhiDanhStatus.DangHoc);
+            e.Property(x => x.GhiChu).HasColumnType("text");
+            e.HasIndex(x => new { x.HocVienId, x.LopHocId }).IsUnique().HasDatabaseName("idx_ghidanh_hv_lop");
+            e.HasIndex(x => x.TrangThai);
+            e.HasOne(x => x.HocVien).WithMany(x => x.GhiDanhs).HasForeignKey(x => x.HocVienId);
+            e.HasOne(x => x.LopHoc).WithMany(x => x.GhiDanhs).HasForeignKey(x => x.LopHocId);
+        });
+
+        Entity<DiemDanh>(m, "diem_danh", e =>
+        {
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(DiemDanhStatus.CoMat);
+            e.Property(x => x.GhiChu).HasColumnType("text");
+            e.HasIndex(x => new { x.BuoiHocId, x.HocVienId }).IsUnique().HasDatabaseName("idx_diemdanh_buoi_hv");
+            e.HasIndex(x => x.TrangThai);
+            e.HasOne(x => x.BuoiHoc).WithMany(x => x.DiemDanhs).HasForeignKey(x => x.BuoiHocId);
+            e.HasOne(x => x.HocVien).WithMany().HasForeignKey(x => x.HocVienId);
+        });
+
+        Entity<ThanhToan>(m, "thanh_toan", e =>
+        {
+            e.Property(x => x.SoTien).HasColumnType("numeric(12,2)");
+            e.Property(x => x.PhuongThuc).HasMaxLength(20);
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(ThanhToanStatus.DaThanhToan);
+            e.Property(x => x.MaGiaoDich).HasMaxLength(100);
+            e.Property(x => x.GhiChu).HasColumnType("text");
+            e.HasIndex(x => x.GhiDanhId);
+            e.HasIndex(x => x.Ngay);
+            e.HasIndex(x => x.TrangThai);
+            e.HasOne(x => x.GhiDanh).WithMany(x => x.ThanhToans).HasForeignKey(x => x.GhiDanhId);
+        });
+
+        Entity<BaiTapDanhGia>(m, "bai_tap_danh_gia", e =>
+        {
+            e.Property(x => x.Loai).HasMaxLength(20);
+            e.Property(x => x.TieuDe).HasMaxLength(200);
+            e.Property(x => x.NoiDung).HasColumnType("text");
+            e.Property(x => x.Diem).HasColumnType("numeric(5,2)");
+            e.Property(x => x.Link).HasMaxLength(500);
+            e.Property(x => x.DaNop).HasDefaultValue(false);
+            e.HasIndex(x => x.HocVienId);
+            e.HasIndex(x => x.LopHocId);
+            e.HasIndex(x => x.BuoiHocId);
+            e.HasIndex(x => x.Loai);
+            e.HasOne(x => x.HocVien).WithMany().HasForeignKey(x => x.HocVienId);
+            e.HasOne(x => x.LopHoc).WithMany().HasForeignKey(x => x.LopHocId);
+        });
+
+        Entity<Lead>(m, "lead", e =>
+        {
+            e.Property(x => x.Ten).HasMaxLength(150);
+            e.Property(x => x.SoDienThoai).HasMaxLength(20);
+            e.Property(x => x.Email).HasMaxLength(150);
+            e.Property(x => x.Nguon).HasMaxLength(30);
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(LeadStatus.Moi);
+            e.Property(x => x.GhiChu).HasColumnType("text");
+            e.Property(x => x.QuanTam).HasMaxLength(200);
+            e.HasIndex(x => x.Ten);
+            e.HasIndex(x => x.SoDienThoai);
+            e.HasIndex(x => x.Nguon);
+            e.HasIndex(x => x.TrangThai);
+            e.HasIndex(x => x.SaleId);
+            e.HasOne(x => x.Sale).WithMany().HasForeignKey(x => x.SaleId);
+        });
+
+        Entity<ThongBao>(m, "thong_bao", e =>
+        {
+            e.Property(x => x.Loai).HasMaxLength(20);
+            e.Property(x => x.TieuDe).HasMaxLength(200);
+            e.Property(x => x.NoiDung).HasColumnType("text");
+            e.Property(x => x.TrangThai).HasMaxLength(10).HasDefaultValue(LoaiThongBao.ChuaDoc);
+            e.Property(x => x.DuLieu).HasColumnType("jsonb");
+            e.HasIndex(x => x.NguoiNhanId);
+            e.HasIndex(x => x.Loai);
+            e.HasIndex(x => x.TrangThai);
+            e.HasOne(x => x.NguoiNhan).WithMany().HasForeignKey(x => x.NguoiNhanId);
+        });
+
+        Entity<ThietBi>(m, "thiet_bi", e =>
+        {
+            e.Property(x => x.FcmToken).HasMaxLength(500);
+            e.Property(x => x.NenTang).HasMaxLength(20);
+            e.HasIndex(x => x.NguoiDungId);
+            e.HasIndex(x => x.FcmToken).IsUnique();
+        });
+
+        Entity<DonBaoNghi>(m, "don_bao_nghi", e =>
+        {
+            e.Property(x => x.LyDo).HasColumnType("text");
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(BaoNghiStatus.ChoDuyet);
+            e.HasIndex(x => x.HocVienId);
+            e.HasIndex(x => x.BuoiHocId);
+            e.HasIndex(x => x.TrangThai);
+            e.HasOne(x => x.HocVien).WithMany().HasForeignKey(x => x.HocVienId);
+            e.HasOne(x => x.BuoiHoc).WithMany().HasForeignKey(x => x.BuoiHocId);
+        });
+
+        Entity<XacNhanLuong>(m, "xac_nhan_luong", e =>
+        {
+            e.Property(x => x.Thang).HasMaxLength(7);
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(XacNhanStatus.DaXacNhan);
+            e.Property(x => x.LuongTinh).HasColumnType("numeric(12,2)");
+            e.Property(x => x.NoiDung).HasColumnType("text");
+            e.Property(x => x.DaXem).HasDefaultValue(false);
+            e.HasIndex(x => new { x.NguoiDungId, x.Thang }).IsUnique().HasDatabaseName("idx_xacnhan_nd_thang");
+            e.HasIndex(x => x.TrangThai);
+            e.HasIndex(x => x.DaXem);
+            e.HasOne(x => x.NguoiDung).WithMany().HasForeignKey(x => x.NguoiDungId);
+        });
+
+        // Tên cột & chỉ mục snake_case theo quy ước lược đồ sẵn có.
+        foreach (var entity in m.Model.GetEntityTypes())
+        {
+            foreach (var p in entity.GetProperties()) p.SetColumnName(SnakeCase(p.Name));
+            foreach (var ix in entity.GetIndexes().Where(i => i.GetDatabaseName()?.StartsWith("idx_") != true))
+                ix.SetDatabaseName($"idx_{entity.GetTableName()}_{string.Join("_", ix.Properties.Select(p => SnakeCase(p.Name)))}");
+        }
+    }
+
+    private static void Entity<T>(ModelBuilder m, string table, Action<EntityTypeBuilder<T>> config) where T : Base
+    {
+        var e = m.Entity<T>();
+        e.ToTable(table);
+        e.Property(x => x.Id).ValueGeneratedNever();
+        e.HasIndex(x => x.DeletedAt);
+        e.HasQueryFilter(x => x.DeletedAt == null);
+        config(e);
+    }
+
+    private static ValueConverter<TList?, string?> JsonConverter<TList>() where TList : class => new(
+        v => JsonSerializer.Serialize(v, CodeDream.Shared.Json.Options),
+        v => JsonSerializer.Deserialize<TList>(v!, CodeDream.Shared.Json.Options));
+
+    private static ValueComparer<TList?> JsonComparer<TList>() where TList : class => new(
+        (a, b) => JsonSerializer.Serialize(a, CodeDream.Shared.Json.Options) == JsonSerializer.Serialize(b, CodeDream.Shared.Json.Options),
+        v => JsonSerializer.Serialize(v, CodeDream.Shared.Json.Options).GetHashCode(),
+        v => JsonSerializer.Deserialize<TList>(JsonSerializer.Serialize(v, CodeDream.Shared.Json.Options), CodeDream.Shared.Json.Options));
+
+    private static string SnakeCase(string name)
+    {
+        var sb = new StringBuilder();
+        for (var i = 0; i < name.Length; i++)
+        {
+            if (char.IsUpper(name[i]) && i > 0 && name[i - 1] != '_') sb.Append('_');
+            sb.Append(char.ToLowerInvariant(name[i]));
+        }
+        return sb.ToString();
+    }
+
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        DanhDauThayDoi();
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+
+    public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken ct = default)
+    {
+        DanhDauThayDoi();
+        return base.SaveChangesAsync(acceptAllChangesOnSuccess, ct);
+    }
+
+    /// <summary>Tự sinh UUID, cập nhật mốc thời gian, và đổi Remove thành xóa mềm.</summary>
+    private void DanhDauThayDoi()
+    {
+        var now = Vn.Now;
+        foreach (var entry in ChangeTracker.Entries<Base>())
+        {
+            switch (entry.State)
+            {
+                case EntityState.Added:
+                    if (entry.Entity.Id == Guid.Empty) entry.Entity.Id = Guid.NewGuid();
+                    entry.Entity.CreatedAt = now;
+                    entry.Entity.UpdatedAt = now;
+                    break;
+                case EntityState.Modified:
+                    entry.Entity.UpdatedAt = now;
+                    break;
+                case EntityState.Deleted:
+                    entry.State = EntityState.Modified;
+                    entry.Entity.DeletedAt = now;
+                    entry.Entity.UpdatedAt = now;
+                    break;
+            }
+        }
+    }
+}
+
+public static class DbExtensions
+{
+    /// <summary>
+    /// Nạp quan hệ cha bằng truy vấn riêng (như GORM Preload). Dùng thay Include cho khóa ngoại BẮT BUỘC:
+    /// Include sinh INNER JOIN nên bản ghi con bị loại khỏi kết quả nếu cha đã xóa mềm;
+    /// ở đây bản ghi con vẫn còn, chỉ nav = null.
+    /// </summary>
+    public static async Task Preload<T, TParent>(this AppDb db, IEnumerable<T> items, Func<T, Guid> key, Action<T, TParent?> set,
+        Func<IQueryable<TParent>, IQueryable<TParent>>? query = null) where TParent : Base
+    {
+        var list = items as IReadOnlyCollection<T> ?? items.ToList();
+        var ids = list.Select(key).Distinct().ToList();
+        IQueryable<TParent> q = db.Set<TParent>().AsNoTracking();
+        if (query is not null) q = query(q);
+        var map = await q.Where(p => ids.Contains(p.Id)).ToDictionaryAsync(p => p.Id);
+        foreach (var item in list) set(item, map.GetValueOrDefault(key(item)));
+    }
+}

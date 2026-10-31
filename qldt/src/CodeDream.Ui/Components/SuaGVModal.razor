@@ -1,0 +1,77 @@
+<Modal OnClose="OnClose" Title="Sửa giáo viên">
+    <Footer>
+        <Button Variant="secondary" OnClick="OnClose">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_hoTen))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="space-y-3">
+            <Input Label="Họ tên *" @bind-Value="_hoTen" />
+            <div class="grid grid-cols-2 gap-3">
+                <Input Label="Số điện thoại" @bind-Value="_soDienThoai" />
+                <Input Label="Email" Type="email" @bind-Value="_email" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <NumberInput TValue="decimal" Label="Đơn giá/buổi (₫)" @bind-Value="_luongMoiBuoi" />
+                <Select Label="Trạng thái" @bind-Value="_trangThai">
+                    <option value="active">Hoạt động</option>
+                    <option value="locked">Khóa</option>
+                    <option value="inactive">Ngừng</option>
+                </Select>
+            </div>
+            <Input Label="Đặt lại mật khẩu (để trống nếu không đổi)" Type="password" @bind-Value="_matKhauMoi" />
+            <ErrorText Text="@_loi" />
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public GiaoVienChiTiet Gv { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private string _hoTen = "";
+    private string _soDienThoai = "";
+    private string _email = "";
+    private string _trangThai = "";
+    private decimal _luongMoiBuoi;
+    private string _matKhauMoi = "";
+    private string _loi = "";
+    private bool _luu;
+
+    protected override void OnInitialized()
+    {
+        _hoTen = Gv.HoTen;
+        _soDienThoai = Gv.SoDienThoai;
+        _email = Gv.Email;
+        _trangThai = Gv.TrangThai;
+        _luongMoiBuoi = (decimal)Gv.LuongMoiBuoi;
+    }
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            await Api.Put($"/giao-vien/{Gv.Id}", new CapNhatGiaoVienInput
+            {
+                HoTen = _hoTen,
+                SoDienThoai = _soDienThoai,
+                Email = _email,
+                TrangThai = _trangThai,
+                LuongMoiBuoi = _luongMoiBuoi,
+                MatKhauMoi = string.IsNullOrEmpty(_matKhauMoi) ? null : _matKhauMoi,
+            });
+            await OnClose.InvokeAsync();
+            _ = OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

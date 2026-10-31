@@ -1,0 +1,51 @@
+<Modal OnClose="OnClose" Title="@($"Thu học phí — {CongNo.HocVien}")">
+    <Footer>
+        <Button Variant="secondary" OnClick="OnClose">Hủy</Button>
+        <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang lưu..." : "Ghi nhận")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="space-y-3">
+            <p class="text-sm text-slate-500">Lớp: @CongNo.LopHoc · Còn nợ <span class="font-semibold text-red-600">@Format.Tien((decimal)CongNo.ConNo)</span></p>
+            <NumberInput TValue="decimal" Label="Số tiền thu (₫)" @bind-Value="_soTien" />
+            <Select Label="Phương thức" @bind-Value="_phuongThuc">
+                <option value="tien_mat">Tiền mặt</option>
+                <option value="chuyen_khoan">Chuyển khoản</option>
+                <option value="online">Online</option>
+            </Select>
+            <ErrorText Text="@_loi" />
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public CongNo CongNo { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private decimal _soTien;
+    private string _phuongThuc = "tien_mat";
+    private string _loi = "";
+    private bool _luu;
+
+    protected override void OnInitialized() => _soTien = (decimal)CongNo.ConNo;
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            await Api.Post("/thanh-toan", new GhiNhanThanhToanInput { GhiDanhId = CongNo.GhiDanhId.ToString(), SoTien = _soTien, PhuongThuc = _phuongThuc });
+            await OnClose.InvokeAsync();
+            _ = OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

@@ -1,0 +1,19 @@
+@if (SoTrang > 1)
+{
+    <div class="mt-4 flex items-center justify-between text-sm text-slate-500">
+        <span>Tổng @Tong · Trang @Trang/@SoTrang</span>
+        <div class="flex gap-2">
+            <button type="button" disabled="@(Trang <= 1)" @onclick="() => OnChange.InvokeAsync(Trang - 1)" class="rounded-lg border border-slate-300 px-3 py-1 disabled:opacity-40">Trước</button>
+            <button type="button" disabled="@(Trang >= SoTrang)" @onclick="() => OnChange.InvokeAsync(Trang + 1)" class="rounded-lg border border-slate-300 px-3 py-1 disabled:opacity-40">Sau</button>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int Trang { get; set; }
+    [Parameter] public int KichThuoc { get; set; }
+    [Parameter] public long Tong { get; set; }
+    [Parameter] public EventCallback<int> OnChange { get; set; }
+
+    private int SoTrang => (int)Math.Max(1, Math.Ceiling(Tong / (double)Math.Max(1, KichThuoc)));
+}

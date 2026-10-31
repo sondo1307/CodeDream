@@ -1,0 +1,137 @@
+<Modal OnClose="OnClose" Title="Sửa thông tin lớp học" Size="lg">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || _ten == "")">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="space-y-3">
+            <Input Label="Tên lớp *" @bind-Value="_ten" />
+            <div class="grid grid-cols-2 gap-3">
+                <Select Label="Giáo viên dạy" @bind-Value="_giaoVienId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var g in _gvs)
+                    {
+                        <option @key="g.Id" value="@g.Id">@g.HoTen</option>
+                    }
+                </Select>
+                <Select Label="Quản lý lớp" @bind-Value="_quanLyId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var q in _qls)
+                    {
+                        <option @key="q.Id" value="@q.Id">@q.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <Select Label="Hình thức học" @bind-Value="_hinhThuc">
+                    <option value="offline">Offline (tại trung tâm)</option>
+                    <option value="online">Online</option>
+                </Select>
+                @if (_hinhThuc == "online")
+                {
+                    <Input Label="Link học" @bind-Value="_linkHoc" Placeholder="https://meet.google.com/..." />
+                }
+                else
+                {
+                    <Input Label="Phòng học" @bind-Value="_phong" />
+                }
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <NumberInput TValue="int" Label="Sĩ số tối đa" @bind-Value="_siSo" />
+                <Select Label="Trạng thái" @bind-Value="_trangThai">
+                    <option value="sap_mo">Sắp mở</option>
+                    <option value="dang_hoc">Đang học</option>
+                    <option value="hoan_thanh">Hoàn thành</option>
+                    <option value="tam_dung">Tạm dừng</option>
+                </Select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <Input Label="Ngày bắt đầu" Type="date" @bind-Value="_ngayBatDau" />
+                <Input Label="Ngày kết thúc" Type="date" @bind-Value="_ngayKetThuc" />
+            </div>
+
+            <KhungLichEditor Lich="_lich">
+                <p class="mt-1 text-xs text-slate-400">Sau khi đổi lịch, bấm &quot;Sinh lịch buổi học&quot; để tạo lại buổi theo lịch mới.</p>
+            </KhungLichEditor>
+            <ErrorText Text="@_loi" />
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public LopHoc Lop { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private List<NguoiDung> _gvs = [];
+    private List<NguoiDung> _qls = [];
+    private string _ten = "";
+    private string _giaoVienId = "";
+    private string _quanLyId = "";
+    private string _hinhThuc = "offline";
+    private string _phong = "";
+    private string _linkHoc = "";
+    private int _siSo;
+    private string _trangThai = "";
+    private string _ngayBatDau = "";
+    private string _ngayKetThuc = "";
+    private List<KhungLich> _lich = [];
+    private string _loi = "";
+    private bool _luu;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _ten = Lop.Ten;
+        _giaoVienId = Lop.GiaoVienId?.ToString() ?? "";
+        _quanLyId = Lop.QuanLyId?.ToString() ?? "";
+        _hinhThuc = string.IsNullOrEmpty(Lop.HinhThuc) ? "offline" : Lop.HinhThuc;
+        _phong = Lop.Phong ?? "";
+        _linkHoc = Lop.LinkHoc ?? "";
+        _siSo = Lop.SiSoToiDa ?? 0;
+        _trangThai = Lop.TrangThai;
+        _ngayBatDau = Format.NgayInput(Lop.NgayBatDau);
+        _ngayKetThuc = Format.NgayInput(Lop.NgayKetThuc);
+        // Chép lại để bấm Hủy không làm đổi lịch của lớp đang hiển thị.
+        _lich = Lop.Lich is { Count: > 0 }
+            ? Lop.Lich.Select(k => new KhungLich { Thu = k.Thu, GioBatDau = k.GioBatDau, GioKetThuc = k.GioKetThuc }).ToList()
+            : [new KhungLich { Thu = 1, GioBatDau = "18:00", GioKetThuc = "19:30" }];
+        await Task.WhenAll(TaiGv(), TaiQl());
+    }
+
+    private async Task TaiGv() => _gvs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=giao_vien") ?? _gvs;
+    private async Task TaiQl() => _qls = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=quan_ly") ?? _qls;
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            // Chuỗi rỗng là chủ ý: "" bỏ gán GV/QL, xóa phòng/link; null = không đổi.
+            await Api.Put($"/lop-hoc/{Lop.Id}", new
+            {
+                ten = _ten,
+                giao_vien_id = _giaoVienId,
+                quan_ly_id = _quanLyId,
+                hinh_thuc = _hinhThuc,
+                phong = _phong,
+                link_hoc = _linkHoc,
+                si_so_toi_da = _siSo,
+                trang_thai = _trangThai,
+                ngay_bat_dau = Format.TuNgayInputUtc(_ngayBatDau),
+                ngay_ket_thuc = Format.TuNgayInputUtc(_ngayKetThuc),
+                lich = _lich,
+            });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

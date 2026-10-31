@@ -1,0 +1,96 @@
+@using System.Globalization
+
+<Modal OnClose="OnClose" Title="Sửa buổi học">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+                <Input Label="Ngày giờ" Type="datetime-local" @bind-Value="_ngayGio" />
+                <Input Label="Phòng" @bind-Value="_phong" />
+            </div>
+            <Select Label="Trạng thái" @bind-Value="_trangThai">
+                <option value="theo_ke_hoach">Theo kế hoạch</option>
+                <option value="da_day">Đã dạy</option>
+                <option value="day_bu">Dạy bù</option>
+                <option value="huy">Hủy</option>
+            </Select>
+            <Select Label="Giáo viên dạy thay (buổi này)" @bind-Value="_giaoVienThayId">
+                <option value="">— GV mặc định của lớp@(string.IsNullOrEmpty(GvMacDinh) ? "" : $": {GvMacDinh}") —</option>
+                @foreach (var g in _gvs)
+                {
+                    <option @key="g.Id" value="@g.Id">@g.HoTen</option>
+                }
+            </Select>
+            <label class="block">
+                <span class="mb-1 block text-sm font-medium text-slate-700">Nội dung buổi học</span>
+                <textarea class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" rows="2" @bind="_noiDung" @bind:event="oninput"></textarea>
+            </label>
+            <ErrorText Text="@_loi" />
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public BuoiHoc Buoi { get; set; } = default!;
+    [Parameter] public string? GvMacDinh { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private static readonly TimeSpan GioVn = TimeSpan.FromHours(7);
+
+    private List<NguoiDung> _gvs = [];
+    private string _ngayGio = "";
+    private string _phong = "";
+    private string _trangThai = "";
+    private string _noiDung = "";
+    private string _giaoVienThayId = "";
+    private string _loi = "";
+    private bool _luu;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // input datetime-local cần định dạng "yyyy-MM-ddTHH:mm" theo giờ địa phương.
+        _ngayGio = Buoi.NgayGio.ToOffset(GioVn).ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture);
+        _phong = Buoi.Phong ?? "";
+        _trangThai = Buoi.TrangThai;
+        _noiDung = Buoi.NoiDung ?? "";
+        _giaoVienThayId = Buoi.GiaoVienThayId?.ToString() ?? "";
+        _gvs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=giao_vien") ?? _gvs;
+    }
+
+    private DateTimeOffset? NgayGioGui() =>
+        DateTime.TryParse(_ngayGio, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+            ? new DateTimeOffset(d, GioVn)
+            : null;
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            // Chuỗi rỗng là chủ ý: giao_vien_thay_id = "" để bỏ GV dạy thay.
+            await Api.Put($"/buoi-hoc/{Buoi.Id}", new
+            {
+                ngay_gio = NgayGioGui(),
+                phong = _phong,
+                trang_thai = _trangThai,
+                noi_dung = _noiDung,
+                giao_vien_thay_id = _giaoVienThayId,
+            });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

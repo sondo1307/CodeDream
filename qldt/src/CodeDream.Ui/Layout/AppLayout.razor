@@ -1,0 +1,108 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+
+@if (_dangTai)
+{
+    <Spinner />
+}
+else if (Auth.User is { } user)
+{
+    <div class="flex min-h-screen">
+        <aside class="fixed inset-y-0 left-0 z-40 w-64 transform bg-brand-dark text-white transition-transform lg:static lg:translate-x-0 @(_moMenu ? "translate-x-0" : "-translate-x-full")">
+            <div class="flex h-16 items-center gap-2.5 border-b border-white/10 px-5">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-accent-pink to-accent-cyan text-sm font-black text-white shadow-lg">&lt;/&gt;</div>
+                <div>
+                    <div class="text-sm font-bold text-white">Code Dream</div>
+                    <div class="text-xs text-white/50">Quản lý đào tạo</div>
+                </div>
+            </div>
+            <nav class="space-y-1 p-3">
+                @foreach (var item in Menu)
+                {
+                    <a href="@item.Href.TrimStart('/')" @onclick="() => _moMenu = false"
+                       class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition @(DangMo(item.Href) ? "bg-white/15 text-white shadow-sm" : "text-white/70 hover:bg-white/10 hover:text-white")">
+                        <span class="text-base">@item.Icon</span>
+                        @item.Label
+                    </a>
+                }
+            </nav>
+        </aside>
+
+        @if (_moMenu)
+        {
+            <div class="fixed inset-0 z-30 bg-black/30 lg:hidden" @onclick="() => _moMenu = false"></div>
+        }
+
+        <div class="flex min-w-0 flex-1 flex-col">
+            <header class="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 lg:px-6">
+                <button type="button" @onclick="() => _moMenu = true" class="rounded-md p-2 text-slate-500 hover:bg-slate-100 lg:hidden">☰</button>
+                <div class="flex-1"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <div class="text-sm font-medium text-slate-700">@user.HoTen</div>
+                        <div class="text-xs text-slate-400">@string.Join(", ", user.VaiTros?.Select(v => v.Ten) ?? [])</div>
+                    </div>
+                    <button type="button" @onclick="Logout" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50">Đăng xuất</button>
+                </div>
+            </header>
+            <main class="flex-1 overflow-x-hidden p-4 lg:p-6">@Body</main>
+        </div>
+    </div>
+}
+
+@code {
+    private sealed record NavItem(string Href, string Label, string Icon, string? Module = null, string[]? Roles = null);
+
+    private static readonly NavItem[] Nav_ =
+    [
+        new("/dashboard", "Tổng quan", "📊", Modules.BaoCao),
+        new("/hoc-vien", "Học viên", "🎓", Modules.HocVien),
+        new("/khoa-hoc", "Khóa học", "📚", Modules.LopLich),
+        new("/lop-hoc", "Lớp học", "🏫", Modules.LopLich),
+        new("/lich", "Lịch dạy", "🗓️", Modules.LopLich),
+        new("/giao-vien", "Giáo viên", "👨‍🏫", Roles: [Roles.Admin, Roles.QuanLy]),
+        new("/tai-chinh", "Chi & Thu", "💰", Roles: [Roles.Admin]),
+        new("/phan-hoi-luong", "Phản hồi lương", "📨", Roles: [Roles.Admin, Roles.QuanLy]),
+        new("/hoc-phi", "Học phí & công nợ", "💰", Roles: [Roles.QuanLy]),
+        new("/crm", "CRM & Sale", "📞", Modules.Crm),
+        new("/luong-cua-toi", "Lương của tôi", "🧾", Roles: [Roles.GiaoVien, Roles.Sale]),
+        new("/noi-quy", "Nội quy & Quy trình", "📋"),
+    ];
+
+    private bool _dangTai = true;
+    private bool _moMenu;
+
+    private IEnumerable<NavItem> Menu => Nav_.Where(n =>
+        n.Roles is not null ? Auth.CoVaiTro(n.Roles) : n.Module is null || Auth.CoQuyen(n.Module, Actions.View));
+
+    private bool DangMo(string href)
+    {
+        var path = "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0];
+        return path == href || path.StartsWith(href + "/");
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Auth.Changed += OnAuthChanged;
+        Nav.LocationChanged += OnLocationChanged;
+        await Auth.EnsureLoaded();
+        _dangTai = false;
+        if (Auth.User is null) Nav.NavigateTo("/login", replace: true);
+    }
+
+    private void OnAuthChanged()
+    {
+        if (Auth.User is null) Nav.NavigateTo("/login", replace: true);
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e) => InvokeAsync(StateHasChanged);
+
+    private Task Logout() => Auth.Logout();
+
+    public void Dispose()
+    {
+        Auth.Changed -= OnAuthChanged;
+        Nav.LocationChanged -= OnLocationChanged;
+    }
+}

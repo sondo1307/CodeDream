@@ -1,0 +1,89 @@
+@page "/login"
+@layout BlankLayout
+
+<div class="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-deep via-brand-dark to-brand p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
+        <div class="mb-6 text-center">
+            <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-accent-pink to-accent-cyan text-xl font-black text-white shadow-lg">&lt;/&gt;</div>
+            <h1 class="text-xl font-bold text-slate-800">Code Dream</h1>
+            <p class="text-sm text-slate-500">Hệ thống Quản lý Đào tạo</p>
+        </div>
+
+        <form @onsubmit="OnSubmit" class="space-y-4">
+            <Input Label="Số điện thoại / Email / Tài khoản" @bind-Value="_taiKhoan" Placeholder="admin" AutoFocus Required />
+            <Input Label="Mật khẩu" Type="password" @bind-Value="_matKhau" Placeholder="••••••" Required />
+            <ErrorText Text="@_loi" />
+            <Button Type="submit" Disabled="_dangXuLy" Class="w-full">@(_dangXuLy ? "Đang đăng nhập..." : "Đăng nhập")</Button>
+        </form>
+
+        <div class="mt-6">
+            <div class="mb-2 flex items-center gap-2 text-xs text-slate-400">
+                <span class="h-px flex-1 bg-slate-200"></span>
+                Đăng nhập nhanh (test)
+                <span class="h-px flex-1 bg-slate-200"></span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+                @foreach (var a in TaiKhoanTest)
+                {
+                    <button type="button" disabled="@(_dangTest != "")" title="@($"{a.Tk} / {a.Mk}")" @onclick="() => DangNhapNhanh(a.Tk, a.Mk)"
+                            class="rounded-lg px-2 py-2 text-xs font-medium text-white transition disabled:opacity-50 @a.Mau">
+                        @(_dangTest == a.Tk ? "..." : a.Nhan)
+                    </button>
+                }
+            </div>
+            <p class="mt-2 text-center text-[11px] text-slate-400">Bấm để đăng nhập ngay với vai trò tương ứng.</p>
+        </div>
+    </div>
+</div>
+
+@code {
+    // Tài khoản test cho nhân viên.
+    private static readonly (string Nhan, string Tk, string Mk, string Mau)[] TaiKhoanTest =
+    [
+        ("Admin", "admin", "admin123", "bg-slate-700 hover:bg-slate-800"),
+        ("Quản lý", "quanly", "123456", "bg-indigo-600 hover:bg-indigo-700"),
+        ("Sale", "sale", "123456", "bg-emerald-600 hover:bg-emerald-700"),
+        ("Lễ tân / KT", "letan", "123456", "bg-amber-600 hover:bg-amber-700"),
+        ("Giáo viên", "giaovien", "123456", "bg-sky-600 hover:bg-sky-700"),
+    ];
+
+    private string _taiKhoan = "";
+    private string _matKhau = "";
+    private string _loi = "";
+    private bool _dangXuLy;
+    private string _dangTest = "";
+
+    private async Task DangNhap(string tk, string mk)
+    {
+        _loi = "";
+        try
+        {
+            await Auth.Login(tk, mk);
+            Nav.NavigateTo(Auth.TrangChinh());
+        }
+        catch (ApiError e)
+        {
+            _loi = e.Message;
+        }
+        catch (HttpRequestException)
+        {
+            _loi = "Đăng nhập thất bại";
+        }
+    }
+
+    private async Task OnSubmit()
+    {
+        _dangXuLy = true;
+        await DangNhap(_taiKhoan, _matKhau);
+        _dangXuLy = false;
+    }
+
+    private async Task DangNhapNhanh(string tk, string mk)
+    {
+        _dangTest = tk;
+        _taiKhoan = tk;
+        _matKhau = mk;
+        await DangNhap(tk, mk);
+        _dangTest = "";
+    }
+}

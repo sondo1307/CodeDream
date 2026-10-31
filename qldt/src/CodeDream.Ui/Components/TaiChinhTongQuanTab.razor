@@ -1,0 +1,87 @@
+<div>
+    <div class="mb-4 flex items-center gap-2">
+        <span class="text-sm text-slate-500">Tháng:</span>
+        <Input Type="month" Value="@_thang" ValueChanged="DoiThang" Class="w-40" />
+    </div>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_d is null)
+    {
+        <EmptyState>Không có dữ liệu.</EmptyState>
+    }
+    else
+    {
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Card>
+                <div class="text-sm text-slate-500">Thực thu trong tháng</div>
+                <div class="mt-1 text-2xl font-bold text-green-600">@Tien(_d.ThucThu)</div>
+                <div class="mt-1 text-xs text-slate-400">@_d.SoGiaoDich giao dịch</div>
+            </Card>
+            <Card>
+                <div class="text-sm text-slate-500">Chi lương giáo viên</div>
+                <div class="mt-1 text-2xl font-bold text-red-600">@Tien(_d.TongChiLuong)</div>
+                <div class="mt-1 text-xs text-slate-400">@_d.SoBuoiDay buổi đã dạy</div>
+            </Card>
+            <Card>
+                <div class="text-sm text-slate-500">Lợi nhuận ước tính</div>
+                <div class="mt-1 text-2xl font-bold @(_d.LoiNhuan >= 0 ? "text-brand" : "text-red-600")">
+                    @Tien(_d.LoiNhuan)
+                </div>
+                <div class="mt-1 text-xs text-slate-400">Thực thu − chi</div>
+            </Card>
+            <Card>
+                <div class="text-sm text-slate-500">Công nợ phải thu</div>
+                <div class="mt-1 text-2xl font-bold text-amber-600">@Tien(_d.TongCongNo)</div>
+                <div class="mt-1 text-xs text-slate-400">Học phí chưa thu</div>
+            </Card>
+        </div>
+
+        <Card Class="mt-4">
+            <h3 class="mb-3 font-semibold text-slate-700">Chi tiết tháng @_d.Thang</h3>
+            <dl class="grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+                <TaiChinhDong K="Tổng thu (đã thanh toán)" V="@Tien(_d.TongThu)" />
+                <TaiChinhDong K="Hoàn phí" V="@Tien(_d.TongHoan)" Do="true" />
+                <TaiChinhDong K="Thực thu (ròng)" V="@Tien(_d.ThucThu)" Dam="true" />
+                <TaiChinhDong K="Tổng chi (lương GV)" V="@Tien(_d.TongChi)" Do="true" />
+                <TaiChinhDong K="Lợi nhuận ước tính" V="@Tien(_d.LoiNhuan)" Dam="true" />
+                <TaiChinhDong K="Công nợ phải thu" V="@Tien(_d.TongCongNo)" />
+            </dl>
+        </Card>
+    }
+</div>
+
+@code {
+    private string _thang = Format.ThangNay();
+    private TongQuanTaiChinh? _d;
+    private bool _loading = true;
+
+    private static string Tien(double v) => Format.Tien((decimal)v);
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private Task DoiThang(string v)
+    {
+        _thang = v;
+        return Tai();
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            _d = (await Api.Get<TongQuanTaiChinh>("/bao-cao/tai-chinh" + ApiClient.Qs(("thang", _thang)))).Data;
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            // Bản cũ không báo lỗi tải báo cáo.
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

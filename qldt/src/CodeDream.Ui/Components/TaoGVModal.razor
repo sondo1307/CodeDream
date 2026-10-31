@@ -1,0 +1,51 @@
+<Modal OnClose="OnClose" Title="Thêm giáo viên">
+    <Footer>
+        <Button Variant="secondary" OnClick="OnClose">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_f.HoTen) || string.IsNullOrEmpty(_f.SoDienThoai) || _f.MatKhau.Length < 6)">
+            @(_luu ? "Đang lưu..." : "Lưu")
+        </Button>
+    </Footer>
+    <ChildContent>
+        <div class="space-y-3">
+            <Input Label="Họ tên *" @bind-Value="_f.HoTen" AutoFocus />
+            <div class="grid grid-cols-2 gap-3">
+                <Input Label="Số điện thoại (dùng đăng nhập) *" @bind-Value="_f.SoDienThoai" />
+                <Input Label="Email" Type="email" @bind-Value="_f.Email" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <Input Label="Mật khẩu (≥ 6 ký tự) *" Type="password" @bind-Value="_f.MatKhau" />
+                <NumberInput TValue="decimal" Label="Đơn giá/buổi (₫)" @bind-Value="_f.LuongMoiBuoi" />
+            </div>
+            <ErrorText Text="@_loi" />
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private readonly TaoGiaoVienInput _f = new() { LuongMoiBuoi = 200000 };
+    private string _loi = "";
+    private bool _luu;
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            await Api.Post("/giao-vien", _f);
+            await OnClose.InvokeAsync();
+            _ = OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

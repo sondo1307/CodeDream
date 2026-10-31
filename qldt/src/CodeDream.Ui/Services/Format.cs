@@ -1,0 +1,80 @@
+using System.Globalization;
+
+namespace CodeDream.Ui.Services;
+
+/// <summary>Tiện ích định dạng tiếng Việt.</summary>
+public static class Format
+{
+    private static readonly NumberFormatInfo SoViet = new() { NumberGroupSeparator = ".", NumberDecimalSeparator = ",", NegativeSign = "-" };
+
+    /// <summary>Số kiểu vi-VN: 1.500.000 hoặc 12,5 (tối đa 3 số lẻ, không số 0 thừa).</summary>
+    public static string So(decimal? v) => (v ?? 0).ToString("#,##0.###", SoViet);
+
+    public static string Tien(decimal? v) => So(v) + "₫";
+
+    public static string Ngay(DateTimeOffset? d) => d?.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture) ?? "—";
+
+    public static string NgayGio(DateTimeOffset? d) => d?.ToString("HH:mm dd/MM/yyyy", CultureInfo.InvariantCulture) ?? "—";
+
+    public static string Gio(DateTimeOffset? d) => d?.ToString("HH:mm", CultureInfo.InvariantCulture) ?? "—";
+
+    /// <summary>Giá trị cho input type=date.</summary>
+    public static string NgayInput(DateTimeOffset? d) => d?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "";
+
+    /// <summary>Đổi yyyy-MM-dd từ input type=date thành 00:00 giờ Việt Nam; rỗng/sai → null.</summary>
+    public static DateTimeOffset? TuNgayInput(string? s) =>
+        DateOnly.TryParseExact(s, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+            ? new DateTimeOffset(d.Year, d.Month, d.Day, 0, 0, 0, TimeSpan.FromHours(7))
+            : null;
+
+    /// <summary>Như new Date("yyyy-MM-dd") của JS: 00:00 UTC; rỗng/sai → null.</summary>
+    public static DateTimeOffset? NgayUtc(string? s) =>
+        DateOnly.TryParseExact(s, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+            ? new DateTimeOffset(d.Year, d.Month, d.Day, 0, 0, 0, TimeSpan.Zero)
+            : null;
+
+    /// <summary>Chuỗi rỗng/null hiển thị "—".</summary>
+    public static string Gach(string? s) => string.IsNullOrEmpty(s) ? "—" : s;
+
+    /// <summary>Tháng hiện tại theo giờ Việt Nam, dạng yyyy-MM.</summary>
+    public static string ThangNay() => DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7)).ToString("yyyy-MM", CultureInfo.InvariantCulture);
+
+    /// <summary>Như new Date("yyyy-MM-dd") của JS: 00:00 UTC; rỗng/sai → null.</summary>
+    public static DateTimeOffset? TuNgayInputUtc(string? s) =>
+        DateOnly.TryParseExact(s, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+            ? new DateTimeOffset(d.Year, d.Month, d.Day, 0, 0, 0, TimeSpan.Zero)
+            : null;
+
+    public static string TenThu(int thu) => thu switch
+    {
+        1 => "Thứ 2", 2 => "Thứ 3", 3 => "Thứ 4", 4 => "Thứ 5", 5 => "Thứ 6", 6 => "Thứ 7", 7 => "Chủ nhật",
+        _ => $"Thứ {thu}",
+    };
+
+    /// <summary>Nhãn trạng thái dễ đọc.</summary>
+    public static readonly IReadOnlyDictionary<string, string> NhanTrangThai = new Dictionary<string, string>
+    {
+        // học viên
+        ["dang_hoc"] = "Đang học", ["bao_luu"] = "Bảo lưu", ["nghi"] = "Nghỉ", ["tiem_nang"] = "Tiềm năng", ["hoan_thanh"] = "Hoàn thành",
+        // lớp
+        ["sap_mo"] = "Sắp mở", ["tam_dung"] = "Tạm dừng",
+        // buổi
+        ["theo_ke_hoach"] = "Theo kế hoạch", ["da_day"] = "Đã dạy", ["huy"] = "Hủy", ["day_bu"] = "Dạy bù",
+        // điểm danh
+        ["co_mat"] = "Có mặt", ["vang"] = "Vắng", ["tre"] = "Trễ", ["co_phep"] = "Có phép",
+        // lead
+        ["moi"] = "Mới", ["dang_tu_van"] = "Đang tư vấn", ["hoc_thu"] = "Học thử", ["chot"] = "Đã chốt", ["mat"] = "Mất",
+        // tài khoản
+        ["active"] = "Hoạt động", ["inactive"] = "Chưa kích hoạt", ["locked"] = "Đã khóa",
+        // thanh toán
+        ["tien_mat"] = "Tiền mặt", ["chuyen_khoan"] = "Chuyển khoản", ["online"] = "Online",
+        ["da_thanh_toan"] = "Đã thanh toán", ["cho_xu_ly"] = "Chờ xử lý", ["hoan"] = "Hoàn phí",
+    };
+
+    public static string Nhan(string? tt) => string.IsNullOrEmpty(tt) ? "—" : NhanTrangThai.GetValueOrDefault(tt, tt);
+
+    /// <summary>Lấy bố / mẹ từ danh sách phụ huynh của học viên theo quan hệ.</summary>
+    public static CodeDream.Shared.Models.PhuHuynh? LayBo(CodeDream.Shared.Models.HocVien hv) => hv.PhuHuynhs?.FirstOrDefault(p => p.QuanHe == "bo");
+
+    public static CodeDream.Shared.Models.PhuHuynh? LayMe(CodeDream.Shared.Models.HocVien hv) => hv.PhuHuynhs?.FirstOrDefault(p => p.QuanHe == "me");
+}

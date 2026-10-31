@@ -1,0 +1,6 @@
+<tr class="@(OnClick.HasDelegate ? "cursor-pointer hover:bg-slate-50" : "")" @onclick="OnClick">@ChildContent</tr>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public EventCallback OnClick { get; set; }
+}

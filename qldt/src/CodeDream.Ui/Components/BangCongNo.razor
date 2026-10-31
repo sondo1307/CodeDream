@@ -1,0 +1,114 @@
+<div>
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h1 class="text-xl font-bold text-slate-800">Học phí &amp; công nợ</h1>
+            <p class="text-sm text-slate-500">Theo dõi công nợ và thu học phí.</p>
+        </div>
+        <Button Variant="secondary" OnClick="NhacPhi">🔔 Nhắc phí tự động</Button>
+    </div>
+
+    @if (!string.IsNullOrEmpty(_tb))
+    {
+        <p class="mb-4 rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-700">@_tb</p>
+    }
+
+    <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Card>
+            <div class="text-sm text-slate-500">Tổng công nợ hiển thị</div>
+            <div class="mt-1 text-2xl font-bold text-red-600">@Format.Tien((decimal)TongNo)</div>
+        </Card>
+    </div>
+
+    <div class="mb-4">
+        <Select Value="@(_chiConNo ? "1" : "0")" ValueChanged="DoiLoc" Class="w-48">
+            <option value="1">Chỉ còn nợ</option>
+            <option value="0">Tất cả ghi danh</option>
+        </Select>
+    </div>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Không có công nợ.</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr><Th>Học viên</Th><Th>Lớp</Th><Th Class="text-right">Học phí</Th><Th Class="text-right">Đã thu</Th><Th Class="text-right">Còn nợ</Th><Th></Th></tr>
+            </Head>
+            <ChildContent>
+                @foreach (var c in _ds)
+                {
+                    <Tr @key="c.GhiDanhId">
+                        <Td Class="font-medium text-slate-800">@c.HocVien</Td>
+                        <Td>@c.LopHoc</Td>
+                        <Td Class="text-right">@Format.Tien((decimal)c.HocPhi)</Td>
+                        <Td Class="text-right text-green-600">@Format.Tien((decimal)(c.DaThanhToan - c.DaHoan))</Td>
+                        <Td Class="@(c.ConNo > 0 ? "text-right font-semibold text-red-600" : "text-right font-semibold text-slate-400")">@Format.Tien((decimal)c.ConNo)</Td>
+                        <Td Class="text-right">
+                            @if (c.ConNo > 0)
+                            {
+                                <Button Variant="secondary" OnClick="() => _thu = c">Thu phí</Button>
+                            }
+                        </Td>
+                    </Tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+
+    @if (_thu is { } thu)
+    {
+        <ThuPhiModal CongNo="thu" OnClose="() => _thu = null" OnDone="Tai" />
+    }
+</div>
+
+@code {
+    private List<CongNo> _ds = [];
+    private bool _chiConNo = true;
+    private bool _loading = true;
+    private CongNo? _thu;
+    private string _tb = "";
+
+    private double TongNo => _ds.Sum(c => c.ConNo > 0 ? c.ConNo : 0);
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            _ds = (await Api.Get<List<CongNo>>($"/cong-no?chi_con_no={(_chiConNo ? "true" : "false")}")).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private Task DoiLoc(string v)
+    {
+        _chiConNo = v == "1";
+        return Tai();
+    }
+
+    private async Task NhacPhi()
+    {
+        _tb = "";
+        try
+        {
+            var r = await Api.Post<KetQuaNhacPhi>("/cong-no/nhac-phi");
+            _tb = $"Đã gửi nhắc phí tới {r.Data?.SoPhNhan ?? 0} phụ huynh.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _tb = e is ApiError ? e.Message : "Lỗi";
+        }
+    }
+}

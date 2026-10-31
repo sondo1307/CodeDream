@@ -1,0 +1,21 @@
+namespace CodeDream.Api.Services;
+
+public static class ServiceRegistration
+{
+    public static IServiceCollection AddAppServices(this IServiceCollection s) => s
+        .AddScoped<AuthService>()
+        .AddScoped<ThongBaoService>()
+        .AddScoped<HocVienService>()
+        .AddScoped<PhuHuynhService>()
+        .AddScoped<KhoaHocService>()
+        .AddScoped<LopHocService>()
+        .AddScoped<BuoiHocService>()
+        .AddScoped<GhiDanhService>()
+        .AddScoped<DiemDanhService>()
+        .AddScoped<DanhGiaService>()
+        .AddScoped<TaiChinhService>()
+        .AddScoped<CrmService>()
+        .AddScoped<DashboardService>()
+        .AddScoped<LuongService>()
+        .AddScoped<CongPhService>();
+}

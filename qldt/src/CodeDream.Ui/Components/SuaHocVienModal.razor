@@ -1,0 +1,94 @@
+<Modal OnClose="OnClose" Title="Sửa hồ sơ học viên">
+    <Footer>
+        <Button Variant="secondary" OnClick="OnClose">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_f.HoTen))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="space-y-3">
+            <Input Label="Họ tên học viên *" @bind-Value="_f.HoTen" />
+            <div class="grid grid-cols-2 gap-3">
+                <Input Label="Trường" @bind-Value="_f.Truong" />
+                <Input Label="SĐT học viên" @bind-Value="_f.SoDienThoai" />
+                <Input Label="Email" Type="email" @bind-Value="_f.Email" />
+                <Input Label="TK oj.codedream" @bind-Value="_f.TaiKhoanOj" />
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+                <Select Label="Giới tính" @bind-Value="_f.GioiTinh">
+                    <option value="">—</option>
+                    <option value="nam">Nam</option>
+                    <option value="nu">Nữ</option>
+                </Select>
+                <Input Label="Ngày sinh" Type="date" @bind-Value="_ngaySinh" />
+                <Select Label="Trạng thái" @bind-Value="_f.TrangThai">
+                    <option value="tiem_nang">Tiềm năng</option>
+                    <option value="dang_hoc">Đang học</option>
+                    <option value="bao_luu">Bảo lưu</option>
+                    <option value="nghi">Nghỉ</option>
+                </Select>
+            </div>
+            <div class="rounded-lg bg-slate-50 p-3">
+                <div class="mb-2 text-sm font-semibold text-slate-600">Thông tin phụ huynh</div>
+                <div class="grid grid-cols-2 gap-3">
+                    <Input Label="Họ tên bố" @bind-Value="_f.BoHoTen" />
+                    <Input Label="SĐT bố" @bind-Value="_f.BoSdt" />
+                    <Input Label="Họ tên mẹ" @bind-Value="_f.MeHoTen" />
+                    <Input Label="SĐT mẹ" @bind-Value="_f.MeSdt" />
+                </div>
+            </div>
+            <ErrorText Text="@_loi" />
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public HocVien Hv { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private CapNhatHocVienInput _f = new();
+    private string _ngaySinh = "";
+    private string _loi = "";
+    private bool _luu;
+
+    protected override void OnInitialized()
+    {
+        var bo = Format.LayBo(Hv);
+        var me = Format.LayMe(Hv);
+        _f = new CapNhatHocVienInput
+        {
+            HoTen = Hv.HoTen,
+            Truong = Hv.Truong ?? "",
+            SoDienThoai = Hv.SoDienThoai ?? "",
+            Email = Hv.Email ?? "",
+            TaiKhoanOj = Hv.TaiKhoanOj ?? "",
+            GioiTinh = Hv.GioiTinh ?? "",
+            TrangThai = Hv.TrangThai,
+            BoHoTen = bo?.HoTen ?? "",
+            BoSdt = bo?.SoDienThoai ?? "",
+            MeHoTen = me?.HoTen ?? "",
+            MeSdt = me?.SoDienThoai ?? "",
+        };
+        _ngaySinh = Format.NgayInput(Hv.NgaySinh);
+    }
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            _f.NgaySinh = Format.NgayUtc(_ngaySinh);
+            await Api.Put($"/hoc-vien/{Hv.Id}", _f);
+            await OnClose.InvokeAsync();
+            _ = OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

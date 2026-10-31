@@ -1,0 +1,28 @@
+@if (Open)
+{
+    <div class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:p-8" @onclick="OnClose">
+        <div class="w-full @MaxW rounded-xl bg-white shadow-xl" @onclick:stopPropagation="true">
+            <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+                <h3 class="text-base font-semibold text-slate-800">@Title</h3>
+                <button type="button" @onclick="OnClose" class="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600">✕</button>
+            </div>
+            <div class="max-h-[70vh] overflow-y-auto px-5 py-4">@ChildContent</div>
+            @if (Footer is not null)
+            {
+                <div class="flex justify-end gap-2 border-t border-slate-200 px-5 py-3">@Footer</div>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool Open { get; set; } = true;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public string Title { get; set; } = "";
+    /// <summary>md | lg | xl</summary>
+    [Parameter] public string Size { get; set; } = "md";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? Footer { get; set; }
+
+    private string MaxW => Size switch { "xl" => "max-w-4xl", "lg" => "max-w-2xl", _ => "max-w-lg" };
+}

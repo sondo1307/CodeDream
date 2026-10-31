@@ -1,0 +1,19 @@
+<label class="block">
+    @if (Label is not null)
+    {
+        <span class="mb-1 block text-sm font-medium text-slate-700">@Label</span>
+    }
+    <textarea rows="@Rows" placeholder="@Placeholder" disabled="@Disabled" value="@Value"
+              @oninput="e => ValueChanged.InvokeAsync(e.Value?.ToString() ?? string.Empty)"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 @Class"></textarea>
+</label>
+
+@code {
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public int Rows { get; set; } = 3;
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public string Class { get; set; } = "";
+}

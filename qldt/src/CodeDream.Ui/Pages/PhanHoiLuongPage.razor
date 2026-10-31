@@ -1,0 +1,134 @@
+@page "/phan-hoi-luong"
+
+<div>
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+            <h1 class="text-xl font-bold text-slate-800">
+                Phản hồi lương
+                @if (_chuaXem > 0)
+                {
+                    @(" ")<span class="ml-1 rounded-full bg-red-500 px-2 py-0.5 text-xs text-white">@_chuaXem mới</span>
+                }
+            </h1>
+            <p class="text-sm text-slate-500">Nhân viên xác nhận / phản hồi sai bảng lương tháng.</p>
+        </div>
+        <Input Type="month" Value="@_thang" ValueChanged="DoiThang" Class="w-40" />
+    </div>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Chưa có xác nhận/phản hồi lương trong tháng này.</EmptyState>
+    }
+    else
+    {
+        var phanHoi = _ds.Where(x => x.TrangThai == "phan_hoi").ToList();
+        var xacNhan = _ds.Where(x => x.TrangThai == "da_xac_nhan").ToList();
+
+        @if (phanHoi.Count > 0)
+        {
+            <div class="mb-5">
+                <h3 class="mb-2 font-semibold text-red-600">Phản hồi cần xử lý (@phanHoi.Count)</h3>
+                <div class="space-y-3">
+                    @foreach (var x in phanHoi)
+                    {
+                        var daXem = x.DaXem == true;
+                        <Card @key="x.Id" Class="@(daXem ? "opacity-70" : "border-amber-300")">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-semibold text-slate-800">@Hoac(x.NguoiDung?.HoTen)</span>
+                                        <span class="text-xs text-slate-400">
+                                            @string.Join(", ", (x.NguoiDung?.VaiTros ?? []).Select(v => v.Ten)) · Tháng @x.Thang
+                                        </span>
+                                        @if (!daXem)
+                                        {
+                                            <Badge Tt="moi" />
+                                        }
+                                    </div>
+                                    <p class="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-slate-700">@x.NoiDung</p>
+                                    <div class="mt-2 text-xs text-slate-400">
+                                        Lương tính: @Format.Tien(x.LuongTinh) · @x.SoLuong đơn vị · @Format.NgayGio(x.CreatedAt)
+                                    </div>
+                                </div>
+                                @if (!daXem)
+                                {
+                                    <Button Variant="secondary" OnClick="() => DaXem(x.Id)">Đã xử lý</Button>
+                                }
+                            </div>
+                        </Card>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (xacNhan.Count > 0)
+        {
+            <div>
+                <h3 class="mb-2 font-semibold text-slate-700">Đã xác nhận đúng (@xacNhan.Count)</h3>
+                <div class="space-y-2">
+                    @foreach (var x in xacNhan)
+                    {
+                        <div @key="x.Id" class="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm">
+                            <span class="font-medium text-slate-800">@Hoac(x.NguoiDung?.HoTen)</span>
+                            <span class="text-slate-500">Tháng @x.Thang · @Format.Tien(x.LuongTinh)</span>
+                            <span class="text-green-600">✓ Đã xác nhận</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    private string _thang = Format.ThangNay();
+    private List<XacNhanLuong> _ds = [];
+    private long _chuaXem;
+    private bool _loading = true;
+
+    private static string Hoac(string? s) => string.IsNullOrEmpty(s) ? "—" : s;
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private Task DoiThang(string v)
+    {
+        _thang = v;
+        return Tai();
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            var r = await Api.Get<HopThuPhanHoi>("/bao-cao/phan-hoi-luong" + ApiClient.Qs(("thang", _thang)));
+            _ds = r.Data?.Ds ?? [];
+            _chuaXem = r.Data?.ChuaXem ?? 0;
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            // Bản cũ không báo lỗi tải hộp thư.
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task DaXem(Guid id)
+    {
+        try
+        {
+            await Api.Put($"/bao-cao/phan-hoi-luong/{id}/da-xem");
+            await Tai();
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            // Bản cũ không báo lỗi đánh dấu đã xem.
+        }
+    }
+}

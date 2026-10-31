@@ -1,0 +1,93 @@
+@page "/lop-hoc"
+
+<div>
+    <div class="mb-5 flex items-center justify-between">
+        <div>
+            <h1 class="text-xl font-bold text-slate-800">Lớp học</h1>
+            <p class="text-sm text-slate-500">Lớp cụ thể, lịch học &amp; sĩ số.</p>
+        </div>
+        @if (Auth.CoQuyen(Modules.LopLich, Actions.Create))
+        {
+            <Button OnClick="() => _mo = true">+ Mở lớp</Button>
+        }
+    </div>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Chưa có lớp nào. Hãy tạo khóa học trước rồi mở lớp.</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr>
+                    <Th>Tên lớp</Th>
+                    <Th>Khóa</Th>
+                    <Th>Giáo viên dạy</Th>
+                    <Th>Quản lý lớp</Th>
+                    <Th>Phòng</Th>
+                    <Th>Lịch</Th>
+                    <Th>Trạng thái</Th>
+                </tr>
+            </Head>
+            <ChildContent>
+                @foreach (var l in _ds)
+                {
+                    <Tr @key="l.Id" OnClick="@(() => Nav.NavigateTo($"/lop-hoc/{l.Id}"))">
+                        <Td Class="font-medium text-slate-800">@l.Ten</Td>
+                        <Td>@Hoac(l.KhoaHoc?.Ten)</Td>
+                        <Td>@Hoac(l.GiaoVien?.HoTen)</Td>
+                        <Td>@Hoac(l.QuanLy?.HoTen)</Td>
+                        <Td>
+                            @if (l.HinhThuc == "online")
+                            {
+                                <span class="rounded bg-sky-100 px-1.5 py-0.5 text-xs font-medium text-sky-700">Online</span>
+                            }
+                            else
+                            {
+                                @Hoac(l.Phong)
+                            }
+                        </Td>
+                        <Td Class="text-xs">@Hoac(string.Join(", ", (l.Lich ?? []).Select(k => $"{Format.TenThu(k.Thu)} {k.GioBatDau}")))</Td>
+                        <Td>
+                            <Badge Tt="@l.TrangThai" />
+                        </Td>
+                    </Tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+
+    <TaoLopModal Open="_mo" OnClose="() => _mo = false" OnDone="Tai" />
+</div>
+
+@code {
+    private List<LopHoc> _ds = [];
+    private bool _loading = true;
+    private bool _mo;
+
+    private static string Hoac(string? s) => string.IsNullOrEmpty(s) ? "—" : s;
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            _ds = (await Api.Get<List<LopHoc>>("/lop-hoc")).Data ?? [];
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            // Bản cũ không báo lỗi tải danh sách.
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

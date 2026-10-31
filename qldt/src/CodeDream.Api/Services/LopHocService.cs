@@ -1,0 +1,253 @@
+using System.Text.RegularExpressions;
+using CodeDream.Api.Data;
+using CodeDream.Api.Infrastructure;
+using CodeDream.Shared.Dtos;
+using CodeDream.Shared.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace CodeDream.Api.Services;
+
+public partial class LopHocService(AppDb db)
+{
+    private const string KhongThay = "Không tìm thấy lớp học";
+    private const string LoiDanhSach = "Không lấy được danh sách";
+
+    public async Task<LopHoc> Tao(TaoLopHocInput input)
+    {
+        var lop = new LopHoc
+        {
+            Id = Guid.NewGuid(), KhoaHocId = Guid.Parse(input.KhoaHocId), Ten = input.Ten,
+            HinhThuc = input.HinhThuc == HinhThuc.Online ? HinhThuc.Online : HinhThuc.Offline,
+            Phong = input.Phong ?? "", LinkHoc = input.LinkHoc ?? "", SiSoToiDa = input.SiSoToiDa,
+            NgayBatDau = input.NgayBatDau, NgayKetThuc = input.NgayKetThuc, TrangThai = LopStatus.SapMo, Lich = input.Lich,
+        };
+        if (!string.IsNullOrEmpty(input.GiaoVienId)) lop.GiaoVienId = Guid.Parse(input.GiaoVienId);
+        if (!string.IsNullOrEmpty(input.QuanLyId)) lop.QuanLyId = Guid.Parse(input.QuanLyId);
+        // Kiểm tra khóa tồn tại.
+        if (!await db.KhoaHocs.AnyAsync(k => k.Id == lop.KhoaHocId)) throw ApiException.BadRequest("khóa học không tồn tại");
+        db.LopHocs.Add(lop);
+        await db.Luu(ApiException.BadRequest);
+        return await LayTheoId(lop.Id);
+    }
+
+    public async Task<LopHoc> LayTheoId(Guid id)
+    {
+        var lop = await db.LopHocs.AsNoTracking().Include(x => x.GiaoVien).Include(x => x.QuanLy).FirstOrDefaultAsync(x => x.Id == id)
+            ?? throw ApiException.NotFound(KhongThay);
+        lop.KhoaHoc = await db.KhoaHocs.AsNoTracking().FirstOrDefaultAsync(k => k.Id == lop.KhoaHocId);
+        return lop;
+    }
+
+    public async Task<(List<LopHoc> Ds, long Tong)> DanhSach(string tuKhoa, string khoaHocId, string giaoVienId, string quanLyId, string trangThai, PhanTrang p)
+    {
+        var q = db.LopHocs.AsNoTracking();
+        if (tuKhoa != "") q = q.Where(x => EF.Functions.ILike(x.Ten, $"%{tuKhoa}%"));
+        if (khoaHocId != "")
+        {
+            var id = DbLoi.IdLoc(khoaHocId, LoiDanhSach);
+            q = q.Where(x => x.KhoaHocId == id);
+        }
+        if (giaoVienId != "")
+        {
+            var id = DbLoi.IdLoc(giaoVienId, LoiDanhSach);
+            q = q.Where(x => x.GiaoVienId == id);
+        }
+        if (quanLyId != "")
+        {
+            var id = DbLoi.IdLoc(quanLyId, LoiDanhSach);
+            q = q.Where(x => x.QuanLyId == id);
+        }
+        if (trangThai != "") q = q.Where(x => x.TrangThai == trangThai);
+
+        var tong = await q.LongCountAsync();
+        var ds = await q.Include(x => x.GiaoVien).Include(x => x.QuanLy).OrderByDescending(x => x.CreatedAt)
+            .Skip(p.Offset).Take(p.KichThuoc).ToListAsync();
+        await db.Preload<LopHoc, KhoaHoc>(ds, l => l.KhoaHocId, (l, k) => l.KhoaHoc = k);
+        return (ds, tong);
+    }
+
+    public async Task<LopHoc> CapNhat(Guid id, CapNhatLopHocInput input)
+    {
+        var lop = await db.LopHocs.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
+        if (input.Ten is not null) lop.Ten = input.Ten;
+        if (input.GiaoVienId is not null)
+        {
+            if (input.GiaoVienId == "") lop.GiaoVienId = null;
+            else lop.GiaoVienId = Guid.TryParse(input.GiaoVienId, out var gv) ? gv : throw ApiException.BadRequest("giao_vien_id không hợp lệ");
+        }
+        if (input.QuanLyId is not null)
+        {
+            if (input.QuanLyId == "") lop.QuanLyId = null;
+            else lop.QuanLyId = Guid.TryParse(input.QuanLyId, out var ql) ? ql : throw ApiException.BadRequest("quan_ly_id không hợp lệ");
+        }
+        if (input.HinhThuc is not null) lop.HinhThuc = input.HinhThuc;
+        if (input.Phong is not null) lop.Phong = input.Phong;
+        if (input.LinkHoc is not null) lop.LinkHoc = input.LinkHoc;
+        if (input.SiSoToiDa is not null) lop.SiSoToiDa = input.SiSoToiDa;
+        if (input.NgayBatDau is not null) lop.NgayBatDau = input.NgayBatDau;
+        if (input.NgayKetThuc is not null) lop.NgayKetThuc = input.NgayKetThuc;
+        if (input.TrangThai is not null) lop.TrangThai = input.TrangThai;
+        if (input.Lich is not null) lop.Lich = input.Lich;
+        lop.UpdatedAt = Vn.Now;
+        await db.Luu(ApiException.BadRequest);
+        return await LayTheoId(id);
+    }
+
+    public async Task Xoa(Guid id)
+    {
+        var lop = await db.LopHocs.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
+        db.LopHocs.Remove(lop);
+        await db.Luu(_ => ApiException.ServerError("Không xóa được"));
+    }
+
+    /// <summary>
+    /// Sinh các buổi học theo lịch lặp theo tuần, tránh trùng GV/phòng (FR-LH-02).
+    /// Buổi trùng bị bỏ qua và báo lại trong kết quả.
+    /// </summary>
+    public async Task<KetQuaSinhLich> SinhLich(Guid lopId, SinhLichInput input)
+    {
+        var lop = await LayTheoId(lopId);
+        if (lop.NgayBatDau is null) throw ApiException.BadRequest("lớp chưa có ngày bắt đầu");
+        if (lop.Lich is not { Count: > 0 }) throw ApiException.BadRequest("lớp chưa có lịch lặp theo tuần");
+
+        var soBuoiMuc = lop.KhoaHoc?.SoBuoi ?? 0;
+
+        // Giới hạn ngày: dùng ngày kết thúc, hoặc +1 năm làm chặn an toàn.
+        var gioiHan = lop.NgayKetThuc ?? CongMotNam(lop.NgayBatDau.Value);
+
+        var candidates = SinhCandidate(lop, soBuoiMuc, gioiHan);
+        if (candidates.Count == 0) return new KetQuaSinhLich();
+
+        // Khoảng ngày để truy vấn các buổi hiện có (phục vụ chống trùng).
+        var existing = await LayBuoiChongTrung(lopId, candidates[0].NgayGio, candidates[^1].NgayGio.AddHours(24));
+
+        var kq = new KetQuaSinhLich();
+        List<BuoiHoc>? taoDs = null;
+        foreach (var cand in candidates)
+        {
+            var xung = KiemTraTrung(cand, lop, existing);
+            if (xung is not null)
+            {
+                (kq.Trung ??= []).Add(xung);
+                continue;
+            }
+            (taoDs ??= []).Add(cand);
+            // Thêm vào existing để các buổi trong cùng đợt sinh cũng không tự đè nhau.
+            existing.Add(new BuoiGon(cand.NgayGio, cand.ThoiLuong ?? 0, cand.Phong ?? "", lop.GiaoVienId, lop.Ten));
+        }
+
+        await using var tx = await db.Database.BeginTransactionAsync();
+        try
+        {
+            if (input.XoaBuoiCu)
+            {
+                // Xóa mềm kiểu GORM: chỉ đặt deleted_at.
+                var now = Vn.Now;
+                await db.BuoiHocs.Where(b => b.LopHocId == lopId && b.TrangThai == BuoiStatus.TheoKeHoach)
+                    .ExecuteUpdateAsync(s => s.SetProperty(b => b.DeletedAt, now));
+            }
+            if (taoDs is not null)
+            {
+                db.BuoiHocs.AddRange(taoDs);
+                await db.SaveChangesAsync();
+            }
+            // Cập nhật trạng thái lớp sang đang học nếu còn "sắp mở".
+            var capNhat = Vn.Now;
+            await db.LopHocs.Where(l => l.Id == lopId && l.TrangThai == LopStatus.SapMo)
+                .ExecuteUpdateAsync(s => s.SetProperty(l => l.TrangThai, LopStatus.DangHoc).SetProperty(l => l.UpdatedAt, capNhat));
+            await tx.CommitAsync();
+        }
+        catch (Exception e) when (DbLoi.LaLoiDb(e))
+        {
+            throw ApiException.BadRequest(DbLoi.Msg(e));
+        }
+
+        kq.SoBuoiTao = taoDs?.Count ?? 0;
+        kq.Buois = taoDs;
+        return kq;
+    }
+
+    /// <summary>AddDate(1,0,0) của Go: 29/02 chuẩn hóa thành 01/03 năm sau.</summary>
+    private static DateTimeOffset CongMotNam(DateTimeOffset t) =>
+        t.Month == 2 && t.Day == 29 ? t.AddYears(1).AddDays(1) : t.AddYears(1);
+
+    /// <summary>Duyệt từng ngày từ NgayBatDau, tạo buổi cho mỗi khung lịch khớp thứ.</summary>
+    private static List<BuoiHoc> SinhCandidate(LopHoc lop, int soBuoiMuc, DateTimeOffset gioiHan)
+    {
+        // Sắp khung theo thứ rồi giờ để sinh có thứ tự.
+        var khung = lop.Lich!.OrderBy(k => k.Thu).ThenBy(k => k.GioBatDau, StringComparer.Ordinal).ToList();
+        var bd = lop.NgayBatDau!.Value.ToOffset(Vn.Offset);
+        var start = Vn.Date(bd.Year, bd.Month, bd.Day);
+
+        var outDs = new List<BuoiHoc>();
+        for (var d = start; d <= gioiHan; d = d.AddDays(1))
+        {
+            foreach (var k in khung)
+            {
+                // Quy ước SRS 1=T2..7=CN, DayOfWeek CN=0..T7=6.
+                if ((int)d.DayOfWeek != k.Thu % 7) continue;
+                if (!TachGio(k.GioBatDau, out var gioBd, out var phutBd)) continue;
+                var ngayGio = Vn.Date(d.Year, d.Month, d.Day, gioBd, phutBd);
+                var thoiLuong = 90;
+                if (TachGio(k.GioKetThuc, out var gioKt, out var phutKt))
+                {
+                    var m = (int)(Vn.Date(d.Year, d.Month, d.Day, gioKt, phutKt) - ngayGio).TotalMinutes;
+                    if (m > 0) thoiLuong = m;
+                }
+                outDs.Add(new BuoiHoc
+                {
+                    Id = Guid.NewGuid(), LopHocId = lop.Id, NgayGio = ngayGio, ThoiLuong = thoiLuong,
+                    NoiDung = "", Phong = lop.Phong ?? "", TrangThai = BuoiStatus.TheoKeHoach,
+                });
+                if (soBuoiMuc > 0 && outDs.Count >= soBuoiMuc) return outDs;
+            }
+        }
+        return outDs;
+    }
+
+    // fmt.Sscanf("%d:%d"): cho phép khoảng trắng đầu, dấu, và bỏ qua phần thừa sau số phút (vd "18:00:00").
+    [GeneratedRegex(@"^\s*([+-]?\d+):\s*([+-]?\d+)")]
+    private static partial Regex GioPhut();
+
+    private static bool TachGio(string? s, out int gio, out int phut)
+    {
+        gio = phut = 0;
+        var m = GioPhut().Match(s ?? "");
+        if (!m.Success || !int.TryParse(m.Groups[1].Value, out var h) || !int.TryParse(m.Groups[2].Value, out var p)) return false;
+        if (h is < 0 or > 23 || p is < 0 or > 59) return false;
+        gio = h;
+        phut = p;
+        return true;
+    }
+
+    /// <summary>Bản gọn của buổi học để kiểm tra trùng (phòng/GV).</summary>
+    private sealed record BuoiGon(DateTimeOffset NgayGio, int ThoiLuong, string Phong, Guid? GiaoVienId, string TenLop);
+
+    private async Task<List<BuoiGon>> LayBuoiChongTrung(Guid lopId, DateTimeOffset tu, DateTimeOffset den)
+    {
+        // Join thô như Go: không xét xóa mềm của lớp, chỉ xét của buổi.
+        var rows = await db.BuoiHocs.AsNoTracking().IgnoreQueryFilters()
+            .Where(b => b.DeletedAt == null && b.TrangThai != BuoiStatus.Huy && b.LopHocId != lopId && b.NgayGio >= tu && b.NgayGio <= den)
+            .Join(db.LopHocs.IgnoreQueryFilters(), b => b.LopHocId, l => l.Id,
+                (b, l) => new { b.NgayGio, b.ThoiLuong, b.Phong, l.GiaoVienId, l.Ten })
+            .ToListAsync();
+        return rows.Select(r => new BuoiGon(r.NgayGio, r.ThoiLuong ?? 0, r.Phong ?? "", r.GiaoVienId, r.Ten)).ToList();
+    }
+
+    /// <summary>Trả về xung đột nếu buổi dự kiến trùng phòng hoặc trùng GV.</summary>
+    private static XungDotLich? KiemTraTrung(BuoiHoc cand, LopHoc lop, List<BuoiGon> existing)
+    {
+        var candEnd = cand.NgayGio.AddMinutes(cand.ThoiLuong ?? 0);
+        var phong = lop.Phong ?? "";
+        foreach (var e in existing)
+        {
+            var eEnd = e.NgayGio.AddMinutes(e.ThoiLuong);
+            if (!(cand.NgayGio < eEnd && e.NgayGio < candEnd)) continue;
+            if (phong != "" && e.Phong == phong)
+                return new XungDotLich { NgayGio = cand.NgayGio, LyDo = "trùng phòng " + phong, LopTrung = e.TenLop };
+            if (lop.GiaoVienId is not null && e.GiaoVienId == lop.GiaoVienId)
+                return new XungDotLich { NgayGio = cand.NgayGio, LyDo = "trùng giáo viên", LopTrung = e.TenLop };
+        }
+        return null;
+    }
+}

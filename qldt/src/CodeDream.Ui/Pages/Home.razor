@@ -1,0 +1,12 @@
+@page "/"
+@layout BlankLayout
+
+<Spinner />
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        await Auth.EnsureLoaded();
+        Nav.NavigateTo(Auth.User is not null ? Auth.TrangChinh() : "/login", replace: true);
+    }
+}

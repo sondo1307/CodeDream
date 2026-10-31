@@ -1,0 +1,213 @@
+@page "/lop-hoc/{Id}"
+
+@if (_loading)
+{
+    <Spinner />
+}
+else if (_lop is null)
+{
+    <p class="text-slate-500">Không tìm thấy lớp.</p>
+}
+else
+{
+    var lop = _lop;
+    <div>
+        <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+            <div>
+                <h1 class="text-xl font-bold text-slate-800">@lop.Ten</h1>
+                <p class="text-sm text-slate-500">
+                    @($"{lop.KhoaHoc?.Ten} · GV: {Hoac(lop.GiaoVien?.HoTen, "chưa gán")} · QL: {Hoac(lop.QuanLy?.HoTen, "chưa gán")} · ")
+                    @if (lop.HinhThuc == "online")
+                    {
+                        @("Online")
+                        @if (!string.IsNullOrEmpty(lop.LinkHoc))
+                        {
+                            @(" · ")
+                            <a href="@lop.LinkHoc" target="_blank" rel="noreferrer" class="text-brand hover:underline">Link học ↗</a>
+                        }
+                    }
+                    else
+                    {
+                        @($"Phòng {Hoac(lop.Phong, "—")}")
+                    }
+                    @(" · ")
+                    <Badge Tt="@lop.TrangThai" />
+                </p>
+                <p class="mt-1 text-xs text-slate-400">
+                    Lịch: @Hoac(string.Join(", ", (lop.Lich ?? []).Select(k => $"{Format.TenThu(k.Thu)} {k.GioBatDau}-{k.GioKetThuc}")), "chưa có")
+                </p>
+            </div>
+            <div class="flex gap-2">
+                <Button Variant="secondary" OnClick="() => _moSua = true">✎ Sửa lớp</Button>
+                <Button OnClick="SinhLich">⟳ Sinh lịch buổi học</Button>
+            </div>
+        </div>
+
+        @if (_thongBao != "")
+        {
+            <p class="mb-4 rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-700">@_thongBao</p>
+        }
+
+        <div class="mb-4 flex gap-2 border-b border-slate-200">
+            <button @onclick="@(() => _tab = "buoi")" class="px-4 py-2 text-sm font-medium @(_tab == "buoi" ? "border-b-2 border-brand text-brand" : "text-slate-500")">
+                Buổi học (@_buois.Count)
+            </button>
+            <button @onclick="@(() => _tab = "hv")" class="px-4 py-2 text-sm font-medium @(_tab == "hv" ? "border-b-2 border-brand text-brand" : "text-slate-500")">
+                Học viên (@_ghiDanhs.Count)
+            </button>
+        </div>
+
+        @if (_tab == "buoi")
+        {
+            @if (_buois.Count == 0)
+            {
+                <EmptyState>Chưa có buổi học. Bấm &quot;Sinh lịch buổi học&quot; để tạo theo lịch lặp.</EmptyState>
+            }
+            else
+            {
+                <Table>
+                    <Head><tr><Th>Thời gian</Th><Th>Phòng</Th><Th>Giáo viên</Th><Th>Nội dung</Th><Th>Trạng thái</Th><Th></Th></tr></Head>
+                    <ChildContent>
+                        @foreach (var b in _buois)
+                        {
+                            <Tr @key="b.Id">
+                                <Td Class="font-medium text-slate-800">@Format.NgayGio(b.NgayGio)</Td>
+                                <Td>@Hoac(b.Phong, "—")</Td>
+                                <Td>
+                                    @if (b.GiaoVienThay is not null)
+                                    {
+                                        <span class="text-orange-600">
+                                            @b.GiaoVienThay.HoTen <span class="text-[10px]">(dạy thay)</span>
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        @Hoac(lop.GiaoVien?.HoTen, "—")
+                                    }
+                                </Td>
+                                <Td Class="max-w-xs truncate">@Hoac(b.NoiDung, "—")</Td>
+                                <Td><Badge Tt="@b.TrangThai" /></Td>
+                                <Td Class="text-right">
+                                    <div class="flex justify-end gap-2">
+                                        <Button Variant="secondary" OnClick="() => _suaBuoi = b">Sửa</Button>
+                                        <Button Variant="secondary" OnClick="() => _diemDanhBuoi = b">Điểm danh</Button>
+                                    </div>
+                                </Td>
+                            </Tr>
+                        }
+                    </ChildContent>
+                </Table>
+            }
+        }
+        else
+        {
+            <div>
+                <div class="mb-3 flex justify-end">
+                    <Button OnClick="() => _moGhiDanh = true">+ Ghi danh học viên</Button>
+                </div>
+                @if (_ghiDanhs.Count == 0)
+                {
+                    <EmptyState>Chưa có học viên trong lớp.</EmptyState>
+                }
+                else
+                {
+                    <Table>
+                        <Head><tr><Th>Học viên</Th><Th>Ngày ghi danh</Th><Th>Trạng thái</Th></tr></Head>
+                        <ChildContent>
+                            @foreach (var g in _ghiDanhs)
+                            {
+                                <Tr @key="g.Id">
+                                    <Td Class="font-medium text-slate-800">@g.HocVien?.HoTen</Td>
+                                    <Td>@Format.NgayGio(g.NgayGhiDanh)</Td>
+                                    <Td><Badge Tt="@g.TrangThai" /></Td>
+                                </Tr>
+                            }
+                        </ChildContent>
+                    </Table>
+                }
+            </div>
+        }
+
+        @if (_moGhiDanh)
+        {
+            <LopGhiDanhModal LopId="@Id" DangCo="_ghiDanhs" OnClose="() => _moGhiDanh = false" OnDone="Tai" />
+        }
+        @if (_diemDanhBuoi is not null)
+        {
+            <LopDiemDanhModal Buoi="_diemDanhBuoi" GhiDanhs="_ghiDanhs" OnClose="() => _diemDanhBuoi = null" OnDone="Tai" />
+        }
+        @if (_moSua)
+        {
+            <SuaLopModal Lop="lop" OnClose="() => _moSua = false" OnDone="Tai" />
+        }
+        @if (_suaBuoi is not null)
+        {
+            <SuaBuoiModal Buoi="_suaBuoi" GvMacDinh="@lop.GiaoVien?.HoTen" OnClose="() => _suaBuoi = null" OnDone="Tai" />
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string Id { get; set; } = "";
+
+    private LopHoc? _lop;
+    private List<BuoiHoc> _buois = [];
+    private List<GhiDanh> _ghiDanhs = [];
+    private string _tab = "buoi";
+    private bool _loading = true;
+    private bool _moGhiDanh;
+    private bool _moSua;
+    private BuoiHoc? _diemDanhBuoi;
+    private BuoiHoc? _suaBuoi;
+    private string _thongBao = "";
+    private string? _idDaTai;
+
+    private static string Hoac(string? s, string macDinh) => string.IsNullOrEmpty(s) ? macDinh : s;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_idDaTai == Id) return;
+        _idDaTai = Id;
+        await Tai();
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            var l = Api.Get<LopHoc>($"/lop-hoc/{Id}");
+            var b = Api.Get<List<BuoiHoc>>($"/lop-hoc/{Id}/buoi-hoc");
+            var g = Api.Get<List<GhiDanh>>($"/lop-hoc/{Id}/ghi-danh");
+            await Task.WhenAll(l, b, g);
+            _lop = l.Result.Data;
+            _buois = b.Result.Data ?? [];
+            _ghiDanhs = g.Result.Data ?? [];
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            // Bản cũ không báo lỗi tải; lớp chưa tải được thì hiện "Không tìm thấy lớp."
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task SinhLich()
+    {
+        _thongBao = "";
+        try
+        {
+            var r = await Api.Post<KetQuaSinhLich>($"/lop-hoc/{Id}/sinh-lich", new SinhLichInput { XoaBuoiCu = true });
+            var so = r.Data?.SoBuoiTao ?? 0;
+            var trung = r.Data?.Trung?.Count ?? 0;
+            _thongBao = $"Đã sinh {so} buổi." + (trung != 0 ? $" {trung} buổi bị bỏ do trùng GV/phòng." : "");
+            await Tai();
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            _thongBao = e is ApiError ? e.Message : "Lỗi sinh lịch";
+        }
+    }
+}

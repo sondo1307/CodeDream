@@ -1,0 +1,130 @@
+<Modal Open="Open" OnClose="OnClose" Title="Mở lớp học">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">
+            Hủy
+        </Button>
+        <Button OnClick="Submit" Disabled="@(_luu || _ten == "" || _khoaHocId == "")">
+            @(_luu ? "Đang lưu..." : "Lưu")
+        </Button>
+    </Footer>
+    <ChildContent>
+        <div class="space-y-3">
+            <Select Label="Khóa học *" @bind-Value="_khoaHocId">
+                <option value="">— Chọn khóa —</option>
+                @foreach (var k in _khoas)
+                {
+                    <option @key="k.Id" value="@k.Id">@k.Ten (@k.SoBuoi buổi)</option>
+                }
+            </Select>
+            <Input Label="Tên lớp *" @bind-Value="_ten" />
+            <div class="grid grid-cols-2 gap-3">
+                <Select Label="Giáo viên dạy" @bind-Value="_giaoVienId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var g in _gvs)
+                    {
+                        <option @key="g.Id" value="@g.Id">@g.HoTen</option>
+                    }
+                </Select>
+                <Select Label="Quản lý lớp" @bind-Value="_quanLyId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var q in _qls)
+                    {
+                        <option @key="q.Id" value="@q.Id">@q.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <Select Label="Hình thức học" @bind-Value="_hinhThuc">
+                    <option value="offline">Offline (tại trung tâm)</option>
+                    <option value="online">Online</option>
+                </Select>
+                @if (_hinhThuc == "online")
+                {
+                    <Input Label="Link học" @bind-Value="_linkHoc" Placeholder="https://meet.google.com/..." />
+                }
+                else
+                {
+                    <Input Label="Phòng học" @bind-Value="_phong" />
+                }
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+                <NumberInput TValue="int" Label="Sĩ số tối đa" @bind-Value="_siSo" />
+                <Input Label="Ngày bắt đầu" Type="date" @bind-Value="_ngayBatDau" />
+                <Input Label="Ngày kết thúc" Type="date" @bind-Value="_ngayKetThuc" />
+            </div>
+
+            <KhungLichEditor Lich="_lich" />
+            <ErrorText Text="@_loi" />
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private List<KhoaHoc> _khoas = [];
+    private List<NguoiDung> _gvs = [];
+    private List<NguoiDung> _qls = [];
+    // Giữ nguyên dữ liệu đã nhập giữa các lần mở, như bản cũ.
+    private string _khoaHocId = "";
+    private string _ten = "";
+    private string _giaoVienId = "";
+    private string _quanLyId = "";
+    private string _hinhThuc = "offline";
+    private string _phong = "";
+    private string _linkHoc = "";
+    private int _siSo = 12;
+    private string _ngayBatDau = "";
+    private string _ngayKetThuc = "";
+    private readonly List<KhungLich> _lich = [new() { Thu = 1, GioBatDau = "18:00", GioKetThuc = "19:30" }];
+    private string _loi = "";
+    private bool _luu;
+    private bool _daMo;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var moiMo = Open && !_daMo;
+        _daMo = Open;
+        if (!moiMo) return;
+        await Task.WhenAll(TaiKhoa(), TaiGv(), TaiQl());
+    }
+
+    private async Task TaiKhoa() => _khoas = await Api.DsHoacNull<KhoaHoc>("/khoa-hoc") ?? _khoas;
+    private async Task TaiGv() => _gvs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=giao_vien") ?? _gvs;
+    private async Task TaiQl() => _qls = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=quan_ly") ?? _qls;
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            await Api.Post("/lop-hoc", new
+            {
+                khoa_hoc_id = _khoaHocId,
+                ten = _ten,
+                giao_vien_id = _giaoVienId,
+                quan_ly_id = _quanLyId,
+                hinh_thuc = _hinhThuc,
+                phong = _phong,
+                link_hoc = _linkHoc,
+                si_so_toi_da = _siSo,
+                ngay_bat_dau = Format.TuNgayInputUtc(_ngayBatDau),
+                ngay_ket_thuc = Format.TuNgayInputUtc(_ngayKetThuc),
+                lich = _lich,
+            });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

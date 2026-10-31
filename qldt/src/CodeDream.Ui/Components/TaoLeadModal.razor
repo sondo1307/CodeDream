@@ -1,0 +1,56 @@
+<Modal Open="Open" OnClose="OnClose" Title="Thêm lead">
+    <Footer>
+        <Button Variant="secondary" OnClick="OnClose">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_f.Ten) || string.IsNullOrEmpty(_f.SoDienThoai))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="space-y-3">
+            <Input Label="Tên *" @bind-Value="_f.Ten" AutoFocus />
+            <Input Label="Số điện thoại *" @bind-Value="_f.SoDienThoai" />
+            <div class="grid grid-cols-2 gap-3">
+                <Select Label="Nguồn" @bind-Value="_f.Nguon">
+                    <option value="form">Form</option>
+                    <option value="ads">Ads</option>
+                    <option value="thu_cong">Thủ công</option>
+                    <option value="referral">Giới thiệu</option>
+                </Select>
+                <Input Label="Quan tâm" @bind-Value="_f.QuanTam" Placeholder="Python..." />
+            </div>
+            <Textarea Label="Ghi chú" Rows="2" @bind-Value="_f.GhiChu" />
+            <ErrorText Text="@_loi" />
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private TaoLeadInput _f = Moi();
+    private string _loi = "";
+    private bool _luu;
+
+    private static TaoLeadInput Moi() => new() { Ten = "", SoDienThoai = "", Nguon = "form", QuanTam = "", GhiChu = "" };
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            await Api.Post("/crm/leads", _f);
+            _f = Moi();
+            await OnClose.InvokeAsync();
+            _ = OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

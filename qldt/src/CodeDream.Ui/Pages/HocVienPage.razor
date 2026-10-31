@@ -1,0 +1,143 @@
+@page "/hoc-vien"
+
+<div>
+    <div class="mb-5 flex items-center justify-between">
+        <div>
+            <h1 class="text-xl font-bold text-slate-800">Học viên</h1>
+            <p class="text-sm text-slate-500">Nhấp đúp vào một dòng để xem chi tiết.</p>
+        </div>
+        @if (Auth.CoQuyen(Modules.HocVien, Actions.Create))
+        {
+            <Button OnClick="() => _moTao = true">+ Thêm học viên</Button>
+        }
+    </div>
+
+    <div class="mb-4 flex flex-wrap gap-3">
+        <form class="flex-1" @onsubmit="TimKiem">
+            <Input Placeholder="Tìm theo tên, SĐT, email, TK OJ, trường, phụ huynh..."
+                   Value="@_tuKhoa" ValueChanged="DoiTuKhoa" />
+        </form>
+        <Select Value="@_trangThai" ValueChanged="DoiTrangThai" Class="w-44">
+            <option value="">Tất cả trạng thái</option>
+            <option value="dang_hoc">Đang học</option>
+            <option value="tiem_nang">Tiềm năng</option>
+            <option value="bao_luu">Bảo lưu</option>
+            <option value="nghi">Nghỉ</option>
+        </Select>
+    </div>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Không tìm thấy học viên phù hợp.</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr>
+                    <Th>Họ tên</Th>
+                    <Th>SĐT học viên</Th>
+                    <Th>Email</Th>
+                    <Th>TK oj.codedream</Th>
+                    <Th>Bố</Th>
+                    <Th>SĐT bố</Th>
+                    <Th>Mẹ</Th>
+                    <Th>SĐT mẹ</Th>
+                    <Th>Trạng thái</Th>
+                </tr>
+            </Head>
+            <ChildContent>
+                @foreach (var hv in _ds)
+                {
+                    var bo = Format.LayBo(hv);
+                    var me = Format.LayMe(hv);
+                    <tr @key="hv.Id"
+                        @ondblclick="() => _chiTietId = hv.Id"
+                        class="cursor-pointer select-none hover:bg-slate-50"
+                        title="Nhấp đúp để xem chi tiết">
+                        <Td Class="font-medium text-slate-800">@hv.HoTen</Td>
+                        <Td>@Format.Gach(hv.SoDienThoai)</Td>
+                        <Td>@Format.Gach(hv.Email)</Td>
+                        <Td>@Format.Gach(hv.TaiKhoanOj)</Td>
+                        <Td>@Format.Gach(bo?.HoTen)</Td>
+                        <Td>@Format.Gach(bo?.SoDienThoai)</Td>
+                        <Td>@Format.Gach(me?.HoTen)</Td>
+                        <Td>@Format.Gach(me?.SoDienThoai)</Td>
+                        <Td><Badge Tt="@hv.TrangThai" /></Td>
+                    </tr>
+                }
+            </ChildContent>
+        </Table>
+        <Pagination Trang="_pt.Trang" KichThuoc="_pt.KichThuoc" Tong="_pt.Tong" OnChange="DoiTrang" />
+    }
+
+    <TaoHocVienModal Open="_moTao" OnClose="() => _moTao = false" OnDone="TaiDanhSach" />
+
+    <Modal Open="@(_chiTietId is not null)" OnClose="() => _chiTietId = null" Title="Chi tiết học viên" Size="xl">
+        @if (_chiTietId is { } id)
+        {
+            <HocVienDetail Id="@id.ToString()" OnUpdated="TaiDanhSach" />
+        }
+    </Modal>
+</div>
+
+@code {
+    private List<HocVien> _ds = [];
+    private PhanTrangInfo _pt = new() { Tong = 0, Trang = 1, KichThuoc = 20 };
+    private string _tuKhoa = "";
+    private string _trangThai = "";
+    private int _trang = 1;
+    private bool _loading = true;
+    private bool _moTao;
+    private Guid? _chiTietId;
+    private int _lanTai; // Chỉ nhận kết quả của lần tải mới nhất (tìm kiếm chạy theo từng phím).
+
+    protected override Task OnInitializedAsync() => TaiDanhSach();
+
+    private async Task TaiDanhSach()
+    {
+        var lan = ++_lanTai;
+        _loading = true;
+        try
+        {
+            var r = await Api.Get<List<HocVien>>("/hoc-vien" + ApiClient.Qs(("tu_khoa", _tuKhoa), ("trang_thai", _trangThai), ("trang", _trang)));
+            if (lan != _lanTai) return;
+            _ds = r.Data ?? [];
+            if (r.PhanTrang is { } pt) _pt = pt;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+        finally
+        {
+            if (lan == _lanTai) _loading = false;
+        }
+    }
+
+    private Task TimKiem()
+    {
+        _trang = 1;
+        return TaiDanhSach();
+    }
+
+    private Task DoiTuKhoa(string v)
+    {
+        _tuKhoa = v;
+        return TaiDanhSach();
+    }
+
+    private Task DoiTrangThai(string v)
+    {
+        _trangThai = v;
+        _trang = 1;
+        return TaiDanhSach();
+    }
+
+    private Task DoiTrang(int trang)
+    {
+        _trang = trang;
+        return TaiDanhSach();
+    }
+}
