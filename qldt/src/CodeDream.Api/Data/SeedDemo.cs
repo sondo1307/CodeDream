@@ -546,7 +546,7 @@ public static class SeedDemo
                             TieuDe = "Nhận xét định kỳ",
                             NoiDung = NhanXet(),
                             Diem = (decimal)diem,
-                        }, Guid.Empty);
+                        }, new NguoiDung { Id = Guid.Empty, VaiTros = [new VaiTro { Ma = Roles.Admin }] });
                     }
                     catch (ApiException)
                     {

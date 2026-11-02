@@ -14,7 +14,7 @@ Toàn bộ viết bằng **C# / .NET 10**. Một API + một CSDL dùng chung; w
 | Backend / API | ASP.NET Core Minimal API + EF Core | `src/CodeDream.Api`  |
 | Cơ sở dữ liệu | PostgreSQL 16                   | —                       |
 | Model & DTO   | Thư viện C# dùng chung          | `src/CodeDream.Shared`  |
-| Giao diện     | Blazor (Razor Class Library)    | `src/CodeDream.Ui`      |
+| Giao diện     | Blazor + Tabler                 | `src/CodeDream.Ui`      |
 | Web           | Blazor WebAssembly              | `src/CodeDream.Web`     |
 | App di động   | .NET MAUI Blazor Hybrid (iOS + Android) | `src/CodeDream.Mobile` |
 | Thông báo đẩy | Firebase Cloud Messaging        | ⏳ đang stub (ghi log)   |
@@ -62,9 +62,9 @@ dotnet build -t:Run -f net10.0-android src/CodeDream.Mobile
 
 Địa chỉ API của app đặt ở `src/CodeDream.Mobile/MauiProgram.cs`.
 
-### CSS
+### Giao diện
 
-Giao diện dùng Tailwind đã biên dịch sẵn (`src/CodeDream.Ui/wwwroot/app.css`, nguồn `Styles/app.css`). Thêm class Tailwind mới thì chạy `./scripts/build-css.sh` (cần Node.js).
+Dùng [Tabler](https://tabler.io) (CSS thuần, MIT) tại `src/CodeDream.Ui/wwwroot/vendor/tabler`, tùy chỉnh thương hiệu ở `wwwroot/theme.css`; không cần Node. Icon nằm trong `Components/Icon.razor`.
 
 ### Thay đổi lược đồ CSDL
 

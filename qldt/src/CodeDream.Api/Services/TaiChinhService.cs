@@ -33,6 +33,15 @@ public class TaiChinhService(AppDb db, ThongBaoService thongBao)
     public async Task<ThanhToan> HoanPhi(HoanPhiInput input)
     {
         var gdId = Guid.Parse(input.GhiDanhId!);
+        if (input.SoTien <= 0) throw ApiException.BadRequest("Số tiền hoàn phải lớn hơn 0");
+
+        // Khóa dòng ghi danh để hai lần hoàn đồng thời không vượt số đã thu.
+        await using var tx = await db.Database.BeginTransactionAsync();
+        await db.Database.ExecuteSqlInterpolatedAsync($"SELECT 1 FROM ghi_danh WHERE id = {gdId} FOR UPDATE");
+        var daThu = await TongTheoTrangThai(gdId, ThanhToanStatus.DaThanhToan);
+        var daHoan = await TongTheoTrangThai(gdId, ThanhToanStatus.Hoan);
+        if (input.SoTien > daThu - daHoan) throw ApiException.BadRequest("Số tiền hoàn vượt quá số đã thu");
+
         var tt = new ThanhToan
         {
             GhiDanhId = gdId,
@@ -49,8 +58,12 @@ public class TaiChinhService(AppDb db, ThongBaoService thongBao)
         await db.GhiDanhs.Where(x => x.Id == gdId).ExecuteUpdateAsync(s => s
             .SetProperty(x => x.TrangThai, GhiDanhStatus.BaoLuu)
             .SetProperty(x => x.UpdatedAt, now));
+        await tx.CommitAsync();
         return tt;
     }
+
+    private async Task<decimal> TongTheoTrangThai(Guid ghiDanhId, string trangThai) =>
+        await db.ThanhToans.Where(x => x.GhiDanhId == ghiDanhId && x.TrangThai == trangThai).SumAsync(x => (decimal?)x.SoTien) ?? 0;
 
     // Handler Go trả nguyên lỗi DB (vd. vi phạm khóa ngoại ghi_danh_id) với status 400.
     private async Task Luu(ThanhToan tt)

@@ -6,25 +6,19 @@
 }
 else if (_data is not { } data)
 {
-    <p class="text-slate-500">Không tải được dữ liệu.</p>
+    <p class="text-secondary">Không tải được dữ liệu.</p>
 }
 else
 {
-    <div>
-        <h1 class="mb-1 text-xl font-bold text-slate-800">Tổng quan</h1>
-        <p class="mb-6 text-sm text-slate-500">Bức tranh nhanh về hoạt động của trung tâm.</p>
+    <PageHeader Title="Tổng quan" Subtitle="Bức tranh nhanh về hoạt động của trung tâm." />
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            @TheSoLieu("Học viên đang học", data.HocVienDangHoc.ToString(), "text-slate-800", $"Tổng {data.TongHocVien} hồ sơ")
-            @TheSoLieu("Lớp đang học", data.LopDangHoc.ToString(), "text-slate-800", $"{data.BuoiHomNay} buổi hôm nay")
-            @TheSoLieu("Doanh thu tháng này", Format.Tien((decimal)data.DoanhThuThang), "text-green-600")
-            @TheSoLieu("Tổng công nợ", Format.Tien((decimal)data.TongCongNo), "text-red-600", "Học phí chưa thu")
-        </div>
-
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            @TheSoLieu("Lead mới tháng này", data.LeadMoiThang.ToString(), "text-slate-800")
-            @TheSoLieu("Tỷ lệ chuyển đổi", data.TyLeChuyenDoi.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) + "%", "text-brand", "Lead → học viên")
-        </div>
+    <div class="row row-cards">
+        @TheSoLieu("Học viên đang học", data.HocVienDangHoc.ToString(), "", $"Tổng {data.TongHocVien} hồ sơ")
+        @TheSoLieu("Lớp đang học", data.LopDangHoc.ToString(), "", $"{data.BuoiHomNay} buổi hôm nay")
+        @TheSoLieu("Doanh thu tháng này", Format.Tien((decimal)data.DoanhThuThang), "text-green")
+        @TheSoLieu("Tổng công nợ", Format.Tien((decimal)data.TongCongNo), "text-red", "Học phí chưa thu")
+        @TheSoLieu("Lead mới tháng này", data.LeadMoiThang.ToString(), "")
+        @TheSoLieu("Tỷ lệ chuyển đổi", data.TyLeChuyenDoi.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) + "%", "", "Lead → học viên")
     </div>
 }
 
@@ -33,14 +27,18 @@ else
     private bool _loading = true;
 
     private RenderFragment TheSoLieu(string nhan, string giaTri, string mau, string? phu = null) =>
-        @<Card>
-            <div class="text-sm text-slate-500">@nhan</div>
-            <div class="mt-2 text-2xl font-bold @mau">@giaTri</div>
-            @if (!string.IsNullOrEmpty(phu))
-            {
-                <div class="mt-1 text-xs text-slate-400">@phu</div>
-            }
-        </Card>;
+        @<div class="col-sm-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="subheader">@nhan</div>
+                    <div class="h1 mt-2 mb-1 text-nowrap @mau">@giaTri</div>
+                    @if (!string.IsNullOrEmpty(phu))
+                    {
+                        <div class="text-secondary">@phu</div>
+                    }
+                </div>
+            </div>
+        </div>;
 
     protected override async Task OnInitializedAsync()
     {

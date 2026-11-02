@@ -1,14 +1,14 @@
 <div>
-    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-            <span class="text-sm text-slate-500">Tháng:</span>
-            <Input Type="month" Value="@_thang" ValueChanged="DoiThang" Class="w-40" />
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+            <span class="text-secondary">Tháng:</span>
+            <Input Type="month" Value="@_thang" ValueChanged="DoiThang" />
         </div>
-        <div class="text-sm text-slate-600">
-            Thu: <span class="font-semibold text-green-600">@Format.Tien(Tong)</span>
+        <div class="text-secondary">
+            Thu: <span class="fw-semibold text-green">@Format.Tien(Tong)</span>
             @if (Hoan > 0)
             {
-                @(" · Hoàn: ")<span class="font-semibold text-red-600">@Format.Tien(Hoan)</span>
+                @(" · Hoàn: ")<span class="fw-semibold text-red">@Format.Tien(Hoan)</span>
             }
         </div>
     </div>
@@ -24,16 +24,16 @@
     else
     {
         <Table>
-            <Head><tr><Th>Ngày</Th><Th>Học viên</Th><Th>Lớp</Th><Th>Phương thức</Th><Th Class="text-right">Số tiền</Th><Th>Trạng thái</Th></tr></Head>
+            <Head><tr><Th>Ngày</Th><Th>Học viên</Th><Th>Lớp</Th><Th>Phương thức</Th><Th Class="text-end">Số tiền</Th><Th>Trạng thái</Th></tr></Head>
             <ChildContent>
                 @foreach (var t in _ds)
                 {
                     <Tr @key="t.Id">
                         <Td>@Format.Ngay(t.Ngay)</Td>
-                        <Td Class="font-medium text-slate-800">@Hoac(t.GhiDanh?.HocVien?.HoTen)</Td>
+                        <Td Class="fw-medium">@Hoac(t.GhiDanh?.HocVien?.HoTen)</Td>
                         <Td>@Hoac(t.GhiDanh?.LopHoc?.Ten)</Td>
                         <Td>@Format.Nhan(t.PhuongThuc)</Td>
-                        <Td Class="@($"text-right font-semibold {(t.TrangThai == "hoan" ? "text-red-600" : "text-green-600")}")">
+                        <Td Class="@($"text-end fw-semibold {(t.TrangThai == "hoan" ? "text-red" : "text-green")}")">
                             @(t.TrangThai == "hoan" ? "−" : "")@Format.Tien(t.SoTien)
                         </Td>
                         <Td><Badge Tt="@t.TrangThai" /></Td>

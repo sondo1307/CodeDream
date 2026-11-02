@@ -8,16 +8,20 @@
         </Button>
     </Footer>
     <ChildContent>
-        <div class="space-y-3">
-            <Select Label="Khóa học *" @bind-Value="_khoaHocId">
-                <option value="">— Chọn khóa —</option>
-                @foreach (var k in _khoas)
-                {
-                    <option @key="k.Id" value="@k.Id">@k.Ten (@k.SoBuoi buổi)</option>
-                }
-            </Select>
-            <Input Label="Tên lớp *" @bind-Value="_ten" />
-            <div class="grid grid-cols-2 gap-3">
+        <div class="row g-3">
+            <div class="col-12">
+                <Select Label="Khóa học *" @bind-Value="_khoaHocId">
+                    <option value="">— Chọn khóa —</option>
+                    @foreach (var k in _khoas)
+                    {
+                        <option @key="k.Id" value="@k.Id">@k.Ten (@k.SoBuoi buổi)</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12">
+                <Input Label="Tên lớp *" @bind-Value="_ten" />
+            </div>
+            <div class="col-12 col-sm-6">
                 <Select Label="Giáo viên dạy" @bind-Value="_giaoVienId">
                     <option value="">— Chưa gán —</option>
                     @foreach (var g in _gvs)
@@ -25,6 +29,8 @@
                         <option @key="g.Id" value="@g.Id">@g.HoTen</option>
                     }
                 </Select>
+            </div>
+            <div class="col-12 col-sm-6">
                 <Select Label="Quản lý lớp" @bind-Value="_quanLyId">
                     <option value="">— Chưa gán —</option>
                     @foreach (var q in _qls)
@@ -33,11 +39,13 @@
                     }
                 </Select>
             </div>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="col-12 col-sm-6">
                 <Select Label="Hình thức học" @bind-Value="_hinhThuc">
                     <option value="offline">Offline (tại trung tâm)</option>
                     <option value="online">Online</option>
                 </Select>
+            </div>
+            <div class="col-12 col-sm-6">
                 @if (_hinhThuc == "online")
                 {
                     <Input Label="Link học" @bind-Value="_linkHoc" Placeholder="https://meet.google.com/..." />
@@ -47,14 +55,22 @@
                     <Input Label="Phòng học" @bind-Value="_phong" />
                 }
             </div>
-            <div class="grid grid-cols-3 gap-3">
+            <div class="col-12 col-sm-4">
                 <NumberInput TValue="int" Label="Sĩ số tối đa" @bind-Value="_siSo" />
+            </div>
+            <div class="col-12 col-sm-4">
                 <Input Label="Ngày bắt đầu" Type="date" @bind-Value="_ngayBatDau" />
+            </div>
+            <div class="col-12 col-sm-4">
                 <Input Label="Ngày kết thúc" Type="date" @bind-Value="_ngayKetThuc" />
             </div>
-
-            <KhungLichEditor Lich="_lich" />
-            <ErrorText Text="@_loi" />
+            <div class="col-12">
+                <KhungLichEditor Lich="_lich" />
+            </div>
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
         </div>
     </ChildContent>
 </Modal>

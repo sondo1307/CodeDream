@@ -1,50 +1,50 @@
 @page "/login"
 @layout BlankLayout
 
-<div class="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-deep via-brand-dark to-brand p-4">
-    <div class="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
-        <div class="mb-6 text-center">
-            <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-accent-pink to-accent-cyan text-xl font-black text-white shadow-lg">&lt;/&gt;</div>
-            <h1 class="text-xl font-bold text-slate-800">Code Dream</h1>
-            <p class="text-sm text-slate-500">Hệ thống Quản lý Đào tạo</p>
+<div class="page page-center">
+    <div class="container container-tight py-4">
+        <div class="text-center mb-4 d-flex align-items-center justify-content-center gap-2 fs-2 fw-bold">
+            <span class="brand-mark">&lt;/&gt;</span>
+            Code Dream
         </div>
-
-        <form @onsubmit="OnSubmit" class="space-y-4">
-            <Input Label="Số điện thoại / Email / Tài khoản" @bind-Value="_taiKhoan" Placeholder="admin" AutoFocus Required />
-            <Input Label="Mật khẩu" Type="password" @bind-Value="_matKhau" Placeholder="••••••" Required />
-            <ErrorText Text="@_loi" />
-            <Button Type="submit" Disabled="_dangXuLy" Class="w-full">@(_dangXuLy ? "Đang đăng nhập..." : "Đăng nhập")</Button>
-        </form>
-
-        <div class="mt-6">
-            <div class="mb-2 flex items-center gap-2 text-xs text-slate-400">
-                <span class="h-px flex-1 bg-slate-200"></span>
-                Đăng nhập nhanh (test)
-                <span class="h-px flex-1 bg-slate-200"></span>
+        <div class="card card-md">
+            <div class="card-body">
+                <h2 class="h2 text-center mb-4">Đăng nhập hệ thống quản lý đào tạo</h2>
+                <form @onsubmit="OnSubmit">
+                    <div class="mb-3"><Input Label="Số điện thoại / Email / Tài khoản" @bind-Value="_taiKhoan" Placeholder="admin" AutoFocus Required /></div>
+                    <div class="mb-3"><Input Label="Mật khẩu" Type="password" @bind-Value="_matKhau" Placeholder="••••••" Required /></div>
+                    <ErrorText Text="@_loi" />
+                    <div class="form-footer mt-3">
+                        <Button Type="submit" Disabled="_dangXuLy" Class="w-100">@(_dangXuLy ? "Đang đăng nhập..." : "Đăng nhập")</Button>
+                    </div>
+                </form>
             </div>
-            <div class="grid grid-cols-3 gap-2">
-                @foreach (var a in TaiKhoanTest)
-                {
-                    <button type="button" disabled="@(_dangTest != "")" title="@($"{a.Tk} / {a.Mk}")" @onclick="() => DangNhapNhanh(a.Tk, a.Mk)"
-                            class="rounded-lg px-2 py-2 text-xs font-medium text-white transition disabled:opacity-50 @a.Mau">
-                        @(_dangTest == a.Tk ? "..." : a.Nhan)
-                    </button>
-                }
+            <div class="hr-text mt-0 mb-3">Đăng nhập nhanh (test)</div>
+            <div class="card-body pt-0">
+                <div class="row g-2">
+                    @foreach (var a in TaiKhoanTest)
+                    {
+                        <div class="col-4">
+                            <button type="button" class="btn btn-outline-secondary w-100 px-1" disabled="@(_dangTest != "")" title="@($"{a.Tk} / {a.Mk}")" @onclick="() => DangNhapNhanh(a.Tk, a.Mk)">
+                                @(_dangTest == a.Tk ? "..." : a.Nhan)
+                            </button>
+                        </div>
+                    }
+                </div>
             </div>
-            <p class="mt-2 text-center text-[11px] text-slate-400">Bấm để đăng nhập ngay với vai trò tương ứng.</p>
         </div>
     </div>
 </div>
 
 @code {
     // Tài khoản test cho nhân viên.
-    private static readonly (string Nhan, string Tk, string Mk, string Mau)[] TaiKhoanTest =
+    private static readonly (string Nhan, string Tk, string Mk)[] TaiKhoanTest =
     [
-        ("Admin", "admin", "admin123", "bg-slate-700 hover:bg-slate-800"),
-        ("Quản lý", "quanly", "123456", "bg-indigo-600 hover:bg-indigo-700"),
-        ("Sale", "sale", "123456", "bg-emerald-600 hover:bg-emerald-700"),
-        ("Lễ tân / KT", "letan", "123456", "bg-amber-600 hover:bg-amber-700"),
-        ("Giáo viên", "giaovien", "123456", "bg-sky-600 hover:bg-sky-700"),
+        ("Admin", "admin", "admin123"),
+        ("Quản lý", "quanly", "123456"),
+        ("Sale", "sale", "123456"),
+        ("Lễ tân / KT", "letan", "123456"),
+        ("Giáo viên", "giaovien", "123456"),
     ];
 
     private string _taiKhoan = "";

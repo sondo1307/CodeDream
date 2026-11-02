@@ -1,0 +1,107 @@
+/* Tùy chỉnh Tabler theo thương hiệu Code Dream: tím chỉ dùng làm màu nhấn. */
+:root,
+[data-bs-theme="light"] {
+  --tblr-primary: #4b1d86;
+  --tblr-primary-rgb: 75, 29, 134;
+  --tblr-primary-fg: #ffffff;
+  --tblr-primary-darken: #3c176b;
+  --tblr-primary-lt: #eee9f4;
+  --tblr-primary-lt-rgb: 238, 233, 244;
+  --tblr-link-color: #4b1d86;
+  --tblr-link-color-rgb: 75, 29, 134;
+  --tblr-font-sans-serif: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body {
+  background: var(--tblr-body-bg);
+  color: var(--tblr-body-color);
+  font-family: var(--tblr-font-sans-serif);
+}
+
+.btn-primary {
+  --tblr-btn-bg: #4b1d86;
+  --tblr-btn-border-color: #4b1d86;
+  --tblr-btn-hover-bg: #3c176b;
+  --tblr-btn-hover-border-color: #3c176b;
+  --tblr-btn-active-bg: #3c176b;
+  --tblr-btn-active-border-color: #3c176b;
+  --tblr-btn-disabled-bg: #4b1d86;
+  --tblr-btn-disabled-border-color: #4b1d86;
+}
+
+.brand-mark {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: #4b1d86;
+  color: #fff;
+  font: 700 0.75rem/1 ui-monospace, Menlo, monospace;
+}
+
+.table-row-link {
+  cursor: pointer;
+  user-select: none;
+}
+
+
+/* Lịch dạy: phần Bootstrap không có tiện ích tương ứng. */
+.lich-homnay {
+  background: rgba(var(--tblr-primary-rgb), 0.04);
+}
+
+.lich-buoi {
+  position: absolute;
+  overflow: hidden;
+  padding: 2px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.lich-buoi:hover {
+  z-index: 10;
+  filter: brightness(0.95);
+  box-shadow: 0 0 0 2px var(--tblr-secondary);
+}
+
+.lich-buoi-phong {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  line-height: 1;
+}
+
+.lich-buoi-gv {
+  font-size: 9px;
+  opacity: 0.9;
+}
+
+.lich-the {
+  position: fixed;
+  z-index: 1050;
+  padding: 0.875rem;
+  border: 1px solid var(--tblr-border-color);
+  border-radius: 8px;
+  background: var(--tblr-bg-surface);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+#blazor-error-ui {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  background: #fef2f2;
+  color: #b91c1c;
+}

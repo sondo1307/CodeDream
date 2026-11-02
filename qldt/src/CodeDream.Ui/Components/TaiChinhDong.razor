@@ -1,6 +1,8 @@
-<div class="flex justify-between gap-4 border-b border-slate-100 py-1">
-    <dt class="text-slate-500">@K</dt>
-    <dd class="font-medium @(Do ? "text-red-600" : Dam ? "font-bold text-slate-800" : "text-slate-700")">@V</dd>
+<div class="col-12 col-md-6">
+    <div class="d-flex justify-content-between gap-3 border-bottom py-2">
+        <dt class="fw-normal text-secondary">@K</dt>
+        <dd class="mb-0 text-nowrap @(Do ? "fw-medium text-red" : Dam ? "fw-bold" : "fw-medium")">@V</dd>
+    </div>
 </div>
 
 @code {

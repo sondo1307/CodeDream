@@ -6,29 +6,40 @@
         <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang lưu..." : "Lưu")</Button>
     </Footer>
     <ChildContent>
-        <div class="space-y-3">
-            <div class="grid grid-cols-2 gap-3">
+        <div class="row g-3">
+            <div class="col-12 col-sm-6">
                 <Input Label="Ngày giờ" Type="datetime-local" @bind-Value="_ngayGio" />
+            </div>
+            <div class="col-12 col-sm-6">
                 <Input Label="Phòng" @bind-Value="_phong" />
             </div>
-            <Select Label="Trạng thái" @bind-Value="_trangThai">
-                <option value="theo_ke_hoach">Theo kế hoạch</option>
-                <option value="da_day">Đã dạy</option>
-                <option value="day_bu">Dạy bù</option>
-                <option value="huy">Hủy</option>
-            </Select>
-            <Select Label="Giáo viên dạy thay (buổi này)" @bind-Value="_giaoVienThayId">
-                <option value="">— GV mặc định của lớp@(string.IsNullOrEmpty(GvMacDinh) ? "" : $": {GvMacDinh}") —</option>
-                @foreach (var g in _gvs)
-                {
-                    <option @key="g.Id" value="@g.Id">@g.HoTen</option>
-                }
-            </Select>
-            <label class="block">
-                <span class="mb-1 block text-sm font-medium text-slate-700">Nội dung buổi học</span>
-                <textarea class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" rows="2" @bind="_noiDung" @bind:event="oninput"></textarea>
-            </label>
-            <ErrorText Text="@_loi" />
+            <div class="col-12">
+                <Select Label="Trạng thái" @bind-Value="_trangThai">
+                    <option value="theo_ke_hoach">Theo kế hoạch</option>
+                    <option value="da_day">Đã dạy</option>
+                    <option value="day_bu">Dạy bù</option>
+                    <option value="huy">Hủy</option>
+                </Select>
+            </div>
+            <div class="col-12">
+                <Select Label="Giáo viên dạy thay (buổi này)" @bind-Value="_giaoVienThayId">
+                    <option value="">— GV mặc định của lớp@(string.IsNullOrEmpty(GvMacDinh) ? "" : $": {GvMacDinh}") —</option>
+                    @foreach (var g in _gvs)
+                    {
+                        <option @key="g.Id" value="@g.Id">@g.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12">
+                <label class="d-block">
+                    <span class="form-label">Nội dung buổi học</span>
+                    <textarea class="form-control" rows="2" @bind="_noiDung" @bind:event="oninput"></textarea>
+                </label>
+            </div>
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
         </div>
     </ChildContent>
 </Modal>

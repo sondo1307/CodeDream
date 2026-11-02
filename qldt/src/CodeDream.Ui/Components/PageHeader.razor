@@ -1,0 +1,21 @@
+<div class="page-header d-print-none mt-0 mb-3">
+    <div class="row align-items-center g-2">
+        <div class="col">
+            <h2 class="page-title">@Title</h2>
+            @if (Subtitle is not null)
+            {
+                <div class="text-secondary mt-1">@Subtitle</div>
+            }
+        </div>
+        @if (Actions is not null)
+        {
+            <div class="col-auto">@Actions</div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Subtitle { get; set; }
+    [Parameter] public RenderFragment? Actions { get; set; }
+}

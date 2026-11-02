@@ -1,4 +1,4 @@
-<tr class="@(OnClick.HasDelegate ? "cursor-pointer hover:bg-slate-50" : "")" @onclick="OnClick">@ChildContent</tr>
+<tr class="@(OnClick.HasDelegate ? "table-row-link" : "")" @onclick="OnClick">@ChildContent</tr>
 
 @code {
     [Parameter] public RenderFragment? ChildContent { get; set; }

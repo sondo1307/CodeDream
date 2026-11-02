@@ -2,37 +2,43 @@
 @inject IJSRuntime JS
 
 <div>
-    <div class="mb-5 flex items-center justify-between">
-        <div>
-            <h1 class="text-xl font-bold text-slate-800">CRM &amp; Sale</h1>
-            <p class="text-sm text-slate-500">Quản lý khách tiềm năng &amp; phễu chuyển đổi.</p>
-        </div>
-        <Button OnClick="() => _mo = true">+ Thêm lead</Button>
-    </div>
+    <PageHeader Title="CRM & Sale" Subtitle="Quản lý khách tiềm năng & phễu chuyển đổi.">
+        <Actions>
+            <Button OnClick="() => _mo = true"><Icon Name="plus" /> Thêm lead</Button>
+        </Actions>
+    </PageHeader>
 
     @if (_pheu is { } pheu)
     {
-        <div class="mb-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <Card><div class="text-sm text-slate-500">Tổng lead</div><div class="mt-1 text-2xl font-bold">@pheu.Tong</div></Card>
-            <Card><div class="text-sm text-slate-500">Đã chốt</div><div class="mt-1 text-2xl font-bold text-green-600">@pheu.DaChot</div></Card>
-            <Card><div class="text-sm text-slate-500">Tỷ lệ chuyển đổi</div><div class="mt-1 text-2xl font-bold text-brand">@(pheu.TyLeChuyenDoi.ToString("F1", System.Globalization.CultureInfo.InvariantCulture))%</div></Card>
+        <div class="row row-cards mb-3">
+            <div class="col-6 col-sm-3">
+                <Card Class="h-100"><div class="subheader">Tổng lead</div><div class="h1 mt-2 mb-0 text-nowrap">@pheu.Tong</div></Card>
+            </div>
+            <div class="col-6 col-sm-3">
+                <Card Class="h-100"><div class="subheader">Đã chốt</div><div class="h1 mt-2 mb-0 text-nowrap text-green">@pheu.DaChot</div></Card>
+            </div>
+            <div class="col-6 col-sm-3">
+                <Card Class="h-100"><div class="subheader">Tỷ lệ chuyển đổi</div><div class="h1 mt-2 mb-0 text-nowrap">@(pheu.TyLeChuyenDoi.ToString("F1", System.Globalization.CultureInfo.InvariantCulture))%</div></Card>
+            </div>
         </div>
     }
 
-    <div class="mb-4">
-        <Select Value="@_trangThai" ValueChanged="DoiLoc" Class="w-48">
-            <option value="">Tất cả trạng thái</option>
-            <option value="moi">Mới</option>
-            <option value="dang_tu_van">Đang tư vấn</option>
-            <option value="hoc_thu">Học thử</option>
-            <option value="chot">Đã chốt</option>
-            <option value="mat">Mất</option>
-        </Select>
+    <div class="row g-2 mb-3">
+        <div class="col-auto">
+            <Select Value="@_trangThai" ValueChanged="DoiLoc">
+                <option value="">Tất cả trạng thái</option>
+                <option value="moi">Mới</option>
+                <option value="dang_tu_van">Đang tư vấn</option>
+                <option value="hoc_thu">Học thử</option>
+                <option value="chot">Đã chốt</option>
+                <option value="mat">Mất</option>
+            </Select>
+        </div>
     </div>
 
     @if (!string.IsNullOrEmpty(_loi))
     {
-        <div class="mb-4"><ErrorText Text="@_loi" /></div>
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
     }
 
     @if (_loading)
@@ -53,25 +59,25 @@
                 @foreach (var l in _ds)
                 {
                     <Tr @key="l.Id">
-                        <Td Class="font-medium text-slate-800">@l.Ten</Td>
-                        <Td>@l.SoDienThoai</Td>
+                        <Td Class="fw-medium">@l.Ten</Td>
+                        <Td Class="text-nowrap">@l.SoDienThoai</Td>
                         <Td>@l.Nguon</Td>
                         <Td>@Format.Gach(l.QuanTam)</Td>
                         <Td>
                             <select value="@l.TrangThai"
                                     @onchange="e => DoiTrangThai(l.Id, e.Value?.ToString() ?? string.Empty)"
                                     disabled="@(l.TrangThai == "chot")"
-                                    class="rounded-md border border-slate-200 px-2 py-1 text-xs">
+                                    class="form-select form-select-sm w-auto">
                                 @foreach (var t in CacTrangThai)
                                 {
                                     <option @key="t" value="@t">@Format.Nhan(t)</option>
                                 }
                             </select>
                         </Td>
-                        <Td Class="text-right">
+                        <Td Class="text-end">
                             @if (l.TrangThai != "chot")
                             {
-                                <Button Variant="secondary" OnClick="() => Chot(l.Id)">Chốt</Button>
+                                <Button Variant="secondary" Class="btn-sm" OnClick="() => Chot(l.Id)">Chốt</Button>
                             }
                             @if (l.TrangThai == "chot")
                             {

@@ -37,7 +37,7 @@ public static class AuthEndpoints
         // Liệt kê nhân viên (chọn GV cho lớp, chọn sale cho lead).
         ag.MapGet("/nhan-vien", async (HttpContext c, AuthService svc) =>
             Api.Ok(await svc.DanhSachNhanVien(c.Q("vai_tro"))))
-            .RequireLogin();
+            .RequireLogin().RequireNhanVien();
 
         // Thư mục giáo viên (chỉ nhân viên).
         api.MapGet("/giao-vien", async (AuthService svc) =>

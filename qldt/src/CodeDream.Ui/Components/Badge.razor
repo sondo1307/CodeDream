@@ -1,15 +1,15 @@
-<span class="inline-block rounded-full px-2.5 py-0.5 text-xs font-medium @Color">@Format.Nhan(Tt)</span>
+<span class="badge @Color">@Format.Nhan(Tt)</span>
 
 @code {
     [Parameter] public string? Tt { get; set; }
 
     private string Color => Tt switch
     {
-        "dang_hoc" or "da_day" or "co_mat" or "chot" or "active" or "da_thanh_toan" => "bg-green-100 text-green-700",
-        "hoan" or "nghi" or "vang" or "huy" or "mat" => "bg-red-100 text-red-700",
-        "cho_xu_ly" or "tiem_nang" or "moi" or "sap_mo" => "bg-amber-100 text-amber-700",
-        "hoan_thanh" or "co_phep" => "bg-blue-100 text-blue-700",
-        "bao_luu" or "tre" => "bg-orange-100 text-orange-700",
-        _ => "bg-slate-100 text-slate-600",
+        "dang_hoc" or "da_day" or "co_mat" or "chot" or "active" or "da_thanh_toan" or "da_duyet" => "bg-green-lt",
+        "hoan" or "nghi" or "vang" or "huy" or "mat" or "tu_choi" => "bg-red-lt",
+        "cho_xu_ly" or "tiem_nang" or "moi" or "sap_mo" or "cho_duyet" => "bg-yellow-lt",
+        "hoan_thanh" or "co_phep" => "bg-blue-lt",
+        "bao_luu" or "tre" => "bg-orange-lt",
+        _ => "bg-secondary-lt",
     };
 }

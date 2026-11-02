@@ -22,5 +22,6 @@ public static class Routes
         api.MapLuongCuaToi();
         api.MapThongBao();
         api.MapCongPh();
+        api.MapBaoNghi();
     }
 }

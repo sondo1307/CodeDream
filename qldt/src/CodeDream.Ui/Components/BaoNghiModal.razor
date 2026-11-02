@@ -1,0 +1,62 @@
+<Modal OnClose="OnClose" Title="@($"Báo nghỉ — {TenHocVien}")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang gửi..." : "Gửi báo nghỉ")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="row g-3">
+            <div class="col-12">
+                <Select Label="Buổi học" @bind-Value="_buoiId">
+                    <option value="">— Chọn buổi sắp tới —</option>
+                    @foreach (var b in BuoiSapToi)
+                    {
+                        <option @key="b.Id" value="@b.Id">@Format.NgayGio(b.NgayGio) · @Format.Gach(b.LopHoc?.Ten)</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12"><Textarea Label="Lý do" @bind-Value="_lyDo" /></div>
+            @if (_loi != "")
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public Guid HocVienId { get; set; }
+    [Parameter, EditorRequired] public string TenHocVien { get; set; } = "";
+    [Parameter, EditorRequired] public List<BuoiHoc> BuoiSapToi { get; set; } = [];
+    [Parameter] public Guid? BuoiChon { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private string _buoiId = "";
+    private string _lyDo = "";
+    private string _loi = "";
+    private bool _luu;
+
+    protected override void OnInitialized() => _buoiId = BuoiChon?.ToString() ?? "";
+
+    private async Task Submit()
+    {
+        _loi = "";
+        if (_buoiId == "") { _loi = "Vui lòng chọn buổi học"; return; }
+        if (string.IsNullOrWhiteSpace(_lyDo)) { _loi = "Vui lòng nhập lý do"; return; }
+        _luu = true;
+        try
+        {
+            await Api.Post($"/cong-ph/con/{HocVienId}/bao-nghi", new BaoNghiInput { BuoiHocId = _buoiId, LyDo = _lyDo.Trim() });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

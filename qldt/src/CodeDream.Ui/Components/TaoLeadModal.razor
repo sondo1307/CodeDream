@@ -4,20 +4,31 @@
         <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_f.Ten) || string.IsNullOrEmpty(_f.SoDienThoai))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
     </Footer>
     <ChildContent>
-        <div class="space-y-3">
-            <Input Label="Tên *" @bind-Value="_f.Ten" AutoFocus />
-            <Input Label="Số điện thoại *" @bind-Value="_f.SoDienThoai" />
-            <div class="grid grid-cols-2 gap-3">
+        <div class="row g-3">
+            <div class="col-12">
+                <Input Label="Tên *" @bind-Value="_f.Ten" AutoFocus />
+            </div>
+            <div class="col-12">
+                <Input Label="Số điện thoại *" @bind-Value="_f.SoDienThoai" />
+            </div>
+            <div class="col-12 col-sm-6">
                 <Select Label="Nguồn" @bind-Value="_f.Nguon">
                     <option value="form">Form</option>
                     <option value="ads">Ads</option>
                     <option value="thu_cong">Thủ công</option>
                     <option value="referral">Giới thiệu</option>
                 </Select>
+            </div>
+            <div class="col-12 col-sm-6">
                 <Input Label="Quan tâm" @bind-Value="_f.QuanTam" Placeholder="Python..." />
             </div>
-            <Textarea Label="Ghi chú" Rows="2" @bind-Value="_f.GhiChu" />
-            <ErrorText Text="@_loi" />
+            <div class="col-12">
+                <Textarea Label="Ghi chú" Rows="2" @bind-Value="_f.GhiChu" />
+            </div>
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
         </div>
     </ChildContent>
 </Modal>

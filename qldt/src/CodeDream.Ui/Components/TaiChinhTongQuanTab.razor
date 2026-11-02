@@ -1,7 +1,7 @@
 <div>
-    <div class="mb-4 flex items-center gap-2">
-        <span class="text-sm text-slate-500">Tháng:</span>
-        <Input Type="month" Value="@_thang" ValueChanged="DoiThang" Class="w-40" />
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="text-secondary">Tháng:</span>
+        <Input Type="month" Value="@_thang" ValueChanged="DoiThang" />
     </div>
 
     @if (_loading)
@@ -14,42 +14,28 @@
     }
     else
     {
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Card>
-                <div class="text-sm text-slate-500">Thực thu trong tháng</div>
-                <div class="mt-1 text-2xl font-bold text-green-600">@Tien(_d.ThucThu)</div>
-                <div class="mt-1 text-xs text-slate-400">@_d.SoGiaoDich giao dịch</div>
-            </Card>
-            <Card>
-                <div class="text-sm text-slate-500">Chi lương giáo viên</div>
-                <div class="mt-1 text-2xl font-bold text-red-600">@Tien(_d.TongChiLuong)</div>
-                <div class="mt-1 text-xs text-slate-400">@_d.SoBuoiDay buổi đã dạy</div>
-            </Card>
-            <Card>
-                <div class="text-sm text-slate-500">Lợi nhuận ước tính</div>
-                <div class="mt-1 text-2xl font-bold @(_d.LoiNhuan >= 0 ? "text-brand" : "text-red-600")">
-                    @Tien(_d.LoiNhuan)
-                </div>
-                <div class="mt-1 text-xs text-slate-400">Thực thu − chi</div>
-            </Card>
-            <Card>
-                <div class="text-sm text-slate-500">Công nợ phải thu</div>
-                <div class="mt-1 text-2xl font-bold text-amber-600">@Tien(_d.TongCongNo)</div>
-                <div class="mt-1 text-xs text-slate-400">Học phí chưa thu</div>
-            </Card>
+        <div class="row row-cards">
+            @TheSoLieu("Thực thu trong tháng", Tien(_d.ThucThu), "text-green", $"{_d.SoGiaoDich} giao dịch")
+            @TheSoLieu("Chi lương giáo viên", Tien(_d.TongChiLuong), "text-red", $"{_d.SoBuoiDay} buổi đã dạy")
+            @TheSoLieu("Lợi nhuận ước tính", Tien(_d.LoiNhuan), _d.LoiNhuan >= 0 ? "text-primary" : "text-red", "Thực thu − chi")
+            @TheSoLieu("Công nợ phải thu", Tien(_d.TongCongNo), "text-orange", "Học phí chưa thu")
         </div>
 
-        <Card Class="mt-4">
-            <h3 class="mb-3 font-semibold text-slate-700">Chi tiết tháng @_d.Thang</h3>
-            <dl class="grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-                <TaiChinhDong K="Tổng thu (đã thanh toán)" V="@Tien(_d.TongThu)" />
-                <TaiChinhDong K="Hoàn phí" V="@Tien(_d.TongHoan)" Do="true" />
-                <TaiChinhDong K="Thực thu (ròng)" V="@Tien(_d.ThucThu)" Dam="true" />
-                <TaiChinhDong K="Tổng chi (lương GV)" V="@Tien(_d.TongChi)" Do="true" />
-                <TaiChinhDong K="Lợi nhuận ước tính" V="@Tien(_d.LoiNhuan)" Dam="true" />
-                <TaiChinhDong K="Công nợ phải thu" V="@Tien(_d.TongCongNo)" />
-            </dl>
-        </Card>
+        <div class="card mt-3">
+            <div class="card-header">
+                <h3 class="card-title">Chi tiết tháng @_d.Thang</h3>
+            </div>
+            <div class="card-body">
+                <dl class="row gx-5 mb-0">
+                    <TaiChinhDong K="Tổng thu (đã thanh toán)" V="@Tien(_d.TongThu)" />
+                    <TaiChinhDong K="Hoàn phí" V="@Tien(_d.TongHoan)" Do="true" />
+                    <TaiChinhDong K="Thực thu (ròng)" V="@Tien(_d.ThucThu)" Dam="true" />
+                    <TaiChinhDong K="Tổng chi (lương GV)" V="@Tien(_d.TongChi)" Do="true" />
+                    <TaiChinhDong K="Lợi nhuận ước tính" V="@Tien(_d.LoiNhuan)" Dam="true" />
+                    <TaiChinhDong K="Công nợ phải thu" V="@Tien(_d.TongCongNo)" />
+                </dl>
+            </div>
+        </div>
     }
 </div>
 
@@ -57,6 +43,20 @@
     private string _thang = Format.ThangNay();
     private TongQuanTaiChinh? _d;
     private bool _loading = true;
+
+    private RenderFragment TheSoLieu(string nhan, string giaTri, string mau, string? phu = null) =>
+        @<div class="col-sm-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="subheader">@nhan</div>
+                    <div class="h1 mt-2 mb-1 text-nowrap @mau">@giaTri</div>
+                    @if (!string.IsNullOrEmpty(phu))
+                    {
+                        <div class="text-secondary">@phu</div>
+                    }
+                </div>
+            </div>
+        </div>;
 
     private static string Tien(double v) => Format.Tien((decimal)v);
 

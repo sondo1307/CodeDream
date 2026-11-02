@@ -66,10 +66,17 @@ public class GhiDanhService(AppDb db)
     }
 
     /// <summary>Chuyển học viên sang lớp khác (FR-LH-03).</summary>
-    public async Task<GhiDanh> ChuyenLop(Guid id, Guid lopMoiId)
+    public async Task<GhiDanh> ChuyenLop(Guid id, Guid lopMoiId, NguoiDung user)
     {
         var gd = await db.GhiDanhs.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
-        if (!await db.LopHocs.AnyAsync(l => l.Id == lopMoiId)) throw ApiException.BadRequest("lớp mới không tồn tại");
+        await db.KiemTraLop(user, gd.LopHocId);
+        var lopMoi = await db.LopHocs.AsNoTracking().FirstOrDefaultAsync(l => l.Id == lopMoiId)
+            ?? throw ApiException.BadRequest("lớp mới không tồn tại");
+        if (lopMoiId != gd.LopHocId && lopMoi.SiSoToiDa > 0)
+        {
+            var siSo = await db.GhiDanhs.CountAsync(g => g.LopHocId == lopMoiId && g.TrangThai == GhiDanhStatus.DangHoc);
+            if (siSo >= lopMoi.SiSoToiDa) throw ApiException.BadRequest("lớp đã đủ sĩ số tối đa");
+        }
         gd.LopHocId = lopMoiId;
         gd.UpdatedAt = Vn.Now;
         await db.Luu(ApiException.BadRequest);
@@ -77,9 +84,12 @@ public class GhiDanhService(AppDb db)
     }
 
     /// <summary>Đổi trạng thái ghi danh (bảo lưu/nghỉ/hoàn thành) — FR-HV-05.</summary>
-    public async Task<GhiDanh> CapNhatTrangThai(Guid id, string trangThai)
+    public async Task<GhiDanh> CapNhatTrangThai(Guid id, string trangThai, NguoiDung user)
     {
+        if (trangThai is not (GhiDanhStatus.DangHoc or GhiDanhStatus.HoanThanh or GhiDanhStatus.BaoLuu or GhiDanhStatus.Nghi))
+            throw ApiException.BadRequest("Trạng thái không hợp lệ");
         var gd = await db.GhiDanhs.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
+        await db.KiemTraLop(user, gd.LopHocId);
         gd.TrangThai = trangThai;
         gd.UpdatedAt = Vn.Now;
         await db.Luu(_ => ApiException.ServerError("Không cập nhật được"));

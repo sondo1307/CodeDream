@@ -8,8 +8,9 @@ namespace CodeDream.Api.Services;
 
 public class DanhGiaService(AppDb db, ThongBaoService thongBao)
 {
-    public async Task<BaiTapDanhGia> Tao(TaoDanhGiaInput input, Guid giaoVienId)
+    public async Task<BaiTapDanhGia> Tao(TaoDanhGiaInput input, NguoiDung user)
     {
+        await db.KiemTraLop(user, Guid.Parse(input.LopHocId!));
         var dg = new BaiTapDanhGia
         {
             HocVienId = Guid.Parse(input.HocVienId!),
@@ -22,7 +23,7 @@ public class DanhGiaService(AppDb db, ThongBaoService thongBao)
             HanNop = input.HanNop,
             DaNop = false,
         };
-        if (giaoVienId != Guid.Empty) dg.GiaoVienId = giaoVienId;
+        if (user.Id != Guid.Empty) dg.GiaoVienId = user.Id;
         if (!string.IsNullOrEmpty(input.BuoiHocId)) dg.BuoiHocId = Guid.Parse(input.BuoiHocId);
         db.BaiTapDanhGias.Add(dg);
         try
@@ -46,9 +47,10 @@ public class DanhGiaService(AppDb db, ThongBaoService thongBao)
     }
 
     /// <summary>Lọc theo học viên / lớp / loại.</summary>
-    public async Task<List<BaiTapDanhGia>> DanhSach(string hocVienId, string lopId, string loai)
+    public async Task<List<BaiTapDanhGia>> DanhSach(NguoiDung user, string hocVienId, string lopId, string loai)
     {
         var q = db.BaiTapDanhGias.AsNoTracking();
+        if (db.LopIds(user) is { } lopIds) q = q.Where(x => lopIds.Contains(x.LopHocId));
         if (hocVienId != "")
         {
             var id = DbLoi.IdLoc(hocVienId, "Không lấy được danh sách");
@@ -71,10 +73,11 @@ public class DanhGiaService(AppDb db, ThongBaoService thongBao)
         await db.Preload<BaiTapDanhGia, LopHoc>(ds, x => x.LopHocId, (x, p) => x.LopHoc = p);
     }
 
-    public async Task<BaiTapDanhGia> CapNhat(Guid id, CapNhatDanhGiaInput input)
+    public async Task<BaiTapDanhGia> CapNhat(Guid id, CapNhatDanhGiaInput input, NguoiDung user)
     {
         var dg = await db.BaiTapDanhGias.FirstOrDefaultAsync(x => x.Id == id)
             ?? throw ApiException.NotFound("Không tìm thấy đánh giá");
+        await db.KiemTraLop(user, dg.LopHocId);
         var co = false;
         if (input.TieuDe is not null) { dg.TieuDe = input.TieuDe; co = true; }
         if (input.NoiDung is not null) { dg.NoiDung = input.NoiDung; co = true; }
@@ -92,19 +95,22 @@ public class DanhGiaService(AppDb db, ThongBaoService thongBao)
         return await LayTheoId(id);
     }
 
-    public async Task Xoa(Guid id)
+    public async Task Xoa(Guid id, NguoiDung user)
     {
         var dg = await db.BaiTapDanhGias.FirstOrDefaultAsync(x => x.Id == id)
             ?? throw ApiException.NotFound("Không tìm thấy đánh giá");
+        await db.KiemTraLop(user, dg.LopHocId);
         db.BaiTapDanhGias.Remove(dg);
         await db.SaveChangesAsync();
     }
 
     /// <summary>Gửi báo cáo tiến độ cho phụ huynh của học viên (FR-DG-05).</summary>
-    public async Task<int> GuiBaoCaoTienDo(BaoCaoTienDoInput input)
+    public async Task<int> GuiBaoCaoTienDo(BaoCaoTienDoInput input, NguoiDung user)
     {
         var hvId = Guid.Parse(input.HocVienId!);
         if (!await db.HocViens.AnyAsync(x => x.Id == hvId)) throw ApiException.NotFound("Không tìm thấy học viên");
+        if (db.LopIds(user) is { } lopIds && !await db.GhiDanhs.AnyAsync(g => g.HocVienId == hvId && lopIds.Contains(g.LopHocId)))
+            throw ApiException.Forbidden("Học viên không thuộc lớp bạn phụ trách");
         return await thongBao.GuiChoPhuHuynhCuaHocVien(hvId, LoaiThongBao.TienDo, input.TieuDe!, input.NoiDung!,
             new Dictionary<string, object?> { ["loai"] = "tien_do", ["hoc_vien_id"] = input.HocVienId });
     }

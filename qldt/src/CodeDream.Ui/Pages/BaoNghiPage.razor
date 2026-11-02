@@ -1,0 +1,135 @@
+@page "/bao-nghi"
+
+<div>
+    <PageHeader Title="Đơn báo nghỉ" Subtitle="Duyệt đơn phụ huynh gửi cho các lớp thuộc phạm vi của bạn.">
+        <Actions>
+            <Select Value="@_trangThai" ValueChanged="DoiTrangThai" Title="Lọc theo trạng thái">
+                <option value="cho_duyet">Chờ duyệt</option>
+                <option value="da_duyet">Đã duyệt</option>
+                <option value="tu_choi">Từ chối</option>
+                <option value="">Tất cả</option>
+            </Select>
+        </Actions>
+    </PageHeader>
+
+    @if (_loi != "")
+    {
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
+    }
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0 && _loi == "")
+    {
+        <EmptyState>Không có đơn báo nghỉ.</EmptyState>
+    }
+    else if (_ds.Count > 0)
+    {
+        <Table>
+            <Head>
+                <tr><Th>Học viên</Th><Th>Lớp</Th><Th>Buổi học</Th><Th>Lý do</Th><Th>Gửi lúc</Th><Th>Trạng thái</Th><Th></Th></tr>
+            </Head>
+            <ChildContent>
+                @foreach (var d in _ds)
+                {
+                    <Tr @key="d.Id">
+                        <Td Class="fw-medium">@Format.Gach(d.HocVien?.HoTen)</Td>
+                        <Td>@Format.Gach(d.BuoiHoc?.LopHoc?.Ten)</Td>
+                        <Td Class="text-nowrap">@Format.NgayGio(d.BuoiHoc?.NgayGio)</Td>
+                        <Td><div class="text-break" style="min-width:12rem">@Format.Gach(d.LyDo)</div></Td>
+                        <Td Class="text-nowrap">@Format.NgayGio(d.CreatedAt)</Td>
+                        <Td>
+                            <Badge Tt="@d.TrangThai" />
+                            @if (d.NgayDuyet is not null)
+                            {
+                                <div class="small text-secondary text-nowrap mt-1">@Format.NgayGio(d.NgayDuyet)</div>
+                            }
+                        </Td>
+                        <Td Class="text-end">
+                            @if (d.TrangThai == BaoNghiStatus.ChoDuyet)
+                            {
+                                <div class="btn-list justify-content-end flex-nowrap">
+                                    <Button Class="btn-sm" Disabled="_dangXuLy" OnClick="() => Duyet(d, true)">Duyệt</Button>
+                                    <Button Variant="secondary" Class="btn-sm" Disabled="_dangXuLy" OnClick="() => Duyet(d, false)">Từ chối</Button>
+                                </div>
+                            }
+                        </Td>
+                    </Tr>
+                }
+            </ChildContent>
+        </Table>
+        <Pagination Trang="_pt.Trang" KichThuoc="_pt.KichThuoc" Tong="_pt.Tong" OnChange="DoiTrang" />
+    }
+</div>
+
+@code {
+    private List<DonBaoNghi> _ds = [];
+    private PhanTrangInfo _pt = new() { Tong = 0, Trang = 1, KichThuoc = 20 };
+    private string _trangThai = BaoNghiStatus.ChoDuyet;
+    private int _trang = 1;
+    private bool _loading = true;
+    private bool _dangXuLy;
+    private string _loi = "";
+    private int _lanTai;
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private async Task Tai(bool giuLoi = false)
+    {
+        var lan = ++_lanTai;
+        _loading = true;
+        if (!giuLoi) _loi = "";
+        try
+        {
+            var r = await Api.Get<List<DonBaoNghi>>("/bao-nghi" + ApiClient.Qs(("trang_thai", _trangThai), ("trang", _trang)));
+            if (lan != _lanTai) return;
+            _ds = r.Data ?? [];
+            if (r.PhanTrang is { } pt) _pt = pt;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            if (lan == _lanTai) _loi = e is ApiError ? e.Message : "Không tải được danh sách đơn";
+        }
+        finally
+        {
+            if (lan == _lanTai) _loading = false;
+        }
+    }
+
+    private Task DoiTrangThai(string v)
+    {
+        _trangThai = v;
+        _trang = 1;
+        return Tai();
+    }
+
+    private Task DoiTrang(int trang)
+    {
+        _trang = trang;
+        return Tai();
+    }
+
+    private async Task Duyet(DonBaoNghi d, bool dongY)
+    {
+        _loi = "";
+        _dangXuLy = true;
+        try
+        {
+            await Api.Put($"/bao-nghi/{d.Id}/duyet", new DuyetBaoNghiInput { DongY = dongY });
+            // Trang cuối có thể trống sau khi đơn vừa duyệt rời khỏi bộ lọc.
+            if (_ds.Count == 1 && _trang > 1 && _trangThai != "") _trang--;
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+            await Tai(giuLoi: true); // Đơn có thể đã được người khác xử lý.
+        }
+        finally
+        {
+            _dangXuLy = false;
+        }
+    }
+}

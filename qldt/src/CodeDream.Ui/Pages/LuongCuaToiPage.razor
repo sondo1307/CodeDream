@@ -1,13 +1,11 @@
 @page "/luong-cua-toi"
 
-<div class="mx-auto max-w-3xl">
-    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div>
-            <h1 class="text-xl font-bold text-slate-800">Lương của tôi</h1>
-            <p class="text-sm text-slate-500">Xem lương tháng của bạn và xác nhận đúng/sai.</p>
-        </div>
-        <Input Type="month" Value="@_thang" ValueChanged="DoiThang" Class="w-40" />
-    </div>
+<div class="mx-auto" style="max-width:48rem">
+    <PageHeader Title="Lương của tôi" Subtitle="Xem lương tháng của bạn và xác nhận đúng/sai.">
+        <Actions>
+            <div style="width:10rem"><Input Type="month" Value="@_thang" ValueChanged="DoiThang" /></div>
+        </Actions>
+    </PageHeader>
 
     @if (_loading)
     {
@@ -19,71 +17,77 @@
     }
     else
     {
-        <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <Card>
-                <div class="text-sm text-slate-500">@(_luong.VaiTro == "sale" ? "Lead đã chốt" : "Buổi đã dạy")</div>
-                <div class="mt-1 text-2xl font-bold text-slate-800">@_luong.SoLuong</div>
-            </Card>
-            <Card>
-                <div class="text-sm text-slate-500">Đơn giá/@_luong.DonVi</div>
-                <div class="mt-1 text-2xl font-bold text-slate-800">@Format.Tien((decimal)_luong.DonGia)</div>
-            </Card>
-            <Card>
-                <div class="text-sm text-slate-500">Lương thực nhận</div>
-                <div class="mt-1 text-2xl font-bold text-brand">@Format.Tien((decimal)_luong.Luong)</div>
-            </Card>
+        <div class="row row-cards mb-3">
+            <div class="col-12 col-sm-4">
+                <Card Class="h-100">
+                    <div class="subheader">@(_luong.VaiTro == "sale" ? "Lead đã chốt" : "Buổi đã dạy")</div>
+                    <div class="h1 mt-2 mb-0 text-nowrap">@_luong.SoLuong</div>
+                </Card>
+            </div>
+            <div class="col-12 col-sm-4">
+                <Card Class="h-100">
+                    <div class="subheader">Đơn giá/@_luong.DonVi</div>
+                    <div class="h1 mt-2 mb-0 text-nowrap">@Format.Tien((decimal)_luong.DonGia)</div>
+                </Card>
+            </div>
+            <div class="col-12 col-sm-4">
+                <Card Class="h-100">
+                    <div class="subheader">Lương thực nhận</div>
+                    <div class="h1 mt-2 mb-0 text-nowrap text-green">@Format.Tien((decimal)_luong.Luong)</div>
+                </Card>
+            </div>
         </div>
 
         @* Trạng thái xác nhận *@
         @if (_xn?.TrangThai == "da_xac_nhan")
         {
-            <div class="mb-4 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
-                ✓ Bạn đã xác nhận lương tháng này là đúng.
+            <div class="alert alert-success mb-3">
+                Bạn đã xác nhận lương tháng này là đúng.
             </div>
         }
         @if (_xn?.TrangThai == "phan_hoi")
         {
-            <div class="mb-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-700">
+            <div class="alert alert-warning mb-3">
                 Bạn đã gửi phản hồi: &quot;@_xn.NoiDung&quot;. Trung tâm đang kiểm tra.
             </div>
         }
         @if (_thongBao != "")
         {
-            <div class="mb-4 rounded-lg bg-blue-50 px-4 py-3 text-sm text-blue-700">@_thongBao</div>
+            <div class="alert alert-info mb-3">@_thongBao</div>
         }
 
         @* Nút xác nhận / báo sai *@
         @if (!_moPhanHoi)
         {
-            <div class="mb-5 flex gap-2">
-                <Button OnClick="XacNhan" Disabled="_guiDang">✓ Xác nhận đúng</Button>
+            <div class="btn-list mb-3">
+                <Button OnClick="XacNhan" Disabled="_guiDang">Xác nhận đúng</Button>
                 <Button Variant="secondary" OnClick="MoPhanHoi" Disabled="_guiDang">Báo sai / Phản hồi</Button>
             </div>
         }
         @if (_moPhanHoi)
         {
-            <Card Class="mb-5">
-                <div class="mb-2 text-sm font-semibold text-slate-700">Nhập nội dung phản hồi gửi admin</div>
+            <Card Class="mb-3">
+                <div class="form-label">Nhập nội dung phản hồi gửi admin</div>
                 <textarea @ref="_oNhap"
-                          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                          class="form-control"
                           rows="3"
                           @bind="_noiDung" @bind:event="oninput"
                           placeholder="Ví dụ: Em thấy thiếu buổi dạy ngày .../ sai đơn giá..."></textarea>
-                <div class="mt-2 flex justify-end gap-2">
+                <div class="btn-list justify-content-end mt-2">
                     <Button Variant="secondary" OnClick="HuyPhanHoi">Hủy</Button>
                     <Button OnClick="GuiPhanHoi" Disabled="@(_guiDang || string.IsNullOrWhiteSpace(_noiDung))">Gửi phản hồi</Button>
                 </div>
             </Card>
         }
 
-        <h3 class="mb-2 font-semibold text-slate-700">Chi tiết</h3>
+        <h3 class="mb-2">Chi tiết</h3>
         <Table>
             <Head><tr><Th>Ngày</Th><Th>Nội dung</Th></tr></Head>
             <ChildContent>
                 @foreach (var c in _luong.ChiTiet ?? [])
                 {
                     <Tr>
-                        <Td Class="w-32">@Format.Ngay(c.Ngay)</Td>
+                        <Td Class="text-nowrap">@Format.Ngay(c.Ngay)</Td>
                         <Td>@c.MoTa</Td>
                     </Tr>
                 }

@@ -1,16 +1,14 @@
 @page "/khoa-hoc"
 
 <div>
-    <div class="mb-5 flex items-center justify-between">
-        <div>
-            <h1 class="text-xl font-bold text-slate-800">Khóa học</h1>
-            <p class="text-sm text-slate-500">Chương trình &amp; bảng giá. Nhấp vào một khóa để xem/sửa.</p>
-        </div>
-        @if (Auth.CoQuyen(Modules.LopLich, Actions.Create))
-        {
-            <Button OnClick="() => _mo = true">+ Thêm khóa</Button>
-        }
-    </div>
+    <PageHeader Title="Khóa học" Subtitle="Chương trình & bảng giá. Nhấp vào một khóa để xem/sửa.">
+        <Actions>
+            @if (Auth.CoQuyen(Modules.LopLich, Actions.Create))
+            {
+                <Button OnClick="() => _mo = true"><Icon Name="plus" /> Thêm khóa</Button>
+            }
+        </Actions>
+    </PageHeader>
 
     @if (_loading)
     {
@@ -28,8 +26,8 @@
                     <Th>Tên khóa</Th>
                     <Th>Môn</Th>
                     <Th>Cấp độ</Th>
-                    <Th Class="text-right">Số buổi</Th>
-                    <Th Class="text-right">Học phí</Th>
+                    <Th Class="text-end">Số buổi</Th>
+                    <Th Class="text-end">Học phí</Th>
                     <Th>Trạng thái</Th>
                 </tr>
             </Head>
@@ -37,11 +35,11 @@
                 @foreach (var kh in _ds)
                 {
                     <Tr @key="kh.Id" OnClick="() => _chiTiet = kh">
-                        <Td Class="font-medium text-slate-800">@kh.Ten</Td>
+                        <Td Class="fw-medium">@kh.Ten</Td>
                         <Td>@Format.Gach(kh.Mon)</Td>
                         <Td>@Format.Gach(kh.CapDo)</Td>
-                        <Td Class="text-right">@kh.SoBuoi</Td>
-                        <Td Class="text-right">@Format.Tien(kh.HocPhi)</Td>
+                        <Td Class="text-end">@kh.SoBuoi</Td>
+                        <Td Class="text-end text-nowrap">@Format.Tien(kh.HocPhi)</Td>
                         <Td><Badge Tt="@(kh.KichHoat == true ? "active" : "locked")" /></Td>
                     </Tr>
                 }

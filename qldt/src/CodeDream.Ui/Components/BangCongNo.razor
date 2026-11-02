@@ -1,29 +1,36 @@
 <div>
-    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-            <h1 class="text-xl font-bold text-slate-800">Học phí &amp; công nợ</h1>
-            <p class="text-sm text-slate-500">Theo dõi công nợ và thu học phí.</p>
-        </div>
-        <Button Variant="secondary" OnClick="NhacPhi">🔔 Nhắc phí tự động</Button>
-    </div>
+    <PageHeader Title="Học phí & công nợ" Subtitle="Theo dõi công nợ và thu học phí.">
+        <Actions>
+            @if (Auth.CoQuyen(Modules.HocPhi, Actions.Update))
+            {
+                <Button Variant="secondary" OnClick="NhacPhi">Nhắc phí tự động</Button>
+            }
+        </Actions>
+    </PageHeader>
 
     @if (!string.IsNullOrEmpty(_tb))
     {
-        <p class="mb-4 rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-700">@_tb</p>
+        <div class="alert alert-info mb-3" role="alert">@_tb</div>
     }
 
-    <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Card>
-            <div class="text-sm text-slate-500">Tổng công nợ hiển thị</div>
-            <div class="mt-1 text-2xl font-bold text-red-600">@Format.Tien((decimal)TongNo)</div>
-        </Card>
+    <div class="row row-cards mb-3">
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="subheader">Tổng công nợ hiển thị</div>
+                    <div class="h1 mt-2 mb-0 text-nowrap text-red">@Format.Tien((decimal)TongNo)</div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="mb-4">
-        <Select Value="@(_chiConNo ? "1" : "0")" ValueChanged="DoiLoc" Class="w-48">
-            <option value="1">Chỉ còn nợ</option>
-            <option value="0">Tất cả ghi danh</option>
-        </Select>
+    <div class="row mb-3">
+        <div class="col-auto">
+            <Select Value="@(_chiConNo ? "1" : "0")" ValueChanged="DoiLoc">
+                <option value="1">Chỉ còn nợ</option>
+                <option value="0">Tất cả ghi danh</option>
+            </Select>
+        </div>
     </div>
 
     @if (_loading)
@@ -38,22 +45,28 @@
     {
         <Table>
             <Head>
-                <tr><Th>Học viên</Th><Th>Lớp</Th><Th Class="text-right">Học phí</Th><Th Class="text-right">Đã thu</Th><Th Class="text-right">Còn nợ</Th><Th></Th></tr>
+                <tr><Th>Học viên</Th><Th>Lớp</Th><Th Class="text-end">Học phí</Th><Th Class="text-end">Đã thu</Th><Th Class="text-end">Còn nợ</Th><Th></Th></tr>
             </Head>
             <ChildContent>
                 @foreach (var c in _ds)
                 {
                     <Tr @key="c.GhiDanhId">
-                        <Td Class="font-medium text-slate-800">@c.HocVien</Td>
+                        <Td Class="fw-medium">@c.HocVien</Td>
                         <Td>@c.LopHoc</Td>
-                        <Td Class="text-right">@Format.Tien((decimal)c.HocPhi)</Td>
-                        <Td Class="text-right text-green-600">@Format.Tien((decimal)(c.DaThanhToan - c.DaHoan))</Td>
-                        <Td Class="@(c.ConNo > 0 ? "text-right font-semibold text-red-600" : "text-right font-semibold text-slate-400")">@Format.Tien((decimal)c.ConNo)</Td>
-                        <Td Class="text-right">
-                            @if (c.ConNo > 0)
-                            {
-                                <Button Variant="secondary" OnClick="() => _thu = c">Thu phí</Button>
-                            }
+                        <Td Class="text-end">@Format.Tien((decimal)c.HocPhi)</Td>
+                        <Td Class="text-end text-green">@Format.Tien((decimal)(c.DaThanhToan - c.DaHoan))</Td>
+                        <Td Class="@(c.ConNo > 0 ? "text-end fw-semibold text-red" : "text-end fw-semibold text-secondary")">@Format.Tien((decimal)c.ConNo)</Td>
+                        <Td Class="text-end">
+                            <div class="btn-list justify-content-end flex-nowrap">
+                                @if (c.ConNo > 0 && Auth.CoQuyen(Modules.HocPhi, Actions.Create))
+                                {
+                                    <Button Variant="secondary" Class="btn-sm" OnClick="() => _thu = c">Thu phí</Button>
+                                }
+                                @if (DuocHoan && c.DaThanhToan - c.DaHoan > 0)
+                                {
+                                    <Button Variant="secondary" Class="btn-sm" OnClick="() => _hoan = c">Hoàn phí</Button>
+                                }
+                            </div>
                         </Td>
                     </Tr>
                 }
@@ -65,6 +78,10 @@
     {
         <ThuPhiModal CongNo="thu" OnClose="() => _thu = null" OnDone="Tai" />
     }
+    @if (_hoan is { } hoan)
+    {
+        <HoanPhiModal CongNo="hoan" OnClose="() => _hoan = null" OnDone="Tai" />
+    }
 </div>
 
 @code {
@@ -72,7 +89,10 @@
     private bool _chiConNo = true;
     private bool _loading = true;
     private CongNo? _thu;
+    private CongNo? _hoan;
     private string _tb = "";
+
+    private bool DuocHoan => Auth.CoQuyen(Modules.HocPhi, Actions.Update);
 
     private double TongNo => _ds.Sum(c => c.ConNo > 0 ? c.ConNo : 0);
 

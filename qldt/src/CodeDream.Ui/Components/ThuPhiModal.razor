@@ -4,15 +4,24 @@
         <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang lưu..." : "Ghi nhận")</Button>
     </Footer>
     <ChildContent>
-        <div class="space-y-3">
-            <p class="text-sm text-slate-500">Lớp: @CongNo.LopHoc · Còn nợ <span class="font-semibold text-red-600">@Format.Tien((decimal)CongNo.ConNo)</span></p>
-            <NumberInput TValue="decimal" Label="Số tiền thu (₫)" @bind-Value="_soTien" />
-            <Select Label="Phương thức" @bind-Value="_phuongThuc">
-                <option value="tien_mat">Tiền mặt</option>
-                <option value="chuyen_khoan">Chuyển khoản</option>
-                <option value="online">Online</option>
-            </Select>
-            <ErrorText Text="@_loi" />
+        <div class="row g-3">
+            <div class="col-12">
+                <p class="text-secondary mb-0">Lớp: @CongNo.LopHoc · Còn nợ <span class="fw-semibold text-red">@Format.Tien((decimal)CongNo.ConNo)</span></p>
+            </div>
+            <div class="col-12">
+                <NumberInput TValue="decimal" Label="Số tiền thu (₫)" @bind-Value="_soTien" />
+            </div>
+            <div class="col-12">
+                <Select Label="Phương thức" @bind-Value="_phuongThuc">
+                    <option value="tien_mat">Tiền mặt</option>
+                    <option value="chuyen_khoan">Chuyển khoản</option>
+                    <option value="online">Online</option>
+                </Select>
+            </div>
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
         </div>
     </ChildContent>
 </Modal>

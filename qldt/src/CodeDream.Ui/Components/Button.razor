@@ -1,5 +1,4 @@
-<button type="@Type" disabled="@Disabled" title="@Title" @onclick="OnClick"
-        class="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed @Style @Class">
+<button type="@Type" disabled="@Disabled" title="@Title" @onclick="OnClick" class="btn @Style @Class">
     @ChildContent
 </button>
 
@@ -15,9 +14,9 @@
 
     private string Style => Variant switch
     {
-        "secondary" => "bg-white text-slate-700 border border-slate-300 hover:bg-slate-50",
-        "danger" => "bg-red-600 text-white hover:bg-red-700",
-        "ghost" => "text-slate-600 hover:bg-slate-100",
-        _ => "bg-brand text-white hover:bg-brand-dark",
+        "secondary" => "btn-outline-secondary",
+        "danger" => "btn-danger",
+        "ghost" => "btn-ghost-secondary",
+        _ => "btn-primary",
     };
 }

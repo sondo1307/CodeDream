@@ -1,0 +1,147 @@
+<div>
+    @if (Auth.CoQuyen(Modules.LoTrinh, Actions.Create))
+    {
+        <div class="d-flex justify-content-end mb-3">
+            <Button OnClick="MoThem"><Icon Name="plus" /> Thêm đánh giá</Button>
+        </div>
+    }
+
+    @if (_loi != "")
+    {
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
+    }
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0 && _loi == "")
+    {
+        <EmptyState>Lớp chưa có bài tập hoặc đánh giá.</EmptyState>
+    }
+    else if (_ds.Count > 0)
+    {
+        <Table>
+            <Head>
+                <tr><Th>Học viên</Th><Th>Loại</Th><Th>Tiêu đề</Th><Th>Điểm</Th><Th>Hạn nộp</Th><Th>Đã nộp</Th>@if (DuocSua) { <Th></Th> }</tr>
+            </Head>
+            <ChildContent>
+                @foreach (var d in _ds)
+                {
+                    <Tr @key="d.Id">
+                        <Td Class="fw-medium">@Format.Gach(d.HocVien?.HoTen)</Td>
+                        <Td Class="text-nowrap">@Format.Nhan(d.Loai)</Td>
+                        <Td>
+                            <div>@Format.Gach(d.TieuDe)</div>
+                            @if (!string.IsNullOrEmpty(d.NoiDung))
+                            {
+                                <div class="small text-secondary text-break">@d.NoiDung</div>
+                            }
+                            @if (Format.LinkAnToan(d.Link))
+                            {
+                                <a class="small" href="@d.Link" target="_blank" rel="noreferrer">Mở liên kết</a>
+                            }
+                        </Td>
+                        <Td>@(d.Diem is null ? "—" : Format.So(d.Diem))</Td>
+                        <Td Class="text-nowrap">@Format.Ngay(d.HanNop)</Td>
+                        <Td>@(d.DaNop == true ? "Đã nộp" : "Chưa")</Td>
+                        @if (DuocSua)
+                        {
+                            <Td Class="text-end">
+                                <div class="btn-list justify-content-end flex-nowrap">
+                                    <Button Variant="secondary" Class="btn-sm" OnClick="() => MoSua(d)">Sửa</Button>
+                                    <Button Variant="secondary" Class="btn-sm" OnClick="() => _xoa = d">Xóa</Button>
+                                </div>
+                            </Td>
+                        }
+                    </Tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+
+    @if (_moForm)
+    {
+        <DanhGiaModal LopId="@LopId" GhiDanhs="GhiDanhs" DanhGia="_dangSua" OnClose="() => _moForm = false" OnDone="Tai" />
+    }
+
+    <Modal Open="@(_xoa is not null)" OnClose="() => _xoa = null" Title="Xóa đánh giá">
+        <Footer>
+            <Button Variant="secondary" OnClick="() => _xoa = null">Hủy</Button>
+            <Button Variant="danger" OnClick="Xoa" Disabled="_dangXoa">Xóa</Button>
+        </Footer>
+        <ChildContent>
+            <p class="mb-0">Xóa &quot;@Format.Gach(_xoa?.TieuDe)&quot; của @Format.Gach(_xoa?.HocVien?.HoTen)?</p>
+        </ChildContent>
+    </Modal>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string LopId { get; set; } = "";
+    [Parameter, EditorRequired] public List<GhiDanh> GhiDanhs { get; set; } = [];
+
+    private List<BaiTapDanhGia> _ds = [];
+    private bool _loading = true;
+    private string _loi = "";
+    private bool _moForm;
+    private BaiTapDanhGia? _dangSua;
+    private BaiTapDanhGia? _xoa;
+    private bool _dangXoa;
+
+    // API dùng cùng quyền lo_trinh:update cho cả sửa và xóa.
+    private bool DuocSua => Auth.CoQuyen(Modules.LoTrinh, Actions.Update);
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private void MoThem()
+    {
+        _dangSua = null;
+        _moForm = true;
+    }
+
+    private void MoSua(BaiTapDanhGia d)
+    {
+        _dangSua = d;
+        _moForm = true;
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        _loi = "";
+        try
+        {
+            _ds = (await Api.Get<List<BaiTapDanhGia>>("/danh-gia" + ApiClient.Qs(("lop_hoc_id", LopId)))).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được đánh giá";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task Xoa()
+    {
+        if (_xoa is not { } d) return;
+        _dangXoa = true;
+        _loi = "";
+        try
+        {
+            await Api.Del($"/danh-gia/{d.Id}");
+            _xoa = null;
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _xoa = null;
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dangXoa = false;
+        }
+    }
+}

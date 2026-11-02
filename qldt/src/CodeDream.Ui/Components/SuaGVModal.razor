@@ -4,22 +4,33 @@
         <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_hoTen))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
     </Footer>
     <ChildContent>
-        <div class="space-y-3">
-            <Input Label="Họ tên *" @bind-Value="_hoTen" />
-            <div class="grid grid-cols-2 gap-3">
+        <div class="row g-3">
+            <div class="col-12">
+                <Input Label="Họ tên *" @bind-Value="_hoTen" />
+            </div>
+            <div class="col-12 col-sm-6">
                 <Input Label="Số điện thoại" @bind-Value="_soDienThoai" />
+            </div>
+            <div class="col-12 col-sm-6">
                 <Input Label="Email" Type="email" @bind-Value="_email" />
             </div>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="col-12 col-sm-6">
                 <NumberInput TValue="decimal" Label="Đơn giá/buổi (₫)" @bind-Value="_luongMoiBuoi" />
+            </div>
+            <div class="col-12 col-sm-6">
                 <Select Label="Trạng thái" @bind-Value="_trangThai">
                     <option value="active">Hoạt động</option>
                     <option value="locked">Khóa</option>
                     <option value="inactive">Ngừng</option>
                 </Select>
             </div>
-            <Input Label="Đặt lại mật khẩu (để trống nếu không đổi)" Type="password" @bind-Value="_matKhauMoi" />
-            <ErrorText Text="@_loi" />
+            <div class="col-12">
+                <Input Label="Đặt lại mật khẩu (để trống nếu không đổi)" Type="password" @bind-Value="_matKhauMoi" />
+            </div>
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
         </div>
     </ChildContent>
 </Modal>

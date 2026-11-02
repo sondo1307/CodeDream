@@ -1,16 +1,14 @@
 @page "/lop-hoc"
 
 <div>
-    <div class="mb-5 flex items-center justify-between">
-        <div>
-            <h1 class="text-xl font-bold text-slate-800">Lớp học</h1>
-            <p class="text-sm text-slate-500">Lớp cụ thể, lịch học &amp; sĩ số.</p>
-        </div>
-        @if (Auth.CoQuyen(Modules.LopLich, Actions.Create))
-        {
-            <Button OnClick="() => _mo = true">+ Mở lớp</Button>
-        }
-    </div>
+    <PageHeader Title="Lớp học" Subtitle="Lớp cụ thể, lịch học & sĩ số.">
+        <Actions>
+            @if (Auth.CoQuyen(Modules.LopLich, Actions.Create))
+            {
+                <Button OnClick="() => _mo = true"><Icon Name="plus" /> Mở lớp</Button>
+            }
+        </Actions>
+    </PageHeader>
 
     @if (_loading)
     {
@@ -38,21 +36,21 @@
                 @foreach (var l in _ds)
                 {
                     <Tr @key="l.Id" OnClick="@(() => Nav.NavigateTo($"/lop-hoc/{l.Id}"))">
-                        <Td Class="font-medium text-slate-800">@l.Ten</Td>
+                        <Td Class="fw-medium">@l.Ten</Td>
                         <Td>@Hoac(l.KhoaHoc?.Ten)</Td>
                         <Td>@Hoac(l.GiaoVien?.HoTen)</Td>
                         <Td>@Hoac(l.QuanLy?.HoTen)</Td>
                         <Td>
                             @if (l.HinhThuc == "online")
                             {
-                                <span class="rounded bg-sky-100 px-1.5 py-0.5 text-xs font-medium text-sky-700">Online</span>
+                                <span class="badge bg-azure-lt">Online</span>
                             }
                             else
                             {
                                 @Hoac(l.Phong)
                             }
                         </Td>
-                        <Td Class="text-xs">@Hoac(string.Join(", ", (l.Lich ?? []).Select(k => $"{Format.TenThu(k.Thu)} {k.GioBatDau}")))</Td>
+                        <Td Class="small">@Hoac(string.Join(", ", (l.Lich ?? []).Select(k => $"{Format.TenThu(k.Thu)} {k.GioBatDau}")))</Td>
                         <Td>
                             <Badge Tt="@l.TrangThai" />
                         </Td>

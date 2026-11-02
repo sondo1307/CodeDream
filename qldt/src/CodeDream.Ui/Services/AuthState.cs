@@ -59,9 +59,14 @@ public class AuthState(ApiClient api, ITokenStore tokens)
 
     public bool CoVaiTro(params string[] roles) => User is not null && roles.Any(User.CoVaiTro);
 
+    /// <summary>Chỉ là phụ huynh/học sinh, không giữ vai trò nhân viên nào (như RequireNhanVien bên API).</summary>
+    public bool LaChiCongPh =>
+        User?.VaiTros is { Count: > 0 } vts && vts.All(v => v.Ma is Roles.PhuHuynh or Roles.HocSinh);
+
     /// <summary>Trang chủ phù hợp theo quyền.</summary>
     public string TrangChinh()
     {
+        if (LaChiCongPh) return "/cong-ph";
         if (CoQuyen(Modules.BaoCao, Actions.View)) return "/dashboard";
         if (CoQuyen(Modules.LopLich, Actions.View)) return "/lich";
         if (CoQuyen(Modules.HocVien, Actions.View)) return "/hoc-vien";

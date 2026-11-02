@@ -6,17 +6,26 @@
         </Button>
     </Footer>
     <ChildContent>
-        <div class="space-y-3">
-            <Input Label="Họ tên *" @bind-Value="_f.HoTen" AutoFocus />
-            <div class="grid grid-cols-2 gap-3">
+        <div class="row g-3">
+            <div class="col-12">
+                <Input Label="Họ tên *" @bind-Value="_f.HoTen" AutoFocus />
+            </div>
+            <div class="col-12 col-sm-6">
                 <Input Label="Số điện thoại (dùng đăng nhập) *" @bind-Value="_f.SoDienThoai" />
+            </div>
+            <div class="col-12 col-sm-6">
                 <Input Label="Email" Type="email" @bind-Value="_f.Email" />
             </div>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="col-12 col-sm-6">
                 <Input Label="Mật khẩu (≥ 6 ký tự) *" Type="password" @bind-Value="_f.MatKhau" />
+            </div>
+            <div class="col-12 col-sm-6">
                 <NumberInput TValue="decimal" Label="Đơn giá/buổi (₫)" @bind-Value="_f.LuongMoiBuoi" />
             </div>
-            <ErrorText Text="@_loi" />
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
         </div>
     </ChildContent>
 </Modal>

@@ -1,18 +1,18 @@
 @page "/tai-chinh"
 
 <div>
-    <h1 class="mb-1 text-xl font-bold text-slate-800">Chi &amp; Thu</h1>
-    <p class="mb-4 text-sm text-slate-500">Báo cáo tài chính của trung tâm theo tháng.</p>
+    <PageHeader Title="Chi & Thu" Subtitle="Báo cáo tài chính của trung tâm theo tháng." />
 
-    <div class="mb-5 flex gap-1 overflow-x-auto border-b border-slate-200">
+    <ul class="nav nav-bordered flex-nowrap overflow-auto text-nowrap mb-3">
         @foreach (var (k, label) in Tabs)
         {
-            <button @key="k" @onclick="() => _tab = k"
-                    class="whitespace-nowrap px-4 py-2 text-sm font-medium @(_tab == k ? "border-b-2 border-brand text-brand" : "text-slate-500")">
-                @label
-            </button>
+            <li @key="k" class="nav-item">
+                <button @onclick="() => _tab = k" class="nav-link @(_tab == k ? "active" : "")">
+                    @label
+                </button>
+            </li>
         }
-    </div>
+    </ul>
 
     @if (_tab == "tong_quan")
     {

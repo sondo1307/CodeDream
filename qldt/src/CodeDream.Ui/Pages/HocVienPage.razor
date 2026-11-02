@@ -1,29 +1,29 @@
 @page "/hoc-vien"
 
 <div>
-    <div class="mb-5 flex items-center justify-between">
-        <div>
-            <h1 class="text-xl font-bold text-slate-800">Học viên</h1>
-            <p class="text-sm text-slate-500">Nhấp đúp vào một dòng để xem chi tiết.</p>
-        </div>
-        @if (Auth.CoQuyen(Modules.HocVien, Actions.Create))
-        {
-            <Button OnClick="() => _moTao = true">+ Thêm học viên</Button>
-        }
-    </div>
+    <PageHeader Title="Học viên" Subtitle="Nhấp đúp vào một dòng để xem chi tiết.">
+        <Actions>
+            @if (Auth.CoQuyen(Modules.HocVien, Actions.Create))
+            {
+                <Button OnClick="() => _moTao = true"><Icon Name="plus" /> Thêm học viên</Button>
+            }
+        </Actions>
+    </PageHeader>
 
-    <div class="mb-4 flex flex-wrap gap-3">
-        <form class="flex-1" @onsubmit="TimKiem">
+    <div class="row g-2 mb-3">
+        <form class="col" @onsubmit="TimKiem">
             <Input Placeholder="Tìm theo tên, SĐT, email, TK OJ, trường, phụ huynh..."
                    Value="@_tuKhoa" ValueChanged="DoiTuKhoa" />
         </form>
-        <Select Value="@_trangThai" ValueChanged="DoiTrangThai" Class="w-44">
-            <option value="">Tất cả trạng thái</option>
-            <option value="dang_hoc">Đang học</option>
-            <option value="tiem_nang">Tiềm năng</option>
-            <option value="bao_luu">Bảo lưu</option>
-            <option value="nghi">Nghỉ</option>
-        </Select>
+        <div class="col-auto">
+            <Select Value="@_trangThai" ValueChanged="DoiTrangThai">
+                <option value="">Tất cả trạng thái</option>
+                <option value="dang_hoc">Đang học</option>
+                <option value="tiem_nang">Tiềm năng</option>
+                <option value="bao_luu">Bảo lưu</option>
+                <option value="nghi">Nghỉ</option>
+            </Select>
+        </div>
     </div>
 
     @if (_loading)
@@ -39,14 +39,11 @@
         <Table>
             <Head>
                 <tr>
-                    <Th>Họ tên</Th>
-                    <Th>SĐT học viên</Th>
-                    <Th>Email</Th>
+                    <Th>Học viên</Th>
+                    <Th>SĐT</Th>
                     <Th>TK oj.codedream</Th>
                     <Th>Bố</Th>
-                    <Th>SĐT bố</Th>
                     <Th>Mẹ</Th>
-                    <Th>SĐT mẹ</Th>
                     <Th>Trạng thái</Th>
                 </tr>
             </Head>
@@ -57,16 +54,28 @@
                     var me = Format.LayMe(hv);
                     <tr @key="hv.Id"
                         @ondblclick="() => _chiTietId = hv.Id"
-                        class="cursor-pointer select-none hover:bg-slate-50"
+                        class="table-row-link"
                         title="Nhấp đúp để xem chi tiết">
-                        <Td Class="font-medium text-slate-800">@hv.HoTen</Td>
-                        <Td>@Format.Gach(hv.SoDienThoai)</Td>
-                        <Td>@Format.Gach(hv.Email)</Td>
+                        <Td>
+                            <div class="fw-medium">@hv.HoTen</div>
+                            <div class="small text-secondary">@Format.Gach(hv.Email)</div>
+                        </Td>
+                        <Td Class="text-nowrap">@Format.Gach(hv.SoDienThoai)</Td>
                         <Td>@Format.Gach(hv.TaiKhoanOj)</Td>
-                        <Td>@Format.Gach(bo?.HoTen)</Td>
-                        <Td>@Format.Gach(bo?.SoDienThoai)</Td>
-                        <Td>@Format.Gach(me?.HoTen)</Td>
-                        <Td>@Format.Gach(me?.SoDienThoai)</Td>
+                        <Td>
+                            <div>@Format.Gach(bo?.HoTen)</div>
+                            @if (bo is not null)
+                            {
+                                <div class="small text-secondary">@Format.Gach(bo.SoDienThoai)</div>
+                            }
+                        </Td>
+                        <Td>
+                            <div>@Format.Gach(me?.HoTen)</div>
+                            @if (me is not null)
+                            {
+                                <div class="small text-secondary">@Format.Gach(me.SoDienThoai)</div>
+                            }
+                        </Td>
                         <Td><Badge Tt="@hv.TrangThai" /></Td>
                     </tr>
                 }

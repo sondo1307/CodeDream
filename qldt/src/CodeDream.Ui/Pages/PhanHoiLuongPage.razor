@@ -1,18 +1,23 @@
 @page "/phan-hoi-luong"
 
 <div>
-    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div>
-            <h1 class="text-xl font-bold text-slate-800">
-                Phản hồi lương
-                @if (_chuaXem > 0)
-                {
-                    @(" ")<span class="ml-1 rounded-full bg-red-500 px-2 py-0.5 text-xs text-white">@_chuaXem mới</span>
-                }
-            </h1>
-            <p class="text-sm text-slate-500">Nhân viên xác nhận / phản hồi sai bảng lương tháng.</p>
+    @* Tiêu đề có Badge nên viết trực tiếp theo khung của PageHeader. *@
+    <div class="page-header d-print-none mt-0 mb-3">
+        <div class="row align-items-center g-2">
+            <div class="col">
+                <h2 class="page-title">
+                    Phản hồi lương
+                    @if (_chuaXem > 0)
+                    {
+                        <span class="badge bg-red-lt ms-2">@_chuaXem mới</span>
+                    }
+                </h2>
+                <div class="text-secondary mt-1">Nhân viên xác nhận / phản hồi sai bảng lương tháng.</div>
+            </div>
+            <div class="col-auto">
+                <div style="width:13rem"><Input Type="month" Value="@_thang" ValueChanged="DoiThang" /></div>
+            </div>
         </div>
-        <Input Type="month" Value="@_thang" ValueChanged="DoiThang" Class="w-40" />
     </div>
 
     @if (_loading)
@@ -30,18 +35,18 @@
 
         @if (phanHoi.Count > 0)
         {
-            <div class="mb-5">
-                <h3 class="mb-2 font-semibold text-red-600">Phản hồi cần xử lý (@phanHoi.Count)</h3>
-                <div class="space-y-3">
+            <div class="mb-4">
+                <h3 class="mb-2 text-red">Phản hồi cần xử lý (@phanHoi.Count)</h3>
+                <div class="d-flex flex-column gap-3">
                     @foreach (var x in phanHoi)
                     {
                         var daXem = x.DaXem == true;
-                        <Card @key="x.Id" Class="@(daXem ? "opacity-70" : "border-amber-300")">
-                            <div class="flex items-start justify-between gap-3">
-                                <div class="min-w-0">
-                                    <div class="flex items-center gap-2">
-                                        <span class="font-semibold text-slate-800">@Hoac(x.NguoiDung?.HoTen)</span>
-                                        <span class="text-xs text-slate-400">
+                        <Card @key="x.Id" Class="@(daXem ? "opacity-75" : "border-yellow")">
+                            <div class="d-flex align-items-start justify-content-between gap-3">
+                                <div style="min-width:0">
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
+                                        <span class="fw-bold">@Hoac(x.NguoiDung?.HoTen)</span>
+                                        <span class="small text-secondary">
                                             @string.Join(", ", (x.NguoiDung?.VaiTros ?? []).Select(v => v.Ten)) · Tháng @x.Thang
                                         </span>
                                         @if (!daXem)
@@ -49,14 +54,14 @@
                                             <Badge Tt="moi" />
                                         }
                                     </div>
-                                    <p class="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-slate-700">@x.NoiDung</p>
-                                    <div class="mt-2 text-xs text-slate-400">
+                                    <p class="text-break mt-2 mb-2">@x.NoiDung</p>
+                                    <div class="small text-secondary">
                                         Lương tính: @Format.Tien(x.LuongTinh) · @x.SoLuong đơn vị · @Format.NgayGio(x.CreatedAt)
                                     </div>
                                 </div>
                                 @if (!daXem)
                                 {
-                                    <Button Variant="secondary" OnClick="() => DaXem(x.Id)">Đã xử lý</Button>
+                                    <Button Variant="secondary" Class="btn-sm flex-shrink-0" OnClick="() => DaXem(x.Id)">Đã xử lý</Button>
                                 }
                             </div>
                         </Card>
@@ -68,14 +73,16 @@
         @if (xacNhan.Count > 0)
         {
             <div>
-                <h3 class="mb-2 font-semibold text-slate-700">Đã xác nhận đúng (@xacNhan.Count)</h3>
-                <div class="space-y-2">
+                <h3 class="mb-2">Đã xác nhận đúng (@xacNhan.Count)</h3>
+                <div class="d-flex flex-column gap-2">
                     @foreach (var x in xacNhan)
                     {
-                        <div @key="x.Id" class="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm">
-                            <span class="font-medium text-slate-800">@Hoac(x.NguoiDung?.HoTen)</span>
-                            <span class="text-slate-500">Tháng @x.Thang · @Format.Tien(x.LuongTinh)</span>
-                            <span class="text-green-600">✓ Đã xác nhận</span>
+                        <div @key="x.Id" class="card">
+                            <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-2 py-2">
+                                <span class="fw-medium">@Hoac(x.NguoiDung?.HoTen)</span>
+                                <span class="text-secondary">Tháng @x.Thang · @Format.Tien(x.LuongTinh)</span>
+                                <span class="text-green">Đã xác nhận</span>
+                            </div>
                         </div>
                     }
                 </div>

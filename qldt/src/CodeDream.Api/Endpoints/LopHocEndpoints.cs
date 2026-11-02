@@ -141,7 +141,7 @@ public static class LopHocEndpoints
         {
             var id = c.RouteId();
             var input = await c.BodyHopLe<ChuyenLopInput>();
-            return Api.Ok(await svc.ChuyenLop(id, Guid.Parse(input.LopMoiId)));
+            return Api.Ok(await svc.ChuyenLop(id, Guid.Parse(input.LopMoiId), c.NguoiDung()));
         }).Can(Modules.LopLich, Actions.Update);
 
         gd.MapPut("/{id}/trang-thai", async (HttpContext c, GhiDanhService svc) =>
@@ -157,7 +157,7 @@ public static class LopHocEndpoints
                 trangThai = null;
             }
             if (string.IsNullOrEmpty(trangThai)) throw ApiException.BadRequest("Thiếu trạng thái");
-            return Api.Ok(await svc.CapNhatTrangThai(id, trangThai));
+            return Api.Ok(await svc.CapNhatTrangThai(id, trangThai, c.NguoiDung()));
         }).Can(Modules.LopLich, Actions.Update);
 
         // Học phí theo ghi danh (module hoc_phi).

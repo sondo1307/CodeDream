@@ -1,0 +1,64 @@
+<Modal OnClose="OnClose" Title="@($"Chuyển lớp — {GhiDanh.HocVien?.HoTen}")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_chon == "" || _luu)">@(_luu ? "Đang chuyển..." : "Chuyển lớp")</Button>
+    </Footer>
+    <ChildContent>
+        <Select Label="Lớp mới" @bind-Value="_chon">
+            <option value="">— Chọn —</option>
+            @foreach (var l in _lops)
+            {
+                <option @key="l.Id" value="@l.Id">@l.Ten (@Format.Nhan(l.TrangThai))</option>
+            }
+        </Select>
+        <p class="small text-secondary mt-2 mb-0">Học phí, thanh toán và công nợ đi theo ghi danh sang lớp mới.</p>
+        @if (_loi != "")
+        {
+            <div class="mt-3"><ErrorText Text="@_loi" /></div>
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public GhiDanh GhiDanh { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private List<LopHoc> _lops = [];
+    private string _chon = "";
+    private string _loi = "";
+    private bool _luu;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var ds = await Api.DsHoacNull<LopHoc>("/lop-hoc" + ApiClient.Qs(("kich_thuoc", 200)));
+        if (ds is null)
+        {
+            _loi = "Không tải được danh sách lớp";
+            return;
+        }
+        _lops = ds.Where(l => l.Id != GhiDanh.LopHocId && l.TrangThai != LopStatus.HoanThanh).OrderBy(l => l.Ten).ToList();
+    }
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            await Api.Post($"/ghi-danh/{GhiDanh.Id}/chuyen-lop", new ChuyenLopInput { LopMoiId = _chon });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            // API trả nguyên lỗi PostgreSQL khi học viên đã có ghi danh ở lớp đích.
+            _loi = e is not ApiError ? "Lỗi kết nối"
+                : e.Message.Contains("idx_ghidanh_hv_lop") ? "Học viên đã ghi danh lớp này" : e.Message;
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

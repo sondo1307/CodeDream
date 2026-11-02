@@ -21,6 +21,7 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
     else p.WithOrigins(cfg.CorsOrigins.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries));
     p.WithHeaders("Origin", "Content-Type", "Accept", "Authorization").WithMethods("GET", "POST", "PUT", "DELETE", "OPTIONS");
 }));
+builder.Services.AddAnLuongJson();
 builder.Services.AddAppServices();
 
 var app = builder.Build();

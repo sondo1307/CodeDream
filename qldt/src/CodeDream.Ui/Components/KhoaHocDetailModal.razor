@@ -10,47 +10,62 @@
             <Button Variant="secondary" OnClick="OnClose">Đóng</Button>
             @if (Auth.CoQuyen(Modules.LopLich, Actions.Update))
             {
-                <Button OnClick="() => _sua = true">✎ Sửa</Button>
+                <Button OnClick="() => _sua = true">Sửa</Button>
             }
         }
     </Footer>
     <ChildContent>
         @if (_sua)
         {
-            <div class="space-y-3">
-                <Input Label="Tên khóa *" @bind-Value="_ten" />
-                <div class="grid grid-cols-2 gap-3">
+            <div class="row g-3">
+                <div class="col-12">
+                    <Input Label="Tên khóa *" @bind-Value="_ten" />
+                </div>
+                <div class="col-12 col-sm-6">
                     <Input Label="Môn" @bind-Value="_mon" />
+                </div>
+                <div class="col-12 col-sm-6">
                     <Input Label="Cấp độ" @bind-Value="_capDo" />
+                </div>
+                <div class="col-12 col-sm-6">
                     <NumberInput TValue="int" Label="Số buổi" @bind-Value="_soBuoi" />
+                </div>
+                <div class="col-12 col-sm-6">
                     <NumberInput TValue="decimal" Label="Học phí (₫)" @bind-Value="_hocPhi" />
                 </div>
-                <Select Label="Trạng thái" Value="@(_kichHoat == true ? "1" : "0")" ValueChanged="@((string v) => _kichHoat = v == "1")">
-                    <option value="1">Đang mở</option>
-                    <option value="0">Ngừng</option>
-                </Select>
-                <Textarea Label="Mô tả" Rows="3" @bind-Value="_moTa" />
-                <ErrorText Text="@_loi" />
+                <div class="col-12">
+                    <Select Label="Trạng thái" Value="@(_kichHoat == true ? "1" : "0")" ValueChanged="@((string v) => _kichHoat = v == "1")">
+                        <option value="1">Đang mở</option>
+                        <option value="0">Ngừng</option>
+                    </Select>
+                </div>
+                <div class="col-12">
+                    <Textarea Label="Mô tả" Rows="3" @bind-Value="_moTa" />
+                </div>
+                @if (!string.IsNullOrEmpty(_loi))
+                {
+                    <div class="col-12"><ErrorText Text="@_loi" /></div>
+                }
             </div>
         }
         else
         {
-            <div class="space-y-4">
-                <div class="flex items-center gap-3">
-                    <h2 class="text-lg font-bold text-slate-800">@Khoa.Ten</h2>
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <h2 class="h3 mb-0">@Khoa.Ten</h2>
                     <Badge Tt="@(Khoa.KichHoat == true ? "active" : "locked")" />
                 </div>
-                <Card>
-                    <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                <Card Class="mb-3">
+                    <div class="datagrid">
                         @Row("Môn", Format.Gach(Khoa.Mon))
                         @Row("Cấp độ", Format.Gach(Khoa.CapDo))
                         @Row("Số buổi", Khoa.SoBuoi.ToString())
                         @Row("Học phí", Format.Tien(Khoa.HocPhi))
-                    </dl>
+                    </div>
                 </Card>
                 <div>
-                    <div class="mb-1 text-sm font-semibold text-slate-600">Mô tả</div>
-                    <p class="text-sm text-slate-600">@Format.Gach(Khoa.MoTa)</p>
+                    <div class="subheader mb-1">Mô tả</div>
+                    <p class="text-secondary mb-0">@Format.Gach(Khoa.MoTa)</p>
                 </div>
             </div>
         }
@@ -74,9 +89,9 @@
     private bool _luu;
 
     private RenderFragment Row(string k, string v) =>
-        @<div class="flex justify-between gap-3">
-            <dt class="text-slate-400">@k</dt>
-            <dd class="font-medium text-slate-700">@v</dd>
+        @<div class="datagrid-item">
+            <div class="datagrid-title">@k</div>
+            <div class="datagrid-content">@v</div>
         </div>;
 
     protected override void OnInitialized()

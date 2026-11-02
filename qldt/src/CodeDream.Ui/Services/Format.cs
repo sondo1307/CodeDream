@@ -69,9 +69,17 @@ public static class Format
         // thanh toán
         ["tien_mat"] = "Tiền mặt", ["chuyen_khoan"] = "Chuyển khoản", ["online"] = "Online",
         ["da_thanh_toan"] = "Đã thanh toán", ["cho_xu_ly"] = "Chờ xử lý", ["hoan"] = "Hoàn phí",
+        // đơn báo nghỉ
+        ["cho_duyet"] = "Chờ duyệt", ["da_duyet"] = "Đã duyệt", ["tu_choi"] = "Từ chối",
+        // đánh giá
+        ["bai_tap"] = "Bài tập", ["du_an"] = "Dự án", ["nhan_xet"] = "Nhận xét", ["san_pham"] = "Sản phẩm",
     };
 
     public static string Nhan(string? tt) => string.IsNullOrEmpty(tt) ? "—" : NhanTrangThai.GetValueOrDefault(tt, tt);
+
+    /// <summary>Chỉ link http/https mới được gắn vào href (chặn javascript: do người dùng nhập).</summary>
+    public static bool LinkAnToan(string? s) =>
+        Uri.TryCreate(s, UriKind.Absolute, out var u) && (u.Scheme == Uri.UriSchemeHttp || u.Scheme == Uri.UriSchemeHttps);
 
     /// <summary>Lấy bố / mẹ từ danh sách phụ huynh của học viên theo quan hệ.</summary>
     public static CodeDream.Shared.Models.PhuHuynh? LayBo(CodeDream.Shared.Models.HocVien hv) => hv.PhuHuynhs?.FirstOrDefault(p => p.QuanHe == "bo");

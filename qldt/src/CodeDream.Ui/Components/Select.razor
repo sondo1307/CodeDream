@@ -1,10 +1,10 @@
-<label class="block">
+<label class="d-block">
     @if (Label is not null)
     {
-        <span class="mb-1 block text-sm font-medium text-slate-700">@Label</span>
+        <span class="form-label">@Label</span>
     }
     <select value="@Value" disabled="@Disabled" title="@Title" @onchange="e => ValueChanged.InvokeAsync(e.Value?.ToString() ?? string.Empty)"
-            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 @Class">
+            class="form-select @Class">
         @ChildContent
     </select>
 </label>

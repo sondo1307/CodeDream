@@ -1,10 +1,10 @@
 @if (SoTrang > 1)
 {
-    <div class="mt-4 flex items-center justify-between text-sm text-slate-500">
-        <span>Tổng @Tong · Trang @Trang/@SoTrang</span>
-        <div class="flex gap-2">
-            <button type="button" disabled="@(Trang <= 1)" @onclick="() => OnChange.InvokeAsync(Trang - 1)" class="rounded-lg border border-slate-300 px-3 py-1 disabled:opacity-40">Trước</button>
-            <button type="button" disabled="@(Trang >= SoTrang)" @onclick="() => OnChange.InvokeAsync(Trang + 1)" class="rounded-lg border border-slate-300 px-3 py-1 disabled:opacity-40">Sau</button>
+    <div class="d-flex align-items-center justify-content-between mt-3">
+        <span class="text-secondary">Tổng @Tong · Trang @Trang/@SoTrang</span>
+        <div class="btn-list">
+            <button type="button" class="btn btn-outline-secondary" disabled="@(Trang <= 1)" @onclick="() => OnChange.InvokeAsync(Trang - 1)">Trước</button>
+            <button type="button" class="btn btn-outline-secondary" disabled="@(Trang >= SoTrang)" @onclick="() => OnChange.InvokeAsync(Trang + 1)">Sau</button>
         </div>
     </div>
 }
