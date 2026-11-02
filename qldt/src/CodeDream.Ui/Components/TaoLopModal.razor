@@ -40,6 +40,51 @@
                 </Select>
             </div>
             <div class="col-12 col-sm-6">
+                <Select Label="Trợ giảng" @bind-Value="_troGiangId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var t in _tgs)
+                    {
+                        <option @key="t.Id" value="@t.Id">@t.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="Cơ sở" @bind-Value="_coSoId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var c in CoSoChon)
+                    {
+                        <option @key="c.Id" value="@c.Id">@c.Ten</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Mã lớp" @bind-Value="_maLop" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Link nhóm Zalo" @bind-Value="_linkZalo" Placeholder="https://zalo.me/g/..." />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="GV ra đề" @bind-Value="_gvRaDeId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var g in _gvs)
+                    {
+                        <option @key="g.Id" value="@g.Id">@g.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <NumberInput TValue="decimal" Label="Tiền hỗ trợ mỗi buổi" Min="0" Step="1000" @bind-Value="_tienHoTro" />
+            </div>
+            <div class="col-12">
+                <label class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" @bind="_basicAdv" />
+                    <span class="form-check-label">Lớp Basic/Adv/Ôn thi</span>
+                </label>
+            </div>
+            <div class="col-12">
+                <Textarea Label="Ghi chú" Rows="2" @bind-Value="_ghiChu" />
+            </div>
+            <div class="col-12 col-sm-6">
                 <Select Label="Hình thức học" @bind-Value="_hinhThuc">
                     <option value="offline">Offline (tại trung tâm)</option>
                     <option value="online">Online</option>
@@ -83,11 +128,22 @@
     private List<KhoaHoc> _khoas = [];
     private List<NguoiDung> _gvs = [];
     private List<NguoiDung> _qls = [];
+    private List<NguoiDung> _tgs = [];
+    private List<CoSo> _coSos = [];
+    private IEnumerable<CoSo> CoSoChon => _coSos.Where(c => c.KichHoat == true);
     // Giữ nguyên dữ liệu đã nhập giữa các lần mở, như bản cũ.
     private string _khoaHocId = "";
     private string _ten = "";
     private string _giaoVienId = "";
     private string _quanLyId = "";
+    private string _troGiangId = "";
+    private string _coSoId = "";
+    private bool _basicAdv;
+    private string _maLop = "";
+    private string _linkZalo = "";
+    private string _ghiChu = "";
+    private string _gvRaDeId = "";
+    private decimal _tienHoTro;
     private string _hinhThuc = "offline";
     private string _phong = "";
     private string _linkHoc = "";
@@ -104,12 +160,15 @@
         var moiMo = Open && !_daMo;
         _daMo = Open;
         if (!moiMo) return;
-        await Task.WhenAll(TaiKhoa(), TaiGv(), TaiQl());
+        await Task.WhenAll(TaiKhoa(), TaiGv(), TaiQl(), TaiTg(), TaiCoSo());
     }
 
     private async Task TaiKhoa() => _khoas = await Api.DsHoacNull<KhoaHoc>("/khoa-hoc") ?? _khoas;
     private async Task TaiGv() => _gvs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=giao_vien") ?? _gvs;
     private async Task TaiQl() => _qls = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=quan_ly") ?? _qls;
+
+    private async Task TaiTg() => _tgs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=tro_giang") ?? _tgs;
+    private async Task TaiCoSo() => _coSos = await Api.DsHoacNull<CoSo>("/co-so") ?? _coSos;
 
     private async Task Submit()
     {
@@ -123,6 +182,14 @@
                 ten = _ten,
                 giao_vien_id = _giaoVienId,
                 quan_ly_id = _quanLyId,
+                tro_giang_id = _troGiangId,
+                co_so_id = _coSoId,
+                loai_gio = _basicAdv ? LoaiGioDay.BasicAdvOnThi : "",
+                ma_lop = _maLop,
+                link_zalo = _linkZalo,
+                ghi_chu = _ghiChu,
+                gv_ra_de_id = _gvRaDeId,
+                tien_ho_tro = _tienHoTro,
                 hinh_thuc = _hinhThuc,
                 phong = _phong,
                 link_hoc = _linkHoc,

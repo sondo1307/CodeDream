@@ -2,7 +2,7 @@
 @inject IJSRuntime JS
 
 <div>
-    <PageHeader Title="Thông tin giáo viên" Subtitle="Danh sách giáo viên và số lớp đang phụ trách.">
+    <PageHeader Title="Thông tin giáo viên" Subtitle="Nhấp vào một giáo viên để xem chi tiết.">
         <Actions>
             @if (QuanTri)
             {
@@ -15,7 +15,13 @@
         <div class="col-6 col-sm-4">
             <Card Class="h-100">
                 <div class="subheader">Tổng giáo viên</div>
-                <div class="h1 mt-2 mb-0 text-nowrap">@_ds.Count</div>
+                <div class="h1 mt-2 mb-0 text-nowrap">@_ds.Count(g => g.VaiTro == Roles.GiaoVien)</div>
+            </Card>
+        </div>
+        <div class="col-6 col-sm-4">
+            <Card Class="h-100">
+                <div class="subheader">Tổng trợ giảng</div>
+                <div class="h1 mt-2 mb-0 text-nowrap">@_ds.Count(g => g.VaiTro == Roles.TroGiang)</div>
             </Card>
         </div>
         <div class="col-6 col-sm-4">
@@ -31,6 +37,8 @@
         <div class="mb-3"><ErrorText Text="@_loi" /></div>
     }
 
+    <BoLoc T="GiaoVienChiTiet" Items="_ds" Cots="Cots" Values="_loc" OnChange="() => { }" />
+
     @if (_loading)
     {
         <Spinner />
@@ -44,18 +52,22 @@
         <Table>
             <Head>
                 <tr>
-                    <Th>Họ tên</Th>
-                    <Th>Điện thoại</Th>
-                    <Th>Email</Th>
-                    <Th Class="text-end">Số lớp đang dạy</Th>
+                    <SortTh Label="Mã NV" Cot="ma_nv" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Họ tên" Cot="ten" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Vai trò" Cot="vai_tro" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Phòng ban" Cot="phong_ban" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Chức vụ" Cot="chuc_vu" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Điện thoại" Cot="sdt" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Email" Cot="email" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Số lớp đang dạy" Cot="so_lop" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
                     @if (QuanTri)
                     {
                         @if (Auth.CoVaiTro(Roles.Admin))
                         {
-                            <Th Class="text-end">Đơn giá/buổi</Th>
+                            <SortTh Label="Bậc lương" Cot="don_gia" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
                         }
                     }
-                    <Th>Trạng thái</Th>
+                    <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="s => _sort = s" />
                     @if (QuanTri)
                     {
                         <Th></Th>
@@ -63,10 +75,14 @@
                 </tr>
             </Head>
             <ChildContent>
-                @foreach (var g in _ds)
+                @foreach (var g in _sort.Ap(LocCot.Ap(_ds, Cots, _loc), Khoa))
                 {
-                    <tr @key="g.Id">
+                    <tr @key="g.Id" class="table-row-link" @onclick="@(() => Nav.NavigateTo($"/giao-vien/{g.Id}"))">
+                        <Td Class="text-nowrap">@Format.Gach(g.MaNhanVien)</Td>
                         <Td Class="fw-medium">@g.HoTen</Td>
+                        <Td>@Format.Nhan(g.VaiTro)</Td>
+                        <Td>@Format.Gach(g.PhongBan)</Td>
+                        <Td>@Format.Gach(g.ChucVu)</Td>
                         <Td Class="text-nowrap">@Format.Gach(g.SoDienThoai)</Td>
                         <Td>@Format.Gach(g.Email)</Td>
                         <Td Class="text-end">@g.SoLopDangDay</Td>
@@ -74,14 +90,24 @@
                         {
                             @if (Auth.CoVaiTro(Roles.Admin))
                             {
-                                <Td Class="text-end text-nowrap">@Format.Tien((decimal)g.LuongMoiBuoi)</Td>
+                                <Td Class="text-end text-nowrap">
+                                    @if (g.BacTen == "")
+                                    {
+                                        <span class="text-red">Chưa có bậc</span>
+                                    }
+                                    else
+                                    {
+                                        <div>@g.BacTen</div>
+                                        <div class="small text-secondary">@Format.Tien((decimal)g.DonGiaBac)/@DonViLuong.Nhan(g.DonViBac)</div>
+                                    }
+                                </Td>
                             }
                         }
                         <Td><Badge Tt="@g.TrangThai" /></Td>
                         @if (QuanTri)
                         {
                             <Td Class="text-end">
-                                <div class="btn-list justify-content-end flex-nowrap">
+                                <div class="btn-list justify-content-end flex-nowrap" @onclick:stopPropagation="true">
                                     <Button Variant="secondary" Class="btn-sm" OnClick="() => _sua = g">Sửa</Button>
                                     <Button Variant="danger" Class="btn-sm" OnClick="() => Xoa(g)">Xóa</Button>
                                 </div>
@@ -109,6 +135,39 @@
     private bool _moTao;
     private GiaoVienChiTiet? _sua;
     private string _loi = "";
+    private readonly Dictionary<string, string> _loc = [];
+    private SapXep _sort = new("ten");
+
+    private IReadOnlyList<CotLoc<GiaoVienChiTiet>> Cots => QuanTri ? [.. CotChung, new("don_gia", "Bậc lương", g => g.BacTen, true)] : CotChung;
+
+    private static readonly CotLoc<GiaoVienChiTiet>[] CotChung =
+    [
+        new("ma_nv", "Mã NV", g => g.MaNhanVien),
+        new("noi_cong_tac", "Nơi công tác", g => g.NoiCongTac),
+        new("lop_muc_tieu", "Lớp mục tiêu", g => g.LopMucTieu),
+        new("ten", "Họ tên", g => g.HoTen),
+        new("vai_tro", "Vai trò", g => Format.Nhan(g.VaiTro), true),
+        new("phong_ban", "Phòng ban", g => g.PhongBan, true),
+        new("chuc_vu", "Chức vụ", g => g.ChucVu, true),
+        new("sdt", "Điện thoại", g => g.SoDienThoai),
+        new("email", "Email", g => g.Email),
+        new("so_lop", "Số lớp đang dạy", g => g.SoLopDangDay.ToString(), true),
+        new("trang_thai", "Trạng thái", g => Format.Nhan(g.TrangThai), true),
+    ];
+
+    private static IComparable? Khoa(GiaoVienChiTiet g, string cot) => cot switch
+    {
+        "ma_nv" => SapXep.Chu(g.MaNhanVien),
+        "vai_tro" => SapXep.Chu(Format.Nhan(g.VaiTro)),
+        "phong_ban" => SapXep.Chu(g.PhongBan),
+        "chuc_vu" => SapXep.Chu(g.ChucVu),
+        "sdt" => SapXep.Chu(g.SoDienThoai),
+        "email" => SapXep.Chu(g.Email),
+        "so_lop" => g.SoLopDangDay,
+        "don_gia" => SapXep.Chu(g.BacTen),
+        "trang_thai" => SapXep.Chu(Format.Nhan(g.TrangThai)),
+        _ => SapXep.Chu(g.HoTen),
+    };
 
     // Chỉ Admin được xem đơn giá & CRUD giáo viên.
     private bool QuanTri => Auth.CoVaiTro(Roles.Admin);
@@ -131,7 +190,7 @@
 
     private async Task Xoa(GiaoVienChiTiet g)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa giáo viên \"{g.HoTen}\"?")) return;
+        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa {Format.Nhan(g.VaiTro).ToLowerInvariant()} \"{g.HoTen}\"?")) return;
         _loi = "";
         try
         {

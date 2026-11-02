@@ -22,7 +22,7 @@ public static class LopHocEndpoints
             if (pv.TuChoi) return Api.Page(Array.Empty<object>(), 0, new PhanTrang(1, 20));
             var p = PhanTrang.From(c);
             var (ds, tong) = await svc.DanhSach(c.Q("tu_khoa"), c.Q("khoa_hoc_id"),
-                pv.GiaoVienId?.ToString() ?? c.Q("giao_vien_id"), pv.QuanLyId?.ToString() ?? c.Q("quan_ly_id"), c.Q("trang_thai"), p);
+                pv.GiaoVienId?.ToString() ?? c.Q("giao_vien_id"), pv.QuanLyId?.ToString() ?? c.Q("quan_ly_id"), c.Q("trang_thai"), p, c.Q("tro_giang_id"));
             return Api.Page(ds, tong, p);
         }).Can(Modules.LopLich, Actions.View);
 
@@ -102,7 +102,7 @@ public static class LopHocEndpoints
                 giaoVienId = pv.GiaoVienId.Value.ToString();
                 quanLyId = "";
             }
-            return Api.Ok(await svc.DanhSach(new LichQuery(c.Q("lop_hoc_id"), giaoVienId, quanLyId, c.Q("phong"), tu, den)));
+            return Api.Ok(await svc.DanhSach(new LichQuery(c.Q("lop_hoc_id"), giaoVienId, quanLyId, c.Q("phong"), tu, den, c.Q("tro_giang_id"))));
         }).Can(Modules.LopLich, Actions.View);
 
         bh.MapGet("/{id}", async (HttpContext c, BuoiHocService svc) =>

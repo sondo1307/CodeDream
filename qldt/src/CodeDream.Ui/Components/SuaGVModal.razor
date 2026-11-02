@@ -14,8 +14,38 @@
             <div class="col-12 col-sm-6">
                 <Input Label="Email" Type="email" @bind-Value="_email" />
             </div>
+            <div class="col-12 col-sm-4">
+                <Input Label="Mã nhân viên" @bind-Value="_maNhanVien" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <Input Label="Phòng ban" @bind-Value="_phongBan" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <Input Label="Chức vụ" @bind-Value="_chucVu" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <Input Label="Ngày sinh" Type="date" Value="@Format.NgayInput(_ngaySinh)" ValueChanged="v => _ngaySinh = Format.TuNgayInput(v)" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <Input Label="Nơi công tác" @bind-Value="_noiCongTac" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <NumberInput TValue="decimal" Label="Tổng giờ đã tích lũy" Step="0.25" @bind-Value="_tongGio" />
+            </div>
+            <div class="col-12">
+                <Input Label="Các lớp mục tiêu" Placeholder="C1, C2, B1..." @bind-Value="_lopMucTieu" />
+            </div>
+            <div class="col-12">
+                <Textarea Label="Bằng cấp / Thành tích" Rows="3" @bind-Value="_bangCap" />
+            </div>
             <div class="col-12 col-sm-6">
-                <NumberInput TValue="decimal" Label="Đơn giá/buổi (₫)" @bind-Value="_luongMoiBuoi" />
+                <Select Label="Bậc giáo viên (quyết định đơn giá)" @bind-Value="_bac">
+                    <option value="">— Chưa có bậc —</option>
+                    @foreach (var b in _bacs)
+                    {
+                        <option @key="b.Id" value="@b.Id">@b.Ten — @Format.Tien(b.DonGia)/@DonViLuong.Nhan(b.DonVi)</option>
+                    }
+                </Select>
             </div>
             <div class="col-12 col-sm-6">
                 <Select Label="Trạng thái" @bind-Value="_trangThai">
@@ -43,19 +73,38 @@
     private string _hoTen = "";
     private string _soDienThoai = "";
     private string _email = "";
+    private string _maNhanVien = "";
+    private string _phongBan = "";
+    private string _chucVu = "";
+    private DateTimeOffset? _ngaySinh;
+    private string _noiCongTac = "";
+    private string _bangCap = "";
+    private string _lopMucTieu = "";
+    private decimal _tongGio;
     private string _trangThai = "";
-    private decimal _luongMoiBuoi;
+    private List<BacGiaoVienChiTiet> _bacs = [];
+    private string _bac = "";
     private string _matKhauMoi = "";
     private string _loi = "";
     private bool _luu;
+
+    protected override async Task OnInitializedAsync() => _bacs = await Api.DsHoacNull<BacGiaoVienChiTiet>("/bac-giao-vien") ?? [];
 
     protected override void OnInitialized()
     {
         _hoTen = Gv.HoTen;
         _soDienThoai = Gv.SoDienThoai;
         _email = Gv.Email;
+        _maNhanVien = Gv.MaNhanVien;
+        _phongBan = Gv.PhongBan;
+        _chucVu = Gv.ChucVu;
+        _ngaySinh = Gv.NgaySinh;
+        _noiCongTac = Gv.NoiCongTac;
+        _bangCap = Gv.BangCap;
+        _lopMucTieu = Gv.LopMucTieu;
+        _tongGio = (decimal)Gv.TongGioTichLuy;
         _trangThai = Gv.TrangThai;
-        _luongMoiBuoi = (decimal)Gv.LuongMoiBuoi;
+        _bac = Gv.BacGiaoVienId;
     }
 
     private async Task Submit()
@@ -69,8 +118,16 @@
                 HoTen = _hoTen,
                 SoDienThoai = _soDienThoai,
                 Email = _email,
+                MaNhanVien = _maNhanVien,
+                PhongBan = _phongBan,
+                ChucVu = _chucVu,
+                NgaySinh = _ngaySinh,
+                NoiCongTac = _noiCongTac,
+                BangCap = _bangCap,
+                LopMucTieu = _lopMucTieu,
+                TongGioTichLuy = _tongGio,
                 TrangThai = _trangThai,
-                LuongMoiBuoi = _luongMoiBuoi,
+                BacGiaoVienId = _bac,
                 MatKhauMoi = string.IsNullOrEmpty(_matKhauMoi) ? null : _matKhauMoi,
             });
             await OnClose.InvokeAsync();

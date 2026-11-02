@@ -40,8 +40,8 @@ public static class AuthEndpoints
             .RequireLogin().RequireNhanVien();
 
         // Thư mục giáo viên (chỉ nhân viên).
-        api.MapGet("/giao-vien", async (AuthService svc) =>
-            Api.Ok(await svc.DanhSachGiaoVienChiTiet()))
+        api.MapGet("/giao-vien", async (HttpContext c, AuthService svc) =>
+            Api.Ok(await svc.DanhSachGiaoVienChiTiet(c.NguoiDung().CoVaiTro(Roles.Admin) || c.NguoiDung().CoVaiTro(Roles.QuanLy))))
             .RequireLogin().RequireNhanVien();
 
         // CRUD giáo viên — tạm thời chỉ Admin.
@@ -53,7 +53,7 @@ public static class AuthEndpoints
         gv.MapPut("/{id}", async (HttpContext c, AuthService svc) =>
         {
             var id = c.RouteId();
-            await svc.CapNhatGiaoVien(id, await c.Body<CapNhatGiaoVienInput>());
+            await svc.CapNhatGiaoVien(id, await c.BodyHopLe<CapNhatGiaoVienInput>());
             return Api.OkMsg("Đã cập nhật giáo viên");
         });
 

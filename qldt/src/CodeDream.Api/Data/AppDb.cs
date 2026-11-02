@@ -24,6 +24,7 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
     public DbSet<KhoaHoc> KhoaHocs => Set<KhoaHoc>();
     public DbSet<LopHoc> LopHocs => Set<LopHoc>();
     public DbSet<BuoiHoc> BuoiHocs => Set<BuoiHoc>();
+    public DbSet<BuoiHocGiaoVien> BuoiHocGiaoViens => Set<BuoiHocGiaoVien>();
     public DbSet<GhiDanh> GhiDanhs => Set<GhiDanh>();
     public DbSet<DiemDanh> DiemDanhs => Set<DiemDanh>();
     public DbSet<ThanhToan> ThanhToans => Set<ThanhToan>();
@@ -33,6 +34,9 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
     public DbSet<ThietBi> ThietBis => Set<ThietBi>();
     public DbSet<DonBaoNghi> DonBaoNghis => Set<DonBaoNghi>();
     public DbSet<XacNhanLuong> XacNhanLuongs => Set<XacNhanLuong>();
+    public DbSet<CoSo> CoSos => Set<CoSo>();
+    public DbSet<BacGiaoVien> BacGiaoViens => Set<BacGiaoVien>();
+    public DbSet<LoiGiamSat> LoiGiamSats => Set<LoiGiamSat>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder b)
     {
@@ -62,6 +66,14 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
             e.Property(x => x.MatKhau).HasMaxLength(255);
             e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(UserStatus.Active);
             e.Property(x => x.LuongMoiBuoi).HasColumnType("numeric(12,2)").HasDefaultValue(0m);
+            e.Property(x => x.MaNhanVien).HasMaxLength(20);
+            e.Property(x => x.PhongBan).HasMaxLength(100);
+            e.Property(x => x.ChucVu).HasMaxLength(100);
+            e.Property(x => x.NoiCongTac).HasMaxLength(255);
+            e.Property(x => x.BangCap).HasColumnType("text");
+            e.Property(x => x.LopMucTieu).HasMaxLength(255);
+            e.Property(x => x.TongGioTichLuy).HasColumnType("numeric(10,2)");
+            e.HasIndex(x => x.MaNhanVien);
             e.HasIndex(x => x.SoDienThoai).IsUnique();
             e.HasIndex(x => x.Email);
             e.HasIndex(x => x.TrangThai);
@@ -118,13 +130,25 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
 
         Entity<LopHoc>(m, "lop_hoc", e =>
         {
-            e.Property(x => x.Ten).HasMaxLength(200);
+            e.Property(x => x.Ten).HasMaxLength(255);
             e.Property(x => x.HinhThuc).HasMaxLength(20).HasDefaultValue(HinhThuc.Offline);
-            e.Property(x => x.Phong).HasMaxLength(50);
+            e.Property(x => x.Phong).HasMaxLength(255);
+            e.Property(x => x.MaLop).HasMaxLength(100);
+            e.Property(x => x.LinkZalo).HasMaxLength(500);
+            e.Property(x => x.GhiChu).HasColumnType("text");
+            e.Property(x => x.TienHoTro).HasColumnType("numeric(12,2)");
+            e.HasIndex(x => x.MaLop);
+            e.HasIndex(x => x.GvRaDeId);
+            e.HasOne(x => x.GvRaDe).WithMany().HasForeignKey(x => x.GvRaDeId);
             e.Property(x => x.LinkHoc).HasMaxLength(500);
             e.Property(x => x.SiSoToiDa).HasDefaultValue(0);
             e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(LopStatus.SapMo);
             e.Property(x => x.Lich).HasColumnType("jsonb").HasConversion(JsonConverter<List<KhungLich>>(), JsonComparer<List<KhungLich>>());
+            e.Property(x => x.LoaiGio).HasMaxLength(20);
+            e.HasIndex(x => x.TroGiangId);
+            e.HasIndex(x => x.CoSoId);
+            e.HasOne(x => x.TroGiang).WithMany().HasForeignKey(x => x.TroGiangId);
+            e.HasOne(x => x.CoSo).WithMany().HasForeignKey(x => x.CoSoId);
             e.HasIndex(x => x.KhoaHocId);
             e.HasIndex(x => x.GiaoVienId);
             e.HasIndex(x => x.QuanLyId);
@@ -138,14 +162,32 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
         {
             e.Property(x => x.ThoiLuong).HasDefaultValue(90);
             e.Property(x => x.NoiDung).HasColumnType("text");
-            e.Property(x => x.Phong).HasMaxLength(50);
+            e.Property(x => x.Phong).HasMaxLength(255);
             e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(BuoiStatus.TheoKeHoach);
+            e.Property(x => x.LyDoNghi).HasMaxLength(20);
+            e.Property(x => x.LinkHoc).HasMaxLength(500);
+            e.Property(x => x.TinhTrang).HasMaxLength(30);
+            e.Property(x => x.LaBasicAdv).HasDefaultValue(false);
+            e.Property(x => x.TienHoTro).HasColumnType("numeric(12,2)");
+            e.Property(x => x.GhiChu).HasColumnType("text");
+            e.Property(x => x.NguoiGhiNhan).HasMaxLength(100);
+            e.HasIndex(x => x.GvRaDeId);
+            e.HasOne(x => x.GvRaDe).WithMany().HasForeignKey(x => x.GvRaDeId);
             e.HasIndex(x => x.LopHocId);
             e.HasIndex(x => x.NgayGio);
             e.HasIndex(x => x.TrangThai);
             e.HasIndex(x => x.GiaoVienThayId);
             e.HasOne(x => x.LopHoc).WithMany(x => x.BuoiHocs).HasForeignKey(x => x.LopHocId);
             e.HasOne(x => x.GiaoVienThay).WithMany().HasForeignKey(x => x.GiaoVienThayId);
+        });
+
+        Entity<BuoiHocGiaoVien>(m, "buoi_hoc_giao_vien", e =>
+        {
+            // Chỉ tính bản ghi còn sống: gỡ một người rồi thêm lại không vướng dòng đã xóa mềm.
+            e.HasIndex(x => new { x.BuoiHocId, x.NguoiDungId }).IsUnique().HasFilter("deleted_at IS NULL");
+            e.HasIndex(x => x.NguoiDungId);
+            e.HasOne(x => x.BuoiHoc).WithMany(x => x.GiaoViens).HasForeignKey(x => x.BuoiHocId);
+            e.HasOne(x => x.NguoiDung).WithMany().HasForeignKey(x => x.NguoiDungId);
         });
 
         Entity<GhiDanh>(m, "ghi_danh", e =>
@@ -259,6 +301,42 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
             e.HasOne(x => x.NguoiDung).WithMany().HasForeignKey(x => x.NguoiDungId);
         });
 
+        Entity<BacGiaoVien>(m, "bac_giao_vien", e =>
+        {
+            e.Property(x => x.Ten).HasMaxLength(100);
+            e.Property(x => x.DonGia).HasColumnType("numeric(12,2)");
+            e.Property(x => x.DonVi).HasMaxLength(10).HasDefaultValue(DonViLuong.Gio);
+            e.HasIndex(x => x.Ten).IsUnique().HasFilter("deleted_at IS NULL");
+            e.HasMany<NguoiDung>().WithOne().HasForeignKey(x => x.BacGiaoVienId);
+        });
+
+        Entity<CoSo>(m, "co_so", e =>
+        {
+            e.Property(x => x.Ma).HasMaxLength(20);
+            e.Property(x => x.Ten).HasMaxLength(150);
+            e.Property(x => x.KichHoat).HasDefaultValue(true);
+            // Chỉ tính bản ghi còn sống: xóa mềm xong vẫn dùng lại được mã.
+            e.HasIndex(x => x.Ma).IsUnique().HasFilter("deleted_at IS NULL");
+        });
+
+        Entity<LoiGiamSat>(m, "loi_giam_sat", e =>
+        {
+            e.Property(x => x.NoiDung).HasColumnType("text");
+            e.Property(x => x.TruGioDay).HasColumnType("numeric(6,2)").HasDefaultValue(0m);
+            e.Property(x => x.TruGioTichLuy).HasColumnType("numeric(6,2)").HasDefaultValue(0m);
+            e.Property(x => x.TienPhat).HasColumnType("numeric(12,2)").HasDefaultValue(0m);
+            e.Property(x => x.TenLop).HasMaxLength(255);
+            e.HasIndex(x => x.LopHocId);
+            e.HasOne(x => x.LopHoc).WithMany().HasForeignKey(x => x.LopHocId);
+            e.HasIndex(x => x.NguoiDungId);
+            e.HasIndex(x => x.BuoiHocId);
+            e.HasIndex(x => x.Ngay);
+            e.HasIndex(x => x.NguoiGhiId);
+            e.HasOne(x => x.NguoiDung).WithMany().HasForeignKey(x => x.NguoiDungId);
+            e.HasOne(x => x.BuoiHoc).WithMany().HasForeignKey(x => x.BuoiHocId);
+            e.HasOne(x => x.NguoiGhi).WithMany().HasForeignKey(x => x.NguoiGhiId);
+        });
+
         // Tên cột & chỉ mục snake_case theo quy ước lược đồ sẵn có.
         foreach (var entity in m.Model.GetEntityTypes())
         {
@@ -338,6 +416,21 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
 
 public static class DbExtensions
 {
+    /// <summary>Id người dùng còn tồn tại; sai định dạng hoặc không có thì 400.</summary>
+    public static async Task<Guid> NguoiHopLe(this AppDb db, string s, string tenTruong)
+    {
+        if (!Guid.TryParse(s, out var id)) throw ApiException.BadRequest($"{tenTruong} không hợp lệ");
+        if (!await db.NguoiDungs.AnyAsync(u => u.Id == id)) throw ApiException.BadRequest("Người dùng không tồn tại");
+        return id;
+    }
+
+    /// <summary>Số tiền vừa cột numeric(12,2) và không âm.</summary>
+    public static void KiemTraTien(decimal? v)
+    {
+        if (v < 0) throw ApiException.BadRequest("Số tiền không được âm");
+        if (v > 9999999999.99m) throw ApiException.BadRequest("Số tiền quá lớn");
+    }
+
     /// <summary>
     /// Nạp quan hệ cha bằng truy vấn riêng (như GORM Preload). Dùng thay Include cho khóa ngoại BẮT BUỘC:
     /// Include sinh INNER JOIN nên bản ghi con bị loại khỏi kết quả nếu cha đã xóa mềm;

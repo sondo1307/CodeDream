@@ -17,6 +17,72 @@ public class KhoaHoc : Base
     public List<LopHoc>? LopHocs { get; set; }
 }
 
+/// <summary>Cơ sở (chi nhánh) của trung tâm.</summary>
+public class CoSo : Base
+{
+    public string Ma { get; set; } = "";
+    public string Ten { get; set; } = "";
+    public bool? KichHoat { get; set; } = true;
+}
+
+/// <summary>Loại giờ dạy của lớp, dùng cho báo cáo vận hành.</summary>
+public static class LoaiGioDay
+{
+    public const string BasicAdvOnThi = "basic_adv_on_thi";
+
+    public static bool HopLe(string? v) => v is BasicAdvOnThi;
+}
+
+/// <summary>Tình trạng vận hành của buổi học, theo báo cáo tháng của trung tâm.</summary>
+public static class TinhTrangBuoi
+{
+    public const string HocTheoLich = "hoc_theo_lich";
+    public const string ThayDoiGv = "thay_doi_gv";
+    public const string Nghi1Buoi = "nghi_1_buoi";
+    public const string NghiLe = "nghi_le";
+    public const string LopKetThuc = "lop_ket_thuc";
+    public const string LichBoSung = "lich_bo_sung";
+    public const string ThayDoiGio = "thay_doi_gio";
+    public const string ThayDoiLich = "thay_doi_lich";
+    public const string DoiKg = "doi_kg";
+
+    public static readonly IReadOnlyList<(string Ma, string Ten)> TatCa =
+    [
+        (HocTheoLich, "Học theo lịch"), (ThayDoiGv, "Thay đổi GV"), (Nghi1Buoi, "Nghỉ 1 buổi"), (NghiLe, "Nghỉ lễ"),
+        (LopKetThuc, "Lớp kết thúc"), (LichBoSung, "Lịch bổ sung"), (ThayDoiGio, "Thay đổi giờ"),
+        (ThayDoiLich, "Thay đổi lịch"), (DoiKg, "Đợi KG"),
+    ];
+
+    public static bool HopLe(string? v) => TatCa.Any(t => t.Ma == v);
+
+    /// <summary>Các tình trạng buổi không diễn ra: không tính giờ dạy.</summary>
+    public static bool LaNghi(string? v) => v is Nghi1Buoi or NghiLe or LopKetThuc;
+
+    public static string Nhan(string? v) => TatCa.FirstOrDefault(t => t.Ma == v).Ten ?? v ?? "";
+
+    /// <summary>Tình trạng hiệu lực: giá trị đã đặt, nếu không thì suy ra từ các trường khác của buổi.</summary>
+    public static string Hieu(BuoiHoc b) => Hieu(b.TinhTrang, b.TrangThai, b.LyDoNghi, b.GiaoVienThayId, b.NgayGioGoc);
+
+    public static string Hieu(string? tinhTrang, string trangThai, string? lyDoNghi, Guid? giaoVienThayId, DateTimeOffset? ngayGioGoc)
+    {
+        if (!string.IsNullOrEmpty(tinhTrang)) return tinhTrang;
+        if (trangThai == BuoiStatus.Huy) return lyDoNghi == LyDoNghiBuoi.NghiLe ? NghiLe : Nghi1Buoi;
+        if (trangThai == BuoiStatus.DayBu) return LichBoSung;
+        if (giaoVienThayId is not null) return ThayDoiGv;
+        if (ngayGioGoc is not null) return ThayDoiGio;
+        return HocTheoLich;
+    }
+}
+
+/// <summary>Lý do hủy buổi học.</summary>
+public static class LyDoNghiBuoi
+{
+    public const string NghiLe = "nghi_le";
+    public const string Nghi1Buoi = "nghi_1_buoi";
+
+    public static bool HopLe(string? v) => v is NghiLe or Nghi1Buoi;
+}
+
 public static class HinhThuc
 {
     public const string Offline = "offline";
@@ -58,6 +124,31 @@ public class LopHoc : Base
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NguoiDung? QuanLy { get; set; }
 
+    /// <summary>Trợ giảng của lớp.</summary>
+    public Guid? TroGiangId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NguoiDung? TroGiang { get; set; }
+
+    public Guid? CoSoId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CoSo? CoSo { get; set; }
+
+    /// <summary>Xem <see cref="LoaiGioDay"/>; null = chưa phân loại.</summary>
+    public string? LoaiGio { get; set; }
+
+    public string? MaLop { get; set; }
+    public string? LinkZalo { get; set; }
+    public string? GhiChu { get; set; }
+    public decimal? TienHoTro { get; set; }
+
+    /// <summary>Người ra đề mặc định, chép sang buổi khi sinh lịch.</summary>
+    public Guid? GvRaDeId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NguoiDung? GvRaDe { get; set; }
+
     public string HinhThuc { get; set; } = Models.HinhThuc.Offline;
     public string? Phong { get; set; }
     public string? LinkHoc { get; set; }
@@ -92,6 +183,12 @@ public class BuoiHoc : Base
 
     public DateTimeOffset NgayGio { get; set; }
 
+    /// <summary>Ngày giờ ban đầu nếu buổi đã bị dời; null = chưa đổi lịch.</summary>
+    public DateTimeOffset? NgayGioGoc { get; set; }
+
+    /// <summary>Xem <see cref="LyDoNghiBuoi"/>; chỉ có khi buổi bị hủy. Dữ liệu cũ null tính là nghỉ 1 buổi.</summary>
+    public string? LyDoNghi { get; set; }
+
     /// <summary>Phút.</summary>
     public int? ThoiLuong { get; set; } = 90;
 
@@ -108,8 +205,41 @@ public class BuoiHoc : Base
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NguoiDung? GiaoVienThay { get; set; }
 
+    public string? LinkHoc { get; set; }
+
+    /// <summary>Xem <see cref="TinhTrangBuoi"/>; null = suy ra theo <see cref="TinhTrangBuoi.Hieu(BuoiHoc)"/>.</summary>
+    public string? TinhTrang { get; set; }
+
+    public bool? LaBasicAdv { get; set; } = false;
+    public Guid? GvRaDeId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NguoiDung? GvRaDe { get; set; }
+
+    public decimal? TienHoTro { get; set; }
+    public string? GhiChu { get; set; }
+    public string? NguoiGhiNhan { get; set; }
+
+    /// <summary>Những người thực dạy buổi này (có thể 2-3 người); rỗng = theo GV dạy thay/GV lớp và trợ giảng.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<BuoiHocGiaoVien>? GiaoViens { get; set; }
+
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<DiemDanh>? DiemDanhs { get; set; }
+}
+
+/// <summary>Một người thực dạy một buổi học.</summary>
+public class BuoiHocGiaoVien : Base
+{
+    public Guid BuoiHocId { get; set; }
+
+    [JsonIgnore]
+    public BuoiHoc? BuoiHoc { get; set; }
+
+    public Guid NguoiDungId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NguoiDung? NguoiDung { get; set; }
 }
 
 public static class GhiDanhStatus

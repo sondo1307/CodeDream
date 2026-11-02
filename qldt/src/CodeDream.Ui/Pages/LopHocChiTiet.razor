@@ -18,7 +18,7 @@ else
                 <div class="col">
                     <h2 class="page-title">@lop.Ten</h2>
                     <div class="text-secondary mt-1">
-                        @($"{lop.KhoaHoc?.Ten} · GV: {Hoac(lop.GiaoVien?.HoTen, "chưa gán")} · QL: {Hoac(lop.QuanLy?.HoTen, "chưa gán")} · ")
+                        @($"{lop.KhoaHoc?.Ten} · GV: {Hoac(lop.GiaoVien?.HoTen, "chưa gán")} · Trợ giảng: {Hoac(lop.TroGiang?.HoTen, "chưa gán")} · QL: {Hoac(lop.QuanLy?.HoTen, "chưa gán")} · Cơ sở: {Hoac(lop.CoSo?.Ten, "chưa gán")} · {Format.NhanBasicAdv(lop.LoaiGio)} · ")
                         @if (lop.HinhThuc == "online")
                         {
                             @("Online")
@@ -38,6 +38,25 @@ else
                     <div class="small text-secondary mt-1">
                         Lịch: @Hoac(string.Join(", ", (lop.Lich ?? []).Select(k => $"{Format.TenThu(k.Thu)} {k.GioBatDau}-{k.GioKetThuc}")), "chưa có")
                     </div>
+                    <div class="small text-secondary mt-1">
+                        Mã lớp: @Hoac(lop.MaLop, "—") · GV ra đề: @Hoac(lop.GvRaDe?.HoTen, "—") · Tiền hỗ trợ: @(lop.TienHoTro is null ? "—" : Format.Tien(lop.TienHoTro))
+                        @if (!string.IsNullOrEmpty(lop.LinkZalo))
+                        {
+                            @(" · ")
+                            @if (Format.LinkAnToan(lop.LinkZalo))
+                            {
+                                <a href="@lop.LinkZalo" target="_blank" rel="noreferrer">Nhóm Zalo ↗</a>
+                            }
+                            else
+                            {
+                                @($"Zalo: {lop.LinkZalo}")
+                            }
+                        }
+                    </div>
+                    @if (!string.IsNullOrEmpty(lop.GhiChu))
+                    {
+                        <div class="small text-secondary mt-1">Ghi chú: @lop.GhiChu</div>
+                    }
                 </div>
                 <div class="col-auto">
                     <div class="btn-list">
@@ -81,7 +100,7 @@ else
             else
             {
                 <Table>
-                    <Head><tr><Th>Thời gian</Th><Th>Phòng</Th><Th>Giáo viên</Th><Th>Nội dung</Th><Th>Trạng thái</Th><Th></Th></tr></Head>
+                    <Head><tr><Th>Thời gian</Th><Th>Phòng</Th><Th>Giáo viên</Th><Th>Nội dung</Th><Th>Tình trạng</Th><Th>Trạng thái</Th><Th></Th></tr></Head>
                     <ChildContent>
                         @foreach (var b in _buois)
                         {
@@ -89,7 +108,11 @@ else
                                 <Td Class="fw-medium text-nowrap">@Format.NgayGio(b.NgayGio)</Td>
                                 <Td>@Hoac(b.Phong, "—")</Td>
                                 <Td>
-                                    @if (b.GiaoVienThay is not null)
+                                    @if (Format.TenNguoiDay(b) is { } nguoiDay)
+                                    {
+                                        @nguoiDay
+                                    }
+                                    else if (b.GiaoVienThay is not null)
                                     {
                                         <span class="text-orange">
                                             @b.GiaoVienThay.HoTen <span class="small">(dạy thay)</span>
@@ -101,6 +124,8 @@ else
                                     }
                                 </Td>
                                 <Td><div class="text-truncate" style="max-width:20rem">@Hoac(b.NoiDung, "—")</div></Td>
+                                @{ var tinhTrang = TinhTrangBuoi.Hieu(b); }
+                                <Td Class="@($"text-nowrap {(TinhTrangBuoi.LaNghi(tinhTrang) ? "text-red" : "")}")">@TinhTrangBuoi.Nhan(tinhTrang)</Td>
                                 <Td><Badge Tt="@b.TrangThai" /></Td>
                                 <Td Class="text-end">
                                     <div class="btn-list justify-content-end flex-nowrap">

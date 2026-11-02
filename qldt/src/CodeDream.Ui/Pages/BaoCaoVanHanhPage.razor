@@ -1,0 +1,231 @@
+@page "/bao-cao-van-hanh"
+
+<div>
+    <PageHeader Title="Báo cáo vận hành" Subtitle="@(Auth.CoVaiTro(Roles.Admin) ? "Toàn trung tâm theo tháng." : "Các lớp bạn phụ trách theo tháng.")">
+        <Actions>
+            <div style="width:13rem"><Input Type="month" Value="@_thang" ValueChanged="DoiThang" /></div>
+        </Actions>
+    </PageHeader>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_bc is null)
+    {
+        <ErrorText Text="@(_loi == "" ? "Không tải được báo cáo." : _loi)" />
+    }
+    else
+    {
+        <div class="row row-cards mb-3">
+            <div class="col-12 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-header"><h3 class="card-title">Chỉ số vận hành</h3></div>
+                    <table class="table table-vcenter card-table">
+                        <tbody>
+                            @ChiSo("Tổng số buổi học (Dự kiến + Thực tế)", _bc.TongBuoi)
+                            @ChiSo("Nghỉ lễ", _bc.NghiLe)
+                            @ChiSo("Nghỉ 1 buổi", _bc.Nghi1Buoi)
+                            @ChiSo("Lớp kết thúc", _bc.LopKetThuc)
+                            @ChiSo("Thay đổi GV thực tế", _bc.ThayDoiGv)
+                            @ChiSo("Thay đổi giờ/lịch học", _bc.ThayDoiLich)
+                            @ChiSo("Lịch bổ sung ngoài dự kiến", _bc.LichBoSung)
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-header"><h3 class="card-title">Số buổi theo cơ sở</h3></div>
+                    @if (_bc.TheoCoSo.Count == 0)
+                    {
+                        <EmptyState>Không có buổi học trong tháng này.</EmptyState>
+                    }
+                    else
+                    {
+                        <table class="table table-vcenter card-table">
+                            <tbody>
+                                @foreach (var c in _bc.TheoCoSo)
+                                {
+                                    <tr @key="c.Ten + c.Ma">
+                                        <td>@c.Ten</td>
+                                        <td class="text-end fw-semibold text-nowrap">@c.SoBuoi buổi</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-header"><h3 class="card-title">Số buổi theo phòng học</h3></div>
+                    @if (_bc.TheoPhong.Count == 0)
+                    {
+                        <EmptyState>Không có buổi học trong tháng này.</EmptyState>
+                    }
+                    else
+                    {
+                        <table class="table table-vcenter card-table">
+                            <tbody>
+                                @foreach (var p in _bc.TheoPhong)
+                                {
+                                    <tr @key="p.Phong">
+                                        <td>@p.Phong</td>
+                                        <td class="text-end fw-semibold text-nowrap">@p.SoBuoi buổi</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <h3 class="h3 mb-2">Giáo viên và trợ giảng</h3>
+        <BoLoc T="VanHanhGiaoVien" Items="_bc.GiaoViens" Cots="Cots" Values="_loc" OnChange="() => { }" />
+
+        <Table>
+            <Head>
+                <tr>
+                    <th colspan="5"></th>
+                    <th colspan="2" class="text-center border-start">Báo cáo giảng dạy</th>
+                    <th colspan="3" class="text-center border-start">Báo cáo giám sát</th>
+                    <th colspan="6" class="text-center border-start">Tổng hợp</th>
+                </tr>
+                <tr class="text-nowrap">
+                    <th>STT</th>
+                    <SortTh Label="Mã NV" Cot="ma_nv" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Phòng" Cot="phong_ban" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Chức vụ" Cot="chuc_vu" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Họ tên" Cot="ten" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Buổi theo TKB" Cot="buoi_tkb" Sort="_sort" OnChange="s => _sort = s" Class="text-end border-start" />
+                    <SortTh Label="Giờ theo TKB" Cot="gio_tkb" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    <SortTh Label="Số lỗi" Cot="so_loi" Sort="_sort" OnChange="s => _sort = s" Class="text-end border-start" />
+                    <SortTh Label="Trừ giờ dạy" Cot="tru_day" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    <SortTh Label="Trừ giờ tích lũy" Cot="tru_tl" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    <SortTh Label="Giờ thực tế" Cot="gio_thuc_te" Sort="_sort" OnChange="s => _sort = s" Class="text-end border-start" />
+                    <SortTh Label="Giờ Basic/Adv/Ôn thi" Cot="gio_basic" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    <SortTh Label="Giờ Tự Ra Đề" Cot="gio_tu_ra_de" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    <SortTh Label="Tiền hỗ trợ" Cot="tien_ho_tro" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    <SortTh Label="Tiền phạt" Cot="tien_phat" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    <SortTh Label="Giờ tích lũy" Cot="gio_tich_luy" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                </tr>
+            </Head>
+            <ChildContent>
+                @{ var stt = 0; }
+                @foreach (var g in _sort.Ap(LocCot.Ap(_bc.GiaoViens, Cots, _loc), Khoa))
+                {
+                    stt++;
+                    var khongSoLieu = !CoSoLieu(g);
+                    <tr @key="g.GiaoVienId" class="table-row-link @(khongSoLieu ? "text-secondary" : "")" @onclick="@(() => Nav.NavigateTo($"/giao-vien/{g.GiaoVienId}"))">
+                        <td>@stt</td>
+                        <td class="text-nowrap">@Format.Gach(g.MaNv)</td>
+                        <td>@Format.Gach(g.PhongBan)</td>
+                        <td>@Format.Gach(g.ChucVu)</td>
+                        <td class="text-nowrap @(khongSoLieu ? "" : "fw-medium")">@g.HoTen</td>
+                        <td class="text-end border-start">@g.BuoiTheoTkb</td>
+                        <td class="text-end">@Gio(g.GioTheoTkb)</td>
+                        <td class="text-end border-start @(g.SoLoi > 0 ? "bg-red-lt" : "")">@g.SoLoi</td>
+                        <td class="text-end">@Gio(g.TruGioDay)</td>
+                        <td class="text-end">@Gio(g.TruGioTichLuy)</td>
+                        <td class="text-end border-start @(g.GioThucTe != 0 ? "fw-semibold" : "")">@Gio(g.GioThucTe)</td>
+                        <td class="text-end">@Gio(g.GioBasicAdvOnThi)</td>
+                        <td class="text-end">@Gio(g.GioTuRaDe)</td>
+                        <td class="text-end text-nowrap">@Format.Tien(g.TienHoTro)</td>
+                        <td class="text-end text-nowrap">@Format.Tien(g.TienPhat)</td>
+                        <td class="text-end">@Gio(g.GioTichLuy)</td>
+                    </tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+</div>
+
+@code {
+    private BaoCaoVanHanh? _bc;
+    private string _thang = Format.ThangNay();
+    private bool _loading = true;
+    private string _loi = "";
+    private int _lanTai;
+    private readonly Dictionary<string, string> _loc = [];
+    private SapXep _sort = new("ten");
+
+    private static readonly CotLoc<VanHanhGiaoVien>[] Cots =
+    [
+        new("ma_nv", "Mã NV", g => g.MaNv),
+        new("phong_ban", "Phòng", g => g.PhongBan, true),
+        new("chuc_vu", "Chức vụ", g => g.ChucVu, true),
+        new("ten", "Họ tên", g => g.HoTen),
+        new("vai_tro", "Vai trò", g => Format.Nhan(g.VaiTro), true),
+        new("co_so_lieu", "Số liệu", g => CoSoLieu(g) ? "Có số liệu trong tháng" : "Không có số liệu", true),
+    ];
+
+    private static IComparable? Khoa(VanHanhGiaoVien g, string cot) => cot switch
+    {
+        "ma_nv" => SapXep.Chu(g.MaNv),
+        "phong_ban" => SapXep.Chu(g.PhongBan),
+        "chuc_vu" => SapXep.Chu(g.ChucVu),
+        "vai_tro" => SapXep.Chu(Format.Nhan(g.VaiTro)),
+        "so_loi" => g.SoLoi,
+        "tru_day" => g.TruGioDay,
+        "tru_tl" => g.TruGioTichLuy,
+        "buoi_tkb" => g.BuoiTheoTkb,
+        "gio_tkb" => g.GioTheoTkb,
+        "gio_thuc_te" => g.GioThucTe,
+        "gio_basic" => g.GioBasicAdvOnThi,
+        "gio_tu_ra_de" => g.GioTuRaDe,
+        "tien_ho_tro" => g.TienHoTro,
+        "tien_phat" => g.TienPhat,
+        "gio_tich_luy" => g.GioTichLuy,
+        _ => SapXep.Chu(g.HoTen),
+    };
+
+    private static bool CoSoLieu(VanHanhGiaoVien g) => g.BuoiTheoTkb > 0 || g.SoLoi > 0 || g.GioTuRaDe > 0 || g.TienHoTro > 0;
+
+    // Làm tròn để sai số cộng dồn của double không tràn sang decimal khi hiển thị.
+    private static string Gio(double v) => Format.So(Math.Round((decimal)v, 2));
+
+    private static RenderFragment ChiSo(string ten, int giaTri) =>
+        @<tr>
+            <td>@ten</td>
+            <td class="text-end fw-semibold">@giaTri</td>
+        </tr>;
+
+    protected override Task OnInitializedAsync()
+    {
+        if (Auth.CoVaiTro(Roles.Admin, Roles.QuanLy)) return Tai();
+        Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+        return Task.CompletedTask;
+    }
+
+    private async Task Tai()
+    {
+        var lan = ++_lanTai;
+        _loading = true;
+        _loi = "";
+        try
+        {
+            var r = await Api.Get<BaoCaoVanHanh>("/bao-cao/van-hanh" + ApiClient.Qs(("thang", _thang)));
+            if (lan == _lanTai) _bc = r.Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            if (lan == _lanTai)
+            {
+                _bc = null;
+                _loi = e is ApiError ? e.Message : "";
+            }
+        }
+        finally
+        {
+            if (lan == _lanTai) _loading = false;
+        }
+    }
+
+    private Task DoiThang(string v)
+    {
+        _thang = v;
+        return Tai();
+    }
+}

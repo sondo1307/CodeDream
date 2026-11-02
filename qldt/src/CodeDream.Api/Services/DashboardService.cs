@@ -89,10 +89,13 @@ public class DashboardService(AppDb db)
         if (tq.TongCongNo < 0) tq.TongCongNo = 0;
 
         // Lead (CRM) — toàn trung tâm (không gắn với lớp).
-        tq.LeadMoiThang = await db.Leads.LongCountAsync(x => x.CreatedAt >= dauThang);
-        var tongLead = await db.Leads.LongCountAsync();
-        var daChot = await db.Leads.LongCountAsync(x => x.TrangThai == LeadStatus.Chot);
-        if (tongLead > 0) tq.TyLeChuyenDoi = (double)daChot / tongLead * 100;
+        if (CodeDream.Shared.TinhNang.Sale)
+        {
+            tq.LeadMoiThang = await db.Leads.LongCountAsync(x => x.CreatedAt >= dauThang);
+            var tongLead = await db.Leads.LongCountAsync();
+            var daChot = await db.Leads.LongCountAsync(x => x.TrangThai == LeadStatus.Chot);
+            if (tongLead > 0) tq.TyLeChuyenDoi = (double)daChot / tongLead * 100;
+        }
 
         return tq;
     }

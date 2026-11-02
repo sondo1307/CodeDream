@@ -10,6 +10,8 @@
         </Actions>
     </PageHeader>
 
+    <BoLoc T="KhoaHoc" Items="_ds" Cots="Cots" Values="_loc" OnChange="() => { }" />
+
     @if (_loading)
     {
         <Spinner />
@@ -23,16 +25,16 @@
         <Table>
             <Head>
                 <tr>
-                    <Th>Tên khóa</Th>
-                    <Th>Môn</Th>
-                    <Th>Cấp độ</Th>
-                    <Th Class="text-end">Số buổi</Th>
-                    <Th Class="text-end">Học phí</Th>
-                    <Th>Trạng thái</Th>
+                    <SortTh Label="Tên khóa" Cot="ten" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Môn" Cot="mon" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Cấp độ" Cot="cap_do" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Số buổi" Cot="so_buoi" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    <SortTh Label="Học phí" Cot="hoc_phi" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="s => _sort = s" />
                 </tr>
             </Head>
             <ChildContent>
-                @foreach (var kh in _ds)
+                @foreach (var kh in _sort.Ap(LocCot.Ap(_ds, Cots, _loc), Khoa))
                 {
                     <Tr @key="kh.Id" OnClick="() => _chiTiet = kh">
                         <Td Class="fw-medium">@kh.Ten</Td>
@@ -59,6 +61,30 @@
     private bool _loading = true;
     private bool _mo;
     private KhoaHoc? _chiTiet;
+    private readonly Dictionary<string, string> _loc = [];
+    private SapXep _sort = new("ten");
+
+    private static string TrangThai(KhoaHoc k) => Format.Nhan(k.KichHoat == true ? "active" : "locked");
+
+    private static readonly CotLoc<KhoaHoc>[] Cots =
+    [
+        new("ten", "Tên khóa", k => k.Ten),
+        new("mon", "Môn", k => k.Mon, true),
+        new("cap_do", "Cấp độ", k => k.CapDo, true),
+        new("so_buoi", "Số buổi", k => k.SoBuoi.ToString(), true),
+        new("hoc_phi", "Học phí", k => Format.Tien(k.HocPhi), true),
+        new("trang_thai", "Trạng thái", TrangThai, true),
+    ];
+
+    private static IComparable? Khoa(KhoaHoc k, string cot) => cot switch
+    {
+        "mon" => SapXep.Chu(k.Mon),
+        "cap_do" => SapXep.Chu(k.CapDo),
+        "so_buoi" => k.SoBuoi,
+        "hoc_phi" => k.HocPhi,
+        "trang_thai" => SapXep.Chu(TrangThai(k)),
+        _ => SapXep.Chu(k.Ten),
+    };
 
     protected override Task OnInitializedAsync() => Tai();
 
@@ -67,7 +93,7 @@
         _loading = true;
         try
         {
-            _ds = (await Api.Get<List<KhoaHoc>>("/khoa-hoc")).Data ?? [];
+            _ds = (await Api.Get<List<KhoaHoc>>("/khoa-hoc?kich_thuoc=200")).Data ?? [];
         }
         catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
         finally

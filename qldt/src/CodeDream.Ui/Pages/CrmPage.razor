@@ -103,7 +103,12 @@
     private bool _mo;
     private string _loi = "";
 
-    protected override Task OnInitializedAsync() => Tai();
+    protected override Task OnInitializedAsync()
+    {
+        if (TinhNang.Sale) return Tai();
+        Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+        return Task.CompletedTask;
+    }
 
     private async Task Tai()
     {

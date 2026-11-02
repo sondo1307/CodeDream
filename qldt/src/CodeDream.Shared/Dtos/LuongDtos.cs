@@ -24,6 +24,9 @@ public class LuongGiaoVien
     public string GiaoVienId { get; set; } = "";
     public string GiaoVienTen { get; set; } = "";
     public double LuongMoiBuoi { get; set; }
+    public string BacTen { get; set; } = "";
+    /// <summary>gio | buoi: đơn vị của LuongMoiBuoi.</summary>
+    public string DonViLuong { get; set; } = "buoi";
     public int SoBuoiDay { get; set; }
     public int SoBuoiDayThay { get; set; }
     public int TongPhut { get; set; }
@@ -45,7 +48,7 @@ public class LuongNhanVien
     public string HoTen { get; set; } = "";
     public string VaiTro { get; set; } = "";
     public string DonVi { get; set; } = "";
-    public int SoLuong { get; set; }
+    public double SoLuong { get; set; }
     public double DonGia { get; set; }
     public double Luong { get; set; }
     public List<ChiTietLuong>? ChiTiet { get; set; }

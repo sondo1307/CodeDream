@@ -17,6 +17,10 @@ public static class ServiceRegistration
         .AddScoped<CrmService>()
         .AddScoped<DashboardService>()
         .AddScoped<LuongService>()
+        .AddScoped<BacGiaoVienService>()
+        .AddScoped<VanHanhService>()
+        .AddScoped<CoSoService>()
+        .AddScoped<GiamSatService>()
         .AddScoped<CongPhService>()
         .AddScoped<BaoNghiService>();
 }

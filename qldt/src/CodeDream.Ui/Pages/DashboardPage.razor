@@ -17,8 +17,11 @@ else
         @TheSoLieu("Lớp đang học", data.LopDangHoc.ToString(), "", $"{data.BuoiHomNay} buổi hôm nay")
         @TheSoLieu("Doanh thu tháng này", Format.Tien((decimal)data.DoanhThuThang), "text-green")
         @TheSoLieu("Tổng công nợ", Format.Tien((decimal)data.TongCongNo), "text-red", "Học phí chưa thu")
-        @TheSoLieu("Lead mới tháng này", data.LeadMoiThang.ToString(), "")
+        @if (TinhNang.Sale)
+        {
+            @TheSoLieu("Lead mới tháng này", data.LeadMoiThang.ToString(), "")
         @TheSoLieu("Tỷ lệ chuyển đổi", data.TyLeChuyenDoi.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) + "%", "", "Lead → học viên")
+        }
     </div>
 }
 

@@ -1,17 +1,23 @@
-<Modal OnClose="OnClose" Title="Thêm giáo viên">
+<Modal OnClose="OnClose" Title="Thêm giáo viên / trợ giảng">
     <Footer>
         <Button Variant="secondary" OnClick="OnClose">Hủy</Button>
-        <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_f.HoTen) || string.IsNullOrEmpty(_f.SoDienThoai) || _f.MatKhau.Length < 6)">
+        <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_f.HoTen) || (string.IsNullOrEmpty(_f.SoDienThoai) && string.IsNullOrEmpty(_f.Email)) || _f.MatKhau.Length < 6)">
             @(_luu ? "Đang lưu..." : "Lưu")
         </Button>
     </Footer>
     <ChildContent>
         <div class="row g-3">
-            <div class="col-12">
+            <div class="col-12 col-sm-6">
                 <Input Label="Họ tên *" @bind-Value="_f.HoTen" AutoFocus />
             </div>
             <div class="col-12 col-sm-6">
-                <Input Label="Số điện thoại (dùng đăng nhập) *" @bind-Value="_f.SoDienThoai" />
+                <Select Label="Loại nhân sự" @bind-Value="_f.Loai">
+                    <option value="@Roles.GiaoVien">Giáo viên</option>
+                    <option value="@Roles.TroGiang">Trợ giảng</option>
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Số điện thoại (dùng đăng nhập)" @bind-Value="_f.SoDienThoai" />
             </div>
             <div class="col-12 col-sm-6">
                 <Input Label="Email" Type="email" @bind-Value="_f.Email" />
@@ -20,7 +26,37 @@
                 <Input Label="Mật khẩu (≥ 6 ký tự) *" Type="password" @bind-Value="_f.MatKhau" />
             </div>
             <div class="col-12 col-sm-6">
-                <NumberInput TValue="decimal" Label="Đơn giá/buổi (₫)" @bind-Value="_f.LuongMoiBuoi" />
+                <Select Label="Bậc giáo viên (quyết định đơn giá)" @bind-Value="_bac">
+                    <option value="">— Chưa có bậc —</option>
+                    @foreach (var b in _bacs)
+                    {
+                        <option @key="b.Id" value="@b.Id">@b.Ten — @Format.Tien(b.DonGia)/@DonViLuong.Nhan(b.DonVi)</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-4">
+                <Input Label="Mã nhân viên" @bind-Value="_f.MaNhanVien" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <Input Label="Phòng ban" @bind-Value="_f.PhongBan" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <Input Label="Chức vụ" @bind-Value="_f.ChucVu" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <Input Label="Ngày sinh" Type="date" Value="@Format.NgayInput(_f.NgaySinh)" ValueChanged="v => _f.NgaySinh = Format.TuNgayInput(v)" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <Input Label="Nơi công tác" @bind-Value="_f.NoiCongTac" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <NumberInput TValue="decimal" Label="Tổng giờ đã tích lũy" Step="0.25" @bind-Value="_tongGio" />
+            </div>
+            <div class="col-12">
+                <Input Label="Các lớp mục tiêu" Placeholder="C1, C2, B1..." @bind-Value="_f.LopMucTieu" />
+            </div>
+            <div class="col-12">
+                <Textarea Label="Bằng cấp / Thành tích" Rows="3" @bind-Value="_f.BangCap" />
             </div>
             @if (!string.IsNullOrEmpty(_loi))
             {
@@ -34,7 +70,12 @@
     [Parameter] public EventCallback OnClose { get; set; }
     [Parameter] public EventCallback OnDone { get; set; }
 
-    private readonly TaoGiaoVienInput _f = new() { LuongMoiBuoi = 200000 };
+    private readonly TaoGiaoVienInput _f = new();
+    private decimal _tongGio;
+    private List<BacGiaoVienChiTiet> _bacs = [];
+    private string _bac = "";
+
+    protected override async Task OnInitializedAsync() => _bacs = await Api.DsHoacNull<BacGiaoVienChiTiet>("/bac-giao-vien") ?? [];
     private string _loi = "";
     private bool _luu;
 
@@ -44,6 +85,8 @@
         _luu = true;
         try
         {
+            _f.BacGiaoVienId = _bac;
+            _f.TongGioTichLuy = _tongGio;
             await Api.Post("/giao-vien", _f);
             await OnClose.InvokeAsync();
             _ = OnDone.InvokeAsync();

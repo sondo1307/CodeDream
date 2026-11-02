@@ -10,6 +10,7 @@ public static class Roles
     public const string Sale = "sale";
     public const string LeTanKeToan = "le_tan_ke_toan";
     public const string GiaoVien = "giao_vien";
+    public const string TroGiang = "tro_giang";
     public const string PhuHuynh = "phu_huynh";
     public const string HocSinh = "hoc_sinh";
 }
@@ -35,8 +36,26 @@ public class NguoiDung : Base
 
     public string TrangThai { get; set; } = UserStatus.Active;
 
+    public string? MaNhanVien { get; set; }
+    public string? PhongBan { get; set; }
+    public string? ChucVu { get; set; }
+
+    /// <summary>Ngày sinh; chỉ Admin và Quản lý xem được qua thư mục giáo viên.</summary>
+    public DateTimeOffset? NgaySinh { get; set; }
+    public string? NoiCongTac { get; set; }
+    public string? BangCap { get; set; }
+
+    /// <summary>Các lớp có thể dạy, ví dụ "C1, C2, B1".</summary>
+    public string? LopMucTieu { get; set; }
+
+    /// <summary>Tổng giờ đã tích lũy tính đến khi nhập hồ sơ.</summary>
+    public decimal? TongGioTichLuy { get; set; }
+
     /// <summary>Đơn giá/buổi (GV).</summary>
     public decimal? LuongMoiBuoi { get; set; }
+
+    /// <summary>Bậc quyết định đơn giá lương; chưa có bậc thì dùng LuongMoiBuoi cũ.</summary>
+    public Guid? BacGiaoVienId { get; set; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<VaiTro>? VaiTros { get; set; }

@@ -1,0 +1,89 @@
+@* Lịch nhỏ để nhảy nhanh tới một tuần hoặc tháng; bấm tiêu đề để chọn tháng. *@
+<div class="card lich-nho shadow" role="dialog" aria-label="Chọn tuần">
+    <div class="d-flex align-items-center justify-content-between p-2">
+        <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm" aria-label="Trước" @onclick="Truoc">‹</button>
+        <button type="button" class="btn btn-ghost-secondary btn-sm fw-medium" @onclick="() => _chonThang = !_chonThang">
+            @(_chonThang ? _thang.Year.ToString() : $"Tháng {_thang.Month}/{_thang.Year}")
+        </button>
+        <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm" aria-label="Sau" @onclick="Sau">›</button>
+    </div>
+
+    <div class="px-2 pb-2">
+        @if (_chonThang)
+        {
+            <div class="lich-nho-thang">
+                @for (var i = 1; i <= 12; i++)
+                {
+                    var m = i;
+                    <button type="button" class="btn btn-sm @(_thang.Month == m ? "btn-primary" : "btn-ghost-secondary")" @onclick="() => ChonThang(m)">Th @m</button>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="lich-nho-tuan text-secondary small text-center">
+                @foreach (var t in ThuNgan)
+                {
+                    <div class="py-1">@t</div>
+                }
+            </div>
+            @foreach (var dau in CacTuan)
+            {
+                <div class="lich-nho-tuan @(dau == TuanDangChon ? "dang-chon" : "")" @key="dau">
+                    @for (var i = 0; i < 7; i++)
+                    {
+                        var ngay = dau.AddDays(i);
+                        <button type="button" class="lich-nho-ngay @(ngay.Month != _thang.Month ? "ngoai-thang" : "") @(ngay == HomNay ? "hom-nay" : "")" @onclick="() => OnChon.InvokeAsync(ngay)">@ngay.Day</button>
+                    }
+                </div>
+            }
+        }
+    </div>
+
+    <div class="border-top p-2 text-center">
+        <button type="button" class="btn btn-sm btn-ghost-secondary" @onclick="() => OnChon.InvokeAsync(HomNay)">Về hôm nay</button>
+    </div>
+</div>
+
+@code {
+    private static readonly string[] ThuNgan = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+
+    /// <summary>Thứ Hai của tuần đang xem.</summary>
+    [Parameter, EditorRequired] public DateOnly TuanDangChon { get; set; }
+    /// <summary>Ngày được chọn; trang lịch hiển thị tuần chứa ngày đó.</summary>
+    [Parameter] public EventCallback<DateOnly> OnChon { get; set; }
+    /// <summary>Chọn tháng: giữ lịch nhỏ mở và chuyển tới tuần chứa ngày 1.</summary>
+    [Parameter] public EventCallback<DateOnly> OnChonThang { get; set; }
+
+    private DateOnly _thang;
+    private bool _chonThang;
+
+    private static DateOnly HomNay => DateOnly.FromDateTime(DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7)).DateTime);
+
+    private IEnumerable<DateOnly> CacTuan
+    {
+        get
+        {
+            var dau = _thang.AddDays(-(((int)_thang.DayOfWeek + 6) % 7));
+            var het = _thang.AddMonths(1);
+            for (; dau < het; dau = dau.AddDays(7)) yield return dau;
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        var mid = TuanDangChon.AddDays(3);
+        _thang = new DateOnly(mid.Year, mid.Month, 1);
+    }
+
+    private void Truoc() => _thang = _chonThang ? _thang.AddYears(-1) : _thang.AddMonths(-1);
+
+    private void Sau() => _thang = _chonThang ? _thang.AddYears(1) : _thang.AddMonths(1);
+
+    private Task ChonThang(int m)
+    {
+        _thang = new DateOnly(_thang.Year, m, 1);
+        _chonThang = false;
+        return OnChonThang.InvokeAsync(_thang);
+    }
+}

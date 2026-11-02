@@ -1,0 +1,11 @@
+<th class="@Class">
+    <button type="button" class="table-sort @(Sort.Cot == Cot ? (Sort.Giam ? "desc" : "asc") : "")" @onclick="() => OnChange.InvokeAsync(Sort.Doi(Cot))">@Label</button>
+</th>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public string Cot { get; set; } = "";
+    [Parameter, EditorRequired] public SapXep Sort { get; set; } = new("");
+    [Parameter] public EventCallback<SapXep> OnChange { get; set; }
+    [Parameter] public string Class { get; set; } = "";
+}

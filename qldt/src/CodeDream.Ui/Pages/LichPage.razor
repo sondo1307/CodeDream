@@ -5,6 +5,10 @@
     <PageHeader Title="Lịch dạy" Subtitle="@(XemTatCa ? "Toàn bộ lớp của trung tâm." : LaQuanLy ? "Các lớp bạn quản lý." : "Các lớp bạn phụ trách.")">
         <Actions>
             <div class="d-flex flex-wrap align-items-center gap-2">
+                <div class="btn-group">
+                    <button class="btn @(_dangDs ? "btn-outline-secondary" : "btn-primary")" @onclick="() => _dangDs = false">Lịch</button>
+                    <button class="btn @(_dangDs ? "btn-primary" : "btn-outline-secondary")" @onclick="() => _dangDs = true">Danh sách</button>
+                </div>
                 @if (XemTatCa)
                 {
                     <div style="width:11rem">
@@ -26,12 +30,19 @@
                         </Select>
                     </div>
                 }
-                <div class="btn-group">
-                    <button @onclick="() => DoiTuan(_offset - 1)" class="btn btn-outline-secondary">‹</button>
-                    <button @onclick="() => DoiTuan(0)" class="btn btn-outline-secondary">
-                        Hôm nay
-                    </button>
-                    <button @onclick="() => DoiTuan(_offset + 1)" class="btn btn-outline-secondary">›</button>
+                <div class="position-relative">
+                    <div class="btn-group">
+                        <button @onclick="() => DoiTuan(_offset - 1)" class="btn btn-outline-secondary" aria-label="Tuần trước">‹</button>
+                        <button @onclick="() => _moLichNho = !_moLichNho" class="btn btn-outline-secondary" aria-expanded="@(_moLichNho ? "true" : "false")">
+                            <Icon Name="lich" Class="me-1" /> @NhanNut
+                        </button>
+                        <button @onclick="() => DoiTuan(_offset + 1)" class="btn btn-outline-secondary" aria-label="Tuần sau">›</button>
+                    </div>
+                    @if (_moLichNho)
+                    {
+                        <div class="lich-nho-nen" @onclick="() => _moLichNho = false"></div>
+                        <LichNho TuanDangChon="DateOnly.FromDateTime(_batDau.DateTime)" OnChon="ChonNgay" OnChonThang="NhayToi" />
+                    }
                 </div>
             </div>
         </Actions>
@@ -42,9 +53,46 @@
         <span class="small text-secondary">Lớp trùng giờ được xếp cạnh nhau · di chuột để xem đầy đủ</span>
     </div>
 
+    <BoLoc T="BuoiHoc" Items="_buois" Cots="Cots" Values="_loc" OnChange="() => { }" />
+
     @if (_loading)
     {
         <Spinner />
+    }
+    else if (_dangDs)
+    {
+        @if (BuoiLoc.Count == 0)
+        {
+            <EmptyState>Không có buổi học phù hợp trong tuần này.</EmptyState>
+        }
+        else
+        {
+            <Table>
+                <Head>
+                    <tr>
+                        <SortTh Label="Thời gian" Cot="ngay" Sort="_sort" OnChange="s => _sort = s" />
+                        <SortTh Label="Lớp" Cot="lop" Sort="_sort" OnChange="s => _sort = s" />
+                        <SortTh Label="Khóa" Cot="khoa" Sort="_sort" OnChange="s => _sort = s" />
+                        <SortTh Label="Giáo viên" Cot="gv" Sort="_sort" OnChange="s => _sort = s" />
+                        <SortTh Label="Phòng" Cot="phong" Sort="_sort" OnChange="s => _sort = s" />
+                        <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="s => _sort = s" />
+                    </tr>
+                </Head>
+                <ChildContent>
+                    @foreach (var b in _sort.Ap(BuoiLoc, KhoaBuoi))
+                    {
+                        <Tr @key="b.Id" OnClick="@(() => Nav.NavigateTo($"/lop-hoc/{b.LopHocId}"))">
+                            <Td Class="text-nowrap">@Format.NgayGio(VnTime(b.NgayGio))</Td>
+                            <Td Class="fw-medium">@Format.Gach(b.LopHoc?.Ten)</Td>
+                            <Td>@Format.Gach(b.LopHoc?.KhoaHoc?.Ten)</Td>
+                            <Td>@Format.Gach(TenGv(b))</Td>
+                            <Td>@Format.Gach(b.Phong)</Td>
+                            <Td><Badge Tt="@b.TrangThai" /></Td>
+                        </Tr>
+                    }
+                </ChildContent>
+            </Table>
+        }
     }
     else
     {
@@ -108,9 +156,9 @@
                                         }
                                     </div>
                                     <div class="text-truncate">@(string.IsNullOrEmpty(b.LopHoc?.Ten) ? "Lớp" : b.LopHoc.Ten)</div>
-                                    @if (!hep && v.HeightPx > 46 && !string.IsNullOrEmpty(b.LopHoc?.GiaoVien?.HoTen))
+                                    @if (!hep && v.HeightPx > 46 && !string.IsNullOrEmpty(TenGv(b)))
                                     {
-                                        <div class="lich-buoi-gv text-truncate">@b.LopHoc.GiaoVien.HoTen</div>
+                                        <div class="lich-buoi-gv text-truncate">@TenGv(b)</div>
                                     }
                                 </button>
                             }
@@ -123,7 +171,7 @@
 
     @if (!_loading && _buois.Count == 0)
     {
-        <p class="mt-3 text-center text-secondary">Không có buổi học trong tuần này.</p>
+        <p class="mt-3 text-center text-secondary">Không có buổi học phù hợp trong tuần này.</p>
     }
 
     @if (_hover is not null)
@@ -160,7 +208,11 @@
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <Icon Name="giaovien" Class="icon-sm flex-shrink-0" />
-                    @if (b.GiaoVienThay is not null)
+                    @if (Format.TenNguoiDay(b) is { } nguoiDay)
+                    {
+                        <span>@nguoiDay</span>
+                    }
+                    else if (b.GiaoVienThay is not null)
                     {
                         <span class="text-orange">@b.GiaoVienThay.HoTen (dạy thay)</span>
                     }
@@ -300,6 +352,34 @@
     private string _qlFilter = "";
     private bool _loading = true;
     private Hover? _hover;
+    private bool _dangDs;
+    private bool _moLichNho;
+    private readonly Dictionary<string, string> _loc = [];
+    private SapXep _sort = new("ngay");
+
+    private List<BuoiHoc> BuoiLoc => LocCot.Ap(_buois, Cots, _loc);
+
+    private static readonly CotLoc<BuoiHoc>[] Cots =
+    [
+        new("ngay", "Thời gian", b => Format.NgayGio(VnTime(b.NgayGio))),
+        new("lop", "Lớp", b => b.LopHoc?.Ten, true),
+        new("khoa", "Khóa", b => b.LopHoc?.KhoaHoc?.Ten, true),
+        new("gv", "Giáo viên", TenGv, true),
+        new("phong", "Phòng", b => b.Phong, true),
+        new("trang_thai", "Trạng thái", b => Format.Nhan(b.TrangThai), true),
+    ];
+
+    private static string? TenGv(BuoiHoc b) => Format.TenNguoiDay(b) ?? b.GiaoVienThay?.HoTen ?? b.LopHoc?.GiaoVien?.HoTen;
+
+    private static IComparable? KhoaBuoi(BuoiHoc b, string cot) => cot switch
+    {
+        "lop" => SapXep.Chu(b.LopHoc?.Ten),
+        "khoa" => SapXep.Chu(b.LopHoc?.KhoaHoc?.Ten),
+        "gv" => SapXep.Chu(TenGv(b)),
+        "phong" => SapXep.Chu(b.Phong),
+        "trang_thai" => SapXep.Chu(Format.Nhan(b.TrangThai)),
+        _ => b.NgayGio,
+    };
 
     // Backend tự scope dữ liệu theo vai trò. Chỉ các vai trò "xem tất cả"
     // (admin, lễ tân/kế toán, sale) mới cần bộ lọc; quản lý/GV thấy sẵn lớp của họ.
@@ -330,7 +410,7 @@
     {
         // Nhóm buổi theo ngày trong tuần (0=T2..6=CN).
         var arr = Enumerable.Range(0, 7).Select(_ => new List<BuoiHoc>()).ToArray();
-        foreach (var b in _buois) arr[((int)VnTime(b.NgayGio).DayOfWeek + 6) % 7].Add(b);
+        foreach (var b in BuoiLoc) arr[((int)VnTime(b.NgayGio).DayOfWeek + 6) % 7].Add(b);
         return arr;
     }
 
@@ -375,6 +455,23 @@
             _loading = false;
         }
     }
+
+    private string NhanNut => _offset == 0 ? "Hôm nay" : $"{Dm(_batDau)} – {Dm(KetThuc.AddDays(-1))}";
+
+    // Số tuần lệch so với tuần hiện tại của tuần chứa ngày được chọn.
+    private static int OffsetCua(DateOnly ngay)
+    {
+        var dauTuan = ngay.AddDays(-(((int)ngay.DayOfWeek + 6) % 7));
+        return (dauTuan.DayNumber - DateOnly.FromDateTime(DauTuan(0).DateTime).DayNumber) / 7;
+    }
+
+    private Task ChonNgay(DateOnly ngay)
+    {
+        _moLichNho = false;
+        return DoiTuan(OffsetCua(ngay));
+    }
+
+    private Task NhayToi(DateOnly ngay) => DoiTuan(OffsetCua(ngay));
 
     private Task DoiTuan(int offset)
     {

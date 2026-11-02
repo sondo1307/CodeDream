@@ -170,3 +170,34 @@ public class XacNhanLuong : Base
     /// <summary>Admin đã xem phản hồi.</summary>
     public bool? DaXem { get; set; }
 }
+
+/// <summary>Một lỗi giám sát của giáo viên/trợ giảng. Không ảnh hưởng tới lương.</summary>
+public class LoiGiamSat : Base
+{
+    public Guid NguoiDungId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NguoiDung? NguoiDung { get; set; }
+
+    public Guid? BuoiHocId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BuoiHoc? BuoiHoc { get; set; }
+
+    public DateTimeOffset Ngay { get; set; }
+    public string NoiDung { get; set; } = "";
+    public decimal TruGioDay { get; set; }
+    public decimal TruGioTichLuy { get; set; }
+    public decimal TienPhat { get; set; }
+    public Guid? LopHocId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public LopHoc? LopHoc { get; set; }
+
+    /// <summary>Tên lớp đúng như đã ghi, kể cả khi không khớp được lớp nào.</summary>
+    public string? TenLop { get; set; }
+    public Guid? NguoiGhiId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NguoiDung? NguoiGhi { get; set; }
+}

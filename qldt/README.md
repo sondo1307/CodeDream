@@ -75,6 +75,10 @@ cd src/CodeDream.Api && dotnet ef migrations add <TenMigration> -o Data/Migratio
 
 API tự áp dụng migration khi khởi động. CSDL do backend Go cũ tạo được nhận diện tự động và giữ nguyên dữ liệu.
 
+## Tính năng Sale đang tạm tắt
+
+CRM, lead, báo cáo tuyển sinh và lương sale đang tắt bằng cờ `TinhNang.Sale` (`src/CodeDream.Shared/TinhNang.cs`). Dữ liệu vẫn giữ nguyên; đổi cờ thành `true` để bật lại.
+
 ## API
 
 Prefix `/api/v1`, yêu cầu `Authorization: Bearer <token>` trừ `/health` và `/auth/login`; khai báo route & quyền ở `src/CodeDream.Api/Endpoints`. Response chuẩn: `{ success, message, data, phan_trang }`.

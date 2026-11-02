@@ -99,7 +99,7 @@ public static class AuthFilters
         b.AddEndpointFilter(async (ctx, next) =>
         {
             var user = ctx.HttpContext.NguoiDung();
-            if (user.VaiTros?.Any(v => v.Ma is not (Roles.PhuHuynh or Roles.HocSinh)) != true)
+            if (user.VaiTros?.Any(v => v.Ma is not (Roles.PhuHuynh or Roles.HocSinh or Roles.TroGiang)) != true)
                 throw ApiException.Forbidden("Chỉ nhân viên mới được truy cập");
             return await next(ctx);
         });

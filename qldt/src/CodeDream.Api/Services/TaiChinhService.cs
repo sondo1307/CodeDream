@@ -181,16 +181,8 @@ public class TaiChinhService(AppDb db, ThongBaoService thongBao)
             ThucThu = dt.ThucThu, SoGiaoDich = dt.SoGiaoDich,
         };
 
-        // Lương GV phải trả = tổng đơn giá của GV hiệu lực trên các buổi đã dạy trong tháng.
-        var luong = await db.Database.SqlQuery<decimal>($"""
-            SELECT COALESCE(SUM(nd.luong_moi_buoi),0) AS "Value"
-            FROM buoi_hoc bh
-            JOIN lop_hoc lh ON lh.id = bh.lop_hoc_id
-            JOIN nguoi_dung nd ON nd.id = COALESCE(bh.giao_vien_thay_id, lh.giao_vien_id)
-            WHERE bh.deleted_at IS NULL AND bh.ngay_gio >= {Utc(tu)} AND bh.ngay_gio < {Utc(den)}
-              AND bh.trang_thai IN ({BuoiStatus.DaDay}, {BuoiStatus.DayBu})
-            """).ToListAsync();
-        tq.TongChiLuong = F(luong[0]);
+        // Lương GV phải trả: cùng cách tính với bảng lương (theo bậc, mỗi người dạy trong buổi).
+        tq.TongChiLuong = (await new LuongService(db).BaoCaoThang(tu, den, "") ?? []).Sum(g => g.LuongThucNhan);
         tq.SoBuoiDay = await db.BuoiHocs.LongCountAsync(x => x.NgayGio >= tu && x.NgayGio < den
             && (x.TrangThai == BuoiStatus.DaDay || x.TrangThai == BuoiStatus.DayBu));
 

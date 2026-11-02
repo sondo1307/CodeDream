@@ -20,8 +20,8 @@
         <div class="row row-cards mb-3">
             <div class="col-12 col-sm-4">
                 <Card Class="h-100">
-                    <div class="subheader">@(_luong.VaiTro == "sale" ? "Lead đã chốt" : "Buổi đã dạy")</div>
-                    <div class="h1 mt-2 mb-0 text-nowrap">@_luong.SoLuong</div>
+                    <div class="subheader">@(_luong.VaiTro == "sale" ? "Lead đã chốt" : _luong.DonVi == "giờ" ? "Giờ đã dạy" : "Buổi đã dạy")</div>
+                    <div class="h1 mt-2 mb-0 text-nowrap">@Format.So((decimal)_luong.SoLuong)</div>
                 </Card>
             </div>
             <div class="col-12 col-sm-4">

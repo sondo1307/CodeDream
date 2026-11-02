@@ -10,27 +10,18 @@
         </Actions>
     </PageHeader>
 
-    <div class="row g-2 mb-3">
-        <form class="col" @onsubmit="TimKiem">
-            <Input Placeholder="Tìm theo tên, SĐT, email, TK OJ, trường, phụ huynh..."
-                   Value="@_tuKhoa" ValueChanged="DoiTuKhoa" />
-        </form>
-        <div class="col-auto">
-            <Select Value="@_trangThai" ValueChanged="DoiTrangThai">
-                <option value="">Tất cả trạng thái</option>
-                <option value="dang_hoc">Đang học</option>
-                <option value="tiem_nang">Tiềm năng</option>
-                <option value="bao_luu">Bảo lưu</option>
-                <option value="nghi">Nghỉ</option>
-            </Select>
-        </div>
-    </div>
+    <form class="mb-3" @onsubmit="TaiDanhSach">
+        <Input Placeholder="Tìm theo tên, SĐT, email, TK OJ, trường, phụ huynh..."
+               Value="@_tuKhoa" ValueChanged="DoiTuKhoa" />
+    </form>
+
+    <BoLoc T="HocVien" Items="_ds" Cots="Cots" Values="_loc" OnChange="DoiLoc" />
 
     @if (_loading)
     {
         <Spinner />
     }
-    else if (_ds.Count == 0)
+    else if (DsLoc.Count == 0)
     {
         <EmptyState>Không tìm thấy học viên phù hợp.</EmptyState>
     }
@@ -39,16 +30,16 @@
         <Table>
             <Head>
                 <tr>
-                    <Th>Học viên</Th>
-                    <Th>SĐT</Th>
-                    <Th>TK oj.codedream</Th>
-                    <Th>Bố</Th>
-                    <Th>Mẹ</Th>
-                    <Th>Trạng thái</Th>
+                    <SortTh Label="Học viên" Cot="ten" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="SĐT" Cot="sdt" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="TK oj.codedream" Cot="oj" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Bố" Cot="bo" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Mẹ" Cot="me" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="DoiSort" />
                 </tr>
             </Head>
             <ChildContent>
-                @foreach (var hv in _ds)
+                @foreach (var hv in _sort.Ap(DsLoc, Khoa).Skip((_trang - 1) * KichThuoc).Take(KichThuoc))
                 {
                     var bo = Format.LayBo(hv);
                     var me = Format.LayMe(hv);
@@ -81,7 +72,7 @@
                 }
             </ChildContent>
         </Table>
-        <Pagination Trang="_pt.Trang" KichThuoc="_pt.KichThuoc" Tong="_pt.Tong" OnChange="DoiTrang" />
+        <Pagination Trang="_trang" KichThuoc="KichThuoc" Tong="DsLoc.Count" OnChange="t => _trang = t" />
     }
 
     <TaoHocVienModal Open="_moTao" OnClose="() => _moTao = false" OnDone="TaiDanhSach" />
@@ -95,28 +86,62 @@
 </div>
 
 @code {
+    private const int KichThuoc = 20;
+
     private List<HocVien> _ds = [];
-    private PhanTrangInfo _pt = new() { Tong = 0, Trang = 1, KichThuoc = 20 };
     private string _tuKhoa = "";
-    private string _trangThai = "";
     private int _trang = 1;
     private bool _loading = true;
     private bool _moTao;
     private Guid? _chiTietId;
     private int _lanTai; // Chỉ nhận kết quả của lần tải mới nhất (tìm kiếm chạy theo từng phím).
+    private readonly Dictionary<string, string> _loc = [];
+    private SapXep _sort = new("ten");
+
+    private List<HocVien> DsLoc => LocCot.Ap(_ds, Cots, _loc);
+
+    private static readonly CotLoc<HocVien>[] Cots =
+    [
+        new("ten", "Họ tên", h => h.HoTen),
+        new("email", "Email", h => h.Email),
+        new("sdt", "SĐT", h => h.SoDienThoai),
+        new("oj", "TK oj.codedream", h => h.TaiKhoanOj),
+        new("bo", "Bố", h => TenVaSdt(Format.LayBo(h))),
+        new("me", "Mẹ", h => TenVaSdt(Format.LayMe(h))),
+        new("trang_thai", "Trạng thái", h => Format.Nhan(h.TrangThai), true),
+    ];
+
+    private static string TenVaSdt(PhuHuynh? p) => p is null ? "" : $"{p.HoTen} {p.SoDienThoai}";
+
+    private static IComparable? Khoa(HocVien h, string cot) => cot switch
+    {
+        "sdt" => SapXep.Chu(h.SoDienThoai),
+        "oj" => SapXep.Chu(h.TaiKhoanOj),
+        "bo" => SapXep.Chu(Format.LayBo(h)?.HoTen),
+        "me" => SapXep.Chu(Format.LayMe(h)?.HoTen),
+        "trang_thai" => SapXep.Chu(Format.Nhan(h.TrangThai)),
+        _ => SapXep.Chu(h.HoTen),
+    };
 
     protected override Task OnInitializedAsync() => TaiDanhSach();
 
+    // Lọc và sắp xếp chạy trên toàn bộ học viên nên tải hết các trang của API (tối đa 200 dòng/trang).
     private async Task TaiDanhSach()
     {
         var lan = ++_lanTai;
         _loading = true;
         try
         {
-            var r = await Api.Get<List<HocVien>>("/hoc-vien" + ApiClient.Qs(("tu_khoa", _tuKhoa), ("trang_thai", _trangThai), ("trang", _trang)));
-            if (lan != _lanTai) return;
-            _ds = r.Data ?? [];
-            if (r.PhanTrang is { } pt) _pt = pt;
+            var ds = new List<HocVien>();
+            for (var trang = 1; ; trang++)
+            {
+                var r = await Api.Get<List<HocVien>>("/hoc-vien" + ApiClient.Qs(("tu_khoa", _tuKhoa), ("trang", trang), ("kich_thuoc", 200)));
+                if (lan != _lanTai) return;
+                ds.AddRange(r.Data ?? []);
+                if (r.Data is not { Count: > 0 } || ds.Count >= (r.PhanTrang?.Tong ?? 0)) break;
+            }
+            _ds = ds;
+            _trang = 1;
         }
         catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
         finally
@@ -125,28 +150,17 @@
         }
     }
 
-    private Task TimKiem()
-    {
-        _trang = 1;
-        return TaiDanhSach();
-    }
-
     private Task DoiTuKhoa(string v)
     {
         _tuKhoa = v;
         return TaiDanhSach();
     }
 
-    private Task DoiTrangThai(string v)
-    {
-        _trangThai = v;
-        _trang = 1;
-        return TaiDanhSach();
-    }
+    private void DoiLoc() => _trang = 1;
 
-    private Task DoiTrang(int trang)
+    private void DoiSort(SapXep s)
     {
-        _trang = trang;
-        return TaiDanhSach();
+        _sort = s;
+        _trang = 1;
     }
 }

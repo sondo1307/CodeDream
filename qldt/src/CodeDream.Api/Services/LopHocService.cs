@@ -23,6 +23,15 @@ public partial class LopHocService(AppDb db)
         };
         if (!string.IsNullOrEmpty(input.GiaoVienId)) lop.GiaoVienId = Guid.Parse(input.GiaoVienId);
         if (!string.IsNullOrEmpty(input.QuanLyId)) lop.QuanLyId = Guid.Parse(input.QuanLyId);
+        if (!string.IsNullOrEmpty(input.TroGiangId)) lop.TroGiangId = Guid.Parse(input.TroGiangId);
+        if (!string.IsNullOrEmpty(input.CoSoId)) lop.CoSoId = await CoSoHopLe(input.CoSoId);
+        lop.LoaiGio = LoaiGioHopLe(input.LoaiGio);
+        lop.MaLop = string.IsNullOrEmpty(input.MaLop) ? null : input.MaLop;
+        lop.LinkZalo = input.LinkZalo;
+        lop.GhiChu = input.GhiChu;
+        DbExtensions.KiemTraTien(input.TienHoTro);
+        lop.TienHoTro = input.TienHoTro;
+        if (!string.IsNullOrEmpty(input.GvRaDeId)) lop.GvRaDeId = await db.NguoiHopLe(input.GvRaDeId, "gv_ra_de_id");
         // Kiểm tra khóa tồn tại.
         if (!await db.KhoaHocs.AnyAsync(k => k.Id == lop.KhoaHocId)) throw ApiException.BadRequest("khóa học không tồn tại");
         db.LopHocs.Add(lop);
@@ -30,15 +39,29 @@ public partial class LopHocService(AppDb db)
         return await LayTheoId(lop.Id);
     }
 
+    private async Task<Guid> CoSoHopLe(string s)
+    {
+        if (!Guid.TryParse(s, out var id)) throw ApiException.BadRequest("co_so_id không hợp lệ");
+        if (!await db.CoSos.AnyAsync(c => c.Id == id)) throw ApiException.BadRequest("cơ sở không tồn tại");
+        return id;
+    }
+
+    /// <summary>Rỗng → null (không phải lớp Basic/Adv/Ôn thi); giá trị lạ → 400.</summary>
+    private static string? LoaiGioHopLe(string? s)
+    {
+        if (string.IsNullOrEmpty(s)) return null;
+        return LoaiGioDay.HopLe(s) ? s : throw ApiException.BadRequest("Loại giờ dạy không hợp lệ");
+    }
+
     public async Task<LopHoc> LayTheoId(Guid id)
     {
-        var lop = await db.LopHocs.AsNoTracking().Include(x => x.GiaoVien).Include(x => x.QuanLy).FirstOrDefaultAsync(x => x.Id == id)
+        var lop = await db.LopHocs.AsNoTracking().Include(x => x.GiaoVien).Include(x => x.QuanLy).Include(x => x.TroGiang).Include(x => x.CoSo).Include(x => x.GvRaDe).FirstOrDefaultAsync(x => x.Id == id)
             ?? throw ApiException.NotFound(KhongThay);
         lop.KhoaHoc = await db.KhoaHocs.AsNoTracking().FirstOrDefaultAsync(k => k.Id == lop.KhoaHocId);
         return lop;
     }
 
-    public async Task<(List<LopHoc> Ds, long Tong)> DanhSach(string tuKhoa, string khoaHocId, string giaoVienId, string quanLyId, string trangThai, PhanTrang p)
+    public async Task<(List<LopHoc> Ds, long Tong)> DanhSach(string tuKhoa, string khoaHocId, string giaoVienId, string quanLyId, string trangThai, PhanTrang p, string troGiangId = "")
     {
         var q = db.LopHocs.AsNoTracking();
         if (tuKhoa != "") q = q.Where(x => EF.Functions.ILike(x.Ten, $"%{tuKhoa}%"));
@@ -57,10 +80,15 @@ public partial class LopHocService(AppDb db)
             var id = DbLoi.IdLoc(quanLyId, LoiDanhSach);
             q = q.Where(x => x.QuanLyId == id);
         }
+        if (troGiangId != "")
+        {
+            var id = DbLoi.IdLoc(troGiangId, LoiDanhSach);
+            q = q.Where(x => x.TroGiangId == id);
+        }
         if (trangThai != "") q = q.Where(x => x.TrangThai == trangThai);
 
         var tong = await q.LongCountAsync();
-        var ds = await q.Include(x => x.GiaoVien).Include(x => x.QuanLy).OrderByDescending(x => x.CreatedAt)
+        var ds = await q.Include(x => x.GiaoVien).Include(x => x.QuanLy).Include(x => x.TroGiang).Include(x => x.CoSo).OrderByDescending(x => x.CreatedAt)
             .Skip(p.Offset).Take(p.KichThuoc).ToListAsync();
         await db.Preload<LopHoc, KhoaHoc>(ds, l => l.KhoaHocId, (l, k) => l.KhoaHoc = k);
         return (ds, tong);
@@ -80,6 +108,22 @@ public partial class LopHocService(AppDb db)
             if (input.QuanLyId == "") lop.QuanLyId = null;
             else lop.QuanLyId = Guid.TryParse(input.QuanLyId, out var ql) ? ql : throw ApiException.BadRequest("quan_ly_id không hợp lệ");
         }
+        if (input.TroGiangId is not null)
+        {
+            if (input.TroGiangId == "") lop.TroGiangId = null;
+            else lop.TroGiangId = Guid.TryParse(input.TroGiangId, out var tg) ? tg : throw ApiException.BadRequest("tro_giang_id không hợp lệ");
+        }
+        if (input.CoSoId is not null) lop.CoSoId = input.CoSoId == "" ? null : await CoSoHopLe(input.CoSoId);
+        if (input.LoaiGio is not null) lop.LoaiGio = LoaiGioHopLe(input.LoaiGio);
+        if (input.MaLop is not null) lop.MaLop = input.MaLop == "" ? null : input.MaLop;
+        if (input.LinkZalo is not null) lop.LinkZalo = input.LinkZalo;
+        if (input.GhiChu is not null) lop.GhiChu = input.GhiChu;
+        if (input.TienHoTro is not null)
+        {
+            DbExtensions.KiemTraTien(input.TienHoTro);
+            lop.TienHoTro = input.TienHoTro;
+        }
+        if (input.GvRaDeId is not null) lop.GvRaDeId = input.GvRaDeId == "" ? null : await db.NguoiHopLe(input.GvRaDeId, "gv_ra_de_id");
         if (input.HinhThuc is not null) lop.HinhThuc = input.HinhThuc;
         if (input.Phong is not null) lop.Phong = input.Phong;
         if (input.LinkHoc is not null) lop.LinkHoc = input.LinkHoc;
@@ -198,6 +242,7 @@ public partial class LopHocService(AppDb db)
                 {
                     Id = Guid.NewGuid(), LopHocId = lop.Id, NgayGio = ngayGio, ThoiLuong = thoiLuong,
                     NoiDung = "", Phong = lop.Phong ?? "", TrangThai = BuoiStatus.TheoKeHoach,
+                    LaBasicAdv = lop.LoaiGio == LoaiGioDay.BasicAdvOnThi, GvRaDeId = lop.GvRaDeId, TienHoTro = lop.TienHoTro,
                 });
                 if (soBuoiMuc > 0 && outDs.Count >= soBuoiMuc) return outDs;
             }

@@ -1,0 +1,59 @@
+@typeparam T
+
+<div class="card mb-3">
+    <div class="card-body py-3">
+        <div class="row g-2">
+            @foreach (var c in Cots)
+            {
+                <div class="col-6 col-md-4 col-xl-3" @key="c.Key">
+                    @if (c.Chon)
+                    {
+                        <Select Label="@c.Label" Value="@Lay(c.Key)" ValueChanged="v => Dat(c.Key, v)">
+                            <option value="">Tất cả</option>
+                            @foreach (var v in LuaChon(c))
+                            {
+                                <option @key="v" value="@v">@v</option>
+                            }
+                        </Select>
+                    }
+                    else
+                    {
+                        <Input Label="@c.Label" Placeholder="Nhập để lọc..." Value="@Lay(c.Key)" ValueChanged="v => Dat(c.Key, v)" />
+                    }
+                </div>
+            }
+        </div>
+        <div class="d-flex align-items-center justify-content-between mt-2">
+            <span class="small text-secondary">Hiển thị @LocCot.Ap(Items, Cots, Values).Count / @Items.Count()</span>
+            @if (Values.Values.Any(v => v != ""))
+            {
+                <button type="button" class="btn btn-sm btn-ghost-secondary" @onclick="Xoa">Xóa bộ lọc</button>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<T> Items { get; set; } = [];
+    [Parameter, EditorRequired] public IReadOnlyList<CotLoc<T>> Cots { get; set; } = [];
+    [Parameter, EditorRequired] public Dictionary<string, string> Values { get; set; } = [];
+    [Parameter] public EventCallback OnChange { get; set; }
+
+    private string Lay(string key) => Values.GetValueOrDefault(key, "");
+
+    // Luôn giữ giá trị đang chọn trong danh sách, kể cả khi dữ liệu mới không còn giá trị đó.
+    private IEnumerable<string> LuaChon(CotLoc<T> c) =>
+        Items.Select(c.GiaTri).Append(Lay(c.Key)).Where(v => !string.IsNullOrEmpty(v)).Select(v => v!).Distinct().OrderBy(SapXep.Chu);
+
+    private Task Dat(string key, string v)
+    {
+        Values[key] = v;
+        return OnChange.InvokeAsync();
+    }
+
+    private Task Xoa()
+    {
+        Values.Clear();
+        return OnChange.InvokeAsync();
+    }
+}

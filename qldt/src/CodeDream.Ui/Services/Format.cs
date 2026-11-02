@@ -71,9 +71,25 @@ public static class Format
         ["da_thanh_toan"] = "Đã thanh toán", ["cho_xu_ly"] = "Chờ xử lý", ["hoan"] = "Hoàn phí",
         // đơn báo nghỉ
         ["cho_duyet"] = "Chờ duyệt", ["da_duyet"] = "Đã duyệt", ["tu_choi"] = "Từ chối",
+        // loại nhân sự
+        ["giao_vien"] = "Giáo viên", ["tro_giang"] = "Trợ giảng",
+        // loại giờ dạy
+        ["basic_adv_on_thi"] = "Basic / Adv / Ôn thi", ["tu_ra"] = "Tự Ra",
+        // lý do nghỉ
+        ["nghi_le"] = "Nghỉ lễ", ["nghi_1_buoi"] = "Nghỉ 1 buổi",
         // đánh giá
         ["bai_tap"] = "Bài tập", ["du_an"] = "Dự án", ["nhan_xet"] = "Nhận xét", ["san_pham"] = "Sản phẩm",
     };
+
+    public static string NhanBasicAdv(string? loaiGio) =>
+        "Basic/Adv/Ôn thi: " + (loaiGio == CodeDream.Shared.Models.LoaiGioDay.BasicAdvOnThi ? "có" : "không");
+
+    /// <summary>Tên những người thực dạy buổi; null nếu buổi chưa ghi người dạy riêng.</summary>
+    public static string? TenNguoiDay(CodeDream.Shared.Models.BuoiHoc b)
+    {
+        var ten = (b.GiaoViens ?? []).Select(g => g.NguoiDung?.HoTen).Where(t => !string.IsNullOrEmpty(t)).ToList();
+        return ten.Count == 0 ? null : string.Join(", ", ten);
+    }
 
     public static string Nhan(string? tt) => string.IsNullOrEmpty(tt) ? "—" : NhanTrangThai.GetValueOrDefault(tt, tt);
 

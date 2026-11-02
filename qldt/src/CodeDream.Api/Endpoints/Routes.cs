@@ -17,11 +17,14 @@ public static class Routes
         api.MapGhiDanh();
         api.MapDanhGia();
         api.MapTaiChinh();
-        api.MapCrm();
+        if (CodeDream.Shared.TinhNang.Sale) api.MapCrm();
         api.MapBaoCao();
         api.MapLuongCuaToi();
         api.MapThongBao();
         api.MapCongPh();
         api.MapBaoNghi();
+        api.MapCoSo();
+        api.MapBacGiaoVien();
+        api.MapGiamSat();
     }
 }

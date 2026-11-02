@@ -105,3 +105,50 @@ body {
   background: #fef2f2;
   color: #b91c1c;
 }
+
+.accordion-button::after { display: none; }
+.khoa-mo { transform: rotate(90deg); }
+
+.lich-nho {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 1050;
+  width: 18rem;
+  max-width: calc(100vw - 2rem);
+}
+.lich-nho-thang {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+}
+.lich-nho-tuan {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-radius: 4px;
+}
+.lich-nho-tuan.dang-chon {
+  background: var(--tblr-primary-lt);
+}
+.lich-nho-ngay {
+  border: 0;
+  background: none;
+  padding: 0.25rem 0;
+  border-radius: 4px;
+  color: inherit;
+}
+.lich-nho-ngay:hover {
+  background: var(--tblr-gray-200);
+}
+.lich-nho-ngay.ngoai-thang {
+  color: var(--tblr-gray-400);
+}
+.lich-nho-ngay.hom-nay {
+  background: #4b1d86;
+  color: #fff;
+}
+.lich-nho-nen {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+}

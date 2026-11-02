@@ -8,7 +8,7 @@ namespace CodeDream.Api.Services;
 
 /// <summary>Lọc lịch tổng theo GV / quản lý lớp / phòng / lớp / khoảng ngày (FR-LH-04).</summary>
 public record LichQuery(string LopHocId = "", string GiaoVienId = "", string QuanLyId = "", string Phong = "",
-    DateTimeOffset? Tu = null, DateTimeOffset? Den = null);
+    DateTimeOffset? Tu = null, DateTimeOffset? Den = null, string TroGiangId = "");
 
 public class BuoiHocService(AppDb db)
 {
@@ -27,12 +27,20 @@ public class BuoiHocService(AppDb db)
         if (f.GiaoVienId != "")
         {
             var id = DbLoi.IdLoc(f.GiaoVienId, loi500);
-            q = q.Where(b => db.LopHocs.Where(l => l.GiaoVienId == id).Select(l => l.Id).Contains(b.LopHocId));
+            // Gồm cả buổi người này dạy thực tế (dạy thay, nhiều giáo viên trong một buổi).
+            q = q.Where(b => db.LopHocs.Where(l => l.GiaoVienId == id).Select(l => l.Id).Contains(b.LopHocId)
+                || b.GiaoVienThayId == id
+                || db.BuoiHocGiaoViens.Any(j => j.BuoiHocId == b.Id && j.NguoiDungId == id));
         }
         if (f.QuanLyId != "")
         {
             var id = DbLoi.IdLoc(f.QuanLyId, loi500);
             q = q.Where(b => db.LopHocs.Where(l => l.QuanLyId == id).Select(l => l.Id).Contains(b.LopHocId));
+        }
+        if (f.TroGiangId != "")
+        {
+            var id = DbLoi.IdLoc(f.TroGiangId, loi500);
+            q = q.Where(b => db.LopHocs.Where(l => l.TroGiangId == id).Select(l => l.Id).Contains(b.LopHocId));
         }
         if (f.Phong != "") q = q.Where(b => b.Phong == f.Phong);
         if (f.Tu is not null) q = q.Where(b => b.NgayGio >= f.Tu.Value);
@@ -43,12 +51,30 @@ public class BuoiHocService(AppDb db)
             lq => lq.Include(l => l.GiaoVien).Include(l => l.QuanLy));
         await NapKhoaHoc(ds);
         await db.Preload<BuoiHoc, NguoiDung>(ds, b => b.GiaoVienThayId ?? Guid.Empty, (b, u) => b.GiaoVienThay = u);
+        await NapGiaoViens(ds);
         return ds;
     }
 
     private Task NapKhoaHoc(IEnumerable<BuoiHoc> ds) =>
         db.Preload<LopHoc, KhoaHoc>(ds.Where(b => b.LopHoc is not null).Select(b => b.LopHoc!).ToList(),
             l => l.KhoaHocId, (l, k) => l.KhoaHoc = k);
+
+    /// <summary>Nạp người dạy của các buổi bằng truy vấn riêng; người đã xóa mềm vẫn giữ dòng, chỉ NguoiDung = null.</summary>
+    private async Task NapGiaoViens(IReadOnlyCollection<BuoiHoc> ds)
+    {
+        var buoiIds = ds.Select(b => b.Id).ToList();
+        var rows = await db.BuoiHocGiaoViens.AsNoTracking().Where(x => buoiIds.Contains(x.BuoiHocId))
+            .OrderBy(x => x.CreatedAt).ThenBy(x => x.Id).ToListAsync();
+        if (rows.Count == 0) return;
+        var nguoiIds = rows.Select(x => x.NguoiDungId).Distinct().ToList();
+        // Chỉ lấy tên: danh sách lịch có thể tới vài trăm buổi.
+        var ten = await db.NguoiDungs.AsNoTracking().Where(u => nguoiIds.Contains(u.Id)).ToDictionaryAsync(u => u.Id, u => u.HoTen);
+        foreach (var x in rows)
+            if (ten.TryGetValue(x.NguoiDungId, out var hoTen)) x.NguoiDung = new NguoiDung { Id = x.NguoiDungId, HoTen = hoTen };
+        var theoBuoi = rows.ToLookup(x => x.BuoiHocId);
+        foreach (var b in ds)
+            if (theoBuoi.Contains(b.Id)) b.GiaoViens = theoBuoi[b.Id].ToList();
+    }
 
     public async Task<BuoiHoc> LayTheoId(Guid id)
     {
@@ -58,6 +84,7 @@ public class BuoiHocService(AppDb db)
         BuoiHoc[] mot = [b];
         await db.Preload<BuoiHoc, LopHoc>(mot, x => x.LopHocId, (x, l) => x.LopHoc = l, lq => lq.Include(l => l.GiaoVien));
         await NapKhoaHoc(mot);
+        await NapGiaoViens(mot);
 
         var diemDanhs = b.DiemDanhs ?? [];
         foreach (var dd in diemDanhs) dd.BuoiHoc = null; // bỏ nav ngược do EF tự gán
@@ -71,9 +98,28 @@ public class BuoiHocService(AppDb db)
     {
         const string loi = "Không cập nhật được";
         var b = await db.BuoiHocs.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
-        if (input.NgayGio is not null) b.NgayGio = input.NgayGio.Value;
+        if (!string.IsNullOrEmpty(input.LyDoNghi) && !LyDoNghiBuoi.HopLe(input.LyDoNghi))
+            throw ApiException.BadRequest("Lý do nghỉ không hợp lệ");
+        if (input.NgayGio is { } moi && moi != b.NgayGio)
+        {
+            // Giữ mốc gốc qua nhiều lần dời; dời về đúng mốc gốc thì coi như chưa đổi lịch.
+            if (b.NgayGioGoc is null) b.NgayGioGoc = b.NgayGio;
+            else if (b.NgayGioGoc == moi) b.NgayGioGoc = null;
+            b.NgayGio = moi;
+        }
         if (input.Phong is not null) b.Phong = input.Phong;
         if (input.TrangThai is not null) b.TrangThai = input.TrangThai;
+        ApTinhTrang(b, input);
+        if (input.LaBasicAdv is not null) b.LaBasicAdv = input.LaBasicAdv;
+        if (input.GvRaDeId is not null) b.GvRaDeId = input.GvRaDeId == "" ? null : await db.NguoiHopLe(input.GvRaDeId, "gv_ra_de_id");
+        if (input.TienHoTro is not null)
+        {
+            DbExtensions.KiemTraTien(input.TienHoTro);
+            b.TienHoTro = input.TienHoTro;
+        }
+        if (input.GhiChu is not null) b.GhiChu = input.GhiChu;
+        if (input.LinkHoc is not null) b.LinkHoc = input.LinkHoc;
+        if (input.GiaoVienIds is not null) await ThayGiaoViens(b.Id, input.GiaoVienIds);
         if (input.NoiDung is not null) b.NoiDung = input.NoiDung;
         if (input.GiaoVienThayId is not null)
         {
@@ -83,6 +129,46 @@ public class BuoiHocService(AppDb db)
         b.UpdatedAt = Vn.Now;
         await db.Luu(_ => ApiException.ServerError(loi));
         return await LayTheoId(id);
+    }
+
+    /// <summary>Giữ tình trạng, trạng thái và lý do nghỉ của buổi nhất quán sau khi áp dữ liệu gửi lên.</summary>
+    private static void ApTinhTrang(BuoiHoc b, DoiLichBuoiInput input)
+    {
+        if (!string.IsNullOrEmpty(input.TinhTrang) && !TinhTrangBuoi.HopLe(input.TinhTrang))
+            throw ApiException.BadRequest("Tình trạng buổi không hợp lệ");
+        if (input.TinhTrang is not null)
+        {
+            b.TinhTrang = input.TinhTrang == "" ? null : input.TinhTrang;
+            if (b.TinhTrang is { } tt && !TinhTrangBuoi.LaNghi(tt) && input.TrangThai == BuoiStatus.Huy)
+                throw ApiException.BadRequest("Buổi đã hủy phải có tình trạng nghỉ hoặc để tự động");
+        }
+        else if (b.TinhTrang is { } cu && (TinhTrangBuoi.LaNghi(cu) != (b.TrangThai == BuoiStatus.Huy)
+            || (!string.IsNullOrEmpty(input.LyDoNghi) && input.LyDoNghi != cu)))
+        {
+            // Client chỉ đổi trạng thái/lý do nghỉ: tình trạng cũ không còn đúng nên quay về suy ra tự động.
+            b.TinhTrang = null;
+        }
+
+        if (TinhTrangBuoi.LaNghi(b.TinhTrang)) b.TrangThai = BuoiStatus.Huy;
+        else if (b.TinhTrang is not null && b.TrangThai == BuoiStatus.Huy) b.TrangThai = BuoiStatus.TheoKeHoach;
+
+        b.LyDoNghi = b.TrangThai != BuoiStatus.Huy ? null : b.TinhTrang switch
+        {
+            TinhTrangBuoi.LopKetThuc => null,
+            TinhTrangBuoi.NghiLe => LyDoNghiBuoi.NghiLe,
+            TinhTrangBuoi.Nghi1Buoi => LyDoNghiBuoi.Nghi1Buoi,
+            _ => !string.IsNullOrEmpty(input.LyDoNghi) ? input.LyDoNghi : b.LyDoNghi ?? LyDoNghiBuoi.Nghi1Buoi,
+        };
+    }
+
+    private async Task ThayGiaoViens(Guid buoiId, List<string> ids)
+    {
+        var moi = new HashSet<Guid>();
+        foreach (var s in ids) moi.Add(await db.NguoiHopLe(s, "giao_vien_ids"));
+        var cu = await db.BuoiHocGiaoViens.Where(x => x.BuoiHocId == buoiId).ToListAsync();
+        db.BuoiHocGiaoViens.RemoveRange(cu.Where(x => !moi.Contains(x.NguoiDungId)));
+        foreach (var id in moi.Where(id => cu.All(x => x.NguoiDungId != id)))
+            db.BuoiHocGiaoViens.Add(new BuoiHocGiaoVien { BuoiHocId = buoiId, NguoiDungId = id });
     }
 
     /// <summary>Tạo một buổi dạy bù cho lớp (FR-LH-05).</summary>

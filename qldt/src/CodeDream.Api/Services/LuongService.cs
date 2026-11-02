@@ -13,6 +13,9 @@ public class RowLuong
     public Guid GvId { get; set; }
     public string? GvTen { get; set; }
     public decimal? GvRate { get; set; }
+    public string? BacTen { get; set; }
+    public string? BacDonVi { get; set; }
+    public decimal? BacDonGia { get; set; }
     public Guid BuoiId { get; set; }
     public DateTimeOffset NgayGio { get; set; }
     public int? ThoiLuong { get; set; }
@@ -44,20 +47,28 @@ public class LuongService(AppDb db)
 {
     /// <summary>
     /// Tổng hợp lương GV trong tháng; giaoVienId rỗng = mọi GV. Chỉ tính buổi đã dạy / dạy bù;
-    /// GV hiệu lực = GV dạy thay nếu có, else GV lớp. Không có dòng → null (slice nil của Go).
+    /// người dạy = danh sách giáo viên của buổi nếu có, else GV dạy thay, else GV lớp. Đơn giá theo bậc của từng người. Không có dòng → null (slice nil của Go).
     /// </summary>
     public async Task<List<LuongGiaoVien>?> BaoCaoThang(DateTimeOffset tu, DateTimeOffset den, string giaoVienId)
     {
         var sql = """
             SELECT nd.id AS "GvId", nd.ho_ten AS "GvTen", nd.luong_moi_buoi AS "GvRate",
                 bh.id AS "BuoiId", bh.ngay_gio AS "NgayGio", bh.thoi_luong AS "ThoiLuong", bh.phong AS "Phong", bh.trang_thai AS "TrangThai",
-                (bh.giao_vien_thay_id IS NOT NULL) AS "LaDayThay",
+                (bh.giao_vien_thay_id IS NOT DISTINCT FROM nd.id) AS "LaDayThay",
+                bg.ten AS "BacTen", bg.don_vi AS "BacDonVi", bg.don_gia AS "BacDonGia",
                 lh.id AS "LopId", lh.ten AS "LopTen",
                 kh.ten AS "KhoaTen", kh.mon AS "Mon", kh.cap_do AS "CapDo"
             FROM buoi_hoc bh
             JOIN lop_hoc lh ON lh.id = bh.lop_hoc_id
             JOIN khoa_hoc kh ON kh.id = lh.khoa_hoc_id
-            JOIN nguoi_dung nd ON nd.id = COALESCE(bh.giao_vien_thay_id, lh.giao_vien_id)
+            CROSS JOIN LATERAL (
+                SELECT j.nguoi_dung_id AS gv FROM buoi_hoc_giao_vien j WHERE j.buoi_hoc_id = bh.id AND j.deleted_at IS NULL
+                UNION ALL
+                SELECT COALESCE(bh.giao_vien_thay_id, lh.giao_vien_id)
+                WHERE NOT EXISTS (SELECT 1 FROM buoi_hoc_giao_vien j2 WHERE j2.buoi_hoc_id = bh.id AND j2.deleted_at IS NULL)
+            ) d
+            JOIN nguoi_dung nd ON nd.id = d.gv
+            LEFT JOIN bac_giao_vien bg ON bg.id = nd.bac_giao_vien_id AND bg.deleted_at IS NULL
             WHERE bh.deleted_at IS NULL AND bh.ngay_gio >= {0} AND bh.ngay_gio < {1}
               AND bh.trang_thai IN ({2}, {3})
             """;
@@ -66,7 +77,7 @@ public class LuongService(AppDb db)
         {
             // Go so sánh chuỗi với cột uuid: chuỗi sai làm Postgres báo lỗi → 500.
             if (!Guid.TryParse(giaoVienId, out var gv)) throw ApiException.ServerError("Không lấy được báo cáo lương");
-            sql += " AND COALESCE(bh.giao_vien_thay_id, lh.giao_vien_id) = {4}";
+            sql += " AND d.gv = {4}";
             args = [.. args, gv];
         }
         sql += " ORDER BY nd.ho_ten ASC, bh.ngay_gio ASC";
@@ -81,7 +92,10 @@ public class LuongService(AppDb db)
             {
                 g = new LuongGiaoVien
                 {
-                    GiaoVienId = r.GvId.ToString(), GiaoVienTen = r.GvTen ?? "", LuongMoiBuoi = F(r.GvRate), ChiTiet = [],
+                    GiaoVienId = r.GvId.ToString(), GiaoVienTen = r.GvTen ?? "", BacTen = r.BacTen ?? "",
+                    LuongMoiBuoi = r.BacTen is null ? F(r.GvRate) : F(r.BacDonGia),
+                    DonViLuong = r.BacTen is null ? CodeDream.Shared.Models.DonViLuong.Buoi : r.BacDonVi ?? CodeDream.Shared.Models.DonViLuong.Gio,
+                    ChiTiet = [],
                 };
                 idx[r.GvId] = g;
                 (ketQua ??= []).Add(g);
@@ -96,9 +110,12 @@ public class LuongService(AppDb db)
                 ThoiLuong = r.ThoiLuong ?? 0, TrangThai = r.TrangThai ?? "", LaDayThay = r.LaDayThay,
             });
         }
-        foreach (var g in ketQua ?? []) g.LuongThucNhan = g.SoBuoiDay * g.LuongMoiBuoi;
+        foreach (var g in ketQua ?? []) g.LuongThucNhan = SoLuongTinh(g) * g.LuongMoiBuoi;
         return ketQua;
     }
+
+    private static double SoLuongTinh(LuongGiaoVien g) =>
+        g.DonViLuong == CodeDream.Shared.Models.DonViLuong.Gio ? g.TongPhut / 60.0 : g.SoBuoiDay;
 
     /// <summary>Đặt đơn giá cho một nhân viên (buổi/lead). Không có dòng nào khớp vẫn là thành công, như Go.</summary>
     public async Task CapNhatDonGia(string giaoVienId, decimal donGia)
@@ -129,13 +146,13 @@ public class LuongService(AppDb db)
                 (ketQua ??= []).Add(new LuongNhanVien
                 {
                     NguoiDungId = g.GiaoVienId, HoTen = g.GiaoVienTen, VaiTro = Roles.GiaoVien,
-                    DonVi = "buổi", SoLuong = g.SoBuoiDay, DonGia = g.LuongMoiBuoi,
+                    DonVi = CodeDream.Shared.Models.DonViLuong.Nhan(g.DonViLuong), SoLuong = SoLuongTinh(g), DonGia = g.LuongMoiBuoi,
                     Luong = g.LuongThucNhan, ChiTiet = ct,
                 });
             }
         }
 
-        if (vaiTro is "" or Roles.Sale)
+        if (CodeDream.Shared.TinhNang.Sale && vaiTro is "" or Roles.Sale)
         {
             foreach (var s in await LuongSale(tu, den)) (ketQua ??= []).Add(s);
         }

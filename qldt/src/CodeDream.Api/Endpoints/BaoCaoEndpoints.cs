@@ -20,14 +20,24 @@ public static class BaoCaoEndpoints
             return Api.Ok(await svc.TongQuan(pv.QuanLyId, pv.GiaoVienId));
         }).Can(Modules.BaoCao, Actions.View);
 
-        bc.MapGet("/tuyen-sinh", async (DashboardService svc) => Api.Ok(await svc.TuyenSinhTheoNguon()))
-            .Can(Modules.BaoCao, Actions.View);
+        if (CodeDream.Shared.TinhNang.Sale)
+        {
+            bc.MapGet("/tuyen-sinh", async (DashboardService svc) => Api.Ok(await svc.TuyenSinhTheoNguon()))
+                .Can(Modules.BaoCao, Actions.View);
+        }
 
         bc.MapGet("/doanh-thu", async (HttpContext c, TaiChinhService svc) =>
         {
             var (tu, den) = KhoangNgay(c.Q("tu"), c.Q("den"));
             return Api.Ok(await svc.DoanhThuTheoKy(tu, den));
         }).Can(Modules.HocPhi, Actions.View);
+
+        // Báo cáo vận hành — Admin toàn trung tâm, Quản lý theo lớp phụ trách.
+        bc.MapGet("/van-hanh", async (HttpContext c, VanHanhService svc) =>
+        {
+            var (tu, den) = KhoangThang(c.Q("thang"));
+            return Api.Ok(await svc.BaoCao(tu, den, c.NguoiDung()));
+        }).RequireRole(Roles.Admin, Roles.QuanLy);
 
         // Báo cáo tài chính (lương, thu, tổng quan) — tạm thời chỉ Admin.
         bc.MapGet("/luong-gv", async (HttpContext c, LuongService svc) =>
@@ -82,7 +92,7 @@ public static class BaoCaoEndpoints
     /// <summary>Lương của tôi (giáo viên &amp; sale tự xem + xác nhận/phản hồi).</summary>
     public static void MapLuongCuaToi(this RouteGroupBuilder api)
     {
-        var lt = api.MapGroup("/luong-cua-toi").RequireLogin().RequireRole(Roles.GiaoVien, Roles.Sale, Roles.Admin);
+        var lt = api.MapGroup("/luong-cua-toi").RequireLogin().RequireRole(CodeDream.Shared.TinhNang.Sale ? [Roles.GiaoVien, Roles.Sale, Roles.Admin] : [Roles.GiaoVien, Roles.Admin]);
 
         lt.MapGet("", async (HttpContext c, LuongService svc) =>
         {
@@ -123,6 +133,6 @@ public static class BaoCaoEndpoints
         var (tu, den) = KhoangThang(thangVao);
         var userId = c.UserId();
         var l = await svc.LuongMotNguoi(userId, tu, den);
-        await svc.GhiXacNhan(userId, ThangStr(tu), trangThai, noiDung, l?.Luong ?? 0, l?.SoLuong ?? 0);
+        await svc.GhiXacNhan(userId, ThangStr(tu), trangThai, noiDung, l?.Luong ?? 0, (int)Math.Round(l?.SoLuong ?? 0));
     }
 }

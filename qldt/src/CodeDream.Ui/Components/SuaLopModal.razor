@@ -27,6 +27,55 @@
                 </Select>
             </div>
             <div class="col-12 col-sm-6">
+                <Select Label="Trợ giảng" @bind-Value="_troGiangId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var t in _tgs)
+                    {
+                        <option @key="t.Id" value="@t.Id">@t.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="Cơ sở" @bind-Value="_coSoId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var c in CoSoChon)
+                    {
+                        <option @key="c.Id" value="@c.Id">@c.Ten</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Mã lớp" @bind-Value="_maLop" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Link nhóm Zalo" @bind-Value="_linkZalo" Placeholder="https://zalo.me/g/..." />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="GV ra đề" @bind-Value="_gvRaDeId">
+                    <option value="">— Chưa gán —</option>
+                    @if (_gvRaDeId != "" && _gvs.All(g => g.Id.ToString() != _gvRaDeId))
+                    {
+                        <option value="@_gvRaDeId">@(Lop.GvRaDe?.HoTen ?? "Người đã chọn")</option>
+                    }
+                    @foreach (var g in _gvs)
+                    {
+                        <option @key="g.Id" value="@g.Id">@g.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <NumberInput TValue="decimal" Label="Tiền hỗ trợ mỗi buổi" Min="0" Step="1000" @bind-Value="_tienHoTro" />
+            </div>
+            <div class="col-12">
+                <label class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" @bind="_basicAdv" />
+                    <span class="form-check-label">Lớp Basic/Adv/Ôn thi</span>
+                </label>
+            </div>
+            <div class="col-12">
+                <Textarea Label="Ghi chú" Rows="2" @bind-Value="_ghiChu" />
+            </div>
+            <div class="col-12 col-sm-6">
                 <Select Label="Hình thức học" @bind-Value="_hinhThuc">
                     <option value="offline">Offline (tại trung tâm)</option>
                     <option value="online">Online</option>
@@ -79,9 +128,21 @@
 
     private List<NguoiDung> _gvs = [];
     private List<NguoiDung> _qls = [];
+    private List<NguoiDung> _tgs = [];
+    private List<CoSo> _coSos = [];
+    // Giữ cơ sở hiện tại trong danh sách dù đã ngừng hoạt động.
+    private IEnumerable<CoSo> CoSoChon => _coSos.Where(c => c.KichHoat == true || c.Id == Lop.CoSoId);
     private string _ten = "";
     private string _giaoVienId = "";
     private string _quanLyId = "";
+    private string _troGiangId = "";
+    private string _coSoId = "";
+    private bool _basicAdv;
+    private string _maLop = "";
+    private string _linkZalo = "";
+    private string _ghiChu = "";
+    private string _gvRaDeId = "";
+    private decimal _tienHoTro;
     private string _hinhThuc = "offline";
     private string _phong = "";
     private string _linkHoc = "";
@@ -98,6 +159,14 @@
         _ten = Lop.Ten;
         _giaoVienId = Lop.GiaoVienId?.ToString() ?? "";
         _quanLyId = Lop.QuanLyId?.ToString() ?? "";
+        _troGiangId = Lop.TroGiangId?.ToString() ?? "";
+        _coSoId = Lop.CoSoId?.ToString() ?? "";
+        _basicAdv = Lop.LoaiGio == LoaiGioDay.BasicAdvOnThi;
+        _maLop = Lop.MaLop ?? "";
+        _linkZalo = Lop.LinkZalo ?? "";
+        _ghiChu = Lop.GhiChu ?? "";
+        _gvRaDeId = Lop.GvRaDeId?.ToString() ?? "";
+        _tienHoTro = Lop.TienHoTro ?? 0;
         _hinhThuc = string.IsNullOrEmpty(Lop.HinhThuc) ? "offline" : Lop.HinhThuc;
         _phong = Lop.Phong ?? "";
         _linkHoc = Lop.LinkHoc ?? "";
@@ -109,11 +178,14 @@
         _lich = Lop.Lich is { Count: > 0 }
             ? Lop.Lich.Select(k => new KhungLich { Thu = k.Thu, GioBatDau = k.GioBatDau, GioKetThuc = k.GioKetThuc }).ToList()
             : [new KhungLich { Thu = 1, GioBatDau = "18:00", GioKetThuc = "19:30" }];
-        await Task.WhenAll(TaiGv(), TaiQl());
+        await Task.WhenAll(TaiGv(), TaiQl(), TaiTg(), TaiCoSo());
     }
 
     private async Task TaiGv() => _gvs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=giao_vien") ?? _gvs;
     private async Task TaiQl() => _qls = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=quan_ly") ?? _qls;
+
+    private async Task TaiTg() => _tgs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=tro_giang") ?? _tgs;
+    private async Task TaiCoSo() => _coSos = await Api.DsHoacNull<CoSo>("/co-so") ?? _coSos;
 
     private async Task Submit()
     {
@@ -127,6 +199,14 @@
                 ten = _ten,
                 giao_vien_id = _giaoVienId,
                 quan_ly_id = _quanLyId,
+                tro_giang_id = _troGiangId,
+                co_so_id = _coSoId,
+                loai_gio = _basicAdv ? LoaiGioDay.BasicAdvOnThi : "",
+                ma_lop = _maLop,
+                link_zalo = _linkZalo,
+                ghi_chu = _ghiChu,
+                gv_ra_de_id = _gvRaDeId,
+                tien_ho_tro = _tienHoTro,
                 hinh_thuc = _hinhThuc,
                 phong = _phong,
                 link_hoc = _linkHoc,

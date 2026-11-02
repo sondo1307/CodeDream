@@ -46,14 +46,31 @@ public class TaoGiaoVienInput
 
     [Required(AllowEmptyStrings = false)]
     public string HoTen { get; set; } = "";
-    [Required(AllowEmptyStrings = false)]
-    public string SoDienThoai { get; set; } = "";
+    /// <summary>Tùy chọn nếu đã có email để đăng nhập.</summary>
+    public string? SoDienThoai { get; set; }
     [EmailAddress]
     public string? Email { get => _email; set => _email = value == "" ? null : value; }
     [Required(AllowEmptyStrings = false), Min(6)]
     public string MatKhau { get; set; } = "";
     [Min(0)]
     public decimal LuongMoiBuoi { get; set; }
+    /// <summary>giao_vien (mặc định) | tro_giang.</summary>
+    public string? Loai { get; set; } = Roles.GiaoVien;
+    [MaxLength(20)]
+    public string? MaNhanVien { get; set; }
+    [MaxLength(100)]
+    public string? PhongBan { get; set; }
+    [MaxLength(100)]
+    public string? ChucVu { get; set; }
+    public DateTimeOffset? NgaySinh { get; set; }
+    [MaxLength(255)]
+    public string? NoiCongTac { get; set; }
+    public string? BangCap { get; set; }
+    [MaxLength(255)]
+    public string? LopMucTieu { get; set; }
+    public decimal? TongGioTichLuy { get; set; }
+    /// <summary>"" = bỏ bậc, null = không đổi.</summary>
+    public string? BacGiaoVienId { get; set; }
 }
 
 /// <summary>Cập nhật giáo viên (null = không đổi).</summary>
@@ -66,6 +83,22 @@ public class CapNhatGiaoVienInput
     public decimal? LuongMoiBuoi { get; set; }
     /// <summary>Nếu có thì đặt lại mật khẩu.</summary>
     public string? MatKhauMoi { get; set; }
+    /// <summary>"" = xóa.</summary>
+    [MaxLength(20)]
+    public string? MaNhanVien { get; set; }
+    [MaxLength(100)]
+    public string? PhongBan { get; set; }
+    [MaxLength(100)]
+    public string? ChucVu { get; set; }
+    public DateTimeOffset? NgaySinh { get; set; }
+    [MaxLength(255)]
+    public string? NoiCongTac { get; set; }
+    public string? BangCap { get; set; }
+    [MaxLength(255)]
+    public string? LopMucTieu { get; set; }
+    public decimal? TongGioTichLuy { get; set; }
+    /// <summary>"" = bỏ bậc, null = không đổi.</summary>
+    public string? BacGiaoVienId { get; set; }
 }
 
 /// <summary>Phản hồi sau khi đăng nhập.</summary>
@@ -88,4 +121,20 @@ public class GiaoVienChiTiet
     public string TrangThai { get; set; } = "";
     public double LuongMoiBuoi { get; set; }
     public long SoLopDangDay { get; set; }
+    public string MaNhanVien { get; set; } = "";
+    public string PhongBan { get; set; } = "";
+    public string ChucVu { get; set; } = "";
+    /// <summary>Chỉ trả cho Admin và Quản lý.</summary>
+    public DateTimeOffset? NgaySinh { get; set; }
+    public string NoiCongTac { get; set; } = "";
+    public string BangCap { get; set; } = "";
+    public string LopMucTieu { get; set; } = "";
+    public double TongGioTichLuy { get; set; }
+    public string BacGiaoVienId { get; set; } = "";
+    public string BacTen { get; set; } = "";
+    /// <summary>Chỉ Admin và chính chủ nhận được giá trị này.</summary>
+    public double DonGiaBac { get; set; }
+    public string DonViBac { get; set; } = "";
+    /// <summary>giao_vien | tro_giang (giữ cả hai vai trò thì tính là giao_vien).</summary>
+    public string VaiTro { get; set; } = "";
 }

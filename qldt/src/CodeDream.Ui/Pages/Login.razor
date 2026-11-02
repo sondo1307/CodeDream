@@ -22,7 +22,7 @@
             <div class="hr-text mt-0 mb-3">Đăng nhập nhanh (test)</div>
             <div class="card-body pt-0">
                 <div class="row g-2">
-                    @foreach (var a in TaiKhoanTest)
+                    @foreach (var a in TaiKhoanTest.Where(x => TinhNang.Sale || x.Tk != "sale"))
                     {
                         <div class="col-4">
                             <button type="button" class="btn btn-outline-secondary w-100 px-1" disabled="@(_dangTest != "")" title="@($"{a.Tk} / {a.Mk}")" @onclick="() => DangNhapNhanh(a.Tk, a.Mk)">
@@ -44,7 +44,6 @@
         ("Quản lý", "quanly", "123456"),
         ("Sale", "sale", "123456"),
         ("Lễ tân / KT", "letan", "123456"),
-        ("Giáo viên", "giaovien", "123456"),
     ];
 
     private string _taiKhoan = "";

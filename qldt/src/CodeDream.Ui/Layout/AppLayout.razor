@@ -61,7 +61,7 @@ else if (Auth.User is { } user)
 }
 
 @code {
-    private sealed record NavItem(string Href, string Label, string Icon, string? Module = null, string[]? Roles = null);
+    private sealed record NavItem(string Href, string Label, string Icon, string? Module = null, string[]? Roles = null, bool BatTat = true);
 
     private static readonly NavItem[] Nav_ =
     [
@@ -70,12 +70,15 @@ else if (Auth.User is { } user)
         new("/khoa-hoc", "Khóa học", "khoahoc", Modules.LopLich),
         new("/lop-hoc", "Lớp học", "lophoc", Modules.LopLich),
         new("/lich", "Lịch dạy", "lich", Modules.LopLich),
+        new("/bao-cao-van-hanh", "Báo cáo vận hành", "baocao", Roles: [Roles.Admin, Roles.QuanLy]),
         new("/giao-vien", "Giáo viên", "giaovien", Roles: [Roles.Admin, Roles.QuanLy]),
+        new("/bac-giao-vien", "Bậc & lương", "luong", Roles: [Roles.Admin]),
+        new("/co-so", "Cơ sở", "coso", Roles: [Roles.Admin]),
         new("/tai-chinh", "Chi & Thu", "taichinh", Roles: [Roles.Admin]),
         new("/phan-hoi-luong", "Phản hồi lương", "phanhoi", Roles: [Roles.Admin, Roles.QuanLy]),
         new("/hoc-phi", "Học phí & công nợ", "hocphi", Roles: [Roles.QuanLy, Roles.LeTanKeToan]),
-        new("/crm", "CRM & Sale", "crm", Modules.Crm),
-        new("/luong-cua-toi", "Lương của tôi", "luong", Roles: [Roles.GiaoVien, Roles.Sale]),
+        new("/crm", "CRM & Sale", "crm", Modules.Crm, BatTat: TinhNang.Sale),
+        new("/luong-cua-toi", "Lương của tôi", "luong", Roles: [Roles.GiaoVien]),
         new("/cong-ph", "Con của tôi", "concuatoi", Roles: [Roles.PhuHuynh, Roles.HocSinh]),
         new("/bao-nghi", "Đơn báo nghỉ", "baonghi", Roles: [Roles.Admin, Roles.QuanLy, Roles.GiaoVien]),
         new("/noi-quy", "Nội quy & Quy trình", "noiquy"),
@@ -85,7 +88,7 @@ else if (Auth.User is { } user)
     private bool _moMenu;
     private bool _moDoiMatKhau;
 
-    private IEnumerable<NavItem> Menu => Nav_.Where(n =>
+    private IEnumerable<NavItem> Menu => Nav_.Where(n => n.BatTat).Where(n =>
         Auth.LaChiCongPh ? n.Href is "/cong-ph" or "/noi-quy" :
         n.Roles is not null ? Auth.CoVaiTro(n.Roles) : n.Module is null || Auth.CoQuyen(n.Module, Actions.View));
 

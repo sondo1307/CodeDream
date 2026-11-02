@@ -43,6 +43,18 @@ public class TaoLopHocInput
     public string? GiaoVienId { get; set; }
     [Uuid]
     public string? QuanLyId { get; set; }
+    [Uuid]
+    public string? TroGiangId { get; set; }
+    [Uuid]
+    public string? CoSoId { get; set; }
+    /// <summary>basic_adv_on_thi; rỗng = không phải lớp Basic/Adv/Ôn thi.</summary>
+    public string? LoaiGio { get; set; }
+    public string? MaLop { get; set; }
+    public string? LinkZalo { get; set; }
+    public string? GhiChu { get; set; }
+    public decimal? TienHoTro { get; set; }
+    [Uuid]
+    public string? GvRaDeId { get; set; }
     /// <summary>offline | online.</summary>
     public string? HinhThuc { get; set; }
     public string? Phong { get; set; }
@@ -61,6 +73,16 @@ public class CapNhatLopHocInput
     public string? Ten { get; set; }
     public string? GiaoVienId { get; set; }
     public string? QuanLyId { get; set; }
+    /// <summary>"" = bỏ gán; tương tự với CoSoId, LoaiGio.</summary>
+    public string? TroGiangId { get; set; }
+    public string? CoSoId { get; set; }
+    public string? LoaiGio { get; set; }
+    public string? MaLop { get; set; }
+    public string? LinkZalo { get; set; }
+    public string? GhiChu { get; set; }
+    public decimal? TienHoTro { get; set; }
+    /// <summary>"" = bỏ gán.</summary>
+    public string? GvRaDeId { get; set; }
     public string? HinhThuc { get; set; }
     public string? Phong { get; set; }
     public string? LinkHoc { get; set; }
@@ -90,6 +112,18 @@ public class DoiLichBuoiInput
     public string? NoiDung { get; set; }
     /// <summary>"" = bỏ GV dạy thay.</summary>
     public string? GiaoVienThayId { get; set; }
+    /// <summary>nghi_le | nghi_1_buoi; chỉ áp dụng khi buổi bị hủy.</summary>
+    public string? LyDoNghi { get; set; }
+    /// <summary>Xem TinhTrangBuoi; "" = bỏ, quay về suy ra tự động. Nghỉ 1 buổi, nghỉ lễ, lớp kết thúc sẽ hủy buổi.</summary>
+    public string? TinhTrang { get; set; }
+    public bool? LaBasicAdv { get; set; }
+    /// <summary>"" = bỏ gán.</summary>
+    public string? GvRaDeId { get; set; }
+    public decimal? TienHoTro { get; set; }
+    public string? GhiChu { get; set; }
+    public string? LinkHoc { get; set; }
+    /// <summary>Thay toàn bộ người dạy của buổi; null = không đổi.</summary>
+    public List<string>? GiaoVienIds { get; set; }
 }
 
 /// <summary>Kết quả sinh lịch: số buổi tạo + các buổi bị bỏ do trùng.</summary>

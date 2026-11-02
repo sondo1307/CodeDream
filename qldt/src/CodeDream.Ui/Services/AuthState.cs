@@ -1,3 +1,4 @@
+using CodeDream.Shared;
 using CodeDream.Shared.Dtos;
 using CodeDream.Shared.Models;
 using Microsoft.Extensions.DependencyInjection;
@@ -71,8 +72,9 @@ public class AuthState(ApiClient api, ITokenStore tokens)
         if (CoQuyen(Modules.LopLich, Actions.View)) return "/lich";
         if (CoQuyen(Modules.HocVien, Actions.View)) return "/hoc-vien";
         if (CoQuyen(Modules.HocPhi, Actions.View)) return "/hoc-phi";
-        if (CoQuyen(Modules.Crm, Actions.View)) return "/crm";
-        return "/dashboard";
+        if (TinhNang.Sale && CoQuyen(Modules.Crm, Actions.View)) return "/crm";
+        // Vai trò chưa có quyền dữ liệu nào (vd trợ giảng) vẫn có một trang mở được.
+        return "/noi-quy";
     }
 }
 

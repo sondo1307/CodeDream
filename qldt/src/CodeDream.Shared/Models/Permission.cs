@@ -92,6 +92,12 @@ public static class Quyen
         },
         new()
         {
+            Ma = Roles.TroGiang, Ten = "Trợ giảng", HeThong = true,
+            MoTa = "Hỗ trợ lớp học; hiện chưa có quyền truy cập dữ liệu",
+            Quyen = [],
+        },
+        new()
+        {
             Ma = Roles.PhuHuynh, Ten = "Phụ huynh", HeThong = true,
             MoTa = "Theo dõi tiến độ con, lịch, học phí, nhận thông báo, báo nghỉ (chỉ dữ liệu của con mình)",
             Quyen = [], // quyền của PH/HS xử lý bằng lọc dữ liệu theo quan hệ, không qua ma trận

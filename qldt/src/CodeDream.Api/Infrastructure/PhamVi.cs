@@ -50,7 +50,7 @@ public static class AnLuongJson
                             : ti.Type == typeof(GiaoVienChiTiet) ? x => Guid.TryParse(((GiaoVienChiTiet)x).Id, out var id) && DuocXem(id)
                             : null;
                         if (duocXem is null) return;
-                        foreach (var p in ti.Properties.Where(p => p.Name == "luong_moi_buoi"))
+                        foreach (var p in ti.Properties.Where(p => p.Name is "luong_moi_buoi" or "don_gia_bac"))
                             p.ShouldSerialize = (x, _) => duocXem(x);
                     },
                 },

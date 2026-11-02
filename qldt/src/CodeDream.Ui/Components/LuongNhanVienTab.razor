@@ -1,7 +1,7 @@
 <div>
     <h2 class="h3 mb-1">Lương nhân viên</h2>
     <p class="text-secondary mb-3">
-        Lương tháng của giáo viên (theo buổi dạy) và sale (theo lead chốt). Đơn giá sửa ở tab <b>Giáo viên</b>.
+        @(TinhNang.Sale ? "Lương tháng của giáo viên (theo buổi dạy) và sale (theo lead chốt)." : "Lương tháng của giáo viên (theo buổi dạy).") Đơn giá đặt theo bậc ở mục <a href="bac-giao-vien">Bậc &amp; lương</a>.
     </p>
 
     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
@@ -9,14 +9,20 @@
         <Select Value="@_vaiTro" ValueChanged="DoiVaiTro">
             <option value="">Tất cả nhân viên</option>
             <option value="giao_vien">Giáo viên</option>
-            <option value="sale">Sale</option>
+            @if (TinhNang.Sale)
+            {
+                <option value="sale">Sale</option>
+            }
         </Select>
     </div>
 
     <div class="row row-cards mb-3">
         @TheSoLieu("Tổng lương chi trả", Tien(_ds.Sum(n => n.Luong)), "text-primary")
         @TheSoLieu("Lương giáo viên", Tien(_ds.Where(n => n.VaiTro == "giao_vien").Sum(n => n.Luong)), "")
+        @if (TinhNang.Sale)
+        {
         @TheSoLieu("Lương sale", Tien(_ds.Where(n => n.VaiTro == "sale").Sum(n => n.Luong)), "")
+        }
     </div>
 
     @if (_loading)
@@ -53,7 +59,7 @@
                                 <Badge Tt="@(n.VaiTro == "giao_vien" ? "active" : "moi")" />
                                 <span class="ms-1 small text-secondary">@(n.VaiTro == "giao_vien" ? "Giáo viên" : "Sale")</span>
                             </Td>
-                            <Td Class="text-end">@n.SoLuong @n.DonVi</Td>
+                            <Td Class="text-end">@Format.So((decimal)n.SoLuong) @n.DonVi</Td>
                             <Td Class="text-end text-secondary">@Tien(n.DonGia)</Td>
                             <Td Class="text-end fw-semibold text-primary">@Tien(n.Luong)</Td>
                             <Td Class="text-end">
