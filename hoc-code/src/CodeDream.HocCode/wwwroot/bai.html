@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Làm bài · CodeDream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="/"><span class="robo">🤖</span> CodeDream · Học code cùng Robo</a>
+    <span class="huy-hieu" id="trang-thai">…</span>
+  </header>
+
+  <main class="trang">
+    <div class="bo-cuc">
+      <section>
+        <div class="khung">
+          <h1 id="tieu-de" style="font-size:22px;margin:0 0 10px">…</h1>
+          <div class="de-bai" id="de-bai"></div>
+        </div>
+
+        <div class="khung">
+          <h2>Code của em <span class="huy-hieu" id="ngon-ngu">Python</span></h2>
+          <textarea class="code" id="code" spellcheck="false" aria-label="Code của em"></textarea>
+          <div class="hang-nut">
+            <button class="nut" id="nut-cham" disabled>✓ Chấm bài</button>
+            <button class="nut phu" id="nut-chay" disabled>▶ Chạy thử</button>
+            <button class="nut phu" id="nut-lam-lai">↺ Code ban đầu</button>
+            <span class="phu" id="trang-thai-python" style="margin:0;font-size:13.5px">Đang tải Python…</span>
+          </div>
+          <div class="hang-nut">
+            <textarea class="o-nhap" id="dau-vao-thu" rows="1" placeholder="Đầu vào khi chạy thử (ví dụ: An)"></textarea>
+          </div>
+          <div id="ket-qua"></div>
+        </div>
+
+        <div class="khung">
+          <h2>Bộ test</h2>
+          <table class="bang-test">
+            <thead><tr><th>#</th><th>Đầu vào</th><th>Mong đợi</th><th>Kết quả</th></tr></thead>
+            <tbody id="bang-test"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="khung chat">
+        <div class="dau">
+          <span class="robo">🤖</span>
+          <div><b>Robo trợ giảng</b><span>Robo gợi ý để em tự làm, không làm hộ đâu nhé!</span></div>
+        </div>
+        <div class="dong-tin" id="dong-tin" aria-live="polite"></div>
+        <div class="nut-nhanh">
+          <button class="nut phu" id="nut-vi-sao">Vì sao em sai?</button>
+          <button class="nut phu" id="nut-goi-y">Gợi ý thêm</button>
+          <button class="nut phu" id="nut-thay-co">Hỏi thầy cô</button>
+        </div>
+        <form id="form-hoi">
+          <input class="o-nhap" id="o-hoi" maxlength="500" placeholder="Hỏi Robo…" autocomplete="off">
+          <button class="nut" type="submit">Gửi</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module">
+    import { escapeHtml, markdown, layJson, hienTrangThai } from "./app.js";
+
+    const $ = id => document.getElementById(id);
+    const baiId = new URLSearchParams(location.search).get("id");
+    hienTrangThai($("trang-thai"));
+
+    const bai = await layJson(`/api/bai-hoc/${encodeURIComponent(baiId)}`);
+    document.title = `${bai.tieuDe} · CodeDream`;
+    $("tieu-de").textContent = bai.tieuDe;
+    $("de-bai").innerHTML = markdown(bai.deBai);
+    $("ngon-ngu").textContent = bai.ngonNgu;
+
+    const KHOA_LUU = `code:${bai.id}`;
+    const docLuu = () => { try { return localStorage.getItem(KHOA_LUU); } catch { return null; } };
+    const ghiLuu = v => { try { localStorage.setItem(KHOA_LUU, v); } catch { } };
+    $("code").value = docLuu() ?? bai.codeMau;
+    $("code").addEventListener("input", () => ghiLuu($("code").value));
+    $("code").addEventListener("keydown", e => {
+      if (e.key !== "Tab") return;
+      e.preventDefault();
+      const t = e.target, s = t.selectionStart;
+      t.setRangeText("    ", s, t.selectionEnd, "end");
+      ghiLuu(t.value);
+    });
+    $("nut-lam-lai").onclick = () => { $("code").value = bai.codeMau; ghiLuu(bai.codeMau); };
+
+    const veBangTest = (kq = []) => {
+      $("bang-test").innerHTML = bai.tests.map((t, i) => {
+        const k = kq[i];
+        const o = !k ? "—" : k.dat ? `<span class="ket-qua-AC">Đúng</span>`
+          : `<span class="ket-qua-loi">${escapeHtml(k.nhan)}</span>`;
+        return `<tr><td>${i + 1}</td><td><code>${escapeHtml(t.dauVao)}</code></td><td><code>${escapeHtml(t.mongDoi)}</code></td><td>${o}</td></tr>`;
+      }).join("");
+    };
+    veBangTest();
+
+    // ---------- Chạy Python trong Web Worker ----------
+    const GIOI_HAN_MS = 3000;
+    let worker, sanSang, demId = 0;
+    function taoWorker() {
+      worker = new Worker("python-worker.js");
+      sanSang = new Promise(res => worker.addEventListener("message", function f(e) {
+        if (e.data.loai === "san-sang") { worker.removeEventListener("message", f); res(); }
+      }));
+      sanSang.then(() => {
+        $("trang-thai-python").textContent = "Python sẵn sàng";
+        $("nut-cham").disabled = $("nut-chay").disabled = false;
+      });
+    }
+    taoWorker();
+
+    async function chay(code, dauVao) {
+      await sanSang;
+      const id = ++demId;
+      return new Promise(res => {
+        const hetGio = setTimeout(() => {
+          worker.terminate();          // dừng vòng lặp vô hạn
+          $("nut-cham").disabled = $("nut-chay").disabled = true;
+          $("trang-thai-python").textContent = "Đang khởi động lại Python…";
+          taoWorker();
+          res({ dauRa: "", loaiLoi: "TLE", thongBaoLoi: `Chương trình chạy quá ${GIOI_HAN_MS / 1000} giây.` });
+        }, GIOI_HAN_MS);
+        worker.addEventListener("message", function f(e) {
+          if (e.data.loai !== "ket-qua" || e.data.id !== id) return;
+          clearTimeout(hetGio);
+          worker.removeEventListener("message", f);
+          res(e.data);
+        });
+        worker.postMessage({ id, code, dauVao });
+      });
+    }
+
+    const chuanHoa = s => String(s).replace(/\r\n/g, "\n").split("\n").map(d => d.trimEnd()).join("\n").trim();
+
+    // Kết quả chấm gần nhất, gửi cho Robo làm ngữ cảnh.
+    let ketQuaCham = "chưa chạy", thongBaoLoi = null;
+
+    $("nut-chay").onclick = async () => {
+      $("nut-chay").disabled = true;
+      const r = await chay($("code").value, $("dau-vao-thu").value);
+      $("nut-chay").disabled = false;
+      $("ket-qua").innerHTML = r.loaiLoi
+        ? `<div class="ket-qua-cham truot"><b>${tenLoi(r.loaiLoi)}</b><pre>${escapeHtml(r.thongBaoLoi)}</pre></div>`
+        : `<div class="dau-ra">${escapeHtml(r.dauRa || "(chương trình không in gì)")}</div>`;
+      if (r.loaiLoi) { ketQuaCham = r.loaiLoi; thongBaoLoi = r.thongBaoLoi; }
+    };
+
+    const tenLoi = l => ({ CE: "Lỗi cú pháp (CE)", RE: "Lỗi khi chạy (RE)", TLE: "Chạy quá lâu (TLE)" }[l] ?? l);
+
+    $("nut-cham").onclick = async () => {
+      $("nut-cham").disabled = true;
+      const code = $("code").value;
+      const kq = [];
+      ketQuaCham = "AC"; thongBaoLoi = null;
+      for (const [i, t] of bai.tests.entries()) {
+        const r = await chay(code, t.dauVao);
+        if (r.loaiLoi) {
+          kq.push({ dat: false, nhan: r.loaiLoi });
+          ketQuaCham = r.loaiLoi === "CE" ? "CE" : `${r.loaiLoi} test ${i + 1}: đầu vào ${t.dauVao}`;
+          thongBaoLoi = r.thongBaoLoi;
+          break;
+        }
+        const dat = chuanHoa(r.dauRa) === chuanHoa(t.mongDoi);
+        kq.push({ dat, nhan: chuanHoa(r.dauRa) || "(trống)" });
+        if (!dat) {
+          ketQuaCham = `WA test ${i + 1}: đầu vào ${t.dauVao}, mong đợi "${t.mongDoi}", nhận "${chuanHoa(r.dauRa)}"`;
+          break;
+        }
+      }
+      veBangTest(kq);
+      $("nut-cham").disabled = false;
+      $("ket-qua").innerHTML = ketQuaCham === "AC"
+        ? `<div class="ket-qua-cham dat"><b>🎉 Tuyệt vời! Em làm đúng hết các test rồi.</b></div>`
+        : `<div class="ket-qua-cham truot"><b>${escapeHtml(ketQuaCham)}</b>${thongBaoLoi ? `<pre>${escapeHtml(thongBaoLoi)}</pre>` : ""}</div>`;
+    };
+
+    // ---------- Chat với Robo ----------
+    const dong = $("dong-tin");
+    const themTin = (loai, html) => {
+      const d = document.createElement("div");
+      d.className = `tin ${loai}`;
+      d.innerHTML = html;
+      dong.append(d);
+      dong.scrollTop = dong.scrollHeight;
+      return d;
+    };
+    themTin("robo", markdown("Chào em! Em viết code rồi bấm **Chấm bài**. Nếu chưa đúng, bấm **Vì sao em sai?** để Robo gợi ý nhé."));
+
+    let dangHoi = false;
+    async function hoi(cauHoi, goiYThem = false) {
+      if (dangHoi) return;
+      dangHoi = true;
+      themTin("hs", escapeHtml(cauHoi));
+      const cho = themTin("robo dang-nghi", "Robo đang suy nghĩ…");
+      try {
+        const tl = await layJson("/api/tro-giang/hoi", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ baiId: bai.id, code: $("code").value, ketQuaCham, thongBaoLoi, cauHoi, goiYThem }),
+        });
+        cho.remove();
+        const nhan = [`gợi ý bậc ${tl.bac}`];
+        if (tl.tuBoNho) nhan.push("trả lời đã lưu");
+        if (tl.cheDoThu) nhan.push("chế độ thử");
+        themTin(tl.chuyenGiaoVien ? "he-thong" : "robo", markdown(tl.noiDung) + `<span class="nhan">${nhan.join(" · ")}</span>`);
+      } catch (e) {
+        cho.remove();
+        themTin("he-thong", escapeHtml(e.message));
+      } finally {
+        dangHoi = false;
+      }
+    }
+
+    $("nut-vi-sao").onclick = () => hoi("Vì sao bài của em chưa đúng?");
+    $("nut-goi-y").onclick = () => hoi("Gợi ý thêm cho em với", true);
+    $("nut-thay-co").onclick = () =>
+      themTin("he-thong", "Bản thử nghiệm chưa nối với hàng chờ của trợ giảng. Khi chạy thật, câu hỏi sẽ được gửi cho thầy cô của lớp.");
+    $("form-hoi").onsubmit = e => {
+      e.preventDefault();
+      const v = $("o-hoi").value.trim();
+      if (!v) return;
+      $("o-hoi").value = "";
+      hoi(v);
+    };
+  </script>
+</body>
+</html>
