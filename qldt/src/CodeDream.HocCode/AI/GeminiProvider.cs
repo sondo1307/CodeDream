@@ -1,0 +1,113 @@
+using System.Net;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+
+namespace CodeDream.HocCode.AI;
+
+/// <summary>
+/// Gemini API (generateContent). Gemini tự cache phần đầu prompt giống nhau giữa các request
+/// (implicit caching), nên hướng dẫn và đề bài luôn đặt trước, phần thay đổi đặt sau.
+/// </summary>
+public sealed class GeminiProvider(string ten, HttpClient http, NhaCungCapOptions opt, KeyPool keys) : IModelProvider
+{
+    public string Ten => ten;
+    public bool LaCheDoThu => false;
+
+    string BaseUrl => (opt.BaseUrl ?? "https://generativelanguage.googleapis.com/v1beta").TrimEnd('/');
+
+    public Task<KetQuaModel> GoiAsync(YeuCauModel yc, CancellationToken ct = default) =>
+        keys.ThuLanLuotAsync(key => GoiVoiKeyAsync(yc, key, ct), TimeSpan.FromSeconds(opt.GiayNghiKhiLoi));
+
+    internal static JsonObject TaoBody(YeuCauModel yc)
+    {
+        var heThong = yc.NguCanh is null ? yc.HuongDan : yc.HuongDan + "\n\n" + yc.NguCanh;
+        var contents = new JsonArray();
+        foreach (var m in yc.TinNhan)
+            contents.Add(new JsonObject
+            {
+                ["role"] = m.LaHocSinh ? "user" : "model",
+                ["parts"] = new JsonArray(new JsonObject { ["text"] = m.NoiDung }),
+            });
+
+        var gen = new JsonObject { ["maxOutputTokens"] = yc.MaxTokens };
+        if (yc.TraVeJson is { } truong)
+        {
+            var props = new JsonObject();
+            foreach (var t in truong) props[t.Ten] = new JsonObject { ["type"] = t.Kieu.ToUpperInvariant() };
+            gen["responseMimeType"] = "application/json";
+            gen["responseSchema"] = new JsonObject
+            {
+                ["type"] = "OBJECT",
+                ["properties"] = props,
+                ["required"] = new JsonArray(truong.Select(t => (JsonNode)t.Ten).ToArray()),
+            };
+        }
+
+        return new JsonObject
+        {
+            ["systemInstruction"] = new JsonObject { ["parts"] = new JsonArray(new JsonObject { ["text"] = heThong }) },
+            ["contents"] = contents,
+            ["generationConfig"] = gen,
+        };
+    }
+
+    async Task<KetQuaModel> GoiVoiKeyAsync(YeuCauModel yc, string key, CancellationToken ct)
+    {
+        using var req = new HttpRequestMessage(HttpMethod.Post, $"{BaseUrl}/models/{yc.Model}:generateContent")
+        {
+            Content = new StringContent(TaoBody(yc).ToJsonString(), Encoding.UTF8, "application/json"),
+        };
+        req.Headers.Add("x-goog-api-key", key);
+
+        HttpResponseMessage res;
+        try { res = await http.SendAsync(req, ct); }
+        catch (HttpRequestException e) { throw new ModelException("Không kết nối được Gemini.", true, e); }
+
+        using (res)
+        {
+            var text = await res.Content.ReadAsStringAsync(ct);
+            if (!res.IsSuccessStatusCode) throw LoiTuHttp("Gemini", res.StatusCode, text);
+            return DocKetQua(text);
+        }
+    }
+
+    internal static KetQuaModel DocKetQua(string json)
+    {
+        var root = JsonNode.Parse(json)!;
+        if (root["promptFeedback"]?["blockReason"] is not null)
+            return new KetQuaModel("", 0, 0, 0, BiTuChoi: true);
+
+        var cand = root["candidates"]?[0];
+        var lyDo = cand?["finishReason"]?.GetValue<string>();
+        var sb = new StringBuilder();
+        foreach (var p in cand?["content"]?["parts"]?.AsArray() ?? [])
+        {
+            if (p?["thought"]?.GetValue<bool>() == true) continue; // bỏ phần suy nghĩ nội bộ
+            sb.Append(p?["text"]?.GetValue<string>());
+        }
+
+        var u = root["usageMetadata"];
+        int Doc(string k) => u?[k]?.GetValue<int>() ?? 0;
+        return new KetQuaModel(
+            sb.ToString().Trim(),
+            TokenVao: Doc("promptTokenCount"),
+            TokenRa: Doc("candidatesTokenCount") + Doc("thoughtsTokenCount"),
+            TokenDocCache: Doc("cachedContentTokenCount"),
+            BiTuChoi: lyDo is "SAFETY" or "PROHIBITED_CONTENT" or "BLOCKLIST");
+    }
+
+    internal static ModelException LoiTuHttp(string hang, HttpStatusCode code, string body)
+    {
+        var ngan = body.Length > 300 ? body[..300] : body;
+        return code switch
+        {
+            HttpStatusCode.TooManyRequests => new ModelException($"{hang}: vượt giới hạn tần suất (429).", true),
+            HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden =>
+                new ModelException($"{hang}: API key không hợp lệ hoặc không có quyền ({(int)code}).", true),
+            HttpStatusCode.NotFound => new ModelException($"{hang}: không tìm thấy model (404). Kiểm tra tên model trong appsettings. {ngan}", false),
+            >= HttpStatusCode.InternalServerError => new ModelException($"{hang}: lỗi máy chủ ({(int)code}).", true),
+            _ => new ModelException($"{hang}: yêu cầu bị từ chối ({(int)code}): {ngan}", false),
+        };
+    }
+}
