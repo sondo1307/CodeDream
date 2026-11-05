@@ -38,7 +38,7 @@ public static class SeedDemo
         string[] tables =
         [
             "diem_danh", "bai_tap_danh_gia", "thanh_toan", "ghi_danh", "buoi_hoc",
-            "don_bao_nghi", "thong_bao", "thiet_bi", "lead",
+            "don_bao_nghi", "danh_gia_buoi", "phan_hoi_luong_lich_su", "don_xin_nghi_gv_buoi", "don_xin_nghi_gv", "thong_bao", "thiet_bi", "lead",
             "hocvien_phuhuynh", "phu_huynh", "hoc_vien",
             "lop_hoc", "khoa_hoc",
             "nguoidung_vaitro", "nguoi_dung", "vai_tro",
@@ -515,7 +515,7 @@ public static class SeedDemo
                     items.Add(new DiemDanhItem { HocVienId = gd.HocVienId.ToString(), TrangThai = TrangThaiDiemDanh() });
                 try
                 {
-                    await _ddSvc.DiemDanhBuoi(b.Id, new DiemDanhBuoiInput { Items = items, NoiDung = NoiDungBuoi() });
+                    await _ddSvc.DiemDanhBuoi(null, b.Id, new DiemDanhBuoiInput { Items = items, NoiDung = NoiDungBuoi() });
                     soBuoiDd++;
                 }
                 catch (Exception e) when (e is ApiException or DbUpdateException)

@@ -37,7 +37,9 @@
                 @foreach (var kh in _sort.Ap(LocCot.Ap(_ds, Cots, _loc), Khoa))
                 {
                     <Tr @key="kh.Id" OnClick="() => _chiTiet = kh">
-                        <Td Class="fw-medium">@kh.Ten</Td>
+                        <Td Class="fw-medium">
+                            <span class="mau-cham me-2" style="@($"background:{kh.Mau ?? "#e5e7eb"}")"></span>@kh.Ten
+                        </Td>
                         <Td>@Format.Gach(kh.Mon)</Td>
                         <Td>@Format.Gach(kh.CapDo)</Td>
                         <Td Class="text-end">@kh.SoBuoi</Td>

@@ -152,3 +152,108 @@ body {
   inset: 0;
   z-index: 1040;
 }
+
+.menu-nhom {
+  text-align: start;
+  color: inherit;
+}
+.navbar-vertical .navbar-nav .menu-con .nav-link {
+  padding-inline-start: 3.25rem;
+}
+.menu-con .nav-item.active .nav-link {
+  color: var(--tblr-primary);
+  font-weight: 600;
+}
+@media (min-width: 992px) {
+  .sidebar-dau {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-block: 0.75rem;
+    gap: 0.25rem;
+  }
+  .sidebar-dau .navbar-brand {
+    flex: 1;
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .sidebar-thu .sidebar-dau {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .sidebar-thu .sidebar-dau .navbar-brand {
+    flex: none;
+    justify-content: center;
+  }
+  .sidebar-thu {
+    --tblr-sidebar-width: 4.5rem;
+  }
+  .sidebar-thu .navbar-vertical {
+    width: 4.5rem;
+  }
+  .sidebar-thu .sidebar-chu {
+    display: none !important;
+  }
+  .sidebar-thu .navbar-brand,
+  .sidebar-thu .nav-link,
+  .sidebar-thu .sidebar-nut {
+    justify-content: center;
+  }
+  .sidebar-thu .nav-link-icon {
+    margin-inline-end: 0;
+  }
+}
+
+.lich-cot-gio {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--tblr-bg-surface);
+}
+.lich-buoi {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.lich-buoi-phong {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Khung lịch tự cuộn cả hai chiều để hàng ngày và cột giờ luôn đứng yên. */
+.lich-khung {
+  overflow: auto;
+  max-height: calc(100vh - 8rem);
+}
+.lich-dau {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--tblr-bg-surface);
+}
+.lich-dau .lich-homnay {
+  background: color-mix(in srgb, var(--tblr-primary) 6%, var(--tblr-bg-surface));
+}
+
+.mau-o {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.mau-o.dang-chon {
+  border-color: var(--tblr-body-color);
+}
+.mau-cham {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  vertical-align: middle;
+}

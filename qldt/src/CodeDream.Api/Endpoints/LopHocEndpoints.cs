@@ -1,3 +1,4 @@
+using CodeDream.Api.Data;
 using CodeDream.Api.Infrastructure;
 using CodeDream.Api.Services;
 using CodeDream.Shared.Dtos;
@@ -26,13 +27,25 @@ public static class LopHocEndpoints
             return Api.Page(ds, tong, p);
         }).Can(Modules.LopLich, Actions.View);
 
-        lh.MapPost("", async (HttpContext c, LopHocService svc) =>
-            Api.Created(await svc.Tao(await c.BodyHopLe<TaoLopHocInput>())))
-            .Can(Modules.LopLich, Actions.Create);
+        // Không chọn quản lý: hệ thống tự giao cho quản lý đang ít lớp nhất.
+        lh.MapPost("", async (HttpContext c, LopHocService svc, PhanBoQuanLyService phanBo) =>
+        {
+            var input = await c.BodyHopLe<TaoLopHocInput>();
+            var tuDong = string.IsNullOrEmpty(input.QuanLyId) && await phanBo.ChonQuanLy() is { } ql
+                ? ql : (Guid?)null;
+            if (tuDong is { } q) input.QuanLyId = q.ToString();
+            var lop = await svc.Tao(input);
+            if (tuDong is { } nguoi && nguoi != c.NguoiDung().Id) await phanBo.BaoTuDongGiao(nguoi, lop.Ten);
+            return Api.Created(lop);
+        }).Can(Modules.LopLich, Actions.Create);
 
-        lh.MapGet("/{id}", async (HttpContext c, LopHocService svc) =>
-            Api.Ok(await svc.LayTheoId(c.RouteId())))
-            .Can(Modules.LopLich, Actions.View);
+        // GV chỉ xem lớp mình dạy; người dạy thay vài buổi vẫn mở được lớp (chỉ thấy buổi của mình).
+        lh.MapGet("/{id}", async (HttpContext c, LopHocService svc, AppDb db) =>
+        {
+            var id = c.RouteId();
+            await db.KiemTraXemLop(c.NguoiDung(), id);
+            return Api.Ok(await svc.LayTheoId(id));
+        }).Can(Modules.LopLich, Actions.View);
 
         lh.MapPut("/{id}", async (HttpContext c, LopHocService svc) =>
         {
@@ -63,17 +76,29 @@ public static class LopHocEndpoints
         }).Can(Modules.LopLich, Actions.Update);
 
         // Go lấy id thô: id sai đi tới truy vấn và thành 500, không phải 400.
-        lh.MapGet("/{id}/buoi-hoc", async (HttpContext c, BuoiHocService svc) =>
-            Api.Ok(await svc.DanhSach(new LichQuery(LopHocId: c.Request.RouteValues["id"]?.ToString() ?? ""), "Không lấy được danh sách buổi học")))
-            .Can(Modules.LopLich, Actions.View);
+        lh.MapGet("/{id}/buoi-hoc", async (HttpContext c, BuoiHocService svc, AppDb db) =>
+        {
+            var lopId = c.Request.RouteValues["id"]?.ToString() ?? "";
+            // Người dạy thay chỉ thấy các buổi mình dạy của lớp.
+            var chiDayThay = Guid.TryParse(lopId, out var id) && await db.KiemTraXemLop(c.NguoiDung(), id);
+            var gv = chiDayThay ? c.NguoiDung().Id.ToString() : "";
+            return Api.Ok(await svc.DanhSach(new LichQuery(LopHocId: lopId, GiaoVienId: gv), "Không lấy được danh sách buổi học"));
+        }).Can(Modules.LopLich, Actions.View);
 
-        lh.MapGet("/{id}/ghi-danh", async (HttpContext c, GhiDanhService svc) =>
-            Api.Ok(await svc.DanhSachTheoLop(c.RouteId())))
-            .Can(Modules.LopLich, Actions.View);
+        // Người dạy thay cần danh sách học viên để điểm danh, đánh giá buổi mình dạy.
+        lh.MapGet("/{id}/ghi-danh", async (HttpContext c, GhiDanhService svc, AppDb db) =>
+        {
+            var id = c.RouteId();
+            await db.KiemTraXemLop(c.NguoiDung(), id);
+            return Api.Ok(await svc.DanhSachTheoLop(id));
+        }).Can(Modules.LopLich, Actions.View);
 
-        lh.MapGet("/{id}/chuyen-can", async (HttpContext c, DiemDanhService svc) =>
-            Api.Ok(await svc.ThongKeTheoLop(c.RouteId())))
-            .Can(Modules.DiemDanh, Actions.View);
+        lh.MapGet("/{id}/chuyen-can", async (HttpContext c, DiemDanhService svc, AppDb db) =>
+        {
+            var id = c.RouteId();
+            if (await db.KiemTraXemLop(c.NguoiDung(), id)) throw ApiException.Forbidden("Bạn chỉ dạy thay một số buổi của lớp này");
+            return Api.Ok(await svc.ThongKeTheoLop(id));
+        }).Can(Modules.DiemDanh, Actions.View);
     }
 
     public static void MapBuoiHoc(this RouteGroupBuilder api)
@@ -105,9 +130,12 @@ public static class LopHocEndpoints
             return Api.Ok(await svc.DanhSach(new LichQuery(c.Q("lop_hoc_id"), giaoVienId, quanLyId, c.Q("phong"), tu, den, c.Q("tro_giang_id"))));
         }).Can(Modules.LopLich, Actions.View);
 
-        bh.MapGet("/{id}", async (HttpContext c, BuoiHocService svc) =>
-            Api.Ok(await svc.LayTheoId(c.RouteId())))
-            .Can(Modules.LopLich, Actions.View);
+        bh.MapGet("/{id}", async (HttpContext c, BuoiHocService svc, AppDb db) =>
+        {
+            var b = await svc.LayTheoId(c.RouteId());
+            if (PhamViLop.Tinh(c.NguoiDung()).GiaoVienId is not null) await db.KiemTraBuoi(c.NguoiDung(), b, ghi: false);
+            return Api.Ok(b);
+        }).Can(Modules.LopLich, Actions.View);
 
         bh.MapPut("/{id}", async (HttpContext c, BuoiHocService svc) =>
         {
@@ -121,12 +149,21 @@ public static class LopHocEndpoints
             if (!Guid.TryParse(c.Request.RouteValues["id"]?.ToString(), out var buoiId))
                 throw ApiException.BadRequest("ID buổi học không hợp lệ");
             var input = await c.BodyHopLe<DiemDanhBuoiInput>();
-            return Api.OkMsg("Đã điểm danh", await svc.DiemDanhBuoi(buoiId, input));
+            return Api.OkMsg("Đã điểm danh", await svc.DiemDanhBuoi(c.NguoiDung(), buoiId, input));
         }).Can(Modules.DiemDanh, Actions.Update);
 
         bh.MapGet("/{id}/diem-danh", async (HttpContext c, DiemDanhService svc) =>
-            Api.Ok(await svc.DanhSachTheoBuoi(c.RouteId())))
+            Api.Ok(await svc.DanhSachTheoBuoi(c.NguoiDung(), c.RouteId())))
             .Can(Modules.DiemDanh, Actions.View);
+
+        // Đánh giá học sinh sau buổi học; quyền theo buổi kiểm tra trong DanhGiaBuoiService.
+        bh.MapGet("/{id}/danh-gia", async (HttpContext c, DanhGiaBuoiService svc) =>
+            Api.Ok(await svc.Lay(c.NguoiDung(), c.RouteId())))
+            .Can(Modules.DiemDanh, Actions.View);
+
+        bh.MapPut("/{id}/danh-gia", async (HttpContext c, DanhGiaBuoiService svc) =>
+            Api.OkMsg("Đã lưu đánh giá", await svc.Luu(c.NguoiDung(), c.RouteId(), await c.Body<LuuDanhGiaBuoiInput>())))
+            .Can(Modules.DiemDanh, Actions.Update);
     }
 
     public static void MapGhiDanh(this RouteGroupBuilder api)

@@ -99,7 +99,7 @@ public static class Quyen
         new()
         {
             Ma = Roles.PhuHuynh, Ten = "Phụ huynh", HeThong = true,
-            MoTa = "Theo dõi tiến độ con, lịch, học phí, nhận thông báo, báo nghỉ (chỉ dữ liệu của con mình)",
+            MoTa = "Theo dõi tiến độ con, lịch, học phí, nhận thông báo (chỉ dữ liệu của con mình)",
             Quyen = [], // quyền của PH/HS xử lý bằng lọc dữ liệu theo quan hệ, không qua ma trận
         },
         new()

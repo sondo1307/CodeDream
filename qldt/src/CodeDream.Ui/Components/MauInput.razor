@@ -1,0 +1,25 @@
+@* Chọn màu: bảng màu gợi ý + ô chọn màu tự do. *@
+<div>
+    <span class="form-label">@Label</span>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        @foreach (var m in GoiY)
+        {
+            <button type="button" class="mau-o @(m == Value ? "dang-chon" : "")" style="@($"background:{m}")" title="@m" aria-label="@($"Chọn màu {m}")" @onclick="() => ValueChanged.InvokeAsync(m)"></button>
+        }
+        <input type="color" class="form-control form-control-color" value="@(Value ?? "#4b1d86")" title="Màu khác"
+               @onchange="e => ValueChanged.InvokeAsync(e.Value?.ToString() ?? string.Empty)" />
+        @if (!string.IsNullOrEmpty(Value))
+        {
+            <button type="button" class="btn btn-sm btn-ghost-secondary" @onclick="() => ValueChanged.InvokeAsync(string.Empty)">Bỏ màu</button>
+        }
+    </div>
+</div>
+
+@code {
+    public static readonly string[] GoiY =
+        ["#2563eb", "#059669", "#d97706", "#7c3aed", "#db2777", "#0891b2", "#dc2626", "#4f46e5", "#65a30d", "#0d9488", "#c2410c", "#9333ea"];
+
+    [Parameter] public string Label { get; set; } = "Màu trên lịch";
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+}

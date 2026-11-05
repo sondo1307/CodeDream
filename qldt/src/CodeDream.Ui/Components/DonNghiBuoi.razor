@@ -1,0 +1,26 @@
+@* Các buổi của đơn xin nghỉ, hoặc ngày bắt đầu với đơn nghỉ hẳn lớp. *@
+@if (Don.Loai == LoaiDonNghiGv.NghiLop)
+{
+    <span>Từ @Format.Ngay(Don.TuNgay)</span>
+}
+else if (Don.Buois.Count == 0)
+{
+    <span class="text-secondary">—</span>
+}
+else
+{
+    @foreach (var b in Don.Buois)
+    {
+        <div @key="b.BuoiHocId" class="text-nowrap">
+            <span class="@(b.TrangThai == BuoiStatus.Huy ? "text-decoration-line-through text-secondary" : "")">@Format.NgayGio(b.NgayGio)</span>
+            @if (!string.IsNullOrEmpty(b.Phong))
+            {
+                <span class="text-secondary"> · @b.Phong</span>
+            }
+        </div>
+    }
+}
+
+@code {
+    [Parameter, EditorRequired] public DonNghiGv Don { get; set; } = default!;
+}

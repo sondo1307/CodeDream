@@ -13,6 +13,9 @@ public class KhoaHoc : Base
     public string? MoTa { get; set; }
     public bool? KichHoat { get; set; } = true;
 
+    /// <summary>Màu hiển thị các buổi của khóa trên lịch, dạng #RRGGBB.</summary>
+    public string? Mau { get; set; }
+
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<LopHoc>? LopHocs { get; set; }
 }
@@ -226,6 +229,16 @@ public class BuoiHoc : Base
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<DiemDanh>? DiemDanhs { get; set; }
+
+    /// <summary>
+    /// Người dạy hiệu lực của buổi: danh sách người dạy (<paramref name="rows"/>, mặc định <see cref="GiaoViens"/>);
+    /// rỗng thì GV dạy thay hoặc GV của lớp, cộng trợ giảng.
+    /// </summary>
+    public List<Guid> NguoiDay(LopHoc lop, IEnumerable<BuoiHocGiaoVien>? rows = null)
+    {
+        var ds = (rows ?? GiaoViens ?? []).Select(x => x.NguoiDungId).Distinct().ToList();
+        return ds.Count > 0 ? ds : new[] { GiaoVienThayId ?? lop.GiaoVienId, lop.TroGiangId }.OfType<Guid>().Distinct().ToList();
+    }
 }
 
 /// <summary>Một người thực dạy một buổi học.</summary>

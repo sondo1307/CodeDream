@@ -18,6 +18,8 @@ public class TaoKhoaHocInput
     [Range(0d, double.MaxValue)]
     public decimal HocPhi { get; set; }
     public string? MoTa { get; set; }
+    /// <summary>#RRGGBB; "" = bỏ màu.</summary>
+    public string? Mau { get; set; }
 }
 
 public class CapNhatKhoaHocInput
@@ -28,6 +30,8 @@ public class CapNhatKhoaHocInput
     public int? SoBuoi { get; set; }
     public decimal? HocPhi { get; set; }
     public string? MoTa { get; set; }
+    /// <summary>#RRGGBB; "" = bỏ màu, null = không đổi.</summary>
+    public string? Mau { get; set; }
     public bool? KichHoat { get; set; }
 }
 

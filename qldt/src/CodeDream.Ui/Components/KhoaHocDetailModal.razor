@@ -34,6 +34,9 @@
                     <NumberInput TValue="decimal" Label="Học phí (₫)" @bind-Value="_hocPhi" />
                 </div>
                 <div class="col-12">
+                    <MauInput @bind-Value="_mau" />
+                </div>
+                <div class="col-12">
                     <Select Label="Trạng thái" Value="@(_kichHoat == true ? "1" : "0")" ValueChanged="@((string v) => _kichHoat = v == "1")">
                         <option value="1">Đang mở</option>
                         <option value="0">Ngừng</option>
@@ -54,6 +57,10 @@
                 <div class="d-flex align-items-center gap-2 mb-3">
                     <h2 class="h3 mb-0">@Khoa.Ten</h2>
                     <Badge Tt="@(Khoa.KichHoat == true ? "active" : "locked")" />
+                    @if (!string.IsNullOrEmpty(Khoa.Mau))
+                    {
+                        <span class="mau-cham" style="@($"background:{Khoa.Mau}")" title="Màu trên lịch"></span>
+                    }
                 </div>
                 <Card Class="mb-3">
                     <div class="datagrid">
@@ -85,6 +92,7 @@
     private decimal _hocPhi;
     private string _moTa = "";
     private bool? _kichHoat;
+    private string _mau = "";
     private string _loi = "";
     private bool _luu;
 
@@ -103,6 +111,7 @@
         _hocPhi = Khoa.HocPhi;
         _moTa = Khoa.MoTa ?? "";
         _kichHoat = Khoa.KichHoat;
+        _mau = Khoa.Mau ?? "";
     }
 
     private async Task Submit()
@@ -120,6 +129,7 @@
                 HocPhi = _hocPhi,
                 MoTa = _moTa,
                 KichHoat = _kichHoat,
+                Mau = _mau,
             });
             _sua = false;
             await OnClose.InvokeAsync();

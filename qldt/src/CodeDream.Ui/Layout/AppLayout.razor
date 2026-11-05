@@ -1,5 +1,6 @@
 @inherits LayoutComponentBase
 @implements IDisposable
+@inject IJSRuntime JS
 
 @if (_dangTai)
 {
@@ -7,26 +8,58 @@
 }
 else if (Auth.User is { } user)
 {
-    <div class="page">
+    <div class="page @(_thuGon ? "sidebar-thu" : "")">
         <aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="light">
             <div class="container-fluid">
                 <button class="navbar-toggler" type="button" aria-label="Mở menu" @onclick="() => _moMenu = !_moMenu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-brand d-flex align-items-center gap-2 fs-3">
-                    <span class="brand-mark">&lt;/&gt;</span>
-                    Code Dream
+                <div class="sidebar-dau">
+                    <div class="navbar-brand d-flex align-items-center gap-2 fs-3">
+                        <span class="brand-mark">&lt;/&gt;</span>
+                        <span class="sidebar-chu">Code Dream</span>
+                    </div>
+                    <button type="button" class="btn btn-ghost-secondary btn-icon d-none d-lg-inline-flex sidebar-nut" aria-label="@(_thuGon ? "Mở rộng menu" : "Thu gọn menu")" title="@(_thuGon ? "Mở rộng menu" : "Thu gọn menu")" @onclick="DoiThuGon">
+                        <Icon Name="@(_thuGon ? "mo_rong" : "thu_gon")" />
+                    </button>
                 </div>
                 <div class="navbar-collapse collapse @(_moMenu ? "show" : "")">
                     <ul class="navbar-nav pt-lg-3">
-                        @foreach (var item in Menu)
+                        @foreach (var nhom in Menu)
                         {
-                            <li class="nav-item @(DangMo(item.Href) ? "active" : "")" @key="item.Href">
-                                <a class="nav-link" href="@item.Href.TrimStart('/')" @onclick="() => _moMenu = false">
-                                    <span class="nav-link-icon d-md-none d-lg-inline-block"><Icon Name="@item.Icon" /></span>
-                                    <span class="nav-link-title">@item.Label</span>
-                                </a>
-                            </li>
+                            @if (nhom.Items.Length == 1)
+                            {
+                                var item = nhom.Items[0];
+                                <li class="nav-item @(DangMo(item.Href) ? "active" : "")" @key="item.Href">
+                                    <a class="nav-link" href="@item.Href.TrimStart('/')" title="@(_thuGon ? item.Label : null)" @onclick="() => _moMenu = false">
+                                        <span class="nav-link-icon d-md-none d-lg-inline-block"><Icon Name="@item.Icon" /></span>
+                                        <span class="nav-link-title sidebar-chu">@item.Label</span>
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                var mo = !_thuGon && _nhomMo.Contains(nhom.Ten);
+                                var coTrangMo = nhom.Items.Any(i => DangMo(i.Href));
+                                <li class="nav-item @(coTrangMo && !mo ? "active" : "")" @key="nhom.Ten">
+                                    <button type="button" class="nav-link w-100 border-0 bg-transparent menu-nhom" aria-expanded="@(mo ? "true" : "false")" title="@(_thuGon ? nhom.Ten : null)" @onclick="() => BamNhom(nhom.Ten)">
+                                        <span class="nav-link-icon d-md-none d-lg-inline-block"><Icon Name="@nhom.Icon" /></span>
+                                        <span class="nav-link-title sidebar-chu">@nhom.Ten</span>
+                                        <Icon Name="chevron" Class="@(mo ? "khoa-mo ms-auto sidebar-chu" : "ms-auto sidebar-chu")" />
+                                    </button>
+                                    @if (mo)
+                                    {
+                                        <ul class="nav flex-column menu-con">
+                                            @foreach (var item in nhom.Items)
+                                            {
+                                                <li class="nav-item @(DangMo(item.Href) ? "active" : "")" @key="item.Href">
+                                                    <a class="nav-link" href="@item.Href.TrimStart('/')" @onclick="() => _moMenu = false">@item.Label</a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    }
+                                </li>
+                            }
                         }
                     </ul>
                 </div>
@@ -61,36 +94,110 @@ else if (Auth.User is { } user)
 }
 
 @code {
-    private sealed record NavItem(string Href, string Label, string Icon, string? Module = null, string[]? Roles = null, bool BatTat = true);
+    /// <summary>AnVoiNguoiDay: ẩn với người chỉ là giáo viên/trợ giảng (họ xem trong chi tiết lớp mình dạy).</summary>
+    private sealed record NavItem(string Href, string Label, string Icon, string? Module = null, string[]? Roles = null, bool BatTat = true, bool AnVoiNguoiDay = false);
 
-    private static readonly NavItem[] Nav_ =
+    private sealed record NhomMenu(string Ten, string Icon, NavItem[] Items);
+
+    // Nhóm chỉ còn một mục theo quyền sẽ hiện thẳng mục đó, không cần xổ.
+    private static readonly NhomMenu[] Nhom_ =
     [
-        new("/dashboard", "Tổng quan", "dashboard", Modules.BaoCao),
-        new("/hoc-vien", "Học viên", "hocvien", Modules.HocVien),
-        new("/khoa-hoc", "Khóa học", "khoahoc", Modules.LopLich),
-        new("/lop-hoc", "Lớp học", "lophoc", Modules.LopLich),
-        new("/lich", "Lịch dạy", "lich", Modules.LopLich),
-        new("/bao-cao-van-hanh", "Báo cáo vận hành", "baocao", Roles: [Roles.Admin, Roles.QuanLy]),
-        new("/giao-vien", "Giáo viên", "giaovien", Roles: [Roles.Admin, Roles.QuanLy]),
-        new("/bac-giao-vien", "Bậc & lương", "luong", Roles: [Roles.Admin]),
-        new("/co-so", "Cơ sở", "coso", Roles: [Roles.Admin]),
-        new("/tai-chinh", "Chi & Thu", "taichinh", Roles: [Roles.Admin]),
-        new("/phan-hoi-luong", "Phản hồi lương", "phanhoi", Roles: [Roles.Admin, Roles.QuanLy]),
-        new("/hoc-phi", "Học phí & công nợ", "hocphi", Roles: [Roles.QuanLy, Roles.LeTanKeToan]),
-        new("/crm", "CRM & Sale", "crm", Modules.Crm, BatTat: TinhNang.Sale),
-        new("/luong-cua-toi", "Lương của tôi", "luong", Roles: [Roles.GiaoVien]),
-        new("/cong-ph", "Con của tôi", "concuatoi", Roles: [Roles.PhuHuynh, Roles.HocSinh]),
-        new("/bao-nghi", "Đơn báo nghỉ", "baonghi", Roles: [Roles.Admin, Roles.QuanLy, Roles.GiaoVien]),
-        new("/noi-quy", "Nội quy & Quy trình", "noiquy"),
+        new("Báo cáo", "baocao",
+        [
+            new("/dashboard", "Tổng quan", "dashboard", Modules.BaoCao),
+            new("/bao-cao-van-hanh", "Báo cáo vận hành", "baocao", Roles: [Roles.Admin, Roles.QuanLy]),
+        ]),
+        new("Đào tạo", "hocvien",
+        [
+            new("/hoc-vien", "Học viên", "hocvien", Modules.HocVien, AnVoiNguoiDay: true),
+            new("/khoa-hoc", "Khóa học", "khoahoc", Modules.LopLich),
+            new("/lop-hoc", "Lớp học", "lophoc", Modules.LopLich),
+            new("/lich", "Lịch dạy", "lich", Modules.LopLich),
+            new("/don-nghi-gv", "Đơn xin nghỉ GV", "baonghi", Roles: [Roles.Admin, Roles.QuanLy]),
+        ]),
+        new("Nhân sự", "nhansu",
+        [
+            new("/giao-vien", "Giáo viên", "giaovien", Roles: [Roles.Admin, Roles.QuanLy]),
+            new("/phan-bo-quan-ly", "Phân bổ quản lý", "phanbo", Roles: [Roles.Admin, Roles.QuanLy]),
+            new("/bac-giao-vien", "Bậc & lương", "luong", Roles: [Roles.Admin]),
+            new("/phan-hoi-luong", "Phản hồi lương", "phanhoi", Roles: [Roles.Admin, Roles.QuanLy]),
+            new("/luong-cua-toi", "Lương của tôi", "luong", Roles: [Roles.GiaoVien]),
+            new("/xin-nghi", "Xin nghỉ", "baonghi", Roles: [Roles.GiaoVien, Roles.TroGiang]),
+        ]),
+        new("Tài chính", "taichinh",
+        [
+            new("/tai-chinh", "Chi & Thu", "taichinh", Roles: [Roles.Admin]),
+            new("/hoc-phi", "Học phí & công nợ", "hocphi", Roles: [Roles.QuanLy, Roles.LeTanKeToan]),
+        ]),
+        new("Tuyển sinh", "crm", [new("/crm", "CRM & Sale", "crm", Modules.Crm, BatTat: TinhNang.Sale)]),
+        new("Cổng phụ huynh", "concuatoi", [new("/cong-ph", "Con của tôi", "concuatoi", Roles: [Roles.PhuHuynh, Roles.HocSinh])]),
+        new("Hệ thống", "caidat",
+        [
+            new("/co-so", "Cơ sở", "coso", Roles: [Roles.Admin]),
+            new("/noi-quy", "Nội quy & Quy trình", "noiquy"),
+        ]),
     ];
+
+    private const string KhoaThuGon = "cd_sidebar_thu_gon";
 
     private bool _dangTai = true;
     private bool _moMenu;
     private bool _moDoiMatKhau;
+    private bool _thuGon;
+    private readonly HashSet<string> _nhomMo = [];
 
-    private IEnumerable<NavItem> Menu => Nav_.Where(n => n.BatTat).Where(n =>
+    private bool DuocThay(NavItem n) => n.BatTat && !(n.AnVoiNguoiDay && Auth.LaChiNguoiDay) && (
         Auth.LaChiCongPh ? n.Href is "/cong-ph" or "/noi-quy" :
         n.Roles is not null ? Auth.CoVaiTro(n.Roles) : n.Module is null || Auth.CoQuyen(n.Module, Actions.View));
+
+    private IEnumerable<NhomMenu> Menu => Nhom_
+        .Select(g => g with { Items = g.Items.Where(DuocThay).ToArray() })
+        .Where(g => g.Items.Length > 0)
+        .Select(g => g);
+
+    // Tự mở nhóm chứa trang hiện tại; các nhóm người dùng đã mở vẫn giữ nguyên.
+    private void MoNhomHienTai()
+    {
+        foreach (var g in Nhom_.Where(g => g.Items.Any(i => DangMo(i.Href)))) _nhomMo.Add(g.Ten);
+    }
+
+    private async Task BamNhom(string ten)
+    {
+        if (_thuGon)
+        {
+            // Đang thu gọn thì mở rộng menu và xổ nhóm vừa bấm.
+            _nhomMo.Add(ten);
+            await DoiThuGon();
+        }
+        else if (!_nhomMo.Remove(ten))
+        {
+            _nhomMo.Add(ten);
+        }
+    }
+
+    private async Task DoiThuGon()
+    {
+        _thuGon = !_thuGon;
+        try
+        {
+            await JS.InvokeVoidAsync("localStorage.setItem", KhoaThuGon, _thuGon ? "1" : "0");
+        }
+        catch (JSException) { }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            if (await JS.InvokeAsync<string?>("localStorage.getItem", KhoaThuGon) == "1")
+            {
+                _thuGon = true;
+                StateHasChanged();
+            }
+        }
+        catch (JSException) { }
+    }
 
     private bool DangMo(string href)
     {
@@ -103,6 +210,7 @@ else if (Auth.User is { } user)
         Auth.Changed += OnAuthChanged;
         Nav.LocationChanged += OnLocationChanged;
         await Auth.EnsureLoaded();
+        MoNhomHienTai();
         _dangTai = false;
         if (Auth.User is null) Nav.NavigateTo("/login", replace: true);
     }
@@ -113,7 +221,11 @@ else if (Auth.User is { } user)
         InvokeAsync(StateHasChanged);
     }
 
-    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e) => InvokeAsync(StateHasChanged);
+    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        MoNhomHienTai();
+        InvokeAsync(StateHasChanged);
+    }
 
     /// <summary>Chữ cái đầu của tên cuối, hiện trong avatar.</summary>
     private static string VietTat(string hoTen) =>

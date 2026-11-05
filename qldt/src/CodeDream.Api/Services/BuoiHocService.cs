@@ -123,8 +123,10 @@ public class BuoiHocService(AppDb db)
         if (input.NoiDung is not null) b.NoiDung = input.NoiDung;
         if (input.GiaoVienThayId is not null)
         {
+            var cu = b.GiaoVienThayId;
             if (input.GiaoVienThayId == "") b.GiaoVienThayId = null;
             else b.GiaoVienThayId = Guid.TryParse(input.GiaoVienThayId, out var gv) ? gv : throw ApiException.ServerError(loi);
+            if (input.GiaoVienIds is null && cu != b.GiaoVienThayId) await DoiGvChinhTrongDanhSach(b, cu);
         }
         b.UpdatedAt = Vn.Now;
         await db.Luu(_ => ApiException.ServerError(loi));
@@ -159,6 +161,22 @@ public class BuoiHocService(AppDb db)
             TinhTrangBuoi.Nghi1Buoi => LyDoNghiBuoi.Nghi1Buoi,
             _ => !string.IsNullOrEmpty(input.LyDoNghi) ? input.LyDoNghi : b.LyDoNghi ?? LyDoNghiBuoi.Nghi1Buoi,
         };
+    }
+
+    /// <summary>
+    /// Đổi GV dạy thay mà không gửi danh sách người dạy: thay GV chính cũ của buổi bằng GV chính mới trong danh sách
+    /// (nếu buổi có danh sách), để quyền điểm danh/đánh giá và lương theo đúng người dạy.
+    /// </summary>
+    private async Task DoiGvChinhTrongDanhSach(BuoiHoc b, Guid? thayCu)
+    {
+        var gvLop = await db.LopHocs.AsNoTracking().IgnoreQueryFilters().Where(l => l.Id == b.LopHocId).Select(l => l.GiaoVienId).FirstOrDefaultAsync();
+        var cu = thayCu ?? gvLop;
+        var moi = b.GiaoVienThayId ?? gvLop;
+        var rows = await db.BuoiHocGiaoViens.Where(x => x.BuoiHocId == b.Id).ToListAsync();
+        if (rows.Count == 0 || cu == moi) return;
+        db.BuoiHocGiaoViens.RemoveRange(rows.Where(x => x.NguoiDungId == cu));
+        if (moi is { } m && rows.All(x => x.NguoiDungId != m))
+            db.BuoiHocGiaoViens.Add(new BuoiHocGiaoVien { BuoiHocId = b.Id, NguoiDungId = m });
     }
 
     private async Task ThayGiaoViens(Guid buoiId, List<string> ids)

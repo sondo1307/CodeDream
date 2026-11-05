@@ -13,14 +13,19 @@ public class DiemDanhService(AppDb db, ThongBaoService thongBao)
 {
     /// <summary>
     /// Ghi điểm danh cả buổi (upsert theo buổi+học viên) và lưu nội dung đã dạy.
-    /// Tự động báo phụ huynh khi học sinh vắng (FR-DD-01/02/03).
+    /// Tự động báo phụ huynh khi học sinh vắng (FR-DD-01/02/03). <paramref name="user"/> null: dữ liệu mẫu, bỏ kiểm tra quyền.
     /// </summary>
-    public async Task<List<DiemDanh>> DiemDanhBuoi(Guid buoiId, DiemDanhBuoiInput input)
+    public async Task<List<DiemDanh>> DiemDanhBuoi(NguoiDung? user, Guid buoiId, DiemDanhBuoiInput input)
     {
         static ApiException Loi(string m) => ApiException.ServerError("Không điểm danh được: " + m);
 
         var buoi = await db.BuoiHocs.AsNoTracking().FirstOrDefaultAsync(b => b.Id == buoiId)
             ?? throw ApiException.NotFound("Không tìm thấy buổi học");
+        if (user is not null) await db.KiemTraBuoi(user, buoi, ghi: true);
+        if (buoi.TrangThai == BuoiStatus.Huy) throw ApiException.BadRequest("Buổi học đã hủy, không điểm danh được");
+        // Chỉ điểm danh khi buổi học đã bắt đầu.
+        if (Vn.Now < buoi.NgayGio)
+            throw ApiException.BadRequest($"Chưa đến giờ học, chỉ điểm danh được từ {buoi.NgayGio.ToOffset(Vn.Offset).ToString("HH:mm dd/MM/yyyy", CultureInfo.InvariantCulture)}");
         buoi.LopHoc = await db.LopHocs.AsNoTracking().FirstOrDefaultAsync(l => l.Id == buoi.LopHocId);
 
         var ketQua = new List<DiemDanh>();
@@ -93,8 +98,11 @@ public class DiemDanhService(AppDb db, ThongBaoService thongBao)
     }
 
     /// <summary>Điểm danh của một buổi.</summary>
-    public async Task<List<DiemDanh>> DanhSachTheoBuoi(Guid buoiId)
+    public async Task<List<DiemDanh>> DanhSachTheoBuoi(NguoiDung user, Guid buoiId)
     {
+        var buoi = await db.BuoiHocs.AsNoTracking().FirstOrDefaultAsync(b => b.Id == buoiId)
+            ?? throw ApiException.NotFound("Không tìm thấy buổi học");
+        await db.KiemTraBuoi(user, buoi, ghi: false);
         var ds = await db.DiemDanhs.AsNoTracking().Where(d => d.BuoiHocId == buoiId).ToListAsync();
         await db.Preload<DiemDanh, HocVien>(ds, d => d.HocVienId, (d, h) => d.HocVien = h);
         return ds;

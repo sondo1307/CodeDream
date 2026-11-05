@@ -204,8 +204,21 @@ public class LuongService(AppDb db)
     }
 
     /// <summary>Bản ghi xác nhận lương của 1 nhân viên theo tháng (null nếu chưa có).</summary>
-    public Task<XacNhanLuong?> LayXacNhan(Guid userId, string thang) =>
-        db.XacNhanLuongs.AsNoTracking().OrderBy(x => x.Id).FirstOrDefaultAsync(x => x.NguoiDungId == userId && x.Thang == thang);
+    public async Task<XacNhanLuong?> LayXacNhan(Guid userId, string thang)
+    {
+        var x = await db.XacNhanLuongs.AsNoTracking().OrderBy(x => x.Id).FirstOrDefaultAsync(x => x.NguoiDungId == userId && x.Thang == thang);
+        if (x is not null) await NapLichSu([x]);
+        return x;
+    }
+
+    /// <summary>Gắn lịch sử ticket phản hồi (cũ trước mới sau); không có thì để null cho gọn JSON.</summary>
+    private async Task NapLichSu(List<XacNhanLuong> ds)
+    {
+        var ids = ds.Select(x => x.Id).ToList();
+        var ls = (await db.PhanHoiLuongLichSus.AsNoTracking().Where(h => ids.Contains(h.XacNhanLuongId))
+            .OrderBy(h => h.CreatedAt).ToListAsync()).ToLookup(h => h.XacNhanLuongId);
+        foreach (var x in ds) x.LichSu = ls.Contains(x.Id) ? ls[x.Id].ToList() : null;
+    }
 
     /// <summary>Tạo/cập nhật xác nhận hoặc phản hồi lương.</summary>
     public async Task GhiXacNhan(Guid userId, string thang, string trangThai, string noiDung, double luong, int soLuong)
@@ -241,12 +254,13 @@ public class LuongService(AppDb db)
         // Go: vai_tros omitempty — danh sách rỗng không xuất hiện trong JSON.
         foreach (var x in ds)
             if (x.NguoiDung is { VaiTros.Count: 0 } nd) nd.VaiTros = null;
+        await NapLichSu(ds);
         return ds;
     }
 
-    /// <summary>Đếm số phản hồi (sai lương) admin chưa xem.</summary>
+    /// <summary>Đếm số phản hồi lương đang chờ nhân sự/quản lý xử lý (chờ sửa hoặc chờ đóng).</summary>
     public Task<long> DemPhanHoiChuaXem() =>
-        db.XacNhanLuongs.LongCountAsync(x => x.TrangThai == XacNhanStatus.PhanHoi && x.DaXem == false);
+        db.XacNhanLuongs.LongCountAsync(x => x.TrangThai == XacNhanStatus.PhanHoi || x.TrangThai == XacNhanStatus.GvDongY);
 
     /// <summary>Đánh dấu một phản hồi đã xem. Không có dòng nào khớp vẫn là thành công, như Go.</summary>
     public async Task DanhDauDaXem(string id)

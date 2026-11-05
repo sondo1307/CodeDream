@@ -96,12 +96,14 @@
     }
     else
     {
-        var theoNgay = TheoNgay();
-        <div class="card overflow-auto">
-            <div style="min-width:960px">
+        var xepNgay = TheoNgay().Select(XepChong).ToArray();
+        var rongCot = xepNgay.Select(RongNgay).ToArray();
+        var khuonCot = $"grid-template-columns:{RongCotGio}px {string.Join(" ", rongCot.Select(w => $"minmax({w}px,1fr)"))}";
+        <div class="card lich-khung">
+            <div style="@($"min-width:{RongCotGio + rongCot.Sum()}px")">
                 @* Header các ngày *@
-                <div class="border-bottom" style="display:grid;grid-template-columns:56px repeat(7, 1fr)">
-                    <div></div>
+                <div class="border-bottom lich-dau" style="@($"display:grid;{khuonCot}")">
+                    <div class="lich-cot-gio"></div>
                     @for (var i = 0; i < 7; i++)
                     {
                         var d = _batDau.AddDays(i);
@@ -115,12 +117,12 @@
                 </div>
 
                 @* Lưới giờ + sự kiện *@
-                <div style="display:grid;grid-template-columns:56px repeat(7, 1fr)">
+                <div style="@($"display:grid;{khuonCot}")">
                     @* Cột nhãn giờ *@
-                    <div class="position-relative" style="@($"height: {ChieuCaoLuoi}px")">
+                    <div class="lich-cot-gio" style="@($"height: {ChieuCaoLuoi}px")">
                         @foreach (var g in GioLabels)
                         {
-                            <div @key="g" class="position-absolute translate-middle-y pe-2 text-end small text-secondary" style="@($"top: {(g - GioBatDau) * PxGio}px; width: 56px")">
+                            <div @key="g" class="@(g == GioBatDau ? "position-absolute pe-2 text-end small text-secondary" : "position-absolute translate-middle-y pe-2 text-end small text-secondary")" style="@($"top: {(g - GioBatDau) * PxGio}px; width: 56px")">
                                 @g.ToString("00", CultureInfo.InvariantCulture):00
                             </div>
                         }
@@ -137,10 +139,10 @@
                                 <div @key="g" class="position-absolute w-100 border-top" style="@($"top: {(g - GioBatDau) * PxGio}px")"></div>
                             }
                             @* sự kiện — xếp cột cạnh nhau khi trùng giờ *@
-                            @foreach (var v in XepChong(theoNgay[i]))
+                            @foreach (var v in xepNgay[i])
                             {
                                 var b = v.B;
-                                var hep = v.Cols >= 3; // cột rất hẹp khi ≥3 lớp trùng giờ
+                                var hep = false; // cột đủ rộng nhờ cuộn ngang
                                 <button @key="b.Id"
                                         @onclick="@(() => Nav.NavigateTo($"/lop-hoc/{b.LopHocId}"))"
                                         @onmouseenter="e => _hover = new Hover(b, e.ClientX, e.ClientY)"
@@ -183,7 +185,7 @@
         <div class="lich-the"
              style="@StyleHover(_hover)">
             <div class="d-flex align-items-start gap-2">
-                <span class="flex-shrink-0 rounded-circle mt-1" style="@($"width: 12px; height: 12px; background-color: {MauLop(b.LopHocId.ToString())}")"></span>
+                <span class="flex-shrink-0 rounded-circle mt-1" style="@($"width: 12px; height: 12px; background-color: {MauBuoi(b)}")"></span>
                 <div style="min-width:0">
                     <div class="fw-bold">@(string.IsNullOrEmpty(b.LopHoc?.Ten) ? "Lớp học" : b.LopHoc.Ten)</div>
                     @if (b.LopHoc?.KhoaHoc is { } khoa)
@@ -242,11 +244,21 @@
     private const int GioBatDau = 7; // 07:00
     private const int GioKetThuc = 22; // 22:00
     private const int PxGio = 56; // chiều cao 1 giờ (px)
+    private const int RongCotGio = 56;
+    private const int RongNgayToiThieu = 150; // ngày ít lớp
+    private const int RongMoiBuoi = 140; // bề rộng tối thiểu của một buổi, đủ đọc tên lớp và giáo viên
+
+    // Ngày càng nhiều lớp trùng giờ thì cột càng rộng; lịch tự cuộn ngang khi vượt khung.
+    private static int RongNgay(List<ViTri> ds) => Math.Max(RongNgayToiThieu, (ds.Count == 0 ? 0 : ds.Max(v => v.Cols)) * RongMoiBuoi);
+
     private const int ChieuCaoLuoi = (GioKetThuc - GioBatDau) * PxGio;
     private static readonly string[] ThuNgan = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
     private static readonly string[] BangMau = ["#2563eb", "#059669", "#d97706", "#7c3aed", "#db2777", "#0891b2", "#dc2626", "#4f46e5"];
     private static readonly int[] GioLabels = Enumerable.Range(GioBatDau, GioKetThuc - GioBatDau).ToArray();
     private static readonly TimeSpan Vn = TimeSpan.FromHours(7);
+
+    // Màu lấy theo khóa học; khóa chưa chọn màu thì sinh màu cố định theo lớp.
+    private static string MauBuoi(BuoiHoc b) => b.LopHoc?.KhoaHoc?.Mau is { Length: > 0 } m ? m : MauLop(b.LopHocId.ToString());
 
     private static string MauLop(string id)
     {
@@ -419,7 +431,7 @@
         const int gap = 2;
         var huy = v.B.TrangThai == "huy";
         return FormattableString.Invariant(
-            $"top: {v.TopPx}px; height: {v.HeightPx}px; left: calc({(double)v.Col / v.Cols * 100}% + {gap}px); width: calc({100.0 / v.Cols}% - {gap * 2}px); background-color: {MauLop(v.B.LopHocId.ToString())}; opacity: {(huy ? 0.45 : 1)}; text-decoration: {(huy ? "line-through" : "none")}");
+            $"top: {v.TopPx}px; height: {v.HeightPx}px; left: calc({(double)v.Col / v.Cols * 100}% + {gap}px); width: calc({100.0 / v.Cols}% - {gap * 2}px); background-color: {MauBuoi(v.B)}; opacity: {(huy ? 0.45 : 1)}; text-decoration: {(huy ? "line-through" : "none")}");
     }
 
     // Giữ thẻ trong màn hình bằng CSS min(), thay cho đọc window.innerWidth/innerHeight.

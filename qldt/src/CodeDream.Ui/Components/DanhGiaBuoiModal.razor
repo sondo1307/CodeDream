@@ -1,0 +1,284 @@
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<Modal OnClose="OnClose" Title="Đánh giá học sinh" Size="xl">
+    <Footer>
+        <Button Variant="secondary" Class="me-auto" OnClick="XemTruoc" Disabled="@(_kq is null || _kq.Items.Count == 0 || _dangVe)">
+            @(_dangVe ? "Đang tạo ảnh..." : "Xem trước / Tải ảnh lớp")
+        </Button>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy bỏ</Button>
+        <Button OnClick="Luu" Disabled="@(_luu || _kq is null || _kq.Items.Count == 0)">@(_luu ? "Đang lưu..." : "Lưu đánh giá")</Button>
+    </Footer>
+    <ChildContent>
+        @if (_kq is null)
+        {
+            @if (_loi == "")
+            {
+                <Spinner />
+            }
+        }
+        else
+        {
+            var kq = _kq;
+            <div class="card bg-purple-lt mb-3">
+                <div class="card-body py-2">
+                    <div class="fw-bold text-purple">ĐÁNH GIÁ HỌC SINH BUỔI HỌC</div>
+                    <div class="d-flex flex-wrap gap-4 small mt-1">
+                        <span><span class="fw-medium">Mã lớp:</span> @(string.IsNullOrEmpty(kq.MaLop) ? kq.TenLop : kq.MaLop)</span>
+                        <span><span class="fw-medium">Giáo viên:</span> @Format.Gach(kq.GiaoVien)</span>
+                        <span><span class="fw-medium">Buổi học ngày:</span> <span class="text-red fw-bold">@Format.Ngay(kq.NgayGio)</span></span>
+                        <span class="@(TreHan ? "text-red" : "text-secondary")">
+                            Hạn gửi: @Format.NgayGio(kq.HanGui)
+                            @if (kq.LanDauLuu is { } dau && dau > kq.HanGui)
+                            {
+                                @(" · đã gửi muộn")
+                            }
+                            else if (TreHan && kq.LanDauLuu is null)
+                            {
+                                @(" · đã quá hạn")
+                            }
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            @if (kq.Items.Count == 0)
+            {
+                <EmptyState>Lớp chưa có học viên đang học.</EmptyState>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-vcenter table-bordered mb-0" style="min-width:1400px">
+                        <thead>
+                            <tr>
+                                <th style="width:3rem">STT</th>
+                                <th style="width:11rem">Họ tên HV</th>
+                                <th style="width:4rem" class="text-center">TT</th>
+                                @foreach (var c in Cots)
+                                {
+                                    <th @key="c.Ma" class="@(c.Ma == "cskh" ? "bg-purple text-white" : "")">
+                                        @c.Ten
+                                        @if (c.ChepCaLop)
+                                        {
+                                            <button type="button" class="btn btn-link btn-sm p-0 ms-1 text-reset" title="Chép nội dung ô đầu tiên đã điền sang các học viên khác"
+                                                    @onclick="() => ChepCaLop(c)">(chép cả lớp)</button>
+                                        }
+                                    </th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var i = 0; i < kq.Items.Count; i++)
+                            {
+                                var hv = kq.Items[i];
+                                <tr @key="hv.HocVienId">
+                                    <td>@(i + 1)</td>
+                                    <td class="fw-bold">@hv.HoTen</td>
+                                    <td class="text-center"><span class="badge @MauTT(hv.TrangThaiDiemDanh)">@NhanTT(hv.TrangThaiDiemDanh)</span></td>
+                                    @foreach (var c in Cots)
+                                    {
+                                        <td @key="c.Ma" class="p-1">
+                                            @if (c.Ma == "btvn_truoc" && !string.IsNullOrEmpty(hv.BtvnDaGiao))
+                                            {
+                                                <div class="small text-secondary mb-1 text-break">Đã giao: @hv.BtvnDaGiao</div>
+                                            }
+                                            <textarea class="form-control form-control-sm" rows="4" placeholder="@c.GoiY"
+                                                      value="@c.Lay(hv)" @onchange="e => c.Dat(hv, e.Value?.ToString())"></textarea>
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="small text-secondary mt-2">
+                    Gửi đánh giá trong vòng @SoGioHanGui tiếng sau buổi học. Ảnh lớp không gồm cột "Ghi chú của CSKH".
+                </div>
+            }
+        }
+        @if (_thongBao != "")
+        {
+            <div class="alert alert-success mt-3 mb-0">@_thongBao</div>
+        }
+        @if (_loi != "")
+        {
+            <div class="mt-3"><ErrorText Text="@_loi" /></div>
+        }
+    </ChildContent>
+</Modal>
+
+@if (_anh is not null)
+{
+    @* Lớp z-index riêng để ảnh xem trước nằm trên bảng đánh giá. *@
+    <div style="position:relative;z-index:1070">
+        <Modal OnClose="() => _anh = null" Title="Xem trước ảnh lớp" Size="xl">
+            <Footer>
+                <Button Variant="secondary" OnClick="() => _anh = null">Đóng</Button>
+                <a class="btn btn-primary" href="@_anh" download="@TenFile">Tải ảnh</a>
+            </Footer>
+            <ChildContent>
+                <img src="@_anh" alt="Ảnh đánh giá buổi học" class="img-fluid border" />
+            </ChildContent>
+        </Modal>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public BuoiHoc Buoi { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private const int SoGioHanGui = 12;
+    private const string MauDanhGia = "Thái độ: \nKhả năng tiếp thu: \nMức độ hoàn thành: ";
+
+    private sealed record Cot(string Ma, string Ten, string GoiY, Func<DanhGiaBuoiHv, string?> Lay, Action<DanhGiaBuoiHv, string?> Dat, bool ChepCaLop = false);
+
+    private static readonly Cot[] Cots =
+    [
+        new("btvn_truoc", "1. BTVN buổi trước", "Nhận xét BTVN...", h => h.BtvnBuoiTruoc, (h, v) => h.BtvnBuoiTruoc = v),
+        new("danh_gia", "2. Đánh giá buổi học", "", h => h.DanhGiaBuoiHoc, (h, v) => h.DanhGiaBuoiHoc = v),
+        new("noi_dung", "3. Nội dung buổi học", "Nội dung đã học...", h => h.NoiDungBuoiHoc, (h, v) => h.NoiDungBuoiHoc = v, true),
+        new("btvn", "4. BTVN", "Giao BTVN...", h => h.Btvn, (h, v) => h.Btvn = v, true),
+        new("buoi_toi", "5. Nội dung buổi tới", "Dự kiến buổi tới...", h => h.NoiDungBuoiToi, (h, v) => h.NoiDungBuoiToi = v, true),
+        new("cskh", "6. Ghi chú của CSKH", "Ghi chú riêng...", h => h.GhiChuCskh, (h, v) => h.GhiChuCskh = v),
+    ];
+
+    private DanhGiaBuoiKetQua? _kq;
+    private string _loi = "";
+    private string _thongBao = "";
+    private bool _luu;
+    private bool _dangVe;
+    private string? _anh;
+    private IJSObjectReference? _module;
+
+    private bool TreHan => _kq is not null && DateTimeOffset.UtcNow > _kq.HanGui;
+
+    private string TenFile => $"danh-gia-{_kq?.MaLop ?? _kq?.TenLop}-{_kq?.NgayGio:ddMMyyyy}.png";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _kq = (await Api.Get<DanhGiaBuoiKetQua>($"/buoi-hoc/{Buoi.Id}/danh-gia")).Data;
+            // Học viên chưa đánh giá: điền sẵn mẫu cho mục 2 như sheet của trung tâm.
+            foreach (var h in _kq?.Items ?? [])
+                if (!h.DaLuu && string.IsNullOrEmpty(h.DanhGiaBuoiHoc)) h.DanhGiaBuoiHoc = MauDanhGia;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được bảng đánh giá";
+        }
+    }
+
+    private static string NhanTT(string? t) => t switch
+    {
+        DiemDanhStatus.CoMat => "1",
+        DiemDanhStatus.CoPhep => "cp",
+        DiemDanhStatus.Vang => "kp",
+        DiemDanhStatus.Tre => "muộn",
+        _ => "—",
+    };
+
+    private static string MauTT(string? t) => t switch
+    {
+        DiemDanhStatus.CoMat => "bg-green-lt",
+        DiemDanhStatus.CoPhep => "bg-yellow-lt",
+        DiemDanhStatus.Vang => "bg-red-lt",
+        DiemDanhStatus.Tre => "bg-orange-lt",
+        _ => "bg-secondary-lt",
+    };
+
+    private static string MauAnh(string? t) => t switch
+    {
+        DiemDanhStatus.CoMat => "#d9f2df",
+        DiemDanhStatus.CoPhep => "#fff3cd",
+        DiemDanhStatus.Vang => "#f8d7da",
+        DiemDanhStatus.Tre => "#ffe5cc",
+        _ => "#eeeeee",
+    };
+
+    private void ChepCaLop(Cot c)
+    {
+        var nguon = _kq?.Items.Select(c.Lay).FirstOrDefault(v => !string.IsNullOrWhiteSpace(v));
+        if (nguon is null) return;
+        foreach (var h in _kq!.Items) c.Dat(h, nguon);
+    }
+
+    /// <summary>Ô mục 2 còn đúng mẫu (chưa điền gì) thì coi như trống.</summary>
+    private static string? Sach(string? v) => string.IsNullOrWhiteSpace(v) || v.Trim() == MauDanhGia.Trim() ? null : v;
+
+    private async Task Luu()
+    {
+        if (_kq is null) return;
+        _loi = "";
+        _thongBao = "";
+        _luu = true;
+        try
+        {
+            var kq = (await Api.Put<DanhGiaBuoiKetQua>($"/buoi-hoc/{Buoi.Id}/danh-gia", new LuuDanhGiaBuoiInput
+            {
+                Items = _kq.Items.Select(h => new LuuDanhGiaBuoiItem
+                {
+                    HocVienId = h.HocVienId.ToString(),
+                    BtvnBuoiTruoc = h.BtvnBuoiTruoc, DanhGiaBuoiHoc = Sach(h.DanhGiaBuoiHoc), NoiDungBuoiHoc = h.NoiDungBuoiHoc,
+                    Btvn = h.Btvn, NoiDungBuoiToi = h.NoiDungBuoiToi, GhiChuCskh = h.GhiChuCskh,
+                }).ToList(),
+            })).Data;
+            if (kq is not null)
+            {
+                foreach (var h in kq.Items)
+                    if (!h.DaLuu && string.IsNullOrEmpty(h.DanhGiaBuoiHoc)) h.DanhGiaBuoiHoc = MauDanhGia;
+                _kq = kq;
+            }
+            _thongBao = "Đã lưu đánh giá.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+
+    private async Task XemTruoc()
+    {
+        if (_kq is null) return;
+        _loi = "";
+        _dangVe = true;
+        try
+        {
+            _module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./_content/CodeDream.Ui/js/anhLop.js");
+            var cotAnh = Cots.Where(c => c.Ma != "cskh").ToArray();
+            var data = new
+            {
+                tieuDe = "ĐÁNH GIÁ HỌC SINH BUỔI HỌC",
+                thongTin = $"Mã lớp: {(string.IsNullOrEmpty(_kq.MaLop) ? _kq.TenLop : _kq.MaLop)}     Giáo viên: {_kq.GiaoVien ?? "—"}     Buổi học ngày: {Format.Ngay(_kq.NgayGio)}",
+                cot = new object[] { new { ten = "STT", rong = 50 }, new { ten = "Họ tên HV", rong = 190 }, new { ten = "TT", rong = 60 } }
+                    .Concat(cotAnh.Select(c => (object)new { ten = c.Ten, rong = 250 })).ToArray(),
+                dong = _kq.Items.Select((h, i) => new[] { (i + 1).ToString(), h.HoTen, NhanTT(h.TrangThaiDiemDanh) }
+                    .Concat(cotAnh.Select(c => c.Ma == "danh_gia" ? Sach(c.Lay(h)) ?? "" : c.Lay(h) ?? "")).ToArray()).ToArray(),
+                mau = _kq.Items.Select(h => MauAnh(h.TrangThaiDiemDanh)).ToArray(),
+            };
+            _anh = await _module.InvokeAsync<string>("veAnh", data);
+        }
+        catch (JSException e)
+        {
+            _loi = "Không tạo được ảnh: " + e.Message;
+        }
+        finally
+        {
+            _dangVe = false;
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+    }
+}

@@ -31,17 +31,6 @@ public static class CongPhEndpoints
 
         cp.MapGet("/con/{hvId}/hoc-phi", async (HttpContext c, CongPhService svc) =>
             Api.Ok(await svc.HocPhiCon(c.UserId(), HvId(c))));
-
-        cp.MapGet("/con/{hvId}/bao-nghi", async (HttpContext c, CongPhService svc) =>
-            Api.Ok(await svc.DanhSachBaoNghi(c.UserId(), HvId(c))));
-
-        cp.MapPost("/con/{hvId}/bao-nghi", async (HttpContext c, CongPhService svc) =>
-        {
-            var hvId = HvId(c);
-            var body = await c.Body<BaoNghiInput>();
-            if (!Guid.TryParse(body.BuoiHocId, out var buoiId)) throw ApiException.BadRequest("buoi_hoc_id không hợp lệ");
-            return Api.Created(await svc.BaoNghi(c.UserId(), hvId, buoiId, body.LyDo ?? ""));
-        });
     }
 
     private static Guid HvId(HttpContext c) =>

@@ -13,7 +13,7 @@ public class KhoaHocService(AppDb db)
         var kh = new KhoaHoc
         {
             Ten = input.Ten, Mon = input.Mon, CapDo = input.CapDo,
-            SoBuoi = input.SoBuoi, HocPhi = input.HocPhi, MoTa = input.MoTa, KichHoat = true,
+            SoBuoi = input.SoBuoi, HocPhi = input.HocPhi, MoTa = input.MoTa, KichHoat = true, Mau = MauHopLe(input.Mau),
         };
         db.KhoaHocs.Add(kh);
         await db.SaveChangesAsync();
@@ -48,8 +48,17 @@ public class KhoaHocService(AppDb db)
         if (input.HocPhi is not null) kh.HocPhi = input.HocPhi.Value;
         if (input.MoTa is not null) kh.MoTa = input.MoTa;
         if (input.KichHoat is not null) kh.KichHoat = input.KichHoat;
+        if (input.Mau is not null) kh.Mau = MauHopLe(input.Mau);
         await db.SaveChangesAsync();
         return await LayTheoId(id);
+    }
+
+    private static string? MauHopLe(string? mau)
+    {
+        if (string.IsNullOrEmpty(mau)) return null;
+        return System.Text.RegularExpressions.Regex.IsMatch(mau, "^#[0-9a-fA-F]{6}$")
+            ? mau.ToLowerInvariant()
+            : throw ApiException.BadRequest("Màu không hợp lệ (dạng #RRGGBB)");
     }
 
     public async Task Xoa(Guid id)

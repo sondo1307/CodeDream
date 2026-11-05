@@ -7,18 +7,20 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CodeDream.Api.Infrastructure;
 
-/// <summary>Phạm vi dữ liệu theo lớp khi ghi: Admin mọi lớp; Quản lý lớp mình quản lý; Giáo viên lớp mình dạy hoặc dạy thay.</summary>
+/// <summary>
+/// Phạm vi dữ liệu theo lớp khi ghi: Admin mọi lớp; Quản lý lớp mình quản lý; Giáo viên lớp mình là GV chính.
+/// GV dạy thay chỉ có quyền trên đúng những buổi được giao (<see cref="KiemTraBuoi"/>), không có quyền cả lớp.
+/// </summary>
 public static class PhamVi
 {
-    /// <summary>Id các lớp người dùng được thao tác; null nghĩa là mọi lớp.</summary>
+    /// <summary>Id các lớp người dùng được thao tác cả lớp; null nghĩa là mọi lớp.</summary>
     public static IQueryable<Guid>? LopIds(this AppDb db, NguoiDung user)
     {
         if (user.CoVaiTro(Roles.Admin)) return null;
         var uid = user.Id;
         var laQl = user.CoVaiTro(Roles.QuanLy);
         var laGv = user.CoVaiTro(Roles.GiaoVien);
-        return db.LopHocs.Where(l => (laQl && l.QuanLyId == uid) || (laGv && l.GiaoVienId == uid)).Select(l => l.Id)
-            .Union(db.BuoiHocs.Where(b => laGv && b.GiaoVienThayId == uid).Select(b => b.LopHocId));
+        return db.LopHocs.Where(l => (laQl && l.QuanLyId == uid) || (laGv && l.GiaoVienId == uid)).Select(l => l.Id);
     }
 
     /// <summary>Lớp ngoài phạm vi → 403.</summary>
@@ -27,6 +29,42 @@ public static class PhamVi
         var ids = db.LopIds(user);
         if (ids is not null && !await ids.AnyAsync(id => id == lopId))
             throw ApiException.Forbidden("Bạn không phụ trách lớp này");
+    }
+
+    /// <summary>
+    /// Quyền trên một buổi: Admin, Quản lý của lớp, hoặc người đang dạy buổi đó (GV chính, GV dạy thay, người trong danh sách dạy).
+    /// Buổi GV chính đã giao cho người khác thì GV chính chỉ còn xem (<paramref name="ghi"/> = false).
+    /// </summary>
+    public static async Task KiemTraBuoi(this AppDb db, NguoiDung user, BuoiHoc buoi, bool ghi)
+    {
+        if (user.CoVaiTro(Roles.Admin)) return;
+        var lop = await db.LopHocs.AsNoTracking().IgnoreQueryFilters().FirstAsync(l => l.Id == buoi.LopHocId);
+        if (user.CoVaiTro(Roles.QuanLy) && lop.QuanLyId == user.Id) return;
+        if (user.CoVaiTro(Roles.GiaoVien))
+        {
+            var rows = await db.BuoiHocGiaoViens.AsNoTracking().Where(x => x.BuoiHocId == buoi.Id).ToListAsync();
+            if (buoi.NguoiDay(lop, rows).Contains(user.Id)) return;
+            var laNguoiCuaLop = lop.GiaoVienId == user.Id || lop.TroGiangId == user.Id;
+            if (!ghi && laNguoiCuaLop) return;
+            if (laNguoiCuaLop) throw ApiException.Forbidden("Buổi học này đã giao cho người dạy thay");
+        }
+        throw ApiException.Forbidden("Bạn không dạy buổi học này");
+    }
+
+    /// <summary>
+    /// Xem một lớp. Chỉ giới hạn tài khoản xem theo lớp mình dạy (<see cref="PhamViLop.GiaoVienId"/>):
+    /// GV chính/trợ giảng của lớp xem cả lớp; người chỉ dạy thay vài buổi thì trả true (chỉ thấy các buổi của mình);
+    /// còn lại 403. Lớp không tồn tại trả false để nơi gọi báo 404.
+    /// </summary>
+    public static async Task<bool> KiemTraXemLop(this AppDb db, NguoiDung user, Guid lopId)
+    {
+        if (PhamViLop.Tinh(user).GiaoVienId is not { } uid) return false;
+        var lop = await db.LopHocs.AsNoTracking().Where(l => l.Id == lopId).Select(l => new { l.GiaoVienId, l.TroGiangId }).FirstOrDefaultAsync();
+        if (lop is null || lop.GiaoVienId == uid || lop.TroGiangId == uid) return false;
+        if (await db.BuoiHocs.AnyAsync(b => b.LopHocId == lopId
+                && (b.GiaoVienThayId == uid || db.BuoiHocGiaoViens.Any(j => j.BuoiHocId == b.Id && j.NguoiDungId == uid))))
+            return true;
+        throw ApiException.Forbidden("Bạn không phụ trách lớp này");
     }
 }
 

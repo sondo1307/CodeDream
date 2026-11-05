@@ -9,6 +9,7 @@ public static class ServiceRegistration
         .AddScoped<PhuHuynhService>()
         .AddScoped<KhoaHocService>()
         .AddScoped<LopHocService>()
+        .AddScoped<PhanBoQuanLyService>()
         .AddScoped<BuoiHocService>()
         .AddScoped<GhiDanhService>()
         .AddScoped<DiemDanhService>()
@@ -22,5 +23,7 @@ public static class ServiceRegistration
         .AddScoped<CoSoService>()
         .AddScoped<GiamSatService>()
         .AddScoped<CongPhService>()
-        .AddScoped<BaoNghiService>();
+        .AddScoped<DonNghiGvService>()
+        .AddScoped<DanhGiaBuoiService>()
+        .AddScoped<PhanHoiLuongService>();
 }

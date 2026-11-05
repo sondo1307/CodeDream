@@ -39,17 +39,37 @@
         </div>
 
         @* Trạng thái xác nhận *@
-        @if (_xn?.TrangThai == "da_xac_nhan")
+        @switch (_xn?.TrangThai)
         {
-            <div class="alert alert-success mb-3">
-                Bạn đã xác nhận lương tháng này là đúng.
-            </div>
+            case XacNhanStatus.DaXacNhan:
+                <div class="alert alert-success mb-3">Bạn đã xác nhận lương tháng này là đúng.</div>
+                break;
+            case XacNhanStatus.PhanHoi:
+                <div class="alert alert-warning mb-3">Bạn đã báo sai lương tháng này. Trung tâm đang kiểm tra và sửa.</div>
+                break;
+            case XacNhanStatus.DaSua:
+                <div class="alert alert-info mb-3">
+                    <div class="fw-bold">Trung tâm đã sửa lương theo phản hồi của bạn.</div>
+                    Vui lòng kiểm tra lại số liệu bên dưới: đúng thì bấm &quot;Đúng rồi&quot;, chưa đúng thì bấm &quot;Vẫn sai&quot; và ghi chú.
+                </div>
+                break;
+            case XacNhanStatus.GvDongY:
+                <div class="alert alert-success mb-3">Bạn đã xác nhận lương đúng sau khi sửa. Trung tâm sẽ đóng phản hồi.</div>
+                break;
+            case XacNhanStatus.DaDong:
+                <div class="alert alert-success mb-3">Phản hồi lương tháng này đã được đóng.</div>
+                break;
         }
-        @if (_xn?.TrangThai == "phan_hoi")
+        @if (_xn?.LichSu is { Count: > 0 })
         {
-            <div class="alert alert-warning mb-3">
-                Bạn đã gửi phản hồi: &quot;@_xn.NoiDung&quot;. Trung tâm đang kiểm tra.
-            </div>
+            <Card Class="mb-3">
+                <div class="form-label">Lịch sử phản hồi</div>
+                <LichSuPhanHoiLuong Ds="_xn.LichSu" />
+            </Card>
+        }
+        @if (_loi != "")
+        {
+            <div class="mb-3"><ErrorText Text="@_loi" /></div>
         }
         @if (_thongBao != "")
         {
@@ -57,17 +77,18 @@
         }
 
         @* Nút xác nhận / báo sai *@
-        @if (!_moPhanHoi)
+        @if (!_moPhanHoi && _xn?.TrangThai != XacNhanStatus.PhanHoi)
         {
+            var daSua = _xn?.TrangThai == XacNhanStatus.DaSua;
             <div class="btn-list mb-3">
-                <Button OnClick="XacNhan" Disabled="_guiDang">Xác nhận đúng</Button>
-                <Button Variant="secondary" OnClick="MoPhanHoi" Disabled="_guiDang">Báo sai / Phản hồi</Button>
+                <Button OnClick="XacNhan" Disabled="_guiDang">@(daSua ? "Đúng rồi" : "Xác nhận đúng")</Button>
+                <Button Variant="secondary" OnClick="MoPhanHoi" Disabled="_guiDang">@(daSua ? "Vẫn sai" : "Báo sai / Phản hồi")</Button>
             </div>
         }
         @if (_moPhanHoi)
         {
             <Card Class="mb-3">
-                <div class="form-label">Nhập nội dung phản hồi gửi admin</div>
+                <div class="form-label">@(_xn?.TrangThai == XacNhanStatus.DaSua ? "Ghi chú: còn sai ở đâu?" : "Nhập nội dung phản hồi gửi admin")</div>
                 <textarea @ref="_oNhap"
                           class="form-control"
                           rows="3"
@@ -104,6 +125,7 @@
     private bool _moPhanHoi;
     private string _noiDung = "";
     private string _thongBao = "";
+    private string _loi = "";
     private bool _guiDang;
     private ElementReference _oNhap;
     private bool _canFocus;
@@ -158,15 +180,16 @@
     private async Task XacNhan()
     {
         _guiDang = true;
+        _loi = "";
         try
         {
-            await Api.Post("/luong-cua-toi/xac-nhan", new XacNhanLuongInput { Thang = _thang });
-            _thongBao = "Đã xác nhận lương tháng này.";
+            var r = await Api.Post<System.Text.Json.JsonElement>("/luong-cua-toi/xac-nhan", new XacNhanLuongInput { Thang = _thang });
             await Tai();
+            _thongBao = r.Message ?? "Đã xác nhận lương tháng này.";
         }
-        catch (Exception e) when (e is ApiError or HttpRequestException)
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
         {
-            // Bản cũ không báo lỗi gửi xác nhận.
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
         }
         finally
         {
@@ -178,17 +201,18 @@
     {
         if (string.IsNullOrWhiteSpace(_noiDung)) return;
         _guiDang = true;
+        _loi = "";
         try
         {
-            await Api.Post("/luong-cua-toi/phan-hoi", new PhanHoiLuongInput { Thang = _thang, NoiDung = _noiDung });
+            var r = await Api.Post<System.Text.Json.JsonElement>("/luong-cua-toi/phan-hoi", new PhanHoiLuongInput { Thang = _thang, NoiDung = _noiDung });
             _moPhanHoi = false;
             _noiDung = "";
-            _thongBao = "Đã gửi phản hồi tới admin. Trung tâm sẽ kiểm tra lại.";
             await Tai();
+            _thongBao = r.Message ?? "Đã gửi phản hồi tới admin. Trung tâm sẽ kiểm tra lại.";
         }
-        catch (Exception e) when (e is ApiError or HttpRequestException)
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
         {
-            // Bản cũ không báo lỗi gửi phản hồi.
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
         }
         finally
         {

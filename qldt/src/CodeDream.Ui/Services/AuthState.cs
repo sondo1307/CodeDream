@@ -64,6 +64,10 @@ public class AuthState(ApiClient api, ITokenStore tokens)
     public bool LaChiCongPh =>
         User?.VaiTros is { Count: > 0 } vts && vts.All(v => v.Ma is Roles.PhuHuynh or Roles.HocSinh);
 
+    /// <summary>Chỉ là giáo viên/trợ giảng, không giữ vai trò quản lý/văn phòng nào.</summary>
+    public bool LaChiNguoiDay =>
+        User?.VaiTros is { Count: > 0 } vts && vts.All(v => v.Ma is Roles.GiaoVien or Roles.TroGiang);
+
     /// <summary>Trang chủ phù hợp theo quyền.</summary>
     public string TrangChinh()
     {

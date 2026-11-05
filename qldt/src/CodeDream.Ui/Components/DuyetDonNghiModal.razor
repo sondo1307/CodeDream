@@ -1,0 +1,149 @@
+<Modal OnClose="OnClose" Title="@(DongY ? "Duyệt đơn xin nghỉ" : "Từ chối đơn xin nghỉ")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        @if (DongY)
+        {
+            <Button OnClick="Gui" Disabled="@(_luu || _dangTai)">@(_luu ? "Đang lưu..." : "Duyệt đơn")</Button>
+        }
+        else
+        {
+            <Button Variant="danger" OnClick="Gui" Disabled="_luu">@(_luu ? "Đang lưu..." : "Từ chối")</Button>
+        }
+    </Footer>
+    <ChildContent>
+        <div class="mb-3">
+            <div><span class="fw-medium">@Don.TenGiaoVien</span> · lớp @Don.TenLop</div>
+            <div class="text-secondary">@Format.Nhan(Don.Loai)</div>
+            <div class="mt-1"><DonNghiBuoi Don="Don" /></div>
+            <div class="mt-1 text-break">Lý do: @Don.LyDo</div>
+        </div>
+        @if (Don.NopMuon)
+        {
+            <div class="alert alert-warning mb-3" role="alert">
+                Đơn gửi muộn (chưa đủ @QuyDinhNghiGv.SoGioBaoTruoc giờ trước buổi nghỉ).
+                @(DongY ? $"Duyệt đơn sẽ ghi phạt {Format.Tien(Don.TienPhat)} vào Giám sát." : "Từ chối thì không ghi phạt.")
+            </div>
+        }
+
+        @if (DongY)
+        {
+            <div class="mb-3">
+                @if (_dangTai)
+                {
+                    <Spinner />
+                }
+                else
+                {
+                    <Select Label="@(NghiLop ? "Người phụ trách thay" : "Người dạy thay")" @bind-Value="_thayId">
+                        @if (NghiLop)
+                        {
+                            <option value="">— Chọn người phụ trách mới —</option>
+                        }
+                        else
+                        {
+                            <option value="">Không có người dạy thay — hủy buổi</option>
+                        }
+                        @foreach (var g in _ranh)
+                        {
+                            <option @key="g.Id" value="@g.Id">@NhanUngVien(g)</option>
+                        }
+                    </Select>
+                    <div class="small text-secondary mt-1">
+                        @if (NghiLop)
+                        {
+                            @("Người được chọn thay vào vị trí của người xin nghỉ ở lớp và các buổi từ ngày nghỉ. Số buổi trùng tính trong 8 tuần tới.")
+                        }
+                        else if (_thayId == "")
+                        {
+                            @("Nếu người xin nghỉ là giáo viên chính, các buổi sẽ bị hủy (nghỉ 1 buổi); trợ giảng nghỉ thì buổi vẫn diễn ra.")
+                        }
+                        else
+                        {
+                            @("Số buổi trùng là số buổi trong đơn bị trùng giờ với lịch người đó đang dạy; vẫn có thể chọn.")
+                        }
+                    </div>
+                    @if (UngVienChon is { SoBuoiTrung: > 0 } uv)
+                    {
+                        <div class="alert alert-warning mt-2 mb-0" role="alert">@uv.HoTen đang có lịch trùng @uv.SoBuoiTrung buổi.</div>
+                    }
+                }
+            </div>
+        }
+
+        <Textarea Label="Ghi chú" @bind-Value="_ghiChu" Rows="2" />
+
+        @if (_loi != "")
+        {
+            <div class="mt-3"><ErrorText Text="@_loi" /></div>
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public DonNghiGv Don { get; set; } = default!;
+    [Parameter] public bool DongY { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private List<GiaoVienRanh> _ranh = [];
+    private string _thayId = "";
+    private string _ghiChu = "";
+    private string _loi = "";
+    private bool _dangTai;
+    private bool _luu;
+
+    private bool NghiLop => Don.Loai == LoaiDonNghiGv.NghiLop;
+
+    private GiaoVienRanh? UngVienChon => _ranh.FirstOrDefault(g => g.Id.ToString() == _thayId);
+
+    private static string NhanUngVien(GiaoVienRanh g)
+    {
+        var vaiTro = string.Join(", ", g.VaiTros.Select(Format.Nhan));
+        var trung = g.SoBuoiTrung > 0 ? $" (trùng {g.SoBuoiTrung} buổi)" : "";
+        return $"{g.HoTen}{(vaiTro != "" ? $" · {vaiTro}" : "")}{trung}";
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!DongY) return;
+        _dangTai = true;
+        try
+        {
+            _ranh = (await Api.Get<List<GiaoVienRanh>>($"/don-nghi-gv/{Don.Id}/giao-vien-ranh")).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được danh sách giáo viên";
+        }
+        finally
+        {
+            _dangTai = false;
+        }
+    }
+
+    private async Task Gui()
+    {
+        _loi = "";
+        if (DongY && NghiLop && _thayId == "") { _loi = "Vui lòng chọn người phụ trách thay"; return; }
+        _luu = true;
+        try
+        {
+            await Api.Put($"/don-nghi-gv/{Don.Id}/duyet", new DuyetDonNghiGvInput
+            {
+                DongY = DongY,
+                GiaoVienThayId = DongY && _thayId != "" ? _thayId : null,
+                GhiChu = _ghiChu.Trim(),
+            });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

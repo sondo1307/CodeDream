@@ -1,0 +1,295 @@
+@page "/phan-bo-quan-ly"
+
+<div>
+    <PageHeader Title="Phân bổ quản lý lớp"
+                Subtitle="Mỗi quản lý phụ trách tối đa một số lớp đang hoạt động (sắp mở, đang học). Lớp mới tự giao cho quản lý đang ít lớp nhất." />
+
+    @if (_tb != "")
+    {
+        <div class="alert alert-success mb-3" role="alert">@_tb</div>
+    }
+    @if (_loi != "")
+    {
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
+    }
+
+    @if (_pb is null)
+    {
+        <Spinner />
+    }
+    else
+    {
+        var pb = _pb;
+        var tong = pb.QuanLys.Sum(q => q.SoLop) + pb.ChuaGan.Count;
+        <div class="card mb-3">
+            <div class="card-body d-flex flex-wrap align-items-end gap-3">
+                <div>
+                    <div class="text-secondary small">Số lớp tối đa mỗi quản lý</div>
+                    @if (Auth.CoVaiTro(Roles.Admin))
+                    {
+                        <div class="d-flex gap-2 mt-1">
+                            <input type="number" min="1" max="500" class="form-control" style="width:6rem" @bind="_soLop" />
+                            <Button Variant="secondary" Disabled="@(_luu || _soLop == pb.SoLopToiDa)" OnClick="LuuSoLop">Lưu</Button>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="h2 mb-0">@pb.SoLopToiDa lớp</div>
+                    }
+                </div>
+                <div class="ms-sm-4">
+                    <div class="text-secondary small">Lớp đang hoạt động</div>
+                    <div class="h2 mb-0">@tong</div>
+                </div>
+                <div>
+                    <div class="text-secondary small">Quản lý</div>
+                    <div class="h2 mb-0">@pb.QuanLys.Count</div>
+                </div>
+                <div class="ms-auto">
+                    <Button Disabled="@(_luu || pb.QuanLys.Count == 0)" OnClick="GoiY">Gợi ý chia đều</Button>
+                </div>
+            </div>
+        </div>
+
+        @if (pb.QuanLys.Count == 0)
+        {
+            <div class="alert alert-warning mb-3">Chưa có tài khoản quản lý nào đang hoạt động, lớp mới sẽ không được tự giao quản lý.</div>
+        }
+        else if (pb.CanThemQl > 0)
+        {
+            <div class="alert alert-warning mb-3">
+                @tong lớp đang hoạt động vượt sức @pb.QuanLys.Count quản lý × @pb.SoLopToiDa lớp.
+                Cần thêm ít nhất <strong>@pb.CanThemQl quản lý</strong> để không ai phải quản lý quá @pb.SoLopToiDa lớp.
+            </div>
+        }
+
+        <div class="row row-cards mb-3">
+            @foreach (var q in pb.QuanLys)
+            {
+                var vuot = q.SoLop - pb.SoLopToiDa;
+                var mau = vuot > 0 ? "bg-red" : q.SoLop * 10 >= pb.SoLopToiDa * 8 ? "bg-orange" : "bg-green";
+                <div class="col-md-6 col-xl-4" @key="q.QuanLyId">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="fw-medium">@q.HoTen</div>
+                                @if (vuot > 0)
+                                {
+                                    <span class="badge bg-red-lt ms-2">Vượt @vuot lớp</span>
+                                }
+                                <div class="ms-auto text-secondary"><strong class="text-body">@q.SoLop</strong> / @pb.SoLopToiDa lớp</div>
+                            </div>
+                            <div class="progress progress-sm mb-2">
+                                <div class="progress-bar @mau" style="width:@(Math.Min(100, q.SoLop * 100 / Math.Max(1, pb.SoLopToiDa)))%"></div>
+                            </div>
+                            <button type="button" class="btn btn-outline-primary btn-sm" @onclick="() => _xem = q.QuanLyId">
+                                Xem danh sách lớp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3 class="card-title">Lớp chưa có quản lý <span class="badge @(pb.ChuaGan.Count > 0 ? "bg-red-lt" : "bg-secondary-lt") ms-2">@pb.ChuaGan.Count</span></h3>
+            </div>
+            @if (pb.ChuaGan.Count == 0)
+            {
+                <div class="card-body text-secondary">Mọi lớp đang hoạt động đều đã có quản lý.</div>
+            }
+            else
+            {
+                <div class="card-body">
+                    <button type="button" class="btn btn-outline-primary btn-sm" @onclick="() => _xem = Guid.Empty">
+                        Xem danh sách lớp
+                    </button>
+                </div>
+            }
+        </div>
+
+        @if (_xem is { } xem)
+        {
+            var ql = pb.QuanLys.FirstOrDefault(q => q.QuanLyId == xem);
+            var lops = xem == Guid.Empty ? pb.ChuaGan : ql?.Lops;
+            if (lops is not null)
+            {
+                <Modal Open="true" Size="xl" OnClose="() => _xem = null"
+                       Title="@(ql is null ? $"Lớp chưa có quản lý ({lops.Count})" : $"Lớp của {ql.HoTen} ({lops.Count} / {pb.SoLopToiDa})")">
+                    <Footer>
+                        <Button Variant="secondary" OnClick="() => _xem = null">Đóng</Button>
+                    </Footer>
+                    <ChildContent>
+                        @DanhSachLop((lops, ql?.QuanLyId))
+                    </ChildContent>
+                </Modal>
+            }
+        }
+    }
+
+    @if (_goiY is not null)
+    {
+        <Modal Open="true" Size="lg" Title="Gợi ý chia đều lớp cho quản lý" OnClose="() => _goiY = null">
+            <Footer>
+                <Button Variant="secondary" OnClick="() => _goiY = null">Đóng</Button>
+                @if (_goiY.Count > 0)
+                {
+                    <Button Disabled="_luu" OnClick="ApDung">@(_luu ? "Đang chuyển..." : $"Áp dụng ({_goiY.Count} lớp)")</Button>
+                }
+            </Footer>
+            <ChildContent>
+                @if (_goiY.Count == 0)
+                {
+                    <p class="mb-0">Các quản lý đã được chia đều, không cần chuyển lớp nào.</p>
+                }
+                else
+                {
+                    <p class="text-secondary">
+                        Chia để các quản lý chênh nhau tối đa 1 lớp, chuyển ít lớp nhất: lớp chưa có quản lý được giao trước,
+                        sau đó mới chuyển bớt lớp của người đang nhiều (ưu tiên lớp sắp mở). Mỗi người nhận/bàn giao sẽ được thông báo.
+                    </p>
+                    <div class="table-responsive">
+                        <table class="table table-vcenter">
+                            <thead><tr><th>Lớp</th><th>Từ</th><th>Sang</th></tr></thead>
+                            <tbody>
+                                @foreach (var c in _goiY)
+                                {
+                                    <tr @key="c.LopHocId">
+                                        <td class="fw-medium">@c.TenLop</td>
+                                        <td class="text-secondary">@(c.TuTen ?? "Chưa có quản lý")</td>
+                                        <td>@c.DenTen</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="small text-secondary">
+                        Sau khi chia: @string.Join(" · ", SauChia().Select(x => $"{x.Ten} {x.So} lớp"))
+                    </div>
+                }
+            </ChildContent>
+        </Modal>
+    }
+</div>
+
+@code {
+    private PhanBoQuanLy? _pb;
+    private int _soLop;
+    /// <summary>Quản lý đang xem danh sách lớp trong popup; Guid.Empty = lớp chưa có quản lý.</summary>
+    private Guid? _xem;
+    private List<ChuyenLopQl>? _goiY;
+    private bool _luu;
+    private string _tb = "";
+    private string _loi = "";
+
+    protected override async Task OnInitializedAsync() => await Tai();
+
+    private async Task Tai()
+    {
+        try
+        {
+            NhanKetQua((await Api.Get<PhanBoQuanLy>("/phan-bo-quan-ly")).Data);
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được dữ liệu";
+        }
+    }
+
+    private void NhanKetQua(PhanBoQuanLy? pb)
+    {
+        if (pb is null) return;
+        _pb = pb;
+        _soLop = pb.SoLopToiDa;
+    }
+
+    private RenderFragment DanhSachLop((List<LopPhanBo> Lops, Guid? QlId) x) => __builder =>
+    {
+        if (x.Lops.Count == 0)
+        {
+            <div class="card-body pt-0 text-secondary small">Chưa quản lý lớp nào.</div>
+            return;
+        }
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+                <thead><tr><th>Lớp</th><th>GV</th><th>Trạng thái</th><th style="width:13rem">Quản lý</th></tr></thead>
+                <tbody>
+                    @foreach (var l in x.Lops)
+                    {
+                        <tr @key="l.Id">
+                            <td>
+                                <a href="/lop-hoc/@l.Id" class="fw-medium">@l.Ten</a>
+                                <div class="small text-secondary">@Format.Gach(l.KhoaHoc)</div>
+                            </td>
+                            <td class="small">@Format.Gach(l.GiaoVien)</td>
+                            <td><Badge Tt="@l.TrangThai" /></td>
+                            <td>
+                                <select class="form-select form-select-sm" disabled="@_luu"
+                                        value="@(x.QlId?.ToString() ?? "")" @onchange="e => DoiQuanLy(l, e.Value?.ToString())">
+                                    <option value="">— Chưa có —</option>
+                                    @foreach (var q in _pb!.QuanLys)
+                                    {
+                                        <option value="@q.QuanLyId">@q.HoTen (@q.SoLop/@_pb.SoLopToiDa)</option>
+                                    }
+                                </select>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    };
+
+    private async Task Chay(Func<Task<ApiResponse<PhanBoQuanLy>>> goi)
+    {
+        _luu = true;
+        _tb = _loi = "";
+        try
+        {
+            var r = await goi();
+            NhanKetQua(r.Data);
+            _tb = r.Message ?? "";
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+            await Tai();
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+
+    private Task LuuSoLop() =>
+        Chay(() => Api.Put<PhanBoQuanLy>("/phan-bo-quan-ly/so-lop-toi-da", new DatSoLopToiDaInput { SoLop = _soLop }));
+
+    private Task DoiQuanLy(LopPhanBo l, string? qlId) =>
+        Chay(() => Api.Put<PhanBoQuanLy>($"/phan-bo-quan-ly/lop/{l.Id}", new GanQuanLyInput { QuanLyId = qlId ?? "" }));
+
+    private async Task GoiY()
+    {
+        _tb = _loi = "";
+        try
+        {
+            _goiY = (await Api.Get<List<ChuyenLopQl>>("/phan-bo-quan-ly/goi-y-chia-deu")).Data ?? [];
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            _loi = e is ApiError ? e.Message : "Không lấy được gợi ý";
+        }
+    }
+
+    /// <summary>Số lớp của từng quản lý nếu áp dụng gợi ý.</summary>
+    private IEnumerable<(string Ten, int So)> SauChia() =>
+        _pb!.QuanLys.Select(q => (q.HoTen,
+            q.SoLop + _goiY!.Count(c => c.DenQuanLyId == q.QuanLyId) - _goiY!.Count(c => c.TuQuanLyId == q.QuanLyId)));
+
+    private async Task ApDung()
+    {
+        var ds = _goiY!;
+        await Chay(() => Api.Post<PhanBoQuanLy>("/phan-bo-quan-ly/chia-deu", new ApDungChiaDeuInput { Chuyen = ds }));
+        if (_loi == "") _goiY = null;
+    }
+}

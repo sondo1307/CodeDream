@@ -94,6 +94,12 @@ public class PhanHoiLuongInput
     public string? NoiDung { get; set; }
 }
 
+/// <summary>Nhân sự/quản lý báo đã sửa hoặc đóng ticket phản hồi lương.</summary>
+public class XuLyPhanHoiLuongInput
+{
+    public string? GhiChu { get; set; }
+}
+
 public class CapNhatDonGiaInput
 {
     public decimal LuongMoiBuoi { get; set; }

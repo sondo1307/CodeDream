@@ -32,10 +32,11 @@
             </div>
             <div class="col-12 col-sm-6">
                 <Select Label="Quản lý lớp" @bind-Value="_quanLyId">
-                    <option value="">— Chưa gán —</option>
+                    <option value="">Tự động (quản lý ít lớp nhất)</option>
                     @foreach (var q in _qls)
                     {
-                        <option @key="q.Id" value="@q.Id">@q.HoTen</option>
+                        var tai = _pb?.QuanLys.FirstOrDefault(t => t.QuanLyId == q.Id);
+                        <option @key="q.Id" value="@q.Id">@q.HoTen@(tai is null ? "" : $" ({tai.SoLop}/{_pb!.SoLopToiDa} lớp{(tai.SoLop >= _pb.SoLopToiDa ? ", đã đủ" : "")})")</option>
                     }
                 </Select>
             </div>
@@ -165,7 +166,15 @@
 
     private async Task TaiKhoa() => _khoas = await Api.DsHoacNull<KhoaHoc>("/khoa-hoc") ?? _khoas;
     private async Task TaiGv() => _gvs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=giao_vien") ?? _gvs;
-    private async Task TaiQl() => _qls = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=quan_ly") ?? _qls;
+    private async Task TaiQl()
+    {
+        _qls = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=quan_ly") ?? _qls;
+        // Số lớp hiện tại của từng quản lý; tài khoản không xem được phân bổ thì chỉ hiện tên.
+        try { _pb = (await Api.Get<PhanBoQuanLy>("/phan-bo-quan-ly")).Data; }
+        catch (Exception e) when (e is ApiError or HttpRequestException) { _pb = null; }
+    }
+
+    private PhanBoQuanLy? _pb;
 
     private async Task TaiTg() => _tgs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=tro_giang") ?? _tgs;
     private async Task TaiCoSo() => _coSos = await Api.DsHoacNull<CoSo>("/co-so") ?? _coSos;

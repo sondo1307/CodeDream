@@ -21,6 +21,9 @@
                 <NumberInput TValue="decimal" Label="Học phí (₫)" @bind-Value="_f.HocPhi" />
             </div>
             <div class="col-12">
+                <MauInput @bind-Value="_f.Mau" />
+            </div>
+            <div class="col-12">
                 <Textarea Label="Mô tả" Rows="3" @bind-Value="_f.MoTa" />
             </div>
             @if (!string.IsNullOrEmpty(_loi))

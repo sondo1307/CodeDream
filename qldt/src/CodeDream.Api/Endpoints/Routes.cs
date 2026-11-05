@@ -22,9 +22,10 @@ public static class Routes
         api.MapLuongCuaToi();
         api.MapThongBao();
         api.MapCongPh();
-        api.MapBaoNghi();
+        api.MapDonNghiGv();
         api.MapCoSo();
         api.MapBacGiaoVien();
         api.MapGiamSat();
+        api.MapPhanBoQuanLy();
     }
 }

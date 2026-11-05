@@ -69,8 +69,9 @@ public static class Format
         // thanh toán
         ["tien_mat"] = "Tiền mặt", ["chuyen_khoan"] = "Chuyển khoản", ["online"] = "Online",
         ["da_thanh_toan"] = "Đã thanh toán", ["cho_xu_ly"] = "Chờ xử lý", ["hoan"] = "Hoàn phí",
-        // đơn báo nghỉ
-        ["cho_duyet"] = "Chờ duyệt", ["da_duyet"] = "Đã duyệt", ["tu_choi"] = "Từ chối",
+        // đơn xin nghỉ
+        ["cho_duyet"] = "Chờ duyệt", ["da_duyet"] = "Đã duyệt", ["tu_choi"] = "Từ chối", ["da_huy"] = "Đã hủy",
+        ["mot_buoi"] = "Nghỉ 1 buổi", ["nhieu_buoi"] = "Nghỉ nhiều buổi", ["nghi_lop"] = "Nghỉ hẳn lớp",
         // loại nhân sự
         ["giao_vien"] = "Giáo viên", ["tro_giang"] = "Trợ giảng",
         // loại giờ dạy

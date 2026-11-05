@@ -90,37 +90,4 @@ public class CongPhService(AppDb db, DiemDanhService diemDanh, TaiChinhService t
         foreach (var gd in gds) (ketQua ??= []).Add(await taiChinh.TinhCongNo(gd));
         return ketQua;
     }
-
-    /// <summary>Tạo đơn báo nghỉ/xin phép cho 1 buổi của con (FR-PH-06).</summary>
-    public async Task<DonBaoNghi> BaoNghi(Guid userId, Guid hvId, Guid buoiId, string lyDo)
-    {
-        await KiemTraQuyen(userId, hvId);
-        // Handler Go đổi mọi lỗi khác lỗi quyền thành 500 kèm thông điệp.
-        var buoi = await db.BuoiHocs.AsNoTracking().FirstOrDefaultAsync(x => x.Id == buoiId)
-            ?? throw ApiException.ServerError("buổi học không tồn tại");
-        if (!await db.GhiDanhs.AnyAsync(g => g.HocVienId == hvId && g.LopHocId == buoi.LopHocId))
-            throw ApiException.BadRequest("Học viên không học lớp của buổi này");
-        if (await db.DonBaoNghis.AnyAsync(d => d.HocVienId == hvId && d.BuoiHocId == buoiId
-                && (d.TrangThai == BaoNghiStatus.ChoDuyet || d.TrangThai == BaoNghiStatus.DaDuyet)))
-            throw ApiException.BadRequest("Buổi này đã có đơn báo nghỉ");
-        var don = new DonBaoNghi
-        {
-            HocVienId = hvId, BuoiHocId = buoiId, LyDo = lyDo,
-            TrangThai = BaoNghiStatus.ChoDuyet, NguoiGuiId = userId,
-        };
-        db.DonBaoNghis.Add(don);
-        await db.SaveChangesAsync();
-        return don;
-    }
-
-    /// <summary>Các đơn báo nghỉ của con, mới nhất trước.</summary>
-    public async Task<List<DonBaoNghi>> DanhSachBaoNghi(Guid userId, Guid hvId)
-    {
-        await KiemTraQuyen(userId, hvId);
-        var ds = await db.DonBaoNghis.AsNoTracking().Where(d => d.HocVienId == hvId).OrderByDescending(d => d.CreatedAt).ToListAsync();
-        await db.Preload<DonBaoNghi, BuoiHoc>(ds, d => d.BuoiHocId, (d, b) => d.BuoiHoc = b);
-        var buois = ds.Select(d => d.BuoiHoc).OfType<BuoiHoc>().ToList();
-        await db.Preload<BuoiHoc, LopHoc>(buois, b => b.LopHocId, (b, l) => b.LopHoc = l);
-        return ds;
-    }
 }

@@ -76,6 +76,19 @@ public static class BaoCaoEndpoints
             return Api.OkMsg("Đã đánh dấu đã xem");
         }).RequireRole(Roles.Admin, Roles.QuanLy);
 
+        // Ticket phản hồi lương: nhân sự báo đã sửa, rồi đóng khi giáo viên xác nhận đúng.
+        bc.MapPut("/phan-hoi-luong/{id}/da-sua", async (HttpContext c, PhanHoiLuongService svc) =>
+        {
+            await svc.DaSua(c.NguoiDung(), c.RouteId(), (await c.Body<XuLyPhanHoiLuongInput>()).GhiChu);
+            return Api.OkMsg("Đã báo giáo viên kiểm tra lại");
+        }).RequireRole(Roles.Admin, Roles.QuanLy);
+
+        bc.MapPut("/phan-hoi-luong/{id}/dong", async (HttpContext c, PhanHoiLuongService svc) =>
+        {
+            await svc.Dong(c.NguoiDung(), c.RouteId(), (await c.Body<XuLyPhanHoiLuongInput>()).GhiChu);
+            return Api.OkMsg("Đã đóng phản hồi lương");
+        }).RequireRole(Roles.Admin, Roles.QuanLy);
+
         bc.MapGet("/tai-chinh", async (HttpContext c, TaiChinhService svc) =>
         {
             var (tu, den) = KhoangThang(c.Q("thang"));
@@ -107,32 +120,24 @@ public static class BaoCaoEndpoints
             });
         });
 
-        lt.MapPost("/xac-nhan", async (HttpContext c, LuongService svc) =>
+        lt.MapPost("/xac-nhan", async (HttpContext c, PhanHoiLuongService svc) =>
         {
             // Handler Go bỏ qua lỗi parse: body rỗng = tháng này.
             string? thangVao = null;
             try { thangVao = (await c.Body<XacNhanLuongInput>()).Thang; }
             catch (ApiException) { }
-            await GhiLuong(c, svc, thangVao, XacNhanStatus.DaXacNhan, "");
-            return Api.OkMsg("Đã xác nhận lương");
+            var (tu, den) = KhoangThang(thangVao);
+            return Api.OkMsg(await svc.XacNhanDung(c.NguoiDung(), ThangStr(tu), tu, den));
         });
 
-        lt.MapPost("/phan-hoi", async (HttpContext c, LuongService svc) =>
+        lt.MapPost("/phan-hoi", async (HttpContext c, PhanHoiLuongService svc) =>
         {
             PhanHoiLuongInput? body = null;
             try { body = await c.Body<PhanHoiLuongInput>(); }
             catch (ApiException) { }
-            if (string.IsNullOrEmpty(body?.NoiDung)) throw ApiException.BadRequest("Vui lòng nhập nội dung phản hồi");
-            await GhiLuong(c, svc, body.Thang, XacNhanStatus.PhanHoi, body.NoiDung);
-            return Api.OkMsg("Đã gửi phản hồi tới admin");
+            if (string.IsNullOrWhiteSpace(body?.NoiDung)) throw ApiException.BadRequest("Vui lòng nhập nội dung phản hồi");
+            var (tu, den) = KhoangThang(body.Thang);
+            return Api.OkMsg(await svc.BaoSai(c.NguoiDung(), ThangStr(tu), tu, den, body.NoiDung));
         });
-    }
-
-    private static async Task GhiLuong(HttpContext c, LuongService svc, string? thangVao, string trangThai, string noiDung)
-    {
-        var (tu, den) = KhoangThang(thangVao);
-        var userId = c.UserId();
-        var l = await svc.LuongMotNguoi(userId, tu, den);
-        await svc.GhiXacNhan(userId, ThangStr(tu), trangThai, noiDung, l?.Luong ?? 0, (int)Math.Round(l?.SoLuong ?? 0));
     }
 }

@@ -2,19 +2,7 @@
 @using System.Globalization
 
 <div>
-    <PageHeader Title="@(Auth.CoVaiTro(Roles.PhuHuynh) ? "Con của tôi" : "Học tập của tôi")" Subtitle="@(_con?.HoTen)">
-        <Actions>
-            @if (_con is not null && _tab == "lich")
-            {
-                <Button OnClick="() => MoBaoNghi(null)" Disabled="@(BuoiSapToi.Count == 0)">Báo nghỉ</Button>
-            }
-        </Actions>
-    </PageHeader>
-
-    @if (_tb != "")
-    {
-        <div class="alert alert-success mb-3" role="alert">@_tb</div>
-    }
+    <PageHeader Title="@(Auth.CoVaiTro(Roles.PhuHuynh) ? "Con của tôi" : "Học tập của tôi")" Subtitle="@(_con?.HoTen)" />
 
     @if (_dangTaiCon)
     {
@@ -70,22 +58,15 @@
                 case "lich": @TabLich break;
                 case "diem-danh": @TabDiemDanh break;
                 case "tien-do": @TabTienDo break;
-                case "bao-nghi": @TabBaoNghi break;
                 default: @TabHocPhi break;
             }
         }
-    }
-
-    @if (_moBaoNghi && _con is not null)
-    {
-        <BaoNghiModal HocVienId="_con.Id" TenHocVien="@_con.HoTen" BuoiSapToi="BuoiSapToi" BuoiChon="_buoiChon"
-                      OnClose="() => _moBaoNghi = false" OnDone="SauKhiBaoNghi" />
     }
 </div>
 
 @code {
     private static readonly (string Ma, string Ten)[] Tabs =
-        [("lich", "Lịch học"), ("diem-danh", "Điểm danh"), ("tien-do", "Tiến độ"), ("hoc-phi", "Học phí"), ("bao-nghi", "Đơn báo nghỉ")];
+        [("lich", "Lịch học"), ("diem-danh", "Điểm danh"), ("tien-do", "Tiến độ"), ("hoc-phi", "Học phí")];
 
     private List<HocVien> _cons = [];
     private HocVien? _con;
@@ -93,21 +74,12 @@
     private bool _dangTaiCon = true;
     private bool _dangTai;
     private string _loi = "";
-    private string _tb = "";
     private int _lanTai;
 
     private List<BuoiHoc> _lich = [];
     private DiemDanhConKetQua? _diemDanh;
     private List<BaiTapDanhGia> _tienDo = [];
-    private List<DonBaoNghi> _donBaoNghi = [];
     private List<CongNo> _hocPhi = [];
-
-    private bool _moBaoNghi;
-    private Guid? _buoiChon;
-
-    private List<BuoiHoc> BuoiSapToi => _lich
-        .Where(b => b.NgayGio > DateTimeOffset.UtcNow && b.TrangThai is BuoiStatus.TheoKeHoach or BuoiStatus.DayBu)
-        .ToList();
 
     protected override async Task OnInitializedAsync()
     {
@@ -130,14 +102,12 @@
     private Task DoiCon(string id)
     {
         _con = _cons.FirstOrDefault(c => c.Id.ToString() == id);
-        _tb = "";
         return TaiTab();
     }
 
     private Task DoiTab(string tab)
     {
         _tab = tab;
-        _tb = "";
         return TaiTab();
     }
 
@@ -167,10 +137,6 @@
                     var td = (await Api.Get<List<BaiTapDanhGia>>($"{goc}/tien-do")).Data ?? [];
                     if (lan == _lanTai) _tienDo = td;
                     break;
-                case "bao-nghi":
-                    var dn = (await Api.Get<List<DonBaoNghi>>($"{goc}/bao-nghi")).Data ?? [];
-                    if (lan == _lanTai) _donBaoNghi = dn;
-                    break;
                 default:
                     var hp = (await Api.Get<List<CongNo>>($"{goc}/hoc-phi")).Data ?? [];
                     if (lan == _lanTai) _hocPhi = hp;
@@ -187,41 +153,6 @@
         }
     }
 
-    private void MoBaoNghi(Guid? buoiId)
-    {
-        _buoiChon = buoiId;
-        _tb = "";
-        _moBaoNghi = true;
-    }
-
-    private void SauKhiBaoNghi() => _tb = "Đã gửi đơn báo nghỉ. Trung tâm sẽ thông báo khi đơn được duyệt.";
-
-    private RenderFragment TabBaoNghi => @<text>
-        @if (_donBaoNghi.Count == 0)
-        {
-            <EmptyState>Chưa gửi đơn báo nghỉ nào.</EmptyState>
-        }
-        else
-        {
-            <div class="card">
-                <div class="list-group list-group-flush">
-                    @foreach (var d in _donBaoNghi)
-                    {
-                        <div class="list-group-item" @key="d.Id">
-                            <div class="fw-medium">@Format.NgayGio(d.BuoiHoc?.NgayGio)</div>
-                            <div class="text-secondary">@Format.Gach(d.BuoiHoc?.LopHoc?.Ten)</div>
-                            @if (!string.IsNullOrEmpty(d.LyDo))
-                            {
-                                <div class="text-secondary">Lý do: @d.LyDo</div>
-                            }
-                            <div class="mt-2"><Badge Tt="@d.TrangThai" /></div>
-                        </div>
-                    }
-                </div>
-            </div>
-        }
-    </text>;
-
     private RenderFragment TabLich => @<text>
         @if (_lich.Count == 0)
         {
@@ -229,7 +160,6 @@
         }
         else
         {
-            var sapToi = BuoiSapToi.Select(b => b.Id).ToHashSet();
             <div class="card">
                 <div class="list-group list-group-flush">
                     @foreach (var b in _lich)
@@ -254,13 +184,7 @@
                                         <a class="small" href="@b.LopHoc.LinkHoc" target="_blank" rel="noreferrer">Link học</a>
                                     }
                                 </div>
-                                <div class="d-flex align-items-center gap-2">
-                                    <Badge Tt="@b.TrangThai" />
-                                    @if (sapToi.Contains(b.Id))
-                                    {
-                                        <Button Variant="secondary" Class="btn-sm" OnClick="() => MoBaoNghi(b.Id)">Báo nghỉ</Button>
-                                    }
-                                </div>
+                                <Badge Tt="@b.TrangThai" />
                             </div>
                         </div>
                     }
