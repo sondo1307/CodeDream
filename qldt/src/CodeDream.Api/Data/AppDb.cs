@@ -15,7 +15,7 @@ namespace CodeDream.Api.Data;
 /// EF Core ánh xạ đúng lược đồ PostgreSQL sẵn có (bảng/cột snake_case, xóa mềm qua deleted_at,
 /// timestamptz đọc ra theo giờ Việt Nam).
 /// </summary>
-public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
+public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http = null) : DbContext(options)
 {
     public DbSet<VaiTro> VaiTros => Set<VaiTro>();
     public DbSet<NguoiDung> NguoiDungs => Set<NguoiDung>();
@@ -42,6 +42,8 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
     public DbSet<CauHinh> CauHinhs => Set<CauHinh>();
     public DbSet<PhanHoiLuongLichSu> PhanHoiLuongLichSus => Set<PhanHoiLuongLichSu>();
     public DbSet<DonXinNghiGvBuoi> DonXinNghiGvBuois => Set<DonXinNghiGvBuoi>();
+    public DbSet<NhatKyThaoTac> NhatKyThaoTacs => Set<NhatKyThaoTac>();
+    public DbSet<ZaloTinNhan> ZaloTinNhans => Set<ZaloTinNhan>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder b)
     {
@@ -96,6 +98,8 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
             e.Property(x => x.SoDienThoai).HasMaxLength(20);
             e.Property(x => x.Email).HasMaxLength(150);
             e.Property(x => x.TaiKhoanOj).HasMaxLength(100);
+            e.Property(x => x.TaiKhoanHocCode).HasMaxLength(150);
+            e.Property(x => x.MatKhauHocCode).HasMaxLength(20);
             e.Property(x => x.GhiChu).HasColumnType("text");
             e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(HocVienStatus.TiemNang);
             e.HasIndex(x => x.HoTen);
@@ -116,7 +120,11 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
             e.Property(x => x.SoDienThoai).HasMaxLength(20);
             e.Property(x => x.Email).HasMaxLength(150);
             e.Property(x => x.QuanHe).HasMaxLength(50);
+            e.Property(x => x.ZaloUserId).HasMaxLength(50);
+            e.Property(x => x.ZaloMaLienKet).HasMaxLength(20);
             e.HasIndex(x => x.SoDienThoai);
+            e.HasIndex(x => x.ZaloUserId);
+            e.HasIndex(x => x.ZaloMaLienKet);
             e.HasIndex(x => x.UserId);
             e.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId);
         });
@@ -325,6 +333,30 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
             e.HasIndex(x => x.Ma).IsUnique().HasFilter("deleted_at IS NULL");
         });
 
+        Entity<NhatKyThaoTac>(m, "nhat_ky_thao_tac", e =>
+        {
+            e.Property(x => x.TenNguoi).HasMaxLength(150);
+            e.Property(x => x.HanhDong).HasMaxLength(10);
+            e.Property(x => x.Bang).HasMaxLength(60);
+            e.Property(x => x.TenDoiTuong).HasMaxLength(255);
+            e.Property(x => x.ThayDoi).HasColumnType("jsonb");
+            e.Property(x => x.DuongDan).HasMaxLength(300);
+            e.Property(x => x.Ip).HasMaxLength(60);
+            e.HasIndex(x => x.CreatedAt);
+            e.HasIndex(x => x.NguoiDungId);
+            e.HasIndex(x => new { x.Bang, x.DoiTuongId });
+        });
+
+        Entity<ZaloTinNhan>(m, "zalo_tin_nhan", e =>
+        {
+            e.Property(x => x.ZaloUserId).HasMaxLength(50);
+            e.Property(x => x.Loai).HasMaxLength(20);
+            e.Property(x => x.NoiDung).HasColumnType("text");
+            e.Property(x => x.Loi).HasColumnType("text");
+            e.HasIndex(x => x.PhuHuynhId);
+            e.HasIndex(x => x.CreatedAt);
+        });
+
         Entity<LoiGiamSat>(m, "loi_giam_sat", e =>
         {
             e.Property(x => x.NoiDung).HasColumnType("text");
@@ -439,13 +471,18 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
+        var nhatKy = NhatKy.Ghi(this, http?.HttpContext);
         DanhDauThayDoi();
+        NhatKy.Them(this, nhatKy);
         return base.SaveChanges(acceptAllChangesOnSuccess);
     }
 
     public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken ct = default)
     {
+        // Ghi nhật ký trước khi Remove bị đổi thành xóa mềm, để còn phân biệt được hành động xóa.
+        var nhatKy = NhatKy.Ghi(this, http?.HttpContext);
         DanhDauThayDoi();
+        NhatKy.Them(this, nhatKy);
         return base.SaveChangesAsync(acceptAllChangesOnSuccess, ct);
     }
 

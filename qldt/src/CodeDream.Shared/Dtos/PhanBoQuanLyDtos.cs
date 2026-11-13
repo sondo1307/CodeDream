@@ -8,6 +8,7 @@ public class LopPhanBo
     public string? MaLop { get; set; }
     public string TrangThai { get; set; } = "";
     public string? KhoaHoc { get; set; }
+    public string? KhoaHocMau { get; set; }
     public string? GiaoVien { get; set; }
 }
 

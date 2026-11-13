@@ -23,7 +23,7 @@
     {
         <Table>
             <Head>
-                <tr><Th>Học viên</Th><Th>Loại</Th><Th>Tiêu đề</Th><Th>Điểm</Th><Th>Hạn nộp</Th><Th>Đã nộp</Th>@if (DuocSua) { <Th></Th> }</tr>
+                <tr><Th>Học viên</Th><Th>Loại</Th><Th>Tiêu đề</Th><Th>Điểm</Th><Th>Hạn nộp</Th><Th>Đã nộp</Th>@if (DuocSua) { <Th Class="cot-thao-tac"></Th> }</tr>
             </Head>
             <ChildContent>
                 @foreach (var d in _ds)
@@ -47,10 +47,10 @@
                         <Td>@(d.DaNop == true ? "Đã nộp" : "Chưa")</Td>
                         @if (DuocSua)
                         {
-                            <Td Class="text-end">
+                            <Td Class="cot-thao-tac">
                                 <div class="btn-list justify-content-end flex-nowrap">
-                                    <Button Variant="secondary" Class="btn-sm" OnClick="() => MoSua(d)">Sửa</Button>
-                                    <Button Variant="secondary" Class="btn-sm" OnClick="() => _xoa = d">Xóa</Button>
+                                    <NutIcon Loai="sua" OnClick="() => MoSua(d)" />
+                                    <NutIcon Loai="xoa" OnClick="() => _xoa = d" />
                                 </div>
                             </Td>
                         }

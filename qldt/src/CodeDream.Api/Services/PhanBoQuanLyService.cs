@@ -46,7 +46,7 @@ public class PhanBoQuanLyService(AppDb db, ThongBaoService thongBao, ILogger<Pha
                 Lop = new LopPhanBo
                 {
                     Id = l.Id, Ten = l.Ten, MaLop = l.MaLop, TrangThai = l.TrangThai,
-                    KhoaHoc = l.KhoaHoc!.Ten, GiaoVien = l.GiaoVien!.HoTen,
+                    KhoaHoc = l.KhoaHoc!.Ten, KhoaHocMau = l.KhoaHoc!.Mau, GiaoVien = l.GiaoVien!.HoTen,
                 },
             }).ToListAsync();
         var theoQl = lops.Where(x => x.QuanLyId is not null).ToLookup(x => x.QuanLyId!.Value, x => x.Lop);

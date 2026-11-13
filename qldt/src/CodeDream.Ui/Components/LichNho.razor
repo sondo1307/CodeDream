@@ -1,5 +1,5 @@
 @* Lịch nhỏ để nhảy nhanh tới một tuần hoặc tháng; bấm tiêu đề để chọn tháng. *@
-<div class="card lich-nho shadow" role="dialog" aria-label="Chọn tuần">
+<div class="@(Inline ? "card lich-nho-noi" : "card lich-nho shadow")" role="@(Inline ? null : "dialog")" aria-label="Chọn ngày">
     <div class="d-flex align-items-center justify-content-between p-2">
         <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm" aria-label="Trước" @onclick="Truoc">‹</button>
         <button type="button" class="btn btn-ghost-secondary btn-sm fw-medium" @onclick="() => _chonThang = !_chonThang">
@@ -33,7 +33,7 @@
                     @for (var i = 0; i < 7; i++)
                     {
                         var ngay = dau.AddDays(i);
-                        <button type="button" class="lich-nho-ngay @(ngay.Month != _thang.Month ? "ngoai-thang" : "") @(ngay == HomNay ? "hom-nay" : "")" @onclick="() => OnChon.InvokeAsync(ngay)">@ngay.Day</button>
+                        <button type="button" class="lich-nho-ngay @(ngay.Month != _thang.Month ? "ngoai-thang" : "") @(ngay == HomNay ? "hom-nay" : ngay == NgayChon ? "ngay-chon" : "")" @onclick="() => OnChon.InvokeAsync(ngay)">@ngay.Day</button>
                     }
                 </div>
             }
@@ -54,6 +54,12 @@
     [Parameter] public EventCallback<DateOnly> OnChon { get; set; }
     /// <summary>Chọn tháng: giữ lịch nhỏ mở và chuyển tới tuần chứa ngày 1.</summary>
     [Parameter] public EventCallback<DateOnly> OnChonThang { get; set; }
+    /// <summary>Nằm cố định trong trang (thanh bên lịch) thay vì nổi như popup.</summary>
+    [Parameter] public bool Inline { get; set; }
+    /// <summary>Ngày đang xem, được tô viền.</summary>
+    [Parameter] public DateOnly? NgayChon { get; set; }
+
+    private DateOnly _tuanTruoc;
 
     private DateOnly _thang;
     private bool _chonThang;
@@ -70,9 +76,12 @@
         }
     }
 
-    protected override void OnInitialized()
+    // Trang lịch đổi tuần/tháng thì lịch nhỏ chuyển theo; tự lật tháng trong lịch nhỏ thì giữ nguyên.
+    protected override void OnParametersSet()
     {
-        var mid = TuanDangChon.AddDays(3);
+        if (TuanDangChon == _tuanTruoc) return;
+        _tuanTruoc = TuanDangChon;
+        var mid = NgayChon ?? TuanDangChon.AddDays(3);
         _thang = new DateOnly(mid.Year, mid.Month, 1);
     }
 

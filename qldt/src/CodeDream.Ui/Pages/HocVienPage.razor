@@ -1,4 +1,5 @@
 @page "/hoc-vien"
+@inject IJSRuntime JS
 
 <div>
     <PageHeader Title="Học viên" Subtitle="Nhấp đúp vào một dòng để xem chi tiết.">
@@ -7,8 +8,17 @@
             {
                 <Button OnClick="() => _moTao = true"><Icon Name="plus" /> Thêm học viên</Button>
             }
+            @if (Auth.CoQuyen(Modules.HocVien, Actions.Update) && _ds.Any(h => h.TaiKhoanHocCode is null))
+            {
+                <Button Variant="secondary" Disabled="_dangCapBu" OnClick="CapBu">Cấp tài khoản học code cho học viên cũ</Button>
+            }
         </Actions>
     </PageHeader>
+
+    @if (_tbCapBu != "")
+    {
+        <div class="alert alert-info mb-3" role="alert">@_tbCapBu</div>
+    }
 
     <form class="mb-3" @onsubmit="TaiDanhSach">
         <Input Placeholder="Tìm theo tên, SĐT, email, TK OJ, trường, phụ huynh..."
@@ -33,13 +43,14 @@
                     <SortTh Label="Học viên" Cot="ten" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="SĐT" Cot="sdt" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="TK oj.codedream" Cot="oj" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="TK học code" Cot="hoc_code" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="Bố" Cot="bo" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="Mẹ" Cot="me" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="DoiSort" />
                 </tr>
             </Head>
             <ChildContent>
-                @foreach (var hv in _sort.Ap(DsLoc, Khoa).Skip((_trang - 1) * KichThuoc).Take(KichThuoc))
+                @foreach (var hv in _sort.Ap(DsLoc, Khoa).Skip((_trang - 1) * _kichThuoc).Take(_kichThuoc))
                 {
                     var bo = Format.LayBo(hv);
                     var me = Format.LayMe(hv);
@@ -53,6 +64,13 @@
                         </Td>
                         <Td Class="text-nowrap">@Format.Gach(hv.SoDienThoai)</Td>
                         <Td>@Format.Gach(hv.TaiKhoanOj)</Td>
+                        <Td Class="text-nowrap">
+                            <div>@Format.Gach(hv.TaiKhoanHocCode)</div>
+                            @if (!string.IsNullOrEmpty(hv.MatKhauHocCode))
+                            {
+                                <div class="small text-secondary">MK: @hv.MatKhauHocCode</div>
+                            }
+                        </Td>
                         <Td>
                             <div>@Format.Gach(bo?.HoTen)</div>
                             @if (bo is not null)
@@ -72,7 +90,7 @@
                 }
             </ChildContent>
         </Table>
-        <Pagination Trang="_trang" KichThuoc="KichThuoc" Tong="DsLoc.Count" OnChange="t => _trang = t" />
+        <Pagination Trang="_trang" KichThuoc="_kichThuoc" Tong="DsLoc.Count" OnChange="t => _trang = t" KichThuocChanged="DoiSoDong" />
     }
 
     <TaoHocVienModal Open="_moTao" OnClose="() => _moTao = false" OnDone="TaiDanhSach" />
@@ -86,7 +104,7 @@
 </div>
 
 @code {
-    private const int KichThuoc = 20;
+    private int _kichThuoc = SoDongTrang.MacDinh;
 
     private List<HocVien> _ds = [];
     private string _tuKhoa = "";
@@ -94,6 +112,8 @@
     private bool _loading = true;
     private bool _moTao;
     private Guid? _chiTietId;
+    private bool _dangCapBu;
+    private string _tbCapBu = "";
     private int _lanTai; // Chỉ nhận kết quả của lần tải mới nhất (tìm kiếm chạy theo từng phím).
     private readonly Dictionary<string, string> _loc = [];
     private SapXep _sort = new("ten");
@@ -106,6 +126,7 @@
         new("email", "Email", h => h.Email),
         new("sdt", "SĐT", h => h.SoDienThoai),
         new("oj", "TK oj.codedream", h => h.TaiKhoanOj),
+        new("hoc_code", "TK học code", h => h.TaiKhoanHocCode),
         new("bo", "Bố", h => TenVaSdt(Format.LayBo(h))),
         new("me", "Mẹ", h => TenVaSdt(Format.LayMe(h))),
         new("trang_thai", "Trạng thái", h => Format.Nhan(h.TrangThai), true),
@@ -117,13 +138,24 @@
     {
         "sdt" => SapXep.Chu(h.SoDienThoai),
         "oj" => SapXep.Chu(h.TaiKhoanOj),
+        "hoc_code" => SapXep.Chu(h.TaiKhoanHocCode),
         "bo" => SapXep.Chu(Format.LayBo(h)?.HoTen),
         "me" => SapXep.Chu(Format.LayMe(h)?.HoTen),
         "trang_thai" => SapXep.Chu(Format.Nhan(h.TrangThai)),
         _ => SapXep.Chu(h.HoTen),
     };
 
-    protected override Task OnInitializedAsync() => TaiDanhSach();
+    protected override async Task OnInitializedAsync()
+    {
+        _kichThuoc = await SoDongTrang.Doc(JS);
+        await TaiDanhSach();
+    }
+
+    private void DoiSoDong(int n)
+    {
+        _kichThuoc = n;
+        _trang = 1;
+    }
 
     // Lọc và sắp xếp chạy trên toàn bộ học viên nên tải hết các trang của API (tối đa 200 dòng/trang).
     private async Task TaiDanhSach()
@@ -148,6 +180,22 @@
         {
             if (lan == _lanTai) _loading = false;
         }
+    }
+
+    private sealed class KetQuaCapBu { public int SoTaiKhoanMoi { get; set; } }
+
+    // Học viên nhập trước khi có tính năng tự cấp tài khoản thì cấp bù một lần.
+    private async Task CapBu()
+    {
+        _dangCapBu = true;
+        try
+        {
+            var r = await Api.Post<KetQuaCapBu>("/hoc-vien/tai-khoan-hoc-code/cap-bu");
+            _tbCapBu = $"Đã cấp {r.Data?.SoTaiKhoanMoi ?? 0} tài khoản web học code mới.";
+            await TaiDanhSach();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { _tbCapBu = e.Message; }
+        finally { _dangCapBu = false; }
     }
 
     private Task DoiTuKhoa(string v)

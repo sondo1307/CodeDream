@@ -54,6 +54,9 @@ public static class AuthFilters
 
     public static Guid UserId(this HttpContext c) => c.NguoiDung().Id;
 
+    /// <summary>Người dùng của request nếu đã qua <see cref="RequireLogin{TBuilder}"/>, ngược lại null.</summary>
+    public static NguoiDung? NguoiDungNeuCo(this HttpContext c) => c.Items[UserKey] as NguoiDung;
+
     /// <summary>Xác thực JWT, nạp người dùng (kèm vai trò) vào context.</summary>
     public static TBuilder RequireLogin<TBuilder>(this TBuilder b) where TBuilder : IEndpointConventionBuilder =>
         b.AddEndpointFilter(async (ctx, next) =>

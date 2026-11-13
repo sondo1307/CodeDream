@@ -8,8 +8,9 @@
 }
 else if (Auth.User is { } user)
 {
-    <div class="page @(_thuGon ? "sidebar-thu" : "")">
-        <aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="light">
+    <div class="page @(_thuGon ? "sidebar-thu" : "") @(_thuGon && _reChuot ? "sidebar-tam-mo" : "")">
+        <aside class="navbar navbar-vertical navbar-expand-lg"
+               @onmouseenter="() => _reChuot = true" @onmouseleave="() => _reChuot = false">
             <div class="container-fluid">
                 <button class="navbar-toggler" type="button" aria-label="Mở menu" @onclick="() => _moMenu = !_moMenu">
                     <span class="navbar-toggler-icon"></span>
@@ -31,7 +32,7 @@ else if (Auth.User is { } user)
                             {
                                 var item = nhom.Items[0];
                                 <li class="nav-item @(DangMo(item.Href) ? "active" : "")" @key="item.Href">
-                                    <a class="nav-link" href="@item.Href.TrimStart('/')" title="@(_thuGon ? item.Label : null)" @onclick="() => _moMenu = false">
+                                    <a class="nav-link" href="@item.Href.TrimStart('/')" title="@(ThuGonHien ? item.Label : null)" @onclick="() => _moMenu = false">
                                         <span class="nav-link-icon d-md-none d-lg-inline-block"><Icon Name="@item.Icon" /></span>
                                         <span class="nav-link-title sidebar-chu">@item.Label</span>
                                     </a>
@@ -39,10 +40,10 @@ else if (Auth.User is { } user)
                             }
                             else
                             {
-                                var mo = !_thuGon && _nhomMo.Contains(nhom.Ten);
+                                var mo = !ThuGonHien && _nhomMo.Contains(nhom.Ten);
                                 var coTrangMo = nhom.Items.Any(i => DangMo(i.Href));
                                 <li class="nav-item @(coTrangMo && !mo ? "active" : "")" @key="nhom.Ten">
-                                    <button type="button" class="nav-link w-100 border-0 bg-transparent menu-nhom" aria-expanded="@(mo ? "true" : "false")" title="@(_thuGon ? nhom.Ten : null)" @onclick="() => BamNhom(nhom.Ten)">
+                                    <button type="button" class="nav-link w-100 border-0 bg-transparent menu-nhom" aria-expanded="@(mo ? "true" : "false")" title="@(ThuGonHien ? nhom.Ten : null)" @onclick="() => BamNhom(nhom.Ten)">
                                         <span class="nav-link-icon d-md-none d-lg-inline-block"><Icon Name="@nhom.Icon" /></span>
                                         <span class="nav-link-title sidebar-chu">@nhom.Ten</span>
                                         <Icon Name="chevron" Class="@(mo ? "khoa-mo ms-auto sidebar-chu" : "ms-auto sidebar-chu")" />
@@ -68,10 +69,14 @@ else if (Auth.User is { } user)
 
         <div class="page-wrapper">
             <header class="navbar navbar-expand-md d-print-none">
-                <div class="container-xl justify-content-end">
+                <div class="@KhungNoiDung justify-content-end">
                     <div class="d-flex align-items-center gap-3">
+                        <button type="button" class="btn btn-ghost-secondary btn-icon" title="@(_cheDo == "toi" ? "Chế độ sáng" : "Chế độ tối")"
+                                aria-label="Đổi sáng/tối" @onclick="DoiCheDo">
+                            <Icon Name="@(_cheDo == "toi" ? "sang" : "toi")" />
+                        </button>
                         <ThongBaoChuong />
-                        <button type="button" class="btn btn-ghost-secondary d-flex align-items-center gap-2 text-start" title="Đổi mật khẩu" @onclick="() => _moDoiMatKhau = true">
+                        <button type="button" class="btn btn-ghost-secondary d-flex align-items-center gap-2 text-start the-nguoi-dung" title="Đổi mật khẩu" @onclick="() => _moDoiMatKhau = true">
                             <span class="avatar avatar-sm">@VietTat(user.HoTen)</span>
                             <span class="lh-sm d-none d-sm-block">
                                 <span class="d-block">@user.HoTen</span>
@@ -83,7 +88,7 @@ else if (Auth.User is { } user)
                 </div>
             </header>
             <div class="page-body">
-                <div class="container-xl">@Body</div>
+                <div class="@KhungNoiDung">@Body</div>
             </div>
         </div>
         @if (_moDoiMatKhau)
@@ -99,6 +104,9 @@ else if (Auth.User is { } user)
 
     private sealed record NhomMenu(string Ten, string Icon, NavItem[] Items);
 
+    // Web học code (repo CodeDream-HocCode): thầy cô nhận và trả lời câu hỏi của học sinh. Đổi khi triển khai thật.
+    private const string LinkHocCode = "http://localhost:3100/thay-co/";
+
     // Nhóm chỉ còn một mục theo quyền sẽ hiện thẳng mục đó, không cần xổ.
     private static readonly NhomMenu[] Nhom_ =
     [
@@ -113,11 +121,13 @@ else if (Auth.User is { } user)
             new("/khoa-hoc", "Khóa học", "khoahoc", Modules.LopLich),
             new("/lop-hoc", "Lớp học", "lophoc", Modules.LopLich),
             new("/lich", "Lịch dạy", "lich", Modules.LopLich),
+            new(LinkHocCode, "Hỏi đáp học code", "phanhoi", Roles: [Roles.Admin, Roles.GiaoVien]),
             new("/don-nghi-gv", "Đơn xin nghỉ GV", "baonghi", Roles: [Roles.Admin, Roles.QuanLy]),
         ]),
         new("Nhân sự", "nhansu",
         [
             new("/giao-vien", "Giáo viên", "giaovien", Roles: [Roles.Admin, Roles.QuanLy]),
+            new("/lich-trong", "Tìm GV trống", "lichtrong", Roles: [Roles.Admin, Roles.QuanLy]),
             new("/phan-bo-quan-ly", "Phân bổ quản lý", "phanbo", Roles: [Roles.Admin, Roles.QuanLy]),
             new("/bac-giao-vien", "Bậc & lương", "luong", Roles: [Roles.Admin]),
             new("/phan-hoi-luong", "Phản hồi lương", "phanhoi", Roles: [Roles.Admin, Roles.QuanLy]),
@@ -134,6 +144,8 @@ else if (Auth.User is { } user)
         new("Hệ thống", "caidat",
         [
             new("/co-so", "Cơ sở", "coso", Roles: [Roles.Admin]),
+            new("/zalo-oa", "Zalo OA", "zalo", Roles: [Roles.Admin]),
+            new("/nhat-ky", "Nhật ký thao tác", "nhatky", Roles: [Roles.Admin]),
             new("/noi-quy", "Nội quy & Quy trình", "noiquy"),
         ]),
     ];
@@ -144,6 +156,12 @@ else if (Auth.User is { } user)
     private bool _moMenu;
     private bool _moDoiMatKhau;
     private bool _thuGon;
+    /// <summary>Đang rê chuột trên menu thu gọn: menu xổ tạm, đè lên nội dung.</summary>
+    private bool _reChuot;
+    private bool ThuGonHien => _thuGon && !_reChuot;
+
+    /// <summary>Thu gọn menu thì nội dung giãn hết chiều rộng màn hình thay vì giới hạn 1320px.</summary>
+    private string KhungNoiDung => _thuGon ? "container-fluid px-lg-4" : "container-xl";
     private readonly HashSet<string> _nhomMo = [];
 
     private bool DuocThay(NavItem n) => n.BatTat && !(n.AnVoiNguoiDay && Auth.LaChiNguoiDay) && (
@@ -163,9 +181,9 @@ else if (Auth.User is { } user)
 
     private async Task BamNhom(string ten)
     {
-        if (_thuGon)
+        if (ThuGonHien)
         {
-            // Đang thu gọn thì mở rộng menu và xổ nhóm vừa bấm.
+            // Đang thu gọn (không rê chuột, vd. màn cảm ứng) thì mở rộng menu và xổ nhóm vừa bấm.
             _nhomMo.Add(ten);
             await DoiThuGon();
         }
@@ -175,9 +193,30 @@ else if (Auth.User is { } user)
         }
     }
 
+    // Chế độ màu: "toi" (mặc định) | "sang".
+    private string _cheDo = "toi";
+    private IJSObjectReference? _jsGiaoDien;
+
+    private async Task<IJSObjectReference> JsGiaoDien() =>
+        _jsGiaoDien ??= await JS.InvokeAsync<IJSObjectReference>("import", "./_content/CodeDream.Ui/js/giao-dien.js");
+
+    private async Task ApGiaoDien()
+    {
+        try { await (await JsGiaoDien()).InvokeVoidAsync("dat", _cheDo); }
+        catch (JSException) { }
+    }
+
+    private Task DoiCheDo()
+    {
+        _cheDo = _cheDo == "toi" ? "sang" : "toi";
+        return ApGiaoDien();
+    }
+
     private async Task DoiThuGon()
     {
         _thuGon = !_thuGon;
+        // Vừa bấm thu gọn thì thu ngay, không xổ lại vì chuột còn trên menu.
+        _reChuot = false;
         try
         {
             await JS.InvokeVoidAsync("localStorage.setItem", KhoaThuGon, _thuGon ? "1" : "0");
@@ -190,11 +229,9 @@ else if (Auth.User is { } user)
         if (!firstRender) return;
         try
         {
-            if (await JS.InvokeAsync<string?>("localStorage.getItem", KhoaThuGon) == "1")
-            {
-                _thuGon = true;
-                StateHasChanged();
-            }
+            if (await JS.InvokeAsync<string?>("localStorage.getItem", KhoaThuGon) == "1") _thuGon = true;
+            _cheDo = await (await JsGiaoDien()).InvokeAsync<string>("doc") == "sang" ? "sang" : "toi";
+            StateHasChanged();
         }
         catch (JSException) { }
     }

@@ -41,6 +41,20 @@ else
                     @Row("SĐT học viên", Format.Gach(hv.SoDienThoai))
                     @Row("Email", Format.Gach(hv.Email))
                     @Row("TK oj.codedream", Format.Gach(hv.TaiKhoanOj))
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">TK web học code</div>
+                        <div class="datagrid-content">
+                            @Format.Gach(hv.TaiKhoanHocCode)
+                            @if (!string.IsNullOrEmpty(hv.MatKhauHocCode))
+                            {
+                                <span class="text-secondary"> · MK: @hv.MatKhauHocCode</span>
+                            }
+                            @if (Auth.CoQuyen(Modules.HocVien, Actions.Update))
+                            {
+                                <div><a href="" @onclick="CapLaiMatKhau" @onclick:preventDefault>@(hv.TaiKhoanHocCode is null ? "Cấp tài khoản" : "Cấp lại mật khẩu")</a></div>
+                            }
+                        </div>
+                    </div>
                     @Row("Ghi chú", Format.Gach(hv.GhiChu))
                 </div>
                 </div>
@@ -92,7 +106,7 @@ else
                         {
                             <Tr @key="g.Id">
                                 <Td Class="fw-medium">@Format.Gach(g.LopHoc?.Ten)</Td>
-                                <Td>@Format.Gach(g.LopHoc?.KhoaHoc?.Ten)</Td>
+                                <Td><KhoaTen Khoa="g.LopHoc?.KhoaHoc" /></Td>
                                 <Td>@Format.Ngay(g.NgayGhiDanh)</Td>
                                 <Td>@Format.Nhan(g.TrangThai)</Td>
                             </Tr>
@@ -233,6 +247,21 @@ else
         _tbBaoCao = soNguoiNhan > 0
             ? $"Đã gửi báo cáo tiến độ tới {soNguoiNhan} tài khoản."
             : "Học viên chưa có tài khoản phụ huynh nào liên kết nên chưa ai nhận được báo cáo.";
+    }
+
+    private sealed class KetQuaCapLai { public string? TaiKhoanHocCode { get; set; } public string? MatKhauHocCode { get; set; } }
+
+    private async Task CapLaiMatKhau()
+    {
+        if (_hv is null) return;
+        try
+        {
+            var r = await Api.Post<KetQuaCapLai>($"/hoc-vien/{Id}/tai-khoan-hoc-code");
+            _hv.TaiKhoanHocCode = r.Data?.TaiKhoanHocCode;
+            _hv.MatKhauHocCode = r.Data?.MatKhauHocCode;
+            await OnUpdated.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { _tbBaoCao = e.Message; }
     }
 
     private async Task SauKhiSua()

@@ -17,6 +17,9 @@ public class AppConfig
     public int JwtExpireHours { get; private init; } = 24;
     public string CorsOrigins { get; private init; } = "*";
 
+    /// <summary>Địa chỉ công khai của API (vd https://api.codedream.vn) cho callback/webhook Zalo; trống = lấy theo request.</summary>
+    public string PublicApiUrl { get; private init; } = "";
+
     public bool IsProduction => AppEnv == "production";
 
     /// <summary>Đọc file .env (nếu có) rồi trả về cấu hình. Production dùng biến môi trường thật.</summary>
@@ -36,6 +39,7 @@ public class AppConfig
             JwtSecret = Env("JWT_SECRET", SecretMacDinh),
             JwtExpireHours = int.TryParse(Environment.GetEnvironmentVariable("JWT_EXPIRE_HOURS"), out var h) ? h : 24,
             CorsOrigins = Env("CORS_ORIGINS", "*"),
+            PublicApiUrl = Env("PUBLIC_API_URL", "").TrimEnd('/'),
         };
         if (cfg.IsProduction && cfg.JwtSecret == SecretMacDinh)
             throw new InvalidOperationException("Phải đặt JWT_SECRET riêng khi chạy production");

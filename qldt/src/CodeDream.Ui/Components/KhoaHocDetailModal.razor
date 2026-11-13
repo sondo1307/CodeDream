@@ -55,12 +55,8 @@
         {
             <div>
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    <h2 class="h3 mb-0">@Khoa.Ten</h2>
+                    <h2 class="h3 mb-0"><KhoaTen Khoa="Khoa" /></h2>
                     <Badge Tt="@(Khoa.KichHoat == true ? "active" : "locked")" />
-                    @if (!string.IsNullOrEmpty(Khoa.Mau))
-                    {
-                        <span class="mau-cham" style="@($"background:{Khoa.Mau}")" title="Màu trên lịch"></span>
-                    }
                 </div>
                 <Card Class="mb-3">
                     <div class="datagrid">

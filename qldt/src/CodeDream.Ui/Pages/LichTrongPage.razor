@@ -1,0 +1,234 @@
+@page "/lich-trong"
+
+<div>
+    <PageHeader Title="Tìm giáo viên trống" Subtitle="Chọn thứ và khung giờ của lớp định mở để xem giáo viên nào chưa có lịch, phòng nào đang dùng." />
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-lg-auto">
+                    <label class="form-label">Thứ trong tuần</label>
+                    <div class="btn-group flex-wrap" role="group" aria-label="Thứ trong tuần">
+                        @for (var t = 1; t <= 7; t++)
+                        {
+                            var thu = t;
+                            <button type="button" class="btn @(_thu.Contains(thu) ? "btn-primary" : "btn-outline-secondary")"
+                                    aria-pressed="@(_thu.Contains(thu) ? "true" : "false")" @onclick="() => DoiThu(thu)">@ThuNgan(thu)</button>
+                        }
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 col-lg-auto">
+                    <Input Label="Từ giờ" Type="time" @bind-Value="_bd" />
+                </div>
+                <div class="col-6 col-sm-3 col-lg-auto">
+                    <Input Label="Đến giờ" Type="time" @bind-Value="_kt" />
+                </div>
+                <div class="col-6 col-sm-3 col-lg-auto">
+                    <Input Label="Bắt đầu từ ngày" Type="date" @bind-Value="_tu" />
+                </div>
+                <div class="col-6 col-sm-3 col-lg-auto">
+                    <Select Label="Trong" @bind-Value="_soTuan">
+                        <option value="4">4 tuần</option>
+                        <option value="8">8 tuần</option>
+                        <option value="12">12 tuần</option>
+                        <option value="16">16 tuần</option>
+                        <option value="26">26 tuần</option>
+                    </Select>
+                </div>
+                <div class="col-12 col-lg-auto">
+                    <Button OnClick="Tim" Disabled="@(_dangTai || _thu.Count == 0)"><Icon Name="search" /> @(_dangTai ? "Đang tìm..." : "Tìm")</Button>
+                </div>
+            </div>
+            <div class="mt-3 d-flex flex-wrap gap-2 align-items-center">
+                <span class="text-secondary small">Khung hay dùng:</span>
+                @foreach (var (bd, kt) in KhungMau)
+                {
+                    <button type="button" class="btn btn-sm @(_bd == bd && _kt == kt ? "btn-secondary" : "btn-outline-secondary")" @onclick="() => ChonKhung(bd, kt)">@bd–@kt</button>
+                }
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(_loi))
+    {
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
+    }
+
+    @if (_dangTai && _kq is null)
+    {
+        <Spinner />
+    }
+    else if (_kq is not null)
+    {
+        var trong = _kq.GiaoViens.Where(g => g.Trong).ToList();
+        var trung = _kq.GiaoViens.Where(g => !g.Trong).ToList();
+        <p class="text-secondary">
+            @string.Join(", ", _kq.Thu.Select(Format.TenThu)) · @_kq.GioBatDau–@_kq.GioKetThuc ·
+            từ @_kq.TuNgay.ToString("dd/MM/yyyy") đến @_kq.DenNgay.ToString("dd/MM/yyyy")
+        </p>
+        <div class="row g-3">
+            <div class="col-12 col-xl-7">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><span class="badge bg-green-lt me-2">@trong.Count</span>Giáo viên trống</h3>
+                    </div>
+                    @if (trong.Count == 0)
+                    {
+                        <div class="card-body"><EmptyState>Không có giáo viên nào trống ở khung giờ này.</EmptyState></div>
+                    }
+                    else
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var g in trong)
+                            {
+                                <div class="list-group-item d-flex align-items-center gap-3" @key="g.Id">
+                                    <span class="avatar avatar-sm bg-green-lt">@VietTat(g.HoTen)</span>
+                                    <div class="flex-fill min-w-0">
+                                        <a href="giao-vien/@g.Id" class="fw-medium text-reset">@g.HoTen</a>
+                                        <div class="text-secondary small">
+                                            @(g.Bac ?? "Chưa xếp bậc") · @g.SoLopDangDay lớp đang dạy · @g.BuoiMoiTuan.ToString("0.#") buổi/tuần
+                                            @if (!string.IsNullOrEmpty(g.SoDienThoai))
+                                            {
+                                                <span> · @g.SoDienThoai</span>
+                                            }
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-primary text-nowrap" @onclick="() => XepLop(g.Id)"><Icon Name="plus" /> Xếp lớp</button>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-12 col-xl-5">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h3 class="card-title"><span class="badge bg-red-lt me-2">@trung.Count</span>Đã có lịch</h3>
+                    </div>
+                    @if (trung.Count == 0)
+                    {
+                        <div class="card-body text-secondary">Mọi giáo viên đều trống.</div>
+                    }
+                    else
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var g in trung)
+                            {
+                                <div class="list-group-item" @key="g.Id">
+                                    <div class="d-flex justify-content-between gap-2">
+                                        <a href="giao-vien/@g.Id" class="fw-medium text-reset">@g.HoTen</a>
+                                        <span class="text-secondary small text-nowrap">@g.BuoiMoiTuan.ToString("0.#") buổi/tuần</span>
+                                    </div>
+                                    <ul class="list-unstyled small mb-0 mt-1">
+                                        @foreach (var t in g.Trung)
+                                        {
+                                            <li class="d-flex flex-wrap gap-1 align-items-center">
+                                                <a href="lop-hoc/@t.LopHocId" class="text-reset"><KhoaTen Ten="@t.TenLop" Mau="@t.KhoaHocMau" /></a>
+                                                <span class="text-secondary">· @ThuNgan(t.Thu) @t.Gio@(t.SoBuoi > 0 ? $" · {t.SoBuoi} buổi" : " · theo lịch tuần")</span>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3 class="card-title">Phòng đang dùng</h3></div>
+                    @if (_kq.PhongBan.Count == 0)
+                    {
+                        <div class="card-body text-secondary">Không phòng nào bận ở khung giờ này.</div>
+                    }
+                    else
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var p in _kq.PhongBan)
+                            {
+                                <div class="list-group-item" @key="p.Phong">
+                                    <div class="fw-medium">Phòng @p.Phong</div>
+                                    <div class="small text-secondary">@string.Join("; ", p.Lops.Select(l => $"{l.TenLop} ({ThuNgan(l.Thu)} {l.Gio})"))</div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <TaoLopModal Open="_moTao" OnClose="() => _moTao = false" OnDone="Tim"
+                 GiaoVienGoiY="_gvChon" LichGoiY="LichChon" NgayGoiY="@_tu" />
+</div>
+
+@code {
+    private static readonly (string, string)[] KhungMau =
+        [("08:00", "09:30"), ("09:45", "11:15"), ("14:00", "15:30"), ("15:45", "17:15"), ("18:00", "19:30"), ("19:45", "21:15")];
+
+    private readonly SortedSet<int> _thu = [];
+    private string _bd = "18:00";
+    private string _kt = "19:30";
+    private string _tu = Format.NgayInput(DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7)));
+    private string _soTuan = "8";
+    private KetQuaLichTrong? _kq;
+    private bool _dangTai;
+    private string _loi = "";
+    private bool _moTao;
+    private Guid? _gvChon;
+
+    private List<KhungLich> LichChon => _thu.Select(t => new KhungLich { Thu = t, GioBatDau = _bd, GioKetThuc = _kt }).ToList();
+
+    protected override void OnInitialized()
+    {
+        if (!Auth.CoVaiTro(Roles.Admin) && !Auth.CoVaiTro(Roles.QuanLy)) Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+    }
+
+    private static string ThuNgan(int t) => t == 7 ? "CN" : $"T{t + 1}";
+
+    private static string VietTat(string ten)
+    {
+        var tu = ten.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return tu.Length == 0 ? "?" : tu[^1][..1].ToUpperInvariant();
+    }
+
+    private void DoiThu(int t)
+    {
+        if (!_thu.Remove(t)) _thu.Add(t);
+    }
+
+    private Task ChonKhung(string bd, string kt)
+    {
+        _bd = bd;
+        _kt = kt;
+        return _thu.Count > 0 ? Tim() : Task.CompletedTask;
+    }
+
+    private async Task Tim()
+    {
+        _loi = "";
+        if (_thu.Count == 0)
+        {
+            _loi = "Chọn ít nhất một thứ.";
+            return;
+        }
+        _dangTai = true;
+        try
+        {
+            _kq = (await Api.Get<KetQuaLichTrong>("/lich-trong" + ApiClient.Qs(
+                ("thu", string.Join(',', _thu)), ("bd", _bd), ("kt", _kt), ("tu", _tu), ("so_tuan", _soTuan)))).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tra được lịch trống.";
+        }
+        finally
+        {
+            _dangTai = false;
+        }
+    }
+
+    private void XepLop(Guid gv)
+    {
+        _gvChon = gv;
+        _moTao = true;
+    }
+}

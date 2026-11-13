@@ -35,6 +35,8 @@ public class HocVienService(AppDb db)
         // Bố/mẹ nhập trực tiếp cùng hồ sơ.
         await UpsertPhuHuynh(hv, "bo", input.BoHoTen ?? "", input.BoSdt ?? "", loi);
         await UpsertPhuHuynh(hv, "me", input.MeHoTen ?? "", input.MeSdt ?? "", loi);
+        // Vào trung tâm là có tài khoản web học code ngay, không cần chờ thầy cô tạo.
+        await TaiKhoanHocSinh.Cap(db, hv);
         await tx.CommitAsync();
         return await LayTheoId(hv.Id);
     }

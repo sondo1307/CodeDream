@@ -1,0 +1,243 @@
+@page "/nhat-ky"
+@inject IJSRuntime JS
+@using System.Text.Json
+
+<div>
+    <PageHeader Title="Nhật ký thao tác" Subtitle="Ai đã tạo, sửa, xóa dữ liệu gì và lúc nào. Mỗi dòng mở ra để xem giá trị cũ → mới." />
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row g-2 align-items-end">
+                <div class="col-12 col-md-3">
+                    <label class="form-label">Tìm</label>
+                    <input class="form-control" placeholder="Tên đối tượng hoặc người thao tác" @bind="_tim" @bind:event="oninput" @onkeydown="PhimTim" />
+                </div>
+                <div class="col-6 col-md-2">
+                    <Select Label="Người thao tác" Value="@_nguoi" ValueChanged="v => DoiLoc(() => _nguoi = v)">
+                        <option value="">Tất cả</option>
+                        @foreach (var u in _nguois)
+                        {
+                            <option @key="u.Id" value="@u.Id">@u.HoTen</option>
+                        }
+                    </Select>
+                </div>
+                <div class="col-6 col-md-2">
+                    <Select Label="Dữ liệu" Value="@_bang" ValueChanged="v => DoiLoc(() => _bang = v)">
+                        <option value="">Tất cả</option>
+                        @foreach (var (ma, ten) in NhanNhatKy.Bang.OrderBy(x => x.Value))
+                        {
+                            <option value="@ma">@ten</option>
+                        }
+                    </Select>
+                </div>
+                <div class="col-4 col-md-1">
+                    <Select Label="Hành động" Value="@_hanhDong" ValueChanged="v => DoiLoc(() => _hanhDong = v)">
+                        <option value="">Tất cả</option>
+                        <option value="tao">Tạo</option>
+                        <option value="sua">Sửa</option>
+                        <option value="xoa">Xóa</option>
+                    </Select>
+                </div>
+                <div class="col-4 col-md-2">
+                    <Input Label="Từ ngày" Type="date" Value="@_tu" ValueChanged="v => DoiLoc(() => _tu = v)" />
+                </div>
+                <div class="col-4 col-md-2">
+                    <Input Label="Đến ngày" Type="date" Value="@_den" ValueChanged="v => DoiLoc(() => _den = v)" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(_loi))
+    {
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
+    }
+
+    @if (_loading && _trang is null)
+    {
+        <Spinner />
+    }
+    else if (_trang is null || _trang.Ds.Count == 0)
+    {
+        <EmptyState>Chưa có thao tác nào khớp bộ lọc.</EmptyState>
+    }
+    else
+    {
+        <div class="card">
+            <div class="table-responsive">
+                <table class="table table-vcenter card-table bang-thang-cot" style="min-width:900px">
+                    <colgroup>
+                        <col style="width:14%" /><col style="width:16%" /><col style="width:9%" /><col style="width:14%" /><col style="width:47%" />
+                    </colgroup>
+                    <thead>
+                        <tr><th>Thời gian</th><th>Người</th><th>Hành động</th><th>Dữ liệu</th><th>Đối tượng / thay đổi</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var d in _trang.Ds)
+                        {
+                            var mo = _mo.Contains(d.Id);
+                            var soTruong = d.ThayDoi?.Count ?? 0;
+                            <tr @key="d.Id" class="@(soTruong > 0 ? "cursor-pointer" : "")" @onclick="() => DoiMo(d.Id)">
+                                <td class="text-nowrap">@Format.NgayGio(d.CreatedAt)</td>
+                                <td>@(d.TenNguoi ?? "—")</td>
+                                <td><span class="badge @MauHanhDong(d.HanhDong)">@NhanNhatKy.HanhDong.GetValueOrDefault(d.HanhDong, d.HanhDong)</span></td>
+                                <td>@NhanNhatKy.Bang.GetValueOrDefault(d.Bang, d.Bang)</td>
+                                <td>
+                                    <div class="d-flex justify-content-between gap-2">
+                                        <span class="fw-medium">@(d.TenDoiTuong ?? _trang.TenTheoId.GetValueOrDefault(d.DoiTuongId) ?? "—")</span>
+                                        @if (soTruong > 0)
+                                        {
+                                            <span class="text-secondary small text-nowrap">@soTruong trường @(mo ? "▴" : "▾")</span>
+                                        }
+                                    </div>
+                                    @if (!mo && soTruong > 0)
+                                    {
+                                        <div class="text-secondary small text-truncate">@string.Join(", ", d.ThayDoi!.Keys.Select(TenCot))</div>
+                                    }
+                                    @if (mo && d.ThayDoi is not null)
+                                    {
+                                        <div @onclick:stopPropagation="true">
+                                        <table class="table table-sm mb-0 mt-2 nhat-ky-chi-tiet">
+                                            <tbody>
+                                                @foreach (var (cot, gt) in d.ThayDoi)
+                                                {
+                                                    <tr>
+                                                        <td class="text-secondary" style="width:30%">@TenCot(cot)</td>
+                                                        @if (d.HanhDong == "sua")
+                                                        {
+                                                            <td><del class="text-danger">@Gia(cot, gt.ElementAtOrDefault(0))</del></td>
+                                                            <td><span class="text-success">@Gia(cot, gt.ElementAtOrDefault(1))</span></td>
+                                                        }
+                                                        else
+                                                        {
+                                                            <td colspan="2">@Gia(cot, gt.ElementAtOrDefault(1))</td>
+                                                        }
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                        <div class="text-secondary small mt-1">@d.DuongDan@(d.Ip is null ? "" : $" · IP {d.Ip}")</div>
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <Pagination Trang="_p" KichThuoc="_kichThuoc" Tong="_trang.Tong" OnChange="DoiTrang" KichThuocChanged="DoiSoDong" />
+    }
+</div>
+
+@code {
+    private int _kichThuoc = SoDongTrang.MacDinh;
+    private NhatKyTrang? _trang;
+    private List<NguoiDung> _nguois = [];
+    private readonly HashSet<Guid> _mo = [];
+    private bool _loading = true;
+    private string _loi = "";
+    private int _p = 1;
+    private string _tim = "";
+    private string _nguoi = "";
+    private string _bang = "";
+    private string _hanhDong = "";
+    private string _tu = "";
+    private string _den = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Auth.CoVaiTro(Roles.Admin))
+        {
+            Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+            return;
+        }
+        _kichThuoc = await SoDongTrang.Doc(JS);
+        _nguois = (await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien") ?? []).OrderBy(u => u.HoTen).ToList();
+        await Tai();
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        _loi = "";
+        try
+        {
+            _trang = (await Api.Get<NhatKyTrang>("/nhat-ky" + ApiClient.Qs(
+                ("tim", _tim.Trim()), ("nguoi_id", _nguoi), ("bang", _bang), ("hanh_dong", _hanhDong),
+                ("tu", _tu), ("den", _den), ("trang", _p), ("kich_thuoc", _kichThuoc)))).Data;
+            _mo.Clear();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được nhật ký.";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private Task DoiLoc(Action dat)
+    {
+        dat();
+        _p = 1;
+        return Tai();
+    }
+
+    private Task PhimTim(KeyboardEventArgs e) => e.Key == "Enter" ? DoiLoc(() => { }) : Task.CompletedTask;
+
+    private Task DoiTrang(int p)
+    {
+        _p = p;
+        return Tai();
+    }
+
+    private Task DoiSoDong(int n)
+    {
+        _kichThuoc = n;
+        _p = 1;
+        return Tai();
+    }
+
+    private void DoiMo(Guid id)
+    {
+        if (!_mo.Remove(id)) _mo.Add(id);
+    }
+
+    private static string MauHanhDong(string h) => h switch
+    {
+        "tao" => "bg-green-lt",
+        "xoa" => "bg-red-lt",
+        _ => "bg-blue-lt",
+    };
+
+    private static string TenCot(string cot) => NhanNhatKy.Cot.GetValueOrDefault(cot, cot.Replace('_', ' '));
+
+    private string Gia(string cot, JsonElement v)
+    {
+        switch (v.ValueKind)
+        {
+            case JsonValueKind.Undefined or JsonValueKind.Null:
+                return "∅";
+            case JsonValueKind.True:
+                return "Có";
+            case JsonValueKind.False:
+                return "Không";
+            case JsonValueKind.String:
+                var s = v.GetString() ?? "";
+                if (s == "") return "(trống)";
+                if (Guid.TryParse(s, out var g)) return _trang?.TenTheoId.GetValueOrDefault(g) ?? s[..8] + "…";
+                if (DateTimeOffset.TryParse(s, out var t) && s.Length >= 19 && s[4] == '-')
+                    return Format.NgayGio(t.ToOffset(TimeSpan.FromHours(7)));
+                return cot is "trang_thai" ? Format.Nhan(s) : s;
+            case JsonValueKind.Array when cot == "lich":
+                return string.Join(", ", v.EnumerateArray().Select(k =>
+                    $"{Format.TenThu(k.TryGetProperty("thu", out var th) ? th.GetInt32() : 0)} {Chuoi(k, "gio_bat_dau")}–{Chuoi(k, "gio_ket_thuc")}"));
+            default:
+                return v.GetRawText();
+        }
+    }
+
+    private static string Chuoi(JsonElement e, string ten) => e.TryGetProperty(ten, out var v) ? v.GetString() ?? "" : "";
+}

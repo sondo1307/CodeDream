@@ -38,7 +38,7 @@
                 {
                     <Tr @key="kh.Id" OnClick="() => _chiTiet = kh">
                         <Td Class="fw-medium">
-                            <span class="mau-cham me-2" style="@($"background:{kh.Mau ?? "#e5e7eb"}")"></span>@kh.Ten
+                            <KhoaTen Khoa="kh" />
                         </Td>
                         <Td>@Format.Gach(kh.Mon)</Td>
                         <Td>@Format.Gach(kh.CapDo)</Td>

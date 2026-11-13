@@ -266,6 +266,20 @@ public static class CauHinhMa
     /// <summary>Số lớp đang hoạt động tối đa một quản lý phụ trách.</summary>
     public const string SoLopToiDaMoiQl = "so_lop_toi_da_moi_ql";
     public const int SoLopToiDaMoiQlMacDinh = 15;
+
+    // Zalo OA: thông tin app (admin nhập), token (tự cập nhật khi kết nối/làm mới), tùy chọn gửi.
+    public const string ZaloAppId = "zalo_app_id";
+    public const string ZaloAppSecret = "zalo_app_secret";
+    public const string ZaloOaSecret = "zalo_oa_secret";
+    public const string ZaloAccessToken = "zalo_access_token";
+    public const string ZaloRefreshToken = "zalo_refresh_token";
+    public const string ZaloHetHan = "zalo_het_han";
+    public const string ZaloOaId = "zalo_oa_id";
+    public const string ZaloOaTen = "zalo_oa_ten";
+    public const string ZaloPkce = "zalo_pkce";
+
+    /// <summary>Danh sách loại thông báo (LoaiThongBao) được gửi kèm qua Zalo, cách nhau dấu phẩy.</summary>
+    public const string ZaloLoaiGui = "zalo_loai_gui";
 }
 
 /// <summary>Quy định xin nghỉ của giáo viên (Nội quy mục 2).</summary>
@@ -374,4 +388,48 @@ public class DanhGiaBuoi : Base
     public string? GhiChuCskh { get; set; }
 
     public Guid? NguoiGhiId { get; set; }
+}
+
+/// <summary>Hành động ghi trong nhật ký thao tác.</summary>
+public static class HanhDongNhatKy
+{
+    public const string Tao = "tao";
+    public const string Sua = "sua";
+    public const string Xoa = "xoa";
+}
+
+/// <summary>
+/// Nhật ký thao tác: mỗi bản ghi bị tạo/sửa/xóa qua API (người đã đăng nhập) sinh một dòng,
+/// kèm các trường thay đổi (cũ → mới). Ghi tự động trong <c>AppDb.SaveChanges</c>.
+/// </summary>
+public class NhatKyThaoTac : Base
+{
+    public Guid? NguoiDungId { get; set; }
+    public string? TenNguoi { get; set; }
+    public string HanhDong { get; set; } = "";
+
+    /// <summary>Tên bảng (vd lop_hoc).</summary>
+    public string Bang { get; set; } = "";
+
+    public Guid DoiTuongId { get; set; }
+    public string? TenDoiTuong { get; set; }
+
+    /// <summary>jsonb: { "ten_truong": [cũ, mới] } (tạo: [null, mới]).</summary>
+    public string? ThayDoi { get; set; }
+
+    /// <summary>"PUT /api/v1/lop-hoc/…" — request sinh ra thay đổi.</summary>
+    public string? DuongDan { get; set; }
+
+    public string? Ip { get; set; }
+}
+
+/// <summary>Tin nhắn đã gửi (hoặc gửi lỗi) qua Zalo OA.</summary>
+public class ZaloTinNhan : Base
+{
+    public Guid? PhuHuynhId { get; set; }
+    public string ZaloUserId { get; set; } = "";
+    public string Loai { get; set; } = "";
+    public string NoiDung { get; set; } = "";
+    public bool ThanhCong { get; set; }
+    public string? Loi { get; set; }
 }

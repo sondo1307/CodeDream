@@ -47,7 +47,7 @@
                     <div class="accordion-header">
                         <button type="button" class="accordion-button @(mo ? "" : "collapsed")" aria-expanded="@(mo ? "true" : "false")" @onclick="() => DoiMo(n.Id)">
                             <Icon Name="chevron" Class="@(mo ? "khoa-mo me-2" : "me-2")" />
-                            <span class="fw-medium">@n.Ten</span>
+                            <KhoaTen Ten="@n.Ten" Mau="@n.Mau" Class="fw-medium" />
                             <span class="badge bg-secondary-lt ms-2">@n.Lops.Count lớp</span>
                         </button>
                     </div>
@@ -55,7 +55,11 @@
                     {
                         <div class="accordion-collapse collapse show">
                             <div class="table-responsive">
-                                <table class="table table-vcenter card-table">
+                                <table class="table table-vcenter card-table bang-thang-cot" style="min-width:1100px">
+                                    <colgroup>
+                                        <col style="width:24%" /><col style="width:12%" /><col style="width:12%" /><col style="width:12%" />
+                                        <col style="width:8%" /><col style="width:8%" /><col style="width:14%" /><col style="width:10%" />
+                                    </colgroup>
                                     <thead>
                                         <tr>
                                             <SortTh Label="Tên lớp" Cot="ten" Sort="_sort" OnChange="s => _sort = s" />
@@ -117,7 +121,7 @@
 
     private bool DangLoc => _loc.Values.Any(v => v != "");
 
-    private sealed record NhomKhoa(Guid Id, string Ten, List<LopHoc> Lops);
+    private sealed record NhomKhoa(Guid Id, string Ten, string? Mau, List<LopHoc> Lops);
 
     private bool _ketThuc;
 
@@ -131,10 +135,11 @@
         get
         {
             var theoKhoa = LocCot.Ap(DsTab, Cots, _loc).GroupBy(l => l.KhoaHocId).ToDictionary(g => g.Key, g => g.ToList());
-            var ten = _ds.Select(l => l.KhoaHoc).OfType<KhoaHoc>().Concat(_khoas).DistinctBy(k => k.Id).ToDictionary(k => k.Id, k => k.Ten);
+            var khoa = _ds.Select(l => l.KhoaHoc).OfType<KhoaHoc>().Concat(_khoas).DistinctBy(k => k.Id).ToDictionary(k => k.Id);
             // Chỉ hiện khóa có lớp trong tab đang xem; khóa chưa có lớp thì ẩn.
             return theoKhoa.Keys
-                .Select(id => new NhomKhoa(id, ten.GetValueOrDefault(id, "Khóa đã xóa"), theoKhoa.GetValueOrDefault(id, [])))
+                .Select(id => new NhomKhoa(id, khoa.GetValueOrDefault(id)?.Ten ?? "Khóa đã xóa", khoa.GetValueOrDefault(id)?.Mau,
+                    theoKhoa.GetValueOrDefault(id, [])))
                 .OrderBy(n => SapXep.Chu(n.Ten)).ToList();
         }
     }

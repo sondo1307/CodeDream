@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CodeDream.Api.Services;
 
-public class ThongBaoService(AppDb db, ILogger<ThongBaoService>? log = null)
+public class ThongBaoService(AppDb db, ILogger<ThongBaoService>? log = null, ZaloService? zalo = null)
 {
     /// <summary>Tạo thông báo cho một người dùng và đẩy push FCM (giai đoạn đầu: stub log).</summary>
     public async Task<ThongBao> Gui(Guid nguoiNhanId, string loai, string tieuDe, string noiDung, object? duLieu)
@@ -61,6 +61,9 @@ public class ThongBaoService(AppDb db, ILogger<ThongBaoService>? log = null)
             }
             catch (DbUpdateException) { }
         }
+
+        // Gửi kèm qua Zalo OA cho phụ huynh đã liên kết (kể cả phụ huynh chưa có tài khoản app).
+        if (zalo is not null) await zalo.GuiChoPhuHuynhCuaHocVien(hocVienId, loai, tieuDe, noiDung);
         return dem;
     }
 

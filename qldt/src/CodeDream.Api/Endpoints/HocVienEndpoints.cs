@@ -1,3 +1,4 @@
+using CodeDream.Api.Data;
 using CodeDream.Api.Infrastructure;
 using CodeDream.Api.Services;
 using CodeDream.Shared.Dtos;
@@ -49,6 +50,17 @@ public static class HocVienEndpoints
             var id = c.RouteId();
             return Api.Ok(await svc.CapNhat(id, await c.Body<CapNhatHocVienInput>()));
         }).Can(Modules.HocVien, Actions.Update);
+
+        // Tài khoản web học code: tự cấp khi tạo học viên; đây là cấp lại mật khẩu và cấp bù cho học viên cũ.
+        hv.MapPost("/{id}/tai-khoan-hoc-code", async (HttpContext c, AppDb db) =>
+        {
+            var x = await TaiKhoanHocSinh.DatLaiMatKhau(db, c.RouteId());
+            return Api.Ok(new { x.TaiKhoanHocCode, x.MatKhauHocCode });
+        }).Can(Modules.HocVien, Actions.Update);
+
+        hv.MapPost("/tai-khoan-hoc-code/cap-bu", async (AppDb db) =>
+            Api.Ok(new { so_tai_khoan_moi = await TaiKhoanHocSinh.CapBu(db) }))
+            .Can(Modules.HocVien, Actions.Update);
 
         hv.MapDelete("/{id}", async (HttpContext c, HocVienService svc) =>
         {

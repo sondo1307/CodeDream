@@ -27,5 +27,9 @@ public static class Routes
         api.MapBacGiaoVien();
         api.MapGiamSat();
         api.MapPhanBoQuanLy();
+        api.MapTichHopHocCode();
+        api.MapNhatKy();
+        api.MapLichTrong();
+        api.MapZalo();
     }
 }

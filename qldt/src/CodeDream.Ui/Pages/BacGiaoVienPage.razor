@@ -30,7 +30,7 @@
                     <Th Class="text-end">Đơn giá</Th>
                     <Th>Tính theo</Th>
                     <Th Class="text-end">Số giáo viên</Th>
-                    <Th></Th>
+                    <Th Class="cot-thao-tac"></Th>
                 </tr>
             </Head>
             <ChildContent>
@@ -41,10 +41,10 @@
                         <Td Class="@(b.DonGia > 0 ? "text-end text-nowrap" : "text-end text-nowrap text-red")">@Format.Tien(b.DonGia)</Td>
                         <Td>Mỗi @DonViLuong.Nhan(b.DonVi)</Td>
                         <Td Class="text-end">@b.SoGiaoVien</Td>
-                        <Td Class="text-end">
+                        <Td Class="cot-thao-tac">
                             <div class="btn-list justify-content-end flex-nowrap">
-                                <Button Variant="secondary" Class="btn-sm" OnClick="() => MoSua(b)">Sửa</Button>
-                                <Button Variant="danger" Class="btn-sm" OnClick="() => Xoa(b)">Xóa</Button>
+                                <NutIcon Loai="sua" OnClick="() => MoSua(b)" />
+                                <NutIcon Loai="xoa" OnClick="() => Xoa(b)" />
                             </div>
                         </Td>
                     </tr>

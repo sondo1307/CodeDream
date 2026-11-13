@@ -1,0 +1,26 @@
+@* Tên khóa học luôn đi kèm chấm màu của khóa (màu trên lịch). *@
+@if (string.IsNullOrEmpty(TenHien))
+{
+    @("—")
+}
+else
+{
+    <span class="d-inline-flex align-items-center @Class">
+        <span class="mau-cham flex-shrink-0 me-2" style="@($"background:{(string.IsNullOrEmpty(MauHien) ? MacDinh : MauHien)}")"></span>
+        <span>@TenHien</span>
+    </span>
+}
+
+@code {
+    public const string MacDinh = "#e5e7eb";
+
+    [Parameter] public string? Ten { get; set; }
+    [Parameter] public string? Mau { get; set; }
+    [Parameter] public string? Class { get; set; }
+
+    /// <summary>Tiện cho chỗ có sẵn đối tượng khóa học; ưu tiên hơn Ten/Mau.</summary>
+    [Parameter] public KhoaHoc? Khoa { get; set; }
+
+    private string? TenHien => Khoa?.Ten ?? Ten;
+    private string? MauHien => Khoa?.Mau ?? Mau;
+}

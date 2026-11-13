@@ -29,7 +29,7 @@
                     <Th>Mã</Th>
                     <Th>Tên cơ sở</Th>
                     <Th>Trạng thái</Th>
-                    <Th></Th>
+                    <Th Class="cot-thao-tac"></Th>
                 </tr>
             </Head>
             <ChildContent>
@@ -39,10 +39,10 @@
                         <Td Class="text-nowrap">@c.Ma</Td>
                         <Td Class="fw-medium">@c.Ten</Td>
                         <Td><Badge Tt="@(c.KichHoat == true ? "active" : "locked")" /></Td>
-                        <Td Class="text-end">
+                        <Td Class="cot-thao-tac">
                             <div class="btn-list justify-content-end flex-nowrap">
-                                <Button Variant="secondary" Class="btn-sm" OnClick="() => MoSua(c)">Sửa</Button>
-                                <Button Variant="danger" Class="btn-sm" OnClick="() => Xoa(c)">Xóa</Button>
+                                <NutIcon Loai="sua" OnClick="() => MoSua(c)" />
+                                <NutIcon Loai="xoa" OnClick="() => Xoa(c)" />
                             </div>
                         </Td>
                     </tr>

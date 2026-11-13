@@ -13,6 +13,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls($"http://0.0.0.0:{cfg.AppPort}");
 builder.Services.AddSingleton(cfg);
 builder.Services.AddSingleton<TokenService>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddHttpClient();
 builder.Services.AddDbContext<AppDb>(o => o.UseNpgsql(cfg.ConnectionString()));
 builder.Services.ConfigureHttpJsonOptions(o => CodeDream.Shared.Json.Apply(o.SerializerOptions));
 builder.Services.AddCors(o => o.AddDefaultPolicy(p =>

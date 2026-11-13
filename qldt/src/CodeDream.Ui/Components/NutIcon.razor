@@ -1,0 +1,15 @@
+@* Nút thao tác chỉ có icon trong bảng (Sửa = bút chì, Xóa = thùng rác đỏ); chữ hiện khi rê chuột. *@
+<button type="button" class="btn btn-icon btn-sm @(Loai == "xoa" ? "btn-ghost-danger" : "btn-ghost-secondary")"
+        title="@Nhan" aria-label="@Nhan" disabled="@Disabled" @onclick="OnClick" @onclick:stopPropagation="true">
+    <Icon Name="@Loai" />
+</button>
+
+@code {
+    /// <summary>sua | xoa</summary>
+    [Parameter, EditorRequired] public string Loai { get; set; } = "sua";
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+
+    private string Nhan => Title ?? (Loai == "xoa" ? "Xóa" : "Sửa");
+}

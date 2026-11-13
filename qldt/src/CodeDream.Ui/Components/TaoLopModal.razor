@@ -24,11 +24,21 @@
             <div class="col-12 col-sm-6">
                 <Select Label="Giáo viên dạy" @bind-Value="_giaoVienId">
                     <option value="">— Chưa gán —</option>
-                    @foreach (var g in _gvs)
+                    @foreach (var g in GvTheoTrong)
                     {
-                        <option @key="g.Id" value="@g.Id">@g.HoTen</option>
+                        <option @key="g.Id" value="@g.Id">@g.HoTen@NhanTrong(g.Id)</option>
                     }
                 </Select>
+                @if (CoTraTrong)
+                {
+                    <button type="button" class="btn btn-link btn-sm px-0" disabled="@_dangTra" @onclick="TraGvTrong">
+                        <Icon Name="lichtrong" /> @(_dangTra ? "Đang kiểm tra..." : _trung is null ? "Kiểm tra GV trống theo lịch tuần" : "Kiểm tra lại")
+                    </button>
+                }
+                @if (_trung is not null && Guid.TryParse(_giaoVienId, out var gvChon) && _trung.GetValueOrDefault(gvChon) is { Count: > 0 } ts)
+                {
+                    <div class="small text-danger">Trùng lịch: @string.Join("; ", ts.Select(t => $"{t.TenLop} ({Format.TenThu(t.Thu)} {t.Gio})"))</div>
+                }
             </div>
             <div class="col-12 col-sm-6">
                 <Select Label="Quản lý lớp" @bind-Value="_quanLyId">
@@ -126,6 +136,11 @@
     [Parameter] public EventCallback OnClose { get; set; }
     [Parameter] public EventCallback OnDone { get; set; }
 
+    /// <summary>Điền sẵn khi mở từ trang Tìm GV trống.</summary>
+    [Parameter] public Guid? GiaoVienGoiY { get; set; }
+    [Parameter] public List<KhungLich>? LichGoiY { get; set; }
+    [Parameter] public string? NgayGoiY { get; set; }
+
     private List<KhoaHoc> _khoas = [];
     private List<NguoiDung> _gvs = [];
     private List<NguoiDung> _qls = [];
@@ -161,7 +176,62 @@
         var moiMo = Open && !_daMo;
         _daMo = Open;
         if (!moiMo) return;
+        if (GiaoVienGoiY is { } gv) _giaoVienId = gv.ToString();
+        if (LichGoiY is { Count: > 0 })
+        {
+            _lich.Clear();
+            _lich.AddRange(LichGoiY.Select(k => new KhungLich { Thu = k.Thu, GioBatDau = k.GioBatDau, GioKetThuc = k.GioKetThuc }));
+        }
+        if (!string.IsNullOrEmpty(NgayGoiY)) _ngayBatDau = NgayGoiY;
+        _trung = null;
         await Task.WhenAll(TaiKhoa(), TaiGv(), TaiQl(), TaiTg(), TaiCoSo());
+    }
+
+    // Kiểm tra GV trống theo lịch tuần đang nhập (Admin/Quản lý).
+    private bool CoTraTrong => Auth.CoVaiTro(Roles.Admin) || Auth.CoVaiTro(Roles.QuanLy);
+    private Dictionary<Guid, List<TrungLich>>? _trung;
+    private bool _dangTra;
+
+    private IEnumerable<NguoiDung> GvTheoTrong => _trung is null ? _gvs
+        : _gvs.OrderBy(g => _trung.GetValueOrDefault(g.Id)?.Count ?? 0).ThenBy(g => g.HoTen);
+
+    private string NhanTrong(Guid id) => _trung is null ? "" : _trung.GetValueOrDefault(id) is { Count: > 0 } t ? $" — trùng {t.Count} lịch" : " — trống";
+
+    private async Task TraGvTrong()
+    {
+        _loi = "";
+        var khung = _lich.Where(k => k.Thu is >= 1 and <= 7 && k.GioBatDau != "" && k.GioKetThuc != "").ToList();
+        if (khung.Count == 0)
+        {
+            _loi = "Nhập lịch tuần trước khi kiểm tra.";
+            return;
+        }
+        _dangTra = true;
+        try
+        {
+            var kq = new Dictionary<Guid, List<TrungLich>>();
+            var tu = string.IsNullOrEmpty(_ngayBatDau) ? "" : _ngayBatDau;
+            foreach (var nhom in khung.GroupBy(k => (k.GioBatDau, k.GioKetThuc)))
+            {
+                var r = (await Api.Get<KetQuaLichTrong>("/lich-trong" + ApiClient.Qs(
+                    ("thu", string.Join(',', nhom.Select(k => k.Thu))), ("bd", nhom.Key.GioBatDau), ("kt", nhom.Key.GioKetThuc),
+                    ("tu", tu), ("so_tuan", 8)))).Data;
+                foreach (var g in r?.GiaoViens ?? [])
+                {
+                    if (!kq.TryGetValue(g.Id, out var ds)) kq[g.Id] = ds = [];
+                    ds.AddRange(g.Trung);
+                }
+            }
+            _trung = kq;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không kiểm tra được lịch trống.";
+        }
+        finally
+        {
+            _dangTra = false;
+        }
     }
 
     private async Task TaiKhoa() => _khoas = await Api.DsHoacNull<KhoaHoc>("/khoa-hoc") ?? _khoas;

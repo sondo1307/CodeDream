@@ -19,7 +19,8 @@ else
                 <div class="col">
                     <h2 class="page-title">@lop.Ten</h2>
                     <div class="text-secondary mt-1">
-                        @($"{lop.KhoaHoc?.Ten} · GV: {Hoac(lop.GiaoVien?.HoTen, "chưa gán")} · Trợ giảng: {Hoac(lop.TroGiang?.HoTen, "chưa gán")} · QL: {Hoac(lop.QuanLy?.HoTen, "chưa gán")} · Cơ sở: {Hoac(lop.CoSo?.Ten, "chưa gán")} · {Format.NhanBasicAdv(lop.LoaiGio)} · ")
+                        <KhoaTen Khoa="lop.KhoaHoc" />
+                        @($" · GV: {Hoac(lop.GiaoVien?.HoTen, "chưa gán")} · Trợ giảng: {Hoac(lop.TroGiang?.HoTen, "chưa gán")} · QL: {Hoac(lop.QuanLy?.HoTen, "chưa gán")} · Cơ sở: {Hoac(lop.CoSo?.Ten, "chưa gán")} · {Format.NhanBasicAdv(lop.LoaiGio)} · ")
                         @if (lop.HinhThuc == "online")
                         {
                             @("Online")
@@ -165,7 +166,7 @@ else
                 else
                 {
                     <Table>
-                        <Head><tr><Th>Học viên</Th><Th>Ngày ghi danh</Th><Th>Trạng thái</Th>@if (SuaGhiDanh) { <Th></Th> }</tr></Head>
+                        <Head><tr><Th>Học viên</Th><Th>Ngày ghi danh</Th><Th>Trạng thái</Th>@if (SuaGhiDanh) { <Th Class="cot-thao-tac"></Th> }</tr></Head>
                         <ChildContent>
                             @foreach (var g in _ghiDanhs)
                             {
@@ -175,7 +176,7 @@ else
                                     <Td><Badge Tt="@g.TrangThai" /></Td>
                                     @if (SuaGhiDanh)
                                     {
-                                        <Td Class="text-end">
+                                        <Td Class="cot-thao-tac">
                                             <div class="btn-list justify-content-end flex-nowrap">
                                                 <Button Variant="secondary" Class="btn-sm" OnClick="() => _chuyenLop = g">Chuyển lớp</Button>
                                                 <Button Variant="secondary" Class="btn-sm" OnClick="() => _doiTrangThai = g">Đổi trạng thái</Button>
@@ -278,7 +279,7 @@ else
         var lop = _lop!;
         <div class="table-responsive">
             <table class="table table-vcenter card-table">
-                <thead><tr><th>Thời gian</th><th>Phòng</th><th>Giáo viên</th><th>Nội dung</th><th>Tình trạng</th><th>Trạng thái</th><th></th></tr></thead>
+                <thead><tr><th>Thời gian</th><th>Phòng</th><th>Giáo viên</th><th>Nội dung</th><th>Tình trạng</th><th>Trạng thái</th><th class="cot-thao-tac"></th></tr></thead>
                 <tbody>
                     @foreach (var b in x.Ds)
                     {
@@ -305,11 +306,11 @@ else
                             @{ var tinhTrang = TinhTrangBuoi.Hieu(b); }
                             <td class="@($"text-nowrap {(TinhTrangBuoi.LaNghi(tinhTrang) ? "text-red" : "")}")">@TinhTrangBuoi.Nhan(tinhTrang)</td>
                             <td><Badge Tt="@b.TrangThai" /></td>
-                            <td class="text-end">
+                            <td class="cot-thao-tac">
                                 <div class="btn-list justify-content-end flex-nowrap">
                                     @if (SuaLop)
                                     {
-                                        <Button Variant="secondary" Class="btn-sm" OnClick="() => _suaBuoi = b">Sửa</Button>
+                                        <NutIcon Loai="sua" Title="Sửa buổi học" OnClick="() => _suaBuoi = b" />
                                     }
                                     @if (!DuocDay(b))
                                     {

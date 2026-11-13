@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-giao-dien="dropx">
 
 <head>
     <meta charset="utf-8" />
@@ -9,9 +9,21 @@
     <base href="/" />
     <link rel="preload" id="webassembly" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=vietnamese" />
     <link rel="stylesheet" href="_content/CodeDream.Ui/vendor/tabler/tabler.min.css" />
     <link rel="stylesheet" href="_content/CodeDream.Ui/theme.css" />
+    <link rel="stylesheet" href="_content/CodeDream.Ui/giao-dien-dropx.css" />
+    <script>
+        // Áp chế độ sáng/tối đã chọn trước khi vẽ trang (mặc định tối; xem _content/CodeDream.Ui/js/giao-dien.js).
+        (function () {
+            var cd = 'toi';
+            try {
+                cd = localStorage.getItem('cd_che_do_mau') || cd;
+                localStorage.removeItem('cd_giao_dien'); // khóa của nút đổi giao diện đã bỏ
+            } catch (e) { }
+            if (cd !== 'sang') document.documentElement.setAttribute('data-bs-theme', 'dark');
+        })();
+    </script>
     <link rel="icon" type="image/png" href="icon-192.png" />
     <script type="importmap"></script>
 </head>

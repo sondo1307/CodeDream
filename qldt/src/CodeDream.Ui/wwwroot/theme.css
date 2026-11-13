@@ -53,34 +53,48 @@ body {
   background: rgba(var(--tblr-primary-rgb), 0.04);
 }
 
+/* Thẻ buổi kiểu iCal: nền nhạt cùng màu khóa (đặc, để tầng trên che tầng dưới), vạch trái đậm, chữ màu đậm. */
 .lich-buoi {
   position: absolute;
   overflow: hidden;
-  padding: 2px 4px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 4px;
-  color: #fff;
-  font-size: 10px;
-  line-height: 1.25;
+  padding: 3px 5px 3px 7px;
+  border: 0;
+  border-inline-start: 3px solid var(--mau);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--mau) 18%, var(--tblr-bg-surface));
+  box-shadow: 0 0 0 1px var(--tblr-bg-surface);
+  color: color-mix(in srgb, var(--mau) 60%, #000);
+  font-size: 11.5px;
+  line-height: 1.3;
   text-align: left;
 }
 
 .lich-buoi:hover {
-  z-index: 10;
-  filter: brightness(0.95);
-  box-shadow: 0 0 0 2px var(--tblr-secondary);
+  z-index: 50 !important;
+  background: color-mix(in srgb, var(--mau) 28%, var(--tblr-bg-surface));
 }
-
-.lich-buoi-phong {
-  padding: 0 4px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.25);
-  line-height: 1;
+.lich-buoi-ten {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+/* Nhiều lớp cùng giờ làm thẻ quá hẹp: bỏ chữ, chỉ còn khối màu (rê chuột để xem chi tiết, bấm ngày để xem rộng). */
+.lich-buoi { container-type: inline-size; }
+@container (max-width: 56px) {
+  .lich-buoi-ten, .lich-buoi-gio, .lich-buoi-gv { display: none; }
+}
+.lich-buoi-gio {
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .lich-buoi-gv {
-  font-size: 9px;
-  opacity: 0.9;
+  opacity: 0.75;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .lich-the {
@@ -108,6 +122,49 @@ body {
 
 .accordion-button::after { display: none; }
 .khoa-mo { transform: rotate(90deg); }
+/* Bảng lặp lại theo từng khóa: cố định độ rộng cột (qua colgroup) để các khóa thẳng hàng nhau. */
+.bang-thang-cot { table-layout: fixed; }
+.bang-thang-cot td, .bang-thang-cot th { overflow-wrap: anywhere; }
+
+/* Cột thao tác (Sửa/Xóa) dính ở cuối bảng khi cuộn ngang.
+   Selector phải mạnh bằng `.table > :not(caption) > * > *` của Bootstrap, nếu không nền bị đè thành trong suốt. */
+.table > :not(caption) > * > .cot-thao-tac,
+.cot-thao-tac {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  width: 1%;
+  white-space: nowrap;
+  text-align: end;
+  background-color: var(--tblr-bg-surface);
+  box-shadow: inset 1px 0 0 var(--tblr-border-color), -6px 0 8px -6px rgba(0, 0, 0, 0.12);
+}
+/* Nền tiêu đề của Tabler hơi trong suốt: phủ lên nền trắng để chữ bên dưới không lộ ra. */
+.table > thead > * > .cot-thao-tac {
+  background-image: linear-gradient(var(--tblr-bg-surface-tertiary), var(--tblr-bg-surface-tertiary));
+}
+.cot-thao-tac .btn-list { gap: 0.25rem; }
+
+/* Đóng băng tiêu đề bảng: khung cuộn của bảng cao tối đa gần bằng màn hình, cuộn dọc bên trong
+   nên hàng tiêu đề luôn ở trên cùng. Nền phải đặc (Tabler để tiêu đề hơi trong suốt) để dòng bên dưới không lộ ra. */
+.table-responsive {
+  max-height: calc(100vh - 9rem);
+  max-height: calc(100dvh - 9rem);
+  overflow: auto;
+}
+.table > thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--tblr-bg-surface);
+  background-image: linear-gradient(var(--tblr-bg-surface-tertiary), var(--tblr-bg-surface-tertiary));
+  box-shadow: inset 0 -1px 0 var(--tblr-border-color);
+}
+/* Ô tiêu đề cột thao tác dính cả trên lẫn phải: nằm trên mọi ô khác. */
+.table > thead > tr > th.cot-thao-tac {
+  z-index: 3;
+  box-shadow: inset 1px -1px 0 var(--tblr-border-color), -6px 0 8px -6px rgba(0, 0, 0, 0.12);
+}
 
 .lich-nho {
   position: absolute;
@@ -180,30 +237,37 @@ body {
     padding: 0;
     min-width: 0;
   }
-  .sidebar-thu .sidebar-dau {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .sidebar-thu .sidebar-dau .navbar-brand {
-    flex: none;
-    justify-content: center;
-  }
+  /* Thu gọn: nội dung chừa 4.5rem; khi rê chuột (.sidebar-tam-mo) menu xổ đè lên nội dung, không đẩy layout. */
   .sidebar-thu {
     --tblr-sidebar-width: 4.5rem;
   }
-  .sidebar-thu .navbar-vertical {
-    width: 4.5rem;
+  .sidebar-thu:not(.sidebar-tam-mo) .sidebar-dau {
+    flex-direction: column;
+    gap: 0.5rem;
   }
-  .sidebar-thu .sidebar-chu {
-    display: none !important;
-  }
-  .sidebar-thu .navbar-brand,
-  .sidebar-thu .nav-link,
-  .sidebar-thu .sidebar-nut {
+  .sidebar-thu:not(.sidebar-tam-mo) .sidebar-dau .navbar-brand {
+    flex: none;
     justify-content: center;
   }
-  .sidebar-thu .nav-link-icon {
-    margin-inline-end: 0;
+  .sidebar-thu:not(.sidebar-tam-mo) .navbar-vertical {
+    width: 4.5rem;
+  }
+  .sidebar-thu:not(.sidebar-tam-mo) .sidebar-chu {
+    display: none !important;
+  }
+  .sidebar-thu:not(.sidebar-tam-mo) .navbar-brand,
+  .sidebar-thu:not(.sidebar-tam-mo) .sidebar-nut,
+  .sidebar-thu:not(.sidebar-tam-mo) .navbar-vertical .navbar-nav .nav-link {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .sidebar-thu:not(.sidebar-tam-mo) .navbar-vertical .navbar-nav .nav-link-icon {
+    margin-inline: 0;
+  }
+  .sidebar-thu.sidebar-tam-mo .navbar-vertical {
+    width: 15rem;
+    z-index: 1035;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.15);
   }
 }
 
@@ -217,12 +281,6 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-}
-.lich-buoi-phong {
-  overflow: hidden;
-  min-width: 0;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* Khung lịch tự cuộn cả hai chiều để hàng ngày và cột giờ luôn đứng yên. */
@@ -257,3 +315,136 @@ body {
   border-radius: 50%;
   vertical-align: middle;
 }
+
+/* Lịch dạy kiểu Apple Calendar: thanh bên (lịch nhỏ + tag khóa) và vùng lịch chính. */
+.lich-tieu-de { font-size: 1.75rem; line-height: 1.2; }
+.lich-bo-cuc {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+@media (max-width: 991.98px) {
+  .lich-bo-cuc { grid-template-columns: minmax(0, 1fr); }
+}
+.lich-nho-noi { width: 100%; }
+.lich-nho-ngay.ngay-chon { box-shadow: inset 0 0 0 1.5px #4b1d86; }
+.lich-tag-ds { display: flex; flex-direction: column; gap: 0.125rem; }
+.lich-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: 6px;
+  cursor: pointer;
+  min-width: 0;
+}
+.lich-tag:hover { background: var(--tblr-bg-surface-tertiary); }
+.lich-tag .form-check-input { flex-shrink: 0; cursor: pointer; }
+
+.lich-dau-ngay { border: 0; background: transparent; color: inherit; cursor: pointer; }
+.lich-dau-ngay:hover { background: var(--tblr-bg-surface-tertiary); }
+.lich-so-homnay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--tblr-red);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Xem tháng */
+.lich-thang { overflow: hidden; }
+.lich-thang-dau {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-bottom: 1px solid var(--tblr-border-color);
+}
+.lich-thang-dau > div {
+  padding: 0.5rem 0.6rem;
+  text-align: end;
+  font-weight: 600;
+  color: var(--tblr-secondary);
+}
+.lich-thang-luoi { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.lich-thang-o {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 0.25rem 0.3rem 0.4rem;
+  border-inline-start: 1px solid var(--tblr-border-color);
+  border-top: 1px solid var(--tblr-border-color);
+}
+.lich-thang-o:nth-child(7n + 1) { border-inline-start: 0; }
+.lich-thang-o:nth-child(-n + 7) { border-top: 0; }
+.lich-thang-o.ngoai-thang { background: var(--tblr-bg-surface-tertiary); }
+.lich-thang-o.ngoai-thang .lich-thang-so,
+.lich-thang-o.ngoai-thang .lich-thang-buoi { opacity: 0.55; }
+.lich-thang-so {
+  align-self: flex-end;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  padding: 0.1rem 0.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 0.15rem;
+}
+.lich-thang-so:hover { background: var(--tblr-bg-surface-tertiary); }
+.lich-thang-buoi {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.1rem 0.2rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-align: start;
+  cursor: pointer;
+}
+.lich-thang-buoi:hover { background: var(--tblr-bg-surface-tertiary); }
+.lich-thang-buoi .vach { flex-shrink: 0; width: 3px; align-self: stretch; border-radius: 2px; }
+/* Tên lớp thường dài (mã lớp + lịch): cho xuống tối đa 2 dòng thay vì cắt còn vài ký tự. */
+.lich-thang-buoi .ten {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+.lich-thang-buoi .gio { flex-shrink: 0; align-self: flex-start; color: var(--tblr-secondary); font-variant-numeric: tabular-nums; }
+.lich-thang-buoi.da-huy .ten { text-decoration: line-through; opacity: 0.6; }
+.lich-thang-them {
+  border: 0;
+  background: transparent;
+  color: var(--tblr-secondary);
+  font-size: 0.75rem;
+  text-align: start;
+  padding: 0.1rem 0.2rem;
+  cursor: pointer;
+}
+.lich-thang-them:hover { color: var(--tblr-primary); }
+/* Màn hẹp: mỗi buổi chỉ còn vạch màu để ô tháng không vỡ. */
+@media (max-width: 767.98px) {
+  .lich-thang-buoi .ten, .lich-thang-buoi .gio { display: none; }
+  .lich-thang-buoi .vach { width: 100%; height: 4px; }
+}
+
+/* Nhật ký thao tác */
+.cursor-pointer { cursor: pointer; }
+.nhat-ky-chi-tiet { background: var(--tblr-bg-surface-secondary); border-radius: 6px; }
+.nhat-ky-chi-tiet td { overflow-wrap: anywhere; font-size: .8125rem; }

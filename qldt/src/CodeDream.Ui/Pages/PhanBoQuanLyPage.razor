@@ -82,7 +82,7 @@
                             <div class="progress progress-sm mb-2">
                                 <div class="progress-bar @mau" style="width:@(Math.Min(100, q.SoLop * 100 / Math.Max(1, pb.SoLopToiDa)))%"></div>
                             </div>
-                            <button type="button" class="btn btn-outline-primary btn-sm" @onclick="() => _xem = q.QuanLyId">
+                            <button type="button" class="btn btn-outline-primary btn-sm" @onclick="() => MoXem(q.QuanLyId)">
                                 Xem danh sách lớp
                             </button>
                         </div>
@@ -102,7 +102,7 @@
             else
             {
                 <div class="card-body">
-                    <button type="button" class="btn btn-outline-primary btn-sm" @onclick="() => _xem = Guid.Empty">
+                    <button type="button" class="btn btn-outline-primary btn-sm" @onclick="() => MoXem(Guid.Empty)">
                         Xem danh sách lớp
                     </button>
                 </div>
@@ -121,6 +121,11 @@
                         <Button Variant="secondary" OnClick="() => _xem = null">Đóng</Button>
                     </Footer>
                     <ChildContent>
+                        <div class="input-icon mb-3">
+                            <span class="input-icon-addon"><Icon Name="search" /></span>
+                            <input class="form-control" placeholder="Tìm theo tên lớp, mã lớp, khóa, giáo viên..."
+                                   @bind="_tim" @bind:event="oninput" />
+                        </div>
                         @DanhSachLop((lops, ql?.QuanLyId))
                     </ChildContent>
                 </Modal>
@@ -178,6 +183,9 @@
     private int _soLop;
     /// <summary>Quản lý đang xem danh sách lớp trong popup; Guid.Empty = lớp chưa có quản lý.</summary>
     private Guid? _xem;
+    private string _tim = "";
+    /// <summary>Các khóa đang thu gọn trong popup.</summary>
+    private readonly HashSet<string> _dong = [];
     private List<ChuyenLopQl>? _goiY;
     private bool _luu;
     private string _tb = "";
@@ -204,40 +212,88 @@
         _soLop = pb.SoLopToiDa;
     }
 
+    private void MoXem(Guid id)
+    {
+        _xem = id;
+        _tim = "";
+        _dong.Clear();
+    }
+
+    private void DoiDong(string khoa)
+    {
+        if (!_dong.Remove(khoa)) _dong.Add(khoa);
+    }
+
+    private bool Khop(LopPhanBo l)
+    {
+        if (_tim.Trim() == "") return true;
+        var tu = SapXep.Chu(_tim.Trim());
+        return new[] { l.Ten, l.MaLop, l.KhoaHoc, l.GiaoVien }.Any(s => !string.IsNullOrEmpty(s) && SapXep.Chu(s).Contains(tu));
+    }
+
+    /// <summary>Danh sách lớp trong popup: lọc theo ô tìm kiếm, nhóm theo khóa như trang Lớp học (mặc định mở hết).</summary>
     private RenderFragment DanhSachLop((List<LopPhanBo> Lops, Guid? QlId) x) => __builder =>
     {
         if (x.Lops.Count == 0)
         {
-            <div class="card-body pt-0 text-secondary small">Chưa quản lý lớp nào.</div>
+            <div class="text-secondary">Chưa quản lý lớp nào.</div>
             return;
         }
-        <div class="table-responsive">
-            <table class="table table-vcenter card-table">
-                <thead><tr><th>Lớp</th><th>GV</th><th>Trạng thái</th><th style="width:13rem">Quản lý</th></tr></thead>
-                <tbody>
-                    @foreach (var l in x.Lops)
+        var nhom = x.Lops.Where(Khop).GroupBy(l => l.KhoaHoc ?? "Chưa có khóa")
+            .OrderBy(g => SapXep.Chu(g.Key)).ToList();
+        if (nhom.Count == 0)
+        {
+            <div class="text-secondary">Không có lớp nào khớp "@_tim".</div>
+            return;
+        }
+        var dangTim = _tim.Trim() != "";
+        <div class="accordion" style="background:var(--tblr-bg-surface)">
+            @foreach (var g in nhom)
+            {
+                var mo = dangTim || !_dong.Contains(g.Key);
+                <div class="accordion-item" @key="g.Key">
+                    <div class="accordion-header">
+                        <button type="button" class="accordion-button @(mo ? "" : "collapsed")" aria-expanded="@(mo ? "true" : "false")" @onclick="() => DoiDong(g.Key)">
+                            <Icon Name="chevron" Class="@(mo ? "khoa-mo me-2" : "me-2")" />
+                            <KhoaTen Ten="@g.Key" Mau="@g.First().KhoaHocMau" Class="fw-medium" />
+                            <span class="badge bg-secondary-lt ms-2">@g.Count() lớp</span>
+                        </button>
+                    </div>
+                    @if (mo)
                     {
-                        <tr @key="l.Id">
-                            <td>
-                                <a href="/lop-hoc/@l.Id" class="fw-medium">@l.Ten</a>
-                                <div class="small text-secondary">@Format.Gach(l.KhoaHoc)</div>
-                            </td>
-                            <td class="small">@Format.Gach(l.GiaoVien)</td>
-                            <td><Badge Tt="@l.TrangThai" /></td>
-                            <td>
-                                <select class="form-select form-select-sm" disabled="@_luu"
-                                        value="@(x.QlId?.ToString() ?? "")" @onchange="e => DoiQuanLy(l, e.Value?.ToString())">
-                                    <option value="">— Chưa có —</option>
-                                    @foreach (var q in _pb!.QuanLys)
-                                    {
-                                        <option value="@q.QuanLyId">@q.HoTen (@q.SoLop/@_pb.SoLopToiDa)</option>
-                                    }
-                                </select>
-                            </td>
-                        </tr>
+                        <div class="accordion-collapse collapse show">
+                            <div class="table-responsive">
+                                <table class="table table-vcenter card-table bang-thang-cot" style="min-width:720px">
+                                    <colgroup>
+                                        <col style="width:44%" /><col style="width:20%" /><col style="width:13%" /><col style="width:23%" />
+                                    </colgroup>
+                                    <thead><tr><th>Tên lớp</th><th>Giáo viên</th><th>Trạng thái</th><th>Quản lý</th></tr></thead>
+                                    <tbody>
+                                        @foreach (var l in g.OrderBy(l => SapXep.Chu(l.Ten)))
+                                        {
+                                            <tr @key="l.Id">
+                                                <td><a href="/lop-hoc/@l.Id" class="fw-medium">@l.Ten</a></td>
+                                                <td>@Format.Gach(l.GiaoVien)</td>
+                                                <td><Badge Tt="@l.TrangThai" /></td>
+                                                <td>
+                                                    <select class="form-select form-select-sm" disabled="@_luu"
+                                                            value="@(x.QlId?.ToString() ?? "")" @onchange="e => DoiQuanLy(l, e.Value?.ToString())">
+                                                        <option value="">— Chưa có —</option>
+                                                        @foreach (var q in _pb!.QuanLys)
+                                                        {
+                                                            <option value="@q.QuanLyId">@q.HoTen (@q.SoLop/@_pb.SoLopToiDa)</option>
+                                                        }
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     }
-                </tbody>
-            </table>
+                </div>
+            }
         </div>
     };
 

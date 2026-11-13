@@ -30,6 +30,14 @@ public class HocVien : Base
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Guid? UserId { get; set; }
 
+    /// <summary>Tên đăng nhập web học code, tự cấp khi học viên vào trung tâm.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? TaiKhoanHocCode { get; set; }
+
+    /// <summary>Mật khẩu ban đầu (hoặc mật khẩu cấp lại gần nhất) để thầy cô đưa cho học sinh.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? MatKhauHocCode { get; set; }
+
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NguoiDung? User { get; set; }
 
@@ -49,6 +57,20 @@ public class PhuHuynh : Base
 
     /// <summary>bố, mẹ, người giám hộ...</summary>
     public string? QuanHe { get; set; }
+
+    /// <summary>Id người theo dõi Zalo OA (do Zalo cấp riêng cho OA) sau khi phụ huynh nhắn mã liên kết.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ZaloUserId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DateTimeOffset? ZaloLienKetLuc { get; set; }
+
+    /// <summary>Mã một lần để phụ huynh nhắn vào OA; không trả ra API danh sách.</summary>
+    [JsonIgnore]
+    public string? ZaloMaLienKet { get; set; }
+
+    [JsonIgnore]
+    public DateTimeOffset? ZaloMaHetHan { get; set; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Guid? UserId { get; set; }

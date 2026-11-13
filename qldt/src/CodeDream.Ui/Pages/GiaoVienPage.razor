@@ -70,7 +70,7 @@
                     <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="s => _sort = s" />
                     @if (QuanTri)
                     {
-                        <Th></Th>
+                        <Th Class="cot-thao-tac"></Th>
                     }
                 </tr>
             </Head>
@@ -106,10 +106,10 @@
                         <Td><Badge Tt="@g.TrangThai" /></Td>
                         @if (QuanTri)
                         {
-                            <Td Class="text-end">
+                            <Td Class="cot-thao-tac">
                                 <div class="btn-list justify-content-end flex-nowrap" @onclick:stopPropagation="true">
-                                    <Button Variant="secondary" Class="btn-sm" OnClick="() => _sua = g">Sửa</Button>
-                                    <Button Variant="danger" Class="btn-sm" OnClick="() => Xoa(g)">Xóa</Button>
+                                    <NutIcon Loai="sua" OnClick="() => _sua = g" />
+                                    <NutIcon Loai="xoa" OnClick="() => Xoa(g)" />
                                 </div>
                             </Td>
                         }

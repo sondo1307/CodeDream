@@ -118,6 +118,8 @@ public class CrmService(AppDb db)
         {
             throw ApiException.ServerError("Không chốt được lead");
         }
+        // Vào trung tâm là có tài khoản web học code ngay.
+        await TaiKhoanHocSinh.Cap(db, hv);
         return hv;
     }
 

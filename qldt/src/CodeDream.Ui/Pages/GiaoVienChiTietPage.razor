@@ -115,7 +115,7 @@
                         {
                             <Tr @key="l.Id" OnClick="@(() => Nav.NavigateTo($"/lop-hoc/{l.Id}"))">
                                 <Td Class="fw-medium">@l.Ten</Td>
-                                <Td>@Format.Gach(l.KhoaHoc?.Ten)</Td>
+                                <Td><KhoaTen Khoa="l.KhoaHoc" /></Td>
                                 <Td>@(l.HinhThuc == "online" ? "Online" : Format.Gach(l.Phong))</Td>
                                 <Td Class="small">@Format.Gach(string.Join(", ", (l.Lich ?? []).Select(k => $"{Format.TenThu(k.Thu)} {k.GioBatDau}")))</Td>
                                 <Td><Badge Tt="@l.TrangThai" /></Td>
@@ -206,7 +206,7 @@
                         <Th Class="text-end">Trừ giờ dạy</Th>
                         <Th Class="text-end">Trừ giờ tích lũy</Th>
                         <Th>Người ghi</Th>
-                        <Th></Th>
+                        <Th Class="cot-thao-tac"></Th>
                     </tr>
                 </Head>
                 <ChildContent>
@@ -220,10 +220,10 @@
                             <Td Class="text-end">@Format.So(x.TruGioDay)</Td>
                             <Td Class="text-end">@Format.So(x.TruGioTichLuy)</Td>
                             <Td>@Format.Gach(x.NguoiGhi)</Td>
-                            <Td Class="text-end">
+                            <Td Class="cot-thao-tac">
                                 <div class="btn-list justify-content-end flex-nowrap">
-                                    <Button Variant="secondary" Class="btn-sm" OnClick="() => MoSuaLoi(x)">Sửa</Button>
-                                    <Button Variant="danger" Class="btn-sm" OnClick="() => XoaLoi(x)">Xóa</Button>
+                                    <NutIcon Loai="sua" OnClick="() => MoSuaLoi(x)" />
+                                    <NutIcon Loai="xoa" OnClick="() => XoaLoi(x)" />
                                 </div>
                             </Td>
                         </tr>
