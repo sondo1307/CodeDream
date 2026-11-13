@@ -41,25 +41,11 @@ public sealed class ChamBai(BoChayCode chay, BaiHocStore baiHoc)
         return new(ds, TomTat(ds));
     }
 
-    async Task<bool> DungAsync(string baiId, string soSanh, string dauVao, string dauRa, string mongDoi, CancellationToken ct)
-    {
-        if (baiHoc.ChuongTrinhKiemTra(baiId) is not { } kiem) return Khop(dauRa, mongDoi, soSanh);
-        // Bài nhiều đáp án đúng: chương trình kiểm tra đọc 3 file (đầu vào, đầu ra của em, đáp án mẫu).
-        var thuMuc = Directory.CreateTempSubdirectory("codedream-kt-").FullName;
-        try
-        {
-            string F(string ten, string nd) { var p = Path.Combine(thuMuc, ten); File.WriteAllText(p, nd); return p; }
-            var psi = new System.Diagnostics.ProcessStartInfo("python3") { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false };
-            foreach (var a in new[] { "-I", kiem, F("vao.txt", dauVao), F("ra.txt", dauRa), F("dap-an.txt", mongDoi) }) psi.ArgumentList.Add(a);
-            using var p = System.Diagnostics.Process.Start(psi)!;
-            using var het = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            het.CancelAfter(TimeSpan.FromSeconds(10));
-            try { await p.WaitForExitAsync(het.Token); }
-            catch (OperationCanceledException) { try { p.Kill(true); } catch (InvalidOperationException) { } return false; }
-            return p.ExitCode == 0;
-        }
-        finally { try { Directory.Delete(thuMuc, true); } catch (IOException) { } }
-    }
+    async Task<bool> DungAsync(string baiId, string soSanh, string dauVao, string dauRa, string mongDoi, CancellationToken ct) =>
+        // Bài nhiều đáp án đúng: bộ chấm riêng đọc 3 file (đầu vào, đầu ra của em, đáp án mẫu); có Docker thì chạy trong container.
+        baiHoc.ChuongTrinhKiemTra(baiId) is { } kiem
+            ? await chay.KiemTraAsync(kiem, dauVao, dauRa, mongDoi, ct)
+            : Khop(dauRa, mongDoi, soSanh);
 
     static TomTatCham TomTat(List<KetQuaTest> ds)
     {

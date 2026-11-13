@@ -72,22 +72,57 @@ Trang làm bài chia 3 cột (kéo thanh giữa các cột để đổi độ r�
 
 Ngôn ngữ nào máy chưa cài sẽ hiện mờ trong danh sách. Thêm hoặc sửa lệnh biên dịch ở mục `ChayCode:NgonNgu` của `appsettings.json`, và thêm code mẫu cho ngôn ngữ đó trong `codeMau` của `chuong.json` mỗi chương.
 
-> **Cảnh báo an toàn:** các ngôn ngữ "Máy chủ" chạy code trực tiếp trên máy này, **không có sandbox**. Server chỉ nhận lệnh chạy code từ chính máy (localhost), nên chỉ dùng để thử trên máy cá nhân. Muốn cho học sinh dùng qua mạng phải chạy code trong sandbox (Docker, Judge0) và đặt `ChayCode:ChoPhepChayTrenMay` = `false`.
+> **Hộp cách ly bằng Docker (an toàn khi cho học sinh dùng qua mạng).** Dùng chung cho macOS, Windows và Linux. Có Docker đang chạy và đã build image chấm bài thì mọi bước biên dịch và chạy code học sinh nằm trong container (`ChayCode/HopDocker.cs`, image `trien-khai/docker/Dockerfile` có đủ 7 ngôn ngữ):
+>
+> - **Container biên dịch:** không có mạng, chỉ thấy thư mục bài làm và volume cache trình biên dịch (`codedream-cache`). Không thấy file nào của máy chủ (kể cả kiểu `#include "/Users/.../api-keys.json"`). Xong là xoá.
+> - **Container chạy bài:** không có mạng, ổ gốc và thư mục bài làm chỉ đọc, `/tmp` 16 MB, giới hạn RAM (`MbBoNhoToiDa`, mặc định 1024 MB), 1 CPU, 64 tiến trình (fork bomb dừng ở đó), không quyền đặc biệt. Mỗi test có `timeout` (`GiayChayToiDa`). Xong là xoá.
+> - **Bộ chấm riêng** (bài nhiều đáp án) cũng chạy trong container, nên máy chủ không cần cài Python.
+>
+> Cài một lần: Docker Desktop (macOS, Windows) hoặc `docker.io` (Linux), rồi chạy `docker build -t codedream-cham:1 trien-khai/docker`. Khi có Docker, người đã đăng nhập ở máy khác chạy và nộp được. Chưa có Docker (hoặc `"CachLy": "khong"`) thì code chạy thẳng trên máy và chỉ chính máy chủ (localhost) được chạy hay nộp. Kiểm tra bằng `CAN_DOCKER=1 dotnet test --filter HopDocker`: đọc trộm file, ghi file, mạng, fork bomb, ngốn RAM đều phải bị chặn, và 7 ngôn ngữ phải chạy đúng.
 
-### Đổi model / nhà cung cấp
+### Cho học sinh ở xa vào học (Tailscale)
 
-Sửa mục `TroGiang` trong `appsettings.json`:
+Web chỉ mở cho **chính máy chủ và các máy trong mạng riêng Tailscale** (`LienKet/LocMang.cs`, cấu hình `"TruyCap": { "ChiTailscale": true }`). Máy cùng Wi‑Fi hay ngoài Internet đều bị từ chối, dù web nghe ở mọi địa chỉ (`"Urls": "http://0.0.0.0:3100"`). Tailscale miễn phí cho nhóm nhỏ.
 
-Mặc định `"NhaCungCap": "tu-dong"` (chọn theo key đã điền). Muốn chọn cố định:
+1. **Máy chủ:** cài Tailscale (App Store hoặc tailscale.com/download), đăng nhập bằng tài khoản của trung tâm. Xem địa chỉ của máy bằng menu Tailscale → "This device" (dạng `100.x.y.z`).
+2. **Mời học sinh:** trong trang quản trị (login.tailscale.com/admin/machines), ở dòng máy chủ chọn "Share…" rồi gửi link cho học sinh. Học sinh chỉ thấy đúng máy này, không thấy máy khác của trung tâm.
+3. **Máy học sinh:** cài Tailscale, đăng nhập bằng tài khoản của em (Google, Microsoft…), mở link mời để nhận máy, rồi vào `http://100.x.y.z:3100` và đăng nhập bằng tài khoản QLĐT.
+4. **Máy chủ phải luôn chạy:** web học code và QLĐT (cổng 8080) phải đang chạy, máy không được ngủ (`caffeinate -dis`).
 
-```json
-"TraLoi":  { "NhaCungCap": "claude", "Model": "claude-sonnet-5-5" },
-"KiemTra": { "NhaCungCap": "claude", "Model": "claude-haiku-5-5" }
-```
+Code học sinh chạy trong hộp cách ly (phần trên), nên học sinh qua Tailscale chạy và nộp bài được mà không đụng tới máy chủ. Thôi chia sẻ cho học sinh nào thì bỏ share máy đó trong trang quản trị Tailscale.
 
-Nhà cung cấp có sẵn trong `AI:NhaCungCap`: `gemini`, `claude` (SDK Anthropic), `groq`, `openrouter`, `openai` (chuẩn OpenAI), `mock`. Key đặt qua biến môi trường `<TÊN>_API_KEYS`, ví dụ `CLAUDE_API_KEYS`, `GROQ_API_KEYS`. Thêm một bên chuẩn OpenAI khác chỉ cần thêm một mục với `"Loai": "openai"` và `BaseUrl`.
 
-Tên model Gemini mặc định (`gemini-3.8-flash`, `gemini-3.1-flash-lite`) lấy từ bảng giá của Google ngày 04/11/2026. Nếu API báo 404 thì kiểm tra lại tên model trong AI Studio.
+### Chuyển máy chủ sang Windows
+
+Web học code và QLĐT chạy thẳng trên Windows 10/11 (.NET 10). Code học sinh chạy trong Docker Desktop, PostgreSQL bản Windows, Tailscale bản Windows.
+
+1. **Trên máy Mac cũ:** đóng gói những thứ không có trong git (khoá, dữ liệu bài nộp, `.env` và bản sao lưu cơ sở dữ liệu QLĐT):
+   ```bash
+   ./trien-khai/dong-goi-tu-mac.sh
+   ```
+   File `.tar.gz` ra ở Desktop chứa mật khẩu và khoá: chép sang máy Windows bằng USB, không gửi qua chat.
+2. **Trên máy Windows:** clone hai repo cạnh nhau, ví dụ vào `C:\codedream`:
+   ```powershell
+   git clone -b them-667-bai-tien-do-giao-dien https://github.com/sondo1307/CodeDream-HocCode.git
+   git clone -b chuyen-sang-dotnet https://github.com/sondo1307/Kinh-Doanh-CodeDream.git
+   ```
+   Mở PowerShell bằng **Run as administrator** rồi chạy:
+   ```powershell
+   Set-ExecutionPolicy -Scope Process Bypass
+   C:\codedream\CodeDream-HocCode\trien-khai\cai-dat-windows.ps1 -Goi C:\duong-dan\codedream-chuyen-may-XXXX.tar.gz
+   ```
+   Script (`trien-khai/cai-dat-windows.ps1`) làm các việc sau:
+   - Cài .NET 10, Git, Docker Desktop, PostgreSQL 16 và Tailscale bằng `winget`.
+   - Build image chấm bài.
+   - Nạp lại cơ sở dữ liệu.
+   - Đặt tường lửa: cổng 3100 chỉ mở cho mạng Tailscale, QLĐT 8080 và PostgreSQL 5432 chặn từ ngoài.
+   - Tạo tác vụ **CodeDream server** tự bật web và QLĐT mỗi khi đăng nhập Windows (`trien-khai/chay-server.ps1`, log ở `trien-khai/log`).
+
+   Lần đầu Docker Desktop có thể đòi bật WSL2 và khởi động lại máy. Làm theo rồi chạy lại script (không thêm `-Goi` nữa).
+3. **Kiểm tra hộp cách ly:** chạy `$env:CAN_DOCKER='1'; dotnet test --filter HopDocker`, mọi test phải đạt.
+4. **Share máy Windows** cho học sinh trong trang quản trị Tailscale (địa chỉ `100.x` mới), và đặt máy không ngủ khi cắm sạc.
+
+Muốn dùng Linux (hoặc WSL2) thay Windows thì dùng `trien-khai/cai-dat-linux.sh`, các bước tương tự.
 
 ## Bài theo chương (lấy từ oj.codedream)
 
@@ -107,7 +142,7 @@ Hiện có **667 bài** của sách *Tuyển tập bài tập lập trình C++ N
 
 Kiểm lại toàn bộ (vài phút) bằng lệnh `CHAM_TOAN_BO=1 dotnet test --filter LoiGiaiMau`. Lệnh này nộp lời giải mẫu của mọi bài qua bộ chấm máy chủ, và mọi test phải AC.
 
-**Nộp bài** (mọi bài): máy chủ chạy code với ví dụ + test ẩn (cả Python, chạy bằng `python3` trên máy chủ) qua `POST /api/nop` và trả kết quả từng test kèm đầu vào, đáp án và đầu ra của em, giống trang kết quả chấm của oj.codedream. Ô nào dài quá 2000 ký tự thì cắt bớt và thêm `...` (`ChamBai.KyTuHienToiDa`); Robo chỉ nhận 300 ký tự đầu. Như `/api/chay`, chỉ chấm được khi mở web trên chính máy chủ (chưa có sandbox). Nút **Chạy** vẫn chạy ví dụ và ca test em tự thêm.
+**Nộp bài** (mọi bài): máy chủ chạy code với ví dụ + test ẩn (cả Python, chạy bằng `python3` trên máy chủ) qua `POST /api/nop` và trả kết quả từng test kèm đầu vào, đáp án và đầu ra của em, giống trang kết quả chấm của oj.codedream. Ô nào dài quá 2000 ký tự thì cắt bớt và thêm `...` (`ChamBai.KyTuHienToiDa`); Robo chỉ nhận 300 ký tự đầu. Như `/api/chay`, code chạy trong hộp cách ly (xem phần trên). Nút **Chạy** vẫn chạy ví dụ và ca test em tự thêm.
 
 **Tiến độ của học viên.** Mỗi lần nộp, máy chủ lưu kết quả và code theo tài khoản vào `du-lieu/bai-nop/<userId>.jsonl`: mỗi lần nộp ghi thêm một dòng, không ghi đè; thư mục này không đưa lên git. Kết quả do máy chủ chấm, nên học sinh không tự sửa được trạng thái. Trạng thái từng bài:
 

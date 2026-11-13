@@ -9,8 +9,9 @@ public sealed record KetQuaChay(string DauRa, string? LoaiLoi, string? ThongBaoL
 public sealed record NgonNguThongTin(string Id, string Ten, string CheDo, string CodeMirror, bool CoSan, string? LyDo);
 
 /// <summary>
-/// Biên dịch một lần, chạy lần lượt với từng đầu vào trong thư mục tạm, có giới hạn thời gian và độ dài đầu ra.
-/// KHÔNG phải sandbox: chỉ an toàn khi người chạy là chính chủ máy.
+/// Biên dịch một lần, chạy lần lượt với từng đầu vào, có giới hạn thời gian, bộ nhớ và độ dài đầu ra.
+/// Có Docker (đang chạy, đã build image chấm bài) thì mọi bước chạy trong container cách ly (<see cref="HopDocker"/>)
+/// và học sinh ở máy khác dùng được. Không có Docker thì chạy thẳng trên máy: chỉ cho chính máy chủ dùng.
 /// </summary>
 public sealed class BoChayCode
 {
@@ -18,6 +19,10 @@ public sealed class BoChayCode
     readonly SemaphoreSlim _hang;
     readonly string _path;
     readonly Dictionary<string, (NgonNguOptions Opt, bool CoSan, string? LyDo)> _ngonNgu;
+    readonly HopDocker? _docker;
+
+    /// <summary>Code chạy trong container cách ly: cho phép học sinh ở máy khác chạy/nộp bài.</summary>
+    public bool CoCachLy => _docker?.SanSang == true;
 
     public BoChayCode(IOptions<ChayCodeOptions> options)
     {
@@ -26,11 +31,14 @@ public sealed class BoChayCode
         var nha = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var them = _opt.ThuMucTimLenh.Select(d => d.StartsWith('~') ? nha + d[1..] : d);
         _path = string.Join(Path.PathSeparator, them.Append(Environment.GetEnvironmentVariable("PATH") ?? ""));
+        if (_opt.CachLy is "docker" or "tu-dong" or "" && TimLenh(OperatingSystem.IsWindows() ? "docker.exe" : "docker") is { } docker)
+            _docker = new HopDocker(docker, _opt);
 
+        // Ngôn ngữ có sẵn khi chạy thẳng trên máy (khi có Docker thì image có đủ mọi ngôn ngữ).
         _ngonNgu = _opt.NgonNgu.ToDictionary(n => n.Id, n =>
         {
             if (n.CheDo == "trinh-duyet") return (n, true, (string?)null);
-            if (!_opt.ChoPhepChayTrenMay) return (n, false, "Máy chủ chưa bật chạy code (cần sandbox).");
+            if (!_opt.ChoPhepChayTrenMay) return (n, false, "Máy chủ chưa bật chạy code.");
             var lenh = new[] { n.BienDich.FirstOrDefault(), n.Chay.FirstOrDefault() }
                 .Where(l => l is not null && !l.StartsWith("./")).Select(l => l!).Distinct();
             var thieu = lenh.FirstOrDefault(l => TimLenh(l) is null);
@@ -38,8 +46,12 @@ public sealed class BoChayCode
         }, StringComparer.OrdinalIgnoreCase);
     }
 
-    public IReadOnlyList<NgonNguThongTin> DanhSach() =>
-        _ngonNgu.Values.Select(v => new NgonNguThongTin(v.Opt.Id, v.Opt.Ten, v.Opt.CheDo, v.Opt.CodeMirror, v.CoSan, v.LyDo)).ToList();
+    public IReadOnlyList<NgonNguThongTin> DanhSach()
+    {
+        var docker = CoCachLy;
+        return _ngonNgu.Values.Select(v => new NgonNguThongTin(v.Opt.Id, v.Opt.Ten, v.Opt.CheDo, v.Opt.CodeMirror,
+            docker || v.CoSan, docker ? null : v.LyDo)).ToList();
+    }
 
     public bool CoNgonNgu(string id) => _ngonNgu.ContainsKey(id);
 
@@ -61,13 +73,14 @@ public sealed class BoChayCode
         bool choPhepTrinhDuyet = false, int toiDaTest = 20)
     {
         if (!_ngonNgu.TryGetValue(ngonNgu, out var nn)) throw new ArgumentException($"Không hỗ trợ ngôn ngữ '{ngonNgu}'.");
+        var docker = CoCachLy;
         if (nn.Opt.CheDo == "trinh-duyet")
         {
             if (!choPhepTrinhDuyet || nn.Opt.Chay.Count == 0) throw new ArgumentException($"{nn.Opt.Ten} chạy trên trình duyệt.");
-            if (!_opt.ChoPhepChayTrenMay) throw new InvalidOperationException("Máy chủ chưa bật chạy code (cần sandbox).");
-            if (TimLenh(nn.Opt.Chay[0]) is null) throw new InvalidOperationException($"Máy chưa cài '{nn.Opt.Chay[0]}'.");
+            if (!docker && !_opt.ChoPhepChayTrenMay) throw new InvalidOperationException("Máy chủ chưa bật chạy code.");
+            if (!docker && TimLenh(nn.Opt.Chay[0]) is null) throw new InvalidOperationException($"Máy chưa cài '{nn.Opt.Chay[0]}'.");
         }
-        else if (!nn.CoSan) throw new InvalidOperationException(nn.LyDo);
+        else if (!docker && !nn.CoSan) throw new InvalidOperationException(nn.LyDo);
         if (code.Length > 50_000) throw new ArgumentException("Code quá dài.");
         if (dauVao.Count > toiDaTest) throw new ArgumentException("Quá nhiều test.");
 
@@ -76,24 +89,7 @@ public sealed class BoChayCode
         try
         {
             await File.WriteAllTextAsync(Path.Combine(thuMuc, nn.Opt.TenFile), code, ct);
-
-            if (nn.Opt.BienDich.Count > 0)
-            {
-                var bd = await ChayLenhAsync(nn.Opt.BienDich, thuMuc, "", nn.Opt.GiayBienDichToiDa ?? _opt.GiayBienDichToiDa, ct);
-                if (bd.HetGio) return [new("", "CE", "Biên dịch quá lâu.", bd.Ms)];
-                if (bd.MaThoat != 0) return [new("", "CE", LamGon(bd.Loi + bd.Ra, thuMuc), bd.Ms)];
-            }
-
-            var ketQua = new List<KetQuaChay>();
-            foreach (var vao in dauVao)
-            {
-                var r = await ChayLenhAsync(nn.Opt.Chay, thuMuc, vao, _opt.GiayChayToiDa, ct);
-                if (r.HetGio) ketQua.Add(new(r.Ra, "TLE", $"Chương trình chạy quá {_opt.GiayChayToiDa} giây.", r.Ms));
-                else if (r.MaThoat != 0)
-                    ketQua.Add(new(r.Ra, "RE", LamGon(string.IsNullOrWhiteSpace(r.Loi) ? $"Chương trình dừng với mã lỗi {r.MaThoat}." : r.Loi, thuMuc), r.Ms));
-                else ketQua.Add(new(r.Ra, null, null, r.Ms));
-            }
-            return ketQua;
+            return docker ? await ChayTrongDockerAsync(nn.Opt, thuMuc, dauVao, ct) : await ChayTrenMayAsync(nn.Opt, thuMuc, dauVao, ct);
         }
         finally
         {
@@ -102,14 +98,109 @@ public sealed class BoChayCode
         }
     }
 
+    // ---------- Trong Docker ----------
+
+    async Task<IReadOnlyList<KetQuaChay>> ChayTrongDockerAsync(NgonNguOptions nn, string thuMuc, IReadOnlyList<string> dauVao, CancellationToken ct)
+    {
+        var d = _docker!;
+        if (nn.BienDich.Count > 0)
+        {
+            var tenBd = HopDocker.TenMoi("bd");
+            var giayBd = nn.GiayBienDichToiDa ?? _opt.GiayBienDichToiDa;
+            KetQuaLenh bd;
+            try { bd = await ChayTienTrinhAsync(d.LenhBienDich(tenBd, thuMuc, nn.BienDich), null, "", giayBd + 15, ct); }
+            finally { await XoaContainerAsync(tenBd); }
+            if (bd.HetGio) return [new("", "CE", "Biên dịch quá lâu.", bd.Ms)];
+            if (bd.MaThoat != 0) return [new("", "CE", LamGon(bd.Loi + bd.Ra, thuMuc), bd.Ms)];
+        }
+
+        var ten = HopDocker.TenMoi("chay");
+        try
+        {
+            var mo = await ChayTienTrinhAsync(d.LenhMoHop(ten, thuMuc), null, "", 60, ct);
+            if (mo.MaThoat != 0) throw new InvalidOperationException("Không mở được hộp chạy bài: " + (mo.Loi + mo.Ra).Trim());
+            var ketQua = new List<KetQuaChay>();
+            foreach (var vao in dauVao)
+            {
+                // "timeout" trong container dừng đúng giờ; bên ngoài chờ thêm chút cho docker exec.
+                var r = await ChayTienTrinhAsync(d.LenhChay(ten, nn.Chay, _opt.GiayChayToiDa), null, vao, _opt.GiayChayToiDa + 10, ct);
+                ketQua.Add(r switch
+                {
+                    { HetGio: true } or { MaThoat: 124 } => new(r.Ra, "TLE", $"Chương trình chạy quá {_opt.GiayChayToiDa} giây.", r.Ms),
+                    // 137 = bị KILL: chạy hết giờ (không chịu dừng) thì là quá giờ, còn sớm hơn thì là bị giết vì quá RAM.
+                    { MaThoat: 137 } when r.Ms >= _opt.GiayChayToiDa * 1000 => new(r.Ra, "TLE", $"Chương trình chạy quá {_opt.GiayChayToiDa} giây.", r.Ms),
+                    { MaThoat: 137 } => new(r.Ra, "RE", $"Chương trình dùng quá {_opt.MbBoNhoToiDa} MB bộ nhớ.", r.Ms),
+                    { MaThoat: not 0 } => new(r.Ra, "RE", LamGon(string.IsNullOrWhiteSpace(r.Loi) ? $"Chương trình dừng với mã lỗi {r.MaThoat}." : r.Loi, thuMuc), r.Ms),
+                    _ => new(r.Ra, null, null, r.Ms),
+                });
+            }
+            return ketQua;
+        }
+        finally { await XoaContainerAsync(ten); }
+    }
+
+    async Task XoaContainerAsync(string ten)
+    {
+        try { await ChayTienTrinhAsync(_docker!.LenhXoa(ten), null, "", 30, CancellationToken.None); }
+        catch (Exception) { }
+    }
+
+    /// <summary>
+    /// Bộ chấm riêng của bài nhiều đáp án (Python): chạy `python3 kiem-tra.py vao ra dap-an`, thoát 0 là đúng.
+    /// Có Docker thì chạy trong container (máy chủ không cần cài Python).
+    /// </summary>
+    public async Task<bool> KiemTraAsync(string fileKiemTra, string dauVao, string dauRa, string mongDoi, CancellationToken ct)
+    {
+        var thuMuc = Directory.CreateTempSubdirectory("codedream-kt-").FullName;
+        try
+        {
+            File.Copy(fileKiemTra, Path.Combine(thuMuc, "kt.py"));
+            await File.WriteAllTextAsync(Path.Combine(thuMuc, "vao.txt"), dauVao, ct);
+            await File.WriteAllTextAsync(Path.Combine(thuMuc, "ra.txt"), dauRa, ct);
+            await File.WriteAllTextAsync(Path.Combine(thuMuc, "dap-an.txt"), mongDoi, ct);
+            if (CoCachLy)
+            {
+                var ten = HopDocker.TenMoi("kt");
+                try { return (await ChayTienTrinhAsync(_docker!.LenhKiemTra(ten, thuMuc, "kt.py"), null, "", 30, ct)).MaThoat == 0; }
+                finally { await XoaContainerAsync(ten); }
+            }
+            var r = await ChayTienTrinhAsync(["python3", "-I", "kt.py", "vao.txt", "ra.txt", "dap-an.txt"], thuMuc, "", 10, ct);
+            return !r.HetGio && r.MaThoat == 0;
+        }
+        finally { try { Directory.Delete(thuMuc, true); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+    }
+
+    // ---------- Thẳng trên máy (không cách ly, chỉ cho chính máy chủ) ----------
+
+    async Task<IReadOnlyList<KetQuaChay>> ChayTrenMayAsync(NgonNguOptions nn, string thuMuc, IReadOnlyList<string> dauVao, CancellationToken ct)
+    {
+        List<string> Lenh(List<string> l) => [l[0].StartsWith("./") ? Path.Combine(thuMuc, l[0][2..]) : TimLenh(l[0]) ?? l[0], .. l.Skip(1)];
+        if (nn.BienDich.Count > 0)
+        {
+            var bd = await ChayTienTrinhAsync(Lenh(nn.BienDich), thuMuc, "", nn.GiayBienDichToiDa ?? _opt.GiayBienDichToiDa, ct);
+            if (bd.HetGio) return [new("", "CE", "Biên dịch quá lâu.", bd.Ms)];
+            if (bd.MaThoat != 0) return [new("", "CE", LamGon(bd.Loi + bd.Ra, thuMuc), bd.Ms)];
+        }
+        var ketQua = new List<KetQuaChay>();
+        foreach (var vao in dauVao)
+        {
+            var r = await ChayTienTrinhAsync(Lenh(nn.Chay), thuMuc, vao, _opt.GiayChayToiDa, ct);
+            if (r.HetGio) ketQua.Add(new(r.Ra, "TLE", $"Chương trình chạy quá {_opt.GiayChayToiDa} giây.", r.Ms));
+            else if (r.MaThoat != 0)
+                ketQua.Add(new(r.Ra, "RE", LamGon(string.IsNullOrWhiteSpace(r.Loi) ? $"Chương trình dừng với mã lỗi {r.MaThoat}." : r.Loi, thuMuc), r.Ms));
+            else ketQua.Add(new(r.Ra, null, null, r.Ms));
+        }
+        return ketQua;
+    }
+
+    // ---------- Chạy một tiến trình: đưa đầu vào, đọc đầu ra có giới hạn, dừng khi quá giờ ----------
+
     sealed record KetQuaLenh(int MaThoat, string Ra, string Loi, bool HetGio, int Ms);
 
-    async Task<KetQuaLenh> ChayLenhAsync(List<string> lenh, string thuMuc, string dauVao, int giay, CancellationToken ct)
+    async Task<KetQuaLenh> ChayTienTrinhAsync(List<string> day, string? thuMuc, string dauVao, int giay, CancellationToken ct)
     {
-        var dau = lenh[0].StartsWith("./") ? Path.Combine(thuMuc, lenh[0][2..]) : TimLenh(lenh[0]) ?? lenh[0];
-        var psi = new ProcessStartInfo(dau)
+        var psi = new ProcessStartInfo(day[0])
         {
-            WorkingDirectory = thuMuc,
             RedirectStandardInput = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
@@ -118,7 +209,8 @@ public sealed class BoChayCode
             StandardErrorEncoding = Encoding.UTF8,
             StandardInputEncoding = new UTF8Encoding(false),
         };
-        foreach (var a in lenh.Skip(1)) psi.ArgumentList.Add(a);
+        if (thuMuc is not null) psi.WorkingDirectory = thuMuc;
+        foreach (var a in day.Skip(1)) psi.ArgumentList.Add(a);
         psi.Environment["PATH"] = _path;
         psi.Environment["LANG"] = "en_US.UTF-8";
         psi.Environment["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1";
@@ -133,7 +225,7 @@ public sealed class BoChayCode
         var docLoi = DocCoGioiHanAsync(p.StandardError, p, hetGio.Token);
         try
         {
-            await p.StandardInput.WriteAsync(dauVao.EndsWith('\n') ? dauVao : dauVao + "\n");
+            await p.StandardInput.WriteAsync(dauVao.EndsWith('\n') || dauVao.Length == 0 ? dauVao : dauVao + "\n");
             p.StandardInput.Close();
         }
         catch (IOException) { } // chương trình thoát trước khi đọc hết đầu vào
@@ -174,12 +266,12 @@ public sealed class BoChayCode
         return sb.ToString();
     }
 
-    /// <summary>Bỏ đường dẫn thư mục tạm khỏi thông báo lỗi và cắt bớt cho dễ đọc.</summary>
+    /// <summary>Bỏ đường dẫn thư mục bài làm (trên máy hoặc /bai trong container) khỏi thông báo lỗi và cắt bớt cho dễ đọc.</summary>
     static string LamGon(string s, string thuMuc)
     {
         // macOS: /var/... là symlink của /private/var/..., trình biên dịch có thể in cả hai dạng.
-        foreach (var d in new[] { "/private" + thuMuc, thuMuc })
-            s = s.Replace(d + Path.DirectorySeparatorChar, "").Replace(d, "");
+        foreach (var d in new[] { "/private" + thuMuc, thuMuc, "/bai" })
+            s = s.Replace(d + "/", "").Replace(d + Path.DirectorySeparatorChar, "").Replace(d, "");
         s = s.Trim();
         return s.Length > 4000 ? s[..4000] + "\n…" : s;
     }

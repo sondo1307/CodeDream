@@ -56,6 +56,20 @@ if (args.FirstOrDefault() == "kiem-thu")
     return await KiemThuRunner.ChayAsync(app.Services, builder.Environment.ContentRootPath, gioiHan, theoLo: args.Contains("--lo"), giayNghi);
 }
 
+// Chỉ cho chính máy chủ và các máy trong mạng riêng Tailscale vào (học sinh ở xa vào qua Tailscale).
+if (app.Configuration.GetValue("TruyCap:ChiTailscale", true))
+    app.Use(async (ctx, next) =>
+    {
+        if (!CodeDream.HocCode.LienKet.LocMang.DuocVao(ctx.Connection.RemoteIpAddress))
+        {
+            ctx.Response.StatusCode = 403;
+            ctx.Response.ContentType = "text/plain; charset=utf-8";
+            await ctx.Response.WriteAsync("Web học code chỉ mở cho máy trong mạng Tailscale của CodeDream. Em hỏi thầy cô cách vào nhé.");
+            return;
+        }
+        await next();
+    });
+
 // Mã học viên ẩn danh trong cookie: dùng cho phiên chat và hạn mức, không gửi lên API.
 app.Use(async (ctx, next) =>
 {
@@ -160,10 +174,15 @@ api.MapGet("/ngon-ngu", (BoChayCode b) => b.DanhSach());
 api.MapHoiDap();
 
 // Chạy code trên chính máy này: chỉ nhận request từ localhost (không phải sandbox).
+// Chạy/nộp code: có hộp cách ly thì mọi người đã đăng nhập đều dùng được (code chạy trong hộp, không đụng máy chủ);
+// không có hộp thì chỉ cho chính máy chủ (code chạy thẳng trên máy).
+static bool DuocChayCode(HttpContext ctx, BoChayCode b) =>
+    b.CoCachLy || (ctx.Connection.RemoteIpAddress is { } ip && System.Net.IPAddress.IsLoopback(ip));
+
 api.MapPost("/chay", async (YeuCauChay yc, HttpContext ctx, BoChayCode b) =>
 {
-    if (ctx.Connection.RemoteIpAddress is not { } ip || !System.Net.IPAddress.IsLoopback(ip))
-        return Results.Json(new { loi = "Chỉ chạy code được khi mở web trên chính máy chủ." }, statusCode: 403);
+    if (!DuocChayCode(ctx, b))
+        return Results.Json(new { loi = "Chỉ chạy code được khi mở web trên chính máy chủ (máy chủ chưa bật hộp cách ly)." }, statusCode: 403);
     try
     {
         return Results.Ok(await b.ChayAsync(yc.NgonNgu, yc.Code, yc.DauVao, ctx.RequestAborted));
@@ -182,10 +201,10 @@ api.MapGet("/bai-nop/{baiId}", (string baiId, HttpContext ctx, CodeDream.HocCode
         ? Results.Ok(nop.LichSu(toi.UserId, baiId))
         : Results.Ok(Array.Empty<CodeDream.HocCode.TienDo.BaiNop>()));
 
-api.MapPost("/nop", async (YeuCauNop yc, HttpContext ctx, ChamBai cham, CodeDream.HocCode.TienDo.BaiNopStore nop) =>
+api.MapPost("/nop", async (YeuCauNop yc, HttpContext ctx, ChamBai cham, BoChayCode b, CodeDream.HocCode.TienDo.BaiNopStore nop) =>
 {
-    if (ctx.Connection.RemoteIpAddress is not { } ip || !System.Net.IPAddress.IsLoopback(ip))
-        return Results.Json(new { loi = "Chỉ chấm bài được khi mở web trên chính máy chủ." }, statusCode: 403);
+    if (!DuocChayCode(ctx, b))
+        return Results.Json(new { loi = "Chỉ chấm bài được khi mở web trên chính máy chủ (máy chủ chưa bật hộp cách ly)." }, statusCode: 403);
     try
     {
         var kq = await cham.NopAsync(yc.BaiId, yc.NgonNgu, yc.Code, ctx.RequestAborted);

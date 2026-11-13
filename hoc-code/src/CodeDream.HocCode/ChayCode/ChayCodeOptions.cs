@@ -28,6 +28,17 @@ public sealed class ChayCodeOptions
     public int GiayBienDichToiDa { get; set; } = 20;
     public int SoKyTuDauRaToiDa { get; set; } = 2_000_000; // đủ cho test lớn nhất lấy từ oj.codedream (đáp án ~1,3 triệu ký tự)
     public int SoLanChayCungLuc { get; set; } = 2;
+    /// <summary>
+    /// "docker" / "tu-dong": có Docker (đang chạy, đã build image chấm bài) thì code học sinh chạy trong container cách ly
+    /// và học sinh ở máy khác chạy/nộp được. "khong" (hoặc chưa có Docker): chạy thẳng trên máy, chỉ cho chính máy chủ.
+    /// </summary>
+    public string CachLy { get; set; } = "tu-dong";
+    /// <summary>Image chấm bài (build từ trien-khai/docker/Dockerfile).</summary>
+    public string ImageDocker { get; set; } = "codedream-cham:1";
+    /// <summary>Volume Docker giữ cache trình biên dịch (Go, NuGet) giữa các lần biên dịch. Chỉ container biên dịch gắn.</summary>
+    public string VolumeCacheDocker { get; set; } = "codedream-cache";
+    /// <summary>Bộ nhớ tối đa của container chạy bài (MB). Vượt thì chương trình bị dừng và báo lỗi.</summary>
+    public int MbBoNhoToiDa { get; set; } = 1024;
     /// <summary>Thư mục tìm lệnh ngoài PATH (macOS/Homebrew, Go cài tay...). "~" = thư mục nhà.</summary>
     public List<string> ThuMucTimLenh { get; set; } = [];
     public List<NgonNguOptions> NgonNgu { get; set; } = [];
