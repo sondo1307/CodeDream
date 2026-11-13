@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy có số 0 ở ngay đầu, và dãy không có số 0 nào xem kết quả có đúng không? Dãy có số âm thì tổng có thể âm, em đã xử lý chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **khi gặp số 0**: em cần dừng cộng ngay tại số 0 và không cộng các số sau đó. Một lỗi hay gặp là cộng cả số 0 (không ảnh hưởng) nhưng lại tiếp tục cộng phần còn lại. Ngoài ra tổng có thể lên tới 10^5 × 10^9 = 10^14, vượt kiểu số nguyên 32 bit, cần kiểu 64 bit như long long. Em kiểm tra lại?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Vòng lặp có thể dừng sớm khi gặp điều mình cần. Ví dụ bài khác: thầy điểm danh từng bạn để tìm xem có bạn tên Lan không; gặp Lan rồi thì thôi, không gọi tiếp các bạn sau. Nếu danh sách không có Lan thì gọi hết. Em kiểm tra xem vòng lặp của em dừng đúng lúc gặp số 0 chưa, và khi không có số 0 thì có cộng đủ cả dãy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu chương trình của em chạy rất lâu hoặc không dừng, vòng lặp có điều kiện kết thúc đúng không? Em có đọc nhiều số hơn n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể không dừng là **vòng lặp đọc số** chờ mãi dữ liệu không có (đọc nhiều hơn n số), hoặc vòng lặp 'cho đến khi gặp số 0' trong khi dãy có thể không có số 0. Em nên đảm bảo vòng lặp dừng cả khi hết n số. Em kiểm tra?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp 'cho đến khi gặp X' phải có **hai điều kiện dừng**: gặp X hoặc hết dữ liệu. Ví dụ: đọc nhiều nhất 5 số và dừng sớm nếu gặp số âm. Nếu chỉ kiểm tra gặp số âm thì khi không có số âm, chương trình đọc quá số lượng, chờ mãi. Em thử áp dụng với số 0 và n?"
+ }
+]

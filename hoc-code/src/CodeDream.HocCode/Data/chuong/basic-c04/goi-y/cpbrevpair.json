@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: (100, 1) có là cặp số đảo ngược không? Đảo ngược 100 được gì, rồi đảo ngược số đó thì sao? Dãy có hai số bằng nhau và đối xứng như 121 và 121 thì sao? Em thử kiểm tra theo định nghĩa 'đảo cả hai chiều'."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: số có chữ số 0 ở cuối (đảo ngược sẽ mất số 0 đầu và không đảo lại được ban đầu), số đối xứng như 121, các số trùng nhau xuất hiện nhiều lần, và số cặp có thể lên tới khoảng 5 × 10^9, vượt kiểu 32 bit. Em kiểm tra từng chỗ nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đổi một dãy chữ số thành số, các số 0 ở đầu biến mất: mã '0075' thành 75, và viết lại thì không còn là '0075'. Vì vậy một phép biến đổi làm mất số 0 không thể đảo ngược lại như cũ. Em thử nghĩ: số nào trong dãy khi đảo sẽ có số 0 ở đầu, và nó có thể ghép cặp với ai không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N đến 10^5, nếu xét mọi cặp (i, j) và đảo ngược số cho từng cặp thì tổng số phép tính là bao nhiêu? Con số đó có chạy kịp trong giới hạn thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là hai vòng lặp lồng nhau duyệt mọi cặp (khoảng 5 tỷ cặp), mỗi cặp lại còn đảo ngược số một lần nữa. Em xem code có đảo ngược lặp lại cùng một số nhiều lần không? Có cách để mỗi số chỉ xử lý một lần."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì so sánh từng cặp, ta lưu những gì đã gặp vào một bảng tra (map/từ điển) để hỏi 'có bao nhiêu số cần tìm đã xuất hiện?' ngay lập tức. Ví dụ đếm cặp số cùng chữ số cuối trong 13 23 5 33 15: ghi nhớ số lần mỗi chữ số cuối đã gặp. Em thử làm nhé."
+ }
+]

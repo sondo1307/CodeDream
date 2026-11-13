@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự làm tay: nếu bò Bessie, Elsie, Daisy cùng cung cấp 5 lít và các bò còn lại chưa xuất hiện trong danh sách thì sao? Một con bò xuất hiện hai lần trong danh sách thì tính thế nào? Code của em xử lý hai tình huống này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai điểm dễ sai: (1) cả 7 con bò đều phải được tính, kể cả con không xuất hiện trong danh sách (sữa bằng 0, và nó có thể chính là mức thấp nhất); (2) một con có thể xuất hiện nhiều lần nên phải cộng dồn. Em kiểm tra xem code có làm vậy chưa, và có nhầm \"ít nhất\" với \"ít thứ hai\" không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm \"nhỏ thứ hai\" nghĩa là nhỏ nhất trong những giá trị **lớn hơn** giá trị nhỏ nhất, chứ không phải phần tử thứ hai sau khi sắp xếp. Ví dụ điểm 3, 3, 5, 7: nhỏ nhất là 3, nhỏ thứ hai là 5 (không phải 3). Nếu ai cũng bằng nhau, hoặc có hai bạn cùng ở mức thứ hai, thì chưa có người duy nhất. Em đối chiếu với đề bài xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N tới 10^5 nhưng chỉ có 7 con bò, em đếm thử: mỗi dòng dữ liệu code của em phải làm khoảng bao nhiêu phép? Có chỗ nào phải duyệt lại toàn bộ danh sách ghi chép cho mỗi dòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là việc với mỗi dòng ghi chép lại duyệt lại toàn bộ danh sách để tìm hoặc cộng dồn, hoặc đọc dữ liệu rất chậm. Chỉ có 7 con bò nên mỗi dòng chỉ cần cập nhật đúng một con. Em xem lại cách tổng hợp có đang lặp lại việc không cần thiết không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi cần cộng dồn theo nhóm (theo tên), ta giữ một số riêng cho từng nhóm và chỉ cập nhật đúng nhóm đó mỗi lần đọc. Ví dụ đếm số phiếu bầu cho 3 bạn: mỗi phiếu chỉ cộng 1 vào ô của bạn được bầu, đọc xong là có kết quả ngay. Em thử áp dụng cho 7 con bò?"
+ }
+]

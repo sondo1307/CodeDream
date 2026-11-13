@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập xâu \"aA1 1!\" xem chương trình in ra mấy? Em có đếm chữ 'a' và 'A' là một không, và dấu cách, dấu chấm than có bị đếm nhầm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là điều kiện lọc ký tự: chỉ chữ cái và chữ số mới được tính, còn dấu cách và ký hiệu thì bỏ qua. Ngoài ra chữ hoa và chữ thường phải coi là một. Em xem code mình đã chuyển về cùng kiểu chữ trước khi kiểm tra trùng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: 'đếm phần tử khác nhau' nghĩa là mỗi giá trị chỉ được tính một lần dù xuất hiện nhiều lần. Ví dụ khác: đếm số màu khác nhau trong \"đỏ xanh đỏ vàng\" ra 3, vì 'đỏ' lặp lại không tính thêm. Cần một cách ghi nhớ 'đã gặp rồi'. Em nghĩ mình dùng cách nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Xâu chỉ dài tối đa 255 ký tự. Em thử đếm xem chương trình của em làm khoảng bao nhiêu phép so sánh khi xâu dài nhất? Có vòng lặp nào không dừng lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với 255 ký tự thì chương trình đúng sẽ chạy rất nhanh. Nếu bị quá thời gian, hãy kiểm tra vòng lặp có điều kiện dừng đúng không, và chương trình có chờ đọc thêm dòng nhập mà không có không. Em đọc đúng một dòng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi một vòng lặp chạy theo điều kiện, mỗi vòng phải làm điều kiện tiến gần hơn đến lúc dừng. Ví dụ: while i < 10 mà quên tăng i thì chạy mãi. Tương tự với việc đọc dữ liệu: chỉ đọc đúng số lần cần. Em soát lại vòng lặp của mình nhé?"
+ }
+]

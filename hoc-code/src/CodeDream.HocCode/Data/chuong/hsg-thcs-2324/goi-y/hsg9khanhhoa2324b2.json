@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một câu có **hai từ cùng độ dài lớn nhất**, ví dụ \"ab cd\", và một câu chỉ có **một từ**. Từ em in ra là từ nào? Đề yêu cầu chọn từ đứng trước hay từ đứng sau khi hai từ bằng độ dài?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chú ý dòng Lưu ý trong đề: nếu nhiều từ cùng độ dài lớn nhất thì phải in từ **đứng sau cùng**. Em kiểm tra xem điều kiện so sánh độ dài của mình khi bằng nhau có cập nhật từ mới không? Ngoài ra còn các dấu cách nhiều liên tiếp, hoặc dấu cách ở đầu và cuối câu: em đã đảm bảo không tính chuỗi rỗng là một từ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Dấu **lớn hơn** và **lớn hơn hoặc bằng** cho kết quả khác nhau ngay tại mốc bằng nhau. Ví dụ khác: đếm số ngày nắng nóng, biết ngày nóng là ngày có nhiệt độ **từ 35 độ trở lên**; với các ngày 34, 35, 36 thì dùng \"> 35\" đếm được 1 ngày, còn \"≥ 35\" đếm được 2 ngày. Em đọc lại dòng Lưu ý trong đề: khi hai từ dài bằng nhau, đề muốn giữ từ nào, và dấu so sánh của em có khớp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Xâu chỉ dài tối đa 255 ký tự, nên chương trình chỉ cần vài trăm phép tính. Nếu bị chậm, em xem vòng lặp của mình có dừng được không? Biến chạy có được tăng sau mỗi lần lặp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Vì dữ liệu rất nhỏ, chậm thường do vòng lặp chạy mãi (quên tăng vị trí đang xét, hoặc điều kiện dừng sai) hoặc chương trình chờ đọc thêm dữ liệu không có (đề chỉ có một dòng). Em kiểm tra cách duyệt từng ký tự và cách tách từ nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đọc từng chữ cái của dòng \"to be\" và đếm độ dài từ cho đến khi gặp dấu cách. Nếu vòng lặp không tăng vị trí khi gặp dấu cách, nó đứng yên mãi. Em hãy kiểm tra mỗi nhánh của vòng lặp đều làm vị trí tiến lên chưa?"
+ }
+]

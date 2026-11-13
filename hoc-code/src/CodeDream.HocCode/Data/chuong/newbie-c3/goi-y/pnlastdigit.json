@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy có số âm như −3 và 4, dãy chứa số 0 như 5 0 7, và dãy một số 10. Chữ số tận cùng của tích là gì? Code của em in đúng, nhất là khi tích âm?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: (1) tích của 1000 số tới 10^6 rất lớn, sẽ tràn nếu em nhân hết rồi mới lấy chữ số cuối; (2) số âm: chữ số tận cùng nên là chữ số, không có dấu trừ (phép lấy dư với số âm có thể ra kết quả âm). Em kiểm tra xem em xử lý hai điều này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đồng hồ đang chỉ 9 giờ, em cộng thêm 7 giờ liên tiếp 100 lần thì đồng hồ chỉ mấy giờ? Không cần tính tổng thật lớn rồi mới chia: sau mỗi lần cộng chỉ giữ lại phần dư khi chia cho 12, kết quả vẫn đúng mà số luôn nhỏ. Phép nhân cũng có tính chất này. Riêng số âm, em nghĩ xem phép lấy dư trong ngôn ngữ của em cho kết quả âm hay dương nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n ≤ 1000, mỗi số nhỏ nên chương trình đọc xong chạy ngay. Nếu chạy mãi, em kiểm tra em có đọc nhiều hơn n số không? Hay vòng lặp đọc có chạy quá số lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chương trình đứng chờ thường do đọc số nhiều hơn dữ liệu có trong đề, hoặc vòng lặp không dừng vì biến đếm sai. Em kiểm tra lại số lần đọc có đúng bằng n không, rồi thử với n = 1?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp đọc n số phải chạy đúng n lần. Ví dụ đề cho 3 số mà vòng lặp chạy 4 lần thì lần thứ tư chờ dữ liệu không có. Em kiểm tra lại vòng lặp: biến đếm bắt đầu từ đâu, dừng khi nào, có chạy đúng n lần không?"
+ }
+]

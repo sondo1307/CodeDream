@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **m = 10**: số viết ngược của nó là gì, và nó có được tính là số thân thiện không? Em cũng thử **m = 1** xem chương trình của em xử lý ra sao nhé. Kết quả có khớp với định nghĩa không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai nhất là cách **đảo số** khi m có chữ số 0 ở cuối (viết ngược sẽ mất số 0 đầu) và cách tính **ƯCLN**. Em kiểm tra xem code của em có đảo đúng và xét cả m = 1 chưa? Em cũng xem lại việc đếm có bao gồm đúng cận K chưa."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "ƯCLN(a, b) là ước chung lớn nhất của hai số. Ví dụ ƯCLN(12, 18) = 6 nên hai số này không nguyên tố cùng nhau, còn ƯCLN(8, 15) = 1 nên nguyên tố cùng nhau. Muốn đảo một số, em có thể tách từng chữ số rồi ghép lại theo thứ tự ngược. Em thử đảo số 120 bằng cách đó xem ra gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với K lên tới 10^6, em thử ước lượng: chương trình phải xét bao nhiêu số m, và mỗi số tốn khoảng bao nhiêu phép tính để đảo và tìm ƯCLN? Tổng cộng có vượt quá khoảng 10^8 phép tính không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là cách em tính ƯCLN: nếu thử từng số từ 1 đến m để tìm ước chung thì mỗi lần tốn cỡ m phép tính, nhân với 10^6 số là quá lớn. Em kiểm tra xem mình đang tính ƯCLN theo cách nào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thuật toán Euclid tìm ƯCLN rất nhanh: lấy số lớn chia dư cho số bé, rồi lặp lại với cặp (số bé, số dư) cho tới khi dư bằng 0. Ví dụ ƯCLN(48, 18): 48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0 nên kết quả là 6. Chỉ vài bước là xong. Em áp dụng thử cho một cặp số khác xem?"
+ }
+]

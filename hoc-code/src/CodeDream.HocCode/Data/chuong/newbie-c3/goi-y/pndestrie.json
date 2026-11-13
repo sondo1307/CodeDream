@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 1**, **n = 2** và **n = 3**. Hình có dạng gì? Dòng thứ 3 có bao nhiêu dấu cách ở giữa? Chương trình của em in ra đúng hình cho ba trường hợp nhỏ này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều dễ sai là những dòng **đặc biệt**: dòng nào của hình toàn dấu `*`, dòng nào có khoảng trống ở giữa? Nhìn kỹ ví dụ n = 7: dòng 2 khác dòng 3 ở chỗ nào, dòng cuối thì sao? Số dấu cách ở giữa cũng rất dễ lệch một, và cuối dòng không được thừa dấu cách. Em đếm lại từng dòng trong ví dụ rồi so với code nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với hình rỗng, mỗi dòng gồm phần viền và phần ruột. Ví dụ hình vuông rỗng cạnh 4: dòng đầu và dòng cuối toàn dấu `*`, hai dòng giữa là `*`, 2 dấu cách, rồi `*`. Em hãy xác định dòng nào của tam giác là dòng viền hoàn toàn, dòng nào có ruột, và ruột của mỗi dòng có bao nhiêu dấu cách?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n nhỏ (n ≤ 100), chương trình chạy mãi không dừng thì rất có thể vòng lặp in từng dòng có điều kiện dừng sai. Em kiểm tra xem biến đếm dòng có tăng sau mỗi lần lặp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Vòng lặp chạy mãi thường do biến điều khiển không đổi. Ví dụ: while i <= 5 mà quên tăng i ở cuối thì lặp mãi. Hoặc vòng trong và vòng ngoài dùng chung một biến nên làm biến bị ghi đè. Em kiểm tra xem hai vòng lặp của mình có dùng biến riêng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi có hai vòng lặp lồng nhau (một cho dòng, một cho cột), mỗi vòng cần biến riêng và điều kiện dừng riêng. Ví dụ: in bảng 3 dòng 4 cột: vòng ngoài chạy i từ 1 tới 3, vòng trong chạy j từ 1 tới 4 và dừng khi j vượt 4, rồi mới xuống dòng. Em đọc lại code của mình và kiểm tra theo ví dụ này nhé."
+ }
+]

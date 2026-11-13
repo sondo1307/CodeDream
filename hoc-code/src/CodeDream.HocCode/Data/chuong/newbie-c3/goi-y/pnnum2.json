@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1000000000000000000 (1 và 18 chữ số 0) và n = 909. Kết quả của em là bao nhiêu? Em có tách đủ cả các chữ số 0 ở giữa không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem hai chỗ: n tới 10^18 không vừa kiểu số nguyên 32 bit, nên cần kiểu 64 bit như `long long` / `long` (hoặc đọc n như một chuỗi). Và điều kiện dừng của vòng lặp: chữ số đầu tiên bên trái (chữ số được xét cuối cùng) có bị bỏ sót không? Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép **chia nguyên** và **chia lấy dư** giúp tách một số thành phần. Ví dụ khác: 3725 giây là bao nhiêu phút và giây? 3725 chia nguyên cho 60 được 62 phút, chia lấy dư cho 60 được 5 giây. Với số 10 thì hai phép này cho em biết điều gì về chữ số của một số? Em thử áp dụng cho n và kiểm tra bằng tay với n = 909 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số n có tối đa 19 chữ số. Vòng lặp tách chữ số của em chạy tối đa mấy lần, và nó có chắc chắn dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Vòng lặp chạy mãi thường do **quên bỏ chữ số cuối** sau mỗi lần (n không đổi nên điều kiện lặp luôn đúng), hoặc điều kiện dừng viết sai nên không bao giờ thành sai. Em kiểm tra trong mỗi vòng lặp, giá trị n có thật sự nhỏ đi không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp chắc chắn dừng khi mỗi lần lặp đều đưa biến tiến gần tới điều kiện dừng. Ví dụ khác: đếm ngược từ 10 về 0, nếu quên trừ 1 thì số 10 cứ lặp mãi. Với số có tối đa 19 chữ số, vòng lặp đúng chỉ chạy khoảng 19 lần. Em thử in giá trị n sau mỗi vòng xem nó có giảm dần về điểm dừng không?"
+ }
+]

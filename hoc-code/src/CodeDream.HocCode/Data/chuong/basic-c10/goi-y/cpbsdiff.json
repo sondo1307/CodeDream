@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1 (chỉ một dãy con) và k = 0 xem số em đếm ra có đúng không? Em có nhớ dãy con gồm một phần tử cũng được tính (độ lệch 0) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **công thức tính a[i]** (đúng chỉ số bắt đầu từ 1, và p × i có thể tới 10^9 × 5 × 10^6 nên cần kiểu số nguyên 64 bit như long long) và **kiểu của kết quả đếm** (có thể lên tới khoảng n^2/2 ~ 10^13). Em kiểm tra lại không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Kỹ thuật hai con trỏ trên một ví dụ khác: đếm các đoạn liên tiếp có **tổng không quá S** trong dãy số dương. Khi đầu phải tiến thêm một bước mà tổng vượt S, ta đẩy đầu trái lên; đầu trái không bao giờ lùi lại, và mỗi vị trí đầu phải góp thêm một số đoạn kết thúc tại nó. Em thử nghĩ tính chất nào của độ lệch giúp áp dụng ý này, và nhớ đếm bằng kiểu 64 bit nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 5 × 10^6, nếu em thử mọi cặp (bắt đầu, kết thúc) và tìm lớn nhất, nhỏ nhất của từng đoạn thì chương trình làm bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là **duyệt mọi cặp đầu-cuối** (khoảng n^2/2 cặp) và **tính lại lớn nhất, nhỏ nhất** của từng đoạn từ đầu. Với n = 5 × 10^6 thì n^2 quá lớn. Em xem code của em có đoạn nào tính lại những thứ đã tính ở bước trước không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là **hai con trỏ kết hợp hàng đợi hai đầu (deque đơn điệu)** để giữ lớn nhất/nhỏ nhất của cửa sổ. Ví dụ: tìm số lớn nhất trong mỗi cửa sổ 3 phần tử của 2 5 1 4 3. Giữ danh sách phần tử 'còn khả năng là lớn nhất', loại bỏ phần tử nhỏ hơn khi có phần tử mới lớn hơn. Em thử áp dụng cho max và min?"
+ }
+]

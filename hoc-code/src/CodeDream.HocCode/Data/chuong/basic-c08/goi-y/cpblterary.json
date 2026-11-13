@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 và n = 2: xâu tam phân dùng các chữ số 0, 1, 2, độ dài 1 có mấy xâu? Độ dài 2 thì có xâu nào bị loại vì có hai số 1 liền nhau? Code của em in ra đúng số lượng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chú ý phần Lưu ý trong đề: bài chỉ yêu cầu in **số lượng** xâu, không in từng xâu (dù phần đầu ra có nhắc). Ngoài ra em kiểm tra xem điều kiện \"không có hai số 1 liền nhau\" có kiểm tra giữa mọi cặp vị trí kề nhau chưa, và có đếm đúng với n = 1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một cách đếm hay là **chia các kết quả thành nhóm theo phần tử cuối cùng**, rồi đếm mỗi nhóm dựa vào kết quả của bài nhỏ hơn. Ví dụ đếm cách đi lên cầu thang, mỗi bước 1 hoặc 2 bậc: mọi cách đều kết thúc bằng bước 1 hoặc bước 2, nên số cách lên bậc 5 bằng số cách lên bậc 4 cộng số cách lên bậc 3. Em thử liệt kê tay các xâu độ dài 1, 2, 3 rồi tìm quy luật nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10 chỉ có 3^10 = 59049 xâu, máy tính thử hết trong chớp mắt. Vậy nếu chương trình chạy quá lâu, em kiểm tra xem nó có thật sự dừng khi xâu đủ độ dài n chưa, hay có đang chờ đọc thêm dữ liệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bài này nhỏ (n ≤ 10) nên thường không chậm vì thuật toán mà vì lỗi: vòng lặp hoặc đệ quy không dừng khi đạt độ dài n, hoặc chương trình chờ nhập thêm dữ liệu không có. Em kiểm tra điều kiện dừng và số lần đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi sinh dần từng xâu (thêm từng ký tự), luôn cần một **điểm dừng**. Ví dụ liệt kê các cách chọn 3 món ăn: mỗi lần chọn thêm một món, khi đã đủ 3 món thì ghi nhận và quay lại ngay, không chọn tiếp; nếu thiếu điều kiện này chương trình sẽ chọn mãi. Em kiểm tra điểm dừng trong code của mình đã đúng với độ dài n chưa?"
+ }
+]

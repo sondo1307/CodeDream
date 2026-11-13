@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính tay với x = 1, x = 9 và x = 10: số nào viết được thành 1 + 2 + ... + k với k nào đó? Số 1 có được tính là một tổng hợp lệ (chỉ gồm số 1) không? Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là cách em kiểm tra x có phải tổng các số liên tiếp bắt đầu từ 1 hay không. Các tổng này tăng dần theo k, nên x chỉ bằng đúng một tổng nào đó hoặc rơi vào giữa hai tổng liên tiếp. Em kiểm tra phép so sánh có dùng dấu bằng chính xác không, và kết quả in đúng chữ \"YES\" / \"NO\" viết hoa chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Có thể kiểm tra \"số có dạng đặc biệt\" bằng căn bậc hai thay vì thử từng số. Ví dụ khác: 50 có phải số chính phương không? Căn của 50 ≈ 7,07, làm tròn được 7, mà 7 × 7 = 49 khác 50 nên không phải. Căn tính bằng số thực có thể lệch một chút, nên làm tròn rồi nhân lại để so. Tổng 1 + 2 + ... + k có viết gọn được thành biểu thức theo k không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình chỉ cần đọc **một số** x rồi tính vài phép. Nếu nó chạy quá thời gian, em kiểm tra xem có lệnh nhập nào đang đọc nhiều hơn một số không? Đề cho mấy số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với bài chỉ tính vài phép như thế này, chạy quá thời gian thường là do chương trình **đứng chờ nhập** dữ liệu không có: em gọi lệnh nhập hai lần trong khi đề chỉ cho một dòng có một số. Em đếm lại số lệnh nhập nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh nhập sẽ dừng lại chờ đến khi có dữ liệu. Ví dụ khác: đề chỉ cho tuổi của một bạn, nhưng chương trình lại hỏi thêm cả chiều cao, thì nó sẽ đứng chờ mãi vì không ai nhập chiều cao. Em so số lệnh nhập trong chương trình với số lượng số trong đề xem có khớp không?"
+ }
+]

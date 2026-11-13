@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy 1 1 2 2 2 1 và một dãy chỉ gồm hai đoạn như 2 2 2 1 1. Câu trả lời của chương trình em là bao nhiêu, em đếm bằng tay có khớp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: đoạn con phải **liên tiếp**, và hai nửa không bắt buộc dài bằng nhau (ví dụ [2, 2, 2, 1, 1] vẫn hợp lệ). Một lỗi rất hay gặp nữa là bỏ sót phần nằm ở **cuối dãy**, vì sau nó không còn số nào khác để chương trình 'ghi nhận'. Em thử dãy 1 2 2 2 xem chương trình có ra 4 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nhóm các ký tự giống nhau liên tiếp: \"aabbbc\" thành các khối độ dài 2, 3, 1. Khi duyệt, đếm độ dài khối hiện tại, gặp ký tự khác thì kết thúc khối và bắt đầu khối mới. Dễ quên khối cuối vì không còn ký tự nào khác sau nó. Em áp dụng với dãy số 1 và 2 như thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, nếu em thử mọi đoạn con (l, r) rồi kiểm tra từng đoạn có hợp lệ không thì có bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Thử mọi đoạn con cho cỡ n² đoạn, mỗi đoạn kiểm tra thêm n phép, tổng đến cỡ n³ hay ít nhất n², quá chậm. Em có thể xác định đáp án chỉ bằng một lượt duyệt qua dãy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi bài liên quan đến các đoạn liên tiếp, thường chỉ cần **một lượt duyệt** và nhớ vài con số. Ví dụ khác: tìm chuỗi ngày nắng liên tiếp dài nhất trong 10^5 ngày: duyệt từng ngày, gặp nắng thì tăng biến đếm, gặp mưa thì đặt lại về 0, đồng thời cập nhật kết quả lớn nhất. Em nghĩ bài của em cần nhớ thêm những gì trong lúc duyệt?"
+ }
+]

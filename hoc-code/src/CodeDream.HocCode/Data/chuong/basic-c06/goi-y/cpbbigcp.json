@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử số rất lớn như 100000000000000000000 (1 và 20 chữ số 0): đây là số chính phương không? Chương trình của em có in đúng không, hay bị sai vì số quá lớn?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là kiểu dữ liệu: giá trị tới 10^100, vượt xa kiểu số nguyên 64 bit (chỉ khoảng 9×10^18). Ngoài ra căn bậc hai tính bằng số thực sẽ mất độ chính xác. Em kiểm tra xem mình đang lưu số và tính căn bằng gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: **số nguyên lớn** và căn bậc hai nguyên chính xác. Ví dụ khác: số 10^30 + 1 khi đổi sang số thực sẽ bị làm tròn thành 10^30, nên chương trình có thể kết luận nhầm đây là số chính phương. Vì vậy cần lưu bằng kiểu số lớn (hoặc xâu) và kiểm tra lại bằng phép nhân số nguyên. Ngôn ngữ của em hỗ trợ số nguyên lớn thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Có tối đa 1000 số, mỗi số tới 101 chữ số. Nếu em kiểm tra số chính phương bằng cách thử từng i từ 1 đến căn của số thì sẽ cần bao nhiêu phép thử? Có chạy xong không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là vòng lặp thử i từ 1 tới căn bậc hai của số (cỡ 10^50 lần, không bao giờ xong). Em xem có cách nào tìm căn mà không phải thử từng số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: tìm kiếm nhị phân trên đáp án. Ví dụ khác: đoán số trong khoảng 1..1000, mỗi lần hỏi 'lớn hơn hay nhỏ hơn 500?' rồi chia đôi, chỉ cần khoảng 10 lần. Tương tự với việc tìm căn của số rất lớn. Em thử áp dụng nhé?"
+ }
+]

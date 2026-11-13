@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với chuỗi **aaaa**, **abab**, và **a1a1b**. Chuỗi kết quả là gì? Ký tự nào giữ lại, ký tự nào bỏ, và thứ tự ra sao? Chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều dễ sai: giữ lại **lần xuất hiện đầu tiên** của mỗi ký tự và **giữ nguyên thứ tự** đó. Nếu em sắp xếp lại các ký tự thì sai thứ tự. Ngoài ra chữ hoa và chữ thường là hai ký tự khác nhau, và chữ số cũng là ký tự. Em kiểm tra xem code có xử lý đủ không? Chuỗi chỉ có 1 ký tự thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Để biết một thứ **đã gặp chưa**, ta cần nhìn lại những gì đã ghi lại. Ví dụ khác: chơi nối từ, trước khi nói một từ, em nhìn lại tờ giấy ghi các từ đã nói; nếu từ đó đã có thì không được dùng nữa. Trong bài của em, em có thể nhìn vào đâu để biết một ký tự đã xuất hiện trước đó chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với chuỗi dài tới 1000, em thử đếm số phép tính. Nếu với mỗi ký tự em duyệt lại cả phần đầu chuỗi hoặc cả chuỗi kết quả thì tổng bao nhiêu? Con số có lớn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chuỗi chỉ dài 1000 nên n^2 = 10^6 vẫn nhanh. Vậy nếu chương trình chạy mãi thì rất có thể vòng lặp có điều kiện dừng sai, hoặc đang chờ nhập thêm dữ liệu không có. Em kiểm tra điều kiện dừng và số lệnh đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp không dừng thường do biến chỉ vị trí không tăng hoặc bị xóa phần tử mà vị trí không điều chỉnh. Ví dụ: khi xóa ký tự khỏi chuỗi trong lúc duyệt, độ dài chuỗi thay đổi nên vị trí tiếp theo bị lệch. Em kiểm tra xem code có xóa chuỗi đang duyệt không, và biến vị trí có tiến lên không?"
+ }
+]

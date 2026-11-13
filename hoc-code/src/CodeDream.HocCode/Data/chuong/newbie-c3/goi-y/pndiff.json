@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy chỉ gồm hai số 5 và -5, rồi dãy 3 số bằng nhau. Khoảng cách lớn nhất em tính tay là bao nhiêu? Chương trình có in đúng không, nhất là khi số sau nhỏ hơn số trước?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là dấu: khoảng cách giữa hai số liên tiếp luôn không âm, nên nếu số sau nhỏ hơn số trước mà em lấy hiệu thẳng thì ra số âm. Ngoài ra em có thể đang so sánh nhầm các cặp không liền kề hoặc đặt giá trị khởi đầu của đáp án quá cao. Em kiểm tra các chỗ đó nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khoảng cách giữa hai điểm không phụ thuộc thứ tự: cách từ -3 đến 4 và từ 4 đến -3 đều là 7. Vì vậy ta cần lấy giá trị không âm của hiệu (giá trị tuyệt đối). Khi tìm lớn nhất, em đặt giá trị bắt đầu là một số không lớn hơn mọi khoảng cách có thể, ví dụ 0 hoặc khoảng cách đầu tiên. Em thử lại trên dãy 4 số bất kỳ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, vòng lặp của em chạy bao nhiêu lần? Nếu em xét mọi cặp phần tử thì có bao nhiêu cặp?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm là xét thừa: so sánh mỗi số với **tất cả** các số khác (cỡ n × n = 10^10 phép) trong khi đề chỉ hỏi hai số liên tiếp. Một nguyên nhân khác là chương trình đọc nhiều hơn n số nên đứng chờ dữ liệu. Em kiểm tra số lần lặp và số lần đọc của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi chỉ cần so sánh với phần tử **ngay trước**, ta giữ nó trong một biến rồi cập nhật sau mỗi lần đọc, mỗi số chỉ đọc đúng một lần. Ví dụ: đọc dần màu đèn giao thông và đếm số lần đèn đổi màu, chỉ cần nhớ màu vừa đọc trước đó. Em xem chương trình của em có làm thừa việc nào ngoài một lượt đọc dãy không?"
+ }
+]

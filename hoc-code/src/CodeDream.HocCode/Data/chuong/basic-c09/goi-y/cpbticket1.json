@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với N = 1 (không có r) và N = 2 với hai người có t lớn nhưng r nhỏ. Kết quả là bao nhiêu? Em đã xử lý đúng khi chỉ có một người không có người nào để mua hộ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chú ý điều kiện: người i chỉ nhờ được người ngay **trước mình** mua hộ, và mỗi người chỉ tham gia nhiều nhất một cặp. Em kiểm tra xem có trường hợp một người bị tính vào hai cặp không, và có đọc đúng N - 1 giá trị r không (không phải N)."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Chọn cách \"có lợi ngay trước mắt\" (tham lam) chưa chắc cho kết quả tốt nhất. Ví dụ khác: đổi 6 đồng bằng các đồng xu 1, 3, 4 sao cho ít đồng nhất. Lấy đồng lớn nhất trước được 4 + 1 + 1 (3 đồng), nhưng 3 + 3 chỉ 2 đồng. Code của em có đang quyết định ghép cặp chỉ bằng cách nhìn hai người hiện tại không? Em thử tìm một ví dụ nhỏ mà cách đó sai nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N ≤ 2000. Nếu em thử mọi cách ghép cặp (mỗi liền kề ghép hoặc không) thì có bao nhiêu khả năng? Em nghĩ nếu N = 2000 thì có chạy nổi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu dùng đệ quy thử mọi cách ghép mà không nhớ kết quả, số lần gọi tăng gần như gấp đôi mỗi bước, N = 2000 là không thể. Em kiểm tra xem hàm đệ quy có tính đi tính lại cùng một trường hợp không nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "**Quy hoạch động**: lưu kết quả bài toán con để không phải tính lại. Ví dụ khác: đếm số đường đi trên lưới chỉ được đi sang phải hoặc xuống dưới. Số đường tới một ô bằng số đường tới ô bên trái cộng ô bên trên; mỗi ô chỉ tính một lần, nên lưới n × n chỉ cần cỡ n² phép thay vì thử mọi đường. Em thử nghĩ bài toán con của bài mình là gì và lưu nó thế nào?"
+ }
+]

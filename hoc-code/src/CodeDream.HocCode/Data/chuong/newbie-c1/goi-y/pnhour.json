@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **n = 0** và **n = 59**, rồi thử n = 3600 đúng bằng 1 giờ. Chương trình in ra gì? Mỗi phần giờ, phút, giây có luôn hiện đủ hai chữ số, kể cả khi nhỏ hơn 10 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: (1) số nhỏ hơn 10 phải in thêm số 0 ở trước (như 01 chứ không phải 1); (2) phép chia lấy phần nguyên và phần dư phải đúng thứ tự: lấy giờ trước, rồi phần còn lại mới chia thành phút và giây. Em kiểm tra xem khi n ≥ 3600, số phút có bị vượt 59 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đổi 135 centimét sang mét và centimét. 135 chia lấy phần nguyên cho 100 được 1 mét, phần dư là 35 centimét, vậy là \"1 m 35 cm\". Nếu cần in dạng hai chữ số như 01, em phải thêm số 0 ở đầu những số nhỏ hơn 10. Bài của em có ba đơn vị chứ không phải hai: sau khi lấy ra số giờ, phần còn lại em xử lý thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình này chỉ cần vài phép tính, nên nếu bị báo quá thời gian thì thường là chương trình đang **chờ nhập thêm dữ liệu** không có. Em đếm xem mình đã đọc bao nhiêu lần, và đề cho mấy giá trị trên một dòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với bài nhỏ thế này, chậm là do em đọc nhiều hơn số lượng đề cho (ví dụ đọc thêm một số hoặc một dòng nữa), nên chương trình đứng chờ mãi. Em thử so số lần đọc trong chương trình với số giá trị trong phần Đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đề cho hai số trên một dòng mà em đọc ba lần, thì lần đọc thứ ba đứng chờ mãi và bị quá thời gian. Số lần đọc phải khớp với đề. Em kiểm tra lại cách đọc dữ liệu trong chương trình của mình nhé?"
+ }
+]

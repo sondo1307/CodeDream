@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một dãy rất nhỏ: A gồm một số, B gồm một số khác (n = m = 1). Kết quả của em có khớp với cách em tính tay không? Và em đã nghĩ tới việc tích các số có thể lớn đến mức nào chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là việc em nhân tất cả các số lại rồi mới xử lý, hoặc lấy dư 10^9 + 7 **trước** khi tìm ước chung. Phép lấy dư làm thay đổi tính chất chia hết của số, nên UCLN của hai số đã bị lấy dư thường không còn đúng. Em kiểm tra xem mình lấy dư ở bước nào nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phân tích ra **thừa số nguyên tố** giúp làm việc với số lớn mà không cần tạo ra nó. Ví dụ 360 = 2^3 × 3^2 × 5, nên số ước của 360 là (3 + 1) × (2 + 1) × (1 + 1) = 24, không cần thử chia từng số. Em nghĩ xem ước chung lớn nhất của hai số liên quan thế nào tới số mũ của từng số nguyên tố trong hai số đó?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n, m lên tới 5 × 10^5 và mỗi số tới 10^7, em đếm thử xem chương trình làm khoảng bao nhiêu phép tính? Nếu mỗi số em phải thử chia cho rất nhiều số khác thì tổng cộng là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm là khi em phân tích từng số bằng cách thử chia lần lượt cho 2, 3, 4, ... tới căn của nó, rồi làm lại cho hàng triệu số. Ngoài ra, nếu em tính UCLN của hai số khổng lồ (tích thật) thì cũng rất chậm. Em xem chỗ nào đang lặp nhiều nhất?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi phải phân tích rất nhiều số nhỏ hơn một mốc cố định, ta có thể chuẩn bị trước một bảng một lần rồi dùng lại. Ví dụ: với các số nhỏ hơn 100, ta chuẩn bị sẵn 'ước nguyên tố nhỏ nhất' của từng số, rồi tách 84 thành 2, 2, 3, 7 chỉ bằng vài lần tra bảng. Em thử nghĩ cách chuẩn bị bảng như vậy cho bài này?"
+ }
+]

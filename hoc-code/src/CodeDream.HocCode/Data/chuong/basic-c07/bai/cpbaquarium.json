@@ -1,0 +1,20 @@
+{
+ "id": "cpbaquarium",
+ "tieuDe": "Xây bể cá",
+ "moTaNgan": "Cô Ngát là một người thích cá, do đó cô quyết định sẽ xây một bể cá. Cô có một mảnh san hô tạo thành từ n c…",
+ "nhomTuoi": "",
+ "deBai": "Cô Ngát là một người thích cá, do đó cô quyết định sẽ xây một bể cá. Cô có một mảnh san hô tạo thành từ n cột, cột thứ i trong đó sẽ có chiều cao là a[i]. Sau đó, cô Ngát sẽ xây dựng một bể xung quanh mảnh san hô đó như sau:\n\n- Chọn một số h ≥ 1 là chiều cao của bể cá. Xây dựng hai bức tường có độ cao h ở hai bên bể cá;\n- Sau đó, đổ đầy nước vào bể, do đó chiều cao của mỗi cột sẽ là h, trừ khi cột san hô đó cao hơn h, khi đó sẽ không đổ nước vào cột này.\n\nVí dụ, với a = [3, 1, 2, 4, 6, 2, 5] và h = 4, cô Ngát sẽ sử dụng w = 8 lít nước (lượng nước ở các cột lần lượt là 1, 3, 2, 0, 0, 2, 0).\n\nCô Ngát có thể đổ vào bể x lít nước, và cô muốn xây bể cá lớn nhất có thể. Giá trị h lớn nhất cô có thể chọn là bao nhiêu?\n\n### Đầu vào\n\n- Dòng đầu tiên chứa số nguyên t (1 ≤ t ≤ 10^4) là số lượng test;\n- Dòng đầu của mỗi test chứa hai số nguyên n và x (1 ≤ n ≤ 2 × 10^5; 1 ≤ x ≤ 10^9) là số lượng cột san hô và số lít nước cô Ngát có thể sử dụng;\n- Dòng thứ hai của mỗi test chứa n số nguyên a[i] (1 ≤ a[i] ≤ 10^9) là độ cao của các cột san hô.\n\nTổng của n trong tất cả test không vượt quá 2 × 10^5.\n\n### Đầu ra\n\nVới mỗi test, đưa ra một số nguyên h (h ≥ 1) chiều cao lớn nhất của bể cá tìm được.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "5\n7 9\n3 1 2 4 6 2 5\n3 10\n1 1 1\n4 1\n1 4 3 4\n6 1984\n2 6 5 9 1 8\n1 1000000000\n1\n",
+   "mongDoi": "4\n4\n2\n335\n1000000001\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 30,
+ "doKho": 1,
+ "maGoc": "CPBAQUARIUM",
+ "soSanh": "token"
+}

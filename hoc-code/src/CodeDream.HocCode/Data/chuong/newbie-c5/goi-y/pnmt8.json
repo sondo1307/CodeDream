@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1 và n = 3 với các số 1 2 3 / 4 5 6 / 7 8 9: tổng hai đường chéo là bao nhiêu? Ô chính giữa khi n lẻ có bị cộng hai lần không? Em tự cộng tay rồi so với chương trình."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là ô nằm trên cả hai đường chéo (chính giữa khi n lẻ), đề nói chỉ tính một lần; và kiểu số: tổng tới 2000 số có giá trị 10^9, vượt quá 32 bit nên cần kiểu 64 bit. Em cũng kiểm tra chỉ số đường chéo phụ: hàng i thì cột nào? Em thử với n = 1 xem sao."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bài trên bảng hai chiều hay dùng **điều kiện theo chỉ số hàng, cột** để biết ô nào thuộc phần cần tính. Ví dụ khác: viền của bảng 5 × 5 (đánh số từ 0) gồm các ô có hàng bằng 0 hoặc 4, hoặc cột bằng 0 hoặc 4; bốn ô góc thuộc cả hàng viền lẫn cột viền nên rất dễ bị cộng hai lần. Với hai đường chéo, em tự tìm điều kiện của từng đường và ô nào thuộc cả hai nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng có tới 1000 × 1000 = 10^6 số. Phần cộng thì ít, nhưng chương trình phải **đọc hết** 10^6 số này. Em ước lượng xem cách đọc dữ liệu của em mất bao lâu cho chừng ấy số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Việc đọc bảng 10^6 số bằng cách chậm (ví dụ đọc từng số bằng một lệnh đọc dòng riêng) có thể mất nhiều thời gian. Em kiểm tra xem cách đọc dữ liệu đã đủ nhanh chưa, và có phải với mỗi hàng em lặp lại các phép tính nặng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi dữ liệu vào rất nhiều, **cách đọc** quyết định tốc độ. Ví dụ khác: một bài cho 10^6 điểm thi; đọc từng số bằng lệnh đọc chậm có thể mất vài giây, còn đọc cả khối dữ liệu một lần rồi tách ra (hoặc dùng cách đọc nhanh của ngôn ngữ em dùng) chỉ mất một phần nhỏ thời gian đó. Em thử đổi sang cách đọc nhanh hơn xem sao?"
+ }
+]

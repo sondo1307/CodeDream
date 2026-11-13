@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với x = 0, n = 0 và x = 3, n = 1: giá trị F là bao nhiêu? Khi n = 0 thì biểu thức có những số hạng nào? Em tính tay rồi so sánh với chương trình nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là dấu của từng số hạng: số hạng thứ k có dấu (-1)^k và gồm **hai** lũy thừa x^(2k-1) và x^(2k). Ngoài ra tổng có thể ra số âm, mà chia dư của số âm ở một số ngôn ngữ cũng cho kết quả âm. Và với x = 10, n = 10 thì x^20 = 10^20, lớn hơn cả kiểu 64 bit. Em kiểm tra ba chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai ý cần nắm. Một: số rất lớn sẽ tràn kiểu số nguyên, kể cả kiểu 64 bit (khoảng 9,2 × 10^18); nhưng phép lấy dư cho phép **lấy dư sau mỗi phép nhân, phép cộng** mà kết quả cuối không đổi. Ví dụ tính 7 × 8 × 9 chia dư cho 5: 56 dư 1, 1 × 9 = 9 dư 4, đúng bằng 504 dư 4. Hai: nếu kết quả âm, cộng thêm số chia rồi lấy dư lại. Em thử áp dụng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình chạy với x, n nhỏ (tối đa 10) nên chỉ làm rất ít phép tính. Em kiểm tra xem có lệnh đọc thừa hoặc lặp nào có thể không dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em dùng vòng lặp theo số hạng thứ k, hãy xem biến k có tăng sau mỗi lần không, và điều kiện dừng có đúng không? Nếu quên tăng biến hoặc điều kiện luôn đúng thì chương trình lặp mãi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với giới hạn nhỏ như vậy, chương trình tính xong tức thì nếu vòng lặp đúng. Ví dụ: tính tổng 1 + 2 + ... + 10 chỉ cần 10 lần lặp. Hãy tìm vòng lặp có biến không đổi hoặc điều kiện sai khiến chương trình chạy mãi."
+ }
+]

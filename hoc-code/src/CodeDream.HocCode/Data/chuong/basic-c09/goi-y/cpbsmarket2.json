@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với s = 5, một mặt hàng giá 2 với m = 2 (chỉ mua tối đa 2 cái): có cách mua nào hết đúng 5 đồng không? In ra thế nào khi không có cách nào? Em kiểm tra cả số cách và việc chia dư 131131."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: (1) phải dùng **hết** s đồng (không phải gần bằng); (2) mỗi mặt hàng chỉ được tối đa m[i] cái, nhiều bạn quên giới hạn và coi như vô hạn; (3) kết quả phải lấy phần dư khi chia cho 131131 ở **mỗi bước cộng**; (4) khi không có cách nào chỉ in 0 và không in dòng thứ hai. Em kiểm tra những chỗ đó nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy hoạch động đếm số cách: lưu 'số cách đạt tới trạng thái này' và cộng dồn từ các trạng thái trước, lấy phần dư ở mỗi bước. Ví dụ khác: đếm số đường đi trên lưới 3 × 3 ô từ góc trên trái đến góc dưới phải, chỉ đi sang phải hoặc xuống: số cách đến một ô bằng số cách đến ô bên trái cộng ô bên trên, ra 6. Em nghĩ xem trong bài này 'trạng thái' nên là gì và đến được từ đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với s đến 10^4, n đến 500, m đến 100, nếu em thử tất cả các cách mua (mỗi mặt hàng 0 đến m[i] cái) thì có bao nhiêu cách? Em ước lượng thử, và cách cập nhật bảng cái túi làm bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Vét cạn mọi cách mua là cực lớn (101 mũ n cách). Ngay cả quy hoạch động ba vòng lặp (mặt hàng, tổng, số lượng) có thể lên tới 500 × 10^4 × 100 = 5 × 10^8 phép, rất sát giới hạn. Em xem có thể giảm vòng lặp thử số lượng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **tổng cộng dồn** giúp lấy tổng nhiều ô liên tiếp chỉ bằng một phép trừ. Ví dụ khác: lượng mưa 6 ngày 3 0 5 2 4 1 có tổng cộng dồn 3 3 8 10 14 15; tổng ngày 3 đến 5 là 14 − 3 = 11, khỏi cộng 5 + 2 + 4. Em xem khi cập nhật bảng cho một mặt hàng, có những tổng nào đang bị cộng lại nhiều lần, và chúng có đều nhau theo một bước nhảy nào không?"
+ }
+]

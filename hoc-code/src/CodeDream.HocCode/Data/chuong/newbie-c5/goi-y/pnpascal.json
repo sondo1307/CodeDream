@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1 và n = 3: tam giác có mấy dòng, dòng i có bao nhiêu số? Mỗi số bằng gì so với hai số ở dòng trên? Chương trình của em in ra gì ở dòng đầu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: (1) hai đầu mỗi dòng luôn là 1, các số giữa là tổng hai số phía trên; nếu chỉ số bị lệch thì sai từ dòng 3; (2) định dạng: các số cách nhau một dấu cách, không căn lề và không thừa dấu cách ở cuối dòng. Em kiểm tra cách tính phần tử giữa và cách in nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ ở bài khác: đổi giá trị hai biến a và b. Nếu em gán a bằng b rồi gán b bằng a thì cả hai đều thành giá trị cũ của b, vì giá trị của a đã bị **ghi đè** trước khi dùng. Phải cất giá trị cũ vào một chỗ khác trước. Khi tính một dòng mới từ dòng cũ, em có đang ghi đè lên một số mà lát nữa vẫn còn cần dùng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n ≤ 10, tam giác chỉ có khoảng 55 số, rất nhỏ. Nếu quá thời gian, em kiểm tra vòng lặp (nhất là vòng bên trong) có dừng đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể treo là vòng lặp trong: nếu em quên tăng biến đếm hoặc điều kiện dừng phụ thuộc vào biến không đổi thì vòng lặp chạy mãi. Em xem từng vòng lặp lồng nhau: biến nào thay đổi và khi nào thì điều kiện sai?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: in hình tam giác sao n dòng, dòng i có i dấu sao, nên vòng ngoài chạy i từ 1 đến n và vòng trong chạy j từ 1 đến i. Nếu vòng trong dùng nhầm biến của vòng ngoài hoặc không tăng j thì sẽ không dừng. Em thử viết lại hai vòng với biến khác nhau nhé."
+ }
+]

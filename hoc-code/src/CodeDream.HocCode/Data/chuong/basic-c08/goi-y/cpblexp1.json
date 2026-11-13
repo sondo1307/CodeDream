@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử S = \"0\" và M = 0. Có bao nhiêu cách? Còn S = \"11\", M = 0 thì sao? Em đếm tay rồi so sánh với code, chú ý mỗi ký tự có thể bị xóa hoặc mang dấu cộng hay trừ."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra lại **các lựa chọn cho mỗi chữ số**: xóa đi, lấy dấu +, hay lấy dấu −. Có thể em quên một trong ba lựa chọn, hoặc đếm hai cách giống nhau thành một. Cũng cần xét: cách xóa hết tất cả ký tự cho biểu thức bằng 0 có được tính không, và các chữ số có nối thành số nhiều chữ số hay không, theo đúng đề."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **duyệt mọi lựa chọn** bằng đệ quy: ở mỗi bước thử từng khả năng, đi tiếp, rồi quay lại thử khả năng khác. Ví dụ bài khác: có bao nhiêu cách leo cầu thang 4 bậc nếu mỗi bước đi 1 hoặc 2 bậc? Thử bước 1 bậc rồi đếm tiếp cho 3 bậc còn lại, thử bước 2 bậc rồi đếm tiếp cho 2 bậc còn lại, cộng lại được 5 cách. Em kiểm tra: mỗi bước của em đã thử đủ mọi khả năng mà đề cho phép chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "S có tối đa 9 ký tự, mỗi ký tự có 3 lựa chọn. Tổng số cách là bao nhiêu? Chương trình của em có thể kiểm tra hết số đó chứ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với S ngắn như vậy bài này không nên bị chậm; nếu bị quá thời gian, có thể là đệ quy **không dừng** (quên điều kiện dừng khi hết xâu) hoặc đọc dữ liệu đợi mãi. Em kiểm tra điều kiện dừng nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Đệ quy phải có **điểm dừng** và mỗi lần gọi phải tiến gần tới điểm dừng. Ví dụ bài khác: đếm ngược từ 5 bằng đệ quy, mỗi lần gọi với số nhỏ hơn 1 và dừng khi tới 0. Nếu quên điều kiện dừng, hoặc gọi lại với cùng vị trí thay vì vị trí tiếp theo, chương trình sẽ chạy mãi. Em kiểm tra hàm đệ quy của mình: khi nào nó dừng, và mỗi lần gọi có tiến thêm một ký tự không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy 3 số 2 5 4 với K = 7 bằng tay (a[1] = 2 luôn đứng đầu, không có dấu trước). Có cách điền dấu không? Em in 1 hay 0 khi có cách?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra lại: đề in **1 khi tồn tại** và 0 khi không tồn tại, có thể em bị đảo. Số hạng đầu tiên a[1] không có dấu trừ phía trước. Ngoài ra các tổng trung gian có thể **âm** (ví dụ 1 − 5 = −4), chương trình của em có xử lý đúng những giá trị âm đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi muốn đánh dấu các giá trị có thể âm vào một bảng chỉ có vị trí từ 0, ta **dịch tất cả lên một khoảng cố định**. Ví dụ nhiệt độ từ −50 đến 50 độ, muốn ghi vào bảng có ô 0 đến 100 thì cộng thêm 50: −50 vào ô 0, 0 vào ô 50. Bảng cũng phải đủ rộng để chứa giá trị lớn nhất và nhỏ nhất. Em kiểm tra khoảng giá trị tổng của bài nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 100, nếu em thử mọi cách điền + hoặc - thì có bao nhiêu cách? Chương trình có làm kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là thử mọi cách điền dấu: 2^(n-1) với n = 100 là một số khổng lồ. Em nhận thấy giá trị tổng chỉ nằm trong một khoảng nhỏ (khoảng vài chục nghìn), mình có tận dụng được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động là **nhớ kết quả của các bước nhỏ để dùng lại** thay vì liệt kê mọi trường hợp. Ví dụ đếm số cách leo cầu thang 30 bậc, mỗi lần 1 hoặc 2 bậc: số cách tới bậc i bằng số cách tới bậc i−1 cộng bậc i−2, nên chỉ cần 30 bước thay vì liệt kê hàng triệu đường đi. Em thử nghĩ xem bài của em cần nhớ thông tin gì sau mỗi số?"
+ }
+]

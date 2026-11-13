@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay bảng 3 × 3: viết 9 số i × j, sắp xếp không giảm rồi chọn số thứ 5. Chú ý các giá trị trùng nhau như hai số 2 được tính là hai phần tử riêng. Kết quả em được là bao nhiêu? Em có hiểu đúng 'số thứ k' chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: m × n có thể lên đến 2,5 × 10^11 nên k và các biến đếm cần kiểu 64 bit; các giá trị trùng nhau vẫn được tính là nhiều phần tử riêng; và đáp án có thể lớn tới m × n. Em kiểm tra từng chỗ nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với bài 'tìm giá trị thứ k' mà khó tính trực tiếp, ta có thể đoán đáp án và hỏi 'có bao nhiêu phần tử không vượt quá giá trị đoán?'. Ví dụ tìm số nhỏ nhất có bình phương ≥ 1000: đoán giữa khoảng, nếu bình phương còn nhỏ thì tăng, ngược lại giảm. Em thử tìm xem."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với m, n đến 5 × 10^5, bảng có tới 2,5 × 10^11 ô. Nếu em tạo bảng rồi sắp xếp thì cần bộ nhớ và số phép tính khoảng bao nhiêu? Có thực hiện nổi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm (và tốn bộ nhớ) là việc lập cả bảng m × n rồi sắp xếp, hoặc duyệt từng ô. Em xem code có làm vậy không? Hãy nghĩ cách trả lời mà không cần liệt kê các ô của bảng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **chặt nhị phân trên đáp án**: đoán một giá trị x, đếm xem có bao nhiêu phần tử không vượt quá x, rồi thu hẹp khoảng đoán. Ví dụ bài khác: tìm x nhỏ nhất sao cho từ 1 đến x có ít nhất 10 số chia hết cho 3; số lượng đó bằng x chia nguyên 3, tăng dần theo x, nên chặt nhị phân được, ra 30. Bí quyết là phép đếm phải nhanh. Với bảng nhân, em đếm nhanh số ô ≤ x thế nào?"
+ }
+]

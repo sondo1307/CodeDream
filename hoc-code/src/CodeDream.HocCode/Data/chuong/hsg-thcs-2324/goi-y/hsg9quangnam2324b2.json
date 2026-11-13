@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với a = 1 và a = 36 (một số chính phương): tổng các ước dương của chúng là bao nhiêu? Em liệt kê tất cả ước, chú ý cả 1 và chính số đó, và với số chính phương thì căn bậc hai chỉ được tính một lần."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: (1) khi duyệt ước đến căn bậc hai, ước cặp i và a / i, nhưng khi i bằng a / i (số chính phương) thì không được cộng hai lần; (2) tổng có thể lớn hơn 32 bit với a đến 10^9 nên cần kiểu 64 bit; (3) a = 1 chỉ có ước là 1. Em kiểm tra từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ước của một số luôn đi theo **cặp**. Ví dụ khác: xếp 20 cái ghế thành hình chữ nhật đủ hàng đủ cột: 1 × 20, 2 × 10, 4 × 5, còn 5 × 4 chỉ là 4 × 5 đảo lại. Với 16 ghế thì có cách 4 × 4, hai cạnh trùng nhau. Em xem code tìm ước của em có bỏ sót, hoặc cộng trùng khi hai số trong cặp bằng nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với a tới 10^9 và q tới 10^4, nếu mỗi số em thử mọi i từ 1 đến a thì số phép tính lớn nhất là bao nhiêu? Nếu dò đến căn bậc hai thì còn bao nhiêu phép cho một số, và cho 10^4 số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Thử mọi i tới a với a = 10^9 thì mỗi số đã tốn 10^9 phép, quá chậm. Ngay cả khi mỗi số chỉ tốn khoảng 31623 phép, 10^4 số vẫn là khoảng 3 × 10^8 phép, nặng với ngôn ngữ chậm. Em xem vòng lặp tìm ước của em chạy tới đâu, và có phần nào làm lại nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một kỹ thuật nhanh là phân tích ra **thừa số nguyên tố**, chỉ cần thử chia cho các số nguyên tố nhỏ (có thể sàng sẵn một lần). Ví dụ khác: đếm **số lượng** ước của 360 = 2³ × 3² × 5: mỗi ước chọn số mũ của 2 từ 0 đến 3, của 3 từ 0 đến 2, của 5 từ 0 đến 1, nên có 4 × 3 × 2 = 24 ước. Em thử nghĩ cách chọn số mũ này giúp gì cho việc tính **tổng** các ước?"
+ }
+]

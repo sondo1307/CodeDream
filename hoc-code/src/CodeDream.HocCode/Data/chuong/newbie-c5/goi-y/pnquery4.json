@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **một truy vấn x = y** (chỉ tăng đúng một phần tử) và truy vấn **x = 1, y = n** (tăng cả dãy). Dãy sau cùng của em có đúng không? Phần tử ở vị trí y có được tăng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: (1) đánh số vị trí từ 1 trong đề nhưng nhiều ngôn ngữ đếm từ 0, nên dễ lệch; (2) đoạn từ x đến y gồm **cả hai đầu**. Em kiểm tra xem code có tăng phần tử ở vị trí x và vị trí y chưa, và có tăng đúng một đơn vị mỗi truy vấn không? Số có thể âm nên em cũng kiểm tra khi in ra không bị mất dấu."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em đọc sách từ trang 3 đến trang 7, vậy em đọc mấy trang? Nhiều bạn trả lời 7 − 3 = 4, nhưng thật ra là 5 trang vì tính **cả hai đầu**. Thêm nữa, nếu trang 1 của sách được lưu ở chỉ số 0 trong mảng thì trang 3 nằm ở chỉ số 2. Em thử ghi ra giấy các chỉ số mà code của em thật sự tăng cho truy vấn đầu tiên trong ví dụ nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n và q chỉ tới 1000. Nếu mỗi truy vấn em duyệt từ x đến y rồi tăng từng phần tử, thì trường hợp xấu nhất khoảng bao nhiêu phép tính? Em tính n × q xem có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau (q truy vấn, mỗi truy vấn tới n phần tử) khoảng 10^6 phép tính, vẫn kịp. Vậy nếu chậm, em xem vòng lặp duyệt từ x đến y có dừng đúng không, hoặc có vòng lặp thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ở bài này n và q nhỏ nên duyệt trực tiếp là đủ nhanh; nếu bị quá thời gian thì thường là vòng lặp không dừng. Ví dụ vòng lặp đi từ vị trí 5 đến vị trí 2 mà chỉ số lại tăng dần thì không bao giờ tới đích, hoặc quên tăng chỉ số thì đứng yên mãi. Em kiểm tra chỉ số bắt đầu, điều kiện dừng và bước tăng trong vòng lặp của em nhé?"
+ }
+]

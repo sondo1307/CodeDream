@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 0 và n = 1 xem kết quả code của em in ra gì, và n = 30 thì sao? Kết quả của n = 30 có còn đúng không, em so sánh với số liệu tính tay (hoặc với công thức đề bài) nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đáng nghi nhất là **kích thước của kết quả**. Số Catalan với n = 1000 có hàng trăm chữ số, vượt xa kiểu số nguyên 64 bit (và cả số thực). Em cũng nên kiểm tra xem phép chia có được làm trên số nguyên, và nếu em tính từng giai thừa rồi chia thì có bị tràn trước khi chia không."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **số nguyên lớn** (big integer): lưu số dưới dạng mảng các chữ số hoặc dùng kiểu có sẵn của ngôn ngữ. Ví dụ ở bài khác: tính 25! = 15511210043330985984000000, nhiều hơn 64 bit nên ta lưu từng chữ số và nhân từng chữ số với 25 (có nhớ). Em xem ngôn ngữ của em có cách nào làm việc với số rất lớn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 1000, kết quả có khoảng 600 chữ số. Nếu em tính bằng cách nhân từng số rồi chia cho từng số bằng số lớn, có khoảng bao nhiêu phép trên chữ số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có thể em tính (2n)! rồi (n+1)! và n! riêng, tạo ra số cực lớn nhiều lần, hoặc dùng đệ quy tính lặp lại nhiều lần cùng một giá trị. Em thử tìm cách tính mỗi giá trị chỉ một lần xem."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là **tính dần từng bước và tái sử dụng kết quả cũ**. Ví dụ ở bài khác: tính tổ hợp C(20, 3) bằng cách nhân dần 20, 19, 18 rồi chia dần cho 1, 2, 3 thay vì tính ba giai thừa riêng. Cẩn thận chia khi nào để kết quả vẫn là số nguyên. Em thử áp dụng ý này nhé?"
+ }
+]

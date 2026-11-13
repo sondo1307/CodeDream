@@ -1,0 +1,20 @@
+{
+ "id": "cpbclear",
+ "tieuDe": "Số rõ ràng",
+ "moTaNgan": "Các nhà toán học đưa vào lý thuyết nhiều cách phân loại số, ví dụ, với các số nguyên ta có số chẵn và số lẻ…",
+ "nhomTuoi": "",
+ "deBai": "Các nhà toán học đưa vào lý thuyết nhiều cách phân loại số, ví dụ, với các số nguyên ta có số chẵn và số lẻ, số nguyên tố và hợp số, số chính phương và không chính phương... Bob cũng muốn đặt dấu ấn của mình trong lĩnh vực phân loại số. Bob chia các số nguyên dương thành hai loại: **rõ ràng và luẩn quẩn**.\n\nViệc xác định một số thuộc loại nào được thực hiện theo giải thuật sau: Với số nguyên dương n, ta tạo số mới bằng cách lấy tổng bình phương các chữ số của nó, với số mới này ta lặp lại công việc trên. Nếu trong quá trình trên, ta nhận được số mới là 1, thì số n ban đầu được gọi là số rõ ràng. Các số không phải số rõ ràng được gọi là các số luẩn quẩn.\n\nVí dụ:\n\n- n = 19 là số rõ ràng, vì 19 → 82 (= 1^2 + 9^2) → 68 → 100 → 1;\n- n = 12 là số luẩn quẩn vì: 12 → 5 → 25 → 29 → 85 → 89 → 145 → 42 → 20 → 4 → 16 → 37 → 58 → 89 → 145.\n\n**Yêu cầu:** Cho hai số nguyên dương A và B. Hãy xác định số lượng số rõ ràng nằm trong đoạn [A, B].\n\n### Đầu vào\nGồm hai số A và B (1 ≤ A ≤ B ≤ 10^7).\n\n### Đầu ra\nGhi ra kết quả tìm được.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "2 20\n",
+   "mongDoi": "4\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 27,
+ "doKho": 3,
+ "maGoc": "CPBCLEAR",
+ "soSanh": "token"
+}

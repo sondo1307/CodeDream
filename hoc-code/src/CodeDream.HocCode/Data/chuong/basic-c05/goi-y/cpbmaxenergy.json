@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy 3 phần tử, và dãy toàn số giống nhau, rồi dãy toàn số âm. Năng lượng lớn nhất có thể là số âm hoặc bằng 0 không? Chương trình của em có đang đặt giá trị khởi đầu của đáp án là 0 mà bỏ sót trường hợp đáp án âm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là giá trị khởi tạo của đáp án và cách em chọn x, z. Tích (x − y)(y − z) lớn không chỉ đến từ hai thừa số cùng dương. Ngoài ra tích có thể tới khoảng 4 × 10^12 nên cần kiểu số nguyên 64 bit. Em kiểm tra những chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một tích lớn nhất có thể đến từ hai cùng dấu, ta phải xét cả hai khả năng. Ví dụ: tích của 5 và 4 là 20, nhưng tích của −5 và −4 cũng là 20. Ngoài ra, với số lớn như 10^6 nhân 10^6 sẽ vượt kiểu 32 bit. Em đã xét đủ khả năng và kiểu số chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^6. Nếu em thử mọi bộ ba i < j < k bằng ba vòng lặp lồng nhau thì số phép tính khoảng bao nhiêu? Hai vòng lặp lồng nhau thì sao? Con số đó so với vài chục triệu phép tính mỗi giây thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm nhất là vòng lặp lồng nhau chọn bộ ba (hoặc chọn cặp) trên cả dãy. Với n tới 10^6 thì n bình phương đã là 10^12. Em xem có chỗ nào đang với mỗi j lại duyệt lại cả phía trước và phía sau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi với mỗi vị trí cần biết giá trị lớn nhất hoặc nhỏ nhất của các phần tử bên trái và bên phải, ta không cần quét lại mỗi lần mà chuẩn bị sẵn một lần. Ví dụ: để biết nhiệt độ cao nhất từ đầu tuần đến mỗi ngày, ta nhớ giá trị cao nhất đến hôm qua rồi so với hôm nay. Em thử áp dụng."
+ }
+]

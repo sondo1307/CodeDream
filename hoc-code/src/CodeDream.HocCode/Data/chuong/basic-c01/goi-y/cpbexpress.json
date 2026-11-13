@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 4 và bốn số đều bằng 1, rồi thử bốn số 10 1 1 10: có đúng hai phép nhân, các phép còn lại là cộng. Hai phép nhân có thể đứng cạnh nhau hay tách xa nhau, em đã xét hết cả hai kiểu chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai kiểu đặt hai phép nhân: hai phép nhân liền nhau tạo thành tích của ba số, hoặc hai phép nhân ở hai chỗ khác nhau, không dính nhau. Nhiều bạn chỉ xét một kiểu nên sai. Ngoài ra, tích các số lên tới 10^4 × 10^4 × 10^4 = 10^12, kiểu số 32 bit sẽ bị tràn. Em kiểm tra kiểu biến chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi bài có nhiều trường hợp, hãy liệt kê từng kiểu rồi lấy kết quả lớn nhất trong tất cả. Ví dụ: muốn tìm cách xếp 3 cuốn sách liền nhau nặng nhất trên giá, em tính tổng từng nhóm 3 cuốn kề nhau rồi giữ lại số lớn nhất, không đoán trước nhóm nào. Em áp dụng cách chia trường hợp này cho bài của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 1000, chương trình của em thực hiện khoảng bao nhiêu phép tính? Nếu em chọn vị trí hai phép nhân bằng hai vòng lặp lồng nhau rồi mỗi lần lại tính lại cả biểu thức, thì tổng cộng là bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm nhất là mỗi lần thử một cách đặt hai phép nhân, em lại cộng/nhân lại toàn bộ n số từ đầu. Khi có ba vòng lặp lồng nhau với n = 1000, số phép tính lên cỡ 10^9. Em có thể tính trước một số thứ dùng đi dùng lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **ghi nhớ giá trị tốt nhất của phần đã đi qua** giúp bỏ vòng lặp lồng. Ví dụ khác: có nhiệt độ 10^5 ngày, tìm hai ngày i < j để ngày j nóng hơn ngày i nhiều nhất. Đi qua từng ngày j, ta luôn giữ sẵn nhiệt độ thấp nhất của các ngày trước, nên mỗi ngày chỉ tốn một phép so sánh. Trong bài của em, khi chọn chỗ đặt phép nhân thứ hai, em có thể giữ sẵn điều gì về phần phía trước?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử vẽ tay với n = 1, n = 2 và n = 4. Với n = 1 thì hình chữ Z chỉ có bao nhiêu dòng? Với n = 2 hai dòng là gì? Ở n = 4, các dấu '*' ở đường chéo nằm ở cột nào trong từng dòng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các chỗ hay sai: dòng đầu và dòng cuối là n dấu '*', các dòng giữa chỉ có một dấu '*' nằm trên đường chéo từ phải sang trái và phía trước nó phải có đúng số khoảng trắng; nhiều bạn lệch một cột hoặc thừa khoảng trắng. Trường hợp n = 1 và n = 2 cũng đáng xem lại. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi vẽ hình bằng ký tự, em đếm số khoảng trắng và số dấu sao ở từng dòng. Ví dụ: tam giác vuông cao 4 gồm các dòng 1, 2, 3, 4 dấu '*'; số dấu ở dòng i bằng i. Em thử viết cho bài chữ Z: ở dòng thứ i (đếm từ 0 hoặc 1), cần mấy khoảng trắng rồi mấy dấu sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n ≤ 100 chương trình chỉ in vài nghìn ký tự nên không thể chậm. Nếu bị quá thời gian, em xem các vòng lặp in từng dòng, từng ký tự có điều kiện dừng đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ hay gây chạy mãi là biến đếm của vòng lặp không tăng, hoặc vòng lặp lồng nhau dùng nhầm biến của vòng ngoài. Em kiểm tra mỗi vòng lặp có một biến riêng thay đổi sau mỗi vòng và dừng đúng lúc chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp lồng nhau cần hai biến khác nhau. Ví dụ: in hình chữ nhật 3 dòng, mỗi dòng 5 dấu '*': vòng ngoài chạy 3 lần cho 3 dòng, vòng trong chạy 5 lần cho 5 dấu, rồi xuống dòng; nếu dùng cùng một biến cho cả hai vòng sẽ bị lỗi. Em đối chiếu với bài của em nhé?"
+ }
+]

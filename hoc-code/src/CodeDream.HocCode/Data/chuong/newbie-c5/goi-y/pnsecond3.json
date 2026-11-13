@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 4 và dãy 40 10 30 20, rồi dãy có số âm như -5 -1 -3 -2 -4. Số nhỏ nhì và lớn nhì là gì? Em in số nhỏ nhì trước hay lớn nhì trước? Giá trị khởi đầu em đặt cho biến tìm kiếm có phù hợp với số âm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các chỗ hay sai: thứ tự in (nhỏ nhì trước, lớn nhì sau); dãy có số âm nên không nên bắt đầu bằng 0 làm 'lớn nhất' hoặc 'nhỏ nhất'; tìm nhỏ nhất rồi lấy số kế tiếp mà quên cập nhật cả vị trí; và các số phân biệt nên không có số trùng. Em kiểm tra giá trị khởi đầu và thứ tự cập nhật chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "**Giá trị khởi đầu** khi tìm lớn nhất hoặc nhỏ nhất phải chọn cẩn thận. Ví dụ khác: tìm nhiệt độ cao nhất mùa đông ở một vùng rất lạnh, các ngày là −8, −3, −5. Nếu bắt đầu với \"cao nhất = 0\" thì 0 không bao giờ bị thay, và em in 0 dù chưa ngày nào đạt 0 độ. An toàn hơn là bắt đầu từ phần tử đầu tiên, hoặc một số chắc chắn vượt giới hạn. Code của em khởi đầu thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10^5, nếu em sắp xếp bằng cách so sánh từng cặp phần tử qua hai vòng lặp lồng nhau thì cần khoảng bao nhiêu phép so sánh?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là sắp xếp bằng hai vòng lặp lồng nhau (kiểu nổi bọt, chọn), cỡ n² / 2 = 5 × 10^9 phép với n = 10^5. Em có cần sắp xếp toàn bộ dãy không, hay chỉ cần biết hai giá trị lớn nhất và hai giá trị nhỏ nhất?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Lệnh sắp xếp có sẵn của ngôn ngữ chạy cỡ n log n phép, nhanh hơn rất nhiều so với tự viết sắp xếp nổi bọt cỡ n². Ví dụ khác: sắp xếp 10^5 tên học sinh: n log n chỉ khoảng 1,7 triệu phép, còn n² là 10^10 phép. Ngoài ra nhiều bài tìm cực trị không cần sắp xếp, chỉ cần duyệt một lượt. Em đang sắp xếp bằng cách nào?"
+ }
+]

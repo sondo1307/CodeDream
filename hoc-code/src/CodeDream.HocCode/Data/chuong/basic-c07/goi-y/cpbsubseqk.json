@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy 5 5 5 5 với k = 2: dãy con dài nhất là bao nhiêu? Rồi thử khi k lớn hơn cả n. Đáp án của em là gì? Số âm (như −1) có trong dãy thì chương trình của em còn chạy đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy chú ý hai điểm: giá trị có thể **âm** (|a[i]| ≤ m), nên nếu em dùng giá trị làm chỉ số của một bảng đếm thì có thể bị ra ngoài giới hạn; và điều kiện là **mỗi giá trị** xuất hiện không quá k lần, chứ không phải tổng số phần tử. Em kiểm tra cách đếm có xử lý số âm không, và khi vi phạm thì thu hẹp dãy có đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với số âm làm chỉ số, ta cần **dịch giá trị** để không âm, hoặc dùng một cấu trúc lưu theo khóa. Ví dụ: bảng đếm nhiệt độ từ −20 đến 40 độ: ta lưu nhiệt độ t ở ô t + 20. Em nghĩ xem ở bài này nên dịch thế nào cho giá trị nhỏ nhất vào ô đầu tiên."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10^5, nếu em thử mọi đoạn con (i, j) và đếm lại từng giá trị trong đoạn đó thì tốn bao nhiêu phép? Con số này so với 10^8 như thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Duyệt mọi đoạn rồi đếm lại cho từng đoạn là cỡ n^2 hoặc n^3 phép, quá chậm với n = 10^5. Chỗ lãng phí là mỗi lần xét một đoạn mới em bỏ hết thông tin về đoạn trước. Nếu đoạn hiện tại hợp lệ rồi, thêm một phần tử bên phải thì em có cần đếm lại từ đầu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **hai con trỏ (cửa sổ trượt)**: giữ một đoạn [l, r], mở rộng r khi đoạn còn hợp lệ, và đẩy l sang phải khi vi phạm; mỗi con trỏ chỉ đi tới một lần. Ví dụ: tìm đoạn dài nhất có tổng ≤ 10 trong dãy số dương: thêm số vào bên phải, nếu tổng vượt thì bỏ bớt từ bên trái. Em áp dụng vào bài này với bảng đếm thế nào?"
+ }
+]

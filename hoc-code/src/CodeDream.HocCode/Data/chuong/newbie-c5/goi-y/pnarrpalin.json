@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy chỉ có một số, dãy hai số 3 3 và dãy 1 2 1 2. Chương trình em in gì? Dãy có số lượng phần tử lẻ thì phần tử ở chính giữa có cần so sánh không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là chỉ số khi ghép đôi phần tử đầu với phần tử cuối: rất dễ lệch một vị trí (nhất là khi đếm từ 0 hay từ 1), hoặc vòng lặp dừng quá sớm/quá muộn với n chẵn và n lẻ. Ngoài ra chỉ cần **một** cặp khác nhau là dãy không đối xứng, kể cả khi các cặp khác đều khớp. Em kiểm tra chỉ số của mình chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một dãy đối xứng khi đọc xuôi và đọc ngược cho cùng kết quả, như chữ \"level\". Để kiểm tra, ta ghép phần tử ở **đầu** với phần tử ở **cuối**, rồi thu hẹp dần vào giữa, thay vì so với toàn dãy. Ví dụ: với \"abcba\", ghép (a, a), (b, b) và c ở giữa tự khớp với chính nó. Em thử áp dụng với dãy số."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Dãy có n tới 10^5 phần tử. Chương trình em làm khoảng bao nhiêu phép so sánh? Nếu em tạo một dãy đảo ngược bằng cách chèn từng phần tử vào đầu thì mỗi lần chèn tốn bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu mỗi lần em chèn một phần tử vào đầu dãy thì cả dãy phải dịch chuyển, tổng cộng cỡ n^2 phép. Em cần chỉ đi qua dãy một lần, hoặc dùng cách đảo ngược nhanh có sẵn của ngôn ngữ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **hai con trỏ từ hai đầu**: một con trỏ ở đầu, một con trỏ ở cuối, so sánh rồi cùng tiến vào giữa, mỗi cặp chỉ so một lần, tổng thời gian chỉ cỡ n. Ví dụ: kiểm tra từ \"radar\" bằng cách so r với r, a với a. Em xem code của em có chạy đúng cỡ n bước không."
+ }
+]

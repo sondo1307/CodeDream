@@ -4,232 +4,110 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Làm bài · CodeDream</title>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
   <header class="thanh-tren">
-    <a class="logo" href="/"><span class="robo">🤖</span> CodeDream · Học code cùng Robo</a>
-    <span class="huy-hieu" id="trang-thai">…</span>
+    <a class="logo" href="/"><span class="logo-o" data-icon="bot"></span><span class="chu-logo">CodeDream</span></a>
+    <div class="chuyen-bai">
+      <button class="nut-icon" id="bai-truoc" data-icon="chevron-left" title="Bài trước" aria-label="Bài trước"></button>
+      <select class="chon-ngon-ngu" id="chon-bai" aria-label="Chọn bài"></select>
+      <button class="nut-icon" id="bai-sau" data-icon="chevron-right" title="Bài sau" aria-label="Bài sau"></button>
+    </div>
+    <div class="giua">
+      <button class="nut phu" id="nut-chay" disabled><span data-icon="play"></span>Chạy</button>
+      <button class="nut xanh" id="nut-nop" disabled><span data-icon="upload"></span>Nộp bài</button>
+    </div>
+    <span class="huy-hieu an-hep" id="trang-thai">…</span>
+    <button class="nut-icon" id="nut-giao-dien" aria-label="Đổi nền sáng/tối"></button>
+    <span id="nguoi-dung"></span>
   </header>
 
-  <main class="trang">
-    <div class="bo-cuc">
-      <section>
-        <div class="khung">
-          <h1 id="tieu-de" style="font-size:22px;margin:0 0 10px">…</h1>
-          <div class="de-bai" id="de-bai"></div>
-        </div>
+  <main class="ba-cot" id="ba-cot">
+    <!-- Cột trái: đề bài + các lần nộp -->
+    <section class="bang">
+      <div class="the-tab" data-nhom="trai">
+        <button class="tab chon" data-tab="de-bai">📄 Đề bài</button>
+        <button class="tab" data-tab="bai-nop">🕘 Bài nộp</button>
+      </div>
+      <div class="noi-dung" data-noi="de-bai"><div id="trang-thai-bai"></div><div class="de-bai" id="de-bai"></div></div>
+      <div class="noi-dung" data-noi="bai-nop" hidden>
+        <table class="ds-nop"><thead><tr><th>Kết quả</th><th>Ngôn ngữ</th><th>Thời gian</th><th>Lúc</th><th></th></tr></thead><tbody id="ds-nop"></tbody></table>
+        <p class="trong" id="chua-nop">Em chưa nộp bài nào.</p>
+      </div>
+    </section>
 
-        <div class="khung">
-          <h2>Code của em <span class="huy-hieu" id="ngon-ngu">Python</span></h2>
-          <textarea class="code" id="code" spellcheck="false" aria-label="Code của em"></textarea>
-          <div class="hang-nut">
-            <button class="nut" id="nut-cham" disabled>✓ Chấm bài</button>
-            <button class="nut phu" id="nut-chay" disabled>▶ Chạy thử</button>
-            <button class="nut phu" id="nut-lam-lai">↺ Code ban đầu</button>
-            <span class="phu" id="trang-thai-python" style="margin:0;font-size:13.5px">Đang tải Python…</span>
+    <div class="thanh-keo" data-keo="trai" title="Kéo để đổi độ rộng"></div>
+
+    <!-- Cột giữa: soạn code + test -->
+    <section class="cot-giua" id="cot-giua">
+      <div class="bang">
+        <div class="the-tab">
+          <span class="tab chon" style="padding:6px 10px;font-weight:600;font-size:14px">&lt;/&gt; Code</span>
+          <div class="day-phai">
+            <select class="chon-ngon-ngu" id="chon-ngon-ngu" aria-label="Ngôn ngữ lập trình"></select>
+            <button class="nut phu nho" id="nut-lam-lai" title="Trả về code ban đầu">↺</button>
           </div>
-          <div class="hang-nut">
-            <textarea class="o-nhap" id="dau-vao-thu" rows="1" placeholder="Đầu vào khi chạy thử (ví dụ: An)"></textarea>
+        </div>
+        <div class="vung-code" id="vung-code"></div>
+      </div>
+
+      <div class="thanh-keo doc" data-keo="console" title="Kéo để đổi chiều cao"></div>
+
+      <div class="bang">
+        <div class="the-tab" data-nhom="console">
+          <button class="tab chon" data-tab="test">✅ Test</button>
+          <button class="tab" data-tab="ket-qua">&gt;_ Kết quả</button>
+          <div class="day-phai"><span class="trong" id="trang-thai-chay" style="font-size:13px"></span></div>
+        </div>
+        <div class="noi-dung" data-noi="test">
+          <div class="chip-hang" id="chip-test"></div>
+          <div class="nhan-o">Đầu vào</div>
+          <textarea class="o-test" id="o-dau-vao" rows="2" spellcheck="false"></textarea>
+          <div id="khung-mong-doi">
+            <div class="nhan-o">Mong đợi</div>
+            <pre class="o-xem" id="o-mong-doi"></pre>
           </div>
-          <div id="ket-qua"></div>
         </div>
+        <div class="noi-dung" data-noi="ket-qua" hidden><div id="ket-qua"><p class="trong">Bấm ▶ Chạy để chạy các test, hoặc ☁ Nộp bài để chấm.</p></div></div>
+      </div>
+    </section>
 
-        <div class="khung">
-          <h2>Bộ test</h2>
-          <table class="bang-test">
-            <thead><tr><th>#</th><th>Đầu vào</th><th>Mong đợi</th><th>Kết quả</th></tr></thead>
-            <tbody id="bang-test"></tbody>
-          </table>
-        </div>
-      </section>
+    <div class="thanh-keo" data-keo="phai" title="Kéo để đổi độ rộng"></div>
 
-      <aside class="khung chat">
-        <div class="dau">
-          <span class="robo">🤖</span>
-          <div><b>Robo trợ giảng</b><span>Robo gợi ý để em tự làm, không làm hộ đâu nhé!</span></div>
-        </div>
-        <div class="dong-tin" id="dong-tin" aria-live="polite"></div>
+    <!-- Cột phải: Robo -->
+    <aside class="bang chat">
+      <div class="the-tab" data-nhom="chat">
+        <button class="tab chon" data-tab="robo">🤖 Robo</button>
+        <button class="tab" data-tab="thay-co">👩‍🏫 Thầy cô <span class="huy-hieu dem" id="dem-thay-co" hidden></span></button>
+      </div>
+      <div class="noi-dung khung-chat" data-noi="robo">
+      <div class="dau">
+        <span class="robo">🤖</span>
+        <div><b>Robo trợ giảng</b><span>Gợi ý để em tự làm, không làm hộ đâu nhé!</span></div>
+      </div>
+      <div class="dong-tin" id="dong-tin" aria-live="polite"></div>
+      <div class="day">
         <div class="nut-nhanh">
-          <button class="nut phu" id="nut-vi-sao">Vì sao em sai?</button>
-          <button class="nut phu" id="nut-goi-y">Gợi ý thêm</button>
-          <button class="nut phu" id="nut-thay-co">Hỏi thầy cô</button>
+          <button class="nut phu nho" id="nut-vi-sao">Vì sao em sai?</button>
+          <button class="nut phu nho" id="nut-goi-y">Gợi ý thêm</button>
+          <button class="nut phu nho" id="nut-thay-co">Hỏi thầy cô</button>
         </div>
         <form id="form-hoi">
           <input class="o-nhap" id="o-hoi" maxlength="500" placeholder="Hỏi Robo…" autocomplete="off">
           <button class="nut" type="submit">Gửi</button>
         </form>
-      </aside>
-    </div>
+      </div>
+      </div>
+      <div class="noi-dung khung-chat" data-noi="thay-co" hidden>
+        <div id="thay-co"></div>
+      </div>
+    </aside>
   </main>
 
-  <script type="module">
-    import { escapeHtml, markdown, layJson, hienTrangThai } from "./app.js";
-
-    const $ = id => document.getElementById(id);
-    const baiId = new URLSearchParams(location.search).get("id");
-    hienTrangThai($("trang-thai"));
-
-    const bai = await layJson(`/api/bai-hoc/${encodeURIComponent(baiId)}`);
-    document.title = `${bai.tieuDe} · CodeDream`;
-    $("tieu-de").textContent = bai.tieuDe;
-    $("de-bai").innerHTML = markdown(bai.deBai);
-    $("ngon-ngu").textContent = bai.ngonNgu;
-
-    const KHOA_LUU = `code:${bai.id}`;
-    const docLuu = () => { try { return localStorage.getItem(KHOA_LUU); } catch { return null; } };
-    const ghiLuu = v => { try { localStorage.setItem(KHOA_LUU, v); } catch { } };
-    $("code").value = docLuu() ?? bai.codeMau;
-    $("code").addEventListener("input", () => ghiLuu($("code").value));
-    $("code").addEventListener("keydown", e => {
-      if (e.key !== "Tab") return;
-      e.preventDefault();
-      const t = e.target, s = t.selectionStart;
-      t.setRangeText("    ", s, t.selectionEnd, "end");
-      ghiLuu(t.value);
-    });
-    $("nut-lam-lai").onclick = () => { $("code").value = bai.codeMau; ghiLuu(bai.codeMau); };
-
-    const veBangTest = (kq = []) => {
-      $("bang-test").innerHTML = bai.tests.map((t, i) => {
-        const k = kq[i];
-        const o = !k ? "—" : k.dat ? `<span class="ket-qua-AC">Đúng</span>`
-          : `<span class="ket-qua-loi">${escapeHtml(k.nhan)}</span>`;
-        return `<tr><td>${i + 1}</td><td><code>${escapeHtml(t.dauVao)}</code></td><td><code>${escapeHtml(t.mongDoi)}</code></td><td>${o}</td></tr>`;
-      }).join("");
-    };
-    veBangTest();
-
-    // ---------- Chạy Python trong Web Worker ----------
-    const GIOI_HAN_MS = 3000;
-    let worker, sanSang, demId = 0;
-    function taoWorker() {
-      worker = new Worker("python-worker.js");
-      sanSang = new Promise(res => worker.addEventListener("message", function f(e) {
-        if (e.data.loai === "san-sang") { worker.removeEventListener("message", f); res(); }
-      }));
-      sanSang.then(() => {
-        $("trang-thai-python").textContent = "Python sẵn sàng";
-        $("nut-cham").disabled = $("nut-chay").disabled = false;
-      });
-    }
-    taoWorker();
-
-    async function chay(code, dauVao) {
-      await sanSang;
-      const id = ++demId;
-      return new Promise(res => {
-        const hetGio = setTimeout(() => {
-          worker.terminate();          // dừng vòng lặp vô hạn
-          $("nut-cham").disabled = $("nut-chay").disabled = true;
-          $("trang-thai-python").textContent = "Đang khởi động lại Python…";
-          taoWorker();
-          res({ dauRa: "", loaiLoi: "TLE", thongBaoLoi: `Chương trình chạy quá ${GIOI_HAN_MS / 1000} giây.` });
-        }, GIOI_HAN_MS);
-        worker.addEventListener("message", function f(e) {
-          if (e.data.loai !== "ket-qua" || e.data.id !== id) return;
-          clearTimeout(hetGio);
-          worker.removeEventListener("message", f);
-          res(e.data);
-        });
-        worker.postMessage({ id, code, dauVao });
-      });
-    }
-
-    const chuanHoa = s => String(s).replace(/\r\n/g, "\n").split("\n").map(d => d.trimEnd()).join("\n").trim();
-
-    // Kết quả chấm gần nhất, gửi cho Robo làm ngữ cảnh.
-    let ketQuaCham = "chưa chạy", thongBaoLoi = null;
-
-    $("nut-chay").onclick = async () => {
-      $("nut-chay").disabled = true;
-      const r = await chay($("code").value, $("dau-vao-thu").value);
-      $("nut-chay").disabled = false;
-      $("ket-qua").innerHTML = r.loaiLoi
-        ? `<div class="ket-qua-cham truot"><b>${tenLoi(r.loaiLoi)}</b><pre>${escapeHtml(r.thongBaoLoi)}</pre></div>`
-        : `<div class="dau-ra">${escapeHtml(r.dauRa || "(chương trình không in gì)")}</div>`;
-      if (r.loaiLoi) { ketQuaCham = r.loaiLoi; thongBaoLoi = r.thongBaoLoi; }
-    };
-
-    const tenLoi = l => ({ CE: "Lỗi cú pháp (CE)", RE: "Lỗi khi chạy (RE)", TLE: "Chạy quá lâu (TLE)" }[l] ?? l);
-
-    $("nut-cham").onclick = async () => {
-      $("nut-cham").disabled = true;
-      const code = $("code").value;
-      const kq = [];
-      ketQuaCham = "AC"; thongBaoLoi = null;
-      for (const [i, t] of bai.tests.entries()) {
-        const r = await chay(code, t.dauVao);
-        if (r.loaiLoi) {
-          kq.push({ dat: false, nhan: r.loaiLoi });
-          ketQuaCham = r.loaiLoi === "CE" ? "CE" : `${r.loaiLoi} test ${i + 1}: đầu vào ${t.dauVao}`;
-          thongBaoLoi = r.thongBaoLoi;
-          break;
-        }
-        const dat = chuanHoa(r.dauRa) === chuanHoa(t.mongDoi);
-        kq.push({ dat, nhan: chuanHoa(r.dauRa) || "(trống)" });
-        if (!dat) {
-          ketQuaCham = `WA test ${i + 1}: đầu vào ${t.dauVao}, mong đợi "${t.mongDoi}", nhận "${chuanHoa(r.dauRa)}"`;
-          break;
-        }
-      }
-      veBangTest(kq);
-      $("nut-cham").disabled = false;
-      $("ket-qua").innerHTML = ketQuaCham === "AC"
-        ? `<div class="ket-qua-cham dat"><b>🎉 Tuyệt vời! Em làm đúng hết các test rồi.</b></div>`
-        : `<div class="ket-qua-cham truot"><b>${escapeHtml(ketQuaCham)}</b>${thongBaoLoi ? `<pre>${escapeHtml(thongBaoLoi)}</pre>` : ""}</div>`;
-    };
-
-    // ---------- Chat với Robo ----------
-    const dong = $("dong-tin");
-    const themTin = (loai, html) => {
-      const d = document.createElement("div");
-      d.className = `tin ${loai}`;
-      d.innerHTML = html;
-      dong.append(d);
-      dong.scrollTop = dong.scrollHeight;
-      return d;
-    };
-    themTin("robo", markdown("Chào em! Em viết code rồi bấm **Chấm bài**. Nếu chưa đúng, bấm **Vì sao em sai?** để Robo gợi ý nhé."));
-
-    let dangHoi = false;
-    async function hoi(cauHoi, goiYThem = false) {
-      if (dangHoi) return;
-      dangHoi = true;
-      themTin("hs", escapeHtml(cauHoi));
-      const cho = themTin("robo dang-nghi", "Robo đang suy nghĩ…");
-      try {
-        const tl = await layJson("/api/tro-giang/hoi", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ baiId: bai.id, code: $("code").value, ketQuaCham, thongBaoLoi, cauHoi, goiYThem }),
-        });
-        cho.remove();
-        const nhan = [`gợi ý bậc ${tl.bac}`];
-        if (tl.tuBoNho) nhan.push("trả lời đã lưu");
-        if (tl.cheDoThu) nhan.push("chế độ thử");
-        themTin(tl.chuyenGiaoVien ? "he-thong" : "robo", markdown(tl.noiDung) + `<span class="nhan">${nhan.join(" · ")}</span>`);
-      } catch (e) {
-        cho.remove();
-        themTin("he-thong", escapeHtml(e.message));
-      } finally {
-        dangHoi = false;
-      }
-    }
-
-    $("nut-vi-sao").onclick = () => hoi("Vì sao bài của em chưa đúng?");
-    $("nut-goi-y").onclick = () => hoi("Gợi ý thêm cho em với", true);
-    $("nut-thay-co").onclick = () =>
-      themTin("he-thong", "Bản thử nghiệm chưa nối với hàng chờ của trợ giảng. Khi chạy thật, câu hỏi sẽ được gửi cho thầy cô của lớp.");
-    $("form-hoi").onsubmit = e => {
-      e.preventDefault();
-      const v = $("o-hoi").value.trim();
-      if (!v) return;
-      $("o-hoi").value = "";
-      hoi(v);
-    };
-  </script>
+  <script type="module" src="bai.js"></script>
 </body>
 </html>

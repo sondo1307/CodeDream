@@ -1,0 +1,24 @@
+{
+ "id": "cpbweightseq",
+ "tieuDe": "Trọng số dãy",
+ "moTaNgan": "Định nghĩa trọng số của một dãy số nguyên là độ chênh lệch giữa phần tử lớn nhất và phần tử nhỏ nhất trong …",
+ "nhomTuoi": "",
+ "deBai": "Định nghĩa trọng số của một dãy số nguyên là độ chênh lệch giữa phần tử lớn nhất và phần tử nhỏ nhất trong dãy.\n\nVí dụ, trọng số của dãy (3, 1, 7, 2) là 6, trọng số của dãy (40, 40) là 0.\n\n**Yêu cầu:** Cho dãy số nguyên A = (a1, a2, ..., an). Hãy tính tổng trọng số của tất cả các dãy con gồm các phần tử liên tiếp trong A.\n\nVí dụ với A = (1, 2, 3), những dãy con gồm các phần tử liên tiếp trong A là:\n\n- Dãy rỗng và các dãy (1), (2), (3): trọng số 0;\n- Dãy (1, 2) và dãy (2, 3): trọng số 1;\n- Dãy (1, 2, 3): trọng số 2;\n\nTổng trọng số cần tìm: 4.\n\n### Đầu vào\n\n- Dòng đầu tiên chứa số nguyên dương n (n ≤ 4 × 10^5);\n- Dòng thứ hai chứa n số nguyên dương a1, a2, ..., an có giá trị không vượt quá 10^6.\n\n### Đầu ra\n\nGhi ra một số nguyên duy nhất là kết quả tìm được.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "3\n1 2 3\n",
+   "mongDoi": "4\n"
+  },
+  {
+   "dauVao": "4\n3 1 7 2\n",
+   "mongDoi": "31\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 14,
+ "doKho": 3,
+ "maGoc": "CPBWEIGHTSEQ",
+ "soSanh": "token"
+}

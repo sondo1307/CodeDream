@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 (chỉ có 1/2) và n = 2 (1/2 + 3/4) bằng tay: kết quả là bao nhiêu? Chương trình của em in ra gì với n = 2? Có đúng 5 chữ số sau dấu chấm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là phép chia số nguyên: 1/2 trong nhiều ngôn ngữ cho ra 0 nếu cả hai đều là số nguyên, làm cả tổng sai. Ngoài ra cách in đúng 5 chữ số thập phân cũng hay sai. Em kiểm tra xem mình dùng số thực chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi chia hai số nguyên, nhiều ngôn ngữ chỉ giữ phần nguyên: 3 chia 4 ra 0. Muốn ra 0.75 thì ít nhất một trong hai số phải là số thực. Ví dụ: tính trung bình cộng 3 và 4 bằng cách chia tổng cho 2 phải ra 3.5, không phải 3. Em xem các phép chia trong code của mình."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em dùng một vòng lặp chạy n lần thì khoảng bao nhiêu phép tính? Nếu với mỗi số hạng lại có thêm vòng lặp bên trong thì sao? Em ước lượng xem có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem có vòng lặp nào nằm bên trong vòng lặp tính tổng không, ví dụ một vòng lặp phụ để tính tử số hay mẫu số. Ngoài ra xem biến đếm có tăng sau mỗi lần và điều kiện dừng có đúng không, nếu không vòng lặp sẽ chạy mãi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi cần cộng nhiều số hạng theo quy luật, ta dùng một vòng lặp với biến đếm i, mỗi lần tính số hạng thứ i từ i rồi cộng dồn vào tổng. Ví dụ: tính 1 + 2 + ... + n bằng một vòng lặp, không cần vòng lặp thứ hai bên trong. Em thử áp dụng cho bài này."
+ }
+]

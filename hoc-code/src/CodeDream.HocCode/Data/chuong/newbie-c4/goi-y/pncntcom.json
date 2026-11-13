@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử s1 = \"aab\" và s2 = \"ab\". Có bao nhiêu ký tự cùng xuất hiện trong cả hai chuỗi? Ký tự 'a' xuất hiện hai lần trong s1, có được tính hai lần không? Em đếm tay rồi so với code."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đáng nghi nhất là **ký tự lặp lại**: đề hỏi 'số ký tự' cùng xuất hiện, nên mỗi ký tự khác nhau chỉ nên đếm một lần dù xuất hiện nhiều lần. Ngoài ra, chữ hoa và chữ thường là hai ký tự khác nhau, và chuỗi có thể có dấu cách hoặc chữ số, nên em cần đọc cả dòng (không dừng ở dấu cách) và bỏ ký tự xuống dòng."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số chữ cái khác nhau trong từ \"banana\". Mỗi chữ chỉ được đếm khi gặp nó lần đầu, tức là phía trước nó chưa có chữ đó: b, a, n là 3 chữ. Nếu đếm mọi lần xuất hiện thì ra 6, sai. Em xem code của em có đếm một ký tự nhiều lần không, ở chuỗi nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mỗi chuỗi tối đa 1000 ký tự. Nếu em so sánh từng ký tự của s1 với từng ký tự của s2 thì khoảng bao nhiêu phép? Có chạy kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau trên hai chuỗi cho khoảng 10^6 phép, vẫn chạy được. Nhưng nếu bên trong còn một vòng nữa để kiểm tra trùng thì sẽ chậm hơn nhiều. Em xem có vòng lặp thứ ba không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Đôi khi duyệt qua các loại ký tự có thể có sẽ gọn hơn duyệt từng cặp. Ví dụ muốn biết tên một bạn có những nguyên âm nào: thay vì so từng cặp chữ, ta lần lượt xét 5 nguyên âm a, e, i, o, u và hỏi mỗi nguyên âm \"có trong tên không\". Em nghĩ xem ý này giúp gì cho bài của em?"
+ }
+]

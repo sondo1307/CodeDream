@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với bảng chứa cả số 0, số dương và số âm, ví dụ hàng 1: 0 -4 7, hàng 2: -2 0 5. Tổng các phần tử âm là bao nhiêu? Số 0 có được tính là số âm không? Nếu bảng không có số âm nào thì in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: số 0 và số dương không được cộng vào; không có số âm thì đáp án là 0; tổng có thể tới khoảng 10^15 (10^6 ô, mỗi ô tới 10^9) nên cần kiểu 64 bit; đọc nhầm m (hàng) với n (cột). Em kiểm tra kiểu của biến tổng nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Kiểu số nguyên 32 bit chỉ chứa đến khoảng 2,1 × 10^9. Ví dụ cộng ba số 10^9 được 3 × 10^9, đã tràn nên kết quả sai (có thể thành số âm). Dùng kiểu 64 bit như long long, long, Int64 để chứa tổng lớn. Em thử tính 100 số, mỗi số 10^9 thì cần mấy bit?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng có tới 10^6 ô. Nếu em đọc và xử lý mỗi ô với một vòng lặp lồng nhau (m × n) thì rất nhanh, nhưng nếu thêm vòng lặp thứ ba hoặc duyệt bảng nhiều lần thì số phép tính là bao nhiêu? Cách đọc dữ liệu cũng ảnh hưởng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là đọc từng số bằng lệnh đọc chậm của ngôn ngữ (với 10^6 số), hoặc duyệt lại cả bảng nhiều lần. Em xem code có đọc dữ liệu theo cách chậm, hay lặp lại công việc không cần thiết không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với dữ liệu lớn, đọc toàn bộ đầu vào một lần rồi tách thành các số nhanh hơn rất nhiều so với gọi lệnh đọc cho từng số. Mỗi ô chỉ cần xử lý đúng một lần và cộng dồn ngay. Em tìm hiểu cách đọc nhanh của ngôn ngữ mình đang dùng nhé."
+ }
+]

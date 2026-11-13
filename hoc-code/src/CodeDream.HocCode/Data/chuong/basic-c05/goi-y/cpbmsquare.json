@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bảng 2 × 2 toàn số âm, ví dụ −3 −1 −2 −5 với K = 2 và với K = 1. Kết quả của em là bao nhiêu? Giá trị lớn nhất ban đầu của em đặt bằng bao nhiêu, và có thể đáp án là một số âm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi nhất là **giá trị khởi tạo** cho tổng lớn nhất. Nếu em đặt là 0 mà tất cả các hình vuông K × K đều có tổng âm thì đáp án phải là số âm, và code in ra 0 là sai. Ngoài ra em kiểm tra biên: hình vuông cuối cùng có nằm hết trong bảng không, và K = N có chạy đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một phép \"lấy giá trị nhỏ nhất/lớn nhất\" cần bắt đầu từ một giá trị **không làm hỏng kết quả**. Ví dụ: tìm nhiệt độ cao nhất trong ngày mà nhiệt độ có thể là −10 độ: nếu em bắt đầu với 0 thì sẽ trả lời 0, sai. Em nên bắt đầu từ giá trị rất nhỏ hoặc từ đúng phần tử đầu tiên. Em xem cách khởi tạo trong code của mình nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng tối đa 1000 × 1000 và K có thể lớn. Nếu với mỗi hình vuông em cộng lần lượt K × K ô thì tổng số phép cộng khoảng bao nhiêu khi K khoảng N/2?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Số vị trí hình vuông khoảng (N − K + 1)^2 và mỗi vị trí cộng K^2 ô, tức là cỡ N^4 / 16, quá lớn. Chỗ chậm là việc cộng lại các ô đã được cộng trước đó. Em nghĩ có cách nào chuẩn bị trước sao cho tổng của một hình vuông bất kỳ lấy ra chỉ sau vài phép tính không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **tổng cộng dồn (prefix sum)**: chuẩn bị trước tổng từ đầu tới mỗi vị trí, rồi tổng một đoạn bất kỳ chỉ cần một phép trừ. Ví dụ dãy nhiệt độ 7 ngày, muốn tổng của mọi nhóm 3 ngày liên tiếp: tổng ngày 3..5 bằng tổng tới ngày 5 trừ tổng tới ngày 2. Em thử nghĩ: ý này mở rộng sang bảng hai chiều thì cần chuẩn bị trước những tổng nào?"
+ }
+]

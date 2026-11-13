@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 4, k = 2 và với k = n: có bao nhiêu tổ hợp, thứ tự các số trong mỗi dòng và thứ tự giữa các dòng ra sao? Nếu k lớn hơn n thì có tổ hợp nào không, và chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là thứ tự từ điển: các số trong một tổ hợp phải tăng dần, và các dòng phải theo thứ tự từ điển (so sánh từ số đầu). Ngoài ra, hoán vị của cùng tập số không được in lại. Em kiểm tra xem code có sinh trùng hoặc sai thứ tự không, và có xử lý trường hợp k > n chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quay lui sinh các cấu hình bằng cách điền từng vị trí, thử các lựa chọn từ nhỏ đến lớn, điền xong thì lùi lại đổi lựa chọn. Ví dụ bài khác: liệt kê mọi xâu nhị phân độ dài 3. Vị trí 1 thử 0 rồi 1; với mỗi lựa chọn, vị trí 2 thử 0 rồi 1; cứ thế ta được 000, 001, 010, ..., 111 đúng thứ tự từ điển. Em thử nghĩ: ở bài của em, mỗi vị trí được phép chọn những số nào để không bị trùng và đúng thứ tự?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 20 nên số tổ hợp có thể lên tới hàng trăm nghìn dòng. Nếu em sinh mọi dãy rồi lọc thì số dãy phải kiểm tra là bao nhiêu? So với số tổ hợp thật sự thì em thấy sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em có đang xét tất cả 2^n tập con hoặc tất cả hoán vị rồi mới lọc ra tổ hợp k phần tử không? Cách đó rất lãng phí. Ngoài ra in từng dòng bằng cách chậm cũng làm chương trình lâu hơn. Em thử gom kết quả rồi in một lần."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quay lui nhanh vì chỉ đi vào các nhánh còn có thể thành công, và **cắt nhánh sớm** khi chắc chắn thất bại. Ví dụ bài khác: chọn đồ vào ba lô chịu tối đa 10 kg; khi đang chọn mà tổng đã vượt 10 kg thì dừng nhánh đó ngay, không thử thêm đồ nữa. Em xem trong bài của em, khi nào chắc chắn một nhánh không thể tạo đủ k số, và code có đang sinh thừa rồi mới lọc không?"
+ }
+]

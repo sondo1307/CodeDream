@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chuỗi 122 (mã của chữ nào?) và chuỗi 9899100. Chương trình có đọc đúng chữ \"z\" (mã 122) và chữ \"d\" (mã 100) không? Chuỗi ra có đúng thứ tự chữ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chữ cái thường có mã từ 97 đến 122: có mã **2 chữ số** (97, 98, 99) và mã **3 chữ số** (từ 100 trở đi). Nếu em luôn cắt 2 chữ số một lần thì sẽ sai ngay khi gặp mã 3 chữ số, và các chữ sau cũng bị lệch theo. Em kiểm tra cách chương trình quyết định mỗi lần cắt bao nhiêu chữ số."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi các mảnh dữ liệu dài ngắn khác nhau, ta không thể nhảy một bước cố định mà phải đọc dấu hiệu để biết mảnh hiện tại dài bao nhiêu. Ví dụ khác: chuỗi \"3abc2de1f\", mỗi chữ số cho biết sau nó có mấy chữ cái; ta đọc chữ số, lấy đúng bấy nhiêu ký tự, rồi nhảy vị trí tới ngay sau đó. Ở bài của em, có dấu hiệu nào giúp biết một mã dài 2 hay 3 chữ số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 10^5 ký tự. Em đi qua chuỗi một lần là xong, hay mỗi lần lại quay về đầu? Vòng lặp của em có chắc chắn kết thúc không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình chạy mãi, em xem biến chỉ vị trí trong chuỗi có được tăng đúng số chữ số vừa lấy không (tăng 2 hoặc 3). Nếu quên tăng, chương trình sẽ lặp lại mãi ở một chỗ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi duyệt một chuỗi bằng vòng lặp, biến vị trí phải luôn **tiến lên** sau mỗi lần xử lý, và vòng lặp dừng khi hết chuỗi. Ví dụ: tách chuỗi \"1234\" thành các cặp: mỗi lần lấy 2 ký tự rồi vị trí tăng 2. Nếu quên tăng vị trí thì mãi lấy cặp đầu tiên. Em kiểm tra biến vị trí của em nhé."
+ }
+]

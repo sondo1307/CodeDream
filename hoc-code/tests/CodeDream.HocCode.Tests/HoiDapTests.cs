@@ -1,0 +1,252 @@
+using System.Net;
+using System.Text;
+using CodeDream.HocCode.AI;
+using CodeDream.HocCode.HoiDap;
+using CodeDream.HocCode.LienKet;
+using CodeDream.HocCode.Models;
+using CodeDream.HocCode.Services;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace CodeDream.HocCode.Tests;
+
+sealed class QldtGia : IQldtClient
+{
+    public Dictionary<Guid, HocSinhQldt> HocSinh { get; } = [];
+    public Dictionary<Guid, List<LopQldt>> LopNguoiDay { get; } = [];
+    public List<(Guid NguoiNhan, string TieuDe, string? Link)> ThongBao { get; } = [];
+
+    public Task<DangNhapQldt> DangNhapAsync(string taiKhoan, string matKhau, CancellationToken ct = default) => throw new NotSupportedException();
+    public Task<HocSinhQldt> HocSinhAsync(Guid userId, CancellationToken ct = default) =>
+        HocSinh.TryGetValue(userId, out var h) ? Task.FromResult(h) : throw new QldtException("không có", 404);
+    public Task<List<LopQldt>> LopCuaNguoiDayAsync(Guid userId, bool boQuaBoNho = false, CancellationToken ct = default) =>
+        Task.FromResult(LopNguoiDay.GetValueOrDefault(userId) ?? []);
+    public Task GuiThongBaoAsync(Guid nguoiNhanId, string tieuDe, string noiDung, string? link, CancellationToken ct = default)
+    {
+        ThongBao.Add((nguoiNhanId, tieuDe, link));
+        return Task.CompletedTask;
+    }
+}
+
+public class HoiDapServiceTests
+{
+    static readonly Guid GvA = Guid.NewGuid(), TgA = Guid.NewGuid(), GvB = Guid.NewGuid(), Admin = Guid.NewGuid();
+    static readonly Guid HsAn = Guid.NewGuid(), HvAn = Guid.NewGuid(), HsBinh = Guid.NewGuid(), HvBinh = Guid.NewGuid();
+    static readonly LopQldt LopA = new(Guid.NewGuid(), "Python 1", "PY1", "dang_hoc", "Python cơ bản",
+        new(GvA, "Cô Hằng"), new(TgA, "Trợ giảng Minh"), null,
+        [new(HvAn, "Nguyễn An", HsAn, null), new(HvBinh, "Trần Bình", null, null)]);
+    static readonly LopQldt LopB = new(Guid.NewGuid(), "C++ 2", "CPP2", "dang_hoc", null, new(GvB, "Thầy Bảo"), null, null, []);
+
+    static readonly NguoiDungHienTai An = new(HsAn, "Nguyễn An", VaiTroHocCode.HocSinh, HvAn);
+    static readonly NguoiDungHienTai Binh = new(HsBinh, "Trần Bình", VaiTroHocCode.HocSinh, HvBinh);
+    static readonly NguoiDungHienTai CoHang = new(GvA, "Cô Hằng", VaiTroHocCode.ThayCo, null);
+    static readonly NguoiDungHienTai ThayBao = new(GvB, "Thầy Bảo", VaiTroHocCode.ThayCo, null);
+    static readonly NguoiDungHienTai QuanTri = new(Admin, "Admin", VaiTroHocCode.QuanTri, null);
+
+    static (HoiDapService svc, QldtGia qldt) Tao()
+    {
+        var qldt = new QldtGia();
+        qldt.HocSinh[HsAn] = new(HvAn, "Nguyễn An", [LopA]);
+        qldt.HocSinh[HsBinh] = new(HvBinh, "Trần Bình", [LopA]);
+        qldt.LopNguoiDay[GvA] = [LopA];
+        qldt.LopNguoiDay[TgA] = [LopA];
+        qldt.LopNguoiDay[GvB] = [LopB];
+        var bai = new BaiHoc("tong", "Tổng 1..n", "", "cap2", "đề", new Dictionary<string, string>(), [], 4, []);
+        var svc = new HoiDapService(new HoiDapStore(null), qldt, new BaiHocStore([bai]), new LienKetQldtOptions(),
+            TimeProvider.System, NullLogger<HoiDapService>.Instance);
+        return (svc, qldt);
+    }
+
+    static YeuCauHoiThayCo Hoi(string noiDung = "Thầy cô ơi em sai ở đâu?") =>
+        new("tong", "python", "print(1)", "WA test 1", null, noiDung, GoiYCuaRobo: ["Em thử n = 0?"]);
+
+    [Fact]
+    public async Task HocSinhGui_GanDungLop_BaoChoGiaoVienVaTroGiang()
+    {
+        var (svc, qldt) = Tao();
+        var c = await svc.GuiCauHoiAsync(An, Hoi());
+        Assert.Equal(LopA.Id, c.LopId);
+        Assert.Equal([GvA, TgA], c.NguoiDayIds);
+        Assert.Equal(["Em thử n = 0?"], c.GoiYCuaRobo);
+        Assert.Equal(TrangThaiCauHoi.Moi, c.TrangThai);
+        Assert.Equal(2, qldt.ThongBao.Count);
+        Assert.All(qldt.ThongBao, t => Assert.EndsWith($"/thay-co/#{c.Id}", t.Link));
+    }
+
+    [Fact]
+    public async Task HocSinhKhac_KhongXemDuoc()
+    {
+        var (svc, _) = Tao();
+        var c = await svc.GuiCauHoiAsync(An, Hoi());
+        var e = Assert.Throws<LoiHoiDap>(() => svc.XemCuaHocSinh(Binh, c.Id));
+        Assert.Equal(404, e.Status);
+        Assert.Empty(svc.CuaHocSinh(Binh, null));
+    }
+
+    [Fact]
+    public async Task ThayCoLopKhac_KhongXemDuoc_QuanTriXemDuoc()
+    {
+        var (svc, _) = Tao();
+        var c = await svc.GuiCauHoiAsync(An, Hoi());
+        Assert.Single(await svc.CuaThayCoAsync(CoHang, null, null));
+        Assert.Empty(await svc.CuaThayCoAsync(ThayBao, null, null));
+        await Assert.ThrowsAsync<LoiHoiDap>(() => svc.XemCuaThayCoAsync(ThayBao, c.Id));
+        Assert.Single(await svc.CuaThayCoAsync(QuanTri, null, null));
+    }
+
+    [Fact]
+    public async Task TraLoiQuaLai_TrangThaiVaChuaDoc()
+    {
+        var (svc, _) = Tao();
+        var c = await svc.GuiCauHoiAsync(An, Hoi());
+        Assert.Equal(1, (await svc.CuaThayCoAsync(CoHang, TrangThaiCauHoi.Moi, null))[0].ChuaDocCuaThayCo);
+
+        await Task.Delay(5); // để thời điểm tin nhắn sau khác thời điểm đọc
+        var sau = await svc.ThayCoTraLoiAsync(CoHang, c.Id, new("Em xem lại range nhé"));
+        Assert.Equal(TrangThaiCauHoi.DangTraoDoi, sau.TrangThai);
+        Assert.Equal(1, svc.CuaHocSinh(An, "tong")[0].ChuaDocCuaHocSinh);
+        Assert.Equal(0, svc.XemCuaHocSinh(An, c.Id).ChuaDocCuaHocSinh);
+
+        await svc.DoiTrangThaiAsync(CoHang, c.Id, TrangThaiCauHoi.DaXong);
+        var moLai = svc.HocSinhNhanTiep(An, c.Id, new("Em sửa rồi mà vẫn sai", "print(2)"));
+        Assert.Equal(TrangThaiCauHoi.DangTraoDoi, moLai.TrangThai); // hỏi tiếp thì mở lại
+        Assert.Equal("print(2)", moLai.Code);
+        Assert.Equal(3, moLai.TinNhan.Count);
+    }
+
+    [Fact]
+    public async Task HocSinhKhongGuiDuocChoLopKhongHoc()
+    {
+        var (svc, _) = Tao();
+        var e = await Assert.ThrowsAsync<LoiHoiDap>(() => svc.GuiCauHoiAsync(An, Hoi() with { LopId = LopB.Id }));
+        Assert.Equal(403, e.Status);
+    }
+
+    [Fact]
+    public async Task ThayCoKhongTraLoiDuocCauHoiCuaHocSinh_VaNguocLai()
+    {
+        var (svc, _) = Tao();
+        await Assert.ThrowsAsync<LoiHoiDap>(() => svc.CuaThayCoAsync(An, null, null));
+        await Assert.ThrowsAsync<LoiHoiDap>(() => svc.GuiCauHoiAsync(CoHang, Hoi()));
+    }
+
+    [Fact]
+    public async Task GioiHanSoCauMoiNgay()
+    {
+        var (svc, _) = Tao();
+        for (int i = 0; i < HoiDapService.SoCauMoiNgayToiDa; i++) await svc.GuiCauHoiAsync(An, Hoi($"câu {i}"));
+        var e = await Assert.ThrowsAsync<LoiHoiDap>(() => svc.GuiCauHoiAsync(An, Hoi("thêm")));
+        Assert.Equal(429, e.Status);
+    }
+
+    [Theory]
+    [InlineData(new[] { "admin" }, VaiTroHocCode.QuanTri)]
+    [InlineData(new[] { "giao_vien" }, VaiTroHocCode.ThayCo)]
+    [InlineData(new[] { "tro_giang" }, VaiTroHocCode.ThayCo)]
+    [InlineData(new[] { "quan_ly" }, VaiTroHocCode.ThayCo)]
+    [InlineData(new[] { "hoc_sinh" }, VaiTroHocCode.HocSinh)]
+    [InlineData(new[] { "phu_huynh" }, null)]
+    [InlineData(new[] { "sale" }, null)]
+    public void VaiTroTuQldt(string[] vaiTro, string? ketQua) => Assert.Equal(ketQua, VaiTroHocCode.TuQldt(vaiTro));
+
+    [Fact]
+    public void LuuRaFile_DocLaiDuoc()
+    {
+        var p = Path.Combine(Path.GetTempPath(), $"hoi-dap-{Guid.NewGuid():N}", "hoi-dap.json");
+        try
+        {
+            var s = new HoiDapStore(p);
+            var c = s.Them(new CauHoiThayCo { HocSinhTen = "An", TinNhan = [new() { NoiDung = "xin chào" }] });
+            var doc = new HoiDapStore(p).Lay(c.Id);
+            Assert.Equal("An", doc!.HocSinhTen);
+            Assert.Equal("xin chào", doc.TinNhan[0].NoiDung);
+        }
+        finally { Directory.Delete(Path.GetDirectoryName(p)!, true); }
+    }
+}
+
+public class QldtClientTests
+{
+    sealed class MayChuGia(Func<HttpRequestMessage, (HttpStatusCode, string)> traLoi) : HttpMessageHandler
+    {
+        public List<HttpRequestMessage> DaNhan { get; } = [];
+        public List<string> NoiDung { get; } = [];
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage req, CancellationToken ct)
+        {
+            DaNhan.Add(req);
+            NoiDung.Add(req.Content is null ? "" : await req.Content.ReadAsStringAsync(ct));
+            var (code, body) = traLoi(req);
+            return new HttpResponseMessage(code) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+        }
+    }
+
+    static (QldtClient, MayChuGia) Tao(Func<HttpRequestMessage, (HttpStatusCode, string)> traLoi, string khoa = "bi-mat")
+    {
+        var may = new MayChuGia(traLoi);
+        var keys = new ApiKeyFile { Qldt = new KhoaQldt { KhoaTichHop = khoa } };
+        return (new QldtClient(new HttpClient(may), new LienKetQldtOptions { DiaChiApi = "http://qldt/api/v1" }, keys, TimeProvider.System), may);
+    }
+
+    [Fact]
+    public async Task DangNhap_DocDungDinhDangQldt()
+    {
+        var id = Guid.NewGuid();
+        var (c, may) = Tao(_ => (HttpStatusCode.OK,
+            """{"success":true,"data":{"access_token":"x","token_type":"Bearer","user":{"id":"ID","ho_ten":"Cô Hằng","vai_tros":[{"ma":"giao_vien","ten":"Giáo viên"}]}}}""".Replace("ID", id.ToString())));
+        var dn = await c.DangNhapAsync("0902000001", "123456");
+        Assert.Equal(id, dn.UserId);
+        Assert.Equal("Cô Hằng", dn.HoTen);
+        Assert.Equal(["giao_vien"], dn.VaiTro);
+        Assert.Equal("http://qldt/api/v1/auth/login", may.DaNhan[0].RequestUri!.ToString());
+        Assert.Contains("\"tai_khoan\":\"0902000001\"", may.NoiDung[0]);
+        Assert.False(may.DaNhan[0].Headers.Contains("X-Tich-Hop-Key")); // không gửi khoá cho API công khai
+    }
+
+    [Fact]
+    public async Task DangNhapSai_Nem401()
+    {
+        var (c, _) = Tao(_ => (HttpStatusCode.Unauthorized, """{"success":false,"message":"sai thông tin"}"""));
+        var e = await Assert.ThrowsAsync<QldtException>(() => c.DangNhapAsync("a", "b"));
+        Assert.Equal(401, e.Status);
+    }
+
+    [Fact]
+    public async Task LopNguoiDay_DocSnakeCase_VaGuiKhoa()
+    {
+        var lop = Guid.NewGuid(); var gv = Guid.NewGuid(); var hv = Guid.NewGuid(); var u = Guid.NewGuid();
+        var (c, may) = Tao(_ => (HttpStatusCode.OK, $$"""
+            {"success":true,"data":[{"id":"{{lop}}","ten":"Python 1","ma_lop":"PY1","trang_thai":"dang_hoc","khoa_hoc":"Python",
+              "giao_vien":{"id":"{{gv}}","ho_ten":"Cô Hằng"},"tro_giang":null,"quan_ly":null,
+              "hoc_vien":[{"id":"{{hv}}","ho_ten":"Nguyễn An","user_id":"{{u}}","ngay_sinh":null,"truong":"THCS A"}]}]}
+            """));
+        var ds = await c.LopCuaNguoiDayAsync(gv);
+        var l = Assert.Single(ds);
+        Assert.Equal("PY1", l.MaLop);
+        Assert.Equal("Cô Hằng", l.GiaoVien!.HoTen);
+        Assert.Equal(u, l.HocVien![0].UserId);
+        Assert.Equal([gv], l.NguoiDay);
+        Assert.Equal("bi-mat", may.DaNhan[0].Headers.GetValues("X-Tich-Hop-Key").Single());
+        Assert.EndsWith($"/tich-hop/hoc-code/nguoi-day/{gv}/lop", may.DaNhan[0].RequestUri!.ToString());
+    }
+
+    [Fact]
+    public async Task ChuaDienKhoa_BaoLoiRo()
+    {
+        var (c, may) = Tao(_ => (HttpStatusCode.OK, "{}"), khoa: "");
+        var e = await Assert.ThrowsAsync<QldtException>(() => c.HocSinhAsync(Guid.NewGuid()));
+        Assert.Contains("KhoaTichHop", e.Message);
+        Assert.Empty(may.DaNhan);
+    }
+
+    [Fact]
+    public async Task HocSinh_DocHocVienVaLop()
+    {
+        var hv = Guid.NewGuid(); var lop = Guid.NewGuid();
+        var (c, _) = Tao(_ => (HttpStatusCode.OK, $$$"""
+            {"success":true,"data":{"hoc_vien":{"id":"{{{hv}}}","ho_ten":"Nguyễn An","truong":null},
+              "lop":[{"id":"{{{lop}}}","ten":"Python 1","ma_lop":null,"trang_thai":"dang_hoc","khoa_hoc":null,"giao_vien":null,"tro_giang":null,"quan_ly":null}]}}
+            """));
+        var hs = await c.HocSinhAsync(Guid.NewGuid());
+        Assert.Equal(hv, hs.HocVienId);
+        Assert.Equal(lop, Assert.Single(hs.Lop).Id);
+    }
+}

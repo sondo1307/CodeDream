@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 3 tháp chỉ có 1 khối đá, cao 4, 3 và 5. Chiều cao chung lớn nhất là bao nhiêu? Có khi nào đáp án là 0 (bỏ hết cả ba tháp) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các khối được liệt kê từ đỉnh xuống, mà ta chỉ được lấy bớt từ đỉnh. Em kiểm tra xem phần còn lại sau khi bỏ khối là các khối ở đáy chứ? Chiều cao chung cũng không phải số tùy ý nhỏ hơn tháp thấp nhất, mà phải khớp đúng cả ba tháp. Em đã chú ý chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tổng cộng dồn cho biết tổng của một đoạn đầu dãy chỉ bằng một lần tra. Ví dụ bài khác: bạn An chạy 4 ngày được 2, 5, 1, 3 km, tổng cộng dồn là 2, 7, 8, 11; hỏi \"sau mấy ngày thì chạy đủ 8 km?\" thì tra ngay ra 3 ngày. Em nghĩ xem chiều cao còn lại của một tháp sau khi bỏ vài khối liên quan thế nào đến tổng các khối, và khi nào một chiều cao khớp cả ba tháp?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mỗi tháp có tới 10^5 khối. Nếu thử từng chiều cao và mỗi lần em tính lại tổng các khối từ đầu thì số phép tính khoảng bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là việc tính lại tổng chiều cao của cả tháp sau mỗi lần bỏ một khối (khoảng n × n phép). Tổng này có thể cập nhật từng bước được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì cộng lại từ đầu, ta giữ một tổng đang chạy rồi cộng hoặc trừ thêm một số. Ví dụ điểm cộng dồn của lớp: sau khi thêm điểm bạn mới, ta chỉ cộng thêm, không cộng lại cả lớp. Em thử áp dụng ý này nhé!"
+ }
+]

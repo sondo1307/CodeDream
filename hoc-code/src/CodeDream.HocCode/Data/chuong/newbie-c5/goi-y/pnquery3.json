@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử truy vấn chỉ có một phần tử (x = y), truy vấn cả dãy, dãy có toàn số âm, và dãy có số giống nhau. Kết quả nhỏ nhất và lớn nhất em in có đúng thứ tự (nhỏ nhất trước) không? Đoạn từ x tới y có bao gồm cả hai đầu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là chỉ số: đề đánh số từ 1 còn chương trình thường từ 0, nên dễ lệch một vị trí khi lấy đoạn từ x tới y. Ngoài ra, giá trị khởi tạo của số nhỏ nhất và lớn nhất phải phù hợp với số âm, và in đúng thứ tự (nhỏ nhất rồi lớn nhất). Em kiểm tra nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Chuyển chỉ số từ đề sang chương trình: đề đếm từ 1, chương trình đếm từ 0, nên vị trí x của đề là chỉ số x - 1. Ví dụ dãy 5 8 3 nằm ở chỉ số 0, 1, 2; vị trí 2 theo đề chính là số 8. Khi tìm nhỏ nhất, giá trị khởi tạo nên là một giá trị rất lớn hoặc chính phần tử đầu tiên. Em thử kiểm tra phần chỉ số của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n và m chỉ tới 1000, nên mỗi truy vấn duyệt cả đoạn thì tối đa khoảng 10^6 phép, vẫn kịp. Nếu quá thời gian, em kiểm tra vòng lặp có tăng biến đếm không, hoặc đọc thừa dữ liệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n và m tới 1000, số phép tính tối đa khoảng một triệu, rất nhanh. Quá thời gian thường do vòng lặp không dừng (quên tăng biến, điều kiện sai) hoặc đang chờ đọc thêm dữ liệu không có. Em soát lại các vòng lặp và lệnh đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi lặp lại m truy vấn, mỗi truy vấn có vòng lặp riêng, nên biến của vòng lặp phải được đặt lại mỗi truy vấn. Ví dụ tìm điểm cao nhất của từng bạn trong nhiều bạn: mỗi bạn bắt đầu lại từ giá trị khởi tạo. Nếu quên đặt lại hoặc quên tăng biến đếm thì kết quả sai hoặc chạy mãi. Em kiểm tra nhé?"
+ }
+]

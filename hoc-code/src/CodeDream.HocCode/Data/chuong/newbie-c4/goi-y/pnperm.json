@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chuỗi 'ab' và 'aa': có bao nhiêu hoán vị khác nhau? Rồi thử chuỗi 20 ký tự khác nhau, kết quả lớn cỡ nào? Code em in có đúng với các chữ giống nhau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là các **ký tự lặp lại**: khi có hai chữ giống nhau, đổi chỗ chúng cho nhau vẫn ra cùng một chuỗi, nên rất dễ đếm thừa. Ngoài ra với 20 ký tự, kết quả có thể lên tới cỡ 2×10^18, em cần kiểu số nguyên 64 bit để không tràn. Em kiểm tra hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đếm, nếu mỗi thứ bị đếm lặp **cùng một số lần** thì ta chia cho số lần đó. Ví dụ ở bài khác: 5 bạn bắt tay nhau, mỗi bạn bắt tay 4 bạn còn lại thành 5 × 4 = 20, nhưng mỗi cái bắt tay bị đếm 2 lần (A với B và B với A), nên chỉ có 10 cái bắt tay. Em thử nghĩ xem ở bài của em có chỗ nào bị đếm lặp như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Độ dài chuỗi tối đa 20. Nếu em sinh ra từng hoán vị rồi đếm chuỗi khác nhau, thì có tối đa bao nhiêu hoán vị cần xét? Con số này có kịp thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là việc liệt kê từng hoán vị: với 20 ký tự có 20! ≈ 2,4×10^18 hoán vị, không bao giờ xong. Em nghĩ có cách đếm số lượng mà không liệt kê ra không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: dùng **phép đếm** thay vì liệt kê. Ví dụ ở bài khác: biển số gồm 2 chữ cái rồi 3 chữ số có 26 × 26 × 10 × 10 × 10 = 676000 cách, không cần viết từng biển ra. Em thử tìm cách đếm số chuỗi khác nhau của bài mình chỉ bằng các phép nhân, chia như vậy nhé?"
+ }
+]

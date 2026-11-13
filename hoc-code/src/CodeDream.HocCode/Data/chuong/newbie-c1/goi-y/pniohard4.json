@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử c = 'a' và x = 26: sau khi dịch sang trái 26 lần, ký tự có thay đổi không? Rồi thử c = 'z', x = 1000000000. Chương trình của em in gì? Em có xử lý việc 'quay vòng' trong bảng chữ cái chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: việc quay vòng khi dịch ký tự. Bảng chữ cái có 26 chữ nên dịch x lần chỉ khác dịch (x chia dư 26) lần, và khi dịch trái từ 'a' phải quay sang 'z'. Dịch trái dễ tạo số âm, em xử lý phần dư với số âm chưa? Ngoài ra x lên tới 10^9, em có làm từng bước một không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: phép chia dư để quay vòng. Ví dụ khác: đồng hồ 12 giờ, bây giờ 10 giờ, sau 5 giờ là 3 giờ, tức (10 + 5) chia dư 12 = 3; trước 14 giờ là 8 giờ sáng. Ký tự cũng đánh số 0..25 rồi dùng chia dư 26. Với số âm, em nhớ chuẩn hóa về khoảng 0..25. Em thử nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "x tới 10^9. Nếu em dịch từng bước một (lặp x lần) thì chương trình phải làm bao nhiêu phép? Con số đó có kịp thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm: lặp từng bước x lần với x tới 10^9 sẽ vượt giới hạn thời gian (vào khoảng vài giây tới hàng chục giây). Em nghĩ xem dịch 26 lần có khác gì không dịch không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khái niệm: tính tuần hoàn. Ví dụ khác: quay bánh xe có 12 nấc, quay 1000 nấc cũng giống quay 1000 chia dư 12 = 4 nấc. Nên không cần lặp từng bước. Em thử áp dụng cho bảng chữ cái 26 chữ nhé?"
+ }
+]

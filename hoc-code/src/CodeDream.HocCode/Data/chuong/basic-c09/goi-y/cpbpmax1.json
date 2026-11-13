@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bảng m = 1 (chỉ một hàng) và bảng n = 1 (chỉ một cột): kết quả là gì? Thử bảng toàn số âm: người đi phải đi hết các cột, đáp án có thể là số âm. Chương trình của em có xử lý đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là giá trị khởi tạo cho đáp án (đặt là 0 sẽ sai khi mọi số đều âm) và việc xét biên (hàng đầu và hàng cuối không có ô phía trên hoặc phía dưới). Em kiểm tra xem mình có để ý đến các ô ở biên chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác về xử lý biên: trò dò mìn, đếm số mìn quanh một ô. Ô ở giữa có 8 ô xung quanh, nhưng ô ở góc chỉ có 3 và ô ở cạnh có 5; nếu vẫn tra cả 8 ô thì sẽ đọc ra ngoài bảng và lấy phải giá trị rác hoặc làm chương trình lỗi. Ở bài em, những ô nào có ít ô đi tới được hơn bình thường?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng tối đa 1000 × 1000 = 10^6 ô, mỗi ô nhận từ 3 ô trước. Em đếm xem tổng số phép tính là bao nhiêu? Nếu em thử mọi đường đi thì có bao nhiêu đường, có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm nhất là thử đệ quy mọi đường đi từ mỗi ô xuất phát: số đường tăng theo 3 mũ n. Ngoài ra đọc dữ liệu 10^6 số bằng cách chậm cũng tốn thời gian. Em xem mình có đang tính lại cùng một ô nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động tránh tính lại bằng cách lưu đáp án của từng ô để dùng lại. Ví dụ: số đường đi trên lưới chỉ đi phải hoặc xuống, số cách đến một ô bằng số cách đến ô bên trái cộng số cách đến ô bên trên, ghi lại một lần. Em thử điền từ cột đầu tiên sang."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với truy vấn l = r (chỉ một phần tử) và truy vấn bao cả dãy xem kết quả đúng chưa? Em có in đủ ba số (kể cả số 0) cho mỗi truy vấn, mỗi truy vấn một dòng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đề chỉ nói l, r ≤ n, **không nói l ≤ r**. Nếu một truy vấn có l > r thì chương trình của em làm gì? Ngoài ra hãy chú ý chỉ số: đề đánh số từ 1, và truy vấn có l = 1 hoặc r = n rất dễ lệch một vị trí. Em kiểm tra hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: có số kẹo bán được mỗi ngày trong tháng. Ta ghi 'tổng cộng dồn đến ngày i'. Muốn biết tổng từ ngày 5 đến ngày 9, lấy tổng đến ngày 9 trừ tổng đến ngày 4. Một lần trừ là đủ, không cần cộng lại. Em thử nghĩ cho ba loại giá trị 1, 2, 3 thì cần ghi gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n và q tới 10^5, nếu với mỗi truy vấn em duyệt từ l đến r đếm lại, trường hợp xấu nhất chương trình làm bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là **đếm lại từng đoạn [l, r] cho mỗi truy vấn**: tối đa khoảng n × q = 10^10 phép tính. Dữ liệu vào ra lớn, nên đọc từng dòng chậm cũng có thể gây chậm. Em xem lại chỗ nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là **tổng cộng dồn (prefix sum)**. Ví dụ: số điểm ghi được qua từng trận 2, 5, 1, 4. Bảng cộng dồn là 2, 7, 8, 12. Tổng trận 2 đến 4 là 12 trừ 2 = 10. Tính bảng một lần, mỗi truy vấn trả lời ngay. Em thử áp dụng cho việc đếm số lần xuất hiện của từng giá trị?"
+ }
+]

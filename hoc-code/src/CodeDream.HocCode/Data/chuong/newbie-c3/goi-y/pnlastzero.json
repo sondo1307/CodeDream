@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 5 và n = 25: 5! = 120 có mấy chữ số 0 ở cuối, còn 25! thì sao? Em thử đoán trước xem kết quả có đúng bằng kết quả chương trình em không. Với n = 4 thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ thường nằm ở những số như 25, 50, 75, 125 trong tích 1 × 2 × ... × n. Em thử nhân tay 4 × 5 và 4 × 25: mỗi phép tạo ra mấy chữ số 0 ở cuối? Cách đếm của em có xử lý đúng những số đặc biệt này không? Còn nếu em đang tính thẳng n! thì con số đó có chứa nổi trong kiểu dữ liệu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mỗi chữ số 0 ở cuối một tích đến từ một cặp thừa số 2 và 5, vì 10 = 2 × 5. Ví dụ: 8 × 125 × 3 = 3000. Vì 8 = 2 × 2 × 2 và 125 = 5 × 5 × 5 nên ghép được 3 cặp (2, 5), đúng 3 chữ số 0. Còn 16 × 5 = 80 chỉ có 1 cặp. Em nghĩ xem trong tích 1 × 2 × ... × n, thừa số 2 hay thừa số 5 ít hơn, và vì sao cái ít hơn mới quyết định?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10^9, em tính xem nếu nhân lần lượt 1 × 2 × ... × n rồi đếm chữ số 0 ở cuối thì số phép nhân là bao nhiêu và số n! lớn cỡ nào? Kiểu số nguyên nào có thể chứa nổi?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Giai thừa của n lớn rất nhanh: 21! đã vượt kiểu số nguyên 64 bit. Vì vậy không thể tính n! rồi đếm số 0 cuối. Và vòng lặp chạy từ 1 đến 10^9 cũng đã gần giới hạn thời gian rồi. Em cần một cách chỉ dựa vào việc đếm, không tính ra n!."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi chỉ cần **đếm** chứ không cần liệt kê, ta có thể dùng phép chia thay cho một vòng lặp dài. Ví dụ: từ 1 đến 1000 có bao nhiêu số chia hết cho 7? Không cần duyệt 1000 số, chỉ cần lấy phần nguyên của 1000 : 7 = 142. Em nghĩ xem ý này giúp em đếm nhanh những gì trong bài, và khi đó vòng lặp của em chỉ cần chạy khoảng bao nhiêu lần?"
+ }
+]

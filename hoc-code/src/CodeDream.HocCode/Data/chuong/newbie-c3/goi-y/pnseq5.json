@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy chỉ có một số, dãy có số 0 (như 3 0 −2), và dãy có hai số cùng dấu liền kề (như 5 7 −1 2). Đoạn đan xen dài nhất là bao nhiêu? Số 0 có phải âm hay dương không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là số 0: nó không âm cũng không dương. Ngoài ra khi hai số liền kề cùng dấu thì đoạn cũ bị cắt, vậy số hiện tại có thuộc đoạn mới không, và đoạn mới dài bao nhiêu? Em kiểm tra cả việc cập nhật đáp án ở cuối dãy nữa nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đoạn con là các phần tử liên tiếp. Khi gặp phần tử phá vỡ quy luật thì độ dài đoạn hiện tại được tính lại, nhưng phần tử đó vẫn có thể bắt đầu một đoạn mới. Ví dụ: tìm đoạn các ngày tăng nhiệt độ liên tiếp dài nhất, gặp ngày giảm thì đoạn mới bắt đầu từ chính ngày đó. Em xem đã đúng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em thử mọi điểm bắt đầu và với mỗi điểm lại mở rộng sang phải thì số phép tính khoảng bao nhiêu? Em so với việc chỉ duyệt một lượt qua dãy."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là vòng lặp lồng nhau: thử từng điểm bắt đầu, rồi mở rộng đến khi hết đan xen. Với n = 10^5 thì tối đa khoảng n bình phương = 10^10 phép tính. Em xem có chỗ nào mình lặp lại cho cùng một đoạn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ta có thể duy trì độ dài đoạn hiện tại khi duyệt một lượt, kéo dài khi còn thỏa và bắt đầu lại khi không thỏa, đồng thời nhớ giá trị lớn nhất. Ví dụ: tìm chuỗi ngày liên tiếp dài nhất đi học đúng giờ: đếm dần, gặp ngày muộn thì đếm lại từ đầu, và ghi nhớ kỷ lục. Em thử cách này."
+ }
+]

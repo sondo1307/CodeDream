@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử T rất nhỏ, nhỏ hơn khoảng cách tới quán đầu tiên, rồi thử T rất lớn (tới 10^18). Chương trình của em in gì? Em đã tính cả thời gian đi bộ tới quán xa nhất đã chọn cộng với tổng thời gian ăn chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ đáng ngờ. Một là **kiểu dữ liệu**: T tới 10^18 và tổng thời gian ăn có thể rất lớn, kiểu 32 bit không đủ, cần 64 bit. Hai là **cách tính tổng thời gian** của một lựa chọn: thời gian đi bộ thực sự phụ thuộc vào quán nào, có phải lúc nào cũng tính tới cuối đường không? Em kiểm tra cả hai nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi muốn chọn **nhiều món nhất** trong giới hạn, món tốn kém nhất là món đáng ngờ nhất. Ví dụ có 50 nghìn và các cây bút giá 5, 30, 8, 12, 20: chọn những cây rẻ nhất (5, 8, 12, 20) được 4 cây; đổi một cây rẻ lấy một cây đắt hơn không bao giờ giúp mua được nhiều hơn. Em suy nghĩ ý này liên quan gì tới thời gian ăn ở các quán nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n gần 10^5, nếu em thử mọi tập quán ăn, hoặc với mỗi quán cuối lại duyệt lại mọi quán trước đó rồi sắp xếp lại, thì tổng số phép tính là bao nhiêu? Máy chấm làm được cỡ bao nhiêu phép mỗi giây?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm là vòng lặp lồng nhau: với mỗi điểm dừng cuối, em lại duyệt và sắp xếp lại các quán phía trước. Việc sắp xếp lặp lại nhiều lần đặc biệt tốn. Em xem có cách nào chỉ cập nhật tổng khi thêm hoặc bớt một quán không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi cần **liên tục lấy ra phần tử lớn nhất (hoặc nhỏ nhất)** trong một nhóm đang thay đổi, ta dùng hàng đợi ưu tiên (heap): thêm hoặc lấy ra chỉ tốn khoảng log n bước. Ví dụ nối n sợi dây với chi phí bằng tổng hai sợi được nối: mỗi lần lấy hai sợi ngắn nhất từ heap, nối lại rồi bỏ vào. Em thử nghĩ xem bài của em có chỗ nào cần lấy phần tử lớn nhất nhanh không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy 5 5 5 5 và với dãy chỉ có một số. Kết quả em thấy cần in ra gì? Rồi thử dãy có số âm và số 0. Em kiểm tra xem chương trình của em giữ lại lần xuất hiện đầu tiên của mỗi số chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều dễ sai là giữ nhầm lần xuất hiện cuối thay vì lần đầu, hoặc làm đổi thứ tự (ví dụ sắp xếp lại dãy), trong khi đề yêu cầu giữ nguyên thứ tự. Ngoài ra, định dạng in: các số cách nhau một dấu cách. Em xem code của em có rơi vào những chỗ này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cấu trúc tập hợp chỉ trả lời \"có hay chưa có\", nó không nhớ thứ tự thêm vào: thêm 3, 1, 2 rồi in cả tập có thể ra 1 2 3. Bài khác: điểm danh theo thứ tự các bạn đến lớp; nếu in từ cuốn sổ đã xếp theo tên thì sai thứ tự đến. Em kiểm tra xem dãy em in ra lấy từ đâu, có giữ đúng thứ tự ban đầu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, em đếm xem với mỗi phần tử chương trình phải so sánh với bao nhiêu phần tử khác. Tổng cộng có khoảng bao nhiêu phép so sánh?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là với mỗi số lại duyệt qua các số đứng trước (hoặc tìm trong danh sách kết quả) để xem đã có chưa: khoảng n bình phương/2, tức là cỡ 5×10^9 phép. Em có đang kiểm tra \"đã gặp chưa\" bằng cách duyệt như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Muốn kiểm tra \"đã gặp chưa\" gần như tức thì, em dùng tập hợp băm (set/hash set) hoặc bảng đánh dấu. Ví dụ: danh bạ có sẵn trong điện thoại, gõ tên là biết ngay có hay chưa, không phải lật từng trang. Em thử dùng cấu trúc này cho bài của mình nhé?"
+ }
+]

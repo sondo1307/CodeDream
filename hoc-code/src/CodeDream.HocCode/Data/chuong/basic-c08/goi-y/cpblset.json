@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 2 bằng tay: có tất cả mấy tập khác rỗng, và theo thứ tự từ điển chúng được in ra thứ tự nào? Chương trình của em in ra đúng thứ tự và không có tập rỗng chứ?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là **thứ tự in**. Theo ví dụ, '1 2 3' đứng trước '1 3', và '1 3' lại đứng trước '2', tức là không in theo kích thước tập. Em so từng dòng chương trình của em sinh ra với ví dụ n = 3, và kiểm tra xem có lỡ in một dòng trống cho tập rỗng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quay lui sinh cấu hình theo kiểu: chọn một khả năng, đi sâu tiếp, rồi **gỡ lựa chọn** để thử khả năng khác. Ví dụ ở bài khác: sinh mọi xâu nhị phân độ dài 2: chọn 0 rồi sinh tiếp được 00, 01; gỡ 0, chọn 1 được 10, 11. Vị trí đặt lệnh in (trước hay sau khi đi sâu) quyết định thứ tự kết quả. Em thử đặt lệnh in ở những chỗ khác nhau rồi so với ví dụ n = 3 xem sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 20, số tập con là 2^20 - 1, khoảng một triệu. Mỗi tập tối đa 20 phần tử. Em ước lượng tổng lượng dữ liệu cần in và số phép xử lý, có hợp lý không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với tới 10^6 tập, mỗi tập in nhiều số, chỗ chậm thường là cách in: gọi lệnh in từng số một và xuống dòng liên tục. Ngoài ra nếu em sinh các tập rồi sắp xếp lại bằng so sánh chuỗi cũng tốn thêm. Em xem code mình đang làm cách nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: gom đầu ra vào một bộ đệm (buffer/chuỗi lớn) rồi in một lần, và sinh trực tiếp theo đúng thứ tự thay vì sắp xếp sau. Ví dụ khác: ghi sổ điểm cả lớp vào một tờ rồi nộp một lần thay vì chạy lên bàn cô từng bạn. Em thử áp dụng nhé?"
+ }
+]

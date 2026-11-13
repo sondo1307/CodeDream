@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với d1 = 3, d2 = 5 và d1 = 4, d2 = 6. Diện tích hình thoi tính từ hai đường chéo bằng gì? Kết quả của hai trường hợp đó nên in ra thế nào để luôn có đúng một chữ số sau dấu chấm?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: chia hai số nguyên sẽ cắt mất phần lẻ (3 × 5 chia 2 ra 7 chứ không phải 7.5); và kết quả tròn như 12 vẫn phải in là 12.0. Ngoài ra em kiểm tra lại công thức diện tích hình thoi từ hai đường chéo, không phải cạnh nhân cạnh."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Trong nhiều ngôn ngữ, chia hai số nguyên cho ra số nguyên: 7 chia 2 được 3. Muốn được 3.5 cần ít nhất một số là số thực, ví dụ chia cho 2.0. Còn để in đúng một chữ số thập phân, ta dùng định dạng in, ví dụ 2 phải in thành 2.0. Em thử với 9 chia 4."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình chạy mãi không dừng có thể do đang chờ thêm dữ liệu. Em kiểm tra xem code đọc đúng hai số d1, d2 nằm trên cùng một dòng, không đọc thừa lần nào không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu code đọc d1 ở một dòng rồi chờ d2 ở dòng khác trong khi đầu vào chỉ có một dòng thì sẽ treo. Em kiểm tra cách đọc có khớp với 'hai số cách nhau bởi dấu cách trên một dòng' không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Lệnh đọc luôn chờ đến khi có dữ liệu. Ví dụ đầu vào '6 8' nằm trên một dòng: lệnh đọc cả dòng chỉ cho ra một chuỗi '6 8', cần tách ra thành hai số. Em xem lại cách em đọc nhé."
+ }
+]

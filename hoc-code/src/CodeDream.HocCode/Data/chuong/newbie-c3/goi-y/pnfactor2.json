@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với mod = 1 và n = 1. Kết quả là bao nhiêu? Rồi thử n = 25, mod = 1000000000: em biết 21! đã vượt giới hạn kiểu số nguyên 64 bit chưa? Code của em có tính giai thừa đầy đủ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: nếu tính giai thừa đầy đủ rồi mới lấy dư thì sẽ tràn số ngay cả với kiểu 64 bit (n! rất lớn). Cũng chú ý tích của hai số dưới 10^9 có thể tới 10^18, vượt kiểu 32 bit, và trường hợp mod = 1. Em kiểm tra những chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi chỉ cần phần dư, ta có (a × b) % m = ((a % m) × (b % m)) % m, nên có thể lấy dư sau mỗi bước để số luôn nhỏ. Ví dụ tìm chữ số tận cùng của 3^20 (tức dư khi chia 10): nhân dần và chỉ giữ chữ số cuối: 3, 9, 27→7, 21→1, 3, ... Em thử tính tiếp đến 3^8 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu để tính mỗi giai thừa em nhân lại từ 1 thì tổng số phép nhân là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em tính từng giai thừa k! bằng một vòng lặp riêng cho mỗi k từ 1 đến n thì tốn n²/2 = 5 × 10^9 phép nhân. Em xem có hai vòng lặp lồng nhau không, và có phép tính nào bị làm đi làm lại nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ta nên tận dụng kết quả của bước trước. Ví dụ tính tổng 1 + 2 + ... + 100: không cộng lại từ đầu mỗi lần, mà giữ tổng hiện tại rồi cộng thêm số mới, chỉ 100 bước. Em thử viết ra giấy 1!, 2!, 3!, 4! và xem mỗi giai thừa liên quan gì đến giai thừa ngay trước nó?"
+ }
+]

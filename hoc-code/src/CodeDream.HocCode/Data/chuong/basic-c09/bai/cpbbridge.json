@@ -1,0 +1,20 @@
+{
+ "id": "cpbbridge",
+ "tieuDe": "Cây cầu đá",
+ "moTaNgan": "Trên đường đi khảo sát đoàn thám hiểm phải vượt qua một cây cầu đá. Cây cầu gồm hai dãy phiến đá – dãy ác q…",
+ "nhomTuoi": "",
+ "deBai": "Trên đường đi khảo sát đoàn thám hiểm phải vượt qua một cây cầu đá. Cây cầu gồm hai dãy phiến đá – dãy ác quỷ và dãy thiên thần.\n\nVí dụ về một cầu đá độ dài 6 (dãy trên là dãy phiến đá ác quỷ và dãy dưới là dãy phiến đá thiên thần):\n\n| R | I | N | G | S | R |\n|---|---|---|---|---|---|\n| G | R | G | G | N | S |\n\nHai dãy phiến đá có độ dài như nhau. Từng cặp phiến đá ác quỷ và thiên thần được gắn với nhau tạo thành một tấm lát, như một cột trên hình. Trên mỗi phiến đá khắc một ký tự trong tập {R, I, N, G, S}.\n\nĐoàn thám hiểm phải đi từ bên trái sang bên phải. Để vượt cầu, cần phải lần lượt dẫm lên các tảng đá theo một hướng dẫn cho trước dưới dạng một xâu ký tự. Nếu đi sai, cầu sẽ sập xuống núi lửa bên dưới. Ngoài ra phải bảo đảm các quy tắc sau:\n\n- Các ký tự trên những phiến đá được đi ghi theo trình tự tạo thành xâu hướng dẫn.\n- Phải đan xen giữa các phiến đá ác quỷ và thiên thần, bắt đầu từ lối nào không quan trọng.\n- Luôn tiến sang các tấm lát bên phải, số lượng tấm lát giữa hai lần liên tiếp là không quan trọng.\n\nVí dụ với cầu đá ở trên và hướng dẫn 'RGS' thì có 3 cách vượt cầu đúng (đánh số cột từ 1):\n\n- R (trên, cột 1) → G (dưới, cột 3) → S (trên, cột 5);\n- R (trên, cột 1) → G (dưới, cột 4) → S (trên, cột 5);\n- R (dưới, cột 2) → G (trên, cột 4) → S (dưới, cột 6).\n\nCác cách như R (trên, cột 1) → G (dưới, cột 4) → S (dưới, cột 6) (không đan xen), hay đi lùi sang trái, đều là sai.\n\n**Yêu cầu:** Cho mô tả cầu đá và hướng dẫn đi. Hãy đếm số cách vượt cầu.\n\n### Đầu vào\n\n- Dòng đầu tiên chứa xâu hướng dẫn;\n- Dòng thứ hai cho xâu mô tả các phiến đá ác quỷ;\n- Dòng thứ ba cho xâu mô tả phiến đá thiên thần.\n\nĐộ dài hai dãy phiến đá là như nhau, phạm vi từ 5 đến 100.\n\n### Đầu ra\n\nKết quả ghi một số nguyên là số cách vượt cầu.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "RGS\nRINGSR\nGRGGNS\n",
+   "mongDoi": "3\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 42,
+ "doKho": 4,
+ "maGoc": "CPBBRIDGE",
+ "soSanh": "token"
+}

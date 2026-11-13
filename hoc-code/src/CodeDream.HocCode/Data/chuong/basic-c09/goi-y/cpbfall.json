@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với trường hợp quả bóng rơi xuống mà không có tấm ván nào bên dưới, hoặc rơi đúng vào đầu mút của một tấm ván xem chương trình xử lý thế nào? Và quãng rơi tự do có vượt M chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **tấm ván mà bóng chạm xuống tiếp theo** (tấm ván cao nhất bên dưới vị trí hiện tại và có chứa hoành độ đó, kể cả đầu mút), và **điều kiện rơi tự do không quá M**. Một lỗi hay gặp khác là cộng thời gian rơi và thời gian lăn lệch (lăn sang trái tới x1 hay sang phải tới x2). Em kiểm tra lại không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi lựa chọn ở bước này ảnh hưởng tới các bước sau, chọn 'tốt nhất ngay lúc đó' có thể sai. Ví dụ khác: đổi 6 đồng bằng các đồng 1, 3, 4: lấy đồng 4 trước được 4 + 1 + 1 (3 đồng), còn 3 + 3 chỉ cần 2 đồng. Ta nên tính kết quả tốt nhất cho các trường hợp nhỏ trước rồi dùng lại. Em nghĩ ở bài của em, 'trường hợp nhỏ hơn' là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N tới 1000 tấm ván, nếu em thử mọi cách chọn trái/phải cho từng tấm ván thì chương trình làm bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là **thử mọi tổ hợp lựa chọn** (2^N cách) bằng đệ quy. Nhiều đường đi khác nhau cùng quay về một tấm ván, và kết quả tốt nhất từ tấm ván đó là như nhau. Em thử xem có nên nhớ lại kết quả thay vì tính lại?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là **quy hoạch động / ghi nhớ kết quả**: mỗi bài toán con chỉ tính một lần rồi lưu lại. Ví dụ khác: đếm số cách leo n bậc thang, mỗi bước 1 hoặc 2 bậc. Đệ quy thử hết sẽ tính lại cùng một bậc rất nhiều lần; ghi số cách cho từng bậc từ thấp lên thì mỗi bậc chỉ tính một lần. Em nghĩ ở bài của em, những bài toán con nào đang bị tính lại nhiều lần?"
+ }
+]

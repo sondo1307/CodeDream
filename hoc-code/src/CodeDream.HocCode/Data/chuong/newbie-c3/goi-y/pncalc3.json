@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 1: 5** và **n = 2: 1 1**. Dãy trọng số (1, -3, 5, ...) thì C bằng bao nhiêu? Rồi thử khi kết quả là số **âm**, ví dụ n = 2 với dãy 1 5. Chương trình in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em chú ý: kết quả có thể **âm**, mà phép chia dư với số âm ở nhiều ngôn ngữ (như C++, Java) cho kết quả âm, còn đề muốn kết quả trong đoạn từ 0 tới 10^9 + 6. Ngoài ra, tổng có thể lên tới cỡ 10^16 (khoảng n² × 10^6), cần kiểu số nguyên 64 bit như long long. Em đã kiểm tra hai điều này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Chia dư với số âm: -3 chia dư cho 5 theo toán học là 2 (vì -3 = -5 + 2), nhưng nhiều ngôn ngữ trả về -3. Ví dụ để đưa về không âm ta cộng thêm số chia rồi chia dư lần nữa: (-3 % 5 + 5) % 5 = 2. Với phép cộng trừ xen kẽ, em nghĩ khi nào cần quy về không âm?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, em thử đếm: chương trình của em đọc và tính bao nhiêu phép? Nếu mỗi phần tử em lại tính lại từ đầu (ví dụ tính lại dấu hay trọng số bằng một vòng lặp phụ) thì tổng số phép là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là vòng lặp lồng nhau (mỗi phần tử lại có vòng lặp thứ hai để tìm dấu hoặc hệ số) cho n^2 = 10^10 phép tính. Hoặc đọc dữ liệu chậm bằng cách đọc từng ký tự. Em kiểm tra xem code có vòng lặp lồng nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hệ số của mỗi phần tử có thể tính trực tiếp từ vị trí, không cần vòng lặp phụ. Ví dụ: tổng 2 + 4 + 6 + ... + 2n, số hạng thứ i là 2×i, tính ngay được mà không cần lặp. Ở bài này, dấu và hệ số của phần tử thứ i cũng là công thức của i. Em thử viết công thức cho i = 1, 2, 3, 4 rồi tìm quy luật."
+ }
+]

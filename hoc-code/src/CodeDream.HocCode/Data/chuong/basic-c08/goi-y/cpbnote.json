@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử f = 1 (chỉ có một nếp gấp) và f = 3 với p ở hai đầu và ở giữa, rồi tự gấp giấy thật để so. Chương trình in gì? Với f = 31, nếu em tính giá trị 2 mũ f thì nó có còn nằm trong kiểu số nguyên 32 bit có dấu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ thứ nhất là kiểu dữ liệu: 2^31 vượt kiểu số nguyên 32 bit có dấu (số nếp gấp 2^31 − 1 thì vừa sát giới hạn), nên phép tính có 2^f dễ tràn. Thứ hai là chiều lên/xuống của nửa bên trái: khi mở tờ giấy ra, nửa này bị **lật lại**. Em cũng xem lại việc dừng đọc khi gặp 0 0 nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Có những cấu trúc lặp lại theo cách tự giống mình. Ví dụ dãy chữ A, rồi A B A, rồi A B A C A B A: mỗi dãy mới gồm dãy trước, một phần tử mới ở giữa, rồi lại dãy trước. Để biết phần tử thứ p, ta so sánh với vị trí giữa và quy về dãy nhỏ hơn thay vì dựng cả dãy. Em thử tìm quy luật tương tự cho tờ tiền nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với f lên tới 31, số nếp gấp là hơn 2 tỉ. Nếu chương trình của em dựng ra cả chuỗi nếp gấp rồi lấy phần tử thứ p, thì cần bao nhiêu bộ nhớ và bao nhiêu phép tính? Có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là việc mô phỏng từng lần gấp và ghi ra toàn bộ dãy nếp gấp. Số phần tử gấp đôi sau mỗi lần, nên với f = 31 là hơn hai tỉ phần tử. Em hãy nghĩ cách xác định riêng nếp gấp thứ p mà không dựng cả dãy."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Đệ quy giúp **thu nhỏ bài toán** thay vì làm hết mọi thứ. Ví dụ tính 3^40: thay vì nhân 40 lần, ta thấy 3^40 = (3^20)^2, 3^20 = (3^10)^2..., mỗi bước bài toán nhỏ đi một nửa nên chỉ cần vài bước. Với tờ tiền, em thử nghĩ: nếp gấp thứ p sau f lần gấp liên quan thế nào tới một nếp gấp nào đó sau f − 1 lần?"
+ }
+]

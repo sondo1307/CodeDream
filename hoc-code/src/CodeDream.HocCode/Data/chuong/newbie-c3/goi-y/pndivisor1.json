@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 4 (chưa có số chia hết cho 5 nào) và n = 5, n = 100. Đáp án đúng là gì? Code của em in ra gì, định dạng đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem **cách in**: các số cách nhau một dấu cách, và không có dấu cách thừa ở cuối dòng. Với n < 5 thì không có số nào, em đã nghĩ chương trình sẽ in gì (dòng trống). Em cũng kiểm tra xem vòng lặp có bao gồm cả n khi n chia hết cho 5 không."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Lỗi hay gặp với vòng lặp là **bỏ sót đầu mút**. Ví dụ: cầu thang có các bậc đánh số 1 đến 10, nếu vòng lặp chỉ chạy khi số bậc \"nhỏ hơn 10\" thì bậc 10 bị bỏ qua. Còn \"chia hết cho 5\" nghĩa là phép chia lấy dư cho 5 bằng 0. Em thử n = 25 bằng tay, đếm xem phải in mấy số, rồi so với chương trình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tối đa 100 nên chương trình chạy rất nhanh. Nếu bị quá thời gian thì vòng lặp có thể không dừng. Em kiểm tra thử biến đếm có tăng không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em dùng vòng lặp với bước nhảy, em xem điểm bắt đầu và bước nhảy có đúng không (bước nhảy 0 hay biến không đổi sẽ chạy mãi). Em cũng xem điều kiện dừng so với n."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ ở bài khác: in các số từ 1 đến 20, mỗi vòng tăng biến thêm 1 và dừng khi biến vượt 20. Nếu quên tăng biến thì mãi mãi không dừng. Em soát lại bước tăng trong vòng lặp của em nhé?"
+ }
+]

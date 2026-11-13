@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy có nhiều số bằng nhau, ví dụ 2 2 4 hoặc 1 1 1. Số 2 + 2 = 4 dùng hai vòng tròn khác nhau có cùng giá trị thì có hợp lệ không? Nếu chỉ có một số 2 thì sao? Đường đi dài nhất tính theo số vòng tròn hay số mũi tên?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai: trường hợp a[i] = a[j] (hai số bằng nhau cần là hai vòng tròn khác nhau), các giá trị trùng nhau, và việc đếm số vòng tròn (số mũi tên + 1) khi đường đi dài nhất. Ngoài ra một vòng tròn không có mũi tên vào thì đường đi chỉ có 1 vòng tròn. Em xem lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy hoạch động trên đồ thị không có chu trình: đường dài nhất tới một đỉnh bằng 1 cộng đường dài nhất của các đỉnh dẫn tới nó. Ví dụ bài khác: muốn làm việc C phải xong A hoặc B trước, chuỗi việc dài nhất đến C tính từ chuỗi đến A và đến B. Muốn vậy, các đỉnh đi trước phải được tính xong trước. Em nghĩ trong bài của em, thứ tự xét các vòng tròn nào bảo đảm điều đó?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 1000. Nếu em xét ba vòng lặp lồng nhau (i, j, k) thì số thao tác là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Ba vòng lặp lồng nhau với n = 1000 là khoảng 10^9 thao tác, quá chậm với nhiều ngôn ngữ. Chỗ đáng nghi là vòng lặp trong cùng chỉ để **tìm xem một giá trị có trong dãy không**. Em thấy việc tìm kiếm đó có cần duyệt cả dãy mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì lặp để tìm số thứ ba, ta lưu các giá trị vào bảng tra cứu (tập hợp hoặc từ điển) để kiểm tra có mặt hay không trong khoảng một bước. Ví dụ tìm hai số trong dãy có tổng 10: với mỗi số x, tra xem 10 - x đã có chưa, thay vì thử mọi số. Như vậy giảm n^3 xuống n^2. Em thử nhé?"
+ }
+]

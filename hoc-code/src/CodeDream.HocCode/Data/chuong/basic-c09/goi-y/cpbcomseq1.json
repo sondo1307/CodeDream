@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với a = 1 2 3 và b = 4 5 6 (không có phần tử chung) thì đáp án là bao nhiêu? Rồi thử hai dãy giống hệt nhau. Chương trình em xử lý đúng khi dãy con \"cách quãng\" không liền kề trong dãy chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy nhớ dãy con ở đây **không cần liền nhau** (xóa một số phần tử rồi giữ nguyên thứ tự), khác với \"đoạn con liên tiếp\". Cách chỉ đếm số phần tử chung hoặc chỉ tìm đoạn chung liên tiếp sẽ sai. Em kiểm tra cách làm có giữ đúng thứ tự mà không bắt buộc kề nhau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bài hai dãy thường giải bằng **quy hoạch động**: ghi kết quả của các bài toán nhỏ vào bảng rồi dựng dần kết quả lớn. Ví dụ đếm số đường đi từ góc trên trái đến ô (i, j) của lưới khi chỉ được sang phải hoặc xuống: số cách tới ô (i, j) = số cách tới ô bên trên + số cách tới ô bên trái. Ở bài này, em nghĩ bài toán nhỏ hơn có thể là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Hai dãy dài đến 1000. Nếu em thử mọi tập con của dãy a (xóa hoặc giữ mỗi phần tử), có bao nhiêu tập con? Em so với số phép mà máy tính làm được trong một giây."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Thử mọi dãy con của `a` rồi kiểm tra trong `b` là khoảng 2^1000 trường hợp, không thể làm nổi. Chỗ chậm thường là đệ quy thử chọn/bỏ từng phần tử mà không nhớ gì, nên cùng một tình huống bị giải lại rất nhiều lần. Em xem code của em có đang tính lặp lại như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **quy hoạch động bằng bảng hai chiều**: mỗi ô của bảng lưu đáp án một bài toán nhỏ và được tính từ vài ô đã có, nên tổng số phép chỉ cỡ số ô. Ví dụ đếm đường đi trên lưới 1000 × 1000 chỉ cần khoảng một triệu phép. Bảng của em có bao nhiêu ô, và mỗi ô tính có nhanh không?"
+ }
+]

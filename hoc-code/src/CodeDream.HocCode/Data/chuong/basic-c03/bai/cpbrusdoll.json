@@ -1,0 +1,20 @@
+{
+ "id": "cpbrusdoll",
+ "tieuDe": "Búp bê Nga",
+ "moTaNgan": "Búp bê Nga hay Búp bê babushka là một bộ gồm những búp bê rỗng ruột, chứa lồng nhau, có kích thước từ lớn đ…",
+ "nhomTuoi": "",
+ "deBai": "Búp bê Nga hay Búp bê babushka là một bộ gồm những búp bê rỗng ruột, chứa lồng nhau, có kích thước từ lớn đến nhỏ.\n\nHùng sắp xếp N con búp bê của anh ta từ trái sang phải theo một thứ tự bất kì, con thứ i có kích thước a[i]. Sau đó anh ta yêu cầu bạn tạo khoảng trống ở đầu mút trái, để làm được điều đó, bạn cần xếp những con búp bê có kích thước nhỏ hơn ở bên trái đặt vào những con búp bê có kích thước lớn hơn bên phải, tuy nhiên mỗi con búp bê lớn hơn chỉ chứa đúng một con búp bê nhỏ hơn nó. Bạn chỉ được quyền dùng 3 thao tác: Lấy một con búp bê ở bên trái lên, di chuyển nó sang phải và đặt vào bên trong một con búp bê lớn hơn. Bạn cần tìm cách sắp xếp sao cho khoảng trống ở đầu mút trái là lớn nhất.\n\nNói cách khác, Hùng yêu cầu bạn tìm một số nguyên K lớn nhất (1 ≤ K ≤ N/2) sao cho K con búp bê trái nhất có để đặt vào bên trong K con búp bê **ngay sau đó**, mỗi con búp bê chỉ chứa đúng 1 con búp bê khác. Lưu ý, con búp bê i có thể đặt vào bên trong con búp bê j nếu (a[i] < a[j]).\n\n### Đầu vào\n\n- Dòng đầu tiên chứa số N là số lượng con búp bê (1 ≤ N ≤ 10^4; N chia hết cho 2);\n- Dòng thứ hai chứa N số nguyên dương a[i] có giá trị không quá 10^5 là kích thước của các con búp bê từ trái sang phải.\n\n### Đầu ra\n\nIn ra số K theo yêu cầu của bài. Nếu không có kết quả thì in ra −1.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "10\n2 1 4 2 3 2 4 5 2 3\n",
+   "mongDoi": "4\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 12,
+ "doKho": 2,
+ "maGoc": "CPBRUSDOLL",
+ "soSanh": "token"
+}

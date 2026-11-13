@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với sức chứa M = 10 và 3 cục vàng (trọng lượng, giá trị): (6, 60), (5, 50), (5, 50). Chọn cục có giá trị lớn nhất trước có tối ưu không? Có nên chọn một cục giá trị lớn mà bỏ hai cục còn lại không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Tham lam (chọn theo giá trị hay giá trị trên trọng lượng) thường cho kết quả sai với bài túi này, vì phải xét mọi cách chọn. Ngoài ra tổng giá trị có thể tới 40 × 10^8 = 4 × 10^9, vượt kiểu 32 bit, và có thể không chọn được cục nào. Em kiểm tra những điểm này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi M rất lớn (10^9) thì không thể lập bảng theo sức chứa túi. Nhưng **liệt kê mọi tập con** lại làm được khi số phần tử nhỏ: ví dụ 20 món đồ có 2^20 ≈ 10^6 cách chọn, máy chạy rất nhanh, còn 40 món thì 2^40 ≈ 10^12 cách, quá nhiều. Em nghĩ xem có cách nào chỉ phải liệt kê những nhóm nhỏ hơn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Nếu em thử mọi tập con của N = 40 cục vàng thì có bao nhiêu tập con? Con số đó so với khoảng 10^8 phép tính mỗi giây thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là duyệt hết 2^40 (khoảng 10^12) tập con, hoặc tạo bảng quy hoạch động có M = 10^9 phần tử (chậm và hết bộ nhớ). Hai cách này đều không dùng được với giới hạn này. Em có thể giảm số tập con cần xét xuống thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật chia đôi để tìm (meet in the middle). Ví dụ: tìm hai nhóm số có tổng đúng bằng S trong 30 số: chia thành hai nửa 15 số, liệt kê tổng của mọi tập con của từng nửa (2^15 mỗi nửa), sắp xếp một nửa rồi với mỗi tổng của nửa kia tìm nhanh tổng còn thiếu. Em thử áp dụng cho bài túi vàng này nhé?"
+ }
+]

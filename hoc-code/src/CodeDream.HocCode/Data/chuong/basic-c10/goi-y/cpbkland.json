@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với bảng 1 × 3 là 1 1 9 và K = 0, rồi bảng 2 × 2 toàn số 3 với K = 0. Hai hình chữ nhật tốt nhất là những hình nào, tổng diện tích bao nhiêu? Một ô đơn lẻ có luôn là hình hợp lệ không? Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng ngờ: (1) điều kiện **không giao nhau**: hai hình có thể nằm sát nhau, chung cạnh, nhưng không được dùng chung ô nào; em kiểm tra xem có bỏ sót cách đặt nào, hoặc lỡ cho hai hình chồng lên nhau không; (2) chênh lệch lớn nhất − nhỏ nhất phải **không vượt K**, tính trên số tới 10^9, có thể âm. Em kiểm tra cả hai nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một ý hay dùng với hình học trên lưới: hai hình chữ nhật không giao nhau thì luôn có một đường thẳng (ngang hoặc dọc) ngăn cách chúng. Ví dụ khác: hai tấm thảm hình chữ nhật trải trên sàn không chồng lên nhau thì luôn kẻ được một vạch thẳng giữa chúng. Em thử vẽ vài cách đặt hai hình trên giấy kẻ ô để kiểm chứng. Ý này giúp em chắc chắn không bỏ sót cách đặt nào trong code chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng tới 300 × 300 = 90000 ô và số hình chữ nhật là cỡ M²N². Em đếm xem chương trình em xét bao nhiêu hình, và mỗi hình tốn bao nhiêu phép để tìm lớn nhất, nhỏ nhất?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là duyệt mọi hình chữ nhật (khoảng 2×10^9) rồi duyệt lại từng ô để tìm lớn nhất, nhỏ nhất (thêm M×N lần nữa), hay thử từng cặp hai hình chữ nhật. Em xem code có bốn, năm vòng lặp lồng nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **cửa sổ trượt** với **hàng đợi hai đầu đơn điệu** (deque) giúp biết ngay giá trị lớn nhất và nhỏ nhất của một đoạn đang dịch chuyển. Ví dụ khác: có nhiệt độ 10^6 giờ, mỗi giờ cần báo nhiệt độ cao nhất của 24 giờ gần nhất: deque giữ các giờ \"còn có thể là lớn nhất\", mỗi giờ vào và ra đúng một lần, tổng chỉ cỡ 10^6 thao tác. Em nghĩ xem có thể giảm bài 2 chiều về nhiều bài 1 chiều như vậy không?"
+ }
+]

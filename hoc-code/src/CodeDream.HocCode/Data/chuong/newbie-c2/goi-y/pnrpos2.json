@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử vẽ tay hai hình vuông: (x = 1, y = 1, cạnh 2) và (x = 3, y = 1, cạnh 2) rồi xét hai hình chỉ chạm nhau ở cạnh. Theo đề là giao nhau hay không giao nhau? Em thử cả trường hợp một hình bao hình kia nhưng chạm cạnh."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là các trường hợp biên: (1) hai hình chỉ **chạm** cạnh hoặc đỉnh thì phần chung có diện tích 0, nên theo đề là không giao nhau (in 4); (2) hình nằm trong có thể chạm cạnh hình bao ngoài vẫn là \"bao nhau\"; (3) thứ tự kiểm tra: trùng, rồi bao nhau, rồi giao nhau, nếu đảo thứ tự các điều kiện thì sai. Em kiểm tra những chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi phân loại nhiều trường hợp, trường hợp **đặc biệt hơn** phải kiểm tra trước. Ví dụ xếp loại: điểm 10 cũng là điểm ≥ 8; nếu kiểm tra “≥ 8 thì Giỏi” trước thì không bạn nào được “Tuyệt đối”. Còn về biên: hai đoạn trên thước [2, 5] và [5, 9] chỉ chạm nhau tại điểm 5, phần chung dài 0. Em thử vẽ hai hình vuông lên giấy kẻ ô cho từng trường hợp chạm cạnh, chạm góc, rồi đối chiếu với code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình của em có chạy vô hạn hay chờ nhập không? Nếu quá thời gian, em kiểm tra số lệnh đọc dữ liệu: sáu số có cùng một dòng hay nhiều dòng thì em đọc đúng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bài này chỉ có vài phép so sánh, không thể chậm nếu chương trình đọc đúng dữ liệu. Nếu quá thời gian, nhiều khả năng chương trình đang chờ thêm số mà đầu vào không có (đọc sai số lần hoặc sai dòng). Em kiểm tra lại cách nhập nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh đọc đợi một đơn vị dữ liệu. Ví dụ đề cho 3 số trên một dòng \"4 5 6\", ta phải đọc dòng đó rồi tách thành ba số; nếu viết ba lệnh đọc dòng liên tiếp thì lệnh thứ hai sẽ chờ mãi. Em xem định dạng đầu vào của bài này rồi đối chiếu nhé?"
+ }
+]

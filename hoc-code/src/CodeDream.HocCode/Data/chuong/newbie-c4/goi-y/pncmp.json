@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử a = 9 và b = 10, rồi a = 100 và b = 99, rồi hai số bằng nhau như 7 và 7. Chương trình in dấu gì cho mỗi trường hợp? So sánh theo thứ tự chữ có đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là số rất dài (tới 10^5 chữ số) không vừa kiểu số thông thường. Còn nếu so sánh hai chuỗi trực tiếp, máy so theo thứ tự từ điển (như tra từ điển), không theo giá trị số. Em thử a = 9, b = 10 với cách so sánh của em xem ra dấu gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "So sánh chuỗi khác so sánh số. Trong từ điển, \"b\" đứng sau \"abc\" dù ngắn hơn, vì máy so từng ký tự từ trái sang. Nhưng với tiền, 900 đồng ít hơn 1000 đồng dù chữ '9' lớn hơn chữ '1'. Vậy với hai số nguyên dương không có số 0 ở đầu, em nên xét điều gì trước khi so từng chữ số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mỗi số dài tới 10^5 chữ số. Nếu em chuyển số thành giá trị bằng các phép nhân lặp lại thì mất bao nhiêu thời gian? Chương trình có kết thúc kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chuyển cả số rất dài thành số thông thường (hoặc dùng thư viện số lớn) có thể rất chậm hoặc không chứa vừa. Ngoài ra nếu mỗi bước so sánh em cắt chuỗi và tạo chuỗi mới thì tốn cỡ n bình phương. Em xem có làm vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với dữ liệu rất dài, nên xử lý trực tiếp trên chuỗi. Ví dụ kiểm tra hai mã vạch dài 10^5 ký tự có giống nhau không: so từng ký tự và dừng ngay khi khác, chỉ cỡ 10^5 bước; còn đổi mã vạch thành số rồi mới so thì tốn hơn nhiều. Em có thật sự cần đổi hai số này thành giá trị số không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy 1 5 5 5 9 với x = 5, y = 5: đếm được bao nhiêu? Rồi thử x = y = 7 (không có số nào). Code của em xử lý đúng khi các số bằng đúng biên x hoặc y không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: các giá trị biên. Đề nói 'lớn hơn hoặc bằng x và nhỏ hơn hoặc bằng y', nên số bằng x hoặc bằng y vẫn được đếm. Em kiểm tra dấu so sánh >= và <=. Ngoài ra, điều kiện cần là CẢ HAI cùng đúng, em dùng 'và' hay 'hoặc'? Số âm có xử lý đúng chứ?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cụm “từ ... đến ...” trong đề thường bao gồm cả hai đầu. Ví dụ: vé giảm giá cho trẻ từ 6 đến 12 tuổi, thì bé 6 tuổi và bé 12 tuổi đều được giảm, còn bé 13 tuổi thì không. Điều kiện này cần **cả hai** vế cùng đúng: tuổi ≥ 6 và tuổi ≤ 12. Em kiểm tra lại phép so sánh và cách nối hai vế trong code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu với mỗi phần tử em duyệt lại toàn bộ dãy hoặc sắp xếp lại nhiều lần thì tổng là bao nhiêu phép tính? Nó có vượt 10^8 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là vòng lặp lồng nhau (cỡ n² = 10^10 phép), hoặc cách đọc dữ liệu quá chậm khi có 10^5 số. Em xem code mình có duyệt lại dãy nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhiều bài chỉ cần **đi qua dữ liệu một lần**. Ví dụ bài khác: tính tổng tiền một hóa đơn 100000 món, đọc món nào cộng giá món đó vào tổng, không cần quay lại. Số phép tính chỉ khoảng n thay vì n². Em xem bài của em có thể xử lý mỗi số ngay khi đi qua nó không?"
+ }
+]

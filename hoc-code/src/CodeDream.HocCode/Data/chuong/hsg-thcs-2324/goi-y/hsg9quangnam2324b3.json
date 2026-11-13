@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với xâu '  a1b  2cd  ' (có nhiều khoảng trắng đầu và giữa) và xâu chỉ có chữ số '123 45'. Tổng các chữ số và các từ còn lại ra sao? Từ nào chỉ gồm chữ số thì còn lại gì, có sinh thừa khoảng trắng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các chỗ hay sai: bỏ chữ số khỏi từ rồi mới đảo ngược; từ chỉ có chữ số sẽ rỗng nên không in từ đó (tránh thừa khoảng trắng); nhiều khoảng trắng liên tiếp phải gộp thành một khi in; khóa luôn được in đầu tiên kể cả bằng 0; và phải đọc cả dòng có khoảng trắng chứ không chỉ một từ. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một **từ** là nhóm ký tự liền nhau không chứa khoảng trắng. Ví dụ khác: câu \"  Em   yêu  Toán \" có 3 từ dù có rất nhiều khoảng trắng; nếu đếm bằng \"số khoảng trắng cộng 1\" sẽ sai. Tương tự, một từ sau khi bỏ hết một loại ký tự có thể trở thành rỗng. Em thử với xâu \"  12 ab \" xem chương trình in ra gì, có thừa khoảng trắng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Xâu dài tới 10^6 ký tự. Nếu mỗi lần ghép thêm một ký tự bằng cách nối xâu mới rồi sao chép toàn bộ xâu, thì tổng số phép sao chép khoảng bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là xây dựng xâu kết quả bằng cách cộng thêm ký tự một cách lặp lại (mỗi lần sao chép lại cả xâu), hoặc chèn vào đầu xâu, hoặc tìm vị trí khoảng trắng bằng cách quét lại từ đầu. Với 10^6 ký tự điều đó thành khoảng 10^12 phép. Em có cách nào xử lý mỗi ký tự đúng một lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi tạo một xâu rất dài, đừng nối thêm từng ký tự vào xâu cũ nếu ngôn ngữ phải sao chép lại cả xâu mỗi lần. Ví dụ khác: tạo xâu gồm 10^6 dấu sao. Nối từng dấu vào xâu có thể tốn cỡ 10^12 lần sao chép; còn gom các phần vào một danh sách hoặc bộ đệm rồi ghép một lần ở cuối chỉ tốn khoảng 10^6. Em xem code của em đang tạo kết quả bằng cách nào?"
+ }
+]

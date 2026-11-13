@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 5, m = 5 (dãy đủ hết) và n = 5, m = 1 với số 3. Số nào thiếu, và nếu không thiếu số nào thì chương trình in gì? Code của em in đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm dễ sai: khi không thiếu số nào thì **không in gì** (không in số 0 hay dòng trống kỳ lạ). Ngoài ra, những số bị thiếu có thể nằm ở đầu (như số 1), ở cuối (như số n) hoặc ở giữa. Em kiểm tra code có xét cả hai đầu không, và các số in ra có theo thứ tự tăng, cách nhau một dấu cách không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Dãy đã sắp tăng dần cho phép xử lý ngay khi đọc lần lượt, chỉ cần nhớ một ít thông tin. Ví dụ bài khác: đếm có bao nhiêu giá trị khác nhau trong dãy tăng dần 2 2 5 7 7 7: mỗi số chỉ cần so với số liền trước, khác thì tăng biến đếm, được 3. Trong bài của em, khi đọc một số, em cần nhớ gì để biết những số nào đã bị bỏ qua? Đừng quên phần sau số cuối cùng nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu với mỗi số từ 1 tới n em lại duyệt cả m số trong dãy để xem có không, thì tổng số phép là khoảng bao nhiêu? Em thử ước lượng xem có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là với mỗi số i lại tìm trong cả dãy (n × m phép, cỡ 10^10). Dãy đề cho đã sắp tăng dần, đó là một thông tin quý. Em kiểm tra xem code có quay lại tìm từ đầu dãy nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi hai dãy cùng tăng dần, ta có thể đi song song trên cả hai, mỗi bước chỉ tiến một bên, không bao giờ quay lại. Ví dụ bài khác: trộn hai danh sách điểm đã sắp tăng 1 4 9 và 2 3 10 thành một danh sách tăng: so hai số đứng đầu, lấy số nhỏ hơn rồi tiến bên đó. Tổng số bước chỉ bằng tổng độ dài hai dãy. Em thấy dãy 1, 2, ..., n và dãy đề cho có giống hai danh sách tăng dần không?"
+ }
+]

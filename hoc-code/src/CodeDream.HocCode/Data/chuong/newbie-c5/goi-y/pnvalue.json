@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy mà một giá trị xuất hiện nhiều lần như 4 4 4 4 4 và dãy toàn số khác nhau. Đáp án là bao nhiêu? Một giá trị xuất hiện 5 lần thì tính là một giá trị hay năm?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi nhất là việc đếm **giá trị** (mỗi giá trị khác nhau chỉ tính một lần) chứ không đếm **số phần tử** xuất hiện nhiều lần. Có thể em tăng đáp án mỗi lần gặp lại giá trị đó, nên giá trị xuất hiện 3 lần bị tính 2 lần. Em cũng kiểm tra số âm có xử lý đúng khi dùng làm chỉ số mảng không."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mảng chỉ có chỉ số từ 0 trở lên. Bài khác: muốn ghi thông tin cho nhiệt độ từ −10 đến 10 độ, ta dời lên 10: −10 vào ô 0, 0 vào ô 10, 10 vào ô 20. Em kiểm tra xem chương trình của em có xử lý đúng giá trị âm và giá trị ±10^6 không, và mỗi giá trị lặp lại chỉ được tính vào đáp án đúng một lần chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu với mỗi phần tử em duyệt lại cả dãy để đếm số lần xuất hiện thì khoảng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau (so từng phần tử với tất cả phần tử khác) cho khoảng 10^10 phép với n = 10^5, quá chậm. Giá trị có phạm vi nhỏ (không quá 10^6 về giá trị tuyệt đối), nên em có thể tận dụng điều đó."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **mảng đếm**: dùng giá trị làm chỉ số. Ví dụ bài khác: 1000 bài thi có điểm từ 0 đến 10, muốn biết mỗi mức điểm có mấy bài, ta dùng 11 ô, mỗi bài cộng 1 vào ô của điểm đó: chỉ khoảng 1000 bước, thay vì với mỗi bài lại đếm lại cả 1000 bài. Em nghĩ phạm vi giá trị trong bài của em giúp gì cho cách này?"
+ }
+]

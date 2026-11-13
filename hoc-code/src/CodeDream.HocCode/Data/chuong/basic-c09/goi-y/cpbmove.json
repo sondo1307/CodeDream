@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay bảng chỉ có 1 hàng, hoặc 1 cột, hoặc toàn số âm, ví dụ 2 hàng 2 cột gồm -3 -1 / -5 -2. Đường đi tốt nhất có tổng bao nhiêu? Ô đầu và ô cuối có được cộng vào không? Em đối chiếu với kết quả code."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: khởi tạo giá trị lớn nhất bằng 0 làm sai khi toàn số âm; hàng đầu và cột đầu chỉ có một cách đến (không có ô trên hoặc ô trái); tham lam đi theo ô lớn hơn trước mắt thường sai. Em kiểm tra phần biên của bảng nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "**Quy hoạch động** ghi lại kết quả tốt nhất của các bài toán nhỏ rồi dùng chúng cho bài lớn hơn. Ví dụ khác: leo cầu thang, mỗi bậc có điểm thưởng, mỗi lần bước 1 hoặc 2 bậc: tổng điểm lớn nhất khi đứng ở bậc 5 tính từ kết quả đã có của bậc 4 và bậc 3. Trên bàn cờ của em, để đến một ô thì bước ngay trước đó có thể ở những ô nào? Ô ở hàng đầu, cột đầu có khác không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với m, n đến 1000, nếu em thử mọi đường đi từ (1,1) đến (m,n) thì có khoảng bao nhiêu đường đi? Con số đó có duyệt hết được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là vét cạn mọi đường đi (hoặc đệ quy không nhớ kết quả), số đường đi lên tới hàng chục mũ. Em xem code có tính lại cùng một ô nhiều lần không? Cả bảng chỉ có 10^6 ô, mỗi ô chỉ cần tính một lần."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động ghi nhớ kết quả mỗi ô trong một bảng để không phải tính lại. Ví dụ tính số Fibonacci thứ 40: nếu tính đệ quy không nhớ thì lặp lại cực nhiều lần, còn lưu kết quả từng số thì chỉ cần 40 bước. Em áp dụng ý tưởng này cho bảng ô vuông xem."
+ }
+]

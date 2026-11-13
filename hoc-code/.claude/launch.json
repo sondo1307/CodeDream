@@ -4,8 +4,30 @@
     {
       "name": "hoc-code",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "src/CodeDream.HocCode"],
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "/Users/codedream/Documents/CodeDream-HocCode/src/CodeDream.HocCode"
+      ],
       "port": 3100
+    },
+    {
+      "name": "qldt-api",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "export TICH_HOP_HOC_CODE_KEY=\"$(python3 -c 'import json;print(json.load(open(\"/Users/codedream/Documents/CodeDream-HocCode/src/CodeDream.HocCode/api-keys.json\"))[\"Qldt\"][\"KhoaTichHop\"])')\" && cd '/Users/codedream/Documents/Kinh Doanh CodeDream' && exec dotnet run --project src/CodeDream.Api --no-launch-profile"
+      ],
+      "port": 8080
+    },
+    {
+      "name": "qldt-web",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd '/Users/codedream/Documents/Kinh Doanh CodeDream' && exec dotnet run --project src/CodeDream.Web"
+      ],
+      "port": 3000
     }
   ]
 }

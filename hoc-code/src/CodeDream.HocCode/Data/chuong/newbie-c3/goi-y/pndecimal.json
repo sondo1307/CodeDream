@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với số nhị phân 1 và 10000000. Mỗi chữ số có 'giá trị' khác nhau tuỳ vị trí, em đã tính đúng vị trí từ phải sang trái chưa? Em có đọc số này như một số thông thường hay như một chuỗi ký tự?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Số nhị phân có thể dài tới 30 chữ số. Nếu em đọc nó như một số nguyên thập phân thì giá trị có thể tới khoảng 10^29, vượt cả kiểu số nguyên 64 bit nên bị sai. Ngoài ra nhiều bạn nhầm thứ tự vị trí (trọng số tính từ phải sang trái, bắt đầu từ lũy thừa 0 của 2). Em kiểm tra hai chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mỗi vị trí trong hệ nhị phân có trọng số là lũy thừa của 2, tính từ phải sang trái. Ví dụ ở hệ thập phân: 345 = 3 × 100 + 4 × 10 + 5 × 1; hoặc tính dần từ trái sang: lấy 3, nhân 10 cộng 4 thành 34, nhân 10 cộng 5 thành 345. Em thử nghĩ xem với số nhị phân 1011 có cách tính tương tự không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi nhị phân chỉ có tối đa 30 chữ số. Nếu chương trình của em chạy quá lâu thì có thể vòng lặp không dừng: điều kiện dừng và biến đếm vị trí có thay đổi sau mỗi vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với dữ liệu nhỏ như vậy, quá thời gian thường do vòng lặp không bao giờ dừng (quên tăng biến vị trí, hoặc điều kiện dừng sai) hoặc chờ đọc dữ liệu không có. Em kiểm tra vòng lặp duyệt các chữ số xem biến lặp có thay đổi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp duyệt qua từng chữ số cần biến đếm vị trí tăng dần. Ví dụ: để cộng các ký tự của chuỗi '2024', em đặt vị trí i = 0, mỗi vòng xử lý ký tự thứ i rồi tăng i lên 1, dừng khi i bằng độ dài chuỗi. Nếu không tăng i thì vòng lặp chạy mãi. Em đối chiếu với bài của em nhé?"
+ }
+]

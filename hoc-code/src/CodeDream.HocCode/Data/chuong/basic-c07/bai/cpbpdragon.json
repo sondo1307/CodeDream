@@ -1,0 +1,20 @@
+{
+ "id": "cpbpdragon",
+ "tieuDe": "Trúng độc",
+ "moTaNgan": "An đang chơi game trên máy tính. Trong game mà An đang chơi, nhân vật của An cần phải đánh bại một con rồng…",
+ "nhomTuoi": "",
+ "deBai": "An đang chơi game trên máy tính. Trong game mà An đang chơi, nhân vật của An cần phải đánh bại một con rồng. Cuộc chiến với con rồng sẽ kéo dài 7749 giây (nhiều giây), trong thời gian đó An sẽ tấn công con rồng với một con thanh kiếm tẩm độc. Đòn tấn công thứ i sẽ được thực hiện vào đầu giây a[i] kể từ khi cuộc chiến bắt đầu. Bản thân thanh kiếm không thể gây sát thương, nhưng sẽ khiến con rồng mắc phải hiệu ứng \"Trúng độc\", hiệu ứng đó sẽ khiến con rồng phải nhận 1 sát thương mỗi giây, kéo dài trong k giây tiếp theo (bắt đầu từ giây con rồng bị đâm bởi thanh kiếm). Tuy nhiên, nếu con rồng đang bị dính hiệu ứng \"Trúng độc\", vậy thì thanh kiếm sẽ cập nhật lại hiệu ứng \"Trúng độc\" (tức là xóa bỏ hiệu ứng hiện tại và tác dụng lên một hiệu ứng mới).\n\nVí dụ, giả sử k = 4, và An đâm con rồng vào giây 2, 4 và 10. Thì hiệu ứng \"Trúng độc\" sẽ bắt đầu ảnh hưởng lên con rồng vào giây thứ 2 và gây ra 1 sát thương trong giây thứ 2 và giây thứ 3; sau đó tại giây thứ 4, hiệu ứng \"Trúng độc\" được reset lại, nên sẽ gây 1 sát thương trong giây 4, 5, 6 và 7; và tại giây thứ 10, hiệu ứng \"Trúng độc\" được tác động lại lên con rồng, gây 1 sát thương trong giây 10, 11, 12 và 13. Cuối cùng, con rồng sẽ phải nhận tất cả là 10 sát thương.\n\nAn biết rằng con rồng có h máu, và nếu anh ấy gây được ít nhất h sát thương lên con rồng - anh ấy sẽ đánh bại được nó. An chưa quyết định độ mạnh của chất độc mà anh ta sẽ sử dụng trong trận chiến vì vậy anh ta muốn tìm giá trị k nhỏ nhất (thời gian hiệu ứng \"Trúng độc\" tồn tại) mà đủ để gây ra ít nhất h sát thương lên con rồng.\n\n### Đầu vào\n\nDòng đầu tiên chứa một số nguyên t (1 ≤ t ≤ 1000) - số lượng test. Trong mỗi test:\n\n- Dòng đầu chứa hai số nguyên n và h (1 ≤ n ≤ 100; 1 ≤ h ≤ 10^8) - số lượng đòn tấn công của An và lượng máu của con rồng;\n- Dòng thứ hai chứa n số nguyên a[1], a[2], ..., a[n] (1 ≤ a[i] ≤ 10^9; a[i] < a[i+1]), a[i] là thời gian mà đòn tấn công thứ i của An được thực hiện.\n\n### Đầu ra\n\nVới mỗi test, in ra một số nguyên duy nhất là giá trị nhỏ nhất của k, để An có thể gây ra ít nhất h sát thương lên con rồng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "4\n2 5\n1 5\n3 10\n2 4 10\n5 3\n1 2 4 5 7\n4 1000\n3 25 64 1337\n",
+   "mongDoi": "3\n4\n1\n470\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 38,
+ "doKho": 2,
+ "maGoc": "CPBPDRAGON",
+ "soSanh": "token"
+}

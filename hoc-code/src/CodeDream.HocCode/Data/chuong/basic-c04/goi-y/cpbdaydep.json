@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy 12 và 6 (không có trong ví dụ), và dãy chỉ gồm số lẻ như 3 5. Mỗi dãy cần bao nhiêu lần biến đổi? Code của em có cho 0 với dãy toàn số lẻ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi là cách em đếm số bước. Mỗi bước tác động lên **mọi** số đang bằng c cùng một lúc, và sau khi chia đôi, một số có thể trở nên bằng một số khác trong dãy. Em kiểm tra xem code có đang tính số bước riêng cho từng phần tử rồi cộng lại (nên bị đếm dư) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: cô giáo gọi học sinh theo màu áo, mỗi lần gọi một màu thì **tất cả** bạn mặc màu đó cùng bước lên. Số lần gọi ít nhất bằng số màu khác nhau cần gọi, vì các bạn trùng màu luôn đi chung. Để đếm số thứ khác nhau, ta thường dùng **tập hợp (set)**. Trong bài của em, những giá trị nào sẽ cần một lần 'gọi'?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tới 5×10^4 và mỗi số tới 10^9 (chia đôi được khoảng 30 lần). Nếu em mô phỏng từng bước, mỗi bước duyệt lại cả dãy, thì tổng số phép là cỡ bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là mô phỏng từng bước, mỗi lần quét toàn bộ dãy để tìm số chẵn, rồi chia đôi tất cả số bằng c; hoặc tìm kiếm phần tử trùng bằng cách duyệt lại danh sách. Em thử nghĩ xem có cách ghi nhớ nhanh \"giá trị này đã gặp chưa\" không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi cần kiểm tra \"đã xuất hiện chưa\" rất nhiều lần, thay vì duyệt lại danh sách, ta dùng cấu trúc tập hợp (set/hash) hoặc mảng đánh dấu để tra cứu gần như tức thì. Ví dụ đếm số loại thẻ bài khác nhau trong 10^5 thẻ: bỏ vào tập hợp rồi đếm kích thước. Em có thể áp dụng như thế nào?"
+ }
+]

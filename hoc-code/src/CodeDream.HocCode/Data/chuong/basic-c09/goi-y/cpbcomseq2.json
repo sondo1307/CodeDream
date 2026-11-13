@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử hai dãy không có phần tử chung nào, hai dãy giống hệt nhau và dãy có phần tử lặp lại. Chương trình in gì? Khi K = 0 thì ba dòng sau em in ra thế nào? Và các chỉ số em in có bắt đầu từ 1 và tăng dần ở cả hai dãy không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là cách truy vết lại dãy con chung sau khi tính độ dài: nếu truy vết sai thì độ dài đúng nhưng các phần tử hoặc chỉ số sai, hoặc thứ tự bị ngược. Hãy xem lại cách chọn khi hai số khác nhau, cách in khi K = 0, và việc chỉ số tính từ 1."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: đi từ góc trên trái tới góc dưới phải của lưới số, chỉ sang phải hoặc xuống, lấy tổng lớn nhất. Bảng lưu tổng tốt nhất tới mỗi ô. Muốn **in đường đi**, ta đi ngược từ ô cuối, mỗi bước lùi về ô (trên hoặc trái) đã tạo ra giá trị hiện tại, rồi đảo ngược danh sách. Em kiểm tra phần đi ngược của em có chọn đúng ô và in theo thứ tự tăng dần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Hai dãy dài tối đa 1000. Nếu em thử mọi dãy con của A (có 2 mũ M cách chọn) và kiểm tra từng dãy với B, thì có bao nhiêu phép tính? Em thử tính khi M = 1000 xem."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là việc thử mọi tập con của dãy A rồi kiểm tra có là dãy con của B không. Số tập con tăng gấp đôi mỗi khi thêm một phần tử, nên M = 1000 là bất khả thi. Em xem có cách ghi nhớ lại các bài toán nhỏ đã giải không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động: lưu kết quả của các bài toán nhỏ hơn để dùng lại thay vì tính lại. Ví dụ đếm số cách lên cầu thang 10 bậc, mỗi lần 1 hoặc 2 bậc: số cách tới bậc k bằng tổng số cách tới bậc k-1 và k-2, lưu vào bảng nên mỗi bậc chỉ tính một lần. Em thử nghĩ bài toán nhỏ của bài này là gì, và bảng của em có bao nhiêu ô với giới hạn 1000?"
+ }
+]

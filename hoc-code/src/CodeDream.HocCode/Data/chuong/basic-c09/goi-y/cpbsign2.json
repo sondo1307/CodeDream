@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1 (không có dấu nào, K phải bằng đúng a[1] hoặc không), và trường hợp không có cách nào để đạt K xem chương trình in gì? Em in đúng ký tự đầu '0' hay '1' chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **trường hợp n = 1** và **định dạng đầu ra**: ký tự đầu là 1 hoặc 0, sau đó là đúng n − 1 dấu. Ngoài ra a[1] luôn mang dấu cộng (không có dấu trước nó). Một lỗi khác: thử chọn dấu theo kiểu 'tham lam' thì có thể bỏ sót đáp án. Em kiểm tra lại không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: có các đồng xu mệnh giá 2, 3, 4, hỏi có chọn được tổng 7 không. Ta không thử tham lam mà ghi nhận 'sau khi xét i đồng, **những tổng nào đạt được**', rồi mở rộng thêm cho đồng kế tiếp. Cuối cùng kiểm tra tổng đích có trong danh sách. Em thử áp dụng cho dấu cộng/trừ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 100, nếu em thử mọi cách chọn dấu thì có bao nhiêu cách? Chương trình làm khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là **thử mọi tổ hợp dấu** (2^(n-1) cách, với n = 100 là cỡ 10^29), rõ ràng không kịp. Em để ý: giá trị biểu thức sau mỗi bước chỉ nằm trong một khoảng khá nhỏ (khoảng từ −10^4 đến 10^4). Vậy nhiều tổ hợp dấu khác nhau có cho ra cùng một giá trị không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là **quy hoạch động theo tổng đạt được**. Ví dụ khác: có chọn được vài số trong 3, 5, 2 để tổng bằng 7 không? Sau số 3 đạt được {0, 3}; sau số 5 đạt {0, 3, 5, 8}; sau số 2 đạt {0, 2, 3, 5, 7, 8, 10}, nên 7 đạt được. Em nghĩ xem với dấu cộng/trừ thì tập giá trị thay đổi thế nào, và làm sao biết đã dùng dấu nào?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy có các số bằng nhau như 5 5 5 hoặc n = 1. Theo đề, đoạn tăng dần hoặc giảm dần ở đây, các số bằng nhau có tính là tăng dần không? Em thử dãy 1 2 2 3 xem đoạn dài nhất bằng bao nhiêu. Code của em cho kết quả nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi nhất là **các phần tử bằng nhau liền kề** (tăng ngặt hay không ngặt?) và **chiều của đoạn**: tăng và giảm phải tính riêng, không được trộn lẫn trong một đoạn (như 1 3 2). Em cũng kiểm tra giá trị khởi đầu của độ dài (ít nhất là 1) và việc cập nhật kết quả lớn nhất ở cuối dãy."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm **tăng ngặt**: mỗi số phải lớn hơn hẳn số trước. Ví dụ bảng điểm 6, 7, 7, 8: đoạn 6, 7, 7 không tăng ngặt vì có hai số 7 đứng cạnh nhau. Đoạn chỉ gồm một số thì có độ dài 1. Em kiểm tra phép so sánh của mình là “lớn hơn” hay “lớn hơn hoặc bằng”, và khi một đoạn bị phá vỡ thì đoạn mới bắt đầu với độ dài bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n lên tới 10^5. Nếu với mỗi vị trí đầu em duyệt tiếp để tìm đoạn dài nhất bắt đầu từ đó thì khoảng bao nhiêu phép trong trường hợp xấu nhất (dãy toàn tăng)?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau (mỗi vị trí đầu lại duyệt tiếp tới khi hết đoạn) có thể lên khoảng n² = 10^10 phép khi cả dãy tăng dần. Em xem code có quay lại duyệt những phần tử đã đi qua không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhiều bài chỉ cần **duyệt một lượt**, nhớ vài thông tin về phần đã đi qua thay vì quay lại. Ví dụ bài khác: đếm số ngày có nhiệt độ cao hơn hôm trước trong 100000 ngày: chỉ cần nhớ nhiệt độ hôm trước, so với hôm nay, không cần nhìn lại cả dãy. Em nghĩ xem bài của em cần nhớ những thông tin gì khi đi qua mỗi số?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 2, mỗi tháng cần 5 nhân công, rồi thử khi tháng 1 cần 5, tháng 2 cần 1, tháng 3 cần 5. Với ví dụ sau, giữ người lương rảnh hay sa thải rồi thuê lại thì rẻ hơn? Code của em đã cân nhắc cả hai khả năng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: những tháng mà nhu cầu giảm xuống rồi sau đó tăng lại. Em quyết định giữ hay sa thải những người dư thế nào, có tính tới chuyện sau đó có thể phải thuê lại không? Ngoài ra tổng chi phí có thể lên tới cỡ 10^17, kiểu số của em có chứa nổi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn biết phương án nào rẻ hơn, hãy tính **chi phí của từng phương án** rồi so sánh, đừng đoán. Ví dụ bài khác: đi xe buýt mỗi lượt 7 nghìn, vé ngày 30 nghìn. Đi 3 lượt thì vé lượt rẻ hơn (21 nghìn), đi 5 lượt thì vé ngày rẻ hơn (35 nghìn so với 30). Lựa chọn tốt phụ thuộc vào con số cụ thể. Em thử lấy một dãy nhỏ, tính tay chi phí của vài kế hoạch khác nhau rồi so với code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 4×10^5. Nếu với mỗi tháng em xét lại tất cả các tháng trước hoặc sau nó để quyết định thì tổng là bao nhiêu phép tính? Con số đó cỡ bao nhiêu so với 10^8?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là vòng lặp lồng nhau (cỡ n² = 1,6×10^11), hoặc quy hoạch động thử mọi số nhân công có thể (tới 10^6) cho mỗi tháng. Em xem code mình có phải duyệt lại nhiều tháng hoặc nhiều giá trị cho mỗi tháng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: ngăn xếp (stack) để xử lý 'phần tử lớn gần nhất bên trái/phải' trong thời gian tuyến tính. Ví dụ khác: với dãy chiều cao tòa nhà, tìm với mỗi tòa tòa cao hơn gần nhất bên trái: duyệt một lượt, giữ stack các tòa còn 'chưa bị che'. Mỗi phần tử vào/ra stack đúng một lần. Em thử nghĩ cách dùng xem?"
+ }
+]

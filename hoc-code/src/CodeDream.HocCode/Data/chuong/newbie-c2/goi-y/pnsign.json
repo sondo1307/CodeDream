@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử các cặp như 5 và -5, -3 và -7, và hai số lớn như 1000000000 và 999999999. Kết quả đúng là gì? Code của em in gì, đúng chữ hoa YES hay NO chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi nhất là cách em **kiểm tra cùng dấu**. Nếu em nhân hai số rồi so sánh với 0, thì tích có thể lên tới 10^18, vượt kiểu số 32 bit nên bị tràn và cho dấu sai. Em kiểm tra xem kiểu số nào đang dùng, và có xét cả trường hợp hai số cùng âm không."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mỗi kiểu số nguyên có giới hạn: kiểu 32 bit chỉ chứa tới khoảng 2,1 tỷ. Số vượt giới hạn sẽ bị \"quay vòng\" như đồng hồ, có khi thành số âm. Ví dụ tính diện tích mảnh đất 100000 × 100000 mét vuông = 10^10 bằng kiểu 32 bit sẽ ra kết quả sai. Em xem cách kiểm tra cùng dấu của em có tạo ra số quá lớn không, và có cách nào kiểm tra mà không cần nhân không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có hai số. Nếu chương trình bị treo thì có thể em chờ nhập dữ liệu không có. Em kiểm tra cách đọc hai số trên cùng một dòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai số trên cùng một dòng. Nếu em đọc mỗi số bằng một lệnh đọc dòng riêng thì lệnh thứ hai chờ mãi. Em xem lại nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ ở bài khác: đề cho hai số trên một dòng, ta đọc cả dòng rồi tách theo dấu cách. Mỗi lệnh đọc dòng nếu không còn dữ liệu sẽ làm chương trình dừng chờ. Em xem cách đọc của em có khớp định dạng không?"
+ }
+]

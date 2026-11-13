@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử N = 1 (một từ) và một từ có w đúng bằng L. Dòng cuối có bị tính vào hệ số phạt không? Và việc nhét càng nhiều từ càng tốt vào mỗi dòng có chắc cho phạt nhỏ nhất không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: xếp tham lam (đầy mỗi dòng nhất có thể) chưa chắc làm hệ số phạt lớn nhất nhỏ nhất, vì một dòng thừa chỗ có thể xuất hiện ở cuối. Hãy thử xem trên ví dụ đề cho. Khi có nhiều đáp án, còn phải chọn thứ tự từ điển nhỏ nhất của các chỉ số. Em đã xét chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bài tối thiểu hóa giá trị lớn nhất thường làm kiểu đoán đáp án rồi kiểm tra có làm được không. Ví dụ chia gói hàng nặng 4 2 7 3 5 cho 3 chuyến xe theo thứ tự: đoán tải trọng 10, có chia được không? Nếu được thì thử nhỏ hơn. Em thử nghĩ kiểm tra khả thi cho bài này như thế nào."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tới 4000. Nếu em thử mọi cách ngắt dòng thì có khoảng bao nhiêu cách?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Số cách ngắt dòng tăng theo 2^N nếu đệ quy không nhớ kết quả. Mỗi dòng chỉ chứa tối đa L từ nên thực ra số khả năng mỗi bước rất nhỏ. Em xem code có thử lại cùng một vị trí nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **nhớ kết quả**: mỗi bài toán con chỉ tính đúng một lần rồi lưu lại. Ví dụ: đổi 28 đồng bằng các tờ 1, 5, 10 sao cho ít tờ nhất: số tờ ít nhất cho x đồng suy ra từ kết quả của x − 1, x − 5, x − 10, mỗi giá trị chỉ tính một lần nên rất nhanh. Em thử nghĩ xem ở bài này, những bài toán con nào đang bị tính đi tính lại?"
+ }
+]

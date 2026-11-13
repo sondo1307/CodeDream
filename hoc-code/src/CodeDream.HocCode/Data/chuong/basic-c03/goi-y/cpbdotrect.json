@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với một dòng có 4 đoạn dài 3, 3, 5, 5 và thêm một đoạn dài 7. Diện tích tối đa là bao nhiêu? Em đã cân nhắc chuyện mỗi đoạn dùng một lần và cần đủ hai cặp bằng nhau chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: cách xử lý các đoạn có độ dài bằng nhau. Một hình chữ nhật cần hai cặp cạnh đối; số đoạn cùng độ dài ghép thành bao nhiêu cặp? Một hình vuông cần 4 đoạn bằng nhau. Ngoài ra dữ liệu nằm trên NHIỀU dòng, em có đọc hết các dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với bài tham lam, ta nên tự kiểm chứng bằng cách thử **đổi chỗ** hai lựa chọn xem tổng tốt lên hay xấu đi. Ví dụ khác: một cửa hàng phục vụ ba khách cần 5, 1, 3 phút; phục vụ người nhanh trước (1, 3, 5) thì tổng thời gian chờ ít nhất, vì đổi bất kỳ hai người nào cũng làm tổng tăng. Em thử áp dụng cách \"đổi chỗ để kiểm chứng\" với các hình chữ nhật em ghép, xem có cách ghép nào cho tổng lớn hơn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số đoạn tối đa 10000, mỗi đoạn tới 100 dấu chấm. Em ước lượng chương trình làm khoảng bao nhiêu phép tính? Nếu em thử ghép mọi cách có chọn 4 đoạn thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là việc thử tất cả bộ bốn đoạn thẳng: với 10000 đoạn, số bộ bốn cỡ 4 × 10^14, không thể chạy xong. Em để ý: độ dài mỗi đoạn chỉ từ 1 đến 100. Điều đó gợi ý gì về số loại độ dài khác nhau thật sự cần xét?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: đếm tần suất rồi sắp xếp. Ví dụ khác: có danh sách số áo của các bạn, muốn biết có bao nhiêu cặp bạn cùng số, thay vì so từng cặp ta đếm mỗi số có bao nhiêu bạn rồi tính theo số lượng. Em thử đếm độ dài các đoạn xem?"
+ }
+]

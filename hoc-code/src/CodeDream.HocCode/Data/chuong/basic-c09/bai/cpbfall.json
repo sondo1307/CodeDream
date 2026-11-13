@@ -1,0 +1,20 @@
+{
+ "id": "cpbfall",
+ "tieuDe": "Rơi bóng",
+ "moTaNgan": "Một quả bóng rơi từ trên cao xuống với tốc độ 1 (m/s), khi chạm vào tấm ván nằm ngang ở dưới (kể cả tại đầu…",
+ "nhomTuoi": "",
+ "deBai": "Một quả bóng rơi từ trên cao xuống với tốc độ 1 (m/s), khi chạm vào tấm ván nằm ngang ở dưới (kể cả tại đầu mút của tấm ván), nó sẽ lăn sang phải/trái đều với vận tốc 1 (m/s) tuỳ theo sự lựa chọn của bạn theo đường thẳng nằm ngang trong mặt phẳng vuông góc với tấm ván và mặt phẳng rơi, sau đó lại tiếp tục rơi xuống dưới ván với tốc độ 1 (m/s), cứ tiếp tục như vậy cho đến khi chạm tới nền, nền được xem là một tấm ván với kích thước vô hạn.\n\nBóng không được rơi tự do quá một đoạn M cho trước. Quá trình rơi diễn ra trên mặt phẳng vuông góc với nền nên ta có thể định vị hệ thống bằng một hệ trục toạ độ mà trục Ox là nền, mỗi tấm ván là một đoạn thẳng song song với nền, quả bóng như một điểm.\n\nCho biết vị trí ban đầu của quả bóng, vị trí và độ dài các tấm ván, hãy chọn hành trình đi nhanh nhất cho quả bóng rơi xuống nền.\n\n### Đầu vào\n\n- Dòng đầu tiên chứa bốn số nguyên N, X, Y, M (1 ≤ N ≤ 1000, |X|, |Y| ≤ 20000). Trong đó N là số lượng tấm ván, (X, Y) là toạ độ ban đầu của quả bóng. M là đoạn giới hạn của việc rơi tự do;\n- Tiếp theo là N dòng, dòng thứ i ghi ba số x1, x2, h (|x1|, |x2| ≤ 20000, 1 ≤ h ≤ 20000) mô tả tấm ván thứ i. Trong đó: x1, x2 là hoành độ của hai đầu mút (x1 < x2), h để chỉ tung độ.\n\nKhông có hai tấm ván nào có điểm chung và bài toán luôn có lời giải.\n\n### Đầu ra\n\n- Dòng thứ nhất ghi thời gian từ lúc bắt đầu rơi đến khi chạm nền;\n- Tiếp theo là một số dòng, mỗi dòng ghi hai số T, H mà T là số hiệu tấm ván, H = 0/1 là hướng lăn được chọn: 0/1 tương ứng với trái/phải.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "3 8 17 20\n0 10 8\n0 10 13\n4 14 3\n",
+   "mongDoi": "23\n2 1\n1 1\n3 1\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 38,
+ "doKho": 3,
+ "maGoc": "CPBFALL",
+ "soSanh": "token"
+}

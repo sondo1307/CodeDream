@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 2 với hai số mà tốt nhất là chỉ chọn một phần tử, và thử có số âm. Code của em có xét các tập chỉ gồm một số không? Có đang tính tập rỗng (tổng 0) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem: bạn phải chọn **ít nhất một phần tử**; tập rỗng có tổng 0 và sin(0) = 0, có thể lớn hơn đáp án thật khi các giá trị sin đều âm. Ngoài ra đơn vị là **radian** (không đổi sang độ) và kết quả in đúng 7 chữ số sau dấu chấm. Em kiểm tra ba điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Để duyệt mọi cách chọn một số món trong 4 món, dùng một số 4 bit: mỗi bit 0/1 cho biết món đó có chọn hay không, các số từ 0 đến 15 ứng với 16 cách. Số 0000 là **không chọn món nào**, cần bỏ đi nếu đề yêu cầu chọn ít nhất một. In số thực với 2 chữ số sau dấu chấm làm tròn 3.14159 thành 3.14. Em áp dụng cho n tối đa 22 thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 22 có khoảng 4 triệu tập con. Nếu với mỗi tập em lại cộng lại tất cả phần tử từ đầu thì tổng số phép là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Mỗi tập con em tính tổng lại từ đầu (22 phép) cộng với việc sao chép danh sách khi đệ quy sẽ làm chương trình chậm. Hãy xem em có đang tạo danh sách mới ở mỗi bước đệ quy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì tính lại tổng từ đầu, ta **truyền tổng đang có** khi duyệt. Ví dụ tổng tiền của mọi cách chọn tờ 10k, 20k, 50k: với mỗi tờ, chọn hoặc không chọn, mang theo tổng hiện tại sang bước sau. Đến hết các tờ thì có một tổng hoàn chỉnh, không phải cộng lại từ đầu. Em áp dụng ý này thế nào?"
+ }
+]

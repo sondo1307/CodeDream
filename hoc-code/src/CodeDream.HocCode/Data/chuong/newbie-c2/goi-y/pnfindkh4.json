@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 7, m = 3 để viết dãy sắp xếp lại, rồi chọn k = 3, k = 5 và k = 7. Em thử thêm m = 1 hoặc m lớn hơn n. Chương trình in ra gì cho các trường hợp đó?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem các điểm dễ sai: số chia hết cho m nằm **cuối cùng** (nhóm dư 0 đứng sau nhóm dư m-1), trường hợp m = 1 (mọi số đều chia hết), và trường hợp m > n (nhiều nhóm rỗng). Ngoài ra n, k, m tới 10^18 nên bắt buộc dùng kiểu 64 bit và cẩn thận khi nhân."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: rạp phim xếp ghế thành các hàng, mỗi hàng 12 ghế, ghế đánh số 1, 2, 3, ... Ghế số 100 nằm ở hàng nào? Ta lấy 100 − 1 = 99 chia 12 được 8 dư 3, nên là hàng thứ 9, ghế thứ 4 trong hàng. Phép chia lấy phần nguyên và chia lấy dư giúp tìm vị trí mà không cần đếm. Ở bài của em các nhóm có bằng nhau hết không, và em xác định k rơi vào nhóm nào ra sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính với ba số n, k, m. Nếu chương trình chạy mãi không in ra gì, có thể nó đang **chờ nhập thêm dữ liệu** không tồn tại. Đề cho mấy số, và code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc dữ liệu**: ba số nằm trên cùng một dòng, nếu chương trình đọc nhiều hơn ba giá trị hoặc đọc thêm một dòng nữa thì máy sẽ đứng chờ mãi. Em so các lệnh nhập trong code với phần Đầu vào của đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh nhập sẽ dừng lại đợi một giá trị. Ví dụ đề cho 3 số mà chương trình có 4 lệnh nhập, thì lệnh thứ tư đợi mãi và bị báo quá thời gian. Em đếm lại các lệnh nhập của mình xem có đúng ba số n, k, m không?"
+ }
+]

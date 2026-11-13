@@ -1,0 +1,20 @@
+{
+ "id": "hsg9khanhhoa2324b4",
+ "tieuDe": "Khánh Hòa · Bài 4: Số nguyên tố toàn diện",
+ "moTaNgan": "Hôm nay, An được học về số nguyên tố. Số nguyên tố là số có đúng hai ước nguyên dương là 1 và chính nó. Ví …",
+ "nhomTuoi": "",
+ "deBai": "Hôm nay, An được học về số nguyên tố. Số nguyên tố là số có đúng hai ước nguyên dương là 1 và chính nó. Ví dụ số 17 là số nguyên tố nhưng số 16 thì không.\n\nVốn là người có nhiều ý tưởng sáng tạo, An đưa ra một khái niệm mới gọi là \"số nguyên tố toàn diện\". Một số nguyên dương x gọi là số nguyên tố toàn diện nếu thỏa mãn đồng thời 3 điều kiện sau:\n\n- x là số nguyên tố.\n- Lần lượt bỏ đi các chữ số bên phải của x thì phần còn lại của nó vẫn là số nguyên tố.\n- Thêm vào bên phải của x một trong các chữ số từ 0 tới 9, số thu được cũng là số nguyên tố.\n\nVí dụ số 313 là số nguyên tố toàn diện vì:\n\n- 313 là số nguyên tố;\n- Bỏ đi số 3 bên phải ta còn số 31 là số nguyên tố, bỏ tiếp số 1 ta còn số 3 cũng là số nguyên tố;\n- Thêm số 7 vào sau 313 ta được số 3137 là số nguyên tố.\n\n**Yêu cầu:** Cho dãy A gồm n số nguyên dương a[1], a[2], ..., a[n] và m câu hỏi. Mỗi câu hỏi có dạng (u, v) với ý nghĩa: đếm số lượng số nguyên tố toàn diện trong dãy A từ vị trí u đến v.\n\n### Đầu vào\n\n- Dòng đầu chứa số nguyên n (1 ≤ n ≤ 10^5);\n- Dòng thứ hai chứa n số nguyên dương a[1], a[2], ..., a[n] (1 ≤ a[i] ≤ 10^6; 1 ≤ i ≤ n);\n- Dòng thứ ba chứa số nguyên m là số lượng câu hỏi (1 ≤ m ≤ 10^5);\n- m dòng tiếp theo, mỗi dòng chứa hai số nguyên dương u, v (1 ≤ u ≤ v ≤ n).\n\n### Đầu ra\n\nGồm m dòng, mỗi dòng là đáp án của một câu hỏi theo thứ tự của các câu hỏi được đưa ra trong dữ liệu vào.\n\n### Ràng buộc\n\n- 70% số test tương ứng với 70% số điểm có 1 ≤ n ≤ 10^3; 1 ≤ a[i] ≤ 10^3; 1 ≤ m ≤ 10^3.\n- 30% số test còn lại tương ứng với 30% số điểm không có ràng buộc gì thêm.\n\n### Ghi chú\n\nĐề thi chọn HSG Tin học THCS tỉnh Khánh Hòa, năm học 2023 - 2024 — Bài 4 (4,0 điểm), tên file chương trình SNTOTD.*, dữ liệu vào tệp SNTOTD.INP, kết quả ra tệp SNTOTD.OUT, thời gian 1 giây/test. Trên hệ thống này: dữ liệu vào từ bàn phím, kết quả in ra màn hình.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "6\n59 12 57 53 23 313\n3\n1 3\n2 5\n3 6\n",
+   "mongDoi": "1\n1\n2\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 22,
+ "doKho": 0,
+ "maGoc": "hsg9khanhhoa2324b4",
+ "soSanh": "token"
+}

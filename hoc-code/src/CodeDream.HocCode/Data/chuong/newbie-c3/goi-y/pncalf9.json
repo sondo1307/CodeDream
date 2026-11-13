@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1, n = 2, x = 0, và n = 0. Chương trình in gì? Khi tổng ra số âm (ví dụ x = 2, n = 2 thì kết quả là 2 trừ 4) thì phép lấy dư cho 10^9 + 7 em in ra số nào? Dấu của các số hạng có xen kẽ đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là phần dư của số âm: nhiều ngôn ngữ cho kết quả âm khi lấy dư số âm, nhưng đề cần phần dư không âm trong khoảng từ 0 tới 10^9 + 6. Ngoài ra là dấu xen kẽ, lũy thừa lớn dần (10^10 vượt kiểu 32 bit) và các trường hợp x = 0, n = 0. Em kiểm tra nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với phần dư của số âm, ta cộng thêm số chia rồi lấy dư lần nữa để về khoảng không âm. Ví dụ -3 chia 7: nhiều ngôn ngữ cho -3, nhưng phần dư đúng theo toán là 4, vì -3 + 7 = 4. Ngoài ra, các số mũ lớn như 10^10 vượt kiểu 32 bit nên cần kiểu 64 bit. Em kiểm tra kết quả cuối cùng của mình theo hai điểm này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "x và n chỉ tới 10, nên tổng chỉ có ít phép tính. Nếu chương trình chạy mãi, em xem có vòng lặp nào quên tăng biến đếm, hoặc điều kiện dừng sai khiến lặp mãi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n tối đa 10, vòng lặp chỉ chạy tối đa 10 lần. Nếu quá thời gian, đa phần do biến đếm không được tăng, điều kiện dừng sai, hoặc tính lũy thừa bằng một vòng lặp lồng chạy mãi. Em xem lại các vòng lặp và điều kiện của chúng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp chỉ dừng khi điều kiện trở thành sai. Ví dụ muốn đếm từ 1 đến 5 mà quên cộng thêm 1 vào biến đếm, hoặc viết điều kiện 'đếm lớn hơn 0' thì vòng lặp chạy mãi. Em soát các vòng lặp xem biến điều khiển có thay đổi và điều kiện có đúng không nhé?"
+ }
+]

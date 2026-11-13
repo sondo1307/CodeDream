@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử hướng dẫn \"R\" trên cầu có hai dãy \"RRRRR\" và \"RRRRR\": có bao nhiêu cách? Rồi thử hướng dẫn \"RR\" trên cùng cây cầu: hai bước liên tiếp có được ở cùng một dãy hay cùng một cột không? Em đếm tay rồi so với code."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là quy tắc \"đan xen\": mỗi bước phải đổi hàng, và phải sang cột bên phải (cột lớn hơn hẳn, không bằng cột hiện tại). Em kiểm tra xem code có cho phép đứng cùng hàng hoặc cùng cột, hoặc đi lùi không? Số cách có thể rất lớn, em cũng nên cẩn thận kiểu số."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bài đếm số cách thường làm bằng quy hoạch động: số cách của một trạng thái tính từ các trạng thái nhỏ hơn. Ví dụ khác: đếm số đường đi trên lưới từ góc trái trên tới ô (i, j), mỗi bước chỉ sang phải hoặc xuống: số cách tới một ô bằng số cách tới ô bên trái cộng số cách tới ô bên trên. Ở bài cầu đá, em cần biết những thông tin gì để mô tả \"đang ở đâu\"?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mỗi dãy dài tới 100, hướng dẫn cũng dài tới 100. Nếu em thử mọi cách chọn cột cho từng ký tự theo kiểu đệ quy thì tổng số khả năng lớn đến mức nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem hàm đệ quy của mình có gọi lại nhiều lần cùng một trạng thái (cùng vị trí trong hướng dẫn, cùng hàng, cùng cột) không? Nếu có, cùng một kết quả bị tính lại rất nhiều lần, làm số lần gọi tăng theo cấp lũy thừa."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi một bài toán đệ quy tính lại cùng trạng thái nhiều lần, ta lưu kết quả vào bảng (ghi nhớ) hoặc dùng quy hoạch động. Ví dụ: đếm cách đi cầu thang 1 hoặc 2 bậc: nếu tính lại từ đầu thì rất chậm, nhưng nhớ kết quả mỗi bậc thì chỉ cần mỗi bậc một lần. Em thử xem trạng thái của bài này gồm những gì."
+ }
+]

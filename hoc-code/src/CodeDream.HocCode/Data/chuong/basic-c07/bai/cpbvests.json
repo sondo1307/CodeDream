@@ -1,0 +1,20 @@
+{
+ "id": "cpbvests",
+ "tieuDe": "Áo chống đạn",
+ "moTaNgan": "Vương quốc CD đang trải qua thời kỳ khó khăn khi các vương quốc khác đã tuyên chiến. Cuộc xung đột sẽ quyết…",
+ "nhomTuoi": "",
+ "deBai": "Vương quốc CD đang trải qua thời kỳ khó khăn khi các vương quốc khác đã tuyên chiến. Cuộc xung đột sẽ quyết định chủ nhân của biểu tượng công nghệ. Vương quốc CD có một đội quân với n lính được đánh số từ 1 đến n. Mỗi lính đều đã báo cáo kích cỡ áo chống đạn mà họ cần là a[i]. Các lính này khiêm tốn và chỉ cảm thấy thoải mái khi áo có kích cỡ từ a[i] − x đến a[i] + y.\n\nVương quốc CD có sẵn m chiếc áo chống đạn được đánh số từ 1 đến n, mỗi chiếc có kích cỡ b[j]. Nhiệm vụ là phân bố những chiếc áo này cho nhiều lính nhất có thể. Mỗi chiếc áo chỉ có thể dành cho một lính nếu kích cỡ của nó nằm trong khoảng thoải mái của lính đó.\n\n### Đầu vào\n\n- Dòng đầu tiên chứa bốn số nguyên n, m, x, y (1 ≤ n, m ≤ 10^5; 0 ≤ x, y ≤ 10^9) là số lính và số áo, và khoảng chênh lệch kích cỡ áo;\n- Dòng thứ hai chứa n số nguyên a[1], a[2], ..., a[n] (1 ≤ a[i] ≤ 10^9) là kích cỡ áo của các lính;\n- Dòng thứ ba chứa m số nguyên b[1], b[2], ..., b[m] (1 ≤ b[j] ≤ 10^9) là kích cỡ của các chiếc áo có sẵn.\n\n### Đầu ra\n\n- Dòng đầu tiên in ra số nguyên k là số lính tối đa có thể được trang bị áo chống đạn;\n- k dòng tiếp theo, mỗi dòng chứa một cặp số nguyên u[i], v[i] (1 ≤ u[i] ≤ n, 1 ≤ v[i] ≤ m) là cặp số thứ i thể hiện lính u[i] sẽ mặc chiếc áo v[i]. Những người lính, những chiếc áo trong các cặp trong các cặp phải đảm bảo khác nhau đôi một.\n\nNếu có nhiều đáp án, in ra một đáp án bất kỳ.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "5 3 0 0\n1 2 3 3 4\n1 3 5\n",
+   "mongDoi": "2\n1 1\n3 2\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 2,
+ "maGoc": "CPBVESTS",
+ "soSanh": "kiem-tra"
+}

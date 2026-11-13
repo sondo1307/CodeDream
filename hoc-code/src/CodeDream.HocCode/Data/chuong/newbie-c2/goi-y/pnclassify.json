@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử điểm 5 5 2 (tổng 12, nhưng có một môn ≤ 4) và 4 4 4 (tổng 12). Hai trường hợp này được xếp loại gì? Em có in đúng chữ 'Trung binh' (có khoảng trắng, không dấu) chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: các điều kiện biên. 'Đỗ' khi tổng ≥ 12 (bằng 12 vẫn đỗ), còn 'Giỏi' khi TẤT CẢ các môn LỚN HƠN 4 (môn bằng 4 chưa được). Em kiểm tra dấu so sánh > hay ≥ và thứ tự các điều kiện: phải xét đỗ hay trượt trước khi xét giỏi nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: thứ tự kiểm tra điều kiện và 'tất cả các môn'. Ví dụ khác: được thưởng nếu đi học đủ 20 buổi, và 'thưởng lớn' nếu mọi bài kiểm tra trên 8. Phải kiểm tra điều kiện lớn (đi học đủ) trước, rồi mới xét điều kiện chặt hơn bên trong. Để 'tất cả' đúng thì chỉ cần môn kém nhất vượt mức. Em thử nghĩ nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc ba số rồi in một dòng. Nếu chương trình chạy mãi không dừng thì có thể do nó đang chờ nhập thêm dữ liệu. Em kiểm tra số lần đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Ba điểm nằm trên cùng một dòng, cách nhau dấu cách. Em thử xem mình có đọc ba số cùng một lần đúng cách, hay đang chờ đọc ba dòng riêng và bị treo?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chương trình chờ nhập sẽ đứng yên khi đọc nhiều hơn dữ liệu có sẵn, hoặc đọc theo dòng trong khi dữ liệu nằm trên một dòng. Ví dụ: đọc 3 dòng trong khi đề chỉ có 1 dòng chứa 3 số. Em soát lại cách đọc của mình nhé?"
+ }
+]

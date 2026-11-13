@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 5 rồi n = 6 rồi n = 1. Em tự tính tay số lần đi nhờ ít nhất cho mỗi trường hợp, rồi so với chương trình. Khi n chia hết cho 5 và khi không chia hết, kết quả có khớp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là phần dư: khi n không chia hết cho 5, vẫn cần thêm một lần đi nữa cho phần còn lại. Nếu em chỉ lấy n chia cho 5 và bỏ phần dư thì sẽ thiếu. Em kiểm tra xem mình đã xử lý trường hợp không chia hết chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép **chia lấy nguyên** và **chia lấy dư** cho ta hai thông tin khác nhau. Ví dụ chia 17 cái kẹo cho các bạn, mỗi bạn 5 cái: 17 chia nguyên cho 5 được 3 bạn nhận đủ, 17 chia dư cho 5 còn 2 cái lẻ. Em nghĩ xem trong bài, khi phần dư khác 0 thì có ảnh hưởng gì tới số lần đi nhờ không, rồi thử lại với n = 6 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần đọc một số n và làm vài phép tính. Nếu chương trình không dừng, em kiểm tra xem nó có đang chờ đọc thêm dữ liệu mà đề không cho không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Quá thời gian ở bài này thường do **đọc nhiều hơn dữ liệu có sẵn**: đề chỉ cho một số n, nếu code đọc hai lần thì lần thứ hai chờ mãi. Em đếm số lệnh đọc trong code và so với đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Lệnh đọc nào cũng đứng chờ đến khi có dữ liệu. Ví dụ cô giáo chỉ phát một tờ đề mà em ngồi chờ tờ thứ hai thì chờ mãi. Bài này chỉ có một số trên một dòng, em xem code của em đọc đúng một lần chưa?"
+ }
+]

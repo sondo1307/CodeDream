@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử a = 1 và a = 2 bằng tay xem. Số a = 1 có mấy ước, tích bằng bao nhiêu? Em có để ý kết quả phải lấy phần dư khi chia cho 20122007 không, và em có lấy dư sau mỗi lần nhân chưa hay chỉ lấy ở cuối?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là kiểu dữ liệu và phép lấy dư. 3 mũ d với d lên tới 10^9 là con số khổng lồ, không thể tính trọn rồi mới lấy dư. Còn tích hai số cỡ hàng chục triệu (khoảng 2 × 10^7 nhân 2 × 10^7 = 4 × 10^14) sẽ vượt kiểu 32 bit. Em kiểm tra hai điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi cần tính lũy thừa lớn rồi lấy dư, ta không tính cả số khổng lồ mà lấy dư sau từng bước nhân. Ví dụ tính 2 mũ 10 chia 7 dư mấy: nhân dần 2, mỗi bước chia 7 lấy dư, số luôn nhỏ. Với nhân hai số trước khi lấy dư, kết quả có thể vượt 32 bit nên cần kiểu 64 bit. Em áp dụng cho bài này được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số a lên tới 10^9. Nếu em duyệt mọi số từ 1 tới a để tìm ước thì chương trình làm khoảng bao nhiêu phép chia? Máy chấm thường chỉ làm được cỡ vài trăm triệu phép trong 1 giây, vậy có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là vòng lặp tìm ước chạy tới a, và có thể cả việc tính 3 mũ d bằng cách nhân từng lần d lần. Hai chỗ này đều có thể lên tới 10^9 bước. Em thử nghĩ xem mỗi phần có thể làm ít bước hơn thế nào không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ước số đi theo cặp: nếu d là ước của a thì a/d cũng là ước. Ví dụ với 36, gặp 2 là có luôn 18, nên chỉ cần duyệt tới căn bậc hai là 6. Còn lũy thừa nhanh: tính 3 mũ 8 bằng cách bình phương liên tiếp 3, 9, 81, 6561 chỉ 3 bước thay vì 8. Em thử tách hai ý này ra cho bài của mình nhé?"
+ }
+]

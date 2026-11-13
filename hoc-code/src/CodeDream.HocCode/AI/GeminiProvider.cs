@@ -14,12 +14,15 @@ public sealed class GeminiProvider(string ten, HttpClient http, NhaCungCapOption
     public string Ten => ten;
     public bool LaCheDoThu => false;
 
+    // Model nào báo không nhận thinkingConfig thì lần sau không gửi nữa.
+    readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _khongNhanThinking = new();
+
     string BaseUrl => (opt.BaseUrl ?? "https://generativelanguage.googleapis.com/v1beta").TrimEnd('/');
 
     public Task<KetQuaModel> GoiAsync(YeuCauModel yc, CancellationToken ct = default) =>
-        keys.ThuLanLuotAsync(key => GoiVoiKeyAsync(yc, key, ct), TimeSpan.FromSeconds(opt.GiayNghiKhiLoi));
+        keys.ThuLanLuotAsync(key => GoiVoiKeyAsync(yc, key, ct), TimeSpan.FromSeconds(opt.GiayNghiKhiLoi), yc.Model);
 
-    internal static JsonObject TaoBody(YeuCauModel yc)
+    internal static JsonObject TaoBody(YeuCauModel yc, bool guiThinking = true)
     {
         var heThong = yc.NguCanh is null ? yc.HuongDan : yc.HuongDan + "\n\n" + yc.NguCanh;
         var contents = new JsonArray();
@@ -31,6 +34,8 @@ public sealed class GeminiProvider(string ten, HttpClient http, NhaCungCapOption
             });
 
         var gen = new JsonObject { ["maxOutputTokens"] = yc.MaxTokens };
+        if (guiThinking && yc.Effort is { } effort)
+            gen["thinkingConfig"] = new JsonObject { ["thinkingLevel"] = effort };
         if (yc.TraVeJson is { } truong)
         {
             var props = new JsonObject();
@@ -54,19 +59,29 @@ public sealed class GeminiProvider(string ten, HttpClient http, NhaCungCapOption
 
     async Task<KetQuaModel> GoiVoiKeyAsync(YeuCauModel yc, string key, CancellationToken ct)
     {
+        var guiThinking = yc.Effort is not null && !_khongNhanThinking.ContainsKey(yc.Model);
         using var req = new HttpRequestMessage(HttpMethod.Post, $"{BaseUrl}/models/{yc.Model}:generateContent")
         {
-            Content = new StringContent(TaoBody(yc).ToJsonString(), Encoding.UTF8, "application/json"),
+            Content = new StringContent(TaoBody(yc, guiThinking).ToJsonString(), Encoding.UTF8, "application/json"),
         };
         req.Headers.Add("x-goog-api-key", key);
 
         HttpResponseMessage res;
         try { res = await http.SendAsync(req, ct); }
-        catch (HttpRequestException e) { throw new ModelException("Không kết nối được Gemini.", true, e); }
+        catch (HttpRequestException e) { throw new ModelException("Không kết nối được Gemini.", false, e, tamThoi: true); }
+        catch (TaskCanceledException e) when (!ct.IsCancellationRequested)
+        {
+            throw new ModelException($"{yc.Model} không trả lời kịp (hết giờ chờ), có thể đang quá tải.", false, e, tamThoi: true, thuLaiDuoc: false);
+        }
 
         using (res)
         {
             var text = await res.Content.ReadAsStringAsync(ct);
+            if (res.StatusCode == HttpStatusCode.BadRequest && guiThinking && text.Contains("thinking", StringComparison.OrdinalIgnoreCase))
+            {
+                _khongNhanThinking[yc.Model] = true;
+                return await GoiVoiKeyAsync(yc, key, ct);
+            }
             if (!res.IsSuccessStatusCode) throw LoiTuHttp("Gemini", res.StatusCode, text);
             return DocKetQua(text);
         }
@@ -102,11 +117,13 @@ public sealed class GeminiProvider(string ten, HttpClient http, NhaCungCapOption
         var ngan = body.Length > 300 ? body[..300] : body;
         return code switch
         {
-            HttpStatusCode.TooManyRequests => new ModelException($"{hang}: vượt giới hạn tần suất (429).", true),
+            HttpStatusCode.TooManyRequests => new ModelException($"{hang}: vượt giới hạn tần suất (429).", true, gioiHan: true),
             HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden =>
                 new ModelException($"{hang}: API key không hợp lệ hoặc không có quyền ({(int)code}).", true),
             HttpStatusCode.NotFound => new ModelException($"{hang}: không tìm thấy model (404). Kiểm tra tên model trong appsettings. {ngan}", false),
-            >= HttpStatusCode.InternalServerError => new ModelException($"{hang}: lỗi máy chủ ({(int)code}).", true),
+            >= HttpStatusCode.InternalServerError => new ModelException(
+                code == HttpStatusCode.ServiceUnavailable ? $"{hang}: model đang quá tải (503), thử lại sau." : $"{hang}: lỗi máy chủ ({(int)code}).",
+                doiKeyDuoc: false, tamThoi: true),
             _ => new ModelException($"{hang}: yêu cầu bị từ chối ({(int)code}): {ngan}", false),
         };
     }

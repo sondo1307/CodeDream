@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với f = 2, V = 3, bảng: bó 1 là `5 1 1`, bó 2 là `9 1 1`. Bó 2 rất đẹp ở bình 1, nhưng có được cắm ở đó không? Tổng lớn nhất đúng thứ tự là bao nhiêu? Rồi thử f = V = 2 với toàn số âm: chương trình có in ra tổng âm đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ hay sai: (1) những tình huống **không thể xảy ra** (ví dụ còn ít bình hơn số bó phải cắm) bị coi như có giá trị 0 nên lẫn với cách cắm thật, làm sai khi các giá trị âm; (2) dòng thứ hai phải có đủ f số, tăng dần, và đúng là cách cắm cho ra tổng ở dòng một. Em kiểm tra hai chỗ này trong code chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: đi trên lưới từ góc trái trên tới góc phải dưới, chỉ sang phải hoặc xuống, lấy tổng lớn nhất. Ô nằm ngoài lưới phải coi là \"âm vô cùng\" chứ không phải 0. Muốn in đường đi, ta đi **ngược** từ ô đích: ở mỗi ô xem giá trị của nó đến từ ô trên hay ô trái rồi lùi về ô đó. Em đã lưu đủ thông tin để lần ngược lại cách cắm hoa chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với f = 50 và V = 100, số cách chọn 50 bình tăng dần trong 100 bình là C(100, 50), khoảng 10^29. Chương trình của em có đang thử từng cách cắm không? Em ước lượng xem ở f = V = 100 hay f = 50, V = 100 code chạy bao nhiêu bước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là đệ quy thử vị trí cho từng bó hoa mà không ghi nhớ: cùng một tình huống con bị gặp lại qua rất nhiều nhánh khác nhau và lần nào cũng tính lại từ đầu. Em thử vẽ cây gọi đệ quy cho một bảng 3 × 5 xem có nhánh nào bị lặp lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "**Quy hoạch động**: lưu đáp án của mỗi bài toán con để không tính lại. Ví dụ đếm số cách lên cầu thang 40 bậc, mỗi bước 1 hoặc 2 bậc: đệ quy thường gọi hàm hàng trăm triệu lần, còn nếu ghi kết quả của từng bậc vào bảng thì chỉ cần 40 lần tính. Em thử tìm xem bài này có những bài toán con nào bị tính lặp?"
+ }
+]

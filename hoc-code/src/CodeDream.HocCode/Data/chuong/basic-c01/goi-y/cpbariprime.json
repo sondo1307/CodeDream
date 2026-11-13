@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính tay: x = 7, y = 5 thì dãy U gồm những số nào? Số 2 hay số 1 có thuộc dãy U không, và có phải số nguyên tố không? Code của em có xử lý đúng những số đặc biệt như 1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là điều kiện \"là một số hạng của dãy U\". Dãy U có **điểm bắt đầu** là x, nên những số nhỏ hơn x rất dễ bị code nhận nhầm là thuộc U. Chỗ thứ hai là kiểm tra số nguyên tố với các số đặc biệt như 1 và 2. Em thử x = 7, y = 2 với số 3: số 3 có thuộc U không, và code của em nói sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ý quan trọng: một dãy tăng đều có **điểm bắt đầu**, những giá trị trước điểm đó không thuộc dãy dù \"nhịp\" có vẻ khớp. Ví dụ xe buýt chạy chuyến đầu lúc 6 giờ, cứ 20 phút một chuyến: lúc 5 giờ 40 không có xe, dù cách 6 giờ đúng 20 phút. Còn số nguyên tố phải lớn hơn 1 và có đúng hai ước. Em kiểm tra code đã tính đến cả hai ý này chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n lên tới 10^5 và mỗi số tới 10^6, nếu với mỗi số em thử chia cho mọi số nhỏ hơn nó để kiểm tra nguyên tố, thì tổng cộng khoảng bao nhiêu phép chia? Em ước lượng xem có kịp vài giây không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm nhiều khả năng là kiểm tra nguyên tố từng số một bằng vòng lặp tới giá trị của nó, hoặc việc duyệt cả dãy U để tìm xem số đó có trong U không, lặp lại cho mỗi phần tử. Hai việc này nhân với n rất dễ vượt thời gian. Em thử nghĩ xem có việc nào đang lặp lại mà chỉ cần làm một lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi phải hỏi \"số này có nguyên tố không\" rất nhiều lần với giá trị tối đa biết trước, ta có thể làm trước một bảng đánh dấu bằng sàng Eratosthenes. Ví dụ với số đến 30: gạch bội của 2, rồi bội của 3, rồi 5; số còn lại là nguyên tố. Sau đó tra bảng mất một bước. Em có thể áp dụng cách chuẩn bị trước này không?"
+ }
+]

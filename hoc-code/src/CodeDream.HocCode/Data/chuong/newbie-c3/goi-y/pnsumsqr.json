@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử m = n (chỉ có một số), m = 0 và m = 1, n = 3. Kết quả đúng là bao nhiêu? Em tính tay rồi so với chương trình nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem: tổng gồm cả m và n (hai đầu); phải **bình phương từng số rồi cộng**, chứ không phải bình phương cả tổng; biến lưu tổng phải bắt đầu từ 0 và **không** bị đặt lại về 0 trong mỗi vòng lặp. Em kiểm tra ba chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tính tổng điểm 5 bài kiểm tra 7, 8, 6, 9, 10. Đặt tổng ban đầu bằng 0 **trước** vòng lặp, mỗi lần lặp cộng thêm điểm bài hiện tại. Nếu đặt lại tổng về 0 **bên trong** vòng lặp thì cuối cùng chỉ còn 10. Còn bài cuối có được cộng hay không tùy dấu ≤ hay <. Em kiểm tra hai chỗ này trong code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với m, n ≤ 100 chương trình chạy rất nhanh. Nếu nó chạy mãi, vòng lặp của em có tiến dần tới n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chạy mãi nghĩa là biến lặp **không tăng** sau mỗi lần hoặc điều kiện dừng không bao giờ sai. Em kiểm tra biến chạy từ m có tăng 1 mỗi lần chưa nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp từ m đến n cần biến tăng 1 sau mỗi lần để tới điều kiện dừng. Ví dụ cộng 1 đến 5 mà quên tăng biến thì mãi mãi cộng 1. Em xem biến lặp của mình có tăng không và điều kiện dừng có dựa trên n không?"
+ }
+]

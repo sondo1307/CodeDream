@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **n = 51** và **n = 101**, tức là vừa chạm sang bậc mới. Em tính tay: bao nhiêu kWh ở bậc 1, bao nhiêu kWh ở bậc 2? Kết quả chương trình có khớp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm dễ sai nhất: mỗi mức giá chỉ áp dụng cho **phần kWh nằm trong bậc đó**, không phải nhân toàn bộ số điện với giá của bậc cuối cùng. Em kiểm tra xem code có tách đúng từng phần (50 kWh đầu, 50 kWh tiếp...) và xét đúng các ranh giới 50, 100, 200, 300 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: xếp loại điểm: từ 8 là giỏi, từ 6.5 là khá, từ 5 là trung bình. Nếu xét \"từ 5\" trước thì bạn 9 điểm bị xếp trung bình; nếu viết \"lớn hơn 8\" thay vì \"từ 8\" thì bạn đúng 8 điểm bị xếp sai. Thứ tự điều kiện và dấu so sánh ở ranh giới rất quan trọng. Em thử tính tay với n = 50, 100, 200, 300 và 301 rồi so với chương trình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình này chỉ cần vài phép tính, nên nếu bị báo quá thời gian thì thường là chương trình đang **chờ nhập thêm dữ liệu** không có. Em đếm xem mình đã đọc bao nhiêu lần, và đề cho mấy giá trị trên một dòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với bài nhỏ thế này, chậm là do em đọc nhiều hơn số lượng đề cho (ví dụ đọc thêm một số hoặc một dòng nữa), nên chương trình đứng chờ mãi. Em thử so số lần đọc trong chương trình với số giá trị trong phần Đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đề cho hai số trên một dòng mà em đọc ba lần, thì lần đọc thứ ba đứng chờ mãi và bị quá thời gian. Số lần đọc phải khớp với đề. Em kiểm tra lại cách đọc dữ liệu trong chương trình của mình nhé?"
+ }
+]

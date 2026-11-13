@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 1**: điểm xanh (3, 4) và điểm đỏ (0, 6), rồi điểm xanh (3, 4) và điểm đỏ (5, 0) (hai điểm cùng cách gốc). Hình tròn nhỏ nhất tâm gốc để số xanh bằng số đỏ có bán kính bao nhiêu? Kết quả em in có đúng 6 chữ số thập phân không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai điểm ở **cùng khoảng cách** tới gốc thì cùng vào hoặc cùng ra hình tròn một lúc. Nếu em xét từng điểm một và dừng ngay khi số xanh bằng số đỏ thì có thể dừng sai chỗ. Em kiểm tra xem code có xét hết các điểm cùng khoảng cách trước khi so sánh không? Ngoài ra so sánh khoảng cách bằng số thực có thể sai số."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi nhiều đối tượng cùng giá trị thì phải xử lý theo nhóm, không theo từng cái. Ví dụ: xếp các bạn theo chiều cao 140, 145, 145, 150 và đếm số bạn cao không quá một mốc; mốc 145 thì phải tính cả hai bạn 145 cùng lúc. Em thấy điều đó liên quan gì tới việc chọn bán kính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 5000, có 2n = 10000 điểm. Em thử ước lượng: nếu với mỗi điểm làm bán kính ứng viên rồi đếm lại toàn bộ các điểm thì tốn bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Cách thử từng bán kính ứng viên rồi đếm lại từ đầu mất khoảng (2n)^2 = 10^8 phép, vẫn có thể chậm nếu còn thêm phép khai căn mỗi lần. Em kiểm tra xem có tính căn bậc hai và đếm lặp lại nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: sắp xếp rồi đi một lượt, giữ một biến đếm thay vì đếm lại từ đầu. Ví dụ khác: có 10000 mốc giờ người vào/ra thư viện, hỏi lúc nào đông nhất. Sắp xếp các mốc theo thời gian, rồi đi một lượt, giữ số người hiện có (+1 khi vào, −1 khi ra). Tổng chỉ cỡ n log n. Lưu ý: so sánh bình phương khoảng cách thì không cần khai căn. Em nghĩ cách này dùng thế nào ở bài của em?"
+ }
+]

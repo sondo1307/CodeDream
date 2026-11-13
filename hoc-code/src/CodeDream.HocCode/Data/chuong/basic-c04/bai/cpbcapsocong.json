@@ -1,0 +1,20 @@
+{
+ "id": "cpbcapsocong",
+ "tieuDe": "Cấp số cộng",
+ "moTaNgan": "Cho dãy số nguyên a[1], a[2], ..., a[n]. Ta nói trong dãy a tồn tại bộ ba cấp số cộng nếu tồn tại công sai …",
+ "nhomTuoi": "",
+ "deBai": "Cho dãy số nguyên a[1], a[2], ..., a[n]. Ta nói trong dãy a tồn tại bộ ba cấp số cộng nếu tồn tại công sai Δ > 0 và ba phần tử phân biệt a[i], a[j], a[k] trong dãy a để a[k] − a[j] = a[j] − a[i] = Δ.\n\nVới hai bộ ba cấp số cộng a[i], a[j], a[k] và a'[i], a'[j], a'[k], ta nói bộ ba a[i], a[j], a[k] nhỏ hơn bộ ba a'[i], a'[j], a'[k] nếu:\n\n- Hoặc a[i] < a'[i];\n- Hoặc a[i] = a'[i] và a[j] < a'[j];\n- Hoặc a[i] = a'[i] và a[j] = a'[j] và a[k] < a'[k].\n\n**Yêu cầu:** Hãy tìm trong dãy a một bộ ba cấp số cộng nhỏ nhất theo thứ tự từ điển.\n\n### Đầu vào\n\n- Dòng đầu tiên chứa số nguyên dương n ≤ 5000;\n- Dòng thứ hai chứa n số nguyên dương a[1], a[2], ..., a[n] (|a[i]| ≤ 2 × 10^9).\n\n### Đầu ra\n\nGhi giá trị ba phần tử của bộ ba cấp số cộng tìm được theo thứ tự tăng dần. Trong trường hợp không tồn tại bộ ba cấp số cộng trong dãy a thì ghi ra \"0 0 0\".",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "7\n5 1 -7 2 -1 3 6\n",
+   "mongDoi": "-7 -1 5\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 16,
+ "doKho": 1,
+ "maGoc": "CPBCAPSOCONG",
+ "soSanh": "token"
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy 3 1 2 và dãy toàn số bằng nhau như 5 5 5: tổng trọng số của mọi dãy con liên tiếp là bao nhiêu? Em đếm tay các dãy con và đối chiếu với chương trình."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: (1) tổng có thể rất lớn (n đến 4 × 10^5, giá trị đến 10^6, số dãy con cỡ 10^11), nên cần kiểu số nguyên 64 bit; (2) nếu em tính max − min riêng cho từng dãy con thì chậm, và nếu chỉ lấy các cặp lân cận thì sai. Em kiểm tra xem tổng của em có tràn số không, và có tính các dãy con có độ dài 1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một kỹ thuật hay: thay vì xét từng nhóm, ta hỏi **mỗi phần tử góp vào tổng bao nhiêu lần**. Ví dụ tổng các tổng của mọi dãy con liên tiếp của 1 2 3: phần tử ở vị trí i (trong n phần tử) nằm trong i × (n − i + 1) dãy con, nên tổng là 1×3 + 2×4 + 3×3 = 20. Em nghĩ xem cách \"đổi góc nhìn\" này có dùng được với lớn nhất, nhỏ nhất không? Nhớ dùng kiểu 64 bit nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 4 × 10^5, số dãy con liên tiếp khoảng n²/2. Nếu em duyệt mỗi dãy con và cập nhật max, min thì số phép tính là bao nhiêu ở trường hợp lớn nhất?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là **duyệt mọi cặp đầu–cuối** (khoảng 8 × 10^10 cặp khi n = 4 × 10^5), và còn chậm hơn nữa nếu mỗi đoạn lại tìm lớn nhất, nhỏ nhất từ đầu. Em xem code của em có vòng lặp lồng nhau theo n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **ngăn xếp đơn điệu**: tìm với mỗi phần tử phần tử gần nhất bên trái (hoặc phải) lớn hơn nó chỉ trong một lượt. Ví dụ dãy 4 2 3: duyệt từ trái và giữ ngăn xếp các số giảm dần; khi gặp số 3, bỏ 2 vì nhỏ hơn, còn lại 4 là phần tử lớn hơn gần nhất bên trái. Em thử mô phỏng và nghĩ xem sau đó đếm số dãy con thế nào?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử m = 1 (quân mã đã đứng ở dòng cuối) xem đáp số là gì. Rồi thử bàn 2 × 3 với dòng 1 là **1 9 1**, dòng 2 là **5 100 5**: quân mã có nhảy tới được ô 100 không? Tổng lớn nhất em tính tay là bao nhiêu, chương trình in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều dễ sai là cách nhảy của quân mã: từ (i, j) mã chỉ đến được các ô theo hình chữ L, và ở bài này chỉ được nhảy xuống dòng lớn hơn, nên có hai kiểu nhảy xuống 1 dòng hoặc 2 dòng. Cần kiểm tra các ô ngoài bàn cờ và các ô không thể đến được. Em kiểm tra tập hợp các nước đi của mình nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy hoạch động: kết quả của một trạng thái được ghép từ kết quả các trạng thái trước nó. Ví dụ khác: leo cầu thang mỗi bước 1 hoặc 2 bậc, số cách lên bậc k ghép từ số cách lên các bậc trước. Nhưng nếu bậc 3 bị gãy thì không ai đứng được ở đó, nên bậc 3 **không được** dùng làm điểm xuất phát. Em kiểm tra code có phân biệt ô \"không đến được\" với ô có giá trị thật không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bàn cờ lên tới 1000 × 1000 = 10^6 ô. Nếu em thử mọi đường nhảy có thể thì bao nhiêu đường? Mỗi ô có thể được tính lại bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là thử mọi đường đi bằng đệ quy mà không ghi nhớ: số đường tăng gấp nhiều lần theo m, cùng một ô bị tính đi tính lại. Em xem code có gọi lại chính nó mà không lưu kết quả cho từng ô không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **lưu kết quả để khỏi tính lại**. Ví dụ: tính số Fibonacci thứ 40 bằng đệ quy không nhớ sẽ gọi hàng trăm triệu lần, vì f(38), f(37)... bị tính lặp lại; nếu lưu mỗi giá trị vào bảng ngay khi tính xong thì chỉ cần khoảng 40 bước. Em xem trong bài này, giá trị nào đang bị tính lại nhiều lần, và có thể lưu theo thứ tự nào?"
+ }
+]

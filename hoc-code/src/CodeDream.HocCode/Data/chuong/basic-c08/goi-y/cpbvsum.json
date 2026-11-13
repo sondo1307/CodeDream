@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với N = 0 và (U, V) = (0, 0), rồi N = 1 với một vector (0, 0). Có bao nhiêu cách chọn trong mỗi trường hợp? Việc chọn tập rỗng (không chọn vector nào) có được tính không, và chương trình của em xử lý thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem lại **tập rỗng**: không chọn véc tơ nào thì tổng là (0, 0), và cách chọn này cũng được tính khi (U, V) = (0, 0). Ngoài ra các véc tơ giống nhau nhưng ở vị trí khác nhau vẫn là những cách chọn khác nhau, và véc tơ (0, 0) làm số cách tăng gấp đôi. Em kiểm tra chương trình có đếm đúng các trường hợp này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đếm **số cách chọn**, mỗi phần tử được phân biệt theo vị trí, không theo giá trị. Ví dụ khác: có 3 viên bi đỏ giống hệt nhau, số cách chọn 2 viên là 3 chứ không phải 1. Và \"không chọn gì\" cũng là một cách chọn, tổng của nó bằng 0. Em kiểm tra code có gộp mất các lựa chọn giống nhau, hay bỏ qua cách không chọn gì không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tới 30, mỗi vector chọn hoặc không, vậy tổng số cách chọn là bao nhiêu? Nếu em duyệt hết từng tập rồi tính tổng thì mất khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Thử mọi tập con của 30 vector cho khoảng 10^9 tập, mỗi tập còn phải cộng nhiều vector nữa, thường vượt thời gian. Em kiểm tra xem chương trình có tính lại tổng từ đầu cho mỗi tập con không, hay đệ quy chia nhánh quá nhiều?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **gặp nhau ở giữa**: thay một danh sách khổng lồ các lựa chọn bằng hai danh sách nhỏ rồi ghép lại. Bước ghép giống bài khác: đếm số cặp (a trong danh sách A, b trong danh sách B) có tổng 100: lập bảng đếm cho B, rồi với mỗi a chỉ cần tra xem 100 − a xuất hiện bao nhiêu lần. Ở bài của em, hai danh sách nhỏ có thể là gì, và mỗi danh sách lớn cỡ nào?"
+ }
+]

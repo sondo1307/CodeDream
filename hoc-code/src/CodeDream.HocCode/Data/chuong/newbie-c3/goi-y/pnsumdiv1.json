@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 (chỉ có ước 1), một số nguyên tố như 7, và một số chính phương như 36. Ước 6 của 36 có bị cộng hai lần không? Với n lớn như 10^6, tổng có thể lên bao nhiêu, kiểu số em dùng có chứa được không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là số chính phương: khi duyệt ước theo cặp (d và n/d), nếu d bằng n/d thì chỉ cộng một lần. Ngoài ra n = 1 chỉ có ước 1, và ước n của chính nó phải được tính. Em kiểm tra các trường hợp này nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ước của một số đi theo cặp: nếu d là ước thì n/d cũng là ước. Ví dụ ước của 12: (1, 12), (2, 6), (3, 4). Khi n là số chính phương như 16, cặp (4, 4) có hai ước giống nhau nên chỉ tính một lần. Em kiểm tra lại cách xử lý trường hợp d bằng n/d trong chương trình của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n chỉ tới 10^6. Nếu em duyệt từ 1 tới n thì tối đa 10^6 lần, vẫn kịp. Nếu quá thời gian, em kiểm tra: vòng lặp có tăng biến đếm không, điều kiện dừng có đúng không, hoặc có đọc thừa dữ liệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n tới 10^6, vòng lặp từ 1 tới n chỉ khoảng một triệu bước, nên quá thời gian thường do vòng lặp không dừng (quên tăng biến, điều kiện sai) hoặc đang chờ đọc dữ liệu thừa. Em soát lại vòng lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp chỉ dừng khi điều kiện dừng trở thành sai. Ví dụ đếm các số chia hết cho 3 từ 1 tới 30 mà quên cộng thêm 1 sau mỗi vòng thì chạy mãi. Ngoài ra, để nhanh hơn, ta chỉ cần duyệt tới căn bậc hai của n. Em kiểm tra biến đếm và điều kiện dừng của mình nhé?"
+ }
+]

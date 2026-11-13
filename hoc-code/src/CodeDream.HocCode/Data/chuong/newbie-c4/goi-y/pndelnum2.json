@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với S = 1009 và k = 1, sau đó S = 9000 và k = 2. Số lớn nhất tạo được là gì? Số vừa tạo có chữ số 0 ở đầu không? Chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem: S có tới gần 100 chữ số, vượt xa mọi kiểu số nguyên, nên em phải xử lý S như chuỗi ký tự. Ngoài ra cũng kiểm tra k = 0 (không xóa gì), và chữ số 0 đứng ở đầu. Hơn nữa, xóa chữ số lớn nhất hay nhỏ nhất đều chưa chắc đúng, cần xét vị trí chữ số."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi so sánh hai số có **cùng số chữ số**, chữ số ở hàng cao hơn quyết định trước. Ví dụ khác: giá 7199 nghìn và 7210 nghìn, so từ trái sang: 7 bằng 7, rồi 1 nhỏ hơn 2, nên 7199 nhỏ hơn, dù các chữ số sau là 9 rất lớn. Vậy với số kết quả của bài em, chữ số nào cần được ưu tiên làm lớn nhất? Em thử kiểm tra cách chọn của mình với S = 1009, k = 1 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số S có dưới 100 chữ số. Nếu em thử mọi cách chọn k chữ số để xóa thì số cách là bao nhiêu? Em ước lượng khi k khoảng 50."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Thử mọi cách chọn k chữ số để xóa cho số lượng tổ hợp khổng lồ (với gần 100 chữ số và k khoảng 50 là cỡ 10^28 cách), chắc chắn quá thời gian. Em kiểm tra xem chương trình có đang liệt kê mọi tổ hợp, hoặc đệ quy thử xóa từng chữ số không, và vòng lặp có dừng đúng khi đã xóa đủ k chữ số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi vét cạn quá lớn, ta tìm một cách **quyết định dần từng bước** mà không cần quay lại. Ví dụ khác: trả 68 nghìn bằng tờ 50, 10, 5, 1 nghìn sao cho ít tờ nhất: mỗi bước chọn tờ lớn nhất còn dùng được, được 50, 10, 5, 1, 1, 1. Em thử nghĩ ở bài của em, ở mỗi bước em cần chọn điều gì, và cần lưu ý gì để vẫn còn đủ chữ số cho các bước sau?"
+ }
+]

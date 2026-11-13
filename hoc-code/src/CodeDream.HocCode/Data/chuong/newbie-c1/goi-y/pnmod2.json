@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay a = -7, b = 1, mod = 5: a + b = -6, phần dư khi chia cho 5 đề muốn là số không âm, từ 0 đến 4. Em tính tay ra bao nhiêu, và code của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai điểm dễ sai: |a|, |b| tới 10^18 nên cần kiểu 64 bit (tổng tới 2 × 10^18); và trong nhiều ngôn ngữ phép % với số âm cho kết quả âm. Em kiểm tra xem code có rơi vào trường hợp này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phần dư với số âm: 'bây giờ là 2 giờ, lùi 5 tiếng' thì là 9 giờ (theo đồng hồ 12 giờ), không phải -3 giờ. Nghĩa là kết quả phải nằm từ 0 đến mod - 1. Em thử nghĩ cách đưa kết quả âm về khoảng này nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài chỉ có ba số a, b, mod và vài phép tính, nên chương trình không thể chậm vì tính toán. Em đếm xem chương trình có đọc nhiều hơn ba số không? Nếu đọc thêm, nó sẽ đứng chờ dữ liệu không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phần nhập**: ba số nằm trên **cùng một dòng**. Nếu em đọc bốn lần, hoặc đọc theo kiểu mỗi số một dòng riêng, lệnh đọc sau có thể chờ một dòng không bao giờ đến. Em so số lệnh đọc trong code với phần Đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: đề cho chiều dài và chiều rộng trên cùng một dòng để tính chu vi. Nếu chương trình đọc thêm chiều cao, máy chấm không có số thứ ba để đưa vào, chương trình đứng chờ đến hết giờ. Em đếm lại: đề cho mấy số, nằm trên mấy dòng, và code của em đọc mấy lần?"
+ }
+]

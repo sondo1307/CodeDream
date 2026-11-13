@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: dãy thứ nhất 1 3 5, dãy thứ hai 2 4 6 (không có giao điểm). Anh John đi dãy nào thì tổng lớn nhất? Còn nếu có giao điểm thì sao? Em đã xử lý trường hợp hai dãy không có giao điểm chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: giao điểm chỉ được cộng một lần (không cộng hai lần); đoạn cuối sau giao điểm cuối cùng vẫn phải chọn một dãy; số âm có thể xuất hiện nên đoạn nào tổng lớn hơn chưa chắc dài hơn; phải đi đến hết (không được bỏ giữa chừng). Em kiểm tra phần sau giao điểm cuối nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy hoạch động dựa trên ý: kết quả tốt nhất đến một điểm chỉ phụ thuộc kết quả tốt nhất ở các điểm trước, không cần nhớ cả đường đi. Ví dụ khác: đi trên lưới số từ ô trái trên đến ô phải dưới, chỉ sang phải hoặc xuống, lấy tổng lớn nhất; tổng tốt nhất tới một ô chỉ cần biết tổng tốt nhất tới ô bên trái và ô bên trên. Trong bài của em, tại mỗi điểm giao em cần nhớ thông tin gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N, M đến 10^4, nếu mỗi phần tử của dãy 1 em dò qua cả dãy 2 thì cần khoảng bao nhiêu phép so sánh? Còn nếu chọn đường đi bằng đệ quy thử mọi khả năng thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là hai vòng lặp lồng nhau tìm giao điểm (khoảng 10^8 phép) hoặc đệ quy thử mọi lựa chọn tại mỗi giao điểm (số cách tăng theo mũ 2). Em xem code có làm vậy không? Hai dãy đã sắp xếp tăng dần là một lợi thế lớn."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hai con trỏ cho dãy đã sắp xếp: mỗi con trỏ chỉ đi tới, tổng cộng không quá N + M bước. Ví dụ đếm số phần tử chung của 1 3 5 7 và 3 4 7 8: so sánh hai đầu, bên nhỏ hơn tiến lên, bằng nhau thì đếm và cùng tiến. Em thử làm."
+ }
+]

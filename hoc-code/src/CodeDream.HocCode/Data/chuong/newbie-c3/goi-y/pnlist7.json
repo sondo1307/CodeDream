@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay hai dãy: 0 -3 và -5 -2. Dãy thứ nhất, số 0 có được tính là không âm không, kết quả trung bình in ra là bao nhiêu? Dãy thứ hai không có số không âm thì in gì, và in đúng dạng đề yêu cầu chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: số 0 là số không âm nên được tính; chia tổng cho n thay vì cho số phần tử không âm; chia số nguyên làm mất phần lẻ; không có số không âm thì in -1 (không phải -1.00); tổng có thể tới 10^14, vượt kiểu 32 bit. Em kiểm tra từng điểm nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: chia 7 quả cam cho 2 bạn. Trong nhiều ngôn ngữ, 7 / 2 với hai số nguyên cho ra 3, mất phần lẻ; muốn được 3.5 phải đổi sang số thực trước khi chia. Sau đó in đúng 2 chữ số thập phân: 3.5 phải in thành 3.50. Em kiểm tra phép chia và cách in kết quả của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, chương trình chỉ cần một lượt đọc qua các số. Nếu bị quá thời gian, em đếm xem vòng lặp đọc của em chạy bao nhiêu lần: đúng n lần, hay nhiều hơn, khiến chương trình đứng chờ dữ liệu không có?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: điều kiện dừng của vòng lặp (chạy đúng n lần hay chạy mãi), biến đếm có tăng mỗi lần không, và cách đọc 10^5 số trên cùng một dòng có hợp lý không (ví dụ đọc từng số theo từng dòng trong khi tất cả nằm trên một dòng). Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp đọc dữ liệu nên chạy đúng số lần đề cho. Ví dụ đề cho điểm của 5 bạn, nếu vòng lặp chạy 6 lần thì lần thứ 6 đứng chờ mãi. Mỗi số nên được xử lý ngay khi đọc rồi chuyển sang số tiếp theo. Em đếm lại số lần đọc trong chương trình của mình?"
+ }
+]

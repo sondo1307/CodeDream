@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 5, dãy 1 2 3 4 5 và k = 1, rồi k = n. Thứ tự in ngược vòng tròn bắt đầu từ vị trí k là gì? Em viết tay rồi so sánh với code, nhớ rằng các phần tử in ra đủ n số."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đáng nghi nhất là **chỉ số** (đề đánh số từ 1, còn mảng thường từ 0) và chỗ **quay vòng**: sau khi in về phần tử đầu, cần chuyển sang phần tử cuối của mảng. Có thể em in thiếu hoặc lặp một phần tử ở chỗ nối, nhất là khi k = 1 hoặc k = n."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **duyệt vòng tròn**. Ví dụ bài khác: 5 bạn ngồi quanh bàn tròn đánh số 1 đến 5, đi theo chiều kim đồng hồ từ bạn 4 thì gặp 4, 5, rồi quay về 1, 2, 3. Có thể coi đường đi gồm hai đoạn liền nhau, hoặc dùng phép chia lấy dư để quay vòng. Em thử viết tay thứ tự đi theo chiều ngược lại từ một vị trí bất kỳ và xem nó gồm những đoạn nào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu mỗi lần in phần tử em lại duyệt cả mảng để tìm vị trí thì khoảng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu mỗi phần tử em phải tìm vị trí bằng một vòng lặp, thì khoảng n² phép, quá chậm với n = 10^5. Còn với việc in, nếu in từng số bằng cách chậm (nhiều lần gọi in nhỏ) cũng chậm. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mảng cho phép lấy ngay phần tử ở một chỉ số mà không phải tìm. Ví dụ bài khác: có danh sách 30 bạn theo số thứ tự, muốn in bạn số 7, 3, 20 thì lấy trực tiếp ở các chỉ số tương ứng, không cần duyệt từ đầu mỗi lần. Như vậy mỗi phần tử in ra chỉ tốn một bước. Em kiểm tra xem code có chỗ nào đang 'tìm' thay vì 'lấy trực tiếp' không?"
+ }
+]

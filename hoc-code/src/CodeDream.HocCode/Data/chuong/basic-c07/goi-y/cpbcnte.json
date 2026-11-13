@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: dãy A = 1 2 3, dãy B = 2 2 5. Đáp án là bao nhiêu? Phần tử 2 xuất hiện hai lần trong B thì được tính mấy lần? Em đọc lại đề xem 'bao nhiêu phần tử của dãy B có trong dãy A' nghĩa là gì nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: số lần xuất hiện của một giá trị trong A không làm đáp án tăng thêm; còn phần tử lặp lại trong B thì tính theo từng phần tử. Ngoài ra em kiểm tra việc đọc dữ liệu: có đọc đúng m, dãy A, rồi mới đến n và dãy B không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: danh sách bạn đã nộp bài là An, Bình. Cô gọi lần lượt An, An, Cường; hỏi bao nhiêu lượt gọi trúng bạn đã nộp? Mỗi lượt gọi xét riêng nên đáp án là 2, dù An chỉ có một tên trong danh sách. Ngược lại, nếu danh sách ghi tên An hai lần thì mỗi lượt gọi An vẫn chỉ tính 1. Em kiểm tra cách đếm của em có đúng nghĩa này không, kể cả với số âm?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với m và n đến 10^5, nếu với mỗi phần tử của B em dò lần lượt qua toàn bộ A thì cần khoảng bao nhiêu phép so sánh? Có kịp thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là hai vòng lặp lồng nhau: với mỗi phần tử của B lại duyệt hết A, khoảng 10^10 phép so sánh. Em xem code có làm vậy không? Hãy nghĩ cách tra cứu một giá trị mà không cần quét cả dãy."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hai cách tra cứu nhanh: dùng tập hợp băm (set) cho mỗi lần tra gần như tức thì, hoặc sắp xếp rồi tìm kiếm nhị phân. Ví dụ tìm từ trong từ điển: mở giữa, so sánh, bỏ đi một nửa. Với 1000 từ chỉ cần khoảng 10 lần mở. Em thử áp dụng cho dãy đã sắp xếp 2 5 8 11 14."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay bảng 3 × 4: hàng 1 là `1 1 1 1`, hàng 2 và hàng 3 đều là `1 1 0 1`. Hình chữ nhật toàn số 1 lớn nhất có diện tích bao nhiêu? Còn bảng toàn số 0 thì chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai: chỉ tìm hình **vuông** lớn nhất, hoặc chỉ xét hình chữ nhật dựa vào một cạnh của bảng; khi có nhiều cột/ô bằng nhau, điều kiện dừng dùng < hay ≤ dễ làm bỏ sót. Em cũng kiểm tra cách đọc dữ liệu: có đọc đủ M dòng, mỗi dòng N số không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: với nhiệt độ các ngày 5, 3, 4, 2, 6, tìm cho mỗi ngày ngày gần nhất phía trước lạnh hơn. Dùng ngăn xếp giữ các ngày \"còn có ích\": ngày nào nóng hơn hoặc bằng hôm nay thì bỏ ra vì không bao giờ là đáp án nữa. Kết quả: không có, không có, ngày 2, không có, ngày 4. Em nghĩ xem biết \"phần tử nhỏ hơn gần nhất\" ở hai phía giúp gì khi tìm hình chữ nhật?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "M, N tới 1000, tức khoảng 10^6 ô. Nếu em thử mọi hình chữ nhật (chọn hai hàng biên và hai cột biên) thì có khoảng M²N²/4 ≈ 2,5·10^11 hình. Chương trình của em làm khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là liệt kê mọi cặp biên trên/dưới hoặc trái/phải (khoảng 5·10^5 cặp) rồi lại quét thêm một chiều nữa, hoặc từ mỗi ô lại mở rộng sang hai bên từng bước. Đọc 10^6 số bằng cách đọc chậm cũng tốn thời gian. Em xem code có chỗ nào ba vòng lặp lồng nhau trở lên không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ngăn xếp giúp tránh quét lại. Ví dụ bài \"nhiệt độ\": tìm cho mỗi ngày ngày lạnh hơn gần nhất phía trước. Làm thường thì mỗi ngày quét ngược lại, mất cỡ N² bước; dùng ngăn xếp thì mỗi ngày được thêm vào và lấy ra nhiều nhất một lần nên chỉ khoảng 2N bước. Em xem bài của em có bước \"tìm phần tử nhỏ hơn gần nhất\" nào làm được như vậy không?"
+ }
+]

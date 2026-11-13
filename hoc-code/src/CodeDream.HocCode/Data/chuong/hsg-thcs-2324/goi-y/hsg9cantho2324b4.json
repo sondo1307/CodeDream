@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 4, k = 7**, và với **n = 3, k = 9**. Giá trị k xuất hiện bao nhiêu lần trong bảng? Chương trình của em in ra gì? Em thử cả trường hợp k lớn hơn mọi ô trong bảng nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem khi k = i × j thì cả i và j **đều phải ≤ n**, và cặp (i, j) khác (j, i) được đếm là hai ô khác nhau, trừ khi i = j thì chỉ đếm một lần. Ngoài ra k tới 10^12 nên cần kiểu số nguyên 64 bit như long long, và phép nhân n × n cũng có thể tràn. Em đã làm đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: đếm **cặp có thứ tự** trong một phạm vi. Ví dụ khác: tung hai xúc xắc, có mấy cách được tổng 7? (1,6) và (6,1) là hai cách khác nhau vì hai xúc xắc khác nhau, tổng cộng 6 cách; còn tổng 4 thì (2,2) chỉ tính một lần. Và mỗi mặt chỉ từ 1 đến 6, nên tổng 13 không có cách nào. Em thấy hàng và cột của bảng giống hai xúc xắc ở điểm nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^6 và k tới 10^12, em thử ước lượng: nếu duyệt mọi ô của bảng n × n thì có bao nhiêu phép tính? Con số đó có thể chạy trong 1 giây không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Duyệt toàn bộ bảng cần n^2 = 10^12 phép tính, quá chậm. Ngay cả duyệt từng hàng i rồi duyệt từng cột j cũng vậy. Em xem code của em có hai vòng lặp lồng nhau chạy tới n không? Hoặc có vòng lặp nào chạy tới k (10^12) không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ước số luôn đi theo cặp: nếu d chia hết k thì k ÷ d cũng là ước, và một trong hai số không vượt quá căn bậc hai của k. Ví dụ khác: kiểm tra 91 có phải số nguyên tố chỉ cần thử chia tới 9 (vì 10 × 10 > 91), và tìm ra 91 = 7 × 13. Em nghĩ xem: nếu biết hàng i thì cột j có tự xác định được không, và vòng lặp của em cần chạy tới đâu?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử x = 0, n = 0; x = 1, n = 3; và x = 2, n = 1. Kết quả mỗi trường hợp là gì? Code của em in đúng không? Đặc biệt n = 0 thì tổng gồm mấy số hạng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ đáng ngờ: (1) các lũy thừa x^i lớn lên cực nhanh (x và n tới 10^5), nên nhiều kiểu dữ liệu sẽ bị tràn và cho kết quả sai mà không hề báo lỗi; (2) các trường hợp đặc biệt x = 0, x = 1 hoặc n = 0. Em xem lại: có lúc nào một con số trong chương trình của em vượt quá sức chứa của kiểu dữ liệu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép lấy dư tương thích với phép cộng và nhân: (a × b) mod M = ((a mod M) × (b mod M)) mod M. Ví dụ tính 7^5 mod 10: không cần tính 16807 mà lấy dư từng bước: 7, 9, 3, 1, 7. Như vậy số luôn nhỏ. Em áp dụng cách lấy dư sau mỗi bước để tránh tràn nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu với mỗi số hạng x^i em tính lại bằng một vòng lặp nhân i lần thì tổng số phép nhân khoảng bao nhiêu? Em ước lượng xem có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là tính từng lũy thừa x^i từ đầu bằng vòng lặp riêng cho mỗi i (cỡ n²/2 phép, tức khoảng 5×10^9 với n = 10^5). Em nghĩ có thể dùng kết quả số hạng trước để tính số hạng sau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tận dụng kết quả của bước trước thay vì làm lại từ đầu. Ví dụ: xếp một chồng gạch, tầng 1 có 2 viên, mỗi tầng sau nhiều hơn tầng ngay dưới 3 viên. Muốn biết số viên của từng tầng đến tầng 1000, ta không đếm lại từ tầng 1 cho mỗi tầng, mà chỉ nhớ số viên của tầng vừa tính rồi cộng thêm 3, mỗi tầng chỉ tốn 1 phép tính. Em thấy ý “nhớ kết quả bước trước” dùng được ở chỗ nào trong bài của em?"
+ }
+]

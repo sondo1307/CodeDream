@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với trường hợp tổng của dãy đã bằng 0, và trường hợp tổng chia hết hoặc không chia hết cho |x| xem kết quả em có đúng không? Tổng có thể âm, em đã xử lý chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là bước đi từ tổng của dãy ra số lượng số cần thêm, nhất là khi tổng **không chia hết** cho |x|: phép chia nguyên của máy cho kết quả thế nào, đã đủ chưa? Ngoài ra tổng có thể âm, x có thể âm, và tổng lên tới 10^14 nên cần kiểu số nguyên 64 bit như long long. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: cần bao nhiêu thùng 5 lít để chứa 17 lít nước? 17 chia 5 được 3 dư 2, nên cần 4 thùng chứ không phải 3. Nếu vừa đúng, như 15 lít thì cần đúng 3 thùng. Ta làm **tròn lên** phép chia. Em thấy chỗ nào của bài cần làm tròn lên?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em tính lại tổng của dãy mỗi lần thêm một số, chương trình làm khoảng bao nhiêu phép tính? Hoặc em thử thêm từng số một cho tới khi tổng bằng 0?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là **thêm từng số một** (với tổng lớn tới 10^14 và |x| nhỏ như 1, cần tới 10^14 lần thêm) hoặc **tính lại tổng** dãy sau mỗi lần thêm (n^2 phép tính). Em thử nghĩ có phép tính nào cho ra ngay số lần cần thêm không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì thử từng bước, ta **tính thẳng bằng phép chia**. Ví dụ: cần bao nhiêu bước nhảy dài tối đa 4 mét để đi được 22 mét? 22 / 4 = 5.5, nên cần 6 bước, không cần lần lượt thử 1 bước, 2 bước... Em thử áp dụng cho bài này?"
+ }
+]

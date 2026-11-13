@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với A = 1 và B = 1 xem: 1 có được tính là số rõ ràng không? Chương trình của em in ra bao nhiêu? Đoạn [A, B] có tính cả hai đầu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là cách em quyết định một số là \"luẩn quẩn\". Dãy các số mới có thể quay vòng mãi mà không bao giờ ra 1. Nếu code chỉ dừng khi gặp 1 thì với số luẩn quẩn chuyện gì xảy ra? Em kiểm tra xem chương trình có dấu hiệu nhận ra mình đã đi vào vòng lặp chưa."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một quá trình có thể lặp lại mãi, ta cần **ghi nhớ những giá trị đã gặp**. Ví dụ: bạn đi theo các mũi tên 3 → 7 → 2 → 7 → 2... Nếu bạn ghi lại các ô đã đi qua thì khi tới ô 7 lần hai, bạn biết ngay mình đang đi vòng tròn. Em áp dụng cách nhớ này vào việc phát hiện vòng lặp thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với B lên tới 10^7, em đếm xem chương trình thực hiện khoảng bao nhiêu phép tính nếu với mỗi số trong đoạn em đều chạy cả chuỗi biến đổi từ đầu đến cuối? Mỗi chuỗi dài chừng bao nhiêu bước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm thường là: với **mỗi** số trong đoạn, em chạy lại toàn bộ chuỗi biến đổi (có thể vài chục bước) và còn phải ghi nhớ các số đã gặp để phát hiện vòng. Nhân với 10^7 số thì rất nhiều. Em thử quan sát: từ bước thứ hai trở đi, các số trong chuỗi lớn tới cỡ nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **ghi nhớ kết quả (nhớ lại đáp án đã tính)**. Ví dụ: tính tổng chữ số của các số 1..1000 rồi hỏi nhiều lần \"số 745 có tổng chữ số chia hết cho 4 không?\". Thay vì tính lại, ta tính một lần cho mỗi giá trị rồi lưu vào bảng để tra. Em nghĩ những giá trị nào ở bài này đáng được lưu lại?"
+ }
+]

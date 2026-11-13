@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 3 đường thẳng có cùng hệ số a (ví dụ 3 đường cùng a nhưng khác b) và 2 đường có a khác nhau. Em tự đếm số cặp song song rồi so với chương trình. Có cặp nào bị đếm hai lần không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là **cách đếm cặp**: khi có nhiều đường thẳng cùng song song với nhau thì giữa chúng có bao nhiêu cặp? Chương trình của em có đếm thiếu, hoặc đếm một cặp hai lần không? Ngoài ra số cặp có thể tới khoảng 4,5 × 10^12, vượt kiểu số nguyên 32 bit. Em kiểm tra cả hai chỗ nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bài khác: 5 bạn gặp nhau, mỗi đôi bắt tay đúng một lần. Bạn thứ nhất bắt tay 4 người, bạn thứ hai thêm 3 người mới, rồi 2, rồi 1: tổng 10 cái bắt tay, chứ không phải 5 × 4 = 20 (vì mỗi cái bị đếm hai lần). Một bạn đứng một mình thì không có cái bắt tay nào. Em nghĩ xem ở bài của em, điều gì làm hai đường thẳng \"thuộc cùng một nhóm\"?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 3 × 10^6, nếu em xét từng cặp đường thẳng thì có cỡ bao nhiêu cặp? So với 10^8 phép tính mỗi giây thì thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau xét mọi cặp cho cỡ n bình phương, với n = 3 × 10^6 là hàng nghìn tỷ phép, quá chậm. Ngoài ra đọc 3 triệu dòng bằng cách đọc chậm cũng làm mất nhiều thời gian. Em xem em đang chậm ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "**Sắp xếp** làm các giá trị bằng nhau đứng liền nhau. Ví dụ bài khác: xếp bộ bài theo số, các lá cùng số sẽ nằm cạnh nhau, chỉ cần đi qua một lượt là biết mỗi số có mấy lá, không phải so từng đôi. Sắp xếp n số chỉ tốn cỡ n log n phép. Với hàng triệu dòng, em cũng nhớ dùng cách đọc dữ liệu nhanh. Em thử ước lượng lại số phép xem?"
+ }
+]

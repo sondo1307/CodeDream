@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 và n = 3: có những cách phân tích nào? Với n = 9 thì có 9 = 4 + 5 và 9 = 2 + 3 + 4; theo đề, em phải in cách nào? Chương trình em có in ra số n đứng một mình khi không còn cách nào khác không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai điểm dễ sai: **n đứng một mình** (dãy có một số) luôn là một cách phân tích hợp lệ, và đề yêu cầu in cách có **số đầu tiên nhỏ nhất**, tức là dãy dài nhất, chứ không phải cách đầu tiên em tìm thấy. Em kiểm tra xem code có chọn đúng cách và in các số cách nhau một dấu cách, không thừa dấu cách ở cuối không."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tổng các số liên tiếp có thể tính nhanh bằng cách ghép cặp đầu và cuối. Ví dụ bài khác: 1 + 2 + ... + 100 = (1 + 100) × 100 : 2 = 5050. Nếu em cộng dồn từng số, hãy kiểm tra: code có dừng đúng lúc tổng vừa bằng hoặc vừa vượt n không, khi chuyển sang số bắt đầu mới có đặt lại tổng không, và có thử đủ các số bắt đầu theo thứ tự từ nhỏ đến lớn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10^6, nếu em thử mọi số bắt đầu a từ 1 đến n rồi cộng dần các số tiếp theo đến khi vượt n thì tổng số phép tính khoảng bao nhiêu? So với 10^8 thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm: với mỗi số bắt đầu, em vẫn cộng tiếp dù tổng đã vượt n, hoặc vẫn tiếp tục thử các số bắt đầu khác sau khi đã tìm được cách có số đầu nhỏ nhất. Em kiểm tra điều kiện dừng của cả hai vòng lặp chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Đôi khi nên **duyệt đại lượng có ít giá trị hơn** thay vì đại lượng có nhiều giá trị. Ví dụ: tìm hình chữ nhật có diện tích 36 với các cạnh nguyên: thay vì thử mọi cặp, ta thử chiều rộng từ 1 đến 6 rồi tính chiều dài bằng phép chia. Em xem đại lượng nào ở bài này có ít giá trị và giúp tính các số còn lại."
+ }
+]

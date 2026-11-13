@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với 2 đồ vật: (giá trị 10, thể tích 5) và (giá trị 6, thể tích 4), túi M = 8. Chọn thế nào là tốt nhất? Chương trình của em có ra đúng không, nhất là khi không lấy được cả hai?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: chiến lược chọn đồ. Nếu em chọn đồ có giá trị cao nhất trước hoặc có tỉ lệ giá trị/thể tích cao nhất trước (tham lam) thì có thể sai, vì thể tích bị giới hạn nên có lúc bỏ đồ 'xịn' để vừa nhiều đồ khác. Em thử đối chiếu với ví dụ nhỏ ở trên xem sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: đổi 6 nghìn bằng ít đồng xu nhất với các loại 1, 3, 4 nghìn. Tham lam lấy 4 + 1 + 1 là 3 đồng, nhưng 3 + 3 chỉ 2 đồng. Quy hoạch động lưu đáp án tốt nhất cho các bài toán nhỏ hơn rồi dựng dần lên. Riêng bài túi này, mỗi đồ vật chỉ được lấy **một lần**: em kiểm tra xem bảng của em có vô tình cho lấy một đồ hai lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N, M ≤ 100 và đồ chỉ chọn hoặc không. Nếu em thử mọi tập con thì có bao nhiêu khả năng? Con số đó là bao nhiêu với N = 100?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là thử tất cả 2^N tập con, hoặc đệ quy chọn/không chọn từng đồ mà không ghi nhớ: rất nhiều nhánh đi tới cùng một tình huống rồi lại tính lại từ đầu. Với N = 100, số nhánh không bao giờ chạy xong. Em xem có tình huống nào bị lặp lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động: lưu lại kết quả từng bài toán con để dùng lại. Ví dụ đếm số cách leo cầu thang 30 bậc (mỗi bước 1 hoặc 2 bậc): đệ quy thường gọi hàm hơn một triệu lần, còn lưu kết quả từng bậc thì chỉ cần 30 lần tính. Em thử nghĩ bài túi có những bài toán con nào, và có tất cả bao nhiêu cái?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 và trường hợp tổng trọng lượng của mọi xe không vượt P (cả đoàn đi được một nhóm). Thời gian một nhóm tính theo xe chậm nhất và độ dài cầu L, em tính đúng chưa? Em có in số thực đúng 2 chữ số thập phân không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là cách chia nhóm: chia tham lam (nhồi xe vào nhóm cho đến khi đầy) chưa chắc cho tổng thời gian nhỏ nhất, vì thời gian nhóm phụ thuộc xe chậm nhất. Ngoài ra thứ tự xe không được đảo, và phép chia L cho v phải là chia số thực. Em xem lại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tham lam “chọn cái có vẻ tốt nhất ở mỗi bước” không phải lúc nào cũng cho kết quả tốt nhất. Ví dụ bài khác: có các đồng xu 1, 3, 4, cần đổi 6 đồng với ít xu nhất. Tham lam lấy đồng 4 trước được 4 + 1 + 1 là 3 xu, nhưng 3 + 3 chỉ cần 2 xu. Em thử tự tìm một đoàn xe nhỏ mà cách chia nhóm của em cho thời gian lớn hơn một cách chia khác xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 1000. Giữa hai xe liền nhau có thể cắt nhóm hoặc không, vậy nếu thử mọi cách chia nhóm thì có khoảng bao nhiêu cách? Em ước lượng xem có kịp không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là thử mọi cách chia nhóm: số cách tăng theo lũy thừa của n, tới cỡ 2^999. Nhiều cách chia có chung phần đầu, nên nếu tính lại từ đầu cho mỗi cách thì cùng một việc bị làm đi làm lại rất nhiều lần. Em xem code có đang lặp lại những phép tính giống nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động là lưu lại đáp án tốt nhất của các bài toán con nhỏ hơn để dùng lại. Ví dụ bài khác: mỗi bậc thang có một mức phí, mỗi bước đi 1 hoặc 2 bậc; chi phí nhỏ nhất để đứng ở bậc i bằng phí bậc i cộng với cái rẻ hơn của hai bậc ngay trước. Mỗi bậc chỉ tính một lần. Em thử nghĩ: bài của em có thể chia thành những bài toán con nhỏ hơn nào?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một hàng có 3 ghế, đã có 1 người ngồi; rồi hàng 5 ghế mà có 4 người ngồi. Hàng nào được tính? Em có đếm đúng khi hàng chỉ còn đúng 2 ghế trống không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: điều kiện **'đủ chỗ cho cả hai bạn'** và cách em tính số ghế trống của một hàng. Trường hợp vừa khít (đúng bằng số ghế cần) rất hay bị tính sai. Ngoài ra, em có đặt biến đếm về 0 trước khi lặp chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cẩn thận với các từ chỉ mốc: **\"ít nhất\", \"không quá\"** thì tính cả mốc, còn **\"nhiều hơn\", \"dưới\"** thì không. Ví dụ xe buýt miễn phí cho trẻ \"từ 6 tuổi trở xuống\": bạn đúng 6 tuổi vẫn được miễn; còn \"dưới 6 tuổi\" thì bạn 6 tuổi phải mua vé. Em kiểm tra dấu so sánh trong code có khớp với ý của đề không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có tối đa 100 hàng. Em thử xem vòng lặp của mình chạy đúng n lần chưa, có biến chạy tăng sau mỗi vòng không? Hay có đoạn chờ nhập thêm dữ liệu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình chạy mãi, thường là biến điều khiển vòng lặp quên tăng, hoặc em đọc số hàng ghế nhiều hơn n dòng. Em kiểm tra phần đọc và điều kiện dừng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp cần 3 thứ: khởi tạo, điều kiện dừng, và thay đổi biến sau mỗi vòng. Ví dụ: đếm từ 1 đến 5 mà quên tăng biến thì lặp mãi. Ngoài ra đọc thừa dữ liệu thì chương trình đứng chờ. Em soát lại nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy -4 -4 7 0 7. Các số bằng nhau thì sau khi nén có bằng nhau không? Số nhỏ nhất của dãy nhận giá trị bao nhiêu, và kết quả có in đúng theo thứ tự ban đầu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là số trùng nhau: hai số bằng nhau phải nhận cùng một giá trị, và các giá trị trong b phải liên tiếp từ 1, không bị nhảy cóc vì số trùng. Ngoài ra số âm, số 0 vẫn phải đổi thành số dương, và đáp án phải in theo thứ tự ban đầu của dãy a chứ không theo thứ tự đã sắp xếp. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số loại quả khác nhau trong giỏ: táo, cam, táo, lê. Sắp xếp lại thành cam, lê, táo, táo thì các quả giống nhau đứng cạnh nhau, chỉ cần so mỗi quả với quả ngay trước để biết có phải loại mới không: được 3 loại. Ở bài của em, khi gặp các số bằng nhau, giá trị nén có bị tăng nhầm không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10^5, nếu với mỗi phần tử em đếm có bao nhiêu giá trị khác nhau nhỏ hơn nó bằng cách duyệt cả dãy thì tổng số phép tính khoảng bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là vòng lặp lồng nhau: với mỗi phần tử lại duyệt hết dãy để đếm số giá trị nhỏ hơn, nên tốn cỡ n² = 10^10 phép. Câu hỏi \"có bao nhiêu giá trị khác nhau nhỏ hơn x\" được hỏi lại rất nhiều lần. Em có cách nào trả lời nó mà không phải duyệt lại cả dãy mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi phải hỏi cùng một kiểu câu hỏi nhiều lần, hãy chuẩn bị trước một bảng tra. Ví dụ thư viện có 10^5 cuốn sách, mỗi lần hỏi \"mã sách này ở kệ nào\" mà đi tìm khắp thư viện thì rất chậm; nếu lập sẵn một từ điển (map) mã → kệ thì mỗi lần hỏi chỉ mất rất ít bước. Trong bài của em, câu hỏi lặp lại nhiều lần là gì?"
+ }
+]

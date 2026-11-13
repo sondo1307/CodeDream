@@ -1,0 +1,28 @@
+{
+ "id": "pntax",
+ "tieuDe": "Tính thuế thu nhập cá nhân",
+ "moTaNgan": "Cách tính thuế thu nhập cá nhân năm 2024 (không tính các loại bảo hiểm, miễn trừ khác) được tính như sau:",
+ "nhomTuoi": "",
+ "deBai": "Cách tính thuế thu nhập cá nhân năm 2024 (không tính các loại bảo hiểm, miễn trừ khác) được tính như sau:\n\n1. Cho thu nhập cá nhân theo tháng là x triệu VNĐ, số người phụ thuộc là y người (số lượng cá nhân cần nuôi dưỡng hợp pháp);\n2. Thu nhập tính thuế (TN) = \"Thu nhập cá nhân\" − \"Giảm trừ gia cảnh\". Trong đó, giảm trừ gia cảnh có hai mốc chính: tự thân cá nhân người đóng thuế được trừ đi 11 triệu VNĐ + mỗi người phụ thuộc sẽ trừ đi 4.4 triệu VNĐ;\n3. Thu nhập tính thuế sẽ được sử dụng để tính số thuế phải nộp như sau (đơn vị: triệu VNĐ):\n\n| Bậc | Thu nhập tính thuế | Số thuế phải nộp |\n|---|---|---|\n| 1 | TN ≤ 5 | TN × 5% |\n| 2 | 5 < TN ≤ 10 | TN × 10% − 0.25 |\n| 3 | 10 < TN ≤ 18 | TN × 15% − 0.75 |\n| 4 | 18 < TN ≤ 32 | TN × 20% − 1.65 |\n| 5 | 32 < TN ≤ 52 | TN × 25% − 3.25 |\n| 6 | 52 < TN ≤ 80 | TN × 30% − 5.85 |\n| 7 | TN > 80 | TN × 35% − 9.85 |\n\n**Ví dụ:** Một người có thu nhập là 50 triệu VNĐ / tháng, có 2 người phụ thuộc sẽ tính thuế như sau:\n\n- Miễn giảm cá nhân: 11 triệu VNĐ;\n- Miễn giảm người phụ thuộc: 2 × 4.4 = 8.8 triệu VNĐ;\n- Thu nhập tính thuế: TN = 50 − (11 + 8.8) = 30.2 triệu VNĐ;\n- Bậc tính thuế là bậc 4 nên thuế thu nhập cá nhân là: 30.2 × 20% − 1.65 = 4.39 triệu VNĐ.\n\n**Yêu cầu:** Cho thu nhập cá nhân theo tháng (đơn vị triệu VNĐ) và số người phụ thuộc của một cá nhân. Hãy tính ra bậc thuế và tiền thuế thu nhập cá nhân mà người đó phải đóng (đơn vị VNĐ).\n\n### Đầu vào\nNhập hai số nguyên x, y (0 ≤ x ≤ 10^12; 0 ≤ y ≤ 100), cách nhau bởi một dấu cách.\n\n### Đầu ra\nIn ra hai số nguyên lần lượt là bậc thuế và tiền thuế thu nhập cá nhân người đó phải đóng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "11 0\n",
+   "mongDoi": "1 0\n"
+  },
+  {
+   "dauVao": "20 1\n",
+   "mongDoi": "1 230000\n"
+  },
+  {
+   "dauVao": "50 2\n",
+   "mongDoi": "4 4390000\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 28,
+ "doKho": 3,
+ "maGoc": "PNTAX",
+ "soSanh": "token"
+}

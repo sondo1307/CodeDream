@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy các cột bằng nhau, ví dụ 5 5 5 5, và dãy giảm dần như 9 7 5 3. Từ mỗi cột có nhảy được bước nào không? Cột bằng chiều cao có tính là cao hơn không? Kết quả đúng là bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là điều kiện nhảy: phải là chiều cao lớn hơn hẳn chứ không phải lớn hơn hoặc bằng, và cột gần nhất bên phải. Ngoài ra khi nhảy nhiều lần liên tiếp, bước tiếp theo xuất phát từ cột vừa nhảy tới. Em kiểm tra xem mình đã dùng dấu so sánh đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi có các giá trị bằng nhau, dấu < và ≤ cho kết quả khác hẳn. Ví dụ khác: hàng người cao 160, 165, 165, 170; mỗi người tìm người **cao hơn hẳn** gần nhất phía sau. Người 165 đầu tiên không chọn người 165 thứ hai mà chọn người 170. Nếu em dùng ≤ ở chỗ cần <, đáp án sẽ lệch. Em thử chạy tay dãy 2 4 4 6 xuất phát từ cột 1 xem hoàng tử nhảy mấy bước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N, Q có thể tới 10^5. Nếu với mỗi câu hỏi em mô phỏng lần lượt từng bước nhảy, trong trường hợp xấu nhất mỗi câu tốn bao nhiêu phép tính? Nhân với số câu hỏi thì được bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là mô phỏng từng bước nhảy và tìm cột cao hơn bằng cách duyệt từng cột phía bên phải cho mỗi câu hỏi. Em xem có việc nào đang tính lại giống nhau cho các câu hỏi khác nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật ngăn xếp đơn điệu. Ví dụ khác: với mỗi ngày, tìm ngày gần nhất **trước đó** lạnh hơn. Đi từ trái sang, giữ một ngăn xếp các ngày còn có thể là đáp án; ngày nào chắc chắn không còn là đáp án cho ai nữa thì bỏ ra. Mỗi ngày vào và ra ngăn xếp nhiều nhất một lần nên tổng chỉ cỡ N bước. Nếu có nhiều câu hỏi, tính sẵn đáp án cho mọi vị trí rồi tra. Em thử áp dụng nhé?"
+ }
+]

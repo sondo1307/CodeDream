@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy chiều cao 5 5 5 5 hoặc 4 3 2 1: robot chặt bao nhiêu cây mỗi ngày, mất mấy ngày? Hãy xem mỗi ngày cây nào bị đánh dấu, và so với kết quả chương trình của em."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là điều kiện đánh dấu: cây bị chặt khi **nhỏ hơn hoặc bằng** cây đứng liền trước nó, mà \"cây liền trước\" là cây trước đó **trong ngày hôm ấy** (trước khi chặt), không phải cây còn lại sau khi chặt từng cái. Cây đầu tiên không bao giờ bị chặt. Em kiểm tra em có so sánh với đúng cây không và có xử lý dấu bằng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi mô phỏng một quá trình theo từng vòng mà mọi thứ thay đổi **cùng lúc**, ta phải tách “trạng thái đầu vòng” với “trạng thái mới”. Ví dụ hàng đèn: mỗi giây, đèn nào đang tắt mà đèn bên trái đang sáng thì bật lên, tất cả cùng lúc. Với 1 0 0 0, sau 1 giây đúng ra là 1 1 0 0. Nếu vừa duyệt vừa sửa ngay trên hàng thì sẽ sai thành 1 1 1 1. Code của em có mắc lỗi tương tự không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N tới 1000, trong trường hợp xấu nhất (dãy giảm dần hoặc mỗi ngày chỉ chặt một cây) có tối đa bao nhiêu ngày, mỗi ngày em duyệt bao nhiêu cây? Tổng số phép tính là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với N ≤ 1000, tổng số cây bị chặt qua mọi ngày không quá N, nên kể cả xóa rồi dồn phần tử cũng chỉ cỡ 10^6 phép, vẫn kịp. Quá thời gian thường do vòng lặp các ngày **không dừng**: ví dụ điều kiện dừng là “hàng cây đã tăng dần hẳn”, nhưng lúc đánh dấu lại bỏ sót cây cao **bằng** cây trước, nên có ngày không chặt được gì mà vòng lặp vẫn chạy mãi. Em kiểm tra điều kiện dừng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp “lặp đến khi xong” chỉ an toàn khi mỗi vòng chắc chắn tiến gần tới đích, hoặc khi ta dừng ngay lúc một vòng không thay đổi gì. Ví dụ: mỗi ngày dọn bớt đồ trong kho cho đến khi kho gọn; nếu một ngày không dọn được món nào mà vẫn chờ “kho gọn” thì sẽ chờ mãi. Em kiểm tra: điều kiện dừng của em có luôn xảy ra không, và có khớp đúng với quy tắc đánh dấu không?"
+ }
+]

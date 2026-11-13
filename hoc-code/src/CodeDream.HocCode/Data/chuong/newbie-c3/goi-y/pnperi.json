@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1 (một đỉnh) và n = 2 (hai đỉnh), rồi với tam giác 0 0, 3 0, 0 4: chu vi bằng bao nhiêu? Đa giác khép kín nên cạnh cuối nối đỉnh cuối về đỉnh đầu, em đã tính cạnh này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi: đa giác khép kín, em đã tính đủ mọi cạnh chưa, kể cả cạnh nối đỉnh cuối về đỉnh đầu? Tọa độ là **số thực** (có thể có phần thập phân), em có đang đọc hoặc tính chúng như số nguyên không? Ngoài ra với n = 1 hoặc n = 2 thì chu vi hiểu thế nào, và em in đúng 6 chữ số sau dấu chấm chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khoảng cách giữa hai điểm tính bằng định lý Pythagore: căn bậc hai của (hiệu hoành độ)² cộng (hiệu tung độ)². Ví dụ từ (1, 1) đến (4, 5): hiệu là 3 và 4, nên khoảng cách là căn của 9 + 16 = 5. Còn khi in số thực, cần cách in có định dạng để luôn đủ 6 chữ số sau dấu chấm, như 5.000000. Em kiểm tra lại cả cách tính khoảng cách và cách in nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Chương trình chỉ cần xét mỗi đỉnh một lần. Em kiểm tra xem có đang so sánh mọi cặp đỉnh (n^2 phép tính) không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n tới 10^5, chỗ đáng nghi là có vòng lặp nằm trong vòng lặp, ví dụ với mỗi đỉnh lại đi tìm hoặc so với nhiều đỉnh khác, cỡ n² = 10^10 phép. Cách đọc dữ liệu quá chậm với 10^5 dòng số thực cũng có thể gây chậm. Em xem code có làm những việc này không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhiều bài chỉ cần **duyệt một lượt**, nhớ vài giá trị của bước trước thay vì quay lại. Ví dụ bài khác: đếm số ngày có nhiệt độ cao hơn hôm trước trong 100000 ngày: chỉ cần nhớ nhiệt độ hôm trước rồi so với hôm nay. Em nghĩ xem trong bài của em, khi đọc tới mỗi đỉnh thì cần nhớ những gì?"
+ }
+]

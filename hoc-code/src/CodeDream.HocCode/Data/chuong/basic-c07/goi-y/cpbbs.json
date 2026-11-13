@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy chứa toàn số âm và x là một số âm có trong dãy, rồi thử x là số không có trong dãy. Chương trình in ra 1 hay 0 cho từng trường hợp? Em có chắc chương trình đọc đủ n số trên dòng thứ hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra những điểm dễ sai: số âm, giá trị bằng 0, và khi x xuất hiện ở đầu hoặc cuối dãy (nếu em tìm nhị phân dễ bỏ sót hai đầu). Nếu dùng tìm nhị phân, dãy phải được sắp xếp trước, và đáp án chỉ in một số 1 hoặc 0 chứ không in vị trí."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tìm kiếm nhị phân chỉ hoạt động đúng trên dãy đã sắp xếp. Ví dụ: tra từ điển, ta mở giữa cuốn rồi bỏ một nửa, nhưng nếu các từ lộn xộn thì cách này sai. Em cũng lưu ý điều kiện dừng vòng lặp (khi cận trái vượt cận phải) và cách cập nhật cận để không bị lặp mãi hoặc bỏ sót."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n gần 10^5. Nếu cứ mỗi lần em sắp xếp lại dãy bằng một cách chậm (hai vòng lặp lồng nhau) thì khoảng bao nhiêu phép tính? Dãy chỉ hỏi một số x thôi, em nghĩ cách nào đủ nhanh?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em dùng sắp xếp kiểu hai vòng lặp lồng nhau (như sắp xếp nổi bọt) thì n = 10^5 cho khoảng 10^10 phép, quá chậm. Em kiểm tra xem vòng lặp tìm kiếm có thể bị lặp mãi (cận không thu hẹp) không nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với dãy chưa sắp xếp mà chỉ hỏi một giá trị x, duyệt một lượt qua dãy (n phép so sánh) đã đủ nhanh. Nếu cần hỏi rất nhiều lần thì dùng tập hợp (set) hoặc sắp xếp rồi tìm nhị phân. Ví dụ: hỏi một số có trong danh sách lớp không, ta chỉ cần xem lần lượt từng bạn một lượt. Em chọn cách phù hợp nhé."
+ }
+]

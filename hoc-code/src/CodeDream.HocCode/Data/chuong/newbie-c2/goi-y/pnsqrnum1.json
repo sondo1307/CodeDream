@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 0, n = 1 và n = 999999999 (gần giới hạn). Chương trình in gì? 0 và 1 có phải số chính phương không? Em có in đúng chữ YES / NO viết hoa chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là cách kiểm tra số chính phương bằng **số thực**: lấy căn bậc hai rồi so phần thập phân có thể bị sai lệch làm tròn, nhất là khi dùng kiểu số thực độ chính xác thấp. Em cũng xem lại hai trường hợp n = 0 và n = 1, và cách em so sánh có thật sự chính xác không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Số thực trong máy tính không luôn chính xác tuyệt đối. Ví dụ khác: nhiều ngôn ngữ tính 0.1 + 0.2 ra 0.30000000000000004, nên so \"bằng 0.3\" lại ra sai. Vì vậy khi có thể, ta nên **kiểm tra lại bằng số nguyên**: phép nhân hai số nguyên luôn chính xác. Em nghĩ có thể dùng phép nhân số nguyên thế nào để chắc chắn n là bình phương của một số nguyên?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc một số rồi in YES/NO, nên phải chạy xong ngay. Nếu bị quá thời gian, em kiểm tra xem code có lệnh đọc nhiều hơn một số không? Khi đọc thêm mà không còn dữ liệu, chương trình sẽ đứng chờ mãi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề chỉ cho **đúng một số** n. Nếu em có thêm lệnh đọc (ví dụ đọc thêm số thứ hai, hoặc đọc lại n lần nữa), chương trình sẽ chờ dữ liệu không tồn tại và bị báo quá thời gian. Em đếm lại số lệnh đọc trong code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh đọc sẽ đợi đến khi có dữ liệu. Ví dụ khác: bài cho cân nặng của một bạn, nếu em viết thêm lệnh đọc chiều cao thì lệnh đó đợi mãi vì không ai nhập, và máy chấm báo quá thời gian. Em kiểm tra code chỉ có đúng một lệnh đọc cho n chưa?"
+ }
+]

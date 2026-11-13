@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 2 và n = 3 với d lớn (ví dụ 1 2 3), rồi tưởng tượng n = 100000 mà mọi điểm đều gần nhau. Kết quả lớn cỡ nào, và kiểu dữ liệu em dùng chứa nổi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: số bộ ba tối đa khoảng C(10^5, 3), cỡ 1,6 × 10^14, vượt 32 bit, và **các phép nhân trung gian** cũng phải làm bằng kiểu 64 bit. Ngoài ra khoảng cách bằng đúng d vẫn hợp lệ, và đừng đếm một bộ ba hai lần. Em đã xét chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Để không đếm trùng, ta đặt một **quy ước** sao cho mỗi nhóm chỉ được đếm ở đúng một chỗ. Ví dụ đếm số trận đấu vòng tròn của 6 đội: nếu mỗi đội đếm 5 trận thì mỗi trận bị đếm 2 lần (ra 30 thay vì 15); nếu quy ước chỉ đếm trận khi gặp đội có số thứ tự nhỏ hơn mình thì mỗi trận đếm đúng một lần. Em nghĩ xem với bộ ba điểm, em có thể quy ước gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10^5, nếu em thử mọi bộ ba bằng ba vòng lặp lồng nhau thì khoảng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Ba vòng lồng nhau cho tới 10^15 phép, còn hai vòng lồng nhau vẫn khoảng 10^10, vẫn quá chậm. Em xem code có vòng lồng nhau nào chạy theo n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Dãy đã sắp xếp thì dùng **hai con trỏ**: mỗi con trỏ chỉ đi một chiều nên tổng cộng chỉ khoảng n bước. Ví dụ tìm hai số có tổng bằng 20 trong dãy tăng 2 5 8 12 15 18: đặt một con trỏ ở đầu, một ở cuối; tổng lớn quá thì lùi con trỏ cuối, nhỏ quá thì tiến con trỏ đầu. Em nghĩ xem bài của em có thể dùng con trỏ chỉ tiến, không lùi như vậy không?"
+ }
+]

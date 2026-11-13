@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với hai dãy A = (4, 4) và B = (16): có tương đương không? Rồi thử A = (7, 3) và B = (21). Em tự tính tích các số trước, chương trình có cho đáp án YES hay NO giống như em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Giá trị mỗi số tới 10^7 và có tới 50 đến 100 số, nên tích có thể rất lớn, vượt xa số nguyên 64 bit. Em kiểm tra xem kiểu dữ liệu của em có bị tràn số không, vì tràn số có thể làm hai tích khác nhau bị coi là bằng nhau (và ngược lại). Cũng chú ý có nhiều bộ test, mỗi test phải tính lại từ đầu."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một tích quá lớn không lưu được, có thể làm việc với **thừa số nguyên tố** thay vì giá trị. Ví dụ khác: muốn biết 72 có bao nhiêu ước, ta phân tích 72 = 2^3 × 3^2 rồi tính (3 + 1) × (2 + 1) = 12, khỏi thử từng số. Hai số bằng nhau khi và chỉ khi chúng có cùng cách phân tích. Một số ngôn ngữ cũng có sẵn kiểu số nguyên lớn tùy ý. Em chọn hướng nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "t bộ test, mỗi bộ n, m ≤ 100 và giá trị tới 10^7. Nếu em phân tích mỗi số ra thừa số bằng cách thử chia cho mọi số từ 2 đến chính nó thì tối đa mất khoảng bao nhiêu phép mỗi số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm là phân tích thừa số bằng cách thử chia cho mọi số đến chính số đó (tới 10^7), mà mỗi bộ test có tới 200 số. Em kiểm tra vòng lặp chia của em dừng ở đâu, và nó có bị lặp vô hạn khi số bằng 1 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Để tìm ước nguyên tố của một số, ta chỉ cần thử chia cho các số d với d × d không vượt quá số đó; phần còn lại nếu lớn hơn 1 thì chính nó là số nguyên tố. Ví dụ: 91 chỉ cần thử 2, 3, 5, 7 là thấy 91 = 7 × 13. Với giá trị tới 10^7, mỗi số chỉ cần khoảng 3200 lần thử. Em áp dụng nhé."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 6** và truy vấn **l = 2, k = 3, x = 5**. Những vị trí nào bị tăng? Rồi thử thêm truy vấn **l = 4, k = 2, x = -1**. Mảng cuối cùng của em có đúng không, và có in đủ n số trên một dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: vị trí đầu tiên thật sự bị tăng có phải lúc nào cũng là l không, khi l không chia hết cho k? Ngoài ra một phần tử có thể bị cộng bởi rất nhiều truy vấn (tới 2 × 10^5 lần, mỗi lần tới 10^9 về trị tuyệt đối), kiểu số của em có chứa nổi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai kỹ năng nhỏ hay dùng: **làm tròn lên tới bội** và **kiểu số đủ lớn**. Ví dụ: xe buýt chạy mỗi 15 phút bắt đầu từ phút 0, em ra bến lúc phút 37 thì chuyến sớm nhất là phút 45, chứ không phải 37 hay 30. Còn khi cộng 200 nghìn lần mỗi lần 1 tỷ, tổng tới 2 × 10^14, kiểu 32 bit (tối đa khoảng 2,1 tỷ) không chứa nổi. Em kiểm tra hai chỗ này trong code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n, Q tới 2 × 10^5, em thử ước lượng: nếu mỗi truy vấn duyệt hết các vị trí thì có bao nhiêu phép tính tổng cộng? Con số này so với khoảng 10^8 thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là cách xử lý mỗi truy vấn: duyệt qua mọi vị trí từ l đến n để cộng x tốn khoảng n phép, nhân với Q truy vấn ra khoảng 4 × 10^10. Em kiểm tra xem mỗi truy vấn trong code của em có một vòng lặp chạy qua nhiều phần tử không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **mảng hiệu**: thay vì cộng cho từng phần tử của mỗi truy vấn, chỉ ghi lại ở vài vị trí rồi cộng dồn một lượt ở cuối. Ví dụ bài khác: mỗi hành khách lên xe ở bến l và xuống trước bến r + 1; muốn biết số khách trên xe tại mỗi bến, ghi +1 tại l, −1 tại r + 1, rồi cộng dồn từ trái sang. Em thử nghĩ cách điều chỉnh ý này cho điều kiện “chia hết cho k” của bài?"
+ }
+]

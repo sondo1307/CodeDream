@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1, n = 2 và n = 10. Có bao nhiêu số nguyên tố ≤ n? Số 1 có là nguyên tố không? Code của em có đúng với n nhỏ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai điểm dễ sai: số 1 không phải số nguyên tố và số 2 là số nguyên tố chẵn duy nhất. Em kiểm tra code có đếm nhầm số 1, hoặc bỏ sót số 2, hoặc đếm số nguyên tố **nhỏ hơn** n thay vì **nhỏ hơn hoặc bằng** n không (ví dụ n = 7 phải tính cả 7)?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Số nguyên tố là số lớn hơn 1 chỉ chia hết cho 1 và chính nó. Ví dụ với n = 10: các số 2, 3, 5, 7 là nguyên tố (4 số); 4, 6, 8, 9, 10 bị loại vì có ước khác. Em liệt kê tay các số nguyên tố ≤ 15 rồi so sánh với kết quả của code?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n ≤ 10^4. Nếu em kiểm tra mỗi số bằng cách thử chia cho mọi số nhỏ hơn nó thì tổng số phép chia là khoảng bao nhiêu? Em thử ước lượng với n = 10^4."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bài này nhỏ nên thường không TLE vì thuật toán. Nếu chạy quá lâu hoặc không dừng, hãy kiểm tra điều kiện dừng của vòng lặp (có thể biến chạy không tăng) hoặc việc chờ nhập thêm dữ liệu. Em thử với n = 2 xem có dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nếu vòng lặp chạy mãi thì thường do biến chạy không được tăng hoặc điều kiện không đổi. Ví dụ muốn kiểm tra các số từ 2 tới 10 mà quên tăng biến sau mỗi lần thì chương trình sẽ chạy mãi. Em kiểm tra từng vòng lặp trong code của em xem có biến nào cần tăng mà chưa không?"
+ }
+]

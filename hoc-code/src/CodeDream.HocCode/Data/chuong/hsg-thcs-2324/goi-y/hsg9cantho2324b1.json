@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 4, k = 2 và dãy 1 1 1 9. Tổng lớn nhất của 2 phần quà là bao nhiêu? Em có lấy hai phần quà đầu tiên hay hai phần quà có giá trị lớn nhất?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là cộng k số đầu tiên của dãy (hoặc k số cuối) chứ không chọn k số lớn nhất. Ngoài ra khi k = n thì phải cộng hết, và các giá trị bằng nhau vẫn tính từng phần quà riêng. Em kiểm tra lại cách chọn k phần quà chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Sắp xếp giúp các giá trị **đứng đúng thứ tự**, từ đó dễ lấy phần tử ở vị trí mong muốn. Ví dụ 5 bạn cao 140, 152, 135, 148, 160: xếp tăng dần thành 135, 140, 148, 152, 160 thì bạn đứng giữa cao 148, bạn thấp thứ hai cao 140. Em kiểm tra sau khi sắp xếp, em lấy đúng phía và đúng số phần quà chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này nhỏ (n ≤ 100) nên chương trình không thể chạy lâu. Nếu bị quá thời gian, em kiểm tra xem điều kiện dừng của vòng lặp có đúng không, và có đọc nhiều số hơn số có sẵn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ hay gây chạy mãi là vòng lặp mà biến đếm không được tăng hoặc điều kiện không bao giờ sai, hoặc chương trình cứ chờ đọc thêm dữ liệu khi đã hết dữ liệu. Em kiểm tra số lần đọc có khớp với n không, và biến lặp có thay đổi sau mỗi vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp cần có điều kiện dừng rõ ràng. Ví dụ: in các số từ 1 đến 5, em đặt biến i bắt đầu từ 1, in rồi tăng i lên 1, dừng khi i vượt 5; nếu quên tăng i thì vòng lặp chạy mãi. Hãy kiểm tra vòng lặp đọc dữ liệu và vòng lặp sắp xếp của em theo cách đó nhé."
+ }
+]

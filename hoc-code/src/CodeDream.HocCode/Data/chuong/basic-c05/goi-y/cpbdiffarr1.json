@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 3 và hai truy vấn: tăng toàn bộ đoạn 1 đến 3 lên 5, rồi giảm đoạn 3 đến 3 đi 7. Mảng cuối cùng ra gì? Có phần tử nào âm không, và truy vấn ở cuối mảng (r = n) có làm em truy cập ra ngoài mảng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ hay sai: loại truy vấn 2 phải trừ chứ không cộng, nên giá trị có thể âm; và khi cần ghi nhận điểm kết thúc ở vị trí r + 1 thì r + 1 có thể bằng n + 1, mảng cần đủ chỗ. Ngoài ra, đoạn [l, r] tính cả hai đầu. Em kiểm tra lại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ranh giới đoạn hay gây lệch một đơn vị. Ví dụ khác: hàng rào 10 cọc đánh số từ 1, sơn từ cọc 3 đến cọc 7 là 5 cọc (7 − 3 + 1), không phải 4. Nếu em đánh dấu \"điểm ngay sau đoạn\" thì vị trí đó có thể là cọc 11, nằm ngoài hàng rào, nên chỗ lưu cần dư một ô. Em kiểm tra chỉ số đầu, cuối và kích thước mảng của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n, Q đều bằng 10^5 và mỗi truy vấn em cộng lên từng phần tử của đoạn từ l đến r thì trường hợp xấu nhất phải làm bao nhiêu phép cộng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là với mỗi truy vấn lại đi qua từng ô từ l đến r: đoạn dài tới 10^5, nhân với 10^5 truy vấn là khoảng 10^10 phép. Ngoài ra đọc 4×10^5 số bằng cách đọc chậm cũng tốn thời gian. Em xem có phần nào đang làm lại cùng một việc quá nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật mảng hiệu (cộng dồn đảo). Ví dụ: tối nay nhiều bạn đến mượn xe đạp từ giờ l đến giờ r; thay vì đánh dấu từng giờ, em ghi +1 tại giờ đến và -1 sau giờ trả, rồi cộng dồn là biết mỗi giờ có bao nhiêu xe bị mượn. Mỗi truy vấn chỉ tốn hai thao tác. Em áp dụng thế nào?"
+ }
+]

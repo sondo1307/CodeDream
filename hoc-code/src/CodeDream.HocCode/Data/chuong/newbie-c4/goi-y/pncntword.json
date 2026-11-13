@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chuỗi chỉ gồm dấu cách ('     '), chuỗi một từ, và chuỗi '  xin   chao  ban  '. Chương trình đếm được bao nhiêu từ ở mỗi trường hợp? Có thể có dấu cách thừa ở đầu, cuối và giữa các từ."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là các dấu cách thừa: nếu em chỉ đếm số dấu cách rồi cộng 1 thì sai khi có nhiều dấu cách liên tiếp, hoặc dấu cách ở đầu và cuối. Chuỗi toàn dấu cách (0 từ) cũng hay sai. Em kiểm tra xem mình có xử lý những trường hợp này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: bầu trời được ghi là `--OOO---OO-O--`, mỗi đám mây là một cụm chữ O liền nhau. Đếm số chữ O hay số dấu `-` đều không cho ra số đám mây; phải để ý chỗ một cụm **bắt đầu**. Ở đây có 3 đám. Em thử áp dụng cách nghĩ \"đếm chỗ bắt đầu một cụm\" cho các từ và dấu cách, nhớ cả trường hợp chuỗi có dấu cách ở đầu hoặc chỉ toàn dấu cách nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tối đa 1000 ký tự. Nếu bị quá thời gian thì khả năng cao chương trình chờ đọc thêm dữ liệu không có, hoặc vòng lặp duyệt chuỗi không tiến lên ký tự kế tiếp. Em xem biến chỉ vị trí có tăng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra vòng lặp duyệt chuỗi: điều kiện dừng là gì và biến chỉ vị trí có tăng sau mỗi lần lặp không? Bài chỉ có một dòng nhập, em xem có đọc thêm dòng nào không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp luôn cần một biến tiến dần đến điều kiện dừng. Ví dụ: đếm chữ 'a' trong chuỗi 'banana', nếu vòng lặp quên tăng chỉ số thì kiểm tra mãi ký tự đầu tiên. Và nếu chuỗi có dấu cách thì lệnh đọc một từ sẽ dừng ở dấu cách, không đọc cả dòng. Em xem lại."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: dãy -2 5 -3 1 và k = 3, đếm các đoạn có tổng chia hết cho 3. Rồi thử k âm như k = -3 xem kết quả có khác không? Dãy có số âm thì số dư em tính ra sao, có ra số âm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: phép chia dư với số âm cho kết quả âm trong C++, Java, C#; k có thể âm và lớn tới 10^18, vượt kiểu 32 bit; số đoạn có thể lên đến khoảng 5 × 10^11. Em kiểm tra xem các số dư em so sánh với nhau có cùng một dạng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: −7 chia 3. C++ cho dư −1, Python cho dư 2. Cả hai đều đúng về toán (−7 = 3 × (−2) − 1 = 3 × (−3) + 2), nhưng −1 và 2 thực ra là \"cùng một loại\" khi xét chia cho 3. Nếu em đếm hay so sánh các số dư mà để lẫn hai dạng này thì sẽ đếm sai. Em làm sao để mọi số dư đều về khoảng từ 0 đến |k| − 1?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n đến 10^6, nếu xét mọi đoạn (l, r) và tính tổng cho từng đoạn thì cần bao nhiêu phép tính? Có kịp trong 1 giây không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là hai vòng lặp lồng nhau chọn đoạn (n^2 / 2 ≈ 5 × 10^11 đoạn), có thể thêm một vòng tính tổng nữa. Em xem code có tính lại tổng từ đầu cho mỗi đoạn không? Đọc 10^6 số bằng cách chậm cũng làm quá thời gian."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Dùng tổng cộng dồn để tính tổng đoạn bằng một phép trừ, rồi dùng bảng đếm để biết 'đã có bao nhiêu vị trí trước đó cùng đặc điểm'. Ví dụ đếm đoạn có tổng bằng 0 trong 1 -1 2 -2: đếm số lần mỗi tổng cộng dồn đã xuất hiện. Em thử làm nhé."
+ }
+]

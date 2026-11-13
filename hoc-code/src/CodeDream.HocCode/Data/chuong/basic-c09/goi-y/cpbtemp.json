@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với 4 điểm có nhiệt độ 1, 9, 5, 10. Đi từ 1 đến 10 qua những điểm nào để chênh lệch lớn nhất giữa hai điểm liên tiếp nhỏ nhất? Có phải luôn nên đi qua mọi điểm không, hay chỉ những điểm nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đề bài yêu cầu tìm hành trình có thể bỏ qua một số điểm, mỗi bước đi đến điểm đứng sau với nhiệt độ cao hơn điểm hiện tại, và giá trị cần in là chênh lệch liên tiếp lớn nhất của hành trình tốt nhất (không phải tổng). Em kiểm tra xem có bỏ qua điểm nhiệt độ thấp hơn và chọn thật đúng hành trình chưa? Nhiều bạn chỉ chọn điểm gần nhất nên sai."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy hoạch động: đặt **bài toán con** cho từng vị trí. Ví dụ khác: con ếch nhảy qua các hòn đá, mỗi lần sang hòn kế tiếp hoặc cách một hòn; gọi f[i] là công sức ít nhất để tới hòn i thì f[i] chỉ dựa vào f[i−1] và f[i−2]. Ở bài này, bài con tại một điểm là gì, dựa vào những điểm nào trước nó, và khi tiêu chí là 'bước lớn nhất' chứ không phải 'tổng' thì kết hợp ra sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10 000 điểm, nếu em xét mọi hành trình có thể (mỗi điểm chọn hoặc bỏ) thì có bao nhiêu hành trình? Còn xét mỗi cặp điểm thì khoảng bao nhiêu cặp?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là đệ quy thử mọi tập điểm (2^n) hoặc quay lui không nhớ kết quả, nên cùng một bài con bị tính lại rất nhiều lần. Với n = 10 000, xét mỗi cặp điểm một lần chỉ khoảng 5 × 10^7 phép là chạy được. Em có đang tính lại cùng một bài con không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động lưu đáp án của mỗi bài con để dùng lại thay vì tính lại. Ví dụ khác: tính số Fibonacci thứ 40 bằng đệ quy thuần cần hơn 100 triệu lần gọi, nhưng ghi lại F1, F2, ... vào bảng rồi tính lần lượt thì chỉ khoảng 40 bước. Em xem chương trình của em có thể lưu kết quả của từng điểm vào bảng để dùng lại không?"
+ }
+]

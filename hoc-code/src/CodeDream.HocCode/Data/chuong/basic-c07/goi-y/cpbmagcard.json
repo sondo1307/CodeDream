@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy 3 -1 3 2 và dãy toàn số âm như -5 -2 -9: dãy con liên tiếp có các phần tử đôi một khác nhau với tổng lớn nhất là bao nhiêu? Em chú ý n = 0 và trường hợp mọi số đều âm."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: (1) nếu mọi số đều âm, cô vẫn **phải mua ít nhất một quân**, nên đáp án không phải 0; (2) n có thể bằng 0; (3) tổng có thể vượt 32 bit; (4) vì có số âm, đoạn **dài nhất** không có số trùng chưa chắc có **tổng lớn nhất**. Em kiểm tra những tình huống này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "**Tổng cộng dồn** giúp tính tổng một đoạn bằng hiệu hai số. Ví dụ khác: biết giá cổ phiếu từng ngày, chọn ngày mua trước ngày bán để lời nhiều nhất. Khi xét một ngày bán, ta chỉ cần giá thấp nhất trong những ngày trước đó, không cần thử lại mọi ngày mua. Ở bài này, với một quân bài kết thúc đoạn, em cần biết điều gì về các điểm bắt đầu có thể chọn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, nếu em thử mọi đoạn bắt đầu và kết thúc rồi kiểm tra có trùng bằng một vòng lặp khác, thì có tối đa bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Ba vòng lặp lồng nhau (đầu, cuối, kiểm tra trùng) tốn cỡ n³, và hai vòng lồng nhau cũng cỡ n² = 10^10, đều quá chậm. Em xem code có đang tính lại tổng từng đoạn từ đầu, hoặc kiểm tra số trùng bằng cách duyệt lại cả đoạn mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **hai con trỏ (cửa sổ trượt)** kết hợp **tổng cộng dồn**: mép phải đi từ trái sang phải, mép trái chỉ tiến lên, nên tổng chỉ cần duyệt một lượt. Ví dụ tìm đoạn dài nhất không có ký tự lặp trong \"abcab\" thì mép trái nhảy khi gặp trùng. Với tổng lớn nhất, em thêm ý gì để chọn điểm bắt đầu tốt nhất trong phạm vi cho phép?"
+ }
+]

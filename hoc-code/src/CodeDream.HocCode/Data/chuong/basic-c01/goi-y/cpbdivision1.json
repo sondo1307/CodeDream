@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với một dãy có số **1** và một số nguyên tố nhỏ như **3** xem sao. Với mỗi số, em đã tự kiểm tra bằng cách viết ra tích 1×2×…×a rồi so với a² chưa? Kết quả đếm của em có đúng với những số đặc biệt đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi: a tới 10^9 nên không thể tính giai thừa thật, em phải tìm ra quy luật. Khi tìm quy luật, các giá trị a **nhỏ** (dưới 10) rất hay là ngoại lệ. Em đã thử tay từng a từ 1 đến 10 để chắc quy luật của em đúng với mọi số chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: 10! có chia hết cho 7² = 49 không? Ta không nhân hết mà đếm thừa số 7 trong 1×2×…×10: chỉ có số 7, nên 10! chứa 7 đúng một lần, không chia hết cho 49. Còn 14! có cả 7 và 14 nên chia hết. Em thử dùng cách \"đếm thừa số\" này để giải thích vì sao một số a thỏa hoặc không thỏa nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Ở giới hạn lớn nhất, n = 10^5 số, mỗi số tới 10^9. Nếu với mỗi số em tính giai thừa hoặc thử từng số từ 1 đến a, chương trình làm khoảng bao nhiêu phép tính? Em ước lượng thử xem có vượt 10^8 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là vòng lặp chạy theo giá trị a (tới 10^9) cho mỗi phần tử, hoặc tính giai thừa thật với số khổng lồ. Ngay cả thử chia tới căn bậc hai cho cả 10^5 số cũng có thể lên khoảng 3·10^9 phép. Em xem phần nào trong code lặp nhiều nhất?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi phải kiểm tra rất nhiều số, ta chuẩn bị trước danh sách số nguyên tố nhỏ bằng sàng Eratosthenes. Ví dụ: mọi hợp số không quá 10^6 đều có ước nguyên tố không quá 1000, mà dưới 1000 chỉ có 168 số nguyên tố, nên chỉ cần thử chia 168 số thay vì 1000 số. Em tính xem với giới hạn 10^9 thì cần sàng tới đâu và có khoảng bao nhiêu số nguyên tố?"
+ }
+]

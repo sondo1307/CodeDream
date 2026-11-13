@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 3 với M thật lớn hoặc thật nhỏ, và dãy có số âm lẫn các số bằng nhau. Em tự đếm bộ ba thỏa điều kiện rồi so với chương trình. Có cặp nào bị đếm trùng hay đếm theo thứ tự khác nhau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là kiểu số: tổng ba số tới 3 × 10^9 và M tới 10^15, nên phải dùng kiểu số nguyên 64 bit như long long hoặc long. Ngoài ra, điều kiện i < j < k nghĩa là mỗi bộ chỉ đếm một lần, và điều kiện là 'lớn hơn hoặc bằng M'. Em kiểm tra kiểu dữ liệu và dấu so sánh nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một bộ ba chỉ được đếm một lần theo vị trí, dù các giá trị có thể trùng nhau. Ví dụ: trong dãy 2 2 2, có đúng 1 bộ ba vị trí. Còn đếm số cách chọn ba trong n phần tử là n(n-1)(n-2)/6 khi không có điều kiện. Em thử đếm số bộ ba thỏa điều kiện của dãy 4 số bất kỳ trên giấy để kiểm tra cách duyệt vị trí."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n ≤ 100, nếu em dùng ba vòng lặp lồng nhau thì có tối đa cỡ bao nhiêu bộ ba? So với giới hạn tính toán thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Ba vòng lặp lồng nhau với n = 100 chỉ cỡ 10^6 phép nên vẫn chạy nhanh. Nếu chương trình vẫn quá thời gian, em kiểm tra xem biến của mỗi vòng lặp có thật sự tăng và dừng đúng chỗ không, hoặc chương trình có đọc nhiều hơn n số (đứng chờ dữ liệu không có) không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp lồng nhau dễ lặp mãi khi vòng trong **làm thay đổi biến của vòng ngoài**. Ví dụ khác: in bảng cửu chương bằng hai vòng lặp, nếu vòng trong lỡ dùng chung biến với vòng ngoài thì biến bị đặt lại liên tục và vòng ngoài không bao giờ kết thúc. Em kiểm tra mỗi vòng lặp của mình dùng biến riêng và có tiến tới điều kiện dừng không?"
+ }
+]

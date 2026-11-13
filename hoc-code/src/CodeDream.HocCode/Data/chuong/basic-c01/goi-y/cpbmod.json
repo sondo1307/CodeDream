@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với M = 2, N = 0 và K = 3 xem sao: M^N bằng bao nhiêu và kết quả em in ra có đủ 3 chữ số không? Còn khi M^N chỉ có 1 chữ số thì em có in thêm số 0 ở đầu chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ hay sai ở bài này. Thứ nhất là định dạng: khi M^N ngắn hơn K chữ số, đầu ra vẫn phải đủ K ký tự, và trường hợp N = 0 cũng vậy. Thứ hai là kích thước số: M^N với N lên tới 10^6 không thể tính trực tiếp rồi mới lấy phần dư. Em xem code của em có rơi vào hai điều đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: muốn biết 2 chữ số cuối của 7 × 8 × 9, em không cần nhân hết rồi mới lấy 2 chữ số cuối; mỗi lần nhân xong em chỉ giữ lại phần dư khi chia cho 100 là đủ, kết quả vẫn đúng. Còn để in 7 thành \"07\" thì em cần chèn số 0 vào đầu chuỗi. Em áp dụng hai ý này vào bài của mình được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N tới 10^6, em thử đếm xem chương trình làm khoảng bao nhiêu phép nhân. Mỗi phép nhân có làm với số rất lớn (có hàng triệu chữ số) không? Số lớn như vậy thì mỗi phép nhân tốn rất nhiều thời gian đấy."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có khả năng chậm là em tính nguyên M^N rồi mới lấy K chữ số cuối: số đó có thể dài hàng triệu chữ số, mỗi phép nhân trên số khổng lồ rất tốn thời gian. Em thử nghĩ xem có cần giữ toàn bộ số đó trong lúc tính không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tìm 3 chữ số cuối của tổng 1 + 2 + ... + 10^6 mà không cần giữ số lớn: cộng dần và sau mỗi bước chỉ giữ phần dư khi chia cho 1000, các số luôn nhỏ nên mỗi phép tính rất nhanh. Em thử nghĩ: trong bài của em, có cần giữ nguyên cả M^N trong lúc tính không?"
+ }
+]

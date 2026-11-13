@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 2 với dãy chỉ có một số (thiếu 1 và thiếu 2). Rồi thử một dãy mà số bị thiếu là n. Em in ra đúng số bị thiếu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra: dòng thứ hai chỉ có **n − 1** số (không phải n), nên đừng đọc n số. Nếu em tính tổng thì tổng 1..n có thể lên tới khoảng 2×10^10, vượt kiểu 32 bit. Còn số thiếu có thể là số đầu (1) hoặc số cuối (n). Em xem code đã tính các trường hợp này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi cộng nhiều số, tổng có thể lớn hơn giới hạn của kiểu số nguyên 32 bit (khoảng 2,1 tỉ) và bị **tràn**, ra số sai. Ví dụ: tổng tiền của 50000 bạn, mỗi bạn góp 100000 đồng, là 5 tỉ đồng, không vừa kiểu 32 bit nên cần kiểu 64 bit như long long / long. Em thử ước lượng xem các số trung gian trong code của em lớn nhất cỡ bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 2×10^5, nếu với mỗi số từ 1 đến n em tìm xem nó có trong dãy không bằng cách duyệt cả dãy thì có bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với mỗi số từ 1 đến n lại duyệt cả dãy cho khoảng 4×10^10 phép, quá chậm. Em có thể biết số nào có mặt mà không phải tìm kiếm lại từ đầu mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi giá trị không quá lớn, ta dùng **mảng đánh dấu** theo giá trị: mỗi lần gặp số v thì đánh dấu ô v, sau đó hỏi \"số v đã gặp chưa\" chỉ mất một bước. Ví dụ kiểm tra dãy 3, 8, 5, 8 có số trùng không: gặp 8 lần hai thì ô 8 đã được đánh dấu, biết ngay, không cần quay lại tìm. Em xem ý này giúp được gì cho bài của em?"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "cpbprogram",
+ "tieuDe": "Chương trình",
+ "moTaNgan": "Giả sử trong một phiên làm việc từ thời điểm 0 đến thời điểm T = 8640000, một trung tâm tính toán phải thực…",
+ "nhomTuoi": "",
+ "deBai": "Giả sử trong một phiên làm việc từ thời điểm 0 đến thời điểm T = 8640000, một trung tâm tính toán phải thực hiện N chương trình, chương trình i thực hiện từ thời điểm Ai đến thời điểm Bi, 0 ≤ Ai ≤ Bi ≤ T.\n\n**Yêu cầu:**\n\n- Cho trước một đoạn thời gian (P1, Q1). Hãy xét xem liệu tại mọi thời điểm của đoạn đó luôn có chương trình chạy hay không?\n- Cho trước một đoạn thời gian (R1, S1). Hãy xét xem liệu tại mọi thời điểm của đoạn đó luôn không có chương trình nào chạy không?\n- Hãy tìm đoạn thời gian (P, Q) dài nhất sao cho tại mọi điểm của nó luôn có chương trình chạy;\n- Hãy tìm đoạn thời gian (R, S) dài nhất sao cho tại mọi thời điểm của nó đều không có chương trình nào chạy.\n\n### Đầu vào\n\n- Dòng đầu ghi số nguyên dương N (N ≤ 200);\n- N dòng tiếp theo, dòng thứ i + 1 (1 ≤ i ≤ N) ghi hai số nguyên không âm Ai và Bi;\n- Dòng thứ N + 2 ghi hai số nguyên không âm P1, Q1 (P1 ≤ Q1);\n- Dòng thứ N + 3 ghi hai số nguyên không âm R1, S1 (R1 ≤ S1).\n\n### Đầu ra\n\n- Dòng thứ nhất ghi 1 hoặc 0 tuỳ thuộc kết quả cụ thể (tìm được thì ghi số 1, không tìm được thì ghi số 0);\n- Dòng thứ hai cũng ghi số 1 hoặc 0 theo ý nghĩa trên;\n- Dòng thứ ba ghi hai số P, Q;\n- Dòng thứ tư ghi hai số R, S.\n\n### Ghi chú\n\nCác thời điểm là số nguyên; chương trình i chạy tại mọi thời điểm nguyên từ Ai đến Bi (kể cả hai đầu mút).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "5\n1000 10000\n2000 30000\n20000 100000\n200000 500000\n8000000 8500000\n1000 100000\n0 1000\n",
+   "mongDoi": "1\n0\n8000000 8500000\n500001 7999999\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 31,
+ "doKho": 3,
+ "maGoc": "CPBPROGRAM",
+ "soSanh": "token"
+}

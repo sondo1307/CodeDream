@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 5, n = 6 và n = 100: giá một cái là bao nhiêu và tổng tiền là bao nhiêu? Đặc biệt n = 100 thuộc khoảng nào trong bảng giá? Em tính tay rồi so với chương trình nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm hay sai là các ranh giới của bảng giá: 5 và 6, 10 và 11, 20 và 21, 50 và 51, 100 và 101. Giá áp dụng cho **toàn bộ** số bánh theo khoảng của n, không tính từng đoạn một. Em kiểm tra xem các điều kiện so sánh (nhỏ hơn hay nhỏ hơn hoặc bằng) đã đúng ở từng ranh giới chưa, và thứ tự kiểm tra các khoảng có hợp lý không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi chia thành nhiều khoảng, ta kiểm tra từ khoảng nhỏ đến lớn: nếu thỏa khoảng đầu thì dừng, nếu không thì xét tiếp. Ví dụ khác: tiền vé theo tuổi, dưới 6 tuổi miễn phí, từ 6 đến 12 tuổi nửa giá, còn lại giá đầy đủ. Em vẽ các khoảng giá bánh lên trục số và kiểm tra dấu 'nhỏ hơn hoặc bằng' ở cuối mỗi khoảng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình chỉ đọc một số n rồi tính tiền. Em kiểm tra xem có đang đọc nhiều hơn một lần, hoặc chờ dữ liệu không có trong đề không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em để ý xem có lệnh đọc nào chờ dữ liệu không có không? Đề bài chỉ cho một số n, nên chỉ cần đọc đúng một lần rồi chọn giá theo khoảng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chương trình chỉ chọn giá theo khoảng rồi nhân với số lượng, nên chỉ cần vài phép tính. Ví dụ: tính tiền gửi xe theo hạng rồi nhân với số xe, không cần xử lý từng xe một. Nếu chương trình chạy lâu thì hãy kiểm tra lệnh đọc dữ liệu nhé."
+ }
+]

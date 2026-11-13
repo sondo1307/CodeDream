@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chữ 'z' với n = 1, rồi chữ 'a' với n = 26. Chương trình của em in ra chữ gì? Và thử n rất lớn như 1000000000 thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là việc quay vòng sau 'z' về 'a'. Nếu em chỉ cộng thêm n vào mã của chữ cái thì sẽ vượt qua chữ 'z', ra ký tự lạ. Ngoài ra đề yêu cầu in chữ **hoa**. Em kiểm tra xem mình đã xử lý quay vòng và in chữ hoa đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới đồng hồ 12 giờ: bây giờ là 10 giờ, sau 5 giờ nữa là 3 giờ chứ không phải 15 giờ. Ta dùng phép chia lấy dư để quay vòng: (10 + 5) chia 12 dư 3. Em thử nghĩ có bao nhiêu chữ cái trên đĩa và dùng phép chia dư tương tự để biết vị trí mới của chữ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần đọc một chữ cái và một số rồi tính ra ngay, chỉ vài phép tính. Nếu chương trình bị quá thời gian, em kiểm tra xem có lệnh đọc nào đòi thêm dữ liệu trong khi đề chỉ cho đúng hai giá trị trên một dòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chương trình đứng chờ thường do **đọc sai cách**: ví dụ đọc chữ cái và số như thể chúng nằm trên hai dòng khác nhau, trong khi đề cho cả hai trên cùng một dòng, cách nhau dấu cách. Khi đó lệnh đọc thứ hai chờ một dòng mới mãi. Em xem lại cách đọc dữ liệu của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi đi nhiều vòng tròn, những vòng đi đủ một vòng thì quay về chỗ cũ nên không cần đi. Ví dụ: một vòng quay có 7 ghế, đi 100 bước thì giống như đi 100 chia 7 dư 2 bước. Em thử dùng phép chia dư để bỏ đi các vòng đủ, chỉ còn phần lẻ."
+ }
+]

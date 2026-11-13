@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: tổng hai lọ là 10, hiệu là 4. Lọ nhiều kẹo hơn có mấy cái, lọ ít hơn có mấy cái? Em thử cộng và trừ hai số đó lại để kiểm tra có đúng tổng và hiệu không."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: nhầm giữa tổng a và hiệu b, in sai thứ tự (đề hỏi lọ thứ nhất, là lọ nhiều hơn, rồi mới đến lọ thứ hai), hoặc dùng phép chia ra số thực làm kết quả có dạng 7.0. Em kiểm tra thứ tự in và kiểu số nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bài kiểu này giải được bằng **sơ đồ đoạn thẳng**. Ví dụ khác (bài tổng – tỉ): hai số có tổng 20, số lớn gấp 3 lần số bé. Vẽ số bé là 1 đoạn, số lớn là 3 đoạn bằng nhau, tổng cộng 4 đoạn, nên mỗi đoạn là 20 : 4 = 5; số bé 5, số lớn 15. Em thử vẽ sơ đồ đoạn thẳng cho bài tổng – hiệu của em: phần 'nhiều hơn' nằm ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình chạy mãi không in kết quả có thể do đang chờ nhập dữ liệu. Hai số a, b nằm cùng một dòng, em kiểm tra xem code có đọc đúng hai giá trị trên một dòng, chứ không đọc mỗi số ở một dòng riêng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu code đọc a trên một dòng rồi chờ b ở dòng tiếp theo mà đầu vào chỉ có một dòng thì sẽ chờ mãi. Em kiểm tra xem cách đọc của em có khớp với định dạng 'hai số trên cùng một dòng, cách nhau bởi dấu cách' không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Có hai cách đọc: đọc cả dòng rồi tách theo dấu cách, hoặc đọc từng giá trị bất kể nằm ở dòng nào. Ví dụ đầu vào '3 7' nằm một dòng: đọc theo từng dòng sẽ chỉ được '3 7' là một chuỗi. Em chọn cách đọc phù hợp nhé."
+ }
+]

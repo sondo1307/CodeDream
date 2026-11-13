@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử ch = 'a' và ch = 'z' (hai đầu). Với 'a' thì in ra gì ở phần chữ thường và gì ở phần chữ in hoa? Với 'z' thì phần chữ in hoa có gì không? Em viết ra rồi so sánh với code."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem **ranh giới** của hai đoạn: đoạn chữ thường kết thúc ở ch (có in cả ch), đoạn chữ in hoa bắt đầu từ 'Z' và dừng ở chữ **liền sau** ch (không in chữ ứng với ch). Có thể em in thừa hoặc thiếu một chữ, hoặc dấu cách thừa ở cuối dòng. Khi ch = 'z' thì đoạn in hoa phải rỗng."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **duyệt ký tự theo mã** và **đổi giữa chữ thường và chữ hoa**. Ví dụ ở bài khác: in các chữ từ 'c' đến 'g': mã của 'c' cộng thêm từng bước đến mã 'g'. Chữ hoa có mã khác chữ thường một khoảng cố định, nên chữ thường ở vị trí thứ k trong bảng chữ cái tương ứng với chữ hoa cũng ở vị trí k. Em thử nghĩ cách đếm vị trí."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mỗi vòng lặp chỉ chạy tối đa 26 lần. Nếu chương trình bị treo thì có thể vòng lặp không dừng (biến ký tự không tăng hoặc giảm, hoặc điều kiện sai). Em kiểm tra thử nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với vòng lặp chạy ngược ('Z' về sau ch), em xem biến có thật sự giảm sau mỗi lần không và điều kiện dừng có sai hướng không (đi ngược mà điều kiện chờ biến lớn lên thì chạy mãi)."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ ở bài khác: in các chữ số từ 9 về 3: bắt đầu 9, mỗi lần giảm 1, dừng khi nhỏ hơn 3. Nếu em lỡ tăng thay vì giảm, hoặc điều kiện dừng ngược hướng, vòng lặp chạy vô hạn. Em soát lại hướng đi và điều kiện dừng trong code của em nhé?"
+ }
+]

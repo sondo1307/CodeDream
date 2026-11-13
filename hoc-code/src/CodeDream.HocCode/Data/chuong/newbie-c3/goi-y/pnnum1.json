@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1, n = 10 và n = 10^18 xem số chữ số em đếm có đúng không? Kết quả với 10^18 là mấy chữ số?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **kiểu số** của n: n lên tới 10^18, vượt kiểu số nguyên 32 bit (chỉ khoảng 2 × 10^9), nên cần kiểu 64 bit như long long; nếu dùng số thực thì có thể bị làm tròn sai. Ngoài ra em kiểm tra số 10^18 có đúng 19 chữ số theo chương trình của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép **chia nguyên cho 10** bỏ đi chữ số cuối của một số. Ví dụ khác: muốn tìm chữ số đầu tiên của 5280, ta chia nguyên cho 10 liên tục: 528, 52, 5, đến khi chỉ còn một chữ số. Một cách khác là coi số như một **chuỗi ký tự**. Với bài đếm chữ số, em thấy cách nào hợp hơn với số rất lớn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính. Nếu chương trình chạy mãi, em có đang chờ nhập thêm dữ liệu mà đề không cho không? Hoặc vòng lặp tách chữ số có điều kiện dừng đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể không dừng là **điều kiện dừng của vòng lặp**: ví dụ lặp đến khi n bằng 1, nhưng chia nguyên cho 10 thì n về 0 chứ không chắc đi qua 1, nên lặp mãi. Hoặc em quên thay đổi n trong vòng lặp. Em kiểm tra lại vòng lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp chỉ dừng khi biến thực sự **gặp** điều kiện dừng. Ví dụ khác: đếm ngược từ 10, mỗi lần trừ 3: 10, 7, 4, 1, −2, ... Nếu điều kiện dừng là \"bằng 0\" thì biến nhảy qua 0 mà không bao giờ bằng 0, nên lặp mãi; điều kiện \"còn lớn hơn 0\" thì an toàn. Em thử tự chạy tay vòng lặp của mình với n = 5 xem nó có dừng không?"
+ }
+]

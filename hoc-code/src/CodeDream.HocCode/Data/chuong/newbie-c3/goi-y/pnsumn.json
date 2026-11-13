@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử m = 0, n = 0 và m = 12, n = 12 bằng tay. Số nào được cộng, số nào không? Số 12 chia hết cho cả 2 và 6 thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra điều kiện: số cộng vào phải chia hết cho 2 và KHÔNG chia hết cho 6 (hai điều kiện cùng thỏa). Khoảng gồm cả m và n. Ngoài ra tổng có thể lên tới khoảng 10^11, kiểu 32 bit không chứa nổi. Em xem lại nhé!"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tổng nhiều số lớn dễ vượt kiểu 32 bit (tối đa khoảng 2,1 tỷ). Ví dụ 1 + 2 + ... + 100000 = 5.000.050.000, lớn hơn giới hạn đó. Nên ta cần kiểu số 64 bit cho biến lưu tổng. Em thử kiểm tra kiểu biến của em nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "m, n chỉ tới 10^6 nên vòng lặp từ m đến n là kịp. Nếu chạy quá lâu thì em xem có vòng lặp lồng nhau hay vòng lặp không bao giờ dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có thể vòng lặp không dừng vì biến lặp không tăng, hoặc điều kiện dừng viết sai. Em kiểm tra phần đó nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Máy tính làm vài triệu phép trong một giây là ổn, nhưng hàng tỷ phép thì không. Ví dụ duyệt từ 1 đến 10^6 là nhanh, còn hai vòng lặp lồng nhau mỗi vòng 10^6 thì thành 10^12 phép. Em xem code có vòng lặp thừa không nhé!"
+ }
+]

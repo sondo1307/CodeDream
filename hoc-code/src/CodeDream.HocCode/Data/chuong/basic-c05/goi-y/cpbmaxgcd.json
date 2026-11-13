@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy 2 phần tử: 10 và 15, được thay một phần tử bằng số tùy ý từ 1 đến 10^9. Kết quả tối đa là bao nhiêu? Code của em có ra đúng không, và có xử lý trường hợp n = 2 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: **cách em chọn phần tử để thay**. Nhiều bạn đoán luôn thay số nhỏ nhất, hoặc luôn thay số lớn nhất, nhưng cả hai đều có lúc sai. Em thử tay dãy 9 6 10 và dãy 3 8 12: thay phần tử nào thì được kết quả lớn nhất? Code của em có xét đủ các lựa chọn không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Vài tính chất của ước chung lớn nhất: gcd(a, b, c) = gcd(gcd(a, b), c), và **thêm một số vào nhóm chỉ làm gcd giữ nguyên hoặc nhỏ đi**. Ví dụ gcd(12, 18) = 6, thêm số 8 vào thì gcd còn 2. Em nghĩ xem nếu một phần tử được đổi thành giá trị tùy ý, nó còn \"kéo\" gcd của cả dãy xuống nữa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu với mỗi phần tử em tính lại gcd của n-1 phần tử còn lại thì tổng là bao nhiêu phép tính? Con số đó có vượt quá vài trăm triệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm rất có thể là vòng lặp lồng nhau: với mỗi vị trí bị thay, lại duyệt toàn bộ dãy để tính gcd (cỡ n² = 10^10). Em xem trong code mình có bước tính lại gcd từ đầu cho từng vị trí không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **tiền xử lý tiền tố/hậu tố**: tính sẵn kết quả cho phần đầu và phần cuối của dãy để dùng lại. Ví dụ để biết tổng của dãy khi bỏ đi phần tử thứ i, ta lưu sẵn tổng các phần tử trước i và sau i, mỗi câu hỏi chỉ còn một phép cộng thay vì cộng lại cả dãy. Em nghĩ xem phép toán trong bài có cách \"ghép\" kết quả hai phần giống phép cộng không?"
+ }
+]

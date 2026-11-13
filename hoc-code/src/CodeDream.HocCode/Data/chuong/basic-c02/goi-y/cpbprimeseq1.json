@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy chỉ gồm **1** và các số âm như **-3 -5 2**. Số 1, số 0 và số âm có phải số nguyên tố không? Em cũng thử dãy mà không có số nguyên tố nào xem chương trình in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đề yêu cầu in **hai số**: số lượng dãy con dài nhất và độ dài. Em kiểm tra xem hàm kiểm tra nguyên tố có coi 0, 1, số âm là không nguyên tố chưa, và khi gặp số không nguyên tố thì độ dài hiện tại có được đặt lại không. Đặc biệt, nhiều dãy bằng độ dài lớn nhất thì đếm thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tìm điểm cao nhất lớp và **có bao nhiêu bạn** đạt điểm đó, với điểm 7 9 9 5 9. Khi gặp điểm lớn hơn kỷ lục thì kỷ lục đổi và số bạn phải bắt đầu lại; khi bằng kỷ lục thì số bạn tăng thêm. Nếu quên bắt đầu lại thì kết quả sai thế nào? Em kiểm tra phần đếm \"số dãy dài nhất\" của mình có xử lý hai trường hợp này không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^4, mỗi số có giá trị tới 10^9. Nếu em kiểm tra nguyên tố bằng cách thử chia cho mọi số từ 2 đến a−1, mỗi số tốn tới 10^9 phép chia. Tổng cộng khoảng bao nhiêu phép tính? Em ước lượng xem có chịu nổi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm nhất nhiều khả năng là hàm kiểm tra nguyên tố: thử tất cả ước đến a thì quá nhiều với 10^9. Ngoài ra nếu em kiểm tra lại từng đoạn con bằng hai vòng lặp lồng nhau thì cũng thừa. Em nghĩ xem có cần kiểm tra mỗi phần tử nhiều hơn một lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: kiểm tra 999999937 có phải nguyên tố không. Nếu n = a×b thì một trong hai thừa số không vượt quá căn bậc hai của n, nên chỉ cần thử chia tới căn (khoảng 31623) thay vì 10^9. Và để tìm đoạn dài nhất, em chỉ cần quét dãy đúng một lượt. Em áp dụng cả hai ý này nhé?"
+ }
+]

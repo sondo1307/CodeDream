@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử N = 3, K = 2 với hai phép thử theo thứ tự `1 2 0` rồi `2 3 1`. Card 1 tốt, hỏng hay chưa rõ? Nếu đảo thứ tự hai dòng, chương trình của em có in ra cùng một kết quả không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là phép thử V = 0: nó chỉ cho biết **ít nhất một** card hỏng. Em kiểm tra: code có kết luận card hỏng khi chưa chắc card kia tốt không? Kết luận có bị thay đổi tùy dòng V = 1 nằm trước hay sau dòng V = 0 không? Trường hợp I = J thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: lớp nhận các tin \"An hoặc Bình làm vỡ cốc\" và \"An ngồi ngoài sân suốt buổi\". Đọc tin đầu thì chưa kết luận được gì, nhưng khi có tin sau thì chắc chắn là Bình. Nếu chỉ đọc một lần theo thứ tự và quên tin đầu, ta bỏ sót kết luận. Em kiểm tra code có bỏ sót kiểu kết luận này khi thông tin chắc chắn đến **sau** không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N, K tới 15000, nếu mỗi lần biết thêm một card em lại duyệt lại toàn bộ K phép thử, tổng số bước có thể tới khoảng 15000 × 15000 ≈ 2,25·10^8. Chương trình của em làm bao nhiêu phép tính trong trường hợp xấu nhất?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm: vòng \"lặp đến khi không còn gì thay đổi\" bao quanh việc duyệt K phép thử, hoặc với mỗi card lại duyệt hết K phép thử để tìm thông tin về nó. Em đếm xem mỗi phép thử bị xem lại bao nhiêu lần trong code?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Xử lý theo thứ tự hợp lý giúp chỉ cần duyệt ít lượt. Ví dụ xếp hạng học sinh: nếu mỗi khi nhận thêm một điểm lại xếp hạng lại cả lớp thì rất tốn; còn nếu gom đủ điểm rồi xếp một lần thì nhanh. Em xem bài này có loại thông tin nào nên được gom đủ trước khi dùng không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy 0 0 0 với X = 5: có bao nhiêu bộ ba? Rồi thử dãy 2 4 8 4 với X = 2. Chương trình của em xử lý các số bằng nhau, và số 0 hay số âm thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem **kết quả đếm có thể rất lớn**: với n = 2 × 10^5 và nhiều số giống nhau, số bộ ba có thể vượt quá giới hạn của kiểu số nguyên 32 bit. Ngoài ra khi chia, a[j] phải là bội của X và số âm, số 0 cần cẩn thận (phép chia số âm). Em kiểm tra kiểu dữ liệu của biến đếm và thứ tự i < j < k nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đếm các bộ ba theo mẫu, ta có thể **cố định phần tử ở giữa** rồi nhân số cách chọn bên trái với số cách chọn bên phải. Ví dụ: đếm bộ ba (i, j, k) mà a[i] < a[j] < a[k] trong dãy nhỏ: với mỗi a[j], đếm bao nhiêu số nhỏ hơn ở trước và lớn hơn ở sau. Em áp dụng ý này cho bài này thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 2 × 10^5, nếu em dùng ba vòng lặp lồng nhau thì tương đương khoảng bao nhiêu phép? Còn hai vòng lặp lồng nhau thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là các vòng lặp lồng nhau đi tìm phần tử thứ hai, thứ ba của bộ: mỗi lần tìm lại quét cả dãy. Với n = 2·10^5, chỉ hai vòng lồng nhau đã là khoảng 4·10^10 phép, ba vòng thì còn nhiều hơn. Em xem trong code có chỗ nào đang \"đi tìm\" một giá trị bằng cách quét lại cả dãy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **bảng đếm / từ điển theo giá trị**: ta lưu số lần mỗi giá trị đã xuất hiện, và tra bất kỳ giá trị nào gần như tức thì. Ví dụ: đếm số cặp (i < j) trong dãy sao cho a[i] + a[j] = 10: duyệt j, xem trong bảng có bao nhiêu số bằng 10 − a[j] đã xuất hiện. Em thử nghĩ xem bảng này giúp gì cho bài của em."
+ }
+]

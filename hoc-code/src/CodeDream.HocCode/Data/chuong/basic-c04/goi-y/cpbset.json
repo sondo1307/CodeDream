@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chuỗi thao tác: chỉ có MINIMUM khi tập còn rỗng, rồi ADD 5 hai lần, DELETE 5, rồi MINIMUM. Chương trình in ra gì? Việc xóa 'tất cả' các số bằng x em đã xử lý đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các chỗ dễ sai là phân biệt SUCC (lớn hơn hẳn) và SUCC_2 (không nhỏ hơn), PRED (nhỏ hơn hẳn) và PRED_2 (không vượt quá), cùng việc in 'empty' hay 'no' đúng lúc. Ngoài ra số có thể được thêm nhiều lần. Em kiểm tra từng thao tác xem có lẫn dấu bằng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cần phân biệt rõ 'lớn hơn' và 'lớn hơn hoặc bằng'. Ví dụ: tập {2, 5, 8}, hỏi số nhỏ nhất lớn hơn 5 là 8, còn số nhỏ nhất không nhỏ hơn 5 là chính 5. Em thử viết ra bảng 4 thao tác trên tập này với x = 5 và x = 9 để chắc chắn mình hiểu từng cái."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số thao tác lên tới 300000. Nếu với mỗi thao tác em duyệt hết tập hiện có, thì ở trường hợp xấu nhất em làm khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm nhất có thể là lưu các số trong một danh sách thường rồi duyệt từ đầu đến cuối cho mỗi thao tác tìm kiếm, hoặc sắp xếp lại danh sách sau mỗi lần thêm. Mỗi cái đều tốn cỡ cả độ dài danh sách. Em xem mình đang làm vậy ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Muốn thêm, xóa và tìm số kế tiếp nhanh trên một tập luôn được giữ có thứ tự, người ta dùng cấu trúc tập có thứ tự (cây cân bằng) hoặc tìm kiếm nhị phân trên dữ liệu đã sắp. Ví dụ danh bạ sắp theo tên: ta mở giữa cuốn rồi loại một nửa mỗi lần. Em nghĩ ngôn ngữ của mình có sẵn cấu trúc nào như vậy?"
+ }
+]

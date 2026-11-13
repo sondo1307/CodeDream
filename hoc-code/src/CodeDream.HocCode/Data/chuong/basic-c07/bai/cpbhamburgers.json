@@ -1,0 +1,28 @@
+{
+ "id": "cpbhamburgers",
+ "tieuDe": "Hamburgers",
+ "moTaNgan": "Cô Ngát rất thích bánh mì kẹp thịt. Cô ấy đặc biệt yêu thích những chiếc bánh hamburger do chính tay mình l…",
+ "nhomTuoi": "",
+ "deBai": "Cô Ngát rất thích bánh mì kẹp thịt. Cô ấy đặc biệt yêu thích những chiếc bánh hamburger do chính tay mình làm. Cô Ngát cho rằng chỉ có ba nguyên liệu tốt để làm bánh mì kẹp thịt: bánh mì, xúc xích và pho mát. Cô ấy viết ra công thức món \"Hamburger siêu đỉnh cấp\" yêu thích của mình dưới dạng một chuỗi các chữ cái B (bánh mì), S (xúc xích), C (phô mai). Các thành phần trong công thức đi từ dưới lên trên, ví dụ: công thức BSCBS đại diện cho bánh hamburger trong đó các thành phần đi từ dưới lên trên là bánh mì, xúc xích, phô mai, bánh mì và xúc xích nữa.\n\nCô Ngát có n_b miếng bánh mì, n_s miếng xúc xích và n_c miếng pho mát trong bếp. Ngoài ra, cửa hàng gần đó có cả ba nguyên liệu, giá là p_b nghìn đồng cho một miếng bánh mì, p_s cho một miếng xúc xích và p_c cho một miếng pho mát.\n\n**Yêu cầu:** Bạn hãy tính xem cô Ngát có thể làm tối đa bao nhiêu chiếc hamburger? Biết cô Ngát có r nghìn đồng và cô ấy sẵn sàng mua nguyên liệu và không thể bẻ hay cắt bất kỳ miếng bánh mì, xúc xích hay pho mát nào, quán có số lượng không giới hạn từng nguyên liệu.\n\n### Đầu vào\n\n- Dòng đầu tiên của dữ liệu đầu vào chứa một chuỗi không trống mô tả công thức của \"Hamburger siêu đỉnh cấp\". Độ dài của chuỗi không vượt quá 100, chuỗi chỉ chứa các chữ cái B, S và C;\n- Dòng thứ hai chứa ba số nguyên n_b, n_s, n_c (1 ≤ n_b, n_s, n_c ≤ 100) là số miếng bánh mì, xúc xích và pho mát trên bếp của cô Ngát;\n- Dòng thứ ba chứa ba số nguyên p_b, p_s, p_c (1 ≤ p_b, p_s, p_c ≤ 100) là giá của một miếng bánh mì, xúc xích và pho mát trong cửa hàng;\n- Cuối cùng, dòng thứ tư chứa số nguyên r (1 ≤ r ≤ 10^12) là số tiền (nghìn đồng) mà cô Ngát có.\n\n### Đầu ra\n\nIn số lượng hamburger tối đa mà cô Ngát có thể làm được. Nếu cô ấy không thể làm được chiếc bánh hamburger nào, hãy in số 0.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "BBBSSC\n6 4 1\n1 2 3\n4\n",
+   "mongDoi": "2\n"
+  },
+  {
+   "dauVao": "BBC\n1 10 1\n1 10 1\n21\n",
+   "mongDoi": "7\n"
+  },
+  {
+   "dauVao": "BSC\n1 1 1\n1 1 3\n1000000000000\n",
+   "mongDoi": "200000000001\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 29,
+ "doKho": 1,
+ "maGoc": "CPBHAMBURGERS",
+ "soSanh": "token"
+}

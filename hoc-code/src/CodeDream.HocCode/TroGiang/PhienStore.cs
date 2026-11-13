@@ -10,6 +10,7 @@ public sealed class Phien
     public List<TinNhan> LichSu { get; } = [];
     public int SoLanGoiYThem { get; set; }
     public string? MaBaiNop { get; set; }
+    public DateTimeOffset? LanGoiYThemCuoi { get; set; }
     public Lock Khoa { get; } = new();
 }
 
@@ -17,6 +18,8 @@ public sealed class PhienStore(TimeProvider clock)
 {
     readonly ConcurrentDictionary<string, Phien> _phien = new();
     readonly ConcurrentDictionary<string, int> _demNgay = new();
+
+    public DateTimeOffset BayGio => clock.GetUtcNow();
 
     public Phien LayHoacTao(string hocVienId, string baiId) =>
         _phien.GetOrAdd($"{hocVienId}|{baiId}", _ => new Phien { BaiId = baiId });

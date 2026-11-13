@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: các đồng xu đầu là 2, 3, 5, rồi tiếp theo là tổng của ba đồng liền trước. Với X = 7 hay X = 10, em dùng được tối đa bao nhiêu đồng? Mỗi đồng xu chỉ có một cái, em đã tôn trọng điều đó chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra: mỗi đồng chỉ dùng **tối đa một lần** (có đúng 34 đồng). Ngoài ra khi không thể tạo đúng X thì phải in -1, và định dạng in \"Case #k: ...\" phải đúng từng ký tự. Giá trị đồng xu lớn nhanh, nhớ dùng kiểu 64 bit khi tính tổng."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quay lui là thử một lựa chọn, đi tiếp, rồi quay lại thử lựa chọn khác. Ví dụ bài khác: xếp An, Bình, Chi vào 3 ghế sao cho An không ngồi cạnh Bình; thử An ghế 1, Bình ghế 2 thì vi phạm, quay lại thử Bình ghế 3. Nếu đề hỏi \"cách tốt nhất\" thì phải so sánh kết quả của mọi nhánh, không dừng ở nhánh đầu tiên tìm được. Chương trình của em có giữ lại số đồng xu **nhiều nhất** qua mọi nhánh không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Có 34 đồng, mỗi đồng chọn hoặc không chọn, tức khoảng 2^34 tập con, và tới 1000 test. Em ước lượng số phép tính nếu thử hết các tập con xem sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "2^34 xấp xỉ 1,7×10^10, lặp cho mỗi test sẽ rất chậm. Em kiểm tra xem chương trình có đang thử mọi tổ hợp không, và có tính lại dãy giá trị các đồng xu cho mỗi test không (chỉ cần tính một lần)."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "**Cắt nhánh** là bỏ ngay những nhánh chắc chắn không thể thành công. Ví dụ bài khác: đi mê cung với tối đa 20 bước; nếu đã đi 15 bước mà đích còn cách 8 ô thì dù đi thế nào cũng không kịp, nên quay lại ngay thay vì đi tiếp. Em nghĩ xem trong bài của em, khi nào một nhánh chắc chắn không thể tạo đúng X để bỏ sớm?"
+ }
+]

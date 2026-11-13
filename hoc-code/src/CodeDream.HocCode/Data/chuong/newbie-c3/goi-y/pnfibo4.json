@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1, n = 2 và n = 4: số nào là số Fibonacci? Số 1 xuất hiện hai lần trong dãy, em có xử lý đúng không? Em tự liệt kê dãy Fibonacci rồi kiểm tra bằng tay nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm hay sai là kiểu số: n tới 10^15 nên cần kiểu nguyên 64 bit, các số Fibonacci cũng tăng rất nhanh. Ngoài ra em kiểm tra các số đầu dãy (1, 1, 2, 3) và in đúng chữ \"YES\" / \"NO\" viết hoa chưa? Em xem lại điều kiện dừng khi tạo dãy, dừng khi nào thì chắc chắn đã vượt n?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mỗi kiểu số có giới hạn: kiểu số nguyên 32 bit chỉ chứa tới khoảng 2,1 × 10^9. Ví dụ tính 3 mũ 25 (khoảng 8,5 × 10^11) bằng kiểu 32 bit sẽ bị tràn và ra một số lạ, có khi còn âm. Với n tới 10^15, em kiểm tra biến chứa n và các số Fibonacci đã là kiểu 64 bit (như long long / long) chưa, và phép so sánh với n có xét cả trường hợp bằng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^15. Nếu em thử từng số từ 1 đến n để xem có phải số Fibonacci không thì làm khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là vòng lặp chạy qua **từng số từ 1 đến n**: với n tới 10^15 là cả triệu tỉ lần, không thể kịp. Em kiểm tra xem vòng lặp của em đang đi theo giá trị n, hay chỉ đi qua những số thật sự cần xét?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Những dãy tăng nhanh có rất ít phần tử trong một khoảng lớn. Ví dụ bắt đầu từ 1 và nhân đôi liên tục, chỉ khoảng 50 lần là đã vượt 10^15. Vì vậy thay vì thử mọi số, ta có thể chỉ đi theo các phần tử của dãy. Em thử ước lượng xem dãy Fibonacci có bao nhiêu số không vượt quá 10^15?"
+ }
+]

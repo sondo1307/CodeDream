@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với a = 1, a = 16 và a = 49 xem mỗi số có đúng bao nhiêu ước. Chỉ cần nhìn các ước, em thấy loại số nào mới có đúng 3 ước? Số 16 có đúng 3 ước không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ hay sai. Một là điều kiện em dùng để nhận ra số có đúng 3 ước có thể **quá rộng** hoặc **quá hẹp**: em thử lại với 1, 16 và 49 nhé. Hai là tính căn bậc hai bằng số thực với a lên tới 10^12 có thể bị làm tròn lệch một đơn vị. Ba là kiểu số 32 bit không chứa nổi 10^12. Em kiểm tra cả ba chỗ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Các ước của một số luôn đi theo **cặp**. Ví dụ số 36: (1, 36), (2, 18), (3, 12), (4, 9) và (6, 6). Cặp cuối có hai số bằng nhau nên chỉ tính một ước, vì vậy 36 có 9 ước, một số lẻ. Còn 30 có các cặp (1, 30), (2, 15), (3, 10), (5, 6) nên có 8 ước. Em thử nghĩ: một số có đúng 3 ước thì các cặp ước của nó trông như thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10^5 số, mỗi số lên tới 10^12, nếu em thử chia từng số từ 1 đến a để đếm ước thì tổng số phép chia là bao nhiêu? Máy tính chạy được khoảng bao nhiêu phép trong 1 giây?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là kiểm tra tính nguyên tố hoặc đếm ước bằng cách thử chia từng số lên tới a (10^12) cho mỗi phần tử, lặp lại n = 10^5 lần. Ngay cả thử chia đến căn bậc hai của a cho từng số cũng rất nặng. Em có cần kiểm tra các số lớn như vậy không, hay có số nhỏ hơn nhiều cần kiểm tra?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Có thể lập sẵn bảng số nguyên tố một lần rồi tra nhiều lần. Ví dụ: để biết nhiều số nhỏ hơn 30 có nguyên tố không, em viết 2..30, gạch bội của 2, rồi bội của 3, rồi bội của 5, các số chưa bị gạch là nguyên tố; sau đó mỗi câu hỏi chỉ cần tra bảng. Bảng này cần lớn đến mức nào cho bài của em?"
+ }
+]

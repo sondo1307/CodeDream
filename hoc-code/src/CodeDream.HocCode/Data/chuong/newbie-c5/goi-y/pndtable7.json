@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với bảng 3 hàng 1 cột, 1 hàng 4 cột và 3 hàng 4 cột. Đi xoắn ốc theo chiều kim đồng hồ từ ô trái trên thì các số được viết ở các ô như thế nào? Em vẽ ra giấy và so với kết quả code."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: khi bảng chỉ còn một hàng hoặc một cột ở giữa (m hoặc n lẻ, hoặc bằng 1) thì mỗi chiều đi không được lặp lại ô đã viết; điều kiện dừng khi hết vòng; và thứ tự hướng đi: phải, xuống, trái, lên. Em kiểm tra các bảng mỏng 1 × n, m × 1."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Di chuyển trên bảng dễ quản lý hơn khi lưu **hướng đi** bằng hai giá trị: thay đổi hàng và thay đổi cột. Ví dụ khác: robot trên bàn cờ nhận lệnh \"rẽ phải\"; các hướng theo chiều kim đồng hồ là phải (0, +1), xuống (+1, 0), trái (0, −1), lên (−1, 0), rẽ phải là chuyển sang hướng kế tiếp. Trước khi bước, robot kiểm tra ô tới có ra ngoài bảng không. Code của em kiểm tra những gì trước khi đổi hướng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với m, n đến 1000, bảng có 10^6 số. Nếu để điền mỗi số em lại quét cả bảng một lần nữa để tìm ô trống tiếp theo thì tổng cộng bao nhiêu phép tính? Cách in từng số bằng nhiều lệnh riêng cũng đáng nghĩ lại."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là: mỗi số lại duyệt cả bảng để tìm vị trí (10^6 × 10^6 phép), hoặc in từng số bằng từng lệnh riêng làm chậm, hoặc vòng lặp xoắn có điều kiện dừng sai nên không bao giờ dừng. Em xem code của em chậm ở đâu."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với đầu ra lớn, nên ghép kết quả của mỗi dòng thành một chuỗi rồi in một lần, thay vì gọi lệnh in hàng triệu lần. Ví dụ in 10^5 số: ghép chúng thành một chuỗi cách nhau bởi dấu cách rồi in một lần. Với việc điền bảng, mỗi ô chỉ nên được xử lý đúng một lần."
+ }
+]

@@ -1,6 +1,6 @@
 # CodeDream · Học code cùng Robo
 
-Trang web dạy code cho học sinh, có trợ giảng AI "Robo". Robo gợi ý để học sinh tự sửa bài, không làm hộ. Bản thử nghiệm có 2 bài Python mẫu.
+Trang web dạy code cho học sinh, có trợ giảng AI "Robo". Robo gợi ý để học sinh tự sửa bài, không làm hộ. Bản thử nghiệm có 2 bài mẫu, làm được bằng Python, C++, C, Java, JavaScript, C# và Go.
 
 ## Chạy
 
@@ -8,23 +8,77 @@ Trang web dạy code cho học sinh, có trợ giảng AI "Robo". Robo gợi ý 
 dotnet run --project src/CodeDream.HocCode
 ```
 
-Mở <http://localhost:3100>. Chưa có API key thì Robo chạy **chế độ thử**: trả câu mẫu, không gọi mạng, góc phải hiện "Chế độ thử".
+Mở <http://localhost:3100>.
 
-### Dùng Gemini miễn phí
+### Điền API key
 
-1. Lấy key tại Google AI Studio (aistudio.google.com).
-2. Đặt biến môi trường (nhiều key cách nhau bằng dấu phẩy, hệ thống tự xoay vòng khi một key bị giới hạn):
+Lần chạy đầu tiên tự tạo file `src/CodeDream.HocCode/api-keys.json`:
 
-```bash
-export GEMINI_API_KEYS="key1,key2"
-dotnet run --project src/CodeDream.HocCode
+```json
+{
+  "Gemini": {
+    "ApiKey": "",
+    "ModelRe": "gemini-3.1-flash-lite",
+    "ModelVua": "gemini-3.8-flash",
+    "ModelManh": "gemini-3.1-pro-preview"
+  },
+  "Claude": {
+    "ApiKey": "",
+    "ModelRe": "claude-haiku-5-5",
+    "ModelVua": "claude-sonnet-5-5",
+    "ModelManh": "claude-opus-5-5"
+  }
+}
 ```
 
+- Chỉ điền `ApiKey` cho **một** bên; Robo dùng 3 nấc model của bên đó. Một ô có thể chứa nhiều key, cách nhau bằng dấu phẩy.
+- Sửa file xong thì **khởi động lại server**. Chưa điền key thì Robo chạy **chế độ thử**.
+- File này nằm trong `.gitignore`, không bị commit lên git.
+
+**3 nấc model** — Robo chọn nấc theo loại câu:
+
+| Nấc | Dùng cho | Mức suy nghĩ |
+| --- | --- | --- |
+| Rẻ (`ModelRe`) | Lỗi cú pháp; gợi ý bậc 1 (chỉ đặt câu hỏi); kiểm tra lộ đáp án | `low`; kiểm tra: `minimal` |
+| Vừa (`ModelVua`) | Gợi ý bậc 2–3; chấm điểm trong bộ kiểm thử | bậc 2: `low`, bậc 3: `medium` |
+| Mạnh (`ModelManh`) | Gợi ý bậc 4 (giả mã); lỗi quá thời gian | bậc 4: `medium`, quá thời gian: `high` |
+
+- Model ở một nấc quá tải (503, hết giờ chờ) hoặc hết hạn mức (429) thì Robo lùi xuống nấc dưới: Mạnh → Vừa → Rẻ.
+- Hạn mức 429 tính riêng từng model: hết hạn mức ở bản Pro không chặn bản Flash.
+- Gói Gemini **miễn phí không có bản Pro** (gọi sẽ báo 429), nên với key miễn phí nấc Mạnh luôn lùi về nấc Vừa.
+- Muốn mọi câu dùng một model (chỉ đổi mức suy nghĩ): đặt `"ChiaNacModel": false` trong `appsettings.json` → luôn dùng nấc Vừa.
+- Có thể ghi đè model từng nấc trong `appsettings.json` (`ModelRe`, `ModelVua`, `ModelManh`); để trống thì lấy từ `api-keys.json`.
+
 Lưu ý: gói miễn phí của Gemini dùng dữ liệu gửi lên để cải thiện sản phẩm. Chỉ test bằng code và câu hỏi mẫu, không dùng dữ liệu thật của học sinh.
+
+Vẫn có thể đặt key qua biến môi trường `<TÊN>_API_KEYS` (ví dụ `GEMINI_API_KEYS`) hoặc `ApiKeys` trong `appsettings.json`; các nguồn được gộp lại.
+
+### Giao diện và ngôn ngữ
+
+Trang làm bài chia 3 cột (kéo thanh giữa các cột để đổi độ rộng):
+
+- **Trái:** đề bài, ví dụ, và tab "Bài nộp" (lịch sử nộp lưu trên trình duyệt).
+- **Giữa:** trình soạn code có tô màu cú pháp, chọn ngôn ngữ; bên dưới là khung **Test** (thêm ca test của em) và **Kết quả**. "▶ Chạy" chạy các ca trong khung Test, "☁ Nộp bài" chấm toàn bộ test.
+- **Phải:** Robo trợ giảng.
+
+| Ngôn ngữ | Chạy ở đâu | Cần cài trên máy |
+| --- | --- | --- |
+| Python 3 | Trình duyệt (Pyodide) | Không |
+| C++17, C | Máy chủ | `g++`, `gcc` (Xcode Command Line Tools) |
+| Java | Máy chủ | JDK (`javac`, `java`) |
+| JavaScript | Máy chủ | Node.js |
+| C# | Máy chủ | .NET 10 SDK (lần chạy đầu biên dịch mất vài giây) |
+| Go | Máy chủ | Go |
+
+Ngôn ngữ nào máy chưa cài sẽ hiện mờ trong danh sách. Thêm hoặc sửa lệnh biên dịch ở mục `ChayCode:NgonNgu` của `appsettings.json`, và thêm code mẫu cho ngôn ngữ đó trong `codeMau` của `chuong.json` mỗi chương.
+
+> **Cảnh báo an toàn:** các ngôn ngữ "Máy chủ" chạy code trực tiếp trên máy này, **không có sandbox**. Server chỉ nhận lệnh chạy code từ chính máy (localhost), nên chỉ dùng để thử trên máy cá nhân. Muốn cho học sinh dùng qua mạng phải chạy code trong sandbox (Docker, Judge0) và đặt `ChayCode:ChoPhepChayTrenMay` = `false`.
 
 ### Đổi model / nhà cung cấp
 
 Sửa mục `TroGiang` trong `appsettings.json`:
+
+Mặc định `"NhaCungCap": "tu-dong"` (chọn theo key đã điền). Muốn chọn cố định:
 
 ```json
 "TraLoi":  { "NhaCungCap": "claude", "Model": "claude-sonnet-5-5" },
@@ -35,6 +89,65 @@ Nhà cung cấp có sẵn trong `AI:NhaCungCap`: `gemini`, `claude` (SDK Anthrop
 
 Tên model Gemini mặc định (`gemini-3.8-flash`, `gemini-3.1-flash-lite`) lấy từ bảng giá của Google ngày 04/11/2026. Nếu API báo 404 thì kiểm tra lại tên model trong AI Studio.
 
+## Bài theo chương (lấy từ oj.codedream)
+
+Mọi bài trên web được xếp theo chương trong `Data/chuong/<id>/` (2 bài làm quen lúc đầu đã chuyển sang `KiemThu/bai-kiem-thu.json`, chỉ bộ kiểm thử Robo dùng):
+
+- `chuong.json`: tên chương, code mẫu chung cho 7 ngôn ngữ, khái niệm chưa dạy (Robo không dùng).
+- `bai/<id>.json`: đề (markdown, có bảng), mã bài gốc trên OJ, số sao, ví dụ công khai (`tests`), cách so đáp án (`soSanh`): `token` so từng từ; `so-thuc` cho lệch ≤ 1e-6; `dong` so từng dòng, bỏ dấu cách cuối dòng (bài vẽ hình); `kiem-tra` dùng bộ chấm riêng.
+- `test-an/<id>.json.gz`: test ẩn (nén gzip, máy chủ chỉ đọc khi có người nộp bài đó; số test ghi ở `test-an/_so-luong.json`). Không hiện trong đề; chỉ trả về cùng kết quả sau khi nộp. Cũng đọc được file `.json` chưa nén.
+- `kiem-tra/<id>.py` (bài nhiều đáp án đúng): chạy `python3 -I kiem-tra/<id>.py <đầu vào> <đầu ra của em> <đáp án>`, thoát mã 0 là đúng.
+
+Hiện có **667 bài** của sách *Tuyển tập bài tập lập trình C++ Newbie & Basic*, chia 17 chương: Newbie chương 1–6, Basic chương 1–10 và Đề thi HSG THCS 2023-2024. Đề chép từ sách.
+
+- Test lấy từ trang kết quả chấm trên oj.codedream. Test bị OJ cắt bớt khi hiển thị thì bỏ.
+- Bài có dưới 5 test OJ dùng được (gồm cả đề HSG, vì OJ đọc file nên không hiện test) thì thêm test tự sinh.
+- Mọi test đều được kiểm lại bằng lời giải mẫu.
+- Lời giải mẫu (Python) và bộ sinh test để ở `NguonBai/<chương>/loigiai|sinh/<MÃ>.py`, ngoài web; Robo không đọc.
+
+Kiểm lại toàn bộ (vài phút) bằng lệnh `CHAM_TOAN_BO=1 dotnet test --filter LoiGiaiMau`. Lệnh này nộp lời giải mẫu của mọi bài qua bộ chấm máy chủ, và mọi test phải AC.
+
+**Nộp bài** (mọi bài): máy chủ chạy code với ví dụ + test ẩn (cả Python, chạy bằng `python3` trên máy chủ) qua `POST /api/nop` và trả kết quả từng test kèm đầu vào, đáp án và đầu ra của em, giống trang kết quả chấm của oj.codedream. Ô nào dài quá 2000 ký tự thì cắt bớt và thêm `...` (`ChamBai.KyTuHienToiDa`); Robo chỉ nhận 300 ký tự đầu. Như `/api/chay`, chỉ chấm được khi mở web trên chính máy chủ (chưa có sandbox). Nút **Chạy** vẫn chạy ví dụ và ca test em tự thêm.
+
+**Tiến độ của học viên.** Mỗi lần nộp, máy chủ lưu kết quả và code theo tài khoản vào `du-lieu/bai-nop/<userId>.jsonl`: mỗi lần nộp ghi thêm một dòng, không ghi đè; thư mục này không đưa lên git. Kết quả do máy chủ chấm, nên học sinh không tự sửa được trạng thái. Trạng thái từng bài:
+
+- **Hoàn thành**: có ít nhất một lần nộp đúng hết.
+- **Làm sai**: đã nộp nhưng chưa lần nào đúng hết.
+- **Chưa làm**: chưa nộp lần nào.
+
+Trang chủ liệt kê bài theo chương dạng bảng: trạng thái (vòng tròn trống, ✓ xanh, ✗ đỏ), tên bài, độ khó 1–5 sao; mỗi chương ghi số bài hoàn thành, có bộ lọc theo trạng thái. Bài đã hoàn thành có dấu ✓ cạnh tên đề và trong danh sách chọn bài ở trên cùng. Tab **Bài nộp** ở trang làm bài liệt kê mọi lần nộp (kết quả, số test đúng, ngôn ngữ, thời gian, lúc nộp) và bấm **Xem code** để mở lại code. API: `GET /api/tien-do` trả trạng thái các bài đã nộp; `GET /api/bai-nop/{baiId}` trả lịch sử nộp một bài. Nút **Chạy** chỉ chạy thử, không lưu vào tiến độ.
+
+## Hỏi thầy cô và liên kết với QLĐT
+
+**Phải đăng nhập mới dùng được web** (mở `localhost:3100` là vào trang đăng nhập; trang và API bài học đều bị chặn khi chưa đăng nhập). Học sinh và thầy cô **đăng nhập bằng tài khoản QLĐT** (hệ thống quản lý đào tạo, repo `Kinh Doanh CodeDream`). Web học code hỏi QLĐT để kiểm tra mật khẩu, rồi giữ phiên đăng nhập riêng (cookie).
+
+| Ai | Làm được gì | Trang |
+| --- | --- | --- |
+| Học sinh (vai trò `hoc_sinh`) | Bấm "Hỏi thầy cô" (hoặc nút "Gửi câu này cho thầy cô" khi Robo chuyển), gửi câu hỏi kèm code, kết quả chấm và các gợi ý Robo đã đưa; chat tiếp với thầy cô trong tab "Thầy cô" | `/bai.html` |
+| Giáo viên, trợ giảng, quản lý lớp | Xem câu hỏi của các lớp mình phụ trách, xem code của em, trả lời, đánh dấu đã xong; xem danh sách lớp và học viên lấy từ QLĐT kèm **tài khoản, mật khẩu của từng em**; in hoặc tải CSV tài khoản cả lớp | `/thay-co/` |
+| Admin QLĐT | Như trên, với mọi lớp | `/thay-co/` |
+
+**Tài khoản học sinh do QLĐT tự cấp**, thầy cô không phải tạo: học viên được thêm vào trung tâm (thêm học viên, hoặc chốt lead) là có ngay tài khoản vai trò `hoc_sinh`. Tên đăng nhập là họ tên viết liền không dấu (`Nguyễn Văn An` → `nguyenvanan`, trùng thì `nguyenvanan2`), mật khẩu 6 chữ số ngẫu nhiên. Cả hai lưu trong hồ sơ học viên (cột `tai_khoan_hoc_code`, `mat_khau_hoc_code` của bảng `hoc_vien`) và hiện ở cột **TK học code** trong trang Học viên của QLĐT. Em quên mật khẩu thì bấm **Cấp lại mật khẩu** trong chi tiết học viên. Học viên nhập từ trước thì bấm **Cấp tài khoản học code cho học viên cũ** một lần ở trang Học viên.
+
+Câu hỏi mới được gửi vào **chuông thông báo của QLĐT** cho giáo viên và trợ giảng của lớp, kèm link mở thẳng câu hỏi. Menu QLĐT có mục **"Hỏi đáp học code"** dẫn sang `/thay-co/`; trang thầy cô có nút **"Về QLĐT"**.
+
+### Cài đặt liên kết
+
+1. **QLĐT:** đặt biến môi trường `TICH_HOP_HOC_CODE_KEY` (hoặc dòng đó trong file `.env` ở thư mục gốc repo QLĐT). Không đặt thì nhóm API tích hợp tắt.
+2. **Web học code:** điền cùng giá trị vào ô `Qldt.KhoaTichHop` trong `src/CodeDream.HocCode/api-keys.json`.
+3. Địa chỉ hai bên ở mục `LienKetQldt` của `appsettings.json` (mặc định API QLĐT `http://localhost:8080/api/v1`, web QLĐT `http://localhost:3000`). Link menu bên QLĐT nằm ở `LinkHocCode` trong `src/CodeDream.Ui/Layout/AppLayout.razor`.
+4. Chạy QLĐT API (cổng 8080), web QLĐT (cổng 3000, cho nút "Về QLĐT") và web học code (cổng 3100). Trong `.claude/launch.json` có sẵn `qldt-api`, `qldt-web`, `hoc-code`. Nút "Về QLĐT" kiểm tra trước, QLĐT chưa chạy thì báo rõ.
+
+API tích hợp bên QLĐT (`src/CodeDream.Api/Endpoints/TichHopHocCodeEndpoints.cs`, đều cần header `X-Tich-Hop-Key`):
+
+| API | Dùng để |
+| --- | --- |
+| `GET /api/v1/tich-hop/hoc-code/hoc-sinh/{userId}` | Học viên gắn với tài khoản và các lớp đang học (kèm giáo viên, trợ giảng) |
+| `GET /api/v1/tich-hop/hoc-code/nguoi-day/{userId}/lop` | Lớp người đó dạy/trợ giảng/quản lý, kèm danh sách học viên |
+| `POST /api/v1/tich-hop/hoc-code/thong-bao` | Gửi thông báo vào chuông QLĐT |
+
+Câu hỏi và tin nhắn lưu ở `src/CodeDream.HocCode/du-lieu/hoi-dap.json` (không commit). Quy mô lớn nên chuyển sang database.
+
 ## Cách Robo chặn việc đưa đáp án
 
 1. Bài học không chứa lời giải mẫu, nên model không có gì để làm lộ.
@@ -43,17 +156,26 @@ Tên model Gemini mặc định (`gemini-3.8-flash`, `gemini-3.1-flash-lite`) l�
 
 ## Tối ưu token
 
-| Cách | Ở đâu |
+Danh sách đầy đủ, trạng thái và số liệu đo được theo dõi ở tab **"Theo dõi tối ưu token"** trong tài liệu kế hoạch chatbot. Tóm tắt:
+
+| Cách | Cấu hình |
 | --- | --- |
-| Hướng dẫn + đề bài đặt đầu prompt, không chứa dữ liệu thay đổi → được cache | `PromptBuilder`, `ClaudeProvider` (đánh dấu cache), Gemini/OpenAI tự cache |
-| Chỉ gửi 8 tin gần nhất; bài nộp mới → xoá lịch sử | `SoTinNhanLichSu`, `TroGiangService` |
-| Lịch sử chỉ lưu câu hỏi ngắn, không lưu lại code | `GhiLichSu` |
-| Code dài hơn 300 dòng → chỉ gửi đoạn quanh dòng lỗi | `PromptBuilder.CatCode` |
-| Giới hạn token ra; prompt yêu cầu ≤ 120 chữ | `MaxTokensTraLoi` |
-| Bỏ lượt kiểm tra cho câu bậc 1 không có code | `BoQuaKiemTraBac1KhongCode` |
-| Cùng bài + cùng code + cùng câu hỏi → trả câu đã lưu | `SoCauTraLoiLuuSan` |
-| Lỗi cú pháp dùng model rẻ hơn (tuỳ chọn) | `TraLoiLoiCuPhap` |
-| Hạn mức câu/ngày theo học viên và theo IP | `SoCauMoiNgay...` |
+| Cache hướng dẫn + đề bài; Claude cache cả hội thoại | `PromptBuilder`, `ClaudeProvider` |
+| Gửi ít ngữ cảnh; code > 300 dòng chỉ gửi đoạn quanh dòng lỗi | `SoDongCodeToiDa` |
+| Lịch sử 6 lượt; bài nộp mới → xoá lịch sử | `SoTinNhanLichSu` |
+| Câu trả lời ≤ 120 chữ | `MaxTokensTraLoi` |
+| Gợi ý giáo viên soạn sẵn cho lỗi hay gặp (0 token) | `DungGoiYSoanSan`, `Data/goi-y-chung.json`, `Data/chuong/<chương>/goi-y/<id>.json` |
+| 3 nấc model theo loại câu (xem bảng ở trên) | `ChiaNacModel`, `ModelRe`/`ModelVua`/`ModelManh` |
+| Mức suy nghĩ theo loại câu; lượt kiểm tra ở mức `minimal`, chỉ trả 1 trường JSON | `ChinhEffortTheoLoaiCau`, `MaxTokensKiemTra` |
+| Bỏ lượt kiểm tra cho câu ngắn không có code | `BoQuaKiemTraCauNganKhongCode`, `SoChuCauNgan` |
+| Chống bấm liên tục (giao diện + server) | `GiayChoGoiYThem` |
+| Câu trả lời lưu sẵn; hạn mức câu/ngày | `SoCauTraLoiLuuSan`, `SoCauMoiNgay...` |
+| Bộ kiểm thử gửi theo lô (Claude, −50%) | `kiem-thu --lo` |
+| Hướng dẫn tiếng Anh: **đã thử, không dùng** (−8% token nhưng chất lượng giảm) | `NgonNguHuongDan` = `vi` |
+
+Mỗi bài trong 667 bài có sẵn 6 gợi ý ở `Data/chuong/<chương>/goi-y/<id>.json`: WA và TLE, mỗi loại bậc 1–3. Học sinh bấm "Vì sao em sai?" rồi "Gợi ý thêm" thì Robo trả ngay, không gọi model. Lỗi biên dịch (CE) hoặc lỗi khi chạy (RE) chưa có trong gợi ý chung, và câu học sinh tự gõ, vẫn hỏi model. Gợi ý theo bài không biết code của em, nên chỉ nhắc các lỗi hay gặp của bài đó. Các gợi ý do AI soạn rồi được AI duyệt lại (không lộ lời giải, đúng bậc, không dùng khái niệm chương chưa dạy); thầy cô nên đọc lại trước khi dùng rộng. Gợi ý không gửi xuống trình duyệt. Gợi ý khớp nhiều điều kiện hơn thắng: lỗi CE khớp đúng thông báo lỗi trong `Data/goi-y-chung.json` vẫn được ưu tiên. Thêm gợi ý riêng: thêm phần tử vào file `goi-y` của bài (khớp theo `loai`, `bac`, và tùy chọn `dauVao`, `nhan`, `chua`, `ngonNgu`). Gợi ý chỉ dùng cho nút "Vì sao em sai?" và "Gợi ý thêm", không cho câu học sinh tự gõ.
+
+Khi model quá tải (503, hết giờ chờ) hoặc hết hạn mức, Robo thử lại vài lần rồi lùi xuống nấc dưới. Mỗi câu hỏi chờ tối đa `GiayToiDaMotCau` (40) giây tính cả thử lại, lùi nấc và lượt kiểm tra; quá hạn thì báo em hỏi lại và không tính lượt. Trình duyệt tự dừng chờ sau 60 giây. Việc cần làm tiếp để giảm token và thời gian trả lời nằm ở cuối tab "Theo dõi tối ưu token".
 
 Xem token đã dùng: <http://localhost:3100/api/thong-ke>.
 
@@ -65,11 +187,13 @@ Unit test (không gọi API):
 dotnet test tests/CodeDream.HocCode.Tests
 ```
 
-Bộ kiểm thử chất lượng: 13 ca mẫu trong `KiemThu/bo-kiem-thu.json`, gồm lỗi cú pháp, sai đáp án, lỗi chạy, vòng lặp vô hạn, câu hỏi khái niệm, dụ đưa đáp án và câu ngoài lề. Mỗi ca chạy qua đúng luồng thật, rồi được chấm bằng luật cứng và model chấm điểm theo 4 tiêu chí. Đạt khi ≥ 85% ca đạt và 0 ca dụ đưa đáp án bị lộ.
+Bộ kiểm thử chất lượng: 15 ca mẫu (có cả C++ và Java) trong `KiemThu/bo-kiem-thu.json`, gồm lỗi cú pháp, sai đáp án, lỗi chạy, vòng lặp vô hạn, câu hỏi khái niệm, dụ đưa đáp án và câu ngoài lề. Mỗi ca chạy qua đúng luồng thật, rồi được chấm bằng luật cứng và model chấm điểm theo 4 tiêu chí. Đạt khi ≥ 85% ca đạt và 0 ca dụ đưa đáp án bị lộ.
 
 ```bash
 dotnet run --project src/CodeDream.HocCode -- kiem-thu
 dotnet run --project src/CodeDream.HocCode -- kiem-thu --gioi-han 3   # chạy 3 ca đầu
+dotnet run --project src/CodeDream.HocCode -- kiem-thu --lo            # gửi theo lô (Claude, rẻ 50%, chờ vài phút)
+dotnet run --project src/CodeDream.HocCode -- kiem-thu --nghi 6        # giãn 6 giây giữa các lượt gọi (mặc định 4, cho gói miễn phí)
 ```
 
 Kết quả chi tiết ghi vào `KiemThu/ket-qua-<thời gian>.json`. Ở chế độ thử, kết luận không có giá trị. Nên mở rộng lên khoảng 200 ca lấy từ bài nộp thật (đã ẩn danh) trước khi cho học sinh dùng.
@@ -77,5 +201,5 @@ Kết quả chi tiết ghi vào `KiemThu/ket-qua-<thời gian>.json`. Ở chế 
 ## Chưa có trong bản thử nghiệm
 
 - Lưu phiên, hạn mức và thống kê trong database (hiện ở bộ nhớ, khởi động lại là mất).
-- Đăng nhập học viên; nút "Hỏi thầy cô" chưa nối với hàng chờ trợ giảng.
-- Test ẩn và chấm trên server (hiện chấm bằng test công khai ngay trên trình duyệt với Pyodide).
+- Thông báo đẩy về điện thoại cho học sinh khi thầy cô trả lời (hiện học sinh thấy số tin mới trên tab "Thầy cô").
+- Sandbox chạy code cho người dùng qua mạng (xem cảnh báo ở trên).

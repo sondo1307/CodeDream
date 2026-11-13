@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1 và với các khách đứng thẳng hàng trên một đường. Mỗi robot có phải đi theo thứ tự khách đến không? Khoảng cách tổng là số thực, em đã làm tròn xuống như đề yêu cầu chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng ngờ: cách phân công (chọn người phục vụ khách i theo cách tham lam, như gán cho robot đang gần hơn, sẽ sai vì ảnh hưởng đến các khách sau), và việc làm tròn: phải cộng tổng số thực trước rồi mới làm tròn xuống, không làm tròn từng đoạn. Em kiểm tra hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy hoạch động cần chọn **trạng thái đủ thông tin** để tính tiếp. Ví dụ leo cầu thang mỗi bước 1 hoặc 2 bậc, nhưng không được bước 2 bậc hai lần liền: chỉ biết \"đang ở bậc i\" là chưa đủ, phải nhớ thêm bước vừa rồi là 1 hay 2. Em tự hỏi: sau khi đã phục vụ xong một số khách, cần biết những gì về hai robot để tính tiếp cho các khách sau?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 500. Nếu em thử mọi cách chia khách cho hai robot thì số cách là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Mỗi khách có hai lựa chọn robot nên có 2^500 cách, không thể vét cạn. Em xem chương trình có thử tất cả các cách phân công hoặc dùng đệ quy không lưu kết quả không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động tránh tính lặp: ví dụ tính số Fibonacci thứ 40 bằng đệ quy thuần mất hàng trăm triệu bước vì tính lại nhiều lần; nếu lưu kết quả vào bảng thì chỉ 40 bước. Thời gian chạy xấp xỉ bằng số trạng thái nhân với số cách chuyển từ mỗi trạng thái. Em thử đếm xem cách đặt trạng thái của em có bao nhiêu trạng thái với n = 500?"
+ }
+]

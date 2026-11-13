@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử N = 1 (không có khoảng cách nào) và N = 2. Với N = 3 và các khoảng cách 1 và 100, em nối thế nào để tổng dây ngắn nhất? Hãy tự tính tay rồi so với code."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đề yêu cầu mỗi máy phải được nối với ít nhất một máy khác, không máy nào bị bỏ lẻ loi; một máy có thể nối với cả hai máy hai bên. Nếu code chỉ ghép cố định các cặp (1,2), (3,4)... thì sai khi N lẻ hoặc chưa tối ưu, còn nối hết mọi đoạn thì tốn dây. Em thử N = 4 với khoảng cách 1, 100, 1 xem đáp án là bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **quy hoạch động**: giá trị ở vị trí i phụ thuộc vào vài vị trí trước đó. Ví dụ ở bài khác: leo cầu thang n bậc, mỗi lần bước 1 hoặc 2 bậc, đếm số cách: cách tới bậc i bằng tổng các cách tới bậc i−1 và i−2. Em thử nghĩ: với bài nối máy, \"bài toán nhỏ hơn\" là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tối đa 25000. Nếu em thử mọi cách ghép đôi (đệ quy, thử tất cả) thì số cách tăng thế nào theo N?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Duyệt hết các cách ghép (vét cạn) có số cách tăng rất nhanh theo N, chỉ chạy được với N rất nhỏ. Hoặc em đang tính lại cùng một bài toán con nhiều lần."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật cần dùng là **quy hoạch động**: lưu đáp án tốt nhất của các bài toán nhỏ để dùng lại. Ví dụ ở bài khác: trả s đồng bằng ít tờ nhất với các tờ 1, 3, 4 đồng: gọi f[s] là số tờ ít nhất cho s đồng, f[s] tính từ f[s−1], f[s−3], f[s−4], mỗi giá trị chỉ tính một lần. Em thử đặt f[i] cho bài này nghĩa là gì?"
+ }
+]

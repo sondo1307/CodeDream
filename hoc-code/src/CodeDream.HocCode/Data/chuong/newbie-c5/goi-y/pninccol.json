@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với m = 1 (chỉ một hàng) và một cột có hai số bằng nhau. Mỗi cột có được tính là tăng dần không? Chương trình của em in ra gì? Em hiểu \"tăng dần\" là không giảm (bằng nhau vẫn được) chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: (1) tăng dần ở đây là không giảm nên hai số bằng nhau vẫn được chấp nhận; so sánh bằng \"<\" thay vì \"<=\" là sai; (2) cần kiểm tra theo từng cột (từ trên xuống dưới), không phải theo hàng; (3) khi m = 1 mọi cột đều hợp lệ. Em kiểm tra ba điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Trên bảng hai chiều, đi theo **cột** nghĩa là giữ cột cố định và thay đổi hàng. Ví dụ khác: bảng chỗ ngồi 3 hàng 4 cột, muốn biết tổng số bạn đeo kính ở cột 2 thì xem ô (hàng 1, cột 2), (hàng 2, cột 2), (hàng 3, cột 2). Lỗi hay gặp là đổi nhầm chỉ số hàng và cột, nhất là khi số hàng khác số cột. Em thử bảng 2 hàng 3 cột để kiểm tra code đọc và duyệt đúng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng tới 1000 × 1000 = 10^6 ô. Em đếm xem chương trình em xét mỗi ô bao nhiêu lần? Nếu với mỗi cột lại duyệt cả bảng thì tổng là bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là với mỗi cột lại xét lại toàn bộ bảng hoặc so sánh mọi cặp hàng trong cột (cỡ m bình phương mỗi cột, tức 10^9 tổng cộng). Ngoài ra đọc 10^6 số bằng cách chậm cũng đáng nghi. Em kiểm tra nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Để không bị chậm với 10^6 số, mỗi ô chỉ nên được xét một vài lần và **đọc dữ liệu nhanh**. Ví dụ khác: đếm số ngày nhiệt độ cao hơn hôm trước trong 10^6 ngày chỉ cần một lượt đi qua, mỗi ngày so một lần. Về đọc dữ liệu, nhiều ngôn ngữ có cách đọc cả đầu vào một lần, nhanh hơn hẳn đọc từng số. Em kiểm tra cả hai chỗ này trong code của mình nhé?"
+ }
+]

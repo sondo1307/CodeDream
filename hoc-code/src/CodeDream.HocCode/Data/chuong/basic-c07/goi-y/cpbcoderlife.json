@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 với k = 10, và n lớn như 10^9 với k = 2. Chương trình của em cho kết quả gì, có chạy nhanh và đúng không? Em tự tính tay trường hợp nhỏ rồi so sánh nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là phần **tìm kiếm**: khoảng đáp án ban đầu có chứa chắc chắn đáp án không (v = n luôn đủ), điều kiện là 'ít nhất n' (lớn hơn hoặc bằng) chứ không phải lớn hơn, và cách thu hẹp khoảng có bị lệch một đơn vị hay lặp mãi không. Nếu em tính k^x bằng số thực thì cũng dễ sai làm tròn. Em kiểm tra từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một tính chất quan trọng: nếu v càng lớn thì tổng số dòng viết được càng không giảm. Ví dụ với bài 'chọn nhiệt độ nhỏ nhất để đủ nước sôi', nếu nhiệt độ x đã đủ thì mọi nhiệt độ lớn hơn x cũng đủ. Với tính chất đó ta có thể thu hẹp khoảng đáp án thay vì thử từng giá trị. Em thử nghĩ cách tìm điểm 'chuyển' từ không đủ sang đủ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^9, nếu em thử v = 1, 2, 3, ... lần lượt đến khi đủ, thì ở trường hợp xấu nhất em thử bao nhiêu giá trị?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Vòng lặp thử từng giá trị v từ 1 trở đi có thể chạy cỡ n lần, mà n tới 10^9, và mỗi lần còn tính thêm một chuỗi các bước chia. Em xem có vòng lặp nào chạy theo n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi đáp án nằm trong một khoảng và có tính 'đơn điệu', ta dùng tìm kiếm nhị phân: mỗi lần thử giá trị ở giữa rồi loại bỏ một nửa khoảng. Ví dụ: đoán số từ 1 đến 1000, mỗi lần hỏi 'lớn hơn hay nhỏ hơn' chỉ cần khoảng 10 lần. Em thử áp dụng cho việc đoán v."
+ }
+]

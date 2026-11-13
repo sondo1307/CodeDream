@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy 1 1 1 và dãy 2 4 6: có tồn tại bộ ba thỏa mãn không, và vì sao? Ba phần tử phân biệt có nghĩa là gì khi công sai phải lớn hơn 0? Kết quả em tính tay có khớp với chương trình không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm dễ sai là yêu cầu \"nhỏ nhất theo thứ tự từ điển\": nó so sánh theo giá trị a[i], a[j], a[k], không phải theo vị trí trong dãy. Ngoài ra các số bằng nhau lặp lại thì công sai bằng 0, không hợp lệ. Dãy không có thứ tự sẵn và có thể có số âm, số lớn tới 2 × 10^9. Em kiểm tra các điểm này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Thứ tự từ điển so sánh **phần tử đầu trước**, bằng nhau mới so phần tử tiếp theo, giống tra từ trong từ điển. Ví dụ bộ (2, 9, 9) nhỏ hơn bộ (3, 0, 0) vì 2 < 3. Nếu xét các ứng viên theo đúng thứ tự giá trị tăng dần, ứng viên hợp lệ gặp đầu tiên là nhỏ nhất. Chú ý hiệu hoặc hai lần một số cỡ 2 × 10^9 sẽ vượt 32 bit. Em kiểm tra thứ tự duyệt và kiểu số nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tối đa 5000. Nếu em thử mọi bộ ba i, j, k thì làm khoảng bao nhiêu phép tính? Em tính n^3 xem có nhanh được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là **ba vòng lặp lồng nhau** thử mọi bộ ba: với n = 5000 là khoảng 2 × 10^10 bộ (dù chỉ xét i < j < k), quá chậm. Em xem code của em có đang thử cả ba phần tử một cách độc lập không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Muốn **kiểm tra nhanh một giá trị có trong dãy không**, ta sắp xếp rồi tìm nhị phân, hoặc dùng tập hợp (set). Ví dụ danh sách 10^5 số điện thoại đã sắp xếp: tra một số chỉ mất khoảng 17 bước so sánh, thay vì đọc cả danh sách. Em nghĩ xem trong bài, có phần tử nào mà em có thể tra thay vì thử hết không?"
+ }
+]

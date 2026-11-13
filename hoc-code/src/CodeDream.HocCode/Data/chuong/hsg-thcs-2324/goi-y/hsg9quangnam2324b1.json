@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử N = 1000 với Q = 2, và N = 7 với Q = 2. Các chữ số trùng nhau được tính thế nào, và nếu không có chữ số nhỏ thứ Q thì in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra ba chỗ: (1) mỗi **giá trị** chữ số chỉ tính một lần (đề ghi chú rõ); (2) chữ số 0 và 1 **không** phải nguyên tố; (3) N tới 5×10^17 không vừa kiểu số nguyên 32 bit. Khi không có chữ số thì chỉ in -1, không in thêm Yes/No. Em xem lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đếm **giá trị khác nhau** khác với đếm số phần tử. Ví dụ khác: giỏ có táo, cam, táo, chuối, cam: có 5 quả nhưng chỉ 3 **loại** quả. Câu \"loại nhỏ thứ 2\" chỉ có nghĩa khi xét các loại, không xét từng quả. Còn chữ số nguyên tố: chữ số chỉ từ 0 đến 9, em thử liệt kê xem những chữ số nào là số nguyên tố? Em xem code đã xét chữ số trùng nhau đúng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số N chỉ có tối đa 18 chữ số. Vòng lặp tách các chữ số của em chạy bao nhiêu lần, và nó có chắc chắn dừng lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem vòng lặp tách chữ số có đang \"bỏ chữ số cuối\" sau mỗi lần không, và điều kiện dừng có đúng khi N về 0 không. Em có đang kiểm tra nguyên tố bằng cách chạy tới giá trị rất lớn (như cả N) thay vì chỉ kiểm tra **chữ số** không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tách chữ số của 305: lấy chữ số cuối (5) bằng phép chia lấy dư cho 10, rồi bỏ nó bằng phép chia nguyên cho 10, lặp lại đến khi số về 0. Nếu quên bước bỏ, số không bao giờ về 0 và chương trình chạy mãi. Còn nếu đọc N như một chuỗi thì duyệt từng ký tự. Em đang làm theo cách nào?"
+ }
+]

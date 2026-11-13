@@ -1,0 +1,24 @@
+{
+ "id": "cpbariseq",
+ "tieuDe": "Dãy cấp số cộng",
+ "moTaNgan": "Cho dãy A gồm n phần tử số nguyên.",
+ "nhomTuoi": "",
+ "deBai": "Cho dãy A gồm n phần tử số nguyên.\n\nTa gọi dãy con của dãy đã cho là dãy thu được bởi việc xoá khỏi dãy đã cho một số số hạng của nó và giữ nguyên thứ tự của các số hạng còn lại. Bản thân dãy đã cho cũng coi là dãy con của chính nó.\n\n**Yêu cầu:** Trong số các dãy con của dãy đã cho lập thành một cấp số cộng với công sai d, hãy tìm một dãy con gồm nhiều phần tử nhất, hoặc thông báo là dãy đã cho không chứa dãy con như vậy.\n\n### Đầu vào\n- Dòng đầu là số n (1 ≤ n ≤ 500);\n- Dòng thứ hai chứa các phần tử của dãy số A (|Ai| ≤ 10^9).\n\n### Đầu ra\nGhi ra hai số m và d trong đó m là số lượng phần tử, d là công sai của dãy con đã tìm được. Nếu không có dãy con ghi ra số 0. Nếu có nhiều dãy con cùng độ dài lớn nhất, ghi ra công sai nhỏ nhất.\n\n### Ghi chú\nTheo ví dụ, dãy con cấp số cộng cần có ít nhất 3 phần tử (dãy 1 2 7 cho kết quả 0).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "10\n3 9 8 13 15 18 23 21 23 27\n",
+   "mongDoi": "5 5\n"
+  },
+  {
+   "dauVao": "3\n1 2 7\n",
+   "mongDoi": "0\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 2,
+ "maGoc": "CPBARISEQ",
+ "soSanh": "token"
+}

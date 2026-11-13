@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với N = 3, K = 2 và dãy -5 -1 -2. Có bắt buộc phải di chuyển không, hay có thể dừng ngay ở ô 0 với 0 điểm? Khi mọi giá trị đều âm, đáp án nên là gì? Ô nào em được phép nhảy tới từ ô 0?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều dễ quên: người chơi có thể dừng bất cứ lúc nào, kể cả không đi nên đáp án không nhỏ hơn 0; và mỗi nước đi phải sang phải từ 1 đến K bước, có thể nhảy qua ô có số âm để tránh trừ điểm. Nhiều bạn cũng nhầm chỉ số ô (ô 0 là ô xuất phát, không nằm trong dãy). Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy hoạch động: kết quả tại một vị trí được tính từ kết quả của các vị trí trước đó. Ví dụ khác: đếm số cách lát hành lang dài n ô bằng gạch dài 1 ô hoặc 3 ô: số cách cho hành lang dài i bằng số cách cho i − 1 cộng số cách cho i − 3. Em thử nghĩ: ở bài của em, có thể đến ô i từ những ô nào, và cần nhớ gì cho mỗi ô?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mỗi nước đi có tối đa K lựa chọn (K ≤ 10), dãy dài N ≤ 10 000. Nếu em thử mọi chuỗi các bước đi có thể bằng đệ quy thì số cách xấu nhất cỡ bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là đệ quy thử mọi đường đi: mỗi ô có tới K lựa chọn nên tổng số đường đi tăng theo K^N, rất lớn. Nhưng kết quả tốt nhất tại một ô chỉ phụ thuộc vào vài ô trước, em có lưu lại để dùng lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động: lưu kết quả cho từng vị trí, mỗi vị trí chỉ tính một lần. Ví dụ khác: đổi số tiền 11 bằng ít đồng nhất với các mệnh giá 1, 5, 6: ghi số đồng ít nhất cho mọi số tiền từ 0 đến 11, mỗi số tiền chỉ xét 3 mệnh giá, tổng cỡ 11 × 3 phép thay vì thử mọi tổ hợp. Em thử ước lượng: bài của em có N vị trí, mỗi vị trí xét bao nhiêu lựa chọn?"
+ }
+]

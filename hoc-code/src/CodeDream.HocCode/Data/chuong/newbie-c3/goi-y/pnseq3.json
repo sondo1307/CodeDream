@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với k = 3 và dãy 0 3 -6 4 9 hoặc 5 7 (không có số nào chia hết): kết quả là gì? Số 0 và số âm có chia hết cho k không, và nếu không có số nào chia hết thì in ra mấy?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là: số 0 chia hết cho mọi k; số âm chia hết khi dư bằng 0 (cẩn thận phép chia dư với số âm); trường hợp không có phần tử nào chia hết thì kết quả là 0; và \"đoạn con\" là các phần tử **liên tiếp**. Em kiểm tra các điểm này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác về chia dư với số âm: −7 chia 3, C++ cho dư −1 còn Python cho dư 2. Kiểm tra chia hết bằng \"dư bằng 0\" thì cả hai đều đúng, nhưng nếu em kiểm tra \"dư bằng 1\" hay \"dư lớn hơn 0\" thì có thể sai với số âm. Em xem điều kiện chia hết trong code của mình viết thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em thử mọi đoạn (L, R) rồi kiểm tra từng phần tử trong đoạn thì làm khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em có đang dùng hai hay ba vòng lặp lồng nhau để thử mọi đoạn không? Với n = 10^5, hai vòng lặp lồng nhau đã là 10^10 phép tính. Có cách nào chỉ duyệt dãy đúng một lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhiều bài chỉ cần đi qua dữ liệu một lần và nhớ vài thông tin \"tính đến giờ\". Ví dụ tìm điểm cao nhất lớp: không cần so mỗi bạn với mọi bạn khác, chỉ giữ một biến \"cao nhất đến giờ\" và cập nhật khi đọc từng bạn. Em nghĩ xem bài này cần nhớ những thông tin gì khi đi qua từng số?"
+ }
+]

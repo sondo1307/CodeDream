@@ -1,0 +1,20 @@
+{
+ "id": "hsg9hanoi2324b4",
+ "tieuDe": "Hà Nội · Bài IV: Thử thách robot",
+ "moTaNgan": "Có một bản đồ dạng lưới ô vuông gồm N dòng và M cột, các dòng đánh số từ trên xuống dưới, từ 1 đến N; các c…",
+ "nhomTuoi": "",
+ "deBai": "Có một bản đồ dạng lưới ô vuông gồm N dòng và M cột, các dòng đánh số từ trên xuống dưới, từ 1 đến N; các cột đánh số từ trái sang phải, từ 1 đến M; ô ở dòng thứ i và cột thứ j được gọi là ô (i, j) và có giá trị là A(i, j).\n\nRobot đang ở ô (1, 1), cần di chuyển đến ô (N, M). Tuy nhiên, trong mỗi lượt di chuyển, nếu robot ở ô (i, j), chỉ được phép di chuyển sang ô (i, j + 1) hoặc ô (i + 1, j) hoặc ô (i + 1, j + 1) (sang phải, xuống dưới hoặc chéo xuống phải).\n\nCho một số nguyên dương K. Robot có Q thử thách, trong thử thách thứ i, cho một số nguyên x và robot cần di chuyển từ ô (1, 1) tới ô (N, M) sao cho đi qua nhiều nhất các ô có giá trị chia K dư x.\n\n**Yêu cầu:** Hãy giúp robot đưa ra số lượng ô nhiều nhất có thể đi qua thỏa mãn yêu cầu đề bài.\n\n### Đầu vào\n- Dòng đầu chứa bốn số nguyên dương N, M, Q, K (N, M ≤ 1000; Q ≤ 10^5; K ≤ 10^6) tương ứng là kích thước của lưới ô vuông, số lượng thử thách và số K cho trước;\n- N dòng sau, mỗi dòng chứa M số nguyên dương mô tả các giá trị của bản đồ lưới ô vuông. Các số có giá trị không quá 10^9;\n- Q dòng tiếp theo, mỗi dòng chứa một số nguyên mô tả số x (0 ≤ x < K) của mỗi thử thách.\n\n### Đầu ra\nGồm Q dòng, mỗi dòng gồm một số nguyên là số lượng ô nhiều nhất thỏa mãn yêu cầu đề bài.\n\n### Ràng buộc\n- Có 20% số test ứng với 20% số điểm có N = 1;\n- 20% số test ứng với 20% số điểm có N = 2; Q ≤ 10^3;\n- 30% số test ứng với 30% số điểm có N, M, K ≤ 300;\n- 30% số test còn lại với 30% số điểm không có ràng buộc gì thêm.\n\n### Ghi chú\nTrong ví dụ, thử thách 1 (chia 6 dư 1): có thể đi qua các ô có giá trị 1, 1, 1, 7, 1 (5 ô thỏa mãn); thử thách 2 (chia 6 dư 2): có thể đi qua các ô có giá trị 2, 8, 2 (3 ô thỏa mãn). Bài IV (3,0 điểm) – Đề thi HSG lớp 9 thành phố Hà Nội năm học 2023-2024. Đề gốc đọc dữ liệu từ file ROBOT.INP và ghi kết quả ra file ROBOT.OUT; trên hệ thống này dữ liệu vào từ bàn phím, kết quả in ra màn hình.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "3 4 2 6\n1 1 1 7\n2 8 9 1\n1 3 2 3\n1\n2\n",
+   "mongDoi": "5\n3\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 0,
+ "maGoc": "hsg9hanoi2324b4",
+ "soSanh": "token"
+}

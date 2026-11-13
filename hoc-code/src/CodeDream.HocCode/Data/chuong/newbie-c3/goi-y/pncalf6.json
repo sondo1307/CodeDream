@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 2 (kết quả 6) và n = 3. Số hạng cuối cùng khi n = 3 là gì? Có đúng là (2n-3)(2n-2)(2n-1) chứ không phải (2n-1)(2n)(2n+1) không? Em có đếm đủ n - 1 số hạng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: (1) đếm số hạng: với n = 2 chỉ có một số hạng, nên có n - 1 số hạng, nếu em lặp n lần là thừa một số hạng; (2) phép chia dư cho 10^9 + 7 phải được xử lý đúng, tổng và tích trung gian dễ vượt số nguyên 32 bit, nên cần kiểu 64 bit. Em kiểm tra cả hai nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép chia dư có tính chất: **(a + b) mod m** và **(a × b) mod m** có thể tính từ số dư của a và b. Ví dụ khác: tìm 3 chữ số cuối của 123456 × 654321, tức là chia dư cho 1000: chỉ cần lấy 456 × 321 rồi chia dư cho 1000, đều ra 376. Em xem chương trình lấy dư ở những chỗ nào, và các số trung gian trước khi lấy dư có vượt kiểu số của em không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^4, chương trình lặp khoảng n lần và mỗi lần chỉ vài phép tính, nên không nặng. Nếu quá thời gian, em kiểm tra xem biến lặp có tăng lên đúng sau mỗi lần không, và vòng lặp có thể dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể treo là điều kiện dừng của vòng lặp: nếu biến lặp không được tăng đúng bước hoặc điều kiện không bao giờ sai thì chương trình chạy mãi. Em xem lại giá trị bắt đầu, bước nhảy và điều kiện dừng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: vòng lặp \"mỗi lần cộng thêm 2 vào i cho đến khi i > 10\". Nếu em quên cộng thêm vào i thì vòng lặp không bao giờ dừng. Ngoài ra, nếu một vòng lặp khác lồng bên trong cùng chạy theo n thì n = 10^4 sẽ thành 10^8 phép. Em kiểm tra xem code có vòng lặp thừa nào không?"
+ }
+]

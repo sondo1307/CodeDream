@@ -1,0 +1,24 @@
+{
+ "id": "cpbcookies",
+ "tieuDe": "Bánh quy",
+ "moTaNgan": "Cô Ngát có n chiếc bánh quy, mỗi chiếc bánh quy đều có một độ ngọt nhất định. Cô Ngát muốn tất cả các bánh …",
+ "nhomTuoi": "",
+ "deBai": "Cô Ngát có n chiếc bánh quy, mỗi chiếc bánh quy đều có một độ ngọt nhất định. Cô Ngát muốn tất cả các bánh quy đều có độ ngọt ít nhất bằng K. Để làm được điều này, cô đã làm như sau:\n\n- Chọn 2 bánh quy có độ ngọt nhỏ nhất và nhỏ nhì.\n- Trộn hai bánh này vào nhau, nướng lại thành 1 bánh với độ ngọt mới bằng: **1 × độ ngọt nhỏ nhất + 2 × độ ngọt nhỏ nhì.**\n\nCô Ngát lặp đi lặp lại thao tác như vậy cho đến khi tất cả các bánh quy đều có độ ngọt ít nhất bằng K. Bạn hãy cho biết cô Ngát phải nướng lại bao nhiêu lần để được như vậy?\n\n### Đầu vào\n\n- Dòng đầu tiên chứa hai số nguyên dương n (1 ≤ n ≤ 10^6) và số nguyên K (0 ≤ K ≤ 10^9);\n- Dòng tiếp theo chứa n số nguyên a[1], a[2], ..., a[n] (0 ≤ a[i] ≤ 10^6), a[i] là độ ngọt của bánh quy thứ i.\n\n### Đầu ra\n\nGhi ra một số nguyên duy nhất là số lần nướng lại bánh, ghi −1 nếu không thể đạt được tất cả các bánh quy đều có độ ngọt ít nhất bằng K.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "6 7\n1 2 3 9 10 12\n",
+   "mongDoi": "2\n"
+  },
+  {
+   "dauVao": "2 10\n1 2\n",
+   "mongDoi": "-1\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 23,
+ "doKho": 1,
+ "maGoc": "CPBCOOKIES",
+ "soSanh": "token"
+}

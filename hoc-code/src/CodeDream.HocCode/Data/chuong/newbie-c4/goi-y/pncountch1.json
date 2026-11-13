@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi **chỉ có các ký tự a, b, c** (như abcabc) và chuỗi có **chữ hoa** như \"AbC\". Chữ \"A\" hoa có bị coi là chữ \"a\" không? Tổng bốn con số em in ra có bằng độ dài chuỗi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem: bốn số em in ra có cộng lại đúng bằng độ dài chuỗi không? Em kiểm tra xem chữ hoa \"A\", \"B\", \"C\" được tính vào nhóm \"còn lại\" hay vào nhóm a, b, c, theo đề thì chỉ ký tự đúng 'a', 'b', 'c' mới đếm. Còn nếu chuỗi có dấu cách hay ký tự lạ, chúng cũng thuộc nhóm \"còn lại\"."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi chia các thứ vào nhóm, mỗi thứ phải vào **đúng một nhóm**. Ví dụ xếp loại điểm: từ 8 trở lên là giỏi, từ 6.5 đến dưới 8 là khá, còn lại là trung bình. Nếu viết các điều kiện không cẩn thận, điểm 9 có thể bị tính cả vào giỏi lẫn khá, hoặc có điểm không vào nhóm nào. Em kiểm tra các điều kiện của mình có chia đúng như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 10^5. Với mỗi ký tự em làm bao nhiêu phép tính? Nếu em gọi một lệnh duyệt toàn bộ chuỗi cho mỗi ký tự, tổng khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là việc ghép chuỗi bằng cách nối thêm từng ký tự mới liên tục, hoặc với mỗi ký tự lại duyệt lại cả chuỗi (n² phép tính với n = 10^5). Em nghĩ xem chỉ cần đi qua chuỗi đúng một lượt không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với chuỗi dài, nên làm mọi việc trong **một lượt** đi qua chuỗi. Ví dụ tìm chữ số lớn nhất trong một dãy 10^5 chữ số: đi từ đầu đến cuối, giữ một biến \"lớn nhất đến giờ\", không cần quay lại. Lưu ý mỗi lệnh có sẵn như đếm hay tìm cũng tự đi qua cả chuỗi, gọi nó cho từng ký tự là chậm. Em xem code của em đi qua chuỗi mấy lượt?"
+ }
+]

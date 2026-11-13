@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với m = 1, n = 5, x = 1, y = 3 (chỉ có một hàng) và m = 5, n = 5, x = 3, y = 3 (ô ở giữa). Tầng của hai ô này là bao nhiêu? Em đã thử cả ô ở góc và ô ở biên chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi là các ô nằm gần cạnh dưới và cạnh phải. Nhiều bạn chỉ để ý các ô gần góc trên trái, còn ô ở hàng cuối hay cột cuối thì ra tầng rất lớn. Ngoài ra tầng được đánh số bắt đầu từ 1, và số lớn tới 10^9. Em thử ô (m, n) xem code ra tầng mấy?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: có ba đường tới trường dài 5 km, 3 km, 7 km. Đường ngắn nhất là min(5, 3, 7) = 3, không cần dùng if. Còn đếm ô: từ ô số 2 tới ô số 9 trên một hàng, nếu tính cả hai đầu thì có 8 ô chứ không phải 7. Em nghĩ xem trong bài, những đại lượng nào cần so sánh với nhau?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính nên không nên chậm. Nếu bị quá thời gian, em thử kiểm tra chương trình có đang chờ nhập thêm số không, ví dụ đọc 4 số trên 4 dòng khi đề cho cùng một dòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể treo là lệnh đọc 4 số: nếu em đọc nhiều hơn 4 số, hoặc đọc theo từng dòng riêng trong khi dữ liệu nằm trên một dòng thì chương trình chờ mãi. Em xem lại cách đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đề cho bốn số trên cùng một dòng mà chương trình đọc năm số, nó sẽ đứng chờ số thứ năm mãi mà không có, nên bị quá thời gian. Số lượng giá trị đọc phải đúng như đề cho. Em đếm lại số giá trị chương trình của em đọc vào nhé?"
+ }
+]

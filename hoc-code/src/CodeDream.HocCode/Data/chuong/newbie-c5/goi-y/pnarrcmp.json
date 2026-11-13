@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với hai dãy 1 1 2 và 1 2 2: tập các số giống nhau nhưng số lần xuất hiện khác nhau. Hai dãy này có giống nhau theo đề không? Chương trình em in ra gì? Em thử cả số âm và số lặp nhiều lần chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất: chỉ so sánh \"có cùng các giá trị\" mà không so **số lần xuất hiện**, hoặc so từng vị trí mà quên rằng đề cho phép đổi chỗ. Ngoài ra giá trị có thể **âm**, em xem cách lưu trữ của em có xử lý được số âm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đếm theo giá trị mà có số âm, cần **dịch chỉ số**. Ví dụ: đếm số ngày theo nhiệt độ từ −10 đến 40 độ, ta không có ô số −10, nên cộng thêm 10 cho mọi nhiệt độ: −10 vào ô 0, 0 độ vào ô 10, 40 độ vào ô 50. Em thử hai dãy −3 −3 5 và −3 5 5 bằng tay, rồi xem code có phân biệt được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, nếu em so từng phần tử của dãy a với mọi phần tử của dãy b thì tổng bao nhiêu phép? Có kịp 1 giây không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là với mỗi số trong a lại duyệt toàn bộ b để tìm và xóa (cỡ n bình phương = 10^10 phép), hoặc xóa phần tử khỏi giữa danh sách. Em xem code có hai vòng lặp lồng nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Sắp xếp có sẵn của ngôn ngữ chỉ tốn cỡ n log n phép và giúp các số bằng nhau đứng **cạnh nhau**. Ví dụ: tìm số xuất hiện nhiều nhất trong 10^5 số, thay vì so mỗi số với mọi số khác (10^10 phép), ta sắp xếp rồi đếm từng cụm số giống nhau đứng liền nhau. Em nghĩ xem cách sắp xếp hoặc đếm theo giá trị giúp gì cho bài này?"
+ }
+]

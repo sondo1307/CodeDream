@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy 3 2 1 (kích thước giảm dần) và 1 2 3 (tăng dần): mỗi trường hợp có bao nhiêu đống, và các hộp được xếp vào đống nào? Chương trình của em in ra đúng chưa, kể cả định dạng các dòng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là việc chọn đống để đặt hộp mới: có thể nhiều đống cùng đặt được, mà hộp trên cùng của các đống đó khác nhau. Đề bảo cần ít đống nhất, nên em thử xem việc chọn đống nào có ảnh hưởng đến các hộp sau không? Và hai hộp bằng kích thước thì có đặt vào nhau được không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi có nhiều lựa chọn đều hợp lệ, một nguyên tắc hay là chọn cách \"chặt\" nhất, để chừa chỗ rộng cho các lần sau. Ví dụ: xếp xe vào các bãi đỗ có chiều cao cho phép khác nhau, ta cho xe thấp vào bãi vừa khít nhất thay vì bãi cao nhất. Em thử nghĩ xem nguyên tắc này áp vào bài hộp như thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tối đa 5000 và mỗi hộp có thể phải so với tất cả các đống hiện có. Em ước tính số phép so sánh tối đa là bao nhiêu? Con số đó có hợp lý với giới hạn thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em xem thử phần tìm đống thích hợp: có phải với mỗi hộp em duyệt lại toàn bộ các đống, và có làm thêm việc sao chép hay nối danh sách hộp mỗi lần không? Việc in kết quả từng số một cũng có thể chậm hơn in một lần."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Muốn tìm nhanh một giá trị \"nhỏ nhất vẫn lớn hơn x\" trong tập đã có, ta có thể giữ tập đó được sắp thứ tự rồi tìm kiếm nhị phân. Ví dụ: danh sách chiều cao các bạn đã xếp hàng, tìm bạn thấp nhất cao hơn 150 cm mà không cần hỏi từng bạn. Em thử nghĩ cách áp dụng ý này nhé."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 3, a = 1, b = 1** và hai cây cùng loại tùng đứng kề nhau, cây trúc ở xa. Đoạn ngắn nhất là bao nhiêu? Rồi thử khi không đủ cây loại nào đó thì chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em chú ý: các cây **có được cho theo thứ tự vị trí không**? Nếu code ngầm coi là đã theo thứ tự thì sẽ sai. Ngoài ra độ dài đoạn là hiệu hai vị trí chứ không phải số cây, và khi không có đoạn nào thỏa thì phải in -1. Em kiểm tra những điểm này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Kỹ thuật hai con trỏ (cửa sổ trượt): giữ một đoạn [l, r], mở rộng r để thêm phần tử, và thu hẹp l khi đoạn đã đủ điều kiện. Ví dụ: tìm đoạn ngắn nhất trong dãy 1, 3, 2, 5, 4 có tổng ≥ 8: mở rộng cho tới khi đủ, rồi thử bỏ phần tử đầu. Em thấy có thể áp dụng cho bài này không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n có thể lớn, em thử ước lượng: nếu với mỗi vị trí bắt đầu em lại duyệt tới khi đủ a tùng và b trúc thì tối đa bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là hai vòng lặp lồng nhau: chọn điểm đầu rồi tìm điểm cuối từ đầu lại mỗi lần, tốn khoảng n^2 phép. Ngoài ra đếm lại số tùng, trúc trong đoạn từ đầu mỗi lần thì còn chậm hơn. Em kiểm tra xem mình có đếm lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hai con trỏ chạy cùng chiều hiệu quả khi đoạn tốt nhất 'trượt' dần về một phía. Ví dụ bài khác: cho dãy số dương 2 1 3 4 1, tìm đoạn dài nhất có tổng ≤ 6: đầu phải tiến thêm, khi tổng vượt 6 thì đầu trái tiến lên tới khi hợp lệ; mỗi đầu đi qua mỗi vị trí một lần, tổng O(n). Em nghĩ xem bài của em cần duy trì thông tin gì khi hai đầu dịch chuyển?"
+ }
+]

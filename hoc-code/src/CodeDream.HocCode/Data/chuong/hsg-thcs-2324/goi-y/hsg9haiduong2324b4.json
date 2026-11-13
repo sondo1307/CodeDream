@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với m = 5 và n = 10: các hộp có tầng dưới 1, 2, ..., 10 chứa bao nhiêu gói, hộp nào chia đều được cho 5 bạn? Rồi thử n = 3 (nhỏ hơn m) xem chương trình có in 0 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra lại: số gói của hộp có tầng dưới k có tính đúng là 1 + 2 + ... + k không, và k chạy đủ từ 1 đến n chưa. Với n tới 10^9, số gói lên tới khoảng 5·10^17, vượt kiểu 32 bit: em đã dùng kiểu số nguyên 64 bit như long long chưa? Chia 2 trước hay sau khi nhân cũng có thể làm sai kết quả."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một tính chất hay: nếu một **số nguyên tố** chia hết tích của hai số, thì nó phải chia hết ít nhất một trong hai số đó. Ví dụ 7 chia hết 6 × 14 = 84 vì 7 chia hết 14. Còn số không nguyên tố như 6 thì khác: 6 chia hết 4 × 9 = 36 nhưng không chia hết 4 hay 9. Em nghĩ xem vì sao đề cho m là số nguyên tố lẻ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Nhóm test cuối có n tới 10^9. Nếu chương trình thử từng hộp từ 1 đến n, máy phải lặp khoảng 10^9 lần. Máy chấm làm được khoảng 10^8 phép mỗi giây, vậy có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là vòng lặp đi qua từng hộp từ 1 đến n. Nhìn lại danh sách các hộp chia đều được khi em thử tay, em có thấy chúng xuất hiện theo một quy luật đều đặn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: từ 1 đến 1000 có bao nhiêu số chia hết cho 7? Không cần đếm từng số: 1000 : 7 = 142 dư 6, nên có 142 số. Đếm bằng một phép chia thay cho cả một vòng lặp dài. Em thử xem các hộp \"chia đều được\" có đếm được bằng phép chia như vậy không?"
+ }
+]

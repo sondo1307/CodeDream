@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1 (chỉ một số) và dãy -5 0 5: kết quả đảo ngược là gì? Các số in cách nhau đúng một dấu cách, và cuối dòng có thừa dấu cách không? Em tính tay rồi so với chương trình nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là phạm vi chỉ số: đi từ phần tử cuối đến phần tử đầu, rất hay lệch một đơn vị (bắt đầu ở n hay n−1, kết thúc ở 0 hay 1). Số âm và định dạng in (cách nhau một dấu cách) cũng cần chú ý. Em kiểm tra xem đã in đủ n số, không thiếu số đầu hay thừa số nào chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **chỉ số của phần tử**. Ví dụ dãy 7 phần tử đánh số từ 0 thì phần tử cuối ở chỉ số 6, phần tử áp chót ở chỉ số 5; nếu đánh số từ 1 thì là 7 và 6. Em thử lập bảng cho dãy 3 phần tử: phần tử thứ nhất, thứ hai, thứ ba tính từ cuối nằm ở chỉ số nào trong ngôn ngữ của em?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu để mỗi lần in một số em lại tìm phần tử bằng cách duyệt từ đầu thì làm khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem có chèn từng phần tử vào đầu danh sách (mỗi lần chèn phải dời toàn bộ phần tử khác) hay in từng số bằng nhiều lệnh in riêng lẻ không? Hai việc này đều làm chậm khi n = 10^5."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Có hai việc làm chậm hay gặp. Một là **thêm vào đầu** danh sách: ví dụ thêm 10^5 tên, mỗi lần phải dời mọi tên đã có, tổng cỡ 5 × 10^9 bước, trong khi thêm vào cuối mỗi lần chỉ một bước. Hai là gọi 10^5 lệnh in riêng lẻ, chậm hơn nhiều so với gom thành một chuỗi rồi in một lần. Em xem code của mình có làm việc nào như vậy không?"
+ }
+]

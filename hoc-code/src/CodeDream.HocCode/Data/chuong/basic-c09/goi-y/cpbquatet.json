@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử N = 1 (chỉ một nhà), và N = 2 với hai nhà cùng có ba hộp bằng giá trị. Minh nhận được tối đa bao nhiêu? Code của em có đúng với những trường hợp này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều kiện chính: hai nhà liền nhau phải chọn hai hộp **khác màu**. Em kiểm tra xem code có tham lam chọn hộp lớn nhất mỗi nhà không, vì cách đó có thể sai: chọn hộp lớn nhất nhà này có thể làm mất hộp tốt ở nhà sau. Và có xử lý đúng nhà đầu tiên (chưa có ràng buộc) chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi lựa chọn ở bước này ảnh hưởng tới bước sau, ta có thể **lưu lại kết quả tốt nhất của các bước trước** để dùng tiếp, thay vì chọn tham lam. Ví dụ bài leo cầu thang, mỗi lần bước 1 hoặc 2 bậc: số cách lên bậc 5 = số cách lên bậc 4 + số cách lên bậc 3, cả hai đã tính sẵn. Ở bài của em, khi xét một nhà, em cần biết thông tin gì về nhà ngay trước đó?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tới 10^5 và mỗi nhà có 3 lựa chọn. Nếu em thử mọi cách chọn màu cho tất cả các nhà thì có khoảng bao nhiêu cách? Có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm thường là thử mọi cách chọn màu cho tất cả các nhà (ví dụ bằng đệ quy), số cách tăng gấp ba mỗi khi thêm một nhà. Trong các cách đó có rất nhiều phần giống nhau bị tính đi tính lại. Em xem code của mình có đang lặp lại những phép tính giống nhau như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **quy hoạch động**: ghi nhớ kết quả của các bài toán nhỏ để không tính lại. Ví dụ tính số Fibonacci thứ 50 bằng đệ quy thuần sẽ gọi hàng tỉ lần, nhưng nếu đi từ nhỏ đến lớn và chỉ giữ hai số gần nhất thì chỉ cần 50 bước. Em thử nghĩ: mỗi nhà em cần giữ lại bao nhiêu con số để đi tiếp sang nhà sau?"
+ }
+]

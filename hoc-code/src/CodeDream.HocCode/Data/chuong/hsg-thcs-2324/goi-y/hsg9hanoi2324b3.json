@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với N = 1 và M = 1, rồi với M rất lớn (như 10^9). Kết quả em nghĩ ra có khớp với chương trình không? Khi chỉ huấn luyện đúng một kĩ năng cả M phút thì điểm là bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là kích thước số: M lên tới 10^9 và e_i lên tới 10^6 nên điểm có thể tới 10^15, vượt số nguyên 32 bit, cần kiểu 64 bit. Thứ hai là cách nghĩ: lần đầu huấn luyện một kĩ năng được cộng thêm s_i, các lần sau chỉ cộng e_i. Em kiểm tra chương trình có tính đúng phần cộng thêm lần đầu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một cách suy luận hay dùng là **đổi chỗ**: so sánh hai lựa chọn xem đổi một chút có tốt hơn không. Ví dụ ở bài khác: chọn 3 tấm thẻ để tổng lớn nhất thì chọn 3 thẻ lớn nhất, vì nếu đang giữ thẻ nhỏ mà bỏ thẻ lớn hơn, đổi lại sẽ được nhiều hơn. Trong bài này, em thử so: một phút dùng cho kĩ năng lần đầu đem lại bao nhiêu điểm, còn một phút luyện thêm kĩ năng đã luyện đem lại bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Nhìn vào ràng buộc: N tới 10^5 và M tới 10^9. Nếu em mô phỏng từng phút (M lần) hoặc thử mọi cách chọn kĩ năng thì bao nhiêu phép? Có làm nổi trong 1 giây không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là mô phỏng từng phút huấn luyện (tới 10^9 bước) hoặc quy hoạch động theo thời gian M, hoặc thử mọi cặp kĩ năng (N bình phương cỡ 10^10). Em xem code có vòng lặp chạy theo M hoặc lồng nhau trên N không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi M rất lớn, ta không mô phỏng từng phút mà tính tổng bằng phép nhân. Kỹ thuật hay đi kèm là **sắp xếp + tổng cộng dồn**. Ví dụ ở bài khác: có nhiều câu hỏi 'tổng của k số lớn nhất trong dãy là bao nhiêu?': sắp xếp giảm dần một lần, tính tổng cộng dồn, sau đó mỗi câu hỏi trả lời ngay bằng một phép tra. Em nghĩ xem trong bài này những phép tính nào đang bị lặp lại có thể tính sẵn?"
+ }
+]

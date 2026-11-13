@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay hai robot cùng vận tốc: robot đến sau có vượt robot đến trước không? Rồi thử khi robot sau nhanh hơn một chút, nhưng vẫn về đích **cùng lúc**. Code của em đếm trường hợp đó thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng nghi: (1) \"vượt\" nghĩa là về đích **sớm hơn hẳn**, về cùng lúc thì không tính; (2) nếu em chia ra số thực để so sánh thời gian thì sai số có thể làm hai thời điểm bằng nhau bị lệch. Ngoài ra d tới 10^9 nhân với vận tốc 1000 thì kiểu số 32 bit có đủ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn so sánh hai phân số dương a/b và c/d mà không chia, ta nhân chéo: 3/7 và 4/9 thì so 3×9 = 27 với 4×7 = 28, nên 3/7 nhỏ hơn. Cách này tránh sai số thực. Nhưng tích có thể lớn: kiểu 32 bit chỉ tới khoảng 2,1 tỷ. Em chọn kiểu nào cho an toàn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tối đa 1000, nếu em xét từng cặp robot thì khoảng bao nhiêu phép so sánh? Còn nếu em mô phỏng cuộc đua theo từng phút hoặc từng mét thì sao, d có thể tới 10^9?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là mô phỏng cuộc đua theo từng phút hay từng mét: d tới 10^9 nên vòng lặp chạy theo d sẽ quá chậm. Em xem vòng lặp của mình chạy theo n hay theo d?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Muốn biết ai về đích trước, không cần xem xe chạy từng km. Một xe đi 120 km với vận tốc 40 km/h thì tới nơi sau 120/40 = 3 giờ, tính một lần là xong. Em áp dụng điều này để biết thời điểm về đích của mỗi robot thế nào?"
+ }
+]

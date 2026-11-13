@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với m = 1 hoặc n = 1. Bảng in ra thế nào? Các số tăng theo cột hay theo hàng? Với bảng ví dụ, cột đầu là 1 2 3 4: số ở hàng i, cột j tính thế nào từ i và j?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hay sai: điền số theo hàng thay vì theo cột (đề yêu cầu tăng từ trên xuống dưới trước, rồi sang cột kế), nhầm m và n (m hàng, n cột), hoặc thừa dấu cách cuối dòng. Em kiểm tra xem số ở dòng đầu, cột thứ hai bằng bao nhiêu nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Số ở một ô bằng **số ô đã được điền trước nó cộng 1**. Ví dụ khác: xe buýt có ghế xếp theo hàng, mỗi hàng 4 ghế, đánh số từ trái sang phải rồi xuống hàng sau. Ghế ở hàng 3, vị trí 2 có 2 hàng đầy đứng trước (8 ghế) nên mang số 10. Em thử áp dụng cách đếm này cho bảng của em, nhớ xem đề điền số theo thứ tự nào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "m, n tới 1000 nên có 10^6 số. Em kiểm tra cách in: mỗi lần in số có đang ghép chuỗi chậm không, hay in từng ký tự một thật nhiều lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "In 10^6 số bằng từng lệnh in riêng lẻ có thể chậm ở một số ngôn ngữ. Em xem có thể gom mỗi hàng thành một chuỗi rồi in một lần không? Cũng kiểm tra không có vòng lặp thừa."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi in nhiều dữ liệu, mỗi lệnh in đều tốn thời gian. Ví dụ muốn in 1 triệu số, gom chúng vào một chuỗi (hoặc danh sách) rồi in một lần thì nhanh hơn rất nhiều so với 1 triệu lệnh in. Em thử gom các số trên mỗi hàng nhé?"
+ }
+]

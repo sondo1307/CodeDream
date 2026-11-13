@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy toàn số âm như -1 -2 -3, và dãy có số 0 như 3 0 4 5. Đoạn con dương dài nhất em tính tay là bao nhiêu? Số 0 có phải số dương không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là số 0: nó không phải số dương, nên phải cắt đoạn. Ngoài ra, nếu em chỉ cập nhật đáp án khi gặp số không dương, thì đoạn dương ở cuối dãy sẽ bị bỏ sót. Em kiểm tra cả hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi tìm “cái tốt nhất”, ta cần hai thứ: giá trị **đang xét** và giá trị **tốt nhất từng thấy**, và phải cập nhật cái tốt nhất đúng lúc. Ví dụ: tìm ngày nóng nhất trong tháng, mỗi ngày đọc nhiệt độ rồi so ngay với kỷ lục; nếu chỉ so vào một dịp đặc biệt thì có thể bỏ sót ngày cuối tháng. Bài của em cần nhớ những gì, và cập nhật đáp án vào lúc nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, em đếm xem số phép tính của chương trình là bao nhiêu? Em có thử mọi đoạn con không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em thử mọi điểm đầu rồi mở rộng sang phải thì cỡ n bình phương, 10^10 phép tính, quá chậm. Em xem có hai vòng lặp lồng nhau, trong đó vòng trong lại đi lại từ đầu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhiều bài chỉ cần **duyệt một lượt**, nhớ vài thông tin về phần đã đi qua thay vì quay lại. Ví dụ bài khác: đếm số ngày có nhiệt độ cao hơn hôm trước trong 100000 ngày: chỉ cần nhớ nhiệt độ hôm trước, so với hôm nay, không cần quay lại xem cả dãy. Em nghĩ xem bài của em cần nhớ thông tin gì khi đi qua mỗi số?"
+ }
+]

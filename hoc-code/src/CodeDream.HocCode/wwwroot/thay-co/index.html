@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hỏi đáp · Thầy cô · CodeDream</title>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../app.css">
+  <link rel="stylesheet" href="thay-co.css">
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="/thay-co/"><span class="logo-o" data-icon="bot"></span><span class="chu-logo">CodeDream · Hỏi đáp của học sinh</span></a>
+    <div class="giua"></div>
+    <a class="nut phu nho" id="link-qldt" href="#" title="Mở hệ thống quản lý đào tạo">↗ Về QLĐT</a>
+    <button class="nut-icon" id="nut-giao-dien" aria-label="Đổi nền sáng/tối"></button>
+    <span id="nguoi-dung"></span>
+  </header>
+
+  <main class="ba-cot tc" id="ba-cot">
+    <!-- Trái: danh sách câu hỏi -->
+    <section class="bang">
+      <div class="the-tab">
+        <button class="tab chon" data-loc="moi">Chờ trả lời <span class="huy-hieu dem" id="dem-moi" hidden></span></button>
+        <button class="tab" data-loc="dang-trao-doi">Đang trao đổi</button>
+        <button class="tab" data-loc="da-xong">Đã xong</button>
+        <button class="tab" data-loc="">Tất cả</button>
+      </div>
+      <div class="loc-lop"><select class="chon-ngon-ngu" id="loc-lop"><option value="">Mọi lớp</option></select></div>
+      <div class="noi-dung"><div class="ds-cau" id="ds-cau"></div></div>
+    </section>
+
+    <div class="thanh-keo" data-keo="trai"></div>
+
+    <!-- Giữa: cuộc trò chuyện -->
+    <section class="bang">
+      <div class="noi-dung" id="chi-tiet"><p class="trong-giua">Chọn một câu hỏi ở bên trái.</p></div>
+    </section>
+
+    <div class="thanh-keo" data-keo="phai"></div>
+
+    <!-- Phải: lớp và học viên (từ QLĐT) -->
+    <aside class="bang">
+      <div class="the-tab"><span class="tab chon" style="padding:6px 10px;font-weight:600;font-size:14px">🏫 Lớp của tôi</span>
+        <div class="day-phai"><button class="nut phu nho" id="tai-lai-lop" title="Lấy lại từ QLĐT">↻</button></div></div>
+      <div class="noi-dung" id="ds-lop"><p class="trong">Đang tải từ QLĐT…</p></div>
+    </aside>
+  </main>
+
+  <script type="module" src="thay-co.js"></script>
+</body>
+</html>

@@ -16,6 +16,8 @@
 
   <ItemGroup>
     <Content Update="Data\**\*.json;KiemThu\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Test ẩn nén và chương trình kiểm tra bài nhiều đáp án -->
+    <None Update="Data\**\*.gz;Data\**\*.py" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

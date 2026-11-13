@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1, và với hai bạn có số bánh kẹo chênh nhau **đúng bằng d** (ví dụ d = 5, một bạn mang 0, một bạn mang 5). Hai bạn này có được mời cùng nhau không? Còn chênh nhau d − 1 thì sao? Code của em xử lý hai trường hợp này có khác nhau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **điều kiện chênh lệch**: chênh lệch đúng bằng d cũng làm bạn mang ít hơn cảm thấy kém cỏi, nên em kiểm tra dấu so sánh (nhỏ hơn hay nhỏ hơn hoặc bằng). Ngoài ra đầu vào chưa được sắp xếp, và tổng yếu tố tình bạn có thể tới 10^5 × 10^9 nên cần kiểu số nguyên 64 bit như long long. Em xem lại ba chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Sắp xếp thường biến các giá trị **gần nhau** thành các phần tử **đứng cạnh nhau**. Ví dụ khác: tìm hai số chênh lệch ít nhất trong dãy 9, 2, 15, 4: sau khi xếp thành 2, 4, 9, 15 thì chỉ cần so các cặp kề nhau, không cần thử mọi cặp. Ở bài này, sau khi sắp xếp theo lượng bánh kẹo, một nhóm hợp lệ trông như thế nào trong danh sách?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, nếu em thử mọi cặp (đầu, cuối) của nhóm và cộng lại tổng từng nhóm thì chương trình làm bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là **thử mọi nhóm** rồi **cộng lại từ đầu** mỗi lần: có thể tới n^2 hoặc n^3 phép tính. Em xem việc tính tổng một đoạn có thể tận dụng kết quả của đoạn trước không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **hai con trỏ** trên dãy đã sắp xếp: mỗi con trỏ chỉ đi một chiều nên tổng số bước chỉ khoảng 2n. Ví dụ khác: đếm số cặp trong dãy tăng 1, 3, 4, 6, 8 có tổng không quá 9: đặt một con trỏ ở đầu, một ở cuối; nếu tổng quá lớn thì lùi con trỏ cuối, ngược lại đếm rồi tiến con trỏ đầu. Em thử nghĩ bài của em cần hai con trỏ di chuyển ra sao?"
+ }
+]

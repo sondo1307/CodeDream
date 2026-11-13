@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với N = 1 và N = 2, rồi so với kết quả em nghĩ: dãy bắt đầu bởi 0 và 1 thì Fibonacci thứ 1, thứ 2 là gì (có phụ thuộc cách đánh số bắt đầu không)? Chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là kiểu số: với N tới 200, số Fibonacci có hơn 40 chữ số, vượt xa số nguyên 64 bit (chỉ khoảng 18-19 chữ số), nên kết quả sai hoặc âm khi tràn. Thứ hai là cách đánh số: số thứ N có tính từ 0 hay từ 1? Em kiểm tra cả hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: nhân liên tiếp 2 × 2 × ... một trăm lần, kết quả có khoảng 31 chữ số, một biến 64 bit không chứa nổi. Khi đó cần số nguyên lớn (BigInteger trong Java/C#, big.Int trong Go, BigInt trong JavaScript; Python tự có sẵn), hoặc tự cộng từng chữ số như cộng ở lớp một. Em chọn cách phù hợp với ngôn ngữ của mình nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N ≤ 200, em thử đếm số phép cộng của chương trình. Nếu em tính bằng cách đệ quy gọi lại chính nó (F(N) = F(N-1) + F(N-2)) mà không nhớ kết quả, em có biết nó gọi bao nhiêu lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình dùng đệ quy thuần túy, mỗi giá trị bị tính đi tính lại rất nhiều lần, số lần gọi tăng gần như gấp đôi khi N tăng 1, với N = 200 là không thể chạy xong. Em xem code có gọi lại chính nó không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ghi nhớ kết quả cũ để dùng lại giúp tránh tính lặp. Ví dụ khác: tính 3^1, 3^2, ..., 3^200: thay vì mỗi lần nhân lại từ đầu, ta lấy kết quả lần trước nhân thêm 3, nên chỉ cần 200 phép nhân. Em xem code của em có đang tính lại những giá trị đã tính rồi không?"
+ }
+]

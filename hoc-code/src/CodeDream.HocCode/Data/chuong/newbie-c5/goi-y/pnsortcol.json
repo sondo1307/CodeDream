@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với bảng **m = 2, n = 2**: hàng 1 là **1 4**, hàng 2 là **3 2**. Sau khi sắp xếp mỗi cột giảm dần thì bảng ra sao? Rồi thử **m = 1** (chỉ một hàng). Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em chú ý: đề yêu cầu sắp xếp **trong từng cột độc lập** (các phần tử trong cột giảm dần từ trên xuống), không phải sắp xếp cả bảng hay sắp xếp từng hàng. Em kiểm tra xem code đang sắp xếp theo hàng hay theo cột? Và thứ tự là **giảm dần** chứ không phải tăng dần, kể cả với số âm."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Trong bảng a[hàng][cột], đi **dọc một cột** nghĩa là giữ nguyên cột, chỉ thay đổi hàng. Ví dụ bảng điểm cả lớp, mỗi hàng là một bạn, mỗi cột là một môn: muốn tính tổng điểm môn Toán thì đi dọc cột Toán qua mọi bạn, chứ không đi ngang một hàng. Em kiểm tra xem trong code, chỉ số hàng và chỉ số cột có bị đổi chỗ cho nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với m, n tới 1000 (10^6 phần tử), em thử đếm số phép tính. Nếu mỗi cột em dùng cách sắp xếp đổi chỗ từng cặp (hai vòng lặp lồng nhau) thì mỗi cột tốn m^2, và có n cột, tổng cộng là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Sắp xếp thủ công bằng hai vòng lặp lồng nhau mất khoảng m^2 mỗi cột, nhân n cột là 10^9 phép, quá chậm. Em kiểm tra xem code có tự viết sắp xếp nổi bọt hay chọn không? Hoặc đọc 10^6 số bằng cách chậm cũng là một nguyên nhân."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Sắp xếp có sẵn của ngôn ngữ nhanh hơn rất nhiều (khoảng m × log m mỗi cột). Ví dụ: sắp xếp 1000 số bằng lệnh sắp xếp có sẵn chỉ mất vài chục nghìn phép thay vì cả triệu. Em thử tìm lệnh sắp xếp (kèm cách chọn thứ tự giảm dần) trong ngôn ngữ của em nhé."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử M = 10 và ba đồ vật (giá trị, thể tích): (10, 6), (6, 5), (6, 5). Em tự tính tay xem lấy những đồ nào thì tổng giá trị lớn nhất? Chương trình có ra giống không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: chọn đồ có giá trị trên thể tích cao nhất trước (tham lam) thường sai; mỗi đồ chỉ lấy một lần; tổng thể tích bằng đúng M vẫn được. Dòng thứ hai phải ghi K rồi các số hiệu đồ vật tính từ 1. Em kiểm tra xem code đang làm theo cách nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy hoạch động ghi lại kết quả các bài nhỏ để dùng cho bài lớn. Ví dụ leo cầu thang mỗi bước 1 hoặc 2 bậc: số cách đến bậc k bằng số cách đến bậc k − 1 cộng số cách đến bậc k − 2, mỗi giá trị tính một lần rồi ghi vào bảng. Muốn biết đã đi những bước nào, ta có thể lần ngược bảng từ cuối về. Em thử nghĩ \"bài nhỏ\" ở bài chọn đồ là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tới 100. Nếu em thử mọi tập con các đồ vật thì có bao nhiêu tập con?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "2^100 tập con là không thể. Nếu em dùng đệ quy thử lấy hoặc không lấy từng đồ mà không nhớ kết quả, thì số lần gọi tăng theo 2^N. Em xem code có như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhớ kết quả bài con để khỏi tính lại. Ví dụ tính số Fibonacci thứ 40 bằng đệ quy thuần sẽ tính lại cùng một giá trị hàng trăm triệu lần; ghi vào bảng thì chỉ khoảng 40 phép. Em đếm thử xem trong bài của em có bao nhiêu \"bài con\" thật sự khác nhau, có ít hơn 2^N rất nhiều không?"
+ }
+]

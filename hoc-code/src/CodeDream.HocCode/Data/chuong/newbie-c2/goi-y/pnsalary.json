@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: Giáo viên, 200 giờ, thâm niên 5 năm, thái độ 90. Lương cơ bản là bao nhiêu, thưởng thâm niên bao nhiêu, thưởng thái độ bao nhiêu? Giờ làm thêm có được tính cho Giáo viên không? Thâm niên đúng 5 năm thuộc mức nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: giờ làm thêm chỉ tính cho Trưởng phòng và chỉ phần vượt 160 giờ; thâm niên chỉ thưởng cho Trưởng phòng và Giáo viên, mốc 1 đến 5 năm là mức 2 triệu, trên 5 mới là 5 triệu; thưởng thái độ tính theo lương cơ bản chứ không theo tổng lương. Em kiểm tra các mốc 70, 89, 90."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi có nhiều mức điều kiện, ta kiểm tra từ mức cao xuống thấp bằng các nhánh nối tiếp để mỗi giá trị rơi vào đúng một nhánh. Ví dụ điểm ≥ 90 là A, ≥ 70 là B, còn lại là C: điểm 90 vào A, điểm 89 vào B. Em chú ý dấu ≥ và > ở các mốc, em thử với mốc 70."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc vài số rồi tính. Nếu chương trình chạy mãi không kết thúc thì có thể đang chờ nhập dữ liệu không có. Em kiểm tra xem code đọc đúng 1 số ở dòng đầu và 3 số ở dòng thứ hai chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Dữ liệu gồm hai dòng: dòng đầu một số, dòng sau ba số. Nếu code đọc nhiều hơn 4 giá trị, hoặc đọc 3 số trên dòng đầu thì sẽ chờ mãi. Em kiểm tra số lần đọc và cách tách số của em nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh đọc đợi dữ liệu. Ví dụ đề cho 1 số rồi 2 số ở dòng sau, mà code đọc cả 3 số trên một dòng thì lệnh đọc sẽ thiếu hoặc đợi mãi. Em đảm bảo cách đọc khớp với định dạng hai dòng của đề bài."
+ }
+]

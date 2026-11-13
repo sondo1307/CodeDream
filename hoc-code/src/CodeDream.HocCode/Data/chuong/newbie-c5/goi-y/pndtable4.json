@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 2 và n = 3 rồi viết bảng ra giấy. Số nào nằm ở góc trên trái, số nào ở góc dưới phải? Em xem bảng chương trình in ra có giống không, kể cả dấu cách ở cuối mỗi dòng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chú ý hướng tăng dần: từ **phải sang trái** và từ **dưới lên trên**, nên số 1 ở góc dưới phải và n×n ở góc trên trái. Em có thể đang làm bảng theo hướng ngược lại. Ngoài ra, mỗi dòng cuối cùng không nên có dấu cách thừa, và nhớ xuống dòng sau mỗi hàng."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với bảng số theo quy luật, ta có thể tính giá trị mỗi ô từ hàng và cột của nó. Ví dụ khác: rạp phim mỗi hàng 10 ghế, ghế đánh số 1, 2, 3, ... từ trái sang phải, bắt đầu từ hàng đầu; ghế ở hàng 3, cột 4 mang số (3 − 1) × 10 + 4 = 24. Em thử viết tay bảng của đề với n = 3, rồi tìm quy luật giữa số trong ô với hàng và cột của nó nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 1000, bảng có 10^6 số. Nếu in từng số bằng một lệnh in riêng thì có chậm không? Em ước lượng số lệnh in tối đa."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "In 10^6 số bằng 10^6 lệnh in riêng lẻ trong một số ngôn ngữ (như Python, hoặc dùng endl trong C++) rất chậm. Em xem code của em đang gọi lệnh in bao nhiêu lần, và mỗi lần có đẩy dữ liệu ra màn hình ngay không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi in rất nhiều dữ liệu, mỗi lệnh in đều tốn thời gian. Ví dụ: thay vì in 1000 lần mỗi lần một số, ta ghép 1000 số thành một dòng rồi in một lần. Với C++ nên dùng xuống dòng bình thường thay vì xóa bộ đệm mỗi lần. Em thử áp dụng cho từng hàng của bảng."
+ }
+]

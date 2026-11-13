@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với a = 3, b = 0 và a = -2, b = 3. Chương trình in ra gì? Em có chắc chương trình xử lý được số âm và số mũ bằng 0 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem kết quả lớn tới 10^18, vượt quá số nguyên 32 bit, nên cần kiểu 64 bit (như long long / long). Em cũng kiểm tra: số mũ 0 cho kết quả 1, cơ số âm cho dấu âm hoặc dương tùy số mũ lẻ hay chẵn. Dùng hàm lũy thừa dành cho số thực dễ làm sai số ở các kết quả lớn."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Số thực thông thường chỉ giữ chính xác khoảng 15–16 chữ số. Ví dụ: tính 7^20 bằng số thực ra 79792266297612000, trong khi đúng là 79792266297612001. Hàm lũy thừa có sẵn thường trả về số thực, nên với kết quả lớn em cần kiểu giữ đủ chữ số (như số thực độ chính xác cao long double, hoặc số nguyên của ngôn ngữ), và khi đổi sang số nguyên thì để ý 31,9999 bị cắt thành 31. Em thử a = 3, b = 37 xem code in đúng từng chữ số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có hai số a và b, chương trình chỉ cần vài phép tính nên không thể chạy lâu. Nếu bị quá thời gian, em đếm xem code có mấy lệnh nhập, có đang chờ một số mà đề không cho không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là **phần nhập dữ liệu**: nếu em đọc nhiều hơn hai số, chương trình sẽ đứng chờ mãi dữ liệu không bao giờ tới. Em kiểm tra lại số lượng và thứ tự các giá trị em đọc so với đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chương trình chỉ kết thúc khi mọi lệnh nhập đều nhận được dữ liệu. Ví dụ: đề cho \"4 9\" mà code lại nhập ba số thì máy cứ chờ số thứ ba mãi, giống như đợi một người bạn không bao giờ đến. Em so số lệnh nhập trong code với số giá trị đề cho xem?"
+ }
+]

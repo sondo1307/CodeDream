@@ -1,0 +1,20 @@
+{
+ "id": "cpbmgrid",
+ "tieuDe": "Di chuyển trên lưới",
+ "moTaNgan": "Cho một lưới ô vuông M × N các hàng được đánh số từ 0 đến M − 1 từ dưới lên trên, các cột được đánh số từ 0…",
+ "nhomTuoi": "",
+ "deBai": "Cho một lưới ô vuông M × N các hàng được đánh số từ 0 đến M − 1 từ dưới lên trên, các cột được đánh số từ 0 đến N − 1 từ trái sang phải. Trong ma trận kề biểu diễn lưới ô vuông 0, số chỉ ô không thể bước sang, 1 chỉ ô có thể bước sang.\n\nMột bước đi trên lưới là di chuyển sang bên phải hoặc lên trên một ô, hoặc chéo lên trên về bên phải một ô. Với một lưới cho trước, hãy chỉ ra trình tự các bước đi liên tiếp để từ ô có toạ độ (0, 0) được quy ước là ô dưới cùng bên trái của lưới đến ô có toạ độ (i, j) sao cho số bước đi theo đường chéo lên trên là nhiều nhất. Quy ước: Bước đi lên trên được ký hiệu là 0, bước đi sang phải được ký hiệu là 1, bước đi chéo lên trên về bên phải được ký hiệu là 2.\n\n### Đầu vào\n\n- Dòng đầu chứa hai số M, N (M, N ≤ 500);\n- Dòng thứ hai chứa là hai số i, j (0 ≤ i < M; 0 ≤ j < N) mô tả ô đích đến;\n- M dòng tiếp theo, mỗi dòng chứa N số nguyên mô tả ma trận kề biểu diễn lưới (dòng đầu tiên ứng với hàng trên cùng M − 1, dòng cuối cùng ứng với hàng dưới cùng 0).\n\n### Đầu ra\n\nGhi ra độ dài đường đi (số bước) và số bước đi chéo lên, cách nhau một dấu cách. Nếu không có đường đi ghi số 0.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "8 10\n6 5\n0 1 0 0 0 0 0 0 1 0\n0 0 0 0 1 1 0 0 0 0\n0 0 1 1 0 1 0 0 0 0\n0 1 0 0 1 1 0 0 0 0\n0 1 0 1 0 1 0 0 0 0\n0 1 1 0 0 1 0 0 0 0\n0 1 0 0 1 1 0 0 0 0\n1 1 1 1 1 1 0 0 0 0\n",
+   "mongDoi": "6 5\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 11,
+ "doKho": 1,
+ "maGoc": "CPBMGRID",
+ "soSanh": "token"
+}

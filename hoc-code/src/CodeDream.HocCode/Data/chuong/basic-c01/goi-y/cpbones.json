@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử N = 10 hoặc N = 12 bằng tay (nhân theo cột như hồi tiểu học) rồi so với kết quả code nhé. Kết quả có chứa chữ số lớn hơn 9 ở cột nào cần nhớ sang cột kế không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "N có thể tới 10^5, nên K có tới 10^5 chữ số, không kiểu số nguyên thường nào chứa nổi. Em kiểm tra xem code có đang đưa K vào một biến số nguyên (hoặc số thực) không? Hơn nữa, khi một cột có tổng từ 10 trở lên thì phần nhớ sẽ xử lý ra sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép nhân theo cột: tính 99 × 9. Cột đơn vị: 9 × 9 = 81, ghi 1 nhớ 8. Cột chục: 9 × 9 = 81, cộng nhớ 8 = 89, ghi 9 nhớ 8, rồi ghi nốt 8 ở đầu: 891. Em thử chia số lớn thành từng chữ số và xử lý phần nhớ tương tự nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số K^2 có khoảng 2 × 10^5 chữ số. Nếu em nhân từng chữ số của K với từng chữ số của K thì tổng cộng bao nhiêu phép tính khi N = 10^5?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có thể em đang nhân hai số lớn bằng cách ghép từng chữ số với từng chữ số (khoảng N × N = 10^10 phép), hoặc nối chuỗi lặp đi lặp lại làm chương trình chậm. Em xem phần nào chiếm nhiều phép tính nhất nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi làm việc với số rất lớn, hãy tìm quy luật thay vì làm máy móc. Ví dụ tính 999...9 (N chữ số 9) cộng 1: không cần cộng từng chữ số, nhìn quy luật thì kết quả là chữ số 1 theo sau N chữ số 0. Với bài này, em thử tính tay K^2 với N = 2, 3, 4 rồi quan sát: kết quả có quy luật gì, và quy luật đó bắt đầu thay đổi từ khi nào?"
+ }
+]

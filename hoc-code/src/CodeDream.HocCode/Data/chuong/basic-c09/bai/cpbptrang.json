@@ -1,0 +1,20 @@
+{
+ "id": "cpbptrang",
+ "tieuDe": "Phân trang",
+ "moTaNgan": "Văn bản là một dãy gồm N từ đánh số từ 1 đến N. Từ thứ i có độ dài là w[i] (i = 1, 2, ..., N). Phân trang l…",
+ "nhomTuoi": "",
+ "deBai": "Văn bản là một dãy gồm N từ đánh số từ 1 đến N. Từ thứ i có độ dài là w[i] (i = 1, 2, ..., N). Phân trang là một cách xếp lần lượt các từ của văn bản vào dãy các dòng, mỗi dòng có độ dài L sao cho tổng độ dài của các từ trên một dòng không vượt quá L. Ta gọi hệ số phạt của một dòng trong cách phân trang là hiệu số (L − K) trong đó K là tổng số độ dài của các từ xếp trên dòng đó. Hệ số phạt của cách phân trang là giá trị lớn nhất trong số các hệ số phạt của các dòng.\n\n**Yêu cầu:** Tìm cách phân trang với hệ số phạt nhỏ nhất.\n\n### Đầu vào\n\n- Dòng đầu tiên chứa hai số nguyên N, L (N ≤ 4000; L ≤ 100);\n- Dòng thứ i trong số N dòng tiếp theo chứa số nguyên dương w[i] (w[i] ≤ L).\n\n### Đầu ra\n\n- Dòng đầu tiên ghi hai số P, Q theo thứ tự là hệ số phạt và số dòng theo cách phân trang tìm được;\n- Dòng thứ i trong số Q dòng tiếp theo ghi chỉ số các từ trong dòng thứ i của cách phân trang tìm được. Nếu có nhiều đáp án, đưa ra đáp án có thứ tự từ điển nhỏ nhất.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "4 5\n3\n2\n2\n4\n",
+   "mongDoi": "2 3\n1\n2 3\n4\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 32,
+ "doKho": 3,
+ "maGoc": "CPBPTRANG",
+ "soSanh": "kiem-tra"
+}

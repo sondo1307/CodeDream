@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 3, n = 6, n = 9 và n = 12. Cái nào là tổng của ba số nguyên **dương** liên tiếp? Chú ý n = 3, số 0 có được dùng không? Code của em in đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đáng nghi nhất là các số n **nhỏ**: ba số phải đều là số nguyên **dương**, mà số 0 không phải số dương. Có những n nhìn qua tưởng được nhưng thật ra phải dùng tới số 0 hoặc số âm. Em kiểm tra xem với n = 1, 2, 3 code của em có in YES nhầm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: một số có viết được thành tổng **hai** số liên tiếp không? Gọi số nhỏ là k thì tổng là k + (k + 1) = 2k + 1, nên tổng luôn là số lẻ; nếu hai số phải dương thì k ít nhất là 1, tổng ít nhất là 3. Em thử làm tương tự với ba số liên tiếp: viết tổng theo một số, rồi xem tổng luôn có tính chất gì và nhỏ nhất là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài chỉ có một số n và vài phép tính, nên chương trình không thể chậm vì tính toán. Em đếm xem chương trình của em có đọc nhiều hơn một số không? Nếu đọc thêm, nó sẽ đứng chờ dữ liệu không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phần nhập**: đề chỉ cho đúng một số n trên một dòng. Nếu chương trình có thêm một lệnh đọc nữa (ví dụ đọc thêm một số hay một dòng), máy chấm không đưa thêm gì vào nên chương trình chờ mãi đến hết giờ. Em so số lệnh đọc trong code với phần Đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: tính diện tích hình vuông, đề chỉ cho cạnh a. Nếu chương trình đọc cả a và b, máy chấm không có số b để đưa vào, chương trình đứng chờ và bị quá thời gian dù phép tính rất nhanh. Số lần đọc phải khớp đúng với đề. Em đếm lại xem code của em đọc mấy lần?"
+ }
+]

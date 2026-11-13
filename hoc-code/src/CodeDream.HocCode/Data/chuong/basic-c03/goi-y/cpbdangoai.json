@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một ví dụ nhỏ: 2 đoàn với quãng đường 1 và 100, có 2 xe với mức xăng 1 và 100. Ghép xe nào với đoàn nào thì tổng xăng ít hơn? Em ghép tay hai cách rồi so sánh xem."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi nhất là **cách ghép** đoàn với xe. Có thể em ghép theo thứ tự nhập vào, hoặc ghép đoàn xa với xe tốn xăng nhiều. Ngoài ra chú ý M có thể lớn hơn N, nên không phải xe nào cũng được dùng, và tổng chi phí có thể rất lớn, kiểu số em dùng đã đủ lớn chưa (tối đa khoảng 30000 × 30000 × 30000)?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **sắp xếp rồi chọn tham lam**. Ví dụ khác: 3 bạn xếp hàng lấy nước, cần 5, 1, 3 phút. Cho bạn nhanh nhất lấy trước (1, 3, 5) thì tổng thời gian chờ là 1 + 4 + 9 = 14, ít hơn thứ tự 5, 1, 3 (5 + 6 + 9 = 20). Em thử nghĩ: trong bài, đoàn đi xa nên được ghép với xe thế nào, và có cần dùng mọi xe không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N, M = 30000, nếu em thử mọi cách ghép đoàn với xe thì số cách là bao nhiêu? Con số đó có chạy kịp trong 1 giây không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có thể em đang thử mọi cách chọn xe (đệ quy, hoán vị) hoặc với mỗi đoàn lại tìm xe tốt nhất bằng một vòng lặp lồng nhau, tốn khoảng N × M phép. Với 30000 thì khoảng 10^9 phép là quá chậm. Em xem lại thử nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật cần dùng là **sắp xếp**, chỉ khoảng n log n phép (với 30000 phần tử cỡ nửa triệu phép). Ví dụ khác: muốn biết 5 bạn thấp nhất trong 30000 bạn, sắp xếp chiều cao một lần rồi lấy 5 bạn đầu, không cần mỗi lần lại dò cả danh sách. Em xem sau khi sắp xếp, bài của em còn cần thử từng cặp nữa không?"
+ }
+]

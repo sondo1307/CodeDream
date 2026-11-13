@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1, k = 1 và n = 1, k = 2. Rồi n là số chính phương như 16 (các ước 1, 2, 4, 8, 16) với k = 3. Chương trình em in ra gì? Ước thứ k được tính theo thứ tự tăng dần phải không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: n tới 10^12 vượt số nguyên 32 bit, cần kiểu 64 bit; ước phải được đếm theo thứ tự tăng dần, và khi n là số chính phương thì căn của n chỉ tính một lần (không đếm hai lần). Em kiểm tra các điểm này và trường hợp ít ước hơn k phải in -1 nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: ước của 36 là 1, 2, 3, 4, 6, 9, 12, 18, 36. Chúng đi thành cặp có tích bằng 36: (1, 36), (2, 18), (3, 12), (4, 9) và 6 đứng một mình vì 6 × 6 = 36. Chỉ cần xét tới 6 là biết hết các ước nhỏ, từ đó suy ra ước lớn bằng phép chia. Em thử nghĩ cách xếp các ước theo thứ tự."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^12, nếu em thử mọi số từ 1 tới n để tìm ước thì cần khoảng bao nhiêu phép? Có kịp chạy trong 1 giây không (khoảng 10^8 phép)?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là duyệt i từ 1 đến n (tới 10^12 lần). Hầu hết các phép thử đó thừa. Em xem vòng lặp của em chạy đến đâu? Nếu nó chạy đến n thì chắc chắn quá thời gian."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ước đi thành cặp (d, n/d), nên chỉ cần duyệt d tới căn bậc hai của n (tới 10^6 lần) rồi suy ra cả ước còn lại. Ví dụ: tìm mọi ước của 100 chỉ cần thử 1 đến 10, ví dụ 4 chia hết thì 25 cũng là ước. Em thử áp dụng, nhớ cách sắp xếp các ước theo thứ tự tăng dần nhé."
+ }
+]

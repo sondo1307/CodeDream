@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1, n = 2 và n = 14: kết quả mỗi trường hợp là bao nhiêu? Số 1 có phải số nguyên tố không, và nếu n đã là số nguyên tố thì em in ra số nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ hay sai: một là kiểm tra số nguyên tố sai cho số 1, 2 hoặc những số nhỏ; hai là nếu n đã là số nguyên tố thì đáp án chính là n, không phải số nguyên tố kế tiếp. Em kiểm tra xem code đã xử lý đúng hai trường hợp này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một số là nguyên tố nếu nó lớn hơn 1 và không chia hết cho số nào trong khoảng từ 2 đến phần nguyên của căn bậc hai của nó. Ví dụ: để kiểm tra 37, ta chỉ thử chia cho 2, 3, 4, 5, 6 vì 6 × 6 = 36 < 37 < 49. Nếu không có số nào chia hết thì 37 là số nguyên tố."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^9. Nếu em kiểm tra một số bằng cách thử chia cho mọi số từ 2 đến chính nó thì làm khoảng bao nhiêu phép chia? Số đó có quá lớn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em xem kỹ vòng lặp kiểm tra số nguyên tố: nó dừng ở đâu, đến n hay đến căn bậc hai của n? Với n gần 10^9, thử đến n sẽ mất rất lâu, còn thử đến căn chỉ cỡ vài chục nghìn phép chia mỗi số."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Muốn kiểm tra một số lớn có phải số nguyên tố nhanh, ta chỉ thử các ước đến căn bậc hai, vì ước nào lớn hơn căn thì ước đi kèm phải nhỏ hơn căn. Ví dụ: số 100 có ước 20 thì cũng có ước 5. Bỏ qua các số chẵn lớn hơn 2 để giảm một nửa. Em ước lượng xem mỗi lần kiểm tra một số gần 10^9 như vậy tốn bao nhiêu phép chia?"
+ }
+]

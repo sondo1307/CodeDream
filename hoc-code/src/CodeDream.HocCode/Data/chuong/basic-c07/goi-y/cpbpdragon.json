@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một test nhỏ: chỉ một đòn tấn công (n = 1) và h = 7. Giá trị k nhỏ nhất bằng bao nhiêu? Còn với hai đòn rất gần nhau thì chuyện gì xảy ra với sát thương? Em tính tay và so với code nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi nhất là **sát thương của các đòn chồng lên nhau**: nếu đòn sau đến khi độc chưa hết, hiệu ứng chỉ được làm mới, nên sát thương chỉ tính đến thời điểm đòn kế tiếp. Còn **đòn cuối cùng** thì độc kéo đủ k giây. Em kiểm tra cách tính hai trường hợp đó nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **tìm kiếm nhị phân trên đáp án**: nếu k thỏa thì mọi k lớn hơn cũng thỏa, nên có thể thử đoán giữa rồi thu hẹp. Ví dụ ở bài khác: tìm tốc độ ăn chậm nhất để ăn hết các đĩa kẹo trong 8 giờ. Mỗi lần thử một tốc độ x, kiểm tra x có đủ không rồi chia đôi khoảng tìm. Em thử nghĩ khi nào k là đủ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "h có thể tới 10^8 và có tới 1000 test. Nếu em thử từng giá trị k = 1, 2, 3... cho đến khi đủ, chương trình làm khoảng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Vòng lặp thử k từng bước một (hoặc mô phỏng từng giây) có thể chạy đến 10^8 lần hay hơn mỗi test, quá chậm. Nếu mô phỏng từng giây thì thời gian a[i] lên tới 10^9 nữa. Em xem có cách nào tính sát thương của một k ngay mà không đi từng giây không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là **tìm kiếm nhị phân** (mỗi lần loại bỏ một nửa), chỉ khoảng 30 lần thử cho khoảng đến 10^8. Ví dụ ở bài khác: đoán số trong khoảng 1 đến 1000 bằng cách hỏi 'số đó lớn hơn 500 không?'. Em cần một hàm kiểm tra nhanh một k có đủ sát thương chưa, rồi thu hẹp khoảng k theo kết quả."
+ }
+]

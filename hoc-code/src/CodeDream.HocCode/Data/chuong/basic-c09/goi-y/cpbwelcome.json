@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một vị khách có T = 1 nhưng S = 3: số trên bảng chỉ thay đổi nhiều nhất 1 sau mỗi giây từ 0, vậy có tới được 3 không? Chương trình của em xử lý trường hợp không thể tới thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là điều kiện để phục vụ được hai vị khách nối tiếp nhau: bảng chỉ đổi nhiều nhất 1 đơn vị mỗi giây. Em thử khách A lúc giây 2 thích số 1, khách B lúc giây 3 thích số 3: phục vụ được cả hai không? Ngoài ra các khách chưa chắc được cho theo thứ tự thời gian. Em kiểm tra code xử lý hai điều này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi chọn một dãy các việc sao cho việc sau phụ thuộc việc trước, ta dùng quy hoạch động: với mỗi việc, ghi lại kết quả tốt nhất nếu việc này là việc được chọn cuối cùng. Ví dụ: chọn các buổi học thêm không trùng giờ để tổng điểm lớn nhất: với mỗi buổi, xét các buổi kết thúc trước nó. Em thử nghĩ 'điều kiện ghép được' ở bài này là gì."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N ≤ 200, em đếm xem số phép tính của chương trình cỡ bao nhiêu? Nếu em thử mọi tập con của các vị khách thì có bao nhiêu khả năng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Thử mọi tập con khách cần cỡ 2^200 khả năng, chắc chắn quá chậm. Nếu em mô phỏng từng giây tới T = 2 × 10^9 thì cũng quá chậm. Em xem có vòng lặp nào chạy theo thời gian hoặc theo số tập con không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì đi theo từng giây hay từng tập con, ta chỉ quan tâm đến các thời điểm có khách (tối đa N). Ví dụ: lịch trình các cuộc họp, ta chỉ xét các mốc giờ bắt đầu của họp chứ không xét từng phút. Với N = 200, cách làm cỡ N bình phương là đủ nhanh. Em thử nghĩ bảng nên lưu thông tin gì."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với N = 4 và dãy 1 1 2 2, hoặc 3 1 4 2: K lớn nhất là bao nhiêu? Với mỗi K, hãy xem K con trái nhất có ghép được từng đôi với K con ngay sau không. Chương trình của em có in -1 khi không K nào thỏa không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là điều kiện ghép: con bên trái phải **nhỏ hơn hẳn** (không bằng) con bên phải, và mỗi con lớn chỉ chứa đúng một con. Cũng cần chú ý: với mỗi K, hai nhóm là K con đầu và K con **liền sau** đó, không phải toàn bộ phần còn lại. Em kiểm tra xem em có chọn đúng hai nhóm và so sánh đúng cách chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Rất nhiều bài tham lam bắt đầu bằng sắp xếp. Ví dụ: có 50 nghìn đồng, muốn mua được nhiều món đồ nhất trong danh sách giá 20, 5, 30, 10: sắp xếp tăng dần rồi mua món rẻ trước: 5, 10, 20, tổng 35, được 3 món. Trong bài búp bê, nếu sắp xếp mỗi nhóm thì việc ghép đôi có dễ kiểm tra hơn không? Vì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N đến 10^4, K có thể chạy đến 5000. Nếu với mỗi K em sắp xếp lại hai nhóm rồi so sánh, tổng số phép tính khoảng bao nhiêu ở trường hợp lớn nhất? Hãy ước lượng thử."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu với mỗi K em dựng lại và sắp xếp lại cả hai nhóm từ đầu thì chi phí lặp lại rất nhiều lần. Chú ý hai nhóm của K và K + 1 chỉ khác nhau vài phần tử, em thử xem có cần làm lại từ đầu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi một tập hợp chỉ thay đổi ít phần tử mỗi bước, ta nên cập nhật dần chứ không dựng lại. Ví dụ: giữ một danh sách điểm đã sắp xếp của lớp, khi có thêm một bạn mới thì chèn đúng vị trí thay vì sắp xếp lại cả lớp. Em áp dụng ý này cho hai nhóm khi K tăng thế nào?"
+ }
+]

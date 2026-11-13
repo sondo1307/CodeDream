@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với 3 miếng có độ dài 1, 1, 10. Nếu cắt thanh gỗ theo thứ tự khác nhau thì tổng tiền có khác nhau không? Em tính tay hai cách thử xem. Với N = 1 thì đáp án phải là bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đáng nghi nhất là **thứ tự cắt** (hoặc thứ tự gộp các miếng lại). Chi phí mỗi lần cắt bằng đúng độ dài của miếng đang cắt, nên cắt miếng dài nhiều lần sẽ rất đắt. Ngoài ra, tổng chi phí có thể lớn hơn nhiều so với 50000, nên em kiểm tra kiểu số đã đủ lớn chưa nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một chi phí **bị cộng lại nhiều lần**, ta muốn thứ đó càng nhỏ càng tốt. Ví dụ 3 bạn xếp hàng dùng một máy tính, mất 1, 5, 10 phút: thời gian của người đứng đầu bị cộng vào thời gian chờ của mọi người phía sau, nên để tổng thời gian chờ ít nhất thì người nhanh nhất nên đi trước. Em nghĩ xem trong bài cắt gỗ, độ dài nào đang bị tính tiền nhiều lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N = 20000, em ước lượng xem mỗi bước code của em làm bao nhiêu phép, và có bao nhiêu bước? Nếu mỗi bước đều duyệt hoặc sắp xếp lại cả dãy thì tổng cộng là bao nhiêu phép, có kịp thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm là **mỗi bước lại sắp xếp lại cả dãy** hoặc **duyệt toàn bộ dãy để tìm phần tử cần lấy**. Lặp N bước, mỗi bước N (hoặc N log N) phép thì tổng cỡ N² trở lên, khá chậm. Em xem code của em có bước nào làm lại từ đầu như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Cấu trúc phù hợp là **hàng đợi ưu tiên (heap)**, cho lấy phần tử nhỏ nhất và thêm phần tử mới đều rất nhanh (khoảng log n). Ví dụ ở bài khác: một quầy nhận vé luôn phục vụ người có số nhỏ nhất, người mới đến được đưa vào đúng chỗ ngay mà không cần xếp lại cả hàng. Em tìm xem ngôn ngữ của mình có hàng đợi ưu tiên không nhé?"
+ }
+]

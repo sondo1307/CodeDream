@@ -1,0 +1,24 @@
+{
+ "id": "cpbskill",
+ "tieuDe": "Kỹ năng",
+ "moTaNgan": "Thiên long bát bộ là một trong những game online đình đám nhất trong khoảng những năm trước 2010 do FPT phá…",
+ "nhomTuoi": "",
+ "deBai": "Thiên long bát bộ là một trong những game online đình đám nhất trong khoảng những năm trước 2010 do FPT phát hành. Trong trò chơi bạn điều khiển một nhân vật có n kĩ năng, mỗi kĩ năng có một hệ thống cấp độ riêng nhưng chúng có một điểm chung đó là cấp độ tối đa có thể đạt được của một kĩ năng là A.\n\nSau một thời gian cày cuốc vất vả, nhân vật của Gnouc đã tương đối mạnh, kĩ năng thứ i của nhân vật đã đạt đến cấp độ a[i].\n\nThiên long bát bộ có một hệ thống xếp hạng người chơi dựa trên *lực chiến* của họ, *lực chiến* của một nhân vật được tính bằng tổng hai giá trị sau:\n\n- Số kĩ năng đạt được cấp độ tối đa (số kĩ năng i mà a[i] = A) nhân với hệ số c_f;\n- Cấp độ của kĩ năng có cấp độ thấp nhất trong n kĩ năng (tức là min(a[i]) với i = 1..n) nhân với hệ số c_m.\n\nHiện tại Gnouc có m điểm cấp độ, anh ta có thể dùng m điểm cấp độ này để tăng cấp độ cho các kĩ năng của nhân vật, để tăng một kĩ năng lên thêm một cấp độ cần phải dùng 1 điểm cấp độ. Tất nhiên cấp độ của mỗi kĩ năng không được vượt quá A.\n\nGnouc muốn tìm cách sử dụng m điểm cấp độ của mình sao cho *lực chiến* của nhân vật là lớn nhất có thể.\n\n### Đầu vào\n\n- Dòng đầu tiên chứa năm số nguyên n, A, c_f, c_m, m (1 ≤ n ≤ 10^5; 1 ≤ A ≤ 10^9; 0 ≤ c_f, c_m ≤ 1000; 0 ≤ m ≤ 10^15);\n- Dòng thứ hai chứa n số nguyên a[i] (1 ≤ a[i] ≤ A).\n\n### Đầu ra\n\nGhi ra lực chiến lớn nhất mà nhân vật của Gnouc có thể đạt được.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "3 5 10 1 5\n1 3 1\n",
+   "mongDoi": "12\n"
+  },
+  {
+   "dauVao": "3 5 10 1 339\n1 3 1\n",
+   "mongDoi": "35\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 41,
+ "doKho": 3,
+ "maGoc": "CPBSKILL",
+ "soSanh": "token"
+}

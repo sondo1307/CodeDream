@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1, n = 3, n = 4 và n = 6: quả thứ n màu gì? Em để ý khi n chia hết cho 3 thì quả đó nằm ở đâu trong nhóm ba màu. Chương trình của em in đúng cả bốn trường hợp này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là cách em dùng **phần dư** khi chia n cho 3 để chọn màu. Đề đánh số quả từ 1, còn phần dư lại có thể bằng 0, nên rất dễ bị lệch một vị trí. Em kiểm tra ba trường hợp dư 0, dư 1, dư 2 đã ứng đúng với màu của quả tương ứng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một dãy lặp đi lặp lại theo chu kỳ, vị trí trong chu kỳ liên quan tới phép **chia lấy dư**. Ví dụ các ngày trong tuần lặp 7 ngày: ngày thứ 15 rơi vào thứ mấy nếu ngày 1 là thứ Hai? 15 chia 7 dư 1 nên giống ngày 1, nhưng ngày 14 chia hết cho 7 lại là ngày cuối tuần (Chủ nhật), không phải ngày đầu. Em xem trường hợp chia hết ở bài này?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính với một số n. Nếu chương trình chạy mãi không in ra gì, có thể nó đang **chờ nhập thêm dữ liệu** không tồn tại. Đề cho mấy số, và code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc dữ liệu**: nếu chương trình đọc nhiều hơn một số (ví dụ đọc thêm một dòng nữa), máy sẽ đứng chờ giá trị không bao giờ đến. Em so số lệnh nhập trong code với phần Đầu vào của đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh nhập sẽ dừng lại đợi một giá trị. Ví dụ đề chỉ cho một số mà chương trình có hai lệnh nhập, thì lệnh thứ hai đợi mãi và bị báo quá thời gian. Em đếm lại các lệnh nhập của mình xem có đúng một số n không?"
+ }
+]

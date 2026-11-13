@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với một ngày thêm các số bằng nhau như 5 5 5, hoặc thêm số âm. Số lớn nhất và nhỏ nhất bị loại, và tập Q còn lại gì? Tổng cộng có thể lớn hơn 10^9 thì em dùng kiểu số nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng ngờ: tổng các hiệu có thể rất lớn (mỗi hiệu tới 2 × 10^9, cộng qua tới 500000 ngày, cỡ 10^15), kiểu số của em có chứa nổi không? Và bước 3 chỉ loại MỘT phần tử lớn nhất và MỘT phần tử nhỏ nhất, kể cả khi có nhiều phần tử bằng nhau. Em kiểm tra cả hai nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi cộng dồn rất nhiều số, tổng có thể vượt xa từng số. Ví dụ: 500 nghìn ngày, mỗi ngày lãi tới 2 tỷ đồng thì tổng có thể tới 10^15, trong khi kiểu số nguyên 32 bit chỉ chứa tới khoảng 2,1 tỷ. Còn khi có nhiều phần tử bằng nhau, như rổ có ba quả cam cùng nặng 200 g, lấy “quả nặng nhất” chỉ là lấy một quả. Em kiểm tra lại kiểu dữ liệu và số phần tử bị loại mỗi ngày nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Tổng số số được thêm tối đa khoảng bao nhiêu và mỗi ngày em tìm lớn nhất, nhỏ nhất bằng cách nào? Nếu mỗi ngày duyệt cả tập Q thì n ngày tốn bao nhiêu thao tác?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu mỗi ngày em duyệt toàn bộ tập Q để tìm lớn nhất, nhỏ nhất hoặc sắp xếp lại cả tập, thì với n = 500000 và Q tới 10^5 phần tử sẽ rất chậm. Em cũng kiểm tra cách đọc dữ liệu có đủ nhanh chưa nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với việc liên tục thêm và lấy ra lớn nhất hoặc nhỏ nhất, ta dùng cấu trúc dữ liệu hỗ trợ mỗi thao tác trong khoảng log n, như heap hoặc multiset. Ví dụ quản lý điểm thi: thêm điểm mới và hỏi điểm cao nhất, mỗi lần chỉ cần vài thao tác, không phải duyệt cả danh sách. Em thử áp dụng nhé?"
+ }
+]

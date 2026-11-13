@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 2 với dãy 1 100 và k = 0, rồi dãy 5 5 5 5 với k = 0. Em nghĩ kết quả là mấy, và chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: chọn đoạn dài nhất trước rồi tìm đoạn thứ hai ở phần còn lại thường sai, vì đoạn dài nhất có thể chia cắt phương án tốt hơn. Hai đoạn chỉ cần không giao nhau, không cần kề nhau, và max - min phải tính trên cả đoạn chứ không chỉ cặp kề nhau. k = 0 cũng cần chú ý."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Chia dãy làm phần trái và phần phải tại mỗi điểm cắt. Ví dụ tìm hai đoạn không giao nhau có tổng lớn nhất trong 3 -1 4 -2 5: ghi lại tốt nhất trong các đoạn kết thúc trước vị trí i (từ trái) và bắt đầu sau vị trí i (từ phải), rồi ghép. Em thử nghĩ áp dụng thế nào."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 2x10^5. Nếu kiểm tra mỗi đoạn (l, r) bằng cách tìm min, max bằng vòng lặp thì khoảng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng chọn l, r cho 4x10^10 phép, thêm vòng tìm min, max thì tới 10^15. Em xem code có tìm min, max lại từ đầu cho mỗi đoạn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Dùng hai con trỏ và hàng đợi hai đầu (deque) giữ max, min của cửa sổ. Ví dụ nhiệt độ 7 ngày, tìm nhiệt độ cao nhất mọi cửa sổ 3 ngày: deque giữ các chỉ số giảm dần, khi ngày mới ấm hơn thì bỏ các ngày cũ lạnh hơn. Mỗi phần tử vào ra một lần."
+ }
+]

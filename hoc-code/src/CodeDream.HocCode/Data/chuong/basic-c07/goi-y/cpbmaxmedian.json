@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay n = 5, k = 4, mảng `1 1 1 1 1`. Trung vị lớn nhất là bao nhiêu? Nếu dồn cả 4 thao tác vào một phần tử thì trung vị có tăng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: (1) khi tăng phần tử ở giữa, nó có thể vượt các phần tử lớn hơn phía sau, và lúc đó phần tử giữa của mảng mới đã khác; (2) đáp án có thể tới khoảng 2·10^9 và tổng số thao tác cần dùng có thể vượt kiểu 32 bit; (3) khi còn thừa vài thao tác không đủ để tăng thêm thì xử lý thế nào. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: cắt hai sợi dây dài 5 và 7 thành ít nhất 3 đoạn dài bằng nhau (độ dài nguyên), dài nhất là bao nhiêu? Nếu cắt được độ dài L thì mọi độ dài ngắn hơn cũng được, nên ta **tìm kiếm nhị phân** trên L: L = 3 cho 1 + 2 = 3 đoạn, L = 4 chỉ được 2. Bài của em có tính chất \"làm được với X thì làm được với mọi số nhỏ hơn\" không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với k tới 10^9, nếu mỗi lần chỉ tăng 1 đơn vị rồi tìm lại trung vị, cần tới 10^9 bước, mỗi bước lại có thể tốn n hoặc n log n. Em ước lượng tổng số phép tính xem có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là mô phỏng từng thao tác +1, sắp xếp lại mảng sau mỗi thao tác, hoặc thử lần lượt từng giá trị trung vị tăng dần 1. Em xem code có vòng lặp chạy theo k hay theo độ lớn của đáp án không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi đáp án có tính chất đơn điệu, tìm kiếm nhị phân chỉ cần khoảng 31 lần kiểm tra cho một khoảng rộng 2·10^9. Ví dụ tìm trang rách đầu tiên trong cuốn sách 1000 trang (biết từ trang đó trở đi đều rách): chỉ cần mở khoảng 10 lần. Mỗi lần kiểm tra của em tốn bao nhiêu bước?"
+ }
+]

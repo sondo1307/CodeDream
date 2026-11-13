@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1 và hai dãy có các số trùng nhau hoặc số âm xem kết quả có đúng không? Em in đủ 2n số chưa, kể cả số trùng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **số trùng nhau** (phải in cả hai, không loại bỏ) và **thứ tự không giảm** (số âm đứng trước số dương). Ngoài ra em cần in đủ 2n số trên một dòng cách nhau dấu cách. Em có sắp xếp theo giá trị số, không phải theo chuỗi ký tự (như '10' đứng trước '9')?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Thứ tự **không giảm** nghĩa là số sau lớn hơn hoặc bằng số trước, nên các số bằng nhau đều được giữ lại. Ví dụ xếp hàng theo chiều cao 150, 148, 150 ta được 148, 150, 150, không bỏ bạn nào. Còn nếu so sánh như chữ thì \"-5\" và \"-12\", \"9\" và \"10\" sẽ bị xếp sai. Em thử tự sắp xếp các số 9, -12, 10, -5, 9 rồi so với cách code của em?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^6, tổng cộng 2 × 10^6 số. Nếu em chèn từng số vào đúng vị trí (như sắp xếp chèn) thì chương trình làm bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là **sắp xếp bằng cách tự viết hai vòng lặp** (n^2 phép tính, cỡ 10^12) hoặc đọc/in từng số chậm. Em nên dùng cách sắp xếp nhanh có sẵn của ngôn ngữ và đọc/in dữ liệu theo khối lớn. Em kiểm tra xem em đang làm sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Các thuật toán sắp xếp tốt như sắp xếp trộn (merge sort) hoặc hàm sắp xếp có sẵn có độ phức tạp cỡ n log n. Ví dụ: sắp xếp 1 triệu số bằng hàm có sẵn chỉ mất khoảng 20 triệu phép tính, thay vì 10^12 với cách chèn. Khi in nhiều số, gom thành một chuỗi rồi in một lần. Em thử áp dụng?"
+ }
+]

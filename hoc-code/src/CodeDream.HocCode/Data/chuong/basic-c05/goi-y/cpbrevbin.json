@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với xâu 000 và hai truy vấn: (1,3) rồi (2,3). Mỗi bit bị đảo mấy lần, kết quả ra gì? Một bit bị đảo hai lần thì trở lại như thế nào, và xâu kết quả có in liền nhau không có dấu cách không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều quan trọng là mỗi bit bị đảo bao nhiêu lần: số lần chẵn thì giữ nguyên, số lần lẻ thì đảo. Nhiều bạn quên điều này và đảo thành 1 hoặc nhầm chỉ số r (đoạn [l, r] tính cả hai đầu, vị trí đánh số từ 1). Em kiểm tra thử xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một thao tác 'lật' bị lặp lại, chỉ **tính chẵn lẻ** của số lần là quan trọng. Ví dụ bài khác: một đồng xu đang ngửa, lật 7 lần thì thành sấp, lật 10 lần thì vẫn ngửa. Vậy với mỗi bit, em chỉ cần biết nó bị đảo chẵn hay lẻ lần. Em thử với ví dụ của đề: bit thứ 5 nằm trong bao nhiêu truy vấn, và kết quả có khớp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với độ dài xâu 10^5 và Q = 10^5 truy vấn, nếu mỗi truy vấn em duyệt đảo từng bit từ l đến r thì trường hợp xấu nhất là bao nhiêu phép đảo?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là mỗi truy vấn lại đảo từng bit trong đoạn: đoạn dài tới 10^5 nhân với 10^5 truy vấn là cỡ 10^10. Em có thật sự cần biết xâu trông thế nào sau từng truy vấn không, hay chỉ cần kết quả cuối cùng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **mảng hiệu**: thay vì cập nhật cả đoạn, chỉ ghi dấu ở hai đầu rồi cộng dồn một lần ở cuối. Ví dụ bài khác: tăng 5 điểm cho các bạn từ số 2 đến số 4: ghi +5 ở vị trí 2 và −5 ở vị trí 5; sau mọi lần tăng, đi từ trái sang cộng dồn sẽ ra mức tăng của từng bạn. Em nghĩ xem với phép 'đảo' thay cho phép 'cộng', cách ghi dấu này cần đổi thế nào?"
+ }
+]

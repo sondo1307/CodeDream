@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử kiểm tra: chương trình in chữ đầu tiên và chữ cuối cùng là gì? Có dấu gạch ngang thừa ở đầu hoặc cuối dòng không? Các chữ cách nhau đúng bằng một dấu '-' chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: dấu '-' ở hai đầu. Có 26 chữ nhưng chỉ có 25 dấu gạch, nên nếu in 'chữ rồi gạch' sau mỗi chữ thì sẽ thừa gạch ở cuối. Ngoài ra thứ tự phải đi từ z về a, và đủ cả hai chữ z, a. Em kiểm tra vòng lặp và điểm bắt đầu/kết thúc nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: vòng lặp đếm ngược và xử lý phần tử cuối đặc biệt. Ví dụ khác: in 5 4 3 2 1 cách nhau bằng dấu phẩy, không có phẩy cuối. Có thể in số đầu rồi mỗi lần sau thêm 'dấu phẩy rồi số', hoặc in dấu phẩy trước mỗi số trừ số đầu. Em nghĩ mình làm cách nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này không có dữ liệu vào, chương trình chỉ in ra 26 chữ. Em thử xem vòng lặp có điều kiện dừng khi tới 'a' không, hay lặp mãi vì không bao giờ vi phạm điều kiện?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Khi lặp đếm ngược, biến phải giảm mỗi vòng và điều kiện dừng phải có thể trở thành sai. Ví dụ: while i >= 1 mà quên giảm i thì lặp mãi. Ngoài ra bài này không có dữ liệu vào nên đừng đọc gì cả. Em soát lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp đếm ngược cần: giá trị bắt đầu, điều kiện dừng, bước giảm. Ví dụ: đếm 10, 9, ..., 1 phải giảm 1 mỗi lần, nếu tăng thì chạy mãi. Ngoài ra, chương trình không cần chờ nhập gì cả, nếu em đang gọi lệnh đọc thì chương trình sẽ treo. Em kiểm tra nhé?"
+ }
+]

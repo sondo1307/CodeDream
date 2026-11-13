@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử N = 2: tập F(2) gồm những phân số nào, theo thứ tự tăng? Rồi thử K = 1 và K = số cuối. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai: 2/4 và 1/2 là cùng một số nên chỉ được đếm một lần và phải in dạng tối giản; K bắt đầu từ 1 nên phân số đầu là 0/1; và so sánh phân số bằng số thực dễ lệch khi hai phân số rất gần nhau. Em đã chú ý điểm nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Để so sánh a/b với c/d chính xác, ta nhân chéo: a x d so với c x b, không cần chia ra số thực. Ví dụ 3/7 với 5/12: 3x12 = 36, 5x7 = 35 nên 3/7 lớn hơn. Để rút gọn thì chia tử và mẫu cho ước chung lớn nhất, ví dụ 6/8 thành 3/4. Em thử dùng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Khi N = 1000, tập F(N) có khoảng 300 nghìn phân số. Em sắp xếp bằng cách nào, và cách đó mất khoảng bao nhiêu phép so sánh?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em sắp xếp bằng cách đổi chỗ từng cặp (kiểu nổi bọt, chọn) trên khoảng 3x10^5 phần tử thì cỡ 10^11 phép, quá chậm. Việc kiểm tra tối giản bằng cách thử mọi ước cũng chậm. Em xem phần nào của code đang làm vậy?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hàm sắp xếp có sẵn của ngôn ngữ làm rất nhanh, khoảng m x log m phép. Ví dụ sắp 10^6 số bằng hàm sort chỉ mất khoảng 2x10^7 phép, còn đổi chỗ từng cặp mất 10^12. Để kiểm tra tối giản, dùng ước chung lớn nhất bằng phép chia dư. Em thử nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Đề nói thuyền chở k người **kể cả người lái thuyền**. Vậy mỗi chuyến chở được mấy người trong nhóm? Em thử tay n = 5, k = 3: cần mấy chuyến? Còn n = 0 thì cần mấy chuyến? Code của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: (1) quên trừ chỗ ngồi của **người lái thuyền** khi tính số người mỗi chuyến chở được; (2) chia lấy phần nguyên làm **thiếu một chuyến** khi số người không chia hết, mà đề lại cấm dùng `if`. Em thử code với một trường hợp chia hết và một trường hợp không chia hết xem có cùng đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: có 10 chiếc bánh, mỗi hộp đựng 3 chiếc. 10 chia 3 được 3 hộp đầy và dư 1 bánh, nên cần 4 hộp; với 9 bánh thì cần 3 hộp. Có một mẹo làm tròn lên mà không cần hỏi 'có dư không': cộng thêm một lượng phù hợp vào số bánh trước khi chia nguyên. Em tìm lượng đó, rồi nghĩ xem trong bài thuyền 'sức chứa' thật sự của mỗi chuyến là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình này rất ngắn: chỉ đọc hai số và in một kết quả. Nếu máy chờ mãi, em kiểm tra xem chương trình có đọc đúng hai số trên cùng một dòng không, hay đang chờ nhập thêm dữ liệu không có?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể treo là lệnh đọc dữ liệu: em đọc hai số cách nhau dấu cách trên cùng một dòng, không phải mỗi số một dòng. Nếu chương trình đọc nhiều hơn hai số hoặc chờ một dòng không tồn tại thì sẽ đứng chờ mãi. Em kiểm tra số lần đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với bài chỉ có vài phép tính, chương trình chạy ngay lập tức; nếu quá thời gian thì thường do chờ nhập dữ liệu không có (ví dụ chương trình đòi người dùng gõ thêm một thứ gì đó). Em thử bỏ các dòng in lời nhắn và chỉ đọc đúng hai số, rồi in kết quả nhé."
+ }
+]

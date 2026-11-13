@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay M = 101: số này có những nguồn nào, nguồn nhỏ nhất là bao nhiêu? Còn M = 1 thì chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là **kiểu số**: M có thể dài tới 101 chữ số, vượt xa cả kiểu 64 bit, nên đọc vào số nguyên thường sẽ sai. Thứ hai, đề hỏi nguồn **nhỏ nhất**: nếu em dừng ở nguồn đầu tiên gặp được khi tìm theo hướng ngược lại thì có thể ra nguồn lớn hơn. Thứ ba, không có nguồn thì in 0. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: tính 99999999999999999999 + 1 (20 chữ số 9). Lưu số dưới dạng xâu, cộng từ chữ số cuối lên, có nhớ thì mang sang trái, kết quả có 21 chữ số. Phép trừ làm tương tự với \"mượn\", và so sánh hai số lớn thì xét độ dài trước. Các phép tính số lớn của em đã xử lý đúng nhớ, mượn và số 0 ở đầu chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với M tới 10^100, nếu em thử mọi N từ 1 đến M thì chương trình làm bao nhiêu phép tính? Máy làm khoảng 10^8 phép mỗi giây, vậy cần bao lâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là vòng lặp thử N quét qua một khoảng khổng lồ, bắt đầu từ 1 hoặc từ một chỗ quá xa M. Em xem có thật sự cần thử những N quá nhỏ so với M không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là **khoanh vùng bằng nhận xét** trước khi thử. Ví dụ bài khác: tìm số nguyên x có x² gần 10^20 nhất. Không cần thử từ 1, vì x phải nằm quanh 10^10, nên chỉ thử vài số. Hãy ước lượng phần \"cộng thêm\" lớn nhất có thể là bao nhiêu để biết đáp án nằm trong vùng nào. Em thử khoanh vùng tương tự cho bài này?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với một thuê bao vừa gọi đi vừa nhận cuộc gọi, hoặc một cuộc gọi kéo dài đúng 0 giây xem kết quả có đúng không? Em đã tính thời lượng cuộc gọi đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai là **đổi giờ:phút:giây ra giây** và **cộng độ tích cực cho CẢ HAI thuê bao** (người gọi được nhân 2, người nhận nhân 1). Một số có thể xuất hiện ở nhiều cuộc gọi, cả với vai trò gọi lẫn nhận. Số điện thoại có 10 chữ số, nếu đọc như số nguyên thì vượt 32 bit; và trong ví dụ các phần được cách nhau bởi dấu cách. Em kiểm tra cách đọc nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: thời gian từ 08:30:10 đến 09:00:00 thì đổi hết ra giây: 8 × 3600 + 30 × 60 + 10 = 30610 và 9 × 3600 = 32400, rồi trừ nhau. Cách đổi ra một đơn vị chung giúp trừ dễ hơn. Để cộng dồn theo từng người, ta cần 'bảng ghi tên người và điểm'. Em thử nghĩ cách lưu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 30000 cuộc gọi, nếu với mỗi cuộc gọi em duyệt lại danh sách các thuê bao đã gặp để tìm, thì chương trình làm bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là việc **tìm thuê bao trong danh sách bằng cách duyệt tuần tự** cho mỗi cuộc gọi, tương đương n^2 phép tính; hoặc tính lại tổng cho mỗi thuê bao bằng cách quét lại tất cả cuộc gọi. Em xem lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tính tổng tiền từng khách trong một cuốn sổ ghi hóa đơn. Thay vì với mỗi khách đọc lại cả cuốn sổ, ta lập một bảng ghi tên khách và cộng dồn tiền khi đọc từng hóa đơn, chỉ đọc **một lần**. Em thử áp dụng cho các thuê bao được không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **a = 1, b = 3, m = 1, n = 1**: tích là bao nhiêu, chữ số đầu và cuối là gì? Rồi thử khi tích chỉ có 2 chữ số mà m + n lại lớn hơn 2 thì sao? Chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Tích các số từ a đến b có thể lên tới 1000! với hàng nghìn chữ số, vượt xa kiểu số nguyên 64 bit như long long. Nếu em lưu tích vào một biến kiểu thường thì sẽ bị tràn và sai. Em kiểm tra xem mình đã dùng cách lưu số rất lớn chưa, hoặc cách khác để lấy chữ số đầu và đuôi?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Lấy chữ số cuối bằng phép chia lấy dư dễ làm **mất số 0 ở đầu**. Ví dụ: 3 chữ số cuối của 12005 là \"005\", nhưng 12005 chia 1000 dư 5, in ra \"5\" là thiếu. Ngược lại, nếu số chỉ có 1 chữ số thì không thể có 3 chữ số cuối. Em thử a = 1, b = 10, m = 2, n = 2 (tích là 3628800) xem code in phần cuối có đủ hai chữ số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với a = 1, b = 1000, chương trình của em thực hiện khoảng bao nhiêu phép nhân? Mỗi phép nhân với một số rất lớn tốn bao nhiêu thời gian? Em đã thử chạy tay với b lớn nhất chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "1000 phép nhân một số lớn (vài nghìn chữ số) với một số nhỏ không 1000 thì vẫn nhanh. Chỗ dễ chậm là nhân **số lớn với số lớn** khi không cần, đổi cả số sang chuỗi ở mỗi bước, hoặc lặp thừa nhiều lần trên toàn bộ chữ số. Em xem trong mỗi bước nhân, code của em làm bao nhiêu việc?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhân một số lớn với một số nhỏ chỉ tốn cỡ số chữ số phép tính. Ví dụ tính 2^3000 bằng cách nhân 2 dần trên dãy chữ số: kết quả có khoảng 904 chữ số, 3000 lần nhân tốn cỡ 3 triệu phép, rất nhanh. Còn nhân hai số lớn với nhau thì đắt hơn nhiều. Em xem có thể giữ mỗi bước chỉ là \"số lớn nhân số nhỏ\" không?"
+ }
+]

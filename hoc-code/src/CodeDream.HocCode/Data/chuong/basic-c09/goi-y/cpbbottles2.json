@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với 5 chai dung tích 4 4 1 4 4: chọn thế nào để uống nhiều nhất mà không có ba chai liền nhau? Chọn chai lớn nhất trước có luôn đúng không? Em thử bằng cách liệt kê vài cách chọn."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: chọn tham lam chai to nhất trước thường sai; điều kiện cấm là ba chai có chỉ số liên tiếp (hai chai liền nhau vẫn được); n nhỏ như 1 hoặc 2 chai; và đầu ra gồm số chai, tổng, rồi các chỉ số chai (không phải dung tích), mỗi dòng một chỉ số, phải khớp nhau."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy hoạch động lưu kết quả tốt nhất của bài toán nhỏ để tính bài toán lớn. Ví dụ bài khác: robot đi trên bảng chỉ sang phải hoặc xuống, nhặt nhiều xu nhất: tốt nhất ở mỗi ô tính từ ô trên và ô trái. Muốn in ra đường đi, ta ghi lại ở mỗi ô là mình đến từ đâu, rồi lần ngược từ ô cuối. Em nghĩ bài của em cần lưu gì để vừa có tổng lớn nhất, vừa in lại được các chai đã chọn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n đến 10000, nếu em thử mọi cách chọn tập chai thì có bao nhiêu cách? Con số 2^n đó có thể duyệt hết được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là đệ quy hoặc vét cạn thử mọi tập con (2^n), hoặc đệ quy lặp lại nhiều lần cùng một trạng thái mà không nhớ kết quả. Em xem code có tính đi tính lại cùng một bài toán con không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động: lưu lại kết quả mỗi bài toán con trong một bảng để không phải tính lại. Ví dụ đếm cách leo n bậc thang, mỗi bước 1 hoặc 2 bậc: ways[i] = ways[i-1] + ways[i-2], tính một lần cho mỗi i chỉ mất n bước. Em thử với 5 bậc."
+ }
+]

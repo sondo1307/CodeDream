@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chuỗi chỉ có một ký tự, ví dụ `a` và `A`, rồi chuỗi có chữ hoa ở vị trí lẻ như `Ab`. Chương trình in gì? Theo đề, ký tự đầu tiên ở vị trí lẻ hay chẵn, và trong code em đang đếm từ 0 hay từ 1?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là vị trí: đề đánh số từ 1, nhưng nhiều ngôn ngữ đánh số từ 0 nên vị trí lẻ trong đề là chỉ số chẵn trong chương trình, dễ làm đảo ngược. Ngoài ra, em cần kiểm tra cả hai loại vị trí, không dừng ở một loại. Em xem lại phần này nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đề nói 'in ra ký tự thứ 3 của chuỗi hello'. Đề đếm từ 1 nên đó là chữ `l`, nhưng trong chương trình ký tự đầu tiên có chỉ số 0, nên ký tự thứ 3 nằm ở chỉ số 2. Chênh nhau 1 đơn vị là đủ làm đảo lẻ thành chẵn. Em đối chiếu cách đánh số của đề với chỉ số trong code của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi chỉ dài tối đa 1000. Nếu chương trình chạy mãi, em kiểm tra xem vòng lặp có tăng biến đếm không, điều kiện dừng có đúng không, hoặc có đọc thừa chuỗi (chờ đầu vào không tồn tại) không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với chuỗi ngắn như vậy, chương trình chạy rất nhanh. Quá thời gian thường do vòng lặp quên tăng chỉ số, điều kiện dừng sai, hoặc đọc nhiều hơn một chuỗi. Em soát lại vòng lặp và lệnh đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp duyệt chuỗi cần một biến chỉ số tăng dần và điều kiện dừng khi hết chuỗi. Ví dụ duyệt chuỗi 'abc' mà quên tăng chỉ số thì mãi xét ký tự 'a' và không bao giờ dừng. Em kiểm tra biến chỉ số của mình có tăng ở mỗi vòng không nhé?"
+ }
+]

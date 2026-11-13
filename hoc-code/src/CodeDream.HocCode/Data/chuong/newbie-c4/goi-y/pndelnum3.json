@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với k = 0, và số có chữ số 0 ở đầu sau khi xóa như S = 1023, k = 1. Kết quả có bắt đầu bằng 0 không? Khi chữ số nhỏ nằm sau chữ số lớn thì nên xóa chữ số nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hay sai: xóa k chữ số nhỏ nhất hay lớn nhất (không đúng, vì vị trí quan trọng), xóa theo từng lần mà không so sánh với chữ số đứng kề sau, và để số 0 đứng đầu. Số kết quả phải có đủ n - k chữ số. Em thử với 4321 và k = 2 xem kết quả có hợp lý không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai số cùng số chữ số được so sánh **từ chữ số đầu tiên**: chữ số đầu nhỏ hơn thì cả số nhỏ hơn, dù các chữ số sau lớn đến đâu. Ví dụ khác: 2999 nhỏ hơn 3000, vì 2 nhỏ hơn 3. Vậy với bài của em, nên ưu tiên làm cho phần nào của kết quả nhỏ nhất trước? Em thử tự tìm kết quả cho một số 5 chữ số với k = 2 rồi so với chương trình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số S ít hơn 100 chữ số. Em kiểm tra xem có đang thử mọi cách chọn k chữ số để xóa không? Số cách đó lớn thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Thử mọi cách chọn k chữ số để xóa trong gần 100 chữ số cho C(99, k) cách, có thể lên tới khoảng 10^28, không thể làm xong. Em xem chương trình của em có đang vét cạn các cách xóa, hoặc đệ quy thử xóa từng chữ số mà không có giới hạn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì thử mọi cách, có thể **xây dựng kết quả từ trái sang phải**, vì vị trí đầu quan trọng nhất. Ví dụ khác: xếp các thẻ chữ c, a, b thành từ đứng đầu nhất trong từ điển: ta chọn chữ cho vị trí đầu tiên trước (chữ a), rồi mới lo các vị trí sau. Ở bài của em, chữ số đầu tiên của kết quả có thể là những chữ số nào trong S?"
+ }
+]

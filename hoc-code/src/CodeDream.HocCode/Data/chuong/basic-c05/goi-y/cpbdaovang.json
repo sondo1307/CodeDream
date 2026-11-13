@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với một mảnh vườn 3 × 3 toàn số 1 và truy vấn chỉ một ô (x1 = x2, y1 = y2), rồi truy vấn toàn bộ mảnh vườn. Kết quả em tính có đúng không, và thứ tự x1, x2, y1, y2 đề cho em đã đọc đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là thứ tự đầu vào của truy vấn: đề cho **x1, x2, y1, y2** (hai hàng rồi hai cột), không phải x1, y1, x2, y2. Ngoài ra, lỗi biên chỉ số (hàng/cột bắt đầu từ 1) và cộng thừa hay trừ thiếu một phần hình chữ nhật hay gặp. Em kiểm tra những chỗ đó nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi tính một vùng bằng cách cộng trừ các vùng lớn hơn, cần cẩn thận phần bị trừ hai lần. Ví dụ bài khác: lớp có 20 bạn thích Toán, 15 bạn thích Văn, 8 bạn thích cả hai; số bạn thích ít nhất một môn là 20 + 15 − 8 = 27, vì 8 bạn kia bị đếm hai lần. Em thử vẽ hình chữ nhật cần tính lên giấy và xem phần nào có thể bị cộng hoặc trừ hai lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Có tới 10^5 truy vấn, bảng 1000 × 1000. Nếu mỗi truy vấn em duyệt cả hình chữ nhật thì trường hợp xấu nhất tổng số phép tính là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Duyệt từng ô trong mỗi truy vấn cho tối đa 10^6 ô, nhân với 10^5 truy vấn là 10^11 phép tính, quá chậm. Em nghĩ xem có thể làm việc nặng một lần ở đầu chương trình để mỗi truy vấn trả lời rất nhanh không? Đọc dữ liệu bằng cách nhập nhanh cũng quan trọng với 10^6 số."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **tổng cộng dồn hai chiều** (prefix sum 2D): tính trước S[i][j] là tổng vùng từ góc trên trái tới ô (i, j), rồi mỗi truy vấn chỉ cần vài phép cộng trừ. Ví dụ với dãy một chiều 2 5 1 4, tổng cộng dồn là 2 7 8 12 và tổng đoạn thứ 2 đến 3 là 8 − 2. Em mở rộng sang hai chiều xem?"
+ }
+]

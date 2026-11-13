@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 (một số) và dãy 4 4 4. Số nhỏ nhất xuất hiện mấy lần, số lớn nhất mấy lần? Chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần cập nhật khi đọc một số mới: so với số nhỏ nhất (hoặc lớn nhất) đang biết có ba khả năng là nhỏ hơn, bằng, lớn hơn, và mỗi khả năng thì số lần đếm phải thay đổi khác nhau. Ngoài ra giá trị ban đầu của mốc: nếu đặt cố định như 0 thì sai với dãy toàn số âm hoặc toàn số dương. Em kiểm tra nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm **giữ kỷ lục trong lúc đọc**. Ví dụ khác: theo dõi nhiệt độ 30, 32, 31, 35, 35 từng ngày và đếm số ngày lập kỷ lục nóng mới (nóng hơn mọi ngày trước): ngày đầu là kỷ lục, rồi 32, rồi 35, tổng 3 ngày; ngày 35 thứ hai không nóng hơn nên không tính. Em thấy bài của em giữ kỷ lục gì và đếm theo cách nào khác ví dụ này?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5, đọc mỗi số một lần thì rất nhanh. Nếu quá thời gian, em kiểm tra chương trình có đọc đúng n số không, hay đọc nhiều hơn rồi đứng chờ dữ liệu không có? Biến chạy của vòng lặp có tăng sau mỗi lượt không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: vòng lặp đọc số có điều kiện dừng sai (dùng nhầm biến, quên tăng biến chạy) nên chạy mãi hoặc đọc quá n số; hoặc với mỗi số em lại làm thêm một vòng lặp chạy tới n (cỡ 10^10 phép). Em xem lại vòng lặp của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi số chỉ cần xử lý ngay khi đọc rồi bỏ qua, không phải quay lại. Ví dụ khác: tính tổng tiền của 10^5 hóa đơn, đọc hóa đơn nào cộng ngay hóa đơn đó, một lượt n bước là đủ. Em kiểm tra chương trình có làm việc gì lặp lại cho mỗi số không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1: kết quả là gì khi phần tử đó không vượt quá M, và khi nó lớn hơn M? Em cũng thử vài số nhỏ như 2 và 3 để xem phép chia có ra số lẻ không, và nếu không có cách nào thỏa mãn thì in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là thứ tự ưu tiên phép toán (nhân chia trước, cộng trừ sau) và việc dùng chia số nguyên thay vì chia số thực. Ngoài ra, điều kiện giá trị không vượt quá M và việc in 3 chữ số thập phân cũng hay bị sai. Em kiểm tra xem mình đã chú ý chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một biểu thức có nhiều phép toán không đơn giản là tính từ trái sang phải. Ví dụ: 2 + 6 / 4 bằng 3.5, vì chia trước rồi mới cộng. Và nếu dùng chia số nguyên thì 6 / 4 ra 1 làm sai kết quả. Em đã dùng kiểu số nào và đã tính theo đúng ưu tiên chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n chỉ tối đa 15 nên có tới 4 mũ 14 cách điền phép toán. Em ước lượng con số đó là bao nhiêu? Nếu mỗi cách lại tính cả biểu thức từ đầu thì tổng thời gian ra sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là liệt kê hết mọi cách điền phép toán (4 mũ 14 là hơn 2 × 10^8) và còn tính lại cả biểu thức cho mỗi cách. Em xem có thể tính dần trong lúc đi mà không phải tính lại từ đầu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi thử nhiều tổ hợp, rất nhiều nhánh khác nhau dẫn tới **cùng một trạng thái**, chỉ cần giữ một bản. Ví dụ bài khác: đếm cách lên cầu thang bằng bước 1 hoặc 2, có rất nhiều đường tới cùng bậc 5 nhưng chỉ cần xử lý bậc 5 một lần. Lưu ý ở bài này, giá trị đang vượt M chưa chắc bỏ được vì phép trừ hoặc chia có thể kéo nó xuống. Em thử nghĩ trạng thái của em gồm những gì?"
+ }
+]

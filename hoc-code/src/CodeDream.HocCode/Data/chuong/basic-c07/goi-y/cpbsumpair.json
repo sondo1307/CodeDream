@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 (không có cặp nào), mảng có các số giống nhau, và trường hợp tổng đúng bằng l hoặc đúng bằng r. Kết quả của em là bao nhiêu? Cặp (i, j) và (j, i) có được đếm hai lần không? Và đáp án lớn nhất có thể là bao nhiêu, kiểu số của em có chứa được không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ hay sai. Một là **kích thước số**: số cặp có thể tới khoảng n × (n − 1) / 2 ≈ 2 × 10^10, và tổng a[i] + a[j] có thể tới 2 × 10^9, đều vượt kiểu 32 bit. Hai là **biên**: tổng bằng đúng l hoặc đúng r vẫn được tính, và mỗi cặp chỉ tính một lần với i < j. Em kiểm tra lại cả hai nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "**Tràn số** xảy ra khi kết quả vượt sức chứa của kiểu dữ liệu, giống đồng hồ công tơ mét chỉ có 4 chữ số: chạy quá 9999 thì quay về 0000. Ví dụ khác: 100000 người, mỗi người bắt tay mọi người khác một lần, có gần 5 × 10^9 cái bắt tay, vượt giới hạn khoảng 2,1 × 10^9 của kiểu số nguyên 32 bit. Trong bài của em, biến nào có thể lớn tới mức đó?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 2 x 10^5 và nhiều test, nếu em thử mọi cặp (i, j) thì có khoảng bao nhiêu phép tính cho một test? Máy chấm làm được cỡ vài trăm triệu phép mỗi giây, vậy có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là hai vòng lặp lồng nhau để thử mọi cặp. Với n = 2 x 10^5, số cặp khoảng 2 x 10^10, quá lớn. Em hãy nghĩ cách để với mỗi phần tử, không cần xét từng phần tử còn lại mà đếm được nhanh hơn."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi dãy đã **sắp xếp**, câu hỏi \"có bao nhiêu số không vượt quá X\" trả lời được rất nhanh bằng **tìm kiếm nhị phân** (khoảng log n bước) hoặc bằng hai con trỏ di chuyển một chiều. Ví dụ khác: cửa hàng có 10^5 món đã xếp theo giá, khách hỏi \"có bao nhiêu món giá dưới 50 nghìn?\": chỉ cần chia đôi khoảng tìm khoảng 17 lần thay vì xem từng món. Em nghĩ xem bài của em có thể tận dụng việc sắp xếp ra sao?"
+ }
+]

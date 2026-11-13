@@ -4,33 +4,147 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Học code cùng Robo · CodeDream</title>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="app.css">
 </head>
-<body>
-  <header class="thanh-tren">
-    <a class="logo" href="/"><span class="robo">🤖</span> CodeDream · Học code cùng Robo</a>
-    <span class="huy-hieu" id="trang-thai">…</span>
-  </header>
+<body class="co-thanh-ben">
+  <aside class="thanh-ben" id="thanh-ben">
+    <a class="thuong-hieu" href="/">
+      <span class="logo-o" id="logo-o"></span>
+      <span><b>CodeDream</b><small>Học code cùng Robo</small></span>
+    </a>
+    <nav class="menu-ben" id="menu-ben"></nav>
+  </aside>
+  <div class="man-che" id="man-che"></div>
 
-  <main class="trang">
-    <h1>Chào bạn nhỏ!</h1>
-    <p class="phu">Chọn một bài để bắt đầu. Bí ở đâu thì hỏi Robo, Robo sẽ gợi ý để bạn tự làm được nhé.</p>
-    <div class="luoi-bai" id="ds-bai"></div>
-  </main>
+  <div class="phan-chinh">
+    <header class="thanh-tren">
+      <button class="nut-icon" id="nut-thanh-ben" title="Ẩn/hiện thanh bên" aria-label="Ẩn/hiện thanh bên"></button>
+      <label class="o-tim"><span id="icon-tim"></span>
+        <input id="tim" type="search" placeholder="Tìm bài theo tên hoặc mã (vd. PNIO1)…" autocomplete="off">
+        <kbd>/</kbd></label>
+      <span class="huy-hieu an-hep" id="trang-thai">…</span>
+      <button class="nut-icon" id="nut-giao-dien" aria-label="Đổi nền sáng/tối"></button>
+      <span id="nguoi-dung"></span>
+    </header>
+
+    <main class="trang-rong">
+      <nav class="duong-dan" id="duong-dan"></nav>
+      <h1 id="tong-quan">Chào bạn nhỏ!</h1>
+      <p class="phu">Chọn một bài và ngôn ngữ em thích (Python, C++, Java, JavaScript, C#, Go, C) để bắt đầu. Bí ở đâu thì hỏi Robo, Robo sẽ gợi ý để bạn tự làm được nhé.</p>
+      <section class="luoi-kpi" id="kpi"></section>
+      <div id="ds-bai"></div>
+    </main>
+  </div>
 
   <script type="module">
-    import { escapeHtml, layJson, hienTrangThai } from "./app.js";
-    hienTrangThai(document.getElementById("trang-thai"));
-    const ds = await layJson("/api/bai-hoc");
-    const tuoi = { cap1: "Tiểu học", cap2: "THCS", cap3: "THPT", daihoc: "Đại học" };
-    document.getElementById("ds-bai").innerHTML = ds.map(b => `
-      <a class="the-bai" href="bai.html?id=${encodeURIComponent(b.id)}">
-        <span class="huy-hieu">${escapeHtml(tuoi[b.nhomTuoi] ?? b.nhomTuoi)}</span>
-        <h2>${escapeHtml(b.tieuDe)}</h2>
-        <p>${escapeHtml(b.moTaNgan)}</p>
-      </a>`).join("");
+    import { escapeHtml, layJson, hienTrangThai, hienNguoiDung, layToi, icon, ganNutGiaoDien } from "./app.js";
+    const $ = id => document.getElementById(id);
+    $("logo-o").innerHTML = icon("bot", 20);
+    $("nut-thanh-ben").innerHTML = icon("panel-left");
+    $("icon-tim").innerHTML = icon("search", 16);
+    $("duong-dan").innerHTML = `${icon("home", 15)}<span>${icon("chevron-right", 14)}</span><b>Bài tập</b>`;
+    ganNutGiaoDien($("nut-giao-dien"));
+    hienTrangThai($("trang-thai"));
+    hienNguoiDung($("nguoi-dung"));
+    layToi().then(toi => { if (toi.dangNhap) $("tong-quan").textContent = `Chào ${toi.hoTen}!`; });
+
+    // Thanh bên: máy tính thì thu gọn/mở rộng, điện thoại thì trượt ra che nội dung.
+    const hep = () => matchMedia("(max-width: 900px)").matches;
+    $("nut-thanh-ben").onclick = () => document.body.classList.toggle(hep() ? "mo-thanh-ben" : "thu-thanh-ben");
+    $("man-che").onclick = () => document.body.classList.remove("mo-thanh-ben");
+
+    const [ds, dsChuong, tienDo] = await Promise.all([layJson("/api/bai-hoc"), layJson("/api/chuong"), layJson("/api/tien-do").catch(() => ({}))]);
+    const tt = id => tienDo[id]?.trangThai ?? "chua";   // dung | sai | chua
+    const dem = (dsB, t) => dsB.filter(b => tt(b.id) === t).length;
+    const baiCua = c => ds.filter(b => b.chuong === c.id);
+
+    // ---------- Thống kê ----------
+    const tong = ds.length, xong = dem(ds, "dung"), sai = dem(ds, "sai"), chua = dem(ds, "chua");
+    const phanTram = tong ? Math.round(xong * 100 / tong) : 0;
+    $("kpi").innerHTML = [
+      ["cham", "Tổng số bài", tong, `${dsChuong.length} chương`, "book-open"],
+      ["xanh", "Hoàn thành", xong, `${phanTram}% số bài`, "check-circle"],
+      ["lam", "Chưa làm", chua, "đang chờ em", "circle"],
+      ["cam", "Làm sai", sai, sai ? "thử lại nhé!" : "chưa có bài nào", "x-circle"],
+    ].map(([mau, ten, so, phu, ic]) => `<div class="the-kpi ${mau}"><div class="kpi-dau"><span>${ten}</span><span class="kpi-icon">${icon(ic)}</span></div>
+      <b>${so.toLocaleString("vi-VN")}</b><small>${phu}</small></div>`).join("");
+
+    // ---------- Bảng bài ----------
+    const oTT = b => {
+      const t = tienDo[b.id];
+      return tt(b.id) === "dung" ? `<span class="o-tt dung" title="Đã hoàn thành">✓</span>`
+        : tt(b.id) === "sai" ? `<span class="o-tt sai" title="Làm sai · ${t.soLanNop} lần nộp, tốt nhất ${t.totNhat}/${t.tong} test">✗</span>`
+        : `<span class="o-tt" title="Chưa làm"></span>`;
+    };
+    const sao = n => n ? `<span class="sao" title="Độ khó ${n}/5">${"★".repeat(n)}<span class="sao-mo">${"★".repeat(Math.max(0, 5 - n))}</span></span>` : "";
+    const dong = b => `
+      <tr class="dong-bai" data-tt="${tt(b.id)}" data-tim="${escapeHtml(`${b.tieuDe} ${b.maGoc ?? ""}`.toLowerCase())}" onclick="location.href=this.querySelector('a').href">
+        <td class="cot-tt">${oTT(b)}</td>
+        <td><a href="bai.html?id=${encodeURIComponent(b.id)}">${b.thuTu ? b.thuTu + ". " : ""}${escapeHtml(b.tieuDe)}</a>
+          ${b.maGoc ? `<span class="ma-bai">${escapeHtml(b.maGoc)}</span>` : ""}</td>
+        <td class="cot-kho">${sao(b.doKho)}</td>
+      </tr>`;
+    const bang = dsB => `<table class="bang-bai"><thead><tr><th class="cot-tt">Trạng thái</th><th>Bài</th><th class="cot-kho">Độ khó</th></tr></thead>
+      <tbody>${dsB.map(dong).join("")}</tbody></table>`;
+    const tienDoChuong = bc => {
+      const x = dem(bc, "dung"), p = bc.length ? Math.round(x * 100 / bc.length) : 0;
+      return `<span class="tien-do" title="${x}/${bc.length} bài hoàn thành"><span class="vach"><span style="width:${p}%"></span></span><span class="so">${x}/${bc.length}</span></span>`;
+    };
+    const le = ds.filter(b => !b.chuong);
+    $("ds-bai").innerHTML =
+      `<div class="loc-tt" id="loc-tt">${[["tat-ca", "Tất cả", tong], ["chua", "Chưa làm", chua], ["sai", "Làm sai", sai], ["dung", "Hoàn thành", xong]]
+        .map(([k, ten, n], i) => `<button class="nut ${i === 0 ? "chon" : ""}" data-loc="${k}">${ten} <span>${n}</span></button>`).join("")}</div>` +
+      (le.length ? `<details class="khung chuong" open><summary class="dau-khung">${icon("folder")}<b>Bài làm quen</b>${tienDoChuong(le)}</summary>${bang(le)}</details>` : "") +
+      dsChuong.map((c, i) => { const bc = baiCua(c); return `<details class="khung chuong" id="ch-${escapeHtml(c.id)}" ${i === 0 ? "open" : ""}>
+        <summary class="dau-khung">${icon("folder")}<b>${escapeHtml(c.ten)}</b><small>${c.soBai} bài</small>${tienDoChuong(bc)}<span class="mui">${icon("chevron-right", 16)}</span></summary>
+        ${bang(bc)}</details>`; }).join("") +
+      `<p class="trong khong-thay" id="khong-thay" hidden>Không có bài nào khớp.</p>`;
+
+    // ---------- Menu thanh bên: nhóm Newbie / Basic / Đề thi, mỗi chương kèm số bài đã xong ----------
+    const nhomCua = ten => /^Newbie/.test(ten) ? "Newbie" : /^Basic/.test(ten) ? "Basic" : "Đề thi";
+    const tenNgan = ten => ten.replace(/^(Newbie|Basic) · Chương /, "");
+    let nhomTruoc = "";
+    $("menu-ben").innerHTML = `<div class="nhom-ben">Học tập</div>
+      <a class="muc-ben chon" href="#tong-quan">${icon("grid")}<span>Tổng quan</span></a>
+      <a class="muc-ben" href="#ds-bai">${icon("book-open")}<span>Tất cả bài</span><span class="dem-ben">${tong}</span></a>` +
+      dsChuong.map(c => {
+        const nhom = nhomCua(c.ten), dau = nhom !== nhomTruoc ? `<div class="nhom-ben">${nhom}</div>` : "";
+        nhomTruoc = nhom; const bc = baiCua(c);
+        return dau + `<a class="muc-ben" href="#ch-${escapeHtml(c.id)}" data-chuong="${escapeHtml(c.id)}">${icon("folder")}<span>${escapeHtml(tenNgan(c.ten))}</span>
+          <span class="dem-ben ${dem(bc, "dung") === bc.length && bc.length ? "xong" : ""}">${dem(bc, "dung")}/${bc.length}</span></a>`;
+      }).join("");
+    $("menu-ben").onclick = e => {
+      const a = e.target.closest("a.muc-ben"); if (!a) return;
+      document.querySelectorAll(".muc-ben").forEach(x => x.classList.toggle("chon", x === a));
+      const ch = a.dataset.chuong && $("ch-" + a.dataset.chuong);
+      if (ch) ch.open = true;
+      document.body.classList.remove("mo-thanh-ben");
+    };
+
+    // ---------- Lọc theo trạng thái + tìm theo tên/mã ----------
+    let locTT = "tat-ca";
+    const apDung = () => {
+      const q = $("tim").value.trim().toLowerCase(), dangLoc = locTT !== "tat-ca" || q;
+      document.querySelectorAll(".dong-bai").forEach(r =>
+        r.hidden = (locTT !== "tat-ca" && r.dataset.tt !== locTT) || (q && !r.dataset.tim.includes(q)));
+      let con = 0;
+      document.querySelectorAll("details.chuong").forEach((d, i) => {
+        const n = [...d.querySelectorAll(".dong-bai")].filter(r => !r.hidden).length; con += n;
+        d.hidden = !n; d.open = dangLoc ? n > 0 : i === 0;
+      });
+      $("khong-thay").hidden = con > 0;
+    };
+    $("loc-tt").onclick = e => {
+      const k = e.target.closest("[data-loc]")?.dataset.loc; if (!k) return;
+      locTT = k;
+      document.querySelectorAll("#loc-tt button").forEach(b => b.classList.toggle("chon", b.dataset.loc === k));
+      apDung();
+    };
+    $("tim").oninput = apDung;
+    addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== $("tim")) { e.preventDefault(); $("tim").focus(); } });
   </script>
 </body>
 </html>

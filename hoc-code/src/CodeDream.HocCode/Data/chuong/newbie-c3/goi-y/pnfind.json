@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 (số 1 đã chia hết cho 1) và n = 3 (số 111). Với n = 7 thì thử tay xem số nào gồm toàn số 1 chia hết cho 7. Code của em in gì cho n = 1?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đáng nghi nhất là **số quá lớn**: các số toàn chữ số 1 như 111...1 có thể dài tới gần 100 chữ số (với n tới 100), vượt xa kiểu 64 bit. Nếu em tạo số thật rồi chia thì sẽ bị tràn. Em cũng kiểm tra điều kiện dừng vòng lặp và trường hợp n = 1 đã đúng chưa."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **phần dư**: không cần giữ cả số lớn, chỉ cần giữ phần dư khi chia cho n. Ví dụ khác: tìm dư của 12345 khi chia 7 theo từng chữ số: 1 dư 1; 12 dư 5; ghép chữ 3 thành 53, dư 4; thêm 4 thành 44, dư 2; thêm 5 thành 25, dư 4. Vậy 12345 chia 7 dư 4. Khi thêm một chữ số 1 vào cuối số, phần dư mới liên quan đến phần dư cũ thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Nếu em thử tạo từng số 1, 11, 111,... thì tối đa phải thử bao nhiêu số? Nếu vòng lặp chạy rất lâu có thể điều kiện dừng sai. Em kiểm tra thử nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có thể em dùng điều kiện dừng không bao giờ đúng (ví dụ kiểm tra chia hết cho một số bị tràn nên không bao giờ bằng 0). Khi số bị tràn, phần dư sai nên vòng lặp chạy mãi. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ ở bài khác: tìm số lần phải nhân đôi 1 để dư khi chia cho 5 là 1 lần nữa; ta chỉ cần giữ phần dư mỗi bước (dư nhỏ hơn 5) và dừng khi gặp lại 1. Nhờ giữ phần dư nhỏ nên không bao giờ tràn. Em thử áp dụng ý này cho bài này."
+ }
+]

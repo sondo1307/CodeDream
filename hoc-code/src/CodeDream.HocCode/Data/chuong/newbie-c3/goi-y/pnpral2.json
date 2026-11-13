@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em chạy thử chương trình và nhìn kết quả: có đủ 26 chữ cái từ 'A' đến 'Z' không? Giữa hai chữ có đúng dấu phẩy và một dấu cách không, và sau chữ 'Z' có dấu phẩy thừa hoặc dấu cách thừa không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là dấu phẩy và dấu cách thừa ở cuối dòng (sau chữ 'Z') hoặc thiếu ở giữa, và việc in chữ thường thay vì chữ hoa. Ngoài ra, chữ cuối cùng có thể bị bỏ sót nếu giới hạn vòng lặp sai một đơn vị. Em kiểm tra xem mình đã in đúng chữ cuối chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mỗi chữ cái có một mã số liên tiếp trong bảng mã, nên ta có thể lặp qua các mã rồi đổi ra ký tự. Ví dụ: từ 'a' đến 'e' có 5 chữ, mã của chúng liên tiếp nhau, nên vòng lặp đi từ mã 'a' đến mã 'e' (bao gồm cả mã cuối). Em xem điều kiện dừng của mình có bao gồm 'Z' không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này không có dữ liệu nhập. Nếu bị quá thời gian, có thể vòng lặp không bao giờ dừng, hoặc chương trình đang chờ nhập một dòng không tồn tại. Em xem mình có lệnh nhập nào không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra điều kiện của vòng lặp in chữ cái: biến đếm có tăng sau mỗi lần không, và điều kiện dừng có thể xảy ra không? Bài này cũng không cần đọc dữ liệu nhập."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp cần biến thay đổi để dần đến điều kiện dừng. Ví dụ: in các số từ 1 đến 5, nếu quên tăng biến sau mỗi lần thì in số 1 mãi mãi. Và nếu bài không có dữ liệu nhập mà em dùng lệnh đọc thì chương trình sẽ chờ mãi. Em kiểm tra lại nhé."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy chỉ có một số 0 (n = 1), và dãy 0 0 0 xem chương trình in ra gì? Dãy ngoặc em in ra có hợp lệ, tức số ngoặc đóng bằng số ngoặc mở không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **khi nào đóng ngoặc**. Số ghi dưới ngoặc mở cho biết có bao nhiêu ký tự nằm giữa nó và ngoặc đóng tương ứng, nên vị trí đóng phụ thuộc vào số đó. Em có đóng đúng lúc và đóng hết tất cả ngoặc còn mở ở cuối dãy chưa? Ngoặc nào mở sau thì phải đóng trước."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Dãy ngoặc là cấu trúc lồng nhau: cái mở sau phải đóng trước, giống búp bê lồng nhau hay chồng đĩa, đĩa đặt lên sau cùng được lấy ra trước tiên. Cấu trúc **ngăn xếp (stack)** mô phỏng đúng điều này. Em thử tự hỏi: tại mỗi vị trí trong dãy kết quả, em cần nhớ những thông tin gì về các ngoặc đang mở để biết lúc nào phải đóng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N tới 10000, chương trình em làm khoảng bao nhiêu phép tính? Nếu với mỗi ngoặc em lại quét lại cả dãy phía sau để tìm chỗ đóng thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là việc **với mỗi ngoặc mở, quét lại các phần tử sau để tìm ngoặc đóng** hoặc xây lại chuỗi bằng cách ghép chuỗi lặp đi lặp lại. Ngoài ra, vòng lặp đóng ngoặc có thể không dừng nếu điều kiện không thay đổi. Em xem lại chỗ nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: kiểm tra các nhãn lồng nhau trong văn bản như <a><b></b></a>. Khi gặp nhãn mở ta đặt vào một chồng, gặp nhãn đóng thì lấy cái trên cùng ra, chỉ đi qua văn bản **một lần**, không quay lại tìm kiếm. Em thử nghĩ xem chương trình của em có thể chỉ đi qua dãy số một lần như vậy không?"
+ }
+]

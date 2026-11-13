@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay một hàng 5 cây có số lá là 4 1 4 1 4 (không phải ví dụ đề bài). Cây nào bị tưới đầu tiên, rồi cây nào chết, và những cây nào còn lại? Em đã xử lý trường hợp các cây có số lá bằng nhau (chọn cây đầu tiên) đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem lại hai điểm dễ sai: một là cách chọn cây thưa lá nhất **trong số những cây còn sống** (cây đã chết thì không được chọn nữa), hai là cây ở đầu và cuối hàng chỉ có một bên hàng xóm. Nếu cây thưa lá nhất đã chết rồi mà em vẫn đếm thì kết quả sẽ lệch."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: thư viện có 10 ngăn sách, mỗi ngày dọn ngăn bẩn nhất **còn chưa dọn**. Muốn khỏi nhầm, ta giữ một bảng đánh dấu ngăn nào đã dọn, mỗi lần chọn thì bỏ qua ngăn đã đánh dấu. Trong bài của em, khi một cây chết, em đã đánh dấu đúng **mọi** cây chết theo nó (kể cả cây ở mép hàng) chưa, và cây đã chết có bị chọn lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tới 10^5. Nếu mỗi ngày em quét lại toàn bộ N cây để tìm cây ít lá nhất, thì khi N = 10^5 cần khoảng bao nhiêu phép tính? Và số ngày tối đa là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm là việc tìm cây thưa lá nhất mỗi ngày bằng cách duyệt hết hàng cây, tạo ra hai vòng lặp lồng nhau theo N. Em kiểm tra chỗ này nhé, và cả chỗ xóa cây khỏi danh sách nếu em dùng thao tác xóa ở giữa."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Để tránh tìm lại mỗi lần, ta có thể sắp xếp trước một lần theo tiêu chí ưu tiên rồi duyệt tuần tự. Ví dụ: có 1000 học sinh, muốn gọi lần lượt người thấp nhất chưa được gọi, ta xếp danh sách theo chiều cao một lần rồi đọc từ đầu, bỏ qua người đã gọi. Em áp dụng ý này nhé."
+ }
+]

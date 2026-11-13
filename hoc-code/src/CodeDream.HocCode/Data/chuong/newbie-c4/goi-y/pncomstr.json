@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chuỗi chỉ có một ký tự, chuỗi có tất cả ký tự khác nhau, và chuỗi có đoạn lặp ở đầu hoặc cuối. Với ký tự đứng một mình em in 1 hay chỉ in ký tự? Đề cho ví dụ nào để biết quy tắc khi chỉ có 1 ký tự?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là nhóm cuối cùng: vòng lặp kết thúc mà nhóm ký tự cuối chưa được in. Ngoài ra là ký tự đứng một mình (không in số 1), và ký tự giống nhau không kề nhau thì không gộp. Em kiểm tra phần in nhóm cuối và cách in số lần lặp nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Lỗi \"quên nhóm cuối\" rất hay gặp khi xử lý theo từng nhóm liên tiếp. Ví dụ khác: tìm chuỗi thắng dài nhất trong kết quả các trận T T B T T T (T là thắng, B là thua). Nếu chỉ chốt độ dài chuỗi thắng khi gặp trận thua, thì chuỗi 3 trận thắng ở cuối sẽ không bao giờ được chốt, và em sẽ ra 2 thay vì 3. Trong code của em, nhóm ký tự cuối cùng được xử lý ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 10^5. Nếu em nối chuỗi mới bằng cách sao chép lại cả chuỗi cũ mỗi lần, hoặc với mỗi vị trí lại đếm lại từ đầu, thì tổng số phép tính khoảng bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm là vòng lặp lồng: với mỗi vị trí lại duyệt tiếp tìm xem lặp bao nhiêu lần rồi quay lại vị trí cũ, hoặc đếm lại từ đầu. Mỗi ký tự có thể bị xét nhiều lần. Em xem có thể chỉ cần xét mỗi ký tự một lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nối thêm vào một chuỗi dài nhiều lần có thể rất chậm ở một số ngôn ngữ, vì mỗi lần nối máy phải chép lại cả chuỗi cũ. Ví dụ khác: xây chuỗi 10^5 chữ bằng cách nối từng chữ, tổng công việc cỡ 1 + 2 + ... + 10^5 ≈ 5 × 10^9. Cách nhanh là in ngay từng phần ra màn hình, hoặc dùng công cụ nối chuỗi nhanh của ngôn ngữ (như StringBuilder). Em đang tạo kết quả theo cách nào?"
+ }
+]

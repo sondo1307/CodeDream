@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với x = 1 và x = 10: bốn kết quả trên bốn dòng là gì? Với x là số chẵn thì \"số chẵn lớn nhất nhỏ hơn hoặc bằng x\" bằng chính x, còn \"số lẻ lớn nhất nhỏ hơn x\" thì sao? Em tính tay rồi so với chương trình nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là các dấu \"nhỏ hơn hoặc bằng\" và \"nhỏ hơn\" khác nhau: dòng 1, 2 cho phép bằng x, còn dòng 3, 4 thì không (số lẻ phải khác x). Khi x lẻ hay chẵn, các dòng có kết quả khác nhau. Em kiểm tra từng dòng xem có đúng cả hai trường hợp x chẵn và x lẻ chưa? Và đề cấm dùng câu lệnh `if`."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép **chia nguyên rồi nhân lại** giúp làm tròn xuống về bội số gần nhất. Ví dụ khác: 47 quả trứng xếp vào hộp 10 quả thì chỉ đầy được 47 chia nguyên 10 = 4 hộp, tức 40 quả. Còn **số dư** chỉ nhận vài giá trị nhỏ nên có thể dùng để cộng thêm mà không cần `if`. Em thử xem bốn dòng của bài em, dòng nào dùng được ý này, và kiểm tra với x = 1 (dòng 3 có thể là số âm)?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình này chỉ cần đọc một số rồi in bốn dòng. Em kiểm tra xem có lệnh đọc thừa hoặc chờ dữ liệu không có trong đề không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bài này chỉ đọc đúng **một số** x. Nếu chương trình có thêm lệnh đọc (ví dụ đọc thêm một số nữa, hoặc đọc mỗi dòng kết quả lại kèm một lệnh đọc), nó sẽ đứng chờ dữ liệu không tồn tại. Em đếm lại số lệnh đọc trong code của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh đọc sẽ đợi đến khi có dữ liệu. Ví dụ khác: bài cho một số tuổi, nếu em viết thêm lệnh đọc chiều cao thì lệnh đó đợi mãi vì không ai nhập, và máy chấm báo quá thời gian. Em kiểm tra code chỉ có đúng một lệnh đọc cho x chưa?"
+ }
+]

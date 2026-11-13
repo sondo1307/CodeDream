@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử ma trận 2 × 2 có số âm: -5 -1 / -2 -3 với k = 2. Đề bắt chọn đúng k số, vậy tổng lớn nhất là bao nhiêu? Em có để lấy 0 hoặc bỏ qua khi số âm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai phần: tổng lớn nhất và số cách chọn. Nếu em chọn tham lam số lớn nhất mỗi hàng thì dễ sai vì cột có thể trùng. Với số cách, nhiều cách chọn có thể cho cùng tổng, và đổi thứ tự chọn thì vẫn là một cách. Em xem lại phần đếm cách nhé!"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi mỗi thứ chỉ được dùng tối đa một lần, ta **đánh dấu** những gì đã dùng rồi quay lui: thử xong thì bỏ đánh dấu. Ví dụ khác: xếp 4 bạn vào 4 ghế sao cho không bạn nào ngồi đúng ghế của mình; mỗi khi xếp đủ hợp lệ thì cộng 1 vào số cách. Chú ý không đếm một cách nhiều lần chỉ vì thứ tự thử khác nhau. Em kiểm tra phần đánh dấu và phần đếm cách của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N = 10, k = 10, nếu em thử mọi cách đặt thì có tới 10! = 3.628.800 cách, và nếu chọn cả tập hàng thì còn nhiều hơn. Chương trình của em thử khoảng bao nhiêu cách?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có thể em thử mọi cách chọn hàng và mọi hoán vị cột, nên cùng một tập ô bị sinh ra nhiều lần theo thứ tự khác nhau (đặc biệt khi k nhỏ hơn N). Em kiểm tra xem chương trình có sinh lặp cùng một cách chọn không, và có nhánh nào có thể dừng sớm hoặc nhớ lại kết quả không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ghi nhớ kết quả theo **trạng thái**: mỗi trạng thái chỉ tính một lần. Ví dụ khác: có 10 món đồ, đếm số cách chọn một số món có tổng cân nặng đúng 15: thay vì liệt kê lại, ta nhớ 'đã xét tới món thứ i, tổng hiện tại là s' thì có bao nhiêu cách. Em nghĩ xem ở bài của em, cần nhớ những thông tin gì để hai cách đi khác nhau mà tới cùng một tình huống thì dùng chung kết quả?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với hai phân số có kết quả âm, ví dụ a/b nhỏ hơn c/d, rồi với hai phân số có hiệu bằng 0. Dấu của kết quả nằm ở tử hay ở mẫu, và mẫu có luôn dương không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ hay sai ở bài này. Một là phân số chưa được rút gọn hết (cần chia cho ước chung lớn nhất). Hai là khi hiệu âm hoặc bằng 0, phép lấy giá trị tuyệt đối và dấu dễ bị xử lý sai, làm mẫu thành số âm. Em xem lại hai chỗ đó nhé. Em cũng kiểm tra tích b*d có thể lên tới 10^10 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ước chung lớn nhất (UCLN) dùng để rút gọn phân số. Ví dụ phân số -12/18: UCLN của 12 và 18 là 6, chia cả tử và mẫu cho 6 được -2/3. Lưu ý UCLN luôn tính trên số không âm, còn dấu thì giữ lại ở tử. Số 0 chia cho một số dương vẫn rút gọn được. Em thử rút gọn 0/7 xem ra gì nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với giới hạn 10^5, chương trình của em cần khoảng bao nhiêu phép tính? Em đã chắc là không có vòng lặp nào chạy mãi hay chờ đọc dữ liệu thừa chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bài này chỉ có bốn số nên không cần lặp theo giá trị. Nếu em tìm ước chung bằng cách thử từng số từ 1 đến 10^10 thì rất chậm. Em xem phần rút gọn có đang thử từng số một không, hoặc vòng lặp có điều kiện dừng sai không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thuật toán Euclid tìm UCLN: chia dư liên tục, ví dụ UCLN(48, 18): 48 chia 18 dư 12, 18 chia 12 dư 6, 12 chia 6 dư 0, vậy UCLN là 6. Chỉ vài bước là xong dù số rất lớn. Em thử với UCLN(100, 35) xem mấy bước nhé?"
+ }
+]

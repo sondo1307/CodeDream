@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với x = 0, y = 0, lính cỡ 5 và 7, áo cỡ 7 và 5 (thứ tự ngược nhau). Cả hai lính mặc được không? Em kiểm tra cách chọn của mình cho các thứ tự khác nhau, và đầu ra có đúng chỉ số **gốc** của lính và áo không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là: (1) quên rằng khoảng thoải mái là từ a[i] − x đến a[i] + y (hai bên khác nhau); (2) sau khi sắp xếp dãy, bạn quên giữ **chỉ số ban đầu** nên in sai u, v; (3) ghép tham lam không đúng, như gán một áo cho lính có thể dùng áo khác tốt hơn. Em kiểm tra phần nào gần giống lỗi của mình?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với bài ghép cặp nhiều nhất, cách chọn **tham lam** chỉ đúng khi duyệt theo một thứ tự hợp lý. Ví dụ khác: xếp lịch dùng một phòng họp cho nhiều cuộc họp nhất, nếu chọn cuộc họp bắt đầu sớm nhất thì có thể sai, còn chọn cuộc kết thúc sớm nhất thì đúng. Em thử tự tìm một ví dụ nhỏ mà cách ghép của em bỏ lỡ một cặp, rồi xem thứ tự duyệt của em có hợp lý không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n, m đến 10^5, nếu mỗi lính em duyệt toàn bộ áo để tìm áo vừa, thì số phép so sánh tối đa là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau cho mọi cặp lính và áo tốn n × m, khoảng 10^10 phép tính, quá chậm. Em nghĩ có cần thử mọi cặp không nếu cả hai danh sách đã được sắp xếp theo kích cỡ? Có phải mỗi người và mỗi áo chỉ cần xét một lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **hai con trỏ** trên hai dãy đã sắp xếp: mỗi con trỏ chỉ tiến lên, nên tổng chỉ cỡ n + m bước sau khi sắp xếp. Ví dụ khác: trộn hai danh sách điểm đã sắp xếp 2 5 9 và 3 4 10 thành một danh sách; mỗi bước so hai phần tử đầu, lấy số nhỏ hơn và tiến con trỏ bên đó. Em thử nghĩ ở bài của em, khi nào thì nên tiến con trỏ của lính, khi nào tiến con trỏ của áo?"
+ }
+]

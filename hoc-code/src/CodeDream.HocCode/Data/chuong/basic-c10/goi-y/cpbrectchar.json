@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bảng 1 × 3 gồm 'ABC' và bảng 2 × 2 gồm 'AB' / 'CC' bằng tay: có bao nhiêu hình chữ nhật con chứa đúng 3 chữ cái khác nhau? Em có đếm cả hình chữ nhật 1 × 1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đề yêu cầu đúng 3 chữ cái khác nhau, không phải ít nhất 3 hay nhiều nhất 3. Ngoài ra, số hình chữ nhật có thể lên tới hơn 6 tỷ, em đã dùng kiểu 64 bit chưa? Em cũng nên kiểm tra việc đếm mỗi hình chữ nhật đúng một lần."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đếm các đoạn con của chuỗi mà tất cả đều là số 1, ta không xét từng đoạn. Ví dụ chuỗi 1110 thì đoạn toàn số 1 dài 3 chứa 3 + 2 + 1 = 6 đoạn con. Em thử nghĩ cách đếm theo kiểu 'gom nhóm' này cho hình chữ nhật nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng 400 × 400 có khoảng (400 × 401 / 2)² ≈ 6.4 × 10^9 hình chữ nhật con. Nếu em liệt kê từng hình rồi kiểm tra chữ cái trong đó thì tổng số phép tính khoảng bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là bốn vòng lặp chọn góc của hình chữ nhật, rồi thêm vòng lặp kiểm tra các ô bên trong (khoảng n⁶ phép). Em nghĩ xem có cách đếm mà không phải xét lại từng ô mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với một bảng 0/1, ta có thể đếm hình chữ nhật toàn số 1 bằng cách tính, ở mỗi cột, chiều cao dãy số 1 liên tiếp tính từ dòng hiện tại lên. Ví dụ bảng 2 × 3: 1 1 0 / 1 1 1 thì dòng 2 có chiều cao 2, 2, 1. Từ các chiều cao ta đếm được hình chữ nhật có đáy ở dòng đó. Em thử nhé!"
+ }
+]

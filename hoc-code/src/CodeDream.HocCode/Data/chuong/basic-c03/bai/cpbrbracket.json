@@ -1,0 +1,20 @@
+{
+ "id": "cpbrbracket",
+ "tieuDe": "Khôi phục dãy ngoặc",
+ "moTaNgan": "Một dãy dấu ngoặc hợp lệ là một dãy các ký tự \"(\" và \")\" được định nghĩa như sau:",
+ "nhomTuoi": "",
+ "deBai": "Một dãy dấu ngoặc hợp lệ là một dãy các ký tự \"(\" và \")\" được định nghĩa như sau:\n\n- Dãy rỗng (không có ký tự nào) là một dãy dấu ngoặc hợp lệ;\n- Nếu A là một dãy dấu ngoặc hợp lệ thì (A) là dãy dấu ngoặc hợp lệ. Dấu ngoặc mở và dấu ngoặc đóng hai bên dãy A được gọi là tương ứng với nhau;\n- Nếu A và B là hai dãy dấu ngoặc hợp lệ thì AB là dãy dấu ngoặc hợp lệ.\n\nCho một dãy dấu ngoặc hợp lệ, người ta viết vào dưới mỗi dấu ngoặc mở một số là số dấu ngoặc (cả đóng và mở) nằm giữa dấu ngoặc mở đó và dấu ngoặc đóng tương ứng. Sau đó xoá đi dãy ngoặc.\n\n**Ví dụ:** `((()))(())()()` là một dãy dấu ngoặc hợp lệ. Các dấu ngoặc mở ở các vị trí: 1, 2, 3, 7, 8, 11, 13 tương ứng lần lượt với các dấu ngoặc đóng ở các vị trí: 6, 5, 4, 10, 9, 12, 14.\n\nCó thể viết các số dưới các dấu ngoặc mở của dãy như sau:\n\n| ( | ( | ( | ) | ) | ) | ( | ( | ) | ) | ( | ) | ( | ) |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 4 | 2 | 0 |   |   |   | 2 | 0 |   |   | 0 |   | 0 |   |\n\n**Yêu cầu:** Cho biết dãy số còn lại, hãy khôi phục lại dãy ngoặc ban đầu.\n\n### Đầu vào\n- Dòng đầu tiên chứa số N (N ≤ 10000) là số phần tử của dãy số còn lại;\n- Dòng thứ hai chứa các số trong dãy.\n\n### Đầu ra\nGhi ra dãy dấu ngoặc khôi phục được.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "10\n8 2 0 0 0 4 0 0 0 0\n",
+   "mongDoi": "((())()())(()())()()\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 17,
+ "doKho": 2,
+ "maGoc": "CPBRBRACKET",
+ "soSanh": "token"
+}

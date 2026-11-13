@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với 3 học sinh: (5, 7, nam), (5, 9, nam), (5, 7, nữ). Cặp nào thỏa mãn? Hai bạn khác giới tính có được tính không? Hai bạn trùng cả hai điểm thì sao? Em đối chiếu với điều kiện đề bài xem."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Những chỗ dễ sai: cặp trùng cả hai điểm số thì không được tính (phải trùng đúng một môn); giới tính phải bằng nhau; mỗi cặp chỉ đếm một lần (i < j). Ngoài ra số cặp có thể lên đến hàng tỷ, em dùng kiểu số nguyên 64 bit chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bài có điều kiện **đúng một trong hai** cần cẩn thận với phần **trùng cả hai**. Ví dụ khác: lớp có 10 bạn thích Toán, 8 bạn thích Văn, trong đó 3 bạn thích cả hai. Số bạn thích **đúng một** môn là (10 − 3) + (8 − 3) = 12, không phải 18 hay 15. Trong bài của em, cặp học sinh nào thuộc phần \"trùng cả hai\", và em có trừ chúng đúng số lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n đến 10^5, nếu xét mọi cặp (i, j) thì có khoảng bao nhiêu cặp? Mỗi cặp so sánh 3 giá trị thì tổng số phép tính là bao nhiêu? Có kịp trong thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm chính là hai vòng lặp lồng nhau duyệt mọi cặp học sinh, tức khoảng n^2 / 2 ≈ 5 tỷ lần so sánh. Em xem code có hai vòng lặp lồng nhau trên n không? Điểm số chỉ nhận giá trị từ 1 đến 100, đó là một gợi ý để làm nhanh hơn."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi giá trị chỉ nằm trong khoảng nhỏ, ta có thể dùng bảng đếm thay vì so sánh từng cặp. Ví dụ đếm số cặp bạn cùng điểm trong lớp: đếm có bao nhiêu bạn mỗi mức điểm, rồi mỗi mức có k bạn thì có k(k-1)/2 cặp. Chỉ cần đi qua dữ liệu một lần. Em thử làm cho điểm 8, 8, 9, 8, 9."
+ }
+]

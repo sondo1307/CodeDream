@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi có một ký tự như a và chuỗi abc. Mẫu đầu ra có bao nhiêu dòng? Dòng giữa (dài nhất) có xuất hiện một lần hay hai lần? Chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi là **dòng dài nhất** (cả chuỗi) nằm ở giữa: trong ví dụ abcd nó xuất hiện mấy lần, còn chương trình của em in nó mấy lần? Ngoài ra kiểm tra dòng đầu và dòng cuối có đúng chỉ một ký tự không, và có in thừa dòng trống nào không."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một mẫu gồm phần đi lên rồi đi xuống, chỗ hay sai là **điểm chuyển** giữa hai phần. Ví dụ khác: đếm lên rồi đếm xuống theo nhịp 1, 2, 3, 2, 1 thì số 3 chỉ đọc một lần; đọc 1, 2, 3, 3, 2, 1 là thừa. Em thử với chuỗi ab: mẫu có mấy dòng, và chương trình của em in mấy dòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tối đa 255 ký tự, số dòng là cỡ 510, mỗi dòng không quá 255 ký tự: tổng cỡ vài chục nghìn ký tự, rất nhỏ. Nếu quá thời gian, em kiểm tra vòng lặp có dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể treo là các vòng lặp in: nếu em quên thay đổi biến đếm, hoặc biến đếm đi ngược hướng với điều kiện dừng (ví dụ đang giảm mà điều kiện lại chờ nó lớn lên), thì chương trình chạy mãi. Em xem lại giá trị bắt đầu, hướng thay đổi và điều kiện dừng của từng vòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm ngược từ 5 về 1: bắt đầu bằng 5, mỗi lần giảm 1, dừng khi nhỏ hơn 1. Nếu em quên bước giảm thì vòng lặp không bao giờ kết thúc. Em kiểm tra cả hai vòng của mình xem biến đếm có thay đổi đúng hướng sau mỗi lần không."
+ }
+]

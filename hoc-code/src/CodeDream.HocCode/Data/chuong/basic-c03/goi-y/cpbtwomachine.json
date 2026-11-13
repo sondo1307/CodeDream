@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với hai chi tiết: (A=1,B=10) và (A=10,B=1). Thứ tự làm trước sau cho tổng thời gian khác nhau thế nào? Em đang xếp theo thứ tự đọc vào hay có sắp xếp theo một tiêu chí nào đó?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng ngờ nhất là thứ tự xử lý các chi tiết. Máy B chỉ bắt đầu khi máy A xong chi tiết đó và khi máy B rảnh, nên máy B có thể phải chờ. Nếu em chỉ cộng tổng A và tổng B hoặc lấy lớn nhất thì sẽ sai. Em kiểm tra cách tính thời gian máy B bắt đầu mỗi chi tiết nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi cần tìm tiêu chí sắp xếp, hãy so sánh **hai phần tử đứng cạnh nhau**: đổi chỗ chúng thì kết quả tốt hơn hay tệ hơn? Ví dụ bài khác: hai bạn xếp hàng nộp bài, A mất 5 phút, B mất 1 phút; để tổng thời gian chờ ít nhất thì để B trước. Em thử làm vậy với hai chi tiết: khi nào đặt chi tiết này trước thì máy B ít phải chờ hơn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tối đa 1000. Em đã đếm số thao tác của chương trình chưa? Có phải thử mọi hoán vị không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em thử tất cả thứ tự (hoán vị) của N chi tiết thì cần N! thao tác, quá lớn kể cả N = 20. Em xem có phải đang dùng vét cạn không? Bài này cần một cách xếp thứ tự thông minh hơn."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi có thể chọn thứ tự, nhiều bài giải được bằng sắp xếp theo một tiêu chí hợp lý (tham lam) thay vì thử hết. Ví dụ xếp lịch phỏng vấn: sắp xếp theo giờ kết thúc sớm nhất. Chỉ cần sắp xếp một lần, mất khoảng n*log n thao tác. Em thử nghĩ xem ở bài này nên sắp xếp theo gì?"
+ }
+]

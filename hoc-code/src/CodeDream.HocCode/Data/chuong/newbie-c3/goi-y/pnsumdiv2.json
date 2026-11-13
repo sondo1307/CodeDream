@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **n = 1** (chỉ có ước là 1) và n là **lũy thừa của 2** như 8. Tổng các ước lẻ là bao nhiêu? Em tự liệt kê các ước của n rồi chọn ra số lẻ, so với kết quả của chương trình."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem code có cộng các **ước chẵn** vào không và có đếm trùng một ước khi n là số chính phương (ước i và n/i trùng nhau) chưa? Một lỗi hay gặp khác là bỏ sót ước 1 hoặc ước n, hay chỉ xét các ước nhỏ hơn n mà quên chính n nếu n lẻ."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi chọn số phải thỏa **hai điều kiện cùng lúc**, em cần kiểm tra đủ cả hai. Ví dụ tìm các số từ 1 đến 20 vừa chia hết cho 3 vừa là số chẵn: chỉ có 6, 12, 18. Số 9 chia hết cho 3 nhưng lẻ nên bị loại. Đừng quên xét cả hai đầu của khoảng. Em kiểm tra lại hai điều kiện trong code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^6. Nếu em thử mọi số từ 1 đến n xem có chia hết không thì chỉ khoảng 10^6 phép tính, vẫn nhanh. Vậy nếu chương trình quá thời gian, em kiểm tra vòng lặp có bị chạy mãi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chạy từ 1 đến n với n ≤ 10^6 vẫn kịp trong 1 giây. Chậm thường do vòng lặp chạy vô hạn (không tăng biến, hoặc điều kiện dừng sai), hoặc dùng hai vòng lặp lồng nhau thừa (ví dụ với mỗi ước lại duyệt lại từ đầu). Em kiểm tra lại cấu trúc vòng lặp nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tìm các ước của 36. Thay vì thử mọi số từ 1 đến 36, ta chỉ thử 1 đến 6 (căn của 36), mỗi lần tìm được ước i thì n/i cũng là ước. Nhờ vậy số bước giảm rất nhiều khi n lớn. Em có thể thử cách này nhưng cẩn thận không đếm trùng khi i bằng n/i nhé?"
+ }
+]

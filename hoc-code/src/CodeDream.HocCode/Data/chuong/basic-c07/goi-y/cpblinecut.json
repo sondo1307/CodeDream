@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử trường hợp k lớn hơn tổng độ dài các dây (không thể cắt) và trường hợp k = 1. Em in ra đúng không? Thử thêm khi chỉ có một dây dài."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: phần **đếm số đoạn** cắt được với một độ dài cho trước. Phần thừa của mỗi dây có ghép được với dây khác không? Tổng số đoạn có thể rất lớn (30000 dây × 10^6 khi đoạn dài 1) nên kiểu 32 bit có thể tràn. Ngoài ra, khi không cắt được thì phải in 0, và đừng bao giờ thử độ dài 0 để tránh chia cho 0. Em kiểm tra các chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi tìm kiếm nhị phân giá trị **lớn nhất** thỏa điều kiện, rất dễ lệch một hoặc lặp mãi. Ví dụ khác: tìm số x lớn nhất mà x·x ≤ 50. Thử giữa khoảng [0, 50], nếu thỏa thì giữ x và tìm phía lớn hơn, nếu không thì tìm phía nhỏ hơn; cuối cùng được 7. Em thử chạy tay đoạn tìm kiếm của em với khoảng rất nhỏ, như chỉ còn hai giá trị, xem có dừng và ra đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Độ dài dây có thể tới 10^6. Nếu em thử từng độ dài từ lớn xuống nhỏ và với mỗi độ dài duyệt cả n dây, thì số phép tính tối đa là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Duyệt từng độ dài (tới 10^6 giá trị) và mỗi lần duyệt n = 30000 dây cho cỡ 3×10^10 phép, quá chậm. Em thử so sánh: nếu cắt được k đoạn dài 100 cm, thì với đoạn dài 90 cm có cắt được không? Điều đó gợi ý gì về việc không cần thử mọi độ dài?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi kết quả \"được/không\" **đơn điệu** theo đáp án, ta dùng **tìm kiếm nhị phân trên đáp án**. Giống trò đoán số từ 1 đến 100: hỏi \"có lớn hơn 50 không?\" rồi loại một nửa mỗi lần, chỉ cần khoảng 7 câu hỏi. Em hãy nghĩ câu hỏi \"được/không\" của bài này là gì?"
+ }
+]

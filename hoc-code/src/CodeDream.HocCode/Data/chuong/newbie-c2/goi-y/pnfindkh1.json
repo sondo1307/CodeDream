@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em viết dãy với n = 9: 1 2 3 6 5 4 7 8 9, rồi thử k = 5, k = 6, k = 7 bằng tay. Chương trình của em có cho đúng ba kết quả đó không? Đặc biệt là các vị trí cuối mỗi nhóm 3 số?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem: (1) nhóm thứ mấy tăng, nhóm thứ mấy giảm, em đếm nhóm từ 0 hay từ 1 và có nhầm khi k chia hết cho 3 (cuối nhóm) không; (2) n, k tới 10^18 vượt kiểu 32 bit, nên cần kiểu số nguyên 64 bit như `long long` / `long`. Em kiểm tra hai điều này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: ngày 1 của năm là thứ Hai, hỏi ngày thứ 100 là thứ mấy? Ta không đếm từng ngày mà dùng phép chia dư cho 7: (100 − 1) chia 7 dư 1, nên lệch 1 ngày so với thứ Hai, là thứ Ba. Chú ý trừ 1 vì ta đếm từ 1. Phép chia nguyên cho biết \"tuần thứ mấy\", phép chia dư cho biết \"vị trí trong tuần\". Em áp dụng ý này để biết k thuộc nhóm nào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài chỉ có hai số n, k trên một dòng và chỉ cần vài phép tính. Nếu bị quá thời gian, chương trình có đang đứng chờ đọc thêm dữ liệu không? Em đếm số lệnh đọc trong code và số giá trị trên dòng đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần đọc dữ liệu: hai số nằm trên cùng một dòng; nếu em đọc như hai dòng riêng hoặc đọc thêm giá trị thứ ba, chương trình sẽ đứng chờ dữ liệu không bao giờ đến. Em xem lại phần đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đề cho giờ và phút trên một dòng như 7 30, nếu chương trình đọc thêm số giây thì sẽ chờ mãi giá trị thứ ba. Số lệnh đọc phải khớp với phần Đầu vào. Bài này em chỉ cần đọc đúng hai số rồi tính trực tiếp bằng phép chia nguyên, chia dư, không cần viết ra cả dãy. Em kiểm tra lại nhé?"
+ }
+]

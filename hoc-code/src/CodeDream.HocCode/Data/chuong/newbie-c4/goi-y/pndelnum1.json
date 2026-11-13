@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi 12345 (chỉ có chữ số) và chuỗi abc (không có chữ số). Chuỗi gốc trong hai trường hợp là gì? Chương trình của em in ra gì khi chuỗi kết quả rỗng? Chữ cái có giữ nguyên thứ tự không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các điểm hay sai: kiểm tra 'là chữ số' phải đúng cho mọi chữ số từ 0 đến 9; chữ cái phải giữ nguyên thứ tự ban đầu; khi chuỗi chỉ gồm chữ số thì kết quả rỗng và vẫn in ra (một dòng trống). Nếu xóa trực tiếp từng ký tự trong khi duyệt thì dễ bỏ sót các ký tự kề nhau. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Xóa ngay trong lúc đang duyệt rất dễ bỏ sót. Ví dụ khác: cô đi dọc hàng 5 bạn, gặp bạn đội mũ thì mời ra khỏi hàng. Khi bạn thứ 2 ra, bạn thứ 3 dồn lên chỗ số 2, nhưng cô đã bước sang chỗ số 3 nên bỏ qua bạn đó; nếu bạn ấy cũng đội mũ thì bị sót! Em xem code của em có gặp tình huống này khi hai chữ số đứng liền nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 10^5 ký tự. Nếu mỗi lần gặp chữ số, em xóa nó khỏi chuỗi (các ký tự phía sau bị dồn lại), thì trường hợp xấu nhất làm khoảng bao nhiêu phép dịch chuyển?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là mỗi lần xóa một ký tự ở giữa chuỗi, toàn bộ phần sau phải dịch lại, cỡ n phép; nếu có tới 10^5 chữ số thì khoảng 10^10 phép. Em có thể tránh xóa tại chỗ không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Xóa ở giữa chuỗi tốn thời gian vì mọi ký tự phía sau phải dồn lên. Ví dụ khác: một hàng 10^5 bạn, mỗi lần một bạn ở đầu rời đi thì cả hàng phải bước lên một chỗ. Thay vì dồn cả hàng nhiều lần, cách nhanh là cho từng bạn **cần ở lại** lần lượt bước sang một hàng mới, mỗi bạn chỉ đi đúng một lần. Em nghĩ cách tương tự cho chuỗi của em?"
+ }
+]

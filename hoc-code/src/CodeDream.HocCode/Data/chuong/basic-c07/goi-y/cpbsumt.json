@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với trường hợp **mọi phần tử đều lớn hơn T** (đáp án là 0) và trường hợp **tổng cả dãy không vượt T** (đáp án là n). Chương trình của em in ra gì? Em chú ý \"dãy con\" ở đây là đoạn liên tiếp hay chọn bất kỳ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra xem em đang hiểu \"dãy con\" là gì: nếu em chọn các phần tử nhỏ nhất bất kể vị trí, kết quả có thể khác với đoạn liên tiếp mà bài toán kiểm tra. Em xem lại ví dụ đề bài để đoán đúng ý. Em cũng kiểm tra tổng có thể lên tới 10^5 × 10^4 = 10^9, gần giới hạn kiểu 32 bit, và việc xử lý khi tổng đúng bằng T (có được tính không?)."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai ý cần nắm: **đoạn liên tiếp** không được bỏ phần tử ở giữa, ví dụ với dãy 5 1 9 1 thì (1, 9, 1) là đoạn liên tiếp còn (5, 9) thì không. Và khi mọi số đều dương, kéo dài đoạn thì tổng chỉ tăng, thu ngắn thì tổng chỉ giảm. Em thử chạy code với n = 3, T = 2 và dãy 1 5 1: em mong đợi bao nhiêu, code in ra bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em thử mọi điểm đầu và mọi điểm cuối rồi cộng lại để kiểm tra tổng, tổng số phép tính có thể là n² hoặc thậm chí n³. Em tính thử với n = 10^5 xem có vượt 10^8 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là hai (hoặc ba) vòng lặp lồng nhau: chọn điểm đầu, điểm cuối rồi cộng lại đoạn. Vì mọi phần tử đều dương nên khi thêm phần tử tổng chỉ tăng. Em nghĩ xem có cần bắt đầu lại từ đầu khi điểm cuối dịch sang phải không, hay có thể tận dụng kết quả trước đó?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật của chương là **hai con trỏ**. Ví dụ khác: cho dãy đã sắp xếp tăng 1 3 4 6 9, đếm số cặp có tổng bằng 10. Đặt một con trỏ ở đầu, một ở cuối: tổng nhỏ quá thì dịch con trỏ trái sang phải, lớn quá thì dịch con trỏ phải sang trái. Mỗi con trỏ chỉ đi một chiều nên chỉ khoảng n bước. Em nghĩ xem ở bài của em, hai đầu đoạn có thể chỉ đi một chiều không?"
+ }
+]

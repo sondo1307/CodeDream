@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một truy vấn nhỏ: dãy 0 0 0 1 0 0 và s = 1. Cô Ngát cần bỏ ít nhất bao nhiêu phần tử để còn lại dãy có tổng 1? Còn nếu tổng cả dãy nhỏ hơn s thì sao? Em tự tính tay nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem điều kiện nhận biết **không thể** (-1) và cách em đếm số bước. Em thử nghĩ: vì mỗi bước chỉ bỏ phần tử ở **đầu** hoặc **cuối**, phần còn lại sau cùng có hình dạng như thế nào? Các số 0 ở sát mép phần còn lại có bắt buộc phải bỏ không? Em đối chiếu với cách code của em đang đếm nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "**Hai con trỏ** giữ một đoạn [l, r] trượt dần sang phải, mỗi phần tử chỉ vào và ra một lần. Ví dụ ở bài khác: tìm đoạn dài nhất không có hai số giống nhau trong dãy 3 1 3 4 2 1: khi thêm một số đã có trong đoạn, ta đẩy l lên cho tới khi hết trùng, rồi ghi nhận độ dài. Em nghĩ xem bài của em có thể đưa về việc tìm một đoạn liên tiếp như thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Tổng n của tất cả truy vấn tới 2 × 10^5. Nếu mỗi truy vấn em thử mọi đoạn (i, j) thì có khoảng bao nhiêu phép cho một truy vấn n = 2 × 10^5?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau để thử từng đoạn, hoặc tính lại tổng từng đoạn từ đầu, sẽ là khoảng n² phép. Với n = 2 × 10^5 thì quá chậm. Em cũng nên kiểm tra xem có đọc dữ liệu nhanh chưa (nhiều dòng)."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật phù hợp là **hai con trỏ** hoặc **tổng tiền tố**. Ví dụ ở bài khác: dãy đã sắp xếp 1 3 4 6 9, tìm cặp có tổng bằng 10: một con trỏ ở đầu, một ở cuối; tổng nhỏ quá thì dịch con trỏ trái lên, lớn quá thì dịch con trỏ phải xuống, mỗi phần tử chỉ được xét một lần. Em nghĩ xem ý 'mỗi phần tử chỉ đi qua một lần' áp dụng vào bài của em ra sao?"
+ }
+]

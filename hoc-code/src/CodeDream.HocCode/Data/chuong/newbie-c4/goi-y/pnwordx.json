@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi có nhiều dấu cách thừa như '   an    binh  chi ' và x = 2. Từ thứ hai là gì? Nếu em cắt chuỗi tại **từng** dấu cách một thì sẽ được những mẩu nào, có mẩu nào rỗng không? Chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: nhiều dấu cách liền nhau hoặc dấu cách ở đầu, cuối tạo ra các 'từ rỗng' nếu tách theo từng dấu cách; đếm từ phải bắt đầu từ 1; và phải đọc cả dòng chuỗi (không chỉ một từ đầu tiên) sau khi đọc số x ở dòng trước."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một **từ mới bắt đầu** khi gặp ký tự không phải dấu cách mà ngay trước nó là dấu cách (hoặc đó là đầu chuỗi). Ví dụ khác: đếm số từ trong '  trời   đẹp  ': chỉ có hai chỗ bắt đầu từ, ở chữ t và chữ đ, nên có 2 từ, dù có rất nhiều dấu cách. Em thử áp dụng ý này để biết mình đang ở từ thứ mấy, với chuỗi '  a   b  c'?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tối đa 255 nên rất nhanh. Nếu chương trình chạy mãi thì có thể đang chờ nhập dữ liệu không có. Em kiểm tra xem code đọc số x rồi đọc dòng chuỗi, và không cố đọc thêm dòng nào nữa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em duyệt chuỗi bằng vòng lặp để bỏ qua dấu cách mà không tăng chỉ số, hoặc không dừng khi hết chuỗi, thì chương trình lặp mãi. Em kiểm tra điều kiện dừng khi chỉ số chạm độ dài chuỗi nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp **bỏ qua dấu cách** cần hai điều kiện dừng: gặp ký tự khác dấu cách, **hoặc** đã đi hết chuỗi. Ví dụ khác: đếm số bậc thang trống trước khi gặp một chiếc giày; nếu cầu thang không có chiếc giày nào mà em chỉ dừng khi thấy giày, em sẽ đi mãi. Em xem vòng lặp của mình có kiểm tra vị trí chưa vượt độ dài chuỗi không?"
+ }
+]

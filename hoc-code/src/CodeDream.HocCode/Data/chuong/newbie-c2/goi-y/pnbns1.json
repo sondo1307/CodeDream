@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **5 5 5 5 5** và **1 2 3 4 1**, và cả **1 2 3 4 5**. Trong ba dãy này, dãy nào in YES, dãy nào in NO? Code của em có in đúng cả ba không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm dễ sai là **thiếu cặp nào đó**: có tất cả 10 cặp số cần so sánh, nếu em chỉ so sánh các số đứng cạnh nhau (a với b, b với c...) thì sẽ bỏ sót trường hợp a bằng c hay a bằng e. Ngoài ra, em kiểm tra cách nối các điều kiện: \"tất cả đều khác nhau\" cần dùng **và**, không phải **hoặc**. Em kiểm tra xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi nối điều kiện, **và** nghĩa là mọi điều kiện đều phải đúng, **hoặc** nghĩa là chỉ cần một điều kiện đúng. Ví dụ: \"được đi chơi nếu làm xong bài tập **và** dọn phòng\": thiếu một việc là không được. Còn \"bị nhắc nhở nếu quên bài tập **hoặc** quên dọn phòng\". Em thử đọc to điều kiện trong code của em và xem nó có đúng ý \"cả năm số khác nhau\" không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình chạy mãi không dừng. Em thử nghĩ: code đọc bao nhiêu số, và đề cho bao nhiêu số trong một dòng? Em có đang đọc số lần khác không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Khi chương trình chờ mãi, thường là nó đang đọc thêm dữ liệu mà không có. Em kiểm tra xem code có đọc đúng **5 số** một lần không, hay đọc nhiều hơn. Số lần đọc có khớp với đề bài không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Máy chỉ chạy tiếp khi nhận đủ dữ liệu. Ví dụ: bài đọc 5 số, nếu code gọi lệnh đọc 6 lần thì lệnh thứ 6 sẽ chờ mãi. Em hãy đếm số lệnh đọc trong code và so với số giá trị đề cho nhé?"
+ }
+]

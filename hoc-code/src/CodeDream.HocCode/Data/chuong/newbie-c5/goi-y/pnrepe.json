@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy 5 5 5 5 (n = 4), rồi dãy 1 2 1 3 2, và dãy chỉ có một phần tử. Kết quả là gì? Thứ tự các số còn lại có giữ đúng thứ tự xuất hiện **đầu tiên** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là: (1) phải giữ lại lần xuất hiện **đầu tiên** của mỗi số, không phải lần cuối; (2) nếu sắp xếp rồi loại trùng thì sẽ mất thứ tự ban đầu; (3) định dạng in: các số cách nhau một dấu cách. Em kiểm tra xem chương trình của em có thay đổi thứ tự không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cẩn thận khi chọn giá trị làm dấu hiệu \"chưa có\". Ví dụ: tủ đồ đánh số từ 0 đến 99, nếu sổ ghi số 0 nghĩa là \"chưa ai dùng\" thì tủ số 0 sẽ bị nhầm. Đề bài này cho phép các số bằng **0**, nên em thử dãy 0 3 0 0 5 3 xem kết quả có giữ đúng số 0 ở đầu không, và mỗi số chỉ xuất hiện một lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n đến 10^6, nếu mỗi phần tử em duyệt lại các phần tử đã in để kiểm tra trùng thì số phép so sánh lớn nhất là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Duyệt lại các phần tử trước đó cho mỗi phần tử là hai vòng lặp lồng nhau, khoảng 5 × 10^11 phép khi các số đều khác nhau, quá chậm. Em nghĩ xem có cách nào kiểm tra \"đã xuất hiện chưa\" chỉ bằng một thao tác không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi miền giá trị không quá lớn, **mảng đánh dấu** (đếm theo giá trị) trả lời ngay \"giá trị này đã gặp chưa\". Ví dụ đánh dấu các số điện thoại đuôi 0 đến 99 trong danh sách dài: mỗi số kiểm tra mark[đuôi] chỉ một bước. Em dùng mảng đánh dấu có kích thước phù hợp với giá trị tối đa 10^6 nhé?"
+ }
+]

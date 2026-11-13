@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với số **1**, số **n** chính nó và một số **lớn hơn n** (ví dụ n = 12 và số 24, hoặc 13). Số 1 có là số nguyên tố không? Số đó vừa nguyên tố vừa là ước của n thì mới in YES, em kiểm tra cả hai điều kiện chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phải thỏa **cả hai** điều kiện: là số nguyên tố **và** là ước của n. Em kiểm tra xem code có chỉ kiểm tra một trong hai điều kiện không, có coi 1 là số nguyên tố không, và có xử lý đúng khi số cần kiểm tra lớn hơn n (không thể là ước)? Ngoài ra giá trị tới 10^9 nên kiểm tra nguyên tố mỗi số phải đủ nhanh."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đề yêu cầu hai điều kiện cùng lúc, ta kiểm tra **từng điều kiện riêng** rồi nối bằng 'và'. Ví dụ khác: chọn các số vừa chẵn **và** lớn hơn 10: số 12 thỏa; số 8 chẵn nhưng không lớn hơn 10; số 15 lớn hơn 10 nhưng lẻ. Thiếu một điều kiện là sai ngay. Em viết lại hai điều kiện của bài (nhớ: 1 không phải số nguyên tố) và xem code đã kiểm tra đủ chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "m tới 1000, mỗi số tới 10^9. Nếu em kiểm tra nguyên tố bằng cách thử chia cho mọi số từ 2 đến a − 1, thì tổng khoảng bao nhiêu phép chia? Có chịu nổi 10^12 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm nhất là kiểm tra nguyên tố: với một số tới 10^9, nếu thử chia cho mọi số nhỏ hơn nó thì riêng một số đã tốn cả tỉ phép, mà có tới 1000 số. Em xem trong code, việc kiểm tra nguyên tố đang được làm với những số nào, có số nào thật ra không cần kiểm tra không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hai mẹo giúp chương trình nhanh: (1) kiểm tra điều kiện **rẻ** trước, điều kiện **đắt** sau. Ví dụ chọn bạn vừa cao trên 1m5 vừa giỏi Toán: đo chiều cao (nhanh) trước, ai chưa đủ cao thì khỏi chấm bài Toán (lâu). (2) Kiểm tra 97 có nguyên tố không chỉ cần thử chia từ 2 đến 9, vì 10 × 10 > 97. Em áp dụng hai ý này thế nào?"
+ }
+]

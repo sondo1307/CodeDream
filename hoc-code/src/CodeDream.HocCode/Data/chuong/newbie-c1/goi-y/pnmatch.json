@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử a = 5 và b = 0, rồi a = 0 và b = 7: số đã ghép là gì, sau khi đảo ngược thì kết quả bao nhiêu? Số 0 ở cuối khi đảo thành số 0 ở đầu thì viết ra thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai điểm dễ sai. Một là \"ghép\" hai số nghĩa là viết nối hai số, không phải cộng hay nhân; nếu b có nhiều chữ số thì tính bằng phép toán số học sẽ sai. Hai là khi đảo, các chữ số 0 ở cuối trở thành 0 ở đầu và phải bỏ đi (kết quả là số nguyên, không in số 0 thừa ở đầu). Em kiểm tra hai điểm này."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cùng một dãy chữ số có thể xem như **chuỗi ký tự** hoặc **số**. Với chuỗi, \"12\" + \"34\" cho \"1234\" (nối lại), còn với số, 12 + 34 = 46. Chuỗi có thể đảo ngược dễ dàng; đổi chuỗi về số thì các số 0 ở đầu tự biến mất, ví dụ \"0305\" thành 305. Em chọn cách nào hợp với bài này?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc hai số a, b. Nếu chương trình chạy mãi không in gì, em đếm xem code có bao nhiêu lệnh đọc dữ liệu? Có lệnh nào đang chờ một giá trị mà đề không cho không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình đứng yên, em xem có đang đọc hai số trên hai dòng khác nhau trong khi dữ liệu nằm cùng một dòng không. Khi đó lệnh đọc thứ hai sẽ chờ một dòng không bao giờ tới. Em kiểm tra cách đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh đọc theo dòng sẽ chờ một dòng dữ liệu. Ví dụ bài khác: đề cho \"3 5\" trên một dòng, ta đọc cả dòng một lần rồi tách thành hai giá trị; nếu đọc hai lần theo dòng thì lần thứ hai chờ mãi. Em xem cách nhập của mình đã khớp với đề chưa?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với số 2, số 1 và số 3 xem chương trình của em kết luận gì? Số 1 có phải số nguyên tố không, và em đã kiểm tra đủ cả ba điều kiện của số nguyên tố toàn diện chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ đáng nghi. Một là cách hiểu **điều kiện 3**: thêm \"một trong các chữ số\" từ 0 đến 9, em đang hiểu là cần mọi chữ số đều được hay chỉ cần một chữ số? Đọc lại ví dụ 313 để kiểm tra. Hai là kiểm tra số nguyên tố với 0, 1, 2, và số sau khi thêm chữ số có thể lớn tới khoảng 10^7. Em kiểm tra lại hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ý \"lần lượt bỏ chữ số bên phải\" giống như cắt dần đuôi một con số. Ví dụ bài khác về \"số chẵn bền\": 2468 → 246 → 24 → 2 đều chẵn nên 2468 là số chẵn bền, còn 2438 thì không vì 243 lẻ. Chú ý phải xét cả chính số ban đầu và đến tận khi chỉ còn một chữ số. Em kiểm tra code có xét đủ các bước cắt và dừng đúng lúc không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n và m tới 10^5, nếu với mỗi câu hỏi em kiểm tra lại từng số trong đoạn u đến v bằng cách thử chia, thì chương trình làm khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là **kiểm tra lại từng số cho mỗi câu hỏi** (m × n = 10^10 phép tính) và việc kiểm tra số nguyên tố bằng cách thử chia từ 2 đến x. Em nghĩ có thể kiểm tra mỗi số a[i] chỉ một lần và dùng lại kết quả cho nhiều câu hỏi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là **tổng cộng dồn (prefix sum)**. Ví dụ khác: tiền tiết kiệm mỗi ngày là 5 2 7 1 4, ta lập tổng cộng dồn 5 7 14 15 19. Tổng tiền từ ngày 2 đến ngày 4 là 15 − 5 = 10, chỉ một phép trừ. Em nghĩ xem bài của em cần cộng dồn cái gì để mỗi câu hỏi được trả lời ngay?"
+ }
+]

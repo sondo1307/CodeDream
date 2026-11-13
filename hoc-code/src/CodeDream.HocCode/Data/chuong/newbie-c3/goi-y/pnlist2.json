@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1 (chỉ một số): số đầu và số cuối là gì, in ra thế nào? Em thử thêm n = 2 với số âm. Em để ý chương trình phải in hai số trên hai dòng khác nhau."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là trường hợp n = 1: số đầu và số cuối là **cùng một số**, vẫn phải in hai dòng. Ngoài ra, số cuối chỉ biết sau khi đọc hết dãy, nên cần nhớ lại số vừa đọc cuối cùng. Em kiểm tra xem biến lưu số cuối có được cập nhật sau mỗi lần đọc không, và xử lý khi n = 1 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đọc dữ liệu từng số một, em không cần lưu hết dãy mà chỉ nhớ những gì cần. Ví dụ muốn biết số lớn nhất trong các số nhập vào mà em chỉ nhớ một biến, mỗi lần đọc số mới thì cập nhật biến theo yêu cầu. Với bài này, số đầu thì nhớ ngay khi đọc xong lần đầu, còn số cuối thì sao? Em thử nghĩ cách nhớ nó?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n đến 10^5, chương trình của em đọc bằng cách nào? Nếu dùng hàm đọc chậm từng số trong ngôn ngữ của em, thời gian đọc 10^5 số có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đọc 10^5 số bằng cách nhập rất chậm (ví dụ dùng luồng nhập mặc định không tối ưu) có thể mất nhiều thời gian, và lỗi hay gặp hơn là vòng lặp đọc sai số lần, khiến chương trình chờ dữ liệu không tồn tại. Em kiểm tra số lần đọc có đúng bằng n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi đọc nhiều dữ liệu, cần dùng cách nhập **nhanh** của ngôn ngữ (ví dụ tắt đồng bộ luồng nhập trong một số ngôn ngữ, hoặc đọc theo bộ đệm lớn) và đọc đúng số lần. Ví dụ đọc 10^6 số, chỉ cần tắt đồng bộ và dùng hàm nhanh là kịp. Em tìm xem ngôn ngữ của em có cách này không?"
+ }
+]

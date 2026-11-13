@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 và n = 10^18: tổng chữ số của mỗi số là bao nhiêu và có chia hết không? Thử thêm n = 18 (1+8 = 9). Chương trình của em in gì? Có đọc được số 10^18 không, hay bị tràn?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: kiểu dữ liệu. n tới 10^18, vượt xa kiểu 32 bit, nên cần kiểu số nguyên 64 bit (như long long / long). Ngoài ra, bước 'tách từng chữ số' của em có đúng không, nhất là khi n có chữ số 0 ở cuối? Và em đã kiểm tra chia hết bằng phép chia dư chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cẩn thận khi một biến bị **thay đổi** trong lúc tính. Ví dụ: em đếm tiền bằng cách lấy từng tờ ra khỏi ví; đếm xong thì ví rỗng, nếu sau đó nhìn vào ví để biết \"ban đầu có bao nhiêu\" sẽ thấy 0. Khi tách chữ số, số n cũng bị thu nhỏ dần. Em kiểm tra: lúc xét chia hết, code của em dùng giá trị n **ban đầu** hay giá trị đã bị thu nhỏ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tối đa 10^18, có tối đa 19 chữ số. Vòng lặp tách chữ số của em chạy khoảng bao nhiêu lần? Điều kiện dừng của em là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Số chữ số chỉ cỡ 19 nên rất nhanh. Nếu quá thời gian, em kiểm tra vòng lặp tách chữ số có làm cho n nhỏ dần mỗi vòng không, và điều kiện dừng có thể trở thành sai không (ví dụ so sánh n > 0)."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp chỉ dừng khi biến trong điều kiện thay đổi dần về phía điều kiện dừng. Ví dụ: lặp \"chừng nào số còn lớn hơn 0\", mỗi lần bỏ đi chữ số cuối, thì số có 19 chữ số sau 19 lần sẽ về 0. Nếu quên bỏ chữ số cuối, hoặc bỏ nhầm ở một biến khác, thì lặp mãi. Em soát lại vòng lặp của mình nhé?"
+ }
+]

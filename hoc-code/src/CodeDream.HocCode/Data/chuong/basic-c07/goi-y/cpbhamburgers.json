@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với trường hợp tiền **r rất nhỏ** (chỉ đủ mua một vài nguyên liệu) và trường hợp r rất lớn như 10^12. Em đã thử khi công thức chỉ có một loại nguyên liệu, và khi trong bếp đã có đủ nguyên liệu nên không cần mua chưa? Kết quả có đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: (1) khi tiền r lên tới 10^12, đáp án và các phép nhân có thể vượt số nguyên 32 bit, cần kiểu 64 bit; (2) nguyên liệu có sẵn trong bếp phải được dùng trước, chỉ khi thiếu mới trả tiền, và nếu có thừa thì không được tính số âm. Em kiểm tra xem code có xử lý đúng \"phần thiếu\" của từng loại không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai ý hay bị sót. Một: **phần phải mua không bao giờ âm**. Ví dụ cần 10 quyển vở mà nhà có sẵn 12, số phải mua là 0 chứ không phải −2; nếu để −2 thì như được \"trả lại tiền\", làm tổng tiền nhỏ sai. Hai: khi tìm đáp án trong một khoảng, **khoảng đó phải đủ lớn** để chứa đáp án lớn nhất có thể. Em kiểm tra cả hai ý với r = 10^12 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đáp án có thể lên tới khoảng 10^12. Nếu em thử làm lần lượt 1, 2, 3, ... chiếc bánh cho đến khi hết tiền, thì có thể phải lặp bao nhiêu lần? Em tính thử với r = 10^12 xem có chạy kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là **vòng lặp tăng số bánh từng chiếc một** cho đến khi hết tiền: đáp án có thể tới khoảng 10^12, không thể đếm từng chiếc trong 1 giây. Em xem code của em đang thử bao nhiêu giá trị số bánh?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tìm số trang tối đa có thể in với 1 triệu đồng, mỗi trang giá tăng dần, mà em không biết đáp án. Thay vì thử từng số, em đoán giữa khoảng [0, 10^9], thấy đủ tiền thì thử lớn hơn, thiếu tiền thì thử nhỏ hơn: tìm kiếm nhị phân chỉ tốn khoảng 30 bước. Em áp dụng cách này cho số bánh nhé?"
+ }
+]

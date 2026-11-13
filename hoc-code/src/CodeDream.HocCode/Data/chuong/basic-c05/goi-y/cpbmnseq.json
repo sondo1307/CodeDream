@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với N = 1 và đoạn [-5, -2], rồi thử hai đoạn không giao nhau như [1,2] và [4,5]. Các số nào thuộc nhiều đoạn nhất và em phải in ra tất cả hay chỉ một số?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: (1) đoạn có thể chứa số âm và các số đầu mút của đoạn cũng thuộc đoạn đó; (2) đề yêu cầu in tất cả các số đạt số đoạn nhiều nhất, theo thứ tự tăng dần. Ngoài ra, ai cũng có thể ghi ai ≥ bi? Em xem code đã xử lý số âm và việc in nhiều số chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ý tưởng **cộng dồn các thay đổi**: thay vì ghi lại toàn bộ trạng thái mỗi lúc, chỉ ghi chỗ nào thay đổi. Ví dụ khác: sổ tiết kiệm ghi ngày 3 nạp 50, ngày 7 rút 20; số dư của từng ngày bằng tổng cộng dồn các lần nạp, rút từ đầu đến ngày đó. Em thử nghĩ: với bài của em, \"thay đổi\" xảy ra ở đâu khi đi từ số nhỏ đến số lớn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Các số nằm trong khoảng từ -10^5 đến 10^5 và N tới 10^4. Nếu với mỗi số em duyệt qua tất cả các đoạn, em đếm xem có bao nhiêu phép? Còn nếu tô từng ô của từng đoạn một thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là với mỗi số trong khoảng 2×10^5 giá trị, lại duyệt qua cả N đoạn để đếm (khoảng 2×10^9 phép), hoặc cộng 1 cho từng số trong mỗi đoạn dài. Em xem code có làm vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **mảng hiệu**: để cộng v cho mọi vị trí từ l đến r, chỉ cần cộng v tại l và trừ v tại r + 1, cuối cùng cộng dồn một lần. Ví dụ khác: cửa hàng có nhiều đợt tăng giá, mỗi đợt tăng v nghìn cho các ngày từ l đến r; muốn biết giá mỗi ngày tăng tổng cộng bao nhiêu thì chỉ cần ghi hai điểm cho mỗi đợt. Ở bài của em, các số âm thì đặt vào vị trí nào?"
+ }
+]

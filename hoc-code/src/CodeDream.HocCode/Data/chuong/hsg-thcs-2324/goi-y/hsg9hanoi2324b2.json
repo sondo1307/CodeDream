@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử a = 7, b = 7, rồi a = 9, b = 4. Các ước chung là những số nào? Số lớn thứ hai là mấy, và chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: nếu chỉ có đúng một ước chung (là 1) thì in -1; nhưng nếu có đúng hai ước chung (như 1 và một số nguyên tố) thì số lớn thứ hai là 1, không phải -1. Số tới 10^12 nên cần kiểu số nguyên 64 bit. Em kiểm tra các trường hợp này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mọi ước chung của hai số đều là ước của **ước chung lớn nhất** của chúng. Ví dụ khác: cắt hai thanh gỗ dài 12 và 18 thành các đoạn bằng nhau không thừa; độ dài đoạn có thể là 1, 2, 3 hoặc 6, đúng bằng các ước của 6 = UCLN(12, 18). Em thử với hai thanh dài 14 và 21: có những độ dài nào? Nếu UCLN là số nguyên tố thì còn mấy lựa chọn, và ước lớn thứ hai là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "a, b tới 10^12. Nếu em thử từng số từ 1 đến a (hoặc b) thì lặp khoảng bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Vòng lặp chạy từ 1 đến a hoặc đến min(a, b) tới 10^12 lần, quá chậm; chỉ 80% test nhỏ qua được. Em xem code có vòng lặp như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ước đi theo cặp: ví dụ 36 = 1 x 36 = 2 x 18 = 3 x 12 = 4 x 9 = 6 x 6, chỉ cần thử tới căn bậc hai là 6, mỗi lần được hai ước. Với 10^12 thì chỉ cần thử tới 10^6. Em thử áp dụng nhé?"
+ }
+]

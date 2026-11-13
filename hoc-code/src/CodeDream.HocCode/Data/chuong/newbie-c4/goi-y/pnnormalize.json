@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một dòng chỉ có toàn dấu cách, hoặc một từ duy nhất như \"  hELLO  \". Kết quả đúng là gì? Code của em có in ra thừa dấu cách ở đầu hoặc cuối không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem hai việc: **xóa dấu cách thừa** (giữa các từ chỉ còn đúng một dấu cách, đầu và cuối không có) và **chỉ chữ cái đầu tiên của cả đoạn viết hoa**, mọi chữ còn lại viết thường (không phải đầu mỗi từ). Có thể em viết hoa đầu mỗi từ hoặc giữ nguyên dấu cách giữa các từ. Đoạn có thể rất dài, em đọc cả dòng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đổi \"xin CHAO\" thành toàn chữ in hoa: trong bảng mã ASCII, chữ thường và chữ hoa tương ứng cách nhau 32 (a = 97, A = 65); nhiều ngôn ngữ cũng có sẵn lệnh đổi hoa/thường. Lưu ý \"chữ cái đầu tiên\" ở bài của em là chữ cái đầu của cả đoạn sau khi bỏ dấu cách ở đầu, không phải ký tự đầu của dòng nhập (có thể là dấu cách). Nếu dòng toàn dấu cách thì sao? Em kiểm tra nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Độ dài chuỗi có thể tới 10^5. Nếu mỗi lần xóa một dấu cách thừa em dịch cả chuỗi sang trái thì tổng cộng khoảng bao nhiêu phép trong trường hợp xấu nhất?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Việc **xóa từng ký tự giữa chuỗi** và dịch phần còn lại, hoặc **nối chuỗi** từng ký tự bằng phép + trong một số ngôn ngữ, có thể rất chậm (khoảng n² phép) khi n = 10^5. Em xem cách em ghép kết quả có như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là **duyệt chuỗi một lần** và ghi kết quả vào một chỗ chứa mới (bộ đệm), mỗi ký tự chỉ xử lý một lần. Ví dụ ở bài khác: bỏ các số 0 thừa trong chuỗi bằng cách đi qua từng ký tự và chỉ chép những ký tự cần giữ sang chuỗi mới. Em thử áp dụng ý này cho dấu cách."
+ }
+]

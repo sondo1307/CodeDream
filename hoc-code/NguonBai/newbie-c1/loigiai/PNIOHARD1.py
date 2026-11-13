@@ -1,0 +1,5 @@
+x=int(input())
+print(x//2*2)
+print((x+1)//2*2)
+print(x-1 if (x-1)%2 else x-2)
+print(x+1 if (x+1)%2 else x+2)

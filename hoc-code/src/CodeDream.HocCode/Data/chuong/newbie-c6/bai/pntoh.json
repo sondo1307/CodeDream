@@ -1,0 +1,20 @@
+{
+ "id": "pntoh",
+ "tieuDe": "Tháp Hà Nội",
+ "moTaNgan": "Bài toán Tháp Hà Nội là một bài toán kinh điển trong lĩnh vực khoa học máy tính và toán học. Bài toán được …",
+ "nhomTuoi": "",
+ "deBai": "Bài toán Tháp Hà Nội là một bài toán kinh điển trong lĩnh vực khoa học máy tính và toán học. Bài toán được mô tả như sau:\n- Bạn có 3 cọc (A, B, C) và một số đĩa có kích thước khác nhau (thường gọi là n đĩa). Ban đầu, tất cả các đĩa được xếp chồng lên nhau theo thứ tự từ lớn đến nhỏ trên cọc A (cọc xuất phát). Cọc B là cọc trung gian, và cọc C là cọc đích.\n- Nhiệm vụ của bạn là di chuyển toàn bộ số đĩa từ cọc A sang cọc C theo đúng thứ tự ban đầu (tức là đĩa lớn nhất ở dưới cùng và đĩa nhỏ nhất ở trên cùng).\n\n**Luật chơi:**\n- Mỗi lần bạn chỉ được di chuyển một đĩa từ cọc này sang cọc khác.\n- Bạn không được đặt một đĩa lớn lên trên một đĩa nhỏ hơn.\n\n**Mục tiêu:** Di chuyển tất cả các đĩa từ cọc A sang cọc C với số bước di chuyển ít nhất.\n\n**Giải thuật:** Bài toán Tháp Hà Nội có thể được giải bằng phương pháp đệ quy. Cách tiếp cận là:\n- **Bước cơ sở:** Nếu chỉ có một đĩa, di chuyển đĩa đó trực tiếp từ cọc A sang cọc C.\n- **Bước đệ quy:**\n  - Giả sử có n đĩa, trước tiên bạn di chuyển n − 1 đĩa từ cọc A sang cọc B, sử dụng cọc C làm trung gian.\n  - Sau đó, di chuyển đĩa thứ n (đĩa lớn nhất) từ cọc A sang cọc C.\n  - Cuối cùng, di chuyển n − 1 đĩa từ cọc B sang cọc C, sử dụng cọc A làm trung gian.\n\n**Số bước di chuyển tối thiểu** để giải quyết bài toán Tháp Hà Nội với n đĩa là **2^n − 1**.\n\nVí dụ: Với 1 đĩa, chỉ cần 1 bước. Với 2 đĩa, cần 3 bước. Với 3 đĩa, cần 7 bước. Với 4 đĩa, cần 15 bước.\n\n**Yêu cầu:** Cho một số nguyên dương n là số lượng đĩa, hãy in ra các bước di chuyển đĩa để đưa n đĩa từ A sang C.\n\n### Đầu vào\nNhập số nguyên dương n (0 < n ≤ 15).\n\n### Đầu ra\nIn ra các bước di chuyển đĩa để đưa n đĩa từ A sang C. Mỗi bước in trên một dòng theo dạng \"<số hiệu đĩa> <cọc nguồn> -> <cọc đích>\" (xem ví dụ).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "3\n",
+   "mongDoi": "1 A -> C\n2 A -> B\n1 C -> B\n3 A -> C\n1 B -> A\n2 B -> C\n1 A -> C\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 11,
+ "doKho": 4,
+ "maGoc": "PNTOH",
+ "soSanh": "token"
+}

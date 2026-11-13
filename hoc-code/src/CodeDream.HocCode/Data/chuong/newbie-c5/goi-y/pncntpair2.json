@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 5 mà cả 5 số bằng nhau, và n = 1. Kết quả của em là bao nhiêu? Em đếm tay các cặp (i, j) xem có khớp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem: mỗi cặp {i, j} chỉ tính **một lần** (không phân biệt thứ tự); nếu một giá trị xuất hiện c lần thì tạo ra nhiều cặp hơn c rất nhiều. Với n tới 10^6 số cặp có thể lên tới khoảng 5×10^11, vượt kiểu 32 bit. Em kiểm tra cả hai nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "5 bạn cùng tuổi bắt tay nhau, mỗi đôi một lần: mỗi bạn bắt tay 4 bạn còn lại, tổng 5×4 = 20 lượt nhưng mỗi cái bắt tay bị đếm hai lần, nên có 10 cái. Với c bạn thì sao? Nhóm theo giá trị rồi cộng lại các nhóm. Em áp dụng ý này thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10^6, nếu em xét từng cặp (i, j) thì có khoảng bao nhiêu cặp?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau xét mọi cặp cho khoảng n²/2 = 5×10^11 phép, quá chậm. Em có thể tránh việc so sánh từng cặp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì so sánh từng cặp, ta **đếm tần suất** mỗi giá trị bằng bảng đếm (hoặc bảng băm) trong một lượt duyệt. Ví dụ đếm số bạn trùng tên trong trường: ghi số lần xuất hiện của mỗi tên rồi tính từng nhóm. Giá trị chỉ tới 10^6 thì bảng cần bao nhiêu ô?"
+ }
+]

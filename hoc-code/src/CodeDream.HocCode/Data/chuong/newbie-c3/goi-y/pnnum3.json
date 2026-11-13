@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 100 và n = 7: trung bình cộng các chữ số là bao nhiêu và in ra mấy chữ số thập phân? Rồi thử n có 18 chữ số như 999999999999999999. Chương trình của em có đọc được số lớn như thế không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là: (1) n tới 10^18 nên cần kiểu số nguyên 64 bit (hoặc đọc như chuỗi); (2) phép chia hai số nguyên trong nhiều ngôn ngữ chỉ ra số nguyên (bị cắt phần lẻ), em cần chuyển sang **số thực**; (3) phải in đúng 2 chữ số sau dấu thập phân (kể cả 5.00). Em kiểm tra những chỗ đó nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn trung bình cộng, ta cần hai thông tin: tổng các chữ số và **số lượng** chữ số. Ví dụ với 2468: tổng là 20, có 4 chữ số, trung bình 5. Nếu chia hai số nguyên như 7 / 2 trong một số ngôn ngữ ra 3 thay vì 3.5, nên em phải đổi một số sang số thực trước khi chia. Em kiểm tra phép chia của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số n có tối đa 19 chữ số, em lặp bao nhiêu lần để tách các chữ số? Nếu chương trình chạy mãi, em kiểm tra vòng lặp có làm n nhỏ dần về 0 không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Mỗi số chỉ có tối đa khoảng 19 chữ số, nên vòng lặp tách chữ số chạy rất ít lần. Nếu quá thời gian thì rất có thể vòng lặp không bao giờ dừng, ví dụ quên chia n cho 10 sau mỗi lần lấy chữ số cuối, hoặc điều kiện dừng không đạt được."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp cần một đại lượng thay đổi dần để điều kiện dừng đạt được. Ví dụ đếm số chữ số của 1234: mỗi lần chia nguyên cho 10 thì số giảm 1234, 123, 12, 1, 0, dừng khi bằng 0. Nếu quên chia thì không dừng. Em xem vòng lặp của mình có phần \"làm nhỏ số\" chưa?"
+ }
+]

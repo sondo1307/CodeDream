@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay hai bộ: 4 1 1 4 4 2 (hình thứ hai đang nằm \"xoay ngang\") và 3 1 1 2 2 2 (không xếp thành một hàng thẳng được). Mỗi bộ có ghép được không, ra hình vuông hay hình chữ nhật? Code của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là các hình có thể xoay (a x b cũng là b x a) và có nhiều kiểu xếp khác nhau, không chỉ xếp ba hình thành một hàng thẳng. Nếu chỉ thử một kiểu thì sẽ bỏ sót. Ngoài ra, phải phân biệt hình vuông (kết quả 1) và hình chữ nhật không vuông (kết quả 0). Em kiểm tra nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai hình chữ nhật chỉ ghép thành hình chữ nhật khi có một cạnh bằng nhau và chúng nằm sát nhau theo cạnh đó. Ví dụ 2 x 3 và 5 x 2 có cạnh 2 chung (sau khi xoay hình thứ hai), ghép thành 2 x 8. Em thử vẽ ra giấy: với ba hình, có những kiểu bố trí nào khác nhau?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có sáu số và số cách ghép rất ít. Nếu chương trình chạy mãi, em kiểm tra có vòng lặp nào không dừng, hoặc có đọc thừa dữ liệu (chờ đầu vào không có) không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Số cách thử xoay và ghép chỉ là vài chục cách, nên chạy rất nhanh. Quá thời gian thường do vòng lặp không dừng hoặc đọc quá sáu số. Em soát lại các vòng lặp và số lệnh đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một chương trình thử nhiều khả năng cần một vòng lặp qua danh sách các khả năng cố định, rồi dừng khi hết. Ví dụ thử mọi cách chọn áo và quần từ 3 áo, 2 quần: có 6 cách, vòng lặp chạy 6 lần rồi thôi. Nếu điều kiện dừng sai hoặc quên tăng biến, chương trình chạy mãi. Em kiểm tra các vòng lặp nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử m = 1 hoặc n = 1, bảng toàn số âm (tổng cột âm), và hai cột có cùng tổng lớn nhất. Đề chọn cột nào khi hai cột bằng nhau? Tổng một cột có thể lên tới bao nhiêu, kiểu số em dùng có chứa được không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là ba điểm: một là tổng cột tới 1000 x 10^9 = 10^12 nên cần kiểu 64 bit, hai là khởi tạo giá trị lớn nhất (nếu khởi tạo bằng 0 thì sai khi mọi tổng đều âm), ba là khi nhiều cột bằng nhau đề cần cột có số hiệu lớn nhất, nên dấu so sánh quan trọng. Em kiểm tra nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi tìm giá trị lớn nhất trong một dãy, giá trị khởi tạo phải là số rất nhỏ hoặc chính phần tử đầu tiên, không phải 0. Ví dụ tìm nhiệt độ cao nhất trong các ngày -5, -3, -8: nếu khởi tạo bằng 0 sẽ ra 0, không đúng. Còn khi có nhiều giá trị bằng nhau, dấu >= hay > quyết định lấy cột đứng sau hay đứng trước. Em kiểm tra nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng có tới 10^6 ô. Nếu với mỗi cột em duyệt lại cả bảng, hoặc tính tổng mỗi cột bằng cách đọc lại dữ liệu nhiều lần, thì tổng có bao nhiêu phép? Em thử đếm xem mỗi ô được đọc bao nhiêu lần."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm là đọc dữ liệu rất chậm (từng số bằng lệnh đọc chậm trong ngôn ngữ), hoặc duyệt bảng nhiều lần. Với 10^6 số, mỗi ô chỉ nên được xét một lần. Em xem cách đọc dữ liệu và số lần duyệt của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với bảng m x n, ta có thể cộng dồn vào tổng của từng cột ngay khi đọc từng ô, mỗi ô chỉ xét một lần nên tổng thời gian khoảng m x n. Ví dụ bảng điểm ba bạn qua các tuần: khi ghi điểm tuần nào, cộng ngay vào cột tổng của bạn đó. Ngoài ra, với dữ liệu lớn nên dùng cách đọc nhanh của ngôn ngữ. Em thử nhé?"
+ }
+]

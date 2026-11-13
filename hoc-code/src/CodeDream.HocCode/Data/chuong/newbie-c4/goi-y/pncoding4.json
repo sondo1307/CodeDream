@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em đối chiếu ví dụ trong đề: chữ \"c\" ứng với số mấy, \"o\" ứng với số mấy, dấu cách ứng với số mấy? Số liền nhau trong bảng chữ cái thì mã thế nào? Em tự tìm quy luật rồi thử giải mã một chữ \"a\" và chữ \"z\"."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là những chữ cái **không có trong câu mẫu**, nhất là các chữ ở gần đầu hoặc cuối bảng chữ cái: quy luật em rút ra từ vài chữ giữa bảng có còn cho số từ 1 đến 26 khi áp vào chữ `x`, `y`, `z` hay `a`, `b` không? Ngoài ra số 27 có ý nghĩa riêng. Em kiểm tra lại bảng mã của mình ở hai đầu nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Nhiều mật mã coi bảng chữ cái như **một vòng tròn**: đi quá chữ cuối thì quay lại chữ đầu. Ví dụ mật mã dịch 3 chữ: a→d, b→e, ..., w→z, nhưng x→a, y→b, z→c vì đã vòng lại. Em lập bảng cho từng chữ trong câu mẫu, tìm quy luật, rồi xem quy luật đó ở hai đầu bảng chữ có cần \"vòng lại\" không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số lượng số chỉ ≤ 225, chương trình chạy ngay. Nếu máy chạy mãi, em kiểm tra em có đọc nhiều hơn n số không, hoặc vòng lặp xử lý có chạy quá n lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình đứng chờ, thường do vòng lặp đọc/in chạy nhiều lần hơn n, hoặc biến đếm không tăng. Em thử với n = 1 và kiểm tra vòng lặp dừng đúng sau n lần nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp phải chạy đúng n lần cho n số. Ví dụ đề cho 5 số mà vòng lặp chạy 6 lần thì lần cuối chờ mãi. Em kiểm tra biến đếm bắt đầu từ 0 hay 1 và điều kiện dừng đúng chưa."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy chứa số 1, số 2, số 4, số 1000000 và số 999999. Số nào là chính phương? Code của em đếm đúng không, nhất là với số 1 và số lớn 10^6?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là bước kiểm tra một số có chính phương không. Nếu em dùng căn bậc hai (ra số thực), em so sánh kết quả với số nguyên thế nào? Nếu em thử lần lượt các số i, điều kiện dừng của em có bỏ sót đúng lúc i × i bằng chính số đó không? Ngoài ra số trùng nhau trong dãy đều phải đếm riêng. Em xem lại nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Số chính phương là bình phương của một số nguyên, ví dụ 49 = 7 × 7. Thử với bài khác: muốn biết 27 có phải lập phương của một số nguyên không, ta tìm số nguyên gần nhất với căn bậc ba của 27 (là 3), rồi nhân lại 3 × 3 × 3 = 27 để chắc chắn. Với 28 thì 3 × 3 × 3 khác 28. Em thử nghĩ cách tương tự cho 36, 37 và 100?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5, mỗi số tới 10^6. Nếu với mỗi số em thử mọi số nguyên từ 1 tới số đó xem bình phương có bằng không, thì tổng cộng khoảng bao nhiêu phép? Em ước lượng xem."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm thường là với mỗi số, em lại thử từng số i từ 1 cho tới chính số đó. Với 10^5 số, mỗi số tới 10^6 thì quá nhiều phép. Em xem vòng lặp kiểm tra của em có chạy xa hơn mức cần thiết không, hoặc có thể kiểm tra mỗi số chỉ bằng vài phép tính không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Máy tính có sẵn phép tính căn bậc hai (như `sqrt`), chỉ tốn một bước. Ví dụ muốn biết sân hình vuông diện tích 144 m² thì cạnh dài bao nhiêu, ta không cần thử 1, 2, 3, ... mà lấy căn ngay ra 12. Nhưng nhớ kiểm tra lại bằng cách nhân ngược. Em thử dùng ý này để mỗi số chỉ tốn vài phép tính nhé?"
+ }
+]

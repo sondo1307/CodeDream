@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 3 và dãy -1 -1 -1: tổng C trước khi chia dư là bao nhiêu? Sau khi chia dư cho 10^9 + 7 thì kết quả nên là số dương hay âm? Em xem code của em in ra gì."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: phép chia dư với số âm trong C++, Java, C# cho kết quả âm, còn đề cần kết quả không âm; hệ số k(k+1)/2 nhân với phần tử có thể rất lớn nên cần kiểu 64 bit; và nên lấy dư khi cộng dồn để tránh tràn số. Em kiểm tra phần số âm nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Chia dư số âm: -7 chia dư 5 ra -2 trong C++ nhưng ra 3 trong Python. Muốn luôn ra số không âm, cộng thêm số chia rồi lấy dư lần nữa. Giống như -3 giờ trước nửa đêm là 21 giờ. Em thử với -10 chia dư 3."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n ≤ 1000, chương trình tính xong rất nhanh. Nếu chạy mãi thì có thể vòng lặp không bao giờ dừng. Em kiểm tra xem biến đếm của vòng lặp có được tăng sau mỗi lần lặp không, và điều kiện dừng có đạt được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Các lỗi hay gặp: quên tăng biến chạy trong vòng lặp while, điều kiện dừng sai nên luôn đúng, hoặc đọc nhiều số hơn dữ liệu có nên chờ mãi. Em xem lại từng vòng lặp và số lệnh đọc của code nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ vòng lặp while i <= 10 mà bên trong quên viết tăng i thì i mãi bằng 1 và vòng lặp chạy vô hạn. Hãy luôn kiểm tra: mỗi vòng lặp, biến điều kiện có tiến gần đến chỗ dừng không? Em soát lại code của em theo cách đó."
+ }
+]

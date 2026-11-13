@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy D D D D (4 nhà cùng màu) xem cần sơn lại mấy nhà. Rồi thử V V V V V nữa. Kết quả em tính tay có khớp với chương trình của em không? Còn khi n = 1 thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều dễ sai là cách đếm một đoạn nhiều nhà liền nhau cùng màu: không phải cứ nhà nào bằng nhà trước là phải sơn, và cũng không nên đếm lặp nhà đã được sơn lại. Ngoài ra có 4 màu (có cả Tím) nên luôn có màu khác để đổi. Em xem code của em đếm đoạn dài 3 hoặc 4 nhà cùng màu thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Trong bài tham lam, mỗi lần thay đổi nên giải quyết được nhiều vấn đề nhất. Ví dụ khác: hàng rào bị hỏng ở các chỗ nối giữa cột 2–3, 3–4 và 7–8; thay cột 3 thì sửa luôn cả hai chỗ 2–3 và 3–4, còn thay cột 2 chỉ sửa được một. Em thử nghĩ: khi sơn lại một nhà trong đoạn trùng màu, nó tách được những cặp nào, và nên chọn nhà ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, em thử đếm số phép làm việc của chương trình. Nếu với mỗi nhà em lại duyệt lại các nhà phía trước hay thử mọi cách sơn, con số đó có quá lớn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là thử tất cả các cách sơn hoặc với mỗi nhà lại duyệt thêm một vòng nữa qua dãy. Với n tới 10^5, hai vòng lặp lồng nhau có thể lên tới 10^10 phép. Em xem code có vòng lặp lồng nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một ý hay: nhiều bài chỉ cần đi qua dãy đúng một lần, vừa đi vừa nhớ thông tin của vị trí liền trước (ví dụ khi đếm số ngày liên tiếp trời mưa, em chỉ cần nhớ hôm qua có mưa không và đã mưa liền mấy ngày). Em thử đọc dãy một lần theo cách đó nhé?"
+ }
+]

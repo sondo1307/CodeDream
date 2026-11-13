@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay dãy 3 -2 0 5 -1 2: số 0 không dương cũng không âm, em xử lý nó thế nào? Và đề yêu cầu in ra hai số, em có in đúng thứ tự (số lượng dãy con dài nhất, rồi độ dài) chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các chỗ dễ sai: số 0 làm đứt dãy xen kẽ; khi gặp hai số cùng dấu liền nhau thì dãy hiện tại phải bắt đầu lại từ độ dài 1 (không phải 0); và phần đếm xem có bao nhiêu dãy con đạt độ dài lớn nhất phải đếm đúng khi bằng kỷ lục. Em kiểm tra từng chỗ này nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi vừa tìm kỷ lục vừa đếm số lần đạt kỷ lục, cần phân biệt **lớn hơn** và **bằng** kỷ lục. Ví dụ điểm các bài kiểm tra 8, 9, 7, 9, 9: điểm cao nhất là 9 và đạt 3 lần; nếu sau đó có điểm 10 thì kỷ lục đổi và số lần phải tính lại. Em kiểm tra xem phần đếm của em có cập nhật đúng ở cả hai tình huống, và có tính một đoạn đang dài dần nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n đến 10^5, nếu em xét mọi đoạn (l, r) rồi kiểm tra xen kẽ cho từng đoạn thì cần khoảng bao nhiêu phép tính? Con số đó có vượt quá giới hạn thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là hai vòng lặp lồng nhau chọn đầu đoạn và cuối đoạn, rồi lại kiểm tra lại từ đầu đoạn đó, có thể thành n^2 hoặc n^3 phép tính. Em xem code có kiểm tra lại các phần tử đã xét rồi không? Việc đọc dữ liệu chậm cũng có thể góp phần."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Có một kỹ thuật là chỉ đi qua dãy một lần, nhớ lại thông tin của phần tử ngay trước để quyết định kéo dài hay bắt đầu lại. Ví dụ tìm đoạn liên tiếp dài nhất toàn chữ 'a' trong 'aabaaab': mỗi ký tự chỉ nhìn một lần, tổng cộng n bước. Em nghĩ bài này có làm vậy được không?"
+ }
+]

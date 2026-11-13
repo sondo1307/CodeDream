@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với tên biến chỉ có một chữ cái, như a, và tên có chữ số xen giữa như x1Y. Chữ hoa nào được thêm dấu gạch dưới, chữ cái đầu tiên có xử lý khác không? Kết quả có chữ hoa nào còn sót lại không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: chữ cái đầu của tên biến (đề giữ nguyên) và chữ hoa nằm ở vị trí sau, cần đổi thành gạch dưới và chữ thường. Chữ số không phải chữ hoa nên không được thêm gạch dưới. Em kiểm tra xem có thêm gạch dưới thừa ở đầu tên hay bỏ sót không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mỗi ký tự có loại riêng: chữ hoa, chữ thường, chữ số. Ví dụ phân loại ký tự trong \"aB3\": a là chữ thường, B là chữ hoa, 3 là chữ số. Để đổi chữ hoa thành chữ thường dùng hàm có sẵn trong ngôn ngữ, và chữ số thì luôn không phải chữ hoa. Em thử phân loại từng ký tự của \"mOt2\" nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Độ dài tên biến khá nhỏ. Em đã chắc chương trình kết thúc, không có vòng lặp chạy mãi hay chờ nhập thêm dữ liệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em xem điều kiện vòng lặp khi duyệt từng ký tự: chỉ số có tăng mỗi lượt không, có dừng ở cuối chuỗi không? Một lỗi hay gặp là chờ đọc thêm dòng không có trong dữ liệu."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp chỉ dừng khi điều kiện trở thành sai. Ví dụ: để đếm các chữ số trong \"a1b2\", ta dùng biến chỉ số i bắt đầu từ 0, và mỗi lượt phải tăng i lên 1; nếu quên tăng i thì chạy mãi. Em kiểm tra xem biến chỉ số của mình có tăng không nhé?"
+ }
+]

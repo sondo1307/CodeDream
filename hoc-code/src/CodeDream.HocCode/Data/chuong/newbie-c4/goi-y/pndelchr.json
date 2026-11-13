@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với k = 1 và chuỗi \"abc\", rồi k = 3 và chuỗi \"abcdefg\", rồi k lớn hơn độ dài chuỗi như k = 10. Chuỗi sau khi xóa là gì? Với k = 1 có xóa hết không, và kết quả có thể là chuỗi rỗng."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là cách đánh số vị trí: đề đánh số từ **1**, trong khi nhiều ngôn ngữ đánh số từ 0, nên dễ xóa nhầm ký tự lệch một vị trí. Ngoài ra khi k = 1 mọi ký tự bị xóa và kết quả là chuỗi rỗng, và khi k lớn hơn độ dài thì không xóa gì. Em kiểm tra chỗ chia hết cho k có đúng vị trí chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi duyệt chuỗi theo vị trí, cần phân biệt **vị trí theo đề (từ 1)** và **chỉ số trong chương trình (có thể từ 0)**. Ví dụ muốn bỏ các chữ ở vị trí lẻ trong \"hello\" (vị trí 1, 3, 5): chỉ số 0, 2, 4 trong ngôn ngữ đánh số từ 0. Em hãy chuyển điều kiện chia hết cho k về đúng chỉ số của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 10^5. Nếu mỗi lần xóa một ký tự em dựng lại cả chuỗi hoặc dồn các ký tự sau lên, thì tổng số phép tính là bao nhiêu ở trường hợp xấu nhất, như k = 1?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Mỗi lần xóa một ký tự bằng cách tạo chuỗi mới hoặc dịch phần sau lên tốn khoảng độ dài chuỗi phép. Xóa nhiều ký tự (như k = 1 hoặc k = 2) thì thành 10^5 × 10^5 phép, quá chậm. Em thử nghĩ cách chỉ duyệt chuỗi một lần mà không xóa trực tiếp."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì xóa trong chuỗi gốc, ta xây **chuỗi kết quả mới** bằng cách duyệt chuỗi một lần và chỉ giữ ký tự cần giữ. Ví dụ: muốn giữ chữ cái không phải nguyên âm của \"banana\": duyệt từng chữ, nếu giữ thì nối vào kết quả. Với chuỗi dài, nối bằng cách cộng từng ký tự có thể chậm trong một số ngôn ngữ, nên dùng bộ dựng chuỗi hoặc in từng ký tự. Em thử áp dụng nhé?"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "cpbsdiff",
+ "tieuDe": "Chênh lệch #1",
+ "moTaNgan": "Cho dãy số nguyên A = (a1, a2, ..., an) với một dãy con khác rỗng gồm các phần tử liên tiếp trong A, định n…",
+ "nhomTuoi": "",
+ "deBai": "Cho dãy số nguyên A = (a1, a2, ..., an) với một dãy con khác rỗng gồm các phần tử liên tiếp trong A, định nghĩa độ lệch của dãy con là hiệu số phần tử lớn nhất trừ phần tử nhỏ nhất trong dãy con.\n\n**Yêu cầu:** Với số nguyên k, cho biết có bao nhiêu dãy con khác rỗng gồm các phần tử liên tiếp trong A có độ lệch không quá k.\n\nĐể tránh việc phải đọc một lượng dữ liệu quá lớn, dãy A sẽ được cho bởi 3 số nguyên p, q, m. Mỗi phần tử a[i] ∈ A sẽ được tính bởi công thức: a[i] = (p × i + q) mod m.\n\nVí dụ, với n = 5, p = 3, q = 0, m = 5, dãy A sẽ là (3, 1, 4, 2, 0).\n\n### Đầu vào\n\n- Dòng đầu tiên chứa số nguyên dương n (n ≤ 5 × 10^6);\n- Dòng thứ hai chứa ba số nguyên không âm p, q, m (p, q, m ≤ 10^9; m > 0);\n- Dòng thứ ba chứa số nguyên không âm k (k ≤ 10^9).\n\n### Đầu ra\n\nGhi ra số lượng dãy con tìm được.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "5\n3 0 5\n2\n",
+   "mongDoi": "8\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 11,
+ "doKho": 3,
+ "maGoc": "CPBSDIFF",
+ "soSanh": "token"
+}

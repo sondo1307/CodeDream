@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử N = 8 và ba thí sinh ở máy 1, 2, 8 (máy 8 nằm sát máy 1 trên vòng tròn). Khoảng cách từ máy 1 tới máy 8 là bao nhiêu: 7 hay 1? Em tính tay tổng khoảng cách cho vài máy rồi so với kết quả chương trình nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai điểm đáng nghi: một là khoảng cách trên vòng tròn phải đi đường **ngắn hơn**, không phải chỉ |u − v|; hai là khi nhiều máy cùng có tổng nhỏ nhất. Đề không nói rõ trường hợp hòa; đáp án mong đợi chọn trong các máy **đang có thí sinh**, ưu tiên máy có nhiều thí sinh hơn, rồi đến số hiệu nhỏ hơn. Em kiểm tra code xử lý hai chỗ này thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khoảng cách trên vòng tròn giống như trên mặt đồng hồ: từ 11 giờ đến 2 giờ, kim đi xuôi mất 3 giờ, đi ngược mất 9 giờ, nên khoảng cách là 3, tức số nhỏ hơn giữa hiệu thẳng và \"phần còn lại của vòng\". Ngoài ra, nếu một máy có 2 thí sinh thì khoảng cách tới máy đó được tính 2 lần. Em kiểm tra cả hai ý này trong code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tới 10^6 và K tới 1000. Nếu em thử mọi máy làm vị trí rồi tính khoảng cách tới tất cả thí sinh thì làm khoảng bao nhiêu phép tính? Con số đó có ổn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là vòng ngoài chạy qua **cả 10^6 máy**, và với mỗi máy lại tính lại khoảng cách tới cả 1000 thí sinh, tổng cỡ 10^9 phép. Em tự hỏi: có thật mọi máy đều đáng để thử không, hoặc tổng của một máy có liên quan gì đến tổng của máy bên cạnh không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Để giảm số ứng viên phải thử, ta cần nhận xét vị trí tối ưu nằm ở đâu. Ví dụ: chọn điểm họp trên một con đường thẳng cho 3 nhà sao cho tổng quãng đường ngắn nhất thì đặt tại nhà ở giữa, tức tại một trong các nhà đã có, không cần thử mọi điểm trên đường. Em thử xem nhận xét tương tự có đúng trên vòng tròn không."
+ }
+]

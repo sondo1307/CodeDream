@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy toàn số lẻ, và x = 1 với số đầu tiên là số chẵn. Chương trình in ra gì, đúng yêu cầu chưa? Số chẵn thứ x có được in không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem: số chẵn thứ x **không được in**, chỉ in những số đứng trước nó; nếu không in được số nào thì in -1. Với **số âm**, một số ngôn ngữ cho −3 % 2 = −1, nên kiểm tra \"dư bằng 1\" bỏ sót số lẻ âm. Em kiểm tra cách xét chẵn/lẻ của mình nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Thứ tự **\"kiểm tra rồi làm\"** hay **\"làm rồi kiểm tra\"** quyết định kết quả lệch một bước hay không. Ví dụ khác: mỗi ngày bỏ ống 30 nghìn, hỏi đến ngày nào thì đủ 100 nghìn. Nếu em kiểm tra trước khi bỏ tiền hôm đó, em sẽ trả lời sai một ngày. Trong code của em, việc đếm, kiểm tra và in đang xếp theo thứ tự nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, nếu mỗi lần gặp một số em lại đếm số chẵn từ đầu thì khoảng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu mỗi phần tử em lại duyệt từ đầu để đếm, thì có hai vòng lặp lồng nhau, cỡ 10^10 phép, quá chậm. Hoặc vòng lặp của em không có cách dừng khi đủ x số chẵn. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Không cần đếm lại từ đầu: giữ **một biến đếm** và cập nhật khi gặp số chẵn mới, chỉ cần một lượt duyệt qua dãy. Giống đếm số bạn đã vào lớp: mỗi bạn vào thì tăng 1, không đếm lại cả lớp. Em dùng một biến đếm cho bài này được không? In kết quả bằng cách gom lại in một lần cũng giúp nhanh hơn."
+ }
+]

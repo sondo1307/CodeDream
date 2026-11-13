@@ -1,0 +1,22 @@
+[
+  { "loai": "CE", "bac": 1, "ngonNgu": ["python"], "chua": "expected ':'",
+    "noiDung": "Máy báo **expected ':'** nghĩa là thiếu dấu hai chấm. Trong Python, dòng bắt đầu bằng `for`, `if`, `while` phải kết thúc bằng gì nhỉ? Em xem dòng máy chỉ ra nhé." },
+  { "loai": "CE", "bac": 1, "ngonNgu": ["python"], "chua": "was never closed",
+    "noiDung": "Máy báo **was never closed** nghĩa là có một dấu ngoặc mở mà chưa đóng. Em thử đếm số dấu `(` và `)` ở dòng máy chỉ ra xem có bằng nhau không?" },
+  { "loai": "CE", "bac": 1, "ngonNgu": ["python"], "chua": "IndentationError",
+    "noiDung": "Máy báo **IndentationError** là lỗi thụt lề. Các dòng nằm trong cùng một khối `for`/`if` phải thụt vào bằng nhau. Em xem dòng máy chỉ ra có thụt lề giống các dòng xung quanh không?" },
+  { "loai": "CE", "bac": 1, "ngonNgu": ["cpp", "c", "java", "csharp"], "chua": "expected ';'",
+    "noiDung": "Máy báo **expected ';'** nghĩa là thiếu dấu chấm phẩy. Mỗi câu lệnh phải kết thúc bằng `;`. Em xem dòng máy chỉ ra, hoặc dòng ngay phía trên nó nhé." },
+  { "loai": "CE", "bac": 1, "ngonNgu": ["java", "csharp"], "chua": "';' expected",
+    "noiDung": "Máy báo **';' expected** nghĩa là thiếu dấu chấm phẩy. Mỗi câu lệnh phải kết thúc bằng `;`. Em xem dòng máy chỉ ra nhé." },
+  { "loai": "CE", "bac": 1, "ngonNgu": ["cpp", "c"], "chua": "was not declared",
+    "noiDung": "Máy báo **was not declared** nghĩa là em dùng một tên (biến hoặc hàm) mà máy chưa biết. Em kiểm tra xem đã khai báo nó chưa, và viết có đúng chính tả, đúng chữ hoa chữ thường không?" },
+  { "loai": "CE", "bac": 1, "ngonNgu": ["java"], "chua": "cannot find symbol",
+    "noiDung": "Máy báo **cannot find symbol** nghĩa là em dùng một tên mà Java chưa biết. Em kiểm tra chính tả, chữ hoa chữ thường, và đã khai báo biến đó chưa nhé." },
+  { "loai": "RE", "bac": 1, "ngonNgu": ["python"], "chua": "can only concatenate str",
+    "noiDung": "Lỗi này xảy ra khi em cộng một chuỗi chữ với một số. `input()` luôn trả về chữ. Em muốn làm phép tính với số thì cần đổi chữ thành số bằng cách nào nhỉ?" },
+  { "loai": "RE", "bac": 1, "ngonNgu": ["python"], "chua": "EOFError",
+    "noiDung": "**EOFError** nghĩa là chương trình đọc đầu vào nhiều lần hơn số dòng có sẵn. Em đếm xem chương trình gọi `input()` mấy lần, còn đề bài cho mấy dòng đầu vào?" },
+  { "loai": "TLE", "bac": 1,
+    "noiDung": "Chương trình chạy mãi không dừng. Em tìm vòng lặp trong code: biến dùng để kiểm tra điều kiện dừng có thay đổi sau mỗi vòng không? Nếu không đổi thì vòng lặp có bao giờ dừng không?" }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với 3 loại bánh (giá gốc, giá bán): (2, 5), (7, 4), (3, 3). Cặp nào thỏa a[i] + a[j] = b[i] + b[j]? Em có đếm mỗi cặp đúng một lần không? Với n = 1 thì đáp án là bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Những chỗ dễ sai: cặp (i, j) không có thứ tự nên không được đếm hai lần; hai loại bánh đều có a bằng b vẫn là cặp hợp lệ; và số cặp có thể tới khoảng 2 × 10^10, vượt quá kiểu số nguyên 32 bit. Em kiểm tra kiểu dữ liệu của biến đếm nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số cặp bạn cùng ngày sinh trong lớp. Ta không so từng cặp mà gom các bạn theo ngày sinh; nếu một ngày có c bạn thì ngày đó tạo ra c × (c − 1) / 2 cặp. Bí quyết là mỗi bạn được gắn với **một con số riêng của chính bạn ấy**. Em thử chuyển vế điều kiện của đề để mỗi vế chỉ còn số liệu của một loại bánh, rồi xem điều kiện giữa hai loại bánh trở thành gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n đến 2 × 10^5, nếu thử mọi cặp (i, j) thì cần khoảng bao nhiêu phép tính? Đề cho 20% số test có n ≤ 2000, điều đó gợi ý gì về cách làm của em?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Cách thử mọi cặp bằng hai vòng lặp lồng nhau sẽ cần khoảng 2 × 10^10 phép so sánh, chỉ qua được các test nhỏ n ≤ 2000. Em kiểm tra xem code có hai vòng lặp lồng nhau trên n không? Với n lớn cần cách đếm không phải xét từng cặp."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Để biết nhanh 'giá trị này đã xuất hiện bao nhiêu lần', ta dùng **bảng đếm** (từ điển / map / unordered_map) thay vì so từng cặp. Ví dụ có 2 × 10^5 mã số học sinh, muốn biết mỗi mã lặp lại mấy lần: đi qua dãy một lần, mỗi mã tăng ô đếm của nó lên 1, sau đó tra cứu gần như tức thì. Em nghĩ bài này nên đếm số lần xuất hiện của đại lượng nào?"
+ }
+]

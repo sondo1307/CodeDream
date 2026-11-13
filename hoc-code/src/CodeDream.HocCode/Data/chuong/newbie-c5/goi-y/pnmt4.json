@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với ô (x, y) nằm ngay ở góc hoặc ở biên của bảng, và bảng chỉ có 1 hàng hay 1 cột. Mỗi dòng in có bắt đầu bằng chính ô (x, y) và đi đến biên không? Thứ tự các hướng (trên, phải, dưới, trái) đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Dễ sai: nhầm chỉ số hàng/cột (x là hàng, y là cột, đánh số từ 1 còn mảng đếm từ 0), nhầm thứ tự bốn hướng, in thiếu hoặc lặp ô trung tâm, hoặc đi quá biên. Hướng trên đi ngược lên các hàng nhỏ hơn, hướng trái đi ngược về các cột nhỏ hơn. Em kiểm tra nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đi theo một hướng trên bảng hai chiều là thay đổi chỉ số theo một quy luật. Ví dụ khác: trong bảng 5 × 5, đi theo **đường chéo** từ ô (2, 1) xuống phía dưới bên phải thì hàng và cột cùng tăng 1: (2, 1), (3, 2), (4, 3), (5, 4) rồi dừng vì hết hàng. Với mỗi hướng của bài, chỉ số nào đổi, chỉ số nào giữ nguyên, và khi nào thì dừng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "m, n tới 1000 nên bảng có 10^6 số. Mỗi hướng em duyệt tối đa bao nhiêu ô? Em có đọc lại bảng nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Cả bốn hướng chỉ cần tối đa m + n ô. Nếu em duyệt cả bảng cho mỗi hướng, hoặc đọc dữ liệu chậm (10^6 số bằng từng lệnh chậm), thì dễ quá thời gian. Em xem phần đọc và duyệt nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chỉ những ô nằm trên hàng hoặc cột đi qua ô (x, y) mới cần xét. Ví dụ đoạn hàng 3 của bảng chỉ cần n ô, không phải cả bảng. Với dữ liệu lớn, hãy đọc nhanh (đọc cả đầu vào một lần) rồi chỉ duyệt đúng những ô cần. Em thử nhé?"
+ }
+]

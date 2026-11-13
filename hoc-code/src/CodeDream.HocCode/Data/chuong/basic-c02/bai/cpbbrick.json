@@ -1,0 +1,20 @@
+{
+ "id": "cpbbrick",
+ "tieuDe": "Lát gạch",
+ "moTaNgan": "Có một loại gạch men hình vuông, mỗi viên được phân đôi theo đường chéo một nửa tráng men trắng, một nửa tr…",
+ "nhomTuoi": "",
+ "deBai": "Có một loại gạch men hình vuông, mỗi viên được phân đôi theo đường chéo một nửa tráng men trắng, một nửa tráng men đen.\n\nNgười ta lát các viên gạch trên một mặt sàn được chia thành lưới ô vuông m hàng n cột, mỗi viên gạch được lát ở một ô nào đó trên lưới và được mã hoá bởi một số sau:\n\n- Lát theo kiểu 0: đường chéo nối góc trên-trái với góc dưới-phải, nửa trên-phải màu đen, nửa dưới-trái màu trắng;\n- Lát theo kiểu 1: đường chéo nối góc trên-trái với góc dưới-phải, nửa dưới-trái màu đen, nửa trên-phải màu trắng;\n- Lát theo kiểu 2: đường chéo nối góc dưới-trái với góc trên-phải, nửa trên-trái màu đen, nửa dưới-phải màu trắng;\n- Lát theo kiểu 3: đường chéo nối góc dưới-trái với góc trên-phải, nửa dưới-phải màu đen, nửa trên-trái màu trắng.\n\nCông nhân thi công đều dựa vào bảng thiết kế cho sẵn để thực hiện.\n\n**Yêu cầu:** Khi đọc một bản thiết kế cho trước hãy cho biết số hình vuông màu đen, màu trắng được ghép bởi các viên gạch là bao nhiêu.\n\n(Một hình vuông màu đen/trắng được ghép từ 4 nửa viên gạch cùng màu của một khối 2 × 2 viên kề nhau, tạo thành hình vuông nằm nghiêng ở giữa khối. Ví dụ: khối 2 × 2 có hàng trên là 3 1, hàng dưới là 0 2 tạo thành một hình vuông đen; hàng trên là 2 0, hàng dưới là 1 3 tạo thành một hình vuông trắng.)\n\n### Đầu vào\n- Dòng đầu ghi hai số m, n (1 ≤ m, n ≤ 1000) là số hàng, số cột;\n- m hàng tiếp theo mỗi hàng gồm n số nguyên mô tả mã hoá các viên gạch được lát ở mặt sàn.\n\n### Đầu ra\nGhi ra số hình vuông màu đen và số hình vuông màu trắng, cách nhau bởi dấu cách.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "4 5\n3 1 1 3 1\n0 2 3 2 2\n2 0 2 0 1\n1 3 1 3 1\n",
+   "mongDoi": "1 2\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 12,
+ "doKho": 1,
+ "maGoc": "CPBBRICK",
+ "soSanh": "token"
+}

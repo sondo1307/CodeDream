@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1, n = 4 và n = 12: có bao nhiêu cách phân tích thành tích hai số nguyên dương **khác nhau** (a × b và b × a chỉ tính một lần)? Em tự liệt kê rồi so sánh với chương trình nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm hay sai là các số chính phương (như 4, 9, 36): cặp (2, 2) có hai số bằng nhau nên không tính. Ngoài ra n = 1 chỉ có 1 × 1 nên kết quả là 0. Cặp (a, b) và (b, a) bị đếm hai lần nếu em đếm tất cả các ước. Em kiểm tra xem code đã xử lý các điểm này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đếm **cặp không thứ tự** gồm hai thứ **khác nhau** cần cẩn thận hai điều. Ví dụ khác: chọn 2 bạn trong An, Bình, Chi để đi trực nhật: (An, Bình) và (Bình, An) là cùng một cặp, và không ai được ghép với chính mình. Nên có 3 cặp chứ không phải 6 hay 9. Trong bài của em, em có đếm (2, 3) và (3, 2) hai lần không, và có lỡ đếm cặp hai số bằng nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^9. Nếu em thử mọi số từ 1 đến n xem có chia hết không thì làm khoảng bao nhiêu phép chia? Số đó có quá lớn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em xem vòng lặp tìm ước chạy đến đâu: đến n hay đến căn bậc hai của n? Với n = 10^9, lặp đến n là một tỉ phép chia, còn đến căn chỉ khoảng ba chục nghìn."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ước luôn đi theo cặp, một ước nhỏ và một ước lớn, nên chỉ cần thử đến căn bậc hai. Ví dụ khác: kiểm tra 97 có phải số nguyên tố không: chỉ cần thử chia cho các số từ 2 đến 9 (vì 10 × 10 > 97), không cần thử đến 96. Với số tới 10^9, căn bậc hai chỉ khoảng 31623. Em thử nghĩ vòng lặp của mình có cần chạy đến n không?"
+ }
+]

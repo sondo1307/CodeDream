@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử N = 25. Kết quả có khoảng bao nhiêu chữ số? Chương trình in số đúng hay ra số âm, số lạ hay dạng 1.5e25?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "N! tăng rất nhanh: 20! đã gần chạm giới hạn 64 bit, còn N = 5000 cho hơn 16000 chữ số. Kiểu số thường (cả số thực) không chứa nổi, và cần in đủ mọi chữ số. Nếu dùng Python, em nhớ có giới hạn khi chuyển số rất lớn thành chuỗi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Số quá lớn thì lưu từng chữ số, rồi nhân thủ công như trên giấy có nhớ. Ví dụ 1234 x 7: 4x7 = 28, viết 8 nhớ 2; 3x7 + 2 = 23, viết 3 nhớ 2; 2x7 + 2 = 16, viết 6 nhớ 1; 1x7 + 1 = 8. Kết quả 8638. Em thử làm vậy với từng i nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N = 5000 thì N! có khoảng 16000 chữ số. Nếu mỗi bước nhân cả số lớn với một số nhỏ thì tổng cộng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Khoảng 5000 x 16000 = 8x10^7 phép là ổn. Nhưng nếu em cộng lặp (nhân bằng cách cộng i lần), hoặc mỗi bước tính lại giai thừa từ đầu, thì chậm hơn rất nhiều. Em xem có không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhân số lớn với số nhỏ chỉ cần một lượt qua các chữ số (có nhớ). Ví dụ 98765 x 12: một lượt từ phải qua trái. Có thể gom nhiều chữ số vào một phần tử (ví dụ 9 chữ số) để lượt ngắn hơn nhiều. Em thử không?"
+ }
+]

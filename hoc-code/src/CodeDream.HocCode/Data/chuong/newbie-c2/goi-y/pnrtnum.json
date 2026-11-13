@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 0**, **n = 1**, **n = -1**, và **n = 729**. Số nào là chính phương, số nào là lập phương? Chương trình của em in ra 0, 2, 3 hay 6 trong mỗi trường hợp?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra các điểm hay sai: **0 và 1** vừa là chính phương vừa là lập phương (nên in 6); **số âm** không bao giờ là chính phương nhưng có thể là lập phương (như -27 là lập phương của -3); và khi tính căn bằng số thực thì sai số làm tròn có thể làm sai với số lớn. Em xử lý các điểm đó chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một số là chính phương nếu căn bậc hai của nó là số nguyên. Ví dụ: 49 có căn 7 nên là chính phương, 50 thì không. Nhưng máy tính tính căn bằng số thực nên có thể ra 6.9999999 thay vì 7. Cách an toàn là lấy kết quả làm tròn, rồi bình phương lại để kiểm tra có bằng số ban đầu không. Em thử làm tương tự cho lập phương."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính với một số n. Nếu chương trình chạy mãi không in ra gì, có thể nó đang **chờ nhập thêm dữ liệu** không tồn tại. Đề cho mấy số, và code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc dữ liệu**: đề chỉ cho đúng một số n. Nếu chương trình có thêm một lệnh nhập (ví dụ đọc thêm một dòng nữa), máy sẽ đứng chờ giá trị không bao giờ đến. Em so các lệnh nhập trong code với phần Đầu vào của đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh nhập sẽ dừng lại đợi một giá trị. Ví dụ đề chỉ cho một số mà chương trình có hai lệnh nhập, thì lệnh thứ hai đợi mãi và bị báo quá thời gian. Em đếm lại các lệnh nhập của mình xem có đúng một số n không?"
+ }
+]

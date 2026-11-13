@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 và n = 2. Mỗi trường hợp có những xâu nào (nhớ có xâu BB hay không)? Thứ tự in có đúng từ điển (A trước B) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: khi đặt B phải biết ký tự ngay trước nó là gì, nên điều kiện kiểm tra phải đúng cả ở chỗ nối giữa các lần thử. Thứ tự từ điển nghĩa là thử A trước B. Mỗi xâu in trên một dòng. Em kiểm tra thứ tự thử và điều kiện này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quay lui: chọn lần lượt từng vị trí, thử từng khả năng, thử xong thì quay lại đổi lựa chọn. Ví dụ bài khác: liệt kê mọi cách chọn 2 bạn trong An, Bình, Chi, Dũng theo thứ tự từ điển: chọn An rồi thử bạn thứ hai đứng sau An, hết thì quay lại chọn Bình... được AB, AC, AD, BC, BD, CD. Điều kiện phải được kiểm tra ngay lúc đặt phần tử. Em xem lúc đặt B, code của em kiểm tra ký tự nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 20 có 2^20, khoảng một triệu xâu bất kỳ. Em sinh ra bao nhiêu xâu trước khi lọc? Có bỏ được nhánh sai sớm không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu nhánh sai vẫn được đi hết độ dài n mới kiểm tra, hoặc sinh hết rồi sắp xếp lại, hoặc đệ quy thiếu điều kiện dừng thì rất chậm. In từng dòng bằng cách gọi hàm in chậm cũng có thể gây ra. Em xem code ở những chỗ này nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tỉa nhánh: bỏ một nhánh ngay khi biết nó không thể cho kết quả đúng. Ví dụ bài khác: liệt kê các dãy 10 chữ số 0/1 có đúng ba chữ số 1. Sinh hết 1024 dãy rồi lọc thì phí; ngay khi đã đặt quá ba chữ số 1 thì dừng nhánh đó. Ngoài ra, gom kết quả rồi in một lần nhanh hơn in từng dòng bằng lệnh in chậm. Em xem code có dừng nhánh sai sớm không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1, n = 2 và n = 3. Dãy Fibonacci em dùng bắt đầu như thế nào, và đáp án mong đợi cho mỗi trường hợp là gì? Chương trình có in đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là giá trị khởi đầu và điều kiện dừng: nếu dừng quá sớm thì thiếu một số, còn quá muộn thì lấy số lớn hơn n. Ngoài ra n tới 10^15 nên các số Fibonacci phải được lưu bằng kiểu số nguyên 64 bit (như long long hoặc long). Em kiểm tra cả hai chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một số kiểu số nguyên 32 bit chỉ chứa tới khoảng 2 tỷ. Ví dụ: số Fibonacci thứ 50 đã lớn hơn 12 tỷ, nên nếu dùng kiểu 32 bit sẽ bị tràn và ra số âm hoặc sai. Vì vậy cần kiểu 64 bit khi số có thể tới 10^15. Em thử xem kiểu dữ liệu em đang dùng cho các biến."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số Fibonacci lớn dần rất nhanh. Với n tới 10^15, em cần sinh bao nhiêu số Fibonacci? Vòng lặp của em có chạy theo giá trị n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em thử từng số từ 1 đến n rồi kiểm tra có là Fibonacci không thì cần tới 10^15 bước. Hoặc nếu điều kiện dừng của vòng lặp sai thì chương trình chạy mãi. Em xem vòng lặp của mình chạy theo gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi dãy tăng nhanh (như gấp đôi mỗi bước), chỉ vài chục bước là vượt qua mốc rất lớn. Ví dụ khác: gấp đôi từ 1 để vượt 10^15 chỉ cần khoảng 50 lần. Dãy Fibonacci cũng tăng gần như vậy. Vậy vòng lặp của em nên chạy theo các số trong dãy hay theo từng giá trị từ 1 đến n?"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "cpbplaylist",
+ "tieuDe": "Danh sách nhạc",
+ "moTaNgan": "Cô Ngát rất thích nghe nhạc. Cô ấy có n bài hát trong danh sách của mình. Chúng ta đều biết rằng bài hát th…",
+ "nhomTuoi": "",
+ "deBai": "Cô Ngát rất thích nghe nhạc. Cô ấy có n bài hát trong danh sách của mình. Chúng ta đều biết rằng bài hát thứ i sẽ có thời gian phát là t[i]. Cô Ngát sẽ nghe từng bài một, có thể nhiều hơn một lần. Cô ấy sẽ nghe bài hát thứ i c[i] lần. Danh sách phát của cô Ngát sẽ như sau: Bài hát đầu tiên sẽ phát c[1] lần, sau đó bài hát thứ hai sẽ phát c[2] lần, ... và bài hát cuối cùng sẽ phát c[n] lần.\n\nCô Ngát lấy một mảnh giấy và viết ra m khoảnh khắc khi mà cô ấy thích bài hát đang phát đó. Hiện tại, với mỗi khoảnh khắc mà cô ấy ghi lại, cô Ngát muốn biết bài hát nào đang được phát lúc đó. Khoảnh khắc x có nghĩa là cô Ngát muốn biết bài hát nào đang được phát vào phút thứ x khi mà cô ấy nghe nhạc. Hãy giúp cô Ngát tìm ra số thứ tự của những bài hát đó.\n\n### Đầu vào\n\n- Dòng đầu tiên chứa hai số n, m (1 ≤ n, m ≤ 10^5);\n- Dòng thứ i trong n dòng tiếp theo bao gồm hai số c[i], t[i] (1 ≤ c[i], t[i] ≤ 10^9) - mô tả của danh sách phát. Dữ liệu được đảm bảo rằng tổng thời lượng của danh sách phát không vượt quá 10^9 (c[1] × t[1] + c[2] × t[2] + ... + c[n] × t[n] ≤ 10^9);\n- Dòng tiếp theo bao gồm m số nguyên dương v[1], v[2], ..., v[m], những khoảnh khắc mà cô Ngát viết ra. Dữ liệu đảm bảo rằng không có một khoảnh khắc v[i] nào sau khi mà danh sách phát đã kết thúc và v[i] < v[i+1] (i < m). Khoảnh khắc v[i] là thời điểm mà cô Ngát muốn biết bài hát nào đang được phát vào lúc đó.\n\n### Đầu ra\n\nGhi ra m số nguyên, số thứ i là số thứ tự của bài hát mà đang được phát vào thời điểm v[i].",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "4 9\n1 2\n2 1\n1 1\n2 2\n1 2 3 4 5 6 7 8 9\n",
+   "mongDoi": "1\n1\n2\n2\n3\n4\n4\n4\n4\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 16,
+ "doKho": 2,
+ "maGoc": "CPBPLAYLIST",
+ "soSanh": "token"
+}

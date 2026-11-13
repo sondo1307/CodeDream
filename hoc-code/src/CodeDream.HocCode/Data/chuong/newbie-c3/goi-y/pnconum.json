@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 99 và n = 1000: thu gọn lần lượt ra sao đến khi còn một chữ số? Em thử cả n = 999999999999999999 (18 chữ số 9) xem chương trình có đọc được không."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là n tới 10^18, vượt quá kiểu số nguyên 32 bit, nên cần kiểu số nguyên 64 bit (hoặc đọc như một chuỗi). Ngoài ra, vòng lặp phải **lặp lại** cho tới khi kết quả chỉ còn một chữ số, không chỉ tính tổng một lần. Em kiểm tra cả kiểu dữ liệu và điều kiện dừng của vòng lặp nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Để tách từng chữ số của một số, ta lấy dư cho 10 để có chữ số cuối, rồi chia nguyên cho 10 để bỏ chữ số đó. Ví dụ khác: đếm số chữ số chẵn của 5208: 5208 dư 8 (chẵn), còn 520; 520 dư 0 (chẵn), còn 52; 52 dư 2 (chẵn), còn 5; 5 lẻ. Có 3 chữ số chẵn. Em kiểm tra điều kiện dừng và việc gán lại số trong chương trình của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mỗi lần thu gọn em làm bao nhiêu phép, và có tối đa bao nhiêu lần thu gọn? Nếu chương trình chạy mãi, em kiểm tra điều kiện dừng \"chỉ còn một chữ số\" viết đúng chưa."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Số 10^18 chỉ có 19 chữ số nên mỗi lần thu gọn rất ít phép, và chỉ cần vài lần là còn một chữ số. Nếu chương trình quá thời gian, rất có thể vòng lặp không bao giờ dừng, ví dụ điều kiện dừng viết sai (so sánh với 10 hay 9?) hoặc quên cập nhật n bằng tổng chữ số."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp **while** chỉ dừng khi điều kiện sai, nên bên trong phải có lệnh làm điều kiện tiến dần tới sai. Ví dụ đếm số lần chia đôi 100 đến khi nhỏ hơn 1: phải gán lại số bằng nửa của chính nó sau mỗi lần. Em kiểm tra n của em có được gán lại sau mỗi lần thu gọn không?"
+ }
+]

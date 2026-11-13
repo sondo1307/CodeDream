@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy -3, 4, -6, 7, 0 (có số âm và số 0). Đếm xem có mấy số chẵn, tổng các số lẻ là bao nhiêu? Em xem số 0 và số lẻ âm được chương trình xử lý đúng chưa."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy chú ý: số 0 là số chẵn, và số lẻ âm như -3: ở nhiều ngôn ngữ phép chia dư với số âm cho kết quả -1 chứ không phải 1, nên cách kiểm tra \"dư bằng 1\" bỏ sót số lẻ âm. Ngoài ra tổng có thể tới 10^5 × 10^9 = 10^14, vượt 32 bit, em dùng số nguyên 64 bit nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Để phân biệt chẵn lẻ ta xét số dư khi chia cho 2, nhưng với số âm kết quả có thể là -1. Ví dụ: -5 chia dư cho 2 ra -1 ở nhiều ngôn ngữ, không phải 1. Cách an toàn là kiểm tra \"dư khác 0\" cho số lẻ. Em đối chiếu với điều kiện trong chương trình của em."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Mỗi số chỉ cần xử lý một lần. Nếu chương trình của em đọc rồi xử lý từng số, tổng cộng khoảng bao nhiêu phép? Em kiểm tra xem có vòng lặp nào lồng vòng lặp khác không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n = 10^5, vòng lặp lồng nhau theo n sẽ cho 10^10 phép, quá chậm; ngoài ra, nối chuỗi lặp đi lặp lại hoặc đọc dữ liệu rất chậm cũng có thể làm quá thời gian. Em kiểm tra cách đọc n số có dùng cách nhanh không nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với dữ liệu nhiều số, đọc từng số và xử lý ngay (đếm và cộng dồn) chỉ cần một vòng lặp. Ví dụ: đếm số điểm trên 5 trong một danh sách điểm: mỗi lần đọc một điểm, nếu trên 5 thì tăng biến đếm. Trong các ngôn ngữ như C++ hay Java, đọc nhanh bằng bộ đệm cũng giúp khi dữ liệu lớn."
+ }
+]

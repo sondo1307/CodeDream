@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử a = 7, k = 2: mỗi bạn được bao nhiêu thùng? Và thử a = 5, k = 0 xem chương trình của em in gì, có báo lỗi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là trường hợp k = 0 (không có bạn nào): phép chia cho 0 làm chương trình lỗi, mà lúc đó đáp án được tính là 0. Ngoài ra kết quả phải là số thùng nguyên, em dùng phép chia lấy phần nguyên hay phép chia ra số thực?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: phí gửi xe 5 nghìn, nhưng xe đạp (loại = 0) được miễn phí, không dùng if. Phép so sánh \"loại > 0\" cho kết quả đúng/sai; nhiều ngôn ngữ coi đúng là 1, sai là 0, nên phí = 5000 × (loại > 0). Một phép so sánh có thể trở thành con số trong phép tính. Em nghĩ xem trong bài của em, chỗ nào gây lỗi khi k = 0 và có thể dùng ý này ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc hai số rồi tính một lần. Nếu chương trình chạy mãi không dừng, em kiểm tra xem có đang chờ nhập thêm dữ liệu mà đề không cho không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Dữ liệu chỉ có hai số trên một dòng. Em thử xem mình có đọc hai số cùng một lúc đúng cách không, hay đang đọc thêm một dòng nữa và bị đợi mãi?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một chương trình chờ nhập sẽ đứng yên nếu nó cố đọc nhiều hơn dữ liệu có sẵn. Ví dụ: đề cho 2 số mà code đọc 3 số thì chờ mãi số thứ ba. Em đếm lại số lần đọc trong code mình nhé?"
+ }
+]

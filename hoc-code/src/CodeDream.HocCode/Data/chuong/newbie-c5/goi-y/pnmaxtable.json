@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bảng 1 × 3 gồm 5 5 5 và bảng 2 × 2 gồm 1 2 / 2 2 bằng tay. Có bao nhiêu ô vừa là nhỏ nhất của hàng vừa là lớn nhất của cột? Các ô có giá trị bằng nhau thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra: ô cần là nhỏ nhất trong HÀNG và lớn nhất trong CỘT (không đảo ngược). Giá trị bằng nhau vẫn thỏa nếu bằng đúng giá trị nhỏ nhất/lớn nhất. Ngoài ra, giá trị khởi tạo cho min/max có thể sai nếu số âm. Em xem lại nhé!"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai ý hay gặp khi tìm nhỏ nhất, lớn nhất. Một: có thể có **nhiều ô cùng bằng** giá trị nhỏ nhất, ví dụ tổ có hai bạn cùng cao 140 cm và thấp nhất thì cả hai đều là \"thấp nhất\". Hai: giá trị bắt đầu của biến nhỏ nhất/lớn nhất phải hợp lý, ví dụ bắt đầu \"lớn nhất\" bằng 0 thì với điểm toàn âm sẽ sai. Em thử bảng 2 × 2 toàn số −3 xem code đếm được mấy ô?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "m, n tới 1000 nên có 10^6 ô. Nếu cho mỗi ô em lại quét cả hàng và cả cột thì tổng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là việc tính lại giá trị nhỏ nhất của hàng và lớn nhất của cột cho từng ô (khoảng 10^6 × 2000 phép). Em xem có cần tính lại cho mỗi ô không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là **tính trước một lần rồi dùng lại**. Ví dụ khác: bảng điểm của cả lớp qua nhiều môn, muốn biết với mỗi bạn, bạn ấy có đạt điểm cao nhất của từng môn không. Ta tìm điểm cao nhất của mỗi môn một lần, ghi lại, rồi chỉ việc so từng điểm với giá trị đã ghi. Em nghĩ xem ở bài của em, những giá trị nào có thể tính sẵn một lần?"
+ }
+]

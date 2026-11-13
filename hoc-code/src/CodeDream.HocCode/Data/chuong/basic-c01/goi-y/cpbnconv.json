@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với xâu rất ngắn như **1** hoặc **0** và một xâu có độ dài không chia hết cho 3 như **10110**. Kết quả của em ra đúng chưa? Xâu dài tới 200 ký tự thì kiểu số em dùng để lưu có chứa nổi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Xâu S dài tới 200 ký tự tức là giá trị tới 2^200, vượt xa số nguyên 64 bit. Nếu em đổi cả xâu thành một số nguyên rồi mới đổi sang hệ 8 thì rất dễ bị tràn. Ngoài ra em kiểm tra xem khi độ dài không chia hết cho 3 thì nhóm đầu tiên có bị thiếu hoặc in thừa số 0 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đổi giữa hai hệ cơ số mà cơ số này là lũy thừa của cơ số kia thì có thể làm theo từng nhóm chữ số. Ví dụ ở hệ thập phân: số 1234567 tách từ phải sang thành nhóm 3 chữ số 1 | 234 | 567, mỗi nhóm chính là một 'chữ số' trong hệ cơ số 1000, và nhóm bên trái cùng có thể ngắn hơn. Em nghĩ xem hệ 2 và hệ 8 có mối liên hệ tương tự không, và nhóm nào có thể bị thiếu chữ số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Xâu chỉ dài tối đa 200 ký tự, nên chương trình chỉ cần vài trăm phép tính. Nếu bị quá thời gian, em kiểm tra xem vòng lặp có chạy mãi không? Điều kiện dừng của vòng lặp có thật sự được cập nhật mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Vì dữ liệu rất nhỏ, chậm thường là do vòng lặp không bao giờ kết thúc (quên tăng biến đếm, hoặc chia mà số không giảm) hoặc chờ đọc thêm dữ liệu không có. Em xem lại điều kiện dừng và cách đọc dữ liệu: đề chỉ có đúng một dòng chứa xâu S nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đang đọc từng chữ số của số 1234 bằng cách lấy chữ số cuối rồi bỏ nó đi. Nếu quên bỏ đi, số không bao giờ về 0 và vòng lặp chạy mãi. Em kiểm tra xem biến điều khiển vòng lặp của mình có thay đổi sau mỗi lần lặp không?"
+ }
+]

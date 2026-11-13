@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 0 và n = 6. Số nhỏ nhất mà sau phép thay thế đầu tiên cho ra n là số nào? Chú ý đề nói số một chữ số có gốc bội là 0. Chương trình của em trả lời thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem: với n chỉ một chữ số (kể cả 0 và 1) thì chính n không phải đáp án vì nó không thay thế thành n. Ngoài ra n có thể tới 1000 chữ số, vượt xa kiểu số nguyên thông thường; em đọc và xử lý nó thế nào? Và khi nào cần in -1? Em kiểm tra ba chỗ này nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Có những bài phải trả lời \"không làm được\". Ví dụ khác: chỉ có tờ 2 nghìn và 5 nghìn thì trả đúng 1 nghìn hay 3 nghìn được không? Số tiền nào cũng phải ghép được từ các mệnh giá có sẵn. Ở bài này, \"mệnh giá\" là các chữ số; em nghĩ khi nào n không thể là tích các chữ số? Nhớ rằng số có 1000 chữ số cần số lớn hoặc xử lý trên chuỗi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Nếu em thử lần lượt các số 1, 2, 3, ... rồi tính tích chữ số đến khi bằng n, với n có tới 1000 chữ số thì số lần thử cỡ bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Duyệt thử từng số để tìm đáp án là bất khả thi vì đáp án có thể có hàng trăm chữ số (cỡ 10^1000 khả năng). Em cần **xây dựng** đáp án trực tiếp từ n chứ không dò. Em nghĩ phần nào của bài cho phép xây dựng như vậy?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì dò, ta **xây dựng** đáp án từ cấu trúc của bài. Ví dụ khác: tìm số nhỏ nhất có tổng chữ số bằng 20. Số ít chữ số hơn thì nhỏ hơn, nên dùng nhiều chữ số 9 nhất có thể; rồi đặt chữ số nhỏ lên đầu: 299. Em thử suy nghĩ theo kiểu tương tự cho bài của em: điều gì làm một số nhỏ hơn?"
+ }
+]

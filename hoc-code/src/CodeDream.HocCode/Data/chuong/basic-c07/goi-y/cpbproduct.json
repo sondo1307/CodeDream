@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 3, k = 3, các sản phẩm 5 1 1 và với k = n. M nhỏ nhất ở đây là bao nhiêu? Em thử xem M không thể nhỏ hơn giá trị lớn nhất của một sản phẩm, đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: (1) M ít nhất phải bằng trọng lượng của sản phẩm nặng nhất, nếu không sản phẩm đó không có hộp nào chứa được; (2) sản phẩm phải xếp theo đúng thứ tự, hộp đóng rồi không mở lại được. Em kiểm tra cách mô phỏng việc xếp hộp có đúng với quy tắc này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tìm kiếm nhị phân dùng được khi câu trả lời 'được/không' đổi đúng **một lần**: không, không, ..., được, được. Ví dụ khác: tìm số nguyên x nhỏ nhất mà x × x ≥ 2000. Với x nhỏ thì không, từ 45 trở đi luôn được (44 × 44 = 1936, 45 × 45 = 2025), nên mỗi lần thử giữa khoảng là bỏ được một nửa. Em xem trong bài, khi M tăng thì số hộp cần dùng thay đổi thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Giá trị M có thể lên tới tổng các trọng lượng, khoảng 9×10^8. Nếu em thử từng M một và mỗi lần mô phỏng n sản phẩm thì tổng cộng có bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là thử lần lượt M = 1, 2, 3, ... rồi mô phỏng xếp hộp cho mỗi giá trị: M có thể lên tới gần một tỉ, nhân với n sản phẩm thì rất lớn. Em có đang tăng M từng đơn vị không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tìm kiếm nhị phân: mỗi lần thử giá trị ở giữa khoảng rồi bỏ đi một nửa. Ví dụ đoán số từ 1 đến 100: hỏi 50 trước, rồi 25 hoặc 75... chỉ cỡ 7 lần. Khoảng từ 1 đến 10^9 cũng chỉ cần khoảng 30 lần thử. Em nghĩ xem đáp án của bài nằm trong khoảng nào, và mỗi lần thử tốn bao nhiêu phép?"
+ }
+]

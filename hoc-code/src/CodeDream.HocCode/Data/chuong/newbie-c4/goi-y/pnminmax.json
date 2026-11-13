@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử số có nhiều chữ số 0 như 1000 và 20300, và số một chữ số như 5. Số nhỏ nhất và lớn nhất em tìm tay là gì? Chương trình có đặt số 0 ở đầu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là số nhỏ nhất: nếu chỉ sắp tăng dần các chữ số thì số 0 sẽ nằm ở đầu, sai vì không được đặt 0 ở đầu. Ngoài ra số có tới 50 chữ số, không đọc vào kiểu số thông thường được, phải xử lý từng chữ số. Em kiểm tra hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi số quá dài (50 chữ số), ta làm việc với nó như một chuỗi ký tự. Ví dụ khác: với chuỗi 9070500, đếm có mấy chữ số 0 và tìm chữ số khác 0 nhỏ nhất, chỉ cần đi qua từng ký tự và so sánh như so chữ: '0' < '5' < '7' < '9'. Em tự hỏi: với số nhỏ nhất, vị trí đầu tiên được phép là chữ số nào, và các chữ số 0 nên đứng ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số có tới 50 chữ số. Nếu em thử mọi cách hoán vị các chữ số thì có bao nhiêu hoán vị? Chương trình có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Thử mọi hoán vị của 50 chữ số là một số khổng lồ (50 giai thừa), chắc chắn quá chậm. Em xem chương trình có đang sinh mọi cách xếp rồi so sánh không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: muốn xếp 50 tấm thẻ số theo thứ tự, ta không thử mọi cách xếp (50! cách) mà dùng sắp xếp, hoặc đếm xem mỗi chữ số từ 0 đến 9 xuất hiện bao nhiêu lần; chỉ cần đi qua 50 ký tự vài lần là đủ. Em ước lượng xem chương trình của em có thể chỉ đi qua dãy chữ số vài lần không?"
+ }
+]

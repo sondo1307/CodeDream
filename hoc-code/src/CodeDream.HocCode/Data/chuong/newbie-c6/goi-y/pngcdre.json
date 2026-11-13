@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử a = 9, b = 24 (a nhỏ hơn b) và a = 10^18, b = 1. Ước chung lớn nhất là bao nhiêu? Chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: a, b tới 10^18, vượt xa kiểu số nguyên 32 bit, kiểu số của em có chứa nổi không? Cũng cẩn thận khi a nhỏ hơn b, khi a bằng b, hoặc khi một số chia hết cho số kia. Em thử từng trường hợp xem nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai điều hay bị quên: **kiểu dữ liệu** và **trường hợp đặc biệt**. Ví dụ: dân số thế giới khoảng 8 tỷ người không vừa kiểu số nguyên 32 bit (tối đa khoảng 2,1 tỷ), nên phải dùng kiểu 64 bit. Còn ƯCLN(7, 21) là 7, chính là số nhỏ hơn, vì 7 chia hết 21. Em thử chạy code với những cặp như (7, 21), (21, 7) và (10^18, 10^18) xem kết quả có đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "a, b tới 10^18. Nếu em thử từng số từ 1 đến min(a, b) thì lặp bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Vòng lặp thử từng số tới 10^18 là không thể. Trừ dần số lớn cho số nhỏ cũng chậm: với a = 10^18, b = 1 phải trừ 10^18 lần. Em xem code có làm vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Phép chia dư có thể thay cho rất nhiều phép trừ. Ví dụ bài khác: chia 1000 cái kẹo vào các túi 7 cái, muốn biết thừa mấy cái. Trừ dần 7 mất 142 lần, còn 1000 chia 7 dư 6 thì chỉ cần một phép. Em xem trong cách tìm ƯCLN của em có chỗ nào đang trừ dần hoặc thử từng số có thể thay bằng phép chia dư không?"
+ }
+]

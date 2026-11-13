@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 2, n = 64 và n = 97 bằng tay. Phân tích ra thừa số nguyên tố là gì? Với n nguyên tố (như 97), kết quả phải là gì? Code em in có khớp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem điều gì xảy ra sau khi em đã thử hết các ước nhỏ: nếu còn lại một số lớn hơn 1 thì nó là gì? Ngoài ra, thừa số lặp lại (như 2 × 2 × 2) phải in nhiều lần. Các số in cách nhau dấu cách và sắp xếp tăng dần. Em xem lại nhé!"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ước của một số đi theo cặp, nên chỉ cần tìm đến căn bậc hai. Ví dụ ước của 36: (2, 18), (3, 12), (4, 9), (6, 6). Ta chỉ cần thử đến 6 là đủ, các ước lớn hơn tự suy ra. Em thử dùng ý này khi chia nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^9. Nếu em thử chia cho từng số từ 2 đến n thì tối đa bao nhiêu phép chia? Máy làm được khoảng bao nhiêu phép trong 1 giây?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là thử chia từng số từ 2 đến n (khoảng 10^9 phép), hoặc kiểm tra mỗi số xem nguyên tố hay không rồi mới thử chia. Với n nguyên tố lớn thì rất chậm. Em có cần thử đến n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chỉ cần thử các số đến căn bậc hai của số cần xét. Ví dụ tìm ước của 100: chỉ thử 2..10, mỗi lần tìm ước nhỏ, ước còn lại tự có. Với n = 10^9 thì chỉ khoảng 31623 phép thử. Em thử áp dụng nhé!"
+ }
+]

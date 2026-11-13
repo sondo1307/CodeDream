@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 10 và k = 1 bằng tay: An ăn bao nhiêu viên, Bình ăn bao nhiêu mỗi ngày? Tổng An ăn được có đạt một nửa không? Rồi thử chương trình xem có ra kết quả giống không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: mô phỏng quá trình ăn kẹo. Em kiểm tra thứ tự: An ăn trước, rồi Bình mới lấy 10% của số CÒN LẠI (làm tròn xuống). Ngoài ra khi còn ít hơn k viên, An ăn hết. Và 'ít nhất một nửa' của n lẻ thì làm sao, em đã xét chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: làm tròn xuống khi chia nguyên. Ví dụ khác: 97 viên chia 10 được 9 (không phải 9,7). Với n lẻ như 7, một nửa là 3,5 nên cần ít nhất 4. Cách an toàn là so sánh 2 × (số đã ăn) với n để tránh số thực. Em xem code mình có so sánh như vậy chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^18. Nếu em thử k = 1, 2, 3, ... lần lượt cho đến khi thỏa thì có thể phải thử bao nhiêu giá trị k? Mỗi lần mô phỏng mất bao nhiêu bước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là vòng lặp thử k = 1, 2, 3, ... lần lượt: với n tới 10^18, số giá trị k phải thử có thể khổng lồ, mỗi lần lại mô phỏng cả quá trình ăn kẹo. Em tự hỏi: khi k tăng thì số kẹo An ăn được thay đổi theo kiểu nào, và có thật cần thử từng giá trị k không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: chia đôi đáp án (tìm kiếm nhị phân) khi có tính đơn điệu. Ví dụ khác: tìm tốc độ đọc tối thiểu để đọc xong sách trong 10 ngày: thử mốc giữa, nếu đủ thì thử nhỏ hơn, nếu không thì thử lớn hơn. Chỉ ~60 lần với 10^18. Em thử áp dụng nhé? (Nhớ dùng số nguyên 64 bit.)"
+ }
+]

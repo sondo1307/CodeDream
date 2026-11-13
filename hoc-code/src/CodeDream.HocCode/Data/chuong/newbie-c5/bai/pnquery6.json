@@ -1,0 +1,20 @@
+{
+ "id": "pnquery6",
+ "tieuDe": "Truy vấn #6",
+ "moTaNgan": "Cho một bảng hình chữ nhật có kích thước m hàng n cột. Các hàng được đánh số từ 1 đến m, các cột được đánh …",
+ "nhomTuoi": "",
+ "deBai": "Cho một bảng hình chữ nhật có kích thước m hàng n cột. Các hàng được đánh số từ 1 đến m, các cột được đánh số từ 1 đến n, từ trái sang phải, từ trên xuống dưới. Trên mỗi ô của hình chữ nhật có chứa một số nguyên.\n\nCho một số nguyên dương q là số truy vấn (yêu cầu) cần thực hiện với bảng số đã cho. Mỗi truy vấn thuộc một trong hai dạng:\n- 1 x y u v k: Tăng toàn bộ các ô nằm trong hình chữ nhật có ô trái trên là (x, y) ô phải dưới là (u, v) lên một lượng là k;\n- 2 x y u v: In ra giá trị lớn nhất trong hình chữ nhật có ô trái trên là (x, y) ô phải dưới là (u, v).\n\n### Đầu vào\n- Dòng đầu tiên chứa ba số nguyên dương m, n, q (1 ≤ m, n, q ≤ 100) cách nhau bởi một dấu cách, lần lượt là số hàng, số cột của bảng hình chữ nhật và số lượng truy vấn;\n- m dòng sau, mỗi dòng chứa n số có giá trị tuyệt đối không vượt quá 10^9, các số ngăn cách nhau bởi một dấu cách mô tả bảng hình chữ nhật;\n- q dòng cuối cùng, mỗi dòng mô tả một truy vấn thuộc một trong hai dạng trên (1 ≤ x ≤ u ≤ m; 1 ≤ y ≤ v ≤ n).\n\n### Đầu ra\nVới mỗi truy vấn dạng 2, in ra giá trị lớn nhất tìm được.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "5 4 4\n1 6 2 4\n6 3 -9 7\n-6 5 0 1\n5 3 1 8\n3 7 6 1\n2 1 4 3 4\n1 2 1 5 4 10\n2 1 1 3 4\n2 1 3 4 4\n",
+   "mongDoi": "7\n17\n18\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 35,
+ "doKho": 4,
+ "maGoc": "PNQUERY6",
+ "soSanh": "token"
+}

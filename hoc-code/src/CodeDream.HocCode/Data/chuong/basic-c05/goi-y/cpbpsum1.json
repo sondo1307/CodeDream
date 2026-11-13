@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **k = 1** và **k = n** (truy vấn lấy cả dãy). Kết quả có đúng không? Với n, q lên tới 10^5 và a[i] tới 10^9, tổng lớn nhất của các số có thể bằng bao nhiêu, kiểu số em dùng có chứa nổi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Tổng của tối đa 10^5 số, mỗi số tới 10^9, có thể lên đến 10^14, vượt phạm vi số nguyên 32 bit. Em kiểm tra xem biến tổng có là kiểu 64 bit (như long long / long) chưa? Và em cũng kiểm tra xem có in đúng q dòng, mỗi truy vấn một dòng chưa, k=1 có bị lệch vị trí do đánh số từ 0 hay từ 1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trên một con đường có các cột mốc, em ghi sẵn khoảng cách từ đầu đường tới từng cột: 0, 3, 7, 12, 20. Khi đó khoảng cách từ cột thứ 2 tới cột thứ 4 chỉ là 12 − 3 = 9, không cần cộng lại từng đoạn. Bảng 'tích lũy từ đầu' như vậy được xây thế nào chỉ với một lượt duyệt? Em thử nghĩ bài của em cần bảng nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n, q đều tới 10^5. Nếu mỗi truy vấn em cộng từ phần tử 1 đến k bằng một vòng lặp, thì trong trường hợp xấu nhất tổng khoảng bao nhiêu phép cộng? Em tính q × n xem có vượt 10^8 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là vòng lặp cộng lại từ đầu bên trong mỗi truy vấn: vòng lặp lồng nhau, tốn khoảng n × q phép tính. Em nghĩ xem có thể tính trước điều gì một lần ở đầu để mỗi truy vấn trả lời nhanh không? Ngoài ra đọc và in từng dòng chậm cũng có thể ảnh hưởng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **tổng tiền tố**: chuẩn bị một lần mất cỡ n bước, sau đó mỗi câu hỏi chỉ cần một vài phép tính. Ví dụ khác: có 10^5 câu hỏi 'từ vị trí l đến r của một chuỗi dài có bao nhiêu chữ a': ghi sẵn số chữ 'a' tính từ đầu tới mỗi vị trí, rồi lấy hiệu hai giá trị. Em thử nghĩ phần chuẩn bị cho bài của em là gì?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay một miếng pho mát chỉ gồm một ô duy nhất nằm giữa hộp, và một miếng hình vuông 3x3 đặc. Mỗi miếng tan hết sau bao lâu? Em có chắc những ô bên trong lỗ hổng kín (bị pho mát bao quanh) không phải là không khí nóng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là cách xác định ô nào là không khí nóng. Một ô trống nằm trong lỗ hổng kín giữa pho mát lúc đầu thì chưa chạm không khí nóng, nhưng khi pho mát xung quanh tan thì lỗ đó có thể thông ra ngoài. Em kiểm tra xem mình có cập nhật điều này sau mỗi bước chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một ý quan trọng: các ô tan cùng lúc trong cùng một đơn vị thời gian, nên phải xét hết rồi mới cập nhật. Ví dụ: trong trò chơi xếp quân cờ, nếu em vừa xét vừa bỏ quân đi ngay thì kết quả các ô sau bị ảnh hưởng sai. Em có đang sửa bảng ngay trong lúc đang xét không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng tối đa 200 x 200 = 40000 ô. Nếu mỗi đơn vị thời gian em duyệt lại toàn bộ bảng và có thể có tới vài trăm đơn vị thời gian, em ước lượng tổng số phép tính là bao nhiêu? Có việc nào lặp lại thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần có thể chậm là mỗi bước em lại tìm lại từ đầu toàn bộ vùng không khí nóng hoặc duyệt lại cả những ô đã biết chắc kết quả. Em xem có đang lặp lại việc đã làm ở bước trước không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi một quá trình lan dần theo từng đợt, ta chỉ cần xử lý những ô vừa thay đổi thay vì quét lại mọi thứ. Ví dụ: khi tô màu loang từ một điểm trên bản đồ, mỗi ô chỉ được thêm vào hàng chờ đúng một lần. Em nghĩ cách áp dụng ý này cho từng đợt tan xem."
+ }
+]

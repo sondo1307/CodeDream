@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử các chuỗi: '1234' (4 ký tự), 'abc 1234' (có dấu cách), 'abcdefgh' (đủ 8 ký tự nhưng chỉ chữ thường), 'Abcdef1' (7 ký tự). Mỗi chuỗi in ra gì? Em đã kiểm tra thứ tự các điều kiện thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là thứ tự kiểm tra các điều kiện: một chuỗi có dấu cách là Invalid dù dài hay có đủ loại ký tự. Một chuỗi từ 5 đến 7 ký tự, hoặc từ 8 ký tự trở lên nhưng thiếu một loại ký tự, là Weak. Em thử 'Abcdefg1 2' xem code của em xếp nó vào loại nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi có nhiều trường hợp ưu tiên khác nhau thì kiểm tra theo thứ tự nghiêm ngặt nhất trước. Ví dụ: phân loại học sinh giỏi, khá: kiểm tra điều kiện giỏi trước rồi mới xét khá, nếu đảo thứ tự thì học sinh giỏi cũng bị xếp khá. Em xem các điều kiện trong code của mình đã sắp theo ưu tiên đúng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 10^5 ký tự. Nếu em kiểm tra từng loại ký tự bằng các vòng lặp lồng nhau thì số phép tính khoảng bao nhiêu? Nếu đọc chuỗi từng ký tự một bằng cách chậm thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là vòng lặp lồng nhau, ví dụ với mỗi ký tự lại duyệt cả chuỗi để kiểm tra có chữ hoa, chữ thường, chữ số không: tới 10^10 phép với chuỗi dài 10^5. Em xem code của mình có duyệt chuỗi nhiều lần lồng vào nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ta có thể kiểm tra nhiều tính chất trong cùng một lượt duyệt bằng các biến nhớ có/không. Ví dụ: kiểm tra một từ có cả nguyên âm lẫn phụ âm, ta duyệt một lần, ghi nhớ đã thấy nguyên âm chưa và đã thấy phụ âm chưa. Em thử áp dụng cho chữ hoa, chữ thường và chữ số."
+ }
+]

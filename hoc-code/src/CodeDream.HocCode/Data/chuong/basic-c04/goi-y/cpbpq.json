@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: thêm 5, thêm 5, thêm 2, rồi thao tác \"-\". Danh sách còn gì? Sau đó thử thao tác \"-\" khi danh sách rỗng. Chương trình của em xử lý thế nào, và dòng đầu có in đúng số phần tử còn lại không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra: thao tác \"-\" xóa **tất cả** phần tử lớn nhất (không chỉ một cái nếu có nhiều bản sao bằng nhau). Ngoài ra danh sách chỉ chứa tối đa 15000 phần tử, và khi đầy thì thao tác \"+\" bị bỏ qua. Cuối cùng, in theo thứ tự giảm dần, giá trị bằng nhau vẫn phải in đủ số lần."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một giá trị có thể xuất hiện nhiều lần, ta có thể lưu theo kiểu **(giá trị, số lần)** thay vì lưu từng bản. Ví dụ đếm phiếu bầu: thay vì giữ 1000 tờ ghi “An”, ta ghi “An: 1000”; khi loại An thì bỏ cả dòng đó một lần. Em cũng nhớ: thao tác bị bỏ qua (danh sách đầy, hoặc “-” khi rỗng) thì không làm thay đổi gì, và giá trị V có thể là 0. Em kiểm tra code theo những điểm này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số thao tác không ghi rõ, nhưng danh sách tối đa 15000 phần tử. Nếu mỗi lần xóa em duyệt toàn bộ danh sách để tìm số lớn nhất thì với nhiều thao tác tổng số phép tính lớn cỡ nào? Em ước lượng thử xem."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm là tìm phần tử lớn nhất bằng cách duyệt lại cả danh sách ở mỗi thao tác \"-\", hoặc sắp xếp lại toàn bộ sau mỗi lần thêm. Ngoài ra đọc rất nhiều dòng nhập từng dòng chậm cũng ảnh hưởng. Em xem chỗ nào lặp lại nhiều nhất nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Có cấu trúc dữ liệu giúp lấy phần tử lớn nhất rất nhanh, gọi là hàng đợi ưu tiên (heap) hoặc tập hợp có thứ tự. Ví dụ: cô giáo cần luôn gọi bạn có điểm cao nhất mà không phải xem lại cả lớp: dùng heap chỉ tốn khoảng log n bước mỗi lần. Em tìm hiểu cấu trúc có sẵn trong ngôn ngữ của em."
+ }
+]

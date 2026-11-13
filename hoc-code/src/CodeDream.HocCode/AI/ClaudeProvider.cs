@@ -3,82 +3,130 @@ using System.Text.Json;
 using Anthropic;
 using Anthropic.Exceptions;
 using Anthropic.Models.Messages;
+using Anthropic.Models.Messages.Batches;
 
 namespace CodeDream.HocCode.AI;
 
-/// <summary>Claude qua SDK chính thức. Hướng dẫn và đề bài được đánh dấu cache rõ ràng.</summary>
-public sealed class ClaudeProvider(string ten, NhaCungCapOptions opt, KeyPool keys) : IModelProvider
+/// <summary>
+/// Claude qua SDK chính thức. Hướng dẫn và đề bài được đánh dấu cache rõ ràng.
+/// Có thêm gửi theo lô (Message Batches, rẻ hơn 50%) cho bộ kiểm thử.
+/// </summary>
+public sealed class ClaudeProvider(string ten, NhaCungCapOptions opt, KeyPool keys) : IModelProvider, IBatchProvider
 {
     readonly ConcurrentDictionary<string, AnthropicClient> _clients = new();
 
     public string Ten => ten;
     public bool LaCheDoThu => false;
 
+    AnthropicClient Client(string key) => _clients.GetOrAdd(key, k => new AnthropicClient { ApiKey = k, MaxRetries = 0 });
+
     public Task<KetQuaModel> GoiAsync(YeuCauModel yc, CancellationToken ct = default) =>
-        keys.ThuLanLuotAsync(key => GoiVoiKeyAsync(yc, key), TimeSpan.FromSeconds(opt.GiayNghiKhiLoi));
-
-    async Task<KetQuaModel> GoiVoiKeyAsync(YeuCauModel yc, string key)
-    {
-        var client = _clients.GetOrAdd(key, k => new AnthropicClient { ApiKey = k, MaxRetries = 0 });
-
-        var system = new List<TextBlockParam>
+        keys.ThuLanLuotAsync(async key =>
         {
-            new() { Text = yc.HuongDan, CacheControl = new CacheControlEphemeral() },
-        };
-        if (yc.NguCanh is not null)
-            system.Add(new() { Text = yc.NguCanh, CacheControl = new CacheControlEphemeral() });
-
-        var messages = new List<MessageParam>();
-        foreach (var m in yc.TinNhan)
-            messages.Add(m.LaHocSinh ? new UserMessageParam(m.NoiDung) : new AssistantMessageParam(m.NoiDung));
-
-        var p = new MessageCreateParams
-        {
-            Model = yc.Model,
-            MaxTokens = yc.MaxTokens,
-            System = system,
-            Messages = messages,
-        };
-        if (yc.TraVeJson is { } truong)
-        {
-            p = p with
+            var p = new MessageCreateParams
             {
-                OutputConfig = new OutputConfig
+                Model = yc.Model,
+                MaxTokens = yc.MaxTokens,
+                System = TaoSystem(yc),
+                Messages = TaoMessages(yc),
+                OutputConfig = TaoOutputConfig(yc),
+                // Tự cache cả phần hội thoại đang dài ra (lượt 2, 3... đọc lại lịch sử từ cache).
+                CacheControl = new CacheControlEphemeral(),
+            };
+            return DocKetQua(await GoiCoBatLoi(() => Client(key).Messages.Create(p, ct)));
+        }, TimeSpan.FromSeconds(opt.GiayNghiKhiLoi), yc.Model);
+
+    public Task<IReadOnlyList<KetQuaModel>> GoiTheoLoAsync(IReadOnlyList<YeuCauModel> ds, Action<string>? baoTienDo, CancellationToken ct = default) =>
+        keys.ThuLanLuotAsync<IReadOnlyList<KetQuaModel>>(async key =>
+        {
+            var client = Client(key);
+            var requests = ds.Select((yc, i) => new Request
+            {
+                CustomID = $"r{i}",
+                Params = new Params
                 {
-                    Format = new JsonOutputFormat
+                    Model = yc.Model,
+                    MaxTokens = yc.MaxTokens,
+                    System = TaoSystem(yc),
+                    Messages = TaoMessages(yc),
+                    OutputConfig = TaoOutputConfig(yc),
+                },
+            }).ToList();
+
+            var batch = await GoiCoBatLoi(() => client.Messages.Batches.Create(new BatchCreateParams { Requests = requests }, ct));
+            baoTienDo?.Invoke($"Đã gửi lô {batch.ID} ({ds.Count} yêu cầu), đang chờ xử lý…");
+            var batDau = DateTimeOffset.UtcNow;
+            while (true)
+            {
+                batch = await GoiCoBatLoi(() => client.Messages.Batches.Retrieve(batch.ID, cancellationToken: ct));
+                if (batch.ProcessingStatus.ToString().Contains("ended", StringComparison.OrdinalIgnoreCase)) break;
+                baoTienDo?.Invoke($"  …{(int)(DateTimeOffset.UtcNow - batDau).TotalSeconds}s: xong {batch.RequestCounts.Succeeded}/{ds.Count}");
+                await Task.Delay(TimeSpan.FromSeconds(15), ct);
+            }
+
+            // Kết quả về không theo thứ tự: ghép lại theo CustomID.
+            var theoId = new Dictionary<string, KetQuaModel>();
+            await foreach (var r in client.Messages.Batches.ResultsStreaming(batch.ID, cancellationToken: ct))
+                theoId[r.CustomID] = r.Result.TryPickSucceeded(out var ok)
+                    ? DocKetQua(ok.Message)
+                    : new KetQuaModel("", 0, 0, 0, BiTuChoi: true);
+            return ds.Select((_, i) => theoId.GetValueOrDefault($"r{i}") ?? new KetQuaModel("", 0, 0, 0, BiTuChoi: true)).ToList();
+        }, TimeSpan.FromSeconds(opt.GiayNghiKhiLoi), ds[0].Model);
+
+    static List<TextBlockParam> TaoSystem(YeuCauModel yc)
+    {
+        var system = new List<TextBlockParam> { new() { Text = yc.HuongDan, CacheControl = new CacheControlEphemeral() } };
+        if (yc.NguCanh is not null) system.Add(new() { Text = yc.NguCanh, CacheControl = new CacheControlEphemeral() });
+        return system;
+    }
+
+    static List<MessageParam> TaoMessages(YeuCauModel yc) =>
+        yc.TinNhan.Select(m => m.LaHocSinh ? (MessageParam)new UserMessageParam(m.NoiDung) : new AssistantMessageParam(m.NoiDung)).ToList();
+
+    static OutputConfig? TaoOutputConfig(YeuCauModel yc)
+    {
+        if (yc.Effort is null && yc.TraVeJson is null) return null;
+        var cfg = new OutputConfig();
+        if (yc.Effort is { } e)
+            cfg = cfg with { Effort = e switch { "high" => Effort.High, "medium" => Effort.Medium, _ => Effort.Low } }; // Claude không có "minimal"
+        if (yc.TraVeJson is { } truong)
+            cfg = cfg with
+            {
+                Format = new JsonOutputFormat
+                {
+                    Schema = new Dictionary<string, JsonElement>
                     {
-                        Schema = new Dictionary<string, JsonElement>
-                        {
-                            ["type"] = JsonSerializer.SerializeToElement("object"),
-                            ["properties"] = JsonSerializer.SerializeToElement(
-                                truong.ToDictionary(t => t.Ten, t => new { type = t.Kieu })),
-                            ["required"] = JsonSerializer.SerializeToElement(truong.Select(t => t.Ten).ToArray()),
-                            ["additionalProperties"] = JsonSerializer.SerializeToElement(false),
-                        },
+                        ["type"] = JsonSerializer.SerializeToElement("object"),
+                        ["properties"] = JsonSerializer.SerializeToElement(truong.ToDictionary(t => t.Ten, t => new { type = t.Kieu })),
+                        ["required"] = JsonSerializer.SerializeToElement(truong.Select(t => t.Ten).ToArray()),
+                        ["additionalProperties"] = JsonSerializer.SerializeToElement(false),
                     },
                 },
             };
-        }
+        return cfg;
+    }
 
-        Message res;
-        try
-        {
-            res = await client.Messages.Create(p);
-        }
-        catch (AnthropicRateLimitException e) { throw new ModelException("Claude: vượt giới hạn tần suất (429).", true, e); }
+    static KetQuaModel DocKetQua(Message res)
+    {
+        var text = string.Join("\n", res.Content.Select(b => b.Value).OfType<TextBlock>().Select(t => t.Text));
+        long docCache = res.Usage.CacheReadInputTokens ?? 0, ghiCache = res.Usage.CacheCreationInputTokens ?? 0;
+        return new KetQuaModel(
+            text.Trim(),
+            TokenVao: (int)(res.Usage.InputTokens + docCache + ghiCache),
+            TokenRa: (int)res.Usage.OutputTokens,
+            TokenDocCache: (int)docCache,
+            BiTuChoi: res.StopReason == "refusal");
+    }
+
+    static async Task<T> GoiCoBatLoi<T>(Func<Task<T>> goi)
+    {
+        try { return await goi(); }
+        catch (AnthropicRateLimitException e) { throw new ModelException("Claude: vượt giới hạn tần suất (429).", true, e, gioiHan: true); }
         catch (AnthropicUnauthorizedException e) { throw new ModelException("Claude: API key không hợp lệ (401).", true, e); }
         catch (AnthropicForbiddenException e) { throw new ModelException("Claude: key không có quyền (403).", true, e); }
         catch (AnthropicNotFoundException e) { throw new ModelException("Claude: không tìm thấy model (404). Kiểm tra tên model.", false, e); }
-        catch (Anthropic5xxException e) { throw new ModelException("Claude: lỗi máy chủ.", true, e); }
-        catch (AnthropicIOException e) { throw new ModelException("Không kết nối được Claude.", true, e); }
+        catch (Anthropic5xxException e) { throw new ModelException("Claude: máy chủ lỗi hoặc quá tải.", false, e, tamThoi: true); }
+        catch (AnthropicIOException e) { throw new ModelException("Không kết nối được Claude.", false, e, tamThoi: true); }
         catch (AnthropicApiException e) { throw new ModelException($"Claude: yêu cầu bị từ chối: {e.Message}", false, e); }
-
-        var text = string.Join("\n", res.Content.Select(b => b.Value).OfType<TextBlock>().Select(t => t.Text));
-        return new KetQuaModel(
-            text.Trim(),
-            TokenVao: (int)res.Usage.InputTokens + (int)(res.Usage.CacheReadInputTokens ?? 0) + (int)(res.Usage.CacheCreationInputTokens ?? 0),
-            TokenRa: (int)res.Usage.OutputTokens,
-            TokenDocCache: (int)(res.Usage.CacheReadInputTokens ?? 0),
-            BiTuChoi: res.StopReason == "refusal");
     }
 }

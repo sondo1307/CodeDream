@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với M = N (chia hết) và với M = 1, N = 4 (hết sau vài chữ số). Chương trình của em in ra đúng dạng gì cho từng trường hợp: có dấu phẩy không, có ngoặc không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là chỗ **bắt đầu phần lặp**: có phân số chữ số lặp không bắt đầu ngay sau dấu phẩy (như 1/6 có một chữ số trước phần lặp). Em kiểm tra xem code có xử lý phần không lặp đứng trước, và trường hợp hữu hạn không có ngoặc chưa? Còn dấu phẩy hay dấu chấm nữa nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: một con ếch nhảy trên 6 hòn đá, bước nhảy tiếp theo chỉ phụ thuộc hòn đang đứng. Khi ếch quay lại một hòn đã đứng, mọi bước sau lặp lại y hệt, và đoạn lặp bắt đầu từ **lần đầu** ếch đứng ở hòn đó, không nhất thiết từ hòn xuất phát. Trong phép chia của em, cái gì đóng vai 'hòn đá'? Em cần ghi nhớ gì để biết đoạn lặp bắt đầu ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với M, N đến 30000, chu kỳ lặp có thể dài tới gần N chữ số. Nếu mỗi bước em làm thêm một việc tốn thời gian (ví dụ tìm số dư trong danh sách), thì tổng số phép tính là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có hai nghi vấn: vòng lặp chia **không có điều kiện dừng khi số dư lặp lại** (chạy mãi với phân số vô hạn tuần hoàn), hoặc mỗi bước em lại duyệt cả danh sách số dư đã gặp (khoảng N × N phép). Em kiểm tra phần nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Để biết một giá trị đã từng xuất hiện hay chưa mà không phải duyệt lại, ta dùng **bảng ghi nhớ** tra thẳng theo giá trị. Ví dụ điểm danh lớp có 40 bạn: một tờ giấy có 40 ô, bạn số 17 đến thì tích ô 17, nhìn một ô là biết ngay. Em áp dụng ý này cho số dư thế nào?"
+ }
+]

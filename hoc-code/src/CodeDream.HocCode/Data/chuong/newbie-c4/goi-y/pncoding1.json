@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử giải mã dãy '1 27 26': kết quả là gì? Dấu cách (27) được đổi thành gì, và 26 có thành chữ 'z' không? Em có in ra đúng một dòng liền nhau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: quy tắc đặc biệt cho số 27 (dấu cách). Các số 1 đến 26 ứng với chữ a đến z, nhưng 27 không nằm trong bảng chữ cái nên cần xử lý riêng. Ngoài ra, em kiểm tra phép đổi số ra chữ có bị lệch một không (1 phải ra 'a', không phải 'b')?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Máy tính lưu mỗi ký tự bằng một số thứ tự trong bảng mã (ASCII), và các chữ cái liền nhau có số liền nhau. Ví dụ khác: hàng ghế đánh chữ A, B, C, ...; nếu biết số của chữ 'A' thì hàng thứ 3 (chữ C) có số lớn hơn số của 'A' bao nhiêu: 3 hay 2? Lệch một ở đây là lỗi hay gặp. Còn số 27 không phải chữ cái nên cần xử lý riêng. Em kiểm tra phép đổi của mình với 1, 26 và 27 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tối đa 225 số. Em thử xem vòng lặp đọc và in có chạy đúng n lần không, có biến chạy tăng sau mỗi vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình chạy mãi, em kiểm tra: vòng lặp có đếm đúng n lần không, và em có đọc thừa số nào so với n không (sẽ treo chờ nhập)? Cũng xem có in xuống dòng sau mỗi chữ không (sẽ sai chứ không chậm)."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp đúng n lần cần biến đếm khởi tạo, so sánh với n và tăng sau mỗi vòng. Ví dụ: đọc 5 số mà đếm từ 0 và quên tăng thì lặp mãi. Hoặc đọc 6 số khi chỉ có 5 sẽ chờ mãi. Em soát lại nhé?"
+ }
+]

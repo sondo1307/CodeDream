@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi toàn một loại ký tự như aaaa và k = 0, rồi với chuỗi ab và k = 1. Kết quả em nghĩ ra là bao nhiêu, và chương trình có cho kết quả như vậy không? Em có thử đổi thành a lẫn đổi thành b không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là việc chỉ xét một loại ký tự: bạn có thể đổi các ký tự thành a hoặc thành b, nên cần xét cả hai khả năng và lấy kết quả tốt hơn. Ngoài ra, khi k = 0 và khi k = n thì kết quả như thế nào? Em kiểm tra các trường hợp biên này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi tìm đoạn liên tiếp dài nhất thỏa một điều kiện, thay vì thử mọi đoạn, ta hỏi: 'đoạn này còn hợp lệ không?'. Ví dụ khác: trong từ \"abcabcbb\", đoạn dài nhất không có chữ lặp lại là \"abc\" (dài 3); điều kiện của một đoạn là không chữ nào xuất hiện hai lần. Em thử nghĩ: ở bài của em, một đoạn cần thỏa điều kiện gì để có thể biến thành toàn một loại ký tự?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, em đếm xem chương trình xét bao nhiêu đoạn con, và mỗi đoạn tốn bao nhiêu để kiểm tra. Có cần xét hết các đoạn con không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm nhất là thử mọi đoạn con (n bình phương đoạn) và đếm số ký tự khác trong từng đoạn (thêm một vòng lặp nữa, cỡ n khối lập phương). Với n = 10^5, con số đó rất lớn. Em xem code có ba vòng lặp lồng nhau hay hai vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kĩ thuật **hai con trỏ (cửa sổ trượt)**: giữ một đoạn [l, r] cùng một bộ đếm; mở rộng r, nếu đoạn không còn hợp lệ thì tăng l. Mỗi vị trí chỉ được thêm vào và bỏ ra tối đa một lần nên tổng chỉ cỡ n phép. Ví dụ khác: với dãy số dương, tìm đoạn **ngắn nhất** có tổng ít nhất S. Em thử áp dụng ý tưởng giữ đoạn và bộ đếm cho bài của mình nhé?"
+ }
+]

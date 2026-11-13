@@ -1,0 +1,20 @@
+{
+ "id": "pnquery5",
+ "tieuDe": "Truy vấn #5",
+ "moTaNgan": "Cho một bảng hình chữ nhật có kích thước m hàng n cột. Các hàng được đánh số từ 1 đến m, các cột được đánh …",
+ "nhomTuoi": "",
+ "deBai": "Cho một bảng hình chữ nhật có kích thước m hàng n cột. Các hàng được đánh số từ 1 đến m, các cột được đánh số từ 1 đến n, từ trái sang phải, từ trên xuống dưới. Trên mỗi ô của hình chữ nhật có chứa một số 0 hoặc 1.\n\nCho một số nguyên dương q là số truy vấn (yêu cầu) cần thực hiện với bảng số đã cho. Mỗi truy vấn cho số nguyên dương x, yêu cầu đảo ngược toàn bộ giá trị tại các ô thuộc hàng x: Nếu một ô đang chứa số 1 thì sẽ bị thay đổi về số 0, và ngược lại, ô đang chứa số 0 sẽ bị thay đổi về số 1.\n\nHãy in ra bảng số sau khi thực hiện toàn bộ q truy vấn.\n\n### Đầu vào\n- Dòng đầu tiên chứa ba số nguyên dương m, n, q (1 ≤ m, n, q ≤ 1000) cách nhau bởi một dấu cách, lần lượt là số hàng, số cột của bảng hình chữ nhật và số lượng truy vấn;\n- m dòng sau, mỗi dòng chứa n số chỉ có giá trị là 0 hoặc 1 mô tả bảng hình chữ nhật;\n- q dòng cuối cùng, mỗi dòng chứa số nguyên dương x (1 ≤ x ≤ m) là hàng cần đảo ngược lại toàn bộ giá trị của các ô.\n\n### Đầu ra\nIn ra bảng số sau khi thực hiện q truy vấn (mỗi hàng trên một dòng, các số cách nhau bởi một dấu cách).\n\n### Lưu ý\nMột hàng có thể bị truy vấn nhiều lần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "3 2 2\n1 0\n1 1\n0 0\n1\n2\n",
+   "mongDoi": "0 1\n0 0\n0 0\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 34,
+ "doKho": 3,
+ "maGoc": "PNQUERY5",
+ "soSanh": "token"
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử trường hợp có nhiều xe cùng vị trí xuất phát, ví dụ 3 xe cùng ở km 5, và chỉ có 1 cân ở km 5. Chương trình in ra gì? Mỗi cân chỉ bắt được mấy xe?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là quy tắc 'mỗi cân chỉ kích hoạt một lần' và xe nào bị cân nào bắt khi có nhiều xe cùng đi tới. Cân bắt xe nào trong số những xe đã tới nó và chưa bị bắt? Ngoài ra xe đi qua cân khi đã dùng rồi thì sao? Em kiểm tra lại các tình huống đó nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ngăn xếp (stack) phù hợp khi phần tử **đến sau được xử lý trước**. Ví dụ bài khác: ghép ngoặc trong chuỗi ( ( ) ( ) ): mỗi ngoặc đóng luôn ghép với ngoặc mở **gần nhất** chưa được ghép, tức ngoặc mở vào stack sau cùng. Em thử vẽ trên trục số vài xe và một cân nhỏ, rồi nghĩ xem xe nào thật sự tới cân trước tiên, và điều đó giống hay khác ví dụ trên?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n, m tới 10^5, nếu mỗi xe em duyệt qua hết các cân (hoặc ngược lại), thì ở trường hợp xấu nhất em làm cỡ bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau, mỗi xe đều duyệt từ đầu các cân để tìm cân phù hợp và kiểm tra cân đó đã dùng chưa, cho cỡ n × m = 10^10. Em xem có phải mình đang quét lại từ đầu mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi hai dãy đều đã sắp xếp, ta có thể dùng **hai con trỏ**: mỗi bước chỉ tiến một con trỏ, không bao giờ quay lại, nên tổng chỉ khoảng n + m bước. Ví dụ bài khác: trộn hai lịch tàu, giờ tàu đến và giờ tàu đi đều tăng dần, thành một lịch chung: mỗi bước so hai giờ đang trỏ tới, lấy giờ sớm hơn rồi tiến con trỏ đó. Em xem trong code của em có chỗ nào đang quét lại từ đầu thay vì đi tiếp không?"
+ }
+]

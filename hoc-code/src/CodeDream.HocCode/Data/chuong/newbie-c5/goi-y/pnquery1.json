@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1, q = 1 với x = 1. Và n = 3 với x = 1 (không có phần tử bên trái) và x = 3 (không có bên phải). Dãy sau truy vấn thế nào? Code của em có tăng ngoài biên không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: ở biên (x = 1 hoặc x = n) chỉ có hai phần tử (hoặc một nếu n = 1), nên không được tăng phần tử không tồn tại (có thể gây lỗi chỉ số). Ngoài ra giá trị tăng tối đa lớn (q × n lên tới 10^10) nên cần kiểu số nguyên 64 bit. Em kiểm tra cả hai điểm."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi xét các ô **kề bên**, ô ở rìa có ít hàng xóm hơn. Ví dụ trên bàn cờ, ô ở góc chỉ có 2 ô kề, ô giữa có 4 ô kề; nếu không kiểm tra ô kề có nằm trong bàn cờ thì sẽ đụng ô không tồn tại. Thêm nữa, cộng 10^5 lần các số cỡ 10^5 vào số cỡ 10^9 sẽ vượt 32 bit. Em kiểm tra cả hai điều này trong code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n, q tới 10^5. Nếu mỗi truy vấn em cập nhật các phần tử liên quan thì mỗi truy vấn tốn mấy phép? Nếu mỗi truy vấn lại duyệt cả dãy thì sao? Em ước lượng tổng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm là với **mỗi truy vấn lại duyệt cả dãy** (n × q có thể tới 10^10 phép), hoặc đọc 10^5 dòng truy vấn bằng cách đọc chậm. Em xem mỗi truy vấn trong code của em thực sự cần chạm tới bao nhiêu phần tử?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nguyên tắc: mỗi lần thay đổi chỉ sửa đúng chỗ cần sửa. Ví dụ bảng điểm 10^5 học sinh, mỗi lần một bạn được cộng điểm thì sửa đúng ô của bạn đó, không chép lại cả bảng. Với dữ liệu lớn, em cũng nên đọc đầu vào theo cách nhanh của ngôn ngữ mình dùng. Em đếm lại số phép mỗi truy vấn của em nhé?"
+ }
+]

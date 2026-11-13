@@ -1,0 +1,20 @@
+{
+ "id": "cpbsign2",
+ "tieuDe": "Điền dấu #2",
+ "moTaNgan": "Hãy điền vào các vị trí có dấu ? trong biểu thức sau: a[1] ? a[2] ? a[3] ? .... ? a[n-1] ? a[n].",
+ "nhomTuoi": "",
+ "deBai": "Hãy điền vào các vị trí có dấu ? trong biểu thức sau: a[1] ? a[2] ? a[3] ? .... ? a[n-1] ? a[n].\n\nPhép toán cộng (+) hoặc trừ (−) để giá trị của biểu thức bằng K cho trước. Ở đây a[1], a[2], ..., a[n], K là các số nguyên dương.\n\n**Ví dụ:** Nếu cho biểu thức 1 ? 2 ? 3 ? 4 và giá trị K = 2 thì một kết quả là: **1 + 2 + 3 − 4**.\n\n### Đầu vào\n\n- Dòng đầu tiên ghi hai số nguyên dương n, K (n ≤ 100, K ≤ 10000);\n- Dòng thứ hai ghi n số nguyên dương a[1], a[2], ..., a[n] (0 < a[i] ≤ 100).\n\n### Đầu ra\n\nKý tự đầu tiên là '1' hoặc '0' tương ứng với có hoặc không có cách điền dấu thích hợp.\n\nNếu ký tự đầu là '1' thì n − 1 ký tự tiếp theo hoặc là '+' hoặc là '−' tuỳ theo phép toán tương ứng được điền vào. Nếu có nhiều cách điền khác nhau thì đưa ra cách điền bất kỳ.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "4 2\n1 2 3 4\n",
+   "mongDoi": "1++-\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 23,
+ "doKho": 2,
+ "maGoc": "CPBSIGN2",
+ "soSanh": "kiem-tra"
+}

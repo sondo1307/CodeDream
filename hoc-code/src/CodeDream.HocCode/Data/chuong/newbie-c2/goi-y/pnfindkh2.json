@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 10: dãy là 1 2 3 4 8 7 6 5 9 10, khối cuối chỉ có 2 số. Số thứ 9 và thứ 10 là bao nhiêu? Rồi thử n = 6, k = 5: khối thứ hai chỉ có 5, 6 và xếp giảm dần, vậy số thứ 5 là mấy? Code của em in ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: (1) n và k tới 10^18, vượt xa kiểu 32 bit nên cần kiểu số nguyên 64 bit như long long; (2) khối cuối có thể chưa đủ 4 số; nếu đó là khối **giảm dần** thì số đứng đầu khối là số lớn nhất **còn lại**, không phải số của một khối đầy đủ. Em kiểm tra code khi khối cuối bị thiếu nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: một tòa nhà mỗi tầng có 6 phòng, đánh số liên tiếp 1, 2, 3, ... Phòng số 20 ở tầng mấy, là phòng thứ mấy của tầng? Lấy 20 − 1 = 19 chia nguyên cho 6 được 3 nên ở tầng thứ 4; dư 1 nên là phòng thứ 2. Trừ 1 trước khi chia giúp không bị lệch khi số phòng chia hết cho 6. Em thử dùng ý này để biết số thứ k rơi vào khối nào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài chỉ có hai số n, k và vài phép tính, nên chương trình không thể chậm vì tính toán. Em kiểm tra xem chương trình có đọc nhiều hơn hai số, khiến nó đứng chờ dữ liệu không có không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phần nhập**: n và k nằm trên **cùng một dòng**, cách nhau một dấu cách. Nếu em đọc thêm một lần nữa, hoặc đọc kiểu mỗi số một dòng riêng, lệnh đọc sau có thể chờ một dòng không bao giờ đến. Em xem lại cách đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: đề cho chiều dài và chiều rộng trên một dòng để tính diện tích. Nếu code đọc thêm số thứ ba, máy chấm không đưa vào nên chương trình chờ đến hết giờ, dù phép tính chỉ mất một chớp mắt. Em đếm lại: đề cho mấy số, và code của em đọc mấy lần?"
+ }
+]

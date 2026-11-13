@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 1, k = 1, t = 1**, rồi **n = 2, k = 1, t = 1**. Có bao nhiêu số chẵn, số lẻ từ 1 đến n? Số chẵn thứ nhất và số lẻ thứ nhất là số nào? Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em chú ý **n, k, t tới 10^18**, nên cần kiểu số nguyên 64 bit như long long / long; kiểu 32 bit sẽ tràn. Hai chỗ khác hay sai: khi n lẻ thì số lẻ nhiều hơn số chẵn một số; và số chẵn đầu tiên là 2, số lẻ đầu tiên là 1. Kết quả phải in mỗi số trên một dòng. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép chia nguyên bỏ phần lẻ, nên cần cẩn thận khi có \"phần dư\". Ví dụ khác: 17 bạn đi xe, mỗi xe chở 2 bạn. 17 chia 2 được 8, nhưng 8 xe chưa đủ vì còn dư 1 bạn, cần 9 xe. Với 18 bạn thì đúng 9 xe. Trong bài của em, khi n chẵn và khi n lẻ, số lượng số chẵn và số lẻ thay đổi thế nào? Em thử n = 7 và n = 8 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình chỉ cần đọc **ba số** n, k, t rồi tính vài phép. Nếu nó chạy quá thời gian, em kiểm tra xem có đang đứng chờ nhập thêm dữ liệu không? Đề cho mấy số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Quá thời gian ở bài này thường do **lệnh nhập**: gọi nhập nhiều hơn ba lần, hoặc đọc mỗi số trên một dòng trong khi ba số nằm chung một dòng. Lệnh nhập thừa sẽ đứng chờ mãi. Em kiểm tra lại cách đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh nhập dừng lại chờ đến khi có dữ liệu. Ví dụ khác: đề cho \"4 9\" trên cùng một dòng mà chương trình đọc hai dòng, mỗi dòng một số, thì lần đọc thứ hai chờ mãi dòng không tồn tại. Em đọc cả dòng rồi tách ra các số chưa?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1, m = 1 và n = 2, m = 5 và n = 3, m = 1. Hình vẽ ra thế nào? Với m = 1 thì mỗi dòng có đúng một dấu * ở đâu? Em tự vẽ ra giấy rồi so với đầu ra code."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: số dấu cách ở đầu mỗi dòng (dòng trên cùng lệch nhiều nhất và giảm dần) và các dòng giữa chỉ có hai dấu * ở hai biên. Riêng khi m = 1 thì dòng giữa chỉ có một dấu *. Em kiểm tra xem code có xử lý riêng dòng đầu, dòng cuối và dòng giữa không, và có in dấu cách thừa ở cuối dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi vẽ hình bằng vòng lặp, mỗi dòng gồm: số dấu cách đầu dòng, rồi các ký tự. Ví dụ vẽ tam giác rỗng: dòng giữa chỉ in hai dấu * cách nhau một khoảng, dòng cuối in liền nhau. Em thử vẽ hình bình hành với n = 3, m = 4 ra giấy, đếm số dấu cách đầu dòng và số dấu cách giữa hai dấu * ở mỗi dòng. Code của em in ra có khớp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n, m ≤ 100 nên chương trình chỉ cần vài nghìn thao tác. Nếu máy chạy mãi, em kiểm tra các vòng lặp in: biến đếm có tăng không và điều kiện dừng có đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình không dừng khi in hình, hãy xem hai vòng lặp lồng nhau: biến của vòng ngoài hoặc vòng trong có bị quên tăng, hay hai vòng dùng chung một biến không. Em thử chạy với n = 1, m = 1 xem sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp lồng nhau: vòng ngoài cho dòng, vòng trong cho cột. Ví dụ in bảng 3 dòng 4 cột dấu *: vòng ngoài chạy 3 lần, vòng trong chạy 4 lần, mỗi vòng dùng biến riêng. Dùng chung biến cho cả hai sẽ làm vòng lặp hỏng hoặc chạy mãi. Em kiểm tra tên biến nhé?"
+ }
+]

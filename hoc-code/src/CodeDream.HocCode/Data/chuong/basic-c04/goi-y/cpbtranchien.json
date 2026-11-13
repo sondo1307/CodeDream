@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một bộ nhỏ: k = 2, An có hai lính sức mạnh 5 và 3, Bình có một lính sức mạnh 5. Hai lính 5 đấu nhau thì sao, và lính 3 của An có phải đấu không? Em kiểm tra tay xem mỗi lượt chỉ có bao nhiêu trận."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là cách chọn người đấu: mỗi lượt phải lấy **lính mạnh nhất** của mỗi bên, và số trận là min(k, số lính của An, số lính của Bình). Lính thắng quay lại hàng ngũ rồi mới sang lượt sau, nên thứ tự lấy phải luôn được cập nhật. Em kiểm tra code có xếp lại sau mỗi lượt không, và xử lý đúng khi hai bên bằng nhau chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi cần luôn lấy phần tử lớn nhất, rồi lại bỏ thêm phần tử mới vào, một danh sách sắp xếp sẵn sẽ cần sắp xếp lại liên tục. Ví dụ: kho thẻ có điểm 9, 4, 6; lấy thẻ 9, trả về thẻ 2 thì thẻ lớn nhất tiếp theo là 6. Có cấu trúc dữ liệu nào giúp lấy lớn nhất nhanh khi thêm bớt liên tục không? Em tìm hiểu thử xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n, m tới 10^5 và có thể có rất nhiều lượt đấu. Nếu mỗi lượt em sắp xếp lại toàn bộ hai danh sách, thì tổng số phép tính có thể lên tới bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là sắp xếp lại cả hai đội sau mỗi lượt, hoặc tìm lính mạnh nhất bằng cách quét toàn bộ, hoặc chèn phần tử vào giữa mảng. Với k nhỏ mà nhiều lính, số lượt rất lớn nên mỗi lượt phải thật nhanh. Em nghĩ có cách nào lấy các lính mạnh nhất mà không phải xử lý lại tất cả không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hàng đợi ưu tiên (priority queue / heap) cho phép lấy phần tử lớn nhất và thêm phần tử mới đều rất nhanh (cỡ log n). Ví dụ: một hàng chờ y tế ưu tiên bệnh nặng nhất; có bệnh nhân mới đến thì đưa vào đúng chỗ ngay, không phải xếp lại toàn hàng. Em có thể dùng ý này cho các lượt đấu?"
+ }
+]

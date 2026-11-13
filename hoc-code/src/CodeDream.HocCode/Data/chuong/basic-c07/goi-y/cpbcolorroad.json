@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 3, m = 2, màu 1 1 2 và k = 2 1; rồi thử với k = 3 1 (nhiều hơn số có). Đoạn \"màu sắc\" cần có đúng bao nhiêu cờ mỗi màu, và cần nhổ bao nhiêu cờ? Có lúc nào in -1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là chữ \"**chính xác**\" và cách em tính số cờ phải nhổ. Một đoạn liên tiếp có thể thừa cờ ở màu này nhưng lại thiếu ở màu khác, và cờ chỉ được nhổ đi chứ không thêm vào được. Em kiểm tra xem với một đoạn cụ thể, khi nào đoạn đó dùng được và cần nhổ mấy cờ, rồi xem đã in -1 khi không có đoạn nào chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "**Hai con trỏ** (cửa sổ trượt) giữ một đoạn [l, r], đẩy r sang phải để thêm phần tử và đẩy l lên để bỏ bớt, mỗi phần tử chỉ vào và ra một lần. Ví dụ ở bài khác: tìm đoạn dài nhất không có hai số giống nhau trong dãy 2 5 2 7 9 5: khi thêm vào một số đã có trong đoạn, ta đẩy l lên cho tới khi hết trùng. Em nghĩ xem ở bài này, khi nào nên mở rộng và khi nào nên thu hẹp đoạn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 2 × 10^5. Nếu em thử mọi đoạn (L, R) rồi đếm màu từng đoạn thì làm khoảng bao nhiêu phép tính? Con số đó có chấp nhận được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em có đang đếm lại số cờ mỗi màu từ đầu cho mỗi đoạn không? Hoặc mỗi lần kiểm tra điều kiện đều duyệt hết m màu? Việc đó làm tích n × m rất lớn. Có cách nào chỉ cập nhật số đếm khi thêm hoặc bớt một cờ không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật hai con trỏ: giữ một cửa sổ [l, r], mỗi bước chỉ thêm một phần tử bên phải hoặc bỏ một phần tử bên trái và **cập nhật** số đếm, nên tổng số bước chỉ cỡ n. Ví dụ: tìm đoạn ngắn nhất có tổng ít nhất 7 trong dãy toàn số dương, ta cộng thêm khi mở rộng và trừ đi khi thu hẹp, không tính lại từ đầu. Em xem việc kiểm tra 'đoạn đã đạt yêu cầu chưa' có thể làm nhanh mà không duyệt lại cả m màu không?"
+ }
+]

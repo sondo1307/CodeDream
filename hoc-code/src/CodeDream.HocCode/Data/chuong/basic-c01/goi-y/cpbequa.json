@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với a = 7, b = 3, c = 100: đếm xem có bao nhiêu cặp x, y dương thỏa mãn, rồi kiểm tra từng cặp có nguyên tố cùng nhau thật không. Code của em có đếm đúng các cặp mà x hoặc y bằng 1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là điều kiện biên của x và y: cả hai phải là số **nguyên dương** (không được bằng 0). Nhiều bạn cho phép y = 0 hoặc dừng vòng lặp sớm/muộn một đơn vị, nên đếm thừa hoặc thiếu. Ngoài ra, em xem lại cách kiểm tra \"nguyên tố cùng nhau\": có đúng là ước chung lớn nhất bằng 1 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai số nguyên tố cùng nhau khi ước chung lớn nhất (ƯCLN) của chúng là 1. Ví dụ: ƯCLN(12, 18) = 6 nên không nguyên tố cùng nhau; ƯCLN(8, 15) = 1 nên có. Ta tìm ƯCLN bằng thuật toán Euclid: lấy số lớn chia số nhỏ lấy dư, lặp lại đến khi dư bằng 0. Em đã tìm ƯCLN đúng cách chưa, và x, y có cùng là số nguyên dương không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với a, b, c gần 10^5, em thử đếm xem chương trình lặp bao nhiêu lần ở trường hợp lớn nhất. Nếu em thử mọi cặp x, y thì sẽ là bao nhiêu phép kiểm tra, và máy tính làm được khoảng bao nhiêu phép mỗi giây?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là **hai vòng lặp lồng nhau** thử mọi x và mọi y: với c gần 10^5 là khoảng 10^10 phép tính, quá chậm. Em xem trong hai vòng lặp đó, vòng nào thật sự cần thiết? Ngoài ra, em kiểm tra điều kiện dừng của vòng lặp có chắc chắn kết thúc không nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi hai đại lượng ràng buộc nhau, biết một cái thường suy ra được cái kia mà không cần thử. Ví dụ đếm số cặp (u, v) nguyên dương có u × v = 36: chỉ cần thử u, khi đó v chỉ có thể là 36 chia u (nếu chia hết), không phải thử mọi v. Một vòng lặp thay cho hai. Em áp dụng ý tưởng giảm một vòng lặp này được không?"
+ }
+]

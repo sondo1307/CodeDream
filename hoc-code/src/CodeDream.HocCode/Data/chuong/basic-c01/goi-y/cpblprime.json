@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với L = 1 và R = 1 xem: có số nguyên tố nào không, và chương trình in ra gì ở dòng thứ hai? Em cũng thử L = 2, R = 2. Số 1 và số 0 có được coi là số nguyên tố không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là cách kiểm tra số nguyên tố ở các giá trị nhỏ (đặc biệt số 1 và số 2) và cách in khi danh sách rỗng. Ngoài ra đề nói L, R đều từ 1 đến 10^7 nhưng không nói L ≤ R, nên em xem mình đã xử lý trường hợp L > R chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một đại lượng có thể được cho theo thứ tự bất kỳ, ta nên đảo lại cho đúng thứ tự trước khi xử lý. Ví dụ: bài cho hai mốc giờ bất kỳ và hỏi giữa hai mốc có bao nhiêu giờ, nếu mốc đầu lớn hơn thì phải hoán đổi trước. Em đã áp dụng ý này cho L và R chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Ở giới hạn lớn nhất, đoạn [L, R] dài tới 10^7 số. Nếu với mỗi số em kiểm tra bằng cách thử chia cho rất nhiều số khác thì tổng số phép tính là bao nhiêu? Em ước lượng xem có kịp trong vài giây không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm nhất thường là vòng lặp kiểm tra từng số một cách độc lập, mỗi số lại có một vòng lặp chia thử bên trong. Với 10^7 số thì rất nặng. Ngoài ra, in từng số bằng một lệnh in riêng cũng làm chậm. Em xem mình đang làm vậy ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi cần xét nhiều số liên tiếp cùng một tính chất, ta có thể đánh dấu loại bỏ hàng loạt thay vì kiểm tra riêng lẻ. Ví dụ: để tìm các số không chia hết cho 3 trong 1..30, ta gạch luôn cả dãy 3, 6, 9, ... một lượt. Em thử nghĩ cách dùng ý tưởng gạch hàng loạt này cho số nguyên tố."
+ }
+]

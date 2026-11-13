@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với N = 1 (chỉ có t) và với N = 2 mà r nhỏ hơn t[1] + t[2], rồi lại với r lớn hơn. Khi nào nên nhờ mua hộ? Nếu N = 1 thì dòng thứ hai in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai: chọn tham lam (cứ r[i] nhỏ hơn t[i] + t[i+1] thì ghép) không đúng vì một người chỉ được ghép với một người, các cặp không được chồng lên nhau. Ngoài ra danh sách người rời hàng và trường hợp không ai rời (in 0) hay bị sai định dạng. Em kiểm tra nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi chọn tham lam bị sai, ta dùng **quy hoạch động**: giải các bài toán nhỏ trước rồi dùng lại kết quả. Ví dụ khác: đổi 6 nghìn bằng ít tờ nhất với các tờ 1, 3, 4 nghìn: tham lam lấy 4 + 1 + 1 (3 tờ), nhưng 3 + 3 chỉ 2 tờ. Số tờ ít nhất cho 6 nghìn tính từ kết quả đã có của 5, 3 và 2 nghìn. Ở bài của em, bài toán nhỏ hơn có thể là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tới 2000. Nếu em thử mọi cách chọn cặp ghép (mỗi người có hai lựa chọn) thì số cách là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Thử mọi tập các cặp ghép có thể lên tới 2^2000 trường hợp, quá lớn. Em xem có đang dùng đệ quy thử tất cả không? Với N = 2000, chỉ cần khoảng N bước hoặc N^2 = 4*10^6 là đủ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Đệ quy không lưu kết quả sẽ tính lại cùng một bài toán con rất nhiều lần: ví dụ tính Fibonacci thứ 40 bằng đệ quy thuần cần hàng trăm triệu lần gọi, còn lưu lại từng kết quả thì chỉ cần khoảng 40 bước. Em xem chương trình của em có đang giải lại những bài toán con giống nhau không, và có thể lưu chúng lại không?"
+ }
+]

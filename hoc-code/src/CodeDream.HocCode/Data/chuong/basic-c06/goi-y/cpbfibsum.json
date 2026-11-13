@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay N = 2, N = 3 và N = 21. Với N = 21 (chính là một số Fibonacci), ví dụ trong đề in ra gì, có phải chỉ một số không? Còn N = 3 thì nên tách thế nào để các số hạng khác nhau? Chương trình của em in đúng các trường hợp này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "N có tới 100 chữ số, kiểu số nguyên thông thường không chứa nổi, em kiểm tra xem đã dùng số lớn chưa? Ngoài ra, các số hạng phải đôi một khác nhau (số 1 chỉ dùng một lần) và in từ nhỏ đến lớn. Em đã chú ý đến trường hợp N là số Fibonacci chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đổi tiền, ta thường lấy tờ lớn nhất không vượt quá số tiền rồi lặp lại với phần còn lại. Ví dụ đổi 87 nghìn bằng các tờ 50, 20, 10, 5, 2, 1: lấy 50, còn 37; lấy 20, còn 17; lấy 10... Em thử nghĩ vì sao cách này có thể cho số tờ ít nhất, và nó có đúng với dãy Fibonacci không nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số Fibonacci nhỏ hơn 10^100 chỉ khoảng 480 số. Nếu em tính từng số bằng cách gọi đệ quy từ đầu thì số phép tính có thể lớn đến mức nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có thể em tính số Fibonacci thứ k bằng cách gọi lại chính nó cho hai số trước, nên tính lặp đi lặp lại cùng một giá trị rất nhiều lần. Em xem đã lưu lại các số đã tính chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi một giá trị cần dùng lại nhiều lần, hãy lưu lại. Ví dụ tính lũy thừa của 2: 2, 4, 8, 16, ... mỗi số chỉ cần nhân đôi số trước, không tính lại từ đầu. Em thử sinh dãy Fibonacci bằng cách cộng hai số liền trước và lưu vào danh sách nhé!"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với N = 10 và P = 4 xem: 4^M là ước của 10! thì M lớn nhất là bao nhiêu? Em có chắc kết quả code của em in ra khớp không? Và em đã xử lý trường hợp P không phải số nguyên tố chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là cách em xử lý khi P là hợp số (như 4, 12, 30...). Nếu chỉ đếm số lần P chia hết các thừa số của N! theo kiểu 'P là một số duy nhất' thì dễ sai, vì P có thể gồm nhiều thừa số nguyên tố với số mũ khác nhau. Em kiểm tra phần này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm chính: mỗi số phân tích được thành tích các thừa số nguyên tố, và chia hết cho một hợp số nghĩa là chứa đủ **từng** thừa số của nó. Ví dụ bài khác: 12 = 2^2 × 3, nên một số chia hết cho 12 khi nó chia hết cho cả 4 và 3; số 30 chia hết cho 3 nhưng không chia hết cho 4, nên không chia hết cho 12. Em nghĩ ý này áp dụng thế nào khi P là hợp số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N, P tới 30000, nếu em tính N! thật sự rồi chia dần cho P thì chương trình làm bao nhiêu phép tính, và số đó lớn cỡ nào? Em ước lượng xem N! có bao nhiêu chữ số nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm (hoặc tràn bộ nhớ) rất có thể là việc nhân hết 1×2×...×N thành một số khổng lồ rồi lặp chia cho P nhiều lần. Em nghĩ có cần biết cả giá trị N! không, hay chỉ cần biết 'N! chứa bao nhiêu thừa số nguyên tố nào đó'?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhiều bài đếm không cần duyệt từng số. Ví dụ bài khác: từ 1 đến 100 có bao nhiêu số chia hết cho 7? Không cần thử 100 số, chỉ cần chia nguyên 100 cho 7 được 14. Em nghĩ xem: N! là tích của các số từ 1 đến N, vậy có thể dùng kiểu đếm này để biết N! chứa bao nhiêu thừa số nguyên tố nào đó mà không cần tính ra N! không? Những số chứa thừa số đó nhiều lần thì sao?"
+ }
+]

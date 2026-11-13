@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử t và h có 100 chữ số, ví dụ t = 10^100 và h = 10^100 - 2. Chương trình của em in đúng không? Em lưu ý rằng kiểu số nguyên thường chỉ chứa được khoảng 18 chữ số, còn đề cho số tới 101 chữ số. Em đã lưu số như thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là kiểu dữ liệu. Số tới 10^100 không nằm vừa kiểu số nguyên 64 bit, và kiểu số thực sẽ làm mất các chữ số cuối. Tùy ngôn ngữ, em cần kiểu số lớn có sẵn, hoặc tự cộng trừ chia từng chữ số trên chuỗi. Em đang dùng kiểu nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi số quá lớn so với kiểu có sẵn, ta xử lý chữ số như cộng viết tay trên giấy: lưu số dưới dạng chuỗi hoặc danh sách chữ số, rồi cộng từ chữ số hàng đơn vị, nhớ sang hàng kế. Ví dụ 999 + 1: 9 + 1 = 10 viết 0 nhớ 1, và cứ thế. Nhiều ngôn ngữ có sẵn kiểu số lớn (như BigInteger). Em kiểm tra ngôn ngữ của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đây là bài có số chữ số tối đa chỉ khoảng 100, không có vòng lặp theo giá trị. Nếu chương trình của em chạy rất lâu hoặc không dừng, em thử xem có đang lặp theo giá trị của t (như thử từng cặp a, b) không? Cách đó cần bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm là thử mọi cặp a, b có tổng bằng t. Với t cỡ 10^100 thì số cặp là con số khổng lồ, không máy nào chạy kịp. Em xem có cần thử không, hay chỉ cần dùng hai điều kiện đã cho để tính trực tiếp?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với số lớn, thời gian phụ thuộc vào **số chữ số** (khoảng 100) chứ không phải độ lớn của giá trị. Ví dụ: muốn biết 10^100 + 6 có chia hết cho 2 không, đếm thử từng giá trị là vô vọng, nhưng nhìn chữ số cuối là biết ngay. Vì vậy với số lớn, ta tìm cách đi thẳng tới đáp án bằng vài phép tính trên chữ số thay vì thử. Em xem các dữ kiện của đề có cho phép làm vậy không?"
+ }
+]

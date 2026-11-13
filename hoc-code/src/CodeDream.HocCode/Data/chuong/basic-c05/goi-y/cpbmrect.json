@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bảng 1×1 chứa số −7, và bảng 2×2 toàn số âm. Hình chữ nhật con tốt nhất là gì, có bắt buộc phải có ít nhất một ô không? Code của em in đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm dễ sai: bảng có nhiều số âm thì đáp án có thể chỉ là một ô duy nhất (không được để rỗng với tổng 0). Ngoài ra khi nhiều hình có cùng tổng, đề yêu cầu chọn theo dòng, cột nhỏ nhất, và 4 số in ra là dòng trên, cột trái, dòng dưới, cột phải. Em kiểm tra tổng ban đầu của \"tốt nhất\" có đặt quá nhỏ chưa, và thứ tự in đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi tìm giá trị lớn nhất, giá trị khởi tạo rất quan trọng. Ví dụ tìm nhiệt độ cao nhất trong tuần ở Bắc Cực: −30, −25, −41. Nếu đặt “cao nhất” ban đầu là 0 thì kết quả là 0, một con số không có trong dữ liệu! Ở bài này tổng có thể âm tới khoảng −10^9, nên giá trị khởi tạo phải nhỏ hơn mọi tổng có thể, hoặc lấy chính hình đầu tiên. Khi gặp tổng **bằng** tổng tốt nhất, em có giữ hình tìm được trước không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N ≤ 100. Nếu em chọn 4 biên của hình chữ nhật (khoảng N^4 cách) rồi cộng từng ô bên trong thì tổng số phép là cỡ bao nhiêu? Em thử tính với N = 100."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chọn 4 biên rồi cộng lại từng ô trong hình mất cỡ N^6 phép, tức 10^12 với N = 100, không kịp. Việc cộng lại các ô mà đã từng cộng ở hình trước là chỗ lặp lại đáng ngờ nhất. Em nghĩ cách nào để tính tổng một hình chữ nhật bất kỳ mà không cộng lại từng ô?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nếu cần tổng nhiều đoạn, ta tính trước mảng tổng cộng dồn. Ví dụ dãy 3, 1, 4, 1, 5: cộng dồn là 3, 4, 8, 9, 14; tổng từ vị trí 2 đến 4 là 9 − 3 = 6 (chỉ một phép trừ). Với bảng 2 chiều cũng làm tương tự theo cả dòng và cột. Em thử áp dụng để giảm số phép."
+ }
+]

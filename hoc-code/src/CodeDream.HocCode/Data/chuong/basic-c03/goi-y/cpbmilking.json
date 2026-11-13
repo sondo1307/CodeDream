@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1, a = 5: kết quả là bao nhiêu? Rồi thử n = 3 với sản lượng 1 1 1: sau khi vắt con đầu tiên thì hai con còn lại còn bao nhiêu sữa? Sản lượng có thể xuống dưới 0 không, và lúc đó con bò đó đóng góp bao nhiêu lít?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **thứ tự vắt** và cách xử lý khi sản lượng bị giảm quá nhiều. Một con bò không thể cho ít hơn 0 lít sữa; nếu em cộng cả số âm vào tổng thì đáp án sẽ bị thấp hơn thực tế. Ngoài ra em đã thử xem vắt con nhiều sữa trước hay sau thì có lợi hơn chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi thứ tự ảnh hưởng đến kết quả, một cách hay là so sánh **hai phần tử đứng cạnh nhau**: đổi chỗ chúng thì tổng tốt hơn hay tệ hơn? Ví dụ bài khác: hai bạn xếp hàng nộp bài, bạn A mất 5 phút, bạn B mất 1 phút; để tổng thời gian chờ ít nhất thì ai nên đứng trước? Em thử so sánh như vậy với hai con bò, và nhớ trường hợp sữa giảm xuống tới 0 nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tối đa 100, nếu em thử mọi cách sắp xếp thứ tự vắt thì có bao nhiêu thứ tự? Con số đó lớn cỡ nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình thử tất cả hoán vị của n con bò thì n! quá lớn ngay khi n khoảng 12. Có cách nào chỉ cần quyết định một thứ tự hợp lý duy nhất, thay vì thử mọi thứ tự không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **sắp xếp rồi xử lý theo thứ tự** thay thế cho việc thử mọi khả năng. Ví dụ: bạn có 5 việc, việc nào gấp hơn thì làm trước, chỉ cần xếp theo độ gấp rồi làm lần lượt, không cần thử 120 thứ tự. Em hãy tự so sánh hai con bò đứng cạnh nhau để tìm tiêu chí sắp xếp cho bài này nhé?"
+ }
+]

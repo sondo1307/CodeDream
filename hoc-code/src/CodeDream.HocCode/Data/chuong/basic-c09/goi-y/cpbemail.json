@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay dãy chủ đề `1 2 1 2 1`: cần ít nhất mấy thao tác? Nếu chỉ đếm số nhóm cùng chủ đề đang liền nhau thì được mấy? Còn dãy `5 5 5` thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là cách chọn thứ tự chuyển: chỉ đếm số nhóm liền nhau, hoặc luôn chuyển theo một kiểu cố định (nhóm ngắn nhất, nhóm đầu tiên...) thường không tối ưu, vì chuyển một đoạn có thể làm hai phần khác ghép lại với nhau. Ngoài ra, ví dụ cho thấy N và dãy có thể nằm trên cùng một dòng: em có đọc dữ liệu theo từng số không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: ghép các đống sỏi liền kề, chi phí mỗi lần là tổng hai đống được ghép. Với đống 1, 2, 3: ghép (1, 2) trước tốn 3 + 6 = 9, ghép (2, 3) trước tốn 5 + 6 = 11. Đáp án của cả dãy được ghép từ đáp án của các đoạn con ngắn hơn, nên ta tính đoạn ngắn trước rồi tới đoạn dài. Em nghĩ xem bài của em có thể chia nhỏ theo các đoạn như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N = 50, số thứ tự chuyển có thể lên tới cỡ 50! ≈ 3·10^64. Nếu chương trình thử mọi thứ tự, hoặc mọi cách chọn đoạn để chuyển trước, thì cần bao nhiêu bước? Em thử ước lượng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là đệ quy: chuyển thử một đoạn rồi gọi tiếp trên dãy còn lại mà không ghi nhớ. Cùng một dãy còn lại xuất hiện ở rất nhiều nhánh khác nhau. Em thử với một dãy dài 10 xem có trạng thái nào bị tính lại nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động lưu kết quả cho từng phần nhỏ để không tính lại. Ví dụ bài ghép đống sỏi: thay vì thử mọi thứ tự ghép, ta lưu đáp án cho từng đoạn liên tiếp; n đống chỉ có khoảng n²/2 đoạn, mỗi đoạn xét tối đa n cách chia, nên với n = 50 chỉ khoảng 10^5 phép tính. Em thử nghĩ xem bài em nên lưu kết quả theo đơn vị nào?"
+ }
+]

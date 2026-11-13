@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1, n = 2 và n = 28. Với n = 1, tổng các ước (trừ chính nó) bằng bao nhiêu và chương trình in gì? Số 28 có là số hoàn hảo không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là cách tính tổng ước: đề nói trừ chính nó, nên nếu em cộng cả n vào tổng thì sẽ sai. Ngoài ra số 1 là trường hợp đặc biệt vì ước duy nhất của nó là chính nó. Em kiểm tra xem tổng ước của em có đang cộng thừa hoặc thiếu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ước của 12 gồm 1, 2, 3, 4, 6 và chính nó là 12. Ước đến từng cặp: 1 đi với 12, 2 đi với 6, 3 đi với 4. Để tìm tất cả ước, ta chỉ cần thử các số nhỏ rồi suy ra cặp của nó, và nhớ khi hai ước bằng nhau (như 3 và 3 của 9) không được cộng hai lần. Em thử với 36."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^6, em thử chia n cho bao nhiêu số? Nếu mỗi lần em lại duyệt từ 1 đến n thì bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Duyệt từ 1 đến n chỉ chạy 10^6 lần nên một lần vẫn ổn. Nhưng nếu em lặp trong một vòng lặp khác hoặc tính lại nhiều lần thì sẽ chậm. Ngoài ra, vòng lặp không cập nhật biến đếm sẽ chạy mãi. Em xem có phần nào như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ước luôn đến theo cặp, nên ta chỉ cần thử các số tới căn bậc hai của n. Ví dụ: tìm ước của 100, chỉ thử các số từ 1 tới 10, mỗi lần tìm được một ước d thì có thêm 100 chia d. Cách này nhanh hơn rất nhiều. Em thử áp dụng cho bài của mình."
+ }
+]

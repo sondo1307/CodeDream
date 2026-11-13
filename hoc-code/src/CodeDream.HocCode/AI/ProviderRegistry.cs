@@ -4,32 +4,34 @@ public interface IProviderRegistry
 {
     /// <summary>Nhà cung cấp theo tên; chưa có API key thì trả model chế độ thử.</summary>
     IModelProvider Lay(string ten);
+    /// <summary>Nhà cung cấp này đã có ít nhất một API key chưa.</summary>
+    bool CoKey(string ten);
 }
 
 /// <summary>
-/// Đọc "AI:NhaCungCap" trong cấu hình. API key lấy từ ApiKeys trong cấu hình
-/// hoặc biến môi trường &lt;TEN&gt;_API_KEYS (nhiều key cách nhau bằng dấu phẩy),
-/// ví dụ GEMINI_API_KEYS=key1,key2.
+/// Đọc "AI:NhaCungCap" trong cấu hình. API key gộp từ ba nơi:
+/// file api-keys.json, ApiKeys trong appsettings, và biến môi trường &lt;TEN&gt;_API_KEYS
+/// (nhiều key cách nhau bằng dấu phẩy).
 /// </summary>
 public sealed class ProviderRegistry : IProviderRegistry
 {
     readonly Dictionary<string, IModelProvider> _providers = new(StringComparer.OrdinalIgnoreCase);
-    readonly ILogger<ProviderRegistry> _log;
+    readonly HashSet<string> _coKey = new(StringComparer.OrdinalIgnoreCase);
 
-    public ProviderRegistry(IConfiguration config, IHttpClientFactory httpFactory, ILogger<ProviderRegistry> log)
+    public ProviderRegistry(IConfiguration config, IHttpClientFactory httpFactory, ApiKeyFile fileKey, ILogger<ProviderRegistry> log)
     {
-        _log = log;
         var dsCauHinh = config.GetSection("AI:NhaCungCap").Get<Dictionary<string, NhaCungCapOptions>>() ?? [];
         foreach (var (ten, opt) in dsCauHinh)
         {
-            var keys = opt.ApiKeys.Concat(KeyTuMoiTruong(ten)).Where(k => !string.IsNullOrWhiteSpace(k)).Distinct().ToList();
-            if (opt.Loai != "mock" && keys.Count == 0)
+            var keys = fileKey.KeyCua(ten).Concat(opt.ApiKeys).Concat(KeyTuMoiTruong(ten))
+                .Where(k => !string.IsNullOrWhiteSpace(k)).Distinct().ToList();
+            if (opt.Loai == "mock" || keys.Count == 0)
             {
-                _log.LogWarning("Nhà cung cấp {Ten} chưa có API key: dùng model chế độ thử.", ten);
                 _providers[ten] = new MockProvider(ten);
                 continue;
             }
 
+            _coKey.Add(ten);
             var pool = new KeyPool(keys);
             var http = httpFactory.CreateClient("ai");
             _providers[ten] = opt.Loai switch
@@ -37,10 +39,9 @@ public sealed class ProviderRegistry : IProviderRegistry
                 "gemini" => new GeminiProvider(ten, http, opt, pool),
                 "anthropic" => new ClaudeProvider(ten, opt, pool),
                 "openai" => new OpenAiCompatProvider(ten, http, opt, pool),
-                "mock" => new MockProvider(ten),
                 _ => throw new InvalidOperationException($"Loại nhà cung cấp không hỗ trợ: {opt.Loai}"),
             };
-            _log.LogInformation("Nhà cung cấp {Ten} ({Loai}) với {SoKey} API key.", ten, opt.Loai, keys.Count);
+            log.LogInformation("Nhà cung cấp {Ten} ({Loai}) với {SoKey} API key.", ten, opt.Loai, keys.Count);
         }
     }
 
@@ -50,4 +51,6 @@ public sealed class ProviderRegistry : IProviderRegistry
 
     public IModelProvider Lay(string ten) =>
         _providers.TryGetValue(ten, out var p) ? p : throw new InvalidOperationException($"Chưa cấu hình nhà cung cấp '{ten}' trong AI:NhaCungCap.");
+
+    public bool CoKey(string ten) => _coKey.Contains(ten);
 }

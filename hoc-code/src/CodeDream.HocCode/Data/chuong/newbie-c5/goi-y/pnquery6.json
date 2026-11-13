@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với truy vấn chỉ một ô (x = u và y = v) và truy vấn tăng cho cả bảng xem kết quả có đúng không? Các số trong bảng có thể âm, em đã xử lý chưa khi tìm giá trị lớn nhất?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **chỉ số của hình chữ nhật** (từ x đến u, từ y đến v, đều bao gồm cả hai đầu) và **giá trị khởi đầu khi tìm lớn nhất**: nếu em đặt ban đầu bằng 0 thì khi toàn bộ số âm sẽ sai. Ngoài ra giá trị sau nhiều lần tăng có thể vượt kiểu số nguyên 32 bit. Em kiểm tra lại?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Lỗi hay gặp với đoạn **tính cả hai đầu** là đếm thiếu hoặc thừa một. Ví dụ khác: các ghế trong rạp từ số 3 đến số 7 có bao nhiêu ghế? Không phải 7 − 3 = 4 mà là 5 ghế. Nếu ngôn ngữ của em đánh chỉ số từ 0, thì hàng số x trong đề nằm ở chỉ số mấy? Em kiểm tra hàng u và cột v có được xét đến không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "m, n, q chỉ tới 100. Mỗi truy vấn duyệt tối đa 10^4 ô, tổng 10^6 phép tính, rất nhanh. Nếu chương trình chạy mãi, em có đọc đủ số truy vấn không và vòng lặp có đúng điều kiện dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chạy mãi là **đọc dữ liệu** theo kiểu sai: truy vấn dạng 1 có 6 số, dạng 2 chỉ có 5 số, nếu em đọc luôn 6 số cho dạng 2 thì sẽ chờ dữ liệu không có. Em kiểm tra cách đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi mỗi dòng có độ dài khác nhau tùy loại, ta đọc số đầu tiên (loại) rồi quyết định đọc thêm bao nhiêu số. Ví dụ: loại 1 có thêm 2 số, loại 2 có thêm 1 số. Ta đọc loại trước rồi mới biết đọc tiếp bao nhiêu. Em xem chương trình của em đã đọc đúng số lượng cho mỗi loại chưa?"
+ }
+]

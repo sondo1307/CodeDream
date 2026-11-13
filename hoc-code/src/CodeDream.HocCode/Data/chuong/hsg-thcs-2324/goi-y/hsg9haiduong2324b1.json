@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với a = 3 và b = 10. Nếu chọn c = 3 thì ba cạnh là 3, 3, 10: có dựng được tam giác không? Còn nếu chọn c = 10 thì sao? Em thử so sánh hai trường hợp này nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: ba cạnh phải thỏa bất đẳng thức tam giác (tổng hai cạnh nhỏ phải lớn hơn cạnh lớn nhất) thì mới dựng được. Em kiểm tra xem code có chỉ chọn c bằng a hoặc b một cách tùy tiện mà chưa xét điều kiện này và chưa so sánh diện tích các cách chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn so sánh hai tam giác, em có thể tính diện tích bằng chiều cao. Ví dụ bài khác: mảnh vườn hình tam giác cân có hai cạnh bên 5 m và đáy 6 m; chiều cao hạ từ đỉnh xuống đáy là √(5² − 3²) = 4 m, nên diện tích là 6 × 4 : 2 = 12 m². Em thử dùng cách này tính diện tích của cả hai cách chọn c (khi cả hai đều dựng được) rồi so sánh nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc hai số rồi in một số. Chương trình em chạy mãi không kết thúc thì có thể đang chờ nhập thêm dữ liệu không có. Em kiểm tra xem code đọc đúng hai số a và b chưa, có đọc thừa số nào không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ gây treo là đọc dữ liệu nhiều hơn số đã cho, hoặc đọc theo từng dòng trong khi hai số nằm cùng một dòng, hoặc vòng lặp thử c mà điều kiện dừng không bao giờ đúng. Em xem code có vòng lặp nào có thể không dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp chỉ dừng khi điều kiện dừng sai. Ví dụ: khi đếm từ 1 đến 10 bằng vòng lặp while, nếu quên tăng biến đếm thì chương trình chạy mãi. Em kiểm tra biến điều khiển của em có thay đổi sau mỗi vòng không? Với bài này thật ra không cần vòng lặp lớn."
+ }
+]

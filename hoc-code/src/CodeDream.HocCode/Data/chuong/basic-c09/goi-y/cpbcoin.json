@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử số tiền 1 và số tiền 4. Có bao nhiêu cách trả, ít đồng xu nhất là mấy, và phải in ra những dòng nào? Code của em in đúng định dạng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần này có hai việc khác nhau: đếm **số cách** trả (mọi tổ hợp) và tìm **cách ít xu nhất**, rồi còn in cách trả cụ thể theo mệnh giá tăng dần. Em kiểm tra xem hai kết quả đầu có bị lẫn nhau không, và khi đếm cách có coi (1+4) và (4+1) là hai cách khác nhau không (đề coi là một)?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy hoạch động lưu kết quả bài toán nhỏ để dùng cho bài toán lớn. Ví dụ bài khác: đếm số cách leo cầu thang 5 bậc, mỗi bước 1 hoặc 2 bậc: số cách tới bậc 5 dựa vào số cách tới bậc 4 và bậc 3. Nhưng bài cầu thang coi thứ tự bước là khác nhau, còn bài của em thì không. Em nghĩ bảng của em cần lưu gì, và làm sao để mỗi tổ hợp xu chỉ được đếm một lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số tiền tối đa chỉ 666 và có 20 loại xu. Nếu em liệt kê mọi cách bằng đệ quy thử hết, thì số cách tăng thế nào? Có thể rất lớn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là dùng đệ quy thử từng cách trả mà không nhớ kết quả (các bài toán con bị tính lại rất nhiều lần), số cách tăng rất nhanh. Em nghĩ có cách lưu lại kết quả của từng số tiền nhỏ hơn rồi dùng lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động tránh tính lại: lưu f[s] cho từng tổng s, và dùng lại kết quả nhỏ hơn. Ví dụ tính số Fibonacci thứ 40 bằng đệ quy thuần thì lặp lại hàng triệu lần, nhưng nếu lưu từng giá trị từ nhỏ lên lớn thì chỉ 40 bước. Em thử áp dụng cho số cách và số xu ít nhất."
+ }
+]

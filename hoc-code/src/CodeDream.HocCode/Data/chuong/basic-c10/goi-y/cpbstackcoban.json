@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy có các số bằng nhau như 4 4 4 và dãy tăng dần 1 2 3. Với số bằng nhau, đề cho phép mở rộng (≥) hay dừng lại? Kết quả hai dòng của em là gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem: điều kiện là các phần tử **lớn hơn hoặc bằng** a[k], nên khi bằng nhau vẫn mở rộng; chỉ số tính từ 1; nếu không có phần tử nhỏ hơn ở bên trái thì đáp án là 1, bên phải là n. Em có trả về vị trí **bị chặn** thay vì vị trí cuối của đoạn mở rộng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm cần nắm là **vị trí cuối cùng còn thỏa** khác với **vị trí đầu tiên vi phạm**. Ví dụ: em đi dọc con đường có các cột mốc 1..10 và phải dừng trước vũng nước sâu đầu tiên; nếu vũng nước ở cột 7 thì em đứng ở cột 6, còn nếu không có vũng nào thì em đi tới cột 10. Nước nông đúng bằng mức cho phép vẫn đi được. Em kiểm tra code có lệch một vị trí ở chỗ này không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 5×10^5 và dãy tăng dần, nếu mỗi phần tử em dò ngược lại từng phần tử bên cạnh đến khi gặp số nhỏ hơn thì tổng số phép là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Dò từng phần tử sang hai bên có thể mất n phép mỗi lần, tổng cỡ n²/2 ≈ 10^11 phép ở dãy tăng hoặc giảm dần. Ngoài ra, đọc/in 5×10^5 số cũng cần dùng cách đọc ghi nhanh. Em xem phần nào thủ phạm?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhiều phần tử đã bị \"loại\" thì không cần xét lại. **Ngăn xếp đơn điệu**: mỗi phần tử vào chồng đúng một lần và ra chồng nhiều nhất một lần, nên tổng chỉ cỡ 2n phép (độ phức tạp trung bình hằng số). Giống người xếp hàng, ai bị che hẳn thì không cần xét nữa. Em thử áp dụng cho cả hai chiều?"
+ }
+]

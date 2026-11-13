@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1 và n = 3 xem bảng em in ra có đúng không? Mỗi dòng i có bao nhiêu số, và số cuối của dòng i là số nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **số lượng số ở mỗi dòng** và **số bắt đầu**: dòng i bắt đầu từ i, và dòng 1 chỉ có 1 số, dòng 2 có 2 số... Một lỗi hay gặp là in dư một dấu cách cuối dòng hoặc không xuống dòng đúng chỗ. Em kiểm tra lại số lượng và định dạng nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: in hình tam giác có dòng i gồm 2·i − 1 dấu '#'. Ở đây số lần lặp của vòng trong **phụ thuộc vào biến của vòng ngoài**. Để làm đúng, ta lập bảng nhỏ \"dòng – bắt đầu từ đâu – có bao nhiêu phần tử\" trước khi viết code. Em thử lập bảng như vậy cho bài của em với n = 4, nhìn vào ví dụ của đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 1000, bảng có khoảng 10^6 số. Nếu chương trình chạy lâu hoặc không dừng, hai vòng lặp của em có điều kiện kết thúc đúng không? Cả hai vòng có tăng biến chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể không dừng hoặc chậm là **vòng lặp trong quên tăng biến** hoặc **dùng cùng một biến cho cả hai vòng lặp**, làm vòng ngoài bị phá. Ngoài ra in từng số một bằng lệnh in chậm cũng tốn thời gian nếu dữ liệu lớn. Em kiểm tra không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hai vòng lặp lồng nhau cần **biến riêng** cho mỗi vòng. Ví dụ in tam giác sao: dòng i có i dấu sao. Vòng ngoài biến i từ 1 đến n, vòng trong biến j từ 1 đến i. Nếu dùng chung một biến, vòng trong làm hỏng vòng ngoài. Khi in nhiều số, ta cũng nên gom thành một chuỗi cho mỗi dòng rồi in một lần. Em thử xem?"
+ }
+]

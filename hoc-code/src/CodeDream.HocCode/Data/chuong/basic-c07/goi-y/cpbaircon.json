@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với 1 phòng cần công suất 5 và các điều hòa: (công suất 10, giá 7), (công suất 6, giá 9), (công suất 3, giá 1). Em chọn loại nào? Em để ý điều hòa phải có công suất không bé hơn yêu cầu."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là chỉ chọn điều hòa có công suất **đúng bằng** a[i], hoặc chọn loại công suất nhỏ nhất đủ dùng chứ không phải loại **rẻ nhất** trong các loại đủ dùng. Một điều hòa công suất cao hơn có thể rẻ hơn. Ngoài ra, nhiều model có thể có cùng công suất, em đã lấy giá nhỏ nhất chưa? Tổng tiền cũng có thể lớn nên dùng kiểu số 64 bit."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi lựa chọn \"thừa\" vẫn được chấp nhận, lựa chọn tốt nhất chưa chắc là cái vừa khít. Ví dụ bài khác: cần hộp đựng 7 cái bánh; hộp 8 chỗ giá 20 nghìn, hộp 12 chỗ đang khuyến mãi 15 nghìn, thì hộp to lại rẻ hơn. Em kiểm tra xem chương trình của em có xét hết mọi loại điều hòa đủ công suất, kể cả loại rất lớn, rồi mới chọn giá nhỏ nhất không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n và m đều tới 50000, nếu mỗi phòng em duyệt qua tất cả m model, thì tổng số phép so sánh là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là với mỗi phòng lại duyệt hết m model, tức n × m = 2,5 × 10^9 phép. Để ý là công suất yêu cầu chỉ từ 1 đến 1000, nhỏ hơn rất nhiều so với n. Nhiều phòng có cùng mức yêu cầu thì chương trình của em có đang làm lại cùng một việc nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật của chương là **sắp xếp rồi tìm kiếm nhị phân**. Ví dụ bài khác: điểm thi của 1 triệu bạn đã sắp xếp tăng dần, muốn biết bạn đầu tiên đạt từ 8 điểm trở lên đứng ở đâu, ta chia đôi khoảng tìm mỗi lần, chỉ khoảng 20 bước thay vì 1 triệu bước. Ngoài ra khi giá trị hỏi chỉ có 1000 khả năng, có thể trả lời sẵn cho từng khả năng rồi tra lại. Em thấy cách nào hợp với bài này?"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "cpbproduct",
+ "tieuDe": "Dây chuyền sản xuất",
+ "moTaNgan": "Ở đầu ra của một dây chuyền sản xuất trong nhà máy có một máy xếp tự động. Sau khi kết thúc việc gia công t…",
+ "nhomTuoi": "",
+ "deBai": "Ở đầu ra của một dây chuyền sản xuất trong nhà máy có một máy xếp tự động. Sau khi kết thúc việc gia công trên dây chuyền, các sản phẩm sẽ được xếp vào các hộp có cùng dung lượng M.\n\nSản phẩm rời khỏi dây chuyền được xếp vào hộp đang mở (khi bắt đầu ca làm việc có một hộp rỗng được mở sẵn) nếu như dung lượng của hộp còn đủ để chứa sản phẩm. Trong trường hợp ngược lại máy sẽ tự đóng nắp hộp hiện tại, cho xuất xưởng rồi mở một hộp rỗng mới để xếp sản phẩm vào.\n\nTrong một ca làm việc có n sản phẩm đánh số từ 1 đến n theo đúng thứ tự mà chúng rời khỏi dây chuyền. Sản phẩm thứ i có trọng lượng là a[i]. Ban giám đốc nhà máy quy định rằng sản phẩm xuất xưởng của một ca làm việc phải được xếp vào trong không quá k hộp.\n\n**Yêu cầu:** Hãy giúp người quản đốc ca làm việc xác định giá trị M nhỏ nhất sao cho số hộp mà máy tự động cần sử dụng để xếp dãy n sản phẩm xuất xưởng của ca không vượt quá k số cho trước.\n\n### Đầu vào\n\n- Dòng đầu chứa hai số nguyên n và k (1 ≤ k ≤ n ≤ 30000);\n- Dòng thứ i trong n dòng tiếp theo chứa số nguyên dương a[i] (a[i] < 30000).\n\n### Đầu ra\n\nMột số nguyên duy nhất là dung lượng của hộp.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "9 4\n1\n1\n1\n3\n2\n2\n1\n3\n1\n",
+   "mongDoi": "5\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 31,
+ "doKho": 1,
+ "maGoc": "CPBPRODUCT",
+ "soSanh": "token"
+}

@@ -1,0 +1,24 @@
+{
+ "id": "pnelectric",
+ "tieuDe": "Tính tiền điện",
+ "moTaNgan": "Tính tiền điện cho hộ dân tiêu thụ n kWh trong tháng, biết:",
+ "nhomTuoi": "",
+ "deBai": "Tính tiền điện cho hộ dân tiêu thụ n kWh trong tháng, biết:\n\n- Bậc 1: Nếu tiêu thụ ≤ 50 kWh: Giá 1678 VNĐ/kWh;\n- Bậc 2: Từ số điện thứ 51 → 100 kWh: Giá 1734 VNĐ/kWh;\n- Bậc 3: Từ số điện thứ 101 → 200 kWh: Giá 2014 VNĐ/kWh;\n- Bậc 4: Từ số điện thứ 201 → 300 kWh: Giá 2536 VNĐ/kWh;\n- Bậc 5: Từ số điện thứ > 300 kWh: Giá 2834 VNĐ/kWh.\n\n### Đầu vào\nNhập vào số nguyên dương n là số kWh mà hộ dân đó đã tiêu thụ trong tháng (0 < n ≤ 1000).\n\n### Đầu ra\nIn ra số tiền mà hộ dân đó phải trả.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "50\n",
+   "mongDoi": "83900\n"
+  },
+  {
+   "dauVao": "150\n",
+   "mongDoi": "271300\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 27,
+ "doKho": 2,
+ "maGoc": "PNELECTRIC",
+ "soSanh": "token"
+}

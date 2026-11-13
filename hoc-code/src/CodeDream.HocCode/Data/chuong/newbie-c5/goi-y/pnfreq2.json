@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy có số 0 và số âm, ví dụ k = 3 với dãy 0 −6 7 9: những số nào chia hết cho k? Số 0 có chia hết cho k không? Số âm thì sao? Em đọc đúng thứ tự: dãy trước rồi mới tới k ở dòng thứ ba chứ?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là số 0 và số âm: số 0 chia hết cho mọi k; với số âm, phép chia lấy dư ở nhiều ngôn ngữ cho kết quả âm (như −7 chia 3 dư −1), nên các điều kiện kiểu 'dư bằng 1' hay 'dư lớn hơn 0' dễ sai. Ngoài ra k nằm ở dòng thứ ba, sau dãy số. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Điều kiện chia hết là dư bằng 0. Ví dụ: −6 chia 3 dư 0, nên −6 chia hết cho 3; còn −7 chia 3 dư −1 (ở nhiều ngôn ngữ), khác 0 nên không chia hết. Số 0 chia hết cho mọi số. Em xem điều kiện kiểm tra của mình có dựa trên dư bằng 0 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em kiểm tra mỗi số bằng một phép chia thì tổng cộng bao nhiêu phép tính? Nếu em duyệt cả mảng cho mỗi phần tử thì sao? Em ước lượng xem có kịp không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là vòng lặp lồng nhau hoặc việc đọc dữ liệu chậm (đọc từng số bằng nhiều lệnh nhỏ). Với n = 10^5 chỉ cần một lượt duyệt. Em xem có vòng lặp nào bên trong vòng lặp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi chỉ cần đếm số phần tử thỏa điều kiện, một lượt duyệt là đủ, mỗi phần tử chỉ xét một lần. Ví dụ: đếm số bạn trong lớp cao hơn 1m5, ta hỏi từng bạn một lần và cộng vào biến đếm, không cần so sánh từng cặp bạn. Em thử áp dụng."
+ }
+]

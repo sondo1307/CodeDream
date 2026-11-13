@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chuỗi \"   hello    world  \" (nhiều dấu cách ở đầu, giữa và cuối): chương trình của em in ra gì? Có dòng trống nào xuất hiện không? Nếu chuỗi chỉ gồm các dấu cách thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi nhất là **các dấu cách thừa**: nếu tách từ bằng cách cứ gặp một dấu cách là xuống dòng thì sẽ ra các dòng trống ở giữa, ở đầu và ở cuối. Ngoài ra khi đọc chuỗi có dấu cách, lệnh đọc từng từ sẽ chỉ lấy một từ, cần đọc cả dòng. Em kiểm tra hai điểm này nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Có thể xử lý chuỗi bằng cách nhớ 'trạng thái': ký tự ngay trước thuộc loại gì. Ví dụ bài khác: đếm số nhóm chữ số liền nhau trong 'ab12c345d6': một nhóm mới bắt đầu khi gặp chữ số mà ký tự ngay trước nó không phải chữ số, nên có 3 nhóm. Em thử nghĩ: trong bài của em, một từ bắt đầu và kết thúc ở đâu, và lúc nào mới cần xuống dòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tối đa 1000 ký tự nên chương trình phải rất nhanh. Em kiểm tra các vòng lặp có điểm dừng rõ ràng, và việc đọc dữ liệu chỉ đọc một dòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chương trình chạy mãi thường do vòng lặp qua chuỗi không tăng vị trí khi gặp dấu cách (ví dụ cứ \"bỏ qua dấu cách\" mà không tiến lên). Em kiểm tra mỗi nhánh của vòng lặp đều làm vị trí tiến lên."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi duyệt chuỗi, mỗi nhánh xử lý đều phải làm **vị trí tiến lên** ít nhất một bước, nếu không vòng lặp sẽ chạy mãi. Ví dụ: bỏ qua các dấu cách ở đầu chuỗi \"  ab\": vòng lặp \"khi ký tự hiện tại là dấu cách thì tăng vị trí\". Em kiểm tra các vòng lặp bỏ qua dấu cách của em."
+ }
+]

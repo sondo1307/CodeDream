@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 2 với a = 1 1 và b = 1 1: có bao nhiêu cặp tốt? Rồi thử khi hai tổng bằng nhau thì có được tính là tốt không? Chương trình em đếm cặp (i, j) và (j, i) có bị đếm hai lần không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ cần cẩn thận là **dấu bất đẳng thức chặt** (>) và việc đếm một cặp đúng một lần. Số cặp có thể tới khoảng 2 × 10^10, vượt kiểu số nguyên 32 bit, nên biến đếm phải là kiểu 64 bit như `long long` / `long`. Em kiểm tra kiểu của biến đếm và dấu so sánh nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi điều kiện trộn lẫn dữ liệu của hai phần tử, mẹo hay là **chuyển vế** để gom mọi thứ của cùng một phần tử về một chỗ. Ví dụ bài khác: đếm cặp i < j có x[j] − x[i] = j − i; chuyển vế thành x[j] − j = x[i] − i, mỗi phần tử chỉ còn một con số riêng để so sánh. Em thử chuyển vế điều kiện của bài này xem mỗi chủ đề còn lại đại lượng gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 2 × 10^5, nếu em kiểm tra mọi cặp (i, j) thì có khoảng bao nhiêu cặp? Máy tính làm được khoảng bao nhiêu phép trong một giây?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau trên n = 2 × 10^5 là khoảng 2 × 10^10 phép, quá chậm. Chỗ cần thay là việc xét từng cặp một. Em thử nghĩ: thứ tự ban đầu của các chủ đề có thực sự quan trọng với việc đếm số cặp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Sau khi sắp xếp, nhiều câu hỏi đếm trở nên nhanh nhờ tìm kiếm nhị phân hoặc hai con trỏ. Ví dụ bài khác: đếm số cặp bạn có chiều cao chênh nhau không quá 5 cm: sắp xếp chiều cao, với mỗi bạn thì các bạn đứng sau chênh không quá 5 cm nằm liền một đoạn, tìm đầu mút đoạn đó bằng nhị phân. Sau khi biến đổi điều kiện, bài của em có tính chất 'liền một đoạn' tương tự không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 2, k = 3: một lữ đoàn có bao nhiêu người? Em thử tính từng cấp từ người lên tiểu đội, trung đội, ... Rồi hãy thử với k = 1000, kết quả có ra số rất lớn không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là **kích thước của kết quả**: k lên đến 1000 và có nhiều cấp lồng nhau, nên số người rất lớn, vượt xa 2 tỉ của kiểu số nguyên 32 bit. Em kiểm tra xem biến chứa kết quả đã đủ lớn chưa (kiểu số nguyên 64 bit như long long / long)? Cũng nhớ lại em đã nhân k đủ số lần chưa, đếm đủ 6 cấp."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Số nguyên có giới hạn, nếu kết quả vượt giới hạn thì bị \"tràn\" và ra số sai (có khi là số âm). Ví dụ: 100000 × 100000 = 10 tỉ lớn hơn giới hạn 32 bit khoảng 2,1 tỉ nên cần kiểu 64 bit. Em thử tính 1000 nhân với chính nó vài lần xem số có chữ số tăng nhanh thế nào, rồi kiểm tra kiểu dữ liệu của em?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình của em đọc hai số n và k bằng mấy lệnh nhập? Nếu đề cho hai số trên cùng một dòng mà em đọc như hai dòng riêng, chương trình có chờ mãi dữ liệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bài này chỉ có vài phép tính, không thể chậm nếu đọc đúng. Nếu chương trình \"đứng yên\" mãi, rất có thể nó đang chờ nhập thêm dữ liệu không có (ví dụ đọc một dòng nhưng hai số ở cùng dòng, hoặc đọc dư số). Em kiểm tra số lần đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một chương trình chạy xong nhanh khi mỗi lệnh nhập khớp đúng với đầu vào. Ví dụ đề cho \"3 5\" trên một dòng, ta cần đọc cả dòng rồi tách thành hai số, nếu đọc hai lần riêng sẽ chờ dòng thứ hai không bao giờ có. Em xem cách nhập của mình khớp với định dạng đề chưa?"
+ }
+]

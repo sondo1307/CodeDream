@@ -1,0 +1,24 @@
+{
+ "id": "cpbtranchien",
+ "tieuDe": "Trận chiến",
+ "moTaNgan": "Hai bạn An và Bình chơi trò chơi điện tử. Bạn An được cấp n người lính với sức mạnh lần lượt là a[1], a[2],…",
+ "nhomTuoi": "",
+ "deBai": "Hai bạn An và Bình chơi trò chơi điện tử. Bạn An được cấp n người lính với sức mạnh lần lượt là a[1], a[2], ..., a[n], bạn Bình được cấp m người lính với sức mạnh lần lượt là b[1], b[2], ..., b[m]. Hai người lính khi chiến đấu với nhau, nếu người lính nào có sức mạnh lớn hơn thì sẽ dành chiến thắng, còn người lính kia sẽ bị tiêu diệt, khi đó sức mạnh của người lính còn sống sẽ là hiệu giữa sức mạnh của người lính đó với người lính mới bị tiêu diệt, trong trường hợp hai người lính có sức mạnh bằng nhau thì cả hai cùng bị tiêu diệt.\n\nCó k sân thi đấu, hai bạn An và Bình sẽ cho k người lính của mình với sức mạnh lớn nhất ở mỗi đội sẽ thi đấu với nhau cùng một thời điểm (trong trường hợp một đội không còn đủ k người lính thì bên nhiều hơn sẽ cử ra số lính bằng số lính bên kia để thi đấu). Số lính dành chiến thắng trong trận đấu sẽ trở lại hàng ngũ của họ.\n\nMỗi lượt đấu kết thúc thì sẽ diễn ra lượt thi đấu tiếp theo cho đến khi một bên không còn người lính nào (hoặc cả hai không còn lính).\n\n**Yêu cầu:** Bạn hãy cho biết ai là người dành chiến thắng cuối cùng, và sức mạnh mỗi người lính còn sống sót của người dành chiến thắng.\n\n### Đầu vào\n\n- Dòng đầu tiên chứa ba số nguyên k, n, m (1 ≤ k, n, m ≤ 10^5);\n- Dòng thứ hai chứa các số nguyên dương a[1], a[2], ..., a[n];\n- Dòng thứ ba chứa các số nguyên dương b[1], b[2], ..., b[m].\n\n### Đầu ra\n\n- Nếu cả An và Bình đều bị tiêu diệt hết số quân lính thì hiện dòng chữ \"**An and Binh draw**\".\n- Ngược lại thì đưa ra **tên người dành chiến thắng + \"wins\"** (`An wins` hoặc `Binh wins`), dòng thứ hai là những người lính còn sống sót theo thứ tự giảm dần về sức mạnh.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "2 1 1\n10\n10\n",
+   "mongDoi": "An and Binh draw\n"
+  },
+  {
+   "dauVao": "3 5 5\n50 40 30 40 50\n50 30 30 20 60\n",
+   "mongDoi": "An wins\n10 10\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 30,
+ "doKho": 2,
+ "maGoc": "CPBTRANCHIEN",
+ "soSanh": "token"
+}

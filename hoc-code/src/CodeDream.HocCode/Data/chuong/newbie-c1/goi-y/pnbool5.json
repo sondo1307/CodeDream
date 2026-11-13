@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử ba số đều lẻ như 1 1 1, ba số đều chẵn như 2 4 1000000000, và trường hợp chỉ có một số chẵn. Em tính tay xem có mấy số chẵn, rồi so với chương trình. Kết quả in ra có đúng chỉ một con số, không kèm chữ hay dấu cách thừa không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đề yêu cầu không dùng if nên chỗ đáng ngờ là cách biến kết quả kiểm tra thành con số để cộng. Mỗi số chẵn đóng góp 1 và mỗi số lẻ đóng góp 0. Em xem phép lấy phần dư khi chia cho 2 và cách em chuyển thành 1 hoặc 0 có đúng với mọi số không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: phí giao hàng là 15 nghìn nếu đơn dưới 100 nghìn, ngược lại miễn phí, và không được dùng if. Phép so sánh \"giá < 100000\" cho kết quả đúng/sai; nhiều ngôn ngữ coi đúng là 1, sai là 0, nên tổng tiền = giá + 15000 × (giá < 100000). Một phép so sánh có thể trở thành con số để cộng hoặc nhân. Em nghĩ xem phép so sánh nào cho biết một số là số chẵn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài chỉ có ba số nên chương trình phải chạy xong ngay. Nếu bị báo quá thời gian, có thể chương trình đang đứng chờ đọc dữ liệu không có. Ba số nằm trên cùng một dòng: em đọc chúng theo cách nào, có đang chờ ba dòng riêng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chương trình chỉ cần đọc đúng ba số rồi in một kết quả. Nếu quá thời gian, em đếm lại số lệnh đọc: có lệnh đọc thứ tư nào đang chờ không? Em thử chạy với đúng một dòng 2 4 6 xem chương trình có in kết quả ngay không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi một chương trình đọc dữ liệu, nó sẽ đứng chờ nếu còn lệnh đọc mà không còn dữ liệu. Ví dụ đề cho 2 số mà em viết 3 lệnh đọc thì chương trình đợi mãi số thứ ba. Em kiểm tra số lệnh đọc của mình bằng đúng số giá trị trong đề không?"
+ }
+]

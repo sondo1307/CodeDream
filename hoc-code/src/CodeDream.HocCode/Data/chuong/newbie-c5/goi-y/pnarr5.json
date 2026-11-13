@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1, a = 1000000000, b = 1000000000: tổng bao nhiêu? Con số có vừa với kiểu 32 bit không? Rồi thử a = -5, b = 5. Code của em in ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: tràn số. Mỗi phần tử tới 10^9 nên tổng hai phần tử tới 2×10^9, vượt giới hạn của kiểu 32 bit (khoảng 2,1×10^9). Em kiểm tra kiểu dữ liệu (cần 64 bit như long long / long). Ngoài ra, thứ tự ghép đúng là a[i] + b[i] cùng vị trí, và các số cách nhau bằng một dấu cách chứ?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: tràn số khi cộng. Ví dụ khác: kiểu lưu tối đa 255 thì 200 + 100 quay vòng thành 44. Với kiểu 32 bit chứa tối đa khoảng 2,1 tỉ, hai số 1,5 tỉ cộng lại sẽ tràn thành số âm. Dùng kiểu 64 bit giải quyết. Em thử xem kiểu dữ liệu của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5, đọc 2 × 10^5 số. Em thử đếm số phép tính của mình: vòng lặp có lồng nhau không? Cách đọc và in có từng dòng một không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là việc đọc/in: gọi lệnh in cho từng phần tử (10^5 lần), hoặc vòng lặp lồng nhau không cần thiết. Em xem code mình có đang làm việc nào trong hai việc này không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: đọc nhanh và in một lần. Ví dụ khác: thay vì nhờ bạn chuyển từng quyển sách một thì gom cả chồng và chuyển một lượt. Với dữ liệu lớn, nên đọc toàn bộ đầu vào một lần và ghép kết quả thành một chuỗi rồi in. Em thử áp dụng nhé?"
+ }
+]

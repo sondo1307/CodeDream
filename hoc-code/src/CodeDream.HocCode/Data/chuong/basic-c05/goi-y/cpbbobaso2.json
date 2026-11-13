@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy giảm dần như 9 7 5 3 1 và dãy mà số lớn nhất đứng ở đầu. Bộ ba i < j < k của em có đúng thứ tự chỉ số không, hay em chỉ chọn ba số lớn nhất?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng nghi: (1) chọn ba số lớn nhất rồi gán hệ số tùy ý thì chưa chắc đúng, vì i < j < k ràng buộc **thứ tự vị trí**; (2) 2024 × 10^9 đã vượt kiểu 32 bit, em dùng kiểu số nguyên 64 bit như `long long` / `long` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi bài có ràng buộc thứ tự vị trí, ta thường duyệt từ trái qua phải và nhớ **giá trị tốt nhất của phần đã đi qua**. Ví dụ mua bán cổ phiếu: chọn ngày mua trước ngày bán để lời nhiều nhất; khi xét mỗi ngày bán, chỉ cần nhớ giá thấp nhất trong các ngày trước đó. Em nghĩ xem ở bài này, khi đứng ở một vị trí, em cần nhớ những gì về phần bên trái?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^6, nếu em dùng ba vòng lặp lồng nhau để thử mọi bộ ba i, j, k thì có khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Ba vòng lặp lồng nhau cho cỡ n³/6 phép, còn hai vòng lặp cũng cỡ 10^12, đều quá chậm với n = 10^6. Em xem có thể chỉ dùng một lượt duyệt qua dãy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **ghi nhớ giá trị tốt nhất tới hiện tại**: ví dụ muốn biết, với mỗi ngày, nhiệt độ cao nhất từ đầu tháng đến ngày đó, ta không xét lại các ngày trước mà chỉ so kết quả hôm qua với nhiệt độ hôm nay. Một lượt duyệt là đủ. Em thử nghĩ xem bài này cần nhớ những đại lượng \"tốt nhất tới giờ\" nào?"
+ }
+]

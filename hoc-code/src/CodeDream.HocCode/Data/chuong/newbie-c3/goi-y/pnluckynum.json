@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 5 (chưa có số may mắn nào) và n = 6, 8, 9, 66, 67. Có bao nhiêu số may mắn trong mỗi trường hợp? Em đếm tay rồi so sánh với code, đặc biệt các số đúng bằng n."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem cách em **kiểm tra một số có là may mắn không**: mọi chữ số đều phải là 6 hoặc 8, chứ không phải có ít nhất một chữ số như vậy. Có thể em dừng sớm khi gặp một chữ số tốt, hay quên rằng số 0 hoặc chữ số khác sẽ làm hỏng số. Em cũng kiểm tra có bao gồm n khi n là số may mắn không."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **tách từng chữ số** bằng chia lấy dư cho 10 và chia lấy phần nguyên cho 10. Ví dụ ở bài khác: đếm số chữ số 7 trong 7172: 7172 chia dư 10 được 2, bỏ chữ số cuối còn 717; dư 7 (đếm 1), còn 71; dư 1, còn 7; dư 7 (đếm 2), còn 0 thì dừng. Em thử tự làm tay cách tách chữ số với số 686 và số 608 xem từng bước ra sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tối đa 10^5. Nếu em kiểm tra từng số từ 1 đến n, mỗi số tối đa 6 chữ số, thì khoảng bao nhiêu phép? Có chạy kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình quá chậm hoặc chạy mãi, em xem vòng lặp tách chữ số: có chia số cho 10 sau mỗi lần không (nếu quên, số không bao giờ về 0 và vòng lặp chạy mãi)."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ ở bài khác: tính tổng chữ số của số 345: lặp 'cộng chữ số cuối, rồi bỏ chữ số cuối' cho đến khi số bằng 0. Nếu quên bước bỏ chữ số cuối thì vòng lặp không dừng. Em kiểm tra phần này trong code của em nhé?"
+ }
+]

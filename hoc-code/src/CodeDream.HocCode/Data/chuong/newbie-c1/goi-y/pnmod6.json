@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với a = -7, b = 1, c = 1, d = 1, e = 1 và mod = 5: kết quả đúng nằm trong khoảng nào, từ 0 đến mod - 1? Máy tính của em in ra số âm hay số dương? Và nếu a, b đều rất lớn như 10^18 thì tích của hai số đó vừa với kiểu số của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ rất hay sai: một là tích của 5 số tới 10^18 (rất lớn) làm tràn kiểu số 64 bit nếu nhân hết rồi mới lấy dư; hai là với số âm, phép lấy dư trong nhiều ngôn ngữ cho kết quả âm, trong khi đáp án mong đợi nằm từ 0 đến mod - 1. Em kiểm tra cả hai chỗ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tính chất của phép lấy dư: (a × b) mod m bằng ((a mod m) × (b mod m)) mod m. Ví dụ: (13 × 14) mod 5, ta có 13 mod 5 = 3 và 14 mod 5 = 4, nên là (3 × 4) mod 5 = 12 mod 5 = 2, giống kết quả tính trực tiếp. Làm như vậy sau mỗi lần nhân thì số không bao giờ quá lớn. Với số âm em cần đưa về khoảng không âm bằng cách nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài chỉ có vài phép tính, không thể chạy lâu. Nếu bị quá thời gian, em kiểm tra xem chương trình có đọc nhiều hơn 6 số, dẫn đến chờ dữ liệu mãi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với bài đơn giản này, quá thời gian thường do chương trình chờ nhập thêm dữ liệu (đọc nhiều hơn 6 giá trị) hoặc đọc theo dòng sai. Em kiểm tra số lệnh đọc có đúng là 6 số trên một dòng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh đọc chỉ lấy một giá trị. Ví dụ: đề cho '2 3 4' trên một dòng, thì cần đọc đúng 3 giá trị. Nếu đọc thêm giá trị thứ 4 thì chương trình sẽ đứng chờ vì không còn dữ liệu. Em đếm lại số lần đọc trong bài của em nhé?"
+ }
+]

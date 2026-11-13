@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với chuỗi **AAA** và K = 1, rồi K = 2: danh sách A sau khi loại trùng có mấy chuỗi? Chương trình của em in ra gì ở từng trường hợp?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **loại trùng**: chuỗi như ABAB hay AAAA sinh ra nhiều phép quay giống hệt nhau, nên danh sách A có thể ngắn hơn N. Ngoài ra, em kiểm tra xem điều kiện in **-1** khi K lớn hơn số chuỗi phân biệt đã đúng chưa, và việc sắp xếp theo thứ tự từ điển có đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Thứ tự **từ điển** so sánh từng ký tự từ trái sang, gặp ký tự khác nhau đầu tiên thì quyết định. Ví dụ khác: xếp các tên BAO, AN, BA: AN đứng đầu vì A < B; BA đứng trước BAO vì BA là phần đầu của BAO. Hai chuỗi giống hệt nhau chỉ được giữ một lần trong danh sách A. Em kiểm tra cách sắp xếp và cách bỏ chuỗi trùng của mình đã đúng như vậy chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N tới 100, em thử đếm: có bao nhiêu chuỗi được tạo ra, mỗi chuỗi dài bao nhiêu, và việc sắp xếp chúng tốn khoảng bao nhiêu phép so sánh? Con số này có lớn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình chạy lâu hoặc không dừng, em kiểm tra xem vòng lặp tạo các phép quay có điều kiện dừng đúng không, hoặc có đang sinh ra nhiều chuỗi hơn N không. Với N nhỏ như vậy lẽ ra rất nhanh, nên có thể có chỗ lặp mãi hoặc chờ dữ liệu không tồn tại. Em kiểm tra thử nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp chạy mãi thường do biến đếm không đổi hoặc điều kiện dừng luôn đúng. Ví dụ: while i < 10 mà quên tăng i thì không bao giờ dừng. Em đọc lại các vòng lặp của mình và hỏi: mỗi lần lặp, biến nào thay đổi để tiến gần tới điều kiện dừng?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 7 (một chữ số) và n = 1123 bằng tay: các chữ số có không giảm không (hai chữ số bằng nhau thì sao)? Code em in YES hay NO?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra: \"không giảm\" nghĩa là mỗi chữ số lớn hơn **hoặc bằng** chữ số đứng trước nó, nên hai chữ số bằng nhau vẫn được. Nếu em tách chữ số bằng cách chia cho 10 thì các chữ số đi ra từ **phải sang trái**: chiều so sánh của em có bị ngược không? Ngoài ra n tới 10^18 cần kiểu 64 bit hoặc đọc dạng chuỗi, kiểu 32 bit sẽ tràn."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn xem từng chữ số, ta có thể đọc số như một chuỗi ký tự. Ví dụ điểm 6, 6, 9 qua ba bài là không giảm, còn 7, 5, 8 thì không (từ 7 xuống 5). Chỉ cần xét từng cặp liền kề, không cần so cả cặp xa nhau. Em thử viết chuỗi chữ số và so sánh nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số n chỉ có tối đa 19 chữ số. Nếu chương trình chạy mãi thì em kiểm tra vòng lặp: số phép lặp phải khoảng bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em tách chữ số bằng chia cho 10, có thể vòng lặp không dừng vì quên cập nhật n hoặc điều kiện dừng sai (ví dụ không bao giờ về 0). Em xem lại điều kiện dừng nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp chỉ dừng khi điều kiện dừng sẽ sai. Ví dụ: cứ chia đôi số 100 liên tục cho đến khi nhỏ hơn 1; nếu quên chia thì vòng lặp mãi mãi. Em kiểm tra xem biến điều kiện của em có thay đổi mỗi lần lặp không nhé!"
+ }
+]

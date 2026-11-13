@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 và n = 2: có số nguyên dương x nào thỏa x + s(x) = n không? Thử thêm n = 20 xem sao. Chương trình của em có in số 0 khi không có nghiệm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là phạm vi thử x. Vì x phải nhỏ hơn n, nhưng nếu em thử mọi x từ 1 đến n thì rất chậm với n lớn. Ngoài ra khi n nhỏ thì khoảng thử có thể thành số âm hoặc 0, em kiểm tra xem x có luôn dương chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Thu hẹp phạm vi tìm kiếm nhờ ước lượng là mẹo rất mạnh. Ví dụ bài khác: đếm số chính phương không vượt quá 10^9: không cần thử mọi số tới 10^9, vì k² ≤ 10^9 thì k không quá khoảng 31623, nên chỉ cần thử các k nhỏ. Trong bài của em, đại lượng nào luôn bị chặn bởi một số nhỏ, và điều đó giúp gì cho phạm vi của x?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^9. Nếu em thử mọi x từ 1 đến n, mỗi lần tính tổng các chữ số, thì tổng cộng bao nhiêu phép tính? Em so sánh với vài chục triệu phép tính mỗi giây xem sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là vòng lặp x chạy từ 1 đến n với n tới 10^9, mỗi lần lại tính tổng chữ số. Em có thật sự cần thử những x quá nhỏ so với n không? Thử xem với n = 1000 thì x = 10 có thể là nghiệm không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi biết đáp án chỉ nằm trong một khoảng hẹp, ta chỉ duyệt khoảng đó. Ví dụ bài khác: tìm các số k sao cho k³ nằm giữa 10^6 và 2 × 10^6: chỉ cần thử k từ 100 đến khoảng 126, thay vì thử hàng triệu số. Em thử tìm một khoảng hẹp chắc chắn chứa mọi nghiệm x của bài em nhé?"
+ }
+]

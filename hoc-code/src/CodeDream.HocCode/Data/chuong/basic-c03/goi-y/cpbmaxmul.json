@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy: −10, −9, 1, 2 (không phải ví dụ) và dãy −5, −4, −3. Tích lớn nhất của ba số khác chỉ số là bao nhiêu? Code của em có đúng khi có số âm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai ca dễ sai: số âm (hai số âm nhân nhau thành số dương, nên tích lớn nhất không nhất thiết là của ba số lớn nhất) và dãy toàn số âm. Ngoài ra ba chỉ số phải khác nhau, nên không được dùng một phần tử hai lần. Em kiểm tra xem code có xét đủ các trường hợp này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Dấu của một tích phụ thuộc vào số thừa số âm, nên giá trị lớn nhất hay nhỏ nhất thường nằm ở các \"đầu mút\". Ví dụ khác: x chọn trong đoạn từ −3 đến 5, y chọn trong đoạn từ −4 đến 2. Tích x × y lớn nhất là bao nhiêu? Em thử cả bốn cặp đầu mút: (−3)(−4) = 12 lại lớn hơn 5 × 2 = 10. Với bài của em, những ứng viên nào cần đem ra so sánh?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^6. Nếu em thử mọi bộ ba chỉ số thì có khoảng bao nhiêu bộ? Em có thể ước lượng nó so với giới hạn khoảng vài trăm triệu phép tính trong một giây không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Việc thử mọi bộ ba i, j, k bằng ba vòng lặp lồng nhau mất cỡ n³ phép, với n = 10^6 là hoàn toàn không kịp. Một chỗ chậm khác là sắp xếp bằng cách tự viết thuật toán n² hoặc đọc dữ liệu chậm. Em nghĩ xem liệu mình chỉ cần quan tâm vài phần tử đặc biệt thôi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi cần tối ưu một giá trị từ nhiều phần tử, thường chỉ vài phần tử \"ở hai đầu\" mới quan trọng. Ví dụ muốn chọn hai bạn có tổng điểm cao nhất hoặc chênh lệch lớn nhất thì chỉ cần nhìn những bạn điểm cao nhất và thấp nhất sau khi sắp xếp. Em thử sắp xếp rồi nghĩ xem phần tử nào đáng xét?"
+ }
+]

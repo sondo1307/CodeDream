@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 7, m = 3 và k = 7. Dãy nhận được là 1 2 3 6 5 4 7. Số thứ 7 là số mấy? Rồi thử n = 5, m = 10, k = 5. Khi m lớn hơn n thì dãy có đảo chiều không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các chỗ đáng ngờ: nhóm cuối cùng có thể có ít hơn m số; nếu nhóm đó là nhóm giảm dần thì số đứng đầu nhóm là số nào? Vị trí trong nhóm em đếm từ 0 hay từ 1, rất dễ lệch một đơn vị. Ngoài ra với giá trị tới 10^18, các phép tính trung gian có vượt sức chứa kiểu số của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Dùng phép chia và chia lấy dư để nhảy thẳng tới chỗ cần. Ví dụ: khán đài có các hàng đều 20 ghế, ghế số 1234 ở đâu? Lấy 1233 chia 20 được 61 dư 13, nên ghế nằm ở hàng 62, là ghế thứ 14 trong hàng. Còn nếu một hàng đánh số ngược từ cuối, thì ghế thứ 3 tính từ cuối của hàng ghế số 41 đến 60 là ghế 58. Em thử kiểm tra lại các phép tính này trong code của em?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính với n, k và m, nên nếu bị quá thời gian thì thường là chương trình đang **đứng chờ nhập** dữ liệu không có. Đề cho mấy số, nằm trên mấy dòng? Chương trình của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần đọc dữ liệu: n, k và m nằm trên **cùng một dòng**, cách nhau dấu cách. Nếu em đọc như thể mỗi số nằm một dòng, hoặc đọc thêm một giá trị nữa, chương trình có thể đứng chờ mãi. Em so cách đọc trong code với phần Đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đề cho ba cạnh của tam giác trên cùng một dòng, nhưng chương trình lại đọc thêm một số nữa. Số đó không bao giờ đến nên máy chấm phải đợi đến hết giờ. Số lần đọc phải khớp đúng với đề. Em đếm lại các lệnh nhập trong chương trình của mình nhé?"
+ }
+]

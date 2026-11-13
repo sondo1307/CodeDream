@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 với k = 1, và k = n (phần tử cuối). Em in ra phần tử nào? Nhớ rằng đề đánh số từ 1, còn chương trình của em có thể đánh số từ 0."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là chỉ số: phần tử thứ k theo đề là vị trí k tính từ 1, nhưng trong nhiều ngôn ngữ mảng đánh số từ 0, nên phần tử thứ k nằm ở chỉ số k - 1. Nếu em in a[k] thì lệch một phần tử, thậm chí vượt khỏi mảng khi k = n. Em kiểm tra chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đánh số bắt đầu từ 1 hay 0 khác nhau giữa đề bài và chương trình. Ví dụ: hàng ghế đánh số từ 1 tới 5, nhưng trong mảng 5 phần tử, ghế số 1 nằm ở chỉ số 0, ghế số 5 nằm ở chỉ số 4. Em thử viết mối liên hệ giữa số thứ tự theo đề và chỉ số trong mảng, rồi kiểm tra với k = 1 và k = n."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, em đếm xem chương trình làm khoảng bao nhiêu phép tính? Em có đọc dữ liệu chậm hoặc đọc lại cả mảng nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bài chỉ cần đọc dữ liệu rồi in một số, nên quá thời gian thường do khâu đọc: đọc 10^5 số bằng cách quá chậm, hoặc có lệnh đọc chờ dữ liệu không tồn tại (ví dụ đọc nhiều hơn n số ở dòng thứ hai, khiến lệnh đọc k phải chờ). Em kiểm tra cách đọc của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mảng cho phép truy cập trực tiếp phần tử theo chỉ số mà không cần duyệt. Ví dụ: có sẵn danh sách 5 bạn, muốn lấy bạn thứ 3 chỉ cần dùng chỉ số 2, không cần đếm từ đầu. Em nhớ đọc đủ n số trước rồi mới đọc k. Em thử áp dụng."
+ }
+]

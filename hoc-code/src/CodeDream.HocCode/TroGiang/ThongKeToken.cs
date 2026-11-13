@@ -12,7 +12,7 @@ public sealed class ThongKeToken
     }
 
     readonly ConcurrentDictionary<string, Dong> _dong = new();
-    long _cauTraLoiTuBoNho, _chuyenGiaoVien, _vietLai;
+    long _cauTraLoiTuBoNho, _chuyenGiaoVien, _vietLai, _goiYSoanSan, _chanBamLienTuc;
 
     public void Ghi(string vaiTro, string nhaCungCap, string model, KetQuaModel kq)
     {
@@ -26,6 +26,8 @@ public sealed class ThongKeToken
     public void TuBoNho() => Interlocked.Increment(ref _cauTraLoiTuBoNho);
     public void ChuyenGiaoVien() => Interlocked.Increment(ref _chuyenGiaoVien);
     public void VietLai() => Interlocked.Increment(ref _vietLai);
+    public void GoiYSoanSan() => Interlocked.Increment(ref _goiYSoanSan);
+    public void ChanBamLienTuc() => Interlocked.Increment(ref _chanBamLienTuc);
 
     public object Xem() => new
     {
@@ -39,6 +41,8 @@ public sealed class ThongKeToken
             tyLeCache = kv.Value.TokenVao == 0 ? 0 : Math.Round(100.0 * kv.Value.TokenDocCache / kv.Value.TokenVao, 1),
         }),
         cauTraLoiTuBoNho = _cauTraLoiTuBoNho,
+        goiYSoanSan = _goiYSoanSan,
+        chanBamLienTuc = _chanBamLienTuc,
         soLanVietLai = _vietLai,
         soLanChuyenGiaoVien = _chuyenGiaoVien,
     };

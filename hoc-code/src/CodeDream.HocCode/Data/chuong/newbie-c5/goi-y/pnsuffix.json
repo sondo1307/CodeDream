@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy 3 -1 4 2: số đầu tiên cần in là tổng của những phần tử nào? Số cuối cùng in ra là gì? Em đối chiếu thứ tự kết quả với thứ tự của đề (vị trí 1 đến n)."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: nhầm tổng từ đầu đến i (tổng tiền tố) với tổng từ i đến n; in kết quả sai thứ tự; tổng có thể đến 10^15 (10^6 số, mỗi số đến 10^9) nên cần kiểu 64 bit; số âm cũng được tính; các số cách nhau bằng dấu cách."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tổng cộng dồn giúp tính nhiều tổng mà không tính lại. Ví dụ điểm 5 bạn là 2 4 1 3 5: tổng từ bạn 1 đến i là 2, 6, 7, 10, 15; muốn tổng từ bạn 3 đến 5 chỉ cần lấy 15 - 6 = 9 mà không phải cộng lại 1 + 3 + 5. Em thử tính tổng từ bạn 2 đến bạn 4."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n đến 10^6, nếu với mỗi vị trí i em cộng lại các số từ i đến n thì tổng cộng cần khoảng bao nhiêu phép cộng? Con số đó có kịp thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là hai vòng lặp lồng nhau: với mỗi i lại cộng từ i đến n, tổng khoảng n^2 / 2 ≈ 5 × 10^11 phép. Em xem code có cộng lại các phần tử đã cộng rồi không? Đọc và in 10^6 số bằng cách chậm cũng làm quá thời gian."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tổng cộng dồn: s[i] = s[i-1] + a[i], mỗi giá trị tính từ giá trị liền trước chỉ bằng một phép cộng, tổng cộng n bước. Ví dụ với 2 4 1 3: 2, 6, 7, 10. Em thấy mỗi tổng em cần in có liên quan gì tới tổng ngay cạnh nó không? Nhớ gom kết quả rồi in một lần cho nhanh nhé."
+ }
+]

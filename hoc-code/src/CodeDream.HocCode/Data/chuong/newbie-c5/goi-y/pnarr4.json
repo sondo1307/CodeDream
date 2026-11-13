@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 (một số duy nhất), n = 2, và n = 5 với dãy 1 2 3 4 5. Dãy kết quả là gì, đặc biệt ở số ở giữa khi n lẻ? Số đó có bị in hai lần không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là khi n lẻ: hai chỉ số từ đầu và từ cuối gặp nhau ở cùng một phần tử, và phần tử đó chỉ được in một lần. Ngoài ra với n = 1 cũng vậy. Em kiểm tra xem điều kiện dừng của mình xử lý thế nào khi hai chỉ số bằng nhau?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một dãy 7 ghế, ghép ghế 1 với 7, 2 với 6, 3 với 5, còn ghế 4 ở giữa không có cặp; với 8 ghế thì ghép vừa đủ 4 cặp. Khi hai chỉ số từ hai đầu tiến vào giữa, điều kiện \"trái < phải\" và \"trái ≤ phải\" khác nhau đúng ở phần tử giữa này. Em thử viết tay giá trị hai chỉ số với n = 5 và n = 6 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em xóa phần tử ở đầu mảng sau mỗi lần lấy thì mỗi lần dịch cả mảng, tổng bao nhiêu phép tính? Hay nếu em in từng số bằng lệnh in riêng thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là việc xóa hoặc chèn phần tử ở đầu mảng sau mỗi lần (làm dịch toàn bộ các phần tử), hoặc nối chuỗi lặp lại nhiều lần. Với n lớn thì tổng cộng khoảng n bình phương phép tính. Em xem mình có làm vậy không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hai con trỏ (hai chỉ số) cho phép xử lý một mảng từ hai đầu mà không cần xóa phần tử. Ví dụ: kiểm tra một từ có đối xứng không, ta dùng một chỉ số từ đầu, một chỉ số từ cuối, so sánh rồi cùng tiến vào giữa. Em thử áp dụng cho bài này."
+ }
+]

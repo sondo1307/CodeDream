@@ -22,35 +22,56 @@ sealed class ModelGia(params string[] traLoi) : IModelProvider
     }
 }
 
+/// <summary>Một nhà cung cấp cho cả 3 nấc: lượt kiểm tra (trả JSON) đi vào <paramref name="kiemTra"/>, còn lại vào <paramref name="traLoi"/>.</summary>
 sealed class RegistryGia(IModelProvider traLoi, IModelProvider kiemTra) : IProviderRegistry
 {
-    public IModelProvider Lay(string ten) => ten == "kiemtra" ? kiemTra : traLoi;
+    sealed class Chia(IModelProvider traLoi, IModelProvider kiemTra) : IModelProvider
+    {
+        public string Ten => "gia";
+        public bool LaCheDoThu => false;
+        public Task<KetQuaModel> GoiAsync(YeuCauModel yc, CancellationToken ct = default) =>
+            (yc.TraVeJson is null ? traLoi : kiemTra).GoiAsync(yc, ct);
+    }
+    readonly IModelProvider _chia = new Chia(traLoi, kiemTra);
+    public IModelProvider Lay(string ten) => ReferenceEquals(traLoi, kiemTra) ? traLoi : _chia;
+    public bool CoKey(string ten) => true;
 }
 
 public class TroGiangServiceTests
 {
     static readonly BaiHoc Bai = new(
-        "tong", "Tổng", "", "cap2", "Python", "Tính tổng 1..n", "n = int(input())",
+        "tong", "Tổng", "", "cap2", "Tính tổng 1..n", new Dictionary<string, string> { ["python"] = "n = int(input())" },
         [new("5", "15")], BacGoiYToiDa: 3, ["đệ quy"]);
+
+    static readonly GoiYSoanSan GoiYTong = new("WA", 1, "Gợi ý soạn sẵn: em đếm lại các số được cộng nhé?", DauVao: "5", Nhan: "10");
+    static readonly DongHoGia Gio = new();
+
+    sealed class DongHoGia : TimeProvider
+    {
+        public DateTimeOffset Luc { get; set; } = new(2026, 11, 5, 8, 0, 0, TimeSpan.Zero);
+        public override DateTimeOffset GetUtcNow() => Luc;
+    }
 
     static (TroGiangService svc, ModelGia traLoi, ModelGia kiemTra) Tao(
         string[] traLoi, string[] kiemTra, Action<TroGiangOptions>? cauHinh = null)
     {
         var opt = new TroGiangOptions
         {
-            TraLoi = new() { NhaCungCap = "traloi", Model = "m1" },
-            KiemTra = new() { NhaCungCap = "kiemtra", Model = "m2" },
+            NhaCungCap = "gia",
+            ModelRe = "re",
+            ModelVua = "m1",
+            ModelManh = "manh",
         };
         cauHinh?.Invoke(opt);
         var a = new ModelGia(traLoi);
         var b = new ModelGia(kiemTra);
         var svc = new TroGiangService(new RegistryGia(a, b), Options.Create(opt), new BaiHocStore([Bai]),
-            new PhienStore(TimeProvider.System), new ThongKeToken(), NullLogger<TroGiangService>.Instance);
+            new GoiYSoanSanStore([GoiYTong]), new PhienStore(Gio), new ThongKeToken(), NullLogger<TroGiangService>.Instance);
         return (svc, a, b);
     }
 
     static YeuCauHoi Hoi(string cauHoi = "Vì sao em sai?", bool goiYThem = false, string code = "n = int(input())\nprint(n)") =>
-        new("tong", code, "WA test 1", null, cauHoi, goiYThem);
+        new("tong", "python", code, "WA test 1", null, cauHoi, goiYThem);
 
     const string KhongLo = """{"lo_loi_giai": false, "ly_do": "ok"}""";
     const string Lo = """{"lo_loi_giai": true, "ly_do": "có lời giải"}""";
@@ -80,7 +101,7 @@ public class TroGiangServiceTests
     public async Task ModelKiemTraBaoLo_VietLaiThanhCong()
     {
         var (svc, traLoi, kiemTra) = Tao(["Sửa dòng 3 thành range(1, n + 1) là xong.", "Em xem lại giá trị đầu và cuối của range nhé?"], [Lo, KhongLo],
-            o => o.BoQuaKiemTraBac1KhongCode = false);
+            o => o.BoQuaKiemTraCauNganKhongCode = false);
         var tl = await svc.HoiAsync(Hoi(), "hv1", null);
         Assert.False(tl.ChuyenGiaoVien);
         Assert.Equal("Em xem lại giá trị đầu và cuối của range nhé?", tl.NoiDung);
@@ -88,11 +109,123 @@ public class TroGiangServiceTests
     }
 
     [Fact]
+    public async Task CauNganKhongCode_BoQuaKiemTra_ODaBac()
+    {
+        var (svc, _, kiemTra) = Tao(["Em xem lại điều kiện dừng của vòng lặp nhé?"], []);
+        await svc.HoiAsync(Hoi("Gợi ý thêm", goiYThem: true), "hv1", null); // bậc 2
+        Assert.Empty(kiemTra.DaNhan);
+    }
+
+    [Fact]
+    public async Task CauDaiKhongCode_VanKiemTra()
+    {
+        var dai = string.Join(" ", Enumerable.Repeat("chữ", 80));
+        var (svc, _, kiemTra) = Tao([dai], [KhongLo]);
+        await svc.HoiAsync(Hoi(), "hv1", null);
+        Assert.Single(kiemTra.DaNhan);
+        Assert.Equal("minimal", kiemTra.DaNhan[0].Effort);
+    }
+
+    [Fact]
+    public async Task LoiCuPhap_DungModelRe_EffortThap()
+    {
+        var (svc, traLoi, _) = Tao(["Em đếm lại dấu ngoặc nhé?"], []);
+        await svc.HoiAsync(new("tong", "python", "print(1", "CE", "SyntaxError", "lỗi gì", false), "hv1", null);
+        Assert.Equal("re", traLoi.DaNhan[0].Model);
+        Assert.Equal("low", traLoi.DaNhan[0].Effort);
+    }
+
+    [Fact]
+    public async Task GoiYSoanSan_TuNutNhanh_KhongGoiModel()
+    {
+        var (svc, traLoi, _) = Tao([], []);
+        var tl = await svc.HoiAsync(new("tong", "python", "code", "WA test 1: đầu vào 5, mong đợi \"15\", nhận \"10\"", null, "Vì sao?", false, TuNutNhanh: true), "hv1", null);
+        Assert.True(tl.SoanSan);
+        Assert.StartsWith("Gợi ý soạn sẵn", tl.NoiDung);
+        Assert.Empty(traLoi.DaNhan);
+    }
+
+    [Fact]
+    public async Task GoiYSoanSan_CauHoiTuGo_VanHoiModel()
+    {
+        var (svc, traLoi, _) = Tao(["Em thử nhé?"], []);
+        var tl = await svc.HoiAsync(new("tong", "python", "code", "WA test 1: đầu vào 5, mong đợi \"15\", nhận \"10\"", null, "range là gì?", false), "hv1", null);
+        Assert.False(tl.SoanSan);
+        Assert.Single(traLoi.DaNhan);
+    }
+
+    [Fact]
+    public async Task BamGoiYThemLienTuc_ChuaSuaCode_KhongLenBac_KhongGoiModel()
+    {
+        var (svc, traLoi, _) = Tao(["A?", "B?", "C?"], [KhongLo, KhongLo, KhongLo]);
+        Assert.Equal(2, (await svc.HoiAsync(Hoi("thêm", goiYThem: true), "hv-cho", null)).Bac);
+        var lan2 = await svc.HoiAsync(Hoi("thêm", goiYThem: true), "hv-cho", null);
+        Assert.Equal(2, lan2.Bac);
+        Assert.True(lan2.SoanSan);
+        Assert.Single(traLoi.DaNhan);
+
+        Gio.Luc = Gio.Luc.AddSeconds(25); // chờ đủ lâu thì được lên bậc
+        Assert.Equal(3, (await svc.HoiAsync(Hoi("thêm", goiYThem: true), "hv-cho", null)).Bac);
+    }
+
+    [Theory]
+    [InlineData("WA test 1", 1, "re")]      // bậc 1: chỉ đặt câu hỏi
+    [InlineData("CE", 3, "re")]             // lỗi cú pháp: luôn nấc rẻ
+    [InlineData("WA test 1", 2, "m1")]
+    [InlineData("chưa chạy", 3, "m1")]
+    [InlineData("WA test 1", 4, "manh")]    // giả mã: phải đúng mà không lộ lời giải
+    [InlineData("TLE test 1", 1, "manh")]   // quá thời gian: cần nghĩ về độ phức tạp
+    public void ChonNac_TheoLoaiCau(string ketQua, int bac, string model)
+    {
+        var (svc, _, _) = Tao([], []);
+        Assert.Equal(model, svc.ChonModelTraLoi(ketQua, bac).Model);
+    }
+
+    [Fact]
+    public void TatChiaNac_LuonDungNacVua()
+    {
+        var (svc, _, _) = Tao([], [], o => o.ChiaNacModel = false);
+        Assert.Equal("m1", svc.ChonModelTraLoi("TLE test 1", 1).Model);
+        Assert.Equal("m1", svc.ChonModelTraLoi("CE", 1).Model);
+    }
+
+    [Fact]
+    public void ModelDuPhong_LuiTungNac()
+    {
+        var (svc, _, _) = Tao([], []);
+        Assert.Equal("m1", svc.ModelDuPhong(new() { NhaCungCap = "gia", Model = "manh" })!.Model);
+        Assert.Equal("re", svc.ModelDuPhong(new() { NhaCungCap = "gia", Model = "m1" })!.Model);
+        Assert.Null(svc.ModelDuPhong(new() { NhaCungCap = "gia", Model = "re" }));
+    }
+
+    [Fact]
+    public async Task LuotKiemTra_ChiMotTruongJson()
+    {
+        var dai = string.Join(" ", Enumerable.Repeat("chữ", 80));
+        var (svc, _, kiemTra) = Tao([dai], [KhongLo]);
+        await svc.HoiAsync(Hoi(), "hv1", null);
+        Assert.Equal(["lo_loi_giai"], kiemTra.DaNhan[0].TraVeJson!.Select(t => t.Ten));
+    }
+
+    [Theory]
+    [InlineData("CE", 1, "low")]
+    [InlineData("TLE test 1", 1, "high")]
+    [InlineData("WA test 1", 1, "low")]
+    [InlineData("WA test 1", 3, "medium")]
+    [InlineData("chưa chạy", 2, "low")]
+    public void ChonEffort_TheoLoaiCau(string ketQua, int bac, string effort) =>
+        Assert.Equal(effort, TroGiangService.ChonEffort(ketQua, bac));
+
+    [Fact]
     public async Task GoiYThem_TangBac_KhongVuotBacToiDaCuaBai()
     {
         var (svc, _, _) = Tao([], [KhongLo, KhongLo, KhongLo, KhongLo]);
         int bac = 0;
-        for (int i = 0; i < 5; i++) bac = (await svc.HoiAsync(Hoi("Gợi ý thêm", goiYThem: true), "hv1", null)).Bac;
+        for (int i = 0; i < 5; i++)
+        {
+            bac = (await svc.HoiAsync(Hoi("Gợi ý thêm", goiYThem: true), "hv-bac", null)).Bac;
+            Gio.Luc = Gio.Luc.AddSeconds(30); // chờ qua thời gian chống bấm liên tục
+        }
         Assert.Equal(3, bac); // bài đặt tối đa bậc 3
     }
 
@@ -141,7 +274,7 @@ public class TroGiangServiceTests
         var (svc, traLoi, _) = Tao(["Em thử nhé?"], []);
         await svc.HoiAsync(Hoi(), "hv1", null);
         var yc = traLoi.DaNhan[0];
-        Assert.Equal(PromptBuilder.HuongDanHeThong, yc.HuongDan);
+        Assert.Equal(PromptBuilder.HuongDanHeThong, yc.HuongDan); // mặc định: hướng dẫn tiếng Việt
         Assert.Contains("Tính tổng 1..n", yc.NguCanh);
         Assert.DoesNotContain("hv1", yc.HuongDan + yc.NguCanh + yc.TinNhan[^1].NoiDung); // mã học viên không gửi lên API
     }
@@ -212,6 +345,25 @@ public class KeyPoolTests
     }
 
     [Fact]
+    public async Task HetHanMuc429_ChiNghiVoiModelDo()
+    {
+        var pool = new KeyPool(["k1"]);
+        await Assert.ThrowsAsync<ModelException>(() => pool.ThuLanLuotAsync<string>(_ =>
+            throw new ModelException("429", doiKeyDuoc: true, gioiHan: true), TimeSpan.FromMinutes(1), model: "pro"));
+        Assert.Null(pool.Lay("pro"));
+        Assert.Equal("k1", pool.Lay("flash")); // model khác vẫn dùng được key
+    }
+
+    [Fact]
+    public async Task KeySai401_NghiVoiMoiModel()
+    {
+        var pool = new KeyPool(["k1"]);
+        await Assert.ThrowsAsync<ModelException>(() => pool.ThuLanLuotAsync<string>(_ =>
+            throw new ModelException("401", doiKeyDuoc: true), TimeSpan.FromMinutes(1), model: "pro"));
+        Assert.Null(pool.Lay("flash"));
+    }
+
+    [Fact]
     public async Task LoiKhongDoiKeyDuoc_NemNgay()
     {
         var pool = new KeyPool(["k1", "k2"]);
@@ -247,6 +399,14 @@ public class GeminiProviderTests
     }
 
     [Fact]
+    public void TaoBody_GuiThinkingKhiCoEffort_TatDuoc()
+    {
+        var yc = new YeuCauModel("m", "HD", null, [new(true, "hỏi")], 100, Effort: "low");
+        Assert.Contains("\"thinkingLevel\":\"low\"", GeminiProvider.TaoBody(yc).ToJsonString());
+        Assert.DoesNotContain("thinking", GeminiProvider.TaoBody(yc, guiThinking: false).ToJsonString());
+    }
+
+    [Fact]
     public void DocKetQua_BoPhanSuyNghiVaDemToken()
     {
         var json = """
@@ -258,5 +418,257 @@ public class GeminiProviderTests
         Assert.Equal(80, kq.TokenRa);
         Assert.Equal(700, kq.TokenDocCache);
         Assert.False(kq.BiTuChoi);
+    }
+}
+
+public class ChonNhaCungCapTests
+{
+    [Theory]
+    [InlineData(false, false, "gemini")]   // chưa có key: Gemini chế độ thử
+    [InlineData(true, false, "gemini")]
+    [InlineData(false, true, "claude")]
+    public void ChonBenDaCoKey(bool gemini, bool claude, string ketQua)
+    {
+        bool CoKey(string ten) => ten == "gemini" ? gemini : ten == "claude" && claude;
+        Assert.Equal(ketQua, ChonNhaCungCap.Chon(CoKey));
+    }
+
+    [Fact]
+    public void FileKey_TaoMoiVoiModelMacDinh_VaDocNhieuKey()
+    {
+        var p = Path.Combine(Path.GetTempPath(), $"api-keys-{Guid.NewGuid():N}.json");
+        try
+        {
+            var moi = ApiKeyFile.DocHoacTao(p);
+            Assert.Empty(moi.KeyCua("gemini"));
+            Assert.Equal("gemini-3.8-flash", moi.Gemini.ModelVua);
+            Assert.Equal("claude-opus-5-5", moi.Claude.ModelManh);
+            File.WriteAllText(p, """{ "Gemini": { "ApiKey": "k1, k2", "ModelRe": "", "ModelVua": "gemini-x", "ModelManh": "" }, "Claude": { "ApiKey": "" } }""");
+            var doc = ApiKeyFile.DocHoacTao(p);
+            Assert.Equal(["k1", "k2"], doc.KeyCua("gemini"));
+            Assert.Equal("gemini-x", doc.Gemini.ModelVua);
+        }
+        finally { File.Delete(p); }
+    }
+
+    [Fact]
+    public void FileKey_DinhDangCu_ChuyenSangMoi_GiuKey()
+    {
+        var p = Path.Combine(Path.GetTempPath(), $"api-keys-{Guid.NewGuid():N}.json");
+        try
+        {
+            File.WriteAllText(p, """{ "Gemini": "k1", "Claude": "", "UuTien": "" }""");
+            var doc = ApiKeyFile.DocHoacTao(p);
+            Assert.Equal(["k1"], doc.KeyCua("gemini"));
+            Assert.Contains("\"ModelManh\"", File.ReadAllText(p));
+            Assert.DoesNotContain("UuTien", File.ReadAllText(p));
+        }
+        finally { File.Delete(p); }
+    }
+
+    [Fact]
+    public void FileKey_Dang2Model_ChuyenSang3Nac_GiuKeyVaModel()
+    {
+        var p = Path.Combine(Path.GetTempPath(), $"api-keys-{Guid.NewGuid():N}.json");
+        try
+        {
+            File.WriteAllText(p, """{ "Gemini": { "ApiKey": "k1", "Model": "flash-x", "ModelKiemTra": "lite-x" }, "Claude": { "ApiKey": "", "Model": "", "ModelKiemTra": "" } }""");
+            var doc = ApiKeyFile.DocHoacTao(p);
+            Assert.Equal(["k1"], doc.KeyCua("gemini"));
+            Assert.Equal("flash-x", doc.Gemini.ModelVua);
+            Assert.Equal("lite-x", doc.Gemini.ModelRe);
+            Assert.Equal("gemini-3.1-pro-preview", doc.Gemini.ModelManh);
+            Assert.DoesNotContain("ModelKiemTra", File.ReadAllText(p));
+        }
+        finally { File.Delete(p); }
+    }
+
+    [Fact]
+    public void FileKey_Dang2Model_ModelMacDinhCu_DoiSangMacDinhMoi()
+    {
+        var p = Path.Combine(Path.GetTempPath(), $"api-keys-{Guid.NewGuid():N}.json");
+        try
+        {
+            File.WriteAllText(p, """{ "Gemini": { "ApiKey": "", "Model": "gemini-3.8-flash", "ModelKiemTra": "gemini-3.1-flash-lite" }, "Claude": { "ApiKey": "", "Model": "claude-opus-5-5", "ModelKiemTra": "claude-haiku-5-5" } }""");
+            var doc = ApiKeyFile.DocHoacTao(p);
+            Assert.Equal("claude-sonnet-5-5", doc.Claude.ModelVua);
+            Assert.Equal("claude-opus-5-5", doc.Claude.ModelManh);
+        }
+        finally { File.Delete(p); }
+    }
+}
+
+public class GuiTheoLoTests
+{
+    sealed class ModelCoLo : IModelProvider, IBatchProvider
+    {
+        public int SoLanGoiLe, SoLo;
+        public string Ten => "lo";
+        public bool LaCheDoThu => false;
+        public Task<KetQuaModel> GoiAsync(YeuCauModel yc, CancellationToken ct = default)
+        {
+            SoLanGoiLe++;
+            return Task.FromResult(new KetQuaModel("lẻ", 1, 1, 0));
+        }
+        public Task<IReadOnlyList<KetQuaModel>> GoiTheoLoAsync(IReadOnlyList<YeuCauModel> ds, Action<string>? bao, CancellationToken ct = default)
+        {
+            SoLo++;
+            return Task.FromResult<IReadOnlyList<KetQuaModel>>(ds.Select(_ => new KetQuaModel("lô", 1, 1, 0)).ToList());
+        }
+    }
+
+    static readonly YeuCauModel Yc = new("m", "HD", null, [new(true, "hỏi")], 10);
+
+    [Fact]
+    public async Task TheoLo_DungApiLo()
+    {
+        var p = new ModelCoLo();
+        var kq = await p.GoiNhieuAsync([Yc, Yc, Yc], theoLo: true);
+        Assert.Equal(1, p.SoLo);
+        Assert.Equal(0, p.SoLanGoiLe);
+        Assert.All(kq, k => Assert.Equal("lô", k.NoiDung));
+    }
+
+    [Fact]
+    public async Task KhongTheoLo_HoacBenKhongHoTro_GoiLanLuot()
+    {
+        var p = new ModelCoLo();
+        await p.GoiNhieuAsync([Yc, Yc], theoLo: false);
+        Assert.Equal(2, p.SoLanGoiLe);
+        var gia = new ModelGia("a", "b");
+        var kq = await gia.GoiNhieuAsync([Yc, Yc], theoLo: true);
+        Assert.Equal(["a", "b"], kq.Select(k => k.NoiDung));
+    }
+}
+
+public class GoiYSoanSanStoreTests
+{
+    static readonly BaiHocStore Bai = BaiHocStore.TuFile(Path.Combine(TimThuMuc(), "KiemThu", "bai-kiem-thu.json"));
+    static readonly GoiYSoanSanStore Store = GoiYSoanSanStore.TuFile(Path.Combine(TimThuMuc(), "Data", "goi-y-chung.json"));
+
+    static string TimThuMuc()
+    {
+        var d = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(d!.FullName, "CodeDream.HocCode.slnx"))) d = d.Parent;
+        return Path.Combine(d.FullName, "src", "CodeDream.HocCode");
+    }
+
+    [Theory]
+    [InlineData("python", 1, true)]
+    [InlineData("cpp", 2, true)]       // gợi ý theo bài: mọi ngôn ngữ
+    [InlineData("python", 3, false)]   // bậc 3 không có gợi ý soạn sẵn → hỏi model
+    public void SaiMotDonVi_Bai2(string ngonNgu, int bac, bool coGoiY) =>
+        Assert.Equal(coGoiY, Store.Tim(Bai.Lay("tong-1-den-n")!, ngonNgu, "WA test 1: đầu vào 5, mong đợi \"15\", nhận \"10\"", null, bac) is not null);
+
+    [Fact]
+    public void LoiCuPhap_TheoNgonNgu()
+    {
+        var bai = Bai.Lay("tong-1-den-n")!;
+        Assert.NotNull(Store.Tim(bai, "python", "CE", "SyntaxError: expected ':'", 1));
+        Assert.NotNull(Store.Tim(bai, "cpp", "CE", "main.cpp:3:5: error: expected ';' after expression", 1));
+        Assert.Null(Store.Tim(bai, "go", "CE", "syntax error: unexpected newline", 1));
+    }
+
+    [Fact]
+    public void MoiGoiYSoanSan_KhongCoKhoiCode() =>
+        Assert.All(Bai.DanhSach().SelectMany(b => Bai.Lay(b.Id)!.GoiYSoanSan ?? []),
+            g => Assert.False(KiemTraDapAn.QuaNhieuCode(g.NoiDung, g.Bac)));
+
+    static readonly BaiHocStore Chuong = BaiHocStore.TuThuMuc(Path.Combine(TimThuMuc(), "Data"));
+
+    [Fact]
+    public void MoiBaiTrongChuong_CoDuGoiYWaVaTleBac1Den3_KhongCoCode()
+    {
+        foreach (var t in Chuong.DanhSach())
+        {
+            var g = Chuong.Lay(t.Id)!.GoiYSoanSan ?? [];
+            Assert.True(g.Count >= 6, $"{t.Id} thiếu gợi ý soạn sẵn");
+            foreach (var loai in new[] { "WA", "TLE" })
+                for (int bac = 1; bac <= 3; bac++)
+                    Assert.Contains(g, x => x.Loai == loai && x.Bac == bac);
+            Assert.All(g, x => Assert.False(KiemTraDapAn.QuaNhieuCode(x.NoiDung, x.Bac), $"{t.Id}: {x.NoiDung}"));
+        }
+    }
+
+    [Fact]
+    public void GoiYTheoBai_DungChoTestAn_NhungLoiCuPhapVanDungGoiYChung()
+    {
+        var bai = Chuong.Lay("pnio1")!;
+        var wa = Store.Tim(bai, "cpp", "WA Test ẩn 3: đầu vào 7 3, mong đợi \"1\", nhận \"2\"", null, 2);
+        Assert.Contains(wa!, bai.GoiYSoanSan!);
+        // Gợi ý chung khớp đúng thông báo lỗi (nhiều điều kiện hơn) thắng.
+        var ce = Store.Tim(bai, "python", "CE", "SyntaxError: expected ':'", 1);
+        Assert.Contains("expected ':'", ce!.NoiDung);
+        Assert.DoesNotContain(ce, bai.GoiYSoanSan!);
+    }
+}
+
+public class ModelBanTests
+{
+    [Fact]
+    public async Task ModelBan_ThuLaiCungKey_KhongChoKeyNghi()
+    {
+        var daCho = new List<TimeSpan>();
+        var pool = new KeyPool(["k1"], cho: t => { daCho.Add(t); return Task.CompletedTask; });
+        int soLan = 0;
+        var kq = await pool.ThuLanLuotAsync(_ =>
+        {
+            if (++soLan < 3) throw new ModelException("503", doiKeyDuoc: false, tamThoi: true);
+            return Task.FromResult("ok");
+        }, TimeSpan.FromMinutes(1));
+        Assert.Equal("ok", kq);
+        Assert.Equal(2, daCho.Count);
+        Assert.Equal("k1", pool.Lay()); // key không bị cho nghỉ
+    }
+
+    sealed class ModelBan(params string[] modelBan) : IModelProvider
+    {
+        public List<string> DaGoi { get; } = [];
+        public string Ten => "ban";
+        public bool LaCheDoThu => false;
+        public Task<KetQuaModel> GoiAsync(YeuCauModel yc, CancellationToken ct = default)
+        {
+            DaGoi.Add(yc.Model);
+            if (modelBan.Contains(yc.Model)) throw new ModelException("503", doiKeyDuoc: false, tamThoi: true);
+            return Task.FromResult(new KetQuaModel("Em thử với n = 1 nhé?", 10, 5, 0));
+        }
+    }
+
+    [Fact]
+    public async Task ModelQuaTai_LuiTungNac()
+    {
+        var ban = new ModelBan("manh", "m1");
+        var opt = new TroGiangOptions { NhaCungCap = "ban", ModelRe = "re", ModelVua = "m1", ModelManh = "manh" };
+        var bai = new BaiHoc("b", "B", "", "cap2", "đề", new Dictionary<string, string>(), [], 4, []);
+        var svc = new TroGiangService(new RegistryGia(ban, ban), Options.Create(opt), new BaiHocStore([bai]),
+            new GoiYSoanSanStore([]), new PhienStore(TimeProvider.System), new ThongKeToken(), NullLogger<TroGiangService>.Instance);
+        var tl = await svc.HoiAsync(new("b", "python", "x", "TLE test 1", null, "sao chậm", false), "hv", null);
+        Assert.Equal("re", tl.Model);
+        Assert.Equal(["manh", "m1", "re"], ban.DaGoi); // Mạnh → Vừa → Rẻ
+    }
+
+    sealed class ModelTreo : IModelProvider
+    {
+        public string Ten => "treo";
+        public bool LaCheDoThu => false;
+        public async Task<KetQuaModel> GoiAsync(YeuCauModel yc, CancellationToken ct = default)
+        {
+            await Task.Delay(Timeout.Infinite, ct); // không bao giờ trả lời, chỉ dừng khi bị huỷ
+            throw new InvalidOperationException();
+        }
+    }
+
+    [Fact]
+    public async Task ModelTreo_DungDungHan_BaoBan()
+    {
+        var treo = new ModelTreo();
+        var opt = new TroGiangOptions { NhaCungCap = "treo", ModelRe = "re", ModelVua = "m1", ModelManh = "manh", GiayToiDaMotCau = 1 };
+        var bai = new BaiHoc("b", "B", "", "cap2", "đề", new Dictionary<string, string>(), [], 4, []);
+        var svc = new TroGiangService(new RegistryGia(treo, treo), Options.Create(opt), new BaiHocStore([bai]),
+            new GoiYSoanSanStore([]), new PhienStore(TimeProvider.System), new ThongKeToken(), NullLogger<TroGiangService>.Instance);
+        var dongHo = System.Diagnostics.Stopwatch.StartNew();
+        var e = await Assert.ThrowsAsync<ModelException>(() => svc.HoiAsync(new("b", "python", "x", "sai test 1", null, "sao sai", false), "hv", null));
+        Assert.True(e.TamThoi);
+        Assert.InRange(dongHo.Elapsed.TotalSeconds, 0.5, 5);
     }
 }

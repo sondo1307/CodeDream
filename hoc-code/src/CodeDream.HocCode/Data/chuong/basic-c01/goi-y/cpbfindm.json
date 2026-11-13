@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với a + b đúng bằng một bội của c (ví dụ a = 4, b = 2, c = 3): m phải bằng bao nhiêu? Rồi thử khi a + b nhỏ hơn c nữa. Kết quả của em có đúng ở cả hai trường hợp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy chú ý trường hợp a + b **đã chia hết** cho c, khi đó m phải là 0 chứ không phải c. Ngoài ra a + b có thể lên tới 2×10^9, vượt quá số nguyên 32 bit, em xem kiểu dữ liệu của mình đã đủ lớn chưa nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép chia lấy dư rất hợp với những thứ lặp lại theo vòng. Ví dụ hôm nay là thứ Hai, hỏi 100 ngày nữa là thứ mấy? Một tuần có 7 ngày, 100 chia 7 được 14 dư 2, nên chỉ cần đi thêm 2 ngày: thứ Tư. Đặc biệt khi dư bằng 0 thì ta quay về đúng ngày cũ. Em nghĩ xem phần dư của a + b khi chia cho c cho em biết điều gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Nếu em thử từng giá trị m bắt đầu từ 0 cho đến khi tìm được, thì trong trường hợp xấu nhất c có thể lên tới 10^8. Chương trình của em phải lặp khoảng bao nhiêu lần? Máy tính làm được khoảng bao nhiêu phép trong một giây?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Vòng lặp thử từng m có thể chạy tới cỡ c lần, tức hàng chục triệu đến trăm triệu lần, rất dễ quá thời gian. Em kiểm tra xem có cách nào tính ra m ngay bằng một vài phép tính, không cần thử từng số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi chỉ cần biết kết quả liên quan tới chia hết, thường một vài phép chia là đủ, không phải thử dần. Ví dụ đếm số bội của 7 từ 1 đến 10^9: thay vì kiểm tra từng số, ta lấy 10^9 chia 7 lấy phần nguyên, ra ngay 142857142. Em thử nghĩ xem m có thể tính trực tiếp từ a + b và c như thế nào?"
+ }
+]

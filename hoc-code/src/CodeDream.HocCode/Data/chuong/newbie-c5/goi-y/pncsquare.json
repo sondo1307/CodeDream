@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1, n = 2 và n = 5 (số bất kỳ). Có bao nhiêu hình vuông cùng tâm với bảng cho mỗi n? Cạnh nhỏ nhất của chúng bằng bao nhiêu khi n chẵn, bao nhiêu khi n lẻ? Mỗi tổng là cả hình vuông hay chỉ viền?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm hay sai: hình vuông **nhỏ nhất** khi n chẵn khác khi n lẻ, và mọi hình phải có cùng tâm với bảng nên cạnh không thể tăng tùy ý. Mỗi tổng là toàn bộ ô trong hình vuông, không chỉ viền, và in theo cạnh tăng dần. Ngoài ra, ô góc trên trái của mỗi hình có bị lệch một hàng hay một cột không? Em kiểm tra những điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi cần nhiều tổng lồng nhau, tổng lớn có thể tận dụng tổng nhỏ. Ví dụ khác: em đã tính được 1 + 2 + ... + 100, thì 1 + 2 + ... + 101 chỉ cần cộng thêm 101 chứ không cộng lại từ đầu. Em thử nghĩ: hình vuông lớn khác hình vuông nhỏ nằm ngay trong nó ở phần nào, và tính phần đó có khó không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 1000, bảng có 10^6 ô. Nếu mỗi hình vuông em cộng lại từ đầu tất cả ô của nó thì tổng số phép cộng khoảng bao nhiêu (có khoảng n / 2 hình vuông, mỗi hình tới 10^6 ô)?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là cộng lại toàn bộ ô của mỗi hình vuông từ đầu: có tới 500 hình vuông, mỗi hình chứa tới hàng trăm nghìn ô, tổng cỡ n³ / 6 ≈ 1.7 × 10^8 phép (nặng với ngôn ngữ chậm), hoặc duyệt cả bảng cho mỗi hình. Hình vuông lớn có chứa hình vuông nhỏ không, em tận dụng được gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tổng cộng dồn (hai chiều hoặc theo viền). Ví dụ: 1D, có điểm 5 bạn 4 7 2 9 6; tổng đoạn từ bạn 2 đến bạn 4 bằng (tổng đến bạn 4) trừ (tổng đến bạn 1), mỗi truy vấn chỉ một phép trừ. Với bảng, em cũng có thể tính trước tổng các hình chữ nhật từ góc trên trái, hoặc tính vòng viền mỗi lần thêm vào. Em thử chọn một cách."
+ }
+]

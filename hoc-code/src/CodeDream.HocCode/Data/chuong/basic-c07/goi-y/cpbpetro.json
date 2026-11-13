@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử k = n (đặt bể ở mọi trạm) và k = 1 xem chương trình in gì. Khi k = n, khoảng cách lớn nhất là bao nhiêu, và các chỉ số in ra có theo thứ tự tăng dần không? Chương trình có in đúng k dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm dễ sai là hiểu mục tiêu: ta cần làm khoảng cách lớn nhất từ trạm không có bể đến bể gần nhất nhỏ nhất có thể, chứ không phải chia đều. Ngoài ra khi có nhiều đáp án phải in đáp án có thứ tự từ điển nhỏ nhất. Em kiểm tra xem mình có xử lý yêu cầu này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi muốn **cực tiểu hóa một giá trị lớn nhất**, ta có thể đoán giá trị đó rồi kiểm tra xem có làm được không. Ví dụ ở bài khác: chia chồng sách theo thứ tự cho k người chép sao cho người chép nhiều nhất chép ít nhất. Đoán X trang: dồn sách cho từng người tới khi sắp vượt X, xem có cần quá k người không. Với bài cây xăng, việc kiểm tra một giá trị D cần trả lời câu hỏi gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Ở giới hạn n ≤ 200, k ≤ 30, một cách làm rất chậm là thử tất cả cách chọn k trong n trạm. Số cách đó là bao nhiêu? Em ước lượng xem có kịp trong giới hạn thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là việc liệt kê mọi tổ hợp k trạm rồi mới tính khoảng cách lớn nhất cho từng tổ hợp. Số tổ hợp này tăng rất nhanh khi n, k lớn. Em xem có chỗ nào đang thử tất cả không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi bài có tính đơn điệu (D đạt được thì D lớn hơn cũng đạt), ta **tìm kiếm nhị phân** trên D, chỉ cần một cách kiểm tra cho từng D. Ví dụ ở bài khác: tìm tải trọng nhỏ nhất của xe để chở hết các kiện hàng theo thứ tự trong không quá k chuyến; mỗi lần đoán chỉ cần đi qua các kiện một lượt. Ở bài này, những giá trị D nào đáng thử, và kiểm tra một D tốn bao nhiêu phép?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử ma trận 1 hàng 3 cột (số 3 1 2) rồi ma trận 3 hàng 1 cột. In ra thế nào? Chương trình của em có chạy đúng khi m = 1 hoặc n = 1, và khi m, n lẻ (có ô ở giữa) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: đường đi xoắn ốc khi ma trận chỉ còn một hàng hoặc một cột. Khi thu hẹp biên, dễ đi lặp qua cùng một ô hai lần hoặc đi lùi nhầm. Em kiểm tra các điều kiện dừng của mỗi cạnh (trên, phải, dưới, trái) khi ma trận chỉ còn 1 hàng/1 cột nhé? Và các số phải được sắp xếp tăng dần trước khi điền."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: in bảng theo hình con rắn: hàng 1 đi trái sang phải, hàng 2 phải sang trái, rồi lại đổi chiều. Mấu chốt là biết lúc nào đổi hướng và không đi lặp ô. Em thử vẽ trên giấy đường xoắn ốc cho bảng 3 × 4 và bảng 4 × 3, đánh số ô theo thứ tự đi: đến đâu thì phải dừng, và ô nào dễ bị đi hai lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Ma trận tới 1000 × 1000 = 10^6 phần tử. Nếu em dùng cách sắp xếp chậm (so sánh từng cặp) thì cần bao nhiêu phép? Con số đó có vượt kịp thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là sắp xếp bằng cách đơn giản như sắp xếp chọn/nổi bọt (cỡ (10^6)² phép), hoặc việc tìm vị trí cho từng số bằng cách duyệt lại cả ma trận. Em xem mình đang dùng cách sắp xếp nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: dùng hàm sắp xếp có sẵn (khoảng n log n phép). Ví dụ khác: sắp xếp điểm 10^6 học sinh bằng hàm có sẵn chạy trong chớp mắt, trong khi sắp xếp từng cặp thì rất lâu. Bài này giá trị chỉ tới 1000, nên còn có cách đếm số lần xuất hiện. Em thử nhé?"
+ }
+]

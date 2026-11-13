@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 2, n = 3 và một số n chẵn rất lớn như 10^9, rồi một số lẻ rất lớn. Hai số a và b em in ra có thỏa a + b = n và a ≤ b không? Tích của chúng có thể lên tới bao nhiêu, kiểu số em dùng có chứa được không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là khi n lẻ, hai số không thể bằng nhau mà phải chênh nhau 1, và thứ tự in phải đúng a ≤ b. Em kiểm tra xem khi n lẻ chương trình có in a lớn hơn b không. Nếu em có tính tích thì n tới 10^9 nên tích vượt kiểu 32 bit."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với tổng cố định, tích hai số lớn nhất khi hai số **gần nhau nhất**. Ví dụ tổng 20: 10 × 10 = 100 lớn hơn 9 × 11 = 99, lớn hơn 5 × 15 = 75. Còn tổng lẻ như 15 thì hai số không bằng nhau được: em thử tìm hai số gần nhau nhất có tổng 15, rồi nghĩ xem phép tính nào từ 15 cho ra số nhỏ hơn trong hai số đó?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần đọc một số rồi tính vài phép. Nếu chương trình chạy mãi, có thể nó đang **chờ nhập thêm dữ liệu** không có. Đề cho mấy số ở đầu vào, và code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ hay gây treo là lệnh đọc: đầu vào chỉ có đúng một số n. Nếu em đọc hai số (ví dụ đọc luôn cả a và b) thì chương trình đứng chờ số thứ hai mãi. Em so số lần đọc với phần Đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh đọc sẽ chờ đến khi có dữ liệu. Ví dụ ở bài khác: đề cho một số rồi yêu cầu in số gấp đôi, nếu em đọc hai lần thì lần thứ hai không bao giờ có dữ liệu và chương trình bị quá thời gian. Em đếm lại số lệnh đọc trong code của mình xem có khớp với đề không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử ba chuỗi: s không có \"code\", s có \"code\" ở cuối, và s = \"codecode\". Em chèn s1 vào đâu trong mỗi trường hợp, có đúng yêu cầu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra: (1) chỉ chèn sau lần xuất hiện **đầu tiên** của \"code\", không phải lần cuối hay mọi lần; (2) vị trí chèn là ngay sau chữ cái cuối của \"code\", chỗ này rất dễ lệch một ô; (3) không có \"code\" thì in nguyên s; (4) \"Code\" viết hoa không phải \"code\". Hai chuỗi nằm trên một dòng cách nhau dấu cách, em tách đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi làm việc với vị trí trong chuỗi, nhớ rằng nhiều ngôn ngữ đánh số từ 0. Ví dụ chuỗi \"hello\": chữ h ở vị trí 0, \"ll\" bắt đầu ở vị trí 2 và dài 2 ký tự, nên ký tự ngay sau nó (chữ o) ở vị trí 4. Khi tìm một chuỗi không có, nhiều ngôn ngữ trả về −1. Em thử với s = \"abcode\": \"code\" bắt đầu ở đâu, và ký tự ngay sau nó ở vị trí nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi tối đa 1000 ký tự. Nếu chương trình chạy mãi, vòng lặp tìm \"code\" của em có chắc chắn dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chạy mãi có thể do vòng lặp **tìm tiếp sau khi đã chèn**: nếu s1 cũng chứa \"code\" thì mỗi lần chèn lại tạo ra \"code\" mới và vòng lặp không bao giờ kết thúc. Bài chỉ cần chèn một lần. Em kiểm tra nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một việc chỉ cần làm **một lần** thì không cần vòng lặp \"cho đến khi hết\". Ví dụ thay chữ a đầu tiên trong một từ bằng chữ b: tìm một lần, thay một lần, xong. Nếu lặp \"cho đến khi không còn\" và thứ thay vào lại chứa chữ cần tìm thì lặp mãi. Em xem cách tìm của mình có chỉ làm một lần không?"
+ }
+]

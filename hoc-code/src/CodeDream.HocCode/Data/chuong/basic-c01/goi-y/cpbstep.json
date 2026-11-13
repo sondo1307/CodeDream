@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với x = y (hai điểm trùng nhau) và với x lớn hơn y (đi ngược về bên trái). Chương trình của em in ra gì? Em thử thêm một khoảng cách nhỏ như 2 hoặc 3 và đếm số bước bằng tay xem có khớp không."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem lại hai trường hợp: x = y và x > y. Bước đầu và bước cuối đều có độ dài 1, nên khoảng cách cần xét là |x - y|. Ngoài ra x, y tới 2^31 nên cần kiểu số nguyên 64 bit, và nhiều bài toán kiểu này sai vì làm tròn căn bậc hai bằng số thực."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi mô phỏng khó, hãy tính đáp án cho các trường hợp nhỏ rồi tìm quy luật. Ví dụ bài khác: đếm số hình vuông trên bàn cờ n × n: n = 1, 2, 3 cho 1, 5, 14, rồi nhận ra mỗi lần tăng n thì cộng thêm n². Em thử tự tính tay số bước ít nhất cho khoảng cách 1 đến 12, rồi xem đáp án tăng lên ở những khoảng cách nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Có tới T = 10^6 test và khoảng cách tới 2^31. Nếu mô phỏng từng bước đi cho mỗi test thì tổng số phép tính khoảng bao nhiêu? Em đã thử ước lượng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm là mô phỏng từng bước hoặc thử từng độ dài bước cho mỗi test, với khoảng cách lớn thì rất lâu. Đọc 10^6 dòng bằng cách đọc từng dòng chậm cũng có thể làm quá thời gian, em kiểm tra cả phần nhập xuất nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi mô phỏng quá chậm, hãy tìm quy luật toán học. Ví dụ: cộng 1+2+3+...+k thì ta biết ngay là k(k+1)/2 chứ không cần cộng từng số. Em thử viết ra số bước tối thiểu cho khoảng cách 1, 2, 3, ... 10 và tìm quy luật để tính trực tiếp. Nhớ đọc/ghi dữ liệu theo khối cho nhanh."
+ }
+]

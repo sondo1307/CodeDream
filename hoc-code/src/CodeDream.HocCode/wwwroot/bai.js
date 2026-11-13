@@ -1,0 +1,554 @@
+import { escapeHtml, markdown, layJson, hienTrangThai, hienNguoiDung, layToi, thoiGian, TEN_TRANG_THAI } from "./app.js";
+import { taoTrinhSoan } from "./trinh-soan.js";
+
+const $ = id => document.getElementById(id);
+const luu = {
+  doc: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  ghi: (k, v) => { try { localStorage.setItem(k, v); } catch { } },
+};
+
+const baiId = new URLSearchParams(location.search).get("id");
+hienTrangThai($("trang-thai"));
+hienNguoiDung($("nguoi-dung"));
+
+const [bai, dsBai, dsNgonNgu, dsChuong, tienDo] = await Promise.all([
+  layJson(`/api/bai-hoc/${encodeURIComponent(baiId)}`),
+  layJson("/api/bai-hoc"),
+  layJson("/api/ngon-ngu"),
+  layJson("/api/chuong"),
+  layJson("/api/tien-do").catch(() => ({})),
+]);
+document.title = `${bai.tieuDe} · CodeDream`;
+
+// ---------- Chọn bài (bài đã hoàn thành có ✅, làm sai có ❌) ----------
+// Menu chọn của hệ điều hành không cho tô màu chữ trong <option>, nên dùng emoji có sẵn màu xanh/đỏ.
+const dauTT = id => ({ dung: "✅ ", sai: "❌ " })[tienDo[id]?.trangThai] ?? "";
+const tenChon = b => `${dauTT(b.id)}${b.thuTu ? b.thuTu + ". " : ""}${b.tieuDe}`;
+const tuyChon = b => `<option value="${escapeHtml(b.id)}" ${b.id === bai.id ? "selected" : ""}>${escapeHtml(tenChon(b))}</option>`;
+$("chon-bai").innerHTML = dsBai.filter(b => !b.chuong).map(tuyChon).join("") +
+  dsChuong.map(c => `<optgroup label="${escapeHtml(c.ten)}">${dsBai.filter(b => b.chuong === c.id).map(tuyChon).join("")}</optgroup>`).join("");
+$("chon-bai").onchange = e => { location.href = `bai.html?id=${encodeURIComponent(e.target.value)}`; };
+// Nút bài trước / bài sau: theo đúng thứ tự trong ô chọn bài (từng chương, theo số thứ tự).
+{
+  const thuTu = [...$("chon-bai").options].map(o => o.value), i = thuTu.indexOf(bai.id);
+  const gan = (nut, id) => {
+    const b = id && dsBai.find(x => x.id === id);
+    nut.disabled = !b;
+    if (b) { nut.title = `${nut.id === "bai-truoc" ? "Bài trước" : "Bài sau"}: ${tenChon(b)}`; nut.onclick = () => { location.href = `bai.html?id=${encodeURIComponent(id)}`; }; }
+  };
+  gan($("bai-truoc"), thuTu[i - 1]);
+  gan($("bai-sau"), thuTu[i + 1]);
+}
+
+// ---------- Đề bài ----------
+const viDu = bai.soTestAn > 0 ? bai.tests : bai.tests.slice(0, 2);
+$("de-bai").innerHTML = `<h1>${bai.thuTu ? bai.thuTu + ". " : ""}${escapeHtml(bai.tieuDe)}<span id="dau-tich" class="dau-tich" title="Đã hoàn thành" hidden>✓</span></h1>` +
+  (bai.maGoc ? `<p class="phu">Mã bài ${escapeHtml(bai.maGoc)}${bai.doKho ? ` · <span class="sao">${"★".repeat(bai.doKho)}</span>` : ""}` +
+    `${bai.soTestAn ? ` · nộp bài chấm thêm ${bai.soTestAn} test ẩn` : ""}${bai.coKiemTra ? " · nhiều đáp án đúng" : ""}</p>` : "") +
+  markdown(bai.deBai) +
+  viDu.map((t, i) => `
+    <div class="vi-du"><div><b>Ví dụ ${i + 1}</b></div>
+      <div><b>Đầu vào:</b><pre>${escapeHtml(t.dauVao)}</pre></div>
+      <div><b>Đầu ra:</b><pre>${escapeHtml(t.mongDoi)}</pre></div></div>`).join("");
+
+// ---------- Tab ----------
+function ganTab(nhom) {
+  const thanh = document.querySelector(`.the-tab[data-nhom="${nhom}"]`);
+  const bang = thanh.parentElement;
+  const chon = ten => {
+    thanh.querySelectorAll("button.tab").forEach(b => b.classList.toggle("chon", b.dataset.tab === ten));
+    bang.querySelectorAll(":scope > .noi-dung").forEach(n => n.hidden = n.dataset.noi !== ten);
+  };
+  thanh.querySelectorAll("button.tab").forEach(b => b.onclick = () => chon(b.dataset.tab));
+  return chon;
+}
+const chonTabTrai = ganTab("trai");
+const chonTabConsole = ganTab("console");
+const chonTabChat = ganTab("chat");
+
+// ---------- Ngôn ngữ + trình soạn code ----------
+const theoId = Object.fromEntries(dsNgonNgu.map(n => [n.id, n]));
+let ngonNgu = luu.doc("ngon-ngu") ?? "python";
+if (!theoId[ngonNgu]?.coSan || !bai.codeMau[ngonNgu]) ngonNgu = "python";
+
+$("chon-ngon-ngu").innerHTML = dsNgonNgu
+  .filter(n => bai.codeMau[n.id])
+  .map(n => `<option value="${n.id}" ${n.coSan ? "" : "disabled"} ${n.id === ngonNgu ? "selected" : ""}>${escapeHtml(n.ten)}${n.coSan ? "" : " — " + escapeHtml(n.lyDo ?? "chưa có")}</option>`)
+  .join("");
+
+const khoaCode = () => `code:${bai.id}:${ngonNgu}`;
+const codeBanDau = () => bai.codeMau[ngonNgu] ?? "";
+
+// Trình soạn Monaco (lõi của VS Code): màu giống VS Code, gợi ý hàm có sẵn. Không tải được thì là ô nhập thường.
+const editor = await taoTrinhSoan($("vung-code"), { value: luu.doc(khoaCode()) ?? codeBanDau(), ngonNgu });
+editor.on("change", () => luu.ghi(khoaCode(), editor.getValue()));
+
+$("chon-ngon-ngu").onchange = e => {
+  ngonNgu = e.target.value;
+  luu.ghi("ngon-ngu", ngonNgu);
+  editor.setOption("mode", ngonNgu);
+  editor.setValue(luu.doc(khoaCode()) ?? codeBanDau());
+  ketQuaCham = "chưa chạy"; thongBaoLoi = null;
+  capNhatNutHoi();
+};
+$("nut-lam-lai").onclick = () => {
+  if (confirm("Trả về code ban đầu? Code hiện tại sẽ mất.")) { editor.setValue(codeBanDau()); luu.ghi(khoaCode(), codeBanDau()); }
+};
+
+// ---------- Ca test trong khung Test ----------
+const cacCa = bai.tests.map((t, i) => ({ ten: `Ví dụ ${i + 1}`, dauVao: t.dauVao, mongDoi: t.mongDoi }));
+let caChon = 0;
+function veChipTest() {
+  $("chip-test").innerHTML = cacCa.map((c, i) => `<button class="chip ${i === caChon ? "chon" : ""}" data-i="${i}">${escapeHtml(c.ten)}</button>`).join("") +
+    `<button class="chip" id="them-ca" title="Thêm ca test của em">＋</button>`;
+  $("chip-test").querySelectorAll("[data-i]").forEach(b => b.onclick = () => { caChon = +b.dataset.i; veChipTest(); });
+  $("them-ca").onclick = () => { cacCa.push({ ten: `Của em ${cacCa.length - bai.tests.length + 1}`, dauVao: "", mongDoi: null }); caChon = cacCa.length - 1; veChipTest(); $("o-dau-vao").focus(); };
+  const c = cacCa[caChon];
+  $("o-dau-vao").value = c.dauVao;
+  $("khung-mong-doi").hidden = c.mongDoi === null;
+  $("o-mong-doi").textContent = c.mongDoi ?? "";
+}
+$("o-dau-vao").oninput = e => { cacCa[caChon].dauVao = e.target.value; };
+veChipTest();
+
+// ---------- Chạy code ----------
+const GIOI_HAN_MS = 3000;
+let worker, sanSang;
+function taoWorker() {
+  worker = new Worker("python-worker.js");
+  sanSang = new Promise(res => worker.addEventListener("message", function f(e) {
+    if (e.data.loai === "san-sang") { worker.removeEventListener("message", f); res(); }
+  }));
+}
+let demId = 0;
+async function chayPython(code, dauVao) {
+  if (!worker) taoWorker();
+  $("trang-thai-chay").textContent = "Đang tải Python…";
+  await sanSang;
+  const id = ++demId;
+  return new Promise(res => {
+    const batDau = performance.now();
+    const hetGio = setTimeout(() => {
+      worker.terminate(); worker = null; // dừng vòng lặp vô hạn
+      res({ dauRa: "", loaiLoi: "TLE", thongBaoLoi: `Chương trình chạy quá ${GIOI_HAN_MS / 1000} giây.`, thoiGianMs: GIOI_HAN_MS });
+    }, GIOI_HAN_MS);
+    worker.addEventListener("message", function f(e) {
+      if (e.data.loai !== "ket-qua" || e.data.id !== id) return;
+      clearTimeout(hetGio);
+      worker.removeEventListener("message", f);
+      res({ ...e.data, thoiGianMs: Math.round(performance.now() - batDau) });
+    });
+    worker.postMessage({ id, code, dauVao });
+  });
+}
+
+/** Chạy code với nhiều đầu vào; trả mảng kết quả cùng độ dài. */
+async function chayNhieu(code, dsVao) {
+  if (theoId[ngonNgu].cheDo === "trinh-duyet") {
+    const kq = [];
+    for (const v of dsVao) {
+      const r = await chayPython(code, v);
+      kq.push(r);
+      if (r.loaiLoi === "CE") break;
+    }
+    return kq;
+  }
+  $("trang-thai-chay").textContent = "Đang biên dịch và chạy…";
+  return layJson("/api/chay", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ngonNgu, code, dauVao: dsVao }),
+  });
+}
+
+// So như máy chủ (ChamBai.Khop): từng từ; "so-thuc" cho phép lệch ≤ 1e-6.
+function khop(ra, mong, soSanh) {
+  if (soSanh === "dong") {
+    const d = s => String(s ?? "").replace(/\r\n/g, "\n").split("\n").map(x => x.trimEnd()).join("\n").replace(/\n+$/, "");
+    return d(ra) === d(mong);
+  }
+  const a = String(ra ?? "").split(/\s+/).filter(Boolean), b = String(mong ?? "").split(/\s+/).filter(Boolean);
+  return a.length === b.length && a.every((x, i) => {
+    if (x === b[i]) return true;
+    if (soSanh !== "so-thuc") return false;
+    const u = Number(x), v = Number(b[i]);
+    return Number.isFinite(u) && Number.isFinite(v) && x.trim() !== "" && Math.abs(u - v) <= 1e-6 * Math.max(1, Math.abs(v));
+  });
+}
+const chuanHoa = s => String(s ?? "").replace(/\r\n/g, "\n").split("\n").map(d => d.trimEnd()).join("\n").trim();
+const TEN_KET_QUA = { AC: "Đúng hết", WA: "Sai đáp án", CE: "Lỗi biên dịch", RE: "Lỗi khi chạy", TLE: "Quá thời gian" };
+
+// Kết quả chấm gần nhất: gửi cho Robo làm ngữ cảnh.
+let ketQuaCham = "chưa chạy", thongBaoLoi = null;
+
+function chamKetQua(ca, kq) {
+  // CE: một kết quả dùng cho mọi ca.
+  return ca.map((c, i) => {
+    const r = kq[i] ?? (kq[0]?.loaiLoi === "CE" ? kq[0] : { loaiLoi: "RE", thongBaoLoi: "Không chạy được." });
+    // Bài nhiều đáp án đúng: trình duyệt không tự so được, bấm Nộp bài để máy chủ kiểm tra.
+    const loai = r.loaiLoi ?? (c.mongDoi === null || bai.coKiemTra ? "OK" : khop(r.dauRa, c.mongDoi, bai.soSanh) ? "AC" : "WA");
+    return { ...c, ...r, loai };
+  });
+}
+
+function tongHop(dsCham) {
+  const sai = dsCham.findIndex(c => c.loai !== "AC" && c.loai !== "OK");
+  if (sai < 0) return { loai: "AC", text: "AC", loi: null };
+  const c = dsCham[sai];
+  if (c.loai === "CE") return { loai: "CE", text: "CE", loi: c.thongBaoLoi };
+  if (c.loai === "WA") return { loai: "WA", text: `WA test ${sai + 1}: đầu vào ${c.dauVao}, mong đợi "${c.mongDoi}", nhận "${chuanHoa(c.dauRa)}"`, loi: null };
+  return { loai: c.loai, text: `${c.loai} test ${sai + 1}: đầu vào ${c.dauVao}`, loi: c.thongBaoLoi };
+}
+
+function veKetQua(dsCham, laNop, thMayChu = null) {
+  const th = thMayChu ?? tongHop(dsCham);
+  const ms = Math.max(0, ...dsCham.map(c => c.thoiGianMs ?? 0));
+  let chon = Math.max(0, dsCham.findIndex(c => c.loai !== "AC" && c.loai !== "OK"));
+  const ve = () => {
+    const c = dsCham[chon];
+    const coLoiChung = th.loai === "CE";
+    $("ket-qua").innerHTML = `
+      <p class="ket-luan ${th.loai === "AC" ? "dat" : "truot"}">${escapeHtml(TEN_KET_QUA[th.loai] ?? th.loai)} (${th.loai})
+        <small>${laNop ? `${dsCham.filter(c => c.loai === "AC").length}/${dsCham.length} test đúng · ` : ""}${ms} ms</small></p>
+      ${coLoiChung ? `<pre class="o-xem loi">${escapeHtml(th.loi ?? "")}</pre>` : `
+      <div class="chip-hang">${dsCham.map((x, i) => `<button class="chip ${i === chon ? "chon" : ""}" data-i="${i}">
+        <span class="cham ${x.loai === "AC" ? "dat" : x.loai === "OK" ? "" : "truot"}"></span>${escapeHtml(x.ten)}</button>`).join("")}</div>
+      ${c.an && c.dauVao == null ? `<p class="phu">Đây là test ẩn: em không xem được đầu vào và đáp án.</p>` : `
+      ${c.an && [c.dauVao, c.dauRa, c.mongDoi].some(x => String(x ?? "").endsWith("...")) ? `<p class="phu">Test lớn nên chỉ hiện phần đầu, giống trang chấm của oj.codedream.</p>` : ""}
+      <div class="nhan-o">Đầu vào</div><pre class="o-xem">${escapeHtml(c.dauVao)}</pre>
+      <div class="nhan-o">Đầu ra của em</div><pre class="o-xem">${escapeHtml(c.dauRa || "(không in gì)")}</pre>
+      ${c.mongDoi !== null ? `<div class="nhan-o">Mong đợi</div><pre class="o-xem">${escapeHtml(c.mongDoi)}</pre>` : ""}`}
+      ${c.thongBaoLoi ? `<div class="nhan-o">Thông báo lỗi</div><pre class="o-xem loi">${escapeHtml(c.thongBaoLoi)}</pre>` : ""}`}`;
+    $("ket-qua").querySelectorAll("[data-i]").forEach(b => b.onclick = () => { chon = +b.dataset.i; ve(); });
+  };
+  ve();
+  chonTabConsole("ket-qua");
+  return { th, ms };
+}
+
+// Bài có test ẩn: gửi code lên máy chủ chấm. Máy chủ trả từng test kèm đầu vào, đáp án, đầu ra của em (test lớn bị cắt bớt).
+async function nopMayChu() {
+  $("nut-chay").disabled = $("nut-nop").disabled = true;
+  $("trang-thai-chay").textContent = "Đang chấm bài…";
+  try {
+    const kq = await layJson("/api/nop", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ baiId: bai.id, ngonNgu, code: editor.getValue() }),
+    });
+    const dsCham = kq.tests.map(t => ({ ...t, mongDoi: t.mongDoi ?? null }));
+    const th = { loai: kq.tomTat.loai, text: kq.tomTat.text, loi: kq.tomTat.loi };
+    const { ms } = veKetQua(dsCham, true, th);
+    ketQuaCham = th.text; thongBaoLoi = th.loi;
+    capNhatNutHoi();
+    ghiBaiNop(th.loai);
+  } catch (e) {
+    $("ket-qua").innerHTML = `<pre class="o-xem loi">${escapeHtml(e.message)}</pre>`;
+    chonTabConsole("ket-qua");
+  } finally {
+    $("trang-thai-chay").textContent = "";
+    $("nut-chay").disabled = $("nut-nop").disabled = false;
+  }
+}
+
+async function chayVaCham(ca, laNop) {
+  $("nut-chay").disabled = $("nut-nop").disabled = true;
+  try {
+    const kq = await chayNhieu(editor.getValue(), ca.map(c => c.dauVao));
+    const dsCham = chamKetQua(ca, kq);
+    const { th, ms } = veKetQua(dsCham, laNop);
+    if (th.loai !== "AC" || laNop) { ketQuaCham = th.text; thongBaoLoi = th.loi; }
+    capNhatNutHoi();
+  } catch (e) {
+    $("ket-qua").innerHTML = `<pre class="o-xem loi">${escapeHtml(e.message)}</pre>`;
+    chonTabConsole("ket-qua");
+  } finally {
+    $("trang-thai-chay").textContent = "";
+    $("nut-chay").disabled = $("nut-nop").disabled = false;
+  }
+}
+
+$("nut-chay").onclick = () => chayVaCham(cacCa, false);
+// Nộp luôn chấm ở máy chủ (ví dụ + test ẩn) để kết quả được lưu vào tiến độ của em.
+$("nut-nop").onclick = () => nopMayChu();
+$("nut-chay").disabled = $("nut-nop").disabled = false;
+
+// ---------- Lịch sử nộp (máy chủ lưu theo tài khoản, kèm code) ----------
+let dsNop = [];
+function veBaiNop() {
+  $("chua-nop").hidden = dsNop.length > 0;
+  $("ds-nop").innerHTML = dsNop.map(n => `<tr>
+    <td style="color:var(${n.loai === "AC" ? "--xanh" : "--do"});font-weight:600">${escapeHtml(TEN_KET_QUA[n.loai] ?? n.loai)}
+      <span class="phu">${n.soDung}/${n.tong}</span></td>
+    <td>${escapeHtml(theoId[n.ngonNgu]?.ten ?? n.ngonNgu)}</td><td>${n.thoiGianMs} ms</td>
+    <td>${new Date(n.luc).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })}</td>
+    <td><button class="nut phu-nut" data-xem-nop="${escapeHtml(n.id)}" title="Mở lại code của lần nộp này">Xem code</button></td></tr>`).join("");
+  const dung = dsNop.some(n => n.loai === "AC");
+  // Dấu tích cạnh tên đề và trong danh sách chọn bài ở trên cùng.
+  $("dau-tich").hidden = !dung;
+  if (dsNop.length) {
+    tienDo[bai.id] = { ...tienDo[bai.id], trangThai: dung ? "dung" : "sai" };
+    const o = $("chon-bai").querySelector(`option[value="${CSS.escape(bai.id)}"]`);
+    if (o) o.textContent = tenChon(bai);
+  }
+  $("trang-thai-bai").innerHTML = !dsNop.length || dung ? "" :
+    `<span class="tt-bai sai">✗ Chưa đúng · ${dsNop.length} lần nộp</span>`;
+}
+$("ds-nop").onclick = e => {
+  const id = e.target.closest("[data-xem-nop]")?.dataset.xemNop;
+  const n = dsNop.find(x => x.id === id);
+  if (!n || !confirm("Mở lại code của lần nộp này? Code đang viết sẽ bị thay.")) return;
+  if (n.ngonNgu !== ngonNgu && theoId[n.ngonNgu]?.coSan) { $("chon-ngon-ngu").value = n.ngonNgu; $("chon-ngon-ngu").dispatchEvent(new Event("change")); }
+  editor.setValue(n.code);
+};
+async function taiBaiNop() {
+  try { dsNop = await layJson(`/api/bai-nop/${encodeURIComponent(bai.id)}`); } catch { dsNop = []; }
+  veBaiNop();
+}
+function ghiBaiNop(loai) {
+  taiBaiNop();   // máy chủ đã lưu lần nộp này lúc chấm
+  if (loai === "AC") themTin("robo", markdown("🎉 Giỏi quá! Em làm đúng hết các test rồi."));
+}
+taiBaiNop();
+
+// ---------- Kéo đổi kích thước cột ----------
+const baCot = $("ba-cot"), cotGiua = $("cot-giua");
+const kichThuoc = JSON.parse(luu.doc("kich-thuoc") ?? "{}");
+const apDung = () => {
+  if (kichThuoc.trai) baCot.style.setProperty("--cot-trai", kichThuoc.trai + "px");
+  if (kichThuoc.phai) baCot.style.setProperty("--cot-phai", kichThuoc.phai + "px");
+  if (kichThuoc.console) cotGiua.style.setProperty("--cao-console", kichThuoc.console + "px");
+  editor.refresh();
+};
+apDung();
+document.querySelectorAll(".thanh-keo").forEach(thanh => {
+  thanh.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    thanh.classList.add("dang-keo");
+    thanh.setPointerCapture(e.pointerId);
+    const loai = thanh.dataset.keo;
+    const keo = ev => {
+      const r = baCot.getBoundingClientRect(), g = cotGiua.getBoundingClientRect();
+      if (loai === "trai") kichThuoc.trai = Math.min(Math.max(ev.clientX - r.left, 240), r.width * 0.5);
+      if (loai === "phai") kichThuoc.phai = Math.min(Math.max(r.right - ev.clientX, 260), r.width * 0.45);
+      if (loai === "console") kichThuoc.console = Math.min(Math.max(g.bottom - ev.clientY, 120), g.height - 140);
+      apDung();
+    };
+    const tha = () => {
+      thanh.classList.remove("dang-keo");
+      thanh.removeEventListener("pointermove", keo);
+      luu.ghi("kich-thuoc", JSON.stringify(kichThuoc));
+    };
+    thanh.addEventListener("pointermove", keo);
+    thanh.addEventListener("pointerup", tha, { once: true });
+  });
+});
+
+// ---------- Chat với Robo ----------
+const dong = $("dong-tin");
+function themTin(loai, html) {
+  const d = document.createElement("div");
+  d.className = `tin ${loai}`;
+  d.innerHTML = html;
+  dong.append(d);
+  dong.scrollTop = dong.scrollHeight;
+  return d;
+}
+themTin("robo", markdown("Chào em! Em chọn ngôn ngữ, viết code rồi bấm **Nộp bài**. Nếu chưa đúng, bấm **Vì sao em sai?** để Robo gợi ý nhé."));
+
+// Chống bấm liên tục: "Vì sao em sai?" chỉ mở sau khi đã chạy code;
+// "Gợi ý thêm" phải sửa code hoặc chờ GIAY_CHO giây (server cũng kiểm tra lại).
+const GIAY_CHO = 20;
+let lanGoiYCuoi = 0, codeLucGoiY = null;
+function capNhatNutHoi() {
+  const daChay = ketQuaCham !== "chưa chạy";
+  $("nut-vi-sao").disabled = !daChay;
+  $("nut-vi-sao").title = daChay ? "" : "Em bấm ▶ Chạy hoặc ☁ Nộp bài trước đã nhé";
+  const conLai = Math.ceil(GIAY_CHO - (Date.now() - lanGoiYCuoi) / 1000);
+  const daSua = codeLucGoiY === null || editor.getValue() !== codeLucGoiY;
+  const cho = !daSua && conLai > 0;
+  $("nut-goi-y").disabled = !daChay || cho;
+  $("nut-goi-y").textContent = cho ? `Gợi ý thêm (${conLai}s)` : "Gợi ý thêm";
+  $("nut-goi-y").title = !daChay ? "Em chạy code trước đã nhé" : cho ? "Em thử sửa code theo gợi ý trước, hoặc chờ một chút" : "";
+}
+setInterval(capNhatNutHoi, 1000);
+capNhatNutHoi();
+
+let dangHoi = false;
+async function hoi(cauHoi, goiYThem = false, tuNutNhanh = false) {
+  if (dangHoi) return;
+  dangHoi = true;
+  themTin("hs", escapeHtml(cauHoi));
+  const cho = themTin("robo dang-nghi", "Robo đang suy nghĩ…");
+  // Máy chủ tự dừng sau 40 giây; đây là chốt chặn phía trình duyệt nếu mạng hoặc máy chủ treo.
+  const huy = new AbortController();
+  const henHuy = setTimeout(() => huy.abort(), 60_000);
+  try {
+    const tl = await layJson("/api/tro-giang/hoi", {
+      signal: huy.signal,
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ baiId: bai.id, ngonNgu, code: editor.getValue(), ketQuaCham, thongBaoLoi, cauHoi, goiYThem, tuNutNhanh }),
+    });
+    cho.remove();
+    if (goiYThem) { lanGoiYCuoi = Date.now(); codeLucGoiY = editor.getValue(); capNhatNutHoi(); }
+    const nhan = [`gợi ý bậc ${tl.bac}`];
+    if (tl.soanSan && tl.nhaCungCap === "soan-san") nhan.push("gợi ý soạn sẵn");
+    if (tl.tuBoNho) nhan.push("trả lời đã lưu");
+    if (tl.cheDoThu && !tl.soanSan) nhan.push("chế độ thử");
+    const tin = themTin(tl.chuyenGiaoVien ? "he-thong" : "robo", markdown(tl.noiDung) + `<span class="nhan">${nhan.join(" · ")}</span>`);
+    if (!tl.chuyenGiaoVien) goiYCuaRobo.push(tl.noiDung);
+    else {
+      const nut = Object.assign(document.createElement("button"), { className: "nut nho", textContent: "Gửi câu này cho thầy cô" });
+      nut.onclick = () => moHoiThayCo(cauHoi);
+      tin.append(document.createElement("br"), nut);
+    }
+  } catch (e) {
+    cho.remove();
+    themTin("he-thong", escapeHtml(e.name === "AbortError" ? "Robo trả lời lâu quá, em bấm hỏi lại nhé." : e.message));
+  } finally {
+    clearTimeout(henHuy);
+    dangHoi = false;
+  }
+}
+$("nut-vi-sao").onclick = () => hoi("Vì sao bài của em chưa đúng?", false, true);
+$("nut-goi-y").onclick = () => hoi("Gợi ý thêm cho em với", true, true);
+$("nut-thay-co").onclick = () => moHoiThayCo("");
+$("form-hoi").onsubmit = e => {
+  e.preventDefault();
+  const v = $("o-hoi").value.trim();
+  if (!v) return;
+  $("o-hoi").value = "";
+  hoi(v);
+};
+
+// ---------- Hỏi thầy cô ----------
+// Câu hỏi gửi thầy cô của lớp em (lấy từ QLĐT), kèm code, kết quả chấm và các gợi ý Robo đã đưa.
+const goiYCuaRobo = [];
+const vungTc = $("thay-co");
+const toi = await layToi();
+let cheDoTc = "ds", cauDangXem = null, henGio = null;
+
+function moHoiThayCo(cauGoiY) {
+  chonTabChat("thay-co");
+  veThayCo({ che: "moi", cauGoiY });
+}
+document.querySelector('.the-tab[data-nhom="chat"] [data-tab="thay-co"]').addEventListener("click", () => veThayCo({ che: "ds" }));
+
+async function veThayCo({ che = cheDoTc, id = cauDangXem, cauGoiY = "" } = {}) {
+  cheDoTc = che; cauDangXem = id;
+  clearTimeout(henGio);
+  const tiep = encodeURIComponent(location.pathname + location.search);
+  if (!toi.dangNhap) {
+    vungTc.innerHTML = `<div class="trong-giua">
+      <p>Em đăng nhập bằng tài khoản trung tâm cấp để gửi câu hỏi cho thầy cô của lớp mình nhé.</p>
+      <a class="nut" href="/dang-nhap.html?tiep=${tiep}">Đăng nhập</a></div>`;
+    return;
+  }
+  if (toi.vaiTro !== "hoc-sinh") {
+    vungTc.innerHTML = `<div class="trong-giua"><p>Bạn đang đăng nhập bằng tài khoản thầy cô.</p>
+      <a class="nut" href="/thay-co/">Mở trang thầy cô</a></div>`;
+    return;
+  }
+  try {
+    if (che === "moi") return veFormMoi(cauGoiY);
+    if (che === "xem") return await veCuocTroChuyen(id);
+    return await veDanhSach();
+  } catch (e) {
+    vungTc.innerHTML = `<div class="tin he-thong">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+async function veDanhSach() {
+  const ds = await layJson(`/api/hoi-thay-co?baiId=${encodeURIComponent(bai.id)}`);
+  capNhatDem(ds);
+  vungTc.innerHTML = `
+    <div class="hang-dau"><b>Câu hỏi của em</b><button class="nut nho" id="tc-moi">✍️ Hỏi câu mới</button></div>
+    ${ds.length === 0 ? `<p class="trong">Em chưa hỏi thầy cô câu nào về bài này.</p>` : ""}
+    <div class="ds-cau">${ds.map(c => `
+      <button class="the-cau" data-id="${c.id}">
+        <span class="dong1"><span class="tt tt-${c.trangThai}">${TEN_TRANG_THAI[c.trangThai]}</span>
+          ${c.chuaDoc ? `<span class="huy-hieu dem">${c.chuaDoc} mới</span>` : ""}<span class="luc">${thoiGian(c.capNhatLuc)}</span></span>
+        <span class="dong2">${escapeHtml(c.tinCuoi?.noiDung ?? "")}</span>
+      </button>`).join("")}</div>`;
+  $("tc-moi").onclick = () => veThayCo({ che: "moi" });
+  vungTc.querySelectorAll("[data-id]").forEach(b => b.onclick = () => veThayCo({ che: "xem", id: b.dataset.id }));
+  henGio = setTimeout(() => cheDoTc === "ds" && veThayCo(), 20000);
+}
+
+function veFormMoi(cauGoiY) {
+  const lop = toi.lop ?? [];
+  vungTc.innerHTML = `
+    <div class="hang-dau"><button class="nut phu nho" id="tc-quay">← Câu hỏi của em</button></div>
+    <form id="tc-form" class="form-tc">
+      ${lop.length > 1 ? `<label>Gửi cho lớp <select class="chon-ngon-ngu" id="tc-lop">${lop.map(l => `<option value="${l.id}">${escapeHtml(l.ten)}</option>`).join("")}</select></label>`
+        : lop.length === 1 ? `<p class="trong">Gửi cho thầy cô của 🏫 <b>${escapeHtml(lop[0].ten)}</b>${lop[0].giaoVien ? ` (${escapeHtml(lop[0].giaoVien.hoTen)})` : ""}</p>` : ""}
+      <textarea class="o-test" id="tc-noi-dung" rows="5" maxlength="2000" placeholder="Em đang vướng ở đâu? Em đã thử những gì?">${escapeHtml(cauGoiY)}</textarea>
+      <p class="trong">Thầy cô sẽ thấy code ${escapeHtml(theoId[ngonNgu].ten)} hiện tại của em, kết quả chấm gần nhất${goiYCuaRobo.length ? " và các gợi ý Robo đã đưa" : ""}.</p>
+      <button class="nut" type="submit">Gửi thầy cô</button>
+    </form>`;
+  $("tc-quay").onclick = () => veThayCo({ che: "ds" });
+  $("tc-noi-dung").focus();
+  $("tc-form").onsubmit = async e => {
+    e.preventDefault();
+    const nut = e.submitter; nut.disabled = true;
+    try {
+      const c = await layJson("/api/hoi-thay-co", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ baiId: bai.id, ngonNgu, code: editor.getValue(), ketQuaCham, thongBaoLoi,
+          noiDung: $("tc-noi-dung").value, lopId: $("tc-lop")?.value || null, goiYCuaRobo }),
+      });
+      veThayCo({ che: "xem", id: c.id });
+    } catch (err) {
+      nut.disabled = false;
+      alert(err.message);
+    }
+  };
+}
+
+async function veCuocTroChuyen(id) {
+  const c = await layJson(`/api/hoi-thay-co/${encodeURIComponent(id)}`);
+  const cuoi = vungTc.querySelector(".dong-tin");
+  const oCuoi = cuoi ? cuoi.scrollHeight - cuoi.scrollTop - cuoi.clientHeight < 40 : true;
+  const nhap = $("tc-tra-loi")?.value ?? "";
+  vungTc.innerHTML = `
+    <div class="hang-dau"><button class="nut phu nho" id="tc-quay">← Câu hỏi của em</button>
+      <span class="tt tt-${c.trangThai}">${TEN_TRANG_THAI[c.trangThai]}</span></div>
+    <p class="trong">🏫 ${escapeHtml(c.lopTen)} · ${escapeHtml(c.baiTen)}</p>
+    <div class="dong-tin">${c.tinNhan.map(t => `
+      <div class="tin ${t.tu === "hoc-sinh" ? "hs" : "robo"}">
+        ${t.tu === "thay-co" ? `<b>${escapeHtml(t.tenNguoiGui)}</b><br>` : ""}${markdown(t.noiDung)}
+        ${t.code ? `<span class="nhan">(đã gửi kèm code mới)</span>` : ""}
+        <span class="nhan">${thoiGian(t.luc)}</span>
+      </div>`).join("")}</div>
+    <form id="tc-form-tra-loi" class="form-tc">
+      <textarea class="o-test" id="tc-tra-loi" rows="2" maxlength="2000" placeholder="Nhắn thầy cô…"></textarea>
+      <label class="trong"><input type="checkbox" id="tc-kem-code"> Gửi kèm code hiện tại</label>
+      <button class="nut nho" type="submit">Gửi</button>
+    </form>`;
+  $("tc-tra-loi").value = nhap;
+  const dong = vungTc.querySelector(".dong-tin");
+  if (oCuoi) dong.scrollTop = dong.scrollHeight;
+  $("tc-quay").onclick = () => veThayCo({ che: "ds" });
+  $("tc-form-tra-loi").onsubmit = async e => {
+    e.preventDefault();
+    const noiDung = $("tc-tra-loi").value.trim();
+    if (!noiDung) return;
+    await layJson(`/api/hoi-thay-co/${encodeURIComponent(id)}/tin-nhan`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ noiDung, code: $("tc-kem-code").checked ? editor.getValue() : null }),
+    }).catch(err => alert(err.message));
+    $("tc-tra-loi").value = "";
+    veThayCo();
+  };
+  henGio = setTimeout(() => cheDoTc === "xem" && cauDangXem === id && veThayCo(), 8000);
+}
+
+// Số câu thầy cô mới trả lời, hiện trên tab "Thầy cô" (kiểm tra mỗi 30 giây).
+function capNhatDem(ds) {
+  const n = ds.reduce((t, c) => t + c.chuaDoc, 0);
+  $("dem-thay-co").hidden = n === 0;
+  $("dem-thay-co").textContent = n;
+}
+if (toi.dangNhap && toi.vaiTro === "hoc-sinh") {
+  const kiemTra = () => layJson(`/api/hoi-thay-co?baiId=${encodeURIComponent(bai.id)}`).then(capNhatDem).catch(() => { });
+  kiemTra();
+  setInterval(kiemTra, 30000);
+}

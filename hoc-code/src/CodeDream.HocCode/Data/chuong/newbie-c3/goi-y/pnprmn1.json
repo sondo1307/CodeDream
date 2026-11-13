@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với m = n (chỉ một số) và m = 1, n = 100 xem em in ra gì? Các số cách nhau đúng một dấu cách, có thừa dấu cách ở cuối dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **ranh giới của vòng lặp**: số n cuối cùng có được in không (em có dừng ở n − 1 không), và số m đầu tiên có được in không? Ngoài ra, định dạng: các số cách nhau một dấu cách trên cùng một dòng, chứ không phải mỗi số một dòng. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Lỗi \"lệch một\" rất hay gặp. Ví dụ khác: em đọc truyện từ trang 3 đến trang 6 thì đã đọc bao nhiêu trang? Nhiều bạn trả lời 6 − 3 = 3, nhưng thật ra là 4 trang (3, 4, 5, 6), vì phải tính cả trang đầu và trang cuối. Trong bài của em, số đầu và số cuối đã được in ra cả chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ in tối đa 100 số. Nếu chương trình chạy mãi không dừng, vòng lặp của em có tăng biến mỗi lần không? Điều kiện dừng có đạt được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể không dừng là **quên tăng biến đếm** trong vòng lặp, hoặc tăng sai chiều (ví dụ giảm thay vì tăng), hoặc điều kiện dừng không bao giờ đúng. Em kiểm tra vòng lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp luôn cần ba phần: **bắt đầu, điều kiện tiếp tục, bước thay đổi**. Ví dụ khác: đếm ngược phóng tên lửa từ 10 về 1 thì bắt đầu ở 10, tiếp tục khi còn lớn hơn hoặc bằng 1, mỗi lần giảm 1. Nếu lỡ viết tăng thêm 1 thì số cứ lớn mãi và không bao giờ dừng. Em xem vòng lặp của em đủ ba phần và đúng chiều chưa?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với xâu \"AAB\" và \"ABA\": có bao nhiêu hoán vị **khác nhau**, theo thứ tự nào? Em kiểm tra xem chương trình có in trùng dòng nào không, và có in theo thứ tự tăng dần không."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là xâu có **ký tự lặp**: nếu sinh hoán vị như khi các ký tự đều khác nhau thì sẽ có những dòng trùng nhau. Ngoài ra, thứ tự in phải **tăng dần theo từ điển**, mà thứ tự sinh của chương trình chưa chắc đã như vậy (thử xâu \"BA\"). Em kiểm tra hai điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi quay lui với các phần tử giống nhau, cần tránh sinh ra cùng một kết quả nhiều lần. Ví dụ khác: liệt kê các cách chọn 2 đồng xu từ túi có 1, 1, 2 (không quan tâm thứ tự): nếu coi hai đồng 1 là khác nhau thì {1, 2} xuất hiện hai lần. Cách quen thuộc là sắp xếp trước, và ở cùng một bước không chọn lại giá trị vừa thử. Em nghĩ ý này áp dụng vào bài của em ở bước nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Độ dài xâu tối đa là 10. Nếu mọi ký tự khác nhau thì có bao nhiêu hoán vị, và với mỗi hoán vị em xử lý mất khoảng bao nhiêu phép? Em ước lượng tổng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "10! khoảng 3,6 triệu hoán vị, nếu thêm bước kiểm tra trùng chậm (như tìm trong danh sách đã có) mỗi hoán vị thì tổng thời gian rất lớn. Ngoài ra in từng dòng bằng cách chậm cũng tốn nhiều thời gian. Em có thể kiểm tra bằng cách nào mà không phải so với mọi hoán vị đã tạo?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì sinh hết rồi loại trùng bằng tìm kiếm, ta có thể **cắt nhánh**: bỏ qua những nhánh chắc chắn cho kết quả đã có. Ví dụ khác: liệt kê các tập con có tổng 5 từ các số 2, 2, 3: đã thử bắt đầu bằng số 2 thứ nhất thì không bắt đầu lại bằng số 2 thứ hai, nhờ vậy {2, 3} không bị sinh trùng. Cách khác là đi từ một kết quả sang kết quả kế tiếp theo thứ tự. Em nghĩ cắt nhánh ở chỗ nào?"
+ }
+]

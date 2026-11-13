@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy toàn số bằng nhau như 4 4 4 4, và dãy tăng dần 1 2 3. Với mỗi vị trí, em tự tìm vị trí xa nhất sang trái và sang phải, rồi so với chương trình. Vị trí được in có tính từ 1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là điều kiện 'lớn hơn hoặc bằng' (không phải lớn hơn hẳn) nên các phần tử bằng nhau vẫn được tính. Ngoài ra em phải dừng ở phần tử đầu tiên nhỏ hơn a[i], không phải ở phần tử nhỏ hơn bất kỳ. Và đáp án in theo vị trí từ 1. Em kiểm tra các điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số ngày nắng liên tiếp tính lùi từ hôm nay. Ta đi lùi từng ngày, và **dừng ngay ở ngày mưa đầu tiên** gặp được; ngày cuối cùng còn nắng chính là điểm xa nhất. Chú ý: nếu đi hết lịch mà chưa gặp ngày mưa thì điểm xa nhất là ngày đầu tiên của lịch. Em kiểm tra code của mình có dừng đúng chỗ và xử lý trường hợp đi hết dãy chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n ≤ 1000, nếu em xét từng vị trí rồi mở rộng sang trái và phải, số phép tính cỡ bao nhiêu? So với giới hạn thông thường thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với mỗi i, mở rộng hai phía cỡ n bước, tổng cộng cỡ n bình phương = 10^6, vẫn ổn với n ≤ 1000. Nhưng nếu em có thêm một vòng lặp kiểm tra điều kiện trên cả đoạn thì thành n mũ 3. Em xem có vòng lặp nào thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với n ≤ 1000, cách mở rộng sang hai bên cho từng vị trí (cỡ n² = 10^6 phép) là đủ nhanh. Nếu vẫn quá thời gian thì thường do vòng lặp không dừng: ví dụ khi đi lùi để tìm, quên kiểm tra đã chạm đầu dãy, hoặc quên giảm biến vị trí nên đứng yên mãi. Em kiểm tra điều kiện dừng của từng vòng lặp nhé?"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "cpbclob",
+ "tieuDe": "Câu lạc bộ",
+ "moTaNgan": "Một câu lạc bộ tổ chức sinh hoạt hè tập trung cho học sinh trong thành phố, có n học sinh tham gia. Mỗi học…",
+ "nhomTuoi": "",
+ "deBai": "Một câu lạc bộ tổ chức sinh hoạt hè tập trung cho học sinh trong thành phố, có n học sinh tham gia. Mỗi học sinh đăng ký tham gia phải được kiểm tra trình độ chung về các môn khoa học tự nhiên, môn khoa học xã hội và ghi vào tờ khai 3 mục: số điểm về môn khoa học tự nhiên, số điểm về môn khoa học xã hội và giới tính. Câu lạc bộ muốn phân hai em ở một phòng trong thời gian sinh hoạt.\n\nĐể các em có thể bổ sung kiến thức cho nhau, ban tổ chức dự định sắp xếp 2 em ở cùng phòng, trước hết phải cùng giới tính, trong 2 môn khoa học chỉ có duy nhất một môn trùng điểm. Vì vậy, câu lạc bộ muốn biết có bao nhiêu cặp học sinh thỏa mãn điều kiện trên.\n\n**Yêu cầu:** Cho trước n và danh sách điểm môn khoa học tự nhiên, môn khoa học xã hội, giới tính của học sinh thứ i là a[i], b[i], c[i] (1 ≤ i ≤ n). Đếm số lượng các cặp (i, j) sao cho:\n\n- i < j;\n- (a[i] = a[j]; b[i] ≠ b[j]; c[i] = c[j]) hoặc (a[i] ≠ a[j]; b[i] = b[j]; c[i] = c[j]).\n\n### Đầu vào\n\n- Dòng đầu ghi số tự nhiên n (2 ≤ n ≤ 10^5);\n- Dòng thứ i trong n dòng tiếp theo ghi ba số a[i], b[i], c[i] (1 ≤ a[i], b[i] ≤ 100) với a[i], b[i] biểu thị điểm số môn khoa học tự nhiên và khoa học xã hội của học sinh thứ i, còn c[i] = 1 hoặc c[i] = 2 thể hiện học sinh thứ i là nam hay nữ tương ứng.\n\n### Đầu ra\n\nSố nguyên duy nhất là số lượng tìm được.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "6\n3 5 1\n3 1 2\n5 3 2\n3 2 2\n4 5 1\n3 2 2\n",
+   "mongDoi": "3\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 10,
+ "doKho": 2,
+ "maGoc": "CPBCLOB",
+ "soSanh": "token"
+}

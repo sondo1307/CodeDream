@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay hai dãy: 5 5 (hai tấm cùng cao 5) và 1 2 3. Theo đề, cạnh trên của hình vuông phải nằm **đúng độ cao của một tấm ván nào đó**. Vậy với dãy 5 5, có cưa được hình vuông cạnh 2 không? Đáp án của hai dãy là bao nhiêu, và chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là điều kiện của cạnh hình vuông: đề không cho chọn cạnh tùy ý, cạnh phải bằng đúng độ cao của một tấm ván, đồng thời phải có đủ nhiều tấm liền nhau đủ cao để làm bề rộng. Nhiều bạn quên một trong hai điều kiện này, hoặc quên in 0 khi không cưa được hình vuông nào. Em soát lại xem code đã xét đủ cả hai điều kiện chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đề nói đáp án phải trùng với một giá trị có sẵn, ta chỉ xét các **ứng viên** đó, và với mỗi ứng viên phải kiểm tra **mọi** điều kiện cùng lúc. Ví dụ: kho chỉ có thang dài 2, 4 và 7 mét, cần thang đủ cao để trèo tường 5 mét nhưng phải lọt lối đi dài 6 mét. Thang 7 đủ cao nhưng không lọt, thang 4 lọt nhưng không đủ cao, nên không có thang nào hợp. Em thử áp dụng cách nghĩ này cho vài dãy nhỏ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tới 10^5. Nếu với mỗi tấm ván em xét mọi đoạn xung quanh nó hoặc thử mọi cạnh k từ 1 tới 10^9 và quét cả dãy, thì có bao nhiêu phép? Máy chấm làm được cỡ vài trăm triệu phép mỗi giây."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm là vòng lặp lồng nhau: với mỗi tấm ván lại dò sang trái, sang phải từng tấm một. Khi dãy có nhiều tấm cao gần bằng nhau, việc dò này tốn cỡ N^2 = 10^10 phép. Thử mọi giá trị cạnh tới 10^9 còn chậm hơn nữa. Phần nào trong code của em đang duyệt đi duyệt lại cùng những tấm ván?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật của chương là **ngăn xếp đơn điệu**: giữ các phần tử theo thứ tự tăng dần, phần tử nào bị phần tử mới “che” thì lấy ra; mỗi phần tử vào và ra đúng một lần nên tổng chỉ khoảng N bước. Ví dụ: nhiệt độ các ngày là 30 25 27 22 28, với mỗi ngày muốn biết ngày gần nhất phía trước có nhiệt độ thấp hơn, ta không cần dò ngược từng ngày. Em thử làm tay ví dụ này bằng ngăn xếp, rồi nghĩ xem nó giúp gì cho bài tấm ván?"
+ }
+]

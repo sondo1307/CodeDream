@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử từ điển chỉ có dòng 'khong hok', rồi hỏi từ 'khong' (từ bình thường, không phải teencode) và một từ mới như 'zz'. Đáp án đúng cho mỗi câu là gì, chương trình em in gì? Chữ NOT FOUND có đúng từng ký tự không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: cách em tìm một từ Teencode trong từ điển, và đầu ra phải đúng chữ NOT FOUND (viết hoa, có dấu cách). Chiều tra cứu là từ Teencode → từ bình thường, em có đảo ngược nhầm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: dùng cấu trúc ánh xạ khóa → giá trị (dictionary/map) để tra cứu nhanh. Ví dụ khác: danh bạ lưu tên → số điện thoại, hỏi tên thì trả số ngay mà không cần lật từng trang. Em thử nghĩ mình nên dùng gì làm 'khóa' trong bài này?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n và m đều tới 10^5. Nếu với mỗi từ cần tra em duyệt lại cả từ điển thì tổng có bao nhiêu phép so sánh? Con số đó cỡ bao nhiêu so với giới hạn khoảng 10^8?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là tìm kiếm tuần tự trong từ điển cho mỗi truy vấn (10^5 × 10^5), hoặc đọc và in từng dòng bằng cách chậm. Em xem cách mình tra từ và cách đọc/ghi dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: bảng băm (hash map) cho thời gian tra cứu gần như O(1). Ví dụ khác: lưu điểm của 10^5 học sinh theo mã số, khi hỏi mã nào thì nhảy thẳng tới điểm, không cần duyệt. Ngoài ra nên đọc toàn bộ dữ liệu một lần và in ra một lần. Em thử áp dụng nhé?"
+ }
+]

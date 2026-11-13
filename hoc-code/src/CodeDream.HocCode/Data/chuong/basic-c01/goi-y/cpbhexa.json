@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: theo thứ tự giảm dần, ngay sau FEDCBA90 là số nào (nhớ các ký tự trong một số phải khác nhau)? Rồi với N = 1 và X = 10 (Hexa): số đứng ngay sau nó là số nào, có phải số 1 ký tự lớn nhất không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: (1) hướng đi: số thứ tự tính theo thứ tự **giảm dần**, nên N dương là đi về phía số nhỏ hơn; (2) chuyển giữa các độ dài khác nhau (số ít ký tự hơn luôn nhỏ hơn); (3) khi đếm có bỏ đúng các số có ký tự lặp và số có 0 ở đầu không; (4) đọc nhiều dòng đến hết dữ liệu, in chữ hoa A–F. Em kiểm tra từng chỗ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm chính là **đếm theo nhóm để đánh số thứ tự**. Ví dụ bài khác: xếp các số 3 chữ số khác nhau từ 1, 2, 3 theo thứ tự tăng. Mỗi chữ số đầu ứng với 2 số, nên nhóm bắt đầu bằng 1 có 2 số và `213` đứng thứ 3. Ngược lại, muốn biết số thứ 5 là gì, ta xem nó rơi vào nhóm nào. Em thử dùng cách đếm theo nhóm như vậy chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Tập H có khoảng 5,5·10^8 số. Nếu với mỗi dòng em nhích từng số một |N| lần (mỗi lần lại kiểm tra ký tự có trùng không), hoặc sinh hết tập H rồi tìm, thì mỗi dòng tốn bao nhiêu bước? Nhân với số dòng thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là: tăng/giảm giá trị đi 1 rồi kiểm tra có hợp lệ không, lặp đến khi gặp đủ N số hợp lệ (ở giữa có thể có nhiều số không hợp lệ bị bỏ qua); hoặc sinh và sắp xếp cả tập H. Em có cách nào nhảy thẳng tới vị trí cần tìm không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là **tính trực tiếp vị trí thay vì duyệt**. Ví dụ bài khác: xếp tăng dần các số 2 chữ số khác nhau tạo từ 1, 2, 3, 4, số thứ 7 là số nào? Mỗi chữ số đầu có 3 số, 7 = 2 nhóm đầy + 1, nên chữ đầu là 3 và chữ sau là số nhỏ nhất còn lại: 31. Em thử làm tương tự cho bài này nhé?"
+ }
+]

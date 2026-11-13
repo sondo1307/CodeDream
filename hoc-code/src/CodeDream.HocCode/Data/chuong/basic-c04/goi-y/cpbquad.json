@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 2: 0 0** và n = 5: **0 0 0 0 0**. Vị trí nào thỏa mãn a[i] bằng tổng 3 phần tử đứng trước? Lưu ý một phần tử được dùng nhiều lần. Chương trình của em đếm ra bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra: code có chỉ dùng phần tử ở vị trí **nhỏ hơn i** không, có cho dùng một phần tử nhiều lần không (vị trí i = 2 chỉ có một phần tử đứng trước nhưng vẫn dùng được ba lần), và mỗi vị trí i có bị **đếm nhiều lần** khi có nhiều bộ ba thỏa mãn không? Tổng 3 số tới 3 × 10^9 nên cần kiểu 64 bit như long long."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: đếm số cặp i < j có a[i] + a[j] = K bằng bảng tra. Duyệt từ trái sang, với mỗi j hỏi bảng xem K − a[j] đã xuất hiện bao nhiêu lần, **rồi mới** thêm a[j] vào bảng. Nếu thêm trước khi hỏi, a[j] sẽ ghép với chính nó. Thứ tự 'hỏi' và 'thêm' quyết định phần tử nào được dùng. Em kiểm tra thứ tự này trong code có khớp với đề không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 5000, em thử ước lượng: nếu thử mọi bộ ba (x, y, z) cho từng vị trí i thì tổng số phép tính là bao nhiêu? Con số đó có vượt khoảng 10^8 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm nhất là 4 vòng lặp lồng nhau (một vòng chọn i, ba vòng chọn bộ ba) cho khoảng n^4 phép tính, hoặc ngay cả n^3 cũng vẫn quá lớn với n = 5000. Em kiểm tra xem code của em có bao nhiêu vòng lặp lồng nhau?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **bảng tra cứu**: thay một vòng lặp bằng một lần tra rất nhanh. Ví dụ bài khác: kiểm tra trong 10^5 mã học sinh có mã trùng không. Thay vì so mọi cặp, ta lần lượt cho từng mã vào một tập hợp và hỏi 'đã có chưa?', mỗi lần chỉ tốn rất ít thời gian. Em thử nghĩ: trong bài này có phần nào có thể tính sẵn rồi cất vào bảng để tra nhanh?"
+ }
+]

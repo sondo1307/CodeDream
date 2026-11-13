@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi chỉ có 1 hay 2 loại ký tự khác nhau như aaabb, và chuỗi đều nhau như abcabc. Cần xóa bao nhiêu? Em chọn giữ lại những ký tự nào, và vì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng ngờ là **cách em chọn những loại ký tự được giữ lại**. Chọn theo thứ tự xuất hiện trong chuỗi, hay theo thứ tự bảng chữ cái, có chắc là phải xóa ít nhất không? Ngoài ra, khi chuỗi chỉ có 1 hoặc 2 loại ký tự thì chương trình của em in ra gì? Em thử so sánh vài cách chọn với chuỗi aabbbbcc nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đếm số lần một chữ xuất hiện: ví dụ đếm chữ 's' trong \"mississippi\", ta đi qua từng ký tự, gặp 's' thì tăng biến đếm thêm 1, được 4. Chữ cái thường chỉ có 26 loại, nên việc đếm có thể làm cho từng loại. Em nghĩ xem: xóa ít nhất cũng có nghĩa là giữ lại được nhiều nhất. Vậy khi biết số lần xuất hiện của từng loại, em nên giữ những loại nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 10^5. Với mỗi loại ký tự em đếm bằng cách duyệt cả chuỗi hay chỉ duyệt một lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm thường là hai vòng lặp lồng nhau theo độ dài chuỗi, ví dụ với **mỗi vị trí** lại duyệt cả chuỗi để đếm ký tự ở vị trí đó: tới 10^5 × 10^5 = 10^10 phép. Em xem chương trình của em có lặp lại việc đếm cho cùng một chữ cái nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi số loại ít hơn nhiều so với số phần tử, hãy duyệt theo **loại**. Ví dụ bài khác: trường có 1000 bạn chia vào 4 tổ, muốn biết sĩ số mỗi tổ. Với mỗi tổ duyệt danh sách một lần chỉ tốn 4 × 1000 phép, còn với mỗi bạn lại đếm lại cả danh sách thì tốn 1000 × 1000 phép. Chuỗi của em có bao nhiêu loại chữ cái, em thử tính lại số phép xem?"
+ }
+]

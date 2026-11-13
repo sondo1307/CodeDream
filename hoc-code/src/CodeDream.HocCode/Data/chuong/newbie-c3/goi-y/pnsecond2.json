@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy **n = 4: 5 5 1 9** và **n = 4: 3 3 3 8**. Số nhỏ nhì và lớn nhì ở mỗi dãy là gì? Các số trùng nhau có được tính là một không? Đề cho ví dụ nhưng em thử xem code của em xử lý ra sao."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em chú ý: ví dụ cho thấy **các giá trị trùng chỉ tính một lần** (dãy có hai số 36 mà số lớn nhì là 21). Nếu em gặp một số bằng đúng số lớn nhất (hoặc nhỏ nhất) hiện tại mà vẫn coi nó là \"nhì\" thì sẽ sai. Em kiểm tra phần so sánh của mình với số bằng nhau, và giá trị ban đầu của các biến có đủ nhỏ (đủ lớn) với số âm tới −10^9 chưa? Thứ tự in là nhỏ nhì trước, lớn nhì sau."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đi qua dãy chỉ một lần, ta có thể nhớ **kỷ lục** và **kỷ lục cũ**. Ví dụ theo dõi nhiệt độ cao nhất năm: khi có nhiệt độ mới cao hơn kỷ lục, kỷ lục cũ không mất đi mà trở thành \"cao nhì\"; khi nhiệt độ mới nằm giữa hai mức thì chỉ \"cao nhì\" thay đổi; còn nhiệt độ **bằng** kỷ lục thì không đổi gì. Em thử áp dụng ý này cho cả phía nhỏ và phía lớn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, em thử đếm số phép tính. Nếu với mỗi số em lại làm thêm một vòng lặp dài (lồng nhau), thì có khoảng bao nhiêu phép? Còn nếu chương trình không dừng, em có đang đọc nhiều số hơn n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là một vòng lặp nằm trong vòng lặp đọc dãy, khiến số phép lên tới cỡ n × n = 10^10. Một lỗi khác là vòng đọc chạy nhiều hơn n lần nên chương trình đứng chờ dữ liệu không có. Em kiểm tra số lần lặp của từng vòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhiều bài chỉ cần **đi qua dãy đúng một lần** và cập nhật vài biến. Ví dụ tìm bạn cao nhất và thấp nhất trong 10^5 bạn đi qua cổng: mỗi bạn đi qua thì so với hai biến đang nhớ, không cần gọi lại các bạn trước. Tổng cộng chỉ cỡ 10^5 phép. Em thử nghĩ bài này cần nhớ mấy biến?"
+ }
+]

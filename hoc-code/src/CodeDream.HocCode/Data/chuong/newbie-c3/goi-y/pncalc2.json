@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1 và dãy toàn số âm như -1 -2. Kết quả sau khi lấy dư có thể âm không? Kết quả cuối cùng cần nằm trong khoảng nào và hệ số nhân của mỗi số được tính thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng ngờ: tổng có thể lên tới khoảng 10^5 * 10^5 * 10^6 = 10^16, vượt 32 bit, cần số nguyên 64 bit. Với số âm, phép lấy dư ở nhiều ngôn ngữ cho kết quả âm, cần đưa về khoảng từ 0 đến 10^9 + 6. Em kiểm tra hai chỗ đó nhé, và hệ số của số đầu tiên là n chứ không phải n-1."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép lấy dư với số âm: ví dụ -3 chia 5, nhiều ngôn ngữ cho -3 chứ không phải 2. Để về dạng không âm, cộng thêm 5 rồi lấy dư lần nữa. Ngoài ra lấy dư trong khi cộng dồn giúp số không quá lớn: (a + b) % m = ((a % m) + (b % m)) % m. Em thử tính (-7) lấy dư 3 và đưa về không âm nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Em đọc dữ liệu và duyệt dãy bao nhiêu lần? Mỗi hệ số có được tính lại bằng cách duyệt lại từ đầu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu để tính mỗi số hạng, em lại dùng vòng lặp trong vòng lặp (ví dụ tính lại hệ số hoặc tổng từ đầu), thì sẽ khoảng n^2 = 10^10 thao tác. Em xem chương trình có hai vòng lặp lồng nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp đọc từng số và cập nhật kết quả dần là đủ, không cần tính lại từ đầu. Ví dụ bài khác: tính 2 + 4 + 8 + ... + 2^n: giữ một biến lũy thừa, mỗi bước nhân đôi nó rồi cộng vào tổng, thay vì mỗi lần lại nhân 2 từ đầu. Chỉ cần n bước. Em xem trong bài của em, đại lượng nào có thể cập nhật dần sau mỗi số?"
+ }
+]

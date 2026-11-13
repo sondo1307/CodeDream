@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử biểu thức 1/2+1/2*2/1 bằng tay: kết quả là bao nhiêu? Code của em có ra đúng không, và phép nhân có được tính trước phép cộng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là thứ tự ưu tiên: phép * và : phải tính trước + và -. Ngoài ra ký tự / là dấu phân số (gắn hai số lại thành một phân số) chứ không phải phép chia thông thường. Em kiểm tra hai điểm này trong code mình nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: tính biểu thức theo thứ tự ưu tiên. Ví dụ khác: 2 + 3 × 4 = 14 chứ không phải 20, vì phép nhân được gom lại thành một 'số hạng' trước khi cộng. Với phân số, mỗi phân số xem như một giá trị nguyên khối. Em thử chia biểu thức thành các số hạng như vậy xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Biểu thức dài tối đa 1000 ký tự. Em thử tính xem số phép tính chương trình làm là bao nhiêu? Có phần nào lặp lại việc rút gọn quá nhiều hoặc không dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chạy quá thời gian, em kiểm tra vòng lặp duyệt biểu thức có tăng vị trí đọc mỗi lần không (dễ bị lặp vô hạn khi gặp dấu), và việc rút gọn phân số có đang tìm ước chung bằng cách thử từng số một không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Việc tìm ước chung lớn nhất của hai số có thể làm nhanh bằng thuật toán chia dư liên tiếp: ví dụ gcd(48, 18): 48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0, nên ước chung là 6. Chỉ vài bước dù số lớn. Em thử áp dụng ý này nhé?"
+ }
+]

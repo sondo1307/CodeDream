@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy chiều cao 5 5 5 5: những cặp nào nhìn thấy nhau? Rồi thử dãy 1 2 3 4 5 (tăng dần). Hai người đứng cạnh nhau có luôn thấy nhau không? Em đếm tay rồi so với kết quả chương trình nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy chú ý trường hợp **chiều cao bằng nhau**: những người ở giữa phải thấp hơn **chặt** cả hai người, nên một người cao bằng đứng giữa sẽ chắn tầm nhìn; nhưng hai người cao bằng nhau đứng cạnh nhau (hoặc giữa họ toàn người thấp hơn) vẫn thấy nhau. Đây là chỗ nhiều code đếm thừa hoặc thiếu. Em đếm tay dãy 3 1 3 3 (đáp án 4) rồi so với chương trình nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với những bài hỏi \"phần tử gần nhất lớn hơn / bằng nó ở bên trái\", ta dùng **ngăn xếp (stack)** giữ các phần tử có ích. Ví dụ: với dãy nhiệt độ 30 28 25 29, để tìm ngày gần nhất trước đó nóng hơn mỗi ngày, ta bỏ khỏi ngăn xếp những ngày lạnh hơn ngày hiện tại vì chúng sẽ không bao giờ có ích nữa. Em nghĩ phần tử nào bị bỏ ở bài này, và phần tử bằng nhau cần xử lý thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 5 × 10^5, nếu với mỗi người i em duyệt tất cả j > i và kiểm tra các người giữa thì có bao nhiêu phép tính, ba vòng lặp lồng nhau thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Ba vòng lặp là cỡ n^3, còn hai vòng lặp lồng nhau cũng khoảng 10^11 phép, quá chậm. Điều đáng ngờ là em kiểm tra lại cùng những người ở giữa nhiều lần. Em thử nghĩ: khi đứng ở người j, những người nào ở trước thật sự còn khả năng nhìn thấy người j, và những người nào đã bị chắn bởi người cao hơn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **ngăn xếp đơn điệu**: giữ các phần tử còn 'có ích' theo thứ tự giảm dần; khi gặp phần tử mới thì lấy ra những phần tử nhỏ hơn nó. Mỗi phần tử vào và ra ngăn xếp nhiều nhất một lần nên tổng chỉ cỡ n bước. Ví dụ khác: với nhiệt độ 30 28 25 29 32, tìm cho mỗi ngày số ngày phải chờ tới ngày nóng hơn. Em thử mô phỏng xem khi nào một ngày bị lấy ra khỏi ngăn xếp?"
+ }
+]

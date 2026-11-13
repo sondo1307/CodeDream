@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với 23:59 và 23:32. Thời điểm đối xứng tiếp theo sau mỗi thời điểm này là gì? Chú ý thời điểm đã cho nếu đối xứng thì vẫn phải tìm thời điểm sau nó. Code của em in ra gì cho hai trường hợp này?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: sau 23:59 là 00:00 của ngày hôm sau (quay vòng), 'sau' nghĩa là phải lớn hơn thời điểm đã cho chứ không phải bằng, và giờ hoặc phút một chữ số cần coi như có số 0 phía trước (ví dụ 01:10 đối xứng, 5 phút là '05'). Em kiểm tra từng chỗ nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi so sánh \"đọc ngược\", số 0 ở đầu rất quan trọng. Ví dụ khác: biển số \"0770\" đọc ngược vẫn là \"0770\", nhưng nếu viết thành 770 thì đọc ngược là 077, khác hẳn. Giờ và phút luôn được viết đủ hai chữ số. Em thử: 01:10 có đối xứng không? 10:01 thì sao? Chương trình của em có trả lời đúng hai trường hợp này không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này tìm thời điểm tiếp theo bằng cách thử từng phút. Nếu chương trình chạy mãi thì có thể vòng lặp không bao giờ tìm được vì giờ vượt quá 23 mà chưa quay về 0. Em kiểm tra xem khi qua 23:59 code có quay vòng về 00:00 chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Vòng lặp tìm kiếm chạy mãi nếu điều kiện dừng không bao giờ đúng, ví dụ giờ cứ tăng lên 24, 25, ... mà không quay vòng thì không bao giờ gặp thời điểm đối xứng. Em kiểm tra xem biến thời gian có được giữ trong khoảng hợp lệ không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ đồng hồ chỉ 11 giờ, sau 2 giờ nữa phải chỉ 1 giờ chứ không phải 13 trên mặt đồng hồ 12 giờ. Nếu không quay vòng thì vòng lặp tìm mãi một giá trị không tồn tại. Phép chia dư giúp giữ giá trị trong khoảng cho phép. Em áp dụng cho phút trong ngày nhé."
+ }
+]

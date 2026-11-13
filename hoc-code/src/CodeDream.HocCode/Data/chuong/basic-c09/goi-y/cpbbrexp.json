@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử các xâu nhỏ: một ký tự '(' , xâu ')(' và xâu '(]'. Em tự tìm số ký tự ít nhất cần thêm bằng tay, rồi so với chương trình. Biểu thức ban đầu đã đúng thì em in gì ở dòng thứ hai?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là việc có ba loại ngoặc: chỉ đếm số lượng mở và đóng là chưa đủ, vì phải khớp đúng loại và đúng thứ tự. Ngoài ra, khi gặp ngoặc đóng không khớp, có lúc nên thêm ngoặc mở trước, có lúc nên thêm ngoặc đóng ở sau, chọn sai sẽ không ra số ký tự ít nhất. Em kiểm tra các trường hợp sai khớp nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cách xử lý 'ghép cặp' thường dùng ngăn xếp: gặp ngoặc mở thì cất vào, gặp ngoặc đóng thì so với cái trên cùng. Ví dụ: kiểm tra '([)]' bằng ngăn xếp sẽ phát hiện sai khi gặp ')' mà trên cùng là '['. Nhưng để tìm cách thêm ít nhất, đôi khi greedy là chưa đủ, ta xét các đoạn con nhỏ rồi ghép lại (quy hoạch động theo đoạn). Em thử nghĩ cách chia đoạn."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n ≤ 200, em đếm số phép tính của chương trình. Nếu em thử mọi cách thêm ký tự vào mọi vị trí, thì số khả năng là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em thử thêm từng ký tự vào từng vị trí rồi kiểm tra lại, và lặp lại nhiều tầng, thì số khả năng tăng rất nhanh theo độ dài. Em xem có phần đệ quy nào gọi lại cùng một đoạn con nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi một bài toán con (ví dụ một đoạn của xâu) bị tính đi tính lại, ta lưu kết quả vào bảng, gọi là quy hoạch động. Ví dụ: tính số cách đi từ góc trái trên xuống góc phải dưới của lưới, mỗi ô ghi lại kết quả để các ô sau dùng. Ở bài này em thử nghĩ bảng nên được đánh chỉ số theo gì để có cỡ n bình phương hoặc n mũ 3 là đủ."
+ }
+]

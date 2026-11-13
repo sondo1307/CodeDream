@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy **n = 3: 0 0 0** và k = 0: có bao nhiêu đoạn con có tổng bằng 0? Rồi thử dãy có số âm **2 -2 2** với k = 2. Chương trình của em đếm ra bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Dãy có thể chứa số **âm** và số **0**, nên không thể dùng cách \"mở rộng đoạn khi tổng nhỏ, thu hẹp khi tổng lớn\". Ngoài ra k tới 10^18 và tổng đoạn tới 10^13, vượt xa kiểu số nguyên 32 bit. Và đoạn con được đếm theo vị trí đầu cuối khác nhau, kể cả khi giá trị giống nhau. Em đã kiểm tra các điểm này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tổng tiền tố (prefix sum) S[i] là tổng của i phần tử đầu, và tổng đoạn từ l đến r bằng S[r] - S[l-1]. Ví dụ dãy 3, 1, 4, 2: S là 3, 4, 8, 10; tổng đoạn thứ 2 đến 4 là 10 - 3 = 7. Em thử nghĩ: muốn S[r] - S[l-1] = k thì ta cần tìm gì ở các tổng tiền tố trước đó?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^4, em thử ước lượng số phép tính của chương trình em: nếu xét mọi cặp (đầu, cuối) rồi cộng lại từng phần tử thì mất bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em dùng 3 vòng lặp lồng nhau (chọn đầu, chọn cuối, cộng các phần tử) thì tốn khoảng n^3 = 10^12 phép, quá chậm. Ngay cả 2 vòng lặp thì có thể vẫn ổn nhưng 3 vòng thì chắc chắn không. Em kiểm tra xem code của em có tính lại tổng đoạn từ đầu mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật tổng tiền tố giúp lấy tổng đoạn bằng một phép trừ. Ví dụ cột cây số ghi khoảng cách từ đầu đường: đi từ cột 12 đến cột 47 là 35 km, không cần cộng từng đoạn nhỏ. Còn bảng đếm (map) trả lời rất nhanh câu hỏi \"giá trị này đã xuất hiện mấy lần\". Em nghĩ xem hai ý này kết hợp được cho bài của em không?"
+ }
+]

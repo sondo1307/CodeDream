@@ -1,0 +1,20 @@
+{
+ "id": "cpbgpos",
+ "tieuDe": "Vị trí tốt",
+ "moTaNgan": "Cho dãy n số nguyên a1, a2, ..., an. Dãy số này được viết trên một vòng tròn. Nghĩa là, khi cắt vòng tròn t…",
+ "nhomTuoi": "",
+ "deBai": "Cho dãy n số nguyên a1, a2, ..., an. Dãy số này được viết trên một vòng tròn. Nghĩa là, khi cắt vòng tròn tại vị trí j, ta thu được: aj, aj+1, ..., an, a1, a2, ..., aj−1.\n\nVị trí j được gọi là vị trí tốt, nếu tổng tất cả các dãy con trên vòng tròn được tạo bắt đầu từ vị trí j đều là một số dương, tức là các điều kiện sau thoả mãn:\n\n- aj > 0\n- aj + aj+1 > 0\n- ...\n- aj + aj+1 + ... + an > 0\n- aj + aj+1 + ... + an + a1 > 0\n- ...\n- aj + aj+1 + ... + an + a1 + a2 + ... + aj−2 > 0\n- aj + aj+1 + ... + an + a1 + a2 + ... + aj−2 + aj−1 > 0\n\n**Yêu cầu:** hãy đếm số vị trí tốt.\n\n### Đầu vào\n\n- Dòng đầu tiên chứa số nguyên n (1 ≤ n ≤ 100000);\n- Dòng thứ hai chứa dãy số a1, a2, ..., an, mỗi số không vượt quá 10000.\n\n### Đầu ra\n\nIn ra một số nguyên duy nhất là số vị trí tốt.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "5\n0 1 -2 10 3\n",
+   "mongDoi": "2\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 22,
+ "doKho": 3,
+ "maGoc": "CPBGPOS",
+ "soSanh": "token"
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với ba cạnh bằng nhau (5 5 5), hai cạnh bằng nhau ở các vị trí khác nhau (5 5 7, 5 7 5, 7 5 5) và ba cạnh khác nhau xem chương trình in gì? Em in đúng 1, 2 hay 3 theo đề chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **thứ tự kiểm tra các điều kiện**: một tam giác đều cũng có hai cạnh bằng nhau, nên nếu em kiểm tra 'cân' trước 'đều' thì ba cạnh bằng nhau sẽ bị in 2 thay vì 1. Ngoài ra, hai cạnh bằng nhau có thể là cặp a-b, b-c, hoặc a-c, em xét đủ ba cặp chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: phân loại học sinh theo điểm: 'giỏi' nếu từ 8, 'khá' nếu từ 6. Nếu kiểm tra 'khá (từ 6)' trước thì bạn 9 điểm cũng bị xếp vào khá. Ta kiểm tra điều kiện **hẹp nhất trước**. Em thấy điều kiện nào ở bài này hẹp nhất?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình này chỉ có vài phép so sánh. Nếu chạy mãi, em có đang chờ nhập thêm số mà đề không cho không? Đề cho mấy số trên một dòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể khiến chạy mãi là **đọc dữ liệu**: đề cho cả ba số trên một dòng, nhưng chương trình đọc từng dòng riêng cho mỗi số nên chờ mãi dòng không có. Em kiểm tra cách đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi ba số cùng một dòng cách nhau dấu cách, ta đọc cả dòng rồi tách thành ba số. Ví dụ dòng `2 5 9` tách thành 2, 5, 9. Không đọc ba lần ba dòng. Em thử xem cách đọc của em đã khớp với dạng đầu vào chưa?"
+ }
+]

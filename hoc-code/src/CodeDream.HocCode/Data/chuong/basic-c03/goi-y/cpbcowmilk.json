@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với N = 0 (không cần mua lít nào) và với M = 0. Chương trình của em in ra gì? Ngoài ra thử một nông dân có lượng sữa A = 0 xem có bị lỗi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là thứ tự em chọn nông dân và cách em tính lượng mua ở mỗi người: có thể em mua nhiều hơn mức còn cần, hoặc quên giới hạn lượng sữa mỗi người có. Điều kiện dừng khi đã đủ N lít cũng dễ sai. Em kiểm tra lại các chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tham lam nghĩa là luôn ưu tiên lựa chọn \"tốt nhất\" trước, nhưng phải chọn đúng **tiêu chí** để sắp xếp. Ví dụ: ba bạn chờ dùng một máy in, cần 5, 1 và 3 phút; để tổng thời gian chờ của cả nhóm ít nhất, ta cho bạn in nhanh nhất làm trước. Em kiểm tra: code của em sắp xếp theo tiêu chí gì, và ở lựa chọn cuối cùng có lấy quá phần còn cần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với M tối đa 5000 và N tới 2 × 10^6, em đếm xem chương trình có đang mua từng lít một không? Như vậy số bước là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em đi qua từng lít sữa (vòng lặp chạy theo N) và mỗi lần lại đi tìm nông dân rẻ nhất trong M người, thì số phép tính nhân lên rất nhiều. Em xem có vòng lặp nào chạy theo số lít không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì xử lý từng đơn vị, ta xử lý theo **cả khối** bằng một phép nhân. Ví dụ: đếm tổng tiền trong ví gồm 30 tờ 10 nghìn và 50 tờ 2 nghìn, ta không đếm từng tờ mà tính 30 × 10 + 50 × 2, mỗi loại chỉ một phép. Em xem mỗi nông dân trong code của em có được xử lý chỉ bằng vài phép tính không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử hai hình chữ nhật giống hệt nhau, hoặc hai hình có chung một cạnh (một cái nằm sát mép cái kia). Chúng có tính là \"nằm trong\" nhau không? Em thử thêm một hình có diện tích nhỏ hơn nhưng nhô ra ngoài hình kia: có nằm trong không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi nhất là điều kiện \"hình i nằm trong hình j\". Phải so sánh **cả bốn** tọa độ (trái, dưới, phải, trên), và dấu bằng được phép vì chạm mép vẫn thuộc hình. Chỉ so sánh diện tích hoặc chỉ so sánh một vài cạnh sẽ cho kết quả sai. Em kiểm tra điều kiện và thứ tự các hình trong chuỗi nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với bài tìm chuỗi dài nhất theo một quan hệ, ta cần duyệt theo **thứ tự** sao cho phần tử có thể đứng trước luôn được xét trước. Ví dụ khác: xếp lịch học các môn có môn tiên quyết, phải học Toán 1 trước Toán 2, nên ta xếp các môn sao cho môn tiên quyết luôn nằm trước. Với các hình chữ nhật, em nghĩ đại lượng nào chắc chắn cho biết một hình không thể nằm trong hình đứng sau nó, và khi đại lượng đó bằng nhau thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N = 10000, nếu em thử mọi cách chọn một nhóm hình rồi kiểm tra nhóm đó có lồng nhau được không, thì có bao nhiêu nhóm? Còn nếu với mỗi hình chỉ so với các hình khác một lần thì cỡ bao nhiêu phép so sánh? Em ước lượng hai con số này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm thường là thử mọi tập con các hình (2^N trường hợp), hoặc dùng đệ quy tìm chuỗi dài nhất từ mỗi hình mà không lưu lại kết quả, nên cùng một hình bị tính đi tính lại rất nhiều lần. So sánh từng cặp hình (cỡ N²/2 = 5×10^7 phép đơn giản) thì vẫn chạy kịp. Em xem code của em đang tính lại ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **quy hoạch động**: lưu kết quả bài toán nhỏ để dùng lại. Ví dụ khác: tìm dãy con tăng dài nhất của 3 1 4 2 5. Gọi f[i] là độ dài dãy tăng dài nhất kết thúc ở số thứ i; với mỗi số, xem các số đứng trước nhỏ hơn nó và lấy f lớn nhất cộng một: f = 1, 1, 2, 2, 3. Mỗi f chỉ tính một lần. Em nghĩ cách lưu kết quả để không tính lại sẽ thế nào trong bài của em?"
+ }
+]

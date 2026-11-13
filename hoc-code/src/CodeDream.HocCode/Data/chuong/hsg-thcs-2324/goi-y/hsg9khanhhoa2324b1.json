@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử a = b, rồi k = 1, rồi k lớn hơn b. Với a = 6, b = 6, k = 3 có mấy hạt thỏa? Và khi a là bội của k thì a có được tính không? Chương trình em in gì khi a = b = 10^18, k = 1?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là kiểu dữ liệu và biên: a, b, k tới 10^18, vượt xa giới hạn kiểu số nguyên 32 bit. Ngoài ra khi a chính là bội của k thì hạt a phải được đếm; nhiều bạn bỏ sót hoặc đếm thừa ở đầu khoảng. Em thử a = 5, b = 5, k = 5 xem code có ra 1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đếm số phần tử trong một khoảng thường bằng hiệu của hai lần đếm từ đầu. Ví dụ: cuốn sách em đọc từ trang 15 đến trang 40 là bao nhiêu trang? Không phải 40 − 15 = 25 mà là 26, vì trang 15 cũng được đọc: đó là 40 trang đầu trừ đi 14 trang đầu. Em xem chỗ trừ ở đầu khoảng trong code của em có bị lệch một không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "b có thể lên tới 10^18. Nếu em duyệt từng số từ a tới b để kiểm tra chia hết cho k, thì làm bao nhiêu phép? Máy chấm làm cỡ vài trăm triệu phép mỗi giây, vậy có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là vòng lặp duyệt từng số từ a tới b, có thể tới 10^18 lần lặp. Cách này chỉ đúng cho nhóm test nhỏ (tới 10^6). Em xem có cách tính số lượng mà không cần xét từng hạt gạo không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi chỉ cần đếm số lượng thay vì liệt kê, nhiều khi một phép chia trả lời ngay. Ví dụ một năm 365 ngày có bao nhiêu tuần trọn vẹn? 365 chia 7 được 52, không cần đếm từng ngày. Em nghĩ xem trong bài này có thể đếm \"theo nhóm\" như vậy để khỏi xét từng hạt gạo không?"
+ }
+]

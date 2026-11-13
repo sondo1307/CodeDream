@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với hai số 1000000000 và 999999999 (hai số nguyên tố cùng nhau gần 10^9) rồi n = 1 với số 7. UCLN và BCNN của chúng là bao nhiêu? Code của em có in đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là BCNN: BCNN của 100 số lên tới 10^9 có thể là một số rất lớn, vượt xa kiểu int, thậm chí vượt cả kiểu 64 bit. Ngay cả tích hai số 10^9 là 10^18, vừa sát giới hạn kiểu 64 bit. Em kiểm tra kiểu dữ liệu em dùng và cách tính tích, có thể tràn không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi số quá lớn, một số ngôn ngữ như Python, Java (BigInteger), C# (BigInteger) có kiểu số lớn tùy ý; còn C/C++ thì cần tự cài đặt hoặc nghĩ cách khác. Ví dụ tính 2^100 bằng long long sẽ sai, nhưng bằng số lớn thì đúng. Em xem kiểu dữ liệu nào đủ chứa BCNN trong bài này?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mỗi số tối đa 10^9 và có tối đa 100 số. Nếu em tìm UCLN bằng cách thử mọi số từ 1 tới giá trị nhỏ nhất, thì mất khoảng bao nhiêu phép cho mỗi cặp? Em thử ước lượng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là tìm UCLN bằng cách thử từng số từ 1 hoặc trừ dần từng bước, hoặc tìm BCNN bằng cách thử các bội liên tiếp. Với số cỡ 10^9, những cách này mất hàng tỉ bước mỗi cặp. Em có biết cách tìm UCLN nhanh hơn nhiều không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thuật toán Euclid tìm UCLN: lấy phần dư rồi lặp lại. Ví dụ UCLN(48, 18): 48 chia 18 dư 12; 18 chia 12 dư 6; 12 chia 6 dư 0, nên đáp án là 6, chỉ vài bước dù số lớn. Em thử tính UCLN(84, 36) theo cách này xem mất mấy bước, rồi so với cách thử từng số?"
+ }
+]

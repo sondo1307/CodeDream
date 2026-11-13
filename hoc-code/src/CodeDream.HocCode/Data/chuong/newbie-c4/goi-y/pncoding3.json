@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử giải mã với chữ a, b, c (chữ a ứng với chữ nào trước nó 3 vị trí?) và chữ x, y, z. Hãy thử câu chỉ có dấu cách và câu có chữ ở đầu bảng chữ cái. Chương trình in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều dễ sai nhất là các chữ ở đầu và cuối bảng chữ cái: giải mã là lùi 3 vị trí, nên a, b, c phải quay vòng sang x, y, z hoặc ngược lại tùy chiều; lùi hoặc tiến sai chiều sẽ sai ngay. Ngoài ra dấu cách phải giữ nguyên. Em kiểm tra chiều dịch và việc quay vòng nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đồng hồ 12 giờ. Sau 11 giờ cộng 3 tiếng thì là 2 giờ, vì đồng hồ quay vòng. Cách nghĩ: số thứ tự sau khi lùi hoặc tiến nếu vượt ra ngoài thì \"quay vòng\" bằng phép chia lấy dư. Em thử với bảng chữ cái 26 chữ: chữ thứ 0 (a) lùi 3 vị trí thì đến chữ nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Câu dài tối đa 1000 ký tự thì rất nhỏ. Nếu quá thời gian, em kiểm tra xem vòng lặp đi qua từng ký tự có tiến lên đúng và có dừng đúng ở cuối chuỗi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể treo là vòng lặp qua từng ký tự: nếu quên tăng chỉ số, hoặc điều kiện dừng sai, chương trình chạy mãi. Em xem lại giá trị bắt đầu, bước nhảy và điều kiện kết thúc, nhất là khi gặp dấu cách nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đọc từng chữ trong câu \"xin chao\" để đếm chữ \"c\". Em đi qua từng ký tự một từ đầu đến cuối, tăng chỉ số mỗi lần; số lần lặp đúng bằng độ dài chuỗi. Nếu lặp trên cả bảng chữ cái cho mỗi ký tự thì số phép là 26 × độ dài, vẫn nhỏ, nhưng vòng lặp quên tăng thì sẽ chạy mãi. Em kiểm tra nhé."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi chỉ có một ký tự như a và chuỗi abc. Chương trình in ra gì? Em có thử với chuỗi dài 255 ký tự không và chuỗi có chữ số không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều dễ sai là in ngược theo thứ tự các ký tự nhưng đổi sai vị trí (thiếu ký tự đầu hoặc cuối), hoặc đọc dữ liệu bằng cách cắt theo dấu cách. Em kiểm tra xem kết quả có đủ mọi ký tự không và có cả ký tự đầu tiên của chuỗi gốc ở cuối không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một lỗi khó thấy: ký tự \"vô hình\". Ví dụ khác: khi đọc cả dòng, một số ngôn ngữ giữ lại ký tự xuống dòng (hoặc ký tự \\r) ở cuối; đảo ngược thì ký tự ấy chạy lên đầu, kết quả có dòng trống hoặc ký tự lạ thừa. Dấu cách thừa ở cuối dòng cũng vậy. Em kiểm tra xem kết quả của em có ký tự thừa ở đầu không, và độ dài kết quả có bằng độ dài chuỗi gốc không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tối đa 255 ký tự thì rất nhỏ, chương trình phải chạy ngay. Nếu bị quá thời gian, em xem chương trình có đang chờ đọc thêm dữ liệu không có không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể treo là lệnh đọc: đề chỉ có một chuỗi, nếu em đọc nhiều dòng hơn hoặc đọc đến khi hết dữ liệu theo cách sai thì chương trình sẽ chờ mãi. Em kiểm tra số lần đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với một chuỗi ngắn, chương trình chỉ cần đọc một lần rồi in ngay. Nếu quá thời gian thì thường do đọc thêm một dòng không tồn tại. Em thử bỏ mọi dòng đọc thừa, chỉ đọc đúng một chuỗi rồi in ngược nó ra."
+ }
+]

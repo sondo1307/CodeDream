@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy chỉ có một số lặp lại như 5 5 5, hoặc dãy giảm dần 3 2 1. Với mỗi độ dài x, đoạn con nào cho giá trị lớn nhất? Em tính tay rồi so với đầu ra của code."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra **mọi độ dài x đều được tính đúng**: có thể có độ dài mà code của em không xét tới và để nguyên giá trị khởi tạo. Em thử dãy 3 2 1 rồi 1 3 1, tính tay đáp án cho từng x và so với code. Cách in n số có đúng thứ tự x = 1, 2, ..., n không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ngăn xếp giúp trả lời nhanh câu hỏi 'gần nhất về một phía'. Ví dụ bài khác: chiều cao các tòa nhà 5 3 4 6 2, với mỗi tòa tìm tòa gần nhất bên trái **cao hơn** nó; ngăn xếp giữ các tòa chưa bị che, mỗi tòa vào và ra đúng một lần. Em thử nghĩ: trong bài của em, một phần tử là giá trị nhỏ nhất của những đoạn nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^6. Nếu với mỗi độ dài x em duyệt mọi đoạn con và tìm nhỏ nhất thì có khoảng bao nhiêu phép? Em ước lượng thử."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Ba vòng lặp lồng (độ dài, vị trí đầu, tìm nhỏ nhất) cho khoảng n³ phép, và ngay cả hai vòng cũng là n² quá chậm với 10^6. Hãy tìm cách mỗi phần tử chỉ được xử lý khoảng một lần. Chú ý đọc và in dữ liệu nhanh (10^6 số)."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **ngăn xếp đơn điệu** tìm 'phần tử gần nhất phía trước/phía sau thỏa điều kiện' cho mọi vị trí trong tổng O(n). Ví dụ bài khác: với mỗi ngày, tìm ngày gần nhất phía sau nóng hơn; ngăn xếp giữ các ngày đang chờ câu trả lời. Em nghĩ xem kết quả kiểu đó giúp gì cho việc tìm đáp án của từng độ dài x?"
+ }
+]

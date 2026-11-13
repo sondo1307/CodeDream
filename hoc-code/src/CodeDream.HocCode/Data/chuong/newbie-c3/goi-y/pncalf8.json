@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử x = 0 và x = 1 với n = 3, rồi n = 0: kết quả bằng bao nhiêu? Chương trình em in đúng chưa? Đề yêu cầu chia dư cho 10^9 + 7, em đã lấy dư chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy chú ý **tràn số**: x tới 10^5 nên x^2 đã tới 10^10, vượt kiểu số nguyên 32 bit, và các lũy thừa sau còn lớn nhanh hơn nhiều. Ngay cả khi các số đã được chia dư, tích của hai số cỡ 10^9 vẫn lên tới 10^18. Em kiểm tra xem các biến của em có đủ lớn và em lấy dư ở những bước nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: muốn biết **3 chữ số cuối** của tích 123 × 456 × 789 × ..., ta không cần giữ cả tích khổng lồ. Sau mỗi lần nhân chỉ giữ lại phần dư khi chia cho 1000: 123 × 456 = 56088, giữ 88, rồi nhân tiếp với 789... Kết quả cuối vẫn đúng mà số không bao giờ phình to. Em thử áp dụng ý lấy dư từng bước vào phép nhân và phép cộng trong bài của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10^5, nếu mỗi số hạng x^(2k) em tính lại bằng một vòng lặp nhân từ 1 đến 2k thì tổng số phép nhân là bao nhiêu? So với 10^8?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Tính lại mỗi lũy thừa từ đầu khiến chương trình tốn cỡ n^2 phép nhân, khoảng 10^10 với n = 10^5, quá chậm. Em để ý số hạng k+1 khác số hạng k thế nào, có tái sử dụng được kết quả đã có không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **tái sử dụng kết quả trước đó**: ví dụ in giai thừa 1!, 2!, 3!, ..., 10!, ta không nhân lại từ 1 cho mỗi số mà lấy kết quả vừa có nhân thêm số tiếp theo: 4! = 3! × 4. Nhờ vậy cả dãy chỉ cần một vòng lặp. Trong bài của em, số hạng sau liên hệ với số hạng trước như thế nào?"
+ }
+]

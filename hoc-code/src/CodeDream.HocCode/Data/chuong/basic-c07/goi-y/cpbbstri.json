@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với ba số 1, 2, 3 (cạnh dài nhất bằng tổng hai cạnh còn lại) và ba số bằng nhau 5 5 5. Chúng có tạo thành tam giác không? Điều kiện chính xác là lớn hơn hay lớn hơn hoặc bằng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai: dấu so sánh (bằng nhau thì có phải tam giác không?), chỉ kiểm tra một bất đẳng thức mà quên các cách sắp xếp khác của ba cạnh, và tràn số: tổng hai cạnh tới 2·10^9 vượt 32 bit, còn số bộ ba có thể rất lớn. Em kiểm tra các điểm đó nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số cặp vị trí khác nhau trong dãy 2 2 2 có tổng bằng 4: các số bằng giá trị nhưng khác vị trí vẫn là cặp khác nhau, nên có 3 cặp. Ngoài ra số cách chọn có thể rất lớn: với 5000 phần tử, số bộ ba khác nhau khoảng 2·10^10, vượt kiểu 32 bit. Em kiểm tra em có đếm theo vị trí (không bỏ trùng giá trị) và dùng kiểu 64 bit cho biến đếm chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 5000. Nếu em xét mọi bộ ba (i, j, k) thì số thao tác khoảng bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Ba vòng lặp lồng nhau theo n = 5000 cho khoảng 2*10^10 bộ ba, quá chậm. Em kiểm tra xem có ba vòng lặp lồng nhau không? Mức n^2 = 2,5*10^7 thì chạy tốt."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Trong một dãy đã sắp xếp, hai con trỏ hoặc tìm kiếm nhị phân giúp đếm cả một nhóm phần tử thỏa điều kiện trong một lần, thay vì thử từng phần tử. Ví dụ khác: đếm số cặp có tổng nhỏ hơn 10 trong dãy 1 3 4 6 9 bằng một con trỏ ở đầu, một con trỏ ở cuối: nếu tổng đã nhỏ hơn 10 thì mọi phần tử ở giữa cũng ghép được. Em thử nghĩ ý này dùng thế nào cho bài của em?"
+ }
+]

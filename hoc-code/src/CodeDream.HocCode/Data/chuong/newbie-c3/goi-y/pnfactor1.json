@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay n = 0 và n = 1, rồi n = 5. Giai thừa của 0 là bao nhiêu theo toán học? Chương trình của em in ra gì với n = 0?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem trường hợp n = 0: theo quy ước 0! = 1, không phải 0. Nếu em nhân dần từ đầu mà biến lưu kết quả ban đầu bằng 0 thì mọi kết quả sẽ thành 0. Em kiểm tra giá trị khởi tạo và cả khoảng nhân (từ 1 đến n) nhé. 10! khoảng 3,6 triệu, còn nằm trong 32 bit."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tính tổng 2 + 4 + 6 bằng cách cộng dồn thì biến tổng phải bắt đầu từ 0, vì cộng 0 không làm thay đổi gì. Với phép nhân dồn, em nghĩ xem số nào nhân vào không làm thay đổi kết quả? Còn khi n = 0, phép nhân không thực hiện lần nào, kết quả lúc đó chính là giá trị ban đầu: nó có đúng bằng 0! = 1 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n chỉ tới 10 nên chương trình chỉ nhân tối đa 10 lần. Nếu quá thời gian, em kiểm tra vòng lặp có điều kiện dừng đúng chưa, biến đếm có tăng sau mỗi vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n ≤ 10, chương trình rất nhanh, vì vậy quá thời gian thường là vòng lặp không bao giờ kết thúc (quên tăng biến đếm, hoặc điều kiện sai dấu), hoặc đang chờ nhập thêm dữ liệu. Em đọc lại điều kiện vòng lặp thật kỹ nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp chạy mãi khi điều kiện không bao giờ trở thành sai. Ví dụ: muốn đếm từ 1 đến 5 mà quên cộng biến đếm thì biến đếm luôn bằng 1 và vòng lặp không dừng. Em thử viết ra giá trị biến đếm qua vài vòng để chắc chắn nó tiến tới điều kiện dừng."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử ma trận chỉ có 1 hàng và 1 cột, rồi ma trận 1 hàng nhiều cột, và có số âm. Em tự tính tổng từng dòng rồi so với chương trình. Em in mỗi tổng trên một dòng riêng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là giá trị tới 10^9 và có tới 1000 số mỗi dòng, nên tổng có thể tới 10^12, vượt kiểu số nguyên 32 bit. Ngoài ra, em phải đặt lại tổng về 0 khi bắt đầu mỗi dòng mới. Em kiểm tra kiểu dữ liệu của tổng và vị trí đặt về 0 nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Số nguyên 32 bit chứa tối đa khoảng 2.1 × 10^9. Ví dụ: cộng 3 số 10^9 ra 3 × 10^9, đã vượt giới hạn và bị tràn thành số âm. Vì vậy khi tổng có thể lớn, ta dùng kiểu số nguyên 64 bit như long long hoặc long. Em thử xem biến tổng của mình dùng kiểu nào."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với m, n ≤ 1000, ma trận có tới 10^6 số. Em đếm số phép tính của chương trình, và cách đọc dữ liệu có nhanh không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu mỗi dòng em lại duyệt toàn bộ ma trận (thay vì chỉ n phần tử của dòng đó), thì thành m × m × n = 10^9, quá chậm. Ngoài ra, đọc 10^6 số bằng cách đọc chậm cũng mất thời gian. Em xem vòng lặp trong có chạy đúng n lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi phần tử chỉ cần được cộng đúng một lần vào tổng dòng của nó. Ví dụ: cộng điểm các môn của từng học sinh trong bảng điểm, ta đi qua từng hàng một lần và đặt lại tổng sau mỗi hàng. Nhớ đọc dữ liệu nhanh khi có hàng triệu số. Em thử kiểm tra lại cấu trúc hai vòng lặp."
+ }
+]

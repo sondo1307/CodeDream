@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1, a = 2, b = 5, k = 0 rồi k = 3. Mỗi miếng thịt cần bao nhiêu gram, thiếu thì lấy hương liệu đặc biệt bù. Gia vị có sẵn nhiều hơn mức cần thì có làm giảm lượng hương liệu cần dùng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là cách tính lượng hương liệu cần bù khi muốn làm x miếng. Gia vị loại này còn dư có được đem bù cho loại khác không? Ngoài ra a[i] × x có thể lên tới cỡ 10^18, cộng nhiều số như vậy dễ vượt cả kiểu 64 bit. Em kiểm tra cách cộng dồn lượng thiếu và kiểu dữ liệu của em nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi 'càng làm nhiều càng tốn' thì ta có thể tìm đáp án bằng cách đoán rồi kiểm tra. Ví dụ: bán nhiều nhất bao nhiêu chiếc bánh với 10 kg bột, mỗi bánh cần 300 g: đoán 20 chiếc thì cần 6 kg đủ, đoán 40 chiếc thì cần 12 kg không đủ, rồi đoán lại ở giữa. Với bài này em thử nghĩ cách kiểm tra 'x miếng thịt có làm được không'."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Câu trả lời có thể lên tới 2 × 10^9. Nếu em thử lần lượt 1, 2, 3, ... miếng thịt và mỗi lần duyệt n loại gia vị thì xấu nhất khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là thử từng số miếng thịt một (đáp án có thể tới cỡ 2 × 10^9), mỗi lần lại duyệt cả n loại gia vị. Em xem chương trình của em thử bao nhiêu giá trị x khác nhau trong trường hợp xấu nhất?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tìm kiếm nhị phân trên đáp án. Ví dụ: tìm số bạn nhiều nhất có thể chia đều 30 chiếc kẹo mà mỗi bạn được ít nhất 4 chiếc: thử 6 bạn được 5 kẹo ok, thử 10 bạn thì chỉ được 3 kẹo không đủ; thu hẹp nửa khoảng mỗi lần. Chỉ cần khoảng 30 lần thử, mỗi lần kiểm tra mất n phép. Em áp dụng thế nào?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với N = 1 và một K bất kỳ, rồi N = K. Nhóm bò chỉ chia được khi tạo ra hai nhóm đều có ít nhất 1 con và chênh nhau đúng K. Với N = 1 hoặc N = K có chia được không? Còn N = K + 1 thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là điều kiện để **một nhóm được chia**. Nếu hai nhóm có tổng là N và chênh nhau đúng K, em thử tính xem nhóm nhỏ có bao nhiêu con. Khi nào con số đó không phải số nguyên, và khi nào nó bằng 0? Em kiểm tra code đã loại cả hai trường hợp này chưa, thử với N = 4, K = 3 nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đệ quy cần hai phần: **trường hợp dừng** và **trường hợp gọi lại với bài nhỏ hơn**. Ví dụ khác: đếm số chữ số của n: nếu n < 10 thì có 1 chữ số (dừng); nếu không thì bằng 1 cộng số chữ số của n chia nguyên 10. Thiếu hoặc sai trường hợp dừng là kết quả sai ngay. Trong bài của em, khi nào một nhóm dừng lại và được tính là một nhóm cuối cùng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N lên tới 10^9, nếu em mô phỏng từng nhóm bò một và mỗi nhóm lại tách tiếp, thì số nhóm và số bước có thể lớn cỡ nào? Mỗi giá trị nhóm có thể bị tính lại bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là gọi đệ quy mà không nhớ lại kết quả: cùng một kích thước nhóm có thể xuất hiện ở nhiều nhánh khác nhau nên bị tính đi tính lại nhiều lần. Em thử chạy tay với một N nhỏ, viết ra các kích thước nhóm xuất hiện, xem có bao nhiêu kích thước bị lặp lại?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ghi nhớ kết quả đã tính (memoization). Ví dụ khác: tính số Fibonacci thứ 40 bằng đệ quy thuần tuý sẽ tính lại F(30) rất nhiều lần; nếu em ghi kết quả của mỗi F(i) vào một bảng lần đầu tính rồi dùng lại, thì mỗi giá trị chỉ tính đúng một lần. Em áp dụng cho kích thước nhóm trong bài này nhé?"
+ }
+]

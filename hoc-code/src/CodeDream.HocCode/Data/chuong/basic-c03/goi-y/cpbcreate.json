@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với t = 6 và t = 30 trên giấy: phân tích ra các số nguyên tố nào, và có bao nhiêu cách viết chúng nối nhau? Cách sắp xếp nào cho số lớn nhất, và đó có phải là cứ xếp giảm dần không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là cách sắp thứ tự các số nguyên tố trước khi nối. Số có nhiều chữ số hơn không phải lúc nào cũng đứng trước, và sắp theo giá trị số cũng chưa chắc đúng. Em thử với hai số như 7 và 71 xem nối thứ tự nào ra số lớn hơn? Ngoài ra nếu t là số nguyên tố thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Nhiều bài tham lam cần **so sánh hai phần tử theo cách riêng** rồi sắp xếp. Ví dụ khác: hai việc A (3 phút) và B (1 phút), xếp thứ tự để tổng thời gian chờ ít nhất: làm A trước thì chờ 3 + 4 = 7, làm B trước thì 1 + 4 = 5, nên B đứng trước. Ta so 'A trước B' với 'B trước A' xem cách nào tốt hơn. Với hai số nguyên tố trong bài, em nên so 'đứng trước' thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "t lên tới 10^9. Nếu em thử chia cho mọi số từ 2 đến t thì làm khoảng bao nhiêu phép chia? Con số đó có chấp nhận được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần phân tích ra thừa số nguyên tố là chỗ có khả năng chậm: vòng lặp thử chia của em chạy đến đâu mới dừng? Và sau khi chia hết một ước thì em có thu nhỏ t lại để vòng lặp dừng sớm hơn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Để phân tích số n ra thừa số nguyên tố nhanh, ta chỉ cần thử các ước đến căn bậc hai của n, vì nếu n có ước lớn hơn căn thì phần còn lại phải nhỏ hơn. Ví dụ với n = 100, ta chỉ thử đến 10 là đủ. Phần còn lại sau khi chia mà lớn hơn 1 chính là một số nguyên tố. Em thử áp vào bài nhé."
+ }
+]

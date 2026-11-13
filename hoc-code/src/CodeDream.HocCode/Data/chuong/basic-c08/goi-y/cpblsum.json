@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với N = 1, N = 2 và N = 3 bằng tay: liệt kê được các cách phân tích mà các số nhỏ hơn N. Với N = 1 thì có cách nào không? Chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: các số trong mỗi cách phải nhỏ hơn N (không được in chính N), và không phân biệt thứ tự nên 1 3 và 3 1 chỉ tính một lần, theo thứ tự từ điển. Em kiểm tra xem chương trình có in trùng hoặc sai thứ tự không, và N = 1, 2 cho ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn liệt kê **không trùng**, ta quy ước một cách viết duy nhất cho mỗi nhóm. Ví dụ liệt kê các nhóm 2 bạn từ 4 bạn số 1, 2, 3, 4: nếu luôn viết số nhỏ trước thì {2, 1} chỉ được viết là 1 2, không bị lặp. Thứ tự từ điển thì so số đầu trước, bằng nhau mới so số tiếp theo. Em kiểm tra code có in trùng một cách phân tích theo thứ tự khác không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N = 50 có khoảng hai trăm nghìn cách phân tích cần in. Nếu em sinh ra mọi dãy số (kể cả các dãy chỉ khác thứ tự) rồi mới lọc, thì chương trình phải xét bao nhiêu trường hợp? In hơn 200 nghìn dòng có cần cách in nhanh không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là **sinh mọi dãy rồi mới loại trùng**, hoặc quay lui đi vào những nhánh không bao giờ ra kết quả hợp lệ. In từng dòng bằng cách chậm cũng tốn thời gian khi có hàng trăm nghìn dòng. Em xem code có thử những nhánh thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quay lui có **cắt tỉa**: chỉ đi vào nhánh còn khả năng thành công. Ví dụ liệt kê các bộ 3 số tăng dần chọn từ 1 đến 5: khi số đầu là 4 thì không còn đủ hai số lớn hơn để chọn tiếp, nên bỏ qua nhánh đó ngay. Em nghĩ xem ở bài của em, khi nào một nhánh chắc chắn không thể ra cách phân tích hợp lệ?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với a = 0, b = 5 và với a = 7, b = 7: phân số tối giản là gì? Còn khi b = 0 thì sao, chương trình của em có báo lỗi không? Em tự tính tay rồi so sánh nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là các trường hợp đặc biệt: a = 0 (phân số bằng 0 thì mẫu số in ra là gì?), a = b, và b = 0 (đề cho phép b = 0). Nếu em chia trực tiếp cho b, hoặc cho một giá trị có thể bằng 0, thì chương trình sẽ lỗi. Em kiểm tra xem ước chung lớn nhất em dùng có cho kết quả đúng khi một trong hai số bằng 0 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn tối giản phân số, ta chia cả tử và mẫu cho **ước chung lớn nhất** (ƯCLN) của chúng. Ví dụ: 12/18 có ƯCLN là 6 nên thành 2/3. Nhiều ngôn ngữ có sẵn lệnh tính ƯCLN (như `gcd`). Lưu ý: ƯCLN của một số với 0 chính là số đó, ví dụ ƯCLN(9, 0) = 9. Em thử tính tay với 0/10 và 9/0 xem ra gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình này chỉ cần đọc hai số rồi tính vài phép. Nếu bị quá thời gian, em kiểm tra xem có đang đọc nhiều hơn hai số không? Khi đó chương trình đứng chờ dữ liệu không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng nghi: lệnh đọc đòi nhiều dữ liệu hơn đề cho (ví dụ ở một số ngôn ngữ, đọc mỗi số trên một dòng riêng trong khi hai số nằm cùng một dòng), hoặc phép tính ƯCLN bị lỗi khi một số bằng 0. Em thử a = 0 hoặc b = 0 bằng tay xem chương trình có kết thúc bình thường không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi còn lệnh đọc mà hết dữ liệu, chương trình đứng chờ và bị tính là quá thời gian. Ví dụ khác: bài cho cạnh hình vuông là một số mà chương trình đọc hai số thì lần đọc thứ hai chờ mãi. Còn ƯCLN thì dùng lệnh có sẵn của ngôn ngữ (như `gcd`) là rất nhanh. Em đếm lại số lần đọc của mình nhé?"
+ }
+]

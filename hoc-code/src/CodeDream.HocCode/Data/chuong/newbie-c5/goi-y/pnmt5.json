@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với bảng **m = 1, n = 3**, bảng **m = 3, n = 1**, và bảng **m = 2, n = 2**. Phần tử nào thuộc vùng biên và in theo thứ tự nào? Mỗi ô có bị in hai lần không? Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **ô góc bị in hai lần** và các bảng chỉ có **một hàng** hoặc **một cột** (khi đó cạnh trùng nhau, dễ in lặp). Ngoài ra thứ tự phải theo chiều kim đồng hồ bắt đầu từ ô (1,1): cạnh trên, cạnh phải, cạnh dưới (đi ngược), cạnh trái (đi lên). Em kiểm tra xem code xử lý các trường hợp này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi duyệt nhiều đoạn trên bảng, cần cẩn thận các ô thuộc **hai đoạn cùng lúc**. Ví dụ khác: in hai đường chéo của bảng vuông 5 × 5: ô chính giữa (3, 3) nằm trên cả hai đường chéo nên dễ bị in hai lần, còn bảng 4 × 4 thì không có ô chung. Em xem trong bài, những ô nào thuộc hai cạnh cùng lúc, và khi bảng chỉ có một hàng hay một cột thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với bảng 1000 × 1000 có 10^6 ô, em thử đếm: nếu để lấy viền mà em duyệt hết toàn bộ bảng và kiểm tra từng ô có thuộc viền không thì tốn bao nhiêu phép? Còn số ô viền thực sự chỉ khoảng bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Duyệt toàn bộ 10^6 ô rồi mới kiểm tra điều kiện thì vẫn chạy được, nhưng nếu với mỗi ô em lại duyệt thêm toàn bộ viền để so sánh thì quá chậm. Ngoài ra đọc 10^6 số bằng cách đọc chậm cũng có thể quá thời gian. Em xem code của em có hai điều này không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chỉ duyệt đúng những ô cần thiết. Ví dụ khác: muốn tính tổng hàng đầu tiên của bảng 1000 × 1000, chỉ cần đi qua 1000 ô của hàng đó, không cần đi khắp 10^6 ô. Với dữ liệu lớn cũng nên đọc nhanh (đọc cả đầu vào một lần). Em xem có phần nào trong code đang làm nhiều việc hơn cần thiết không?"
+ }
+]

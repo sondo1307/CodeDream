@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử số có chữ số 0 ở nhiều vị trí, như 1000000 hoặc 5000123. Dòng 1 in ra gì, có chứa các số 0 ở đầu không? Em thử cả số 1 đến 3 chữ số cuối bằng 0. Chương trình có in đủ 4 dòng, mỗi dòng đúng như đề không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là dòng 1 và dòng 4. Dòng 1 phải bỏ số 0 đứng đầu: 5 chữ số cuối là 00123 thì in 123. Dòng 4 là **ghép** chữ số hàng nghìn với chữ số hàng trăm chứ không phải cộng. Em thử số 1230456: chữ số hàng nghìn là 0, hàng trăm là 4, vậy dòng 4 phải in ra hai ký tự nào? Code của em in đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với số nguyên, chia nguyên cho 10, 100, 1000 là bỏ đi các chữ số cuối, còn chia lấy dư cho 10, 100, 1000 là giữ lại các chữ số cuối. Ví dụ với 84261: chia nguyên cho 100 được 842, chia dư cho 100 được 61, và lấy chữ số hàng trăm là 842 chia dư 10 được 2. Ghép hai chữ số khác với cộng chúng. Em thử với một số khác nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc một số rồi in 4 dòng. Nếu chương trình bị quá thời gian, có thể nó đang đứng chờ em gõ thêm. Em đếm xem mình có lệnh đọc nào nhiều hơn số dữ liệu đề cho không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đầu vào chỉ có đúng một số trên một dòng. Nếu em đọc nhiều hơn một giá trị (ví dụ viết hai lệnh đọc), chương trình sẽ đứng chờ dữ liệu không tồn tại. Em kiểm tra số lệnh đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một chương trình sẽ đứng chờ nếu còn lệnh đọc mà hết dữ liệu. Ví dụ bài cho một số mà em đọc hai lần, lần hai sẽ chờ mãi. Mỗi giá trị trong đề chỉ nên đọc đúng một lần. Em đếm thử số lệnh đọc của mình nhé?"
+ }
+]

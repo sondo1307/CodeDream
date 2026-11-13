@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy 3 3 3. Với mỗi vị trí, có phần tử bên trái nhỏ hơn thật sự không? Em nghĩ kết quả là gì, chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: điều kiện phải **nhỏ hơn hẳn** (bằng thì không tính); khi có nhiều j thỏa mãn thì phải lấy j **gần i nhất**, không phải j đầu tiên tính từ trái hay j có giá trị nhỏ nhất; và in **vị trí** đánh số từ 1 chứ không phải giá trị. Em kiểm tra code có rơi vào một trong các lỗi này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: sổ mượn sách ghi theo thứ tự thời gian, muốn biết **lần mượn gần đây nhất** của bạn An. Nếu đọc từ cuối sổ lên thì lần gặp đầu tiên chính là lần gần nhất; còn nếu đọc từ đầu xuống thì phải nhớ lần gặp **sau cùng**, không phải lần đầu. Hướng duyệt và lúc dừng quyết định kết quả nào được chọn. Em kiểm tra cách duyệt của em có cho đúng j gần i nhất không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 1000. Hai vòng lặp lồng nhau cho khoảng bao nhiêu phép? Với 1 giây thì có chấp nhận được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Khoảng 10^6 phép thì ổn. Nên chậm hẳn là do vòng lùi không dừng (quên giảm j, hoặc điều kiện j >= 1 sai) hoặc đọc dữ liệu đứng chờ. Em xem vòng lùi nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp đi lùi phải có biến giảm dần và điều kiện dừng ở biên. Ví dụ bài khác: đếm ngược từ 10 về 1; nếu quên giảm biến, hoặc lỡ tăng biến trong khi điều kiện là 'lớn hơn 0', thì lặp mãi. Trong bài của em, vòng đi lùi có luôn dừng ở đầu dãy, kể cả khi không tìm thấy j không?"
+ }
+]

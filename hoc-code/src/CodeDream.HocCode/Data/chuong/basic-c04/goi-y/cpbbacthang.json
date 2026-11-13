@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy **n = 3: 1 -5 2**. Nếu cứ đi từng bậc theo thứ tự thì tổng khi nào bị âm? Em có chọn được ít nhất 1 bậc nào không, và danh sách chỉ số em in ra có đúng thứ tự tăng dần không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là cách em quyết định **bỏ qua bậc nào**. Em thử dãy 5 -5 -1 -1: nếu cứ gặp bậc làm tổng âm là bỏ ngay bậc đó thì đi được mấy bậc, và có cách nào đi được nhiều hơn không? Ngoài ra giá trị tới 10^12, n tới 10^6 nên tổng cần kiểu số nguyên 64 bit như long long. Em kiểm tra hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "**Hàng đợi ưu tiên** (heap) là cấu trúc luôn lấy ra nhanh phần tử nhỏ nhất (hoặc lớn nhất) trong các phần tử đã cho vào. Ví dụ ở phòng cấp cứu, bệnh nhân đến lần lượt nhưng bác sĩ luôn gọi người nặng nhất trước, dù người đó đến sau. Em nghĩ xem trong bài này, khi buộc phải từ bỏ một bậc đã chọn, em muốn lấy nhanh bậc nào ra, và vì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n lên tới 10^6, em thử ước lượng số phép tính của chương trình. Nếu mỗi lần tổng bị âm em lại duyệt lại toàn bộ các bậc đã chọn thì có bao nhiêu phép tính tất cả?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là việc **tìm bậc cần bỏ** mỗi lần tổng bị âm: duyệt lại từ đầu mất O(n), lặp lại n lần thành khoảng 10^12 phép. Ngoài ra đọc 10^6 số bằng cách đọc chậm cũng tốn thời gian. Em xem code của mình có hai điểm này không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hàng đợi ưu tiên (heap) cho phép lấy phần tử nhỏ nhất trong khoảng log n thời gian thay vì duyệt hết. Ví dụ: có dãy số 5, 2, 9, 1; bỏ 1 vào heap rồi lấy ra luôn được số nhỏ nhất mà không phải tìm lại từ đầu. Em nghĩ nên đưa những phần tử nào vào heap?"
+ }
+]

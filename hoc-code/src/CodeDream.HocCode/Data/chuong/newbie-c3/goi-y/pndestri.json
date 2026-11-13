@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1 và n = 2. Dòng đầu có bao nhiêu dấu sao, dòng cuối có bao nhiêu? Mỗi dòng giảm bao nhiêu dấu sao so với dòng trước?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hay sai: tam giác bị ngược (tăng dần thay vì giảm dần từ n về 1), thừa hoặc thiếu một dòng, thừa dấu cách cuối dòng, hoặc quên xuống dòng sau mỗi dòng. Em đếm số dòng in ra có đúng bằng n chưa, và dòng đầu tiên có đúng n dấu sao chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Vòng lặp lồng nhau để in hình: vòng ngoài chạy theo từng dòng, vòng trong in các ký tự của dòng đó. Ví dụ in hình chữ nhật 3 dòng, mỗi dòng 5 dấu #: số ký tự mỗi dòng luôn là 5, không phụ thuộc vào dòng. Còn ở hình của em, số dấu sao thay đổi thế nào khi đi từ dòng trên xuống dòng dưới? Em thử vẽ nháp với n = 4 rồi ghi số sao của từng dòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n chỉ tới 100. Em kiểm tra xem vòng lặp có điều kiện dừng đúng không, hay biến đếm có tăng/giảm đúng hướng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Một lỗi thường gặp: vòng lặp ngược nhưng biến đếm lại tăng, hoặc quên cập nhật biến đếm nên vòng lặp chạy mãi. Em xem các vòng lặp for/while của mình có biến thay đổi theo hướng tới điều kiện dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Điều kiện dừng của vòng lặp phải trở nên sai sau hữu hạn bước. Ví dụ đếm ngược từ 5 xuống 1: biến i phải giảm 1 mỗi lượt và dừng khi i nhỏ hơn 1. Nếu i tăng lên thì i luôn lớn hơn 0 và chạy mãi. Em kiểm tra biến của mình nhé?"
+ }
+]

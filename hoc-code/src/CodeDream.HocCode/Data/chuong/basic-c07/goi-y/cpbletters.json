@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1, hoặc với lá thư ở phòng cuối cùng của một ký túc xá (đúng bằng tổng số phòng đến hết ký túc xá đó) xem ký túc xá và phòng em tính ra có đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi là **các trường hợp biên**: lá thư vào phòng cuối của ký túc xá thì thuộc ký túc xá đó, không phải ký túc xá kế tiếp; và số phòng trong ký túc xá có thể lên tới 10^10, tổng tới 2 × 10^15 nên cần kiểu số nguyên 64 bit như long long. Em kiểm tra lại không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Lỗi hay gặp là dùng nhầm dấu so sánh ở ranh giới. Ví dụ bài khác: xếp loại điểm, từ 0 đến 4 là Yếu, từ 5 đến 6 là Trung bình. Nếu viết điều kiện \"nhỏ hơn 4 là Yếu\" thì điểm 4 bị xếp sai. Mỗi nhóm có cả hai đầu của nó. Em xem điều kiện của em có đặt nhầm \"nhỏ hơn\" và \"nhỏ hơn hoặc bằng\" ở chỗ phòng cuối cùng của một ký túc xá không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n, m tới 2 × 10^5, nếu với mỗi lá thư em duyệt từ ký túc xá đầu tiên để tìm, trường hợp xấu nhất chương trình làm bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm thường là **với mỗi lá thư lại tìm lại từ ký túc xá đầu tiên**, có thể tới khoảng n × m = 4 × 10^10 phép. Em đọc kỹ lại đề: dữ liệu các lá thư có tính chất đặc biệt nào mà chương trình của em chưa tận dụng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chương này có hai kỹ thuật tránh duyệt lại. **Tìm kiếm nhị phân**: trò đoán số từ 1 đến 100, mỗi lần hỏi \"lớn hơn hay nhỏ hơn 50?\" rồi bỏ một nửa, chỉ cần khoảng 7 lần hỏi. Điều kiện là dãy phải có thứ tự. **Hai con trỏ**: đọc truyện có kẹp sách, lần sau đọc tiếp từ chỗ kẹp chứ không đọc lại từ trang 1. Em nghĩ kỹ thuật nào hợp với bài của em?"
+ }
+]

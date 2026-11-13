@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 3 gian hàng nhập theo thứ tự khoảng cách 10, 3, 5. Khi chụp ảnh, nên xét theo thứ tự nhập hay theo vị trí thật trên đường? Code em có xử lý điều này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có thể em đang coi dữ liệu nhập là đã sắp xếp theo khoảng cách, trong khi đề không nói vậy. Ngoài ra, nhiều gian có thể cùng tên hoa, em phải đếm số loại hoa khác nhau chứ không phải số gian. Và khoảng cách bằng đúng Δ vẫn được chụp. Em xem lại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi theo dõi số **loại** khác nhau trong một nhóm thay đổi liên tục, ta đếm mỗi loại có bao nhiêu phần tử. Ví dụ khác: xe buýt chở khách từ nhiều tỉnh; một khách Huế xuống xe thì số tỉnh trên xe chỉ giảm khi đó là khách Huế **cuối cùng**, và chỉ tăng khi lên khách của tỉnh chưa có mặt. Em kiểm tra code của em có tăng/giảm số loại hoa đúng lúc như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em thử mọi cặp gian đầu và gian cuối rồi mỗi lần đếm số loại hoa khác nhau trong đoạn đó thì số phép tính ở mức nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là hai vòng lặp chọn đầu và cuối đoạn, trong đó lại có thêm vòng thứ ba để đếm loại hoa (khoảng n² hoặc n³). Với n = 10^5 thì không kịp. Em có cách nào đếm mà không phải xét lại từ đầu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **hai con trỏ**: giữ hai đầu của một đoạn, mỗi đầu chỉ đi về phía trước nên tổng cộng chỉ cỡ 2n bước. Ví dụ khác: tìm đoạn liên tiếp ngắn nhất trong dãy số dương 2, 1, 5, 2, 8 có tổng ít nhất 7: mở rộng đầu phải đến khi đủ tổng, rồi thu đầu trái lại khi vẫn còn đủ. Em thử nghĩ điều kiện nào trong bài của em quyết định lúc nào phải thu đầu trái?"
+ }
+]

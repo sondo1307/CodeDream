@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử từ \"AA\" và \"AAA\": theo đề, đếm số cách xóa để còn xâu đối xứng. Cách xóa khác nhau về **vị trí bị xóa** thì được tính là khác nhau, ngay cả khi kết quả giống nhau. Em đếm tay rồi so với code, và với một ký tự thì đáp án là bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đáng nghi nhất là việc **đếm trùng** hoặc **đếm thiếu**: ta đếm các cách chọn tập vị trí giữ lại (không rỗng) sao cho đối xứng, hai tập vị trí khác nhau là hai cách. Em kiểm tra xem xâu rỗng có bị tính không, các xâu giống nhau nhưng khác vị trí có được tính riêng không. Ngoài ra, với từ gồm 120 chữ A, đáp án lớn cỡ nào, kiểu 64 bit có chứa nổi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **quy hoạch động trên đoạn**. Ví dụ ở bài khác: tìm độ dài dãy con đối xứng dài nhất. Gọi f[i][j] là đáp án cho đoạn từ i đến j; nếu hai đầu giống nhau thì dùng đáp án đoạn ngắn hơn bên trong, nếu khác thì lấy từ hai đoạn ngắn hơn một ký tự. Em nghĩ xem với việc *đếm* thì cần cẩn thận điều gì khi hai đoạn con chồng nhau."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Độ dài tối đa 120. Nếu em sinh tất cả cách xóa (tập con của các ký tự) thì có tới 2^120 cách. Em có thấy con số đó có làm được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Duyệt tất cả các tập con của vị trí là 2^n, không thể với n = 120. Hoặc em dùng đệ quy tính lại nhiều lần cùng một đoạn. Em xem lại cách làm nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là **quy hoạch động theo đoạn** (bảng hai chiều theo đầu và cuối đoạn) để mỗi đoạn tính đúng một lần, khoảng n² trạng thái. Ví dụ ở bài khác: đếm số xâu con đối xứng liên tiếp, bảng f[i][j] ghi 'đoạn i..j có đối xứng không' dựa vào đoạn i+1..j−1. Em thử đặt bảng cho bài này với việc đếm nhé."
+ }
+]

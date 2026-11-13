@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với N = 4 và bậc 3 bị hỏng, rồi với N = 3 và bậc 2 bị hỏng: có bao nhiêu cách đi? Nếu bậc cuối cùng N bị hỏng thì kết quả là bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là cách xử lý bậc bị hỏng (số cách tới bậc đó phải bằng 0 và không được cộng vào bậc sau), bậc xuất phát có đúng 1 cách, và chia dư 10^9 + 7 ở mỗi bước cộng. Nếu em chỉ chia dư ở cuối thì số quá lớn. Em kiểm tra ba điểm này nhé. Chú ý K có thể bằng 0 nên dòng thứ hai có thể không có."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tính 2^100 chia dư cho 1000 bằng cách nhân dần, sau mỗi lần nhân lấy dư ngay thì số luôn nhỏ, và kết quả giống như tính hết rồi mới lấy dư, vì phép cộng và phép nhân đều \"chịu\" được việc lấy dư giữa chừng. Nếu đợi đến cuối mới lấy dư thì số đã tràn từ lâu. Em kiểm tra mọi phép cộng của em đã lấy dư cho 10^9 + 7 chưa, và các bậc bị hỏng có được xử lý đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tới 10000. Nếu em thử mọi chuỗi nhảy 1 hoặc 2 bậc bằng đệ quy thì số đường đi có thể lên tới mức nào? Em thử hình dung với N = 50 xem."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm thường là đệ quy thử mọi cách nhảy: cùng một bậc bị tính lại rất nhiều lần, số lời gọi tăng gần gấp đôi mỗi khi N tăng thêm vài bậc. Đệ quy sâu tới 10000 tầng cũng có thể làm tràn ngăn xếp. Em kiểm tra xem chương trình có tính lại một bậc nhiều lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật là quy hoạch động: tính lần lượt từ nhỏ đến lớn và lưu lại, mỗi giá trị chỉ tính một lần. Ví dụ khác: đếm số đường đi trên lưới 3×3 từ góc trên trái, chỉ đi sang phải hoặc xuống: số cách tới một ô = số cách tới ô bên trên + ô bên trái. Tính 9 ô là xong, thay vì liệt kê từng đường. Em thử nghĩ xem ở bài của em, mỗi bậc cần lưu gì?"
+ }
+]

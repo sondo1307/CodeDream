@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 3 và dãy 1000000000 1000000000 1000000000, rồi dãy có số âm như -5 3 -2. Tổng bằng bao nhiêu và kiểu biến của em có chứa được không? Em có đọc đúng n số trên dòng thứ hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều hay sai là kiểu số: mỗi số tới 10^9, có tới 10^5 số nên tổng có thể tới 10^14, vượt kiểu số nguyên 32 bit, cần kiểu 64 bit. Ngoài ra, các số có thể âm nên đừng khởi đầu biến lưu tổng bằng giá trị kỳ lạ, hãy bắt đầu từ 0. Em kiểm tra kiểu của biến tổng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn cộng nhiều số, ta dùng một biến tích lũy bắt đầu từ 0, mỗi lần đọc một số thì cộng vào biến đó. Ví dụ khác: bạn bán hàng ghi từng khoản thu trong ngày, mỗi lần thu một khoản thì cộng vào tổng tiền; tổng tiền phải đủ chứa số lớn. Em thử áp dụng cho bài này, chú ý số lượng đọc."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10^5 số, nếu mỗi lần đọc một số em lại cộng lại từ đầu tất cả các số đã đọc thì tổng cộng làm khoảng bao nhiêu phép cộng? Cách đọc dữ liệu của em có chậm không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là cộng lại từ đầu sau mỗi lần đọc (khoảng n² / 2 phép), hoặc dùng cách đọc rất chậm cho 10^5 số. Em có cần nhớ lại các số trước đó không, hay chỉ cần giữ một số duy nhất?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Cộng dồn một biến. Ví dụ: ghi tiền tiêu vặt 7 ngày, bắt đầu với tổng 0, mỗi ngày đọc số tiền rồi cộng ngay vào tổng, đọc đến ngày cuối là xong mà không phải quay lại ngày đầu. Mỗi số chỉ xử lý một lần. Em áp dụng cho bài này nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **m = 1, n = 1** (i + j = 2, chẵn, không có cặp nào) và **m = 1, n = 2**. Kết quả có đúng không? Với m, n tới 1000, tổng các tích lớn nhất khoảng bao nhiêu, và đề yêu cầu in kết quả sau khi lấy dư cho số nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy chú ý hai điều: (1) i + j lẻ nghĩa là i và j **khác tính chẵn lẻ**, em kiểm tra điều kiện này đúng chưa; (2) tổng có thể lên tới khoảng 10^12, cần kiểu 64 bit, và phải lấy dư cho 10^9 + 7 ở cuối (hoặc sau mỗi bước cộng). Em kiểm tra code có quên lấy dư hoặc bị tràn khi nhân không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép lấy dư giúp giữ số nhỏ lại. Ví dụ bài khác: đồng hồ 12 giờ, bây giờ 10 giờ, thêm 5 giờ rồi thêm 9 giờ nữa: (10 + 5 + 9) chia dư 12 được 0, và nếu lấy dư sau từng lần cộng cũng ra đúng 0. Vì vậy em có thể lấy dư sau mỗi lần cộng hoặc ở cuối, miễn biến tổng không bị tràn. Biến tổng của em dùng kiểu gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "m, n tới 1000. Nếu em dùng hai vòng lặp lồng nhau thì có khoảng bao nhiêu phép tính? Em tính m × n xem có kịp trong 1 giây không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau chạy khoảng 10^6 lần, vẫn kịp. Nên nếu bị chậm, em xem có vòng lặp nào quên tăng biến, hoặc có thêm vòng lặp thứ ba lồng vào không? Điều kiện dừng của từng vòng lặp có đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tính tổng bảng cửu chương từ 1 đến 9 bằng hai vòng lặp, mỗi vòng một biến riêng. Nếu em dùng chung biến cho cả hai vòng hoặc quên tăng, vòng lặp có thể chạy mãi. Em kiểm tra xem mỗi vòng của mình có biến riêng và tăng đúng chưa?"
+ }
+]

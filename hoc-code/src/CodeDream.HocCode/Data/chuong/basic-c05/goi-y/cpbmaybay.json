@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy độ cao 1 5 2 4. Em nghĩ có độ cao h nào mà máy bay đi qua 3 lần không? Chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai: h không nhất thiết là số nguyên nên có thể nằm giữa hai số nguyên liên tiếp. Nếu chỉ thử h trùng với các Hi thì khi máy bay đổi chiều đúng tại độ cao đó, em đếm sai (hai lần hoặc không lần nào). Có đúng N - 1 chặng bay giữa các độ cao. Em đã xét chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi nhiều khoảng chồng lên nhau, ta có thể tìm chỗ bị phủ nhiều nhất. Ví dụ khác: ba bạn ở thư viện các khung giờ 8–10, 9–12, 9–11: lúc 9 giờ rưỡi có cả 3 bạn, còn lúc đúng 10 giờ thì tùy ta tính đầu mút thế nào. Trong bài của em, mỗi lần máy bay bay qua một độ cao tương ứng với điều gì, và các đầu mút (chỗ máy bay đổi chiều) nên tính ra sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N và độ cao tới 10^5. Nếu với mỗi độ cao h em duyệt tất cả các chặng bay thì tổng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lồng nhau (mỗi độ cao x mỗi chặng) hoặc mỗi chặng lại chạy qua từng độ cao nó đi qua cho tới 10^10 phép. Em xem code có làm vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Dùng mảng hiệu: tưới 5 luống, bạn A tưới luống 2 đến 4, bạn B tưới 3 đến 5. Thay vì cộng 1 cho từng luống, ghi +1 tại 2 và -1 tại 5 (đầu ra), rồi cộng dồn từ trái sang phải. Mỗi chặng chỉ tốn 2 thao tác. Em áp dụng được không?"
+ }
+]

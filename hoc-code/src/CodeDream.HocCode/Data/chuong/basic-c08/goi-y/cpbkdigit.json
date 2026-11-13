@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 10, k = 2: viết các số từ 1 đến 10 dạng nhị phân rồi đếm số chữ số 1. Còn với k = 0 thì đáp án là bao nhiêu (nhớ các số xét từ 1)? Em thử xem code có đúng không."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: k = 0 (số 0 không nằm trong khoảng 1 đến n), k lớn hơn số bit của n thì đáp án bằng 0, n có được tính cả không (đoạn đóng 1..n), và đọc n, k trên cùng một dòng. Em kiểm tra từng trường hợp này nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đổi sang hệ cơ số khác giống như tách chữ số trong hệ thập phân. Ví dụ đếm xem số 7717 có mấy chữ số 7: lấy dư cho 10 được 7, chia nguyên còn 771; dư 1, còn 77; dư 7, còn 7; dư 7, còn 0 thì dừng: có ba chữ số 7. Trong hệ nhị phân thì ta làm tương tự với số nào thay cho 10? Em thử với số 22."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n đến 10^7, mỗi số cần đếm khoảng 24 bit, tổng cộng khoảng bao nhiêu phép tính? Em ước lượng xem ngôn ngữ em dùng có chạy kịp trong giới hạn thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là việc đếm bit bằng cách đổi sang chuỗi nhị phân, hoặc tính lại từ đầu cho từng số, hoặc vòng lặp ngoài lặp quá nhiều lần. Em xem code có làm công việc thừa cho mỗi số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Có hai cách đếm bit nhanh: dùng lệnh có sẵn đếm số bit 1, hoặc lặp x = x & (x - 1) để xóa bit 1 thấp nhất mỗi lần (số lần lặp bằng số bit 1). Ví dụ 12 = 1100 chỉ cần 2 lần. Cũng có cách đếm theo tổ hợp mà không duyệt từng số, em thử tìm hiểu nhé."
+ }
+]

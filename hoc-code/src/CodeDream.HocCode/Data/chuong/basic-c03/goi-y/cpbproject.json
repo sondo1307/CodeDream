@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử hai dự án: dự án A cần vốn 5, lãi 3; dự án B cần vốn 2, lãi 4; công ty có vốn 2. Nếu làm theo thứ tự nào thì làm được cả hai? Code em có chọn thứ tự đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Thứ tự làm dự án rất quan trọng vì vốn tăng dần sau mỗi dự án. Nếu em làm theo thứ tự nhập, hoặc theo một tiêu chí chưa hợp lý, có thể em bị kẹt sớm dù vẫn còn cách làm được nhiều dự án hơn. Ngoài ra vốn có thể lên tới khoảng 10^11, em đã dùng kiểu 64 bit chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đây là tư duy tham lam: mỗi bước chọn lựa chọn 'an toàn nhất', không làm mất cơ hội về sau. Ví dụ bài khác: xếp các buổi họp vào một phòng sao cho được nhiều buổi nhất, ta luôn chọn buổi **kết thúc sớm nhất** trước, vì nó để lại nhiều thời gian nhất cho các buổi khác. Trong bài của em, chọn dự án nào trước thì không bao giờ bị thiệt? Em thử giải thích vì sao."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N lên tới 10^5. Nếu mỗi lần chọn dự án em lại quét qua tất cả dự án để tìm cái làm được, thì tổng cộng bao nhiêu phép so sánh?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có thể em quét lại toàn bộ danh sách dự án sau mỗi lần làm xong một dự án (khoảng N × N = 10^10 phép). Em có cần quét lại nhiều lần như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi phải liên tục chọn cái 'nhỏ nhất' thì sắp xếp trước rồi đi một lượt sẽ nhanh hơn nhiều. Ví dụ: có 1000 thẻ bài ghi số, muốn lấy lần lượt từ thẻ nhỏ nhất, ta xếp thẻ tăng dần một lần rồi lấy từ trái sang. Em thử áp dụng ý này cho bài nhé!"
+ }
+]

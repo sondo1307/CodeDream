@@ -1,0 +1,20 @@
+{
+ "id": "cpboverload",
+ "tieuDe": "Quá tải",
+ "moTaNgan": "Trên đường cao tốc dẫn đến bến cảng có rất nhiều xe lưu thông. Các xe khi rời cảng được kiểm soát chặt khôn…",
+ "nhomTuoi": "",
+ "deBai": "Trên đường cao tốc dẫn đến bến cảng có rất nhiều xe lưu thông. Các xe khi rời cảng được kiểm soát chặt không để xảy ra hiện tượng chở quá tải, nhưng các xe chở hàng tới có thể vi phạm các quy định về tải trọng.\n\nĐể phát hiện và bắt giữ các xe vi phạm người ta bố trí trên đường m thiết bị cân tự động, thiết bị thứ i đặt ở ki lô mét b[i] (0 ≤ b[i] ≤ b[i+1], i = 1, 2, ..., m − 1).\n\nNếu xe có tải trọng lớn hơn mức được phép đi qua cân, các cảm biến sẽ được kích hoạt, các má phanh bật lên ôm sát bánh buộc xe phải dừng lại. Mỗi cân chỉ được kích hoạt tự động một lần, muốn tháo cân trả về trạng thái ban đầu phải có sự can thiệp trực tiếp của cán bộ vận hành.\n\nCó n xe quá tải lưu thông trên đường, xe thứ j vào đường cao tốc ở km a[j] (0 ≤ a[j] ≤ a[j+1], j = 1, 2, ..., n − 1). Nếu một xe đang ở vị trí km x và vẫn đi được thì sau một đơn vị thời gian xe sẽ ở vị trí x + 1.\n\n**Yêu cầu:** Với mỗi xe hãy xác định nó sẽ bị cân tự động nào phát hiện. Nếu xe không bị phát hiện thì đưa ra số −1.\n\n### Đầu vào\n\n- Dòng đầu tiên chứa hai số nguyên n và m (1 ≤ n, m ≤ 10^5);\n- Dòng thứ hai chứa n số nguyên a[1], a[2], ..., a[n];\n- Dòng thứ ba chứa m số nguyên b[1], b[2], ..., b[m].\n\nCác số trong hai dãy là không giảm và có giá trị không vượt quá 10^9.\n\n### Đầu ra\n\nĐưa ra n số nguyên, mỗi số trên một dòng xác định số thứ tự của cân phát hiện xe lần lượt từ 1 tới n.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "8 6\n0 2 3 4 5 6 8 13\n1 3 5 6 9 12\n",
+   "mongDoi": "1\n-1\n2\n6\n3\n4\n5\n-1\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 26,
+ "doKho": 3,
+ "maGoc": "CPBOVERLOAD",
+ "soSanh": "token"
+}

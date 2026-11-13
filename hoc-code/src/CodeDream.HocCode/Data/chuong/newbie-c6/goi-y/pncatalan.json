@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 0, n = 1, n = 2 và n = 4: kết quả đúng là bao nhiêu, theo dãy 1, 1, 2, 5, 14? Chương trình của em in gì ở n = 0 và n = 1, hai trường hợp đặc biệt?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là hai giá trị đầu C0 và C1 đều bằng 1, nếu công thức tổng chỉ áp dụng cho i ≥ 2 thì phải xử lý riêng hai trường hợp đầu. Ngoài ra khi tính bằng giai thừa, giai thừa của 2n tới 26! rất lớn, vượt kiểu số nguyên 64 bit. Em kiểm tra cách tính của mình chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Giai thừa tăng rất nhanh: 20! đã gần 2.4 × 10^18, 21! thì vượt kiểu 64 bit. Nên nếu dùng công thức có giai thừa lớn thì bị tràn. Ví dụ: tính số tổ hợp C(30, 15) bằng giai thừa trực tiếp sẽ tràn, nên người ta nhân chia xen kẽ hoặc dùng công thức truy hồi. Em xem cách mình tính có an toàn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n chỉ tới 13 nên đáng lẽ chạy rất nhanh. Nếu bị quá thời gian, có thể vòng lặp tính tổng có điều kiện dừng sai hoặc biến đếm không tăng. Em xem các vòng lặp có kết thúc không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra vòng lặp tính tổng các tích: biến đếm có tăng sau mỗi lần và điều kiện dừng có đạt được không? Cũng xem có lệnh đọc nào chờ dữ liệu không có không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp cần biến thay đổi để dần đến điều kiện dừng. Ví dụ: tính 1 + 2 + ... + 10 bằng biến i, nếu quên tăng i hoặc điều kiện dừng sai chiều (i ≥ 1 thay vì i ≤ 10) thì chạy mãi. Em kiểm tra lại các vòng lặp của mình."
+ }
+]

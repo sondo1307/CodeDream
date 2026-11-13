@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = −3, n = 0 và n = −4: kết quả đúng là gì? Chương trình em in 1 cho chẵn và 0 cho lẻ hay ngược lại?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ dễ sai: đề yêu cầu in **1 nếu chẵn, 0 nếu lẻ** (nhiều bạn làm ngược), và với **số âm** thì phép lấy dư có thể ra −1 thay vì 1 ở một số ngôn ngữ (như C++, Java), làm điều kiện \"dư bằng 1\" bị sai. Số 0 là số chẵn. Em kiểm tra điều kiện của mình theo hướng nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép chia lấy dư với **số âm** khác nhau giữa các ngôn ngữ. Ví dụ: −7 chia 2, có ngôn ngữ cho dư −1, có ngôn ngữ cho dư 1. Vì vậy thay vì so sánh dư với 1, hãy so sánh dư với giá trị chắc chắn đúng ở mọi ngôn ngữ (số chẵn thì dư luôn là 0). Em xem điều kiện của em có an toàn với số âm chưa."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có một số n. Em kiểm tra chương trình có đọc đúng một số, không chờ thêm dữ liệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình không dừng, nhiều khả năng nó đang **chờ nhập** thêm dữ liệu. Dữ liệu chỉ có đúng một số n. Em đếm xem code của em có mấy lệnh nhập?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chương trình không kết thúc khi chờ dữ liệu không có. Ví dụ: nhập tuổi cho hai bạn trong khi chỉ có dữ liệu một bạn. Em đếm số lần đọc trong code và so với dữ liệu đề cho nhé."
+ }
+]

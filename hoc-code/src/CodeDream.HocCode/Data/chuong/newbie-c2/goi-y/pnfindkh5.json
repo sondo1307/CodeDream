@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với d = 0, với n nhỏ hơn m (ví dụ n = 3, m = 5, d = 4) và với k = n. Em tự viết dãy ra giấy rồi so với chương trình. Các số n, k, m có thể lên tới 10^18, em dùng kiểu số nào để chứa chúng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các chỗ dễ sai: kiểu số nguyên 64 bit (10^18 vượt 32 bit), trường hợp d = 0 (không có nhóm số dư \"d-1\" nào), nhóm dư 0 (là các bội của m, bắt đầu từ m chứ không phải từ 0), và việc đếm số phần tử của mỗi nhóm khi n không chia hết cho m. Em kiểm tra những chỗ đó nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi các nhóm có cùng số phần tử, ta dùng phép chia để \"nhảy\" qua nhiều nhóm một lúc. Ví dụ khác: thư viện có 10 kệ, mỗi kệ 12 cuốn, xếp liên tiếp. Cuốn thứ 50 ở kệ nào? Lấy 50 − 1 = 49 chia 12 được 4 dư 1, nên nó ở kệ thứ 5, là cuốn thứ 2 của kệ đó. Trong bài của em, các nhóm số dư có bao nhiêu phần tử, và có phải nhóm nào cũng bằng nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình chỉ cần đọc **bốn số** n, k, m, d rồi tính. Nếu nó chạy quá thời gian, em kiểm tra xem có lệnh nhập nào đọc nhiều hơn bốn số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với bài này, quá thời gian thường do chương trình **đứng chờ nhập**: đọc mỗi số trên một dòng trong khi bốn số nằm chung một dòng, hoặc gọi nhập nhiều hơn bốn lần. Em kiểm tra cách đọc bốn số cách nhau bởi dấu cách nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh nhập dừng lại chờ đến khi có dữ liệu. Ví dụ khác: đề cho \"5 7 9\" trên một dòng; nếu chương trình đọc từng dòng và cần ba dòng thì lần đọc thứ hai sẽ chờ mãi. Cách đúng là đọc cả dòng rồi tách ra các số. Em so cách nhập của mình với định dạng đầu vào trong đề nhé?"
+ }
+]

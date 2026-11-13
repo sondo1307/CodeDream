@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử số 1001: nó có phải số đối xứng không? Phân tích ra thừa số nguyên tố thì có mấy ước nguyên tố khác nhau? Từ đó 1001 có phải số đặc biệt không? Em thử thêm các số như 8 hoặc 1 xem code của em xử lý ra sao."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: đếm 'ước nguyên tố khác nhau' (8 = 2 × 2 × 2 chỉ có 1 ước nguyên tố, không phải 3), cả hai đầu a và b đều nằm trong đoạn, và tổng các số đặc biệt có thể rất lớn nên cần kiểu 64 bit. Em kiểm tra hàm đếm ước nguyên tố của em nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Để đếm ước nguyên tố khác nhau, khi gặp một nguyên tố chia hết thì đếm 1 lần rồi chia bỏ hết các lần của nó. Ví dụ 360 = 2^3 × 3^2 × 5 có đúng 3 ước nguyên tố khác nhau (2, 3, 5) dù có tới 24 ước. Em thử với 84 và 900."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với b đến 10^7, nếu em kiểm tra từng số trong đoạn [a, b] có đối xứng không, rồi phân tích thừa số bằng cách thử chia thì tổng cộng cần bao nhiêu phép tính? Có kịp thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là phân tích thừa số nguyên tố cho mọi số trong [a, b] (mỗi số thử chia đến căn bậc hai), hoặc đảo ngược chữ số của tất cả 10^7 số. Em xem code có làm công việc nặng cho cả những số không đối xứng không? Hãy nghĩ số đối xứng nhiều hay ít."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì duyệt tất cả rồi lọc, ta sinh trực tiếp các ứng viên cần xét. Ví dụ khác: muốn tìm các số hai chữ số có hai chữ số giống nhau, không cần duyệt từ 10 đến 99 mà chỉ cần tạo 11, 22, ..., 99 từ một chữ số. Em thử nghĩ: một số đối xứng được quyết định bởi phần nào của nó, và có khoảng bao nhiêu số đối xứng không vượt quá 10^7?"
+ }
+]

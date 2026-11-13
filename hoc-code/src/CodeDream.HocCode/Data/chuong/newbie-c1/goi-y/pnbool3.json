@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử a = 10, b = 3, x = 4, y = 5 (hoặc a = 0). Cần mấy giỏ đựng cam, mấy giỏ đựng táo? Nếu cam không chia hết cho số quả mỗi giỏ thì sao, em có tính thêm một giỏ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là phép chia: số giỏ phải **làm tròn lên**, vì phần quả còn dư vẫn cần một giỏ riêng. Em kiểm tra xem phép chia của em có đang làm tròn xuống không? Ngoài ra, mỗi giỏ chỉ đựng một loại quả nên cam và táo phải tính riêng rồi mới cộng lại. Đề cũng nói không dùng if, em nhớ chú ý nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi chia hai số nguyên, máy tính bỏ phần dư (làm tròn xuống). Ví dụ khác: lớp có 17 bạn, mỗi bàn ngồi 4 bạn: 17 chia 4 được 4 nhưng còn 1 bạn chưa có chỗ, nên thực tế cần 5 bàn; còn 16 bạn thì đúng 4 bàn. Em nghĩ xem có thể viết một phép tính tự ra kết quả **làm tròn lên** mà không cần if không? Nhớ thử cả trường hợp chia hết nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài phép tính, không nên chạy lâu. Nếu chương trình của em bị chờ mãi không in ra gì, em kiểm tra xem em có đọc nhiều số hơn bốn số trong đề không? Dữ liệu chỉ có 4 số trên một dòng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình đứng chờ, thường do em đọc dữ liệu nhiều hơn số lượng có trong đề, ví dụ gọi nhập thêm một lần nữa. Máy sẽ đợi một giá trị không bao giờ đến. Em đếm lại số lần nhập so với đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Máy tính chạy các câu lệnh theo thứ tự từ trên xuống. Khi gọi lệnh nhập, nó đứng chờ tới khi có dữ liệu. Ví dụ đề cho 2 số mà em nhập 3 lần thì lần thứ ba sẽ chờ mãi. Em thử đếm lại: đề có bao nhiêu số, em nhập bao nhiêu lần?"
+ }
+]

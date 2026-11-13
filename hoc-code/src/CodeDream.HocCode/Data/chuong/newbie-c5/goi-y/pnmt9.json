@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử hình chữ nhật chỉ có một ô (x1 = x2, y1 = y2) và hình chữ nhật là cả mảng. Em tính tay tổng và so với code. Chú ý các số có thể âm."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đáng nghi nhất là **thứ tự tọa độ** (x là hàng, y là cột) và **chỉ số bắt đầu từ 1**: em có cộng đủ các ô ở hàng x1 đến x2 và cột y1 đến y2, cả hai đầu mút không? Ngoài ra, tổng có thể lên tới 10^6 × 10^9 = 10^15, nên kiểu số 32 bit sẽ bị tràn."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **duyệt mảng hai chiều theo chỉ số hàng và cột**. Ví dụ ở bài khác: tính tổng các ô từ hàng 2 đến hàng 3 và cột 1 đến cột 2 của bảng 4 × 4: hai vòng lặp, một cho hàng và một cho cột, cộng dồn vào biến tổng. Em thử áp dụng và chú ý dòng cuối chứa tọa độ, không phải một phần của bảng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mảng tối đa 1000 × 1000 = 10^6 ô và chỉ có một truy vấn. Nếu em duyệt cả bảng thì khoảng bao nhiêu phép? Cách đọc dữ liệu của em có nhanh không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với 10^6 số, cách **đọc dữ liệu chậm** (đọc từng số bằng hàm chậm) là chỗ hay làm quá thời gian. Ngoài ra, nên chỉ cộng các ô trong hình chữ nhật, không duyệt thêm lần nữa. Em kiểm tra cách đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy tắc là đọc nhanh và không duyệt thừa. Ví dụ ở bài khác: tổng các phần tử một cột của bảng lớn chỉ cần một vòng lặp qua các hàng. Nếu có nhiều truy vấn, người ta dùng tổng tiền tố hai chiều, nhưng với một truy vấn thì duyệt trực tiếp là đủ. Em xem bài này có cần gì hơn không?"
+ }
+]

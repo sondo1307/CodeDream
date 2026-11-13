@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy 5 -1 -1 5 và dãy 4 chỉ gồm một phần tử: đoạn con tốt nhất là đoạn nào, và tổng bằng bao nhiêu? Đoạn có độ dài 1 có hợp lệ không, và dãy toàn số âm thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là giá trị khởi tạo của đáp án và kiểu số: đoạn L = R luôn hợp lệ, nên đáp án có thể là số âm; nếu em khởi tạo đáp án bằng 0 thì sẽ sai khi dãy toàn số âm. Tổng nhiều số tới 10^9 cũng vượt 32 bit. Em kiểm tra các điểm này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tổng một đoạn bằng **hiệu hai tổng tiền tố**, và lỗi hay gặp là lệch một vị trí. Ví dụ khác: điểm các ngày 3, −2, 5, 1 có tổng tiền tố 3, 1, 6, 7. Tổng từ ngày 2 đến ngày 4 là 7 − 3 = 4 (trừ tổng **đến ngày 1**, không phải đến ngày 2). Còn đoạn bắt đầu từ ngày 1 thì trừ cho 0. Em kiểm tra xem khi tính tổng đoạn từ L đến R, em có trừ đúng tổng tiền tố không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em thử mọi cặp (L, R) rồi cộng từng phần tử trong đoạn thì làm khoảng bao nhiêu phép tính? Em tính xem có vượt quá giới hạn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em có đang dùng hai vòng lặp chọn L, R rồi thêm một vòng lặp nữa để cộng tổng đoạn không? Cộng lại từ đầu mỗi lần sẽ rất tốn. Có cách nào lấy tổng một đoạn bằng vài phép tính không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hai công cụ giúp bỏ được vòng lặp lồng: **tổng tiền tố** (tổng đoạn bất kỳ chỉ cần một phép trừ) và **bảng ghi nhớ theo khóa** (map / từ điển: tra cứu nhanh thông tin đã lưu theo một giá trị). Ví dụ khác: đếm số lần mỗi tên xuất hiện trong 10^5 tên: dùng map, mỗi tên chỉ tra một lần thay vì quét lại cả danh sách. Em nghĩ xem khi đi đến vị trí R, có thông tin gì của các vị trí trước em có thể lưu sẵn?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay biểu thức 1 + 2 * 3 và 8 / 4 / 2 xem chương trình in ra gì. Phép nhân chia có được tính trước phép cộng trừ không, và chia liên tiếp có tính từ trái sang phải không? Em cũng thử một biểu thức có chia ra số lẻ."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm dễ sai nhất là thứ tự ưu tiên của các phép toán (nhân chia trước, cộng trừ sau) và việc dùng phép chia số nguyên thay vì chia số thực. Ngoài ra, cách tách các số nhiều chữ số và việc có hay không có dấu cách trong biểu thức cũng hay làm sai. Em xem mình đã chú ý chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi tính biểu thức, ta phải để ý ưu tiên: ví dụ 2 + 3 * 4 bằng 14 chứ không phải 20 vì phép nhân được làm trước. Còn 7 / 2 phải ra 3.5 nếu dùng số thực, không phải 3. Em thử xem mình dùng kiểu dữ liệu nào cho kết quả?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Biểu thức chỉ có một dòng, độ dài hữu hạn. Nếu chương trình chạy mãi thì rất có thể vòng lặp đọc từng ký tự không bao giờ tiến lên ký tự kế tiếp, hoặc điều kiện dừng sai. Em xem mỗi lần lặp chỉ số có tăng lên không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra vòng lặp duyệt biểu thức: điều kiện dừng là gì, và bên trong vòng lặp có chỗ nào quên tăng chỉ số hoặc đọc tiếp không? Cũng xem em có đang chờ đọc thêm dòng nhập không có không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp luôn cần một biến thay đổi sau mỗi lần để dần đến điều kiện dừng. Ví dụ: đếm số ký tự trong từ 'banana' bằng chỉ số i, nếu quên tăng i thì vòng lặp lặp mãi ở ký tự đầu tiên. Em kiểm tra lại biến này trong code của mình nhé."
+ }
+]

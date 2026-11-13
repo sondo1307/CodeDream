@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 1**, **n = 2**, **n = 3**. Số Fibonacci thứ nhất và thứ hai là bao nhiêu theo đề? Chương trình của em in ra đúng không, nhất là hai trường hợp đầu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai số đầu của dãy đều là **1** (không phải 0 và 1). Em kiểm tra xem code có bị lệch một vị trí không: số thứ n khác với số thứ n+1. Ngoài ra với n = 1 và n = 2 thì vòng lặp có thể chạy 0 lần, em đã xét chưa? Và F40 là số khoảng 10^8, vẫn nằm trong số nguyên 32 bit nhưng nếu em tính tới n+1 thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Lỗi \"lệch một\" rất hay gặp với vòng lặp. Ví dụ: muốn bước từ bậc thang số 1 lên bậc số 5 thì cần 4 bước chứ không phải 5. Vòng lặp của em chạy bao nhiêu lần sẽ quyết định em dừng ở số thứ mấy của dãy. Em thử đếm tay số lần lặp khi n = 3 và xem lúc đó em đang giữ số thứ mấy?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n chỉ tới 40, chương trình đúng chỉ cần vài chục bước. Nếu bị quá thời gian, có thể vòng lặp không dừng. Em thử n = 1 và n = 40: vòng lặp của em chạy bao nhiêu lần, có chắc nó dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là điều kiện dừng và biến đếm của vòng lặp: quên tăng biến đếm, điều kiện luôn đúng, hoặc lỡ thay đổi chính biến n trong lúc lặp. Ngoài ra đề chỉ cho một số, em có đọc thêm dữ liệu không? Em kiểm tra những chỗ này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi vòng lặp cần ba thứ: giá trị bắt đầu, điều kiện tiếp tục, bước thay đổi. Ví dụ đếm ngược từ 10 về 1: nếu lỡ viết bước tăng thay vì giảm thì điều kiện \"lớn hơn 0\" luôn đúng và vòng lặp chạy mãi. Em kiểm tra ba thứ này trong vòng lặp của em nhé?"
+ }
+]

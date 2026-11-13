@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với một cột cao 1 và x = 1: chiều cao bể h lớn nhất là bao nhiêu? Nếu mọi cột đều thấp hơn h thì lượng nước bằng gì? Giá trị h có bị giới hạn bởi cột cao nhất không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: h có thể lớn hơn mọi cột, khi đó mọi cột đều chứa nước, nên cận trên của h phải lớn hơn chiều cao cột lớn nhất (có thể tới khoảng 2 × 10^9). Lượng nước h × số cột có thể lớn tới cỡ 10^14, kiểu 32 bit sẽ tràn. Cột cao hơn h không chứa nước, đừng trừ ra số âm. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một đại lượng chỉ tăng (hoặc chỉ giảm) theo đáp án, ta có thể chia đôi khoảng tìm. Ví dụ: bạn đoán số trong khoảng 1 đến 100, mỗi lần được hỏi 'số lớn hơn 50 không?' thì bỏ nửa khoảng. Ở bài này, h càng lớn thì lượng nước càng nhiều, tương tự. Em thử nghĩ: với một h cụ thể, làm sao biết có đủ x lít không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Giá trị h có thể lên tới khoảng 10^9 + 10^9. Nếu em thử từng h = 1, 2, 3, ... và mỗi h lại duyệt n cột thì trường hợp xấu nhất khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là vòng lặp thử từng chiều cao h lần lượt từ 1 trở lên (tới cỡ 2 × 10^9 lần), mỗi lần lại tính lượng nước qua n cột. Lượng nước theo h có tính chất gì giúp em không cần thử hết?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tìm kiếm nhị phân trên đáp án. Ví dụ: tìm tốc độ nhỏ nhất để chạy 100 km trong 5 giờ: tốc độ càng lớn thì thời gian càng ít, nên em thử tốc độ ở giữa khoảng, nếu đủ nhanh thì thử nhỏ hơn, không thì thử lớn hơn, chỉ cỡ 30 lần thử. Em xác định xem ở bài này kiểm tra h có hợp lệ bằng cách nào, nhanh cỡ nào?"
+ }
+]

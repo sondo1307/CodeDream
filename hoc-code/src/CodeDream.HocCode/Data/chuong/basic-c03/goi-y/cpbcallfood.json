@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với 2 món: món 1 có A=5, B=1; món 2 có A=1, B=9 (ví dụ tự nghĩ). Ăn 1 món thì chọn món nào, ăn 2 món thì chọn thứ tự gọi nào? Món gọi đầu tiên có nhất thiết là món có B nhỏ nhất không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là chọn món đầu tiên: giá A có thể lớn hơn hoặc nhỏ hơn B rất nhiều, nên món có A nhỏ nhất chưa chắc nên đứng đầu, và món bị trả giá B lại phải là những món B nhỏ. Với k = 1 thì chỉ dùng giá A. Ngoài ra tổng có thể lên 5 × 10^14, kiểu 32 bit sẽ tràn. Em kiểm tra các điểm này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một cách hay để kiểm tra ý tưởng tham lam là so với cách **thử hết** trên bộ nhỏ. Ví dụ bài khác: chọn 2 đồng xu có tổng lớn nhất từ 4 đồng, thử hết 6 cặp rồi so với cách 'lấy 2 đồng lớn nhất'. Với bài này, em tự nghĩ 3–4 món, thử tay mọi cách chọn k món và món gọi đầu, rồi so với kết quả code để tìm k nào sai. Khi sai, món gọi đầu tốt nhất nằm ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N = 5 × 10^5 và phải in N đáp án, nếu mỗi đáp án em lại sắp xếp hoặc xét lại toàn bộ món thì tổng số phép tính khoảng bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm nhất là với mỗi k em lại sắp xếp lại hoặc duyệt lại từ đầu tất cả món để chọn, nên tốn cỡ N² hoặc N² log N, với N = 5 × 10^5 là quá nhiều. Kết quả của k và k+1 có liên quan nhau không, em có tận dụng được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Sắp xếp một lần rồi dùng tổng cộng dồn. Ví dụ: điểm thi 6 bạn đã xếp từ thấp lên cao; tổng điểm của k bạn thấp nhất cho mọi k = 1..6 chỉ cần cộng thêm một bạn mỗi lần, không tính lại từ đầu. Em thử xem bài này sắp xếp theo giá nào, và phần nào có thể cộng dồn?"
+ }
+]

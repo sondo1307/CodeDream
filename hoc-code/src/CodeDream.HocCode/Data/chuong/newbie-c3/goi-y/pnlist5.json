@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1, n = 2 (không có vị trí nào chia hết cho 3), và dãy có số âm. Vị trí đầu tiên được tính là 1 hay 0? Tổng của n số tới 10^9 có vượt 32 bit không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ hay sai: đánh số vị trí từ 1 nhưng ngôn ngữ thường đếm từ 0 nên dễ lấy nhầm vị trí; và tổng có thể tới 10^5 * 10^9 = 10^14 nên cần số nguyên 64 bit. Ngoài ra khi không có vị trí nào, tổng là 0. Em kiểm tra hai chỗ đó nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Vị trí đếm từ 1 và từ 0 khác nhau một đơn vị. Ví dụ dãy 7 8 9: số 8 ở vị trí 2 (đếm từ 1) nhưng ở vị trí 1 (đếm từ 0). Muốn kiểm tra chia hết cho 3 thì phải dùng vị trí theo cách đếm từ 1. Em thử với dãy 10 20 30 40 xem số nào ở vị trí chia hết cho 2 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Em kiểm tra chương trình có đọc dữ liệu đúng số lần và vòng lặp dừng đúng khi hết n số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n tới 10^5 một vòng lặp là đủ nhanh. Em xem có vòng lặp lồng nhau không, hoặc có đọc dữ liệu chờ mãi (đọc nhiều hơn n số) không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp duyệt qua dãy một lần cho n bước, chấp nhận được ngay cả với n = 10^5. Vòng lặp lồng nhau thì thành n^2 = 10^10. Ví dụ cộng các số lẻ trong dãy chỉ cần một lượt duyệt với một biến tổng. Em thử nghĩ xem có cần vòng lặp thứ hai không?"
+ }
+]

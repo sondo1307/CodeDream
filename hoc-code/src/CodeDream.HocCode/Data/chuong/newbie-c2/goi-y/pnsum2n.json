@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1, n = 2 và n = 6. Liệt kê các cách a + b = n với a ≤ b, đếm xem mỗi trường hợp có bao nhiêu cách. Khi n lẻ và khi n chẵn thì các kết quả khác nhau thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là số 0 (đề cho phép số không âm nên n + 0 cũng tính) và sự khác biệt giữa n chẵn và n lẻ: khi n chẵn có một cách mà hai số bằng nhau (n/2 + n/2). Em đếm tay với vài số nhỏ, tìm quy luật theo n chẵn/lẻ nhé? Đáp số cũng không cần số quá lớn, nhưng n tới 10^9."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi n rất lớn, ta tìm quy luật từ các trường hợp nhỏ. Bài khác: xếp que diêm thành hàng hình vuông: 1 hình cần 4 que, 2 hình 7 que, 3 hình 10 que, mỗi lần thêm 3 que, nên tính thẳng được cho 1000 hình mà không cần xếp thử. Em lập bảng số cách cho n từ 1 đến 8, đối chiếu với ví dụ của đề (7 ra 4, 8 ra 5), rồi tìm quy luật nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc một số n rồi in kết quả. Nếu bị quá thời gian, có thể chương trình đang đứng chờ nhập thêm dữ liệu không có. Em đếm xem chương trình của em có mấy lệnh đọc?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề chỉ cho đúng một số trên một dòng. Nếu chương trình có lệnh đọc thêm một số hay một dòng nữa, nó sẽ chờ mãi dữ liệu không tồn tại và bị quá thời gian. Em kiểm tra phần nhập của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chương trình chỉ gồm các lệnh chạy lần lượt từ trên xuống, mỗi lệnh một lần, nên chạy rất nhanh dù n tới 10^9; nếu bị chậm thì gần như chắc chắn do chờ nhập. Ví dụ bài khác: đọc tên rồi in lời chào, chỉ cần đọc đúng một lần. Em rà lại số lệnh đọc và số dữ liệu đề cho nhé?"
+ }
+]

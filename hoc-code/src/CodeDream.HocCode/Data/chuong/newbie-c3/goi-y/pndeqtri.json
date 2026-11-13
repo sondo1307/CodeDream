@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay vẽ tam giác với n = 1, n = 2 và n = 3 ra giấy. Dòng đầu có mấy dấu cách, mấy dấu sao? Dòng cuối có mấy dấu cách? Em xem kết quả chương trình có giống hình em vẽ không."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra hai thứ trên mỗi dòng: số dấu cách bên trái và số dấu sao. Dòng đầu tiên và dòng cuối cùng là chỗ hay lệch nhất. Em cũng kiểm tra xem có in dấu cách thừa ở bên phải dòng không, và tam giác có đúng n dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với hình vẽ bằng ký tự, ta tìm quy luật theo số thứ tự dòng. Ví dụ hình bậc thang số: dòng 1 in \"1\", dòng 2 in \"22\", dòng 3 in \"333\": dòng thứ i in chữ số i đúng i lần. Em thử lập bảng cho tam giác với n = 4: dòng | số dấu cách | số dấu sao, rồi tìm xem mỗi cột thay đổi thế nào khi xuống một dòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n ≤ 100 nên hình vẽ rất nhỏ, chỉ cần vài nghìn ký tự. Nếu chương trình quá thời gian, em xem vòng lặp của em có điều kiện dừng đúng không, biến đếm có được tăng sau mỗi vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n nhỏ, quá thời gian thường do vòng lặp không bao giờ kết thúc: quên tăng biến đếm, hoặc điều kiện luôn đúng. Em kiểm tra từng vòng lặp (vòng in dòng và vòng in ký tự trong dòng) xem biến của vòng nào đang được thay đổi nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi vòng lặp cần ba thứ: giá trị bắt đầu, điều kiện tiếp tục và bước thay đổi. Ví dụ: để in 5 ngôi sao trên một dòng, ta bắt đầu từ 1, tiếp tục khi chưa quá 5 và mỗi lần tăng 1. Nếu quên bước tăng, vòng sẽ chạy mãi. Em kiểm tra cả vòng lặp ngoài lẫn vòng lặp trong."
+ }
+]

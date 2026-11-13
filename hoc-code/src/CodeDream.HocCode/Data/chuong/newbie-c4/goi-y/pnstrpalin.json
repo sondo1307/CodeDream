@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi a (một ký tự), chuỗi abba (độ dài chẵn) và chuỗi abcba (độ dài lẻ). Ba chuỗi đó có đối xứng không? Rồi thử chuỗi Aa: đề không nói bỏ qua chữ hoa, chữ thường, vậy 'A' và 'a' có giống nhau không? Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các chỗ hay sai: chỉ so sánh vài ký tự đầu cuối rồi kết luận ngay, hoặc kết luận 'YES' khi mới thấy một cặp bằng nhau; chuỗi có độ dài lẻ thì ký tự giữa không cần so; chuỗi có khoảng trắng phải đọc cả dòng; và phải in đúng chữ in hoa YES hoặc NO. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi kiểm tra một tính chất phải đúng **ở mọi chỗ**, chỉ cần một chỗ sai là kết luận KHÔNG ngay, còn muốn kết luận CÓ thì phải xét hết. Ví dụ kiểm tra dãy 2 4 7 6 9 có tăng dần không: cặp 7 và 6 sai nên trả lời KHÔNG; nhưng thấy 2 < 4 thì chưa được vội nói CÓ. Em xem code của em có kết luận quá sớm không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi có tối đa 1000 ký tự nên chương trình chỉ cần vài nghìn phép tính. Nếu bị quá thời gian, em kiểm tra xem vòng lặp của em có chắc chắn dừng không, và có đang chờ đọc thêm dữ liệu không có không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hay gặp: biến điều khiển vòng lặp **quên tăng hoặc giảm** sau mỗi vòng, hoặc điều kiện dừng không bao giờ sai; hoặc chương trình đọc thêm một dòng không tồn tại nên đứng chờ. Em kiểm tra từng vòng lặp và số lệnh đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp chỉ dừng khi điều kiện trở thành sai. Ví dụ đếm ngược từ 10 về 1 mà lại tăng biến thay vì giảm, thì biến lớn dần và điều kiện \"lớn hơn 0\" luôn đúng, vòng lặp chạy mãi. Em thử in giá trị các biến trong mỗi vòng để xem chúng có tiến tới điều kiện dừng không?"
+ }
+]

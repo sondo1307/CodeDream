@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với P = 0, Q = 4 và các đoạn [0,2], [2,3], [3,5] rồi thử bỏ đoạn [2,3] xem. Đoạn kế tiếp có cần bắt đầu tại điểm kết thúc của đoạn trước không, hay chỉ cần chạm nhau? Khi không phủ được thì in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có vài chỗ hay sai: không phủ được thì phải in 0; các đoạn phải nối nhau không có khoảng trống (chạm nhau tại một điểm vẫn được, cách nhau dù chỉ 1 đơn vị thì không); và dữ liệu có thể cho P lớn hơn Q hoặc L lớn hơn R. Ngoài ra cách em chọn đoạn ở mỗi bước có thật sự cho số đoạn ít nhất không? Em kiểm tra những điều này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tham lam đúng khi ta chứng minh được lựa chọn của mình **không bao giờ thiệt** so với cách khác. Ví dụ bài khác: một phòng họp, nhiều cuộc họp có giờ bắt đầu và kết thúc, cần xếp được nhiều cuộc nhất. Chọn cuộc **kết thúc sớm nhất** trước là đúng, vì nó để lại nhiều thời gian nhất cho các cuộc sau; còn chọn cuộc ngắn nhất thì có lúc sai. Em thử tìm phản ví dụ cho tiêu chí chọn đoạn của em xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N = 5000 đoạn, nếu em thử mọi tập con các đoạn thì số cách là bao nhiêu? Còn nếu với mỗi vị trí trên đoạn dài 10^5 em lại duyệt hết N đoạn thì tổng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm nhất là thử mọi cách chọn tập đoạn (2^N cách) hoặc đệ quy thử tất cả khả năng, thậm chí duyệt lại tất cả đoạn từ đầu cho mỗi bước. Em có cần xét lại những đoạn đã bắt đầu quá xa không, hay đoạn đã xét rồi có dùng lại được?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Sắp xếp rồi đi **một lượt** với con trỏ không bao giờ quay lại. Ví dụ bài khác: có các bạn với cỡ chân và các đôi giày với cỡ khác nhau, mỗi bạn cần giày vừa hoặc rộng hơn. Sắp xếp cả hai danh sách rồi đi từ nhỏ đến lớn, mỗi bạn và mỗi đôi giày chỉ xét một lần, tổng khoảng n bước sau khi sắp xếp. Em nghĩ xem trong bài của em, những đoạn đã xét rồi có cần xét lại từ đầu không?"
+ }
+]

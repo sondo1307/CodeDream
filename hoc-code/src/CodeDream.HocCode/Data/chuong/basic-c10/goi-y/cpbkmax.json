@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy toàn số bằng nhau như 5 5 5, và dãy giảm dần 9 7 5 3. Dãy con tốt nhất là đoạn nào và trọng số bao nhiêu? Nếu có nhiều đoạn bằng nhau thì code của em chọn đoạn nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là kiểu dữ liệu của trọng số: giá trị nhỏ nhất có thể tới 10^9, độ dài đoạn tới 2×10^5, nên tích có thể vượt rất xa giới hạn kiểu số nguyên 32 bit. Ngoài ra em xem lại hai vị trí in ra đã đánh số từ 1 như đề chưa. Em kiểm tra hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tràn số xảy ra khi kết quả lớn hơn sức chứa của kiểu dữ liệu. Ví dụ khác: tính tiền điện của 200 000 hộ, mỗi hộ tối đa 1 000 000 000 đồng. Tổng có thể tới 2×10^14, kiểu 32 bit chỉ chứa khoảng 2×10^9 nên sẽ ra số âm hoặc số lạ; cần kiểu 64 bit như long long / long, và phải đổi kiểu **trước khi** nhân. Trong code của em, phép nhân trọng số đã được tính bằng kiểu đủ lớn chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 2×10^5. Nếu em thử mọi cặp (i, j) và tính min từng đoạn bằng vòng lặp thì mất khoảng bao nhiêu phép? Em thử ước lượng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là hai vòng lặp chọn i, j rồi tính min bằng vòng lặp thứ ba (cỡ n³), hoặc dù đã cập nhật min dần vẫn còn cỡ n². Với n = 2×10^5 thì n² đã là 4×10^10 phép, quá chậm. Em thử nghĩ: có cách nào không cần xét hết mọi cặp (i, j) không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chương này dùng **ngăn xếp đơn điệu**. Ví dụ khác: cho nhiệt độ các ngày 30, 28, 31, 27, 33, với mỗi ngày tìm ngày gần nhất sau đó ấm hơn. Duyệt từ trái, giữ trong ngăn xếp các ngày chưa tìm được câu trả lời; gặp ngày ấm hơn thì lấy dần các ngày lạnh hơn ra và ghi câu trả lời cho chúng. Mỗi ngày vào và ra ngăn xếp đúng một lần nên chỉ cỡ n phép. Em nghĩ kỹ thuật này giúp gì cho bài của em?"
+ }
+]

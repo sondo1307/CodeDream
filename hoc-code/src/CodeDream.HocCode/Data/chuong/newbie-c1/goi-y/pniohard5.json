@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử (m, n) = (1, 1), (1, 9) và (6, 6). Em vẽ ra giấy: mỗi trường hợp có mấy tầng? Chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: số tầng phụ thuộc vào cạnh nhỏ hơn hay lớn hơn? Mỗi tầng bóc đi 2 ở mỗi chiều. Khi chiều ngắn còn lẻ, vẫn còn một tầng là hàng hoặc cột ở giữa, nên chỗ chia làm tròn rất dễ sai. Em kiểm tra phần này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Chia số nguyên bỏ phần dư: ví dụ đọc 7 trang, mỗi ngày 2 trang thì cần 4 ngày chứ không phải 3, vì 7 chia 2 dư 1 vẫn phải thêm một ngày. Nhiều ngôn ngữ chia hai số nguyên sẽ bỏ phần dư, nên em cần xử lý làm tròn lên."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính với m và n, nên nếu bị quá thời gian thì thường là chương trình đang **đứng chờ nhập** dữ liệu không có. Đề cho mấy số, nằm trên mấy dòng? Chương trình của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần đọc dữ liệu: m và n nằm trên **cùng một dòng**, cách nhau dấu cách. Nếu em đọc như thể mỗi số nằm một dòng, hoặc đọc thêm một giá trị nữa, chương trình có thể đứng chờ mãi. Em so cách đọc trong code với phần Đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đề cho chiều dài và chiều rộng của sân trên cùng một dòng, nhưng chương trình lại đọc thêm một số nữa. Số đó không bao giờ đến nên máy chấm phải đợi đến hết giờ. Số lần đọc phải khớp đúng với đề. Em đếm lại các lệnh nhập trong chương trình của mình nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với hai dãy có nhiều số giống nhau, ví dụ a gồm toàn số 5 và b gồm toàn số 5 với n = 3 xem kết quả có đúng không? Số cặp lúc đó là bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **các giá trị lặp lại**: nếu a có 2 số bằng 7 và b có 3 số bằng 7 thì có 2 × 3 = 6 cặp chứ không phải 2 hay 3. Em có đếm cặp theo **chỉ số** (i, j) khác nhau, tức mỗi cặp vị trí đều được tính, chứ không phải theo giá trị khác nhau? Kết quả tối đa n × n = 10^6."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đếm cặp theo **vị trí** khác với đếm theo giá trị. Ví dụ khác: nhóm A có 3 bạn, nhóm B có 4 bạn, mỗi bạn nhóm A bắt tay từng bạn nhóm B thì có 3 × 4 = 12 cái bắt tay; hai bạn trùng tên vẫn là hai người khác nhau, vẫn bắt tay riêng. Em xem code của em có đang gộp những số trùng giá trị lại làm một không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n chỉ tới 1000. Nếu em dùng hai vòng lặp lồng nhau so sánh mọi cặp thì cỡ 10^6 phép tính, vẫn nhanh. Nếu chương trình chạy mãi, em có kiểm tra điều kiện dừng của từng vòng lặp chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chạy mãi hoặc chậm là **dùng cùng một biến chạy cho cả hai vòng lặp lồng nhau** làm vòng ngoài bị phá, hoặc quên tăng biến. Em kiểm tra hai vòng lặp có biến riêng và điều kiện dừng đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hai vòng lặp lồng nhau cần **hai biến chạy khác nhau**. Ví dụ: so sánh mọi cặp trong hai danh sách ba phần tử: vòng ngoài i chạy từ 1 đến 3, vòng trong j chạy từ 1 đến 3, ta so sánh phần tử thứ i của danh sách đầu với phần tử thứ j của danh sách sau. Em xem biến của em có bị dùng chung không?"
+ }
+]

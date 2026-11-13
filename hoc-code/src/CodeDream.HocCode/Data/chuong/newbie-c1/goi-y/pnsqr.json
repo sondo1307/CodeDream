@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = −5 và n = 0, rồi n = 1000000000. Bình phương của số âm có là số dương không? Với n = 10^9, kết quả là bao nhiêu chữ số, và chương trình của em in ra đúng số đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là **kiểu dữ liệu**. Khi n = 10^9 thì bình phương là 10^18, vượt quá giới hạn kiểu số nguyên 32 bit thông thường (khoảng 2 tỷ) nên bị tràn và in ra số sai, thậm chí số âm. Em đang dùng kiểu gì cho n và cho kết quả?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mỗi kiểu số nguyên chứa được một khoảng giá trị nhất định, kiểu 32 bit tối đa khoảng 2 tỷ, còn kiểu 64 bit chứa tới khoảng 9 × 10^18. Ví dụ: 100000 × 100000 = 10^10 đã vượt kiểu 32 bit, nên phải dùng kiểu lớn hơn. Em kiểm tra kiểu của biến chứa n và kết quả."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc một số rồi in một số. Nếu bị quá thời gian thì chương trình có thể đang chờ nhập thêm dữ liệu không có. Em xem mình đọc đúng một số và không còn lệnh nhập thừa chứ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem số lệnh nhập có đúng là một. Nếu có lệnh đọc thêm một dòng nữa thì chương trình đứng chờ mãi, và máy chấm báo quá thời gian."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chương trình chờ mãi khi có lệnh nhập đòi dữ liệu mà bài không cung cấp. Ví dụ: bài cho một tuổi mà em đọc thêm cả chiều cao thì lệnh thứ hai không bao giờ xong. Em đếm lại các lệnh nhập của mình."
+ }
+]

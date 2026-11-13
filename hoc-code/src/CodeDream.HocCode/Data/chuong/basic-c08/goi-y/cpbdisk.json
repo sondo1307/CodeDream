@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với trường hợp một đĩa rẻ nhưng chỉ chứa ít bài, và hai đĩa rẻ hơn khi mua cùng nhau so với một đĩa đắt chứa đủ. Chương trình có chọn đúng tổ hợp rẻ nhất không? Danh sách đĩa in ra đã theo thứ tự tăng dần chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Dễ sai ở việc chọn tham lam (mỗi lần lấy đĩa rẻ nhất hoặc nhiều bài nhất), điều đó không đảm bảo tổng nhỏ nhất. Ngoài ra, bài hát trùng nhau giữa các đĩa vẫn được tính một lần. Em kiểm tra xem định dạng in (số tiền, rồi các số hiệu đĩa) đúng chưa nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với số lượng nhỏ (dưới 30 đĩa, tối đa 60 bài), ta có thể thử các cách chọn tập con. Ví dụ chọn đồ ăn cho buổi tiệc: mỗi món chỉ có hai lựa chọn mua hoặc không, ghi nhớ đã có những loại nào bằng một dãy bit hoặc danh sách. Em thử với 3 đĩa nhỏ xem có bao nhiêu cách chọn nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n < 30 đĩa. Nếu em thử mọi tập con thì số tập con là bao nhiêu? Em có cắt bớt các nhánh không cần thiết chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Thử mọi tập con của 29 đĩa là khoảng 5*10^8 trường hợp, và nếu mỗi trường hợp còn duyệt 60 bài hát thì rất chậm. Em xem có chỗ nào kiểm tra lặp lại thừa không, hoặc có cắt tỉa được khi chi phí đã vượt quá phương án tốt nhất hiện có chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật cắt tỉa (quay lui): trong khi thử các lựa chọn, nếu phương án hiện tại đã đắt hơn kết quả tốt nhất đã tìm thấy thì bỏ qua cả nhánh. Ví dụ đi chợ mua đủ 5 món với tiền ít nhất: nếu đã vượt số tiền của lần thử tốt nhất thì dừng. Ngoài ra chọn trước món còn thiếu có ít lựa chọn nhất. Em thử áp dụng nhé?"
+ }
+]

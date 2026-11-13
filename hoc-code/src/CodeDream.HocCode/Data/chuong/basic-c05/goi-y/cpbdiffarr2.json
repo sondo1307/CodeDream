@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 4, m = 2 và mảng b chứa hai số giống nhau (ví dụ cùng là 2). Phần tử thứ 2 của mảng a thay đổi bao nhiêu, các phần tử còn lại thay đổi bao nhiêu? Chương trình của em cho ra kết quả như vậy chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy chú ý khi nhiều giá trị bi trùng nhau: một vị trí có thể bị \"ngoại trừ\" nhiều lần. Ngoài ra giá trị a[i] có thể lên tới 10^6 cộng thêm tới 2×10^5 nên vẫn nằm trong 32 bit, nhưng em đừng nhầm đối tượng được tăng với đối tượng bị bỏ qua."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đề đánh số từ 1, còn nhiều ngôn ngữ đánh số mảng từ 0. Ví dụ ghế số 1 trong rạp được lưu ở ô 0 của mảng; nếu quên điều này, em sẽ \"bỏ qua\" nhầm bạn ngồi ghế bên cạnh, hoặc truy cập ra ngoài mảng khi gặp ghế cuối. Em kiểm tra xem vị trí bi trong code của em có bị lệch một không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n, m tới 2×10^5. Nếu với mỗi phần tử của b em duyệt toàn bộ mảng a để tăng, thì tổng số phép tính khi n = m = 2×10^5 là bao nhiêu? Em ước lượng thử."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau (một vòng theo m, một vòng theo n) là phần chậm nhất, vì có thể lên tới 4×10^10 phép. Em tìm cách để mỗi giá trị bi chỉ cần xử lý trong thời gian không đổi nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **mảng hiệu** giúp tránh cập nhật từng phần tử. Ví dụ: dãy 7 phần tử, cần cộng 5 cho các vị trí từ 2 đến 4: chỉ ghi +5 tại vị trí 2 và −5 tại vị trí 5, cuối cùng cộng dồn một lượt là ra kết quả. Mỗi thao tác chỉ tốn một hai phép. Em nghĩ xem mỗi lần \"tăng tất cả trừ một\" có thể ghi lại gọn như vậy không?"
+ }
+]

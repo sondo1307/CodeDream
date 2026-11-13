@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với bảng 1 hàng gồm 3 số 1 (\"111\"), rồi với bảng 2 x 2 toàn số 1: có bao nhiêu hình chữ nhật? Hình chữ nhật chỉ gồm một ô có được tính không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là kiểu số của kết quả: bảng 1000 x 1000 toàn số 1 có tới khoảng 2.5 × 10^11 hình chữ nhật, vượt quá 32 bit, nên cần kiểu số nguyên 64 bit. Ngoài ra dữ liệu mỗi dòng gồm các chữ số viết liền nhau, không có dấu cách, em kiểm tra cách đọc đã đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một cách đếm hay là **cố định một phần** của đối tượng rồi đếm nhanh phần còn lại, thay vì liệt kê từng đối tượng. Ví dụ bài khác: đếm số cặp bạn (i < j) cùng tháng sinh: với mỗi bạn j, cộng số bạn đứng trước có cùng tháng (nhớ bằng bộ đếm 12 tháng), không cần thử từng cặp. Trong bài này, cố định phần nào của hình chữ nhật (một cạnh, một góc...) thì đếm phần còn lại dễ hơn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "M, N tới 1000. Nếu em thử mọi cặp góc trên-trái và dưới-phải rồi kiểm tra bên trong có toàn số 1 không thì làm khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem có bốn vòng lặp lồng nhau chọn hai góc, rồi thêm vòng lặp nữa kiểm tra bên trong không. Với bảng 1000 x 1000 điều đó là vô cùng chậm. Mong muốn là mỗi ô chỉ được xử lý với một số bước nhỏ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **ngăn xếp đơn điệu** giúp mỗi phần tử chỉ vào và ra ngăn xếp một lần, tổng O(n) cho mỗi lượt. Ví dụ bài khác: với mỗi ngày trong dãy nhiệt độ 30 25 27 26 31, tìm ngày gần nhất phía trước lạnh hơn: giữ ngăn xếp các ngày có nhiệt độ tăng dần, bỏ ra những ngày không lạnh hơn ngày hiện tại. Em nghĩ xem bài của em có thể chuyển về những câu hỏi 'gần nhất phía trước' như vậy không?"
+ }
+]

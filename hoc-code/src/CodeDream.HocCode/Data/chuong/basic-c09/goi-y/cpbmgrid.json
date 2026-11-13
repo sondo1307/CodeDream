@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với lưới **1 × 3**, toàn số 1, đích là ô (0, 2). Có bao nhiêu bước và bao nhiêu bước chéo? Rồi thử khi đích là ô có giá trị 0 hoặc ô (0, 0). Chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em chú ý: các dòng của ma trận cho theo thứ tự **từ trên xuống**, nhưng hàng 0 lại là hàng **dưới cùng**, nên rất dễ đảo ngược nhầm. Ngoài ra ô xuất phát (0, 0) cũng có thể là ô 0 (không đi được), và đích có thể không tới được thì phải in **0**. Em kiểm tra đã xử lý đủ các trường hợp này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bài toán đường đi trên lưới thường dùng quy hoạch động: giá trị tại mỗi ô tính từ các ô có thể đi tới nó. Ví dụ: đếm số đường đi từ góc dưới trái tới góc trên phải chỉ được đi lên hoặc sang phải: đường tới mỗi ô = đường tới ô bên dưới + đường tới ô bên trái. Ở bài này, em cần tối ưu đại lượng gì tại mỗi ô, và ô tường thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với lưới 500 × 500, em thử ước lượng: nếu thử mọi đường đi từ (0, 0) tới đích bằng đệ quy thì có bao nhiêu đường? Chương trình có kịp chạy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em dùng đệ quy hoặc quay lui thử mọi đường đi thì số đường tăng theo hàm mũ, chạy mãi không xong. Em kiểm tra xem code có đang tính lặp lại cùng một ô nhiều lần không? Mỗi ô chỉ cần xét một lần là đủ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động lưu kết quả của từng ô và dùng lại. Ví dụ: đếm đường đi trong lưới 3 × 3 không có tường chỉ cần điền bảng từng ô một, mỗi ô tính từ ô trái và ô dưới. Tổng thời gian chỉ bằng số ô thay vì số đường. Em thử vẽ bảng giá trị tối ưu cho lưới nhỏ trước, rồi thử tính các ô theo thứ tự hợp lý."
+ }
+]

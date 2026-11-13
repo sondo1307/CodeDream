@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử N = 1 (một hạt) và N = 3 với 5 5 5 nhé. Khi thả hạt đầu tiên, có hạt nào đang nổi để ngấm nước không? Chương trình in gì với N = 1?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: sau mỗi lần một hạt nhẹ nhất nặng gấp đôi, hạt nhẹ nhất lúc sau có thể là hạt khác, nên phải chọn lại hạt nhẹ nhất mỗi lần. Hạt đầu tiên thả vào không làm hạt nào ngấm nước. Đề cũng hỏi phần tăng thêm chứ không phải tổng khối lượng. Em đã khớp chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi cần luôn lấy phần tử nhỏ nhất, rồi thay đổi và đưa lại, ta dùng hàng đợi ưu tiên (priority queue / min-heap). Ví dụ phòng khám luôn gọi bệnh nhân nặng nhất trước, người mới đến được xếp vào đúng chỗ. Em thử nghĩ dùng cấu trúc này cho bài?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mỗi lần thả, em tìm hạt nhẹ nhất bằng cách nào? Cách đó tốn bao nhiêu phép, rồi nhân với N = 10^5 lần thả?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu mỗi lần thả em duyệt hết các hạt, hoặc sắp xếp lại cả danh sách, thì tổng khoảng 10^10 phép, quá chậm. Em xem code có làm vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hàng đợi ưu tiên (heap) lấy nhỏ nhất và thêm phần tử mới chỉ mất khoảng log n phép mỗi lần. Ví dụ cần 10^5 lần lấy việc ngắn nhất ra làm: duyệt cả danh sách mỗi lần mất 10^10, dùng heap chỉ khoảng 2x10^6. Em thử dùng thư viện có sẵn nhé?"
+ }
+]

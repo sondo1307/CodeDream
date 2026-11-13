@@ -1,0 +1,20 @@
+{
+ "id": "cpbemail",
+ "tieuDe": "Hộp thư điện tử",
+ "moTaNgan": "Một người sử dụng INTERNET đặt yêu cầu nhận thông tin về một số chủ đề khác nhau từ một số địa chỉ truy nhậ…",
+ "nhomTuoi": "",
+ "deBai": "Một người sử dụng INTERNET đặt yêu cầu nhận thông tin về một số chủ đề khác nhau từ một số địa chỉ truy nhập. Chủ của các địa chỉ truy nhập này sẽ gửi thông tin yêu cầu vào hòm thư của người đặt hàng. Mỗi thông tin nhận được từ địa chỉ truy nhập sẽ được ghi vào một danh mục trong máy của người sử dụng dưới dạng một file mà để ngắn gọn ta sẽ gọi là một thông báo.\n\nĐể thuận tiện cho việc tra cứu, người sử dụng quyết định xây dựng các cặp tài liệu, mỗi cặp chứa thông tin về cùng một chủ đề. Trước khi đọc tài liệu người sử dụng sẽ sao chép chúng từ danh mục các thông báo nhận được vào các cặp tương ứng. Chương trình hộp thư điện tử gắn trên máy của người sử dụng cho phép sau một thao tác chuyển từ danh mục thông báo vào cặp tài liệu:\n\n- Một thông báo từ danh mục.\n- Một dãy các thông báo liên tiếp nhau trong danh mục về cùng một chủ đề. Việc chuyển thông báo không nhất thiết phải bắt đầu từ đầu danh mục.\n\nCần tìm cách chuyển sao các thông báo các danh mục sao vào các cặp tương ứng sao cho số lượng các thao tác cần thực hiện là ít nhất.\n\n**Ví dụ:** Giả sử người sử dụng muốn thu thập thông tin về các chủ đề A, B, C, D. Giả sử danh mục các thông báo nhận được theo trình tự thuộc về các chủ đề (A, C, D, B, B, C). Việc di chuyển vào các cặp tài liệu có thể thực hiện như sau: Đầu tiên di chuyển hai thông báo B, khi đó danh mục còn lại là (A, C, D, C, C). Tiếp theo thực hiện việc di chuyển thông báo D, rồi thông báo A và cuối cùng di chuyển nốt 3 thông báo C liền nhau. Cách làm này đòi 4 thao tác.\n\n### Đầu vào\n\n- Dòng đầu chứa số nguyên N (0 < N ≤ 50) là số thông báo trong danh mục;\n- Dòng thứ hai chứa N số là dãy số của chủ đề của dãy các thông báo trong danh mục cần truyền.\n\n### Đầu ra\n\nSố thao tác ít nhất cần thực hiện.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "7 1 3 4 3 2 2 3\n",
+   "mongDoi": "4\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 36,
+ "doKho": 3,
+ "maGoc": "CPBEMAIL",
+ "soSanh": "token"
+}

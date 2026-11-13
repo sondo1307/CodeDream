@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1 và n = 45 xem kết quả có đúng không? Với n = 45, số 99999 có ít nhất hai chữ số giống nhau không, và nó có tổng chữ số đúng 45 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **điều kiện 'ít nhất hai chữ số giống nhau'**: số có 5 chữ số mà các chữ số đều khác nhau thì không được tính. Em kiểm tra xem em đã loại các số có cả 5 chữ số khác nhau, và chữ số đầu có khác 0 chưa (số có 5 chữ số từ 10000 đến 99999)?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Để biết trong vài giá trị có hai cái giống nhau không, ta có thể so từng cặp. Ví dụ bài khác: ba bạn mặc áo màu x, y, z; có hai bạn trùng màu khi x bằng y, hoặc x bằng z, hoặc y bằng z, tức là 3 cặp cần so. Với 5 chữ số thì có bao nhiêu cặp? Hoặc em thử nghĩ ngược lại: khi nào cả 5 chữ số đều khác nhau?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này có không quá 90000 số có 5 chữ số. Nếu chương trình của em chạy rất lâu hoặc không dừng, vòng lặp của em có điều kiện kết thúc đúng không? Mỗi vòng em có thay đổi biến để tiến tới điều kiện dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể không dừng là **vòng lặp tách chữ số** mà quên chia số cho 10 sau mỗi lần, hoặc **vòng lặp duyệt các số** mà quên tăng biến. Một lỗi khác hay gặp: tách chữ số ngay trên biến đang dùng để duyệt, làm biến đó bị thay đổi và vòng ngoài không bao giờ tới đích. Em kiểm tra các vòng lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp cần 3 thứ: khởi tạo, điều kiện dừng, và bước thay đổi. Ví dụ: tách chữ số của 482: lấy dư cho 10 được 2, rồi gán số bằng 48, lặp lại tới khi số bằng 0. Nếu quên chia, số không bao giờ về 0 và chương trình chạy mãi. Em xem vòng lặp của em có đủ ba phần chưa?"
+ }
+]

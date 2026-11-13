@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy 0 0 0 (toàn số 0) và dãy 3 5 xem sao. Em nghĩ mỗi dãy chia được tối đa mấy đoạn, và chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng ngờ là các số 0: nếu tổng cả dãy bằng 0 hoặc một đoạn có tổng bằng 0 thì chia/so sánh dễ sai (kể cả chia cho 0). Ngoài ra các đoạn phải phủ hết cả dãy, không được bỏ phần dư, và tổng có thể tới 10^12 nên cần kiểu 64 bit. Em đã xử lý chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi phải thử nhiều đáp án, hãy nghĩ xem **chỉ có ít ứng viên thật sự có thể đúng**. Ví dụ xếp 24 học sinh thành các hàng có số bạn bằng nhau: không cần thử mọi số từ 1 đến 24 một cách mù quáng, chỉ những số chia hết 24 mới có thể. Em thử nghĩ: ở bài này, tổng của mỗi đoạn chỉ có thể nhận những giá trị nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 1000, nếu em có hai vòng lặp lồng nhau thì khoảng bao nhiêu phép? Còn ba vòng lồng nhau thì sao? Em đếm số vòng lặp lồng nhau trong code xem."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm là thử từng độ dài đoạn rồi mỗi lần lại cộng lại cả dãy, kèm một vòng nữa chọn vị trí bắt đầu: ba vòng lồng nhau, tới 10^9 phép. Cũng kiểm tra xem vòng while nào có thể không tiến khi gặp số 0 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì cộng lại từ đầu, ta ghi sẵn tổng cộng dồn. Ví dụ doanh thu 3 1 4 1 5 có tổng cộng dồn 3 4 8 9 14; tổng ngày 2 đến 4 là 9 - 3 = 6, tính ngay. Ngoài ra, chỉ cần thử những tổng đoạn có thể. Em áp dụng được chỗ nào?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với chuỗi \"abcdefghijklmnopqrstuvwxyz\" bớt đi một chữ rồi thêm nhiều chữ khác, và chuỗi có chữ hoa lẫn chữ thường như \"AbCdEfGhIjKlMnOpQrStUvWxYz\". Chương trình in YES hay NO, đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là: (1) chuỗi có **dấu cách**, nếu chỉ đọc một từ thì em sẽ mất phần còn lại, cần đọc cả dòng; (2) chữ hoa và chữ thường là **một** chữ cái; (3) dấu cách, chữ số hay dấu câu không tính vào 26 chữ; (4) in đúng \"YES\"/\"NO\" viết hoa. Em kiểm tra những chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Chữ hoa và chữ thường là hai ký tự khác nhau với máy tính, nên muốn coi chúng như nhau ta đưa về cùng một dạng. Ví dụ khác: so tên đăng nhập \"Lan\" và \"LAN\" không phân biệt hoa thường; ta đổi cả hai sang chữ thường thành \"lan\" rồi mới so. Trong mã ký tự, 'A' và 'a' cách nhau một khoảng cố định là 32. Code của em đã đưa chữ về cùng dạng trước khi xét chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 10^5. Với mỗi chữ cái trong bảng chữ cái, em duyệt cả chuỗi để tìm: tổng số phép là bao nhiêu? Em tính thử."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với mỗi trong 26 chữ cái duyệt cả chuỗi 10^5 ký tự thì khoảng 2,6 triệu phép, vẫn kịp. Chỗ dễ chậm là làm một việc tốn thời gian **lặp lại** bên trong vòng lặp theo độ dài chuỗi, ví dụ mỗi lần lại đổi cả chuỗi sang chữ thường hay nối thêm vào một chuỗi mới. Em xem trong vòng lặp của em có thao tác nào như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một thao tác trên cả chuỗi (đổi chữ thường, tìm kiếm, sao chép) tốn thời gian theo độ dài chuỗi. Ví dụ khác: tính tổng hóa đơn 10^5 món, nếu mỗi lần thêm một món em lại cộng lại cả hóa đơn từ đầu thì mất khoảng 5×10^9 phép; chỉ cần làm việc đó **một lần** ở ngoài hoặc cộng dần. Em thử đưa các thao tác trên cả chuỗi ra ngoài vòng lặp nhé?"
+ }
+]

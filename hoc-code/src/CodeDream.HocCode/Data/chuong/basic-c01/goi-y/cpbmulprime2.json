@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 29 và k = 3: tích của ba số nguyên tố liên tiếp nhỏ nhất đã là bao nhiêu? Chương trình của em in ra gì trong trường hợp không có tích nào thỏa mãn? Em kiểm tra xem đã in đúng -1 chưa."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Giới hạn n lên tới 2^64 − 1, lớn hơn kiểu số nguyên 64 bit **có dấu** thông thường. Nếu em dùng kiểu như `long long` / `long` có dấu thì việc đọc n hoặc nhân các số nguyên tố với nhau có thể bị tràn và cho kết quả sai. Em kiểm tra kiểu dữ liệu đang dùng và lúc nào phép nhân có thể vượt quá giới hạn."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "**Tràn số** xảy ra khi kết quả vượt quá khả năng chứa của kiểu dữ liệu, giống đồng hồ cây số chỉ có 4 chữ số: sau 9999 km nó quay về 0000. Ví dụ nhân 3000000000 × 4 với kiểu 32 bit sẽ ra số sai. Cách phòng: dùng kiểu lớn hơn, hoặc kiểm tra trước khi nhân xem kết quả có còn nhỏ hơn giới hạn không. Em xem phép nhân của em có thể gặp tình huống nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n rất lớn như 2^64, nếu em thử từng số từ 1 đến n xem có phải tích của k số nguyên tố liên tiếp không thì chương trình phải làm khoảng bao nhiêu phép? Thời gian một giây làm được cỡ vài trăm triệu phép thôi đấy."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là việc duyệt qua từng số nguyên hoặc phân tích từng số ra thừa số. Hãy nghĩ xem: các tích cần tìm có thực sự nhiều không? Tích của 3 số nguyên tố liên tiếp tăng nhanh cỡ nào so với n? Có cần xét hết mọi số không, hay chỉ cần xét những ứng viên rất đặc biệt?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi tập đáp án hợp lệ rất thưa, thay vì thử mọi số ta nên **liệt kê trực tiếp các ứng viên** rồi chọn trong đó. Ví dụ: tìm số lớn nhất không vượt quá 1000 là bình phương của một số nguyên: ta không thử 1000 số mà chỉ xét 1, 4, 9, 16, ... cho tới khi vượt 1000. Em có thể liệt kê các ứng viên của bài này tăng dần thế nào, và dừng khi nào?"
+ }
+]

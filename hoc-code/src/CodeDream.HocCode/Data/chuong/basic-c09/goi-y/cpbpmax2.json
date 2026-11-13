@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bảng 1 hàng, 3 cột có số -5 2 -1: điểm tối đa và hành trình in ra là gì? Rồi thử bảng 2 hàng 1 cột. Code của em xử lý đúng khi m = 1 hoặc n = 1 chứ, và khi toàn số âm?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: các ô ở hàng đầu và hàng cuối, vì từ đó chỉ được sang 2 ô (không có hàng i-1 hoặc i+1), nếu truy cập ngoài bảng sẽ sai hoặc lỗi. Ngoài ra, bảng có số âm nên kết quả tối đa có thể âm, em khởi tạo 'giá trị lớn nhất' bằng 0 sẽ sai. Và phần in hành trình em đã làm đúng thứ tự cột 1 tới n chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: leo cầu thang, mỗi bậc có số xu (có thể âm), mỗi lần bước 1 hoặc 2 bậc, muốn nhiều xu nhất. Lưu 'xu nhiều nhất khi đứng ở bậc i' và ghi chú 'đến bậc i từ bậc nào'. Cuối cùng đi ngược từ bậc cuối theo các ghi chú rồi đảo ngược để in. Em kiểm tra: khởi tạo của em có đúng khi mọi số đều âm, và phần đi ngược có in đúng thứ tự không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng tới 1000 × 1000 = 10^6 ô. Nếu em thử mọi hành trình có thể (mỗi bước 3 lựa chọn) thì có bao nhiêu hành trình với n = 1000? Con số đó có chạy kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm rất có thể là đệ quy/duyệt thử mọi đường đi (cỡ 3^n), hoặc tính lại cùng một ô nhiều lần. Em thử nghĩ xem mỗi ô có cần tính lại nhiều lần không, hay có thể lưu kết quả lại?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: lưu kết quả đã tính để không tính lại. Ví dụ bài khác: tính số cách lên cầu thang 40 bậc, nếu đệ quy thuần thì lặp lại cực nhiều, nhưng nếu lưu kết quả từng bậc thì chỉ khoảng 40 phép. Em nghĩ xem trong bài này, giá trị nào có thể tính một lần rồi lưu lại để dùng tiếp?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 8 và một truy vấn l = 2, r = 7, k = 3, x = 4: những vị trí nào được tăng? Lưu ý 'vị trí chia hết cho k' tính theo số thứ tự trong cả mảng chứ không tính từ l. Mảng kết quả là gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: khi l không chia hết cho k thì vị trí đầu tiên bị tăng không phải là l, và vị trí cuối cùng cũng không phải r nếu r không chia hết cho k. Có truy vấn có thể không tăng phần tử nào. Ngoài ra x có thể âm và một phần tử có thể bị cộng tới khoảng 2 × 10^14 về trị tuyệt đối, kiểu số của em có chứa nổi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Làm tròn tới bội là kỹ năng hay dùng. Ví dụ: xe buýt chạy mỗi 15 phút bắt đầu từ phút 0, em ra bến lúc phút 37 thì chuyến sớm nhất là phút 45 (làm tròn lên), còn nếu phải lên xe trước phút 100 thì chuyến muộn nhất là phút 90 (làm tròn xuống). Nếu chuyến sớm nhất lại muộn hơn chuyến muộn nhất thì không có chuyến nào. Em thử áp dụng cách nghĩ này để kiểm tra đầu và cuối của mỗi truy vấn nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n và Q đến 2 × 10^5, nếu mỗi truy vấn duyệt qua các phần tử từ l đến r thì trường hợp xấu nhất cần bao nhiêu phép tính? Có kịp trong thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là vòng lặp trong mỗi truy vấn đi từ l đến r (nằm trong vòng lặp qua Q truy vấn), có thể lên tới 4 × 10^10 phép tính. Em xem code có cộng x trực tiếp vào từng phần tử cho mỗi truy vấn không? Ở đây k chỉ nhận 1, 2 hoặc 3, đó là gợi ý quan trọng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **mảng hiệu**: thay vì cộng cho từng phần tử, chỉ ghi lại ở đầu và sau cuối rồi cộng dồn một lượt ở cuối. Ví dụ bài khác: mỗi hành khách lên xe ở bến l và xuống trước bến r + 1; muốn biết số khách trên xe tại mỗi bến, ghi +1 tại l, −1 tại r + 1, rồi cộng dồn từ trái sang. Mỗi hành khách chỉ tốn 2 phép ghi. Em thử nghĩ cách điều chỉnh ý này cho điều kiện “chia hết cho k” của bài?"
+ }
+]

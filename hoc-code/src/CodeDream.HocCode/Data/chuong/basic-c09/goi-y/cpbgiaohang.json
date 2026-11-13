@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: T = 6, gói nhỏ có thời gian `2 3 3 4`, chỉ một gói lớn cần 7. Giao được tối đa mấy gói? Nếu cho xe nhỏ lấy lần lượt các gói ngắn nhất đến khi đầy, phần còn lại đưa xe lớn, thì được mấy gói?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là cách **chia gói nhỏ giữa hai xe**: mỗi xe có hạn định riêng, nên chất đầy xe nhỏ trước theo một thứ tự cố định có thể để lại chỗ trống lãng phí ở cả hai xe. Ngoài ra, mỗi gói lớn lên xe lớn sẽ lấy chỗ của gói nhỏ. Em kiểm tra code có xét được những cách cân đối này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: có các quả cân 2, 5, 7, hỏi cân được những khối lượng nào? Lập bảng đánh dấu \"tổng s có tạo được không\", thêm lần lượt từng quả cân và đánh dấu các tổng mới: được 0, 2, 5, 7, 9, 12, 14. Biết mọi tổng tạo được giúp chọn cách chia sát giới hạn nhất. Em nghĩ xem bảng kiểu này giúp gì cho việc chia gói giữa hai xe?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N = 500 gói nhỏ, mỗi gói có 3 lựa chọn (xe nhỏ, xe lớn, không giao), tức 3^500 cách. Chương trình của em có đang thử các cách chia không? Em ước lượng số phép tính khi N = M = 500, T = 1000 xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm là đệ quy chọn xe cho từng gói mà không ghi nhớ, hoặc có một vòng lặp lớn (cỡ N × T) bị chạy lại từ đầu bên trong một vòng khác để tính lại cùng một kết quả. Em kiểm tra xem code có phần nào được tính lặp lại với cùng dữ liệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động thay vét cạn bằng một bảng nhỏ. Ví dụ: với các đồng xu 1, 3, 4, hỏi những số tiền từ 0 đến 100 nào trả được: thay vì thử mọi tập con (2^n cách), ta đi qua từng đồng xu và cập nhật một bảng 101 ô, chỉ mất khoảng n × 101 phép tính. Em xem bài của em có thể dùng bảng nào nhỏ như vậy, và có tính nó một lần là đủ không?"
+ }
+]

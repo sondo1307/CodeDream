@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 4, k = 2 và dãy 1 1 1 1 (nhỏ nhất cho k ≤ n/2): hai đoạn không được chồng nhau, tổng lớn nhất là bao nhiêu? Em chú ý đoạn thứ hai phải bắt đầu sau khi đoạn thứ nhất kết thúc."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là hai đoạn k món liên tiếp **không được giao nhau** (không dùng chung một món). Nhiều bạn chọn hai đoạn có tổng lớn nhất độc lập, rồi hai đoạn này lại chồng nhau. Ngoài ra, tổng có thể lên tới cỡ 10^6 × 10^9 = 10^15, vượt kiểu số nguyên 32 bit. Em kiểm tra cả hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi cần tổng nhiều đoạn liên tiếp, ta dùng **tổng cộng dồn**: P[i] là tổng i phần tử đầu, và tổng đoạn từ l đến r là P[r] − P[l − 1]. Ví dụ dãy 3 1 4 1 5: P = 3 4 8 9 14, tổng đoạn thứ 2 đến 4 là 9 − 3 = 6. Em tính tổng mọi đoạn k món bằng cách này thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n đến 10^6, nếu em thử mọi cặp đoạn thứ nhất và thứ hai, hoặc tính tổng mỗi đoạn bằng vòng lặp k phần tử, thì số phép tính ở trường hợp lớn nhất là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm thường là **thử mọi cặp đoạn** bằng hai vòng lặp lồng nhau (cỡ n² phép), và còn tính lại tổng mỗi đoạn bằng cách cộng k phần tử (thêm k lần nữa). Với n = 10^6 thì quá nhiều. Em xem code của mình có phần nào lặp lại công việc đã làm ở bước trước không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ý tưởng **ghi nhớ giá trị tốt nhất đến hiện tại**: ví dụ mua bán cổ phiếu, chọn ngày mua trước ngày bán để lời nhiều nhất. Khi duyệt tới ngày bán i, ta chỉ cần nhớ giá thấp nhất trong các ngày trước đó, không cần xét lại từng ngày. Một lần duyệt là xong. Em thử nghĩ xem ở bài này có đại lượng nào nên nhớ theo cách đó?"
+ }
+]

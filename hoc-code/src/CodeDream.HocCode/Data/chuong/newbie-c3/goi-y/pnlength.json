@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 (chỉ một điểm, độ dài bao nhiêu?), các điểm trùng nhau, và các điểm có tọa độ âm hoặc lớn như 10^6 và -10^6. Kết quả có in đúng 6 chữ số sau dấu thập phân không? Bình phương hiệu tọa độ có vượt kiểu 32 bit không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là kiểu dữ liệu và định dạng. Hiệu tọa độ tới 2 x 10^6, bình phương tới 4 x 10^12, vượt kiểu 32 bit. Ngoài ra, tổng độ dài là số thực, cần in đúng 6 chữ số thập phân, và cộng các đoạn đúng từng cặp điểm liên tiếp (n điểm có n - 1 đoạn). Em kiểm tra các chỗ này nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khoảng cách giữa hai điểm tính từ hiệu tọa độ x và hiệu tọa độ y theo định lý Pythagore. Ví dụ từ (1, 1) tới (4, 5): hiệu là 3 và 4, nên khoảng cách là 5. Khi bình phương các hiệu lớn, kiểu 32 bit không đủ, nên dùng kiểu 64 bit trước khi lấy căn. Tổng các đoạn là số thực cần in đủ số chữ số thập phân. Em kiểm tra lại các bước này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, chương trình chỉ cần xử lý mỗi điểm một lần. Nếu bị quá thời gian, em kiểm tra xem vòng lặp đọc có dừng đúng sau n điểm không, hay đọc nhiều hơn số điểm có trong đầu vào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ gây quá thời gian là **vòng lặp đọc điểm**: lặp nhiều hơn n lần thì máy đứng chờ dữ liệu không tồn tại, hoặc biến đếm không tăng thì lặp mãi. Với 10^5 dòng, cách đọc dữ liệu quá chậm cũng có thể gây chậm. Em xem lại điều kiện dừng và cách đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Đọc dữ liệu lớn cần gọn: mỗi dòng đọc một lần và xử lý ngay. Ví dụ cộng tiền 10^5 hóa đơn: đọc hóa đơn nào cộng luôn hóa đơn đó, mỗi hóa đơn vài phép tính là đủ, tổng chỉ khoảng 10^5 bước. Một số ngôn ngữ có cách đọc nhanh hơn cho dữ liệu lớn. Em đếm xem chương trình của em làm bao nhiêu bước?"
+ }
+]

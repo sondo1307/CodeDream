@@ -1,0 +1,38 @@
+.ba-cot.tc { --cot-trai: 26%; --cot-phai: 24%; }
+.loc-lop { padding: 8px 12px; border-bottom: 1px solid var(--vien); }
+.loc-lop select { width: 100%; }
+#ds-cau { padding: 0; }
+.the-cau .dong0 { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--chu-phu); }
+
+.dau-cau { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 10px; }
+.dau-cau h2 { margin: 0; font-size: 18px; }
+.dau-cau .phai { margin-left: auto; display: flex; gap: 6px; }
+.thong-tin { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; margin-bottom: 10px; }
+.thong-tin dt { color: var(--chu-phu); }
+.thong-tin dd { margin: 0; }
+.code-hs { border: 1px solid var(--vien); border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+.code-hs { position: relative; }
+details.goi-y-robo { background: var(--tim-nhat); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; font-size: 14px; }
+details.goi-y-robo summary { cursor: pointer; font-weight: 600; }
+#chi-tiet .dong-tin { padding: 0; margin: 10px 0; }
+#chi-tiet .tin.hs { align-self: flex-start; background: var(--the-2); color: var(--chu); border: 1px solid var(--vien); border-bottom-left-radius: 4px; border-bottom-right-radius: 12px; }
+#chi-tiet .tin.tc { align-self: flex-end; background: var(--tim); color: #fff; border-bottom-right-radius: 4px; }
+#chi-tiet .tin.tc .nhan { color: rgb(255 255 255 / 75%); }
+
+.lop { border: 1px solid var(--vien); border-radius: 10px; margin-bottom: 10px; }
+.lop summary { padding: 9px 12px; cursor: pointer; font-weight: 600; font-size: 14.5px; }
+.lop summary .phu-nho { display: block; font-weight: 400; color: var(--chu-phu); font-size: 12.5px; }
+.hv { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-top: 1px solid var(--vien); font-size: 14px; }
+.hv .ten { flex: 1; min-width: 0; }
+.hv .co-tk { color: var(--chu-phu); font-size: 12.5px; white-space: nowrap; }
+.hv .phu-nho { color: var(--chu-phu); font-size: 12.5px; }
+
+.ban-in table td, .ban-in table th { font-size: 14.5px; }
+@media print {
+  body { background: #fff; color: #000; }
+  .thanh-tren, .ba-cot > .bang:not(:has(.ban-in)), .thanh-keo, .khong-in { display: none !important; }
+  .ba-cot { display: block; height: auto; padding: 0; }
+  .ba-cot > .bang { border: 0; box-shadow: none; }
+  #chi-tiet { overflow: visible; }
+  .ban-in code { background: none; color: #000; }
+}

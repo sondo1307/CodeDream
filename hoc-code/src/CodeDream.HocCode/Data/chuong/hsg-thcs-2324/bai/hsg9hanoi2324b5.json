@@ -1,0 +1,20 @@
+{
+ "id": "hsg9hanoi2324b5",
+ "tieuDe": "Hà Nội · Bài V: Tập đoạn tốt",
+ "moTaNgan": "Một đoạn thẳng được mô tả bằng một cặp số nguyên [L, R]. Hai đoạn thẳng được gọi là giao nhau nếu chúng có …",
+ "nhomTuoi": "",
+ "deBai": "Một đoạn thẳng được mô tả bằng một cặp số nguyên [L, R]. Hai đoạn thẳng được gọi là giao nhau nếu chúng có ít nhất một điểm chung.\n\nMột tập đoạn tốt là tập các đoạn thẳng sao cho với mỗi một đoạn thẳng trong tập, đều giao nhau với ít nhất một đoạn thẳng khác trong tập đó (coi tập đoạn thẳng chỉ có một đoạn thẳng duy nhất là tập đoạn tốt). Ví dụ, tập {[1,3], [4,5], [5,7], [3,4]} hay {[1,4], [2,3]} là một tập đoạn tốt, còn {[1,4], [3,5], [6,7]} thì không phải là tập đoạn tốt. Độ tốt của một tập đoạn tốt là số lượng các đoạn trong tập đó.\n\n*Lưu ý:* Hai tập đoạn tốt có ít nhất một điểm chung sẽ được gộp thành một tập đoạn tốt.\n\n**Yêu cầu:** Ban đầu tập đoạn thẳng không có đoạn thẳng nào. Cho N đoạn thẳng, mỗi lần lấy một đoạn thẳng theo thứ tự thêm vào tập đoạn thẳng, yêu cầu tính tích độ tốt của các tập đoạn tốt được sinh ra từ tập đoạn thẳng hiện tại. Do kết quả rất lớn, in ra phần dư của đáp án sau khi chia cho 10^9 + 7.\n\n### Đầu vào\n- Dòng đầu tiên chứa số nguyên dương N (N ≤ 10^5) là số đoạn thẳng lần lượt được thêm vào;\n- N dòng tiếp, mỗi dòng chứa hai số nguyên dương L, R (L ≤ R ≤ 10^9) mô tả một đoạn thẳng.\n\n### Đầu ra\nGồm N dòng, dòng thứ i (1 ≤ i ≤ N) chứa một số nguyên là kết quả theo yêu cầu đề bài khi thêm đoạn thẳng thứ i.\n\n### Ghi chú\nBài V (3,0 điểm) – Đề thi HSG lớp 9 thành phố Hà Nội năm học 2023-2024. Ví dụ đi kèm không có trong sách (do người biên soạn tự thêm). Đề gốc đọc dữ liệu từ file DOANTOT.INP và ghi kết quả ra file DOANTOT.OUT; trên hệ thống này dữ liệu vào từ bàn phím, kết quả in ra màn hình.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "5\n1 3\n6 7\n2 2\n7 9\n4 5\n",
+   "mongDoi": "1\n1\n2\n4\n4\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 0,
+ "maGoc": "hsg9hanoi2324b5",
+ "soSanh": "token"
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 3: 5 5 5**: được uống tối đa bao nhiêu? Rồi **n = 1** và **n = 2**. Chương trình của em in gì ở mấy trường hợp nhỏ này?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra các trường hợp nhỏ như n = 1, 2: cách làm của em có truy cập chai không tồn tại không? Quy tắc là **không được uống ba chai liền nhau**, nhưng hai chai liền nhau thì được. Em đã đếm đúng số chai liên tiếp đã chọn chưa? Cách chọn tham lam (luôn lấy chai to nhất) thường cho kết quả sai ở bài này."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy hoạch động lưu kết quả tốt nhất của bài toán nhỏ để tính bài toán lớn. Ví dụ bài khác: robot đi từ góc trên trái xuống góc dưới phải của bảng, chỉ đi sang phải hoặc xuống, nhặt nhiều xu nhất: kết quả tốt nhất ở một ô tính từ ô bên trên và ô bên trái. Khi đề có ràng buộc kiểu \"không quá mấy cái liên tiếp\", trạng thái thường phải nhớ thêm thông tin. Em nghĩ bài của em cần nhớ thêm điều gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10000, em thử ước lượng: nếu thử mọi cách chọn tập con các chai thì có bao nhiêu khả năng? Em có thể chạy được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em dùng đệ quy thử mọi cách chọn hoặc không chọn từng chai thì có khoảng 2^n khả năng, hoàn toàn không chạy nổi với n = 10000. Em kiểm tra xem code có đang thử mọi tập con không, hoặc đệ quy tính đi tính lại cùng một bài toán con không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi một bài toán con bị tính lặp lại, ta lưu kết quả để dùng lại (quy hoạch động). Ví dụ: tính số Fibonacci thứ 40 bằng đệ quy thuần túy thì rất chậm, nhưng nếu lưu kết quả của từng số thì chỉ cần khoảng 40 phép cộng. Em nghĩ ở bài này kết quả \"tốt nhất tới chai i\" có thể được dùng lại thế nào?"
+ }
+]

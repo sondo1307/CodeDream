@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một ví dụ nhỏ: 2 hàng ghế, một hàng còn 5 ghế, một hàng còn 1 ghế, và 3 người mua vé. Người đầu tiên nên được nhận vé ở hàng nào? Sau khi bán một vé, số ghế còn trống của hàng đó thay đổi thế nào và giá vé kế tiếp của hàng đó ra sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là **giá vé thay đổi theo thời điểm**: mỗi vé bán ra làm hàng đó bớt một ghế trống, nên vé sau ở hàng đó rẻ hơn. Thứ tự giao vé vì thế ảnh hưởng tới tổng tiền. Thêm nữa, tổng tiền có thể tới khoảng 10^12, vượt kiểu số nguyên 32 bit. Em kiểm tra cách chọn hàng cho từng người và kiểu của biến tổng nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một ý quan trọng là **tham lam**: ở mỗi bước chọn thứ đang có lợi nhất. Ví dụ em được lấy 3 viên kẹo từ túi có giá trị 7, 2, 9, 4: lấy viên lớn nhất còn lại mỗi lần (9, rồi 7, rồi 4) chắc chắn được tổng lớn nhất, vì đổi bất kỳ viên nào sang viên nhỏ hơn đều thiệt. Ở bài này, với mỗi người mua, đâu là lựa chọn có lợi nhất tại thời điểm đó?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n và m tới 10^6, giá tới 10^6. Nếu mỗi lần bán vé em duyệt qua cả m hàng để tìm hàng nhiều ghế nhất, thì tổng khoảng bao nhiêu phép tính? Em tính n × m thử xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm nhất thường là bước \"tìm hàng còn nhiều ghế nhất\" làm lại cho từng người bằng cách duyệt hết m hàng, hoặc sắp xếp lại cả dãy sau mỗi lần bán. Với n và m tới 10^6, số phép có thể tới 10^12. Em xem code của mình có đang làm việc này cho từng vé không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hai kỹ thuật giúp lấy phần tử lớn nhất nhanh: **hàng đợi ưu tiên** (lấy lớn nhất trong khoảng log m bước) hoặc **đếm theo giá trị** khi giá trị nhỏ. Ví dụ có 10^6 học sinh, điểm từ 0 đến 10, cần biết điểm của 100 bạn cao nhất: chỉ cần đếm mỗi mức điểm có bao nhiêu bạn rồi đi từ 10 xuống, không cần so từng cặp. Ở bài này, số ghế mỗi hàng nằm trong khoảng nào?"
+ }
+]

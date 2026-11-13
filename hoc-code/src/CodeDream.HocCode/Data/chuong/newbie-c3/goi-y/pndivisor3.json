@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 15, m = 15 (một số duy nhất) và n = 30, m = 28. Theo đề, mỗi số phải in ra là gì? Chương trình của em in gì, và có in theo thứ tự từ n **giảm** về m không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: thứ tự kiểm tra điều kiện. Số chia hết cho cả 3 và 5 (như 15, 30) cũng thỏa 'chia hết cho 3', nên nếu xét điều kiện Fizz trước thì sẽ in sai thành Fizz. Ngoài ra, chiều lặp là từ n giảm xuống m, và các phần tử cách nhau đúng một dấu cách. Em kiểm tra những chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: thứ tự điều kiện rẽ nhánh, điều kiện hẹp nhất phải kiểm tra trước. Ví dụ khác: xếp loại điểm: nếu kiểm tra 'điểm ≥ 5' trước thì 9 cũng thỏa và sẽ không bao giờ tới nhánh 'điểm ≥ 8'. Nên xét điều kiện chặt nhất trước. Em thử đảo thứ tự nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n lên tới 10^6 nên cần in tới một triệu phần tử. Em thử xem vòng lặp chạy từ n xuống m có điều kiện dừng đúng và có giảm biến mỗi vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là việc in: gọi lệnh in rất nhiều lần (10^6 lần), mỗi lần xuống dòng/đẩy ra màn hình thì tốn thời gian. Hoặc vòng lặp có thể chạy mãi nếu biến chạy không đổi chiều. Em xem cách in của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: gom kết quả vào một chuỗi lớn rồi in một lần. Ví dụ khác: thay vì nhờ bạn chuyển từng quyển sách một, ta gom cả chồng rồi chuyển một lượt. Cách này nhanh hơn nhiều khi in tới hàng triệu phần tử. Em thử áp dụng nhé? (Dùng cách mà ngôn ngữ của em hỗ trợ.)"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "cpbset",
+ "tieuDe": "Thao tác cơ bản với set",
+ "moTaNgan": "Cho một tập hợp S các số nguyên, bạn hãy lập trình thực hiện các thao tác sau:",
+ "nhomTuoi": "",
+ "deBai": "Cho một tập hợp S các số nguyên, bạn hãy lập trình thực hiện các thao tác sau:\n\n- ADD x: thêm số x vào tập S.\n- DELETE x: xóa tất cả các số có giá trị bằng x khỏi tập S.\n- MINIMUM: tìm số nhỏ nhất trong tập S.\n- MAXIMUM: tìm số lớn nhất trong tập S.\n- SUCC x: tìm số nhỏ nhất lớn hơn x trong tập S.\n- SUCC_2 x: tìm số nhỏ nhất và không nhỏ hơn x trong tập S.\n- PRED x: tìm số lớn nhất nhỏ hơn x trong tập S.\n- PRED_2 x: tìm số lớn nhất không vượt quá x trong tập S.\n\nCác thao tác ADD, DELETE, MINIMUM, MAXIMUM, SUCC, SUCC2, PRED, PRED2 lần lượt được mã hóa bởi các chỉ số 1 2 3 4 5 6 7 8.\n\n### Đầu vào\n\nGồm nhiều dòng, mỗi dòng bắt đầu bằng một số từ 0 đến 8 cho biết chỉ số thao tác cần thực hiện. Số 0 báo hiệu kết thúc dữ liệu nhập. Đối với các thao tác 1, 2, 5, 6, 7, 8, số tiếp theo trên dòng là số nguyên x (|x| ≤ 10^9) cho biết tham số của thao tác. Biết số thao tác cần thực hiện không vượt quá 300000.\n\n### Đầu ra\n\nĐối với mỗi thao tác loại 3, 4, 5, 6, 7, 8 in ra một dòng là kết quả của thao tác.\n\n### Lưu ý\n\nĐối với thao tác DELETE, giữ nguyên tập S nếu x không có trong tập S. Đối với các thao tác MINIMUM, MAXIMUM, SUCC, SUCC2, PRED và PRED2, in ra \"**empty**\" nếu tập S rỗng. Đối với các thao tác SUCC, SUCC2, PRED và PRED2, in ra \"**no**\" nếu không tìm được số thỏa mãn.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "4\n1 10\n1 5\n3\n1 7\n4\n2 5\n3\n5 10\n6 10\n7 10\n8 10\n2 10\n7 100\n0\n",
+   "mongDoi": "empty\n5\n10\n7\nno\n10\n7\n10\n7\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 21,
+ "doKho": 1,
+ "maGoc": "CPBSET",
+ "soSanh": "token"
+}

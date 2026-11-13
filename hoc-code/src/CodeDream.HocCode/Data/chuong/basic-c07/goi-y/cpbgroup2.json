@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1, rồi dãy gồm các số bằng nhau, rồi dãy có số âm cạnh số dương, và trường hợp hiệu hai số đúng bằng h. Chương trình in gì? Khi hiệu bằng h thì có được ở cùng nhóm không? Nhóm có phải gồm các số liền nhau trong dãy gốc không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là thứ tự xét các số: dãy chưa được sắp xếp thì các số xa nhau trong dãy gốc vẫn có thể cùng nhóm. Ngoài ra là dấu so sánh: hiệu bằng đúng h vẫn hợp lệ, và số âm có thể làm hiệu lớn hơn bạn nghĩ (hiệu của 10^9 và -10^9 là 2 x 10^9, vượt kiểu 32 bit)."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Sắp xếp giúp các giá trị gần nhau đứng cạnh nhau. Ví dụ bài khác: tìm hai bạn có chiều cao chênh nhau ít nhất trong lớp. Sau khi xếp theo chiều cao, cặp chênh ít nhất chắc chắn đứng cạnh nhau, nên chỉ cần xét các cặp liền kề thay vì mọi cặp. Em nghĩ xem sau khi sắp xếp dãy của bài này, một nhóm hợp lệ trông như thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tối đa 1000. Nếu em thử mọi cách chia nhóm, hoặc kiểm tra mọi tập con, thì có bao nhiêu khả năng? Với n = 1000 con số đó có chạy kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm là thử mọi cách chia các số thành nhóm hoặc vét cạn các tập con, số khả năng tăng theo cấp lũy thừa của n. Em xem có cách nào xử lý theo một thứ tự cố định để mỗi số chỉ xét một lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: đếm số cặp bạn có chiều cao chênh nhau không quá 5 cm trong 10^5 bạn. Thử mọi cặp mất khoảng 5·10^9 bước; còn sắp xếp xong rồi dùng hai con trỏ cùng tiến về phía trước thì chỉ khoảng n log n + 2n bước. Em xem bài của em có thể sắp xếp một lần rồi chỉ đi qua dãy một lượt không?"
+ }
+]

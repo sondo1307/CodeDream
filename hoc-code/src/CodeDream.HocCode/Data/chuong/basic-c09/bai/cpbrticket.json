@@ -1,0 +1,20 @@
+{
+ "id": "cpbrticket",
+ "tieuDe": "Mua vé tàu hỏa",
+ "moTaNgan": "Tuyến đường sắt từ thành phố A đến thành phố B đi qua một số nhà ga. Có thể biểu diễn như là các điểm trên …",
+ "nhomTuoi": "",
+ "deBai": "Tuyến đường sắt từ thành phố A đến thành phố B đi qua một số nhà ga. Có thể biểu diễn như là các điểm trên đoạn thẳng AB. Nhà ga A có số hiệu 1, nhà ga tiếp theo là 2, ... nhà ga cuối cùng tại B có số hiệu N.\n\nGiá vé đi thẳng giữa hai nhà ga nào đó phụ thuộc vào khoảng cách giữa chúng. Cách tính giá vé như sau: Gọi khoảng cách giữa hai ga là x\n\n- Nếu 0 ≤ x ≤ L1 thì giá vé là C1;\n- Nếu L1 < x ≤ L2 thì giá vé là C2;\n- Nếu L2 < x ≤ L3 thì giá vé là C3.\n\nVé đi thẳng từ nhà ga này đến nhà ga khác chỉ có thể đặt mua nếu khoảng cách giữa chúng không vượt quá L3. Vì thế nhiều khi để đi từ ga này đến ga khác ta phải mua một số vé.\n\nVí dụ, trên tuyến đường sắt có 7 nhà ga lần lượt ở vị trí 0, 3, 7, 8, 13, 15, 23 (tính từ A) và L1 = 3, L2 = 6, L3 = 8. Giữa ga 2 và ga 6 là khoảng cách 2 × L2 > L3. Rõ ràng ta không thể mua vé đi thẳng, nhưng có nhiều cách giải quyết.\n\nChẳng hạn mua vé đi từ ga 2 đến ga 3 mất chi phí C2 và mua vé từ ga 3 đi ga 6 mất chi phí C3 và chi phí tổng cộng để mua vé từ ga 2 đến ga 6 mất C2 + C3. Lưu ý là mặc dù khoảng cách từ ga 2 đến ga 6 là 2 × L2 nhưng không thể đặt mua 2 vé với giá C2 để đi từ ga 2 đến ga 6 với chi phí tổng cộng 2 × C2 vì mỗi vé chỉ có giá trị đi lại giữa hai nhà ga tương ứng.\n\n**Yêu cầu:** Tìm cách đặt mua vé để đi lại giữa hai nhà ga S và T cho trước với chi phí mua vé nhỏ nhất.\n\n### Đầu vào\n\n- Dòng đầu tiên ghi các số L1, L2, L3, C1, C2, C3 (1 ≤ L1 < L2 < L3 ≤ 10^9, 1 ≤ C1 < C2 < C3 ≤ 10^9);\n- Dòng thứ hai ghi số lượng nhà ga N (1 ≤ N ≤ 10^4);\n- Dòng thứ ba ghi hai số nguyên là số hiệu nhà ga cần mua vé: S và T;\n- N − 1 dòng tiếp theo, dòng thứ i ghi số nguyên là khoảng cách từ nhà ga 1 đến nhà ga i + 1 (i = 1, 2, ..., N − 1).\n\n### Đầu ra\n\nGhi ra chi phí nhỏ nhất tìm được (biết rằng luôn có cách mua vé để đi lại giữa hai ga bất kỳ).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "3 6 8 20 30 40\n7\n2 6\n3\n7\n8\n13\n15\n23\n",
+   "mongDoi": "70\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 1,
+ "maGoc": "CPBRTICKET",
+ "soSanh": "token"
+}

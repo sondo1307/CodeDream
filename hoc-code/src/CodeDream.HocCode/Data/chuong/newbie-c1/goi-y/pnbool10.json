@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử năm số 2 4 6 8 10 (toàn chẵn) và 1 3 5 7 9 (toàn lẻ). Em tự tính hiệu của hai tổng rồi so với chương trình nhé. Kết quả có thể là số âm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: đề hỏi **chênh lệch**, nên kết quả không bao giờ âm, dù tổng số lẻ lớn hơn hay tổng số chẵn lớn hơn. Ngoài ra tổng năm số có thể tới 5×10^9, vượt kiểu số nguyên 32 bit. Em xem kiểu biến và dấu của kết quả đã đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Có thể dùng 0 và 1 như công tắc, không cần câu lệnh rẽ nhánh. Ví dụ đếm bạn nam trong lớp: gán bạn nam là 1, bạn nữ là 0, cộng lại cũng ra số bạn nam. Nhớ rằng chia dư 2 cho 0 (chẵn) hoặc 1 (lẻ). Em thử nghĩ dùng 0 và 1 này thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính với năm số. Nếu chương trình chạy mãi không in ra gì, có thể nó đang **chờ nhập thêm dữ liệu** không tồn tại. Đề cho mấy số, và code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc dữ liệu**: năm số nằm trên cùng một dòng. Nếu chương trình đọc nhiều hơn năm giá trị, hoặc đọc mỗi số bằng một lần đọc cả dòng, máy sẽ đứng chờ dòng không có. Em so các lệnh nhập trong code với phần Đầu vào của đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh nhập sẽ dừng lại đợi dữ liệu. Ví dụ đề cho dòng `4 9 1` mà chương trình đọc ba lần, mỗi lần một dòng, thì lần đọc thứ hai đợi mãi một dòng không tồn tại. Em kiểm tra xem mình đọc đúng năm số trên một dòng chưa?"
+ }
+]

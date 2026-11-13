@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1 và K = 0, rồi n = 1 và K lớn hơn độ ngọt của chiếc bánh duy nhất. Kết quả mong đợi là bao nhiêu, chương trình của em in ra gì? Còn khi toàn bộ độ ngọt đều bằng 0 và K > 0 thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy chú ý các trường hợp kết quả là -1: khi chỉ còn một bánh mà vẫn nhỏ hơn K, hoặc khi các bánh toàn số 0. Ngoài ra độ ngọt mới là 1×nhỏ nhất + 2×nhỏ nhì có thể rất lớn, vượt 32 bit. Em kiểm tra điều kiện dừng và kiểu dữ liệu nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một danh sách điểm đã xếp tăng dần 2 5 8. Thêm điểm 6 vào thì phải đặt giữa 5 và 8; nếu chỉ thêm vào cuối rồi vẫn coi phần tử đầu là nhỏ nhất, phần tử thứ hai là nhỏ nhì, thì những lần sau có thể chọn sai. Em kiểm tra xem bánh mới nướng có được đặt đúng thứ tự so với các bánh còn lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^6 và mỗi lần nướng lại cần tìm hai bánh nhỏ nhất, em đếm thử: nếu mỗi lần em sắp xếp lại cả dãy hoặc quét hết để tìm nhỏ nhất thì tổng số phép là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có khả năng chậm là mỗi lần trộn xong lại sắp xếp cả dãy hoặc duyệt tìm hai giá trị nhỏ nhất, cỡ n lần cho mỗi bước, có tới khoảng n bước nên có thể cỡ 10^12 phép. Em có đang làm vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Cần một cấu trúc cho phép lấy phần tử nhỏ nhất và thêm phần tử mới thật nhanh (cỡ log n mỗi lần), gọi là hàng đợi ưu tiên (heap). Ví dụ: hàng đợi khám bệnh, ai nặng nhất được gọi trước, người mới đến chen vào đúng vị trí. Em tìm hiểu cách dùng heap có sẵn trong ngôn ngữ của em nhé?"
+ }
+]

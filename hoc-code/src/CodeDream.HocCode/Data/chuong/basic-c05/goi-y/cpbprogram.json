@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một chương trình chạy từ A đến B có A = B (chỉ một thời điểm), hai chương trình nối tiếp như đoạn 0..5 và 6..9 (không hở thời điểm nguyên nào), và chương trình bắt đầu ở 0 hoặc kết thúc ở 8640000. Với từng trường hợp, đáp án 4 dòng của em ra sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là các thời điểm là số nguyên và chương trình chạy ở cả hai đầu mút. Hai đoạn 0..5 và 6..9 phủ liên tục các thời điểm nguyên, còn 0..5 và 7..9 thì thời điểm 6 bị hở. Ngoài ra, khoảng trống trước chương trình đầu tiên và sau chương trình cuối cùng cũng có thể là đoạn không có chương trình dài nhất."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi thời điểm là **số nguyên** và tính cả hai đầu mút, cần rất cẩn thận ở ranh giới. Ví dụ tô màu các ô đánh số trên một dải giấy: bạn A tô ô 2 đến 4, bạn B tô ô 5 đến 8 thì không có ô trắng nào xen giữa; nhưng nếu B tô từ ô 6 thì ô 5 còn trắng. Đoạn ô 2 đến 4 có 3 ô chứ không phải 2. Em kiểm tra các phép so sánh ở ranh giới trong code của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N chỉ tối đa 200, nhưng thời gian T là 8640000. Nếu em duyệt từng thời điểm từ 0 đến T và với mỗi thời điểm xét lại cả N chương trình, thì tổng có bao nhiêu phép? Có kịp thời gian không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm là việc xét từng thời điểm nguyên, rồi với mỗi thời điểm lại duyệt qua toàn bộ chương trình, hoặc với mỗi truy vấn lại duyệt từng thời điểm trong đoạn. Nhân T với N lên khá lớn. Em có cách nào chỉ làm việc với N đoạn thay vì T điểm không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật của chương là **mảng hiệu** kết hợp cộng dồn. Ví dụ khác: mỗi đoàn khách ở khách sạn từ đêm l đến đêm r. Thay vì cộng 1 vào từng đêm, ta ghi +1 ở đêm l và −1 ở đêm r + 1, rồi cộng dồn một lượt là biết mỗi đêm có bao nhiêu đoàn. Mỗi đoàn chỉ tốn 2 phép ghi. Em nghĩ xem ý này giúp gì cho bài của em?"
+ }
+]

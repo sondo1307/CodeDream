@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 (chỉ một đĩa) và dãy 5 5 (hai đĩa). Có ai ăn được không, tổng đĩa lớn nhất là mấy? Chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: An và Bình không được ăn chung một đĩa nên phần ăn từ trái và từ phải không chồng nhau. Đề hỏi tổng số đĩa lớn nhất, nên gặp một cách chia bằng nhau chưa chắc đã dừng, còn phải xét các cách khác. Cả hai không ăn gì (kết quả 0) cũng có thể xảy ra. Em kiểm tra nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai con trỏ từ hai đầu: ví dụ dãy đã sắp 1 3 4 8 9, tìm hai số có tổng 12. Đặt con trỏ ở 1 và 9: tổng 10 < 12 thì tiến con trỏ trái; 3 + 9 = 12 thì xong. Tổng quá lớn thì lùi con trỏ phải. Mỗi bước chỉ nhích một đầu. Em thử so sánh với bài này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Tổng n tới 2x10^5. Nếu thử mọi cặp (An ăn bao nhiêu đĩa, Bình ăn bao nhiêu đĩa) thì có khoảng bao nhiêu cặp?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lồng nhau cho n^2 = 4x10^10 phép; nếu mỗi cặp lại cộng tổng bằng một vòng nữa thì còn tệ hơn. Cũng kiểm tra xem với t tới 10^4 truy vấn, em có tạo lại mảng lớn mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Dùng tổng cộng dồn và hai con trỏ. Ví dụ doanh thu 5 ngày 3 1 4 1 5 có tổng cộng dồn 3 4 8 9 14; tổng ngày 2 đến 4 = 9 - 3 = 6, tính ngay. Với hai con trỏ chạy từ hai đầu, mỗi đĩa chỉ qua tối đa một lần. Em thử áp dụng nhé?"
+ }
+]

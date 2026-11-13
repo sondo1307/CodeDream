@@ -1,0 +1,111 @@
+[
+  {
+    "id": "loi-chao",
+    "tieuDe": "Bài 1: Lời chào",
+    "moTaNgan": "Nhập tên và in ra lời chào. Làm quen với nhập và in dữ liệu.",
+    "nhomTuoi": "cap1",
+    "deBai": "Robo muốn chào bạn! Hãy viết chương trình đọc **tên** của bạn từ bàn phím, rồi in ra lời chào.\n\nVí dụ: nhập `An` thì chương trình in ra:\n\n```\nXin chào, An!\n```\n\nNhớ có dấu phẩy sau chữ \"chào\" và dấu chấm than ở cuối nhé.",
+    "codeMau": {
+      "python": "ten = input()\nprint(\"Xin chao\")\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string ten;\n    getline(cin, ten);\n    cout << \"Xin chao\" << endl;\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main() {\n    char ten[100];\n    scanf(\"%99s\", ten);\n    printf(\"Xin chao\\n\");\n    return 0;\n}\n",
+      "java": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String ten = sc.nextLine();\n        System.out.println(\"Xin chao\");\n    }\n}\n",
+      "javascript": "const dong = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\nconst ten = dong[0].trim();\nconsole.log(\"Xin chao\");\n",
+      "csharp": "string ten = Console.ReadLine() ?? \"\";\nConsole.WriteLine(\"Xin chao\");\n",
+      "go": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n)\n\nfunc main() {\n\treader := bufio.NewReader(os.Stdin)\n\tten, _ := reader.ReadString('\\n')\n\tten = strings.TrimSpace(ten)\n\t_ = ten\n\tfmt.Println(\"Xin chao\")\n}\n"
+    },
+    "tests": [
+      {
+        "dauVao": "An",
+        "mongDoi": "Xin chào, An!"
+      },
+      {
+        "dauVao": "Bình",
+        "mongDoi": "Xin chào, Bình!"
+      }
+    ],
+    "bacGoiYToiDa": 3,
+    "khaiNiemChuaDay": [
+      "f-string",
+      "hàm def",
+      "vòng lặp"
+    ],
+    "goiYSoanSan": [
+      {
+        "loai": "WA",
+        "bac": 1,
+        "nhan": "Xin chao",
+        "noiDung": "Chương trình của em in ra `Xin chao` cho mọi bạn. Em so với đề bài xem: lời chào có tên của bạn ấy chưa? Và chữ **chào** trong đề có dấu không?"
+      },
+      {
+        "loai": "WA",
+        "bac": 2,
+        "nhan": "Xin chao",
+        "noiDung": "Em đã đọc tên vào biến rồi, nhưng dòng in ra chưa dùng tới biến đó. Em xem lại dòng in: cần ghép thêm những gì vào sau chữ **Xin chào**?"
+      }
+    ]
+  },
+  {
+    "id": "tong-1-den-n",
+    "tieuDe": "Bài 2: Tổng từ 1 đến n",
+    "moTaNgan": "Dùng vòng lặp for để cộng các số từ 1 đến n.",
+    "nhomTuoi": "cap2",
+    "deBai": "Nhập một số nguyên `n` (0 ≤ n ≤ 1000). In ra tổng `1 + 2 + ... + n`.\n\nVí dụ: nhập `5` thì in `15` (vì 1 + 2 + 3 + 4 + 5 = 15).\n\nNếu `n = 0` thì tổng bằng `0`.",
+    "codeMau": {
+      "python": "n = int(input())\ntong = 0\nfor i in range(n):\n    tong = tong + i\nprint(tong)\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long tong = 0;\n    for (int i = 0; i < n; i++) {\n        tong = tong + i;\n    }\n    cout << tong << endl;\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    long long tong = 0;\n    for (int i = 0; i < n; i++) {\n        tong = tong + i;\n    }\n    printf(\"%lld\\n\", tong);\n    return 0;\n}\n",
+      "java": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        long tong = 0;\n        for (int i = 0; i < n; i++) {\n            tong = tong + i;\n        }\n        System.out.println(tong);\n    }\n}\n",
+      "javascript": "const n = Number(require(\"fs\").readFileSync(0, \"utf8\").trim());\nlet tong = 0;\nfor (let i = 0; i < n; i++) {\n    tong = tong + i;\n}\nconsole.log(tong);\n",
+      "csharp": "int n = int.Parse(Console.ReadLine()!);\nlong tong = 0;\nfor (int i = 0; i < n; i++)\n{\n    tong = tong + i;\n}\nConsole.WriteLine(tong);\n",
+      "go": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\ttong := 0\n\tfor i := 0; i < n; i++ {\n\t\ttong = tong + i\n\t}\n\tfmt.Println(tong)\n}\n"
+    },
+    "tests": [
+      {
+        "dauVao": "5",
+        "mongDoi": "15"
+      },
+      {
+        "dauVao": "1",
+        "mongDoi": "1"
+      },
+      {
+        "dauVao": "0",
+        "mongDoi": "0"
+      },
+      {
+        "dauVao": "10",
+        "mongDoi": "55"
+      }
+    ],
+    "bacGoiYToiDa": 4,
+    "khaiNiemChuaDay": [
+      "công thức n*(n+1)/2",
+      "hàm có sẵn tính tổng (sum, reduce, LINQ...)",
+      "đệ quy"
+    ],
+    "goiYSoanSan": [
+      {
+        "loai": "WA",
+        "bac": 1,
+        "dauVao": "5",
+        "nhan": "10",
+        "noiDung": "Với `n = 5`, em được 10 nhưng đáp án là 15, thiếu đúng 5. Em thử viết ra giấy: vòng lặp của em cộng những số nào vào tổng?"
+      },
+      {
+        "loai": "WA",
+        "bac": 2,
+        "dauVao": "5",
+        "nhan": "10",
+        "noiDung": "Tổng của em thiếu đúng số `n`. Em xem lại vòng lặp: nó bắt đầu từ số mấy và dừng ở số mấy? Số cuối cùng có được cộng vào không?"
+      },
+      {
+        "loai": "WA",
+        "bac": 1,
+        "dauVao": "5",
+        "nhan": "5",
+        "noiDung": "Em được 5, tức là chương trình in ra chính `n`. Em kiểm tra xem lệnh in đang in biến nào, và biến tổng có được cộng dồn trong vòng lặp không?"
+      }
+    ]
+  }
+]

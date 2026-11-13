@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 với giá quá cao so với S, và thử trường hợp không mua nổi món nào: chương trình in gì? Em có in cả số món k và tổng chi phí T không? Giá món đồ còn phụ thuộc vào k, em đã tính đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là **giá mỗi món thay đổi theo số món k** định mua, nên không thể sắp xếp theo giá gốc rồi lấy dần. Ngoài ra giá một món có thể tới cỡ 10^10 và tổng tới cỡ 10^15, nên cần kiểu số nguyên 64 bit. Em kiểm tra xem mình tính giá theo đúng k chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bài có hai mục tiêu theo thứ tự ưu tiên: **trước hết** nhiều món nhất, **sau đó** mới đến chi phí thấp nhất. Ví dụ khác: chọn đội đông người nhất có thể; nếu nhiều cách cùng số người thì chọn đội có tổng tuổi nhỏ nhất. Đội 5 người luôn hơn đội 4 người, dù đội 4 người \"rẻ\" hơn. Em kiểm tra: T em in có phải ứng với đúng k lớn nhất không, và khi không mua được món nào em có in 0 0 chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em thử mọi k từ 1 đến n, và với mỗi k tính lại giá rồi sắp xếp, số phép tính khoảng bao nhiêu? Em ước lượng xem có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là việc thử lần lượt từng k, mỗi lần lại tính và sắp xếp toàn bộ n giá. Tổng khoảng n bình phương nhân hệ số sắp xếp. Em xem có thể thu hẹp số lượng giá trị k cần thử không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi một câu hỏi có tính chất đơn điệu (đúng đến một mức rồi sai từ đó trở đi), ta có thể tìm ranh giới bằng cách chia đôi khoảng cần xét. Ví dụ: đoán số từ 1 đến 100, mỗi lần hỏi số ở giữa thì chỉ cần khoảng 7 lần. Em thử áp dụng ý này vào bài."
+ }
+]

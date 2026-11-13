@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với số có một chữ số như 2 hay 5, rồi các số 20, 200, 2468, 2461. Chữ số 0 có tính là chẵn không? Số n lên tới 10^18 thì em đọc vào bằng kiểu nào để xét được từng chữ số?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Dễ sai: coi 0 là lẻ, chỉ xét chữ số cuối, xét chữ số đầu tiên, hoặc kiểm tra \"có ít nhất một chữ số chẵn\" thay vì \"tất cả chữ số chẵn\". Ngoài ra 10^18 vượt 32 bit, cần số 64 bit hoặc đọc dưới dạng chuỗi. Em kiểm tra điều kiện của mình nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tách chữ số: lấy dư khi chia 10 để ra chữ số cuối, chia 10 để bỏ chữ số đó. Ví dụ với 4721, dư 1 là chữ số cuối, còn 472. Điều kiện \"tất cả\" chỉ đúng khi mọi chữ số thỏa; chỉ cần một chữ số không thỏa là đáp án sai. Em thử với 4721 xem chữ số nào làm điều kiện sai nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số n có tối đa 19 chữ số. Em kiểm tra vòng lặp tách chữ số có điều kiện dừng đúng (khi n về 0) không, hoặc có thể chạy mãi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Một lỗi hay gặp: vòng lặp tách chữ số quên chia n cho 10 sau mỗi lần, nên n không bao giờ về 0 và chạy mãi. Em xem biến n có thay đổi sau mỗi vòng lặp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp dừng khi điều kiện sai: ví dụ đếm số chữ số của 357: lặp khi n > 0, mỗi lần n = n / 10 và tăng đếm; sau 3 lần n = 0 thì dừng. Nếu quên cập nhật n thì chạy mãi. Em kiểm tra phần cập nhật biến của mình nhé?"
+ }
+]

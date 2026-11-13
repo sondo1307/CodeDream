@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay n = 104: những tích của 3 số nguyên tố liên tiếp nào không vượt quá 104, lớn nhất là số nào? Còn n = 29 thì chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: (1) n tới 10^18 cần kiểu số nguyên 64 bit như long long / long, và phép nhân ba số có thể tràn trước khi kịp so sánh; (2) \"liên tiếp\" là liên tiếp trong dãy số nguyên tố 2, 3, 5, 7, 11..., không phải ba số tự nhiên liền nhau; (3) không có số nào thì in −1; (4) danh sách số nguyên tố em chuẩn bị có đủ dài cho n gần 10^18 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: tìm số chính phương lớn nhất không vượt 10^12. Ta không cần xét k tới 10^12 mà chỉ tới 10^6, vì k² vượt giới hạn ngay sau đó. Khi nhân nhiều thừa số gần bằng nhau, hãy ước lượng mỗi thừa số lớn tới đâu để biết cần chuẩn bị bao nhiêu dữ liệu. Em thử ước lượng tương tự với tích ba số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Có tới 15 test, n tới 10^18. Nếu với mỗi test em đi lùi từng số từ n xuống rồi phân tích thừa số, cần bao nhiêu phép tính? Còn nếu kiểm tra nguyên tố bằng cách thử chia cho từng số tới 10^6 thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là: đi lùi từ n và phân tích từng số; hoặc với mỗi test lại tìm số nguyên tố từ đầu bằng cách thử chia từng số. Em xem trong code có phần nào bị làm lại giống hệt nhau ở mỗi test không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "**Sàng Eratosthenes**: muốn biết mọi số nguyên tố đến 100, ta lần lượt gạch các bội của 2, 3, 5, 7; mỗi số chỉ bị gạch vài lần nên rất nhanh, sàng tới vài triệu chỉ tốn khoảng chục triệu phép. Ví dụ sàng đến 30 còn lại 10 số nguyên tố. Em có đang kiểm tra nguyên tố từng số một cách chậm không?"
+ }
+]

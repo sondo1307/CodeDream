@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một ví dụ nhỏ có số khách **chia hết** cho t và một ví dụ khác có số khách **dư** một ít, với ít hướng dẫn viên (n nhỏ). Một hướng dẫn viên ở mỗi địa điểm có thể hướng dẫn tối đa bao nhiêu khách, và có phải lúc nào cũng nên đưa người ấy đến chỗ có nhiều khách nhất không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là cách em tính một hướng dẫn viên đặt ở địa điểm i giúp được bao nhiêu khách. Có phải người nào ở đó cũng giúp được đủ t[i] khách không, nhất là khi k[i] không chia hết cho t[i]? Ngoài ra tổng số khách có thể tới khoảng 10^14, vượt kiểu 32 bit. Em xem lại hai chỗ này nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tham lam là mỗi lần chọn lựa chọn đem lại nhiều nhất. Ví dụ bài khác: em có 3 vé, các trò chơi cho 9, 4, 7, 2 điểm vui, mỗi trò chơi một lần: chọn 9, 7, 4 được 20 điểm. Chìa khóa là liệt kê đúng từng \"lựa chọn\" và giá trị thật của nó. Trong bài của em, một lựa chọn là gì, và mỗi lựa chọn mang lại đúng bao nhiêu khách?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "m tới 10^5, còn n và k[i], t[i] tới 10^9. Nếu em giả lập từng hướng dẫn viên một (lặp n lần) hoặc từng khách một (lặp k[i] lần), tổng số phép tính khoảng bao nhiêu? Có chịu nổi 10^9 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là vòng lặp chạy theo n (tới 10^9) hay theo số khách. Hoặc ở mỗi bước lại duyệt lại cả m địa điểm để tìm chỗ tốt nhất, thành khoảng m² phép tính. Em nghĩ xem có thể chuẩn bị trước các \"lượt phục vụ\" rồi xử lý theo nhóm lớn một lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: có 1 triệu viên kẹo mỗi viên một cân nặng, ta muốn lấy 1000 viên nặng nhất. Thay vì tìm viên nặng nhất 1000 lần, ta sắp xếp một lần rồi lấy từ đầu, tốn khoảng N log N. Nếu nhiều lượt có cùng giá trị, ta gộp lại và lấy cả cụm một lần. Em thử áp dụng ý \"sắp xếp rồi gộp\" vào bài này nhé?"
+ }
+]

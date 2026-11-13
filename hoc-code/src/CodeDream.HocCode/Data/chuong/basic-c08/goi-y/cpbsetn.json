@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với N = 1 (M = 1 và M = 2) xem số em tính ra có đúng không? Em có nhớ rằng sau mỗi lần biến đổi số phần tử gấp đôi và kết quả phải ở thứ tự **tăng dần** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: **sắp xếp thứ tự** sau khi biến đổi. 2x + 1 và 3x + 1 sinh ra từ các x khác nhau có thể xen kẽ nhau, nên không thể mặc định rằng các số 'nhánh trái' đều nhỏ hơn 'nhánh phải'. Ngoài ra N tới 20 thì số có thể lớn tới 3^20, cần kiểu số nguyên 64 bit. Em kiểm tra lại?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: bắt đầu từ {1}, mỗi lần thay x bằng x + 1 và x + 5. Sau 2 lần ta có {3, 7, 7, 11}. Thứ tự tăng dần có thể có số trùng nhau nên đếm thứ tự theo vị trí, không loại bỏ trùng. Em thử xem đề có yêu cầu bỏ số trùng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số phần tử của S sau N lần biến đổi là bao nhiêu? Với N = 20 em ước lượng xem chương trình làm bao nhiêu phép tính và dùng bao nhiêu bộ nhớ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là **sắp xếp lại sau mỗi lần biến đổi**, tìm số thứ M bằng cách lặp đi lặp lại việc tìm số nhỏ nhất rồi bỏ đi, hoặc đệ quy sinh lại cùng một nhánh nhiều lần. Với N = 20, S có khoảng 10^6 phần tử. Em xem phần nào trong code của em đang làm việc lặp lại nhiều lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: có 1 000 000 học sinh, cần tìm điểm đứng thứ M từ thấp lên. Nếu mỗi lần tìm điểm nhỏ nhất rồi xóa đi, làm M lần, có thể tới 10^12 phép. Còn sắp xếp **một lần** chỉ cỡ n·log n ≈ 2×10^7 phép, sau đó lấy ngay vị trí thứ M. Em thử nghĩ code của em có đang tìm hay sắp xếp lại nhiều lần không cần thiết?"
+ }
+]

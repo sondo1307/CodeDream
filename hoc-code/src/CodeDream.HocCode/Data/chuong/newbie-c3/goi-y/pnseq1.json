@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay dãy 4 4 5 4 4 4 và dãy chỉ có một số. Đoạn con liên tiếp dài nhất gồm các phần tử bằng nhau có độ dài bao nhiêu? Nó có khác với việc đếm xem một số xuất hiện nhiều nhất bao nhiêu lần không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: nhầm với số lần xuất hiện của một giá trị (không cần liên tiếp); khi gặp phần tử khác thì độ dài đang đếm được đặt lại thành bao nhiêu; đoạn dài nhất nằm ở **cuối dãy** mà quên cập nhật kết quả; và trường hợp n = 1. Em kiểm tra từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đi qua dãy một lần, ta có thể giữ một biến 'kỷ lục' và cập nhật nó sau mỗi phần tử. Ví dụ bài khác: đọc lần lượt điểm 7 9 6 10 8 để biết điểm cao nhất: giữ kỷ lục, gặp điểm cao hơn thì thay. Bài của em cần nhớ thêm thông tin gì ngoài kỷ lục, và thông tin đó thay đổi thế nào khi phần tử mới bằng hoặc khác phần tử trước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n đến 10^5, nếu từ mỗi vị trí em đi tiếp xem có bao nhiêu phần tử bằng nhau liên tiếp, trường hợp cả dãy toàn số giống nhau thì cần bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là vòng lặp lồng nhau: với mỗi vị trí bắt đầu lại đi tiếp đến khi gặp phần tử khác, và khi cả dãy bằng nhau thì thành n^2 / 2 ≈ 5 × 10^9 phép. Em xem code có quét lại các phần tử đã xét không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì quay lại xét các phần tử đã đi qua, ta mang theo thông tin cần thiết khi đi tiếp. Ví dụ bài khác: đếm số ngày nóng hơn hôm trước trong dãy nhiệt độ 20 22 21 25 26: mỗi ngày chỉ so với ngày liền trước, được 3 ngày, tổng cộng n bước. Em kiểm tra xem code của em có thể chỉ đi qua dãy một lần không?"
+ }
+]

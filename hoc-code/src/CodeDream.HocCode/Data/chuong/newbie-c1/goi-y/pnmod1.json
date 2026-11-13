@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **a âm**, ví dụ a = -1, mod = 5, và a bằng **0**. Theo đề, phần dư phải là số không âm. Chương trình em in ra gì cho a = -1? Có là số từ 0 đến mod − 1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ở nhiều ngôn ngữ (C++, Java, C#, Go, JavaScript...) phép chia dư với số âm cho kết quả **âm**, khác với đề yêu cầu phần dư không âm. Em kiểm tra xem code có xử lý khi a âm chưa? Sau khi xử lý, em còn kiểm tra khi a là bội của mod (dư bằng 0) có bị in thành mod không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trên đồng hồ có các vị trí 0 đến 11, bây giờ là 2 giờ, lùi lại 5 giờ thì kim chỉ số 9 chứ không phải −3. Số âm khi chia dư cần được “vòng lại” để về khoảng 0 đến 11. Em hãy nghĩ cách đưa kết quả âm về khoảng không âm, mà khi kết quả vốn đã là 0 thì vẫn giữ là 0 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình này chỉ cần vài phép tính, nên nếu bị báo quá thời gian thì thường là chương trình đang **chờ nhập thêm dữ liệu** không có. Em đếm xem mình đã đọc bao nhiêu lần, và đề cho mấy giá trị trên một dòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với bài nhỏ thế này, chậm là do em đọc nhiều hơn số lượng đề cho (ví dụ đọc thêm một số hoặc một dòng nữa), nên chương trình đứng chờ mãi. Em thử so số lần đọc trong chương trình với số giá trị trong phần Đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đề cho hai số trên một dòng mà em đọc ba lần, thì lần đọc thứ ba đứng chờ mãi và bị quá thời gian. Số lần đọc phải khớp với đề. Em kiểm tra lại cách đọc dữ liệu trong chương trình của mình nhé?"
+ }
+]

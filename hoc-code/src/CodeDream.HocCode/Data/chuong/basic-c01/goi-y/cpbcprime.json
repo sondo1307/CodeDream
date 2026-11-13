@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với N = 0, N = 1 và một số có chữ số 0 ở giữa như 101 xem. Chương trình của em in gì? Các số tạo từ chữ số 0 và 1 có được coi là số nguyên tố không, và khi không có số nào thì em đã in đúng dòng thông báo trong đề chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ hay sai. Thứ nhất là phần kiểm tra nguyên tố: số 0, 1 và số 2 thường bị xử lý nhầm. Thứ hai là các đoạn cho ra **cùng một giá trị** (chữ số lặp lại, hoặc đoạn có số 0 ở đầu như 07 và 7). Em nhìn lại ví dụ N = 77 có kết quả 1: điều đó cho biết các giá trị trùng nhau được đếm thế nào? Code của em làm giống vậy chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đếm các giá trị **khác nhau** mà không cần cấu trúc dữ liệu đặc biệt: với mỗi giá trị, kiểm tra xem nó đã xuất hiện ở trước chưa, chỉ đếm lần gặp đầu tiên. Ví dụ khác: các túi kẹo có mã 3, 5, 3, 7, 5; mã 3 thứ hai và mã 5 thứ hai đã gặp trước đó nên không đếm, có 3 loại. Lưu ý đoạn chữ số 07 có giá trị bằng 7. Em đã xử lý việc trùng giá trị như vậy chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N có tối đa 10 chữ số thì có bao nhiêu đoạn liên tiếp? Mỗi đoạn là số lên tới 2 tỉ, mỗi lần kiểm tra nguyên tố em thử chia cho bao nhiêu số? Nhân lên thì được khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm nhất là kiểm tra nguyên tố bằng cách thử chia cho mọi số từ 2 tới chính nó. Với số cỡ 2 tỉ, cách này làm hàng tỉ phép chia cho mỗi đoạn. Em xem lại vòng lặp kiểm tra có dừng sớm được không, và nó cần chạy tới đâu là đủ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Để biết một số x có chia hết cho số nào đó khác 1 và x hay không, ta chỉ cần xét các ước nhỏ hơn hoặc bằng căn bậc hai của x, vì ước lớn luôn đi cặp với một ước nhỏ. Ví dụ 36 = 4 x 9: gặp 4 là biết hợp số rồi, khỏi cần thử 9. Em thử kiểm tra 97 xem cần thử bao nhiêu số chia nhé?"
+ }
+]

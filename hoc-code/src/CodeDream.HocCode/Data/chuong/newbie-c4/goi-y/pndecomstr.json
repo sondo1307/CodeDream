@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với chuỗi không có chữ số nào (như `abc`) và chuỗi có nhiều nhóm liền nhau như `2a3bc`. Chuỗi giải nén đúng là gì, và chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **ký tự không có chữ số đứng trước**: theo đề, nó chỉ xuất hiện đúng 1 lần (như `3ab` → `aaab`). Em xem sau khi xử lý xong một chữ cái, số lần lặp chương trình đang nhớ có còn đúng cho chữ cái tiếp theo không? Ngoài ra, chữ số đọc từ chuỗi là **ký tự** '3', chưa phải số 3."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ký tự chữ số như '7' khác với số 7: trong máy tính '7' là một ký tự có mã riêng. Muốn đổi sang giá trị số, ta lấy mã của nó trừ mã của '0' (hoặc dùng lệnh đổi có sẵn). Ví dụ khác: tính tổng các chữ số trong mã 'x4y2z9' phải ra 15; nếu cộng thẳng mã ký tự thì ra số rất lớn và sai. Em kiểm tra chỗ đổi chữ số sang số trong code chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi sau giải nén có thể dài tới 10^7 ký tự. Nếu em ghép chuỗi bằng cách nối thêm từng ký tự vào chuỗi cũ hoặc in từng ký tự một thì chương trình làm bao nhiêu thao tác?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là **nối chuỗi bằng cách tạo chuỗi mới sau mỗi lần nối** (mỗi lần sao chép cả chuỗi cũ, tổng có thể tới cỡ 10^13 thao tác) hoặc in từng ký tự một bằng lệnh in riêng. Em xem trong code, chuỗi kết quả đang được tạo và in ra theo cách nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với dữ liệu lớn, nên **gom kết quả rồi in một lần**. Ví dụ: tạo 100000 chữ cái: thay vì mỗi lần thêm một chữ vào chuỗi ngày càng dài, ta dùng cấu trúc dành cho xây chuỗi (như StringBuilder trong Java/C#, hoặc ghép nhiều đoạn một lần trong Python) rồi in một lần ở cuối. Em thử áp dụng?"
+ }
+]

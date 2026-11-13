@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập 7 7 7 7 7 và 1 2 3 4 5: đáp án đúng phải là bao nhiêu? Số a đứng đầu có tự được đếm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: số a **cũng tính là một lần xuất hiện** (nên kết quả ít nhất là 1), và đề bài cấm dùng lệnh `if`. Em xem em đang so sánh a với những số nào: có bỏ sót số nào trong năm số, hoặc quên tính chính số a không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Kết quả của một phép so sánh có thể dùng như một con số: đúng là 1, sai là 0 (có ngôn ngữ cần đổi sang số nguyên). Ví dụ khác: vé xem phim giá 50 000 đồng, người từ 18 tuổi trở lên trả thêm 20 000 đồng. Không cần if, ta tính 50 000 + 20 000 × (tuổi ≥ 18). Em nghĩ xem ý tưởng 'đúng là 1, sai là 0' giúp em đếm như thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có năm số. Chương trình của em có đọc đúng năm số, trên một dòng hay nhiều dòng, và có đọc nhiều hơn số lượng đề cho không? Nếu đọc thiếu hoặc thừa thì chương trình có thể đứng chờ mãi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình đứng yên không có kết quả, thường là em đang chờ một số mà dữ liệu không có: ví dụ đọc 6 số trong khi đề chỉ cho 5. Em đếm lại số lần đọc dữ liệu và xem các số được cách nhau bằng dấu cách hay xuống dòng nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chương trình chạy mãi thường do **chờ dữ liệu không bao giờ đến**. Ví dụ: một bạn hỏi tuổi 3 người nhưng chỉ có 2 người trả lời; bạn ấy sẽ chờ mãi. Em kiểm tra số lần đọc có khớp đúng với số lượng giá trị đề bài cho không?"
+ }
+]

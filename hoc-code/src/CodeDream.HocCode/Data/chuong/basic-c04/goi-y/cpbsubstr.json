@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với xâu 'aaa': các xâu con khác nhau là những xâu nào? Em đếm tay rồi so sánh với kết quả code của em. Xâu chỉ có 1 ký tự thì đáp án là bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là việc **loại các xâu con trùng nhau**. Nếu em chỉ đếm tất cả các cặp (vị trí đầu, vị trí cuối) thì xâu có nhiều ký tự giống nhau sẽ bị đếm thừa. Em cũng nên kiểm tra xem đã xét hết mọi độ dài từ 1 đến cả xâu chưa, và đọc xâu có dư ký tự xuống dòng hay không."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi muốn đếm các giá trị **khác nhau**, ta cần một nơi để ghi nhớ những gì đã gặp. Ví dụ ở bài khác: đếm xem trong danh sách tên 'An, Bình, An, Chi' có bao nhiêu tên khác nhau. Ta ghi từng tên vào một tập hợp, tên nào đã có thì bỏ qua. Em thử nghĩ xem bài này nên ghi nhớ gì và ngôn ngữ của em có cấu trúc nào lưu được như vậy."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Độ dài xâu tối đa là 200. Có khoảng bao nhiêu xâu con (cặp đầu, cuối)? Mỗi xâu con dài nhất khoảng bao nhiêu ký tự? Em nhân lên xem tổng công việc khoảng bao nhiêu nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em so sánh từng xâu con với mọi xâu con khác để kiểm tra trùng thì số phép so sánh tăng rất nhanh (khoảng bậc 4 theo độ dài). Em xem có chỗ nào bị lặp lại không cần thiết không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Cách nhanh hơn là dùng **tập hợp (set) hoặc bảng băm** để kiểm tra phần tử đã có chưa chỉ trong khoảng một phép. Ví dụ ở bài khác: đếm số từ khác nhau trong một câu, mỗi từ chỉ cần thêm vào tập hợp, tập hợp tự bỏ qua từ trùng. Em thử áp dụng cho các xâu con nhé?"
+ }
+]

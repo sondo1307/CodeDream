@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy -4 6 1 31 (chú ý số âm): số nào chia 5 dư 1 và không chia hết cho 6? Em chia dư số âm trong ngôn ngữ của em ra gì, và tổng em tính tay có khớp với chương trình không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là hai chỗ: số âm (chia dư của số âm có thể ra âm ở nhiều ngôn ngữ, như -4 % 5 có thể là -4 thay vì 1) và kiểu số của tổng (n tới 10^5, giá trị tới 10^9, tổng vượt 32 bit). Em kiểm tra điều kiện \"chia 5 dư 1\" và \"không chia hết cho 6\" đã đúng chưa, và có dùng kiểu 64 bit không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Chia dư của số âm khác nhau theo ngôn ngữ. Ví dụ: -7 chia cho 5 dư 3 trong toán học, nhưng nhiều ngôn ngữ trả về -2. Muốn biết \"có dư 1 khi chia 5\" cho cả số âm, em cần chuẩn hóa dư về khoảng từ 0 đến 4 (cộng thêm số chia rồi chia dư lần nữa). Và tổng nhiều số lớn cần kiểu nguyên 64 bit."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5, chỉ cần xét mỗi số một lần. Em kiểm tra xem chương trình làm khoảng bao nhiêu phép tính, và có vòng lặp lồng nhau không cần thiết không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em xem có đang đọc dữ liệu rồi duyệt lại nhiều lần, hoặc dùng vòng lặp lồng nhau để cộng không. Mỗi số chỉ cần kiểm tra một lần khi đọc. Cách đọc từng số bằng hàm chậm cũng có thể ảnh hưởng nếu n lớn."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với bài lọc rồi cộng, ta chỉ cần một vòng lặp qua các số, kiểm tra điều kiện và cộng vào biến tổng ngay khi đọc, không cần lưu hay duyệt lại. Ví dụ: cộng các số chẵn trong một dãy điểm: đọc từng điểm, nếu chẵn thì cộng. Số phép tính tỉ lệ với n."
+ }
+]

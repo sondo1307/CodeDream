@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử X = 2 và X = 3: số may mắn nhỏ nhất chia hết là gì? Rồi thử một X mà không có đáp án nào. Chương trình em in -1 đúng như đề bài không, và in kết quả mỗi bộ dữ liệu trên một dòng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Số có tới 18 chữ số, mà kiểu số nguyên 64 bit có dấu chứa tối đa khoảng 9,2 × 10^18, vừa đủ cho 18 chữ số nhưng phép nhân hoặc cộng thêm có thể gần ngưỡng. Quan trọng hơn: \"nhỏ nhất\" nghĩa là ít chữ số nhất trước, rồi mới so từ điển (6 trước 8). Em kiểm tra thứ tự duyệt và kiểu dữ liệu nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quay lui sinh ứng viên bằng cách chọn từng vị trí một. Ví dụ bài khác: liệt kê mật khẩu 3 ký tự chỉ gồm A và B: chọn ký tự đầu, rồi gọi đệ quy chọn ký tự tiếp, được AAA, AAB, ABA, ... Thứ tự thử các lựa chọn quyết định thứ tự sinh kết quả. Với bài của em, \"nhỏ nhất\" so hai số khác độ dài thế nào, và cách sinh của em có đảm bảo điều đó không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Có đến 2^18 (khoảng 5 × 10^5) số may mắn nhiều nhất cho một X, và tối đa 20 bộ dữ liệu. Nếu em thử mọi số từ 1 đến 10^18 thì tốn bao nhiêu phép? Cách nào thì chỉ còn khoảng vài triệu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em thử từng bội của X hoặc từng số cho tới 10^18 thì chắc chắn quá chậm. Chỗ đáng nghi là việc duyệt không dựa vào cấu trúc: số may mắn chỉ có hai lựa chọn mỗi chữ số. Em thử tính 2^1 + 2^2 + ... + 2^18 xem có bao nhiêu ứng viên thôi, và nghĩ xem có cần thử hết không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **cắt nhánh / bỏ trạng thái trùng** giúp quay lui nhanh hơn. Ví dụ tìm đường trong mê cung: nếu đã đi tới một ô rồi thì lần sau tới lại ô đó không cần đi tiếp nữa, vì mọi đường đi từ ô đó đã thử. Em nghĩ xem trong bài của em, có những ứng viên nào thật ra \"giống nhau\" về điều mình cần kiểm tra (chia hết cho X) để bỏ bớt không?"
+ }
+]

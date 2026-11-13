@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với \"ab<<c\": chữ c được chèn vào đâu, kết quả là gì? Thử thêm một chuỗi bắt đầu bằng `-` hoặc `<` khi chưa có ký tự nào. Chương trình của em có bị lỗi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem lại: phím `-` xóa ký tự **ngay trước con trỏ**, không phải ký tự cuối chuỗi; `<` ở đầu dòng và `>` ở cuối dòng thì không làm gì; ký tự gõ khi con trỏ ở giữa thì **chèn vào**, không ghi đè. Em kiểm tra từng trường hợp này trong code chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "**Ngăn xếp** (stack) rất hợp với thao tác 'xóa cái vừa thêm'. Ví dụ bài khác: gõ chuỗi 'ab#c##d', mỗi '#' xóa ký tự vừa gõ: đẩy a, b vào; '#' lấy b ra; đẩy c; hai '#' lấy c rồi a ra; đẩy d; kết quả là 'd'. Bài của em khó hơn vì con trỏ di chuyển được. Em nghĩ xem có cách nào để mọi thao tác vẫn chỉ diễn ra ở 'đỉnh' của ngăn xếp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 10^6 ký tự. Nếu mỗi lần chèn hoặc xóa ở giữa em phải dịch cả phần phía sau thì tổng cộng có thể bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chèn hoặc xóa ở giữa một chuỗi/mảng làm dịch cả phần sau, mất khoảng độ dài chuỗi phép mỗi lần, tổng cỡ 10^12. Nối hoặc cắt chuỗi lặp đi lặp lại cũng tương tự. Em kiểm tra cách lưu văn bản của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Cần cấu trúc mà thêm/bớt tại chỗ đang thao tác chỉ tốn một phép. **Ngăn xếp** làm được điều đó ở đỉnh của nó: như chồng đĩa, chỉ lấy hay đặt ở trên cùng mà không đĩa nào bên dưới phải dịch chuyển. Em nghĩ xem có thể bố trí văn bản sao cho vị trí con trỏ luôn nằm ở 'đỉnh' của cấu trúc như vậy không?"
+ }
+]

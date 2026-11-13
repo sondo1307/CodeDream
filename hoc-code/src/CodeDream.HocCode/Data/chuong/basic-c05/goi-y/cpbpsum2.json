@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử truy vấn l = r và truy vấn lấy cả dãy từ 1 đến n. Với dãy 3 phần tử, tổng đúng là gì? Code em in ra có khớp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Với n, a[i] tới 10^9 và 10^5 phần tử, tổng có thể lên tới khoảng 10^14, em đã dùng kiểu 64 bit chưa? Ngoài ra, khi l = 1 em có xử lý đúng không (không có phần tử thứ 0)? Đề chỉ nói l, r ≤ n, em đã chú ý trường hợp l lớn hơn r chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tổng cộng dồn giúp trả lời tổng đoạn thật nhanh. Ví dụ tiền tiết kiệm mỗi ngày 5, 3, 8, 2, tổng cộng dồn là 5, 8, 16, 18. Tổng từ ngày 2 đến ngày 4 bằng 18 trừ 5 = 13. Em thử viết tổng cộng dồn cho dãy của đề nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n, q đều tới 10^5, nếu mỗi truy vấn em cộng từng phần tử từ l đến r thì trong trường hợp xấu nhất có khoảng bao nhiêu phép cộng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có thể em cộng lại từng phần tử từ l đến r cho mỗi truy vấn (khoảng 10^5 × 10^5 = 10^10 phép). Ngoài ra, đọc dữ liệu hoặc in kết quả từng dòng với cách chậm cũng làm tốn thời gian. Em xem phần nào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Có thể tính trước một bảng một lần để mỗi truy vấn chỉ mất vài phép tính. Ví dụ như bảng cộng dồn tiền tiết kiệm trên: mỗi câu hỏi 'từ ngày x đến ngày y tiết kiệm bao nhiêu' chỉ cần lấy hai số trong bảng. Em thử xây một bảng như vậy cho bài này nhé!"
+ }
+]

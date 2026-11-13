@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1, n = 2 và n = 307 bằng tay. Bỏ chữ số tận cùng của 307 ra số mấy, có phải nguyên tố không? Còn số 1 có tính là nguyên tố không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra: số 1 không phải số nguyên tố, và phải kiểm tra tất cả các số tạo ra khi bỏ dần chữ số tận cùng, cho tới khi chỉ còn chữ số đầu tiên. Số tạo thành có thể có chữ số 0 ở giữa. Ngoài ra, kiểm tra nguyên tố nên xử lý đúng với 2."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Để kiểm tra nguyên tố chỉ cần thử chia đến căn bậc hai. Ví dụ số 91 trông giống nguyên tố nhưng 91 = 7 × 13, và ta chỉ cần thử đến 9 vì 10 × 10 = 100 > 91. Em thử kiểm tra tính nguyên tố cho 51, 53, 87 nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^9. Nếu em thử chia từ 2 đến n - 1 để kiểm tra nguyên tố thì tối đa bao nhiêu phép chia?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là việc kiểm tra nguyên tố bằng cách thử chia cho mọi số đến n - 1 (khoảng 10^9 phép) và lặp lại cho mỗi số bị bỏ chữ số. Có cần thử đến n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chỉ cần thử đến căn bậc hai của số cần kiểm tra. Ví dụ kiểm tra 97: thử 2, 3, 5, 7 (vì 10 × 10 > 97) là đủ, không cần thử đến 96. Với 10^9 chỉ cần khoảng 31623 phép thử. Em thử áp dụng nhé!"
+ }
+]

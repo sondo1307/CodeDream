@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 và m = 1, rồi n = 3, m = 1: 2^3 + 3^1 bằng bao nhiêu và chữ số đầu là gì? Em tự tính tay trước rồi so với kết quả của chương trình xem có khớp không."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Với n và m đến 200, 2^200 và 3^200 có hàng chục đến hơn một trăm chữ số, vượt xa khả năng của kiểu số nguyên 64 bit và cả kiểu số thực (số thực chỉ giữ chính xác khoảng 15 chữ số). Nếu em dùng các kiểu đó thì chữ số đầu có thể sai. Em kiểm tra xem kiểu dữ liệu em dùng có chứa đủ chính xác không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi số quá lớn so với kiểu có sẵn, ta có thể dùng **số lớn (big integer)** của ngôn ngữ, hoặc tự lưu số dưới dạng danh sách các chữ số rồi cộng/nhân từng chữ số có nhớ, giống phép tính cột ở lớp 3. Ví dụ tính 99 × 99 theo cột để thấy các số nhớ. Em chọn cách nào phù hợp với ngôn ngữ của em?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n, m ≤ 200 thì có bao nhiêu phép nhân khi em tính lũy thừa bằng cách nhân liên tiếp? Số đó nhỏ hay lớn? Chương trình của em có vòng lặp nào có thể chạy mãi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Tính lũy thừa chỉ cần vài trăm phép nhân, nên nếu chương trình quá chậm hoặc không dừng thì thường do vòng lặp có điều kiện sai (ví dụ biến đếm không tăng) hoặc do em đang tính theo cách rất tốn kém. Em kiểm tra các vòng lặp xem có tăng biến đúng và kết thúc đúng không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi số rất lớn thì cách tính cũng phải thông minh hơn chỉ nhìn vào cuối số. Ví dụ: muốn biết chữ số cuối của 7^100 ta có thể tính từng bước và chỉ giữ lại chữ số cuối; nhưng với **chữ số đầu**, ta phải giữ lại toàn bộ số hoặc ít nhất đủ nhiều chữ số đầu. Em nghĩ vì sao giữ chữ số cuối thì không đủ ở bài này?"
+ }
+]

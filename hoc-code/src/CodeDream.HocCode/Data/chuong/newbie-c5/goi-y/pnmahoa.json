@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử các từ \"aa\", \"ba\" và \"a\": từ nào hợp lệ? Chữ cái bằng nhau liền kề có hợp lệ không? Từ chỉ có một chữ cái thì sao? Và em đã đọc đủ n từ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều kiện hợp lệ là các chữ cái **tăng nghiêm ngặt** từ trái sang phải, bằng nhau cũng không được. Ngoài ra số thứ tự sắp xếp theo độ dài từ trước (từ 1 chữ, rồi 2 chữ, ...) sau đó mới theo thứ tự từ điển. Em kiểm tra xem code có so sánh chặt và đếm số thứ tự đúng thứ tự này không."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Để tìm vị trí của một phần tử trong danh sách xếp theo quy luật, ta có thể **đếm xem có bao nhiêu phần tử đứng trước**, hoặc lập danh sách đầy đủ rồi tra. Ví dụ: các số có hai chữ số tăng dần: 12, 13, ..., 19, 23, ...: số 23 đứng sau tất cả các số bắt đầu bằng 1. Em thử nghĩ cách nào phù hợp với bài này."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Có tới 10^5 truy vấn. Nếu với mỗi từ em lại liệt kê các từ hợp lệ từ đầu để tìm số thứ tự thì số phép làm là bao nhiêu? Tổng số từ hợp lệ khoảng 83681."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Liệt kê lại toàn bộ từ hợp lệ cho mỗi truy vấn là khoảng 10^5 × 83681 phép, quá chậm. Điều đáng nghi là em đang làm lại những việc giống nhau cho mỗi truy vấn. Em nghĩ có thể chuẩn bị gì một lần trước khi đọc các truy vấn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **tính trước một lần, tra nhiều lần**. Ví dụ: có hàng nghìn câu hỏi \"điểm của học sinh có mã X là bao nhiêu\", ta lập bảng mã – điểm một lần ngay từ đầu, sau đó mỗi câu hỏi chỉ việc tra bảng chứ không tính lại. Em nghĩ xem ở bài này có thứ gì giống nhau cho mọi truy vấn mà có thể chuẩn bị sẵn không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 3 và dãy -3, 1, 0. Tính C = 2·a1 + 4·a2 + 6·a3 rồi chia dư cho 10^9 + 7. C âm thì kết quả chia dư phải là số không âm nào? Chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng ngờ: tổng C có thể rất lớn (cỡ 10^16 với n = 10^5 và |a_i| tới 10^6), vượt xa kiểu số nguyên 32 bit; và khi tổng âm, phép chia dư ở nhiều ngôn ngữ cho kết quả âm, trong khi kết quả chia dư cần là số không âm. Em kiểm tra cả hai chỗ này trong code nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với phép chia dư, kết quả đúng cho một số âm cần được \"đưa về\" khoảng không âm. Ví dụ: -7 chia dư cho 5 có thể ra -2 trong một số ngôn ngữ, nhưng nếu muốn kết quả từ 0 đến 4 thì phải cộng thêm 5 để được 3. Ngoài ra, em đọc từng số của dãy và cộng dần, không cần lưu hết cả dãy."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Mỗi số a_i chỉ cần xử lý một lần để cộng vào tổng. Em đếm xem chương trình có lặp lại việc tính nào cho từng phần tử không, hay tính hệ số 2i bằng cách cộng dần từ đầu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là cách em tính hệ số 2·i: nếu với mỗi phần tử em lại cộng dần từ 2 lên đến 2i (một vòng lặp bên trong một vòng lặp), tổng số phép là khoảng n² = 10^10, không kịp. Em xem code có vòng lặp nào nằm trong vòng lặp đọc dãy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tránh tính lại từ đầu những gì có thể tính ngay. Ví dụ bài khác: in tổng 1 + 2 + ... + i cho mọi i từ 1 đến 100000. Nếu mỗi lần cộng lại từ 1 thì quá chậm, nhưng giữ tổng cũ rồi cộng thêm i thì mỗi bước chỉ một phép. Em xem trong bài của em, mỗi phần tử có cần tính lại gì từ đầu không?"
+ }
+]

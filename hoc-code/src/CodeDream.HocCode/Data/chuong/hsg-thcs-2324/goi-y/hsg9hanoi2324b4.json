@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử lưới 1×1 và lưới 1×3 (một hàng), với x khác nhau. Robot phải đi những ô nào, và đáp án là bao nhiêu? Em có tính cả ô xuất phát (1,1) và ô đích (N,M) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều dễ sai: ô xuất phát (1,1) và ô đích (N,M) cũng được tính nếu giá trị của chúng chia K dư x. Robot được đi cả **chéo**, nên đường đi không giống bài chỉ đi phải/xuống. Ngoài ra có thể không ô nào có số dư bằng x, khi đó đáp án là 0. Em kiểm tra xem code đã xét đủ ba hướng đi và trường hợp không có ô nào thỏa mãn chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bài tìm 'nhiều nhất' theo từng bước đi thường giải bằng cách ghi lại kết quả tốt nhất tại mỗi vị trí, dựa vào các vị trí có thể đi tới nó. Ví dụ khác: leo cầu thang 10 bậc, mỗi bước leo 1 hoặc 2 bậc, một số bậc có đồng xu; số xu nhiều nhất khi đứng ở bậc i dựa vào kết quả ở bậc i − 1 và i − 2. Em thử nghĩ: ở bài của em, một ô có thể được tới từ những ô nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N, M ≤ 1000 và Q ≤ 10^5. Nếu với mỗi thử thách em lại chạy lại việc duyệt cả lưới thì có khoảng bao nhiêu phép? Em ước lượng xem."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm đáng nghi nhất: với mỗi trong Q thử thách lại duyệt toàn bộ N×M ô (cỡ 10^11 phép). Em để ý: với một giá trị x, phần lớn các ô không liên quan, và nhiều thử thách có thể hỏi trùng x. Em thử nghĩ xem phần việc nào đang bị làm đi làm lại?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Gom theo nhóm để chuẩn bị một lần: ví dụ có 10^5 câu hỏi \"lớp nào có bao nhiêu bạn cao trên 1m50\", ta không đếm lại cho từng câu hỏi mà đếm sẵn cho từng lớp rồi tra bảng (hoặc dùng bảng băm) khi được hỏi. Em thử nghĩ: có thể tính sẵn đáp án cho mỗi số dư có xuất hiện trong lưới không?"
+ }
+]

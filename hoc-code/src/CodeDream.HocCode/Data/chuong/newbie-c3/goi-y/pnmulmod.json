@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử a = b, a = 1, c = 1 (phần dư của mọi số khi chia cho 1 là bao nhiêu?), và a, b lớn như 10^5 với c lớn. Kết quả em in có đúng không? Tích tất cả các số từ a tới b có thể lớn cỡ nào, có vượt kiểu số nguyên không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là **độ lớn của tích**: tích các số tới 10^5 có hàng trăm nghìn chữ số, kiểu số nguyên thường không chứa nổi. Ngoài ra, ngay cả một số nhỏ hơn c (tới 10^9) nhân với một số tới 10^5 cũng đã vượt 32 bit. Và c có thể bằng 1. Em kiểm tra kiểu biến và thời điểm em lấy số dư nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép lấy dư có tính chất rất hay: nhiều khi chỉ cần nhớ phần dư thay vì cả con số. Ví dụ bây giờ là 9 giờ, hỏi 100 giờ nữa là mấy giờ: không cần đếm 100 giờ, chỉ cần biết 100 chia 24 dư 4, nên là 13 giờ. Phép cộng giữ được số dư như vậy. Em thử tự kiểm tra với vài số nhỏ xem phép **nhân** có tính chất tương tự không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "b tới 10^5, nên vòng lặp từ a tới b chỉ tối đa 10^5 lần, rất nhanh. Nếu quá thời gian, em kiểm tra: có tính cả tích khổng lồ trước khi lấy dư không, hoặc vòng lặp có quên tăng biến không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm là nhân dồn cả tích rất lớn (số có hàng trăm nghìn chữ số) rồi mới lấy dư, mỗi phép nhân sẽ rất tốn. Hoặc vòng lặp quên tăng biến nên không dừng. Em xem có cách giữ số luôn nhỏ không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi con số trung gian lớn dần, mỗi phép tính sẽ chậm dần. Ví dụ muốn biết 1000 năm nữa ngày này rơi vào thứ mấy: thay vì cộng ra tổng số ngày khổng lồ, mỗi năm ta chỉ giữ lại số dư khi chia cho 7, nên con số luôn nhỏ hơn 7. Em nghĩ xem có thể giữ con số trong bài của em luôn nhỏ như vậy không?"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "cpbhaoi5000",
+ "tieuDe": "HAOI 5000",
+ "moTaNgan": "Thể thức của cuộc thi tin học HAOI mỗi năm lại được thay đổi để không làm thí sinh cảm thấy nhàm chán. Đến …",
+ "nhomTuoi": "",
+ "deBai": "Thể thức của cuộc thi tin học HAOI mỗi năm lại được thay đổi để không làm thí sinh cảm thấy nhàm chán. Đến lần thứ 5000, cuộc thi lại được xây dựng theo một phong cách khác hẳn.\n\nPhòng thi là một khu có dạng hình tròn với N máy tính đặt cách đều nhau. Máy thứ 1 được đặt giữa máy thứ N và máy thứ 2, máy thứ 2 được đặt giữa máy thứ 1 và máy thứ 3, cứ như vậy đến máy thứ N thì được đặt giữa máy N − 1 và máy thứ 1. Khoảng cách giữa 2 máy tính được định nghĩa là khoảng cách để đi từ máy này đến máy kia (tính theo đường ngắn hơn). Nói cách khác, khoảng cách giữa hai máy u và v là min(|u − v|, N − |u − v|).\n\nCó K thí sinh tham gia cuộc thi này và có thể có nhiều thí sinh cùng thi trên một máy. Giám thị đang cần tìm một vị trí máy tính để có thể bao quát phòng thi tốt nhất, là vị trí mà tổng khoảng cách của nó đến các máy đang thi là nhỏ nhất (nếu có một máy tính có nhiều thí sinh cùng dự thi thì khoảng cách đến máy đó phải được tính nhiều lần).\n\n### Đầu vào\n\n- Dòng đầu tiên là hai số nguyên dương N và K (1 ≤ N ≤ 10^6; 1 ≤ K ≤ 1000) lần lượt là tổng số máy tính có trong phòng thi và số thí sinh đang dự thi;\n- Dòng tiếp theo ghi K số nguyên trong khoảng [1, N] mô tả số hiệu máy tính của K thí sinh.\n\n### Đầu ra\n\nGồm duy nhất một số là số hiệu của máy tính có vị trí tốt nhất.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "6 4\n1 2 5 5\n",
+   "mongDoi": "5\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 20,
+ "doKho": 2,
+ "maGoc": "CPBHAOI5000",
+ "soSanh": "token"
+}

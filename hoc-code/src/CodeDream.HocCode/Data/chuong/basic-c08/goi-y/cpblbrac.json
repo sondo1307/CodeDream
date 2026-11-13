@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 và n = 2 bằng tay. Em liệt kê được bao nhiêu cách, và chương trình của em in ra có đúng số cách và đúng thứ tự không? Dấu '(' có đứng trước ')' trong đáp án mong đợi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là điều kiện cho phép đặt từng loại ngoặc ở mỗi bước: nếu điều kiện quá lỏng sẽ in ra dãy sai, quá chặt sẽ thiếu cách. Ngoài ra thứ tự in phải khớp đáp án mong đợi (thứ tự từ điển với '(' đứng trước ')'). Em kiểm tra điều kiện và thứ tự thử các lựa chọn nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với bài 'liệt kê tất cả cách' ta dùng đệ quy (quay lui): tại mỗi vị trí thử từng lựa chọn hợp lệ rồi đi tiếp, xong thì quay lại thử lựa chọn khác. Ví dụ: liệt kê các xâu gồm n chữ 0 và 1 không có hai số 1 liền nhau: tại mỗi vị trí đặt 0, hoặc đặt 1 nếu ký tự trước không phải 1. Em thử nghĩ lựa chọn và điều kiện hợp lệ ở bài này."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n ≤ 10, em đếm xem chương trình có thử mọi xâu gồm 2n ký tự (mỗi chỗ 2 lựa chọn) không? Số xâu đó là bao nhiêu, và bao nhiêu trong đó thật sự đúng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em sinh ra tất cả 2^(2n) xâu rồi mới lọc xâu đúng, với n = 10 là hơn một triệu xâu, mỗi xâu còn phải kiểm tra, khá chậm nhất là ở ngôn ngữ chậm. Em xem có đang làm vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Cách nhanh hơn là 'cắt tỉa': chỉ đi tiếp khi lựa chọn vẫn có khả năng thành dãy đúng, không sinh ra những nhánh chắc chắn sai. Ví dụ: sinh mật khẩu 3 ký tự không có hai ký tự giống nhau liền kề, ta bỏ ngay nhánh vừa tạo cặp giống nhau. Em thử nghĩ khi nào nên dừng nhánh ở bài này."
+ }
+]

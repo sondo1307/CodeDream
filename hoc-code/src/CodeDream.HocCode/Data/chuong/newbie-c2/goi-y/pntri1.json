@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử ba cạnh 1, 2, 3 và 4, 4, 9 bằng tay: ba cạnh bằng 1, 2, 3 có tạo được tam giác thật không (có bị 'dẹt' không)? Code em in YES hay NO?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: điều kiện của em có xét đủ mọi khả năng không (cạnh dài nhất có thể là a, b hoặc c), và trường hợp \"dẹt\" khi bằng nhau đã xử lý đúng chưa? Ngoài ra cạnh tới 10^9 nên tổng hai cạnh có thể vượt kiểu số nguyên 32 bit. Em kiểm tra từng điểm nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Kiểu số nguyên 32 bit chỉ chứa được tới khoảng 2,1 tỉ. Ví dụ khác: cộng 1 500 000 000 + 1 000 000 000 trong kiểu 32 bit thì kết quả bị tràn, có thể thành số âm, nên mọi phép so sánh sau đó đều sai. Khi các số có thể tới 10^9, tổng của hai số cần kiểu số nguyên 64 bit như long long / long. Em thử với a = b = c = 1000000000 xem chương trình in gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài chỉ có ba số a, b, c trên một dòng. Em kiểm tra xem chương trình có đang chờ nhập thêm dữ liệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình không dừng, có thể em đọc mỗi số bằng một lần đọc cả dòng, nên chờ dòng sau mãi. Em xem lại cách đọc ba số trên cùng một dòng nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ba số cách nhau bởi dấu cách trên cùng một dòng thì đọc cả dòng một lần rồi tách ra. Ví dụ dòng '2 7 9' đọc một lần được ba số. Đọc từng dòng ba lần sẽ chờ mãi. Em thử đối chiếu với code nhé!"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 10**: có số nào thỏa mãn không? Rồi nghĩ tới số 13: hoán vị chữ số cho ra 31, và 31 có là số nguyên tố khác 13 không? Chương trình của em in 0 trong trường hợp nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra các điểm sau: **n tới 10^15** nên cần kiểu số nguyên 64 bit như long long; X phải từ 10 trở lên (loại số một chữ số); phép hoán vị phải **khác X** và không được tính hoán vị bắt đầu bằng chữ số 0 là số hợp lệ nếu em kiểm tra sai. Cuối cùng, nếu không có số nào thì in 0, còn có thì in mỗi số một dòng."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Số Fibonacci tăng rất nhanh: F1 = 1, F2 = 1, F3 = 2, F4 = 3, 5, 8, 13... Ví dụ để tìm các số Fibonacci không vượt quá 100, ta chỉ cần sinh dần: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, rồi dừng. Em nghĩ có bao nhiêu số Fibonacci không vượt quá 10^15, nhiều hay ít?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^15, em thử ước lượng: nếu kiểm tra từng số từ 10 đến n xem có phải số nguyên tố và Fibonacci không thì cần bao nhiêu phép tính? Con số đó có chấp nhận được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là duyệt từng số X từ 10 đến n (có thể tới 10^15). Ngoài ra kiểm tra số nguyên tố bằng cách thử chia hết cho mọi số tới X cũng rất chậm. Em xem code mình đang duyệt cái gì, và có cách nào chỉ xét ít số hơn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì duyệt mọi số, hãy duyệt trên tập nhỏ hơn rất nhiều: các số có tính chất đặc biệt. Ví dụ: tìm các số chính phương không quá 10^12 chỉ cần xét 1^2, 2^2, ... tới 10^6 chứ không duyệt hết 10^12 số. Em có thể sinh ra riêng loại số đặc biệt nào trong bài này, và kiểm tra số nguyên tố thế nào cho nhanh khi số lớn?"
+ }
+]

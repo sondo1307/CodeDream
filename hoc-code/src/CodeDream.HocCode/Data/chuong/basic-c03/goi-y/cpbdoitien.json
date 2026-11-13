@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với các mệnh giá 1, 3, 4 và S = 6: có những cách đổi nào, cách nào ít đồng nhất? Rồi thử mệnh giá cho không theo thứ tự như 2 5 1 với S = 13: chương trình in đúng chỉ số của từng mệnh giá theo thứ tự trong đầu vào chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là cách chọn mệnh giá và chuyển sang mệnh giá nhỏ hơn khi còn dư. Ngoài ra mệnh giá trong đầu vào không theo thứ tự (và có thể có giá trị trùng nhau), nên cần để ý chỉ số ban đầu khi in ra. Em đã xử lý chỉ số và thứ tự xét các mệnh giá chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ý tưởng tham lam là ở mỗi bước chọn thứ 'lợi nhất' ngay lúc đó. Ví dụ khác: cần đạt ít nhất 20 điểm bằng ít bài tập nhất, các bài có điểm 9, 3, 7, 5 và mỗi bài chỉ làm một lần: chọn bài 9, rồi 7, rồi 5 là đủ 21 điểm với 3 bài. Em xem thứ tự chọn của mình đã ưu tiên đúng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "S có thể tới 10^9. Nếu em trừ từng đồng một mỗi lần, vòng lặp chạy bao nhiêu lần ở trường hợp mệnh giá 1 chỉ có mỗi cái? Em thấy có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là chỗ mỗi lần chỉ trừ đúng một đồng rồi lặp lại, nên với S lớn số vòng lặp rất nhiều. Em kiểm tra xem có thể xử lý nhiều đồng cùng mệnh giá chỉ trong một bước không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi muốn lấy nhiều lần cùng một thứ, thay vì lặp từng lần ta dùng phép chia lấy phần nguyên và phép chia lấy dư. Ví dụ: có 23 viên kẹo, mỗi hộp 5 viên, ta biết ngay được 4 hộp và dư 3 viên mà không cần đếm từng viên. Em thử áp dụng ý này."
+ }
+]

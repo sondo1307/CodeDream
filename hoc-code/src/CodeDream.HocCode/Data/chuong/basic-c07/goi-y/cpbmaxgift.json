@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với các giá cả 4 4 9 và ví tiền x = 8: hai món khác nhau là hai **vị trí** khác nhau, có thể cùng giá. Tổng lớn nhất không vượt 8 là bao nhiêu? Em thử thêm trường hợp x = 2 và chương trình có chạy đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chú ý hai điểm: hai món phải là hai mặt hàng khác nhau (không được chọn một món hai lần dù giá nhân đôi vừa tiền), và tổng có thể lên tới 2×10^9, vượt quá số nguyên 32 bit, em kiểm tra kiểu dữ liệu nhé. Ngoài ra em có thể chỉ cần xét các cặp có tổng không vượt x."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Sắp xếp giúp ta **loại bớt** những khả năng không cần xét. Ví dụ tìm phần tử chung của hai danh sách đã sắp xếp 1 3 5 8 và 2 3 8 9: đặt một mốc ở đầu mỗi danh sách, mốc nào đang nhỏ hơn thì tiến lên, bằng nhau thì ghi nhận. Mỗi mốc chỉ đi một chiều nên rất nhanh. Em nghĩ xem sau khi sắp xếp giá, ý \"hai mốc chỉ đi một chiều\" dùng thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em thử mọi cặp (i, j) bằng hai vòng lặp lồng nhau thì tổng số phép tính khoảng bao nhiêu? Máy làm tốt được cỡ bao nhiêu phép trong một giây?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau trên n = 10^5 cho khoảng 5×10^9 cặp, quá chậm. Em xem có cách nào để với mỗi món chỉ cần tìm nhanh món còn lại phù hợp, thay vì thử mọi món không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Sau khi sắp xếp, ta có thể dùng **tìm kiếm nhị phân** hoặc **hai con trỏ**. Ví dụ tra một từ trong từ điển xếp theo ABC: mở giữa quyển, từ cần tìm đứng trước hay sau thì bỏ nửa kia, chỉ vài chục lần mở là thấy. Sắp xếp tốn cỡ n log n phép, mỗi lần tra cỡ log n. Em ước lượng tổng số phép cho bài này nếu làm theo hướng đó?"
+ }
+]

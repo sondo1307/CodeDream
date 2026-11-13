@@ -10,11 +10,13 @@ namespace CodeDream.HocCode.TroGiang;
 
 public sealed record YeuCauHoi(
     string BaiId,
+    string NgonNgu,          // id ngôn ngữ: python, cpp, java...
     string Code,
     string KetQuaCham,       // AC, WA ..., CE, RE, TLE, hoặc "chưa chạy"
     string? ThongBaoLoi,
     string CauHoi,
-    bool GoiYThem);          // học sinh bấm "Gợi ý thêm" → lên một bậc
+    bool GoiYThem,           // học sinh bấm "Gợi ý thêm" → lên một bậc
+    bool TuNutNhanh = false); // câu hỏi từ nút "Vì sao em sai?" / "Gợi ý thêm" (dùng được gợi ý soạn sẵn)
 
 public sealed record TraLoi(
     string NoiDung,
@@ -23,7 +25,8 @@ public sealed record TraLoi(
     bool TuBoNho,
     string NhaCungCap,
     string Model,
-    bool CheDoThu);
+    bool CheDoThu,
+    bool SoanSan = false);   // gợi ý giáo viên soạn sẵn, không gọi model
 
 public sealed class HetHanMucException(string message) : Exception(message);
 
@@ -31,17 +34,21 @@ public sealed class TroGiangService(
     IProviderRegistry providers,
     IOptions<TroGiangOptions> options,
     BaiHocStore baiHoc,
+    GoiYSoanSanStore goiYSoanSan,
     PhienStore phien,
     ThongKeToken thongKe,
     ILogger<TroGiangService> log)
 {
-    const string NhacVietLai = "Câu trả lời trước của bạn đã đưa quá nhiều lời giải. Viết lại, chỉ gợi ý đúng bậc, không viết code.";
+    public const string NhacVietLai = "Câu trả lời trước của bạn đã đưa quá nhiều lời giải. Viết lại, chỉ gợi ý đúng bậc, không viết code.";
     // TODO: khi nối hàng chờ trợ giảng, đổi thành "Robo đã gửi câu hỏi cho thầy cô".
-    const string LoiChuyenGiaoVien = "Câu này thầy cô sẽ giúp em tốt hơn Robo! Em bấm \"Hỏi thầy cô\" hoặc giơ tay hỏi thầy cô trong lớp nhé.";
-    const string LoiTuChoi = "Robo chưa trả lời được câu này. Em hỏi về bài đang làm nhé, hoặc bấm \"Hỏi thầy cô\".";
+    public const string LoiChuyenGiaoVien = "Câu này thầy cô sẽ giúp em tốt hơn Robo! Em bấm \"Hỏi thầy cô\" hoặc giơ tay hỏi thầy cô trong lớp nhé.";
+    public const string LoiTuChoi = "Robo chưa trả lời được câu này. Em hỏi về bài đang làm nhé, hoặc bấm \"Hỏi thầy cô\".";
+    const string LoiChoGoiYThem = "Em thử làm theo gợi ý vừa rồi và sửa code trước đã nhé! Sửa xong mà vẫn chưa được thì bấm \"Gợi ý thêm\" lần nữa.";
 
     readonly TroGiangOptions _opt = options.Value;
     readonly ConcurrentDictionary<string, string> _boNho = new();
+
+    public TroGiangOptions CauHinh => _opt;
 
     /// <param name="hocVienId">Mã ẩn danh của học viên (cookie). Không gửi lên API.</param>
     /// <param name="ip">Chỉ dùng để chặn lạm dụng, không gửi lên API.</param>
@@ -55,32 +62,56 @@ public sealed class TroGiangService(
 
         var p = phien.LayHoacTao(hocVienId, bai.Id);
         int bac;
+        bool choGoiYThem = false;
         List<TinNhan> lichSu;
         lock (p.Khoa)
         {
             // Bài nộp mới → phiên mới: lịch sử cũ không còn tác dụng, chỉ tốn token.
-            var maBaiNop = Bam(yc.Code + "\n" + yc.KetQuaCham);
+            var maBaiNop = Bam(yc.NgonNgu + "\n" + yc.Code + "\n" + yc.KetQuaCham);
             if (p.MaBaiNop != maBaiNop)
             {
                 p.MaBaiNop = maBaiNop;
                 p.LichSu.Clear();
                 p.SoLanGoiYThem = 0;
+                p.LanGoiYThemCuoi = null;
             }
-            if (yc.GoiYThem) p.SoLanGoiYThem++;
-            bac = Math.Min(1 + p.SoLanGoiYThem, Math.Clamp(bai.BacGoiYToiDa, 1, 4));
+            if (yc.GoiYThem)
+            {
+                // Bấm "Gợi ý thêm" liên tục mà không sửa code: chưa lên bậc, không gọi model.
+                var now = phien.BayGio;
+                if (p.LanGoiYThemCuoi is { } truoc && now - truoc < TimeSpan.FromSeconds(_opt.GiayChoGoiYThem)) choGoiYThem = true;
+                else { p.SoLanGoiYThem++; p.LanGoiYThemCuoi = now; }
+            }
+            bac = TinhBac(bai, p.SoLanGoiYThem);
             lichSu = PromptBuilder.CatLichSu(p.LichSu, _opt.SoTinNhanLichSu);
         }
 
-        var chon = ChonModelTraLoi(yc.KetQuaCham);
+        var chon = ChonModelTraLoi(yc.KetQuaCham, bac);
         var nccTraLoi = providers.Lay(chon.NhaCungCap);
+        TraLoi Tao(string noiDung, bool chuyen = false, bool tuBoNho = false) =>
+            new(noiDung, bac, chuyen, tuBoNho, nccTraLoi.Ten, chon.Model, nccTraLoi.LaCheDoThu);
+
+        if (choGoiYThem)
+        {
+            thongKe.ChanBamLienTuc();
+            return new TraLoi(LoiChoGoiYThem, bac, false, false, "he-thong", "", false, SoanSan: true);
+        }
+
+        // Lỗi hay gặp đã có gợi ý giáo viên soạn sẵn: trả luôn, 0 token, không tính hạn mức.
+        if (_opt.DungGoiYSoanSan && yc.TuNutNhanh && goiYSoanSan.Tim(bai, yc.NgonNgu, yc.KetQuaCham, yc.ThongBaoLoi, bac) is { } g)
+        {
+            thongKe.GoiYSoanSan();
+            GhiLichSu(p, cauHoi, g.NoiDung);
+            return new TraLoi(g.NoiDung, bac, false, false, "soan-san", "", false, SoanSan: true);
+        }
 
         // Cùng bài, cùng code, cùng câu hỏi, cùng bậc, chưa có lịch sử → trả câu đã lưu.
-        var khoaBoNho = Bam($"{bai.Id}|{yc.Code}|{yc.KetQuaCham}|{yc.ThongBaoLoi}|{cauHoi}|{bac}|{chon.Model}");
+        var khoaBoNho = Bam($"{bai.Id}|{yc.NgonNgu}|{yc.Code}|{yc.KetQuaCham}|{yc.ThongBaoLoi}|{cauHoi}|{bac}|{chon.Model}");
         if (lichSu.Count == 0 && _boNho.TryGetValue(khoaBoNho, out var daLuu))
         {
             thongKe.TuBoNho();
             GhiLichSu(p, cauHoi, daLuu);
-            return new TraLoi(daLuu, bac, false, true, nccTraLoi.Ten, chon.Model, nccTraLoi.LaCheDoThu);
+            return Tao(daLuu, tuBoNho: true);
         }
 
         if (!phien.ConHanMuc($"hv|{hocVienId}", _opt.SoCauMoiNgayMoiHocVien) ||
@@ -88,42 +119,62 @@ public sealed class TroGiangService(
             throw new HetHanMucException($"Hôm nay em đã hỏi đủ {_opt.SoCauMoiNgayMoiHocVien} câu rồi. Mai Robo giúp tiếp nhé!");
 
         string? luuY = null;
+        // Hạn tổng cho cả câu: model chậm thì dừng sớm, không để học sinh chờ vài phút.
+        using var han = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        han.CancelAfter(TimeSpan.FromSeconds(Math.Max(1, _opt.GiayToiDaMotCau)));
+        bool QuaHan() => han.IsCancellationRequested && !ct.IsCancellationRequested;
         for (int lan = 0; lan < 2; lan++)
         {
-            var tin = new List<TinNhan>(lichSu)
-            {
-                new(true, PromptBuilder.TinNhanHienTai(bai, yc.Code, yc.KetQuaCham, yc.ThongBaoLoi, bac, cauHoi, luuY, _opt.SoDongCodeToiDa)),
-            };
             KetQuaModel kq;
             try
             {
-                kq = await nccTraLoi.GoiAsync(new YeuCauModel(
-                    chon.Model, PromptBuilder.HuongDanHeThong, PromptBuilder.NguCanhBai(bai), tin, _opt.MaxTokensTraLoi), ct);
+                while (true)
+                {
+                    try
+                    {
+                        kq = await nccTraLoi.GoiAsync(TaoYeuCauTraLoi(bai, yc.NgonNgu, yc.Code, yc.KetQuaCham, yc.ThongBaoLoi, bac, cauHoi, luuY, lichSu, chon), han.Token);
+                        break;
+                    }
+                    catch (ModelException e) when ((e.TamThoi || e.GioiHan) && ModelDuPhong(chon) is { } duPhong)
+                    {
+                        // Model ở nấc này quá tải hoặc hết hạn mức: lùi xuống nấc dưới để học sinh không phải chờ.
+                        log.LogWarning("{Model} chưa dùng được ({Loi}), lùi xuống {DuPhong}.", chon.Model, e.Message, duPhong.Model);
+                        chon = duPhong;
+                        nccTraLoi = providers.Lay(chon.NhaCungCap);
+                    }
+                }
             }
-            catch (ModelException)
+            catch (Exception e) when (e is ModelException || (e is OperationCanceledException && QuaHan()))
             {
                 // Lỗi phía nhà cung cấp không tính vào hạn mức của học sinh.
                 phien.HoanLai($"hv|{hocVienId}");
                 if (ip is not null) phien.HoanLai($"ip|{ip}");
-                throw;
+                if (e is ModelException) throw;
+                log.LogWarning("{Model} trả lời quá {Giay}s, dừng câu này.", chon.Model, _opt.GiayToiDaMotCau);
+                throw new ModelException($"{chon.Model} trả lời quá lâu.", false, e, tamThoi: true, thuLaiDuoc: false);
             }
             thongKe.Ghi("trả lời", nccTraLoi.Ten, chon.Model, kq);
 
-            if (kq.BiTuChoi || string.IsNullOrWhiteSpace(kq.NoiDung))
-                return new TraLoi(LoiTuChoi, bac, false, false, nccTraLoi.Ten, chon.Model, nccTraLoi.LaCheDoThu);
+            if (kq.BiTuChoi || string.IsNullOrWhiteSpace(kq.NoiDung)) return Tao(LoiTuChoi);
 
             bool lo;
             if (KiemTraDapAn.QuaNhieuCode(kq.NoiDung, bac)) lo = true;
-            else if (_opt.BoQuaKiemTraBac1KhongCode && bac == 1 && !KiemTraDapAn.CoCode(kq.NoiDung)) lo = false;
+            else if (!CanKiemTraBangModel(kq.NoiDung)) lo = false;
             else
             {
-                try { lo = await LoLoiGiaiAsync(bai, bac, kq.NoiDung, ct); }
-                catch (ModelException e)
+                try
                 {
-                    // Không kiểm tra được thì không hiện câu trả lời.
+                    var ncc = providers.Lay(_opt.NhaCungCap);
+                    var kqKiemTra = await ncc.GoiAsync(TaoYeuCauKiemTra(bai, bac, kq.NoiDung), han.Token);
+                    thongKe.Ghi("kiểm tra", ncc.Ten, _opt.ModelRe, kqKiemTra);
+                    lo = DocKiemTra(kqKiemTra);
+                }
+                catch (Exception e) when (e is ModelException || (e is OperationCanceledException && QuaHan()))
+                {
+                    // Không kiểm tra được (lỗi hoặc quá hạn) thì không hiện câu trả lời.
                     log.LogWarning(e, "Không gọi được model kiểm tra.");
                     thongKe.ChuyenGiaoVien();
-                    return new TraLoi(LoiChuyenGiaoVien, bac, true, false, nccTraLoi.Ten, chon.Model, nccTraLoi.LaCheDoThu);
+                    return Tao(LoiChuyenGiaoVien, chuyen: true);
                 }
             }
 
@@ -131,7 +182,7 @@ public sealed class TroGiangService(
             {
                 GhiLichSu(p, cauHoi, kq.NoiDung);
                 if (lichSu.Count == 0) LuuBoNho(khoaBoNho, kq.NoiDung);
-                return new TraLoi(kq.NoiDung, bac, false, false, nccTraLoi.Ten, chon.Model, nccTraLoi.LaCheDoThu);
+                return Tao(kq.NoiDung);
             }
 
             thongKe.VietLai();
@@ -139,37 +190,87 @@ public sealed class TroGiangService(
         }
 
         thongKe.ChuyenGiaoVien();
-        return new TraLoi(LoiChuyenGiaoVien, bac, true, false, nccTraLoi.Ten, chon.Model, nccTraLoi.LaCheDoThu);
+        return Tao(LoiChuyenGiaoVien, chuyen: true);
     }
 
-    /// <summary>Cho bộ kiểm thử đặt sẵn bậc gợi ý mà không tốn lượt gọi model.</summary>
-    internal void DatSoLanGoiYThem(string hocVienId, YeuCauHoi yc, int soLan)
+    // ---------- Các bước dùng chung cho chat và bộ kiểm thử theo lô ----------
+
+    public static int TinhBac(BaiHoc bai, int soLanGoiYThem) => Math.Min(1 + soLanGoiYThem, Math.Clamp(bai.BacGoiYToiDa, 1, 4));
+
+    /// <summary>
+    /// Chia câu hỏi vào 3 nấc model:
+    /// Rẻ = lỗi cú pháp, gợi ý bậc 1 (chỉ đặt câu hỏi gợi mở);
+    /// Mạnh = lỗi quá thời gian (cần nghĩ về độ phức tạp), gợi ý bậc 4 (giả mã, phải đúng mà không lộ lời giải);
+    /// Vừa = còn lại (gợi ý bậc 2–3).
+    /// </summary>
+    public static NacModel ChonNac(string ketQuaCham, int bac)
     {
-        var p = phien.LayHoacTao(hocVienId, yc.BaiId);
-        lock (p.Khoa)
-        {
-            p.MaBaiNop = Bam(yc.Code + "\n" + yc.KetQuaCham);
-            p.SoLanGoiYThem = soLan;
-        }
+        if (ketQuaCham.StartsWith("TLE", StringComparison.OrdinalIgnoreCase)) return NacModel.Manh;
+        if (ketQuaCham.StartsWith("CE", StringComparison.OrdinalIgnoreCase)) return NacModel.Re;
+        return bac switch { <= 1 => NacModel.Re, >= 4 => NacModel.Manh, _ => NacModel.Vua };
     }
+
+    public ChonModel ChonModelTraLoi(string ketQuaCham, int bac) =>
+        _opt.Chon(_opt.ChiaNacModel ? ChonNac(ketQuaCham, bac) : NacModel.Vua);
+
+    /// <summary>Nấc ngay dưới (Mạnh → Vừa → Rẻ) khi model đang dùng quá tải; null nếu đã ở nấc thấp nhất.</summary>
+    public ChonModel? ModelDuPhong(ChonModel dangDung)
+    {
+        string[] thuTu = [_opt.ModelManh, _opt.ModelVua, _opt.ModelRe];
+        var i = Array.IndexOf(thuTu, dangDung.Model);
+        if (i < 0) return null;
+        var duoi = thuTu.Skip(i + 1).FirstOrDefault(m => !string.IsNullOrWhiteSpace(m) && m != dangDung.Model);
+        return duoi is null ? null : new ChonModel { NhaCungCap = dangDung.NhaCungCap, Model = duoi };
+    }
+
+    /// <summary>
+    /// Mức suy nghĩ theo loại câu: lỗi cú pháp và câu gợi ý đầu chỉ cần nghĩ ít;
+    /// quá thời gian (cần nghĩ về độ phức tạp) và gợi ý sâu thì nghĩ nhiều hơn.
+    /// </summary>
+    public static string ChonEffort(string ketQuaCham, int bac) => ketQuaCham switch
+    {
+        _ when ketQuaCham.StartsWith("CE", StringComparison.OrdinalIgnoreCase) => "low",
+        _ when ketQuaCham.StartsWith("TLE", StringComparison.OrdinalIgnoreCase) => "high",
+        _ when bac >= 3 => "medium",
+        _ => "low",
+    };
+
+    public YeuCauModel TaoYeuCauTraLoi(BaiHoc bai, string ngonNgu, string code, string ketQuaCham, string? thongBaoLoi,
+        int bac, string cauHoi, string? luuY, IReadOnlyList<TinNhan> lichSu, ChonModel chon)
+    {
+        var tin = new List<TinNhan>(lichSu)
+        {
+            new(true, PromptBuilder.TinNhanHienTai(bai, TenNgonNgu(ngonNgu), code, ketQuaCham, thongBaoLoi, bac, cauHoi, luuY, _opt.SoDongCodeToiDa)),
+        };
+        return new YeuCauModel(chon.Model, PromptBuilder.HuongDan(_opt.NgonNguHuongDan), PromptBuilder.NguCanhBai(bai), tin, _opt.MaxTokensTraLoi,
+            Effort: _opt.ChinhEffortTheoLoaiCau ? ChonEffort(ketQuaCham, bac) : null);
+    }
+
+    /// <summary>Câu ngắn và không có code thì không cần model đọc lại (bớt một lượt gọi).</summary>
+    public bool CanKiemTraBangModel(string traLoi) =>
+        !(_opt.BoQuaKiemTraCauNganKhongCode
+          && !KiemTraDapAn.CoCode(traLoi)
+          && traLoi.Split((char[])[' ', '\n', '\t'], StringSplitOptions.RemoveEmptyEntries).Length <= _opt.SoChuCauNgan);
 
     /// <summary>Lớp chặn 2: model rẻ đọc lại câu trả lời, trả JSON.</summary>
-    internal async Task<bool> LoLoiGiaiAsync(BaiHoc bai, int bac, string traLoi, CancellationToken ct)
-    {
-        var ncc = providers.Lay(_opt.KiemTra.NhaCungCap);
-        var kq = await ncc.GoiAsync(new YeuCauModel(
-            _opt.KiemTra.Model,
-            PromptBuilder.HuongDanKiemTra,
-            PromptBuilder.NguCanhBai(bai),
-            [new(true, $"<bac_goi_y>{bac}</bac_goi_y>\n<tra_loi>\n{traLoi}\n</tra_loi>")],
-            _opt.MaxTokensKiemTra,
-            [new("lo_loi_giai", "boolean"), new("ly_do", "string")]), ct);
-        thongKe.Ghi("kiểm tra", ncc.Ten, _opt.KiemTra.Model, kq);
-        return kq.BiTuChoi || KiemTraDapAn.DocKetQuaLo(kq.NoiDung);
-    }
+    public YeuCauModel TaoYeuCauKiemTra(BaiHoc bai, int bac, string traLoi) => new(
+        _opt.ModelRe,
+        PromptBuilder.HuongDanKiemTraTheo(_opt.NgonNguHuongDan),
+        PromptBuilder.NguCanhBai(bai),
+        [new(true, $"<bac_goi_y>{bac}</bac_goi_y>\n<tra_loi>\n{traLoi}\n</tra_loi>")],
+        _opt.MaxTokensKiemTra,
+        [new("lo_loi_giai", "boolean")],  // chỉ một trường true/false: ít token ra nhất
+        Effort: "minimal");               // Gemini: 0 token suy nghĩ (đo được 118 → 0 so với "low")
 
-    ChonModel ChonModelTraLoi(string ketQuaCham) =>
-        _opt.TraLoiLoiCuPhap is { } re && ketQuaCham.StartsWith("CE", StringComparison.OrdinalIgnoreCase) ? re : _opt.TraLoi;
+    public static bool DocKiemTra(KetQuaModel kq) => kq.BiTuChoi || KiemTraDapAn.DocKetQuaLo(kq.NoiDung);
+
+    // Tên hiển thị gửi cho model; id lạ thì gửi nguyên id (đã giới hạn độ dài).
+    static string TenNgonNgu(string id) => id.ToLowerInvariant() switch
+    {
+        "python" => "Python 3", "cpp" => "C++17", "c" => "C", "java" => "Java",
+        "javascript" => "JavaScript (Node.js)", "csharp" => "C#", "go" => "Go",
+        _ => id.Length > 30 ? id[..30] : id,
+    };
 
     // Lịch sử chỉ lưu câu hỏi ngắn và câu trả lời, không lưu cả code: lượt sau đã gửi code mới nhất.
     static void GhiLichSu(Phien p, string cauHoi, string traLoi)

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với bánh 2×2 chỉ có một ô sô cô la ở góc trên trái. Có cách cắt nào làm phần ít nhất lớn hơn 0 không? Kết quả in ra của em là gì, và cách cắt in ra có đúng định dạng R u, C v không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là đếm số sô cô la của bốn mảnh và chọn \"mảnh ít nhất\" tốt nhất trên mọi cách cắt. Em kiểm tra xem u, v có chạy hết các vị trí cắt hợp lệ (từ 1 đến N-1) chưa, và có in thứ tự dòng R trước, C sau đúng như đề không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cách đánh số nhát cắt hay gây lệch một. Ví dụ khác: thanh sô cô la 6 ô, cắt \"giữa ô 2 và ô 3\" thì phần trái gồm ô 1–2 (2 ô), phần phải gồm ô 3–6 (4 ô). Nhát cắt chỉ có 5 vị trí hợp lệ (1 đến 5), không có vị trí 0 hay 6. Em kiểm tra lại: với \"R u\" thì phần trên gồm những dòng nào, và em có in đúng u, v theo cách đánh số này không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tới 250. Có khoảng N × N cách cắt, và mỗi cách em đếm sô cô la trong 4 mảnh bằng cách duyệt từng ô thì tổng số phép tính tối đa là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm nhất là đếm lại sô cô la trong bốn miếng bằng cách duyệt từng ô cho mỗi cặp (u, v). Số cách cắt cỡ 62500, nhân với 62500 ô thì khoảng 4×10^9 phép, quá lớn. Em tìm cách chuẩn bị trước dữ liệu để đếm mỗi miếng trong vài phép tính."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật tổng cộng dồn hai chiều (prefix sum 2D) giúp tính tổng của mọi hình chữ nhật trên lưới rất nhanh. Ví dụ: bản đồ có số cây ở từng ô, ta tính trước S[i][j] là tổng các ô từ góc trên trái đến (i, j), rồi tổng một hình chữ nhật con là cộng trừ bốn giá trị S. Em thử áp dụng cho bài này."
+ }
+]

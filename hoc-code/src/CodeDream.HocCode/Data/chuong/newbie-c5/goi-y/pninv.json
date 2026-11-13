@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy đã tăng dần như 1 2 3, dãy giảm dần 3 2 1 và dãy có số bằng nhau như 2 2. Có bao nhiêu cặp nghịch thế? Chú ý dấu bằng thì có tính không (đề viết a[i] > a[j])?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm dễ sai: cặp nghịch thế cần **a[i] lớn hơn hẳn** a[j] (hai số bằng nhau không tính) và i đứng trước j. Em kiểm tra xem code có dùng ≥ thay vì >, có đếm cả cặp (j, i) ngược thứ tự, hoặc đếm một cặp hai lần không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trong một hàng 5 bạn, đếm số cặp bạn **cùng chiều cao**. Ta ghép mỗi bạn với từng bạn đứng **sau** mình: bạn 1 với bạn 2, 3, 4, 5; bạn 2 với bạn 3, 4, 5;... nên mỗi cặp chỉ xét đúng một lần. Nếu ghép mỗi bạn với tất cả các bạn thì mỗi cặp bị đếm hai lần. Cách ghép cặp trong code của em giống kiểu nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n ≤ 1000. Nếu em xét mọi cặp (i, j) thì có khoảng bao nhiêu cặp? Có kịp trong thời gian không? Nếu chạy mãi, em kiểm tra điều kiện dừng của hai vòng lặp."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bài này n ≤ 1000 nên số cặp (i, j) với i < j chỉ khoảng 500 000, chạy rất nhanh. Nếu chương trình chạy mãi, có thể hai vòng lặp lồng nhau dùng chung một biến, hoặc có biến không tăng. Em kiểm tra thử với n = 1 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hai vòng lặp lồng nhau cần hai biến khác nhau và vòng trong thường bắt đầu từ sau biến của vòng ngoài. Ví dụ đếm mọi cặp trong 4 phần tử: i = 1 ghép với j = 2, 3, 4; i = 2 ghép với j = 3, 4;... Em kiểm tra biến và điều kiện dừng của code nhé."
+ }
+]

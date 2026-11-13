@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: túi chứa M = 8, hai đồ vật (nặng 3, giá trị 4) và (nặng 2, giá trị 2). Em chọn mỗi đồ mấy lần, tổng giá trị bao nhiêu? Sau khi lấy xong món em ưu tiên, phần sức chứa còn thừa có bị bỏ phí không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: (1) tổng giá trị có thể tới 10^5 × 10^5 = 10^10, vượt kiểu 32 bit; (2) nếu em so sánh các đồ vật bằng phép chia số thực, kết quả có thể lệch khi hai giá trị rất gần nhau; (3) n dòng K[i] phải theo đúng thứ tự đồ vật trong đề (đồ không chọn in 0), và tổng trọng lượng đã chọn không được vượt M. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tham lam là mỗi bước chọn thứ \"có lợi nhất\" theo một tiêu chí, nhưng phải chọn đúng tiêu chí. Ví dụ bài xem được nhiều phim nhất trong một ngày: chọn phim ngắn nhất trước nghe hợp lý nhưng sai, chọn phim kết thúc sớm nhất mới đúng. Muốn kiểm tra tiêu chí, hãy thử vài phản ví dụ nhỏ. Em thử so sánh hai đồ vật theo giá trị, theo trọng lượng, rồi tìm tiêu chí công bằng hơn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với M = 10^5 và đồ vật nặng 1, một món có thể được chọn tới 10^5 lần. Nếu thử mọi cách kết hợp số lần chọn của n = 1000 món thì có bao nhiêu khả năng? Còn nếu mỗi lần chỉ bỏ thêm 1 món vào túi rồi lại tìm món tốt nhất thì tốn bao nhiêu bước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là: thử mọi tổ hợp số lần chọn bằng đệ quy, hoặc mỗi lần bỏ thêm một món vào túi lại duyệt cả n món để tìm món tốt nhất. Em kiểm tra xem số lần lặp của code có cỡ M nhân n trở lên không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: trả 1300 nghìn bằng ít tờ tiền nhất với các mệnh giá 500, 200, 100. Thay vì lấy từng tờ một, ta xét các mệnh giá từ lớn đến nhỏ và dùng phép chia để lấy ngay số tờ tối đa: 2 tờ 500, 1 tờ 200, 1 tờ 100. Mỗi mệnh giá chỉ xét một lần sau khi sắp xếp. Bài của em có thể \"lấy một lúc nhiều món\" như vậy không?"
+ }
+]

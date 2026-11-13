@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với i = j, và với đoạn lấy từ đầu chuỗi (i = 1) hay đến cuối chuỗi (j là độ dài chuỗi). Chuỗi thay đổi thế nào? Các ký tự được đánh số từ 1, em đã đổi sang vị trí đếm của ngôn ngữ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hay sai: vị trí đếm từ 1 nhưng ngôn ngữ đếm từ 0 nên dễ lệch một ký tự; ghép ba phần của chuỗi sai thứ tự (đoạn được chuyển, phần trước đoạn, phần sau đoạn); hoặc quên giữ lại phần sau. Em thử một yêu cầu với chuỗi ngắn bằng tay xem sao nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cắt chuỗi theo vị trí rất dễ lệch một ký tự. Ví dụ khác: đổi ngày \"25/12/2024\" thành \"2024-12-25\": ngày là ký tự thứ 1–2, tháng là 4–5, năm là 7–10 (đếm từ 1). Trong ngôn ngữ đếm từ 0, ký tự thứ 4 nằm ở vị trí 3, và nhiều lệnh cắt không lấy vị trí cuối. Em thử in riêng đoạn em cắt được với chuỗi \"hello\", vị trí 2 đến 3 (phải là \"el\") xem có đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 1000 và n tới 100. Mỗi yêu cầu em xử lý mất bao nhiêu thao tác? Có vòng lặp nào chạy mãi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Mỗi yêu cầu cắt ghép chuỗi mất khoảng 1000 bước, 100 yêu cầu chỉ khoảng 10^5 bước nên rất nhanh. Nếu chương trình bị chậm thì em xem có vòng lặp chạy mãi hoặc đọc nhiều dòng hơn đề cho không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với dữ liệu nhỏ thì cách làm trực tiếp là đủ. Ví dụ 100 lần cắt ghép chuỗi 1000 ký tự cần khoảng 100 nghìn thao tác, máy tính làm trong tích tắc. Lỗi chạy mãi thường do vòng lặp có điều kiện dừng sai hay đọc không đủ dữ liệu. Em xem số lần đọc dòng của mình nhé?"
+ }
+]

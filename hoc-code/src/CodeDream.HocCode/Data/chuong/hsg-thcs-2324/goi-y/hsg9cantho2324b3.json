@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với thư chỉ có một từ, ví dụ 2 theo sau là một chữ. Chữ đầu tiên của kết quả có được viết hoa không? Giữa các từ có đúng một dấu cách, và cuối dòng không có dấu cách thừa chứ?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các lỗi hay gặp: quên viết hoa chữ cái đầu tiên của toàn bức thư (kể cả khi từ đó bị đảo ngược), đảo ngược sai (đảo cả chữ số), in thừa dấu cách ở cuối, hoặc coi chữ số 1 và 2 là một phần của từ. Em xem lại những chỗ đó nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi phải làm nhiều thao tác trên một chuỗi, **thứ tự** thao tác làm thay đổi kết quả. Ví dụ khác: với chữ \"abc\", nếu đảo ngược trước rồi viết hoa chữ đầu thì được \"Cba\", còn viết hoa trước rồi đảo thì được \"cbA\". Đề yêu cầu chữ cái đầu tiên của bức thư **sau khi giải mã** được viết hoa. Em kiểm tra code của em làm các bước theo thứ tự nào, thử với thư \"2ihc1ab\" nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu mỗi lần xử lý một từ em lại sao chép lại cả chuỗi lớn, thì tổng thao tác là bao nhiêu? Em đã kiểm tra vòng lặp có dừng đúng ở cuối chuỗi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em xem phần nối chuỗi: nếu cứ nối thêm vào chuỗi kết quả bằng cách tạo chuỗi mới mỗi lần trong vòng lặp lớn, hoặc mỗi từ đều quét lại từ đầu chuỗi, thì có thể thành n^2 = 10^10 thao tác. Hãy xem vòng lặp có chạy một lượt duy nhất không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Duyệt chuỗi một lượt từ trái sang phải, thu từng từ vào danh sách rồi ghép lại một lần cuối. Ví dụ tách các số trong \"12,5,8\" bằng cách đọc từng ký tự và cắt mỗi khi gặp dấu phẩy. Mỗi ký tự chỉ được xem đúng một lần, tổng khoảng n bước. Em thử viết ra các bước cho chuỗi đó nhé?"
+ }
+]

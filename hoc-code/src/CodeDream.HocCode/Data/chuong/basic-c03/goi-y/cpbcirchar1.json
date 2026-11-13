@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với N = 1 và với chuỗi toàn một ký tự giống nhau như AAA. Chương trình in ra bao nhiêu dòng? Em đã đếm đúng số dãy cần in là đúng N dòng, kể cả khi các dãy trùng nhau chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có vài chỗ dễ sai: không nối vòng tròn đúng cách (dãy cuối cần ghép phần đầu), loại bỏ các dãy trùng nhau trong khi đề yêu cầu in đủ N dãy, so sánh thứ tự từ điển sai (chữ hoa/chữ thường), hoặc đọc chuỗi mà bỏ sót ký tự. Em kiểm tra cách tạo N dãy trước nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Thứ tự từ điển so sánh **từng ký tự từ trái sang phải**, ký tự đầu tiên khác nhau quyết định, chứ không phải độ dài. Ví dụ ba chuỗi `ba`, `abc`, `b` xếp đúng là `abc`, `b`, `ba`: `b` đứng trước `ba` vì nó là phần đầu của `ba`. Ngoài ra chữ hoa và chữ thường có mã khác nhau nên không được trộn lẫn tùy ý. Em thử tự xếp ba chuỗi `DE`, `D`, `CZ` rồi so với cách code của em xếp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "N tối đa 1000 và mỗi dãy dài N. Tổng số ký tự phải tạo và so sánh khoảng bao nhiêu? Em đã tính chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em xem có dùng cách sắp xếp chậm (như sắp xếp nổi bọt viết tay) hay cứ ghép chuỗi lặp đi lặp lại trong vòng lặp lồng nhau không? Với 1000 dãy dài 1000, các thao tác thừa sẽ cộng dồn rất nhiều."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Sắp xếp chuỗi: các ngôn ngữ đều có sẵn cách sắp xếp danh sách chuỗi theo thứ tự từ điển rất nhanh (khoảng n*log n lần so sánh). Ví dụ sắp xếp danh sách \"mèo\", \"chó\", \"gà\" cho ra \"chó\", \"gà\", \"mèo\". Em thử dùng cách sắp xếp có sẵn thay vì tự viết nhé?"
+ }
+]

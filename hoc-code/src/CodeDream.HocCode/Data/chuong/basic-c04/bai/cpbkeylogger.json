@@ -1,0 +1,24 @@
+{
+ "id": "cpbkeylogger",
+ "tieuDe": "Key logger",
+ "moTaNgan": "Bạn là một hacker tài năng và đã dùng Keylogger để đột nhập vào máy cô Ngát, thu được dãy phím cô đã bấm kh…",
+ "nhomTuoi": "",
+ "deBai": "Bạn là một hacker tài năng và đã dùng Keylogger để đột nhập vào máy cô Ngát, thu được dãy phím cô đã bấm khi soạn đề contest. Cô Ngát đã dùng phím sang trái, sang phải và phím Backspace để xóa kí tự. Nhiệm vụ của bạn là viết chương trình giải mã dãy kí tự thu được để có được đề contest. Đề bài sẽ chứa ít nhất một kí tự.\n\n### Đầu vào\nMột dòng chứa xâu ký tự có độ dài không quá 10^6 thu được từ chương trình Keylogger, gồm các kí tự có ý nghĩa như sau:\n\n- Kí tự `-` biểu diễn phím Backspace: kí tự ở đằng trước con trỏ (nếu có) bị xóa;\n- Kí tự `<` biểu diễn phím sang trái: con trỏ sang trái 1 kí tự, nếu có thể;\n- Kí tự `>` biểu diễn phím sang phải: con trỏ sang phải 1 kí tự, nếu có thể;\n- Các kí tự khác là các chữ cái tiếng Anh (in hoa, in thường) hoặc chữ số. Nếu con trỏ không ở cuối dòng, và cô Ngát gõ các kí tự kiểu này, kí tự đó được \"chèn\" vào và các kí tự ở đằng sau con trỏ di chuyển sang phải một vị trí.\n\n### Đầu ra\nGồm một dòng duy nhất chứa một xâu là đề bài.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "<<Cd<o>>ed-Dea<<r>>m\n",
+   "mongDoi": "CodeDream\n"
+  },
+  {
+   "dauVao": "wheree-yourdreamcome<<<<s>>>>true\n",
+   "mongDoi": "whereyourdreamscometrue\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "CPBKEYLOGGER",
+ "soSanh": "token"
+}

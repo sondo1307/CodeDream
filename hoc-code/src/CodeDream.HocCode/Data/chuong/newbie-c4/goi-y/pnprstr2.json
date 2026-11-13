@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chuỗi \"ab\" và chuỗi \"abc\". Các chuỗi con in ra theo thứ tự nào, có bao nhiêu chuỗi? Có phải \"ac\" là chuỗi con không (chuỗi con phải liên tiếp)? Em liệt kê tay rồi so với code."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: chuỗi con phải là các ký tự **liên tiếp**, không phải mọi tổ hợp. Ngoài ra thứ tự in cũng quan trọng: đề liệt kê theo vị trí bắt đầu rồi độ dài tăng dần. Em kiểm tra xem code có in thiếu chuỗi dài nhất (cả chuỗi), hoặc chuỗi chỉ một ký tự, và mỗi chuỗi một dòng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một vòng lặp nằm trong vòng lặp khác, giá trị bắt đầu của vòng trong có thể phụ thuộc vòng ngoài. Ví dụ khác: in tam giác sao, dòng 1 có 1 sao, dòng 2 có 2 sao, dòng 3 có 3 sao; số sao mỗi dòng phụ thuộc số thứ tự dòng. Với bài của em, em đã xác định rõ mỗi chuỗi con được quyết định bởi những gì, và khi cắt chuỗi thì vị trí cuối có được lấy hay không chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tối đa 255, nên số chuỗi con khoảng 255×256/2 ≈ 32 000. Nếu máy chạy mãi, hãy kiểm tra các vòng lặp: biến có tăng không, điều kiện dừng có đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n = 255 chỉ có khoảng 32 000 chuỗi con, rất nhanh. Nếu chương trình chạy quá lâu, có thể vòng lặp lồng nhau dùng chung biến, hoặc điều kiện không bao giờ sai. Em thử chạy với chuỗi 1 ký tự xem có dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hai vòng lặp lồng nhau cần hai biến riêng. Ví dụ in mọi cặp (i, j) với i < j trong 1..3: vòng ngoài cho i, vòng trong cho j chạy từ i+1. Nếu dùng chung biến thì vòng lặp có thể chạy mãi. Em xem lại các biến và điều kiện dừng của code."
+ }
+]

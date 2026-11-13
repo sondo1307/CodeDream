@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử các dãy như `)(` và `(()` và `())(`. Chương trình của em in gì với từng dãy? Cuối dãy, số ngoặc mở chưa đóng phải bằng bao nhiêu, và ở giữa dãy có lúc nào số ngoặc đóng nhiều hơn mở không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là chỉ so sánh số lượng ngoặc mở và ngoặc đóng bằng nhau ở cuối. Dãy như `)(` có số lượng bằng nhau nhưng vẫn sai, vì tại một thời điểm ngoặc đóng xuất hiện khi chưa có ngoặc mở nào chờ. Ngoài ra, em kiểm tra lại việc đọc N dòng và dãy rỗng nữa nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: kiểm tra các thẻ đóng mở như `<b><i></i></b>`. Mỗi thẻ đóng phải khớp với thẻ mở **gần nhất còn chưa đóng**, nên ta giữ các thẻ đang mở trong một ngăn xếp; `<b><i></b></i>` sai vì `</b>` gặp `<i>` ở đỉnh. Cuối cùng ngăn xếp phải rỗng. Em nghĩ xem với chỉ một loại ngoặc, cần nhớ những gì về các ngoặc đang mở?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Tổng độ dài các dãy tới 10^6. Nếu mỗi lần em xóa một cặp ngoặc kề nhau rồi dựng lại cả chuỗi, thì tối đa cần bao nhiêu lần xóa và mỗi lần mất bao nhiêu phép? Tổng cộng là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm là cách xóa lặp đi lặp lại các cặp `()` khỏi chuỗi cho tới khi hết, vì mỗi lần xóa phải duyệt hoặc sao chép lại cả chuỗi. Với chuỗi dài 10^6 thì rất nhiều. Em xem có cách chỉ duyệt chuỗi một lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: xóa liên tục các cặp chữ giống nhau kề nhau trong `abbaca`, kết quả là `ca`. Xóa rồi dựng lại chuỗi nhiều lần rất chậm; dùng ngăn xếp thì đọc từng chữ, giống chữ ở đỉnh thì bỏ đỉnh, khác thì đặt vào. Mỗi chữ vào và ra nhiều nhất một lần nên chỉ cần một lượt. Em xem bài của em có thể duyệt chuỗi đúng một lượt như vậy không?"
+ }
+]

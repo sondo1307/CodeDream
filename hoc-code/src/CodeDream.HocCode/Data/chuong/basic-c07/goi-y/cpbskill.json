@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử trường hợp m = 0 (không có điểm cấp độ) và trường hợp m đủ để nâng mọi kỹ năng lên tối đa. Lực chiến lúc đó là bao nhiêu? Code của em có đúng khi cf hoặc cm bằng 0 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ dễ sai: (1) m tới 10^15 và lực chiến lớn nên cần kiểu số nguyên 64 bit; (2) khi tất cả kỹ năng đều tối đa thì min cũng là A, đừng quên cộng cả hai phần; (3) dồn điểm để nâng một vài kỹ năng lên tối đa có thể tốt hơn hoặc kém hơn nâng đáy lên, tùy cf và cm. Em đã xét các khả năng đó chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ý tưởng chung khi hai mục tiêu tranh nhau một nguồn tài nguyên: cố định lựa chọn cho một mục tiêu, dùng phần còn lại tối ưu mục tiêu kia, thử hết rồi lấy kết quả tốt nhất. Ví dụ bài khác: có 100 nghìn để mua vé xem phim (30 nghìn một vé) và bỏng ngô; thử mua 0, 1, 2, 3 vé, mỗi lần xem tiền còn lại mua được bao nhiêu bỏng. Trong bài của em, hai mục tiêu tranh nhau điểm cấp độ là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5, m tới 10^15. Nếu với mỗi cách chọn số kỹ năng đạt tối đa, em lại tính lại cả phần nâng đáy bằng cách tăng từng điểm một, thì tổng số phép là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm thường là tăng từng điểm cấp độ một (m tới 10^15 thì không thể), hoặc với mỗi phương án lại duyệt lại toàn bộ dãy để tính chi phí, thành cỡ n² phép. Em kiểm tra xem code có phần nào lặp lại công việc đã làm ở phương án trước không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tổng cộng dồn trên dãy đã sắp xếp giúp tính nhanh tổng một đoạn, kết hợp tìm kiếm nhị phân để tìm vị trí. Ví dụ bài khác: giá các món hàng đã sắp tăng 2, 3, 7, 10 có tổng cộng dồn 2, 5, 12, 22; muốn biết 13 nghìn mua được nhiều nhất mấy món, ta tìm nhị phân vị trí cuối có tổng cộng dồn ≤ 13, được 3 món. Em nghĩ đại lượng nào trong bài em có thể tính nhanh theo cách này?"
+ }
+]

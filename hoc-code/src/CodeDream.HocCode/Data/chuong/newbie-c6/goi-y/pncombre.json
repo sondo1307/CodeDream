@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử C(5, 1), C(5, 5) và C(5, 6). Kết quả là bao nhiêu mỗi trường hợp? Đề không cấm k > n, vậy với k > n em in gì? Và C(n, k) với n, k lớn thì lớn cỡ nào: em có lấy dư cho 10^9 + 7 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: số rất lớn và chia dư. C(n, k) với n tới 10^5 là số khổng lồ, nên mọi phép tính cần lấy dư cho 10^9 + 7. Ngoài ra, chia dư không cho phép chia thường (phép chia sau khi lấy dư cho kết quả sai). Và k lớn hơn n thì sao? Em soát lại các điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: chia trong số học theo modulo. Ví dụ khác: nếu lấy dư cho 7, thì không thể chia 10 cho 2 theo cách thông thường rồi lấy dư; thay vào đó người ta nhân với 'số nghịch đảo' của 2 theo modulo. Lũy thừa nhanh giúp tính nghịch đảo. Em tìm hiểu ý này giúp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n, k tới 10^5. Nếu em dùng đúng công thức đệ quy trong đề (C(n-1,k-1) + C(n-1,k)) thì có bao nhiêu lời gọi? Con số đó cỡ bao nhiêu với n = 10^5?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm chắc chắn là dùng công thức đệ quy truy hồi thuần túy: số lời gọi tăng theo cấp số nhân (cỡ 2^n), hoặc bảng tam giác Pascal cỡ n × k = 10^10 ô. Em thử nghĩ xem có cách tính trực tiếp chỉ trong khoảng n bước không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tính 3^100000 chia dư 10^9 + 7. Nhân 100000 lần vẫn được, nhưng lũy thừa nhanh (bình phương liên tục: 3^2, 3^4, 3^8, ...) chỉ cần khoảng 17 lần nhân. Khi số chia là số nguyên tố, lũy thừa nhanh còn giúp thay một phép chia bằng phép nhân với \"nghịch đảo modulo\". Em thử nghĩ xem có cách tính C(n, k) bằng công thức khác thay vì gọi đệ quy không?"
+ }
+]

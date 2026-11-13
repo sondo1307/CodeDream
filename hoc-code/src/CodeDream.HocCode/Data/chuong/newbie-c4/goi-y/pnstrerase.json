@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **i = j** (xóa đúng một ký tự), **i = 1** (xóa từ đầu) và **j là vị trí cuối**. Chuỗi kết quả của em có đúng không? Em nhớ vị trí trong đề được đánh số từ 1, còn nhiều ngôn ngữ đếm từ 0."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: (1) vị trí đề bài đánh số từ **1** còn nhiều ngôn ngữ đánh số từ **0**, nên có thể lệch một; (2) ký tự ở vị trí j cũng phải bị xóa (tức là xóa cả hai đầu). Em kiểm tra phần giữ lại ở đầu (trước i) và phần giữ lại ở cuối (sau j) có đủ ký tự chưa, có bị thừa một ký tự không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đếm vị trí từ 1 và từ 0 rất dễ lệch. Ví dụ: hàng ghế đánh số từ 1, từ ghế 3 đến ghế 6 có 6 − 3 + 1 = 4 ghế (tính cả hai đầu), và nếu máy đánh số từ 0 thì \"ghế thứ 3\" nằm ở chỉ số 2. Em kiểm tra trong code: vị trí i và j của đề tương ứng với chỉ số nào, và ký tự ở vị trí j có thật sự bị xóa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi chỉ dài tối đa 1000, nên chương trình rất nhanh. Nếu bị quá thời gian, em kiểm tra xem có vòng lặp nào chạy mãi không? Hoặc đang chờ nhập thêm dữ liệu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chậm với dữ liệu nhỏ thế này thường do vòng lặp xóa từng ký tự không cập nhật vị trí đúng (chuỗi ngắn đi mà vị trí không điều chỉnh) hoặc không dừng, hoặc đọc dữ liệu sai nên chờ mãi. Em kiểm tra điều kiện dừng và cách đọc nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: xóa từng chữ từ vị trí 2 đến 4 của \"abcdef\" bằng vòng lặp: sau khi xóa chữ ở vị trí 2, các chữ phía sau dịch lên, nếu em vẫn tiếp tục ở vị trí 3 thì bỏ qua một chữ và vòng lặp có thể không dừng đúng. Em kiểm tra cách em xử lý vị trí sau mỗi lần xóa nhé?"
+ }
+]

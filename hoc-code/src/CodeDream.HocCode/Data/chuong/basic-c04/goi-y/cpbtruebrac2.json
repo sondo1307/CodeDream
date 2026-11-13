@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy **\"(\"** (chỉ một ngoặc mở), dãy **\")(\"** và dãy **\"([)]\"**. Mỗi dãy đúng hay sai theo đề? Chương trình em in gì với từng dãy? Dãy có nhiều loại ngoặc khác nhau thì em kiểm tra thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem lại việc xử lý khi gặp ngoặc **đóng**: ngoặc đó phải khớp với ngoặc mở **gần nhất chưa đóng** và đúng loại. Em kiểm tra xem code có xử lý trường hợp gặp ngoặc đóng khi chưa có ngoặc mở nào, và trường hợp cuối dãy vẫn còn ngoặc mở chưa được đóng chưa? Chỉ đếm số lượng mở/đóng của từng loại sẽ không đủ."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cấu trúc **ngăn xếp**: cái vào sau ra trước. Ví dụ khác: nút Hoàn tác (Undo) trong trình soạn thảo. Em gõ A, rồi B, rồi C; bấm Undo lần đầu sẽ xóa C (thao tác mới nhất), lần sau xóa B. Nếu bấm Undo khi chưa có thao tác nào thì phải xử lý riêng. Trong bài của em, khi gặp ngoặc đóng thì nó cần khớp với ngoặc nào, và khi kết thúc xâu thì mọi thứ phải ở trạng thái gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Độ dài xâu không được nêu rõ nên có thể rất lớn. Với mỗi ký tự em làm bao nhiêu phép tính? Nếu mỗi lần gặp ngoặc đóng em quét lại toàn bộ xâu hoặc xóa một đoạn của xâu, tổng cộng khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là việc lặp đi lặp lại \"tìm một cặp ngoặc kề nhau rồi xóa nó khỏi xâu\" cho đến khi không còn: mỗi lần xóa là một lần duyệt/cắt xâu, nên tổng có thể là bình phương độ dài. Em nghĩ xem có cách duyệt xâu đúng một lần và nhớ các ngoặc mở đang chờ không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Dùng ngăn xếp, mỗi phần tử chỉ được thêm vào và lấy ra một lần, nên tổng thời gian tỉ lệ với độ dài dữ liệu. Ví dụ khác: nút Quay lại của trình duyệt; mở trang nào thì đẩy vào, bấm Quay lại thì lấy trang trên cùng ra, không cần duyệt lại cả lịch sử. Em thử nghĩ cách đọc xâu đúng một lần, không xóa hay cắt xâu nhé?"
+ }
+]

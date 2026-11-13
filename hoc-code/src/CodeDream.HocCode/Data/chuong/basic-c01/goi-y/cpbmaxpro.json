@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử a = -10^18, b = -10^18, c = 1, M = 7 nhé. Tích lớn nhất của hai số trong ba số này là bao nhiêu chữ số? Kiểu dữ liệu em dùng có chứa nổi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là kiểu số: |a|, |b|, |c| tới 10^18 thì tích hai số có thể tới 10^36, vượt xa 64 bit. Ngoài ra, hai số âm nhân nhau cho số dương lớn, và việc chọn tích lớn nhất cần so sánh trước khi lấy dư vì lấy dư làm đổi thứ tự. Em đã chú ý các điểm này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi số vượt kiểu 64 bit, có vài cách: dùng số nguyên lớn có sẵn (Python, Java BigInteger) hoặc kiểu 128 bit nếu ngôn ngữ có (như __int128 trong C++). Lấy dư từng thừa số trước khi nhân, ví dụ (17 × 23) chia 5 dư 1 bằng (2 × 3) chia 5 dư 1, chỉ an toàn khi M nhỏ: với M tới 10^18, tích hai số dư vẫn tràn 64 bit. Và nhớ so sánh tích thật trước khi lấy dư. Em chọn cách nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này dữ liệu rất nhỏ. Em thử đếm xem chương trình của em cần làm khoảng bao nhiêu phép tính? Nếu có vòng lặp, em có chắc nó sẽ dừng lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chạy quá thời gian ở bài nhỏ như thế này thường do hai chuyện: vòng lặp mà điều kiện dừng không bao giờ sai, hoặc chương trình đứng chờ nhập thêm dữ liệu không có. Em kiểm tra cách đọc bốn số a, b, c, M (đề cho tất cả trên một dòng) xem sao nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp chỉ dừng khi điều kiện của nó trở thành sai. Ví dụ đếm từ 1 đến 5 mà quên tăng biến đếm thì vòng lặp chạy mãi. Em xem lại biến trong điều kiện vòng lặp của mình (nếu có) có thật sự thay đổi sau mỗi lượt không?"
+ }
+]

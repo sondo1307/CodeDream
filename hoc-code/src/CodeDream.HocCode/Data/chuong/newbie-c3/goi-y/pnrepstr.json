@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1 và chuỗi chỉ có một ký tự. Chương trình in ra mấy dòng? Mỗi lần in có xuống dòng không? Chuỗi và số được đọc từ cùng một dòng, em đã tách đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hay sai: in sai số lần (thừa hoặc thiếu một lần), in cùng một dòng thay vì mỗi lần một dòng, hoặc đọc sai khi số và chuỗi nằm cùng dòng. Với vòng lặp đếm từ 0 hay từ 1, cần chú ý điều kiện dừng để đủ n lần. Em đếm thử số dòng in ra cho n = 3 nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Vòng lặp đếm số lần: nếu biến đếm bắt đầu từ 0 thì điều kiện là nhỏ hơn n, nếu bắt đầu từ 1 thì là nhỏ hơn hoặc bằng n. Ví dụ cô phát bánh cho 3 bạn: đếm 0, 1, 2 là 3 bạn; đếm 1, 2, 3 cũng là 3 bạn; nhưng đếm từ 0 đến 3 là 4 bạn, thừa một cái bánh. Em thử kiểm tra điều kiện vòng lặp của mình với n = 2 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tối đa 100. Em kiểm tra vòng lặp có dừng đúng không, và biến đếm có tăng mỗi vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Một lỗi hay gặp là quên tăng biến đếm trong vòng lặp while, nên chương trình chạy mãi và in vô hạn. Em xem biến đếm của mình có thay đổi trong mỗi vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp while cần có phần cập nhật biến điều kiện. Ví dụ in các số từ 1 đến 3: i bắt đầu bằng 1, mỗi vòng in i rồi tăng i thêm 1, dừng khi i lớn hơn 3. Thiếu bước tăng i thì in 1 mãi. Em xem chương trình của mình có bước tương ứng không?"
+ }
+]

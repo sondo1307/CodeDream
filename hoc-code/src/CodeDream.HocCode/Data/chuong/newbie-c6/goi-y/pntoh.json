@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1 và n = 2 xem số bước và thứ tự các bước em in có đúng không? Với n = 2 cần mấy bước, và đĩa nào di chuyển đầu tiên?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **thứ tự các cọc** khi gọi lại chính nó: n − 1 đĩa đi từ cọc nguồn sang cọc trung gian (dùng cọc đích làm trung gian), rồi đĩa lớn nhất sang cọc đích, rồi n − 1 đĩa đi từ cọc trung gian sang cọc đích. Nếu em hoán đổi sai vai trò A, B, C thì thứ tự sai. Em kiểm tra lại không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đệ quy xuất hiện khi 'việc lớn gồm việc nhỏ cùng dạng'. Chẳng hạn tính tổng 1 đến n: tổng(n) = tổng(n − 1) + n, và tổng(1) = 1 là **trường hợp cơ sở**, dừng lại. Em thử nghĩ bài Tháp Hà Nội có việc nhỏ cùng dạng nào, và trường hợp cơ sở nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 15, số bước là 2^15 − 1 = 32767. Nếu chương trình làm nhiều hơn rất nhiều bước, hoặc chạy mãi, em kiểm tra xem hàm đệ quy có trường hợp dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chạy mãi là **thiếu trường hợp dừng** của đệ quy (khi còn 1 đĩa hoặc 0 đĩa), hoặc gọi lại với n thay vì n − 1 nên không bao giờ nhỏ đi. Em kiểm tra xem số đĩa có giảm mỗi lần gọi và có điểm dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mọi hàm đệ quy cần **trường hợp cơ sở** và **bước thu nhỏ**. Ví dụ: đếm ngược từ n về 1: nếu n = 0 thì dừng; ngược lại in n rồi đếm ngược n − 1. Nếu quên n = 0 hoặc gọi lại đúng với n, nó gọi mãi và chương trình bị tràn bộ nhớ. Em xem hàm của em đã đủ hai phần chưa?"
+ }
+]

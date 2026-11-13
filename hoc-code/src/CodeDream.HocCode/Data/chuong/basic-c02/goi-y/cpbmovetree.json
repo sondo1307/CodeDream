@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một bản đồ nhỏ 2 × 2 với t = 2, trong đó cả bốn ô đều là cây loại 5. Cần di chuyển bao nhiêu cây? Rồi thử khi một ô là 0 xem số 0 có bị tính vào hàng cây không."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy chú ý một cây có thể thuộc hàng cây theo **dòng**, hoặc theo **cột**, hoặc cả hai. Nếu em đếm số cây được giữ bằng cách cộng riêng dòng và cột thì sẽ đếm trùng. Ngoài ra ô số 0 không phải cây, nên một dãy các số 0 liên tiếp không được tính là hàng cây. Em kiểm tra hai điểm này trong code nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một đối tượng có thể thoả mãn điều kiện theo nhiều cách, ta dùng **một bảng đánh dấu** thay vì đếm cộng dồn. Ví dụ: đếm học sinh thuộc câu lạc bộ bóng đá hoặc cờ vua; bạn tham gia cả hai nếu đếm hai lần sẽ bị dư. Cách đúng là đánh dấu mỗi bạn một lần rồi mới đếm các dấu. Em áp dụng vào bản đồ vườn thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bản đồ có tối đa 100 × 100 ô. Với mỗi ô, nếu em quét lại toàn bộ dòng và cột của nó thì tổng số phép làm khoảng bao nhiêu? Em tính thử xem có quá lớn không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu với mỗi ô em đều đếm lại các ô liền nhau từ đầu thì cùng một đoạn bị quét đi quét lại nhiều lần. Có cách nào chỉ đi qua mỗi dòng một lần, và mỗi cột một lần, để nhận ra các đoạn dài không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **chia thành các đoạn liên tiếp bằng nhau** khi duyệt một lần. Ví dụ với dãy 7 7 7 2 2 7: ta đi từ trái sang, đếm độ dài mỗi đoạn có cùng giá trị: đoạn 7 dài 3, đoạn 2 dài 2, đoạn 7 dài 1; không cần quay lại. Em thử làm tương tự với từng dòng và từng cột của bài này nhé."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy chỉ có **một phần tử** và dãy có **độ dài chẵn** như 3 7 7 3 (palindrome chẵn). Em đã xét cả palindrome có số phần tử lẻ lẫn chẵn chưa? Đáp án của em với từng dãy là bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Palindrome có thể có độ dài **lẻ** (tâm là một phần tử) hoặc **chẵn** (tâm giữa hai phần tử). Nhiều bạn chỉ xét một loại nên bỏ sót. Em kiểm tra xem code có xét cả hai loại, và có xét lấy đúng các phần tử **liên tiếp** (không phải chọn rải rác) không? Đáp án tối thiểu luôn là 1 vì dãy có ít nhất một phần tử."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi kiểm tra một dãy có đối xứng không, ta so phần tử ở hai đầu tiến dần vào giữa, và lỗi hay gặp là **lệch chỉ số**. Ví dụ khác: hàng 6 chiếc ghế màu đỏ, xanh, vàng, vàng, xanh, đỏ: ghế 1 so với ghế 6, ghế 2 với ghế 5, ghế 3 với ghế 4. Ghế thứ i phải so với ghế thứ mấy (với hàng n ghế)? Nếu số ghế lẻ thì ghế giữa có cần so không? Em kiểm tra phép so trong code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n chỉ tới 100. Nếu em thử mọi đoạn (i, j) rồi kiểm tra đối xứng thì có khoảng bao nhiêu phép tính? Em tính n³ với n = 100 xem là bao nhiêu và có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n ≤ 100, ba vòng lặp lồng nhau (chọn đầu, chọn cuối, kiểm tra) khoảng 10^6 phép tính, vẫn kịp. Nếu bị chậm, em xem có thêm vòng lặp thừa, hoặc vòng lặp không dừng (điều kiện mở rộng sai) không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với n ≤ 100, kể cả cách thử mọi đoạn cũng rất nhanh, nên quá thời gian gần như chắc chắn là do **vòng lặp không dừng** hoặc **chờ nhập**. Ví dụ khác: vòng lặp \"khi i còn nhỏ hơn 10\" mà trong thân vòng lặp quên tăng i (hoặc lỡ gán lại i về 0) thì chạy mãi. Em xem từng vòng lặp của mình: biến nào thay đổi sau mỗi lần lặp để đi tới điều kiện dừng?"
+ }
+]

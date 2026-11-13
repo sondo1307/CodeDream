@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với N = 3, K = 5 và điểm 2 2 2: có thể thưởng cho mấy bạn? Rồi thử khi K = 0 hoặc khi một điểm lớn hơn K nhiều. Kết quả tay có giống chương trình của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: thí sinh có điểm **0** có được nhận thưởng không, khi phần thưởng phải lớn hơn 0? Thứ tự em chọn thí sinh cũng có thể làm số người nhận ít đi. Ngoài ra K và điểm tới 2×10^9, tổng nhiều số có thể vượt giới hạn số nguyên 32 bit. Em kiểm tra kiểu của biến tổng nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tư duy tham lam: mỗi bước chọn thứ giữ lại nhiều cơ hội nhất cho các bước sau. Ví dụ bài khác: xếp các buổi họp vào một phòng, muốn được nhiều buổi nhất thì luôn chọn buổi **kết thúc sớm nhất** trước. Em thử giải thích vì sao chọn như vậy không bao giờ thiệt, rồi nghĩ xem bài của em có một lựa chọn 'không bao giờ thiệt' tương tự không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N tới 3×10^4, em đếm xem chương trình làm bao nhiêu phép. Nếu thử mọi tập con thí sinh, hoặc với mỗi lần chọn lại tìm lại giá trị nhỏ nhất bằng cách duyệt cả dãy thì có bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là thử mọi tập thí sinh (2^N cách) hoặc mỗi lần chọn lại quét toàn bộ để tìm điểm nhỏ nhất, như vậy khoảng N bình phương lần. Em xem code của em có làm vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi cần lần lượt lấy phần tử nhỏ nhất, sắp xếp một lần rồi đi theo thứ tự nhanh hơn nhiều so với tìm lại mỗi lần. Ví dụ bài khác: xếp hàng các bạn theo chiều cao để chụp ảnh: sắp xếp một lần (khoảng N log N phép) rồi gọi từng bạn theo thứ tự, thay vì mỗi lần lại đi tìm bạn thấp nhất (N² phép). Em kiểm tra code có đang tìm lại nhiều lần không?"
+ }
+]

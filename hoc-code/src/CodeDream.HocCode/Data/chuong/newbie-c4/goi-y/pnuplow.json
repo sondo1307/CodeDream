@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với chuỗi **aB1** và **i = 1, j = 3**, rồi **i = j = 2**. Chuỗi sau khi đổi là gì? Các ký tự không phải chữ cái (như số) thì sao? Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **chỉ số**: đề đánh số từ **1**, còn nhiều ngôn ngữ đánh số từ 0 nên dễ lệch một ký tự ở đầu hoặc cuối đoạn. Đoạn đổi gồm cả vị trí i và j, phần còn lại giữ nguyên. Ngoài ra chuỗi có thể chứa **dấu cách**, nếu chỉ đọc một từ thì sẽ mất phần sau. Em kiểm tra cả hai đầu đoạn và cách đọc chuỗi chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cắt đoạn chuỗi theo vị trí: nếu đánh số từ 1 thì ký tự thứ 1 nằm ở vị trí 0 trong ngôn ngữ đánh số từ 0. Ví dụ: chuỗi 'hello', muốn lấy ký tự thứ 2 đến thứ 4 ('ell') thì ta lấy vị trí từ 1 tới 3 (hoặc từ 1 tới trước 4 tùy ngôn ngữ). Em kiểm tra xem công cụ cắt chuỗi của mình bao gồm hay không bao gồm vị trí cuối?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với chuỗi dài tới 10^5, em thử đếm số phép tính. Nếu mỗi ký tự đổi xong em lại ghép lại cả chuỗi thì tổng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là việc nối hay sửa chuỗi từng ký tự: nhiều ngôn ngữ mỗi lần sửa lại sao chép toàn bộ chuỗi, tốn n^2 = 10^10 phép. Em kiểm tra xem code có làm vậy trong vòng lặp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ở nhiều ngôn ngữ, chuỗi không sửa trực tiếp được: mỗi lần \"sửa một ký tự\" hay nối thêm là tạo ra cả một chuỗi mới. Ví dụ khác: ghép 10^5 chữ cái thành một câu bằng cách nối từng chữ vào câu cũ có thể tốn tới 5 × 10^9 lần chép ký tự. Cách nhanh là dùng công cụ xây chuỗi của ngôn ngữ (như StringBuilder) hoặc xử lý và ghép **một lần**. Em xem code của em có tạo chuỗi mới trong mỗi vòng lặp không?"
+ }
+]

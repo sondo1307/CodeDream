@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 và n = 2. Với n = 1, F bằng bao nhiêu? Với n = 2 thì tổng là 1 + 1/8 = 1.125. Code của em in ra với đúng 5 chữ số thập phân chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi nhất là **phép chia số nguyên**: nếu em viết 1 / (i * i * i) với số nguyên thì kết quả chỉ là 0 (trừ khi i = 1). Phải dùng số thực. Ngoài ra, i³ với i tới 10^5 là 10^15, vượt kiểu số 32 bit, nên cần kiểu số lớn hoặc số thực. Em cũng kiểm tra vòng lặp có đi đủ đến n."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **chia số thực**. Ví dụ khác: chia đều 7 cái bánh cho 2 bạn, mỗi bạn được 3.5 cái; nhưng nếu máy tính 7 chia 2 với hai số nguyên thì nhiều ngôn ngữ chỉ cho 3. Muốn có phần lẻ, ít nhất một số phải là số thực, và biến cộng dồn cũng phải là số thực. Em kiểm tra phép chia và kiểu biến tổng trong code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10^5, vòng lặp có khoảng 10^5 lần, rất nhanh. Nếu chương trình quá thời gian thì có thể vòng lặp không dừng (biến đếm không tăng hoặc điều kiện sai). Em kiểm tra thử nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hãy xem biến đếm có được tăng sau mỗi vòng, và điều kiện dừng so với n đúng chưa. Có thể em quên lệnh tăng biến hoặc đặt điều kiện luôn đúng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ ở bài khác: cộng 1 + 2 + ... + n bằng vòng lặp. Cần có ba phần: giá trị đầu, điều kiện dừng so với n, và bước tăng. Thiếu một trong ba thì vòng lặp có thể chạy mãi. Em soát lại ba phần này cho vòng lặp của em nhé."
+ }
+]

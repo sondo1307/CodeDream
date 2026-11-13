@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi ab và chuỗi ac. Mã của a, b, c lần lượt khoảng 97, 98, 99. Trung bình của ab là bao nhiêu, có phải số có phần thập phân .5 không? Em in ra bao nhiêu chữ số sau dấu phẩy?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các chỗ hay sai: phép chia hai số nguyên trong nhiều ngôn ngữ bỏ mất phần thập phân (195 chia 2 ra 97 chứ không phải 97.5); kết quả phải in đúng 6 chữ số sau dấu chấm, kể cả khi toàn là số 0; và ký tự xuống dòng ở cuối có thể bị tính nhầm vào chuỗi. Em kiểm tra ba điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép chia số nguyên cho số nguyên thường bỏ phần thập phân. Ví dụ: 7 / 2 cho 3, nhưng nếu một trong hai số được coi là số thực thì 7.0 / 2 cho 3.5. Muốn in cố định 2 chữ số thập phân em dùng định dạng in đặc biệt để ra 3.50. Em thử áp dụng cho trung bình mã ký tự, với 6 chữ số."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 10^5 ký tự. Nếu chương trình chạy quá thời gian, em kiểm tra xem vòng lặp duyệt các ký tự có biến chạy tăng và dừng đúng không, hoặc có đang tính lại độ dài chuỗi một cách tốn kém trong mỗi vòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với chuỗi dài 10^5, các chỗ gây chậm là xây chuỗi mới bằng cách nối nhiều lần (sao chép lại cả chuỗi mỗi lần), hoặc gọi lệnh tính toán nặng trong điều kiện vòng lặp. Em có cần các thao tác đó không, hay chỉ cần duyệt từng ký tự đúng một lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Duyệt một lần là đủ. Ví dụ khác: để đếm số chữ 'a' trong một chuỗi dài, em đi qua từng ký tự đúng một lần, mỗi lần chỉ so sánh và tăng một biến đếm, không tạo lại chuỗi hay tính lại thứ gì. Em kiểm tra cách làm của em xem có thao tác nào lặp lại thừa trong mỗi lượt không?"
+ }
+]

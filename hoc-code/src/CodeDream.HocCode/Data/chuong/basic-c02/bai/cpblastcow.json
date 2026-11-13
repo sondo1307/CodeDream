@@ -1,0 +1,24 @@
+{
+ "id": "cpblastcow",
+ "tieuDe": "Đừng là người cuối cùng",
+ "moTaNgan": "Bác nông dân John có 7 con bò sữa: Bessie, Elsie, Daisy, Gertie, Annabelle, Maggie và Henrietta. Bác lấy sữ…",
+ "nhomTuoi": "",
+ "deBai": "Bác nông dân John có 7 con bò sữa: Bessie, Elsie, Daisy, Gertie, Annabelle, Maggie và Henrietta. Bác lấy sữa hàng ngày và ghi lại tổng số sữa lấy được của từng con bò trong suốt thời kỳ lấy sữa. Do đó bác John đánh giá rất cao những con bò cung cấp sữa với số lượng lớn.\n\nNhững chú bò, với bản chất lười biếng vốn có, chúng không thật sự muốn phải làm ra thật nhiều sữa. Nếu được chọn, chúng sẵn sàng trở thành chú bò làm ra ít sữa nhất chuồng. Vì vậy, chúng thấy rằng sẽ tốt hơn nếu chỉ cung cấp một lượng sữa nhỏ, nhỏ thứ hai từ dưới lên thay vì một lượng sữa nhỏ nhất chuồng như ban đầu. Các bạn hãy giúp những chú bò lười biếng, chỉ ra chú bò nào đang được vinh dự chiếm vị trí đáng mơ ước đó nhé?\n\n### Đầu vào\n- Dòng đầu tiên chứa số tự nhiên N (1 ≤ N ≤ 10^5), là số lượng dữ liệu trong sổ ghi chép sữa của bác nông dân John;\n- Mỗi dòng trong N dòng tiếp theo chứa tên của một chú bò, theo sau là một số nguyên dương (nhiều nhất là 10^4), chỉ ra tổng số lượng sữa cung cấp được bởi chú bò đó trong một lần lấy sữa.\n\nBất cứ chú bò nào không xuất hiện trong danh sách sẽ được coi là không cung cấp sữa.\n\n### Đầu ra\nChỉ ghi ra một dòng tên của chú bò mà cung cấp tổng số sữa ít thứ hai trong chuồng;\n\nCụ thể hơn, nếu M là lượng sữa ít nhất cung cấp được (của một chú bò nào đó) thì câu hỏi là: tìm tên chú bò nào cung cấp lượng sữa sao cho tổng số lượng sữa của chú lớn hơn M và nhỏ nhất có thể. Nếu có nhiều lựa chọn, hoặc nếu không có chú bò nào thỏa mãn (Ví dụ, tất cả các chú bò đều cung cấp cùng một lượng sữa M), trong trường hợp đó thì hãy in ra từ \"Tie\";\n\nChú ý thêm rằng M = 0 nếu có chú bò nào hoàn toàn không xuất hiện trong danh sách cung cấp sữa, vì có nghĩa là chú bò đó không cung cấp chút sữa nào cả.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "10\nBessie 1\nMaggie 13\nElsie 3\nElsie 4\nHenrietta 4\nGertie 12\nDaisy 7\nAnnabelle 10\nBessie 6\nHenrietta 5\n",
+   "mongDoi": "Henrietta\n"
+  },
+  {
+   "dauVao": "3\nMaggie 13\nElsie 3\nElsie 4\n",
+   "mongDoi": "Elsie\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 11,
+ "doKho": 2,
+ "maGoc": "CPBLASTCOW",
+ "soSanh": "token"
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một danh sách 1 bài: c = 3, t = 2 (tức phát 6 phút) và hỏi các khoảnh khắc 1 và 6. Kết quả là bài số mấy? Em có để ý khoảnh khắc 6 vẫn thuộc bài đó không, hay bị đẩy sang bài kế?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: **ranh giới giữa hai bài**. Bài i chiếm c[i] × t[i] phút, và khoảnh khắc đúng bằng phút cuối cùng của bài vẫn thuộc bài đó. Em kiểm tra điều kiện so sánh dùng < hay ≤ có đúng không? Em cũng thử khoảnh khắc 1: nó thuộc bài số mấy?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Lỗi ở **mốc ranh giới** thường do chọn sai giữa < và ≤. Ví dụ khác: vé xe buýt tính theo quãng đường: đến 5 km giá 7 nghìn, trên 5 km đến 10 km giá 10 nghìn. Đi đúng 5 km trả bao nhiêu? Đúng 5 km vẫn thuộc mức đầu, nên điều kiện là \"≤ 5\". Trong bài của em, phút cuối cùng của mỗi bài nên rơi vào bài nào, và điều kiện của em có khớp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n, m tới 10^5. Nếu với mỗi khoảnh khắc em duyệt lại từ bài đầu đến khi tìm được bài đúng, tổng là bao nhiêu phép tính? Nếu em liệt kê từng phút một (tới 10^9) thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai chỗ chậm có thể có: (1) tạo ra từng phút của danh sách phát (tới 10^9 phút), (2) với mỗi truy vấn duyệt tuần tự qua n bài (10^5 × 10^5). Em xem code mình rơi vào trường hợp nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: **tìm kiếm nhị phân** trên dãy đã sắp xếp tăng dần, mỗi lần hỏi chỉ mất khoảng log n bước. Ví dụ khác: đoán một số từ 1 đến 1000, mỗi lần hỏi số ở giữa và được trả lời \"lớn hơn\" hay \"nhỏ hơn\", chỉ cần khoảng 10 lần. Ngoài ra, khi các câu hỏi cũng tăng dần, ta có thể giữ một con trỏ chỉ đi tới. Trong bài của em, dãy nào là dãy tăng dần để tìm kiếm?"
+ }
+]

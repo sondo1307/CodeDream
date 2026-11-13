@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử ba số đã giảm dần: 9 5 1, rồi ba số có hai số bằng nhau: 4 4 2, rồi cả ba bằng nhau 7 7 7. Chương trình in thứ tự thế nào? Giữa các số có đúng một dấu cách không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là các trường hợp hai số bằng nhau hoặc thứ tự ngược hoàn toàn, vì cách so sánh từng cặp thiếu một trường hợp thì in sai. Ngoài ra số tới 10^9 nên nhớ kiểu dữ liệu đủ lớn và định dạng in cách nhau dấu cách. Em kiểm tra xem mình đã xét đủ các thứ tự chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một lỗi hay gặp khi **đổi chỗ hai giá trị**: muốn đổi nước giữa cốc A và cốc B, nếu đổ B vào A trước thì nước của A mất luôn; phải dùng thêm một cốc trống C để giữ tạm. Với biến cũng vậy: gán a bằng b trước thì giá trị cũ của a biến mất. Em kiểm tra xem khi đổi chỗ, code của em có làm mất số nào không, thử với 9 5 1 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài chỉ có ba số. Nếu bị quá thời gian, có thể chương trình chờ nhập thêm dữ liệu không có (ví dụ đọc ba số ở ba dòng khác nhau trong khi đề cho cùng một dòng)."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra phần nhập: ba số nằm trên cùng một dòng, cách nhau dấu cách. Nếu đọc mỗi số bằng một lệnh đọc dòng riêng thì sẽ chờ mãi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chương trình chờ mãi khi đọc không đúng cách. Ví dụ: bài cho hai số cùng một dòng mà em đọc mỗi số một dòng thì lệnh sau không có dữ liệu. Em xem lại cách đọc ba số."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự vẽ một bảng 2 × 2 nhỏ và đếm tay xem có hình vuông nào được ghép không. Với bảng chỉ có 1 hàng hoặc 1 cột thì đáp án phải là bao nhiêu, code của em có chạy đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra cách em xét từng **khối 2 × 2**: có đúng 4 viên theo đúng vị trí (trên-trái, trên-phải, dưới-trái, dưới-phải) và đúng mã cho hình đen, hình trắng như đề bài chưa? Có thể em nhầm thứ tự các mã, hoặc đếm cả những khối chạy ra ngoài lưới ở hàng cuối, cột cuối."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi xét các ô kề nhau trong bảng, ta hay dùng **chỉ số của ô và các ô bên cạnh**. Ví dụ ở một bài khác: đếm số cặp ô kề nhau (trái-phải) cùng màu trong bảng 3 × 3. Ta xét ô (i, j) với ô (i, j+1), nên j chỉ chạy đến cột áp chót để không vượt biên. Em nghĩ xem khối 2 × 2 thì i và j cần dừng ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Ở mức lớn nhất m = n = 1000, bảng có 10^6 viên gạch. Chương trình của em duyệt bảng bao nhiêu lần, mỗi lần làm bao nhiêu việc?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có thể em đang lặp thêm một vòng lặp lồng nhau không cần thiết, hoặc đọc dữ liệu bằng cách chậm (đọc từng ký tự, nối chuỗi nhiều lần). Với 10^6 số, cách đọc và in cũng ảnh hưởng đến thời gian đấy. Em xem lại chỗ đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy tắc chung: mỗi phần tử chỉ nên được xem một số lần hằng số. Ví dụ ở bài khác: đếm số ô có giá trị lớn hơn cả bốn ô quanh nó, ta chỉ cần quét bảng một lần và so sánh với các ô lân cận, không cần quét lại cả bảng cho mỗi ô. Em áp dụng ý này cho các khối 2 × 2 nhé?"
+ }
+]

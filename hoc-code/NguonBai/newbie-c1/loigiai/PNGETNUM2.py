@@ -1,0 +1,5 @@
+n = int(input())
+print(n % 100000)
+print(n // 1000)
+print(n // 1000 % 10)
+print(str(n // 1000 % 10) + str(n // 100 % 10))

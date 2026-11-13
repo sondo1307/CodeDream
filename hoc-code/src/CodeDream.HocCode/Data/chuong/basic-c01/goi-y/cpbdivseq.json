@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với N = 1 và N = 2 xem chương trình in ra gì? Em còn thử N ở ngay chỗ **chuyển nhóm** (số cuối của nhóm này, số đầu của nhóm kế) và so với dãy trong đề chưa? Em cũng nghĩ xem kiểu số có đủ lớn khi N = 5 × 10^6 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là chỗ **chuyển từ nhóm này sang nhóm kế tiếp**: số đầu tiên của nhóm mới phải chia hết cho k mới VÀ phải lớn hơn số cuối của nhóm trước. Nếu em chỉ cộng thêm k hoặc bắt đầu lại từ đầu thì sẽ trùng hoặc bỏ sót số. Em kiểm tra lại cách xác định số đầu mỗi nhóm nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: chọn các số chia hết cho 7 nhưng phải lớn hơn số đã chọn trước đó. Sau số 14, số chia hết cho 7 nhỏ nhất lớn hơn 14 là 21, không phải 7 hay 14. Em thấy 'lớn hơn số trước' ảnh hưởng thế nào đến số đầu của nhóm mới?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N tới 5 × 10^6, em ước lượng xem chương trình làm khoảng bao nhiêu phép tính? Nếu em duyệt từng số tự nhiên 1, 2, 3, ... và thử xem có chia hết không thì cần duyệt đến số lớn cỡ nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là việc **kiểm tra từng số một** xem nó có thuộc nhóm hiện tại không, hoặc đếm lại từ đầu mỗi khi hỏi. Số cần duyệt có thể lên tới hàng tỉ. Em thử nghĩ có cần duyệt từng số không, khi các số trong một nhóm cách đều nhau?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi các số cách đều nhau, ta không cần liệt kê hết mà có thể **nhảy thẳng**. Ví dụ: dãy 7, 14, 21, 28, ... số thứ 100 là 7 × 100 mà không cần đếm từng số. Em thử áp dụng ý 'nhảy cả nhóm một lần' cho từng nhóm ở bài này được không?"
+ }
+]

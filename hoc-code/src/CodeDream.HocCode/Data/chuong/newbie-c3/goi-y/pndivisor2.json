@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử m = 1, n = 5; m = 5, n = 5; và m = 7, n = 20. Số nào được in ra, có in thừa dấu cách ở cuối không? Với m = n thì in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là điều kiện chia hết (dùng phép chia lấy dư), giá trị đầu và cuối của khoảng (n có được tính nếu chia hết cho m không?). Ngoài ra định dạng in cách nhau bằng dấu cách cũng hay làm sai. Em kiểm tra xem vòng lặp của mình có bỏ sót n không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai ý hay làm sai là **đầu mút** và **dấu cách**. Ví dụ: in số trang từ trang 1 đến trang 8 của một cuốn sổ: nếu vòng lặp dừng khi \"nhỏ hơn 8\" thì mất trang 8; còn nếu in số rồi xuống dòng mỗi lần thì các số không nằm trên một dòng cách nhau dấu cách như đề. Em thử m = 6, n = 18 bằng tay, viết ra đúng dòng cần in rồi so với chương trình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^6. Nếu em duyệt mọi số từ 1 đến n thì bao nhiêu phép tính? Nếu với mỗi số em lại duyệt thêm vòng lặp khác bên trong thì sao? Em ước lượng xem có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là vòng lặp lồng nhau (ví dụ với mỗi số lại thử chia thử bằng nhiều số khác), hoặc dùng cách nối chuỗi chậm khi in từng số một. Em xem mình có cần vòng lặp thứ hai không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi phải in rất nhiều số, cách in cũng ảnh hưởng tốc độ. Ví dụ: gửi một bức thư dài, nếu mỗi chữ em chạy ra bưu điện gửi một lần thì rất lâu; viết xong cả thư rồi gửi một lần thì nhanh. Tương tự, in từng số kèm \"đẩy ra màn hình ngay\" (như endl), hoặc nối thêm vào một chuỗi bằng cách chép lại cả chuỗi mỗi lần, đều có thể chậm với hàng trăm nghìn số. Em xem cách in của em thế nào?"
+ }
+]

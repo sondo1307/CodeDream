@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với một hình chữ nhật 2 × 3 (4 đỉnh) và một tam giác vuông. Diện tích tính được là bao nhiêu và chương trình em in ra gì? Em in đúng 6 chữ số sau dấu phẩy chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi: (1) đa giác là đường khép kín, em có tính phần **nối đỉnh cuối về đỉnh đầu** không; (2) các đỉnh liệt kê theo chiều kim đồng hồ, nên có thể xuất hiện **số âm** trong lúc tính; (3) tọa độ là số thực và phải in đúng 6 chữ số thập phân. Em kiểm tra ba điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Diện tích hình phức tạp có thể tính bằng cách **chia thành các hình đơn giản** rồi cộng (hoặc trừ). Ví dụ khác: hình chữ L bằng hình chữ nhật lớn trừ đi góc bị khuyết. Với đa giác cho bằng tọa độ, ta có thể cắt thành những hình mà diện tích tính được từ tọa độ đỉnh, như tam giác hay hình thang. Em thử cắt đa giác trong ví dụ của đề rồi tính tay xem có ra 1.5 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n ≤ 100 đỉnh, chương trình chỉ cần khoảng 100 phép. Nếu quá thời gian, em kiểm tra xem vòng lặp đọc các đỉnh có dừng đúng sau n lần không, và có đọc đủ 2 số mỗi dòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể treo là vòng lặp đọc n đỉnh: nếu bước nhảy hoặc điều kiện dừng sai thì chương trình chạy mãi, hoặc đọc nhiều hơn dữ liệu có sẵn thì chờ mãi. Em xem lại điều kiện dừng và số lần đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một vòng lặp đọc điểm của n bạn, mỗi lần đọc một số rồi tăng biến đếm. Nếu quên tăng biến đếm thì vòng lặp không bao giờ dừng, còn nếu đọc cả tọa độ x và y mà chỉ đếm một lần thì có thể đọc thiếu hoặc thừa. Em kiểm tra phần đọc dữ liệu và điều kiện lặp của mình nhé."
+ }
+]

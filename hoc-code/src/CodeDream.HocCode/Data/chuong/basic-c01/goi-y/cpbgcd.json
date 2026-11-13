@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 12: viết vài cặp a, b có a + b = 12 rồi tính UCLN của từng cặp. UCLN lớn nhất em tìm được có liên quan gì đến các ước của 12 không? Còn với n là số nguyên tố thì kết quả sẽ ra sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là các trường hợp đặc biệt: n là số nguyên tố, n là lũy thừa của 2, hoặc n rất lớn. Em kiểm tra xem code có xử lý đúng khi n chỉ có hai ước là 1 và chính nó chưa? Nhớ rằng a, b phải là số nguyên dương nên không thể chọn một số bằng 0."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Nếu d chia hết cho cả a và b thì d cũng chia hết cho a + b. Ví dụ: 15 và 24 cùng chia hết cho 3, nên tổng 39 cũng chia hết cho 3. Em thử nghĩ: UCLN của hai số và tổng của chúng có quan hệ gì với nhau? Em lấy cặp 14 và 35 thử xem."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Giới hạn n lên đến 10^9. Nếu chương trình thử từng cặp (a, b) hoặc thử từng số từ 1 đến n thì phải làm khoảng bao nhiêu phép tính? Con số đó có chạy kịp trong 1 giây không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm nhất thường là vòng lặp chạy từ 1 đến n, hoặc hai vòng lặp lồng nhau thử mọi a và b để tính UCLN. Với n = 10^9 thì chỉ một vòng lặp đã quá nhiều. Em xem code có đang duyệt quá nhiều giá trị không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi cần tìm ước của một số, không cần thử đến hết số đó. Ví dụ với 36: chỉ cần thử đến 6, vì mỗi ước d nhỏ luôn đi cùng ước 36/d lớn. Nhờ vậy với 10^9 chỉ cần thử khoảng 31623 số. Em áp dụng thử xem cho 100 sẽ cần thử đến mấy?"
+ }
+]

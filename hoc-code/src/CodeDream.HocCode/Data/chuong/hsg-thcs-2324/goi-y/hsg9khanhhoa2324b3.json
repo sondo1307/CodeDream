@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử các que dài 5 5 5 5 5 và 3 3 7 7 9. Có ghép được cửa sổ không? Ở mỗi trường hợp, chu vi lớn nhất là bao nhiêu hoặc có phải -1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Cửa sổ cần hai cặp que bằng nhau (hình vuông cũng được). Em kiểm tra xem khi có một độ dài xuất hiện từ 4 lần trở lên thì em có coi là hai cặp không, và khi chỉ có một cặp hoặc không có cặp nào thì in -1 chưa? Em cũng nên chọn các cặp lớn nhất."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi muốn ghép đôi các vật giống nhau, ta đếm mỗi loại có bao nhiêu cái. Ví dụ có 7 chiếc tất đỏ thì ghép được 3 đôi (dư một chiếc), 3 chiếc tất xanh được 1 đôi. Em thử đếm số lần xuất hiện của từng độ dài que và số cặp ghép được nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^6, nếu em thử mọi cách chọn 4 que thì có khoảng n⁴ cách. Ngay cả so sánh mọi cặp que cũng là bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có thể em so sánh từng que với mọi que còn lại để tìm que bằng nhau (khoảng n² = 10^12 phép) hoặc thử mọi bộ bốn que. Em nghĩ cách nào để biết que dài x có bao nhiêu que mà không phải so sánh từng cặp?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi các giá trị không quá lớn (ở đây a[i] ≤ 10^6), ta có thể dùng một bảng đếm. Ví dụ đếm số bạn có mỗi mức điểm từ 0 đến 10 trong lớp: một lượt duyệt, mỗi bạn tăng ô tương ứng thêm 1. Em thử dùng ý này cho độ dài que nhé!"
+ }
+]

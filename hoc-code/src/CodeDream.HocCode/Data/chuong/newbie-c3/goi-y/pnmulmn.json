@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử m = n = 1, rồi m = n = 7: kết quả là bao nhiêu? Khi chỉ có một số trong khoảng thì tích bằng chính số đó. Thử thêm m = 1 và n = 15 để xem chương trình em có in đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi nhất là **độ lớn của kết quả**: tích 1 × 2 × ... × 15 khoảng 1,3 × 10^12, lớn hơn nhiều so với giới hạn khoảng 2,1 tỉ của kiểu số nguyên 32 bit. Ngoài ra, biến tích bắt đầu từ giá trị nào, và có lấy cả hai đầu m và n không? Em kiểm tra ba điểm này nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi nhân, kết quả có thể vượt giới hạn của kiểu dữ liệu. Ví dụ: một sân có 50 000 hàng, mỗi hàng 50 000 viên gạch; tổng là 2,5 tỉ viên, đã vượt kiểu 32 bit (tối đa khoảng 2,1 tỉ) nên máy in ra số sai, thậm chí số âm. Lúc đó cần kiểu số nguyên lớn hơn như 64 bit (long long / long). Em xem biến tích của em đang dùng kiểu gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình này chạy rất ít bước. Em kiểm tra vòng lặp chạy từ m đến n có thật sự kết thúc không, biến đếm có tăng mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình chạy mãi, thường là em quên tăng biến đếm của vòng lặp, hoặc điều kiện dừng sai (ví dụ dùng dấu so sánh làm điều kiện luôn đúng). Em kiểm tra điều kiện vòng lặp và bước tăng nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp cần ba thứ đúng: **giá trị bắt đầu, điều kiện dừng, bước thay đổi**. Ví dụ: in các số từ 3 đến 6; nếu quên tăng biến thì mãi in số 3. Em kiểm tra ba thứ này trong vòng lặp của em."
+ }
+]

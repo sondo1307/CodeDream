@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy chỉ có một số, dãy mọi số bằng nhau như 7 7 7, và dãy có số nhỏ nhất xuất hiện hai lần. Thì dòng 2 và dòng 3 in gì? Code của em in đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: số nhỏ nhất (hoặc lớn nhất) có thể xuất hiện **nhiều lần**, cần in tất cả vị trí theo thứ tự tăng dần. Khi mọi số bằng nhau thì số nhỏ nhất và lớn nhất trùng nhau và vị trí giống nhau. Ngoài ra vị trí tính từ 1. Em kiểm tra code có in đủ vị trí và đúng dạng không (không có dấu cách thừa)?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Có những bài phải **biết một giá trị trước** rồi mới duyệt lại dãy. Ví dụ khác: in các bạn có điểm cao hơn điểm trung bình, với điểm 7, 9, 5, 8. Khi đang đọc, ta chưa biết trung bình là 7.25, nên phải tính trung bình xong rồi mới duyệt lại để chọn ra các bạn 9 và 8 điểm. Em nghĩ xem bài của em có cần làm như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu với mỗi phần tử em lại duyệt cả dãy để so sánh có phải nhỏ nhất không, thì tổng số phép bao nhiêu? Em ước lượng xem."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm đáng nghi: với mỗi phần tử lại duyệt cả dãy để so sánh (cỡ n² = 10^10 phép), hoặc in các vị trí bằng cách nối chuỗi nhiều lần hay gọi rất nhiều lệnh in nhỏ. Em xem code có vòng lặp lồng nhau nào chạy tới n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một lượt duyệt đủ để tìm giá trị lớn nhất: giữ lại giá trị tốt nhất đang biết và cập nhật khi gặp giá trị tốt hơn. Ví dụ tìm bạn cao nhất trong hàng: đi từ đầu hàng, nhớ chiều cao cao nhất đã thấy. Hai lượt (n + n) vẫn rất nhanh, khác với duyệt lồng nhau (n × n). Em áp dụng cho bài này nhé."
+ }
+]

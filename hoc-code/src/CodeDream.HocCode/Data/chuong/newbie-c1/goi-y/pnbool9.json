@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 9 ô có cùng một giá trị, rồi một bảng mà một ô ở giữa rất lớn còn các ô khác nhỏ. Mỗi ô có thể có 3, 5 hoặc 8 ô kề. Em đã đếm ô kề của từng vị trí (góc, cạnh, giữa) đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng nghi: (1) trung bình cộng có thể **không nguyên**, nếu chia nguyên sẽ mất phần thập phân và so sánh sai; (2) các số tới 10^9, nhân với số ô kề có thể vượt kiểu 32 bit. Ngoài ra ô đang xét **không** tính vào trung bình của các ô kề."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn biết x có ≥ trung bình của k số mà không dùng số thực: x ≥ tổng / k tương đương x × k ≥ tổng. Ví dụ điểm 7 so với trung bình của 6, 7, 9 (tổng 22, k = 3): 7 × 3 = 21, chưa đạt 22, nên 7 nhỏ hơn trung bình. Cách này tránh chia và sai số. Em áp dụng cho từng ô thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho đúng 9 số. Nếu chương trình của em đứng im chờ mãi thì có thể nó đang đọc nhiều hơn 9 số. Em đếm lại số lần đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chương trình đứng chờ mãi thường do **đọc nhiều dữ liệu hơn đề cho** (ví dụ đọc 10 số thay vì 9) hoặc chờ một dòng trống. Em kiểm tra số lần nhập và cách đọc dòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Số lần đọc phải khớp với dữ liệu đề cho. Ví dụ đề cho 4 số mà em đọc 5 lần thì chương trình chờ mãi số thứ 5 không bao giờ đến. Em đếm các lệnh nhập của mình xem đúng 9 số chưa?"
+ }
+]

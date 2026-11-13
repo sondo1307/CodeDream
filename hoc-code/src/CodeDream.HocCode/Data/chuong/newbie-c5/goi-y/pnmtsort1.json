@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử ma trận một hàng (m = 1), một cột (n = 1), và ma trận có số âm như 3 −1 / 2 −5. Chương trình in ma trận thế nào? Mỗi hàng in đủ n số, mỗi hàng nằm trên một dòng chứ?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là cách in lại: sau khi sắp xếp, các số phải được chia lại thành m hàng, mỗi hàng n số, đi từ trái sang phải, từ trên xuống dưới, chứ không sắp từng hàng hoặc từng cột riêng. Em kiểm tra xem mình có sắp xếp tất cả m × n số cùng nhau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Thứ tự \"trái sang phải, trên xuống dưới\" giống như đọc chữ trong sách: hết một dòng mới sang dòng sau. Ví dụ xếp 12 cuốn sách vào kệ 3 ngăn, mỗi ngăn 4 cuốn theo thứ tự đó: cuốn thứ 6 nằm ở ngăn 2, vị trí 2. Em thử nghĩ: các số của ma trận, xét theo thứ tự này, cần tăng dần thế nào, và số thứ k nằm ở hàng nào, cột nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "m, n tới 1000 nên có tới 10^6 số. Nếu em sắp xếp bằng cách đổi chỗ từng cặp (hai vòng lặp lồng nhau) thì số phép tính khoảng bao nhiêu? Em so sánh với việc dùng hàm sắp xếp có sẵn."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là sắp xếp bằng hai vòng lặp lồng nhau (như sắp xếp nổi bọt hoặc chọn) trên 10^6 phần tử: khoảng 10^12 phép tính. Ngoài ra đọc và in 10^6 số bằng cách chậm cũng tốn nhiều thời gian. Em xem có đúng vậy không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Sắp xếp có sẵn trong ngôn ngữ chạy nhanh hơn rất nhiều (khoảng n × log n). Ví dụ: sắp xếp một triệu số bằng hàm có sẵn chỉ mất khoảng 2 × 10^7 phép tính so với 10^12 của cách tự viết hai vòng lặp. Em thử dùng nó, và nhớ đọc, in nhanh bằng cách dồn nhiều số vào một lần in."
+ }
+]

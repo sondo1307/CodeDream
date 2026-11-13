@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử S = 0 thì chương trình in gì, và thử số rất dài (50 ký tự) ở cơ số 2 đổi sang cơ số 16. Chữ cái trong S là hoa hay thường, có vượt giới hạn kiểu số nguyên em dùng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là kiểu dữ liệu: S dài tới 50 ký tự ở cơ số lớn có thể vượt 64 bit, nên số nguyên thường sẽ bị tràn. Ngoài ra trường hợp S = 0 (kết quả phải là 0 chứ không phải rỗng) và các chữ số A–F cũng hay sai. Em kiểm tra xem mình xử lý chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi số quá lớn so với kiểu số nguyên, ta lưu nó dưới dạng chuỗi chữ số và làm phép tính **như làm tay**, hoặc dùng kiểu số nguyên lớn nếu ngôn ngữ có. Ví dụ chia 7354 cho 4 theo cách đặt tính: 7 chia 4 được 1 dư 3, hạ 3 thành 33 được 8 dư 1, hạ 5 thành 15 được 3 dư 3, hạ 4 thành 34 được 8 dư 2, vậy thương 1838 dư 2. Em xem cách này giúp gì khi số không vừa kiểu 64 bit?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số chữ số kết quả nhiều nhất cỡ vài trăm. Nếu chương trình chạy mãi thì rất có thể vòng lặp chia liên tiếp có điều kiện dừng không bao giờ đúng. Em kiểm tra xem biến được chia có giảm dần về 0 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em xem vòng lặp đổi cơ số: điều kiện dừng là gì, và số đang được chia có thật sự nhỏ đi sau mỗi lần không (có đang chia cho cơ số a thay vì cơ số b không)? Cũng kiểm tra việc có chờ đọc dữ liệu thừa không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp cần một đại lượng thu nhỏ dần để kết thúc. Ví dụ: đếm số chữ số của 12345 bằng cách chia liên tiếp cho 10: 12345, 1234, 123, 12, 1, 0 thì dừng. Nếu quên cập nhật số sau mỗi lần chia thì sẽ lặp mãi. Em kiểm tra code của mình nhé."
+ }
+]

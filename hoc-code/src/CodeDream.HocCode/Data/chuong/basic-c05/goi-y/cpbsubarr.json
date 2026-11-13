@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy chỉ gồm số 0, chẳng hạn 0 0 0, và dãy 1 1 1. Có bao nhiêu đoạn con thỏa mãn? Một đoạn chỉ có một phần tử thì phần tử đó phải bằng bao nhiêu mới thỏa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng ngờ: cách đếm khi có nhiều đoạn cùng thỏa, có bỏ sót hay đếm trùng không; và số đoạn con có thể lên tới khoảng n²/2 = 2 × 10^10, vượt giới hạn kiểu số nguyên 32 bit. Ngoài ra đoạn có độ dài 1 cũng được tính. Em kiểm tra phần đếm và kiểu của biến đếm nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Điều kiện của đề có thể viết lại thành một điều kiện dễ kiểm tra hơn trên tổng đoạn. Ví dụ ở bài khác: đếm đoạn có tổng bằng 0 của 1 -1 2 -2: tổng tiền tố là 1, 0, 2, 0; hai tiền tố bằng nhau nghĩa là đoạn giữa chúng có tổng 0. Em thử dùng ý đó nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 2*10^5. Nếu em xét từng cặp (đầu, cuối) của đoạn con thì số thao tác là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu có hai vòng lặp lồng nhau chọn đầu đoạn và cuối đoạn, rồi tính tổng lại mỗi lần, thì có thể tới n^3, ngay cả khi tính tổng gộp dần thì vẫn là n^2 = 4*10^10. Em xem chương trình có như thế không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Bảng đếm giúp đếm cặp mà không phải xét từng cặp. Ví dụ đếm số cặp vị trí có giá trị bằng nhau trong dãy 3 5 3 3: đi qua từng số, mỗi số mới tạo thêm số cặp bằng số lần giá trị đó đã gặp trước đó: 0 + 0 + 1 + 2 = 3 cặp, chỉ một lượt duyệt. Em nghĩ xem bài của em có thể đưa về việc đếm cặp như vậy không?"
+ }
+]

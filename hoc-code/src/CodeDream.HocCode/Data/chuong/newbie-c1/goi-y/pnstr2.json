@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chuỗi chỉ có một chữ \"a\" và chuỗi \"abc\". Kết quả in ra là gì, có dính liền nhau, có xuống dòng giữa hai phần không? Em thử so với đầu ra của code."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: đề yêu cầu in chuỗi gốc và chuỗi đảo ngược **liền nhau**, không có dấu cách hay xuống dòng ở giữa. Em kiểm tra xem lệnh in có tự thêm khoảng trắng giữa hai phần không, và phần đảo có bị lệch một ký tự (thiếu chữ đầu hoặc chữ cuối) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đảo ngược một chuỗi nghĩa là đọc từ cuối về đầu. Ví dụ với \"cat\" thì đảo ngược là \"tac\", và khi ghép hai chuỗi liền nhau ta được \"cattac\". Em thử với \"hello\" bằng tay rồi so sánh với kết quả code, nhớ chú ý số ký tự và đừng thêm dấu cách thừa."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tối đa 255, chương trình chỉ chạy rất nhanh. Nếu máy chờ mãi, em kiểm tra có phải em đọc dữ liệu nhiều lần hơn số dòng có trong đề (chỉ 1 dòng) không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình chạy mãi hoặc không in gì, rất có thể nó đang **chờ nhập thêm** dữ liệu không có. Em đếm xem code có mấy lệnh nhập, trong khi đề chỉ cho đúng 1 dòng chứa chuỗi s?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chương trình sẽ đứng yên chờ mãi nếu em bảo nó đọc nhiều hơn số dữ liệu có thật. Ví dụ: đề chỉ cho tên một bạn, nhưng code lại nhập tên và cả tuổi, thế là máy cứ đợi tuổi mãi. Em so số lần nhập trong code với số dòng dữ liệu của đề nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay w = 2, h = 1, có một con sói ở (1, 0). Cô bé có mấy đường an toàn? Rồi nghĩ xem với w = h = 100 và không có sói, số đường đi có bao nhiêu chữ số, biến của em có chứa nổi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ đáng ngờ: (1) với w = h = 100, số đường đi có khoảng 59 chữ số, vượt xa cả kiểu 64 bit (long long / long), nên số nguyên thường sẽ bị tràn; (2) sói nằm trên cạnh dưới hoặc cạnh trái của rừng chặn luôn các điểm phía sau nó trên cạnh ấy; (3) đọc nhiều bộ dữ liệu, dừng đúng khi gặp `0 0`. Em kiểm tra chỗ nào chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: đếm số cách lên cầu thang 300 bậc, mỗi bước 1 hoặc 2 bậc. Kết quả là một số dài hơn 60 chữ số. Python tự xử lý số lớn, còn C++ hay C phải tự cộng số lớn như cộng tay theo từng chữ số (Java, C# có BigInteger). Phép cộng trong chương trình của em có giữ đủ chữ số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với w = h = 100, số đường đi từ (0, 0) tới (w, h) cỡ 10^58. Nếu chương trình đi thử từng đường một (đệ quy, vét cạn), cần bao nhiêu bước? Và nếu có nhiều bộ dữ liệu thì nhân lên bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là đệ quy đếm đường mà không ghi nhớ: cùng một điểm giao bị tính lại qua vô số đường khác nhau. Em cũng kiểm tra vòng đọc dữ liệu: có dừng đúng khi gặp `0 0`, hay chờ đọc tiếp mãi khi đã hết dữ liệu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ghi nhớ kết quả: ví dụ tính số Fibonacci thứ 40 bằng đệ quy thường gọi hàm hơn 300 triệu lần, vì F(38), F(37)... bị tính lại liên tục. Nếu lưu mỗi F(k) vào bảng ngay khi tính xong thì chỉ cần 40 lần tính. Em thử tìm xem bài này có đại lượng nào bị tính lại nhiều lần?"
+ }
+]

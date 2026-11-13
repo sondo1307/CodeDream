@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với x = 0.01 và n = 1, rồi x = 1.15 và n = 100. Kết quả trên máy tính của em có đúng bằng số em tính tay không, hay lệch một chút (ví dụ ra ...99999)? Em xem cách in ra có bị làm tròn xuống không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Số thực trong máy tính (như 2.99) thường được lưu gần đúng nên khi nhân lên có thể ra kết quả như 75347.99999 thay vì 75348, và nếu bỏ phần thập phân sẽ sai 1 đơn vị. Ngoài ra, n tới 10^9 và x tới 10^5 nên kết quả lên cỡ 10^18, kiểu số nguyên 32 bit không đủ chứa. Em kiểm tra cả hai chỗ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Máy tính không lưu chính xác nhiều số thập phân. Ví dụ: 0.1 + 0.2 có thể cho 0.30000000000000004 chứ không phải 0.3. Vì vậy với tiền bạc, người ta tránh dùng số thực để tính toán mà thường dùng số nguyên (ví dụ đơn vị nhỏ nhất như 'xu'). Em nghĩ xem x có tối đa 2 chữ số thập phân thì có thể đổi sang số nguyên thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài phép tính nên chương trình không thể chạy lâu. Nếu bị quá thời gian, em xem chương trình có đang chờ đọc dữ liệu mà không có không? Dữ liệu nhập gồm hai số trên cùng một dòng, em có đọc đúng số lượng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với bài chỉ tính toán đơn giản, quá thời gian thường do chương trình đợi nhập thêm dữ liệu (đọc nhiều hơn 2 số) hoặc đọc sai định dạng khiến chương trình đứng chờ. Em kiểm tra xem số lần đọc có đúng hai giá trị không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi nhập, mỗi lệnh đọc sẽ lấy đúng một giá trị theo kiểu em khai báo; nếu đọc nhiều hơn số giá trị có sẵn, chương trình sẽ chờ mãi hoặc lỗi. Ví dụ: đề cho 2 số trên một dòng như '3 7' thì chỉ đọc đúng 2 giá trị. Em kiểm tra lệnh nhập của em theo cách đó nhé?"
+ }
+]

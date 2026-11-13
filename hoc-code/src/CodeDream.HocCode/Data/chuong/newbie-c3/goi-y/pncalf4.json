@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 4 bằng tay: 1×2 + 2×3 + 3×4 = ? Rồi thử với n = 100000: kết quả thật lớn cỡ nào, có tràn kiểu số không? Cuối cùng em đã lấy phần dư cho 10^9 + 7 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: tràn số. Với n = 10^5, tổng cỡ 3×10^14, vượt xa kiểu 32 bit (khoảng 2×10^9) nên cần kiểu số nguyên 64 bit; và mỗi tích i × (i+1) cũng nên tính bằng 64 bit. Ngoài ra em kiểm tra cuối cùng đã chia dư chưa và dùng đúng hằng số 1000000007 chứ?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: tràn số và chia dư. Ví dụ khác: nếu chỉ lưu bằng kiểu có tối đa 255, thì 200 + 100 sẽ quay vòng thành 44 chứ không phải 300. Dùng kiểu lớn hơn hoặc lấy dư sau mỗi lần cộng giúp giữ số nhỏ. Em thử xem kiểu dữ liệu của mình đã đủ lớn chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n chỉ tới 10^5. Em đếm xem vòng lặp của mình chạy khoảng bao nhiêu lần? Có điều kiện dừng đúng và biến chạy có tăng mỗi vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Một vòng lặp từ 1 tới n chạy chỉ 10^5 lần là rất nhanh. Nếu quá thời gian, có thể có vòng lặp lồng nhau (tính lại tổng từ đầu cho mỗi i), hoặc biến điều kiện không tăng nên chạy mãi. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi tính một tổng, ta cộng dồn vào một biến sau mỗi bước thay vì tính lại từ đầu. Ví dụ: tổng 1 + 2 + ... + n, mỗi vòng chỉ cộng thêm số mới vào biến tổng (n phép), không tính lại từ 1 mỗi lần (n² phép). Em xem code mình làm cách nào?"
+ }
+]

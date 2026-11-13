@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em chú ý thứ tự đọc: dòng đầu là **s rồi mới đến n**. Em thử tay với s nhỏ hơn mọi giá hàng, và với một mặt hàng có giá bằng đúng s. Kết quả của chương trình em là gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem: phải dùng **hết đúng s đồng**; mỗi mặt hàng được mua từ 0 đến m[i] cái, không hơn; hai cách mua chỉ khác thứ tự lấy hàng là cùng một cách. Số cách có thể rất lớn nên phải lấy dư 131131 trong lúc tính, và nếu có phép trừ thì kết quả sau khi lấy dư có thể bị âm. Em kiểm tra những chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy hoạch động là lưu đáp án của các bài nhỏ để dùng lại cho bài lớn. Ví dụ đếm cách leo cầu thang 5 bậc, mỗi bước 1 hoặc 2 bậc: số cách lên bậc 5 bằng số cách lên bậc 4 cộng số cách lên bậc 3. Chú ý: ở bài cầu thang thứ tự bước có ý nghĩa, còn mua táo rồi cam hay cam rồi táo là cùng một cách. Em thử nghĩ \"bài nhỏ\" trong bài của em là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 500, s = 10^4, m = 100, nếu em thử mọi số lượng của mỗi mặt hàng cho từng số tiền thì khoảng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là chỗ em thử lần lượt từng số lượng có thể mua của một mặt hàng (tới 100) bên trong các vòng lặp khác, và mỗi lần lại cộng lại nhiều giá trị mà lần trước đã cộng gần hết. Em xem các tổng ở hai bước liền nhau có trùng nhau phần lớn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tổng của nhiều ô liền nhau không cần cộng lại từ đầu. Ví dụ muốn biết tổng nhiệt độ 7 ngày gần nhất cho mỗi ngày trong năm: khi sang ngày mới, ta **cộng ngày mới, trừ ngày cũ nhất** (hoặc dùng tổng tiền tố) thay vì cộng lại 7 số. Em tìm xem trong cách tính của em có chỗ nào đang cộng lại một nhóm ô giống như vậy không?"
+ }
+]

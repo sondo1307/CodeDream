@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử m = n (chỉ một số) và m = 100, n = 1. Chương trình của em in ra những số nào, có đủ cả số cuối cùng n không? Dòng kết quả có thừa khoảng trắng ở cuối không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra **điểm dừng**: số n cũng phải được in, vậy điều kiện lặp của em có cho phép in số cuối cùng không? Hãy chú ý các số cách nhau đúng một dấu cách và cùng nằm trên **một dòng**. Em đếm số lượng số được in thử với m = 5, n = 3 xem có 3 số không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Lỗi 'lệch một' rất hay gặp khi phải tính cả hai đầu. Ví dụ khác: hàng rào từ cọc số 3 đến cọc số 8 có mấy cọc? Nhiều bạn trả lời 8 − 3 = 5, nhưng thật ra là 6 cọc (3, 4, 5, 6, 7, 8) vì phải tính cả hai đầu. Em kiểm tra xem vòng lặp của em có tính cả hai đầu m và n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với m, n chỉ tới 100, nếu chương trình chạy mãi, vòng lặp đếm ngược của em có thật sự giảm không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đếm ngược mà biến **tăng** (hoặc không đổi) thì điều kiện \"còn ≥ n\" luôn đúng và chương trình chạy mãi. Em kiểm tra chiều thay đổi của biến lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp đếm ngược cần biến giảm dần tới giá trị dừng. Ví dụ đếm 5 về 1 mà lại tăng biến thì nó đi 5, 6, 7, ... không bao giờ ≤ 1 và chạy mãi. Em xem biến của mình đi theo hướng nào?"
+ }
+]

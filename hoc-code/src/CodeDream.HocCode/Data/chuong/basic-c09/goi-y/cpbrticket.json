@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: L1 = 2, L2 = 4, L3 = 5, C1 = 1, C2 = 5, C3 = 6; ba ga ở vị trí 0, 2, 4; đi từ ga 3 về ga 1. Mua một vé thẳng hay hai vé ngắn rẻ hơn? Chương trình của em có xử lý được khi S lớn hơn T không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Các chỗ đáng ngờ: (1) tổng chi phí có thể tới cỡ 10^4 × 10^9 = 10^13, vượt kiểu 32 bit; (2) biên của các mức giá: khoảng cách đúng bằng L1 vẫn là giá C1, đúng bằng L3 vẫn mua được; (3) S > T hoặc S = T; (4) luôn mua vé đi xa nhất có thể chưa chắc rẻ nhất. Em kiểm tra từng chỗ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: chú ếch nhảy qua các hòn đá cao 10, 30, 40, 20, 50, mỗi lần nhảy 1 hoặc 2 hòn, tốn công bằng chênh lệch độ cao. Công nhỏ nhất tới mỗi hòn được tính từ công nhỏ nhất tới các hòn trước đó, nên tính dần từ hòn đầu: tới hòn 3 tốn 30, tới hòn 5 tốn 40. Em thử áp dụng cách nghĩ \"chi phí tốt nhất tới từng điểm\" cho các nhà ga?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với N = 10^4 ga, nếu với mỗi ga em xét lại mọi ga phía trước thì có khoảng 5·10^7 cặp; nếu mỗi cặp lại tính lại khoảng cách hay giá vé một cách tốn kém thì còn nhân thêm. Chương trình của em làm khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm: đệ quy thử mọi cách chia hành trình thành các vé mà không ghi nhớ kết quả; hoặc với mỗi ga lại duyệt lại từ ga đầu tiên dù các ga quá xa (khoảng cách lớn hơn L3) không bao giờ mua vé thẳng được. Em kiểm tra code có phần nào như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ghi nhớ kết quả tốt nhất cho từng vị trí giúp không phải tính lại. Ví dụ bài chú ếch: nếu đệ quy thử mọi cách nhảy qua 40 hòn đá thì số nhánh lên tới hàng trăm triệu, còn lưu \"công nhỏ nhất tới hòn k\" vào bảng thì mỗi hòn chỉ tính một lần. Em xem bài của em có kết quả nào đang bị tính lại không?"
+ }
+]

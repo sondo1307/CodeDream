@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **m = 1, n = 4**, **m = 2, n = 1**, và **m = 3, n = 3**. Bảng in ra thế nào? Hàng dưới cùng có chiều tăng gì, hàng kế tiếp có chiều gì? Chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: số bắt đầu từ ô **dưới cùng bên trái** và đi lên, nên bảng in ra là hàng trên cùng chứa các số lớn nhất. Và các hàng **luân phiên chiều** (hàng dưới cùng trái sang phải, hàng kế tiếp phải sang trái). Em kiểm tra xem code có đảo thứ tự hàng và đảo chiều hàng đúng chưa? Dấu cách giữa các số và không dư dấu cách cuối dòng."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai ý cần tách bạch: **thứ tự điền** và **thứ tự in**. Ví dụ khác: xếp chồng sách, cuốn số 1 đặt dưới đáy, cuốn số 5 trên cùng; nhìn từ trên xuống em đọc 5, 4, 3, 2, 1. Còn việc đổi chiều luân phiên giống đèn nhấp nháy: phút lẻ bật, phút chẵn tắt, chỉ cần xem số phút chia 2 dư mấy. Em thử áp hai ý này vào bảng của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với m, n tới 1000, bảng có tới 10^6 số. Em thử đếm số lần in và cách in: nếu mỗi số in một lần bằng một lệnh in riêng thì có bao nhiêu lệnh?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là in ra từng số bằng nhiều lệnh in riêng rẽ (10^6 lệnh in rất chậm ở một số ngôn ngữ), hoặc dùng vòng lặp lồng nhau thêm một cấp nữa để tìm giá trị ô. Em kiểm tra xem code có in từng số bằng một lệnh in và có tìm giá trị bằng vòng lặp phụ không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Gom kết quả rồi in một lần sẽ nhanh hơn nhiều. Ví dụ: nối các số của một hàng thành một chuỗi bằng dấu cách rồi in cả hàng, hoặc gom mọi hàng rồi in một lần. Giá trị mỗi ô cũng tính trực tiếp được từ hàng và cột mà không cần đếm lại. Em thử áp dụng cho một hàng của bảng."
+ }
+]

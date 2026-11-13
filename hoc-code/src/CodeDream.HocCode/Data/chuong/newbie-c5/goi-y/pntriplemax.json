@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy có số trùng như 5 5 5 hoặc 7 7 3 và dãy toàn số âm: ba số lớn nhất là gì? Số trùng nhau có được tính là các số khác nhau không, và kết quả có in giảm dần chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là các giá trị trùng nhau (đề muốn ba phần tử lớn nhất của dãy, nên hai số bằng nhau vẫn tính là hai phần tử), số âm (khởi tạo giá trị ban đầu là 0 sẽ sai khi toàn số âm), và thứ tự in giảm dần. Em kiểm tra xem code đã xử lý các trường hợp này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi tìm giá trị lớn nhất, **giá trị khởi tạo** rất quan trọng. Ví dụ khác: tìm nhiệt độ cao nhất trong các ngày mùa đông −3, −7, −1. Nếu bắt đầu với \"cao nhất = 0\" thì không ngày nào vượt 0 và kết quả sai thành 0; nên bắt đầu bằng phần tử đầu tiên hoặc một số rất nhỏ. Ngoài ra, hai ngày cùng −1 vẫn là hai ngày khác nhau. Code của em khởi tạo thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em tìm số lớn nhất, xóa đi rồi tìm tiếp ba lần thì làm khoảng bao nhiêu phép tính? Hoặc nếu em dùng sắp xếp đơn giản theo kiểu hai vòng lặp thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem có dùng cách sắp xếp hai vòng lặp lồng nhau (như sắp xếp nổi bọt) hay mỗi lần tìm số lớn nhất lại duyệt và dịch cả dãy không? Với n = 10^5 thì kiểu hai vòng lặp tốn khoảng 10^10 phép so sánh, quá chậm. Phần nào trong code của em có hai vòng lặp lồng nhau theo n?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Số phép tính tăng rất khác nhau theo cách làm. Ví dụ khác: xếp 10^5 thẻ tên theo vần. Cách \"đổi chỗ hai thẻ cạnh nhau cho đến khi xong\" cần cỡ n² = 10^10 bước; cách sắp xếp nhanh (sắp xếp trộn, hoặc lệnh sắp xếp có sẵn của ngôn ngữ) chỉ cỡ n·log n ≈ 2 × 10^6 bước. Còn có việc chỉ cần đi qua dãy đúng một lần. Em nghĩ bài của em cần đến mức nào?"
+ }
+]

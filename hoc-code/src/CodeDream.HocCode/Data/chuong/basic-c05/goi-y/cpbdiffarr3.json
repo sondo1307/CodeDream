@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với truy vấn chỉ có l = r, và với đoạn [l, r] mà trong đó không có vị trí chẵn (hoặc lẻ) nào. Chương trình có cập nhật đúng không? Giá trị cộng có thể âm và lớn tới 10^9, em dùng kiểu số nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Dễ sai ở việc xác định vị trí chẵn/lẻ đầu tiên và cuối cùng trong [l, r] khi l hoặc r có tính chẵn lẻ khác loại truy vấn. Ngoài ra tổng có thể vượt quá 32 bit (có thể rất lớn, cần số nguyên 64 bit). Em kiểm tra lại hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mảng hiệu, ví dụ bài khác: dãy 5 phần tử ban đầu toàn 0, cộng 3 vào đoạn [2, 4]. Thay vì sửa từng ô, ta chỉ ghi +3 ở vị trí 2 và −3 ở vị trí 5, rồi cộng dồn từ trái sang phải được 0 3 3 3 0. Bài của em chỉ tăng các vị trí cùng tính chẵn lẻ: em thử nghĩ xem cách đánh dấu và cộng dồn cần thay đổi gì để không ảnh hưởng tới các vị trí còn lại?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Q1, Q2 và n đều lên tới 10^5. Nếu mỗi truy vấn duyệt cả đoạn thì tổng cộng là bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu với mỗi truy vấn tăng em cập nhật từng phần tử trong đoạn, và mỗi truy vấn tổng em cộng lại từng phần tử, thì mất khoảng 10^10 phép tính. Em kiểm tra xem có vòng lặp lồng nhau theo số truy vấn và độ dài đoạn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tổng tiền tố: nếu dãy là 3 1 4 1 5 thì tiền tố là 3, 4, 8, 9, 14; tổng đoạn [2, 4] = 9 - 3 = 6. Cập nhật đoạn có thể gom lại bằng mảng hiệu rồi tính một lần. Em thử tính tổng đoạn [3, 5] của dãy trên bằng tổng tiền tố xem?"
+ }
+]

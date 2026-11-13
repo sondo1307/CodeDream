@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập · CodeDream</title>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .hop-dang-nhap { max-width: 380px; margin: 48px auto; }
+    .hop-dang-nhap form { display: flex; flex-direction: column; gap: 12px; }
+    .hop-dang-nhap label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+    .hop-dang-nhap input { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--vien); background: var(--the); color: var(--chu); font: inherit; }
+    .loi { color: var(--do); background: var(--do-nhat); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="/"><span class="logo-o" data-icon="bot"></span><span class="chu-logo">CodeDream · Học code cùng Robo</span></a>
+  </header>
+  <main class="trang">
+    <div class="khung hop-dang-nhap">
+      <h1 style="font-size:22px">Đăng nhập</h1>
+      <p class="phu" style="margin-bottom:16px">Dùng tài khoản hệ thống quản lý đào tạo CodeDream. Học sinh vào trung tâm là có tài khoản ngay, em hỏi thầy cô tên đăng nhập và mật khẩu nhé.</p>
+      <form id="form">
+        <label>Tài khoản <input id="tai-khoan" autocomplete="username" placeholder="Tên đăng nhập, số điện thoại hoặc email" required></label>
+        <label>Mật khẩu <input id="mat-khau" type="password" autocomplete="current-password" required></label>
+        <div class="loi" id="loi" hidden></div>
+        <button class="nut" type="submit">Đăng nhập</button>
+      </form>
+    </div>
+  </main>
+  <script type="module">
+    import { layJson } from "./app.js";
+    const tiep = new URLSearchParams(location.search).get("tiep");
+    const an = s => s && s.startsWith("/") && !s.startsWith("//") ? s : null; // chỉ quay về trang trong web này
+    const daCo = await layJson("/api/toi").catch(() => ({}));
+    if (daCo.dangNhap) location.replace(an(tiep) ?? (daCo.vaiTro === "hoc-sinh" ? "/" : "/thay-co/"));
+    document.getElementById("form").onsubmit = async e => {
+      e.preventDefault();
+      const loi = document.getElementById("loi");
+      loi.hidden = true;
+      e.submitter.disabled = true;
+      try {
+        const kq = await layJson("/api/dang-nhap", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ taiKhoan: document.getElementById("tai-khoan").value, matKhau: document.getElementById("mat-khau").value }),
+        });
+        location.href = an(tiep) ?? (kq.vaiTro === "hoc-sinh" ? "/" : "/thay-co/");
+      } catch (err) {
+        loi.textContent = err.message;
+        loi.hidden = false;
+        e.submitter.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

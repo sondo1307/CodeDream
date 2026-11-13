@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bảng 1 × 3 gồm 0 1 0 với hai truy vấn cùng x = 1, rồi ba truy vấn cùng x = 1. Kết quả khác nhau thế nào? Em chú ý số lần một hàng bị đảo nhé!"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hàng bị đảo hai lần thì trở về như cũ, ba lần thì như đảo một lần. Em kiểm tra xem hàng được đánh số từ 1 chứ không phải 0 chưa, và đảo giá trị là 0 thành 1, 1 thành 0 (không phải tăng thêm 1). Định dạng in: mỗi hàng một dòng, các số cách nhau dấu cách."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "\"Đảo\" một ô khác với \"cộng thêm 1\". Ví dụ bàn cờ có ô trắng ghi 0, ô đen ghi 1: đổi màu thì 0 thành 1, 1 thành 0. Nếu em cộng 1 thì ô đen thành 2, không còn là màu nào cả! Em thử tự đảo hàng 2 của một bảng nhỏ trên giấy (nhớ hàng đánh số từ 1), rồi so với cách code của em chọn hàng và đổi giá trị nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mỗi truy vấn đảo n ô, q truy vấn. Nếu em quét lại cả bảng m × n cho mỗi truy vấn thì tổng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em duyệt cả bảng mỗi truy vấn thì khoảng 10^9 phép. Hoặc việc in từng số kèm xả bộ đệm cũng làm chậm. Em xem chỗ nào đang lặp lại nhiều nhất nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ta có thể đếm trước rồi mới xử lý một lần. Ví dụ cô giáo ghi lại mỗi bạn xung phong mấy lần trong tuần, rồi mới tổng kết một lượt, thay vì tổng kết sau mỗi lần ai đó giơ tay. Em thử ghi lại số lần mỗi hàng bị chọn trước khi đảo nhé!"
+ }
+]

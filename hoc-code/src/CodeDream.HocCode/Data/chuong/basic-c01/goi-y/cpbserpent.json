@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử a = 4, b = 5: N = 45 có đúng không (4455 có bằng 99 × 45)? Rồi thử a = 1, b = 1: em đoán N có bao nhiêu chữ số? Chương trình của em có tìm và in được một N dài hơn 20 chữ số không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: giá trị aNb phụ thuộc **số chữ số của N**; nếu giả định N có số chữ số cố định hoặc chỉ thử N nhỏ thì sẽ bỏ sót. Ngoài ra đáp án có thể dài vài chục chữ số, vượt xa kiểu 64 bit như long long, nên các phép tính với số lớn cần cẩn thận. Đề còn yêu cầu số **bé nhất** khi có nhiều đáp án, em chú ý chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ghép chữ số vào đầu hoặc cuối một số chính là phép nhân với lũy thừa của 10 rồi cộng. Ví dụ: ghép chữ số 4 vào đầu số 25 (có 2 chữ số) được 425 = 4 × 100 + 25; ghép 9 vào cuối được 259 = 25 × 10 + 9. Từ đó ta viết được một phương trình theo N. Em thử viết phương trình đó xem phụ thuộc vào độ dài N thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Nếu em thử lần lượt N = 1, 2, 3, ... cho đến khi tìm thấy, thì với trường hợp đáp án rất lớn (nhiều chữ số), vòng lặp sẽ chạy bao nhiêu lần? Máy làm được khoảng 10^8 phép mỗi giây, em ước lượng xem có kịp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đáp án có thể có rất nhiều chữ số, vượt quá kiểu số nguyên thông thường, nên cách thử từng N tăng dần sẽ không bao giờ kết thúc kịp (hoặc tràn số). Thay vào đó, em thử nghĩ cách tìm N từ phương trình thay vì dò từng giá trị."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi đề cho một đẳng thức, ta nên biến đổi nó thành phương trình rồi giải thay vì dò. Ví dụ: tìm số M sao cho M + 7 = 4 × M thì giải ra M luôn, không cần thử từng số. Với bài này, em thử biến đổi đẳng thức aNb = 99 × N xem N được tính từ những gì nhé?"
+ }
+]

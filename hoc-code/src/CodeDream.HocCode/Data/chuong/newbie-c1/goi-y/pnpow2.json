@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với số mũ 0 (ví dụ a^0) và với a = 0 hay a âm. a^b + c^d có thể rất lớn ở bước trung gian thì em dùng kiểu số nào? Số mũ âm có xuất hiện không, và khi đó kết quả là gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hay sai: luỹ thừa lớn hơn 32 bit (kiểu số nguyên thường không đủ, cần số nguyên 64 bit), dùng số thực cho luỹ thừa làm sai số khi giá trị lớn, hoặc nhầm số mũ bằng 0. Đề chỉ đảm bảo tổng nhỏ, nên một số hạng có thể cực lớn cần chú ý. Em kiểm tra kiểu dữ liệu và cách tính lũy thừa nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Luỹ thừa a^b nghĩa là nhân a với chính nó b lần; a^0 luôn bằng 1 (với a khác 0). Ví dụ 3^4 = 3*3*3*3 = 81. Máy tính có thể làm tròn khi dùng số thực nên với số nguyên lớn nên tính bằng phép nhân số nguyên. Em thử tính tay 5^3 và 7^0 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc bốn số và tính vài phép, chương trình phải xong ngay. Nếu bị quá thời gian, nhiều khả năng chương trình đang **chờ nhập** thêm dữ liệu không có. Em đếm xem code đọc bao nhiêu số, đề cho mấy số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bốn số a, b, c, d nằm **trên cùng một dòng**. Nếu em đọc mỗi số bằng một lệnh đọc cả dòng, từ lệnh thứ hai chương trình sẽ đứng chờ một dòng mới không tồn tại. Em kiểm tra cách đọc và tách bốn số trên một dòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh nhập làm máy dừng lại chờ dữ liệu. Ví dụ đề cho \"2 8 6 1\" trên một dòng mà chương trình đọc bốn lần, mỗi lần một dòng, thì nó sẽ chờ mãi từ lần thứ hai. Em tìm cách đọc nhiều số trên cùng một dòng trong ngôn ngữ của em, rồi thử chạy với dòng ví dụ xem có in ngay không?"
+ }
+]

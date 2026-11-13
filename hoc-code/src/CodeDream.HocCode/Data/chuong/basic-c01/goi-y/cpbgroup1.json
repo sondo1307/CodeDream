@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 2, k = 2, m = 9 xem: các nhóm nhận trẻ theo thứ tự nào, và nhóm cuối cùng nhận được bao nhiêu em khi không còn đủ k em? Kết quả em tính tay có khớp với chương trình không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm dễ sai nhất là hướng đi \"đổi chiều\": nhóm 1 và nhóm n chỉ được đặt **một lần** mỗi lần chạm biên (không lặp lại ở hai đầu), còn các nhóm giữa được đi qua hai lần mỗi vòng. Ngoài ra, lượt cuối có thể chỉ còn ít hơn k em. Em kiểm tra xem code đã xử lý đúng hai điểm này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tràn số có thể xảy ra ở **phép tính trung gian** dù kết quả cuối nhỏ. Ví dụ khác: tính (a × b) chia c với a = b = 100000, c = 1000000: đáp án chỉ là 10000, nhưng a × b = 10^10 đã vượt kiểu 32 bit (khoảng 2,1 tỷ) trước khi chia. Trong bài của em, có phép nhân nào giữa k, n hay số vòng có thể vượt quá 2,1 tỷ không? Em kiểm tra kiểu của các biến đó nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n lên tới 2 × 10^5 và m lên tới 2 × 10^9, nếu em đặt từng em một thì chương trình làm khoảng bao nhiêu phép tính? Em ước lượng thử xem con số đó có vượt quá vài trăm triệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu k nhỏ (như k = 1) và m rất lớn thì số lượt đặt trẻ có thể lên tới hàng tỉ. Em kiểm tra xem vòng lặp của mình có chạy theo từng lượt của m không, và có đang in/ghép chuỗi nhiều lần không? In kết quả một lần ở cuối sẽ nhanh hơn nhiều."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi quy trình lặp đi lặp lại đều đặn, ta có thể \"nhảy\" qua nhiều chu kỳ bằng phép chia lấy phần nguyên. Ví dụ: một cầu thang xe điện chạy đi-về 10 phút một vòng, hỏi sau 1000 phút nó ở đâu? Ta chia 1000 cho 10 rồi chỉ xét phần dư. Em thử áp dụng ý tưởng đó cho chu kỳ chia nhóm xem sao?"
+ }
+]

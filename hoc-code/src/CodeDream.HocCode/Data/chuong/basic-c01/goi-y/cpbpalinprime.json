@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với đoạn L = R = 11 và L = R = 10^12 xem chương trình chạy ra sao? Em đã kiểm tra số có một chữ số (như 2, 3, 5, 7) có được tính là palindrome với tổng chữ số nguyên tố chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là cách em **tìm các số palindrome trong [L, R]**. R tới 10^12 thì không thể duyệt từng số, và kiểu số cũng phải là số nguyên 64 bit như long long. Ngoài ra em nhớ rằng tổng chữ số 1 không phải số nguyên tố, và hai đầu L, R có thể không phải palindrome. Em kiểm tra lại chỗ nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: đếm số chính phương trong [L, R] với R tới 10^12. Thay vì kiểm tra từng số, ta **sinh** các số k × k với k = 1, 2, ... rồi chỉ đếm những số rơi vào [L, R], tính cả hai đầu. Số sinh ra nhỏ hơn L hoặc lớn hơn R phải loại. Em thử nghĩ: số palindrome có thể được sinh ra trực tiếp không, và em đã lọc đúng theo L, R chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Nếu duyệt từng số từ L đến R với R lên tới 10^12, chương trình phải làm bao nhiêu phép tính? Một giây máy tính làm được khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là vòng lặp **kiểm tra từng số** trong [L, R]. Với 10^12 số thì không thể kịp, kể cả kiểm tra nhanh đến đâu. Em thử xem số palindrome có bao nhiêu số thôi so với tất cả các số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: đếm số lập phương trong [1, 10^12]: chỉ cần thử k từ 1 đến 10^4 rồi tính k × k × k, tức 10^4 bước thay vì 10^12. Khi số ứng viên ít, việc kiểm tra thêm điều kiện (như tổng chữ số) rất nhanh. Em thử nghĩ: các số palindrome có thể được tạo ra trực tiếp thay vì dò từng số không?"
+ }
+]

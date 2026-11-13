@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với s = `aaaa` và s1 = `aa` xem kết quả em đếm ra là mấy? Các lần xuất hiện được phép chồng lên nhau không, theo cách em hiểu từ đề?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **các lần xuất hiện chồng nhau**: trong `aaaa`, `aa` xuất hiện ở vị trí 1, 2 và 3, tức là 3 lần chứ không phải 2. Nếu em dùng hàm đếm có sẵn không chồng lấn thì sẽ ra ít hơn. Ngoài ra, s1 dài hơn s thì kết quả là 0. Em kiểm tra lại cách đếm?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ý quan trọng: một **khung** dài m trượt trên một hàng dài L thì trượt từng bước một, và có L − m + 1 vị trí đặt khung. Ví dụ hàng 5 bạn, chọn nhóm 3 bạn đứng liền nhau: nhóm bắt đầu ở bạn 1, 2, 3, tức 3 nhóm, dù các nhóm dùng chung vài bạn. Em kiểm tra vị trí cuối cùng em xét có bị thiếu hay thừa không, và có bước nhảy nào lớn hơn 1 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tối đa 100, nên chương trình chỉ cần khoảng vài nghìn phép tính. Nếu chạy mãi không dừng, vòng lặp tìm vị trí có tiến lên không? Em có chờ nhập dữ liệu không có không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể không dừng là **vòng lặp tìm tiếp** mà vị trí không được tăng sau khi tìm thấy (nên tìm mãi cùng một chỗ), hoặc đọc s và s1 trên hai dòng khi đề cho cùng một dòng. Em kiểm tra không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi tìm nhiều lần, sau mỗi lần thấy ta **phải tìm tiếp từ chỗ sau đó**. Ví dụ tìm tên mình trong một quyển danh sách: thấy ở trang 3 thì lần sau tìm từ trang 4; nếu lại bắt đầu từ trang 3 thì lần nào cũng thấy trang 3 và không bao giờ xong. Em xem vị trí bắt đầu tìm của em có tiến lên sau mỗi lần không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với a = -7, b = 1, c = 1, mod = 3. Chia dư của một số âm cho 3 được bao nhiêu theo đề (xem ví dụ của đề)? Rồi thử với a, b, c đều bằng 10^9 xem kết quả trung gian lớn cỡ nào."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ có hai: (1) a * b * c có thể tới 10^27, vượt xa mọi kiểu số nguyên 64 bit nên tràn số nếu em nhân hết rồi mới chia dư; (2) số **âm** chia dư ở mỗi ngôn ngữ cho kết quả khác nhau (có thể ra số âm). Em kiểm tra xem ngôn ngữ của em xử lý phép chia dư số âm thế nào, và có tràn số không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tính chất: (x × y) mod m = ((x mod m) × (y mod m)) mod m, nên ta có thể lấy dư sau **mỗi** phép nhân để số không quá lớn. Ví dụ: tính (8 × 9) mod 5: 8 mod 5 = 3, 9 mod 5 = 4, 3 × 4 = 12, 12 mod 5 = 2, đúng với 72 mod 5 = 2. Với số âm, em nhớ có ngôn ngữ cho dư âm, cần đưa về khoảng từ 0 đến mod − 1. Em thử với ví dụ có số âm?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình của em đọc bốn số bằng mấy lệnh nhập, và các số ở cùng một dòng thì em đã tách chưa? Nếu chương trình đứng yên mãi thì nó đang chờ gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phép tính ở bài này rất ít, không thể chậm vì khối lượng tính. Nếu quá thời gian, hãy nghi ngờ lệnh nhập đang chờ dữ liệu không tồn tại (đọc nhiều dòng trong khi đầu vào chỉ một dòng)."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh đọc dòng chờ một dòng dữ liệu. Ví dụ đề cho \"1 2 3 4\" trên một dòng, ta đọc cả dòng một lần rồi tách thành bốn số, nếu đọc bốn lần thì ba lần sau sẽ chờ mãi. Em xem cách nhập của em đã khớp với đề chưa?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử hai người cùng đứng ở một vị trí, và hai người đứng cách nhau 10 m nhưng có tốc độ 1 và 3 m/s. Thời gian tối thiểu mỗi trường hợp là bao nhiêu? Em tự nghĩ xem điểm gặp có cần là số nguyên không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi: kết quả là số thực nên cần kiểu số thực (double), không được chia nguyên. Ngoài ra, nếu em chọn điểm gặp là một trong các vị trí hoặc một điểm nguyên thì sẽ ra đáp án chưa tối ưu, vì điểm gặp tốt nhất có thể nằm giữa hai người. Em kiểm tra thử điều đó và độ chính xác khi in ra nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đáp án là số thực, ta thu hẹp dần khoảng chứa đáp án cho đủ sai số cho phép. Ví dụ khác: tìm căn bậc hai của 2 bằng cách thử số giữa khoảng [1, 2] rồi bỏ nửa sai; sau khoảng 50–100 lần khoảng đã cực nhỏ. Dừng theo số lần lặp cố định an toàn hơn chờ hai đầu bằng nhau, và phải in đủ nhiều chữ số thập phân. Em kiểm tra số lần lặp và cách in của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 60000, tọa độ tới 10^9. Nếu em thử mọi điểm gặp có thể (hoặc nhiều điểm) rồi tính thời gian cho cả n người thì mất khoảng bao nhiêu phép? Em ước lượng xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm có thể là thử rất nhiều điểm gặp, mỗi điểm lại duyệt cả n người (n² hoặc hơn). Ngoài ra nếu em tăng thời gian từng bước nhỏ (như 0.001) mà đáp án tới 10^9 thì vòng lặp quá dài. Em nghĩ có cách nào thu hẹp đáp án nhanh hơn nhiều không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Tìm kiếm nhị phân trên đáp án: nếu một giá trị thỏa mãn thì mọi giá trị lớn hơn cũng thỏa mãn. Ví dụ đoán số trong khoảng 1 tới 1000: hỏi \"có nhỏ hơn 500 không\", mỗi lần loại bỏ nửa khoảng, chỉ cần cỡ 10 lần. Với số thực ta lặp khoảng 100 lần. Em thử áp dụng cho thời gian cần tìm?"
+ }
+]

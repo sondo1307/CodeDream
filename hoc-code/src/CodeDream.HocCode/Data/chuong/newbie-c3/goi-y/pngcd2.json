@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 với một số duy nhất, ví dụ 12: UCLN của dãy chỉ có một số là gì? Rồi thử dãy 12 18 30, và dãy có hai số nguyên tố cùng nhau như 7 9. Kết quả của chương trình có đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là giá trị khởi đầu của kết quả và cách cập nhật. Nếu em đặt kết quả ban đầu là 1 thì sẽ sai ngay, còn nếu lấy phần tử đầu tiên thì phải xét đúng các phần tử tiếp theo. Em cũng kiểm tra cách tính UCLN của hai số đã đúng với trường hợp có số bằng nhau chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Nhiều bài trên dãy có thể **gộp dần** từng phần tử vào một kết quả, không cần lưu cả dãy. Ví dụ khác: tính tổng điểm của lớp, em giữ một biến tổng, mỗi lần đọc một điểm thì cộng vào; giá trị khởi đầu phải là số \"không làm thay đổi\" kết quả (với tổng là 0). Với UCLN, gộp dần có được không, và giá trị khởi đầu nên là gì để không làm sai kết quả?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5, mỗi số tới 10^9. Nếu em tính UCLN của mỗi cặp bằng cách thử chia từng số từ 1 đến giá trị thì số phép tính là bao nhiêu? So với việc có cách tính nhanh hơn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là cách tìm UCLN bằng cách thử mọi ước từ 1 đến giá trị nhỏ nhất (có thể tới 10^9) cho mỗi lần gộp. Với 10^5 lần gộp thì quá nặng. Em xem mình tính UCLN của hai số như thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Có cách tìm UCLN rất nhanh là thuật toán Euclid: lấy số lớn chia số nhỏ, rồi thay số lớn bằng số dư, cứ thế đến khi dư bằng 0. Ví dụ: UCLN(48, 18): 48 chia 18 dư 12, 18 chia 12 dư 6, 12 chia 6 dư 0, kết quả 6. Chỉ cần khoảng vài chục bước dù số lớn. Em thử áp dụng."
+ }
+]

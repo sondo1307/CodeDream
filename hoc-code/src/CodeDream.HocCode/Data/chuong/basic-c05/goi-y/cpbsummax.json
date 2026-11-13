@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy chỉ gồm toàn số âm như -5 -2 -9. Chương trình của em in ra gì? Đoạn con phải khác rỗng, vậy đáp án mong đợi phải là gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ nhất là giá trị khởi đầu của đáp án: nếu em đặt bằng 0 thì khi toàn số âm kết quả sẽ sai vì đoạn con không được rỗng. Ngoài ra tổng có thể tới 2 × 10^5 × 10^9, vượt kiểu số nguyên 32 bit. Em kiểm tra cả hai chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Giữ giá trị khởi đầu hợp lý: ví dụ muốn tìm số lớn nhất trong 3 số âm -7 -3 -8, nếu em đặt kết quả ban đầu là 0 thì sẽ ra 0, sai vì 0 không nằm trong dãy. Nên đặt theo phần tử đầu tiên hoặc một giá trị cực nhỏ. Ngoài ra, em nhớ dùng kiểu số nguyên 64 bit như long long hoặc long khi cộng nhiều số lớn. Em thử rà lại code theo hai ý này."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 2 × 10^5, nếu em thử mọi đoạn con rồi cộng từng đoạn, em đếm xem chương trình làm khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Ba vòng lặp lồng nhau (đầu, cuối, rồi cộng) cho cỡ n mũ 3, còn hai vòng cũng cỡ n bình phương = 4 × 10^10, đều quá chậm. Em xem có chỗ nào mình cộng lại từ đầu cho mỗi đoạn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật của chương là **mảng cộng dồn**: S[i] là tổng i phần tử đầu, khi đó tổng đoạn từ l đến r bằng S[r] − S[l − 1], chỉ một phép trừ. Ví dụ dãy 4 1 7 3 có S = 4, 5, 12, 15; tổng đoạn từ vị trí 2 đến 4 là 15 − 4 = 11, không cần cộng lại. Em thử viết tổng một đoạn bất kỳ của bài này qua mảng cộng dồn, rồi nghĩ xem có cần thử mọi cặp đầu, cuối không?"
+ }
+]

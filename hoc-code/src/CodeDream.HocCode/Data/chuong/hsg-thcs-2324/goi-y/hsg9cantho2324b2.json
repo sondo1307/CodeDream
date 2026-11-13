@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với k = 5 và các cây cần 6, 1, 2, 7, 2, 2. Đoạn liên tục dài nhất tưới được là mấy cây, bắt đầu từ cây nào? Nếu không cây nào tưới được thì in 0, em thử xem chương trình làm đúng không."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy chú ý hai chỗ: xe tưới một đoạn **liên tục** nên em không được chọn các cây rời rạc, và tổng nước các cây cộng lại có thể lên tới 10^5 × 10^9, vượt số nguyên 32 bit. Em kiểm tra cả kiểu dữ liệu cho tổng."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tính chất then chốt: mọi số đều dương, nên kéo dài đoạn thì tổng chỉ tăng, bỏ bớt phần đầu thì tổng chỉ giảm. Ví dụ khác: tìm số ngày liên tiếp **ít nhất** để tiết kiệm đủ 50 nghìn, với tiền mỗi ngày 10, 30, 5, 20, 25: nếu một đoạn đã đủ 50 thì thử bỏ bớt ngày đầu xem còn đủ không. Em nghĩ tính chất này giúp gì cho bài của em?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em thử mọi điểm bắt đầu rồi cộng dần mọi điểm kết thúc, thì số phép tính khoảng bao nhiêu? Có thể tính tổng mỗi đoạn mà không cộng lại từ đầu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Ba vòng lặp lồng nhau (chọn đầu, chọn cuối, cộng tổng) lại càng chậm, và ngay cả hai vòng lặp cũng khoảng 10^10 phép. Em kiểm tra xem có đang cộng lại tổng của cả đoạn mỗi lần không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật **hai con trỏ**: mỗi mốc chỉ đi theo một chiều, không bao giờ quay lại, nên tổng số bước chỉ cỡ n. Ví dụ khác: trong dãy đã sắp xếp 1, 3, 4, 6, 9, đếm số cặp có tổng không quá 10: đặt một mốc ở đầu, một mốc ở cuối; nếu tổng quá lớn thì lùi mốc cuối, nếu được thì cộng số cặp và tiến mốc đầu. Em nghĩ bài của em có thể dùng hai mốc như vậy không?"
+ }
+]

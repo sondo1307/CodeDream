@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với chuỗi \"abc\" (độ dài lẻ), chuỗi \"aabb\" và chuỗi \"abba\". Em thấy hai nửa của từng chuỗi chứa những ký tự nào? Chương trình in YES hay NO cho các chuỗi này?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chú ý hai điều kiện: độ dài phải là **số chẵn**, và so sánh phải theo kiểu \"có mặt\" (tập các ký tự), không phải so sánh thứ tự hay số lần xuất hiện. Em kiểm tra xem chương trình có nhầm giữa hai kiểu so sánh này và có chia chuỗi đúng thành hai nửa bằng nhau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Có hai kiểu so sánh khác nhau: **có mặt** và **giống hệt**. Ví dụ khác: giỏ thứ nhất có táo, táo, cam; giỏ thứ hai có cam, táo. Hỏi \"hai giỏ có cùng các loại quả không\" thì đúng, vì chỉ quan tâm loại nào có mặt; hỏi \"hai giỏ có giống hệt không\" thì sai. Đề bài của em hỏi theo kiểu nào, và code của em đang kiểm tra theo kiểu nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 10^5. Nếu với mỗi ký tự ở nửa trái em duyệt toàn bộ nửa phải thì tổng số phép tính khoảng bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau trên hai nửa của chuỗi dài 10^5 cho khoảng 2,5×10^9 phép, quá chậm. Vì chỉ có 26 chữ cái thường, em tìm cách để mỗi ký tự chỉ cần xử lý một lần nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi số loại giá trị rất ít, có thể **duyệt theo từng loại** thay vì so từng cặp vị trí. Ví dụ khác: kiểm tra một câu có dùng đủ 26 chữ cái không: lần lượt xét từng chữ từ a đến z, mỗi chữ chỉ hỏi \"có trong câu không\" một lần. Tổng cỡ 26 × n phép, thay vì n × n. Em thử nghĩ xem bài của em có dùng được ý này không?"
+ }
+]

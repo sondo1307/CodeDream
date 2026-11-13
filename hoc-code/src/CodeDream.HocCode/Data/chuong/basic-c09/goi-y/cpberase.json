@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em xem ví dụ: hai đoạn [1, 3] và [3, 5] chỉ chạm nhau ở điểm 3, có tính là giao nhau không? Và nếu đầu vào cho S lớn hơn E thì em có xử lý chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Số đoạn xóa ít nhất và số cách xóa là hai phần khác nhau. Hãy xem em có đếm hai đoạn giống hệt nhau là hai đoạn khác nhau không (xóa đoạn nào cũng là một cách khác). Và hai đoạn chỉ chạm đầu mút thì sao? Em đối chiếu với ví dụ nhé!"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Để đếm số cách, ta thường lưu 'có bao nhiêu cách đến bước này'. Ví dụ leo cầu thang mỗi lần 1 hoặc 2 bậc: số cách đến bậc 4 bằng số cách đến bậc 3 cộng số cách đến bậc 2 (3 + 2 = 5). Em thử nghĩ cách lưu đủ hai thông tin 'số đoạn tốt nhất' và 'số cách' nhé!"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "M tối đa chỉ 300, nhưng nếu em thử mọi tập con các đoạn để giữ lại thì có tới 2^300 cách. Chương trình của em xét bao nhiêu tập?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là thử mọi tập các đoạn để giữ lại hoặc xóa (2^M tập), với M = 300 thì chạy mãi không xong. Em xem code có đang liệt kê mọi tập con, hoặc đệ quy thử 'giữ/xóa' từng đoạn mà không nhớ kết quả đã tính không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy hoạch động O(M²) là đủ nhanh. Ví dụ khác: dãy con tăng dài nhất của 3 1 4 2 5. Gọi L[i] là độ dài dãy tăng dài nhất **kết thúc tại** phần tử i, lấy từ các phần tử đứng trước nhỏ hơn nó rồi cộng 1: L = 1, 1, 2, 2, 3. Muốn đếm số cách thì lưu thêm số cách đạt L[i]. Em nghĩ xem các đoạn nên được sắp xếp thế nào để có quan hệ 'trước – sau' tương tự?"
+ }
+]

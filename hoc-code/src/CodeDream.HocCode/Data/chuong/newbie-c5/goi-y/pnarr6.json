@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 và n = 2 (ví dụ 7 và 7 8). Phần tử nào ở vị trí lẻ, phần tử nào ở vị trí chẵn? Với n = 1, dòng thứ hai in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: vị trí tính từ 1 nên phần tử đầu tiên ở vị trí lẻ, nhưng nhiều ngôn ngữ đánh chỉ số từ 0, dễ đảo hai dòng. Và khi n = 1 thì dòng thứ hai vẫn phải có (dòng trống). Em kiểm tra chuyện đánh số nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Nhiều ngôn ngữ đánh chỉ số từ 0: danh sách 5 bạn thì bạn thứ nhất ở chỉ số 0, bạn thứ ba ở chỉ số 2. Vị trí thứ k tương ứng chỉ số k - 1. Em đối chiếu 'vị trí lẻ' với chỉ số chẵn/lẻ của ngôn ngữ mình dùng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Em duyệt dãy mấy lần? Có vòng lặp nào lồng nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu với mỗi phần tử em lại đếm từ đầu để biết vị trí lẻ hay chẵn thì khoảng 10^10 phép. Nối chuỗi từng số hoặc in từng số bằng một lệnh riêng cũng chậm khi n lớn. Em xem code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Gom các số vào một chuỗi rồi in một lần. Ví dụ in 10^5 số: in từng số bằng nhiều lệnh chậm hơn hẳn in một lần; còn để biết vị trí lẻ hay chẵn, ta nhìn ngay chỉ số hiện tại khi duyệt, không đếm lại từ đầu."
+ }
+]

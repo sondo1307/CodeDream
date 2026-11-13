@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 16 và n = 0. Các số chính phương lớn hơn hoặc bằng n là những số nào, số nhỏ nhì là số nào? Chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: nếu n chính là số chính phương thì chính nó là số nhỏ nhất, nên cần số kế tiếp; n = 0 cũng cần để ý. Ngoài ra, lấy căn bậc hai số thực dễ bị lệch nhỏ (như 3.9999 thay vì 4), nên cắt phần nguyên có thể sai. Em kiểm tra nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tìm **số chẵn nhỏ nhì lớn hơn hoặc bằng n**. Với n = 7, các số chẵn ≥ 7 là 8, 10, 12... nên nhỏ nhì là 10. Với n = 8, chính 8 cũng được tính, nên dãy là 8, 10... và nhỏ nhì vẫn là 10. Điểm mấu chốt là n có thể chính là số nhỏ nhất. Em thử áp dụng cách nghĩ này với các số chính phương và n = 9, n = 10?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc một số n rồi tính vài phép. Nếu chương trình chạy quá thời gian, có thể nó đang **chờ nhập thêm dữ liệu** không có. Đề cho mấy số ở đầu vào, và code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ hay gây treo là lệnh đọc: đầu vào chỉ có đúng một số n. Nếu em đọc thêm một số nữa, hoặc in lời nhắn rồi chờ người dùng gõ tiếp, thì chương trình đứng mãi. Em so số lần đọc trong code với phần Đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh đọc sẽ chờ đến khi có dữ liệu. Ví dụ ở bài khác: đề cho một số rồi yêu cầu in bình phương của nó; nếu em đọc hai lần thì lần thứ hai không bao giờ có dữ liệu và chương trình bị quá thời gian. Em đếm lại số lệnh đọc trong code của mình xem có khớp với đề không?"
+ }
+]

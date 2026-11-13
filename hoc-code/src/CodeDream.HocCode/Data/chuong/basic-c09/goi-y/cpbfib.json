@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay F2, F3, F4 theo quy tắc F_n = F_{n−2} + F_{n−1} (chú ý thứ tự ghép). Sau đó thử n = 2, k = 2 và đếm số ký tự 'a'. Có khớp với chương trình của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra: F_n ghép F_{n−2} **trước** rồi F_{n−1}; F0 = \"a\", F1 = \"b\"; k tính từ 1. Ngoài ra độ dài F45 vào cỡ 1,8 tỷ nên lưu trong kiểu 32 bit rất sát, nên chọn kiểu số nguyên 64 bit cho an toàn. Em kiểm tra từng điểm nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với dãy định nghĩa theo quy tắc lặp lại, hãy **viết tay vài số hạng đầu** để kiểm tra. Ví dụ dãy Lucas: L0 = 2, L1 = 1, Ln = L(n−1) + L(n−2) cho 2, 1, 3, 4, 7, 11; nếu đảo L0 và L1 thì cả dãy sai. Với xâu, ghép \"xy\" + \"z\" khác \"z\" + \"xy\". Em kiểm tra code với n = 0, n = 1 và các n nhỏ khác nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "F45 dài bao nhiêu ký tự? Nếu em tạo xâu F_n thật rồi đếm 'a' trong k ký tự đầu, thì cần bao nhiêu thời gian và bộ nhớ khi n = 45?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Xây xâu thật với n = 45 cần khoảng 1,8 tỷ ký tự: vượt thời gian và bộ nhớ, nhất là với T tới 100 test. Em có thể xử lý mà không bao giờ tạo xâu ra không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhiều câu hỏi về một đối tượng khổng lồ chỉ cần **vài con số tóm tắt** của từng phần. Ví dụ một cái cây mỗi năm số cành bằng tổng số cành của hai năm trước; muốn biết năm 40 có bao nhiêu cành, ta không vẽ cây mà chỉ tính dãy số, và có thể tính sẵn một lần để dùng cho nhiều câu hỏi. Em nghĩ xem với xâu F_n, những con số tóm tắt nào là đủ dùng?"
+ }
+]

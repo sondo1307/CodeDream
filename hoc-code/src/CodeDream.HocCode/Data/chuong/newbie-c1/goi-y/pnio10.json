@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay với a = 0, k = 7 và với a chia hết cho k như a = 12, k = 4: Blue cần chuẩn bị thêm bao nhiêu kẹo? Chương trình của em in ra gì trong hai trường hợp này?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là khi **a chia hết cho k** (kể cả a = 0): lúc đó không cần thêm kẹo nào nên đáp án là 0. Nhiều cách tính cho kết quả đúng ở mọi trường hợp khác nhưng lại sai đúng ở chỗ này. Em thử lại với a = 12, k = 4 xem nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép chia lấy dư giúp \"quay vòng\" mà không cần if. Ví dụ khác: đồng hồ 12 giờ, bây giờ là 10 giờ, thêm 5 giờ nữa là mấy giờ? Lấy (10 + 5) chia 12 dư 3, tức 3 giờ. Nếu bây giờ 7 giờ, thêm 5 giờ thì (7 + 5) chia 12 dư 0. Phép chia lấy dư đã biến 12 thành 0. Em nghĩ xem có thể dùng thêm một lần chia lấy dư để trường hợp chia hết cho ra 0 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình này chỉ có vài phép tính. Nếu nó chạy mãi không kết thúc, em có đang chờ nhập số mà đề không cho không? Đề cho bao nhiêu số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể khiến chương trình chạy mãi là **đọc dữ liệu**: đọc nhiều hơn hai số, hoặc đọc theo từng dòng khi đề cho a, k trên cùng một dòng. Em kiểm tra cách đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi đề cho hai số cách nhau dấu cách trên một dòng, ta đọc cả dòng rồi tách ra hai số. Ví dụ đề cho `7 3` trên một dòng, ta đọc dòng đó và tách thành 7 và 3; nếu đọc hai lần mỗi lần một dòng thì chương trình chờ mãi dòng thứ hai không có. Em thử áp dụng?"
+ }
+]

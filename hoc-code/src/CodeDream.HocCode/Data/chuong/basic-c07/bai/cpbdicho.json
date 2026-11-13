@@ -1,0 +1,24 @@
+{
+ "id": "cpbdicho",
+ "tieuDe": "Đi chợ",
+ "moTaNgan": "Cô Ngát đi mua quà lưu niệm ở chợ. Chợ có n món đồ khác nhau được đánh số từ 1 đến n. Món đồ thứ i có giá g…",
+ "nhomTuoi": "",
+ "deBai": "Cô Ngát đi mua quà lưu niệm ở chợ. Chợ có n món đồ khác nhau được đánh số từ 1 đến n. Món đồ thứ i có giá gốc là a[i] đồng. Nếu cô Ngát mua k món đồ với chỉ số x[1], x[2], ..., x[k], thì giá của món đồ thứ x[j] là a[x[j]] + x[j] × k với 1 ≤ j ≤ k.\n\nNói cách khác, giá của một món đồ bằng giá gốc của nó cộng với chỉ số của nó nhân với hệ số k. Cô Ngát muốn mua càng nhiều quà lưu niệm càng tốt mà không phải trả quá S đồng. Lưu ý rằng cô không thể mua một món đồ lưu niệm quá một lần.\n\n**Yêu cầu:** Tìm ra số lượng đồ lưu niệm lớn nhất mà cô Ngát có thể mua. Nếu có nhiều cách để tối đa hóa số lượng quà lưu niệm, cô ấy sẽ chọn cách có tổng chi phí thấp nhất.\n\n### Đầu vào\n\n- Dòng đầu tiên chứa hai số nguyên n và S (1 ≤ n ≤ 10^5 và 1 ≤ S ≤ 10^9) là số lượng món đồ lưu niệm và số tiền cô Ngát có thể tiêu;\n- Dòng thứ hai chứa n số nguyên dương cách nhau bởi dấu cách a[1], a[2], ..., a[n] (1 ≤ a[i] ≤ 10^5) là giá gốc của các món đồ.\n\n### Đầu ra\n\nGồm một dòng duy nhất, ghi hai số k và T lần lượt là số lượng đồ lưu niệm nhiều nhất cô Ngát có thể mua và chi phí thấp nhất để mua được k món đồ đó.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "3 11\n2 3 5\n",
+   "mongDoi": "2 11\n"
+  },
+  {
+   "dauVao": "1 7\n7\n",
+   "mongDoi": "0 0\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 35,
+ "doKho": 1,
+ "maGoc": "CPBDICHO",
+ "soSanh": "token"
+}
