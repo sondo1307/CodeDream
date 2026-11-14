@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `ch` là **A** xem: kết quả chỉ có một chữ, vậy có dấu phẩy nào không? Còn với **C**, kết quả có bị thừa dấu phẩy hoặc dấu cách ở cuối không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **dấu ngăn cách**: phải là dấu phẩy rồi một dấu cách, và chỉ nằm **giữa** các chữ, không có sau chữ cuối cùng. Ngoài ra em cũng kiểm tra chữ `ch` có được in ra không, vì `range` dừng trước số cuối."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: in các số 1, 2, 3 cách nhau bởi dấu chấm phẩy thành \"1;2;3\". Có hai cách: in dấu ngăn cách **trước** mỗi số trừ số đầu, hoặc ghép các phần lại với dấu ngăn cách bằng `join` của chuỗi. Điều quan trọng là có 3 số thì chỉ có 2 dấu ngăn. Em đã đếm số dấu ngăn của mình chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **một dòng** chứa một chữ cái in hoa. Em kiểm tra xem chương trình có gọi `input()` nhiều hơn một lần không? Vòng lặp của em có chắc chắn đi tới chữ `ch` rồi dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là một vòng `while` mà biến đếm **không tăng**, hoặc so sánh nhầm chữ thường với chữ hoa nên không bao giờ gặp điểm dừng. Em xem trong vòng lặp biến có đổi sau mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp giống như leo cầu thang có đánh số: mỗi bước phải lên một bậc, và em phải biết rõ bậc nào là bậc cuối. Nếu em đứng yên tại chỗ hoặc tìm một bậc không có trên cầu thang, em sẽ đi mãi. Em đã chắc vòng lặp của mình bước lên mỗi lần và có đích rõ ràng chưa?"
+ }
+]

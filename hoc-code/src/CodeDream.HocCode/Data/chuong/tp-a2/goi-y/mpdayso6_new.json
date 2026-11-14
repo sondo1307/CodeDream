@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n` = 1: chương trình có in ra 1 không? Còn `n` = 7 thì sao? Em viết dãy tiếp sau 21 bằng tay để kiểm tra nhé: số tiếp theo cộng thêm bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **quy luật** của dãy: khoảng cách giữa hai số liền nhau không cố định mà tăng dần, nên không thể cộng mãi một số giống nhau. Em thử viết cạnh mỗi số hạng các khoảng cách đã cộng vào nó, xem có nhận ra điều gì không? Em cũng kiểm tra in số nguyên chứ không phải `15.0` nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tính nhanh 2 + 4 + 6 + ... + 20. Ta **ghép cặp đầu–cuối**: 2 + 20, 4 + 18, ... mỗi cặp bằng 22, có 5 cặp, tổng 110. Cách ghép cặp này dùng được cho mọi dãy cách đều. Em thử xem số hạng thứ `n` của dãy em có viết được thành một tổng như vậy không, và nhớ giữ kết quả là số nguyên nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ dữ liệu không có**. Em đếm thử: đề cho bao nhiêu số (1 số: `n`), và chương trình của em đọc vào bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho mỗi số nằm trên **một dòng riêng**, nên mỗi số cần một lần đọc. Nếu em đọc nhiều hơn số lượng đề cho, hoặc đọc sai cách các số được xếp trên các dòng, máy sẽ đứng chờ mãi. Em so lại từng lệnh `input()` với từng dòng của đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát 3 tờ giấy, nhưng em đứng chờ tờ thứ 4: em sẽ chờ mãi! Máy tính cũng vậy: mỗi lần `input()` là chờ thêm một dòng. Em thử tự gõ đúng ví dụ của đề vào máy, xem chương trình có in kết quả ngay sau dòng cuối không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với danh sách chỉ có **1 số**, ví dụ `5`: số nhỏ nhất và lớn nhất đều là 5, vậy kết quả phải là gì? Còn danh sách `2 2 2` thì sao? Chương trình của em có ra đúng không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là **đọc dữ liệu**: dòng đầu là `n`, không phải một phần tử của danh sách. Nếu em gộp `n` vào danh sách, kết quả đếm sẽ sai. Em cũng kiểm tra xem có đổi chuỗi sang số chưa: so sánh chuỗi `\"10\"` với `\"9\"` cho kết quả khác với so sánh số đấy!"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: dãy điểm `7 9 6 9 8`, đếm xem có bao nhiêu bạn được điểm **bằng bạn đứng đầu danh sách**. Đây là hai việc tách biệt: trước tiên xác định giá trị cần đếm (7), sau đó mới đi đếm xem nó xuất hiện mấy lần (1 lần). Nếu trộn hai việc làm một, rất dễ đếm nhầm. Bài của em cũng cần biết giá trị nào cần đếm trước khi đếm. Em đã tách rõ hai việc đó chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Em đọc `n` rồi đọc danh sách. Nếu em dùng `input()` cho từng số một trong khi các số nằm trên **cùng một dòng**, chương trình sẽ đứng chờ. Em xem lại cách đọc dòng thứ hai nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Với 1000 số, nếu với **mỗi số** em lại đếm lại cả danh sách thì sẽ làm khoảng 1000 × 1000 phép tính. Em có đang tìm nhỏ nhất hoặc đếm số lần xuất hiện bên trong một vòng lặp khác không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: đếm số bạn được điểm 10 trong lớp. Em chỉ cần tìm số 10 một lần, rồi đi qua danh sách một lượt để đếm. Không cần tính lại điểm cao nhất mỗi lần gặp một bạn. Em thử tách việc tìm nhỏ nhất / lớn nhất ra **ngoài** vòng lặp xem?"
+  }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự làm bằng tay với `m` = 12, `n` = 12 nhé: số 12 chia hết cho 2 nhưng cũng chia hết cho 6, vậy chương trình phải in gì? Còn với `m` = 7, `n` = 8 thì sao? Code của em có cho đúng như em nghĩ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra ba chỗ: **thứ tự in** (đề bài yêu cầu từ **lớn đến nhỏ**, không phải từ nhỏ đến lớn), **hai đầu mút** `m` và `n` có được xét không, và **hai điều kiện** \"chia hết cho 2\" và \"không chia hết cho 6\" có được nối đúng bằng \"và\" không. Em xem chỗ nào đáng ngờ nhất?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đếm ngược, ví dụ đếm từ 10 về 5 để phóng tên lửa, em cần nghĩ kỹ: bắt đầu ở đâu, dừng ở đâu, mỗi bước giảm bao nhiêu. Với `range` trong Python, số cuối cùng **không** được lấy, nên muốn dừng đúng ở 5 thì phải chọn mốc dừng cẩn thận. Em thử viết ra các số `range` của em tạo ra xem có đủ không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với `m` = 1, `n` = 1000000, có khoảng 300 nghìn số cần in ra. Em ước lượng xem chương trình của em gọi lệnh in bao nhiêu lần, và mỗi lần in có xuống dòng hay làm thêm việc gì không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm nhất là **vòng lặp có dừng không**: nếu em dùng **while** đếm ngược mà quên giảm biến, hoặc điều kiện dừng không bao giờ sai, chương trình sẽ chạy mãi. Em cũng kiểm tra xem có đọc thêm dữ liệu không tồn tại (đọc nhiều hơn 2 số) không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp giống như đi cầu thang: mỗi bước phải lên thêm một bậc thì mới tới đích. Ví dụ đếm ngược từ 10 về 0 bằng **while**: nếu quên giảm biến đếm, máy cứ đứng mãi ở bậc 10. Em đã chắc trong mỗi vòng lặp của mình, biến đếm luôn thay đổi theo đúng hướng để điều kiện dừng chắc chắn xảy ra chưa?"
+ }
+]

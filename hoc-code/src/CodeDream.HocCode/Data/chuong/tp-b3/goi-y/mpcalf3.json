@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với `n` = 1: F chỉ có 1/2, vậy cần in **0.50000**. Với `n` = 2 thì F = 1/2 + 3/4, in ra gì? Chương trình của em có ra giống không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra: **tử số và mẫu số** của số hạng thứ `i` có đúng không (tử là số lẻ, mẫu là số chẵn liền sau), vòng lặp có chạy đủ **`n` số hạng** không, và kết quả có in đủ **5 chữ số** sau dấu chấm. Trong C++/Java/C, chia hai số nguyên sẽ ra 0."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một dãy có quy luật, ta tìm cách viết **số hạng thứ `i`** theo `i`. Ví dụ dãy 3, 6, 9, 12: số hạng thứ `i` là 3 nhân `i`. Em thử viết bảng: `i` = 1, 2, 3 thì tử số là mấy, mẫu số là mấy, rồi tìm quy luật giữa chúng với `i` nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với `n` = 100000, vòng lặp chỉ chạy một trăm nghìn lần, rất nhanh. Nếu quá thời gian, em kiểm tra xem vòng lặp có thật sự dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là **vòng while**: biến đếm có tăng sau mỗi lần cộng không? Nếu em tăng tử số và mẫu số mỗi lần 2 đơn vị, điều kiện dừng có dựa đúng vào biến đó không? Em cũng xem có đọc thêm số không tồn tại không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp giống như đi cầu thang: mỗi bước phải lên thêm một bậc thì mới tới đích. Ví dụ đếm ngược từ 10 về 0 bằng **while**: nếu quên giảm biến đếm, máy cứ đứng mãi ở bậc 10. Em đã chắc trong mỗi vòng lặp của mình, biến đếm luôn thay đổi theo đúng hướng để điều kiện dừng chắc chắn xảy ra chưa?"
+ }
+]

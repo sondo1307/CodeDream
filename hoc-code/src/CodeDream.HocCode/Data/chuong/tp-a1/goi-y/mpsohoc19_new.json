@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với x = 0, n = 2, a = 1, b = 3, c = 1 nhé: mỗi chu kỳ robot tiến 1 rồi lùi 3, vậy sau 2 chu kỳ nó ở đâu? Cuối cùng trượt thêm 1 nữa thì ở vạch nào? Code của em có cho ra đúng số **âm** đó không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là phần **chu kỳ**: trong mỗi chu kỳ robot làm những bước nào, và những bước nào lặp lại n lần? Còn cú trượt c thì xảy ra mấy lần? Em đọc lại đề thật chậm rồi so với biểu thức của mình xem đã nhân n đúng chỗ chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: mua 4 suất ăn, mỗi suất gồm 1 bánh 10 nghìn và 1 nước 5 nghìn. Nếu viết `4 * 10 + 5` thì ra 45, vì Python **nhân trước, cộng sau**, nên chỉ có bánh được nhân 4. Còn `4 * (10 + 5)` ra 60, mới đúng là cả suất được nhân 4. Phần nào lặp lại nhiều lần thì phải được nhân trọn vẹn. Em thử tính tay biểu thức của em với số của ví dụ trong đề xem có ra −5 không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ có **5 số** (x, n, a, b, c), mỗi số nằm trên **một dòng riêng**. Em đếm thử xem chương trình của em đọc vào bao nhiêu lần? Nếu em đọc nhiều hơn 5 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**. Bài này phép tính rất nhanh, nên nếu bị quá thời gian thì thường là máy đang chờ nhập: em gọi `input()` nhiều hơn 5 lần, hoặc em đọc thêm một số mà đề không hề cho. Em xem lại số lần đọc và cách đọc của mình chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng cô giáo bảo em: \"Cô sẽ đọc 3 số, em chép lại\". Nếu em cứ ngồi chờ số thứ tư thì em sẽ chờ mãi, vì cô chỉ đọc 3 số thôi! Máy tính cũng vậy: mỗi lần `input()` là một lần chờ **một dòng mới**. Số lần đọc phải khớp đúng với số dòng trong đề. Em so lại số dòng trong đề với số lần em đọc nhé?"
+  }
+]

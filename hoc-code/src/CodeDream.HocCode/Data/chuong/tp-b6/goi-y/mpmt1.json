@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với bảng chỉ có **1 hàng 1 cột**, ví dụ số `-7`, và `x = 1, y = 1`: chương trình in ra gì? Còn khi `x` là hàng cuối, `y` là cột cuối thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **hàng, cột đếm từ 1** trong đề, nhưng Python đếm chỉ số từ 0. Em đã tính đến chuyện này ở **cả hàng lẫn cột** chưa? Em cũng xem lại có nhầm thứ tự **hàng trước, cột sau** không, và đã đọc đúng dòng cuối cùng chứa `x, y` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tờ lịch tháng xếp thành bảng 7 cột, tháng bắt đầu từ ô đầu tiên. Ngày 10 nằm ở **hàng 2, cột 3**, vì hàng 1 là ngày 1 đến 7. Mỗi ô trong bảng được gọi bằng **hai con số**: số hàng và số cột, hàng trước, cột sau. Em thử tìm xem ngày 20 nằm ở hàng mấy, cột mấy?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng có `m` dòng, sau đó còn một dòng chứa `x, y`. Em có đọc **đúng `m` dòng** cho bảng không? Nếu đọc thừa một dòng, chương trình sẽ đứng chờ dữ liệu không tồn tại. Em đếm lại số lần đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bảng có tới 1 triệu số. Phần dễ chậm là **cách đọc và tạo bảng**: em có gọi `input()` riêng cho từng số (khi các số nằm chung một dòng) không? Hoặc mỗi lần thêm một hàng, em có tạo lại cả danh sách mới bằng phép cộng danh sách không? Máy sẽ phải chép lại rất nhiều lần."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đọc một danh sách 1000 số ghi trên một dòng: đọc nguyên dòng rồi **tách theo dấu cách** là nhanh nhất. Với rất nhiều dòng, có thể đọc **toàn bộ dữ liệu một lần** rồi tách thành các số. Em đã thử đọc theo cách này chưa?"
+ }
+]

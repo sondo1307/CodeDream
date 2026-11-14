@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử chạy code lần lượt với `a = 1`, `a = 2`. Kết quả có đúng `BLUE` và `GREEN` không? Chữ in ra có **viết hoa toàn bộ** giống đề yêu cầu chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai nhất là **cách viết tên**: `Blue` khác `BLUE`, máy chấm so từng chữ cái. Chỗ thứ hai là so sánh `a` khi vẫn còn là chuỗi: `\"1\"` không bằng số `1`, nên các điều kiện so với số đều sai. Em kiểm tra xem mình đã đổi chuỗi sang số và gõ tên đúng chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Máy chấm so kết quả **từng kí tự một**, giống như ô mật khẩu: mật khẩu là `MeoCon` thì gõ `meocon` hay `MeoCon ` (thừa dấu cách) đều bị từ chối, dù nhìn gần giống. Chữ hoa, chữ thường, dấu cách, chính tả đều phải khớp hoàn toàn. Em thử chép lại tên trong đề ra giấy, rồi so từng chữ cái với những gì code của em in ra xem?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần đọc vào và tính vài phép là xong, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Em đếm xem đề cho mấy số, còn code của em gọi `input()` mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Đề chỉ cho **số `a`** trên một dòng. Chỗ đáng nghi nhất là có thêm một lệnh `input()` thừa (ví dụ để \"dừng màn hình\" hoặc đọc thử), khiến chương trình đứng chờ một dòng không bao giờ tới. Em xem lại từng lệnh `input()` trong code đã đúng một lần chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 cái bánh, nhưng em lại đứng đợi cái bánh thứ 3 — em sẽ đợi mãi! Máy tính cũng vậy: mỗi lần gọi `input()` là nó đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu của đề, xem chương trình có kết thúc ngay không?"
+  }
+]

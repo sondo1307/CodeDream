@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử những số đặc biệt: `n` = **1** (ước nào nhỏ hơn 1?), `n` = **28**, và một **số chính phương** như **16** hoặc **36**. Em tự liệt kê các ước (trừ chính nó), cộng lại, rồi so với chương trình. Kết quả có khớp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng nghi: thứ nhất là **số 1**: tổng ước trừ chính nó của 1 bằng bao nhiêu, có bằng 1 không? Thứ hai là khi đi theo cặp ước `i` và `n // i`, với **số chính phương** thì có lúc hai ước **trùng nhau**, nếu cộng cả hai thì bị **cộng hai lần**. Em cũng xem đã **bỏ chính `n`** khỏi tổng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: xếp **12** cái kẹo thành hình chữ nhật: 1×12, 2×6, 3×4. Mỗi lần tìm được số hàng thì cũng biết luôn số cột, nên chỉ cần thử số hàng đến khi hàng **vượt** cột. Với **16** cái thì có 4×4: hàng và cột là **cùng một số**, chỉ được đếm một lần. Em đã xử lý trường hợp này chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: nếu `n` = **10^9** mà vòng lặp thử mọi số từ 1 đến `n`, máy phải làm khoảng **một tỉ** phép chia. Python chạy được khoảng vài chục triệu phép mỗi giây. Vậy cần bao lâu? Vòng lặp của em chạy đến đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm nhất chắc chắn là **vòng lặp tìm ước** nếu nó chạy đến `n` (hoặc `n // 2`). Với `n` lớn tới 10^9, như vậy vẫn quá nhiều. Đề bài đã gợi ý chỉ cần duyệt đến **căn bậc hai của n**. Điều kiện dừng vòng lặp của em là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tìm cặp hai số nhân ra **100**: (1,100), (2,50), (4,25), (5,20), (10,10). Sau 10, các cặp chỉ lặp lại theo chiều ngược. Nên chỉ cần thử đến **10**, mỗi số nhỏ cho luôn số lớn đi kèm. Với 10^9 thì chỉ cần khoảng 31623 lần thử. Em thử đổi điều kiện dừng theo ý này nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự phân loại vài chuỗi: `Abc1` (4 ký tự), `Ab 12345` (có dấu cách), `Abcdefg1` (đúng 8 ký tự), `abcdefgh` (8 ký tự nhưng chỉ có chữ thường). Mỗi chuỗi là `Invalid`, `Weak` hay `Strong`? Chương trình của em có ra giống em tính không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là **thứ tự kiểm tra**: chuỗi có dấu cách thì luôn `Invalid` dù dài và đủ loại ký tự. Điều kiện của em có để trường hợp khác \"chen lên trước\" không? Ngoài ra, cách đọc dữ liệu có **giữ lại dấu cách** trong chuỗi không, và độ dài **đúng 8** đã được tính là đủ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: xét vé vào khu vui chơi: \"không có vé thì không được vào\" phải hỏi trước tiên, sau đó mới xét \"cao trên 1m4 được chơi tàu lượn\". Nếu hỏi chiều cao trước, bạn không có vé vẫn lọt vào. Em kiểm tra xem điều kiện `Invalid` của em có được xét đầu tiên không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi có thể dài tới **10^5** ký tự. Em thử ước lượng xem chương trình của em làm bao nhiêu phép tính với chuỗi dài nhất? Ngoài ra, em có gọi `input()` nhiều hơn một lần trong khi đề chỉ cho **một dòng** không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần đáng ngờ là nếu em kiểm tra từng điều kiện (có chữ hoa, có chữ thường, có chữ số) bằng cách **duyệt lại cả chuỗi cho từng ký tự**, số phép tính có thể lên tới 10^10. Em xem có chỗ nào vòng lặp nằm trong vòng lặp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với chuỗi, mỗi ký tự chỉ cần **duyệt qua một lần**. Ví dụ đếm số chữ `a` trong câu \"banana\": đi từ trái sang phải, gặp `a` thì tăng biến đếm lên 1, xong là có kết quả ngay, không cần quay lại đầu chuỗi. Em xem chương trình của em có chỗ nào phải đi lại từ đầu nhiều lần không?"
+ }
+]

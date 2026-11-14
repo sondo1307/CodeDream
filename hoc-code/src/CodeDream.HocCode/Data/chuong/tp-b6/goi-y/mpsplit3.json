@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với danh sách chỉ có **1 số**, ví dụ `7`: dòng thứ nhất in gì, dòng thứ hai in gì? Còn danh sách `4 5 6` thì sao? Chương trình của em có in đủ **hai dòng** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ nhầm là **vị trí lẻ trong đề đếm từ 1**, còn Python đếm chỉ số từ 0. Vị trí 1 trong đề là `a[0]` trong Python. Em kiểm tra xem dòng đầu có bắt đầu bằng số đầu tiên của danh sách không, hay em đang in nhầm hai dòng cho nhau?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: danh sách `10 20 30 40 50 60 70`, muốn lấy **mỗi số thứ ba** (vị trí 3, 6 theo cách đếm từ 1) thì được `30 60`. Python cho phép **cắt danh sách có bước nhảy**: chọn chỉ số bắt đầu và độ dài bước. Em thử nghĩ: với ví dụ này, chỉ số bắt đầu trong Python là bao nhiêu, bước là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Dữ liệu chỉ có **một dòng**. Nếu chương trình của em đọc hai lần, hoặc đọc từng số bằng nhiều lệnh `input()`, nó sẽ đứng chờ mãi. Em đếm xem code của em đọc dữ liệu mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em dùng vòng lặp `while` để đi qua danh sách, em kiểm tra xem biến chỉ số có **tăng lên** sau mỗi lần lặp không, và điều kiện dừng có đúng không? Quên tăng biến đếm là lỗi hay gặp làm chương trình chạy mãi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm các số chẵn từ 0 đến 10 bằng cách cộng thêm 2 mỗi bước: 0, 2, 4, 6, 8, 10, rồi dừng khi vượt 10. Nếu quên cộng thêm thì sẽ đứng mãi ở 0. Python còn có cách **cắt danh sách theo bước nhảy** không cần tự lặp. Em đã thử chưa?"
+ }
+]

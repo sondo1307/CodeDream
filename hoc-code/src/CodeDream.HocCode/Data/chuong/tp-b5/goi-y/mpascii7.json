@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập chữ **z** và **n = 26** xem: đi 26 bước trên đĩa vòng tròn thì quay về chữ nào? Rồi thử **n = 0**. Kết quả có đúng và có được in **chữ hoa** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là lúc **đi quá chữ 'z'**: trên đĩa, sau 'z' là 'a', nhưng trong bảng ASCII sau 'z' lại là những ký tự không phải chữ cái. Em cũng để ý n có thể rất lớn, đi nhiều vòng quanh đĩa. Kết quả cuối cùng đã được in ở dạng **chữ hoa** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đồng hồ có 12 giờ. Bây giờ là 9 giờ, 5 tiếng nữa là 2 giờ, vì (9 + 5) chia 12 dư 2. Thêm 24 tiếng thì vẫn là 9 giờ. Đĩa chữ cái của em có bao nhiêu \"giờ\", và chữ 'a' ứng với số mấy?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với **n = 10^9**, nếu em cho chữ cái tiến từng bước một thì chương trình phải lặp bao nhiêu lần? Em đoán máy cần bao lâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm nhất có lẽ là **vòng lặp cho chữ cái tiến từng bước, n lần**. Với n tới 10^9, chừng đó lần lặp là quá nhiều so với thời gian cho phép. Em thử nghĩ: khi đi rất nhiều bước quanh một cái đĩa chỉ có 26 chữ, có bước nào là \"đi cho vui\" không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ: đi bộ quanh sân vận động có 400 mét một vòng, em đi tổng cộng 1 950 mét. Thay vì đếm từng mét, em thấy 1 950 chia 400 dư 350, nên em dừng ở mét thứ 350 tính từ chỗ xuất phát. Em áp dụng ý tưởng **chia lấy dư** này cho n bước được không?"
+ }
+]

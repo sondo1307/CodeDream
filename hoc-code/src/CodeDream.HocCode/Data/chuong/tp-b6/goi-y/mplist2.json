@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `n = 3` và các số `-5`, `2`, `-1`: tổng là bao nhiêu? Còn `n = 1` chỉ có một số `0` thì sao? Chương trình của em có tính đúng khi có **số âm** không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là **biến tổng**: em có đặt tổng bằng 0 **trước** khi cộng chưa, và có lỡ cộng cả số `n` ở dòng đầu vào tổng không? Ngoài ra, các số đọc vào đã được **đổi từ chuỗi sang số** chưa? Ghép chuỗi `\"1\" + \"4\"` sẽ ra `\"14\"` chứ không phải 5."
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: bạn Lan nhập tuổi hai anh em là \"12\" và \"9\". Nếu để nguyên dạng chữ rồi dùng dấu `+`, máy sẽ ghép thành \"129\" chứ không phải 21. Chỉ khi đã **đổi sang số** thì `+` mới là phép cộng. Cũng giống cái giỏ đựng táo: phải **rỗng** lúc bắt đầu thì đếm mới đúng. Em kiểm tra cả hai điều này trong chương trình của mình nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ xem: với `n` lớn nhất là 1000, chương trình của em làm bao nhiêu phép tính? Con số đó rất nhỏ với máy tính, vậy nếu bị chạy quá thời gian thì có thể chương trình đang **chờ nhập** thêm thứ gì đó không có. Em đếm thử: em gọi `input()` tổng cộng bao nhiêu lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Phần đáng ngờ nhất là **chỗ nhập dữ liệu và vòng lặp**: đề cho `n` ở dòng đầu, rồi **mỗi số nằm trên một dòng riêng**. Nếu vòng nhập chạy nhiều hơn `n` lần, chương trình sẽ đi tìm số không có. Nếu em dùng vòng `while`, biến đếm có tăng sau mỗi lần không, hay vòng lặp chạy mãi? Em xem lại số lần lặp đã đúng bằng `n` chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Mẹo hay: nhập đúng **bao nhiêu lần như đề nói**. Ví dụ bài điểm danh 3 bạn, mỗi dòng một tên: chương trình chỉ cần đọc đúng 3 dòng tên, không hơn không kém; nếu đòi đọc dòng thứ 4 thì máy sẽ đứng chờ mãi. Em thử đếm lại số `input()` của mình nhé?"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với danh sách `0 -4 2` xem: có bao nhiêu số chính phương? Số **0** có phải là số chính phương không (0 = 0 × 0)? Số âm như `-4` thì sao? Chương trình của em trả lời thế nào?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là cách **kiểm tra số chính phương** và các số đặc biệt như **0** và **số âm**. Nếu em lấy căn bậc hai bằng số thực rồi so sánh, số âm có thể gây lỗi, và số lớn có thể bị làm tròn sai. Em đã xử lý số âm trước khi lấy căn chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: kiểm tra một số có phải **lập phương** của số nguyên không, như 64 = 4 × 4 × 4. Nếu tính căn bậc ba bằng **số thực**, Python cho 64 ** (1/3) ra 3.9999999999999996 chứ không phải đúng 4, nên so sánh trực tiếp dễ sai. Vì vậy người ta hay kiểm tra lại bằng **phép nhân số nguyên**. Trong bài của em, phép kiểm tra có dựa vào số thực không, và em kiểm tra lại kết quả bằng cách nào?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Dữ liệu chỉ có **một dòng**. Nếu em đọc từng số bằng nhiều lệnh `input()`, chương trình sẽ chờ mãi. Em đếm số lần đọc dữ liệu trong code xem?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Nếu em kiểm tra số chính phương bằng cách thử `1×1, 2×2, 3×3...` cho đến khi vượt số đó, thì với số rất lớn sẽ mất rất nhiều bước. Với số âm thì vòng lặp có dừng không? Em ước lượng xem số `1000000000` cần thử bao nhiêu lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: muốn biết 3 giờ có bao nhiêu phút, không ai đếm từng phút một mà nhân 3 × 60 ngay. Cũng vậy, thay vì thử lần lượt 1 × 1, 2 × 2, 3 × 3... Python có sẵn cách tính **căn bậc hai nguyên** chỉ bằng một lệnh. Em có thay được phần thử từng số trong code bằng một phép tính nhanh như vậy không?"
+  }
+]

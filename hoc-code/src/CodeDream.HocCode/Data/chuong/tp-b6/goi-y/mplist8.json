@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính với dãy 6, 36, 21, 1: số nào **chia 5 dư 1** và **không chia hết cho 6**? Tổng là bao nhiêu? Nếu không có số nào thỏa mãn thì em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **điều kiện kép**: phải thỏa **cả hai** ý cùng lúc (dùng \"và\"), không phải chỉ một trong hai. Em xem lại em có viết nhầm \"không chia hết cho 6\" thành \"chia hết cho 6\", hay nhầm \"dư 1\" với \"dư khác 0\" không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: chọn bạn **cao trên 1m4** **và** **không đeo kính**. Bạn cao 1m5 đeo kính thì không được chọn, vì chỉ đúng một điều kiện. Chữ \"đồng thời\" trong đề nghĩa là cả hai phải đúng. Em đọc lại điều kiện trong chương trình của em xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với `n` lớn nhất là 10^5, chương trình của em làm khoảng bao nhiêu phép tính? Nếu với mỗi số em lại duyệt lại cả danh sách thì có thể tới 10^10 phép, quá nhiều! Em thử đếm xem mỗi số được xử lý mấy lần nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **vòng lặp lồng nhau** hoặc việc **tính lại tổng từ đầu** mỗi khi gặp một số mới. Cũng có thể em đọc **nhiều hơn `n` số**, nên chương trình đứng chờ dữ liệu không có. Em xem lại vòng lặp đọc có chạy đúng `n` lần chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số bạn đội mũ đỏ trong 100 bạn. Cách nhanh là đi qua hàng **một lượt**, gặp bạn mũ đỏ thì cộng 1 vào bộ đếm, chứ không phải mỗi lần gặp một bạn lại quay về đầu hàng đếm lại. Em thử để chương trình chỉ đi qua danh sách **một lần** xem sao?"
+ }
+]

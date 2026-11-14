@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử những số nằm **ngay ranh giới** giữa hai mức giá: `n` = **5**, **6**, **10**, **11**, **100**, **101**. Em tự tính tay giá mỗi cái và tổng tiền, rồi so với chương trình. Có số nào bị tính nhầm sang mức bên cạnh không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là **điều kiện ở ranh giới**: dùng `<` thay vì `<=` (hoặc ngược lại) làm số 10, 20, 50, 100 rơi sang mức khác. Cũng cần xem **thứ tự** các điều kiện: nếu kiểm tra mức lớn trước mà điều kiện quá rộng, số nhỏ có thể bị bắt nhầm. Em đọc lại từng điều kiện nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: vé xem phim **dưới 6 tuổi** miễn phí, **từ 6 đến 12** tuổi nửa giá, **trên 12** giá đầy đủ. Bạn 6 tuổi và 12 tuổi thuộc mức nào? Chữ \"từ… đến…\" là **bao gồm cả hai đầu**. Khi xét lần lượt từ mức nhỏ lên, mỗi điều kiện chỉ cần kiểm tra **đầu trên**. Em thử áp dụng cách nghĩ này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có một vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu. Đề chỉ cho **một** số `n`, em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc dữ liệu**: nếu em gọi `input()` hơn một lần, chương trình sẽ đứng chờ dòng không có. Em kiểm tra xem mình chỉ đọc đúng một số `n` chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lần `input()` giống như chờ bạn đưa thêm một tờ giấy. Đề chỉ có **1 tờ** ghi `n`, nếu chờ tờ thứ hai thì sẽ chờ mãi. Sau khi đọc `n`, chỉ cần vài câu `if` là đủ. Em xem lại nhé?"
+ }
+]

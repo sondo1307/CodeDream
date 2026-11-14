@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với bảng **1 hàng 3 cột** `4 5 6` và `x = 1, y = 2`: dòng đầu in gì, dòng hai in gì? Còn bảng **3 hàng 1 cột** thì sao? Chương trình của em có in đủ hai dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **hàng và cột bị đảo**: hàng `x` có `n` số, cột `y` có `m` số. Em có lấy đúng số thứ `y` trong **mỗi hàng** để tạo cột không? Đề đếm từ 1, còn Python đếm chỉ số từ đâu? Em cũng xem lại cách in: mỗi dòng các số cách nhau một dấu cách."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: bảng điểm của lớp, mỗi hàng là một bạn, mỗi cột là một môn. Muốn tính **tổng điểm môn Toán** của cả lớp, ta lấy ô môn Toán ở **từng hàng**, không phải lấy cả một hàng. Một hàng là các môn của một bạn, một cột là một môn của mọi bạn. Em thử lập bảng 3 bạn, 2 môn và tính tổng một cột xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng có `m` dòng và sau đó là một dòng chứa `x, y`. Em có đọc **đúng `m` dòng** cho bảng không? Nếu đọc thừa, chương trình sẽ đứng chờ dữ liệu không có. Em đếm lại số lần đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bảng có tới 1 triệu số. Phần dễ chậm là **cách đọc và tạo bảng**: em có gọi `input()` riêng cho từng số không? Mỗi lần thêm một hàng, em có tạo lại cả danh sách mới bằng phép cộng danh sách không? Khi in cột, em có đi qua **mọi ô của bảng** trong khi chỉ cần một ô mỗi hàng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: lấy điểm môn Toán (cột 2) của 1000 học sinh: chỉ cần đi qua 1000 hàng, mỗi hàng lấy đúng một ô, không cần xem mọi ô. Còn khi đọc dữ liệu lớn, hãy đọc **toàn bộ một lần** rồi tách thành số. Em đã thử chưa?"
+ }
+]

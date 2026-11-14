@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với số **1000000**: 5 chữ số cuối là `00000`, bỏ số 0 ở đầu thì in gì? Chữ số hàng nghìn là mấy? Còn số **1234567**: hàng nghìn là 4, hàng trăm là 5, dòng 4 phải in `45`. Code của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra từng dòng: dòng 1 có in ra các **số 0 thừa ở đầu** không? Dòng 3 em có nhầm hàng nghìn với hàng trăm (đếm từ **bên phải**: đơn vị, chục, trăm, nghìn) không? Dòng 4 phải là **hai chữ số ghép lại** như `75`, chứ không phải tổng `12`. Em có dùng `/` ra số thực không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: số 8642. 8642 // 100 = 86 là **bỏ 2 chữ số cuối**, còn 8642 % 100 = 42 là **giữ 2 chữ số cuối**. Chia cho 10, 100, 1000 ứng với bỏ hoặc giữ 1, 2, 3 chữ số. Muốn lấy một chữ số **ở giữa** thì em thử nghĩ: nên bỏ bớt đuôi trước, rồi giữ lại phần nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **một số** trên một dòng. Code của em có nhập nhiều lần không? Nếu chương trình đòi thêm dòng mà không có, nó sẽ đứng chờ mãi. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **nhập**: chỉ cần đúng **một** lần `input()` cho cả số 7 chữ số, rồi tính 4 dòng từ số đó. Nhập thêm cho mỗi dòng in ra sẽ làm chương trình treo. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Đầu vào giống một cái hộp chỉ có 1 món đồ; nếu em thò tay lấy món thứ hai thì chờ mãi cũng không có! Em nhập một lần, rồi dùng lại biến đó cho cả 4 dòng. Em thử chạy code, gõ một số rồi xem 4 dòng có in ngay không?"
+ }
+]

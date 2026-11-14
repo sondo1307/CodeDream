@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với `n = 4` và `n = 9`: có những cách đăng ký nào cho đúng `n` GB, cách nào rẻ nhất? Chương trình em in đủ cả hai dòng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **thứ tự in số gói** (từ gói 1 đến gói 4) và **phần còn lại** sau khi chọn mỗi gói chưa được cập nhật đúng. Em cũng xem lại giá từng gói có gõ đúng số 0 không, và dòng 2 có tính đúng tổng tiền chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ mua gạo: túi 5 kg giá 100 nghìn (20 nghìn mỗi kg), túi 2 kg giá 50 nghìn (25 nghìn mỗi kg). Muốn biết túi nào **lợi hơn**, ta chia giá cho số kg để so sánh giá mỗi kg. Em thử tính giá mỗi GB của 4 gói mạng, rồi xem chương trình của em đã ưu tiên gói nào chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, chạy rất nhanh. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **chờ nhập** thêm số nào mà đề không cho không? Em thử đếm: đề cho mấy dòng, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là phần **đọc dữ liệu**: đọc nhiều lần `input()` hơn số dòng đề cho thì chương trình sẽ đứng chờ mãi. Nếu có vòng lặp, em xem điều kiện dừng của nó có chắc chắn trở thành sai không nhé. Em đã kiểm tra hai chỗ này chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới việc gọi điện: nếu em chờ bạn nói câu thứ ba mà bạn chỉ định nói hai câu, em sẽ chờ mãi. Máy tính cũng vậy: mỗi `input()` là chờ một dòng mới. Còn vòng lặp `while x > 0` mà quên giảm `x` thì chạy mãi không dừng. Em thử đếm lại số dòng đầu vào và số lần đọc xem?"
+ }
+]

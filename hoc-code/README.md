@@ -133,12 +133,16 @@ Mọi bài trên web được xếp theo chương trong `Data/chuong/<id>/` (2 b
 - `test-an/<id>.json.gz`: test ẩn (nén gzip, máy chủ chỉ đọc khi có người nộp bài đó; số test ghi ở `test-an/_so-luong.json`). Không hiện trong đề; chỉ trả về cùng kết quả sau khi nộp. Cũng đọc được file `.json` chưa nén.
 - `kiem-tra/<id>.py` (bài nhiều đáp án đúng): chạy `python3 -I kiem-tra/<id>.py <đầu vào> <đầu ra của em> <đáp án>`, thoát mã 0 là đúng.
 
-Hiện có **667 bài** của sách *Tuyển tập bài tập lập trình C++ Newbie & Basic*, chia 17 chương: Newbie chương 1–6, Basic chương 1–10 và Đề thi HSG THCS 2023-2024. Đề chép từ sách.
+Hiện có **921 bài**, chia 27 chương:
+
+- *Toán và Python* (254 bài, 10 chương, xếp đầu danh sách): Phần A (Toán học) chương 1–3, Phần B (Lập trình Python) chương 1–6, và 36 bài **Đề kiểm tra** (cuối khoá 1, kiểm tra chương 1–3, cuối khoá 2, mỗi kỳ 2 mã đề). Đề bài sách chép từ sách; đề kiểm tra lấy từ nhóm *Code Dream KHBD - Toán và Python* trên OJ. Chỗ nào sách tự mâu thuẫn (ví dụ ngược với đề) thì đề trên web sửa theo đáp án của OJ. Danh sách các chỗ đã sửa (và 4 chỗ thầy cô cần xác nhận) ở `NguonBai/toan-va-python-ghi-chu.md`.
+- *Tuyển tập bài tập lập trình C++ Newbie & Basic* (667 bài, 17 chương): Newbie chương 1–6, Basic chương 1–10 và Đề thi HSG THCS 2023-2024. Đề chép từ sách.
 
 - Test lấy từ trang kết quả chấm trên oj.codedream. Test bị OJ cắt bớt khi hiển thị thì bỏ.
 - Bài có dưới 5 test OJ dùng được (gồm cả đề HSG, vì OJ đọc file nên không hiện test) thì thêm test tự sinh.
 - Mọi test đều được kiểm lại bằng lời giải mẫu.
-- Lời giải mẫu (Python) và bộ sinh test để ở `NguonBai/<chương>/loigiai|sinh/<MÃ>.py`, ngoài web; Robo không đọc.
+- Lời giải mẫu (Python) và bộ sinh test để ở `NguonBai/<chương>/loigiai|sinh/<MÃ>.py` (sách Toán và Python: `<mã bài thường>.py`), ngoài web; Robo không đọc.
+- Một số bài trên OJ ẩn test (phần lớn đề kiểm tra Toán và Python): lời giải mẫu vẫn được OJ chấm đúng hết, và test ẩn trên web là test tự sinh.
 
 Kiểm lại toàn bộ (vài phút) bằng lệnh `CHAM_TOAN_BO=1 dotnet test --filter LoiGiaiMau`. Lệnh này nộp lời giải mẫu của mọi bài qua bộ chấm máy chủ, và mọi test phải AC.
 
@@ -208,7 +212,7 @@ Danh sách đầy đủ, trạng thái và số liệu đo được theo dõi �
 | Bộ kiểm thử gửi theo lô (Claude, −50%) | `kiem-thu --lo` |
 | Hướng dẫn tiếng Anh: **đã thử, không dùng** (−8% token nhưng chất lượng giảm) | `NgonNguHuongDan` = `vi` |
 
-Mỗi bài trong 667 bài có sẵn 6 gợi ý ở `Data/chuong/<chương>/goi-y/<id>.json`: WA và TLE, mỗi loại bậc 1–3. Học sinh bấm "Vì sao em sai?" rồi "Gợi ý thêm" thì Robo trả ngay, không gọi model. Lỗi biên dịch (CE) hoặc lỗi khi chạy (RE) chưa có trong gợi ý chung, và câu học sinh tự gõ, vẫn hỏi model. Gợi ý theo bài không biết code của em, nên chỉ nhắc các lỗi hay gặp của bài đó. Các gợi ý do AI soạn rồi được AI duyệt lại (không lộ lời giải, đúng bậc, không dùng khái niệm chương chưa dạy); thầy cô nên đọc lại trước khi dùng rộng. Gợi ý không gửi xuống trình duyệt. Gợi ý khớp nhiều điều kiện hơn thắng: lỗi CE khớp đúng thông báo lỗi trong `Data/goi-y-chung.json` vẫn được ưu tiên. Thêm gợi ý riêng: thêm phần tử vào file `goi-y` của bài (khớp theo `loai`, `bac`, và tùy chọn `dauVao`, `nhan`, `chua`, `ngonNgu`). Gợi ý chỉ dùng cho nút "Vì sao em sai?" và "Gợi ý thêm", không cho câu học sinh tự gõ.
+Mỗi bài (cả 921 bài) có sẵn 6 gợi ý ở `Data/chuong/<chương>/goi-y/<id>.json`: WA và TLE, mỗi loại bậc 1–3. Học sinh bấm "Vì sao em sai?" rồi "Gợi ý thêm" thì Robo trả ngay, không gọi model. Lỗi biên dịch (CE) hoặc lỗi khi chạy (RE) chưa có trong gợi ý chung, và câu học sinh tự gõ, vẫn hỏi model. Gợi ý theo bài không biết code của em, nên chỉ nhắc các lỗi hay gặp của bài đó. Các gợi ý do AI soạn rồi được AI duyệt lại (không lộ lời giải, đúng bậc, không dùng khái niệm chương chưa dạy); thầy cô nên đọc lại trước khi dùng rộng. Gợi ý không gửi xuống trình duyệt. Gợi ý khớp nhiều điều kiện hơn thắng: lỗi CE khớp đúng thông báo lỗi trong `Data/goi-y-chung.json` vẫn được ưu tiên. Thêm gợi ý riêng: thêm phần tử vào file `goi-y` của bài (khớp theo `loai`, `bac`, và tùy chọn `dauVao`, `nhan`, `chua`, `ngonNgu`). Gợi ý chỉ dùng cho nút "Vì sao em sai?" và "Gợi ý thêm", không cho câu học sinh tự gõ.
 
 Khi model quá tải (503, hết giờ chờ) hoặc hết hạn mức, Robo thử lại vài lần rồi lùi xuống nấc dưới. Mỗi câu hỏi chờ tối đa `GiayToiDaMotCau` (40) giây tính cả thử lại, lùi nấc và lượt kiểm tra; quá hạn thì báo em hỏi lại và không tính lượt. Trình duyệt tự dừng chờ sau 60 giây. Việc cần làm tiếp để giảm token và thời gian trả lời nằm ở cuối tab "Theo dõi tối ưu token".
 

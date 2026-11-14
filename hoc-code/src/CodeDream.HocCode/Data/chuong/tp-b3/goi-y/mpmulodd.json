@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `m` = 2, `n` = 3: chỉ có một số lẻ, tích bằng bao nhiêu? Còn `m` = 1, `n` = 2 thì sao? Chương trình của em có ra đúng như em tính tay không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra **điều kiện số lẻ** (số chia cho 2 dư bao nhiêu?), biến tích **khởi tạo** bằng mấy, và vòng lặp có xét đủ **cả `m` và `n`** không. Nếu `m` là số chẵn, em có lỡ bắt đầu nhảy 2 bước từ `m` nên chỉ gặp toàn số chẵn không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn chọn ra một nhóm số trong dãy, ta kiểm tra từng số bằng phép **chia lấy dư** `%`. Ví dụ chọn các số chia hết cho 3 từ 10 đến 20: số nào chia 3 dư 0 thì lấy, được 12, 15, 18. Nếu muốn nhảy cóc 3 bước thì phải xuất phát từ 12, xuất phát từ 10 sẽ ra 10, 13, 16, 19 là sai. Em xem cách chọn số của mình đã đúng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với `n` không quá 15, vòng lặp chỉ chạy vài lần. Nếu quá thời gian, em kiểm tra xem vòng lặp có thật sự dừng không, nhất là khi em nhảy 2 bước một lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là **vòng while**: nếu em chỉ tăng biến đếm **bên trong câu if** (khi gặp số lẻ), thì khi gặp số chẵn biến đứng yên mãi. Hoặc điều kiện dừng là \"khác `n`\" nhưng nhảy 2 bước nên vượt qua `n` mà không bao giờ bằng `n`."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp giống như đi cầu thang: mỗi bước phải lên thêm một bậc thì mới tới đích. Ví dụ đếm ngược từ 10 về 0 bằng **while**: nếu quên giảm biến đếm, máy cứ đứng mãi ở bậc 10. Em đã chắc trong mỗi vòng lặp của mình, biến đếm luôn thay đổi theo đúng hướng để điều kiện dừng chắc chắn xảy ra chưa?"
+ }
+]

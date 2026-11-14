@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy **2, 5, 8, 11** (n = 4): S = 2 + 11 = 13, số hạng thứ 1 và thứ 3 chênh nhau H = 6. Code của em có tìm ra số đầu 2 và công sai 3 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay nhầm là **đếm số bước** (số khoảng) giữa số hạng thứ i và thứ j, và giữa số hạng đầu với số hạng cuối. Em đếm lại trên dãy 2, 5, 8, 11 xem có mấy khoảng nhé. Ngoài ra H có thể âm khi dãy giảm dần. Em cũng kiểm tra thứ tự đọc 5 số n, S, i, j, H và in số nguyên không có `.0` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một hàng rào có 6 cái cọc cắm cách đều thì có bao nhiêu khoảng giữa các cọc? Không phải 6 mà là 5! Số khoảng luôn ít hơn số cọc một. Dãy số cách đều cũng giống hàng rào: mỗi số hạng là một cọc, mỗi công sai là một khoảng. Em thử vẽ dãy số trong bài thành hàng rào và đếm khoảng xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề này chỉ có vài con số, máy tính làm trong nháy mắt. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** một số không có. Em đếm xem đề cho mấy số đầu vào, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**: em đọc nhiều số hơn đề cho, hoặc các số nằm mỗi số một dòng mà em lại đọc sai cách (hay ngược lại). Khi thiếu dữ liệu, chương trình cứ đứng đợi mãi. Em kiểm tra lại số lần `input()` của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 3 quyển sách, nhưng em đứng đợi quyển thứ 4 - em sẽ chờ mãi! Chương trình cũng vậy: mỗi lần đọc, nó đợi đúng một dòng. Nếu có vòng lặp, hãy chắc điều kiện dừng sẽ đến. Em thử chạy với ví dụ và xem chương trình có dừng ngay không?"
+ }
+]

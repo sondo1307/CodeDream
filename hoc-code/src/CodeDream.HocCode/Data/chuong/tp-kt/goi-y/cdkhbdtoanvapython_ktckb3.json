@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với `n = 5` và `n = 30`: những số nào chia hết cho cả 2 và 3? Số 30 có được tính không? Chương trình em ra đúng kết quả chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **điều kiện kết hợp**: phải chia hết cho 2 **và** 3, **và** không chia hết cho 5. Nhầm `và` với `hoặc`, hoặc viết sai \"không chia hết\", sẽ đếm sai. Em cũng kiểm tra vòng lặp có xét tới đúng số `n` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ chọn bạn đi thi: phải học giỏi **và** khỏe, **nhưng không** đang bị ốm. Chỉ cần thiếu một điều kiện là không được chọn. Trong Python, \"không chia hết cho 7\" là phần dư `% 7` khác 0. Em đọc lại từng điều kiện trong code xem có khớp với đề chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với mỗi số từ 1 đến `n`, chương trình em làm mấy bước? Nếu để kiểm tra một số có chia hết không mà em lại trừ dần hoặc chạy thêm một vòng lặp nữa, thì với `n` lớn tổng số bước sẽ là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là **vòng lặp lồng nhau** (mỗi số lại chạy thêm một vòng để kiểm tra chia hết) hoặc vòng `while` quên tăng biến đếm nên chạy mãi. Ngoài ra em xem có đọc thêm `input()` nào mà đề không cho không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ kiểm tra 91 có chia hết cho 7 không: không cần trừ 7 nhiều lần, chỉ cần một phép chia lấy dư `91 % 7` xem có bằng 0 không. Mỗi điều kiện chia hết chỉ tốn **một phép tính**. Em thử đếm lại xem mỗi số trong chương trình của em tốn bao nhiêu bước?"
+ }
+]

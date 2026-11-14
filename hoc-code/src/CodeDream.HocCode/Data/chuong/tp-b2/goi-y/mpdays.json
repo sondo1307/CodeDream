@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `a = 8` và `a = 5`. Theo cách gọi của người Việt, thứ 8 là ngày nào? Thứ 5 là ngày nào? Code của em in đúng tên tiếng Anh, viết **in hoa toàn bộ** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **bị lệch một ngày**: số 2 ứng với thứ Hai, không phải thứ Ba; còn `a = 8` là Chủ nhật. Chỗ thứ hai là **chính tả và chữ hoa**: `WEDNESDAY`, `THURSDAY` rất dễ gõ nhầm, và `Monday` khác `MONDAY`. Em dò lại từng nhánh chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi số không bắt đầu từ 1, em hãy lập **bảng đối chiếu** trên giấy trước. Ví dụ phòng học đánh số 101 đến 105 ứng với lớp 1A đến 1E: 101 → 1A, 102 → 1B... Viết bảng ra rồi mới gõ code sẽ tránh bị lệch. Em thử viết bảng 7 dòng cho các số từ 2 đến 8 rồi so với code xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần đọc vào và tính vài phép là xong, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Em đếm xem đề cho mấy số, còn code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề chỉ cho **số `a`** trên một dòng. Chỗ đáng nghi nhất là có thêm một lệnh `input()` thừa (ví dụ để \"dừng màn hình\" hoặc đọc thử), khiến chương trình đứng chờ một dòng không bao giờ tới. Em xem lại từng lệnh `input()` trong code đã đúng một lần chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 cái bánh, nhưng em lại đứng đợi cái bánh thứ 3 — em sẽ đợi mãi! Máy tính cũng vậy: mỗi lần gọi `input()` là nó đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu của đề, xem chương trình có kết thúc ngay không?"
+ }
+]

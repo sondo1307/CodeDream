@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay với `  hELLO   -  wORLD ` : kết quả phải là ba dòng `Hello`, `-`, `World`. Dấu `-` có được tính là một từ không? Code của em có in ra dòng trống nào khi gặp nhiều dấu cách liền nhau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng nghi: một là khi gặp nhiều dấu cách liền nhau, code in ra **dòng trống**; hai là chỉ viết hoa chữ đầu mà **quên đổi các chữ còn lại** về chữ thường. Em xem kỹ ví dụ: \"từ\" là bất cứ nhóm ký tự nào nằm giữa các dấu cách, kể cả dấu `-`. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: cắt chuỗi `5,,7` ở **mỗi** dấu phẩy thì giữa hai dấu phẩy liền nhau có một **phần rỗng**, nên được 3 phần chứ không phải 2. Nếu in từng phần ra, phần rỗng thành một dòng trống. Còn từ `pYTHON` muốn thành `Python` thì không chỉ sửa chữ đầu, các chữ sau cũng phải đổi. Em xem kết quả của em có dòng trống nào, và các chữ sau chữ đầu đã đúng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi ở bài này chỉ dài tối đa 1000 ký tự, nên chương trình đúng chạy rất nhanh. Nếu bị quá thời gian, em thử chạy code với một chuỗi ngắn như `a b` xem chương trình có in kết quả ngay không, hay cứ đứng im chờ mãi?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu** hoặc **vòng lặp**. Đề chỉ cho **1 dòng** là đoạn văn bản. Nếu code đọc nhiều hơn số dòng đó, chương trình sẽ chờ dữ liệu không bao giờ tới. Còn nếu có vòng lặp `while`, em xem điều kiện dừng có bao giờ trở thành sai không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em đếm bậc thang: \"lặp khi còn bậc\" nhưng quên bước lên bậc tiếp theo, thế là em đứng mãi ở một bậc! Mỗi vòng lặp `while` cần có một biến **thay đổi** sau mỗi lần để tiến dần tới điều kiện dừng. Em thử thêm lệnh in ra biến đó trong vòng lặp để xem nó có thay đổi không?"
+ }
+]

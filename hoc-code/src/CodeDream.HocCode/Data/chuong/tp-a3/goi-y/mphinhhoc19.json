@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay: phòng dài **2**, rộng bằng **0.5** lần chiều dài, gạch cạnh **0.5** m, giá **10** nghìn/viên, công **20** nghìn/m². Diện tích nền? Cần mấy viên gạch? Tổng tiền là bao nhiêu? Em có **làm tròn đến số nguyên gần nhất** chứ không cắt bỏ phần lẻ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ đáng nghi: **số viên gạch** (gạch hình vuông cạnh b, mỗi viên phủ được bao nhiêu m²?), **tiền công** tính theo đơn vị nào (theo viên hay theo m²?), và **làm tròn** ở cuối (cắt bỏ phần lẻ khác với làm tròn đến số gần nhất). Em kiểm tra ba chỗ đó nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: 7.6 làm tròn đến số nguyên gần nhất là 8, còn 7.4 là 7. Nếu chỉ bỏ phần lẻ thì 7.6 thành 7, sai rồi! Một mẹo hay là cộng thêm 0.5 rồi mới bỏ phần lẻ. Em thử với 7.6 và 7.4 xem mẹo này có đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần làm vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ thêm dữ liệu** không có. Đề cho đúng 5 số (a, k, b, x và y), mỗi số một dòng. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **số lần đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ đứng chờ mãi một dòng không bao giờ tới. Ngược lại, nếu em đọc cả 5 số trong một lần `input()` thì cũng không khớp vì mỗi số nằm trên một dòng riêng. Em xem lại từng dòng đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo nói: \"Cô sẽ đọc 2 số, mỗi lần đọc một số\". Nếu em cứ ngồi chờ số thứ 3 thì em sẽ chờ mãi mà không làm bài được. Máy tính cũng vậy: mỗi lần `input()` là chờ đúng một dòng. Số lần đọc phải bằng đúng số dòng của đầu vào. Em đối chiếu lại số dòng trong đầu vào với số lần đọc của em chưa?"
+ }
+]

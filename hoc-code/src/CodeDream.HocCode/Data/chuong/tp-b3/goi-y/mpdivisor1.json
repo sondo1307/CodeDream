@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = **4**: không có số nào chia hết cho 5, chương trình có in số lạ không? Còn n = **25** thì số **25** có được in ra không? Có lỡ in số **0** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: điều kiện **chia hết** — phải là chia cho 5 **dư 0**, không phải kết quả chia bằng 0; và **điểm dừng** của vòng lặp — `range` không lấy số cuối nên dễ sót n khi n chia hết cho 5. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: muốn biết 36 cái bánh có chia đều được cho 8 bạn không, ta xem 36 chia 8 **dư** mấy: dư 4, nên không chia đều được. Phép chia lấy dư `%` dùng để kiểm tra \"chia hết\". Còn `range` thì dừng **trước** số dừng, nên dễ sót số cuối. Em thử tự kiểm tra với n = 25: số 25 có được in không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n lớn nhất là **100**, chương trình chỉ cần in vài chục số. Nếu bị quá giờ, em kiểm tra xem vòng lặp của em **có dừng được không**, và em có đọc nhiều dòng hơn đề cho không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ nghi nhất là **vòng `while`**: em có quên thay đổi biến đếm, hoặc tăng/giảm **sai chiều** (đáng lẽ giảm mà lại tăng) không? Khi đó điều kiện lặp luôn đúng và chương trình chạy mãi. Đọc thừa một `input()` cũng làm chương trình đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em chạy vòng quanh sân, tự hứa \"chạy đến khi đủ 5 vòng thì nghỉ\", nhưng lại **quên đếm** số vòng đã chạy, thế là chạy mãi. Vòng `while` cũng vậy: biến trong điều kiện phải **thay đổi** mỗi vòng để có lúc điều kiện sai. Em xem biến trong điều kiện `while` của em có được thay đổi mỗi vòng không?"
+ }
+]

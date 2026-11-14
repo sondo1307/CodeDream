@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính: hai kho có tổng **100** bao, chuyển **10** bao từ kho hai sang kho một thì kho hai ít hơn kho một **20** bao. Lúc **đầu** mỗi kho bao nhiêu bao? Em thử chuyển lại 10 bao xem có đúng điều kiện không, rồi so với chương trình của em nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **thời điểm**: `y` là chênh lệch **sau khi chuyển**, còn đề hỏi số bao **ban đầu**. Em đã \"trả lại\" `x` bao về đúng kho chưa, kho nào bị trừ, kho nào được cộng? Em cũng kiểm tra thứ tự in: kho thứ nhất trước, kho thứ hai sau, và kết quả là số nguyên (không có `.0`) chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: sau khi đi chợ tiêu **15** nghìn, ví của mẹ còn **35** nghìn. Lúc đầu ví có bao nhiêu? Ta phải **làm ngược lại**: tiền đã bị bớt đi thì cộng trả lại, nên lúc đầu có 50 nghìn. Khi đề cho thông tin ở thời điểm **sau**, muốn biết lúc **trước** thì cái gì đã bị bớt phải cộng lại, cái gì được thêm phải trừ đi. Em đã làm ngược đúng chiều cho từng kho chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu. Em đếm xem mình đọc mấy số, đề cho mấy dòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc dữ liệu**: `n`, `x`, `y` nằm trên **ba dòng**. Nếu em đọc nhiều hơn ba lần, chương trình đứng chờ mãi. Em kiểm tra lại số lần đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lần `input()` là chương trình dừng lại chờ một dòng. Giống như chờ xe buýt ở bến mà tuyến đó đã hết chuyến, em sẽ chờ mãi! Em đã đọc đúng **3** số rồi mới tính chưa?"
+ }
+]

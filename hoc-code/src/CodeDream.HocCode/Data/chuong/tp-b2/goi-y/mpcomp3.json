@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `a = -4`, `b = 4` — hai số này có bằng nhau không? Code của em in gì? Thử thêm `a = 0`, `b = 0` nữa nhé!"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là **dấu so sánh bằng**: dấu `=` là để gán giá trị, còn hỏi \"có bằng không\" là một dấu khác (trong C++ viết nhầm vẫn chạy nhưng cho kết quả sai). Một chỗ khác là dữ liệu đọc vào có còn là chuỗi không — nếu dòng có dấu cách thừa, hai chuỗi trông giống nhau vẫn có thể khác. Em đã **đổi sang số** trước khi so sánh chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Hãy nghĩ dấu `=` như việc **dán nhãn** cho một hộp: \"hộp tên x chứa số 5\". Còn `==` là **câu hỏi**: \"hai thứ này có giống nhau không?\", trả lời Đúng hoặc Sai. Ví dụ hỏi \"tuổi của Nam == 10?\" thì máy trả lời True hoặc False. Em xem điều kiện trong `if` của mình đang dán nhãn hay đang hỏi?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần đọc vào và tính vài phép là xong, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Em đếm xem đề cho mấy số, còn code của em gọi `input()` mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Đề cho **số `a`** và **số `b`** nằm trên **hai dòng riêng**. Chỗ đáng nghi là số lần đọc không khớp: mỗi lần đọc chỉ lấy **một dòng**, nên đọc thừa một lần thì chương trình đứng chờ một dòng không bao giờ tới. Em đếm xem đề có mấy dòng, còn code của em đọc mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 cái bánh, nhưng em lại đứng đợi cái bánh thứ 3 — em sẽ đợi mãi! Máy tính cũng vậy: mỗi lần gọi `input()` là nó đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu của đề, xem chương trình có kết thúc ngay không?"
+  }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay với **n = 4** xem: tổng gồm những tích nào, tích cuối cùng là bao nhiêu nhân bao nhiêu? Rồi chạy chương trình với `n = 4` để so kết quả. Hai số có giống nhau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là **điểm bắt đầu và điểm dừng** của vòng lặp: tích cuối cùng là (n − 1) * n, nên số đầu tiên trong tích chỉ chạy tới n − 1. Em cũng kiểm tra xem đã **chia dư cho 10^9 + 7** ở kết quả chưa, và biến tổng có được gán bằng 0 trước vòng lặp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tính 2 + 4 + 6 + ... + 20. Em cần biết số đầu là 2, số cuối là 20, mỗi lần tăng 2. Nếu vòng lặp dừng sớm một bước, em mất số 20; dừng muộn một bước, em cộng thừa số 22. Với bài của em, số đầu và số cuối của **số thứ nhất trong mỗi tích** là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với **n = 10^5**, vòng lặp của em chạy khoảng bao nhiêu lần? Nếu chỉ khoảng 100 nghìn lần thì máy làm rất nhanh. Vậy em thử xem chương trình có đang **chờ nhập thêm dữ liệu** hoặc có vòng lặp nào **không bao giờ dừng** không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em dùng vòng lặp `while`, em kiểm tra xem biến đếm có **được tăng lên** sau mỗi lần lặp chưa? Quên tăng biến đếm thì điều kiện luôn đúng và chương trình chạy mãi. Em cũng xem mình có gọi `input()` nhiều hơn một lần trong khi đề chỉ cho một số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ: đếm từ 1 đến 5 bằng `while`. Mỗi vòng em in số rồi **tăng số đó thêm 1**; đến khi số lớn hơn 5 thì điều kiện sai và vòng lặp dừng. Nếu quên bước tăng, số mãi là 1 và máy lặp không ngừng. Trong code của em, biến nào làm vòng lặp dừng lại?"
+ }
+]

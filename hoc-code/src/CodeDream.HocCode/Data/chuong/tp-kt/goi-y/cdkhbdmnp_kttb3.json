@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự đặt hai số trước, ví dụ 10 và 3, với d = 2. Khi đó s, t là bao nhiêu? Đưa ba số s, d, t đó vào chương trình, nó có tìm lại được 10 và 3 không? Còn nếu kết quả ra số lẻ một nửa như 6.5 thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **đọc đề**: \"số lớn bớt đi d, rồi trừ đi số bé\", em có cộng/trừ d đúng chiều không? Chỗ thứ hai là **cách in**: kết quả có thể là số nguyên (in 16, không in 16.0) hoặc có nửa đơn vị (in 1 chữ số thập phân). Em xem chương trình có xử lý cả hai kiểu chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bài \"tổng – hiệu\" quen thuộc: hai bạn có tổng 30 viên bi, bạn A hơn bạn B 6 viên. Ta bớt phần hơn đi cho hai bạn bằng nhau rồi chia đôi, được B có 12, A có 18. Nhưng phải biết **đúng** tổng và **đúng** hiệu thì mới làm được. Em đọc lại câu \"lấy số lớn bớt đi d, rồi trừ đi số bé thì được t\" xem nó cho biết gì về khoảng cách giữa hai số nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài con số nên chương trình phải chạy xong ngay. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **đứng chờ** nhập thêm một số mà đề không cho không? Em đếm thử: đề cho mấy số, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phần đọc dữ liệu**: các số được ghi mỗi số một dòng. Nếu em đọc nhiều hơn số dòng có thật, hoặc tách một dòng mà dòng đó chỉ có một số, chương trình có thể chờ mãi hoặc lỗi. Nếu có vòng lặp, em xem điều kiện dừng của nó có bao giờ thành sai không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đợi 5 người bạn đến chơi nhưng thật ra chỉ có 4 bạn được mời: em sẽ đứng ở cửa chờ mãi. Chương trình cũng vậy, mỗi lần `input()` là một lần chờ một dòng mới. Em thử chạy chương trình với đúng dữ liệu ví dụ, xem nó dừng ở dòng nào?"
+ }
+]

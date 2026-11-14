@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tự tính với hai cạnh **a = 6, b = 8**: đường chéo dài bao nhiêu? Còn nếu cạnh là **0.5** và **1.2** thì sao? Em chạy code với hai bộ này và xem kết quả có khớp với tính tay không nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Em kiểm tra ba chỗ: đã đổi cả hai cạnh sang **số thực** chưa (không phải số nguyên)? Phần **tính đường chéo** là chỗ đáng nghi nhất: đường chéo không phải tổng hai cạnh, cũng không phải cạnh dài nhất. Và kết quả có in **đúng 5 chữ số sau dấu chấm** không, kể cả khi ra số tròn như `10.00000`? Em xem lại nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Định lí **Py-ta-go**: trong tam giác vuông, bình phương cạnh dài nhất (cạnh huyền) bằng tổng bình phương hai cạnh góc vuông. Ví dụ khác: cái thang dài 13 m dựa tường, chân thang cách tường 5 m. Đỉnh thang cao căn của (13×13 − 5×5) = căn 144 = 12 m, chứ không phải 13 − 5 = 8 m! Đường chéo chia hình chữ nhật thành hai tam giác vuông. Trong bài của em, cạnh nào là cạnh huyền?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Đề cho **2 số trên 2 dòng**. Code của em nhập mấy lần? Nếu em nhập 3 lần, chương trình sẽ đứng chờ một dòng không bao giờ tới. Em đếm lại số lần nhập nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là phần **nhập**: mỗi `input()` đọc đúng một dòng. Đề có hai dòng, mỗi dòng một số. Nếu em đọc nhiều hơn số dòng có thật, chương trình sẽ đứng đợi mà không bao giờ có dữ liệu. Em xem lại các dòng nhập ở đầu chương trình nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ: bạn bè hẹn em mang 2 quả táo, em mang đúng 2 quả. Nếu bạn cứ đứng chờ quả thứ ba thì chờ mãi! Chương trình cũng thế: số lần nhập phải bằng đúng số dòng của đầu vào. Em thử chạy code, gõ hai số rồi xem nó có in kết quả ngay không?"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tính tay: chiều dài **12**, gấp **4** lần chiều rộng. Chiều rộng là bao nhiêu? Cắt đi hình vuông thì hình chữ nhật nhỏ còn lại có hai cạnh là bao nhiêu? Em có in **2 chữ số sau dấu phẩy** không, vì bài này khác các bài in 3 chữ số?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ nhầm: câu \"chiều dài **gấp k lần** chiều rộng\": cạnh nào lớn hơn, cạnh nào nhỏ hơn, và em đang dùng phép tính nào với k? Phần thứ hai là chu vi **hình chữ nhật nhỏ** còn lại sau khi cắt hình vuông: hai cạnh của nó dài bao nhiêu? Em vẽ hình ra giấy rồi kiểm tra nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: bố 36 tuổi, tuổi bố **gấp 4 lần** tuổi con. Vậy con 36 : 4 = 9 tuổi, không phải 36 × 4. \"A gấp k lần B\" nghĩa là A lớn hơn B. Khi đề cắt một hình thành nhiều phần, vẽ hình và ghi độ dài từng cạnh giúp em thấy cạnh nào đổi, cạnh nào giữ nguyên. Em thử vẽ cho bài của mình chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần làm vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ thêm dữ liệu** không có. Đề cho đúng 2 số (a và k), mỗi số một dòng. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là **số lần đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ đứng chờ mãi một dòng không bao giờ tới. Ngược lại, nếu em đọc cả 2 số trong một lần `input()` thì cũng không khớp vì mỗi số nằm trên một dòng riêng. Em xem lại từng dòng đọc dữ liệu nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng cô giáo nói: \"Cô sẽ đọc 2 số, mỗi lần đọc một số\". Nếu em cứ ngồi chờ số thứ 3 thì em sẽ chờ mãi mà không làm bài được. Máy tính cũng vậy: mỗi lần `input()` là chờ đúng một dòng. Số lần đọc phải bằng đúng số dòng của đầu vào. Em đối chiếu lại số dòng trong đầu vào với số lần đọc của em chưa?"
+  }
+]

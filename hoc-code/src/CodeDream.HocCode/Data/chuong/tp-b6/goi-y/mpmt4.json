@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tự làm với bảng 2 hàng 3 cột, chọn ô `(1, 1)` ở góc trên trái nhé. Hướng **trên** và **trái** không có ô nào, vậy hai dòng đó phải là **dòng trống**. Code của em có in đủ 4 dòng không, hay bị lỗi chỉ số?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai: đề đánh số hàng, cột **từ 1**, còn danh sách Python đếm từ 0. Hướng **trên** và **trái** phải đi **ngược lại**, từ ô kề tâm ra tới biên, không phải từ biên vào. Em kiểm tra xem có lỡ in luôn ô tâm `(x, y)` hoặc thiếu ô sát biên không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: muốn in các số từ 7 **lùi** về 3, ta bắt đầu ở 7 và dừng sau khi in 3. Nhiều bạn bị thiếu số 3 hoặc in thừa số 2 vì đặt **điểm dừng** lệch một đơn vị, hoặc lỡ đi theo chiều tăng. Em thử viết tay từng hướng của bài: ô đầu tiên là ô nào, ô cuối cùng là ô nào?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bảng có thể tới 1000 × 1000 = một triệu số. Em ước lượng xem code đọc dữ liệu và in kết quả làm bao nhiêu bước? Có chỗ nào em lặp qua **toàn bộ bảng** nhiều lần không cần thiết không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Phần chậm thường là **đọc một triệu số** bằng cách gọi `input()` rất nhiều lần, hoặc nối chuỗi kết quả từng chút một. Bốn hướng chỉ cần đi trên **một hàng và một cột**, không cần duyệt cả bảng. Em xem lại phần đọc vào nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: muốn đếm chữ trong một quyển sách, đọc cả quyển một lần rồi tách thành từ sẽ nhanh hơn lật từng trang. Trong Python cũng có cách đọc **toàn bộ dữ liệu vào một lần** rồi tách thành các số. Ngoài ra, mỗi hướng chỉ cần đi qua các ô của đúng một hàng hoặc một cột. Em thử áp dụng cả hai ý này cho bài của em xem?"
+  }
+]

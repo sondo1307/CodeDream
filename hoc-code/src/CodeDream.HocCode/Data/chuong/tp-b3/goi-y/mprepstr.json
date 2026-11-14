@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = **1** và chuỗi `hello world` (có dấu cách ở giữa) xem chương trình in ra gì. Có đúng **một dòng** `hello world` đầy đủ không, hay bị mất chữ `world`?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: **đọc chuỗi** — chuỗi có thể chứa dấu cách, nếu em tách theo dấu cách thì chỉ giữ được một phần; và **đọc n** — em phải đổi dòng đầu sang số nguyên mới lặp được. Ngoài ra, mỗi lần in phải nằm trên **một dòng riêng**. Em xem lại phần đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tên bạn \"Nguyễn Văn An\" có dấu cách, nhưng vẫn là **một dòng** dữ liệu. Nếu em chỉ lấy \"từ đầu tiên\" thì chỉ còn \"Nguyễn\". Đọc nguyên cả dòng bằng `input()` sẽ giữ đủ cả tên. Em thử kiểm tra cách em đọc dòng thứ hai xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n lớn nhất là **100**, chương trình chỉ in 100 dòng, rất nhanh. Nếu bị quá giờ, em kiểm tra xem vòng lặp có **dừng** được không, và em có gọi `input()` **bên trong** vòng lặp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ nghi nhất là gọi `input()` **trong vòng lặp**: đề chỉ cho đúng hai dòng, nên lần đọc thứ ba chương trình sẽ đứng chờ mãi. Nếu dùng `while`, em cũng xem biến đếm có được tăng mỗi vòng không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: cô phát cho em **một** tờ đề và bảo chép 5 lần. Em đọc đề một lần rồi chép 5 lần; nếu mỗi lần chép em lại đi xin tờ đề mới thì sẽ đứng chờ mãi vì không còn tờ nào. Em thử đưa việc đọc ra **trước** vòng lặp xem?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử bằng tay với `n` lớn nhất là 10^18 = `1000000000000000000` (19 chữ số): có mấy chữ số lẻ? Còn `n` = `9` hay `n` = `13579` thì sao? Code của em có đếm cả chữ số **đầu tiên** và **cuối cùng** không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi thứ nhất: `n` có thể lên tới **10^18**, lớn hơn giới hạn của kiểu số nguyên thường trong nhiều ngôn ngữ (không phải Python). Kiểu biến em đang dùng có chứa nổi số 19 chữ số không? Chỗ thứ hai là phép kiểm tra lẻ: em đang xét từng **chữ số** hay lỡ xét **cả số `n`**?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: ghép chuỗi `'3'` với chuỗi `'4'` được `'34'`, còn số 3 cộng số 4 được 7. Một chữ số lấy ra từ chuỗi vẫn là **ký tự**, phải **đổi sang số** thì mới làm phép tính như chia lấy dư được. Em đang làm phép tính trên ký tự hay trên số? Em thử in ra từng chữ số mà code của em đang xét xem nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Số `n` có tối đa 19 chữ số nên chương trình đúng chạy cực nhanh. Nếu bị quá thời gian, em thử với `n` = `7`: chương trình có in ngay không, hay cứ đứng im chờ? Nếu em dùng vòng lặp lấy từng chữ số, em xem `n` có thực sự nhỏ dần sau mỗi lần không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là vòng lặp `while`: có thể em **quên cập nhật** `n` (hoặc cập nhật một biến khác) bên trong vòng lặp, nên điều kiện dừng không bao giờ sai. Một chỗ khác là phần **đọc dữ liệu**: đề chỉ cho **1 dòng** chứa `n`, nếu code đọc thêm thì chương trình sẽ chờ mãi. Em kiểm tra hai chỗ này chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: em đếm ngược để phóng tên lửa từ 10. Mỗi lượt em phải **thật sự đổi** con số đang nhớ thành số nhỏ hơn rồi mới hỏi \"đã về 0 chưa?\". Nếu chỉ nói \"10 trừ 1 là 9\" mà vẫn nhớ số 10, em sẽ đếm mãi không xong. Em thử thêm lệnh in giá trị biến dùng trong điều kiện ở mỗi vòng lặp xem nó có thay đổi không nhé?"
+  }
+]

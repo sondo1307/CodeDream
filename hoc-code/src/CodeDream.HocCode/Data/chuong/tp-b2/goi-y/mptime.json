@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với các giờ nằm ở **ranh giới**: `h = 12`, `h = 17`, `h = 18` và `h = 0`. Mỗi giờ thuộc buổi nào theo đề? Code của em in có khớp không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là **dấu so sánh ở ranh giới**: 12 giờ đã là buổi chiều, 18 giờ đã là buổi tối. Dùng nhầm `<=` với `<` là lệch đúng một giờ. Ngoài ra em kiểm tra chữ in ra: `Morning`, `Afternoon`, `Evening` viết hoa chữ đầu, đúng chính tả chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Với khoảng thời gian, phải xem **mốc thuộc về phía nào**. Ví dụ cửa hàng mở từ 8:00 đến 16:59 — lúc đúng 17 giờ là đã đóng, nên điều kiện \"còn mở\" phải dùng dấu nhỏ hơn hẳn với 17, chứ không phải nhỏ hơn hoặc bằng. Ngoài ra, `if`/`elif` kiểm tra từ trên xuống: nhánh sau chỉ được xét khi các nhánh trước đều sai. Em thử đi qua từng nhánh với giờ ở mốc xem có đúng không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần đọc vào và tính vài phép là xong, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Em đếm xem đề cho mấy số, còn code của em gọi `input()` mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Đề chỉ cho **số `h`** trên một dòng. Chỗ đáng nghi nhất là có thêm một lệnh `input()` thừa (ví dụ để \"dừng màn hình\" hoặc đọc thử), khiến chương trình đứng chờ một dòng không bao giờ tới. Em xem lại từng lệnh `input()` trong code đã đúng một lần chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 cái bánh, nhưng em lại đứng đợi cái bánh thứ 3 — em sẽ đợi mãi! Máy tính cũng vậy: mỗi lần gọi `input()` là nó đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu của đề, xem chương trình có kết thúc ngay không?"
+  }
+]

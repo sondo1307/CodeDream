@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay với 4, 6, 9: đây có phải cấp số nhân không? Số tiếp theo có phải là số tự nhiên không? Còn 7, 7, 7 thì sao, em in ra số nào? Code của em cho kết quả giống em tính không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **cấp số nhân**. Khi kiểm tra bằng phép chia `/`, kết quả là số thực nên có thể in ra dạng `27.0` thay vì `27`, hoặc bị sai khi số lớn đến 10^9. Còn nữa: nếu số tiếp theo **không chia hết**, dãy có tính là hợp lệ không? Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "**Cấp số nhân** là dãy mà mỗi số gấp số trước cùng một số lần, ví dụ 5, 10, 20, 40 (mỗi lần gấp 2). Lưu ý khi chia trong Python: `/` luôn cho **số thực**, như 20 / 4 ra `5.0` chứ không phải `5`, và với số rất lớn có thể bị lệch. Còn `//` cho số nguyên, `%` cho biết có **chia hết** hay không (20 % 4 bằng 0). Em thử nghĩ xem chỗ nào trong bài em cần số nguyên chính xác?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** mà không có dữ liệu. Em đếm thử: đề cho đúng **3** số, còn code của em gọi `input()` mấy lần? Em có đọc nhiều hơn 3 số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho 3 dòng, mỗi dòng một số. Nếu em gọi `input()` nhiều hơn số dòng có thật, hoặc đọc thêm một dòng \"cho chắc\", máy sẽ đứng chờ mãi đến khi hết giờ. Em xem lại từng lệnh `input()` khớp với dòng nào trong đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát cho em 2 tờ giấy, nhưng em cứ ngồi đợi tờ thứ 3 thì sẽ không bao giờ làm xong bài! Máy tính cũng vậy: mỗi `input()` là một lần **đợi một dòng mới**. Số lần đọc phải đúng bằng số dòng đề cho. Em thử chạy code với đúng dữ liệu mẫu, xem máy có in kết quả ngay không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với n = 1000 phút: từ 6 giờ 42 đến 9 giờ, hệ thống bơm được mấy lần? Lần bơm lúc **6 giờ 42** có được tính không? Chương trình của em có ra đúng số đó không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Có hai chỗ đáng nghi: một là đổi khoảng thời gian từ 6 giờ 42 đến 9 giờ ra **phút** cho đúng; hai là **lần bơm đầu tiên** ngay lúc bắt đầu, rất hay bị quên. Em cũng xem kết quả in ra có bị thành **số thập phân** (có dấu chấm) không, vì số lần bơm phải là số nguyên?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: từ trang 5 đến trang 9 của quyển sách có mấy trang? Lấy 9 − 5 = 4, nhưng đếm thật thì có 5 trang: 5, 6, 7, 8, 9, vì trang đầu tiên cũng được tính. Lỗi \"thiếu một\" này rất hay gặp khi đếm số lần, số cây, số trang. Trong bài của em, có lần nào xảy ra ngay lúc bắt đầu mà em quên đếm không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Đề bài chỉ cho đúng **1** dòng chứa một số (n). Em đếm thử xem chương trình của em đọc dữ liệu bao nhiêu lần? Nếu em đọc nhiều hơn 1 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu** ở đầu chương trình. Phép tính với vài số nhỏ chạy rất nhanh, nên nếu bị quá thời gian thì thường là do em gọi `input()` thừa một lần, hoặc đọc thêm một số mà đề không cho. Em xem có dòng đọc nào bị thừa không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em hẹn gặp 3 bạn ở cổng trường nhưng lại đứng chờ bạn thứ 4 không hề được hẹn: em sẽ chờ mãi không về được! Máy tính cũng vậy: mỗi lần đọc dữ liệu, nó dừng lại chờ một dòng. Số lần đọc phải **khớp đúng** số dòng đề cho. Em so lại số lần đọc với phần Đầu vào xem?"
+  }
+]

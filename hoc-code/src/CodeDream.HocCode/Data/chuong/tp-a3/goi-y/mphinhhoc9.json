@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chu vi **6.28** mét: đường kính là bao nhiêu? Em có dùng đúng **PI = 3.14** như đề nói, chứ không dùng số pi dài hơn của máy không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ nhầm là **đường kính và bán kính**. Đề hỏi **đường kính**, không phải bán kính, nên nếu em chia thêm cho 2 là sai. Ngoài ra em cần dùng đúng 3.14, vì dùng số pi chính xác hơn sẽ cho kết quả lệch ở chữ số cuối. Em kiểm tra lại hai điều đó nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: mỗi hộp có 6 cái bánh, tất cả có 42 cái bánh thì có mấy hộp? Vì 6 × số hộp = 42 nên số hộp = 42 : 6 = 7. Khi biết kết quả của phép nhân và một thừa số, ta tìm thừa số còn lại bằng phép chia. Em nhớ lại công thức chu vi hình tròn trong sách rồi xem mình đang cần tìm số nào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần làm vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ thêm dữ liệu** không có. Đề cho đúng 1 số (a) trên một dòng. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **số lần đọc dữ liệu**. Đề chỉ cho đúng 1 dòng chứa số a. Nếu em gọi `input()` hai lần trở lên, máy sẽ đứng chờ mãi một dòng không bao giờ tới. Em xem lại trong chương trình có mấy chỗ đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo nói: \"Cô sẽ đọc 2 số, mỗi lần đọc một số\". Nếu em cứ ngồi chờ số thứ 3 thì em sẽ chờ mãi mà không làm bài được. Máy tính cũng vậy: mỗi lần `input()` là chờ đúng một dòng. Số lần đọc phải bằng đúng số dòng của đầu vào. Em đối chiếu lại số dòng trong đầu vào với số lần đọc của em chưa?"
+ }
+]

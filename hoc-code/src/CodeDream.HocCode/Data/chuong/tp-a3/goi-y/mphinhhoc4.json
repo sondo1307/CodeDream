@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `d1 = 2`, `d2 = 3`: diện tích hình thoi phải là **3.0**. Chương trình của em in ra `3.0` hay `6.0`? Em kiểm tra luôn kết quả có đúng **1 chữ số** sau dấu phẩy không nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **công thức diện tích hình thoi**: em có nhầm nó với diện tích hình chữ nhật có hai cạnh bằng hai đường chéo không? Hình thoi nằm gọn bên trong hình chữ nhật đó nên phải nhỏ hơn. Em cũng xem đã **đổi sang số thực** chưa (đường chéo có thể là `6.1`), và in đúng 1 chữ số thập phân chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: vẽ hình chữ nhật 6 × 4 ô, rồi vẽ một tam giác có đáy là cạnh dưới và đỉnh nằm trên cạnh trên. Tam giác ấy chiếm đúng **một nửa** hình chữ nhật: 12 ô. Nhiều hình đặc biệt có diện tích bằng một phần của hình chữ nhật bao quanh nó. Em thử vẽ hình thoi của bài vào giấy kẻ ô và đếm xem nó chiếm bao nhiêu phần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, máy làm xong ngay lập tức. Nếu chương trình chạy quá lâu, có thể nó đang **đứng chờ** dữ liệu. Em đếm thử: đề cho đúng **2 dòng** (d1, d2), còn chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là chỗ **đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ chờ mãi một dòng không bao giờ tới. Nếu em đọc nhiều số trên cùng một dòng trong khi đề cho mỗi số một dòng thì cũng dễ lỗi. Em so lại từng lần đọc với từng dòng đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn **2 bạn** đến chơi, nhưng lại đứng ở cửa chờ đủ **3 bạn**: bạn thứ 3 không bao giờ đến nên em đứng chờ mãi! Chương trình cũng vậy: mỗi lần `input()` là một lần chờ một dòng. Đọc đúng bằng số dòng đề cho thì không bao giờ bị kẹt. Em thử chạy với đầu vào mẫu xem chương trình có dừng ngay không?"
+ }
+]

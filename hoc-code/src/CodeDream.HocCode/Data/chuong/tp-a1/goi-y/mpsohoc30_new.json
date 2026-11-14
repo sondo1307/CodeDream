@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `a` = 22: tổng hai số là bao nhiêu? Nếu số bé là 4 thì số lớn là 40, trung bình cộng có đúng 22 không? Em đối chiếu với kết quả chương trình nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ dễ nhầm: thứ nhất, đề cho **trung bình cộng** của hai số, không phải tổng của chúng. Thứ hai, cụm **thêm chữ số 0 vào bên phải** làm số bé thay đổi thế nào, em đã hiểu đúng chưa? Em cũng kiểm tra đã in số bé trước, số lớn sau, và in số nguyên chứ không phải `4.0` nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: điểm trung bình 3 bài kiểm tra là 8 thì tổng điểm là 24. Viết thêm chữ số 0 vào bên phải số 7 được 70, tức là gấp 10 lần. Khi biết tổng hai số và số này gấp mấy lần số kia, ta vẽ **sơ đồ đoạn thẳng**, coi số bé là 1 phần. Em thử vẽ sơ đồ cho bài của em xem sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ dữ liệu không có**. Em đếm thử: đề cho bao nhiêu số (1 số: `a`), và chương trình của em đọc vào bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho mỗi số nằm trên **một dòng riêng**, nên mỗi số cần một lần đọc. Nếu em đọc nhiều hơn số lượng đề cho, hoặc đọc sai cách các số được xếp trên các dòng, máy sẽ đứng chờ mãi. Em so lại từng lệnh `input()` với từng dòng của đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát 3 tờ giấy, nhưng em đứng chờ tờ thứ 4: em sẽ chờ mãi! Máy tính cũng vậy: mỗi lần `input()` là chờ thêm một dòng. Em thử tự gõ đúng ví dụ của đề vào máy, xem chương trình có in kết quả ngay sau dòng cuối không?"
+ }
+]

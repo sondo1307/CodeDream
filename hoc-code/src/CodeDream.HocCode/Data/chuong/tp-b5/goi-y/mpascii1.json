@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập ký tự là **dấu cách** (một khoảng trắng) ở dòng đầu và số **32** ở dòng hai xem chương trình in gì? Rồi thử ký tự `0` và số `48`. Dòng thứ nhất có ra số, dòng thứ hai có ra ký tự không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **cách đọc dòng đầu**: nếu em dùng `strip()` thì ký tự dấu cách bị xóa mất, chuỗi thành rỗng. Em cũng kiểm tra lại có dùng **đúng chiều**: ký tự đổi sang số, số đổi sang ký tự chưa, và số x đã được **đổi sang số nguyên** trước khi dùng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ: trong bảng ASCII, chữ `B` có số hiệu 66 và số 66 ứng với chữ `B`; một hàm biến chữ thành số, một hàm biến số thành chữ. Ký tự `7` lại có số hiệu 55, khác với con số 7. Em đã dùng hàm nào cho dòng nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần làm vài phép tính, nên nếu bị quá thời gian thì thường là chương trình **đang chờ nhập** thứ không có. Em gọi `input()` mấy lần? Đề cho đúng mấy dòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem mình có gọi `input()` **nhiều hơn 2 lần**, hoặc có vòng lặp chờ nhập đến khi gặp điều kiện nào đó không? Nếu dữ liệu đã hết mà chương trình vẫn đợi, máy chấm sẽ báo quá thời gian."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ: cô giáo bảo \"đọc 2 câu rồi trả lời\", nhưng em cứ chờ câu thứ ba mà không ai nói nữa, nên em đứng đợi mãi. Chương trình cũng vậy. Em đếm lại số lần đọc dữ liệu trong code có khớp với 2 dòng của đề không?"
+ }
+]

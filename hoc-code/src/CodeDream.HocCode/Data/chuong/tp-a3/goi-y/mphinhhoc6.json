@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `a = 2`, `h = 0.5`: diện tích phải là **1.000**. Chương trình của em có ra đúng số này và in đủ **3 chữ số** sau dấu phẩy không? Em thử thêm `a = 3`, `h = 4` và tự tính bằng tay để so nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai là **công thức**: diện tích hình bình hành dễ bị nhớ nhầm với diện tích hình tam giác hoặc với tích hai cạnh bên. Em xem lại em đang dùng công thức của hình nào nhé? Chỗ thứ hai là **cách in**: đề yêu cầu đúng 3 chữ số sau dấu phẩy, mà phép làm tròn `round` không tự thêm số 0 vào cuối. Em đã in đủ 3 chữ số chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: một sợi dây dài 7.5 m, nếu đề bắt in với 3 chữ số sau dấu phẩy thì phải ra **7.500**. Nếu chỉ làm tròn bằng `round(7.5, 3)` thì Python vẫn in **7.5**, thiếu hai số 0, và máy chấm sẽ báo sai. Cách in có **định dạng cố định số chữ số thập phân** (như em đã học) mới tự thêm số 0. Em thử in số 2 với 3 chữ số thập phân xem có ra 2.000 không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần vài phép tính, máy làm xong ngay lập tức. Nếu chương trình chạy quá lâu, có thể nó đang **đứng chờ** dữ liệu. Em đếm thử: đề cho đúng **2 dòng** (a, h), còn chương trình của em gọi `input()` mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Phần đáng nghi nhất là chỗ **đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ chờ mãi một dòng không bao giờ tới. Nếu em đọc nhiều số trên cùng một dòng trong khi đề cho mỗi số một dòng thì cũng dễ lỗi. Em so lại từng lần đọc với từng dòng đầu vào nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em hẹn **2 bạn** đến chơi, nhưng lại đứng ở cửa chờ đủ **3 bạn**: bạn thứ 3 không bao giờ đến nên em đứng chờ mãi! Chương trình cũng vậy: mỗi lần `input()` là một lần chờ một dòng. Đọc đúng bằng số dòng đề cho thì không bao giờ bị kẹt. Em thử chạy với đầu vào mẫu xem chương trình có dừng ngay không?"
+  }
+]

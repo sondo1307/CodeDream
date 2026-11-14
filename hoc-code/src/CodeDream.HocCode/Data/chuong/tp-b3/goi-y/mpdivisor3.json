@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với số **30** (chia hết cho cả 3 và 5): chương trình in `FizzBuzz` hay chỉ in `Fizz`? Em cũng đọc kỹ đầu vào: dòng đầu là **n** (số lớn), dòng sau là **m**, và in **từ n về m**, giảm dần. Em làm đúng chiều chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ tự các điều kiện**: nếu em kiểm tra \"chia hết cho 3\" **trước**, thì số 15 đã bị in `Fizz` và không bao giờ tới được `FizzBuzz`. Ngoài ra em xem lại chữ hoa/thường `Fizz`, `Buzz` và số **m** cuối có được in không nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: cửa hàng giảm giá cho học sinh, giảm giá cho ngày thứ Bảy, và giảm **nhiều nhất** khi vừa là học sinh vừa là thứ Bảy. Người bán phải hỏi **trường hợp đặc biệt nhất** trước, vì nếu hỏi \"có phải học sinh?\" trước thì đã dừng ở đó. Em thử sắp lại các điều kiện theo ý này?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n lớn nhất là **10^6**, chương trình có thể phải in tới 1 triệu phần tử. Em ước lượng xem mỗi số em làm bao nhiêu việc, và em in ra bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ nghi nhất là vòng `while` đếm ngược mà lại **tăng** biến đếm (hoặc quên thay đổi nó) nên chạy mãi, hoặc đọc thừa `input()` làm chương trình đứng chờ. Nếu những chỗ đó đều ổn, em xem lại cách in: in **từng phần tử một** tới cả triệu lần cũng tốn thời gian hơn in gộp."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: thay vì gửi 1 triệu lá thư, mỗi lá một chuyến xe, bưu điện gom tất cả vào **một chuyến**. Nếu em đã chắc vòng lặp dừng đúng mà vẫn quá giờ, em có thể ghép dần kết quả thành **một chuỗi** rồi in **một lần** ở cuối, thường nhanh hơn in từng chút. Em thử xem?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với số **900** và số **105**: tổng chữ số là bao nhiêu? Code của em có ra 9 và 6 không? Chữ số 0 ở giữa hoặc ở cuối có làm code của em tính sai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **cách tách từng chữ số**, nhất là **chữ số hàng chục** nằm ở giữa: chỉ một phép chia thường không lấy ra được nó. Em cũng xem đã đổi đầu vào sang số trước khi tính chưa, và kết quả in ra có bị `.0` không nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: có 4 572 giây. Lấy `4572 // 1000` được 4 (hàng nghìn), `4572 % 10` được 2 (hàng đơn vị). Chia lấy nguyên `//` giúp **bỏ bớt các chữ số cuối**, chia lấy dư `%` giúp **giữ lại các chữ số cuối**. Em thử nghĩ: kết hợp hai phép này thế nào để lấy chữ số ở giữa của số 3 chữ số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề này chỉ có vài con số, máy tính làm trong nháy mắt. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** một số không có. Em đếm xem đề cho mấy số đầu vào, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**: em đọc nhiều số hơn đề cho, hoặc các số nằm mỗi số một dòng mà em lại đọc sai cách (hay ngược lại). Khi thiếu dữ liệu, chương trình cứ đứng đợi mãi. Em kiểm tra lại số lần `input()` của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 3 quyển sách, nhưng em đứng đợi quyển thứ 4 - em sẽ chờ mãi! Chương trình cũng vậy: mỗi lần đọc, nó đợi đúng một dòng. Nếu có vòng lặp, hãy chắc điều kiện dừng sẽ đến. Em thử chạy với ví dụ và xem chương trình có dừng ngay không?"
+ }
+]

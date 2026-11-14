@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với danh sách chỉ có **2 số**, ví dụ 9 -4: số nhỏ thứ nhì và lớn thứ nhì là gì? Với -10 -20 -30 thì sao? Chương trình của em in đúng thứ tự (nhỏ thứ nhì trước) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **thứ tự in** (nhỏ thứ nhì trước, lớn thứ nhì sau) và việc **đổi chuỗi sang số** trước khi sắp xếp. Nếu em tìm bằng cách so sánh, hãy xem giá trị ban đầu của biến có làm hỏng kết quả khi dãy toàn số âm không."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: nhiệt độ ba ngày là -3, -8, -5 độ. Nếu em tìm ngày nóng nhất mà bắt đầu với \"nóng nhất tạm thời = 0\", em sẽ ra 0 độ, dù không ngày nào là 0 độ. Giá trị ban đầu nên là một số thật sự có trong dãy. Em kiểm tra giá trị ban đầu các biến của em, rồi thử lại với một dãy toàn số âm xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này danh sách chỉ nằm trên **một dòng**. Em thử nghĩ: nếu chương trình gọi `input()` nhiều lần trong khi dữ liệu chỉ có một hoặc hai dòng thì máy sẽ làm gì? Em đếm xem chương trình của em đọc bao nhiêu dòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**: nếu em đọc từng số bằng một `input()` riêng, hoặc dùng vòng lặp `while` chờ đến khi hết số, chương trình có thể đứng chờ mãi một dòng không bao giờ tới. Em xem lại vòng lặp đọc dữ liệu có điểm dừng rõ ràng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: cô giáo đọc một dãy điểm \"7 8 9\" trên **một dòng**. Em chỉ cần nghe một lần rồi tách ra từng số, thay vì đứng chờ cô đọc thêm dòng thứ hai, thứ ba. Trong Python, một dòng có thể đọc một lần rồi **tách theo dấu cách** để ra nhiều số. Em thử đọc cả dòng một lần xem sao?"
+ }
+]

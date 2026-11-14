@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 2 con ngan, k = 1, d = 1: có bao nhiêu con vịt, bao nhiêu con gà? Chương trình của em in ra **hai dòng** đúng thứ tự gà trước, vịt sau chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ nhầm là câu **\"vịt gấp k lần gà\"**: con nào nhiều hơn, con nào ít hơn? Em cũng xem từ dữ liệu đề cho, số nào tính được trước. Ngoài ra, em kiểm tra kết quả có bị in dạng số thập phân như 6.0 không, vì số con vật phải là số nguyên."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: chia đều 12 cái bánh cho 3 bạn. Trong Python, 12 / 3 cho ra 4.0, còn 12 // 3 cho ra 4. Hai giá trị bằng nhau, nhưng khi in ra thì 4.0 có thêm \".0\" và máy chấm sẽ coi là sai. Khi kết quả là số con vật, số người, số đồ vật, em nên in số nguyên. Em xem kết quả của em có bị thừa \".0\" không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề bài chỉ cho đúng **3** dòng, mỗi dòng một số (n, k, d). Em đếm thử xem chương trình của em đọc dữ liệu bao nhiêu lần? Nếu em đọc nhiều hơn 3 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu** ở đầu chương trình. Phép tính với vài số nhỏ chạy rất nhanh, nên nếu bị quá thời gian thì thường là do em gọi `input()` thừa một lần, hoặc đọc thêm một số mà đề không cho. Em xem có dòng đọc nào bị thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn gặp 3 bạn ở cổng trường nhưng lại đứng chờ bạn thứ 4 không hề được hẹn: em sẽ chờ mãi không về được! Máy tính cũng vậy: mỗi lần đọc dữ liệu, nó dừng lại chờ một dòng. Số lần đọc phải **khớp đúng** số dòng đề cho. Em so lại số lần đọc với phần Đầu vào xem?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính bằng tay: với `a = 3`, `b = -12` thì 3 có phải ước của -12 không? Còn `a = 0`, `b = 5` thì sao? Chương trình của em in ra gì trong hai trường hợp này?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: thứ nhất là **thứ tự phép chia** – \"a là ước của b\" nghĩa là lấy **b** chia cho **a**, nhiều bạn viết ngược. Thứ hai là trường hợp **a = 0**: không thể chia cho 0, chương trình có thể báo lỗi. Em xem lại hai chỗ này đã ổn chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "\"x là ước của y\" nghĩa là y chia cho x **không dư**. Ví dụ bài khác: 5 là ước của 35 vì 35 chia 5 dư 0, nhưng 35 không phải ước của 5. Số 0 rất đặc biệt vì **không được chia cho 0**, nên khi số chia bằng 0 em phải tự suy nghĩ theo định nghĩa: có số nào nhân với 0 mà ra `b` không? Em nghĩ xem chương trình mình đã xét riêng trường hợp này chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào của bài này chỉ có **hai dòng**: dòng 1 là `a`, dòng 2 là `b`. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần? Nếu số lần gọi nhiều hơn số dòng đề cho thì chương trình sẽ làm gì nhỉ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**. Bài này chỉ có vài phép tính nên không thể chạy lâu. Nếu quá giờ, có thể chương trình đang gọi `input()` **nhiều hơn 2 lần**, ví dụ đọc thêm một số mà đề không cho, nên máy đứng chờ mãi. Em đếm lại số lần đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ một bài khác: đề cho 1 dòng ghi tên con vật, nhưng chương trình lại hỏi thêm `input()` để lấy tuổi con vật. Dòng thứ hai không có, nên máy đứng đợi mãi như người chờ xe buýt ở bến đã ngừng chạy. Quy tắc nhỏ: **số lần gọi `input()` phải bằng số dòng đề cho**. Em kiểm tra lại chương trình mình theo quy tắc này nhé?"
+ }
+]

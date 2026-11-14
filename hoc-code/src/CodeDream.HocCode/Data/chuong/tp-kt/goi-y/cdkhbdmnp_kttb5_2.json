@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự giải với **S = 30, a = 1, b = 1, h = 4**: hiệu hai số là 4, số lớn cộng số bé được 30. Hai số là bao nhiêu? Code của em có ra 17 và 13 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **đọc nhầm đề**: phân số a/b chỉ đi với số lớn, còn số bé được cộng nguyên vẹn. Nhiều bạn lại nhân a/b cho cả tổng, hoặc nhầm số nào hơn số nào h đơn vị. Em cũng xem thứ tự đọc S, a, b, h và kết quả có bị `.0` không nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: 2/3 số bi của An là 12 viên. Vậy 1/3 là 6 viên, cả số bi là 18 viên. Khi đề nói \"a/b của một số\", ta chia số đó thành **b phần bằng nhau** và lấy a phần. Em thử vẽ sơ đồ đoạn thẳng: số lớn chia thành b phần, số bé ngắn hơn số lớn một đoạn h, rồi xem S ứng với những đoạn nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề này chỉ có vài con số, máy tính làm trong nháy mắt. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** một số không có. Em đếm xem đề cho mấy số đầu vào, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**: em đọc nhiều số hơn đề cho, hoặc các số nằm mỗi số một dòng mà em lại đọc sai cách (hay ngược lại). Khi thiếu dữ liệu, chương trình cứ đứng đợi mãi. Em kiểm tra lại số lần `input()` của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 3 quyển sách, nhưng em đứng đợi quyển thứ 4 - em sẽ chờ mãi! Chương trình cũng vậy: mỗi lần đọc, nó đợi đúng một dòng. Nếu có vòng lặp, hãy chắc điều kiện dừng sẽ đến. Em thử chạy với ví dụ và xem chương trình có dừng ngay không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `x = 3`, `x = 4` và `x = 12`. Mỗi quý gồm 3 tháng liền nhau, vậy tháng 3 thuộc quý mấy, tháng 4 thuộc quý mấy? Code của em có in đúng không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai nhất là **các tháng cuối quý** như 3, 6, 9, 12 — nếu chia trực tiếp số tháng cho 3 thì những tháng này dễ bị lệch sang quý sau. Ngoài ra nếu dùng phép chia `/` thì kết quả ra số thực như `2.0`. Em kiểm tra lại các tháng 3, 6, 9, 12 và kiểu kết quả in ra chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Phép chia lấy nguyên `//` bỏ đi phần lẻ: 17 // 5 = 3, còn 17 / 5 = 3.4 là số thực. Nếu đề cần số nguyên mà em dùng `/` thì sẽ in ra kiểu `3.0`. Còn khi chia mọi thứ thành từng nhóm, cách kiểm tra chắc ăn là thử **số đầu tiên và số cuối cùng của mỗi nhóm**, vì lỗi lệch một hay nằm ở đó. Em lập bảng 12 tháng với quý tương ứng trên giấy rồi so với kết quả code của em xem có khớp hết không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần đọc vào và tính vài phép là xong, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Em đếm xem đề cho mấy số, còn code của em gọi `input()` mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Đề chỉ cho **số `x`** trên một dòng. Chỗ đáng nghi nhất là có thêm một lệnh `input()` thừa (ví dụ để \"dừng màn hình\" hoặc đọc thử), khiến chương trình đứng chờ một dòng không bao giờ tới. Em xem lại từng lệnh `input()` trong code đã đúng một lần chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 cái bánh, nhưng em lại đứng đợi cái bánh thứ 3 — em sẽ đợi mãi! Máy tính cũng vậy: mỗi lần gọi `input()` là nó đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu của đề, xem chương trình có kết thúc ngay không?"
+  }
+]

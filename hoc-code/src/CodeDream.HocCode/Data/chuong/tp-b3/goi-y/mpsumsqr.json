@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `m` = `n` = 5: tổng bình phương chỉ có một số, bằng bao nhiêu? Còn `m` = 1, `n` = 2 thì sao? Chương trình của em có ra đúng như em tính tay không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra **hai đầu mút**: số `m` và số `n` đều phải được tính. Vòng lặp hay bị **thiếu số cuối** `n`. Em cũng xem có phải em đang cộng số `i` thay vì cộng **bình phương** của `i`, hoặc khởi tạo tổng khác 0 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi dùng `range` trong Python, số mốc cuối **không** được lấy. Ví dụ muốn đếm số bậc thang từ bậc 2 đến bậc 4 (gồm cả 2 và 4) thì phải có 3 bậc: 2, 3, 4. Em thử in ra các giá trị `i` trong vòng lặp của mình để xem có đủ cả hai đầu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với `m`, `n` không quá 100, vòng lặp chỉ chạy tối đa 100 lần, rất nhanh. Vậy nếu bị quá thời gian, có thể vòng lặp không bao giờ dừng. Em kiểm tra xem điều kiện dừng của mình có bao giờ sai không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là **vòng while**: biến đếm có được tăng sau mỗi lần không? Hoặc chương trình đang **chờ đọc** thêm dữ liệu không tồn tại, ví dụ đọc 3 số trong khi đề chỉ cho 2 số, mỗi số một dòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp giống như đi cầu thang: mỗi bước phải lên thêm một bậc thì mới tới đích. Ví dụ đếm ngược từ 10 về 0 bằng **while**: nếu quên giảm biến đếm, máy cứ đứng mãi ở bậc 10. Em đã chắc trong mỗi vòng lặp của mình, biến đếm luôn thay đổi theo đúng hướng để điều kiện dừng chắc chắn xảy ra chưa?"
+ }
+]

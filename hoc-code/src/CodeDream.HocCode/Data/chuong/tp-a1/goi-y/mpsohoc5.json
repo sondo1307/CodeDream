@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 2 đĩa, mỗi đĩa x = 3 quả, ăn hết t = 6 quả: còn lại mấy quả? Chương trình của em có in ra đúng con số đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra **thứ tự đọc** ba số: dòng đầu là số đĩa n, dòng hai là số táo mỗi đĩa x, dòng ba là số táo đã ăn t. Nếu đọc nhầm thứ tự thì phép tính sẽ sai. Em cũng xem lại: em đã tính **tổng số táo ban đầu** trước khi trừ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: mỗi ngày em đọc 4 trang truyện, cả tuần 7 ngày em đọc 7 × 4 = 28 trang. Chữ **\"mỗi\"** trong đề thường báo hiệu một phép **nhân** để ra tổng số. Em tìm xem trong đề của mình chữ \"mỗi\" nằm ở đâu, nó nói về số nào, và em đã dùng nó đúng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề bài chỉ cho đúng **3** dòng, mỗi dòng một số (n, x, t). Em đếm thử xem chương trình của em đọc dữ liệu bao nhiêu lần? Nếu em đọc nhiều hơn 3 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu** ở đầu chương trình. Phép tính với vài số nhỏ chạy rất nhanh, nên nếu bị quá thời gian thì thường là do em gọi `input()` thừa một lần, hoặc đọc thêm một số mà đề không cho. Em xem có dòng đọc nào bị thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn gặp 3 bạn ở cổng trường nhưng lại đứng chờ bạn thứ 4 không hề được hẹn: em sẽ chờ mãi không về được! Máy tính cũng vậy: mỗi lần đọc dữ liệu, nó dừng lại chờ một dòng. Số lần đọc phải **khớp đúng** số dòng đề cho. Em so lại số lần đọc với phần Đầu vào xem?"
+ }
+]

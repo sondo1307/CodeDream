@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nhập **chữ thường** như `c` rồi **chữ hoa** như `C` xem: cả hai phải ra cùng một số. Chương trình của em có cho kết quả giống nhau không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là **chữ hoa và chữ thường có số hiệu ASCII khác nhau** hẳn, nên một cách tính đúng cho chữ hoa chưa chắc đúng cho chữ thường. Em cũng nhớ đề đánh số **từ 0**, không phải từ 1. Chương trình của em đã đúng với cả hai loại chữ chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: vé xem phim trẻ em giá 50 nghìn, người lớn giá 80 nghìn. Trước khi tính tiền, người bán phải **hỏi xem đó là loại vé nào**, rồi mới dùng đúng giá của loại đó. Nếu tính mọi vé theo giá người lớn thì sai với trẻ em. Bài của em có hai \"loại\" chữ nào, và em đã kiểm tra chữ nhập vào thuộc loại nào chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ vài phép tính, nên quá thời gian thường do chương trình **chờ nhập** thứ không có. Em gọi `input()` mấy lần, trong khi đề chỉ cho một ký tự?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Em kiểm tra xem có gọi `input()` **nhiều hơn một lần** không, hoặc có vòng lặp nào mà biến bên trong **không thay đổi** sau mỗi lần, nên điều kiện dừng không bao giờ đúng không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ: em đứng ở cổng trường chờ một bạn mặc áo đỏ, nhưng hôm nay bạn ấy mặc áo xanh. Em sẽ không bao giờ thấy \"bạn áo đỏ\", và nếu không có giờ về thì em chờ mãi. Vòng lặp hoặc lệnh đọc của em có đang chờ một điều không bao giờ xảy ra như vậy không?"
+  }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n` = 0: theo quy ước toán học, 0! bằng bao nhiêu? Còn `n` = 1 thì sao? Chương trình của em in ra gì trong hai trường hợp này?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là **giá trị khởi tạo** của biến tích. Nếu bắt đầu từ 0 thì nhân gì cũng ra 0. Em cũng kiểm tra vòng lặp có nhân **đến tận `n`** chưa, hay bị thiếu số cuối. Trường hợp `n` = 0 có được xử lý đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi cộng dồn, ta bắt đầu từ 0 vì cộng 0 không làm thay đổi gì. Khi **nhân dồn**, ta phải bắt đầu từ số không làm thay đổi phép nhân. Ví dụ tính diện tích nhiều lần phóng to: ban đầu \"chưa phóng to\" nghĩa là gấp mấy lần? Em thử nghĩ xem số đó là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với `n` không quá 10, vòng lặp chỉ chạy tối đa 10 lần. Nếu bị quá thời gian, em kiểm tra xem vòng lặp có bao giờ dừng không, nhất là khi `n` = 0?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nghi ngờ lớn nhất là **vòng while** không dừng: biến đếm không thay đổi, hoặc đếm sai hướng (đếm lên mãi trong khi điều kiện chờ nó giảm). Em cũng xem chương trình có đọc thêm số nào không có trong dữ liệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp giống như đi cầu thang: mỗi bước phải lên thêm một bậc thì mới tới đích. Ví dụ đếm ngược từ 10 về 0 bằng **while**: nếu quên giảm biến đếm, máy cứ đứng mãi ở bậc 10. Em đã chắc trong mỗi vòng lặp của mình, biến đếm luôn thay đổi theo đúng hướng để điều kiện dừng chắc chắn xảy ra chưa?"
+ }
+]

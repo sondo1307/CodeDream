@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với bảng 2 hàng `1 2 3` và `4 5 6`, lần lượt với `x = 1` và `x = 2`: kết quả em tính tay là gì? Chương trình của em có đảo đúng chiều không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là **điều kiện chẵn lẻ**: `x` lẻ thì in từ trái sang phải, `x` chẵn thì in **ngược lại**. Em có đảo nhầm chiều không? Em cũng xem lại chuyện Python đếm chỉ số từ 0: nếu em xét chẵn lẻ trên con số **sau khi đã trừ 1**, kết quả có bị ngược không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: trường quy định **ngày lẻ** lớp A trực nhật, **ngày chẵn** lớp B trực. Ngày 14 ai trực? Ta chỉ cần xem 14 **chia 2 dư mấy**: dư 0 là chẵn, dư 1 là lẻ. Chú ý phải xét đúng con số mà quy định nói tới. Em thử: ngày 7 và ngày 30 thì lớp nào trực?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bảng có `m` dòng, sau đó còn một dòng chứa `x`. Em có đọc **đúng `m` dòng** cho bảng không? Đọc thừa hoặc thiếu một dòng sẽ làm chương trình đứng chờ hoặc lấy nhầm số. Em đếm lại nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Bảng có tới 1 triệu số. Phần dễ chậm là **cách đọc và tạo bảng**: em có gọi `input()` riêng cho từng số (khi các số nằm chung một dòng) không? Hoặc mỗi lần thêm một hàng, em có tạo lại cả danh sách mới bằng phép cộng danh sách không? Máy sẽ phải chép lại rất nhiều lần. Nếu em đảo hàng bằng vòng `while`, biến chỉ số có thay đổi mỗi lần lặp không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: đảo danh sách `1 2 3 4` thành `4 3 2 1`. Python có cách **cắt danh sách với bước âm** làm việc này rất nhanh, không cần tự đổi chỗ từng cặp. Với dữ liệu lớn, hãy đọc **toàn bộ một lần** rồi tách thành số. Em thử nhé?"
+  }
+]

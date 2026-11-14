@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính với `n = 3, k = 4` và dãy 3, 5, 7: không có số nào chia hết cho 4, vậy phải in gì? Còn dãy -8, 4, 1 với `k = 4` thì trung bình là bao nhiêu? Chương trình của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ hay sai: **trường hợp không có số nào chia hết cho `k`** (phải in -1, và cẩn thận chia cho 0) và **cách in kết quả** với đúng 2 chữ số sau dấu phẩy. Em cũng xem lại: em chia tổng cho số lượng số **chia hết cho k**, hay chia cho cả `n`?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: chia đều 7 cái bánh cho 2 bạn thì mỗi bạn được 3.5 cái. Nếu dùng phép chia lấy nguyên `//` thì chỉ còn 3, mất phần lẻ. Còn muốn 3.5 hiện thành \"3.50\" thì phải **định dạng 2 chữ số sau dấu chấm** khi in, vì in bình thường chỉ ra 3.5. Em kiểm tra phép chia em dùng và cách em in kết quả xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với `n` lớn nhất là 10^5, chương trình của em làm khoảng bao nhiêu phép tính? Nếu với mỗi số em lại duyệt lại cả danh sách thì có thể tới 10^10 phép, quá nhiều! Em thử đếm xem mỗi số được xử lý mấy lần nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **vòng lặp lồng nhau** hoặc việc **tính lại tổng từ đầu** mỗi khi gặp một số mới. Cũng có thể em đọc **nhiều hơn `n` số**, nên chương trình đứng chờ dữ liệu không có. Em xem lại vòng lặp đọc có chạy đúng `n` lần chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số bạn đội mũ đỏ trong 100 bạn. Cách nhanh là đi qua hàng **một lượt**, gặp bạn mũ đỏ thì cộng 1 vào bộ đếm, chứ không phải mỗi lần gặp một bạn lại quay về đầu hàng đếm lại. Em thử để chương trình chỉ đi qua danh sách **một lần** xem sao?"
+ }
+]

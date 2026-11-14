@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính: lớp có **n = 1** bạn, mỗi bạn cần **a = 1** miếng thì phải mua mấy chiếc? Còn **n = 3, a = 3** (cần 9 miếng) thì sao? Code của em có ra 1 và 2 không, hay ra 0 và 1?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là khi **tổng số miếng không chia hết cho 8**. Phép chia lấy nguyên `//` luôn **làm tròn xuống**, nhưng bánh thiếu thì các bạn không đủ ăn, nên phải mua thêm. Em kiểm tra xem code đã xử lý trường hợp dư miếng chưa? Và kết quả có phải số nguyên, không phải số thực như `5.0` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: có 23 bạn đi dã ngoại, mỗi xe chở 10 bạn. 23 // 10 = 2 xe, nhưng 2 xe chỉ chở 20 bạn, còn 3 bạn bị bỏ lại! Cần **làm tròn lên** thành 3 xe. Có mẹo làm tròn lên chỉ bằng phép cộng thêm một chút rồi mới chia lấy nguyên. Em nghĩ xem nên cộng thêm bao nhiêu trước khi chia cho 10?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **2 số trên 2 dòng**. Code của em có đang nhập 3 lần không? Nếu chương trình chờ một dòng không tồn tại, nó sẽ đứng mãi. Em đếm lại số lần nhập nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **nhập**: `n` và `a` nằm trên **hai dòng riêng**, nên cần đúng hai lần `input()`. Nhập thừa một lần là chương trình treo. Em xem lại đầu chương trình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lần `input()` giống như em giơ tay chờ bạn đưa một tờ giấy. Bạn chỉ có 2 tờ, nếu em giơ tay lần thứ ba thì chờ mãi! Em thử chạy code, gõ đúng hai dòng số và xem nó có in kết quả ngay không?"
+ }
+]

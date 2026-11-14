@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em hãy nhìn kỹ dòng kết quả của mình: có đủ **26** chữ cái không, có chữ **z** ở cuối không? Giữa các chữ có đúng một dấu cách không, hay bị dính liền hoặc mỗi chữ nằm một dòng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ hay sai: **điểm dừng** của vòng lặp (`range` dừng *trước* số cuối nên dễ thiếu chữ 'z') và **cách in** (mỗi lần `print` mặc định xuống dòng). Em kiểm tra xem vòng lặp của em đi tới mã của 'z' hay chỉ tới chữ đứng trước nó?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mỗi ký tự có một mã số trong bảng ASCII: `ord` đổi ký tự thành mã số, còn `chr` đổi mã số thành ký tự. Ví dụ, muốn biết chữ đứng sau 'm' ba bậc, ta lấy mã của 'm' là 109, cộng 3 được 112, rồi đổi lại thành chữ 'p'. Các chữ thường có mã **liền nhau**, từ 97 của 'a' đến 122 của 'z'. Em nghĩ xem điều này giúp gì khi muốn đi qua cả bảng chữ cái?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này không có dữ liệu vào. Em kiểm tra xem chương trình có gọi `input()` không? Nếu có, máy sẽ chờ mãi một dòng không bao giờ tới. Ngoài ra, vòng lặp của em có chắc chắn dừng lại không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là một lệnh `input()` thừa, hoặc một vòng lặp `while` mà biến đếm **không được tăng** nên điều kiện luôn đúng. Em xem trong vòng lặp, biến đếm có thay đổi sau mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp `while` giống như câu: \"Còn kẹo thì ăn một cái\". Nếu em quên **bớt đi** một cái kẹo mỗi lần ăn thì túi kẹo không bao giờ hết, và em ăn mãi không dừng! Với `for` và `range`, máy tự lo việc tăng biến đếm. Vòng lặp của em đã có bước \"bớt kẹo\" chưa?"
+ }
+]

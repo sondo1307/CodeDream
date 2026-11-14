@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử viết DREAMDREAMDREAM ra giấy và đánh số từ 1. Quả thứ 5 và thứ 10 là chữ gì? Chương trình của em in đúng không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là **lệch một vị trí** ở cuối mỗi nhóm chữ DREAM: quả thứ 5, 10, 15... đều là chữ M, nhưng nhiều bạn lại in nhầm sang chữ kế bên. Đề đếm quả đầu tiên là **thứ 1**, không phải thứ 0. Em kiểm tra với n = 1 xem có ra D không, với n = 5 và n = 10 có ra M không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Khi đồ vật được đánh số từ 1 mà lặp lại theo nhóm, dễ bị **lệch một**. Ví dụ lớp có 4 tổ, các bạn điểm danh lần lượt vào tổ 1, 2, 3, 4, 1, 2... Bạn số 8 chia 4 dư 0, nhưng bạn ấy vào **tổ 4** chứ đâu có tổ 0! Bạn số 9 dư 1 thì vào tổ 1. Em thử lập bảng: số dư nào ứng với chữ nào trong DREAM, nhất là số dư 0?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** mà không có dữ liệu. Em đếm thử: đề cho đúng **1** số, còn code của em gọi `input()` mấy lần? Em có đọc nhiều hơn 1 số không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho đúng 1 dòng chứa n. Nếu em gọi `input()` nhiều hơn số dòng có thật, hoặc đọc thêm một dòng \"cho chắc\", máy sẽ đứng chờ mãi đến khi hết giờ. Em xem lại từng lệnh `input()` khớp với dòng nào trong đề nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng cô giáo phát cho em 2 tờ giấy, nhưng em cứ ngồi đợi tờ thứ 3 thì sẽ không bao giờ làm xong bài! Máy tính cũng vậy: mỗi `input()` là một lần **đợi một dòng mới**. Số lần đọc phải đúng bằng số dòng đề cho. Em thử chạy code với đúng dữ liệu mẫu, xem máy có in kết quả ngay không?"
+  }
+]

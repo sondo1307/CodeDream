@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n` = **2**: tự tính tay **3·5·8 + 9·11·14** bằng bao nhiêu, rồi so với chương trình. Số hạng thứ hai có đúng là 9·11·14 không, hay chương trình bắt đầu `k` từ **0** hoặc dừng sớm một số hạng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai: **vòng lặp có chạy đủ** từ `k` = 1 đến đúng `k` = `n` chưa (nhớ `range` dừng **trước** số cuối em ghi)? Công thức từng số hạng có đúng dấu **trừ 3, trừ 1, cộng 2** không? Và em đã **chia lấy dư cho 10^9 + 7** chưa, viết đúng số này chưa (không phải 10^9, cũng không phải `1e9+7` dạng số thực)?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số hạt gạo trên bàn cờ, ô sau gấp đôi ô trước. Con số lớn khủng khiếp! Người ta chỉ cần **số dư** khi chia cho một số M, và có thể lấy dư **sau mỗi bước cộng** mà kết quả cuối không đổi. Lưu ý `1e9` là **số thực**, có thể làm sai kết quả. Em đã dùng số nguyên chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: với `n` = **10^5**, chương trình làm bao nhiêu phép tính? Nếu mỗi số hạng chỉ tốn vài phép nhân thì chỉ khoảng vài trăm nghìn phép, rất nhanh. Chương trình của em có làm nhiều hơn thế không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: có **vòng lặp lồng nhau** không, ví dụ mỗi số hạng lại dùng thêm một vòng lặp nữa, hoặc ở mỗi bước lại **tính lại tổng từ đầu**? Nếu em dùng `while`, em đã **tăng `k`** sau mỗi lần chưa? Quên tăng thì vòng lặp chạy mãi không dừng. Em xem lại từng vòng lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tính tổng tiền tiết kiệm sau 100 ngày. Cách chậm: mỗi ngày lại cộng lại từ ngày 1 đến hôm đó. Cách nhanh: giữ một **biến tổng**, mỗi ngày chỉ **cộng thêm** tiền của hôm đó. Như vậy 100 ngày chỉ cần 100 lần cộng. Chương trình của em có cộng dồn vào một biến tổng, mỗi số hạng tính đúng một lần không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính bằng tay với chu vi `n` = 20, `a` = 1, `b` = 4: tổng chiều dài và chiều rộng là bao nhiêu? Chiều rộng, chiều dài là bao nhiêu? Chương trình của em có ra đúng diện tích như em tính không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là các **bước tính giữa chừng**: nửa chu vi, chiều rộng, chiều dài **có thể không phải số nguyên**, dù diện tích cuối cùng là số nguyên. Ví dụ `n` = 15, `a` = 1, `b` = 4 thì diện tích là 9, nhưng nửa chu vi đã là 7,5 rồi. Em kiểm tra xem code của em có lỡ làm mất phần lẻ ở bước nào trước khi ra kết quả không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: hai bạn chia 30 cái kẹo, phần của Nam bằng 2/3 phần của Hà. Ta coi phần của Hà là 3 phần, của Nam là 2 phần, tổng 5 phần, mỗi phần 6 kẹo. Còn với số lẻ: 7 chia 2 bằng 3,5, nếu dùng `//` sớm sẽ thành 3 và sai hết các bước sau. Em thử giữ nguyên phần lẻ đến bước cuối, rồi mới đổi về số nguyên (cẩn thận số thực kiểu 8.9999) xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ dữ liệu không có**. Em đếm thử: đề cho bao nhiêu số (3 số: `n`, `a`, `b`), và chương trình của em đọc vào bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho mỗi số nằm trên **một dòng riêng**, nên mỗi số cần một lần đọc. Nếu em đọc nhiều hơn số lượng đề cho, hoặc đọc sai cách các số được xếp trên các dòng, máy sẽ đứng chờ mãi. Em so lại từng lệnh `input()` với từng dòng của đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát 3 tờ giấy, nhưng em đứng chờ tờ thứ 4: em sẽ chờ mãi! Máy tính cũng vậy: mỗi lần `input()` là chờ thêm một dòng. Em thử tự gõ đúng ví dụ của đề vào máy, xem chương trình có in kết quả ngay sau dòng cuối không?"
+ }
+]

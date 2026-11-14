@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với a = 3, b = 1, h = 10: số thứ nhất gấp 3 lần số thứ hai, hiệu là 10. Hai số là gì? Rồi thử a = 1, b = 3 (số thứ nhất chỉ bằng 1/3 số thứ hai). Chương trình của em có ra đúng cả hai trường hợp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **số nào lớn hơn**: khi a/b lớn hơn 1 thì số thứ nhất lớn, khi a/b nhỏ hơn 1 thì số thứ hai lớn, nên \"hiệu\" phải lấy theo chiều khác nhau. Ngoài ra, xem lại **cách in**: số nguyên in không có \".0\", số lẻ thì làm tròn 1 chữ số."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bài toán dùng **sơ đồ phần**: hai thùng nước có tổng 60 lít, thùng A bằng 1/2 thùng B. Vẽ A là 1 phần, B là 2 phần, tổng 3 phần ứng với 60 lít, nên mỗi phần 20 lít. Bài của em cho **hiệu** chứ không phải tổng, và phân số có thể lớn hơn hoặc nhỏ hơn 1. Em thử vẽ sơ đồ phần cho bài của mình với cả hai trường hợp, xem h ứng với phần nào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài con số nên chương trình phải chạy xong ngay. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **đứng chờ** nhập thêm một số mà đề không cho không? Em đếm thử: đề cho mấy số, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phần đọc dữ liệu**: các số được ghi mỗi số một dòng. Nếu em đọc nhiều hơn số dòng có thật, hoặc tách một dòng mà dòng đó chỉ có một số, chương trình có thể chờ mãi hoặc lỗi. Nếu có vòng lặp, em xem điều kiện dừng của nó có bao giờ thành sai không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đợi 5 người bạn đến chơi nhưng thật ra chỉ có 4 bạn được mời: em sẽ đứng ở cửa chờ mãi. Chương trình cũng vậy, mỗi lần `input()` là một lần chờ một dòng mới. Em thử chạy chương trình với đúng dữ liệu ví dụ, xem nó dừng ở dòng nào?"
+ }
+]

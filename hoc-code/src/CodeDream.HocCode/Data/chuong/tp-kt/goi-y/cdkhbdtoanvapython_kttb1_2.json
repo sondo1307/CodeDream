@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính với nhóm **2 người**, bánh mì 10 đồng, xe 30 đồng: cần mấy xe, tổng tiền bao nhiêu? Code của em có in ra đúng số đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **số xe**: mỗi xe chở 2 người, nên số xe không bằng số người. Em cũng kiểm tra xem có lỡ tính tiền xe cho mỗi người, hoặc in ra số có đuôi `.0` vì dùng phép chia thường `/` không nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trong Python, `10 / 2` cho ra `5.0` (số thực), còn `10 // 2` cho ra `5` (số nguyên). Khi đề yêu cầu in số tiền, máy chấm so từng ký tự nên `5.0` khác `5`. Ngoài ra, mỗi khoản tiền được tính theo **một đơn vị riêng**: giá vé tính theo người, giá phòng tính theo phòng... Em đọc lại đề xem tiền bánh mì tính theo cái gì, tiền xe tính theo cái gì nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề này chỉ có vài con số, máy tính làm trong nháy mắt. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** một số không có. Em đếm xem đề cho mấy số đầu vào, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**: em đọc nhiều số hơn đề cho, hoặc các số nằm mỗi số một dòng mà em lại đọc sai cách (hay ngược lại). Khi thiếu dữ liệu, chương trình cứ đứng đợi mãi. Em kiểm tra lại số lần `input()` của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 3 quyển sách, nhưng em đứng đợi quyển thứ 4 - em sẽ chờ mãi! Chương trình cũng vậy: mỗi lần đọc, nó đợi đúng một dòng. Nếu có vòng lặp, hãy chắc điều kiện dừng sẽ đến. Em thử chạy với ví dụ và xem chương trình có dừng ngay không?"
+ }
+]

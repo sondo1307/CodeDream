@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với danh sách `0 0 -3` xem chương trình in ra gì? Số **0** phải giữ nguyên là 0. Em có kiểm tra cả ba trường hợp: số âm, số dương và số 0 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **điều kiện so sánh**: dùng `>=` thay vì `>` (hay `<=` thay vì `<`) sẽ biến số 0 thành 1 hoặc -1. Em xem lại các điều kiện của mình có để số 0 lọt vào nhóm âm hay dương không? Cách in ra có cách nhau bằng dấu cách, trên một dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: phân loại nước theo nhiệt độ: dưới 0 độ là **đá**, trên 100 độ là **hơi**, còn lại là **nước lỏng**. Mỗi nhiệt độ chỉ rơi vào đúng một nhóm, và các số **nằm ngay ở mốc** (0 hay 100) là dễ bị xếp nhầm nhất. Em thử xem 0 độ và 100 độ rơi vào nhóm nào theo cách viết điều kiện này?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Dữ liệu chỉ có **một dòng** chứa cả danh sách. Nếu code của em đọc nhiều dòng hoặc gọi `input()` cho từng số, chương trình sẽ đứng chờ dữ liệu không có. Em đếm số lần đọc dữ liệu thử xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Danh sách chỉ dài tối đa 1000 số, đi qua một lần là rất nhanh. Nếu bị chạy quá lâu, em xem có vòng lặp `while` nào mà **biến đếm không tăng** không? Hoặc em có đang thêm phần tử vào chính danh sách mà em đang duyệt không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đi qua danh sách `5 -2 8` và ghi kết quả vào một **danh sách mới**, đừng thêm vào danh sách đang đi qua. Nếu cứ vừa đi vừa thêm vào cuối, danh sách dài mãi và không bao giờ đi hết! Em có đang làm vậy không?"
+ }
+]

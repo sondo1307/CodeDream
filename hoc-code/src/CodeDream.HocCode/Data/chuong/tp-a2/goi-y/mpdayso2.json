@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n` = 1 km, `x` = 250 mét: một bên đường trồng mấy cây (nhớ đầu đường đã có cột điện, không trồng ở đó)? Cả hai bên là bao nhiêu? Chương trình của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ dễ quên: **đổi đơn vị** từ ki-lô-mét sang mét, trồng ở **hai bên đường**, và vị trí đầu đường đã là cột điện nên không tính là cây. Ngoài ra kết quả là số cây nên phải là số nguyên, em có lỡ in ra dạng `200.0` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: có 3 kg gạo, mỗi túi đựng 400 gam. Phải đổi 3 kg thành 3000 gam rồi mới chia: được 7 túi đầy, dư 200 gam không đủ một túi nên không tính. Em thấy phải **cùng đơn vị** trước khi chia, và kết quả đếm phải là **số nguyên** chưa? Bài của em có chỗ nào cần đổi đơn vị không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ dữ liệu không có**. Em đếm thử: đề cho bao nhiêu số (2 số: `n`, `x`), và chương trình của em đọc vào bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho mỗi số nằm trên **một dòng riêng**, nên mỗi số cần một lần đọc. Nếu em đọc nhiều hơn số lượng đề cho, hoặc đọc sai cách các số được xếp trên các dòng, máy sẽ đứng chờ mãi. Em so lại từng lệnh `input()` với từng dòng của đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát 3 tờ giấy, nhưng em đứng chờ tờ thứ 4: em sẽ chờ mãi! Máy tính cũng vậy: mỗi lần `input()` là chờ thêm một dòng. Em thử tự gõ đúng ví dụ của đề vào máy, xem chương trình có in kết quả ngay sau dòng cuối không?"
+ }
+]

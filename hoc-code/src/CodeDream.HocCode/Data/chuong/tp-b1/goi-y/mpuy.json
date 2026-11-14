@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tính tay với `x = 0.29` đô và `n = 1` món: tổng là bao nhiêu VNĐ? Rồi chạy code với đúng hai số đó. Kết quả có đúng **số nguyên** em tính tay không, hay bị lệch đi 1, hoặc có đuôi `.0`? Thử thêm `x = 100000`, `n = 1000000000` xem có ra dạng `e+` không nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là phép nhân với **số thực**. Máy tính lưu số như `0.29` không chính xác tuyệt đối, nên `0.29 × 25200` ra `7307.9999...` thay vì `7308`, nếu bị cắt phần lẻ thì thiếu 1 đơn vị. Thêm nữa, khi `n` tới 10^9 thì kết quả rất lớn, số thực bị mất bớt chữ số hoặc in dạng `e+18`. Em kiểm tra xem kết quả cuối của mình có đang là số thực không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Máy tính lưu **số thực** không chính xác tuyệt đối: ví dụ `0.1 + 0.2` ra `0.30000000000000004`, còn `1.15 × 100` ra `114.99999...`. Nếu cắt bỏ phần lẻ thì mất 1 đơn vị. Vì vậy khi làm với số đo có phần lẻ, người ta hay đổi sang **đơn vị nhỏ hơn** để chỉ dùng số nguyên, như 1.25 m thành 125 cm, và khi đổi thì **làm tròn** (`round`) chứ không cắt. Em thử nghĩ xem bài của mình có thể làm theo ý này không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần đọc vào và tính vài phép là xong, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Em đếm xem đề cho mấy số, còn code của em gọi `input()` mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Đề cho **số thực `x`** và **số nguyên `n`** nằm trên **hai dòng riêng**. Chỗ đáng nghi là số lần đọc không khớp: mỗi lần đọc chỉ lấy **một dòng**, nên đọc thừa một lần thì chương trình đứng chờ một dòng không bao giờ tới. Em đếm xem đề có mấy dòng, còn code của em đọc mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 cái bánh, nhưng em lại đứng đợi cái bánh thứ 3 — em sẽ đợi mãi! Máy tính cũng vậy: mỗi lần gọi `input()` là nó đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu của đề, xem chương trình có kết thúc ngay không?"
+  }
+]

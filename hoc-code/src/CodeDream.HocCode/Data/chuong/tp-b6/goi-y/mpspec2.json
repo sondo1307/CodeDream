@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với danh sách `0 -12 10` xem: số **0** và số **âm** có được tính là số đặc biệt không? Đề nói số đặc biệt phải là **số nguyên dương**. Chương trình của em có bỏ qua chúng không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là **số 0** và **số âm**: tổng chữ số của 0 là 0, mà chia cho 0 sẽ làm chương trình bị lỗi. Với số âm, khi đổi sang chuỗi sẽ có thêm dấu `-`, không phải là chữ số. Em thử xem chương trình của em làm gì khi gặp hai loại số này?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: tìm **chữ số lớn nhất** của 4075. Ta tách từng chữ số: 4, 0, 7, 5 rồi chọn số lớn nhất là 7. Có hai cách tách: đổi số thành chuỗi rồi đổi từng ký tự lại thành số, hoặc **chia lấy dư cho 10** rồi **chia lấy nguyên cho 10** liên tục. Em thử tách các chữ số của 908 theo cả hai cách xem?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Dữ liệu chỉ có **một dòng**. Nếu em đọc từng số bằng nhiều lệnh `input()`, chương trình sẽ đứng chờ. Em đếm số lần đọc dữ liệu thử xem?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Nếu em tính tổng chữ số bằng vòng `while` chia cho 10 cho đến khi số bằng 0, thì với **số âm** vòng lặp có dừng không? Trong Python, `-5 // 10` bằng `-1` chứ không phải 0! Em thử chạy tay với số `-5` xem?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: đếm chữ số của 3000 bằng cách chia lấy nguyên cho 10: 3000, 300, 30, 3, 0 thì dừng. Vòng lặp này chỉ dừng được khi số **không âm**. Vì vậy hãy lọc các số không hợp lệ ra **trước khi** vào vòng lặp. Em kiểm tra thứ tự này trong code chưa?"
+  }
+]

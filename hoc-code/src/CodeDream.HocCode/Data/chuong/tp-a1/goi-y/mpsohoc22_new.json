@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với a = 10, b = 1, x = 3, c = 2, y = 2: trong 2 ngày đã đến lần bổ sung nào chưa? Còn y = 3 thì sao? Em tính tay hai trường hợp này rồi so với code. Số lần được bổ sung có đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **số lần được bổ sung** trong y ngày: có phải ngày nào cũng được bổ sung không? Nếu y nhỏ hơn x thì đã được bổ sung lần nào chưa? Số lần bổ sung phải là số nguyên, kết quả của em có bị ra số thực có đuôi `.0` không? Em cũng xem lại thứ tự đọc a, b, x, c, y nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: lớp có 23 bạn, mỗi bàn ngồi đủ 4 bạn. Có mấy bàn **ngồi kín chỗ**? 23 chia 4 được 5, dư 3, nên có 5 bàn kín, không phải 5.75 bàn. Trong Python, `23 // 4` cho ra `5`, còn `23 / 4` cho ra `5.75`. Khi đếm số lần \"đủ trọn vẹn\", ta cần phép nào? Em xem trong bài có chỗ nào cần đếm như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có **5 số** (a, b, x, c, y), mỗi số nằm trên **một dòng riêng**. Em đếm thử xem chương trình của em đọc vào bao nhiêu lần? Nếu em đọc nhiều hơn 5 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**. Bài này phép tính rất nhanh, nên nếu bị quá thời gian thì thường là máy đang chờ nhập: em gọi `input()` nhiều hơn 5 lần, hoặc em đọc thêm một số mà đề không hề cho. Em xem lại số lần đọc và cách đọc của mình chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo bảo em: \"Cô sẽ đọc 3 số, em chép lại\". Nếu em cứ ngồi chờ số thứ tư thì em sẽ chờ mãi, vì cô chỉ đọc 3 số thôi! Máy tính cũng vậy: mỗi lần `input()` là một lần chờ **một dòng mới**. Số lần đọc phải khớp đúng với số dòng trong đề. Em so lại số dòng trong đề với số lần em đọc nhé?"
+ }
+]

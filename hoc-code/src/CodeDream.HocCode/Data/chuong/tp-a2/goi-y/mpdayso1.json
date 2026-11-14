@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `x` = 1 trụ điện, `y` = 30: đường dài bao nhiêu mét? Còn `x` = 3, `y` = 10 thì sao? Em vẽ các trụ ra giấy rồi đếm số **khoảng cách** giữa chúng, có bằng số trụ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là nhầm **số trụ** với **số khoảng cách**. Hai đầu đường đều có trụ, nên số khoảng ít hơn hay nhiều hơn số trụ? Em cũng kiểm tra thứ tự đọc: dòng đầu là `x` (số trụ), dòng sau là `y` (khoảng cách) nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: nhà có 4 tầng, đi từ tầng 1 lên tầng 4 em phải leo mấy đoạn cầu thang? Không phải 4 mà là 3, vì cầu thang nằm **giữa** hai tầng. Đây là kiểu bài **đếm khoảng**: thứ cần đếm nằm giữa các mốc chứ không nằm ở mốc. Em thử vẽ trường hợp chỉ có 1 trụ và 2 trụ điện xem có mấy khoảng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ dữ liệu không có**. Em đếm thử: đề cho bao nhiêu số (2 số: `x`, `y`), và chương trình của em đọc vào bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho mỗi số nằm trên **một dòng riêng**, nên mỗi số cần một lần đọc. Nếu em đọc nhiều hơn số lượng đề cho, hoặc đọc sai cách các số được xếp trên các dòng, máy sẽ đứng chờ mãi. Em so lại từng lệnh `input()` với từng dòng của đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát 3 tờ giấy, nhưng em đứng chờ tờ thứ 4: em sẽ chờ mãi! Máy tính cũng vậy: mỗi lần `input()` là chờ thêm một dòng. Em thử tự gõ đúng ví dụ của đề vào máy, xem chương trình có in kết quả ngay sau dòng cuối không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với danh sách `3 3 3`: vị trí **cuối cùng** của số nhỏ nhất và vị trí **đầu tiên** của số lớn nhất là bao nhiêu? Còn danh sách chỉ có 1 số thì sao? Chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **đếm vị trí từ 1** (Python đếm từ 0) và **đầu tiên / cuối cùng** bị đảo. Số nhỏ nhất cần vị trí cuối cùng, số lớn nhất cần vị trí đầu tiên. Em xem lại điều kiện cập nhật vị trí: dùng `<` hay `<=` sẽ cho kết quả khác nhau khi có số bằng nhau đấy!"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trong từ `banana`, chữ `a` xuất hiện ở vị trí 2, 4, 6 (đếm từ 1). Cách tìm vị trí có sẵn của Python luôn trả về lần xuất hiện **đầu tiên**. Muốn biết lần xuất hiện **cuối cùng**, ta phải nghĩ cách khác, chẳng hạn xét từ phía cuối lại. Với từ `banana`, chữ `n` xuất hiện **cuối cùng** ở vị trí mấy?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Dữ liệu chỉ có **một dòng**. Nếu em đọc từng số bằng nhiều lệnh `input()`, chương trình sẽ đứng chờ. Em xem lại cách đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Danh sách tối đa 1000 số. Nếu bên trong vòng lặp em lại tìm `min` hoặc `max` của cả danh sách mỗi lần, số phép tính sẽ tăng lên rất nhiều. Em có đang làm vậy không? Hoặc có vòng `while` nào mà biến đếm không tăng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tìm vị trí bạn cao nhất. Tìm chiều cao lớn nhất **một lần** trước, lưu vào một biến, rồi đi một lượt để tìm vị trí. Không tính lại cao nhất cho mỗi bạn. Em thử đưa phần tìm nhỏ nhất, lớn nhất ra ngoài vòng lặp xem?"
+ }
+]

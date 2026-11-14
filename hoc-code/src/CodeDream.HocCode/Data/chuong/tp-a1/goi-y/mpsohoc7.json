@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính bằng tay: từ 20 giờ 15 phút đến 23 giờ 15 phút là bao nhiêu giờ? Với n = 1 trang mỗi giờ và k = 1 ngày, Purple đọc được bao nhiêu trang? Chương trình của em có ra đúng số đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **số giờ đọc mỗi ngày**: con số này không có trong dữ liệu vào, em phải tự tính từ hai mốc giờ trong đề. Em kiểm tra xem đã tính đúng chưa, và đã nhân với **cả số ngày k** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một bộ phim chiếu từ 19 giờ 40 đến 21 giờ 10. Đổi ra phút: 19 giờ 40 là 19 × 60 + 40 = 1180 phút, 21 giờ 10 là 1270 phút, vậy phim dài 1270 − 1180 = 90 phút, tức 1 giờ rưỡi. Những con số ẩn trong câu chữ của đề cũng phải được tính ra. Em đã tính đúng số giờ Purple đọc mỗi ngày chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề bài chỉ cho đúng **2** dòng, mỗi dòng một số (n rồi k). Em đếm thử xem chương trình của em đọc dữ liệu bao nhiêu lần? Nếu em đọc nhiều hơn 2 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu** ở đầu chương trình. Phép tính với vài số nhỏ chạy rất nhanh, nên nếu bị quá thời gian thì thường là do em gọi `input()` thừa một lần, hoặc đọc thêm một số mà đề không cho. Em xem có dòng đọc nào bị thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn gặp 3 bạn ở cổng trường nhưng lại đứng chờ bạn thứ 4 không hề được hẹn: em sẽ chờ mãi không về được! Máy tính cũng vậy: mỗi lần đọc dữ liệu, nó dừng lại chờ một dòng. Số lần đọc phải **khớp đúng** số dòng đề cho. Em so lại số lần đọc với phần Đầu vào xem?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay với `s` = `aBc`, `i` = 1, `j` = 3: kết quả phải là `AbC`. Vị trí đánh số **từ 1**, vậy ký tự thứ `i` trong đề là ký tự số mấy khi máy đếm từ 0? Ký tự thứ `j` có được đổi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **lệch một vị trí**: đề đếm từ 1 nhưng máy đếm từ 0, và đoạn cần đổi **bao gồm cả** vị trí `j`. Ngoài ra em xem chuỗi có thể chứa chữ số, dấu cách hay ký tự khác: những ký tự đó phải giữ nguyên. Code của em có lỡ làm thay đổi chúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: lớp có 5 bạn xếp hàng, cô gọi \"bạn thứ 2 đến bạn thứ 4\" là 3 bạn. Nếu máy đánh số từ 0 thì đó là số 1, 2, 3. Khi cắt chuỗi kiểu `s[a:b]`, ký tự ở vị trí `b` **không** được lấy. Em thử đổi vị trí của đề sang cách đếm của máy cho đúng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi có thể dài tới **10^5** ký tự. Em thử ước lượng: với mỗi ký tự, code của em làm bao nhiêu việc? Nếu mỗi ký tự lại phải đi hết cả chuỗi một lần nữa thì tổng cộng là 10^5 × 10^5 = 10^10 bước. Code của em có rơi vào trường hợp đó không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm là khi em **ghép chuỗi mới từng ký tự một** bằng cách cộng chuỗi, hoặc với mỗi ký tự lại cắt hay tạo lại cả chuỗi. Với chuỗi dài 10^5, ở một số ngôn ngữ việc này rất chậm. Em xem code có tạo chuỗi mới bên trong vòng lặp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số chữ `x` trong một cuốn sổ. Cách chậm là với mỗi trang lại đếm lại từ trang đầu. Cách nhanh là đi **một lượt** từ đầu đến cuối, gặp `x` thì cộng 1 vào biến đếm. Tương tự, khi ghép chuỗi kết quả, nhiều ngôn ngữ cho sẵn hàm xử lý cả chuỗi một lần (như đổi hoa/thường, thay ký tự) nhanh hơn ghép từng chữ. Em thử viết lại để chỉ đi qua chuỗi một lượt nhé?"
+ }
+]

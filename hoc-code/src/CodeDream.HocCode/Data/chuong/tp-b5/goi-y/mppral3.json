@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `ch` là **z** xem: phần chữ thường in từ a đến z, còn phần chữ in hoa thì có chữ nào không? Còn với `ch` là **a** thì phần in hoa phải bắt đầu từ Z và dừng ở chữ nào?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là **phần chữ in hoa đi ngược**: nó bắt đầu từ 'Z' và dừng ở chữ **liền sau** `ch`, tức là *không* in chữ hoa của chính `ch`. Ngoài ra, `ch` là chữ thường, còn phần này là chữ hoa, mà mã ASCII của hai loại khác nhau. Em kiểm tra xem có bị in thừa chữ hoa của `ch`, thiếu chữ 'Z', hay phần in hoa bị trống không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Chữ hoa và chữ thường có mã khác nhau: 'a' là 97 còn 'A' là 65, cách nhau 32. Ví dụ, muốn có chữ hoa của 'k', ta dùng `upper()` hoặc lấy mã 107 trừ 32 được 75, là chữ 'K'. Còn khi dùng `range` đếm ngược, như 20, 18, 16... với bước `-2`, giá trị dừng ghi trong `range` thì *không* được in ra. Em đã so các chữ hoa với đúng chữ hoa của `ch` chưa, và điểm dừng có làm thừa hay thiếu chữ không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Đề chỉ cho **một dòng** chứa một chữ cái. Em kiểm tra xem chương trình có gọi `input()` nhiều hơn một lần không? Còn vòng lặp đi ngược của em có chắc chắn dừng lại không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là vòng lặp **đi ngược**: nếu dùng `while` mà biến lại được **cộng** thêm thay vì trừ đi, nó sẽ chạy mãi không tới điểm dừng. Em xem biến trong vòng đi ngược có giảm dần sau mỗi lần không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Giống như đi thang máy xuống từ tầng 10 về tầng 5: nếu em bấm nút **lên** thì sẽ không bao giờ tới tầng 5! Khi đếm ngược, mỗi bước phải làm số **nhỏ đi**, và điều kiện dừng phải đúng chiều. Em đã kiểm tra chiều đi của vòng lặp ngược chưa?"
+  }
+]

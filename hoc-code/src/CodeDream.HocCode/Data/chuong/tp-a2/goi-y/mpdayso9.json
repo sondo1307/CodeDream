@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy nhỏ: `a = 5`, `d = 3` thì dãy là 5, 8, 11, 14, 17. Số thứ 1 là 5 chứ không phải 8. Chương trình của em có in đúng số thứ 1 không? Còn tổng từ số thứ 2 đến số thứ 4 là 33, em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ hay sai: **đếm lệch một** (số thứ `k` cách số đầu bao nhiêu bước `d`?) và **số lượng số từ k1 đến k2** (có tính cả hai đầu không?). Thêm nữa, nếu em dùng phép chia `/` thì kết quả là số thực, có thể in ra `90.0` hoặc bị lệch khi số rất lớn. Em xem lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một hàng cây đánh số từ cây 1 đến cây 6 thì giữa chúng chỉ có **5 khoảng**, còn từ cây 3 đến cây 6 có **4 cây** (tính cả hai đầu). Muốn cộng nhanh 1 + 2 + ... + 10, ta ghép số đầu với số cuối: 1 với 10, 2 với 9..., mỗi cặp bằng 11, có 5 cặp nên tổng là 55. Em thử dùng cách đếm và ghép cặp này cho đoạn dãy của em xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, máy làm xong ngay lập tức. Nếu chương trình chạy quá lâu, có thể nó đang **đứng chờ** dữ liệu. Em đếm thử: đề cho đúng **6 dòng** (n, a, d, k, k1, k2), còn chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là chỗ **đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ chờ mãi một dòng không bao giờ tới. Nếu em đọc nhiều số trên cùng một dòng trong khi đề cho mỗi số một dòng thì cũng dễ lỗi. Em so lại từng lần đọc với từng dòng đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn **6 bạn** đến chơi, nhưng lại đứng ở cửa chờ đủ **7 bạn**: bạn thứ 7 không bao giờ đến nên em đứng chờ mãi! Chương trình cũng vậy: mỗi lần `input()` là một lần chờ một dòng. Đọc đúng bằng số dòng đề cho thì không bao giờ bị kẹt. Em thử chạy với đầu vào mẫu xem chương trình có dừng ngay không?"
+ }
+]

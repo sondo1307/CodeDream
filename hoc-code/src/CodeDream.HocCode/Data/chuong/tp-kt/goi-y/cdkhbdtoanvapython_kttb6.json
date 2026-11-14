@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử đi lại ví dụ của đề bằng tay: r = 7, a = 2 thì chu vi ao là bao nhiêu mét (π = 3.14)? Chia cho a được bao nhiêu, và làm sao từ đó ra đúng 20 cọc? Khi đã giải thích được ví dụ, em thử tiếp r = 10, a = 3 theo cùng cách nghĩ rồi so với chương trình nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **làm tròn**: khi chu vi chia a ra số lẻ, em làm tròn lên, làm tròn xuống hay để nguyên số thập phân? Phần dư không đủ một khoảng thì đã là lối đi. Chỗ thứ hai: em có nhớ **bớt cọc chừa lối đi** không? Và **số thực** như 3.14 đôi khi bị lệch rất nhỏ, ví dụ 21.999999..."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ em có 25 nghìn đồng, mỗi cây bút giá 4 nghìn: 25 : 4 = 6.25, nhưng em chỉ mua được **6** cây, không làm tròn lên thành 7 được, 1 nghìn còn lại thì để dư. Ngoài ra, máy tính tính số thực đôi khi ra 5.9999999 thay vì 6, nên có lúc đổi sang tính toàn bằng số nguyên (ví dụ nhân 100 trước) sẽ an toàn hơn. Em thử in ra kết quả phép chia trong code để xem nó là bao nhiêu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài con số nên chương trình phải chạy xong ngay. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **đứng chờ** nhập thêm một số mà đề không cho không? Em đếm thử: đề cho mấy số, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phần đọc dữ liệu**: các số được ghi mỗi số một dòng. Nếu em đọc nhiều hơn số dòng có thật, hoặc tách một dòng mà dòng đó chỉ có một số, chương trình có thể chờ mãi hoặc lỗi. Nếu có vòng lặp, em xem điều kiện dừng của nó có bao giờ thành sai không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đợi 5 người bạn đến chơi nhưng thật ra chỉ có 4 bạn được mời: em sẽ đứng ở cửa chờ mãi. Chương trình cũng vậy, mỗi lần `input()` là một lần chờ một dòng mới. Em thử chạy chương trình với đúng dữ liệu ví dụ, xem nó dừng ở dòng nào?"
+ }
+]

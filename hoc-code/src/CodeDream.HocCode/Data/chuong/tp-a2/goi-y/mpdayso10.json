@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay với `n = 1`: từ 1 đến 1 có **0 số chẵn** và **1 số lẻ**. Chương trình của em có in ra như vậy không? Còn số lẻ thứ 1 là 1, số chẵn thứ 1 là 2, em kiểm tra luôn nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phép chia**. `n` có thể lớn tới `10^18`, nếu em dùng `/` thì máy tính ra số thực, vừa in dạng `6.0`, vừa có thể bị **làm tròn sai** với số rất lớn. Ngoài ra, em xem lại cách đếm số lẻ khi `n` là số lẻ và khi `n` là số chẵn có giống nhau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: có 17 cái bánh, mỗi hộp đựng 5 cái. Chia lấy nguyên `17 // 5` được 3, đó là số **hộp đầy**; nhưng muốn đựng hết bánh thì cần **4 hộp**. Phép chia lấy nguyên luôn **làm tròn xuống**, nên có lúc em phải nghĩ thêm. Em thử đếm tay với n nhỏ, cả n chẵn lẫn n lẻ, rồi so với kết quả chương trình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, máy làm xong ngay lập tức. Nếu chương trình chạy quá lâu, có thể nó đang **đứng chờ** dữ liệu. Em đếm thử: đề cho đúng **3 dòng** (n, k, t), còn chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là chỗ **đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ chờ mãi một dòng không bao giờ tới. Nếu em đọc nhiều số trên cùng một dòng trong khi đề cho mỗi số một dòng thì cũng dễ lỗi. Em so lại từng lần đọc với từng dòng đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn **3 bạn** đến chơi, nhưng lại đứng ở cửa chờ đủ **4 bạn**: bạn thứ 4 không bao giờ đến nên em đứng chờ mãi! Chương trình cũng vậy: mỗi lần `input()` là một lần chờ một dòng. Đọc đúng bằng số dòng đề cho thì không bao giờ bị kẹt. Em thử chạy với đầu vào mẫu xem chương trình có dừng ngay không?"
+ }
+]

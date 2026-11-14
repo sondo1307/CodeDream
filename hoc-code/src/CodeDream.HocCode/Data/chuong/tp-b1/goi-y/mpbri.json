@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính: **n = 2, k = 1** thì có bao nhiêu người? Còn **n = 1, k = 2**: em tự đếm trên giấy từng tầng, từ lữ đoàn xuống trung đoàn, tiểu đoàn... cho tới người, mỗi tầng gấp 2 lần. Kết quả tính tay có khớp với code của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là **đếm sai số lần nhân với k**: em đếm lại các dòng \"bao gồm k\" trong đề xem có mấy dòng? Thêm nữa, với k = 1000 kết quả rất lớn, nếu em dùng phép chia hay lũy thừa ra **số thực** thì có thể in dạng `1e+18`. Em kiểm tra kết quả có phải số nguyên không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: gấp đôi một tờ giấy 5 lần, mỗi lần độ dày gấp 2. Độ dày tăng 2 × 2 × 2 × 2 × 2 = 2⁵ = 32 lần. Nhân cùng một số nhiều lần gọi là **lũy thừa**, Python có phép `**` để viết gọn, và với số nguyên nó cho kết quả số nguyên. Em thử xem bài của mình có nhiều lần nhân giống nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **2 số trên 2 dòng**. Code của em nhập mấy lần? Nếu nhập nhiều hơn, chương trình sẽ đứng chờ mãi. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **nhập**: `n` ở dòng 1, `k` ở dòng 2, cần đúng hai lần `input()`. Bài chỉ cần vài phép nhân nên không thể chậm vì tính toán. Em xem lại đầu chương trình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi `input()` là chờ người dùng gõ thêm một dòng. Đầu vào chỉ có 2 dòng, đòi dòng thứ ba là chờ mãi. Em thử chạy code, gõ đúng hai số rồi xem kết quả có in ra ngay không?"
+ }
+]

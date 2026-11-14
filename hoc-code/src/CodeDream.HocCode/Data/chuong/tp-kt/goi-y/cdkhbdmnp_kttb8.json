@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay với `x = 2`, `h = 4`, `a = 1` nhé: đáy lớn bằng bao nhiêu, diện tích hình thang là bao nhiêu, trừ ao còn lại bao nhiêu? Code của em có in ra đúng số đó với **2 chữ số sau dấu phẩy** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai: **đáy lớn gấp rưỡi đáy bé**, tức là 1,5 lần chứ không phải gấp 2 hay cộng thêm 1,5. Em cũng xem đã đọc ba số đúng thứ tự `x`, `h`, `a`, mỗi số **một dòng**, chưa? Kết quả có in đủ dạng `.2f` chưa, hay đang in ra số nguyên?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: sợi dây đỏ dài 6 m, sợi dây xanh dài **gấp rưỡi** sợi đỏ, tức là 6 × 1,5 = 9 m, chứ không phải 6 + 1,5 hay 6 × 2. Kết quả 9 nếu đề bắt in 2 chữ số sau dấu phẩy thì phải là `9.00`. Em kiểm tra lại cách em tính đáy lớn và cách in kết quả nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài phép tính nên không thể chậm. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập thêm**. Đề cho ba số trên **ba dòng**, code em có gọi `input()` nhiều hơn 3 lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem có đọc ba số bằng **một** `input()` rồi `split()` không. Vì mỗi số nằm một dòng riêng, cách đó chỉ lấy được 1 số và có thể lỗi, còn gọi thừa `input()` thì máy sẽ đứng chờ mãi. Em đếm lại số lần đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: cô giáo đọc ba câu hỏi, mỗi câu một lần. Nếu em chờ nghe câu thứ tư thì sẽ chờ mãi vì không có. Mỗi `input()` đọc đúng **một dòng**. Em thử cho số lần `input()` khớp đúng số dòng của đề xem?"
+ }
+]

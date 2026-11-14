@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự giải với **a = 1, b = 4, T = 25**: số thứ nhất bằng 1/4 số thứ hai, tổng 25. Hai số là bao nhiêu? Code của em có in ra 5 và 20 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **hiểu tỉ số a/b**: số thứ nhất ứng với a hay b, số thứ hai ứng với cái nào? Đọc ngược là ra hai số bị đổi chỗ. Em cũng kiểm tra thứ tự in (số thứ nhất trước) và kết quả có bị in thành `20.0` vì dùng phép chia `/` không nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: anh có nhiều hơn em 10 cái kẹo, số kẹo của em bằng 3/5 số kẹo của anh. Vẽ sơ đồ: em 3 phần, anh 5 phần, anh hơn em 2 phần = 10 kẹo, nên mỗi phần 5 kẹo. Cách nghĩ \"**chia thành các phần bằng nhau**\" giúp giải nhiều bài tỉ số. Em thử vẽ sơ đồ đoạn thẳng cho bài của em: mỗi số có mấy phần, và T ứng với những phần nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề này chỉ có vài con số, máy tính làm trong nháy mắt. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** một số không có. Em đếm xem đề cho mấy số đầu vào, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**: em đọc nhiều số hơn đề cho, hoặc các số nằm mỗi số một dòng mà em lại đọc sai cách (hay ngược lại). Khi thiếu dữ liệu, chương trình cứ đứng đợi mãi. Em kiểm tra lại số lần `input()` của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 3 quyển sách, nhưng em đứng đợi quyển thứ 4 - em sẽ chờ mãi! Chương trình cũng vậy: mỗi lần đọc, nó đợi đúng một dòng. Nếu có vòng lặp, hãy chắc điều kiện dừng sẽ đến. Em thử chạy với ví dụ và xem chương trình có dừng ngay không?"
+ }
+]

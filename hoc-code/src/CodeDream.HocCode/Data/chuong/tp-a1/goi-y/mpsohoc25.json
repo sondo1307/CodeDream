@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Đề cho số **chân**, nhưng hỏi số **con**! Mỗi con cừu và mỗi con dê có mấy chân? Em thử với n = 12, x = 4: số chân dê và số chân cừu là bao nhiêu, rồi có mấy con mỗi loại? Code của em có in ra số con chứ không phải số chân không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là nhầm giữa **chân** và **con**: `n` và `x` đều là số **chân**, còn đề hỏi số **con**. Em xem lại kết quả cuối của em đang là số chân hay số con? Em cũng kiểm tra loại nào nhiều chân hơn, thứ tự in cừu trước, dê sau, và kết quả có ra số nguyên gọn, không có `.0` chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: hai bạn có tổng cộng 30 viên bi, bạn An hơn bạn Bình 6 viên. Nếu bớt phần hơn đi thì hai bạn bằng nhau: 30 − 6 = 24, mỗi phần 12. Vậy Bình 12, An 18. Bài toán **tổng – hiệu** luôn đi theo ý \"bớt phần hơn rồi chia đôi\". Em thử áp dụng ý này cho số chân, rồi nghĩ xem phải làm gì tiếp?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ có **2 số** (n, x), mỗi số nằm trên **một dòng riêng**. Em đếm thử xem chương trình của em đọc vào bao nhiêu lần? Nếu em đọc nhiều hơn 2 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**. Bài này phép tính rất nhanh, nên nếu bị quá thời gian thì thường là máy đang chờ nhập: em gọi `input()` nhiều hơn 2 lần, hoặc em đọc thêm một số mà đề không hề cho. Em xem lại số lần đọc và cách đọc của mình chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng cô giáo bảo em: \"Cô sẽ đọc 3 số, em chép lại\". Nếu em cứ ngồi chờ số thứ tư thì em sẽ chờ mãi, vì cô chỉ đọc 3 số thôi! Máy tính cũng vậy: mỗi lần `input()` là một lần chờ **một dòng mới**. Số lần đọc phải khớp đúng với số dòng trong đề. Em so lại số dòng trong đề với số lần em đọc nhé?"
+  }
+]

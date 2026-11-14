@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử viết ra giấy 9 quả bóng đầu tiên và tô màu. Quả thứ 6 màu gì? Quả thứ 3 màu gì? Chương trình của em có in đúng màu cho n = 6 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là các quả ở vị trí **chia hết cho 3** (thứ 3, 6, 9...). Khi lấy **số dư**, những quả này cho số dư 0 chứ không phải 3, nên dễ bị gán nhầm màu. Em kiểm tra xem số dư 0, 1, 2 của em ứng với màu nào? Em cũng nhớ in **chữ in hoa** đúng như đề nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Những thứ lặp lại theo chu kỳ có thể dùng **phép chia lấy dư** `%`. Ví dụ các ngày trong tuần lặp lại sau 7 ngày: hôm nay thứ Hai, sau 15 ngày là thứ mấy? 15 chia 7 dư 1, nên là thứ Ba. Điều cần nhớ: số dư 0 nghĩa là \"vừa tròn chu kỳ\". Em thử áp dụng ý này cho các quả bóng xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** mà không có dữ liệu. Em đếm thử: đề cho đúng **1** số, còn code của em gọi `input()` mấy lần? Em có đọc nhiều hơn 1 số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho đúng 1 dòng chứa n. Nếu em gọi `input()` nhiều hơn số dòng có thật, hoặc đọc thêm một dòng \"cho chắc\", máy sẽ đứng chờ mãi đến khi hết giờ. Em xem lại từng lệnh `input()` khớp với dòng nào trong đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát cho em 2 tờ giấy, nhưng em cứ ngồi đợi tờ thứ 3 thì sẽ không bao giờ làm xong bài! Máy tính cũng vậy: mỗi `input()` là một lần **đợi một dòng mới**. Số lần đọc phải đúng bằng số dòng đề cho. Em thử chạy code với đúng dữ liệu mẫu, xem máy có in kết quả ngay không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 100, x = 10, y = 10, z = 10: tính tay xem ngày thứ nhất và ngày thứ hai thu bao nhiêu kg, rồi thử lại: thêm x vào ngày 1, bớt y ở ngày 2, có đúng là ngày 1 ít hơn ngày 2 đúng z kg không? Code của em có ra cùng kết quả không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **hiệu thật sự** giữa hai ngày. Sau khi thêm x và bớt y thì hiệu là z, nhưng số kg **thật** của hai ngày thì chênh lệch khác z. Thêm vào ngày ít hơn và bớt ở ngày nhiều hơn làm khoảng cách thay đổi thế nào? Em cũng xem lại thứ tự in ngày 1 trước, ngày 2 sau nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi thêm vào bên **ít hơn**, khoảng cách giữa hai bên sẽ nhỏ lại. Ví dụ: Nam cao hơn Minh 10 cm. Minh đứng lên một cái bục cao 4 cm thì Nam chỉ còn cao hơn Minh 6 cm. Nếu ngược lại Nam đứng lên bục, khoảng cách sẽ to ra hay nhỏ lại? Em thử vẽ hai đoạn thẳng cho hai ngày trong bài, đánh dấu phần thêm và phần bớt, xem khoảng cách thật lúc đầu là bao nhiêu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có **4 số** (n, x, y, z), mỗi số nằm trên **một dòng riêng**. Em đếm thử xem chương trình của em đọc vào bao nhiêu lần? Nếu em đọc nhiều hơn 4 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**. Bài này phép tính rất nhanh, nên nếu bị quá thời gian thì thường là máy đang chờ nhập: em gọi `input()` nhiều hơn 4 lần, hoặc em đọc thêm một số mà đề không hề cho. Em xem lại số lần đọc và cách đọc của mình chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo bảo em: \"Cô sẽ đọc 3 số, em chép lại\". Nếu em cứ ngồi chờ số thứ tư thì em sẽ chờ mãi, vì cô chỉ đọc 3 số thôi! Máy tính cũng vậy: mỗi lần `input()` là một lần chờ **một dòng mới**. Số lần đọc phải khớp đúng với số dòng trong đề. Em so lại số dòng trong đề với số lần em đọc nhé?"
+ }
+]

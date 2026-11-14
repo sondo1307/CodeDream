@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với cạnh `a = 2`: chu vi phải in **8.0000** và diện tích **4.0000**. Chương trình của em có in đủ **4 chữ số** sau dấu phẩy không, hay chỉ in `8.0`? Em thử cả cạnh `a = 0.5` nữa nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **cách in kết quả**. Hàm làm tròn `round` không tự thêm số 0 ở cuối, nên `8.0` vẫn chỉ là `8.0`. Đề yêu cầu đúng 4 chữ số thập phân. Em cũng kiểm tra đã **đổi chuỗi sang số thực** (không phải số nguyên) chưa, vì cạnh có thể là `5.1`?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: giá một cây bút là 5 nghìn, cửa hàng ghi bảng giá luôn kiểu **5.00** cho đẹp và đều. Trong Python, có cách **định dạng số** để in đúng số chữ số thập phân mong muốn, tự thêm số 0 nếu thiếu. Em thử tìm cách in số 3 thành `3.0000` xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, máy làm xong ngay lập tức. Nếu chương trình chạy quá lâu, có thể nó đang **đứng chờ** dữ liệu. Em đếm thử: đề cho đúng **1 số** (cạnh a), còn chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là chỗ **đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ chờ mãi một dòng không bao giờ tới. Nếu em đọc nhiều số trên cùng một dòng trong khi đề cho mỗi số một dòng thì cũng dễ lỗi. Em so lại từng lần đọc với từng dòng đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn **1 bạn** đến chơi, nhưng lại đứng ở cửa chờ đủ **2 bạn**: bạn thứ 2 không bao giờ đến nên em đứng chờ mãi! Chương trình cũng vậy: mỗi lần `input()` là một lần chờ một dòng. Đọc đúng bằng số dòng đề cho thì không bao giờ bị kẹt. Em thử chạy với đầu vào mẫu xem chương trình có dừng ngay không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nhập **A** xem chương trình in gì? Đề nói chữ liền trước 'A' là 'Z', và kết quả phải là **chữ thường**. Em thử thêm chữ **B** nữa: kết quả có đúng là `a` không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là **trường hợp đặc biệt 'A'**: lùi một bước từ 'A' sẽ ra ký tự không phải chữ cái. Em kiểm tra đã xử lý riêng trường hợp này chưa? Em cũng xem đã **đổi sang chữ thường** chưa, đổi đúng khoảng cách chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: các ngày trong tuần xếp vòng tròn. Hôm trước của thứ Ba là thứ Hai, nhưng hôm trước của thứ Hai là **Chủ nhật**, quay về cuối tuần. Bài của em cũng có một \"điểm đầu\" phải quay về cuối như vậy. Đó là chữ nào, quay về chữ nào?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này rất ngắn, nên quá thời gian thường do chương trình **chờ nhập** thứ không có. Em gọi `input()` mấy lần, trong khi đề chỉ cho một chữ cái?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Em kiểm tra xem có gọi `input()` **nhiều hơn một lần** không, hoặc có vòng lặp lùi chữ cái mà điều kiện dừng không bao giờ đúng không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ: em đếm lùi từ 10 và dặn mình \"dừng khi tới 0\", nhưng mỗi lần lại **cộng thêm 1** thay vì bớt 1: em sẽ đếm mãi 11, 12, 13... Nếu code của em có vòng lặp, biến của nó có thay đổi đúng chiều để chạm điểm dừng không?"
+  }
+]

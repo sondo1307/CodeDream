@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay với `n = 2` và `n = 13`: km thứ 13 có giá bao nhiêu, có thấp hơn 9 000 đồng không? Tổng tiền của em có khớp với cách tính tay không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là **giá sàn 9 000 đồng**: sau một số km, giá không được giảm tiếp nữa. Nhiều bạn cứ trừ 1 000 mãi nên giá xuống 8 000, 7 000… hoặc dừng sớm/muộn một km. Em kiểm tra xem km nào là km đầu tiên giá 9 000 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ cửa hàng giảm giá 30 000 đồng mỗi món, nhưng giá sau giảm không được dưới 50 000 đồng. Món 100 000 đồng còn 70 000, còn món 70 000 đồng thì không còn 40 000 mà là 50 000. Một **mức sàn** nghĩa là khi tính ra thấp hơn sàn thì lấy đúng giá sàn. Em kiểm tra xem chương trình của em có tôn trọng mức sàn 9 000 đồng ở mọi km không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Em thử chạy với `n = 1`: chương trình có in ra ngay không, hay đứng im? Vòng lặp của em có chắc chắn dừng sau đúng `n` km không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là **điều kiện dừng của vòng lặp**: nếu dùng `while` mà quên tăng biến đếm số km, hoặc điều kiện dựa vào giá tiền (giá dừng ở 9 000 đồng nên điều kiện có thể không bao giờ sai), vòng lặp sẽ chạy mãi. Em kiểm tra lại biến nào quyết định khi nào vòng lặp dừng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ em tưới 7 chậu cây: mỗi lần tưới xong một chậu thì đếm thêm 1, đếm tới 7 thì nghỉ. Nếu quên đếm, em sẽ tưới mãi không xong! Vòng lặp `while` cũng vậy: biến đếm phải thay đổi mỗi vòng và tiến dần tới điều kiện dừng. Em thử in biến đếm ở mỗi vòng xem nó có tăng không?"
+ }
+]

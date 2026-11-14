@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính bằng tay với `m` = 6, `n` = 6: số 6 có được cộng vào không? Và với `m` = 1, `n` = 1000000 thì tổng sẽ lớn cỡ bao nhiêu, có vượt quá 2 tỉ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ hay sai: **điều kiện chọn số** (phải chia hết cho 2 **và** không chia hết cho 6) cùng **hai đầu mút** `m`, `n`. Nếu em không dùng Python, hãy xem biến tổng: tổng có thể lên tới hàng trăm tỉ, kiểu số nguyên thường (32 bit) sẽ bị tràn. Em đang dùng kiểu gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Giống như hũ tiết kiệm: mỗi ngày bỏ vào một ít, sau một năm có thể rất nhiều tiền. Nếu hũ nhỏ quá, tiền sẽ tràn ra ngoài. Trong C++/Java, kiểu `int` chỉ chứa khoảng 2 tỉ, còn **long long / long** chứa được số rất lớn. Python thì tự lo việc này. Em ước lượng tổng lớn nhất trong bài này xem cần \"hũ\" cỡ nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với `n` = 1000000, vòng lặp của em chạy bao nhiêu lần? Nếu nó chạy đúng một triệu lần thì vẫn nhanh. Em có chắc vòng lặp của mình dừng lại đúng lúc không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nghi ngờ lớn nhất là **vòng lặp không dừng**: dùng **while** nhưng quên tăng biến đếm, hoặc chỉ tăng biến đếm bên trong câu **if** nên khi điều kiện sai thì biến đứng yên. Em xem biến đếm có tăng ở **mọi** vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp giống như đi cầu thang: mỗi bước phải lên thêm một bậc thì mới tới đích. Ví dụ đếm ngược từ 10 về 0 bằng **while**: nếu quên giảm biến đếm, máy cứ đứng mãi ở bậc 10. Em đã chắc trong mỗi vòng lặp của mình, biến đếm luôn thay đổi theo đúng hướng để điều kiện dừng chắc chắn xảy ra chưa?"
+ }
+]

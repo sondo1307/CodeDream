@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 7 và x = 7: mỗi bạn được mấy cái, còn thừa mấy cái? Còn n = 9, x = 2 thì sao? Em tính tay rồi so với chương trình nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phép chia** em dùng: kết quả của em có bị ra số thập phân (như 4.5 hoặc 25.0) không, trong khi số kẹo phải là số nguyên? Còn số kẹo thừa, em lấy nó từ đâu ra? Em cũng xem hai số có được in trên **cùng một dòng**, đúng thứ tự (số kẹo mỗi bạn trước, số kẹo thừa sau) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ đổi 135 phút ra giờ: được 2 giờ đầy đủ và còn dư 15 phút, không ai nói \"2.25 giờ 0 phút\". Trong Python có phép **chia lấy phần nguyên** `//` và phép **chia lấy dư** `%` cho đúng kiểu câu hỏi này: 135 // 60 = 2 và 135 % 60 = 15. Em thử nghĩ: trong bài chia kẹo, đâu là \"số giờ đầy đủ\" và đâu là \"số phút còn dư\"?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài con số nên chương trình phải chạy xong ngay. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **đứng chờ** nhập thêm một số mà đề không cho không? Em đếm thử: đề cho mấy số, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phần đọc dữ liệu**: các số được ghi mỗi số một dòng. Nếu em đọc nhiều hơn số dòng có thật, hoặc tách một dòng mà dòng đó chỉ có một số, chương trình có thể chờ mãi hoặc lỗi. Nếu có vòng lặp, em xem điều kiện dừng của nó có bao giờ thành sai không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đợi 5 người bạn đến chơi nhưng thật ra chỉ có 4 bạn được mời: em sẽ đứng ở cửa chờ mãi. Chương trình cũng vậy, mỗi lần `input()` là một lần chờ một dòng mới. Em thử chạy chương trình với đúng dữ liệu ví dụ, xem nó dừng ở dòng nào?"
+ }
+]

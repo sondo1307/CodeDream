@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay với `aa bc` : có 2 chữ `a`, 1 chữ `b`, 1 chữ `c`, còn lại là 1 (chính là **dấu cách**). Code của em có tính dấu cách vào phần còn lại không? Còn chữ `A` in hoa thì là chữ `a` hay ký tự còn lại?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **ký tự còn lại**: nếu khi đọc vào em xoá mất dấu cách ở đầu, cuối hay giữa chuỗi, hoặc chỉ đọc một từ, thì số này bị thiếu. Ngoài ra `A`, `B`, `C` in hoa khác với `a`, `b`, `c`. Em kiểm tra cách đọc chuỗi của mình chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Trong **bảng ASCII**, chữ `o` thường có mã 111, còn `O` hoa có mã 79, nên máy coi chúng là hai ký tự khác nhau. Ví dụ khác: chuỗi `Ong oi` có đúng 1 chữ `o` thường, và **dấu cách** (mã 32) cũng là một ký tự thật, được tính vào độ dài chuỗi. Em kiểm tra xem chuỗi em đọc vào có còn giữ đủ mọi ký tự, kể cả dấu cách, không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi có thể dài tới **10^5** ký tự. Em thử ước lượng: với mỗi ký tự, code của em làm bao nhiêu việc? Nếu mỗi ký tự lại phải đi hết cả chuỗi một lần nữa thì tổng cộng là 10^5 × 10^5 = 10^10 bước. Code của em có rơi vào trường hợp đó không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm: với **mỗi ký tự**, code lại gọi lệnh đếm trên **cả chuỗi**, hoặc lại tạo một chuỗi mới. Gọi lệnh đếm vài lần cho cả chuỗi thì nhanh, nhưng đặt nó trong vòng lặp qua từng ký tự thì rất chậm. Code của em có làm vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số chữ `x` trong một cuốn sổ. Cách chậm là với mỗi trang lại đếm lại từ trang đầu. Cách nhanh là đi **một lượt** từ đầu đến cuối, gặp `x` thì cộng 1 vào biến đếm. Tương tự, khi ghép chuỗi kết quả, nhiều ngôn ngữ cho sẵn hàm xử lý cả chuỗi một lần (như đổi hoa/thường, thay ký tự) nhanh hơn ghép từng chữ. Em thử viết lại để chỉ đi qua chuỗi một lượt nhé?"
+ }
+]

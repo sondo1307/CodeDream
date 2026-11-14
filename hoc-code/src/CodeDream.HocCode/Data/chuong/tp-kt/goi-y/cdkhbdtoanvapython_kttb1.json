@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay với cả 4 môn đều là 10 điểm. Sau khi trừ điểm nộp muộn, điểm trung bình là bao nhiêu? Chương trình của em in ra số đó với **đúng 2 chữ số sau dấu chấm** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ hay sai: một là **trừ 0.5 ở đâu**: chỉ trừ vào điểm Toán, không trừ vào điểm trung bình hay mỗi môn; hai là **làm tròn và định dạng**: in 8 hay 8.0 thay vì 8.00 sẽ bị chấm sai. Em cũng nhớ đổi chuỗi nhập vào thành **số thực**, không phải số nguyên nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ 10 cái bánh chia cho 3 bạn: mỗi bạn được 3.3333... cái, làm tròn 2 chữ số là 3.33. Còn 5 cái chia 2 bạn được 2.5, nhưng đề yêu cầu 2 chữ số thì phải in **2.50**, và 4 chia 2 phải in **2.00** chứ không phải 2 hay 2.0. Làm tròn khác với cắt bỏ: 2.678 làm tròn thành 2.68. Em đã dùng cách định dạng nào để lúc nào cũng có đúng 2 chữ số sau dấu chấm?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài con số nên chương trình phải chạy xong ngay. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **đứng chờ** nhập thêm một số mà đề không cho không? Em đếm thử: đề cho mấy số, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phần đọc dữ liệu**: các số được ghi mỗi số một dòng. Nếu em đọc nhiều hơn số dòng có thật, hoặc tách một dòng mà dòng đó chỉ có một số, chương trình có thể chờ mãi hoặc lỗi. Nếu có vòng lặp, em xem điều kiện dừng của nó có bao giờ thành sai không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đợi 5 người bạn đến chơi nhưng thật ra chỉ có 4 bạn được mời: em sẽ đứng ở cửa chờ mãi. Chương trình cũng vậy, mỗi lần `input()` là một lần chờ một dòng mới. Em thử chạy chương trình với đúng dữ liệu ví dụ, xem nó dừng ở dòng nào?"
+ }
+]

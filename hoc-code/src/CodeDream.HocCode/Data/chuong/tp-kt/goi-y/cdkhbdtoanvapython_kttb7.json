@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tạo một dãy cách đều, ví dụ 2, 5, 8, 11 (n = 4). Tổng s, và hiệu giữa số hạng thứ 4 và thứ 2 là bao nhiêu? Đưa các số đó vào chương trình, nó có in lại 2 và 3 không? Thử thêm một dãy giảm dần nữa nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **cách in**: dùng phép chia `/` thì kết quả luôn là số thực, nên có thể in 7.0 thay vì 7. Em xem khi kết quả là số nguyên chương trình đã in dạng số nguyên chưa? Ngoài ra, kiểm tra **thứ tự đọc** năm số n, s, i, j, h và công sai có thể **âm** không."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Nhớ bài **trồng cây**: trồng cây thứ 2 đến cây thứ 6 dọc đường thì giữa chúng có 4 khoảng, không phải 6 hay 5. Nhiều bạn sai vì đếm số cây thay vì đếm số khoảng. Còn khi một dãy số tăng đều, mỗi khoảng là một lần cộng thêm cùng một lượng. Em kiểm tra xem code của em đếm số khoảng giữa số hạng thứ i và thứ j có đúng không, rồi thử lại với dãy 2, 5, 8, 11 nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài con số nên chương trình phải chạy xong ngay. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **đứng chờ** nhập thêm một số mà đề không cho không? Em đếm thử: đề cho mấy số, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phần đọc dữ liệu**: các số được ghi mỗi số một dòng. Nếu em đọc nhiều hơn số dòng có thật, hoặc tách một dòng mà dòng đó chỉ có một số, chương trình có thể chờ mãi hoặc lỗi. Nếu có vòng lặp, em xem điều kiện dừng của nó có bao giờ thành sai không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đợi 5 người bạn đến chơi nhưng thật ra chỉ có 4 bạn được mời: em sẽ đứng ở cửa chờ mãi. Chương trình cũng vậy, mỗi lần `input()` là một lần chờ một dòng mới. Em thử chạy chương trình với đúng dữ liệu ví dụ, xem nó dừng ở dòng nào?"
+ }
+]

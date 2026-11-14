@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chạy với **n = 1** và **n = 26** xem: kết quả phải là cặp chữ đầu tiên và cặp chữ cuối cùng của bảng chữ cái. Chương trình của em có in ra lệch một chữ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **đánh số từ 1**: chữ thứ 1 là 'A' chứ không phải chữ đứng sau 'A'. Em kiểm tra phép cộng với số hiệu của 'A' có bị **lệch 1** không. Em cũng xem đã in **hai chữ trên một dòng**, cách nhau đúng một dấu cách chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em đọc sách từ trang 5 đến hết trang 12. Em đã đọc bao nhiêu trang? Nhiều bạn tính 12 − 5 = 7, nhưng đếm từng trang thì được **8 trang**, vì cả trang 5 cũng được tính. Khi đánh số bắt đầu từ 1, rất dễ bị **lệch một** như vậy. Em thử đếm tay xem chữ thứ 3 cách chữ 'A' mấy bước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, nên quá thời gian thường do chương trình **chờ nhập** thứ không có. Em gọi `input()` mấy lần, trong khi đề chỉ cho một số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra có gọi `input()` **nhiều hơn một lần** không, hoặc có vòng lặp chạy để tìm chữ cái mà điều kiện dừng không bao giờ đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ: em đi tìm bạn ở chỗ hẹn nhưng bạn không bao giờ tới, nếu không có giờ hẹn kết thúc thì em đứng chờ mãi. Chương trình cũng chờ mãi nếu đọc thêm dữ liệu không có. Em đếm lại số lần đọc trong code nhé?"
+ }
+]

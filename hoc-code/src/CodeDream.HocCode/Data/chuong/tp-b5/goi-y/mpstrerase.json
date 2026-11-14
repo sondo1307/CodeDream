@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi **abcde**, `i` là **1** và `j` là **1** xem: xoá ký tự thứ 1 thì còn lại gì? Còn `i` là **2**, `j` là **5** thì sao? Chương trình của em có xoá đúng, không thừa không thiếu chữ nào không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **vị trí đếm từ 1** trong đề, còn Python đếm từ 0. Vì vậy khi cắt chuỗi, phần giữ lại phía trước và phía sau rất dễ bị lệch một chữ. Ngoài ra em có nhớ **đổi `i`, `j` sang số** sau khi đọc không? Em kiểm tra với trường hợp xoá chữ đầu và chữ cuối nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: với chuỗi \"hoctap\", ký tự thứ 4 (đếm từ 1) có chỉ số máy là 3, đó là chữ 't'. Khi cắt chuỗi từ chỉ số `a` đến chỉ số `b`, máy lấy từ `a` nhưng **dừng trước** `b`: cắt \"hoctap\" từ 1 đến 3 được \"oc\". Em thử ghi chỉ số máy dưới từng chữ trong ví dụ của đề, rồi so với chỗ em đang cắt xem có lệch không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho đúng **ba dòng**: chuỗi, `i`, `j`. Em đếm xem chương trình gọi `input()` mấy lần? Nếu em đọc `i` và `j` trên cùng một dòng bằng `split()` thì có đúng với đề không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là đọc sai số dòng, hoặc dùng vòng `while` để xoá từng ký tự mà điều kiện dừng không bao giờ đúng (ví dụ so sánh chuỗi với số, hoặc biến không tăng). Em xem lại phần đọc dữ liệu và vòng lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cắt một dải ruy băng: em chỉ cần biết **chỗ cắt** đầu và cuối, rồi giữ lại hai mẩu hai bên, chứ không cần gỡ từng sợi chỉ. Phép cắt chuỗi trong Python làm đúng việc đó và không cần vòng lặp. Em có thể thay vòng lặp bằng cách cắt chuỗi không?"
+ }
+]

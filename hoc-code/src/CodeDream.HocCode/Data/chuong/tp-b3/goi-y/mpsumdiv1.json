@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n` = 1: ước của 1 là gì, tổng bằng mấy? Còn với một số nguyên tố như `n` = 13 thì sao? Em có nhớ cộng cả **1** và **chính số `n`** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là **hai đầu mút**: ước của `n` gồm cả 1 và cả chính `n`. Vòng lặp dễ bị thiếu `n` hoặc bắt đầu từ 2. Em cũng kiểm tra điều kiện \"là ước\": `n` chia cho `i` dư 0, chứ không phải `i` chia cho `n`."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Số `a` là **ước** của `b` khi `b` chia hết cho `a`. Ví dụ chia 8 cái bánh cho các nhóm bằng nhau: có thể chia cho 1, 2, 4 hoặc 8 người, không ai thiếu. Vậy 8 có 4 ước, và chính 8 cũng là ước của 8. Em thử liệt kê ước của 10 rồi so với chương trình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với `n` = 1000000, vòng lặp của em chạy bao nhiêu lần? Một triệu lần vẫn chạy được, nhưng nếu mỗi lần lại làm thêm một vòng lặp nữa thì sao? Em đếm thử xem nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra hai chỗ: **vòng while** có tăng biến đếm ở mọi lần không (đừng chỉ tăng trong câu **if**), và có vòng lặp nào **lồng bên trong** vòng lặp chính không. Lồng hai vòng tới một triệu sẽ rất chậm."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp một triệu lần máy chạy rất nhanh, nhưng nếu đặt một vòng lặp khác **bên trong** nó thì số bước nhân lên thành hàng nghìn tỉ. Ví dụ muốn biết bạn nào trong 1000 bạn có số áo chẵn, chỉ cần hỏi mỗi bạn một câu \"số áo chia 2 dư mấy?\", không cần đếm lại cả lớp mỗi lần. Với mỗi số `i`, em có cần làm thêm cả một vòng lặp, hay chỉ một phép chia lấy dư là đủ?"
+ }
+]

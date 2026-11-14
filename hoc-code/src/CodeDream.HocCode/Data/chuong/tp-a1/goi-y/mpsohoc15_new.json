@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với x = 10, y = 1 nhé: rẻ hơn **1 lần** nghĩa là giá chiều về bằng bao nhiêu? Tổng hai chiều là bao nhiêu? Code của em có in ra đúng số đó không, và có in ra số nguyên như `20` chứ không phải `20.0`?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là cách hiểu chữ **\"rẻ hơn y lần\"**: nó khác với \"rẻ hơn y nghìn\" đấy. Chỗ thứ hai là **kiểu số khi in ra**: đề cần in số nguyên như `40`, kết quả của em có bị thêm đuôi `.0` không? Em chạy thử với ví dụ của đề rồi nhìn kỹ dòng in ra nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: chia đều 20 cái kẹo cho 4 bạn, mỗi bạn được 5 cái. Trong Python, `20 / 4` cho ra `5.0`, còn `20 // 4` cho ra `5`. Hai kết quả cùng giá trị nhưng in ra trông khác nhau, và máy chấm so từng chữ. Khi chắc chắn phép chia là chia hết, em chọn phép nào để in ra gọn đúng kiểu số nguyên? Em thử cả hai trên máy xem?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ có **2 số** (x, y), mỗi số nằm trên **một dòng riêng**. Em đếm thử xem chương trình của em đọc vào bao nhiêu lần? Nếu em đọc nhiều hơn 2 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**. Bài này phép tính rất nhanh, nên nếu bị quá thời gian thì thường là máy đang chờ nhập: em gọi `input()` nhiều hơn 2 lần, hoặc em đọc thêm một số mà đề không hề cho. Em xem lại số lần đọc và cách đọc của mình chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng cô giáo bảo em: \"Cô sẽ đọc 3 số, em chép lại\". Nếu em cứ ngồi chờ số thứ tư thì em sẽ chờ mãi, vì cô chỉ đọc 3 số thôi! Máy tính cũng vậy: mỗi lần `input()` là một lần chờ **một dòng mới**. Số lần đọc phải khớp đúng với số dòng trong đề. Em so lại số dòng trong đề với số lần em đọc nhé?"
+  }
+]

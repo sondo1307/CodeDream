@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử viết ra 8 quả bóng đầu tiên: quả thứ 3, thứ 4, thứ 8 màu gì? Chương trình của em in gì khi n = 4 và n = 8?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là em xác định **một chu kỳ dài bao nhiêu quả**: mỗi màu xuất hiện hai lần liền nhau, rồi mới đổi màu. Nếu đếm sai độ dài chu kỳ thì cả dãy bị lệch. Chỗ thứ hai là quả cuối cùng của mỗi chu kỳ (số dư bằng 0) ứng với màu nào. Em kiểm tra lại em đã ghép đúng mỗi số dư với một màu chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một chu kỳ có các phần tử lặp đôi, hãy đếm cả chu kỳ. Ví dụ đèn nhấp nháy: sáng, sáng, sáng, tắt, tắt, rồi lặp lại, chu kỳ dài 5 giây. Giây thứ 12: 12 chia 5 dư 2, nên đèn đang sáng. Giây thứ 10 dư 0, tức là giây cuối của chu kỳ, đèn tắt. Em thử làm tương tự với bóng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** mà không có dữ liệu. Em đếm thử: đề cho đúng **1** số, còn code của em gọi `input()` mấy lần? Em có đọc nhiều hơn 1 số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho đúng 1 dòng chứa n. Nếu em gọi `input()` nhiều hơn số dòng có thật, hoặc đọc thêm một dòng \"cho chắc\", máy sẽ đứng chờ mãi đến khi hết giờ. Em xem lại từng lệnh `input()` khớp với dòng nào trong đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát cho em 2 tờ giấy, nhưng em cứ ngồi đợi tờ thứ 3 thì sẽ không bao giờ làm xong bài! Máy tính cũng vậy: mỗi `input()` là một lần **đợi một dòng mới**. Số lần đọc phải đúng bằng số dòng đề cho. Em thử chạy code với đúng dữ liệu mẫu, xem máy có in kết quả ngay không?"
+ }
+]

@@ -103,9 +103,9 @@
         ${bang(bc)}</details>`; }).join("") +
       `<p class="trong khong-thay" id="khong-thay" hidden>Không có bài nào khớp.</p>`;
 
-    // ---------- Menu thanh bên: nhóm Newbie / Basic / Đề thi, mỗi chương kèm số bài đã xong ----------
-    const nhomCua = ten => /^Newbie/.test(ten) ? "Newbie" : /^Basic/.test(ten) ? "Basic" : "Đề thi";
-    const tenNgan = ten => ten.replace(/^(Newbie|Basic) · Chương /, "");
+    // ---------- Menu thanh bên: nhóm Toán và Python / Newbie / Basic / Đề thi, mỗi chương kèm số bài đã xong ----------
+    const nhomCua = ten => /^Toán và Python/.test(ten) ? "Toán và Python" : /^Newbie/.test(ten) ? "Newbie" : /^Basic/.test(ten) ? "Basic" : "Đề thi";
+    const tenNgan = ten => ten.replace(/^(Newbie|Basic) · Chương /, "").replace(/^Toán và Python · Phần (A|B) · Chương (\d+)\. /, "$1$2. ").replace(/^Toán và Python · /, "");
     let nhomTruoc = "";
     $("menu-ben").innerHTML = `<div class="nhom-ben">Học tập</div>
       <a class="muc-ben chon" href="#tong-quan">${icon("grid")}<span>Tổng quan</span></a>

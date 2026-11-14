@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính với **n = 7, x = 7** và **n = 7, x = 3**: cần mấy hộp, hộp cuối có mấy cái? Code của em có ra đúng cả hai trường hợp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **số hộp khi chia không hết**: nếu chỉ lấy `n // x` thì quên mất hộp cuối chưa đầy. Ngược lại, nếu luôn cộng thêm 1 thì sẽ thừa một hộp khi chia hết. Em xem lại trường hợp chia hết và chia còn dư nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: 100 ngày là mấy tuần và mấy ngày lẻ? `100 // 7` được 14 tuần, `100 % 7` được 2 ngày lẻ. Phép chia lấy nguyên `//` cho biết có bao nhiêu nhóm **đầy đủ**, còn phép chia lấy dư `%` cho biết **phần thừa ra**. Em nghĩ xem: khi có phần thừa ra, số hộp cần dùng thay đổi thế nào, và khi không thừa thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề này chỉ có vài con số, máy tính làm trong nháy mắt. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** một số không có. Em đếm xem đề cho mấy số đầu vào, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**: em đọc nhiều số hơn đề cho, hoặc các số nằm mỗi số một dòng mà em lại đọc sai cách (hay ngược lại). Khi thiếu dữ liệu, chương trình cứ đứng đợi mãi. Em kiểm tra lại số lần `input()` của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 3 quyển sách, nhưng em đứng đợi quyển thứ 4 - em sẽ chờ mãi! Chương trình cũng vậy: mỗi lần đọc, nó đợi đúng một dòng. Nếu có vòng lặp, hãy chắc điều kiện dừng sẽ đến. Em thử chạy với ví dụ và xem chương trình có dừng ngay không?"
+ }
+]

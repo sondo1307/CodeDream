@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay: có `m = 3` cái kẹo và `n = 5` bạn. Muốn mỗi bạn nhận số kẹo bằng nhau thì cần thêm ít nhất mấy cái? Còn `m = 10`, `n = 5` thì cần thêm mấy cái? Chương trình của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai trường hợp dễ sai: khi **kẹo đã chia đều được rồi** thì phải in **0**, nhiều bạn lại in ra `n`. Và khi **số kẹo ít hơn số bạn** (`m < n`). Em thử lại chương trình với hai trường hợp này xem kết quả có hợp lý không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phần dư luôn nhỏ hơn số chia và **có thể bằng 0**. Ví dụ bài khác: hôm nay là thứ Hai, 14 ngày nữa là thứ mấy? 14 chia 7 dư 0 nên vẫn là thứ Hai; còn 16 ngày thì dư 2, là thứ Tư. Dư 0 nghĩa là \"vừa tròn\", không có gì lẻ ra. Em xem chương trình của em có in đúng **0** khi `m` vừa chia hết cho `n` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào của bài này chỉ có **hai dòng**: dòng 1 là `m`, dòng 2 là `n`. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần? Nếu số lần gọi nhiều hơn số dòng đề cho thì chương trình sẽ làm gì nhỉ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**. Bài này chỉ cần vài phép tính nên không thể chạy lâu. Nếu quá giờ, có thể chương trình gọi `input()` nhiều hơn 2 lần và đứng chờ một dòng không tồn tại. Em đếm lại số lần đọc nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ một bài khác: đề cho 1 dòng ghi tên con vật, nhưng chương trình lại hỏi thêm `input()` để lấy tuổi con vật. Dòng thứ hai không có, nên máy đứng đợi mãi như người chờ xe buýt ở bến đã ngừng chạy. Quy tắc nhỏ: **số lần gọi `input()` phải bằng số dòng đề cho**. Em kiểm tra lại chương trình mình theo quy tắc này nhé?"
+ }
+]

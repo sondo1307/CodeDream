@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay với `   mai  THI    le  `: Tên là `mai`, Đệm là `THI`, Họ là `le`. Kết quả tiếng Việt phải là `Le Thi Mai`. Code của em có in đúng thứ tự **Họ, Đệm, Tên** không? Giữa các từ có đúng một dấu cách chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai: đảo sai thứ tự (ví dụ chỉ đổi chỗ Họ và Tên nhưng đặt Đệm sai), đếm nhầm từ vì **dấu cách thừa**, hoặc quên đưa các chữ còn lại về chữ thường như `THANH` phải thành `Thanh`. Em kiểm tra từng chỗ một chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Trong **bảng ASCII**, chữ hoa và chữ thường là hai ký tự khác nhau: `A` có mã 65, `a` có mã 97. Ví dụ khác: từ `bINH` muốn thành `Binh` thì chữ đầu phải lên hoa, **ba chữ sau** phải xuống thường; còn từ ngắn như `o` thì thành `O`. Ngoài ra, chỗ nhiều dấu cách liền nhau không phải là một từ. Em thử với một tên có từ chỉ 1 chữ cái và nhiều dấu cách xem nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi ở bài này chỉ dài tối đa 1000 ký tự, nên chương trình đúng chạy rất nhanh. Nếu bị quá thời gian, em thử chạy code với một chuỗi ngắn như `an thanh nguyen` xem chương trình có in kết quả ngay không, hay cứ đứng im chờ mãi?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu** hoặc **vòng lặp**. Đề chỉ cho **1 dòng** chứa cả ba từ, không phải ba dòng riêng. Nếu code đọc nhiều hơn số dòng đó, chương trình sẽ chờ dữ liệu không bao giờ tới. Còn nếu có vòng lặp `while`, em xem điều kiện dừng có bao giờ trở thành sai không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em đếm bậc thang: \"lặp khi còn bậc\" nhưng quên bước lên bậc tiếp theo, thế là em đứng mãi ở một bậc! Mỗi vòng lặp `while` cần có một biến **thay đổi** sau mỗi lần để tiến dần tới điều kiện dừng. Em thử thêm lệnh in ra biến đó trong vòng lặp để xem nó có thay đổi không?"
+ }
+]

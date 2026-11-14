@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự giải với **S = 10, d = 2, T = 6**: số lớn cộng 2 rồi trừ số bé được 6, vậy hai số chênh nhau bao nhiêu? Code của em có ra 7 và 3 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay nhầm là **hiệu thật sự** của hai số: T không phải là hiệu, vì số lớn đã được cộng thêm d trước khi trừ. Em cũng kiểm tra thứ tự đọc ba số S, d, T và in số lớn trước, số bé sau, không có đuôi `.0` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: hai bạn có tổng 20 viên bi, bạn A nhiều hơn bạn B 4 viên. Bớt phần hơn đi, còn 16 viên chia đều: B có 8, A có 8 + 4 = 12. Đó là bài toán **tổng – hiệu**. Trong bài của em, đề chưa cho hiệu một cách trực tiếp. Em thử viết lại câu \"cộng thêm d rồi trừ số bé được T\" thành sơ đồ đoạn thẳng xem sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề này chỉ có vài con số, máy tính làm trong nháy mắt. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** một số không có. Em đếm xem đề cho mấy số đầu vào, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**: em đọc nhiều số hơn đề cho, hoặc các số nằm mỗi số một dòng mà em lại đọc sai cách (hay ngược lại). Khi thiếu dữ liệu, chương trình cứ đứng đợi mãi. Em kiểm tra lại số lần `input()` của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 3 quyển sách, nhưng em đứng đợi quyển thứ 4 - em sẽ chờ mãi! Chương trình cũng vậy: mỗi lần đọc, nó đợi đúng một dòng. Nếu có vòng lặp, hãy chắc điều kiện dừng sẽ đến. Em thử chạy với ví dụ và xem chương trình có dừng ngay không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính bằng tay với a = -5, b = -8 xem: hai số này có cùng dấu không? Chương trình của em in ra gì? Thêm một trường hợp nữa: a = -3, b = 7 thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là khi **cả hai số đều âm**. Nhiều bạn chỉ kiểm tra \"cả hai cùng dương\" mà quên rằng hai số âm cũng là **cùng dấu**. Ngoài ra, em nhớ **đổi chuỗi sang số** trước khi so sánh với 0 chưa? Em kiểm tra lại điều kiện của mình nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "**Cùng dấu** nghĩa là hai số cùng nằm một phía so với số 0. Ví dụ nhiệt độ: hôm nay -2 độ, hôm qua -6 độ thì đều \"dưới 0\", tức là cùng dấu; còn 3 độ và -1 độ thì khác phía. Có nhiều cách nói \"cùng một phía\" bằng phép so sánh. Em thử nghĩ: có mấy khả năng để hai số cùng phía?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** mà không có dữ liệu. Em đếm thử: đề cho đúng **2** số, còn code của em gọi `input()` mấy lần? Em có đọc nhiều hơn 2 số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho 2 dòng, mỗi dòng một số nguyên. Nếu em gọi `input()` nhiều hơn số dòng có thật, hoặc đọc thêm một dòng \"cho chắc\", máy sẽ đứng chờ mãi đến khi hết giờ. Em xem lại từng lệnh `input()` khớp với dòng nào trong đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát cho em 2 tờ giấy, nhưng em cứ ngồi đợi tờ thứ 3 thì sẽ không bao giờ làm xong bài! Máy tính cũng vậy: mỗi `input()` là một lần **đợi một dòng mới**. Số lần đọc phải đúng bằng số dòng đề cho. Em thử chạy code với đúng dữ liệu mẫu, xem máy có in kết quả ngay không?"
+ }
+]

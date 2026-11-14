@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với a = 1, b = 1, x = 1: nhóm hai trồng bao nhiêu cây, nhóm ba trồng bao nhiêu, cả ba nhóm trồng bao nhiêu? Chương trình của em có cho đúng con số em tính tay không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ nhầm là **nhóm thứ ba**: đề nói gấp x lần **nhóm thứ hai**, không phải gấp x lần nhóm thứ nhất. Em cũng xem lại: đề hỏi **tổng** của cả ba nhóm, em có quên cộng nhóm nào không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một hình chữ nhật dài 8 cm, chiều rộng ngắn hơn chiều dài 3 cm. Muốn tính chu vi, trước hết phải biết chiều rộng là 8 − 3 = 5 cm, rồi mới tính (8 + 5) × 2 = 26 cm. Khi một đại lượng phụ thuộc vào đại lượng khác, em nên tính cái \"gốc\" trước và lưu vào một biến có tên dễ hiểu. Em đã làm vậy cho từng nhóm chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề bài chỉ cho đúng **3** dòng, mỗi dòng một số (a, b, x). Em đếm thử xem chương trình của em đọc dữ liệu bao nhiêu lần? Nếu em đọc nhiều hơn 3 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu** ở đầu chương trình. Phép tính với vài số nhỏ chạy rất nhanh, nên nếu bị quá thời gian thì thường là do em gọi `input()` thừa một lần, hoặc đọc thêm một số mà đề không cho. Em xem có dòng đọc nào bị thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn gặp 3 bạn ở cổng trường nhưng lại đứng chờ bạn thứ 4 không hề được hẹn: em sẽ chờ mãi không về được! Máy tính cũng vậy: mỗi lần đọc dữ liệu, nó dừng lại chờ một dòng. Số lần đọc phải **khớp đúng** số dòng đề cho. Em so lại số lần đọc với phần Đầu vào xem?"
+ }
+]

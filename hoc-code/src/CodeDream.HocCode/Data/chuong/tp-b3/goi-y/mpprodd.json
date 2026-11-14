@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em đọc kỹ đầu ra: các số lẻ in theo thứ tự **từ lớn đến nhỏ** hay từ nhỏ đến lớn? Em thử với n = **1** và n = **8**: số đầu tiên in ra phải là mấy? Chương trình có lỡ in số chẵn 8 không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là **số bắt đầu**: khi n là số **chẵn** thì không được bắt đầu từ n. Thứ hai là **chiều đếm**: đếm ngược cần bước âm, và phải dừng sao cho **vẫn in số 1**. Em kiểm tra lại cả hai trường hợp n chẵn và n lẻ nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: phép chia lấy dư `%` cho biết một số thuộc loại nào: chia cho 2 dư 0 là số chẵn, dư 1 là số lẻ; giống như 25 viên kẹo chia đều cho 2 bạn thì còn dư 1 viên. `range` cũng có thể **đi lùi** với bước âm, và dừng **trước** số dừng. Em thử tự viết ra giấy với n = 8: số lẻ lớn nhất không vượt quá 8 là mấy?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Với n lớn nhất là **100**, chương trình chỉ cần in vài chục số. Nếu bị quá giờ, em kiểm tra xem vòng lặp của em **có dừng được không**, và em có đọc nhiều dòng hơn đề cho không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ nghi nhất là **vòng `while`**: em có quên thay đổi biến đếm, hoặc tăng/giảm **sai chiều** (đáng lẽ giảm mà lại tăng) không? Khi đó điều kiện lặp luôn đúng và chương trình chạy mãi. Đọc thừa một `input()` cũng làm chương trình đứng chờ."
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: em đứng ở bậc thang số **9**, mỗi lần nhảy xuống **2 bậc**, và tự hứa \"dừng khi đứng **đúng** ở bậc 0\". Em đi 9, 7, 5, 3, 1, rồi -1... không bao giờ đứng đúng bậc 0, nên nhảy mãi! Điều kiện dừng kiểu \"bằng đúng một số\" rất dễ bị **nhảy qua** khi bước lớn hơn 1. Em xem điều kiện dừng vòng lặp của em có thể bị nhảy qua như vậy không?"
+  }
+]

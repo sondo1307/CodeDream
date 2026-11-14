@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay với `aB cD` : có mấy chữ in thường? Dấu cách có bị đếm nhầm là chữ thường không? Dòng thứ hai phải là `AB CD`, vậy dấu cách có còn giữ nguyên trong kết quả của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: em đếm **những ký tự không phải chữ hoa** (khi đó dấu cách cũng bị đếm), thay vì đếm đúng **chữ cái in thường**. Một chỗ khác là thứ tự in: dòng đầu là **số lượng**, dòng sau mới là chuỗi. Em có lỡ đếm sau khi đã đổi chuỗi thành chữ hoa không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trong hộp có bút đỏ, bút xanh và cục tẩy. Đếm \"không phải bút đỏ\" thì cục tẩy cũng bị tính vào, khác với đếm \"bút xanh\". Mỗi ký tự có mã trong **bảng ASCII**, chữ thường từ `a` (97) đến `z` (122), dấu cách là 32. Em thử kiểm tra đúng điều kiện \"là chữ thường\" nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi có thể dài tới **10^5** ký tự. Em thử ước lượng: với mỗi ký tự, code của em làm bao nhiêu việc? Nếu mỗi ký tự lại phải đi hết cả chuỗi một lần nữa thì tổng cộng là 10^5 × 10^5 = 10^10 bước. Code của em có rơi vào trường hợp đó không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ chậm: với mỗi ký tự, code lại gọi một việc đi qua **cả chuỗi**, như đếm lại từ đầu, hoặc tạo chuỗi chữ hoa mới bằng cách cộng từng ký tự. Với 10^5 ký tự, những việc lặp lại này cộng dồn rất lớn. Em xem trong vòng lặp có lệnh nào xử lý cả chuỗi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số chữ `x` trong một cuốn sổ. Cách chậm là với mỗi trang lại đếm lại từ trang đầu. Cách nhanh là đi **một lượt** từ đầu đến cuối, gặp `x` thì cộng 1 vào biến đếm. Tương tự, khi ghép chuỗi kết quả, nhiều ngôn ngữ cho sẵn hàm xử lý cả chuỗi một lần (như đổi hoa/thường, thay ký tự) nhanh hơn ghép từng chữ. Em thử viết lại để chỉ đi qua chuỗi một lượt nhé?"
+ }
+]

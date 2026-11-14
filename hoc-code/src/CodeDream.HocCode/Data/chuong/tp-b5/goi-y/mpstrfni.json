@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự làm bằng tay với `s` = `xcodeycode` và `s1` = `AB`: chuỗi `AB` phải nằm ngay sau chữ \"code\" **thứ nhất** hay thứ hai? Còn nếu `s` = `cod` (không có đủ chữ \"code\") thì code của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ hay sai: một là chèn sai vị trí, ví dụ chèn **trước** chữ \"code\" hoặc chèn lệch một ký tự, vì vị trí tìm được là chỗ **bắt đầu** của \"code\" chứ không phải chỗ kết thúc; hai là quên trường hợp chuỗi không chứa \"code\" thì phải in nguyên `s`. Em kiểm tra cả hai chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trong chuỗi `banana`, chữ \"nan\" bắt đầu ở vị trí 2 (đếm từ 0) và dài 3 ký tự. Khi tìm một đoạn chữ, máy chỉ cho em **điểm bắt đầu** của nó. Vậy vị trí đứng **ngay sau** chữ \"nan\" là số mấy? Còn khi không tìm thấy, lệnh tìm trong Python thường trả về `-1`. Em đã nghĩ đến cả hai điều này chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi ở bài này chỉ dài tối đa 1000 ký tự, nên chương trình đúng chạy rất nhanh. Nếu bị quá thời gian, em thử chạy code với một chuỗi ngắn như `abcode` xem chương trình có in kết quả ngay không, hay cứ đứng im chờ mãi?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu** hoặc **vòng lặp**. Đề chỉ cho **2 dòng**: chuỗi `s` và chuỗi `s1`. Nếu code đọc nhiều hơn số dòng đó, chương trình sẽ chờ dữ liệu không bao giờ tới. Còn nếu có vòng lặp `while`, em xem điều kiện dừng có bao giờ trở thành sai không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em đếm bậc thang: \"lặp khi còn bậc\" nhưng quên bước lên bậc tiếp theo, thế là em đứng mãi ở một bậc! Mỗi vòng lặp `while` cần có một biến **thay đổi** sau mỗi lần để tiến dần tới điều kiện dừng. Em thử thêm lệnh in ra biến đó trong vòng lặp để xem nó có thay đổi không?"
+ }
+]

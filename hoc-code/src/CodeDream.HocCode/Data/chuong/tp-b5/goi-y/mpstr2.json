@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi **abcdefgh** xem: chữ cái **thứ 2** là chữ nào, và nó nằm ở vị trí số mấy khi máy đếm? Kết quả của em có đúng là chữ in hoa, cách nhau một dấu cách không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **vị trí bắt đầu đếm**: trong Python, ký tự đầu tiên của chuỗi có chỉ số 0, không phải 1. Vì vậy \"chữ thứ 2\" và chỉ số 2 không giống nhau. Em kiểm tra xem em có đang lấy lệch sang phải một chữ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ: một dãy ghế được đánh số từ 0. Bạn ngồi ghế thứ 1 (theo cách đếm thường) có số ghế là 0, bạn thứ 5 ngồi ghế số 4. Vậy người thứ `k` có số ghế là bao nhiêu? Chuỗi trong Python cũng đánh số giống dãy ghế này."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần làm vài việc nhỏ nên chạy rất nhanh. Em thử đếm xem chương trình của em gọi `input()` mấy lần, còn đề bài cho mấy dòng dữ liệu? Nếu số lần đọc nhiều hơn số dòng thì chuyện gì xảy ra?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là đọc chuỗi rồi lại gọi `input()` lần nữa để chờ một số nào đó, trong khi đề chỉ cho **một dòng**. Em xem có lệnh đọc nào thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Chương trình chỉ chạy khi có đủ dữ liệu cần đọc. Giống như máy bán nước chờ em bỏ thêm đồng xu mà em đã bỏ đủ rồi: nó cứ đứng chờ. Em đã đọc đúng số dòng đề cho chưa?"
+ }
+]

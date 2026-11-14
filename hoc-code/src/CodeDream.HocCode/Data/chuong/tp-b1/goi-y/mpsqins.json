@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử vẽ hình tròn bán kính `r = 1` và hình vuông nằm gọn bên trong, bốn đỉnh chạm vào đường tròn. Đường chéo của hình vuông dài bao nhiêu so với `r`? Khi đó diện tích hình vuông là bao nhiêu — em tính tay rồi so với kết quả code nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ nhầm nhất là xác định **cạnh** hình vuông: nhiều bạn coi cạnh bằng `r` hoặc bằng đường kính. Em nhìn lại hình vẽ: đường kính của hình tròn trùng với đoạn nào của hình vuông? Ngoài ra, nếu em dùng căn bậc hai hoặc phép chia `/` thì kết quả có thể ra số thập phân như `50.0` hoặc lệch một chút. Em kiểm tra xem kết quả in ra có phải số nguyên gọn không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Mẹo hay: tính diện tích bằng cách **cắt hình thành các tam giác vuông**, khỏi cần lấy căn. Ví dụ con diều hình thoi có hai đường chéo 6 cm và 4 cm: chúng cắt diều thành 4 tam giác vuông, mỗi cái có hai cạnh góc vuông 3 và 2, diện tích 3 × 2 : 2 = 3, cả diều là 12 cm². Em thử vẽ lại hình của bài, xem có cách cắt nào tương tự không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần đọc vào và tính vài phép là xong, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Em đếm xem đề cho mấy số, còn code của em gọi `input()` mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Đề chỉ cho **số `r`** trên một dòng. Chỗ đáng nghi nhất là có thêm một lệnh `input()` thừa (ví dụ để \"dừng màn hình\" hoặc đọc thử), khiến chương trình đứng chờ một dòng không bao giờ tới. Em xem lại từng lệnh `input()` trong code đã đúng một lần chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 cái bánh, nhưng em lại đứng đợi cái bánh thứ 3 — em sẽ đợi mãi! Máy tính cũng vậy: mỗi lần gọi `input()` là nó đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu của đề, xem chương trình có kết thúc ngay không?"
+  }
+]

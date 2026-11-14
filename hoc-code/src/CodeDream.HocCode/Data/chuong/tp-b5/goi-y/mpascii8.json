@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự làm bằng tay với `c` là **a** và `x` là **0** xem: dịch trái 0 lần, lấy đối xứng, rồi dịch phải 0 lần thì ra chữ gì? Còn với `c` là **z** và `x` là **27** thì sao? Chương trình của em có ra đúng như vậy không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là khi dịch **vượt qua** đầu hoặc cuối bảng chữ cái: bên trái 'a' phải quay về 'z', bên phải 'z' phải quay về 'a'. Lại thêm `x` có thể lớn tới **10^9**, nên nếu cộng hoặc trừ thẳng `x` vào mã ASCII thì sẽ ra một ký tự lạ, không còn là chữ cái. Em kiểm tra xem mã sau mỗi lần dịch của em có luôn nằm trong đoạn từ 'a' đến 'z' không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới chiếc đồng hồ 12 giờ: bây giờ là 3 giờ, lùi lại 100 giờ thì là mấy giờ? Ta không cần lùi từng giờ, chỉ cần biết 100 chia 12 **dư** bao nhiêu, vì cứ đủ 12 giờ là quay về chỗ cũ. Phép chia lấy dư `%` giúp con số luôn quay vòng trong khoảng cho phép. Bảng chữ cái có 26 chữ thì vòng tròn của em dài bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "`x` có thể lớn tới **10^9**. Nếu chương trình dịch ký tự từng bước một, mỗi bước một lần lặp, thì phải lặp bao nhiêu lần? Em có biết máy tính chạy được khoảng bao nhiêu phép tính mỗi giây không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là **vòng lặp chạy `x` lần** để dịch từng chữ một. Với `x` cỡ một tỉ, vòng lặp đó chạy rất lâu, trong khi kết quả cứ sau 26 bước lại lặp lại y như cũ. Em xem trong code có vòng lặp nào phụ thuộc vào `x` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ: một con ếch nhảy quanh 7 hòn đá xếp thành vòng tròn, nhảy 1000 bước. Thay vì đếm 1000 bước, ta thấy cứ 7 bước là về chỗ cũ, nên chỉ cần lấy 1000 chia 7 **dư** 6 và nhảy 6 bước. Em có thể dùng phép chia lấy dư `%` để thay cho vòng lặp dài của mình không?"
+ }
+]

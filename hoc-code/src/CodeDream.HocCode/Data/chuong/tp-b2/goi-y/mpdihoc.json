@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay: Blue đi s1 = 10 km với v1 = 4 km/h, Green đi s2 = 5 km với v2 = 2 km/h. Ai đến trước? Nếu hai bạn đến **cùng lúc** thì đề muốn in YES hay NO? Code của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ hay sai. Một là **thứ tự nhập**: đề cho s1, v1, s2, v2, không phải s1, s2, v1, v2. Hai là trường hợp **đến cùng lúc**: \"sớm hơn\" nghĩa là thời gian của Blue phải **nhỏ hơn hẳn**. Ngoài ra nếu dùng phép chia `//` thì phần lẻ của thời gian bị mất. Em xem lại ba chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Em thử chia 7 cái bánh cho 2 bạn: mỗi bạn được 3,5 cái chứ không phải 3! Trong Python, **chia lấy nguyên** `//` bỏ mất phần lẻ, nên 7 // 2 và 6 // 2 đều ra 3, trông như bằng nhau dù thật ra khác nhau. Phép chia `/` thì giữ phần thập phân. Khi cần so sánh hai kết quả chia thật chính xác, em đang dùng phép chia nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** mà không có dữ liệu. Em đếm thử: đề cho đúng **4** số, còn code của em gọi `input()` mấy lần? Em có đọc nhiều hơn 4 số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho 4 dòng, mỗi dòng một số. Nếu em gọi `input()` nhiều hơn số dòng có thật, hoặc đọc thêm một dòng \"cho chắc\", máy sẽ đứng chờ mãi đến khi hết giờ. Em xem lại từng lệnh `input()` khớp với dòng nào trong đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát cho em 2 tờ giấy, nhưng em cứ ngồi đợi tờ thứ 3 thì sẽ không bao giờ làm xong bài! Máy tính cũng vậy: mỗi `input()` là một lần **đợi một dòng mới**. Số lần đọc phải đúng bằng số dòng đề cho. Em thử chạy code với đúng dữ liệu mẫu, xem máy có in kết quả ngay không?"
+ }
+]

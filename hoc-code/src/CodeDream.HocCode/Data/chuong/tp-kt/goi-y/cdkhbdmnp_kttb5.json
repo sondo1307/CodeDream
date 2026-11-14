@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự chọn hai số trước, ví dụ 12 và 3, với a/b = 1/2: một nửa của 12 lớn hơn 3 là bao nhiêu? Lấy s, a, b, h vừa tìm được đưa vào chương trình, nó có tìm lại 12 và 3 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **đọc đề**: \"a/b của **số thứ nhất** lớn hơn số thứ hai là h\", tức phân số chỉ nhân vào số thứ nhất, không phải số thứ hai, và \"lớn hơn\" nghĩa là phần đó trừ số thứ hai được h. Em cũng kiểm tra **cách in**: số nguyên không có \".0\", số lẻ làm tròn 1 chữ số."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Nhớ lại ý nghĩa của **phân số của một số**: 2/5 quãng đường là 8 km nghĩa là chia quãng đường thành 5 phần bằng nhau, lấy 2 phần thì được 8 km, nên mỗi phần 4 km và cả quãng là 20 km. Sơ đồ phần giúp em thấy rõ cái gì ứng với cái gì. Em thử vẽ sơ đồ cho bài của mình, tìm xong hai số thì **thay ngược vào đề** xem có đúng cả tổng s lẫn điều kiện \"lớn hơn h\" không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài con số nên chương trình phải chạy xong ngay. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **đứng chờ** nhập thêm một số mà đề không cho không? Em đếm thử: đề cho mấy số, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phần đọc dữ liệu**: các số được ghi mỗi số một dòng. Nếu em đọc nhiều hơn số dòng có thật, hoặc tách một dòng mà dòng đó chỉ có một số, chương trình có thể chờ mãi hoặc lỗi. Nếu có vòng lặp, em xem điều kiện dừng của nó có bao giờ thành sai không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đợi 5 người bạn đến chơi nhưng thật ra chỉ có 4 bạn được mời: em sẽ đứng ở cửa chờ mãi. Chương trình cũng vậy, mỗi lần `input()` là một lần chờ một dòng mới. Em thử chạy chương trình với đúng dữ liệu ví dụ, xem nó dừng ở dòng nào?"
+ }
+]

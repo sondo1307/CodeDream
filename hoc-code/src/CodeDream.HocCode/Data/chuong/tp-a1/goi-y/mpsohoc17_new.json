@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 2, a = 1, b = 5, x = 1, y = 1, z = 0: điểm là bao nhiêu? Kết quả có thể là **số âm** đấy! Còn nếu điểm có phần lẻ, ví dụ a = 0.5, em có in đúng phần lẻ không? Code của em xử lý được cả hai trường hợp này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ đáng nghi. Một: đề nói các số là **số thực**, nên đổi bằng `int` sẽ lỗi khi gặp số như `2.5`. Hai: câu chưa trả lời được **0 điểm**, còn câu sai là **trừ** b điểm. Ngoài ra, khi điểm tròn thì đề in `145`, không có đuôi `.0`. Em xem lại cách đọc số và cách in của mình chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đi chợ mua 3 quả táo giá 2.5 nghìn, được giảm 1.5 nghìn. Tiền phải trả là 3 × 2.5 − 1.5 = 6.0. Với số thực, Python in `6.0`, nhưng người ta thường viết là `6`. Em nghĩ xem làm sao để in số tròn cho gọn mà số lẻ vẫn giữ phần lẻ? Em thử trên máy với cả `6.0` và `6.5` nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có **6 số** (n, a, b, x, y, z), mỗi số nằm trên **một dòng riêng**. Em đếm thử xem chương trình của em đọc vào bao nhiêu lần? Nếu em đọc nhiều hơn 6 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**. Bài này phép tính rất nhanh, nên nếu bị quá thời gian thì thường là máy đang chờ nhập: em gọi `input()` nhiều hơn 6 lần, hoặc em đọc thêm một số mà đề không hề cho. Em xem lại số lần đọc và cách đọc của mình chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo bảo em: \"Cô sẽ đọc 3 số, em chép lại\". Nếu em cứ ngồi chờ số thứ tư thì em sẽ chờ mãi, vì cô chỉ đọc 3 số thôi! Máy tính cũng vậy: mỗi lần `input()` là một lần chờ **một dòng mới**. Số lần đọc phải khớp đúng với số dòng trong đề. Em so lại số dòng trong đề với số lần em đọc nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập **m** xem chương trình in gì? Kết quả phải là chữ hoa tương ứng. Số hiệu ASCII của `m` lớn hơn hay nhỏ hơn của `M`?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **chiều của phép tính**: chữ thường có số hiệu lớn hơn chữ hoa, nên em cộng hay trừ? Em kiểm tra khoảng cách giữa hai loại chữ đã đúng chưa, và đã đổi số lại thành **ký tự** trước khi in chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: ký tự `3` có số hiệu 51, ký tự `7` có số hiệu 55. Vì các chữ số **xếp liền nhau** trong bảng, từ `3` muốn tới `7` thì em tiến 4 bước. Chữ hoa và chữ thường cũng là hai nhóm xếp liền nhau như thế. Em thử tự tìm số hiệu của `a` và `A`: từ chữ thường về chữ hoa là đi **lùi** hay **tiến**, và bao nhiêu bước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này rất ngắn, nên quá thời gian thường do chương trình **chờ nhập** thứ không có. Em gọi `input()` mấy lần, trong khi đề chỉ cho một ký tự?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem có gọi `input()` **nhiều hơn một lần** không, hoặc có vòng lặp nào điều kiện dừng không bao giờ đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ: cô gọi em đọc một từ, em đọc xong rồi đứng chờ cô đưa từ thứ hai, nhưng cô không đưa nữa. Em sẽ chờ mãi. Chương trình của em có đọc nhiều hơn một ký tự đề cho không?"
+ }
+]

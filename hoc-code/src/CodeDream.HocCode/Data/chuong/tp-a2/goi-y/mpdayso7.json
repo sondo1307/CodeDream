@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n` = 1, `x` = `y` = 5: dãy chỉ có một số, chênh lệch nên in ra bao nhiêu và tổng là bao nhiêu? Chương trình của em có bị báo lỗi chia cho 0 không? Thử thêm `n` = 3, `x` = 1, `y` = 5 để tính tay."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ đáng nghi. Một là **số khoảng** giữa `x` và `y`: dãy `n` số thì có bao nhiêu khoảng, và khi `n` = 1 thì chuyện gì xảy ra với phép chia? Hai là `n`, `x`, `y` lên tới 10^9 nên tổng rất lớn, tới khoảng 10^18: phép chia nào của em có thể làm kết quả thành **số thực** và lệch ở các chữ số cuối?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trong Python, lấy 10^17 + 1 chia `/` cho 1 rồi đổi về số nguyên sẽ ra 10^17, mất số 1, vì số thực chỉ giữ khoảng 15–16 chữ số; còn `//` giữ đúng. Một ý khác: chia cho 0 làm chương trình báo lỗi; nếu số chia có thể bằng 0, hàm có sẵn `max` giúp số chia ít nhất là 1. Em thử nghĩ xem hai ý này dùng vào chỗ nào trong bài?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ dữ liệu không có**. Em đếm thử: đề cho bao nhiêu số (3 số: `n`, `x`, `y`), và chương trình của em đọc vào bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho mỗi số nằm trên **một dòng riêng**, nên mỗi số cần một lần đọc. Nếu em đọc nhiều hơn số lượng đề cho, hoặc đọc sai cách các số được xếp trên các dòng, máy sẽ đứng chờ mãi. Em so lại từng lệnh `input()` với từng dòng của đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát 3 tờ giấy, nhưng em đứng chờ tờ thứ 4: em sẽ chờ mãi! Máy tính cũng vậy: mỗi lần `input()` là chờ thêm một dòng. Em thử tự gõ đúng ví dụ của đề vào máy, xem chương trình có in kết quả ngay sau dòng cuối không?"
+ }
+]

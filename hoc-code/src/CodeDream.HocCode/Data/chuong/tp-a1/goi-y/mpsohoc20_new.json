@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với a = 0, b = −1: trung điểm giữa 0 và −1 là bao nhiêu? Còn a = 3, b = −1 thì sao? Một trường hợp có phần **.5**, một trường hợp là số tròn. Code của em có in ra `1` (không có `.0`) và `-0.5` đúng như đề muốn không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **cách in kết quả**: dùng phép chia `/` sẽ luôn ra số thực, nên số tròn bị in thành `1.0`; còn chia lấy nguyên `//` thì làm mất phần `.5` (và với số âm còn làm tròn xuống). Em xem lại kết quả của em khi tổng chẵn và khi tổng lẻ đã đúng cả hai chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Thử nghĩ chuyện chia bánh: 9 cái bánh chia đều cho 2 bạn thì mỗi bạn 4.5 cái, còn 10 cái thì mỗi bạn 5 cái. Trong Python, `9 / 2` ra `4.5`, `10 / 2` ra `5.0`, còn `9 // 2` ra `4` và `-1 // 2` ra `-1` (làm tròn xuống). Em thử các phép này trên máy, rồi nghĩ xem kết quả của em khi chia hết và khi không chia hết đã in đúng như đề chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có **2 số** (a, b), mỗi số nằm trên **một dòng riêng**. Em đếm thử xem chương trình của em đọc vào bao nhiêu lần? Nếu em đọc nhiều hơn 2 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**. Bài này phép tính rất nhanh, nên nếu bị quá thời gian thì thường là máy đang chờ nhập: em gọi `input()` nhiều hơn 2 lần, hoặc em đọc thêm một số mà đề không hề cho. Em xem lại số lần đọc và cách đọc của mình chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo bảo em: \"Cô sẽ đọc 3 số, em chép lại\". Nếu em cứ ngồi chờ số thứ tư thì em sẽ chờ mãi, vì cô chỉ đọc 3 số thôi! Máy tính cũng vậy: mỗi lần `input()` là một lần chờ **một dòng mới**. Số lần đọc phải khớp đúng với số dòng trong đề. Em so lại số dòng trong đề với số lần em đọc nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em đọc kỹ phần **Lưu ý**: chiều cao được tính bằng a × k. Em thử tính tay với a = **2**, k = **3**, cứ **4** m² trồng **6** cây: diện tích là bao nhiêu, số cây là bao nhiêu? Kết quả có phải **số nguyên**, không có .0 ở cuối không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: **cách tính chiều cao** (đề có lưu ý riêng, em làm theo lưu ý chứ không chia cho k), và **cách in**: số cây là số nguyên, nên in kiểu 16200 chứ không phải 16200.0. Khi đổi số thực sang số nguyên, máy có thể bị lệch một chút như 99.9999. Em đã nghĩ tới chuyện đó chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Máy tính lưu số thực không hoàn toàn chính xác: 0.1 + 0.2 ra 0.30000000000000004, còn 0.29 × 100 ra 28.999999999999996. Nếu cắt bỏ phần lẻ để đổi sang số nguyên, số đó thành 28 chứ không phải 29, mất đúng 1 đơn vị! Em thử in kết quả trước khi đổi sang số nguyên xem có dạng ...999 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần làm vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ thêm dữ liệu** không có. Đề cho đúng 4 số (a, k, x và y), mỗi số một dòng. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **số lần đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ đứng chờ mãi một dòng không bao giờ tới. Ngược lại, nếu em đọc cả 4 số trong một lần `input()` thì cũng không khớp vì mỗi số nằm trên một dòng riêng. Em xem lại từng dòng đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo nói: \"Cô sẽ đọc 2 số, mỗi lần đọc một số\". Nếu em cứ ngồi chờ số thứ 3 thì em sẽ chờ mãi mà không làm bài được. Máy tính cũng vậy: mỗi lần `input()` là chờ đúng một dòng. Số lần đọc phải bằng đúng số dòng của đầu vào. Em đối chiếu lại số dòng trong đầu vào với số lần đọc của em chưa?"
+ }
+]

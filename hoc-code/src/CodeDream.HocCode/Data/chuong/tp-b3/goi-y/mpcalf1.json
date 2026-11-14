@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với `n` = 1: F bằng 1, vậy cần in **1.00000**. Chương trình của em in ra `1`, `1.0` hay `1.00000`? Còn với `n` = 2 thì em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra hai chỗ: **định dạng đầu ra** phải có đúng **5 chữ số** sau dấu chấm (kể cả các số 0 ở cuối), và **phép chia** 1/`i`. Trong C++/Java/C, chia hai số nguyên sẽ ra 0, nên các số hạng sau bị mất. Biến tổng có phải **số thực** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi máy tính tính toán với số thực, kết quả thường có rất nhiều chữ số sau dấu phẩy. Ví dụ chia 10 cái bánh cho 3 bạn được 3.3333..., muốn in **đúng 2 chữ số** thì phải in 3.33, còn 5 chia 2 phải in 2.50 chứ không phải 2.5. Trong C++/Java, 1 chia 3 giữa hai số nguyên lại ra 0! Em đã định dạng đủ số chữ số mà đề yêu cầu chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với `n` = 100000, vòng lặp chạy một trăm nghìn lần, rất nhanh. Nếu bị quá thời gian, em kiểm tra xem vòng lặp có thật sự dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là **vòng while**: biến đếm có tăng sau mỗi lần cộng không? Em cũng xem có đọc thêm số nào không có trong dữ liệu không, vì đề chỉ cho một số `n`."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp giống như đi cầu thang: mỗi bước phải lên thêm một bậc thì mới tới đích. Ví dụ đếm ngược từ 10 về 0 bằng **while**: nếu quên giảm biến đếm, máy cứ đứng mãi ở bậc 10. Em đã chắc trong mỗi vòng lặp của mình, biến đếm luôn thay đổi theo đúng hướng để điều kiện dừng chắc chắn xảy ra chưa?"
+ }
+]

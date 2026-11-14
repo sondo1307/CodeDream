@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `x = 2`, `x = 7` và `x = 8`. Tháng 7 và tháng 8 đều có bao nhiêu ngày? Còn tháng 2 năm 1900 có bao nhiêu ngày — em đã kiểm tra năm 1900 có phải **năm nhuận** không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là **tháng 2**: đề hỏi riêng năm 1900, và năm này có một điểm đặc biệt về **năm nhuận** — chia hết cho 4 chưa chắc đã là năm nhuận. Chỗ thứ hai là nhớ nhầm các tháng 30 ngày, nhất là tháng 7 và tháng 8 đứng liền nhau. Em đã tra lại quy tắc năm nhuận và đếm lại các tháng 30 ngày trong code chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Mẹo **đếm khớp tay**: nắm bàn tay lại, đếm tháng lần lượt trên các khớp (chỗ gồ lên) và các khe giữa khớp. Tháng rơi vào khớp có 31 ngày, rơi vào khe có 30 ngày (trừ tháng 2). Hết một bàn tay thì đếm lại từ khớp đầu. Còn quy tắc năm nhuận: chia hết cho 4, nhưng năm tròn trăm phải chia hết cho 400 (2000 nhuận, 2100 không). Em thử đếm bằng tay rồi so với code nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần đọc vào và tính vài phép là xong, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Em đếm xem đề cho mấy số, còn code của em gọi `input()` mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Đề chỉ cho **số `x`** trên một dòng. Chỗ đáng nghi nhất là có thêm một lệnh `input()` thừa (ví dụ để \"dừng màn hình\" hoặc đọc thử), khiến chương trình đứng chờ một dòng không bao giờ tới. Em xem lại từng lệnh `input()` trong code đã đúng một lần chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 cái bánh, nhưng em lại đứng đợi cái bánh thứ 3 — em sẽ đợi mãi! Máy tính cũng vậy: mỗi lần gọi `input()` là nó đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu của đề, xem chương trình có kết thúc ngay không?"
+  }
+]

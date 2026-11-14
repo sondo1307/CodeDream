@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với m = **4**, n = **4** (đề cho phép bằng nhau) và m = **3**, n = **1**. Chương trình có in đúng `4` và `3 2 1` không, hay không in gì? Số **n** cuối cùng có xuất hiện không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **đếm ngược**: nếu `range` không có **bước âm** thì nó không chạy được từ số lớn xuống số nhỏ, kết quả rỗng. Ngoài ra số dừng phải chọn sao cho **vẫn lấy được n**. Em xem lại số bắt đầu, số dừng và bước nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em đi xuống cầu thang, mỗi bước **xuống một bậc**, nên bậc thang giảm dần. `range` muốn đi xuống cũng phải được cho **bước âm**, và nó vẫn dừng **trước** số dừng giống như khi đi lên. Em thử tự viết ra giấy `range` bắt đầu ở 9, số dừng 6, bước -1 cho ra những số nào? Số 6 có trong đó không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n lớn nhất là **100**, chương trình chỉ cần in vài chục số. Nếu bị quá giờ, em kiểm tra xem vòng lặp của em **có dừng được không**, và em có đọc nhiều dòng hơn đề cho không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ nghi nhất là **vòng `while`**: em có quên thay đổi biến đếm, hoặc tăng/giảm **sai chiều** (đáng lẽ giảm mà lại tăng) không? Khi đó điều kiện lặp luôn đúng và chương trình chạy mãi. Đọc thừa một `input()` cũng làm chương trình đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm ngược 10, 9, 8... mỗi lần phải **trừ 1**. Nếu em lỡ **cộng 1** thì số càng lúc càng lớn, không bao giờ xuống tới đích, nên chạy mãi. Em xem biến đếm trong vòng lặp đang tăng hay giảm?"
+ }
+]

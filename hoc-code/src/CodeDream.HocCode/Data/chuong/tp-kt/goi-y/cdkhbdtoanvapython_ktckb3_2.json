@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với `n = 1`, `n = 15` và `n = 16`: những số chính phương nào nằm trong khoảng? Số 16 có được tính khi `n = 16` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **ranh giới**: quên tính chính `n` khi `n` là số chính phương, hoặc cộng lố một số chính phương lớn hơn `n`. Nếu em dùng căn bậc hai, số thực có thể làm tròn sai. Em kiểm tra điều kiện dừng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ liệt kê các số tròn chục **không quá** 40: 10, 20, 30, 40. Số 40 vẫn được lấy vì \"không quá\" gồm cả trường hợp bằng, còn 50 thì vượt nên bỏ. Nhầm `<` với `<=` sẽ làm mất hoặc thừa đúng một số ở cuối. Em xem điều kiện trong code của em có tính đúng trường hợp bằng `n` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với mỗi số từ 1 đến `n`, chương trình em có chạy thêm một vòng lặp nữa để kiểm tra nó có phải số chính phương không? Nếu có, với `n` lớn thì tổng cộng là bao nhiêu bước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm thường là **vòng lặp lồng nhau**: duyệt mọi số đến `n`, và với mỗi số lại thử nhiều số khác để xem nó có phải bình phương không. Cũng có thể là vòng `while` quên tăng biến nên chạy mãi. Em có thật sự cần xét những số không phải chính phương không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ tìm các năm nhuận đến năm 2000 (bỏ qua các trường hợp đặc biệt): không cần xét từng năm một, chỉ cần nhảy 4 năm một lần, đỡ được rất nhiều bước. Nghĩa là thay vì kiểm tra mọi số, ta chỉ **tạo ra trực tiếp** những số cần tìm. Em thử nghĩ xem có thể làm tương tự với bài này không?"
+ }
+]

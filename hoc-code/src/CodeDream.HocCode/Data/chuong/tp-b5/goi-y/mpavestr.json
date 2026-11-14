@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay với chuỗi `a` (mã ASCII 97): kết quả phải là `97.000000`. Chương trình của em có in đủ **6 chữ số sau dấu phẩy** chưa? Còn chuỗi `ab` thì trung bình là bao nhiêu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ hay sai: em có lấy **mã ASCII** của từng ký tự (không phải vị trí trong bảng chữ cái) chưa? Em có lỡ tính cả **ký tự xuống dòng** hay dấu cách thừa ở cuối vào độ dài không? Và kết quả có được in **đúng 6 chữ số thập phân** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tính trung bình chiều cao 3 bạn 120, 130, 135 cm. Nếu lỡ đếm thêm một \"bạn vô hình\" cao 0 cm thì trung bình bị kéo xuống. Ký tự thừa ở cuối chuỗi cũng giống \"bạn vô hình\" đó. Em kiểm tra xem độ dài chuỗi em dùng có đúng bằng số chữ cái thật không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi có thể dài tới **10^5** ký tự. Em thử ước lượng xem chương trình của em làm bao nhiêu phép tính với chuỗi dài nhất? Ngoài ra, em có gọi `input()` nhiều hơn một lần trong khi đề chỉ cho **một dòng** không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần đáng ngờ là nếu em **tính lại tổng từ đầu** mỗi khi xét một ký tự, hoặc ghép chuỗi mới nhiều lần trong vòng lặp. Với 10^5 ký tự, làm vậy có thể thành hàng tỉ phép tính. Em kiểm tra xem tổng mã ASCII có được cộng dồn một lượt duy nhất không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với chuỗi, mỗi ký tự chỉ cần **duyệt qua một lần**. Ví dụ đếm số chữ `a` trong câu \"banana\": đi từ trái sang phải, gặp `a` thì tăng biến đếm lên 1, xong là có kết quả ngay, không cần quay lại đầu chuỗi. Em xem chương trình của em có chỗ nào phải đi lại từ đầu nhiều lần không?"
+ }
+]

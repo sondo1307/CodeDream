@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với chuỗi **hello world** (có dấu cách ở giữa) xem: có bao nhiêu ký tự, dấu cách có được đếm không? Còn chuỗi có dấu cách ở **đầu** hoặc **cuối** thì sao, chương trình của em có đếm cả chúng không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là đề nói đếm **mọi ký tự**, kể cả dấu cách. Nếu em xoá khoảng trắng ở hai đầu bằng `strip()`, hoặc tách chuỗi bằng `split()`, thì dấu cách sẽ bị mất và kết quả nhỏ đi. Em kiểm tra cách em đọc chuỗi đã giữ nguyên mọi ký tự chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em đếm số ô gạch trên một hàng, trong đó có vài ô được để trống. Ô trống vẫn là một ô, nên vẫn phải đếm! Nếu ai đó lén nhặt bớt các ô trống ở hai đầu hàng trước khi em đếm, kết quả sẽ ít đi. Trong chuỗi, dấu cách cũng giống ô trống đó. Em có đang làm mất \"ô trống\" nào trước khi đếm không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần làm vài việc nhỏ nên chạy rất nhanh. Em thử đếm xem chương trình của em gọi `input()` mấy lần, còn đề bài cho mấy dòng dữ liệu? Nếu số lần đọc nhiều hơn số dòng thì chuyện gì xảy ra?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là gọi `input()` **thêm một lần** nữa, ví dụ để đọc độ dài chuỗi, trong khi đề không cho số đó. Máy sẽ đứng chờ dòng thứ hai mãi. Em xem có lệnh đọc nào thừa không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Giống như cô giáo dặn \"mang 1 quyển vở\", mà em cứ đứng ở cửa chờ quyển thứ hai mới chịu vào lớp, thì em sẽ đứng mãi. Chương trình cũng vậy: đề cho mấy dòng thì chỉ đọc mấy dòng. Em đã đọc đúng số dòng đề cho chưa?"
+  }
+]

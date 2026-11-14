@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `a = 2`, `b = 4`, `h = 3`: diện tích phải là **9.0**. Chương trình của em có ra đúng không? Em kiểm tra thứ tự đọc: số đầu là đáy nhỏ, số thứ hai là đáy lớn, số thứ ba là **chiều cao** nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **thứ tự phép tính** trong công thức diện tích hình thang: nếu thiếu dấu ngoặc, máy sẽ làm nhân, chia trước rồi mới cộng, nên ra số khác hẳn. Em cũng kiểm tra đã đổi sang **số thực** và in đúng 1 chữ số thập phân chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: mua 2 quyển vở giá 5 nghìn và 3 cái bút giá 5 nghìn, tổng là (2 + 3) × 5 = 25 nghìn. Nếu viết 2 + 3 × 5 thì máy hiểu là 2 + 15 = 17, sai mất! **Dấu ngoặc** quyết định phép nào làm trước. Em xem lại dấu ngoặc trong công thức của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, máy làm xong ngay lập tức. Nếu chương trình chạy quá lâu, có thể nó đang **đứng chờ** dữ liệu. Em đếm thử: đề cho đúng **3 dòng** (a, b, h), còn chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là chỗ **đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ chờ mãi một dòng không bao giờ tới. Nếu em đọc nhiều số trên cùng một dòng trong khi đề cho mỗi số một dòng thì cũng dễ lỗi. Em so lại từng lần đọc với từng dòng đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn **3 bạn** đến chơi, nhưng lại đứng ở cửa chờ đủ **4 bạn**: bạn thứ 4 không bao giờ đến nên em đứng chờ mãi! Chương trình cũng vậy: mỗi lần `input()` là một lần chờ một dòng. Đọc đúng bằng số dòng đề cho thì không bao giờ bị kẹt. Em thử chạy với đầu vào mẫu xem chương trình có dừng ngay không?"
+ }
+]

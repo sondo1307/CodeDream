@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử danh sách 2 × 2: hàng 1 là 3 5, hàng 2 là 2 4. Với i = 1, ô trên đường chéo chính và ô trên đường chéo phụ là ô nào? Tích là bao nhiêu? Em tính tay xong rồi so với chương trình nhé."
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là **vị trí ô thuộc đường chéo phụ**: công thức a[i][n − i + 1] trong đề dùng số thứ tự từ 1, còn Python đếm từ 0, đổi sai một chút là lệch sang ô bên cạnh. Em cũng xem lại cách đọc dòng đầu \"m n\", có lấy nhầm số thứ hai làm phần tử của danh sách không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Khi đổi cách đánh số từ 1 sang từ 0, mọi chỉ số đều phải đổi theo. Ví dụ dãy 8 cái ghế: ghế thứ 3 tính từ cuối là ghế số 6 nếu đếm từ 1 ở đầu dãy. Nếu đếm từ 0 thì ghế đó mang số mấy? Cách kiểm tra chắc nhất là thử với ô **đầu tiên** và ô **cuối cùng**. Em thử thay i nhỏ nhất và lớn nhất vào chỉ số đường chéo phụ trong code xem có ra đúng ô góc không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Danh sách có thể lớn tới 1000 × 1000, tức là **một triệu** số. Em thử ước lượng: chương trình của em đọc dữ liệu bằng cách nào, và nó phải làm bao nhiêu việc với mỗi số? Nếu mỗi số lại kéo theo cả nghìn phép tính nữa thì tổng cộng là bao nhiêu?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Có hai chỗ đáng nghi. Một là **phần đọc dữ liệu**: một triệu số mà em đọc từng mẩu nhỏ, hoặc nối danh sách bằng phép cộng `+` lặp đi lặp lại, thì rất chậm. Hai là **phần xử lý**: có chỗ nào với mỗi ô em lại đi qua cả danh sách một lần nữa, hoặc tính lại một tổng từ đầu nhiều lần không? Một triệu số nhân thêm một nghìn lần là một tỉ phép tính. Em xem chương trình của em tốn thời gian ở chỗ nào?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy nghĩ như đếm phiếu bầu: thay vì nhận từng phiếu một qua cửa sổ, cô giáo đổ cả thùng phiếu ra bàn rồi đếm một lượt. Trong Python có cách đọc **toàn bộ dữ liệu một lần** rồi tách thành các số (ví dụ dùng `sys.stdin`). Và mỗi số chỉ nên được xem qua đúng một lần. Em thử đổi cách đọc xem chương trình nhanh hơn không?"
+  }
+]

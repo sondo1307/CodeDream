@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với số ban đầu là 1 và `a` = 50: số mới là 150, tổng là 151. Vậy với `a` = 50, `b` = 151 chương trình của em có in ra 1 không? Em tự tính bằng tay để so sánh nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: `a` là số có **hai chữ số**, nên viết `a` vào bên phải làm số cũ thay đổi **khác** với khi viết thêm một chữ số. Em thử viết một ví dụ nhỏ ra giấy xem số cũ bị đẩy sang trái mấy hàng chưa? Em cũng kiểm tra thứ tự đọc `a` rồi `b`, và in ra số nguyên chứ không phải dạng `3.0` nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: viết số 7 vào bên phải số 12 được 127 = 12 × 10 + 7; viết số 45 vào bên phải số 12 được 1245 = 12 × 100 + 45. Đây là ý **giá trị theo hàng**. Em thấy viết thêm **bao nhiêu chữ số** thì số cũ được nhân lên bao nhiêu lần không? Em thử vẽ sơ đồ cho tổng trong bài xem sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ dữ liệu không có**. Em đếm thử: đề cho bao nhiêu số (2 số: `a`, `b`), và chương trình của em đọc vào bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho mỗi số nằm trên **một dòng riêng**, nên mỗi số cần một lần đọc. Nếu em đọc nhiều hơn số lượng đề cho, hoặc đọc sai cách các số được xếp trên các dòng, máy sẽ đứng chờ mãi. Em so lại từng lệnh `input()` với từng dòng của đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát 3 tờ giấy, nhưng em đứng chờ tờ thứ 4: em sẽ chờ mãi! Máy tính cũng vậy: mỗi lần `input()` là chờ thêm một dòng. Em thử tự gõ đúng ví dụ của đề vào máy, xem chương trình có in kết quả ngay sau dòng cuối không?"
+ }
+]

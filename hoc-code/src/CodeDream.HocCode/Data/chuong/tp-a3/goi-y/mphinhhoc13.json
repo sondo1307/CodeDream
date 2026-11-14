@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay: vườn hoa hồng có chu vi **16**, vườn hoa cải có chu vi **20**. Cạnh vườn hoa hồng là bao nhiêu? Chiều dài vườn hoa cải là bao nhiêu? Em có ra đúng diện tích không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Bài có hai chỗ dễ sai: tìm **cạnh vườn hoa hồng** từ chu vi a, và tìm **chiều dài vườn hoa cải** từ chu vi b. Nhiều bạn dùng nhầm số của vườn này cho vườn kia, hoặc quên rằng chu vi là tổng của **cả 4 cạnh**. Em kiểm tra xem mỗi số a, b đang dùng cho đúng vườn chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một tam giác đều có chu vi 18 cm. Ba cạnh bằng nhau nên mỗi cạnh là 18 : 3 = 6 cm. Một hình có các cạnh bằng nhau thì chia chu vi cho số cạnh; hình có các cặp cạnh bằng nhau thì em vẽ ra và ghi tên từng cạnh. Em vẽ hai khu vườn ra giấy, ghi số lên từng cạnh rồi tính thử nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần làm vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ thêm dữ liệu** không có. Đề cho đúng 2 số (a và b), mỗi số một dòng. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **số lần đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ đứng chờ mãi một dòng không bao giờ tới. Ngược lại, nếu em đọc cả 2 số trong một lần `input()` thì cũng không khớp vì mỗi số nằm trên một dòng riêng. Em xem lại từng dòng đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo nói: \"Cô sẽ đọc 2 số, mỗi lần đọc một số\". Nếu em cứ ngồi chờ số thứ 3 thì em sẽ chờ mãi mà không làm bài được. Máy tính cũng vậy: mỗi lần `input()` là chờ đúng một dòng. Số lần đọc phải bằng đúng số dòng của đầu vào. Em đối chiếu lại số dòng trong đầu vào với số lần đọc của em chưa?"
+ }
+]

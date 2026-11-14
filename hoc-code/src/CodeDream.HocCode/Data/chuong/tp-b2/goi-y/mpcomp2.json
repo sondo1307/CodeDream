@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `a = 7`, `b = 7`: đề hỏi \"lớn hơn **hoặc bằng**\", vậy phải in gì? Thử thêm `a = -3`, `b = -10` nữa — số nào lớn hơn? Code của em có ra đúng cả hai lần không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai nhất là trường hợp **hai số bằng nhau**: nếu dùng dấu `>` thì sẽ in `NO`, sai đề. Một lỗi khác là quên **đổi chuỗi sang số**: khi so sánh dạng chữ, `\"9\"` lại lớn hơn `\"10\"`, và số âm còn rắc rối hơn. Em kiểm tra cả hai chỗ này chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "So sánh chữ và so sánh số khác nhau đấy! Chữ được so **từng kí tự từ trái sang**, như tra từ điển: `\"25\"` đứng sau `\"100\"` vì `2` lớn hơn `1`. Còn số thì 25 nhỏ hơn 100. Vì vậy dữ liệu từ `input()` cần được đổi sang số trước. Em thử in kiểu của biến sau khi đọc xem có phải `int` chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần đọc vào và tính vài phép là xong, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Em đếm xem đề cho mấy số, còn code của em gọi `input()` mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Đề cho **số `a`** và **số `b`** nằm trên **hai dòng riêng**. Chỗ đáng nghi là số lần đọc không khớp: mỗi lần đọc chỉ lấy **một dòng**, nên đọc thừa một lần thì chương trình đứng chờ một dòng không bao giờ tới. Em đếm xem đề có mấy dòng, còn code của em đọc mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 cái bánh, nhưng em lại đứng đợi cái bánh thứ 3 — em sẽ đợi mãi! Máy tính cũng vậy: mỗi lần gọi `input()` là nó đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu của đề, xem chương trình có kết thúc ngay không?"
+  }
+]

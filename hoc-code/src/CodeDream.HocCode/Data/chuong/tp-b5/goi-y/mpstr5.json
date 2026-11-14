@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với **ab** và **cdef** xem: chênh lệch độ dài là 2 hay -2? Nếu đổi chỗ thành **cdef** và **ab** thì sao? Còn dòng 5, nửa đầu của **cdef** là đoạn nào, nửa cuối là đoạn nào?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất: **dòng 2** \"chênh lệch\" không được âm, và **dòng 5** có bốn phần, trong đó hai phần cuối phải **đảo ngược**. Ngoài ra cần đọc hai chuỗi trên **cùng một dòng**. Em kiểm tra lại từng dòng, nhất là dòng 5, với một ví dụ nhỏ tự nghĩ nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: hai bạn cao 135 cm và 142 cm, \"chênh lệch\" chiều cao là 7 cm, dù em lấy chiều cao bạn nào trừ bạn nào thì cũng không ai nói \"chênh lệch âm 7\". Còn chia đôi một thanh kẹo dài 8 khúc thì mỗi nửa 4 khúc, và với số chia hết như vậy em nên dùng **chia lấy nguyên** `//` để được số nguyên làm chỗ cắt. Em đã xử lý cả hai điều này trong code chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Hai chuỗi có thể dài tới **10^5** ký tự. Nếu với **mỗi** ký tự, code của em lại làm một việc phải đi hết cả chuỗi (ví dụ đảo ngược hay cắt lại cả chuỗi), thì tổng cộng là khoảng 10^5 × 10^5 = 10^10 bước. Code của em có kiểu làm như vậy không? Em đọc hai chuỗi bằng mấy lệnh `input()`?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là gọi `input()` **hai lần** để đọc hai chuỗi, trong khi chúng nằm trên **cùng một dòng**: máy sẽ chờ dòng thứ hai mãi. Chỗ thứ hai là vòng lặp mà bên trong, mỗi lần lại đảo ngược hoặc cắt lại **cả** chuỗi dài để lấy một ký tự. Em xem lại hai chỗ này nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ: muốn lấy nửa đầu của một câu dài, thay vì chép từng chữ một, ta dùng phép **cắt chuỗi** với hai chỉ số đầu và cuối, Python làm việc đó rất nhanh. Tương tự, đảo ngược có cách cắt với bước `-1`. Còn hai chuỗi trên một dòng thì tách bằng `split()`. Em thử thay vòng lặp bằng các cách có sẵn này nhé?"
+  }
+]

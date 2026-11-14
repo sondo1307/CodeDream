@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay với `n = 0`, `n = 6` và `n = -9` nhé. Mỗi số có chia hết cho 2 không? Có chia hết cho 3 không? Vậy số nào thỏa đề? Chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai là **điều kiện ghép**: đề cần **cả hai** điều cùng đúng – \"**không** chia hết cho 2\" **và** \"chia hết cho 3\". Nhiều bạn quên chữ \"không\" hoặc dùng \"hoặc\". Với số âm lẻ như -9, cách kiểm tra \"không chia hết cho 2\" cũng dễ sai. Em kiểm tra lại từng nửa điều kiện nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "\"Không chia hết\" nghĩa là **phần dư khác 0** – không nhất thiết bằng 1. Ví dụ: 14 chia 4 dư 2, nên 14 không chia hết cho 4 dù phần dư không phải 1. Còn chữ **\"và\"** nghĩa là mọi điều phải cùng đúng, như \"được ra sân chơi nếu đã làm xong bài **và** trời không mưa\". Em thử đọc to điều kiện trong chương trình mình xem nó có nói đúng như câu đề không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào của bài này chỉ có **một dòng** chứa số `n`. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần? Nếu số lần gọi nhiều hơn số dòng đề cho thì chương trình sẽ làm gì nhỉ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**. Chỉ vài phép kiểm tra thì không thể chạy lâu. Nếu quá giờ, có thể chương trình đang gọi `input()` hơn một lần và chờ một dòng không tồn tại. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn 2 bạn đến chơi, nhưng em lại đứng ở cửa chờ bạn thứ 3. Em sẽ chờ mãi vì bạn thứ 3 không bao giờ đến! Mỗi lần `input()` cũng vậy: nó đứng chờ **đúng một dòng** mới. Nếu dữ liệu đã hết mà máy vẫn chờ, chương trình bị treo và hết giờ. Em thử so số lần gọi `input()` với số dòng đầu vào xem đã khớp chưa?"
+ }
+]

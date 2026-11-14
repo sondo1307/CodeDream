@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính: còn **n = 1** bước thì cần đi nhờ mấy lần? Còn **n = 5**, **n = 6** thì sao? Code của em có ra 1, 1, 2 không? Đặc biệt với n = 6, em có lỡ ra 1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là khi **n không chia hết cho 5**. Phép chia lấy nguyên `//` làm **tròn xuống**, nhưng còn vài bước lẻ thì vẫn phải đi nhờ thêm một lần nữa. Em kiểm tra xem code đã tính lần đi nhờ cho phần bước còn dư chưa? Kết quả có phải số nguyên không, hay ra `4.0`?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em in 7 trang, mỗi tờ giấy in được 2 trang. 7 // 2 = 3 tờ, nhưng 3 tờ chỉ đủ 6 trang, còn 1 trang! Phải **làm tròn lên** thành 4 tờ. Có mẹo làm tròn lên: cộng thêm một số nhỏ rồi mới chia lấy nguyên, ví dụ (7 + 1) // 2 = 4. Vì sao cộng 1 mà không cộng 2? Em thử với 8 trang xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **một số** `n`. Code của em có đang nhập hai lần không? Nếu chương trình chờ một dòng không tồn tại, nó sẽ đứng mãi. Em đếm lại số lần nhập nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **nhập**: chỉ cần đúng **một** lần `input()`. Một lần nhập thừa sẽ khiến chương trình đợi mãi. Bài này chỉ cần vài phép tính nên không thể chậm vì tính toán. Em xem lại đầu chương trình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em chờ xe buýt ở một bến không có tuyến nào chạy qua, em sẽ chờ mãi! Mỗi `input()` là một lần chờ dòng mới. Đề chỉ có 1 dòng. Em thử chạy code, gõ một số rồi Enter, xem kết quả có in ra ngay không?"
+ }
+]

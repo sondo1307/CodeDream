@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay: chiều dài **10**, chiều rộng ngắn hơn chiều dài **3**. Chiều rộng là bao nhiêu? Chu vi và diện tích là bao nhiêu? Em có in **hai số trên hai dòng**, chu vi trước, diện tích sau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất: **b không phải chiều rộng** mà là phần chiều rộng **ngắn hơn** chiều dài. Nếu em dùng thẳng b làm chiều rộng thì sẽ sai. Ngoài ra, em xem lại **thứ tự phép tính** trong công thức chu vi: máy làm nhân, chia trước rồi mới cộng, trừ. Em kiểm tra lại cặp ngoặc nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: bạn Lan cao 150 cm, bạn Mai thấp hơn Lan 12 cm thì Mai cao 150 − 12 = 138 cm, chứ không phải 12 cm. Về thứ tự phép tính: 2 + 3 × 4 bằng 14 chứ không phải 20, vì máy nhân trước; muốn cộng trước thì phải đặt ngoặc. Em xem công thức của em có cần ngoặc ở đâu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần làm vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ thêm dữ liệu** không có. Đề cho đúng 2 số (a và b), mỗi số một dòng. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **số lần đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ đứng chờ mãi một dòng không bao giờ tới. Ngược lại, nếu em đọc cả 2 số trong một lần `input()` thì cũng không khớp vì mỗi số nằm trên một dòng riêng. Em xem lại từng dòng đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo nói: \"Cô sẽ đọc 2 số, mỗi lần đọc một số\". Nếu em cứ ngồi chờ số thứ 3 thì em sẽ chờ mãi mà không làm bài được. Máy tính cũng vậy: mỗi lần `input()` là chờ đúng một dòng. Số lần đọc phải bằng đúng số dòng của đầu vào. Em đối chiếu lại số dòng trong đầu vào với số lần đọc của em chưa?"
+ }
+]

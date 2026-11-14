@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với k = 2 lọ, a = 1, b = 1: lúc đầu mỗi lọ 1 bông, sau thêm mỗi lọ 1 bông nữa. Tổng cộng có bao nhiêu bông? Chương trình của em có in ra đúng số đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là phần **cắm thêm**: đề nói **mỗi lọ** thêm b bông, chứ không phải tổng cộng chỉ thêm b bông. Em kiểm tra xem phần thêm đã được tính cho tất cả các lọ chưa, và máy có thực hiện các phép tính trong biểu thức đúng theo thứ tự em mong muốn không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: Minh có 10 nghìn, mua bút 3 nghìn và vở 4 nghìn, còn lại 10 − (3 + 4) = 3 nghìn. Nếu viết 10 − 3 + 4 thì máy tính từ trái sang phải ra 11, sai mất! Máy luôn làm nhân, chia trước rồi mới cộng, trừ, còn **dấu ngoặc** thì được làm đầu tiên. Em đọc lại biểu thức của mình xem máy sẽ tính theo thứ tự nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề bài chỉ cho đúng **3** dòng, mỗi dòng một số (k, a, b). Em đếm thử xem chương trình của em đọc dữ liệu bao nhiêu lần? Nếu em đọc nhiều hơn 3 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu** ở đầu chương trình. Phép tính với vài số nhỏ chạy rất nhanh, nên nếu bị quá thời gian thì thường là do em gọi `input()` thừa một lần, hoặc đọc thêm một số mà đề không cho. Em xem có dòng đọc nào bị thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn gặp 3 bạn ở cổng trường nhưng lại đứng chờ bạn thứ 4 không hề được hẹn: em sẽ chờ mãi không về được! Máy tính cũng vậy: mỗi lần đọc dữ liệu, nó dừng lại chờ một dòng. Số lần đọc phải **khớp đúng** số dòng đề cho. Em so lại số lần đọc với phần Đầu vào xem?"
+ }
+]

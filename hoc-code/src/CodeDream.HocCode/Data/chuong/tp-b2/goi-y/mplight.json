@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với các độ sáng ở ranh giới: `x = 49`, `x = 50`, `x = 70` và `x = 71`. Theo đề, mỗi trường hợp màn hình sẽ thế nào? Code của em in có khớp không? Thử thêm `x = 0` nữa nhé!"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **ranh giới**: \"thấp hơn 50\" thì 50 **không** được tăng gấp đôi, \"quá mức 70\" thì 70 **chưa** bị tắt. Một lỗi khác là in độ sáng cũ thay vì độ sáng **đã gấp đôi**, hoặc gõ sai chữ `OH NO`. Em kiểm tra lại từng dấu so sánh chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Chữ **\"thấp hơn\"**, **\"quá\"** không tính chính mốc đó. Ví dụ thang máy chở **quá** 10 người thì kêu: đúng 10 người vẫn không kêu. Bãi xe miễn phí cho xe gửi **dưới** 2 giờ: gửi đúng 2 giờ là phải trả tiền. Còn nhánh `else` nhận mọi số không rơi vào các điều kiện trước. Em thử xếp hai số 50 và 70 vào đúng trường hợp của đề rồi so với code xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần đọc vào và tính vài phép là xong, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Em đếm xem đề cho mấy số, còn code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề chỉ cho **số `x`** trên một dòng. Chỗ đáng nghi nhất là có thêm một lệnh `input()` thừa (ví dụ để \"dừng màn hình\" hoặc đọc thử), khiến chương trình đứng chờ một dòng không bao giờ tới. Em xem lại từng lệnh `input()` trong code đã đúng một lần chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 cái bánh, nhưng em lại đứng đợi cái bánh thứ 3 — em sẽ đợi mãi! Máy tính cũng vậy: mỗi lần gọi `input()` là nó đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu của đề, xem chương trình có kết thúc ngay không?"
+ }
+]

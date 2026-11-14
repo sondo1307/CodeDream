@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tự làm bằng tay với danh sách `5 8 3` nhé: đảo ngược được gì, rồi phần tử ở **vị trí chẵn** (đếm từ 1) là số nào? Code của em có in ra giống em tính tay không? Thử thêm danh sách chỉ có **1 số** xem sao."
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là **vị trí đếm từ 1** trong đề, còn chỉ số trong Python đếm từ 0. Em xem lại: `b2, b4, ...` trong đề ứng với những chỉ số nào trong Python, và em có đang lấy nhầm sang nhóm vị trí lẻ không? Em cũng kiểm tra xem đã đọc **cả dòng** rồi tách thành các số, và in cách nhau bằng dấu cách chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: 12 tháng trong năm đánh số từ 1. Muốn lấy tháng cuối mỗi quý (tháng 3, 6, 9, 12) thì nếu đếm từ 0, đó là các ô số 2, 5, 8, 11: bắt đầu từ ô 2 rồi cứ **nhảy 3 ô**. Python có cách **cắt danh sách có bước nhảy** như vậy. Em thử nghĩ: trong bài của em, mỗi nhóm số bắt đầu ở ô số mấy (đếm từ 0) và nhảy mấy ô?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Danh sách chỉ dài tối đa 1000 số nên chương trình rất nhẹ. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **chờ nhập thêm** không: đề chỉ cho **một dòng**, code em có gọi `input()` nhiều lần không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Nguyên nhân hay gặp: đọc từng số bằng nhiều lần `input()` trong khi tất cả các số nằm **trên cùng một dòng**, hoặc vòng lặp `while` có điều kiện không bao giờ sai. Em xem lại phần đọc dữ liệu và điều kiện dừng của vòng lặp nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: câu \"3 7 9\" được gõ trên một dòng. Một lần `input()` lấy cả dòng, rồi `split()` tách thành các phần riêng. Nếu gọi `input()` lần thứ hai, máy sẽ đứng đợi mãi vì không còn dòng nào. Em thử đọc một lần rồi tách xem?"
+  }
+]

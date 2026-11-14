@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự làm bằng tay với `n = 3`, dãy a là `1 1 2` và dãy b là `1 2 2` nhé. Hai dãy có cùng các số khác nhau là 1 và 2, nhưng có thật sự giống nhau không? Code của em in ra gì với ví dụ này?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là chỉ kiểm tra **mỗi số của a có xuất hiện trong b** mà quên rằng một số có thể xuất hiện **nhiều lần**, và số lần ở hai dãy phải khớp nhau. Em cũng xem lại đã in đúng chữ hoa `YES` / `NO` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: điểm kiểm tra của tổ em là 8 5 8 6. Nếu chỉ hỏi \"có ai được 8 không\" thì không biết có **mấy bạn** được 8. Khi xếp lại thành 5 6 8 8, các số bằng nhau đứng cạnh nhau nên đếm rất dễ. Em nghĩ xem: để hai dãy giống nhau, ngoài việc \"có cùng các số\" thì còn điều gì phải giống nhau?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Dãy có thể dài tới `n = 100 000` số. Nếu với mỗi số của a em lại đi tìm hoặc xóa nó trong b, chương trình làm khoảng bao nhiêu phép tính? Em thử ước lượng xem có tới cả tỉ không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là dùng `in`, `count` hoặc `remove` trên danh sách **bên trong một vòng lặp** chạy n lần: mỗi lần như vậy máy phải duyệt lại cả danh sách. Em kiểm tra xem code có dạng \"vòng lặp lồng vòng lặp\" như thế không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: muốn biết trong một danh sách 100 000 số có hai số nào bằng nhau không, so từng cặp thì mất tới hàng tỉ phép tính. Nếu **sắp xếp** danh sách trước, các số bằng nhau sẽ đứng cạnh nhau, chỉ cần nhìn từng cặp kề nhau. Sắp xếp trong Python rất nhanh. Em thử nghĩ xem ý \"sắp xếp trước\" giúp gì cho bài em?"
+ }
+]

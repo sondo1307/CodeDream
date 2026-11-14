@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tự đi xoắn ốc bằng tay với ma trận **n = 1** chỉ có số `7`, rồi với **n = 2** gồm hai dòng `1 2` và `3 4`. Kết quả đúng phải là gì? Code của em có in ra **đúng một lần** mỗi số, không thiếu không lặp không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai nhất là **vòng trong cùng**: khi `n` lẻ (như 3) chỉ còn đúng **một ô ở giữa**, code dễ in **lặp lại** hoặc **bỏ sót** ô đó. Em cũng kiểm tra cách đọc mỗi dòng: nếu các số cách nhau **nhiều dấu cách** (như trong ví dụ), em đã tách đúng thành n số chưa? Em thử với `n = 3` xem có ra đủ 9 số, mỗi số một lần không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng một hàng 7 bạn đứng thẳng, cô giáo gọi lần lượt: bạn đầu hàng, rồi bạn cuối hàng, rồi bạn thứ hai từ đầu, bạn thứ hai từ cuối... Cô dùng hai chỉ số **đầu** và **cuối**, gọi xong thì đầu tăng lên, cuối giảm xuống. Khi đầu và cuối **gặp nhau** thì chỉ còn đúng 1 bạn, gọi bạn đó **một lần** thôi rồi dừng. Em có cách nhớ phần nào đã đi qua rồi chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Ma trận có n × n ô, mỗi ô chỉ cần in **một lần**. Em đếm xem code của em có đi qua một ô nhiều lần không? Ngoài ra, em có đọc đúng **n dòng** sau dòng đầu không, hay đọc dư một dòng khiến chương trình đứng chờ mãi?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Em xem lại **điều kiện dừng** của vòng lặp lớn: sau mỗi vòng xoắn, các biến ranh giới (trên, dưới, trái, phải) có **thay đổi** không? Nếu quên tăng hoặc giảm một biến, điều kiện có thể luôn đúng và vòng lặp chạy mãi. Em thử in các biến ranh giới sau mỗi vòng xem chúng có tiến lại gần nhau không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ: hai bạn đứng ở hai đầu một cây cầu dài 10 bước, mỗi lượt cả hai bước về phía nhau. Họ dừng khi **gặp nhau hoặc đi qua nhau**. Nếu một bạn quên bước, hoặc điều kiện dừng chỉ là \"đứng đúng cùng một chỗ\", có thể họ không bao giờ dừng! Em kiểm tra xem điều kiện dừng của em có xử lý được cả trường hợp **vượt qua nhau** không?"
+  }
+]

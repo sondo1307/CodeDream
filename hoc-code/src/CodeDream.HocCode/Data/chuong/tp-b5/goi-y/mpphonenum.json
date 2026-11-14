@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với số `--09-1-` : dấu gạch ngang có thể nằm ở **đầu**, **cuối** hoặc **liền nhau** không? Code của em có xoá hết tất cả, hay chỉ xoá dấu gạch đầu tiên?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần xoá dấu `-`: có thể code chỉ xoá **một lần**, hoặc chỉ xoá ở những vị trí cố định như trong ví dụ. Một chỗ khác là các số `0` ở đầu: nếu em **đổi chuỗi sang số** thì số `0` đầu sẽ bị mất. Em có đang giữ kết quả dưới dạng chuỗi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: chuỗi ngày `14/11/2026` muốn bỏ hết dấu `/` thành `14112026`. Xử lý theo kiểu **chuỗi** thì giữ đủ từng ký tự. Nhưng nếu đổi `007` sang số thì sẽ thành `7`, mất hai số 0! Với số điện thoại, em nên giữ nó là chuỗi hay số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi ở bài này chỉ dài tối đa 1000 ký tự, nên chương trình đúng chạy rất nhanh. Nếu bị quá thời gian, em thử chạy code với một chuỗi ngắn như `1-2` xem chương trình có in kết quả ngay không, hay cứ đứng im chờ mãi?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu** hoặc **vòng lặp**. Đề chỉ cho **1 dòng** là chuỗi `s`. Nếu code đọc nhiều hơn số dòng đó, chương trình sẽ chờ dữ liệu không bao giờ tới. Còn nếu có vòng lặp `while`, em xem điều kiện dừng có bao giờ trở thành sai không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em đếm bậc thang: \"lặp khi còn bậc\" nhưng quên bước lên bậc tiếp theo, thế là em đứng mãi ở một bậc! Mỗi vòng lặp `while` cần có một biến **thay đổi** sau mỗi lần để tiến dần tới điều kiện dừng. Em thử thêm lệnh in ra biến đó trong vòng lặp để xem nó có thay đổi không?"
+ }
+]

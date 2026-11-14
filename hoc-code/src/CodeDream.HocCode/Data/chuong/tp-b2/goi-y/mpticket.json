@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay với tuổi `n = 6`, `n = 60` và `n = 61` nhé. Theo đề, ba người này có được miễn phí không? Chương trình của em in ra gì với từng tuổi?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **các số ở ranh giới**: đề nói \"**nhỏ hơn** 6\" và \"**lớn hơn** 60\", nên tuổi 6 và tuổi 60 vẫn phải mua vé. Em xem lại dấu so sánh có lỡ thành \"nhỏ hơn hoặc bằng\" không. Ngoài ra, chữ in ra phải **giống hệt** đề: `Mien phi`, `Mua ve`, đúng chữ hoa, không dấu. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "\"Nhỏ hơn\" và \"nhỏ hơn hoặc bằng\" khác nhau đúng ở con số ranh giới. Ví dụ bài khác: \"Được giảm giá nếu mua **hơn** 10 cái\" – mua đúng 10 cái thì **không** được giảm, phải 11 cái mới được. Em thử thay từng số ranh giới trong đề vào điều kiện của mình xem có đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào của bài này chỉ có **một dòng** chứa tuổi `n`. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần? Nếu số lần gọi nhiều hơn số dòng đề cho thì chương trình sẽ làm gì nhỉ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**. Bài này chỉ có một phép so sánh nên chạy rất nhanh. Nếu quá giờ, có thể chương trình gọi `input()` nhiều hơn một lần và đứng chờ dòng không có. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn 2 bạn đến chơi, nhưng em lại đứng ở cửa chờ bạn thứ 3. Em sẽ chờ mãi vì bạn thứ 3 không bao giờ đến! Mỗi lần `input()` cũng vậy: nó đứng chờ **đúng một dòng** mới. Nếu dữ liệu đã hết mà máy vẫn chờ, chương trình bị treo và hết giờ. Em thử so số lần gọi `input()` với số dòng đầu vào xem đã khớp chưa?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với a = −100, n = 1, b = 1, c = 100: quỹ còn bao nhiêu? Kết quả là số âm khá lớn đấy! Code của em có đọc đúng số âm ở dòng đầu và in ra đúng kết quả không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **dấu của từng khoản**: tiền lãi bán hàng và tiền thuê mặt bằng, khoản nào làm quỹ tăng, khoản nào làm quỹ giảm? Tiền lãi có phải chỉ là b đồng không, hay còn phụ thuộc số sản phẩm? Em cũng xem lại thứ tự đọc a, n, b, c, vì đọc lẫn n với b sẽ ra kết quả khác nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Python tính theo đúng thứ tự như trong toán: **nhân, chia trước, cộng, trừ sau**. Ví dụ: `20 - 2 * 5` cho ra 10, còn `(20 - 2) * 5` cho ra 90. Vì vậy dấu ngoặc đặt sai chỗ hay thiếu ngoặc đều làm kết quả khác hẳn. Em thử tính tay biểu thức của em với số của ví dụ trong đề, làm đúng thứ tự, xem có ra 150 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có **4 số** (a, n, b, c), mỗi số nằm trên **một dòng riêng**. Em đếm thử xem chương trình của em đọc vào bao nhiêu lần? Nếu em đọc nhiều hơn 4 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**. Bài này phép tính rất nhanh, nên nếu bị quá thời gian thì thường là máy đang chờ nhập: em gọi `input()` nhiều hơn 4 lần, hoặc em đọc thêm một số mà đề không hề cho. Em xem lại số lần đọc và cách đọc của mình chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo bảo em: \"Cô sẽ đọc 3 số, em chép lại\". Nếu em cứ ngồi chờ số thứ tư thì em sẽ chờ mãi, vì cô chỉ đọc 3 số thôi! Máy tính cũng vậy: mỗi lần `input()` là một lần chờ **một dòng mới**. Số lần đọc phải khớp đúng với số dòng trong đề. Em so lại số dòng trong đề với số lần em đọc nhé?"
+ }
+]

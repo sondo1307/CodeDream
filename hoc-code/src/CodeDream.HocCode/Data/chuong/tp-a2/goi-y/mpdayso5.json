@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tự tính với `n` = 1, `k` = 1: số hạng thứ nhất là 13, tổng 1 số hạng là 13. Còn `n` = 3, `k` = 3: số hạng thứ 3 là bao nhiêu, tổng ba số đầu là bao nhiêu? Chương trình của em có ra đúng như vậy không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là **số bước nhảy**: từ số hạng thứ nhất đến số hạng thứ `n` phải cộng thêm 7 bao nhiêu lần, `n` lần hay ít hơn? Phần tổng cũng hay sai vì đếm nhầm số cặp. Em cũng kiểm tra đã in **hai dòng**, kết quả là số nguyên (không phải `445.0`) và không đọc nhầm `n` với `k` chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: em đứng ở bậc thang số 1, mỗi bước lên 2 bậc. Sau 3 bước em ở bậc 7: em đã đặt chân lên 4 bậc (1, 3, 5, 7) nhưng chỉ bước 3 lần. Còn tổng 1 + 2 + ... + 10 tính nhanh bằng **ghép cặp đầu–cuối**: 1 + 10 = 2 + 9 = ... = 11, có 5 cặp, tổng 55. Em thử đếm số bước nhảy và ghép cặp cho dãy của em, nhớ giữ kết quả là số nguyên nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ có vài phép tính nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ dữ liệu không có**. Em đếm thử: đề cho bao nhiêu số (2 số: `n`, `k`), và chương trình của em đọc vào bao nhiêu lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho mỗi số nằm trên **một dòng riêng**, nên mỗi số cần một lần đọc. Nếu em đọc nhiều hơn số lượng đề cho, hoặc đọc sai cách các số được xếp trên các dòng, máy sẽ đứng chờ mãi. Em so lại từng lệnh `input()` với từng dòng của đầu vào nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng cô giáo phát 3 tờ giấy, nhưng em đứng chờ tờ thứ 4: em sẽ chờ mãi! Máy tính cũng vậy: mỗi lần `input()` là chờ thêm một dòng. Em thử tự gõ đúng ví dụ của đề vào máy, xem chương trình có in kết quả ngay sau dòng cuối không?"
+  }
+]

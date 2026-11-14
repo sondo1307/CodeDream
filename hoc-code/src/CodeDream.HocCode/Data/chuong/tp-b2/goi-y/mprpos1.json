@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với hình chữ nhật lớn 4 × 9 và hình nhỏ 8 × 3: nếu đặt nằm ngang thì không vừa, nhưng **xoay** hình nhỏ lại thì sao? Còn hình nhỏ có cạnh bằng đúng cạnh hình lớn, ví dụ 4 × 9 và 4 × 9, thì có vừa không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Hai chỗ hay sai: một là quên rằng hình thứ hai có thể **xoay 90 độ**, nên chỉ so c với a và d với b là chưa đủ. Hai là trường hợp **cạnh bằng nhau**: nằm trong mà cạnh vừa khít thì đề vẫn tính là đặt được. Em kiểm tra dấu so sánh của em là nhỏ hơn hay nhỏ hơn hoặc bằng?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Khi có **hai cách** làm và chỉ cần **một cách** thành công, ta nối hai điều kiện bằng `or`. Ví dụ: Green được vào thư viện nếu có thẻ học sinh **hoặc** đi cùng bố mẹ; có một trong hai là đủ. Còn trong mỗi cách, nếu cần nhiều thứ cùng đúng thì dùng `and`. Em thử nghĩ: bài này có mấy cách đặt hình, và mỗi cách cần những gì?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** mà không có dữ liệu. Em đếm thử: đề cho đúng **4** số, còn code của em gọi `input()` mấy lần? Em có đọc nhiều hơn 4 số không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho 4 dòng, mỗi dòng một cạnh. Nếu em gọi `input()` nhiều hơn số dòng có thật, hoặc đọc thêm một dòng \"cho chắc\", máy sẽ đứng chờ mãi đến khi hết giờ. Em xem lại từng lệnh `input()` khớp với dòng nào trong đề nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng cô giáo phát cho em 4 tờ giấy, nhưng em cứ ngồi đợi tờ thứ 5 thì sẽ không bao giờ làm xong bài! Máy tính cũng vậy: mỗi `input()` là một lần **đợi một dòng mới**. Số lần đọc phải đúng bằng số dòng đề cho. Em thử chạy code với đúng dữ liệu mẫu, xem máy có in kết quả ngay không?"
+  }
+]

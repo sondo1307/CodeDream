@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 10, a = 1, b = 1: Pink bằng 1/1 số vở của Blue thì mỗi bạn có mấy quyển? Còn n = 12, a = 1, b = 2 thì sao? Code của em có in ra số nguyên gọn như `4`, không có `.0`, và in Pink trước, Blue sau chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là hiểu **a/b**: \"số vở của Pink bằng a/b số vở của Blue\" không có nghĩa là Pink có a quyển và Blue có b quyển. Em thử kiểm tra với ví dụ của đề: 30 có đúng bằng 3/5 của 50 không, và 30 + 50 có bằng 80 không? Kết quả của em có in ra số nguyên gọn, không có `.0` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ta có thể coi mỗi số là một số **phần bằng nhau**. Ví dụ khác: mẹ hơn con 24 tuổi, tuổi con bằng 1/4 tuổi mẹ. Coi tuổi con là 1 phần, tuổi mẹ là 4 phần, mẹ hơn con 3 phần, mà 3 phần là 24 tuổi, nên mỗi phần 8 tuổi: con 8 tuổi, mẹ 32 tuổi. Bài của em cho **tổng** chứ không cho hiệu. Em thử vẽ sơ đồ phần cho Pink và Blue xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có **3 số** (n, a, b), mỗi số nằm trên **một dòng riêng**. Em đếm thử xem chương trình của em đọc vào bao nhiêu lần? Nếu em đọc nhiều hơn 3 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**. Bài này phép tính rất nhanh, nên nếu bị quá thời gian thì thường là máy đang chờ nhập: em gọi `input()` nhiều hơn 3 lần, hoặc em đọc thêm một số mà đề không hề cho. Em xem lại số lần đọc và cách đọc của mình chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo bảo em: \"Cô sẽ đọc 3 số, em chép lại\". Nếu em cứ ngồi chờ số thứ tư thì em sẽ chờ mãi, vì cô chỉ đọc 3 số thôi! Máy tính cũng vậy: mỗi lần `input()` là một lần chờ **một dòng mới**. Số lần đọc phải khớp đúng với số dòng trong đề. Em so lại số dòng trong đề với số lần em đọc nhé?"
+ }
+]

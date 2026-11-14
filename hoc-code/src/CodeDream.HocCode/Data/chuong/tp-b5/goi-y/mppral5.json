@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Để ý: đề cho `ch` là chữ **in hoa**, nhưng lại in ra chữ **thường**. Em thử với `ch` là **Z** xem: kết quả phải là gì? Còn với **A**, có đủ 26 chữ và không có dấu \"-\" thừa ở cuối không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là **`ch` là chữ in hoa**, còn các chữ em in ra là chữ thường: mã ASCII của 'B' và 'b' khác nhau, nên điểm dừng tính theo `ch` có thể lệch hẳn khỏi đoạn chữ thường. Thứ hai là dấu \"-\" chỉ nằm **giữa** các chữ. Em kiểm tra chương trình dừng ở chữ nào và có thừa dấu \"-\" ở cuối không nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Trong bảng ASCII, chữ hoa và chữ thường cách nhau đúng 32 đơn vị: 'A' là 65 còn 'a' là 97. Ví dụ, muốn so sánh tên \"Lan\" với \"lan\" mà không phân biệt hoa thường, ta đổi cả hai về cùng một kiểu bằng `lower()` hoặc `upper()`. Em đã đưa `ch` về cùng kiểu với các chữ cần in chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Đề chỉ cho **một dòng** chứa một chữ cái. Em kiểm tra xem chương trình có gọi `input()` nhiều hơn một lần không? Vòng lặp đi ngược của em có chắc chắn gặp được điểm dừng không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là vòng `while` đi ngược từ 'z': nếu biến được **cộng** thay vì trừ, hoặc điều kiện dừng so sánh một **mã số** với một **ký tự** (hai thứ khác loại nên không bao giờ \"bằng nhau\"), vòng lặp sẽ chạy mãi. Em xem lại biến và điều kiện dừng nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Giống như em chờ ở bến xe buýt số 5, nhưng bảng ở bến lại ghi chữ \"năm\": nếu em chỉ chờ đúng con số 5 thì em sẽ chờ mãi. Trước khi so sánh, hai thứ phải **cùng một loại** (cùng là ký tự, hoặc cùng là mã số), và mỗi bước biến phải đi đúng chiều. Điều kiện dừng của em đã như vậy chưa?"
+  }
+]

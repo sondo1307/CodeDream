@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `m` = `n` = 7: tích chỉ có một số, bằng bao nhiêu? Còn `m` = 1, `n` = 15 thì tích lớn cỡ nào, có vượt quá 2 tỉ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra ba chỗ: biến tích **khởi tạo** bằng bao nhiêu, vòng lặp có lấy đủ **cả `m` và `n`** không, và nếu em không dùng Python thì biến tích có đủ lớn không. Tích từ 1 đến 15 hơn một nghìn tỉ, kiểu số nguyên thường (32 bit) sẽ bị tràn."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Nhân liên tiếp làm số lớn lên rất nhanh: 2, 4, 8, 16... sau 31 lần nhân đôi đã vượt 2 tỉ. Trong C++/Java, `int` chỉ chứa khoảng 2 tỉ, còn **long long / long** chứa được tới khoảng 9 tỉ tỉ. Em thử ước lượng tích lớn nhất của bài này để chọn kiểu số phù hợp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với `n` không quá 15, vòng lặp chỉ chạy tối đa 15 lần. Nếu quá thời gian, em kiểm tra xem vòng lặp có thật sự dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là **vòng while**: biến đếm có tăng sau mỗi lần nhân không, và điều kiện dừng có bao giờ sai không? Em cũng xem chương trình có đang **chờ đọc** thêm số không tồn tại không, vì đề chỉ cho đúng 2 số, mỗi số một dòng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp giống như đi cầu thang: mỗi bước phải lên thêm một bậc thì mới tới đích. Ví dụ đếm ngược từ 10 về 0 bằng **while**: nếu quên giảm biến đếm, máy cứ đứng mãi ở bậc 10. Em đã chắc trong mỗi vòng lặp của mình, biến đếm luôn thay đổi theo đúng hướng để điều kiện dừng chắc chắn xảy ra chưa?"
+ }
+]

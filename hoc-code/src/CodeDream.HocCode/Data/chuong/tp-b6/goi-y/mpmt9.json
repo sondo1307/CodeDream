@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử danh sách 2 × 3 rồi chọn hình chữ nhật con chỉ có **một ô**, ví dụ x1 = x2 = 2, y1 = y2 = 3. Kết quả phải là số ở hàng 2 cột 3. Chương trình của em có in ra đúng ô đó không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là **đánh số từ 1 hay từ 0**: đề đánh số hàng, cột từ 1, còn danh sách trong Python bắt đầu từ vị trí 0. Em cũng kiểm tra xem `x` là **hàng**, `y` là **cột**, có bị đảo ngược không, và hàng/cột cuối x2, y2 có được tính vào không."
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Giống ghế trong rạp: vé ghi \"hàng 1, ghế 1\" nhưng nếu em cất danh sách khách theo thứ tự trong Python thì người đó ở vị trí 0. Ví dụ muốn lấy các ghế từ số 2 đến số 4 (tính từ 1) thì trong Python là các vị trí 1, 2, 3, nhớ lấy đủ cả ghế cuối. Em đối chiếu lại chỉ số trong code nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Danh sách có thể lớn tới 1000 × 1000, tức là **một triệu** số. Em thử ước lượng: chương trình của em đọc dữ liệu bằng cách nào, và nó phải làm bao nhiêu việc với mỗi số? Nếu mỗi số lại kéo theo cả nghìn phép tính nữa thì tổng cộng là bao nhiêu?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Có hai chỗ đáng nghi. Một là **phần đọc dữ liệu**: một triệu số mà em đọc từng mẩu nhỏ, hoặc nối danh sách bằng phép cộng `+` lặp đi lặp lại, thì rất chậm. Hai là **phần xử lý**: có chỗ nào với mỗi ô em lại đi qua cả danh sách một lần nữa, hoặc tính lại một tổng từ đầu nhiều lần không? Một triệu số nhân thêm một nghìn lần là một tỉ phép tính. Em xem chương trình của em tốn thời gian ở chỗ nào?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy nghĩ như đếm phiếu bầu: thay vì nhận từng phiếu một qua cửa sổ, cô giáo đổ cả thùng phiếu ra bàn rồi đếm một lượt. Trong Python có cách đọc **toàn bộ dữ liệu một lần** rồi tách thành các số (ví dụ dùng `sys.stdin`). Và mỗi số chỉ nên được xem qua đúng một lần. Em thử đổi cách đọc xem chương trình nhanh hơn không?"
+  }
+]

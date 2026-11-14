@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `n = 1` và số `-4`: kết quả là bao nhiêu? Với `n = 2` và các số `3`, `-2` thì sao (nhớ là trừ đi số âm)? Chương trình của em có ra đúng hai kết quả này không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ đáng ngờ nhất là **vị trí lẻ/chẵn**: đề đếm từ **1**, còn danh sách Python bắt đầu từ chỉ số **0**. Nếu xét chẵn lẻ theo chỉ số của Python, em sẽ cộng và trừ ngược hết. Ngoài ra, biến tổng có được đặt bằng 0 trước khi bắt đầu chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: trên một con phố, nhà bên trái mang số lẻ 1, 3, 5..., nhà bên phải mang số chẵn. Nếu bác đưa thư gọi nhà đầu tiên là \"nhà số 0\" thì bác sẽ tưởng nó ở bên chẵn, và **mọi nhà đều bị đổi phía**. Vị trí theo đề và chỉ số trong danh sách lệch nhau 1 nên chẵn/lẻ cũng bị đảo. Em thử viết bảng nhỏ: vị trí theo đề, chỉ số, cộng hay trừ?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ xem: với `n` lớn nhất là 1000, chương trình của em làm bao nhiêu phép tính? Con số đó rất nhỏ với máy tính, vậy nếu bị chạy quá thời gian thì có thể chương trình đang **chờ nhập** thêm thứ gì đó không có. Em đếm thử: em gọi `input()` tổng cộng bao nhiêu lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Phần đáng ngờ nhất là **chỗ nhập dữ liệu và vòng lặp**: đề cho `n` ở dòng đầu, rồi **mỗi số nằm trên một dòng riêng**. Nếu vòng nhập chạy nhiều hơn `n` lần, chương trình sẽ đi tìm số không có. Nếu em dùng vòng `while`, biến đếm có tăng sau mỗi lần không, hay vòng lặp chạy mãi? Em xem lại số lần lặp đã đúng bằng `n` chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Mẹo hay: nhập đúng **bao nhiêu lần như đề nói**. Ví dụ bài điểm danh 3 bạn, mỗi dòng một tên: chương trình chỉ cần đọc đúng 3 dòng tên, không hơn không kém; nếu đòi đọc dòng thứ 4 thì máy sẽ đứng chờ mãi. Em thử đếm lại số `input()` của mình nhé?"
+  }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi chỉ có **một ký tự**, ví dụ **x**: đảo ngược thì ra gì? Còn chuỗi **ab12** thì sao? Kết quả của em có bị thừa dấu cách hay mỗi ký tự nằm một dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **cách in**: nếu in từng ký tự bằng `print` thì mỗi ký tự sẽ xuống dòng hoặc bị chèn dấu cách. Còn nếu tự đi ngược bằng chỉ số, em kiểm tra xem có bỏ sót **ký tự đầu tiên** (chỉ số 0) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép cắt chuỗi trong Python có ba phần: chỗ bắt đầu, chỗ dừng và **bước nhảy**. Ví dụ với chuỗi \"abcdefg\", cắt với bước 2 sẽ được \"aceg\", tức là cứ nhảy 2 ô lấy một chữ. Còn chỉ số âm thì đếm từ cuối: chỉ số -1 là ký tự cuối cùng. Em thử nghĩ xem nếu bước nhảy là một số âm thì máy sẽ đi theo chiều nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần làm vài việc nhỏ nên chạy rất nhanh. Em thử đếm xem chương trình của em gọi `input()` mấy lần, còn đề bài cho mấy dòng dữ liệu? Nếu số lần đọc nhiều hơn số dòng thì chuyện gì xảy ra?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là một vòng `while` đi ngược từ cuối chuỗi mà biến chỉ số **không giảm**, hoặc một lệnh `input()` thừa. Em xem lại hai chỗ này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đếm ngược để phóng tên lửa: 5, 4, 3, 2, 1 rồi dừng. Nếu em quên **bớt một** sau mỗi lần đếm, em sẽ nói \"5\" mãi mãi. Vòng lặp đi ngược của em có giảm chỉ số sau mỗi lần không?"
+ }
+]

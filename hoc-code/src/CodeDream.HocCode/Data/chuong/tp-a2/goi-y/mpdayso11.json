@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n = 3`, `k = 1`, `a = 4`, `d = 2`: số thứ 1 chính là 4, dãy là 4, 6, 8, tổng 18. Chương trình của em có ra đúng không? Rồi thử `k = n` nữa, khi `a` là số cuối cùng, em có tìm đúng số đầu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai: từ số thứ `k` lùi về số đầu là lùi **bao nhiêu bước** `d`? Đếm lệch một bước là sai cả ba dòng. Thêm nữa, các số có thể lớn tới `10^18`, nếu dùng phép chia `/` ra số thực thì tổng có thể bị **lệch** hoặc in dạng `215.0`. Em xem lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em đọc sách từ trang 12 đến trang 20 thì phải lật **8 lần**, không phải 9, vì số bước giữa hai vị trí bằng hiệu hai vị trí. Còn số trang đã đọc (tính cả hai đầu) mới là 9. Em thử phân biệt rõ \"số bước\" và \"số số hạng\" khi đi từ số thứ `k` về số đầu và khi tính tổng xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, máy làm xong ngay lập tức. Nếu chương trình chạy quá lâu, có thể nó đang **đứng chờ** dữ liệu. Em đếm thử: đề cho đúng **4 dòng** (n, k, a, d), còn chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là chỗ **đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ chờ mãi một dòng không bao giờ tới. Nếu em đọc nhiều số trên cùng một dòng trong khi đề cho mỗi số một dòng thì cũng dễ lỗi. Em so lại từng lần đọc với từng dòng đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn **4 bạn** đến chơi, nhưng lại đứng ở cửa chờ đủ **5 bạn**: bạn thứ 5 không bao giờ đến nên em đứng chờ mãi! Chương trình cũng vậy: mỗi lần `input()` là một lần chờ một dòng. Đọc đúng bằng số dòng đề cho thì không bao giờ bị kẹt. Em thử chạy với đầu vào mẫu xem chương trình có dừng ngay không?"
+ }
+]

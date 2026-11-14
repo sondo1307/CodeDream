@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với m = **7**, n = **7** (đề cho phép bằng nhau): phải in ra `7`. Còn m = **1**, n = **5** thì in tất cả 1 2 3 4 5. Chương trình của em có làm đúng cả hai trường hợp không, số **n** có bị sót không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: **thứ tự đọc** — dòng đầu là `m` (số chia), dòng sau là `n` (giới hạn), đừng đảo nhau; điều kiện chia hết là **dư 0**; và **điểm dừng** phải lấy cả n. Em kiểm tra lại từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: muốn biết 36 cái bánh có chia đều được cho 8 bạn không, ta xem 36 chia 8 **dư** mấy: dư 4, nên không chia đều. Nhớ là ta lấy **số đang xét** chia cho **số chia**, không phải ngược lại. Còn `range` thì dừng **trước** số dừng. Em thử tự làm với m = 4, n = 12: số 12 có được in không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n lớn nhất là **10^6** và m có thể bằng 1, chương trình có thể phải in tới 1 triệu số. Em ước lượng xem chương trình của em làm bao nhiêu phép tính và bao nhiêu lần in?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ nghi nhất là vòng `while` **không dừng** vì quên tăng biến, hoặc gọi `input()` nhiều hơn hai lần làm chương trình đứng chờ dữ liệu không có. Nếu những chỗ đó đều ổn, em xem lại cách in: in **từng số một** tới cả triệu lần cũng tốn thời gian hơn in gộp. Em kiểm tra lần lượt nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đi lên cầu thang 100 bậc, nếu mỗi bước lên 1 bậc thì mất 100 bước, còn bước **2 bậc một lần** thì chỉ mất 50 bước mà vẫn tới bậc chẵn nào cũng đặt chân. Tham số thứ ba của `range` cho phép **nhảy cách đều** như vậy, bỏ qua những số chắc chắn không cần xét. Em thử nghĩ xem trong bài này có những số nào không cần xét không?"
+ }
+]

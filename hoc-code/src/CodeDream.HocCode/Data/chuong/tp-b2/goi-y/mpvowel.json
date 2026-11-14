@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay với các ký tự `u`, `o` và `y` nhé. Theo đề, chữ nào là nguyên âm? Chương trình của em có in đúng cả ba không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: **điều kiện có thiếu nguyên âm nào không** – phải đủ cả 5 chữ a, e, i, o, u. Và **câu in ra** phải giống hệt đề: `Vowel` và `Consonants` (chữ V, C viết hoa, có chữ s ở cuối). Em kiểm tra lại từng chữ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi muốn hỏi \"có phải là một trong mấy giá trị này không\", ta nối nhiều phép so sánh bằng **hoặc**. Ví dụ bài khác: \"Hôm nay là cuối tuần nếu là Thứ bảy **hoặc** Chủ nhật\". Chỉ cần bằng một trong số đó là đúng. Em thử xem điều kiện của em có dùng đúng \"hoặc\" và đủ các giá trị chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào của bài này chỉ có **một dòng** chứa ký tự `ch`. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần? Nếu số lần gọi nhiều hơn số dòng đề cho thì chương trình sẽ làm gì nhỉ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**. Bài này chỉ có một phép kiểm tra nên chạy rất nhanh. Nếu quá giờ, có thể chương trình gọi `input()` nhiều hơn một lần và đứng chờ một dòng không tồn tại. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn 2 bạn đến chơi, nhưng em lại đứng ở cửa chờ bạn thứ 3. Em sẽ chờ mãi vì bạn thứ 3 không bao giờ đến! Mỗi lần `input()` cũng vậy: nó đứng chờ **đúng một dòng** mới. Nếu dữ liệu đã hết mà máy vẫn chờ, chương trình bị treo và hết giờ. Em thử so số lần gọi `input()` với số dòng đầu vào xem đã khớp chưa?"
+ }
+]

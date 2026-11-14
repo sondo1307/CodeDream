@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với hình tròn bán kính r = 3 và hình chữ nhật 6 × 10: hình tròn có vừa không? Còn hình chữ nhật 5 × 100 thì sao? Chương trình của em in đúng không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là nhầm **bán kính** với **đường kính**. Hình tròn rộng bằng đường kính, tức là gấp đôi bán kính. Thứ hai là phải vừa **cả hai chiều** của hình chữ nhật, không chỉ một. Thứ ba: vừa khít (bằng nhau) cũng được tính. Em kiểm tra lại ba điều này nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Hai ý cần nhớ. Một: **đường kính** gấp đôi bán kính, ví dụ bánh xe đạp bán kính 30 cm thì cao 60 cm. Hai: khi phải thỏa **cả hai** điều kiện thì dùng `and`, và \"vừa đủ\" thì dùng **nhỏ hơn hoặc bằng**. Ví dụ đi tàu lượn cần cao ít nhất 120 cm **và** ít nhất 8 tuổi; bạn cao đúng 120 cm vẫn được đi. Em thử xem điều kiện của em đã đủ cả hai ý chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** mà không có dữ liệu. Em đếm thử: đề cho đúng **3** số, còn code của em gọi `input()` mấy lần? Em có đọc nhiều hơn 3 số không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho 3 dòng: r, a, b. Nếu em gọi `input()` nhiều hơn số dòng có thật, hoặc đọc thêm một dòng \"cho chắc\", máy sẽ đứng chờ mãi đến khi hết giờ. Em xem lại từng lệnh `input()` khớp với dòng nào trong đề nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng cô giáo phát cho em 3 tờ giấy, nhưng em cứ ngồi đợi tờ thứ 4 thì sẽ không bao giờ làm xong bài! Máy tính cũng vậy: mỗi `input()` là một lần **đợi một dòng mới**. Số lần đọc phải đúng bằng số dòng đề cho. Em thử chạy code với đúng dữ liệu mẫu, xem máy có in kết quả ngay không?"
+  }
+]

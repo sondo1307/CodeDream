@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với s = 10, x = 1, y = 5, n = 3: có mấy **cặp** 2 câu sai trong 3 câu? Câu sai thứ ba có tạo thành cặp không? Em tính tay xem còn bao nhiêu điểm, rồi so với code của em nhé. Kết quả có thể là **số âm** đấy!"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **số lần bị phạt thêm y**: với n câu sai thì có mấy lần phạt? Em thử n = 4 và n = 5 xem số lần phạt có khác nhau không. Ngoài ra các số có thể lớn tới 1 000 000, nên tích hai số có thể vượt quá kiểu số nguyên thường trong C++ hay Java (khi đó cần kiểu 64 bit như long long / long). Em kiểm tra cả hai chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: có 7 chiếc tất, ghép được mấy đôi? 7 chia 2 được 3 đôi, thừa 1 chiếc lẻ. Trong Python, `7 // 2` cho ra `3`, còn `7 / 2` cho ra `3.5`. Khi đếm \"mỗi cặp\", \"mỗi đôi\", ta cần phép nào? Em thử nghĩ xem trong bài, chỗ nào cần đếm theo cặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có **4 số** (s, x, y, n), mỗi số nằm trên **một dòng riêng**. Em đếm thử xem chương trình của em đọc vào bao nhiêu lần? Nếu em đọc nhiều hơn 4 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**. Bài này phép tính rất nhanh, nên nếu bị quá thời gian thì thường là máy đang chờ nhập: em gọi `input()` nhiều hơn 4 lần, hoặc em đọc thêm một số mà đề không hề cho. Em xem lại số lần đọc và cách đọc của mình chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo bảo em: \"Cô sẽ đọc 3 số, em chép lại\". Nếu em cứ ngồi chờ số thứ tư thì em sẽ chờ mãi, vì cô chỉ đọc 3 số thôi! Máy tính cũng vậy: mỗi lần `input()` là một lần chờ **một dòng mới**. Số lần đọc phải khớp đúng với số dòng trong đề. Em so lại số dòng trong đề với số lần em đọc nhé?"
+ }
+]

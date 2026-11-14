@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay với `a = 2` nhé: hình vuông có diện tích bao nhiêu? Nửa hình tròn có **bán kính** bằng bao nhiêu (nhớ đề cho **đường kính** bằng a)? Code của em in ra kết quả có giống em tính không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất: dùng `a` làm **bán kính** trong khi đề nói `a` là **đường kính**, hoặc quên chỉ lấy **một nửa** hình tròn. Em cũng xem có dùng `math.pi` chứ không phải 3,14, và đã in **2 chữ số sau dấu phẩy** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một cái bánh pizza có đường kính 10 cm thì bán kính là 5 cm, diện tích cả bánh là π × 5 × 5. Nếu cắt đôi bánh thì mỗi nửa chỉ còn một nửa diện tích đó. Em kiểm tra lại phần hình tròn trong code của em đã đúng cả hai ý này chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có vài phép tính nên không thể chậm. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập thêm**. Đề chỉ cho **một số**, code em có gọi `input()` nhiều hơn một lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra phần đọc dữ liệu: chỉ có **một dòng** chứa số `a`. Nếu đọc thêm một lần nữa, máy sẽ đứng đợi một dòng không tồn tại. Em đếm lại xem có bao nhiêu lần `input()` trong code nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: bạn hỏi em một câu, em trả lời xong mà bạn vẫn đứng chờ câu thứ hai mãi thì không bao giờ xong. Mỗi `input()` chờ đúng một dòng. Em thử để số lần đọc đúng bằng số dòng của đề xem?"
+ }
+]

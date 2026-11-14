@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n` = 8: các ước của 8 là gì, trong đó ước nào lẻ? Tổng bằng mấy? Còn với `n` = 9 thì sao? Em có nhớ **1** luôn là một ước lẻ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra: em đang chọn **ước lẻ** (số `i` lẻ và `n` chia hết cho `i`) hay đang chọn khi **`n` lẻ**? Hai điều này khác nhau. Em cũng xem vòng lặp có xét đủ tới chính `n` không, vì nếu `n` lẻ thì chính `n` cũng là một ước lẻ."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi đề bài có hai điều kiện, mỗi điều kiện phải đặt cho **đúng đối tượng**. Ví dụ \"bạn nữ đội mũ đỏ\": phải là bạn đó là nữ **và** chính bạn đó đội mũ đỏ, chứ không phải cả lớp đội mũ đỏ. Ở đây ai phải là số lẻ: ước hay số `n`?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với `n` = 1000000, vòng lặp chạy bao nhiêu lần? Một triệu lần vẫn đủ nhanh, nhưng có vòng nào chạy mãi không dừng hoặc chạy lồng nhau không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nghi ngờ lớn nhất là **vòng while**: nếu em nhảy 2 bước qua các số lẻ mà điều kiện dừng là \"khác `n`\", khi `n` chẵn biến đếm sẽ nhảy qua `n` và chạy mãi. Biến đếm có tăng ở mọi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp một triệu lần máy chạy rất nhanh, nhưng nếu đặt một vòng lặp khác **bên trong** nó thì số bước nhân lên thành hàng nghìn tỉ. Ví dụ muốn biết bạn nào trong 1000 bạn có số áo chẵn, chỉ cần hỏi mỗi bạn một câu \"số áo chia 2 dư mấy?\", không cần đếm lại cả lớp mỗi lần. Với mỗi số `i`, em có cần làm thêm cả một vòng lặp, hay chỉ một phép chia lấy dư là đủ?"
+ }
+]

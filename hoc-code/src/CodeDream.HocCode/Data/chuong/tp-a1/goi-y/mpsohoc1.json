@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tự tính bằng tay: nếu máy in **3** cuốn mỗi giờ và in trong **7** giờ thì được bao nhiêu cuốn? Chương trình của em có in ra đúng số đó không? Em cũng kiểm tra xem kết quả có phải là số nguyên (không có `.0` ở cuối) chưa nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai nhất là **cách đọc đầu vào**. Đề bài nói dữ liệu có thể có thêm **dòng thứ ba**. Em kiểm tra xem chương trình có lỡ dùng dòng thứ ba, hoặc quên **đổi chuỗi sang số** trước khi nhân không? Nếu chưa đổi, phép tính sẽ ra kết quả rất lạ đấy. Em thử in ra `a` và `b` xem chúng có đúng là hai số đầu tiên không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Khi em gõ phím, máy tính nhận vào **chữ**, chưa phải **số**. Ví dụ chữ `\"2\"` nhân 3 sẽ thành `\"222\"` chứ không phải 6! Muốn tính toán, em phải **đổi chuỗi sang số nguyên** trước. Tương tự, phép chia `/` luôn cho kết quả có `.0`, như 12 / 3 ra 4.0. Em đã đổi cả hai số sang số nguyên chưa, và kết quả em in ra có bị thừa `.0` không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ có một phép nhân nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** một số không có. Em đếm xem chương trình gọi `input()` mấy lần? Đề chỉ chắc chắn có **hai dòng** đầu thôi đó!"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là chương trình đọc **nhiều hơn số dòng có thật**, hoặc đọc sai chỗ. Dòng thứ ba có thể có hoặc không, nên nếu em bắt buộc đọc dòng thứ ba, chương trình sẽ đứng chờ mãi. Em xem lại số lần đọc dữ liệu của mình nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em hẹn bạn đến chơi, bạn chỉ đến 2 người mà em cứ đứng ở cổng chờ người thứ 3 mãi. Chương trình cũng vậy: mỗi lần `input()` là chờ một dòng mới. Nếu không có dòng đó, nó chờ đến hết giờ. Em chỉ đọc đúng những gì mình cần dùng chưa?"
+  }
+]

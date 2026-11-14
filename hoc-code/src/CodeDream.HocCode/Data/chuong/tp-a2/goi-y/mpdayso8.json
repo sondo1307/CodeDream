@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tự làm bằng tay với một dãy nhỏ: `n = 3`, dãy 4, 6, 8 thì `s = 18`, `h = 4`. Chương trình của em in ra **2, 4, 8** chưa? Em kiểm tra xem các kết quả có bị in dạng `2.0` thay vì `2` không nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là **cách in kết quả**: phép chia `/` luôn cho ra số thực, nên dù chia hết em vẫn có thể in ra `8.0` thay vì `8`. Ngoài ra, em nhớ giữa `n` số có bao nhiêu **khoảng cách**: bằng `n` hay ít hơn? Em xem lại hai chỗ này nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác (bài **tổng – hiệu**): tổng tuổi hai anh em là 20, anh hơn em 4 tuổi. Bớt phần hơn đi rồi chia đôi: em (20 − 4) : 2 = 8 tuổi, anh 12 tuổi. Trong dãy cách đều cũng có một cặp số mà em biết **hiệu**. Em thử nghĩ: biết tổng cả dãy và số số hạng, em có tìm được **tổng** của cặp số ấy không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần vài phép tính, máy làm xong ngay lập tức. Nếu chương trình chạy quá lâu, có thể nó đang **đứng chờ** dữ liệu. Em đếm thử: đề cho đúng **3 dòng** (n, s, h), còn chương trình của em gọi `input()` mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Phần đáng nghi nhất là chỗ **đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ chờ mãi một dòng không bao giờ tới. Nếu em đọc nhiều số trên cùng một dòng trong khi đề cho mỗi số một dòng thì cũng dễ lỗi. Em so lại từng lần đọc với từng dòng đầu vào nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em hẹn **3 bạn** đến chơi, nhưng lại đứng ở cửa chờ đủ **4 bạn**: bạn thứ 4 không bao giờ đến nên em đứng chờ mãi! Chương trình cũng vậy: mỗi lần `input()` là một lần chờ một dòng. Đọc đúng bằng số dòng đề cho thì không bao giờ bị kẹt. Em thử chạy với đầu vào mẫu xem chương trình có dừng ngay không?"
+  }
+]

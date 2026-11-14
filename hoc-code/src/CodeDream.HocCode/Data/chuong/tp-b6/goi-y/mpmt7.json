@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử danh sách 3 hàng 1 cột: các số 4, -2, 7. Chương trình phải in mấy dòng, mỗi dòng là gì? Còn nếu danh sách 1 hàng 3 cột thì sao? Em chạy thử cả hai trường hợp nhé."
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là **biến tổng khi chuyển từ dòng này sang dòng khác**: tổng của dòng 2 có bị lẫn các số của dòng 1 không? Em so kết quả dòng thứ hai của ví dụ với số em tính tay. Em cũng kiểm tra xem mỗi tổng được in **trên một dòng riêng**, không in chung một dòng."
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ một trò chơi có nhiều ván, mỗi ván cần tìm **điểm cao nhất của riêng ván đó**. Nếu sang ván 2 mà em không đặt lại biến \"cao nhất\", điểm 95 của ván 1 sẽ vẫn còn đó và che mất kết quả của ván 2 (chỉ được 70). Mỗi khi bắt đầu một nhóm mới, biến tính toán phải được làm mới. Trong code của em, biến tổng được làm mới ở đâu: trước, trong hay sau khi đi qua từng dòng?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Danh sách có thể lớn tới 1000 × 1000, tức là **một triệu** số. Em thử ước lượng: chương trình của em đọc dữ liệu bằng cách nào, và nó phải làm bao nhiêu việc với mỗi số? Nếu mỗi số lại kéo theo cả nghìn phép tính nữa thì tổng cộng là bao nhiêu?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Đọc mỗi dòng một lần bằng `input()` là đủ nhanh, nên chỗ đáng nghi thường nằm ở **phần xử lý**: có chỗ nào với mỗi số em lại đi qua cả danh sách một lần nữa, hoặc tính lại một tổng từ đầu nhiều lần không? Một triệu số nhân thêm một nghìn lần là một tỉ phép tính. Em xem code của em có vòng lặp nào nằm trong vòng lặp khác mà không cần thiết không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: tính tiền tiết kiệm sau 30 ngày. Cách chậm: mỗi ngày lại cộng lại từ ngày 1 đến hôm đó. Cách nhanh: giữ một biến tổng, mỗi ngày chỉ cộng thêm tiền của riêng ngày đó, nên mỗi số chỉ được cộng **đúng một lần**. Em kiểm tra xem trong code của em, mỗi số của bảng có bị cộng hoặc xem lại nhiều lần không?"
+  }
+]

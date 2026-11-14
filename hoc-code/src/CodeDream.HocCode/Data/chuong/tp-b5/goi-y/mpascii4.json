@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập **M** xem chương trình in gì? Kết quả phải là chữ thường tương ứng. Em có biết số hiệu ASCII của `M` và `m` cách nhau bao nhiêu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **khoảng cách giữa chữ hoa và chữ thường** trong bảng ASCII: em cộng đúng số chưa, và có cộng hay trừ nhầm chiều không? Em cũng kiểm tra đã đổi số trở lại thành **ký tự** trước khi in chưa (đừng in ra số)?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: các chữ số cũng có số hiệu ASCII. Ký tự `0` có số hiệu 48, ký tự `5` có số hiệu 53, nên muốn biết ký tự chữ số là số mấy, em so nó với số hiệu của `0`. Các ký tự cùng nhóm luôn **xếp liền nhau** theo thứ tự. Em thử tự tìm số hiệu của `A` và `a`: hai nhóm chữ hoa, chữ thường cách nhau bao nhiêu, nhóm nào đứng trước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này rất ngắn, nên quá thời gian thường do chương trình **chờ nhập** thứ không có. Em gọi `input()` mấy lần, trong khi đề chỉ cho một ký tự?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem có gọi `input()` **nhiều hơn một lần** không, hoặc có vòng lặp nào điều kiện dừng không bao giờ đúng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ: em hỏi bạn một câu rồi chờ bạn trả lời câu thứ hai mà em chưa hỏi; bạn im lặng và em chờ mãi. Chương trình cũng vậy khi đọc nhiều hơn dữ liệu đề cho. Code của em đọc mấy lần?"
+ }
+]

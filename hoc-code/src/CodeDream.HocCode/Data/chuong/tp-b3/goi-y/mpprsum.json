@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = **1**: kết quả chỉ là `1`. Còn n = **4** thì số thứ 4 là 1 + 2 + 3 + 4 = mấy? Em kiểm tra số đầu tiên in ra có đúng là **1** không, hay bị **0** hoặc bị lệch một vị trí?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: biến **tổng** đặt lại về 0 sai chỗ (đặt **trong** vòng lặp thì tổng bị xóa mỗi lần), hoặc in **trước** khi cộng nên lệch một số. n số phải nằm trên **cùng một dòng**, cách nhau dấu cách. Nếu em không dùng Python: với n = 10^5, số cuối khoảng 5 tỉ, vượt sức chứa của kiểu số nguyên thường 32 bit. Em xem lại từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: chơi 3 ván game được 5, 3, 8 điểm. Tổng điểm **sau mỗi ván** là 5, 8, 16: lấy tổng cũ cộng thêm điểm ván mới. Muốn vậy, biến tổng phải được **giữ lại** qua các ván, chỉ đặt bằng 0 **một lần** lúc bắt đầu. Em xem biến tổng của em được đặt về 0 ở đâu, và em in nó trước hay sau khi cộng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n lớn nhất là **10^5**, nếu với mỗi số i em lại cộng lại từ 1 đến i, thì tổng cộng có khoảng bao nhiêu phép cộng? Em thử ước lượng: n × n / 2 với n = 100000 là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm nhất thường là **vòng lặp nằm trong vòng lặp**: với mỗi số i lại cộng lại từ 1 đến i, tổng cộng khoảng 5 tỉ phép cộng khi n = 10^5, quá chậm. Em kiểm tra code có chỗ nào **tính lại từ đầu** những thứ đã tính rồi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đồng hồ đếm bước chân. Nó không đếm lại toàn bộ bước từ sáng mỗi khi em bước thêm; nó chỉ **cộng thêm 1 vào số cũ**. Như vậy mỗi bước chỉ tốn một phép cộng. Em thử để một biến nhớ kết quả trước, rồi mỗi vòng chỉ cộng thêm một lần xem?"
+ }
+]

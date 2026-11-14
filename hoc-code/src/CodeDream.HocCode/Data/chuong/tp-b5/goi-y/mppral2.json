@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `ch1` là **a** và `ch2` là **b** xem: kết quả phải có cả hai chữ, chương trình của em có in đủ không? Còn với **y** và **z** thì chữ **z** có xuất hiện ở cuối không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là **điểm dừng**: `range` dừng *trước* giá trị cuối, nên rất dễ thiếu mất chính chữ `ch2`. Ngoài ra, em có lỡ đọc hai chữ cái trên **cùng một dòng** trong khi đề cho hai dòng riêng không? Em kiểm tra lại chữ cuối cùng mà chương trình in ra nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: hàng rào dài từ mét số 4 đến mét số 9, mỗi mét cắm một cọc, kể cả hai đầu. Lấy 9 trừ 4 được 5, nhưng đếm thật thì có **6 cọc**: 4, 5, 6, 7, 8, 9. Khi phải lấy **cả hai đầu**, rất dễ bỏ sót một cọc. Em có đang bỏ sót một đầu nào khi đi từ `ch1` đến `ch2` không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Đề cho đúng **hai dòng**, mỗi dòng một chữ cái. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn hai lần thì máy sẽ đứng chờ mãi. Còn vòng lặp của em có chắc chắn chạy đến chữ cuối rồi dừng không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là một vòng `while` so sánh **chữ cái với số** (hoặc ngược lại) nên điều kiện dừng không bao giờ đúng, hoặc biến đếm không được tăng. Em kiểm tra xem biến trong vòng lặp có đổi giá trị sau mỗi lần không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng em đi cầu thang từ tầng 3 lên tầng 7 và tự nhủ \"dừng khi tới tầng 7\". Nếu em đứng yên không bước, hoặc đếm số tầng bằng màu sắc thay vì con số, em sẽ không bao giờ \"tới\" được. Em đã để vòng lặp so sánh cùng một loại giá trị và mỗi lần đều bước lên chưa?"
+  }
+]

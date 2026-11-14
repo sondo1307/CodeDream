@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 7 quyển sách tin, mỗi ngăn chứa tối đa a = 3 quyển: cần mấy ngăn? Ngăn cuối chỉ có 1 quyển thì có cần ngăn đó không? Chương trình của em ra đúng chưa? Còn n = 6, a = 3 thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là khi **chia không hết**: phép chia lấy nguyên `//` bỏ đi phần dư, nên những quyển sách thừa bị \"bỏ quên\", không có ngăn nào chứa. Em cũng nhớ sách tin và sách toán **không được để chung** một ngăn, phải tính riêng từng loại."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: lớp có 25 bạn đi dã ngoại, mỗi xe chở 10 bạn. 25 // 10 = 2, nhưng 2 xe chỉ chở 20 bạn, còn 5 bạn chưa có chỗ, nên cần 3 xe. Đây gọi là **làm tròn lên**. Em nghĩ cách nào chỉ dùng phép cộng, trừ và `//` để luôn làm tròn lên, mà khi chia hết vẫn đúng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề bài chỉ cho đúng **4** dòng, mỗi dòng một số (n, m, a, b). Em đếm thử xem chương trình của em đọc dữ liệu bao nhiêu lần? Nếu em đọc nhiều hơn 4 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu** ở đầu chương trình. Phép tính với vài số nhỏ chạy rất nhanh, nên nếu bị quá thời gian thì thường là do em gọi `input()` thừa một lần, hoặc đọc thêm một số mà đề không cho. Em xem có dòng đọc nào bị thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn gặp 3 bạn ở cổng trường nhưng lại đứng chờ bạn thứ 4 không hề được hẹn: em sẽ chờ mãi không về được! Máy tính cũng vậy: mỗi lần đọc dữ liệu, nó dừng lại chờ một dòng. Số lần đọc phải **khớp đúng** số dòng đề cho. Em so lại số lần đọc với phần Đầu vào xem?"
+ }
+]
