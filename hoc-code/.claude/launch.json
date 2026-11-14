@@ -2,6 +2,28 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "hoc-code-windows",
+      "runtimeExecutable": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "C:\\Users\\SON_PC\\Documents\\GitHub\\CodeDream-HocCode\\src\\CodeDream.HocCode",
+        "-c",
+        "Release"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "qldt-api-windows",
+      "runtimeExecutable": "powershell.exe",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "Set-Location 'C:\\Users\\SON_PC\\Documents\\GitHub\\Kinh-Doanh-CodeDream\\src\\CodeDream.Api'; & 'C:\\Program Files\\dotnet\\dotnet.exe' 'bin\\Release\\net10.0\\CodeDream.Api.dll'"
+      ],
+      "port": 8080
+    },
+    {
       "name": "hoc-code",
       "runtimeExecutable": "dotnet",
       "runtimeArgs": [

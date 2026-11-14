@@ -65,7 +65,7 @@ Buoc "2. Cài phần mềm (winget)"
 CaiWinget "Git.Git"
 CaiWinget "Microsoft.DotNet.SDK.10"
 CaiWinget "Docker.DockerDesktop"
-CaiWinget "tailscale.tailscale"
+CaiWinget "Tailscale.Tailscale"
 CaiWinget "PostgreSQL.PostgreSQL.16" @("--override", "--mode unattended --unattendedmodeui none --superpassword `"$MatKhauDb`" --serverport 5432")
 LamMoiPath
 
@@ -135,8 +135,14 @@ if ($LASTEXITCODE -ne 0) {
 $IpTs = (& $Tailscale ip -4 | Select-Object -First 1)
 
 Buoc "9. Bật server và kiểm tra"
-& $Chay -Qldt $Qldt
-Start-Sleep 10
+# Bật qua tác vụ (quyền thường, như khi đăng nhập), không bật thẳng trong cửa sổ admin:
+# server chạy quyền admin thì sau này chay-server.ps1 chạy thường không tắt được để khởi động lại.
+foreach ($cong in 8080, 3100) {
+  Get-NetTCPConnection -LocalPort $cong -State Listen -ErrorAction SilentlyContinue |
+    ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
+}
+Start-ScheduledTask -TaskName "CodeDream server"
+Start-Sleep 20
 try { $r = Invoke-WebRequest "http://${IpTs}:3100/dang-nhap.html" -UseBasicParsing -TimeoutSec 15; Write-Host "Web qua Tailscale: HTTP $($r.StatusCode)" }
 catch { Write-Warning "Chưa vào được web qua Tailscale: $_  (xem log trong $HocCode\trien-khai\log)" }
 
