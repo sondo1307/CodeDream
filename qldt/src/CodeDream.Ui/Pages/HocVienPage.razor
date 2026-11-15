@@ -46,6 +46,7 @@
                     <SortTh Label="TK học code" Cot="hoc_code" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="Bố" Cot="bo" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="Mẹ" Cot="me" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Ngày vào" Cot="ngay_vao" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="DoiSort" />
                 </tr>
             </Head>
@@ -85,6 +86,7 @@
                                 <div class="small text-secondary">@Format.Gach(me.SoDienThoai)</div>
                             }
                         </Td>
+                        <Td Class="text-nowrap">@Format.Ngay(hv.NgayVao)</Td>
                         <Td><Badge Tt="@hv.TrangThai" /></Td>
                     </tr>
                 }
@@ -129,6 +131,7 @@
         new("hoc_code", "TK học code", h => h.TaiKhoanHocCode),
         new("bo", "Bố", h => TenVaSdt(Format.LayBo(h))),
         new("me", "Mẹ", h => TenVaSdt(Format.LayMe(h))),
+        new("ngay_vao", "Ngày vào", h => Format.Ngay(h.NgayVao)),
         new("trang_thai", "Trạng thái", h => Format.Nhan(h.TrangThai), true),
     ];
 
@@ -141,6 +144,7 @@
         "hoc_code" => SapXep.Chu(h.TaiKhoanHocCode),
         "bo" => SapXep.Chu(Format.LayBo(h)?.HoTen),
         "me" => SapXep.Chu(Format.LayMe(h)?.HoTen),
+        "ngay_vao" => h.NgayVao ?? DateTimeOffset.MinValue,
         "trang_thai" => SapXep.Chu(Format.Nhan(h.TrangThai)),
         _ => SapXep.Chu(h.HoTen),
     };

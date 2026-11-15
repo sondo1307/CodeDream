@@ -13,6 +13,9 @@ public class TaoHocVienInput
     public string HoTen { get; set; } = "";
     [JsonConverter(typeof(Rfc3339Converter))]
     public DateTimeOffset? NgaySinh { get; set; }
+    /// <summary>Ngày vào trung tâm (bỏ trống khi tạo = hôm nay).</summary>
+    [JsonConverter(typeof(Rfc3339Converter))]
+    public DateTimeOffset? NgayVao { get; set; }
     public string? GioiTinh { get; set; }
     public string? Truong { get; set; }
     public string? SoDienThoai { get; set; }
@@ -36,6 +39,9 @@ public class CapNhatHocVienInput
     public string? HoTen { get; set; }
     [JsonConverter(typeof(Rfc3339Converter))]
     public DateTimeOffset? NgaySinh { get; set; }
+    /// <summary>Ngày vào trung tâm (bỏ trống khi tạo = hôm nay).</summary>
+    [JsonConverter(typeof(Rfc3339Converter))]
+    public DateTimeOffset? NgayVao { get; set; }
     public string? GioiTinh { get; set; }
     public string? Truong { get; set; }
     public string? SoDienThoai { get; set; }

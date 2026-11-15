@@ -16,7 +16,7 @@ public class HocVienService(AppDb db)
         const string loi = "Không tạo được hồ sơ học viên";
         var hv = new HocVien
         {
-            Id = Guid.NewGuid(), HoTen = input.HoTen, NgaySinh = input.NgaySinh, GioiTinh = input.GioiTinh ?? "",
+            Id = Guid.NewGuid(), HoTen = input.HoTen, NgaySinh = input.NgaySinh, NgayVao = input.NgayVao ?? Vn.Now, GioiTinh = input.GioiTinh ?? "",
             Truong = input.Truong ?? "", SoDienThoai = input.SoDienThoai ?? "", Email = input.Email ?? "",
             TaiKhoanOj = input.TaiKhoanOj ?? "", GhiChu = input.GhiChu ?? "",
             TrangThai = string.IsNullOrEmpty(input.TrangThai) ? HocVienStatus.TiemNang : input.TrangThai,
@@ -106,6 +106,7 @@ public class HocVienService(AppDb db)
 
         if (input.HoTen is not null) hv.HoTen = input.HoTen;
         if (input.NgaySinh is not null) hv.NgaySinh = input.NgaySinh;
+        if (input.NgayVao is not null) hv.NgayVao = input.NgayVao;
         if (input.GioiTinh is not null) hv.GioiTinh = input.GioiTinh;
         if (input.Truong is not null) hv.Truong = input.Truong;
         if (input.SoDienThoai is not null) hv.SoDienThoai = input.SoDienThoai;

@@ -34,6 +34,9 @@
             <div class="col-12 col-sm-6">
                 <Input Label="Ngày sinh" Type="date" @bind-Value="_ngaySinh" />
             </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Ngày vào" Type="date" @bind-Value="_ngayVao" />
+            </div>
             <div class="col-12">
                 <div class="card card-body">
                     <div class="subheader mb-3">Thông tin phụ huynh</div>
@@ -68,6 +71,7 @@
 
     private TaoHocVienInput _f = Moi();
     private string _ngaySinh = "";
+    private string _ngayVao = Format.NgayInput(DateTimeOffset.Now);
     private string _loi = "";
     private bool _luu;
 
@@ -84,9 +88,11 @@
         try
         {
             _f.NgaySinh = Format.NgayUtc(_ngaySinh);
+            _f.NgayVao = Format.NgayUtc(_ngayVao);
             await Api.Post("/hoc-vien", _f);
             _f = Moi();
             _ngaySinh = "";
+            _ngayVao = Format.NgayInput(DateTimeOffset.Now);
             await OnClose.InvokeAsync();
             _ = OnDone.InvokeAsync();
         }

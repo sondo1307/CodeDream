@@ -859,6 +859,10 @@ namespace CodeDream.Api.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_sinh");
 
+                    b.Property<DateTimeOffset?>("NgayVao")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ngay_vao");
+
                     b.Property<string>("SoDienThoai")
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")

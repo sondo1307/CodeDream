@@ -16,6 +16,10 @@ public class HocVien : Base
 {
     public string HoTen { get; set; } = "";
     public DateTimeOffset? NgaySinh { get; set; }
+
+    /// <summary>Ngày học viên vào trung tâm.</summary>
+    public DateTimeOffset? NgayVao { get; set; }
+
     public string? GioiTinh { get; set; }
     public string? Truong { get; set; }
     public string? SoDienThoai { get; set; }

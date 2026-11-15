@@ -36,6 +36,7 @@ else
                 <div class="card-body">
                 <div class="datagrid">
                     @Row("Ngày sinh", Format.Ngay(hv.NgaySinh))
+                    @Row("Ngày vào", Format.Ngay(hv.NgayVao))
                     @Row("Giới tính", hv.GioiTinh == "nam" ? "Nam" : hv.GioiTinh == "nu" ? "Nữ" : "—")
                     @Row("Trường", Format.Gach(hv.Truong))
                     @Row("SĐT học viên", Format.Gach(hv.SoDienThoai))

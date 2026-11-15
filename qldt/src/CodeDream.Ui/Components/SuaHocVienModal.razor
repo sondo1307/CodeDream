@@ -31,6 +31,9 @@
                 <Input Label="Ngày sinh" Type="date" @bind-Value="_ngaySinh" />
             </div>
             <div class="col-12 col-sm-4">
+                <Input Label="Ngày vào" Type="date" @bind-Value="_ngayVao" />
+            </div>
+            <div class="col-12 col-sm-4">
                 <Select Label="Trạng thái" @bind-Value="_f.TrangThai">
                     <option value="tiem_nang">Tiềm năng</option>
                     <option value="dang_hoc">Đang học</option>
@@ -72,6 +75,7 @@
 
     private CapNhatHocVienInput _f = new();
     private string _ngaySinh = "";
+    private string _ngayVao = "";
     private string _loi = "";
     private bool _luu;
 
@@ -94,6 +98,7 @@
             MeSdt = me?.SoDienThoai ?? "",
         };
         _ngaySinh = Format.NgayInput(Hv.NgaySinh);
+        _ngayVao = Format.NgayInput(Hv.NgayVao);
     }
 
     private async Task Submit()
@@ -103,6 +108,7 @@
         try
         {
             _f.NgaySinh = Format.NgayUtc(_ngaySinh);
+            _f.NgayVao = Format.NgayUtc(_ngayVao);
             await Api.Put($"/hoc-vien/{Hv.Id}", _f);
             await OnClose.InvokeAsync();
             _ = OnDone.InvokeAsync();
