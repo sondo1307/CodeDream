@@ -28,5 +28,6 @@ public static class ServiceRegistration
         .AddScoped<PhanHoiLuongService>()
         .AddScoped<NhatKyService>()
         .AddScoped<LichTrongService>()
-        .AddScoped<ZaloService>();
+        .AddScoped<ZaloService>()
+        .AddScoped<LuuTruService>();
 }

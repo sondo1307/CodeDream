@@ -1660,6 +1660,87 @@ namespace CodeDream.Api.Data.Migrations
                     b.ToTable("phu_huynh", (string)null);
                 });
 
+            modelBuilder.Entity("CodeDream.Shared.Models.TepLuuTru", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("KhoaLuu")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("khoa_luu");
+
+                    b.Property<long>("KichThuoc")
+                        .HasColumnType("bigint")
+                        .HasColumnName("kich_thuoc");
+
+                    b.Property<bool>("LaThuMuc")
+                        .HasColumnType("boolean")
+                        .HasColumnName("la_thu_muc");
+
+                    b.Property<string>("LoaiNoiDung")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("loai_noi_dung");
+
+                    b.Property<Guid?>("NguoiTaoId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_tao_id");
+
+                    b.Property<string>("Ten")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("ten");
+
+                    b.Property<string>("TenKhongDau")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("ten_khong_dau");
+
+                    b.Property<Guid?>("ThuMucChaId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("thu_muc_cha_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<DateTimeOffset?>("VaoThungRacLuc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("vao_thung_rac_luc");
+
+                    b.Property<Guid?>("XoaTheoId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("xoa_theo_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("idx_tep_luu_tru_deleted_at");
+
+                    b.HasIndex("NguoiTaoId")
+                        .HasDatabaseName("idx_tep_luu_tru_nguoi_tao_id");
+
+                    b.HasIndex("ThuMucChaId")
+                        .HasDatabaseName("idx_tep_luu_tru_thu_muc_cha_id");
+
+                    b.HasIndex("XoaTheoId")
+                        .HasDatabaseName("idx_tep_luu_tru_xoa_theo_id");
+
+                    b.ToTable("tep_luu_tru", (string)null);
+                });
+
             modelBuilder.Entity("CodeDream.Shared.Models.ThanhToan", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2383,6 +2464,17 @@ namespace CodeDream.Api.Data.Migrations
                         .HasForeignKey("UserId");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("CodeDream.Shared.Models.TepLuuTru", b =>
+                {
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", null)
+                        .WithMany()
+                        .HasForeignKey("NguoiTaoId");
+
+                    b.HasOne("CodeDream.Shared.Models.TepLuuTru", null)
+                        .WithMany()
+                        .HasForeignKey("ThuMucChaId");
                 });
 
             modelBuilder.Entity("CodeDream.Shared.Models.ThanhToan", b =>

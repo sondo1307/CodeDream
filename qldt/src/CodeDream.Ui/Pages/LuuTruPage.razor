@@ -1,0 +1,680 @@
+@page "/luu-tru"
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div>
+    <PageHeader Title="@(ThungRac ? "Thùng rác" : "Lưu trữ file")"
+                Subtitle="@(ThungRac ? "Mục đã xóa vẫn khôi phục được cho tới khi xóa vĩnh viễn." : "Kho tài liệu chung của trung tâm: tạo thư mục, tải file lên, tải xuống.")">
+        <Actions>
+            <div class="btn-list">
+                @if (ThungRac)
+                {
+                    <Button Variant="secondary" OnClick="() => Den(null)"><Icon Name="luutru" /> Về kho lưu trữ</Button>
+                }
+                else
+                {
+                    <Button Variant="secondary" OnClick="MoThungRac"><Icon Name="xoa" /> Thùng rác</Button>
+                    <Button Variant="secondary" OnClick="MoTaoThuMuc"><Icon Name="thu_muc_moi" /> Thư mục mới</Button>
+                    <label for="luu-tru-chon-file" class="btn btn-primary @(_dangTaiLen ? "disabled" : "")"><Icon Name="tai_len" /> Tải lên</label>
+                }
+            </div>
+        </Actions>
+    </PageHeader>
+
+    @if (!string.IsNullOrEmpty(_loi))
+    {
+        <div class="alert alert-danger py-2 mb-3" role="alert">
+            <div class="d-flex align-items-start justify-content-between gap-2">
+                <div style="white-space:pre-line">@_loi</div>
+                <button type="button" class="btn-close" aria-label="Đóng" @onclick="() => _loi = string.Empty"></button>
+            </div>
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(_thongBao))
+    {
+        <div class="alert alert-success py-2 mb-3" role="status">@_thongBao</div>
+    }
+
+    @if (!ThungRac)
+    {
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <ol class="breadcrumb mb-0 fs-3">
+                @if (DangTim)
+                {
+                    <li class="breadcrumb-item active">Kết quả tìm “@_tim.Trim()”</li>
+                }
+                else
+                {
+                    <li class="breadcrumb-item @(_duongDan.Count == 0 ? "active" : "")">
+                        @if (_duongDan.Count == 0)
+                        {
+                            <span><Icon Name="nha" /> Kho lưu trữ</span>
+                        }
+                        else
+                        {
+                            <a href="luu-tru" @onclick="() => Den(null)" @onclick:preventDefault="true"><Icon Name="nha" /> Kho lưu trữ</a>
+                        }
+                    </li>
+                    @for (var i = 0; i < _duongDan.Count; i++)
+                    {
+                        var d = _duongDan[i];
+                        var cuoi = i == _duongDan.Count - 1;
+                        <li class="breadcrumb-item @(cuoi ? "active" : "")" @key="d.Id">
+                            @if (cuoi)
+                            {
+                                <span>@d.Ten</span>
+                            }
+                            else
+                            {
+                                <a href="luu-tru?thu_muc=@d.Id" @onclick="() => Den(d.Id)" @onclick:preventDefault="true">@d.Ten</a>
+                            }
+                        </li>
+                    }
+                }
+            </ol>
+            <div class="input-icon" style="min-width:16rem">
+                <span class="input-icon-addon"><Icon Name="search" /></span>
+                <input class="form-control" placeholder="Tìm theo tên (không cần dấu)" value="@_tim" @oninput="GoTim" />
+            </div>
+        </div>
+
+        <div class="vung-tha mb-3 @(_dangKeo ? "dang-keo" : "")" @ondragenter="() => _dangKeo = true" @ondragleave="() => _dangKeo = false" @ondrop="() => _dangKeo = false"
+             @ondragover:preventDefault="_dangTaiLen" @ondrop:preventDefault="_dangTaiLen">
+            <InputFile id="luu-tru-chon-file" multiple OnChange="ChonFile" disabled="@_dangTaiLen" title="Chọn hoặc kéo thả file vào đây" />
+            @if (_dangTaiLen)
+            {
+                <div class="d-flex align-items-center justify-content-center gap-2">
+                    <span class="spinner-border spinner-border-sm" role="status"></span>
+                    <span>Đang tải lên @_daTai/@_tongTai: @_tenDangTai (@_phanTram%)</span>
+                </div>
+            }
+            else
+            {
+                <Icon Name="tai_len" Class="text-secondary" />
+                <span class="ms-1">Kéo thả file vào đây hoặc bấm để chọn (nhiều file một lúc, tối đa @KichThuocDep(_toiDa) mỗi file)@(DangTim ? "; file sẽ vào Kho lưu trữ gốc" : "")</span>
+            }
+        </div>
+    }
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (ThungRac)
+    {
+        @if (_thungRac.Count == 0)
+        {
+            <EmptyState>Thùng rác trống.</EmptyState>
+        }
+        else
+        {
+            <Table>
+                <Head>
+                    <tr>
+                        <Th>Tên</Th>
+                        <Th>Vị trí cũ</Th>
+                        <Th>Kích thước</Th>
+                        <Th>Xóa lúc</Th>
+                        <Th Class="cot-thao-tac"></Th>
+                    </tr>
+                </Head>
+                <ChildContent>
+                    @foreach (var m in _thungRac)
+                    {
+                        <tr @key="m.Id">
+                            <Td><span class="d-inline-flex align-items-center gap-2"><Icon Name="@BieuTuong(m)" Class="@(m.LaThuMuc ? "text-yellow" : "text-secondary")" />@m.Ten</span></Td>
+                            <Td Class="text-secondary">@m.NoiChua</Td>
+                            <Td Class="text-nowrap">@(m.LaThuMuc ? "—" : KichThuocDep(m.KichThuoc))</Td>
+                            <Td Class="text-nowrap">@Format.NgayGio(m.VaoThungRacLuc)</Td>
+                            <Td Class="cot-thao-tac">
+                                <div class="btn-list justify-content-end flex-nowrap">
+                                    <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary" title="Khôi phục" aria-label="Khôi phục" @onclick="() => KhoiPhuc(m)"><Icon Name="khoi_phuc" /></button>
+                                    <NutIcon Loai="xoa" Title="Xóa vĩnh viễn" OnClick="() => XoaVinhVien(m)" />
+                                </div>
+                            </Td>
+                        </tr>
+                    }
+                </ChildContent>
+            </Table>
+        }
+    }
+    else if (_muc.Count == 0)
+    {
+        <EmptyState>@(DangTim ? "Không có file hay thư mục nào khớp." : "Thư mục trống. Tải file lên hoặc tạo thư mục mới.")</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr>
+                    <Th>Tên</Th>
+                    @if (DangTim)
+                    {
+                        <Th>Nằm trong</Th>
+                    }
+                    <Th>Kích thước</Th>
+                    <Th>Người tải lên</Th>
+                    <Th>Ngày giờ</Th>
+                    <Th Class="cot-thao-tac"></Th>
+                </tr>
+            </Head>
+            <ChildContent>
+                @foreach (var m in _muc)
+                {
+                    <tr @key="m.Id">
+                        <Td>
+                            <button type="button" class="btn btn-link p-0 text-reset text-start fw-medium d-inline-flex align-items-center gap-2" title="@(m.LaThuMuc ? "Mở thư mục" : XemDuoc(m) ? "Xem trước" : "Tải xuống")" @onclick="() => Mo(m)">
+                                <Icon Name="@BieuTuong(m)" Class="@(m.LaThuMuc ? "text-yellow" : "text-secondary")" />
+                                <span style="overflow-wrap:anywhere">@m.Ten</span>
+                            </button>
+                        </Td>
+                        @if (DangTim)
+                        {
+                            <Td>
+                                <a href="luu-tru@(m.ThuMucChaId is { } cha ? $"?thu_muc={cha}" : "")" class="text-secondary" @onclick="() => Den(m.ThuMucChaId)" @onclick:preventDefault="true">@m.NoiChua</a>
+                            </Td>
+                        }
+                        <Td Class="text-nowrap">@(m.LaThuMuc ? "—" : KichThuocDep(m.KichThuoc))</Td>
+                        <Td>@Format.Gach(m.TenNguoiTao)</Td>
+                        <Td Class="text-nowrap">@Format.NgayGio(m.CreatedAt)</Td>
+                        <Td Class="cot-thao-tac">
+                            <div class="btn-list justify-content-end flex-nowrap">
+                                @if (!m.LaThuMuc)
+                                {
+                                    @if (XemDuoc(m))
+                                    {
+                                        <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary" title="Xem trước" aria-label="Xem trước" @onclick="() => XemTruoc(m)"><Icon Name="xem" /></button>
+                                    }
+                                    <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary" title="Tải xuống" aria-label="Tải xuống" @onclick="() => TaiXuong(m)"><Icon Name="tai_xuong" /></button>
+                                }
+                                <NutIcon Loai="sua" Title="Đổi tên" OnClick="() => MoDoiTen(m)" />
+                                <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary" title="Chuyển tới thư mục khác" aria-label="Chuyển tới thư mục khác" @onclick="() => MoDiChuyen(m)"><Icon Name="di_chuyen" /></button>
+                                <NutIcon Loai="xoa" Title="Chuyển vào thùng rác" OnClick="() => Xoa(m)" />
+                            </div>
+                        </Td>
+                    </tr>
+                }
+            </ChildContent>
+        </Table>
+        @if (_muc.Count >= 500)
+        {
+            <div class="small text-secondary mt-2">Chỉ hiện 500 mục đầu tiên.</div>
+        }
+    }
+
+    @* Tạo thư mục / đổi tên dùng chung một hộp nhập tên. *@
+    <Modal Open="_moTen" OnClose="() => _moTen = false" Title="@(_doiTen is null ? "Thư mục mới" : _doiTen.LaThuMuc ? "Đổi tên thư mục" : "Đổi tên file")">
+        <Footer>
+            <Button Variant="secondary" OnClick="() => _moTen = false">Hủy</Button>
+            <Button OnClick="LuuTen" Disabled="@(_luu || string.IsNullOrWhiteSpace(_ten))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+        </Footer>
+        <ChildContent>
+            <form @onsubmit="LuuTen" @onsubmit:preventDefault="true">
+                <Input Label="Tên *" @bind-Value="_ten" AutoFocus="true" />
+            </form>
+            @if (!string.IsNullOrEmpty(_loiModal))
+            {
+                <div class="mt-2"><ErrorText Text="@_loiModal" /></div>
+            }
+        </ChildContent>
+    </Modal>
+
+    <Modal Open="_diChuyen is not null" OnClose="() => _diChuyen = null" Title="@($"Chuyển “{_diChuyen?.Ten}” tới")">
+        <Footer>
+            <Button Variant="secondary" OnClick="() => _diChuyen = null">Hủy</Button>
+            <Button OnClick="LuuDiChuyen" Disabled="@(_luu || _dsThuMuc is null)">@(_luu ? "Đang chuyển..." : "Chuyển")</Button>
+        </Footer>
+        <ChildContent>
+            @if (_dsThuMuc is null)
+            {
+                <Spinner />
+            }
+            else
+            {
+                <Select Label="Thư mục đích" @bind-Value="_dich">
+                    <option value="">Kho lưu trữ (thư mục gốc)</option>
+                    @foreach (var t in ThuMucChuyenDuoc)
+                    {
+                        <option @key="t.Id" value="@t.Id">@t.DuongDan</option>
+                    }
+                </Select>
+            }
+            @if (!string.IsNullOrEmpty(_loiModal))
+            {
+                <div class="mt-2"><ErrorText Text="@_loiModal" /></div>
+            }
+        </ChildContent>
+    </Modal>
+
+    <Modal Open="_xem is not null" OnClose="DongXem" Title="@(_xem?.Ten ?? "")" Size="xl">
+        <Footer>
+            <Button Variant="secondary" OnClick="DongXem">Đóng</Button>
+            @if (_xem is { } x)
+            {
+                <Button OnClick="() => TaiXuong(x)"><Icon Name="tai_xuong" /> Tải xuống</Button>
+            }
+        </Footer>
+        <ChildContent>
+            @if (_urlXem is null)
+            {
+                <Spinner />
+            }
+            else if (_xem?.LoaiNoiDung == "application/pdf")
+            {
+                <iframe src="@_urlXem" title="@_xem.Ten" style="width:100%;height:65vh;border:0"></iframe>
+            }
+            else
+            {
+                <div class="text-center"><img src="@_urlXem" alt="@_xem?.Ten" style="max-width:100%;max-height:65vh" /></div>
+            }
+        </ChildContent>
+    </Modal>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "thu_muc")] public string? ThuMuc { get; set; }
+    [SupplyParameterFromQuery(Name = "thung_rac")] public string? ThungRacQ { get; set; }
+
+    private bool ThungRac => ThungRacQ == "1";
+    private bool DangTim => _tim.Trim() != "";
+
+    private bool _duocDung;
+    private bool _loading = true;
+    private string _loi = "";
+    private string _thongBao = "";
+    private string _tim = "";
+    private CancellationTokenSource? _hoanTim;
+    private List<MucDuongDan> _duongDan = [];
+    private List<MucLuuTru> _muc = [];
+    private List<MucLuuTru> _thungRac = [];
+    private long _toiDa = 1024L * 1024 * 1024;
+
+    private bool _dangKeo;
+    private bool _dangTaiLen;
+    private int _daTai;
+    private int _tongTai;
+    private string _tenDangTai = "";
+    private int _phanTram;
+
+    private sealed record KetQuaGoiJs(int Status, string? Body);
+    private sealed record MaTaiXuong(string? Ma);
+
+    /// <summary>JS báo tiến độ tải lên của file đang gửi.</summary>
+    [JSInvokable]
+    public void TienDoTaiLen(long daGui, long tong)
+    {
+        var p = tong > 0 ? (int)(daGui * 100 / tong) : 0;
+        if (p == _phanTram) return;
+        _phanTram = p;
+        StateHasChanged();
+    }
+
+    private bool _moTen;
+    private bool _canFocus;
+    private MucLuuTru? _doiTen;
+    private string _ten = "";
+    private string _loiModal = "";
+    private bool _luu;
+
+    private MucLuuTru? _diChuyen;
+    private List<ThuMucChon>? _dsThuMuc;
+    private string _dich = "";
+
+    private MucLuuTru? _xem;
+    private string? _urlXem;
+    private IJSObjectReference? _js;
+
+    private Guid? ThuMucHienTai => Guid.TryParse(ThuMuc, out var g) ? g : null;
+
+    protected override void OnInitialized()
+    {
+        _duocDung = Auth.CoVaiTro(Roles.Admin);
+        if (!_duocDung) Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+    }
+
+    protected override Task OnParametersSetAsync() => _duocDung ? Tai() : Task.CompletedTask;
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            if (ThungRac)
+            {
+                _thungRac = (await Api.Get<List<MucLuuTru>>("/luu-tru/thung-rac")).Data ?? [];
+            }
+            else
+            {
+                var kq = (await Api.Get<ThuMucLuuTru>("/luu-tru" + ApiClient.Qs(("thu_muc_id", DangTim ? null : ThuMucHienTai), ("tim", _tim.Trim())))).Data;
+                _muc = kq?.Muc ?? [];
+                _duongDan = kq?.DuongDan ?? [];
+                if (kq?.ToiDaMoiFile > 0) _toiDa = kq.ToiDaMoiFile;
+            }
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được kho lưu trữ.";
+            _muc = [];
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private void Den(Guid? thuMucId)
+    {
+        _tim = "";
+        _thongBao = "";
+        Nav.NavigateTo(thuMucId is { } id ? $"luu-tru?thu_muc={id}" : "luu-tru");
+    }
+
+    private void MoThungRac()
+    {
+        _tim = "";
+        _thongBao = "";
+        Nav.NavigateTo("luu-tru?thung_rac=1");
+    }
+
+    /// <summary>Tìm sau khi ngừng gõ 300ms.</summary>
+    private async Task GoTim(ChangeEventArgs e)
+    {
+        _tim = e.Value?.ToString() ?? "";
+        _hoanTim?.Cancel();
+        var cts = _hoanTim = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(300, cts.Token);
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+        await Tai();
+    }
+
+    private async Task ChonFile(InputFileChangeEventArgs e)
+    {
+        _dangKeo = false;
+        _loi = _thongBao = "";
+        IReadOnlyList<IBrowserFile> files;
+        try
+        {
+            files = e.GetMultipleFiles(100);
+        }
+        catch (InvalidOperationException)
+        {
+            _loi = "Chỉ tải lên tối đa 100 file một lần.";
+            return;
+        }
+
+        var loi = new List<string>();
+        var thuMucId = DangTim ? null : ThuMucHienTai;
+        _dangTaiLen = true;
+        _tongTai = files.Count;
+        _daTai = 0;
+        var url = Api.DiaChi("/luu-tru/tai-len" + ApiClient.Qs(("thu_muc_id", thuMucId)));
+        using var dotnet = DotNetObjectReference.Create(this);
+        for (var i = 0; i < files.Count; i++)
+        {
+            if (_daHuy) return;   // đã rời trang: dừng, không tải tiếp
+            var f = files[i];
+            _tenDangTai = f.Name;
+            _phanTram = 0;
+            _daTai++;
+            StateHasChanged();
+            if (f.Size > _toiDa)
+            {
+                loi.Add($"{f.Name}: vượt quá {KichThuocDep(_toiDa)}");
+                continue;
+            }
+            try
+            {
+                // Trình duyệt tự gửi file (đọc thẳng từ đĩa), nên file lớn không phải nạp vào bộ nhớ của trang.
+                // Không đặt hạn chờ phía .NET: XHR luôn kết thúc (onload/onerror/onabort), file lớn trên mạng chậm có thể mất hàng giờ.
+                var kq = await (await Js()).InvokeAsync<KetQuaGoiJs>("taiLen", Timeout.InfiniteTimeSpan, "luu-tru-chon-file", i, url, await Api.Token(), dotnet);
+                if (_daHuy) return;
+                if (kq.Status is < 200 or >= 300) await Api.BaoLoiTuJs(kq.Status, kq.Body ?? "");
+            }
+            catch (Exception ex) when (ex is ObjectDisposedException or JSDisconnectedException)
+            {
+                return;   // trang đã đóng giữa chừng
+            }
+            catch (Exception ex) when (ApiClient.LaLoiGoi(ex) || ex is IOException or JSException)
+            {
+                loi.Add($"{f.Name}: {(ex is ApiError ? ex.Message : "lỗi khi tải lên")}");
+            }
+        }
+        if (_daHuy) return;
+        _dangTaiLen = false;
+        var thanhCong = files.Count - loi.Count;
+        if (thanhCong > 0) _thongBao = $"Đã tải lên {thanhCong} file.";
+        if (loi.Count > 0) _loi = "Không tải lên được:\n" + string.Join("\n", loi);
+        await Tai();
+    }
+
+    private void MoTaoThuMuc()
+    {
+        _doiTen = null;
+        _ten = _loiModal = "";
+        _moTen = _canFocus = true;
+    }
+
+    private void MoDoiTen(MucLuuTru m)
+    {
+        _doiTen = m;
+        _ten = m.Ten;
+        _loiModal = "";
+        _moTen = _canFocus = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_canFocus || !_moTen) return;
+        _canFocus = false;
+        try { await (await Js()).InvokeVoidAsync("focusOTen"); }
+        catch (JSException) { }
+    }
+
+    private async Task LuuTen()
+    {
+        if (_luu || string.IsNullOrWhiteSpace(_ten)) return;
+        _loiModal = "";
+        _luu = true;
+        try
+        {
+            if (_doiTen is { } m) await Api.Put($"/luu-tru/{m.Id}/doi-ten", new DoiTenInput { Ten = _ten });
+            else await Api.Post("/luu-tru/thu-muc", new TaoThuMucInput { Ten = _ten, ThuMucChaId = ThuMucHienTai });
+            _moTen = false;
+            _thongBao = _doiTen is null ? $"Đã tạo thư mục “{_ten.Trim()}”." : "Đã đổi tên.";
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiModal = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+
+    private async Task MoDiChuyen(MucLuuTru m)
+    {
+        _diChuyen = m;
+        _dich = m.ThuMucChaId?.ToString() ?? "";
+        _loiModal = "";
+        _dsThuMuc = null;
+        try
+        {
+            _dsThuMuc = (await Api.Get<List<ThuMucChon>>("/luu-tru/thu-muc")).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiModal = e is ApiError ? e.Message : "Không tải được danh sách thư mục.";
+            _dsThuMuc = [];
+        }
+    }
+
+    /// <summary>Bỏ chính thư mục đang chuyển và các thư mục con của nó.</summary>
+    private IEnumerable<ThuMucChon> ThuMucChuyenDuoc
+    {
+        get
+        {
+            if (_dsThuMuc is null || _diChuyen is null) return [];
+            if (!_diChuyen.LaThuMuc) return _dsThuMuc;
+            var cuaNo = _dsThuMuc.FirstOrDefault(t => t.Id == _diChuyen.Id)?.DuongDan;
+            return _dsThuMuc.Where(t => t.Id != _diChuyen.Id && (cuaNo is null || !t.DuongDan.StartsWith(cuaNo + " / ")));
+        }
+    }
+
+    private async Task LuuDiChuyen()
+    {
+        if (_diChuyen is not { } m) return;
+        _loiModal = "";
+        _luu = true;
+        try
+        {
+            await Api.Put($"/luu-tru/{m.Id}/di-chuyen", new DiChuyenInput { ThuMucChaId = Guid.TryParse(_dich, out var g) ? g : null });
+            var noi = _dich == "" ? "Kho lưu trữ" : _dsThuMuc?.FirstOrDefault(t => t.Id.ToString() == _dich)?.DuongDan;
+            _thongBao = $"Đã chuyển “{m.Ten}” tới {noi}.";
+            _diChuyen = null;
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiModal = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+
+    private async Task Xoa(MucLuuTru m)
+    {
+        var hoi = m.LaThuMuc ? $"Chuyển thư mục “{m.Ten}” và mọi thứ bên trong vào thùng rác?" : $"Chuyển file “{m.Ten}” vào thùng rác?";
+        if (!await JS.InvokeAsync<bool>("confirm", hoi)) return;
+        await ThucHien(() => Api.Del($"/luu-tru/{m.Id}"), $"Đã chuyển “{m.Ten}” vào thùng rác.");
+    }
+
+    private Task KhoiPhuc(MucLuuTru m) => ThucHien(() => Api.Post($"/luu-tru/{m.Id}/khoi-phuc"), $"Đã khôi phục “{m.Ten}”.");
+
+    private async Task XoaVinhVien(MucLuuTru m)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa vĩnh viễn “{m.Ten}”{(m.LaThuMuc ? " và mọi thứ bên trong" : "")}? Không thể hoàn tác.")) return;
+        await ThucHien(() => Api.Del($"/luu-tru/{m.Id}/vinh-vien"), $"Đã xóa vĩnh viễn “{m.Ten}”.");
+    }
+
+    private async Task ThucHien(Func<Task> lam, string xong)
+    {
+        _loi = _thongBao = "";
+        try
+        {
+            await lam();
+            _thongBao = xong;
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+    }
+
+    private Task Mo(MucLuuTru m)
+    {
+        if (m.LaThuMuc)
+        {
+            Den(m.Id);
+            return Task.CompletedTask;
+        }
+        return XemDuoc(m) ? XemTruoc(m) : TaiXuong(m);
+    }
+
+    private async Task<IJSObjectReference> Js() =>
+        _js ??= await JS.InvokeAsync<IJSObjectReference>("import", "./_content/CodeDream.Ui/js/luuTru.js");
+
+    private async Task TaiXuong(MucLuuTru m)
+    {
+        _loi = "";
+        try
+        {
+            // Xin mã tạm thời rồi để trình duyệt tự tải: file lớn không phải đi qua bộ nhớ của trang.
+            var r = await Api.Post<MaTaiXuong>($"/luu-tru/{m.Id}/ma-tai-xuong");
+            if (r.Data?.Ma is not { Length: > 0 } ma) throw new ApiError(500, "Không tạo được link tải xuống.");
+            await (await Js()).InvokeVoidAsync("moLink", Api.DiaChi($"/luu-tru/tai/{ma}"));
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e) || e is JSException)
+        {
+            _loi = e is ApiError ? e.Message : "Không tải xuống được file.";
+        }
+    }
+
+    private async Task XemTruoc(MucLuuTru m)
+    {
+        await DongXem();
+        _xem = m;
+        StateHasChanged();
+        try
+        {
+            using var res = await Api.GetFile($"/luu-tru/{m.Id}/tai-xuong");
+            using var luong = new DotNetStreamReference(await res.Content.ReadAsStreamAsync());
+            var url = await (await Js()).InvokeAsync<string>("taoUrlXem", luong, m.LoaiNoiDung);
+            if (_xem == m) _urlXem = url;
+            else await (await Js()).InvokeVoidAsync("huyUrl", url);
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e) || e is JSException)
+        {
+            _xem = null;
+            _loi = e is ApiError ? e.Message : "Không xem trước được file.";
+        }
+    }
+
+    private async Task DongXem()
+    {
+        _xem = null;
+        if (_urlXem is { } url)
+        {
+            _urlXem = null;
+            try { await (await Js()).InvokeVoidAsync("huyUrl", url); }
+            catch (JSException) { }
+        }
+    }
+
+    private static readonly HashSet<string> AnhXemDuoc = ["image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp", "image/svg+xml"];
+
+    /// <summary>Xem trước nạp cả file vào bộ nhớ trang, nên chỉ dành cho ảnh/PDF không quá lớn; file lớn hơn thì tải xuống.</summary>
+    private const long XemTruocToiDa = 50L * 1024 * 1024;
+
+    private static bool XemDuoc(MucLuuTru m) =>
+        !m.LaThuMuc && m.KichThuoc <= XemTruocToiDa && (m.LoaiNoiDung == "application/pdf" || AnhXemDuoc.Contains(m.LoaiNoiDung ?? ""));
+
+    private static string BieuTuong(MucLuuTru m) =>
+        m.LaThuMuc ? "luutru" : (m.LoaiNoiDung ?? "").StartsWith("image/") ? "anh" : "file";
+
+    private static string KichThuocDep(long b)
+    {
+        const double K = 1024;
+        if (b < K) return $"{b} B";
+        if (b < K * K) return $"{b / K:0.#} KB";
+        if (b < K * K * K) return $"{b / K / K:0.#} MB";
+        return $"{b / K / K / K:0.##} GB";
+    }
+
+    private bool _daHuy;
+
+    public async ValueTask DisposeAsync()
+    {
+        _daHuy = true;
+        _hoanTim?.Cancel();
+        if (_js is null) return;
+        try
+        {
+            if (_urlXem is { } url) await _js.InvokeVoidAsync("huyUrl", url);
+            await _js.DisposeAsync();
+            _js = null;
+        }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
+    }
+}

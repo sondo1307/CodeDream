@@ -42,6 +42,7 @@ public static class NhanNhatKy
         ["bac_giao_vien"] = "Bậc giáo viên", ["co_so"] = "Cơ sở", ["loi_giam_sat"] = "Lỗi giám sát",
         ["don_xin_nghi_gv"] = "Đơn nghỉ GV", ["don_xin_nghi_gv_buoi"] = "Buổi nghỉ GV", ["phan_hoi_luong_lich_su"] = "Phản hồi lương",
         ["danh_gia_buoi"] = "Đánh giá buổi", ["cau_hinh"] = "Cấu hình",
+        ["tep_luu_tru"] = "Lưu trữ file",
     };
 
     public static readonly Dictionary<string, string> Cot = new()

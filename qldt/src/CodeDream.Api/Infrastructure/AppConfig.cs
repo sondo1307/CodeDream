@@ -20,6 +20,12 @@ public class AppConfig
     /// <summary>Địa chỉ công khai của API (vd https://api.codedream.vn) cho callback/webhook Zalo; trống = lấy theo request.</summary>
     public string PublicApiUrl { get; private init; } = "";
 
+    /// <summary>Thư mục chứa nội dung file của kho lưu trữ (LUU_TRU_DIR), mặc định du-lieu/luu-tru dưới thư mục chạy API.</summary>
+    public string LuuTruDir { get; private init; } = "";
+
+    /// <summary>Dung lượng tối đa mỗi file tải lên (LUU_TRU_TOI_DA_MB, mặc định 1024 MB = 1 GB).</summary>
+    public long LuuTruToiDaByte { get; private init; } = 1024L * 1024 * 1024;
+
     public bool IsProduction => AppEnv == "production";
 
     /// <summary>Đọc file .env (nếu có) rồi trả về cấu hình. Production dùng biến môi trường thật.</summary>
@@ -40,6 +46,8 @@ public class AppConfig
             JwtExpireHours = int.TryParse(Environment.GetEnvironmentVariable("JWT_EXPIRE_HOURS"), out var h) ? h : 24,
             CorsOrigins = Env("CORS_ORIGINS", "*"),
             PublicApiUrl = Env("PUBLIC_API_URL", "").TrimEnd('/'),
+            LuuTruDir = Path.GetFullPath(Env("LUU_TRU_DIR", Path.Combine("du-lieu", "luu-tru"))),
+            LuuTruToiDaByte = (long.TryParse(Environment.GetEnvironmentVariable("LUU_TRU_TOI_DA_MB"), out var mb) && mb > 0 ? mb : 1024) * 1024 * 1024,
         };
         if (cfg.IsProduction && cfg.JwtSecret == SecretMacDinh)
             throw new InvalidOperationException("Phải đặt JWT_SECRET riêng khi chạy production");

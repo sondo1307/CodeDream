@@ -31,5 +31,6 @@ public static class Routes
         api.MapNhatKy();
         api.MapLichTrong();
         api.MapZalo();
+        api.MapLuuTru();
     }
 }

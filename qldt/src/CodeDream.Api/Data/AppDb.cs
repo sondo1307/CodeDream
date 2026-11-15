@@ -44,6 +44,7 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
     public DbSet<DonXinNghiGvBuoi> DonXinNghiGvBuois => Set<DonXinNghiGvBuoi>();
     public DbSet<NhatKyThaoTac> NhatKyThaoTacs => Set<NhatKyThaoTac>();
     public DbSet<ZaloTinNhan> ZaloTinNhans => Set<ZaloTinNhan>();
+    public DbSet<TepLuuTru> TepLuuTrus => Set<TepLuuTru>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder b)
     {
@@ -428,6 +429,18 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.Ma).HasMaxLength(100);
             e.Property(x => x.GiaTri).HasColumnType("text");
             e.HasIndex(x => x.Ma).IsUnique().HasFilter("deleted_at IS NULL");
+        });
+
+        Entity<TepLuuTru>(m, "tep_luu_tru", e =>
+        {
+            e.Property(x => x.Ten).HasMaxLength(255);
+            e.Property(x => x.TenKhongDau).HasMaxLength(255);
+            e.Property(x => x.LoaiNoiDung).HasMaxLength(150);
+            e.Property(x => x.KhoaLuu).HasMaxLength(100);
+            e.HasIndex(x => x.ThuMucChaId);
+            e.HasIndex(x => x.XoaTheoId);
+            e.HasOne<TepLuuTru>().WithMany().HasForeignKey(x => x.ThuMucChaId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiTaoId);
         });
 
         // Tên cột & chỉ mục snake_case theo quy ước lược đồ sẵn có.

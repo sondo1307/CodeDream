@@ -38,6 +38,34 @@ public class ApiClient(HttpClient http, ITokenStore tokens)
     public Task Put(string path, object? body = null) => Send<JsonElement>(HttpMethod.Put, path, body);
     public Task Del(string path, object? body = null) => Send<JsonElement>(HttpMethod.Delete, path, body);
 
+    /// <summary>Gửi nội dung tự dựng (vd multipart tải file lên).</summary>
+    public Task<ApiResponse<T>> PostNoiDung<T>(string path, HttpContent noiDung) => Send<T>(HttpMethod.Post, path, noiDung);
+
+    /// <summary>Địa chỉ tuyệt đối của một đường dẫn API (dùng khi trình duyệt tự gọi: tải file lớn lên/xuống).</summary>
+    public string DiaChi(string path) => new Uri(http.BaseAddress!, path.TrimStart('/')).ToString();
+
+    /// <summary>Token đăng nhập hiện tại, để JS tự gửi request kèm header Authorization.</summary>
+    public ValueTask<string?> Token() => tokens.Get();
+
+    /// <summary>JS gọi API thất bại: báo như lỗi API thường (401 thì đăng xuất).</summary>
+    public async Task BaoLoiTuJs(int status, string raw)
+    {
+        using var res = new HttpResponseMessage((System.Net.HttpStatusCode)status);
+        await NemLoi(res, raw);
+    }
+
+    /// <summary>Tải nội dung nhị phân (vd file trong kho lưu trữ). Người gọi phải Dispose response.</summary>
+    public async Task<HttpResponseMessage> GetFile(string path)
+    {
+        var req = new HttpRequestMessage(HttpMethod.Get, path.TrimStart('/'));
+        var token = await tokens.Get();
+        if (!string.IsNullOrEmpty(token)) req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        var res = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead);
+        if (res.IsSuccessStatusCode) return res;
+        using (res) await NemLoi(res, await res.Content.ReadAsStringAsync());
+        throw new InvalidOperationException(); // NemLoi luôn ném lỗi.
+    }
+
     /// <summary>Dựng query string, bỏ qua tham số rỗng.</summary>
     public static string Qs(params (string Key, object? Value)[] ps)
     {
@@ -51,25 +79,29 @@ public class ApiClient(HttpClient http, ITokenStore tokens)
         using var req = new HttpRequestMessage(method, path.TrimStart('/'));
         var token = await tokens.Get();
         if (!string.IsNullOrEmpty(token)) req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        if (body is not null) req.Content = JsonContent.Create(body, body.GetType(), options: Json.Options);
+        if (body is HttpContent noiDung) req.Content = noiDung;
+        else if (body is not null) req.Content = JsonContent.Create(body, body.GetType(), options: Json.Options);
 
         using var res = await http.SendAsync(req);
         var raw = await res.Content.ReadAsStringAsync();
 
-        if (!res.IsSuccessStatusCode)
-        {
-            string? message = null;
-            try { message = JsonSerializer.Deserialize<ApiResponse<JsonElement>>(raw, Json.Options)?.Message; }
-            catch (JsonException) { /* phản hồi không phải JSON */ }
-
-            if ((int)res.StatusCode == 401)
-            {
-                await tokens.Clear();
-                Unauthorized?.Invoke();
-            }
-            throw new ApiError((int)res.StatusCode, message ?? $"Lỗi {(int)res.StatusCode}");
-        }
+        if (!res.IsSuccessStatusCode) await NemLoi(res, raw);
         return JsonSerializer.Deserialize<ApiResponse<T>>(raw, Json.Options) ?? new ApiResponse<T> { Success = true };
+    }
+
+    /// <summary>Đọc thông báo lỗi trong phản hồi rồi ném ApiError; 401 thì xóa token.</summary>
+    private async Task NemLoi(HttpResponseMessage res, string raw)
+    {
+        string? message = null;
+        try { message = JsonSerializer.Deserialize<ApiResponse<JsonElement>>(raw, Json.Options)?.Message; }
+        catch (JsonException) { /* phản hồi không phải JSON */ }
+
+        if ((int)res.StatusCode == 401)
+        {
+            await tokens.Clear();
+            Unauthorized?.Invoke();
+        }
+        throw new ApiError((int)res.StatusCode, message ?? $"Lỗi {(int)res.StatusCode}");
     }
 }
 
