@@ -207,7 +207,7 @@ async function taiLop() {
     <details class="lop" ${ds.length <= 2 ? "open" : ""}>
       <summary>${escapeHtml(l.ten)} <span class="huy-hieu">${l.hocVien?.length ?? 0} HS</span>
         <span class="phu-nho">${escapeHtml([l.khoaHoc, l.giaoVien && "GV " + l.giaoVien.hoTen].filter(Boolean).join(" · "))}</span></summary>
-      ${(l.hocVien ?? []).length ? `<div class="hv"><button class="nut phu nho" data-in-lop="${l.id}">🖨 In tài khoản cả lớp</button></div>` : ""}
+      ${(l.hocVien ?? []).length ? `<div class="hv"><button class="nut nho" data-tien-do="${l.id}">📊 Tiến độ làm bài</button><button class="nut phu nho" data-in-lop="${l.id}">🖨 In tài khoản</button></div>` : ""}
       ${(l.hocVien ?? []).map(h => `
         <div class="hv"><span class="ten">${escapeHtml(h.hoTen)}</span>
           ${h.taiKhoanHocCode ? `<span class="co-tk"><code>${escapeHtml(h.taiKhoanHocCode)}</code>${h.matKhauHocCode ? ` · MK <code>${escapeHtml(h.matKhauHocCode)}</code>` : ""}</span>`
@@ -215,8 +215,176 @@ async function taiLop() {
         </div>`).join("") || `<p class="trong" style="padding:0 12px">Lớp chưa có học viên.</p>`}
     </details>`).join("");
   $("ds-lop").querySelectorAll("[data-in-lop]").forEach(b => b.onclick = () => inTaiKhoan(ds.find(l => l.id === b.dataset.inLop)));
+  $("ds-lop").querySelectorAll("[data-tien-do]").forEach(b => b.onclick = () => moTienDo(b.dataset.tienDo));
 }
 $("tai-lai-lop").onclick = taiLop;
+
+// ---------- Tiến độ làm bài của lớp ----------
+// Mọi lần "Nộp" của học sinh được máy chủ chấm và lưu; thầy cô xem theo học viên hoặc theo bài, bấm vào để xem từng lần nộp kèm code.
+let baiHoc = null;   // { bai: Map(id -> bài), chuong: [...] } tải một lần
+const layBaiHoc = async () => {
+  if (!baiHoc) {
+    const [bai, chuong] = await Promise.all([layJson("/api/bai-hoc"), layJson("/api/chuong")]);
+    baiHoc = { bai: new Map(bai.map(b => [b.id, b])), chuong: chuong.sort((a, b) => a.thuTu - b.thuTu) };
+  }
+  return baiHoc;
+};
+// td.xem: "hv" (cả lớp theo học viên) | "bai" (cả lớp theo bài) | "mot-hv" | "mot-bai" | "nop" (các lần nộp một bài của một em)
+let td = null;
+const NHAN_TT = { dung: `<span class="tt-td dung">✓ Đúng</span>`, sai: `<span class="tt-td sai">✗ Chưa đúng</span>`, chua: `<span class="tt-td chua">Chưa làm</span>` };
+const BAY_NGAY = 7 * 24 * 3600 * 1000;
+const tenBai = id => baiHoc?.bai.get(id)?.tieuDe ?? id;
+const tenChuong = id => baiHoc?.chuong.find(c => c.id === id)?.ten ?? "";
+const hoatDong = iso => iso ? `<span class="${Date.now() - new Date(iso) > BAY_NGAY ? "cu" : ""}" title="${new Date(iso).toLocaleString("vi-VN")}">${thoiGian(iso)}</span>` : `<span class="cu">chưa nộp bài nào</span>`;
+
+async function moTienDo(lopId, giuXem = false) {
+  dangXem = null;
+  history.replaceState(null, "", location.pathname);
+  clearTimeout(henGio);
+  document.querySelectorAll(".the-cau.chon").forEach(x => x.classList.remove("chon"));
+  if (!giuXem) $("chi-tiet").innerHTML = `<p class="trong">Đang tải tiến độ của lớp…</p>`;
+  try {
+    const [lop] = await Promise.all([layJson(`/api/thay-co/lop/${encodeURIComponent(lopId)}/tien-do`), layBaiHoc()]);
+    if (dangXem) return;   // thầy cô đã mở một câu hỏi trong lúc chờ
+    td = giuXem && td?.lop.lopId === lop.lopId ? { ...td, lop } : { lop, xem: "hv", hv: null, bai: null, nopChon: 0 };
+    veTienDo();
+  } catch (e) { if (!dangXem) $("chi-tiet").innerHTML = `<p class="tin he-thong">${escapeHtml(e.message)}</p>`; }
+}
+
+function veTienDo() {
+  soanCu?.ed?.dispose(); soanCu = null;
+  const { lop } = td;
+  const theo = td.xem === "bai" || td.xem === "mot-bai" ? "bai" : "hv";
+  let than = "";
+  if (td.xem === "hv") than = veCaLopTheoHv(lop);
+  else if (td.xem === "bai") than = veCaLopTheoBai(lop);
+  else if (td.xem === "mot-hv") than = veMotHv(lop);
+  else if (td.xem === "mot-bai") than = veMotBai(lop);
+  else if (td.xem === "nop") than = `<p class="trong">Đang tải các lần nộp…</p>`;
+  $("chi-tiet").innerHTML = `
+    <div class="dau-cau"><h2>📊 Tiến độ · ${escapeHtml(lop.ten)}</h2>
+      <div class="phai">
+        <button class="nut nho ${theo === "hv" ? "" : "phu"}" data-td-xem="hv">Theo học viên</button>
+        <button class="nut nho ${theo === "bai" ? "" : "phu"}" data-td-xem="bai">Theo bài</button>
+        <button class="nut phu nho" id="td-tai-lai" title="Tải lại">↻</button>
+      </div></div>
+    <div id="td-than">${than}</div>`;
+  $("td-tai-lai").onclick = () => moTienDo(lop.lopId, true);
+  $("chi-tiet").onclick = e => {
+    const b = e.target.closest("[data-td-xem],[data-td-hv],[data-td-bai],[data-td-nop],[data-td-lan]");
+    if (!b || !td) return;
+    if (b.dataset.tdXem) { td.xem = b.dataset.tdXem; td.hv = td.bai = null; }
+    else if (b.dataset.tdHv) { td.xem = "mot-hv"; td.hv = b.dataset.tdHv; }
+    else if (b.dataset.tdBai) { td.xem = "mot-bai"; td.bai = b.dataset.tdBai; }
+    else if (b.dataset.tdNop) { const [hv, bai] = b.dataset.tdNop.split("|"); td.truoc = td.xem; td.xem = "nop"; td.hv = hv; td.bai = bai; td.nopChon = 0; }
+    else if (b.dataset.tdLan) { td.nopChon = +b.dataset.tdLan; veCacLanNop(); return; }
+    veTienDo();
+  };
+  if (td.xem === "nop") taiCacLanNop();
+}
+
+function veCaLopTheoHv(lop) {
+  const ds = lop.hocVien;
+  if (!ds.length) return `<p class="trong">Lớp chưa có học viên.</p>`;
+  const tuanNay = ds.filter(h => h.lanCuoi && Date.now() - new Date(h.lanCuoi) <= BAY_NGAY).length;
+  return `<p class="trong">${tuanNay}/${ds.length} em có nộp bài trong 7 ngày qua. Bấm vào một em để xem chi tiết.</p>
+    <table class="ds-nop bang-td"><thead><tr><th>#</th><th>Học sinh</th><th>Đã đúng</th><th>Chưa đúng</th><th>Lần nộp</th><th>Nộp gần nhất</th></tr></thead>
+    <tbody>${ds.map((h, i) => `<tr ${h.userId ? `class="bam" data-td-hv="${h.userId}"` : ""}>
+      <td>${i + 1}</td><td>${escapeHtml(h.hoTen)}${h.userId ? "" : ` <span class="trong">(chưa có tài khoản)</span>`}</td>
+      <td><b class="so-dung">${h.soDung}</b></td><td>${h.soSai ? `<span class="so-sai">${h.soSai}</span>` : "0"}</td>
+      <td>${h.soLanNop}</td><td>${hoatDong(h.lanCuoi)}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function thongKeBai(lop) {
+  const m = new Map();
+  for (const h of lop.hocVien) for (const [id, b] of Object.entries(h.bai ?? {})) {
+    const x = m.get(id) ?? { id, dung: 0, sai: 0, lanCuoi: null };
+    x[b.trangThai === "dung" ? "dung" : "sai"]++;
+    if (!x.lanCuoi || b.lanCuoi > x.lanCuoi) x.lanCuoi = b.lanCuoi;
+    m.set(id, x);
+  }
+  return [...m.values()].sort((a, b) => (b.lanCuoi ?? "").localeCompare(a.lanCuoi ?? ""));
+}
+
+function veCaLopTheoBai(lop) {
+  const ds = thongKeBai(lop), si = lop.hocVien.length;
+  if (!ds.length) return `<p class="trong">Chưa em nào nộp bài.</p>`;
+  return `<p class="trong">${ds.length} bài đã có em nộp, bài có người nộp gần đây nhất ở trên cùng. Bấm vào một bài để xem từng em.</p>
+    <table class="ds-nop bang-td"><thead><tr><th>Bài</th><th>Đúng</th><th>Chưa đúng</th><th>Chưa làm</th><th>Nộp gần nhất</th></tr></thead>
+    <tbody>${ds.map(x => `<tr class="bam" data-td-bai="${escapeHtml(x.id)}">
+      <td>${escapeHtml(tenBai(x.id))}<div class="trong">${escapeHtml(tenChuong(baiHoc.bai.get(x.id)?.chuong))}</div></td>
+      <td><b class="so-dung">${x.dung}</b></td><td>${x.sai ? `<span class="so-sai">${x.sai}</span>` : "0"}</td>
+      <td>${si - x.dung - x.sai}</td><td>${hoatDong(x.lanCuoi)}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function veMotHv(lop) {
+  const h = lop.hocVien.find(x => x.userId === td.hv);
+  if (!h) return `<p class="trong">Không thấy học viên này trong lớp.</p>`;
+  const bai = h.bai ?? {};
+  const theoChuong = new Map();
+  for (const [id, b] of Object.entries(bai)) {
+    const c = baiHoc.bai.get(id)?.chuong ?? "";
+    if (!theoChuong.has(c)) theoChuong.set(c, []);
+    theoChuong.get(c).push({ id, ...b });
+  }
+  const chuong = [...theoChuong.keys()].sort((a, b) =>
+    (baiHoc.chuong.find(c => c.id === a)?.thuTu ?? 1e9) - (baiHoc.chuong.find(c => c.id === b)?.thuTu ?? 1e9));
+  return `<p><button class="nut phu nho" data-td-xem="hv">← Cả lớp</button></p>
+    <h3 class="ten-td">${escapeHtml(h.hoTen)}</h3>
+    <p class="trong">Đúng ${h.soDung} bài · chưa đúng ${h.soSai} bài · ${h.soLanNop} lần nộp · nộp gần nhất: ${hoatDong(h.lanCuoi)}</p>
+    ${chuong.length ? chuong.map(c => {
+      const ds = theoChuong.get(c).sort((a, b) => (baiHoc.bai.get(a.id)?.thuTu ?? 0) - (baiHoc.bai.get(b.id)?.thuTu ?? 0));
+      const tong = baiHoc.chuong.find(x => x.id === c)?.soBai ?? ds.length, dung = ds.filter(x => x.trangThai === "dung").length;
+      return `<details class="khoi-tc" open><summary><b>${escapeHtml(tenChuong(c) || "Bài khác")}</b>
+          <span class="trong"> · đúng ${dung}/${tong} bài</span><span class="thanh-td"><i style="width:${Math.round(100 * dung / Math.max(1, tong))}%"></i></span></summary>
+        <table class="ds-nop bang-td"><tbody>${ds.map(x => `<tr class="bam" data-td-nop="${h.userId}|${escapeHtml(x.id)}">
+          <td>${escapeHtml(tenBai(x.id))}</td><td>${NHAN_TT[x.trangThai]}</td>
+          <td>${x.soLanNop} lần · tốt nhất ${x.totNhat}/${x.tong} test</td><td>${hoatDong(x.lanCuoi)}</td></tr>`).join("")}</tbody></table>
+      </details>`;
+    }).join("") : `<p class="trong">Em chưa nộp bài nào.</p>`}`;
+}
+
+function veMotBai(lop) {
+  const id = td.bai;
+  const ds = lop.hocVien.map(h => ({ h, b: h.bai?.[id] }))
+    .sort((x, y) => (x.b ? 0 : 1) - (y.b ? 0 : 1) || (x.b?.trangThai === "sai" ? 0 : 1) - (y.b?.trangThai === "sai" ? 0 : 1));
+  return `<p><button class="nut phu nho" data-td-xem="bai">← Mọi bài</button></p>
+    <h3 class="ten-td"><a href="/bai.html?id=${encodeURIComponent(id)}" target="_blank">${escapeHtml(tenBai(id))}</a></h3>
+    <p class="trong">${escapeHtml(tenChuong(baiHoc.bai.get(id)?.chuong))}. Em chưa đúng xếp trên cùng; bấm vào để xem các lần nộp.</p>
+    <table class="ds-nop bang-td"><thead><tr><th>Học sinh</th><th>Kết quả</th><th>Lần nộp</th><th>Nộp gần nhất</th></tr></thead>
+    <tbody>${ds.map(({ h, b }) => `<tr ${b && h.userId ? `class="bam" data-td-nop="${h.userId}|${escapeHtml(id)}"` : ""}>
+      <td>${escapeHtml(h.hoTen)}</td><td>${NHAN_TT[b?.trangThai ?? "chua"]}</td>
+      <td>${b ? `${b.soLanNop} lần · tốt nhất ${b.totNhat}/${b.tong} test` : "—"}</td><td>${b ? hoatDong(b.lanCuoi) : "—"}</td></tr>`).join("")}</tbody></table>`;
+}
+
+async function taiCacLanNop() {
+  const { lop, hv, bai } = td;
+  try {
+    td.dsNop = await layJson(`/api/thay-co/lop/${encodeURIComponent(lop.lopId)}/hoc-vien/${encodeURIComponent(hv)}/bai-nop/${encodeURIComponent(bai)}`);
+    if (dangXem || td?.xem !== "nop" || td.hv !== hv || td.bai !== bai) return;
+    veCacLanNop();
+  } catch (e) { if ($("td-than")) $("td-than").innerHTML = `<p class="tin he-thong">${escapeHtml(e.message)}</p>`; }
+}
+
+function veCacLanNop() {
+  const { lop, hv, bai, dsNop = [] } = td;
+  const h = lop.hocVien.find(x => x.userId === hv);
+  const chon = dsNop[td.nopChon] ?? dsNop[0];
+  const quayVe = td.truoc === "mot-bai" ? `data-td-bai="${escapeHtml(bai)}">← ${escapeHtml(tenBai(bai))}` : `data-td-hv="${hv}">← ${escapeHtml(h?.hoTen ?? "Học viên")}`;
+  $("td-than").innerHTML = `<p><button class="nut phu nho" ${quayVe}</button></p>
+    <h3 class="ten-td">${escapeHtml(h?.hoTen ?? "")} · <a href="/bai.html?id=${encodeURIComponent(bai)}" target="_blank">${escapeHtml(tenBai(bai))}</a></h3>
+    ${dsNop.length ? `<p class="trong">${dsNop.length} lần nộp, mới nhất ở đầu. Bấm để xem code của lần đó.</p>
+      <div class="lan-nop">${dsNop.map((n, i) => `<button class="the-lan ${n === chon ? "chon" : ""} ${n.loai === "AC" ? "dung" : "sai"}" data-td-lan="${i}">
+        <b>${escapeHtml(TEN_LOAI[n.loai] ?? n.loai)}</b> ${n.soDung}/${n.tong}<br><span>${thoiGian(n.luc)} · ${escapeHtml(tenNgonNgu(n.ngonNgu))}</span></button>`).join("")}</div>
+      <div class="nhan-o">Code lần nộp ${new Date(chon.luc).toLocaleString("vi-VN")} · ${escapeHtml(tenNgonNgu(chon.ngonNgu))} · ${chon.thoiGianMs} ms</div>
+      <div class="code-hs" id="td-code"></div>`
+      : `<p class="trong">Không có lần nộp nào.</p>`}`;
+  if (!chon) return;
+  const o = $("td-code");
+  o.style.height = Math.min(420, String(chon.code).split("\n").length * 22 + 24) + "px";
+  soanCu?.ed?.dispose(); soanCu = null;
+  taoTrinhSoan(o, { value: chon.code, ngonNgu: chon.ngonNgu, chiDoc: true }).then(t => { soanCu = t; });
+}
 
 // ---------- In danh sách tài khoản của lớp ----------
 // Tài khoản do QLĐT tự cấp khi học viên vào trung tâm; quên mật khẩu thì cấp lại trong hồ sơ học viên bên QLĐT.

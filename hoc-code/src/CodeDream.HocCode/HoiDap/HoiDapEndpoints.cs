@@ -117,6 +117,14 @@ public static class HoiDapEndpoints
         tc.MapGet("/lop", (HttpContext ctx, HoiDapService svc) =>
             Chay(ctx, async nd => await svc.LopCuaThayCoAsync(nd, ctx.RequestAborted)));
 
+        // Theo dõi làm bài: tổng hợp cả lớp, và lịch sử nộp (kèm code) một bài của một em.
+        tc.MapGet("/lop/{lopId:guid}/tien-do", (Guid lopId, HttpContext ctx, CodeDream.HocCode.TienDo.TienDoLopService svc) =>
+            Chay(ctx, async nd => await svc.LopAsync(nd, lopId, ctx.RequestAborted)));
+
+        tc.MapGet("/lop/{lopId:guid}/hoc-vien/{userId:guid}/bai-nop/{baiId}",
+            (Guid lopId, Guid userId, string baiId, HttpContext ctx, CodeDream.HocCode.TienDo.TienDoLopService svc) =>
+            Chay(ctx, async nd => await svc.LichSuAsync(nd, lopId, userId, baiId, ctx.RequestAborted)));
+
     }
 
     /// <summary>Bản rút gọn cho danh sách: không kèm code và toàn bộ tin nhắn.</summary>

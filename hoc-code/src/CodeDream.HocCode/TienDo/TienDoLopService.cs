@@ -1,0 +1,52 @@
+using CodeDream.HocCode.HoiDap;
+using CodeDream.HocCode.LienKet;
+
+namespace CodeDream.HocCode.TienDo;
+
+/// <summary>Tiến độ của một học viên trong lớp: tổng hợp + trạng thái từng bài đã nộp (không kèm code).</summary>
+public sealed record TienDoHocVien(
+    Guid HocVienId, string HoTen, Guid? UserId,
+    int SoDung, int SoSai, int SoLanNop, DateTimeOffset? LanCuoi,
+    IReadOnlyDictionary<string, TrangThaiBai> Bai);
+
+public sealed record TienDoLop(Guid LopId, string Ten, List<TienDoHocVien> HocVien);
+
+/// <summary>
+/// Thầy cô xem quá trình làm bài của học viên lớp mình. Quyền giống phần hỏi đáp:
+/// chỉ lớp đang phụ trách trên QLĐT (admin xem mọi lớp), và chỉ học viên đang ở trong lớp đó.
+/// </summary>
+public sealed class TienDoLopService(IQldtClient qldt, BaiNopStore nop)
+{
+    async Task<LopQldt> LopDuocXemAsync(NguoiDungHienTai nd, Guid lopId, CancellationToken ct)
+    {
+        if (!nd.LaNguoiDay) throw new LoiHoiDap("Chỉ thầy cô mới dùng được trang này.", 403);
+        var ds = await qldt.LopCuaNguoiDayAsync(nd.UserId, ct: ct);
+        return ds.FirstOrDefault(l => l.Id == lopId)
+            ?? throw new LoiHoiDap("Bạn không phụ trách lớp này (hoặc lớp đã kết thúc).", 403);
+    }
+
+    public async Task<TienDoLop> LopAsync(NguoiDungHienTai nd, Guid lopId, CancellationToken ct = default)
+    {
+        var lop = await LopDuocXemAsync(nd, lopId, ct);
+        var hv = (lop.HocVien ?? []).Select(h =>
+        {
+            var bai = h.UserId is { } uid ? nop.TrangThai(uid) : new Dictionary<string, TrangThaiBai>();
+            return new TienDoHocVien(h.Id, h.HoTen, h.UserId,
+                bai.Values.Count(b => b.TrangThai == "dung"),
+                bai.Values.Count(b => b.TrangThai == "sai"),
+                bai.Values.Sum(b => b.SoLanNop),
+                bai.Count == 0 ? null : bai.Values.Max(b => b.LanCuoi),
+                bai);
+        }).OrderBy(h => h.HoTen, StringComparer.Create(new System.Globalization.CultureInfo("vi-VN"), false)).ToList();
+        return new TienDoLop(lop.Id, lop.Ten, hv);
+    }
+
+    /// <summary>Các lần nộp một bài của một học viên trong lớp (mới nhất trước), có kèm code.</summary>
+    public async Task<IReadOnlyList<BaiNop>> LichSuAsync(NguoiDungHienTai nd, Guid lopId, Guid userId, string baiId, CancellationToken ct = default)
+    {
+        var lop = await LopDuocXemAsync(nd, lopId, ct);
+        if (!(lop.HocVien ?? []).Any(h => h.UserId == userId))
+            throw new LoiHoiDap("Học viên này không ở trong lớp.", 403);
+        return nop.LichSu(userId, baiId);
+    }
+}

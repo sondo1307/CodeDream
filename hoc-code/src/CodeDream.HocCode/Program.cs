@@ -40,6 +40,7 @@ builder.Services.AddHttpClient<IQldtClient, QldtClient>(c => c.Timeout = TimeSpa
 builder.Services.AddSingleton(_ => new CodeDream.HocCode.TienDo.BaiNopStore(Path.Combine(builder.Environment.ContentRootPath, "du-lieu", "bai-nop")));
 builder.Services.AddSingleton(_ => new HoiDapStore(Path.Combine(builder.Environment.ContentRootPath, "du-lieu", "hoi-dap.json")));
 builder.Services.AddSingleton<HoiDapService>();
+builder.Services.AddSingleton<CodeDream.HocCode.TienDo.TienDoLopService>();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(o =>
 {
     o.Cookie.Name = "hoc_code_dang_nhap";
