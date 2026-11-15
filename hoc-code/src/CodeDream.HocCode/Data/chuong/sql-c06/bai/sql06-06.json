@@ -1,0 +1,20 @@
+{
+ "id": "sql06-06",
+ "tieuDe": "Thể loại đang có sách",
+ "moTaNgan": "Khi in biển chỉ dẫn cho các kệ sách, thư viện chỉ in tên những thể loại hiện có ít nhất một cuốn sách.",
+ "nhomTuoi": "",
+ "deBai": "Khi in biển chỉ dẫn cho các kệ sách, thư viện chỉ in tên những **thể loại hiện có ít nhất một cuốn sách**.\n\n### Yêu cầu\n- Lấy các thể loại trong bảng `TheLoai` mà có ít nhất một sách thuộc thể loại đó.\n- Mỗi thể loại chỉ xuất hiện **một lần**.\n- In ra: `MaTL`, `TenTL`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng `EXISTS` với truy vấn con **tương quan**: câu con tìm trong `Sach` những cuốn có `MaTL` bằng `MaTL` của thể loại đang xét ở câu ngoài.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaTL\tTenTL\n1\tVan hoc\n2\tKhoa hoc\n3\tThieu nhi\n4\tLich su"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 2,
+ "maGoc": "SQL06-06",
+ "soSanh": "bang"
+}

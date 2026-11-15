@@ -1,0 +1,20 @@
+{
+ "id": "sql13-05",
+ "tieuDe": "Báo cáo điểm học kỳ 1 theo môn",
+ "moTaNgan": "Phòng đào tạo cần một bảng tổng kết học kỳ 1 cho từng môn học. Môn nào chưa có điểm học kỳ 1 cũng phải xuất…",
+ "nhomTuoi": "",
+ "deBai": "Phòng đào tạo cần một bảng tổng kết **học kỳ 1** cho từng môn học. Môn nào chưa có điểm học kỳ 1 cũng phải xuất hiện trong báo cáo để nhà trường biết mà nhắc giáo viên nhập điểm.\n\n### Yêu cầu\n- Chỉ xét các điểm có `HocKy = 1`.\n- Với mỗi môn trong bảng `MonHoc`, tính: số điểm học kỳ 1 của môn (mỗi học sinh có tối đa một điểm học kỳ 1 cho một môn, nên đây cũng là số học sinh), điểm trung bình làm tròn 2 chữ số `ROUND(..., 2)`, và số điểm **từ 8.00 trở lên**.\n- Môn chưa có điểm học kỳ 1: số học sinh `0`, điểm trung bình NULL, số điểm giỏi `0`.\n- In ra: `MaMon`, `TenMon`, `SoHS`, `DTB`, `SoGioi`.\n- Sắp xếp theo `MaMon` tăng dần.\n\n### Gợi ý\nĐiều kiện `HocKy = 1` nên đặt ở đâu để môn không có điểm không bị mất khi dùng `LEFT JOIN`: trong `ON` hay trong `WHERE`?",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaMon\tTenMon\tSoHS\tDTB\tSoGioi\nANH\tTieng Anh\t4\t7.37\t2\nLY\tVat ly\t3\t6.67\t1\nTIN\tTin hoc\t0\tNULL\t0\nTOAN\tToan\t8\t7.28\t4\nVAN\tNgu van\t5\t6.95\t2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 3,
+ "maGoc": "SQL13-05",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một giáo viên chủ nhiệm **2 lớp**, và một lớp **chưa có học sinh nào**. Với hai trường hợp này, `SoLop` và `SoHocSinh` của em có đúng không (lớp rỗng góp 0 học sinh)?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **hai hàm đếm** và phép nối với `HocSinh`. Sau khi nối, mỗi lớp lặp lại theo số học sinh, nên đếm lớp kiểu thường sẽ ra quá nhiều. Còn lớp chưa có học sinh: sau phép nối của em nó còn dòng nào không, và nếu còn thì đếm ra 0 hay 1? Em kiểm tra thêm chỉ lấy giáo viên **đang chủ nhiệm** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Sau khi nối, dòng của bảng cha lặp lại theo số dòng con. Ví dụ bảng `DatHang(MaDon, MaKH, MaSP)`, mỗi đơn có nhiều dòng sản phẩm: `SELECT MaKH, COUNT(*) AS SoDong, COUNT(DISTINCT MaDon) AS SoDon FROM DatHang GROUP BY MaKH;`\n`SoDong` đếm dòng, `SoDon` mới là số đơn. Nhớ thêm `COUNT(cot)` bỏ qua NULL còn `COUNT(*)` thì không. Em soát lại từng cột đếm nhé."
+ }
+]

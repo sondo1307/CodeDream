@@ -1,0 +1,20 @@
+{
+ "id": "sql10-03",
+ "tieuDe": "Mẫu xe và mô hình tỉ lệ 1:72",
+ "moTaNgan": "Một khách sưu tầm nhờ cửa hàng lọc danh mục: khách muốn xem mọi mẫu xe (sản phẩm có tên bắt đầu bằng Xe), v…",
+ "nhomTuoi": "",
+ "deBai": "Một khách sưu tầm nhờ cửa hàng lọc danh mục: khách muốn xem **mọi mẫu xe** (sản phẩm có tên bắt đầu bằng `Xe`), và thêm **mọi mô hình có tên kết thúc bằng tỉ lệ `1:72`** (máy bay, trực thăng, khinh khí cầu... đều được).\n\n### Yêu cầu\n- Lấy sản phẩm có `TenSP` bắt đầu bằng `Xe` **hoặc** kết thúc bằng `1:72`.\n- Lưu ý: chữ `Xe` phải đứng ở **đầu** tên (ví dụ `Bo lap rap Xe cuu hoa` không tính); tỉ lệ `1:700` không phải `1:72`. Viết hoa hay viết thường đều được tính (`XE ...` vẫn là mẫu xe).\n- In ra 3 cột theo thứ tự: `MaSP`, `TenSP`, `GiaBan`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nTrong `LIKE`, dấu `%` thay cho một chuỗi bất kỳ (kể cả rỗng): `'abc%'` là bắt đầu bằng abc, `'%abc'` là kết thúc bằng abc, còn `'%abc%'` là chứa abc ở bất kỳ đâu.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaSP\tTenSP\tGiaBan\nMB03\tTruc thang UH-1 1:72\t520000.00\nXM01\tXe Vinfast Lux A 1:18\t690000.00\nXM02\tXe Honda Cub 1:12\t290000.00\nXM03\tXe Ferrari F40 1:24\t520000.00\nXM04\tXe buyt Hai Phong 1:43\t250000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "SQL10-03",
+ "soSanh": "bang"
+}

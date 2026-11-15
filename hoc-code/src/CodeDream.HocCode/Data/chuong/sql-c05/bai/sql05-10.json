@@ -1,0 +1,20 @@
+{
+ "id": "sql05-10",
+ "tieuDe": "Sơ đồ quản lý hai cấp",
+ "moTaNgan": "Giám đốc muốn xem sơ đồ tổ chức theo dạng bảng: với mỗi nhân viên, ai là quản lý trực tiếp, và ai là quản l…",
+ "nhomTuoi": "",
+ "deBai": "Giám đốc muốn xem sơ đồ tổ chức theo dạng bảng: với mỗi nhân viên, ai là **quản lý trực tiếp**, và ai là **quản lý của người quản lý đó** (cấp trên hai bậc).\n\n### Yêu cầu\n- Liệt kê **tất cả** nhân viên trong bảng `NhanVien`.\n- In ra 4 cột theo thứ tự: `MaNV`, `HoTen` của nhân viên, họ tên quản lý trực tiếp, họ tên quản lý của người quản lý trực tiếp.\n- Nếu nhân viên không có quản lý trực tiếp thì cả hai cột cuối là `NULL`; nếu người quản lý trực tiếp không có quản lý thì cột cuối là `NULL`.\n- Sắp xếp theo `MaNV` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaNV\tHoTen\tQuanLy\tQuanLyCapTren\n1001\tNguyen Van Hung\tNULL\tNULL\n1002\tTran Thi Lan\tNguyen Van Hung\tNULL\n1003\tLe Van Minh\tNguyen Van Hung\tNULL\n1004\tPham Quoc Bao\tTran Thi Lan\tNguyen Van Hung\n1005\tHoang Thi Mai\tTran Thi Lan\tNguyen Van Hung\n1006\tVu Duc Anh\tPham Quoc Bao\tTran Thi Lan\n1007\tDo Thi Thu\tPham Quoc Bao\tTran Thi Lan\n1008\tBui Van Long\tHoang Thi Mai\tTran Thi Lan\n1009\tNgo Thi Hoa\tHoang Thi Mai\tTran Thi Lan\n1010\tDang Minh Tuan\tTran Thi Lan\tNguyen Van Hung\n1011\tLy Thi Kim\tLe Van Minh\tNguyen Van Hung"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 10,
+ "doKho": 4,
+ "maGoc": "SQL05-10",
+ "soSanh": "bang-thu-tu"
+}

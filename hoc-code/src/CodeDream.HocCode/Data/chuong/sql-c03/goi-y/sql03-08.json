@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhìn hai sản phẩm **cùng giá bán** trong kết quả của em: cái nào đứng trước? Đề muốn cái có `MaSP` nhỏ hơn (A → Z) đứng trước — dữ liệu chấm có thể có nhiều sản phẩm đồng giá. Kết quả của em có đúng vậy không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Bài này chấm **có xét thứ tự dòng**, nên chỗ đáng nghi là **ORDER BY**: chiều sắp của cột chính (giá cao ở trên), có **tiêu chí phụ** cho trường hợp cùng giá chưa, và chiều của tiêu chí phụ đó. Mỗi cột trong ORDER BY có `ASC`/`DESC` riêng. Em kiểm tra cả ba điều nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mỗi cột trong ORDER BY có chiều riêng, máy chỉ xét cột sau khi cột trước bằng nhau. Ví dụ khác: xếp học sinh điểm **thấp** trước, cùng điểm thì tên Z → A: `SELECT HoTen, Diem FROM HocSinh ORDER BY Diem ASC, HoTen DESC;`\nEm đối chiếu chiều của từng cột trong ORDER BY với đề nhé?"
+ }
+]

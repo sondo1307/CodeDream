@@ -1,0 +1,15 @@
+{
+  "id": "sql04-14",
+  "chuong": "sql-c04",
+  "thuTu": 14,
+  "tieuDe": "Truy tìm sách Thiếu nhi và Khoa học",
+  "doKho": 5,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện chuẩn bị đợt kiểm kê sách **Thieu nhi** và **Khoa hoc**. Thủ thư cần danh sách các bạn **đang giữ** (phiếu chưa trả, `NgayTra` là NULL) sách thuộc **một trong hai** thể loại đó, để nhắc mang sách tới. Đợt kiểm kê này chỉ xét các phiếu mượn lập từ ngày `2025-09-20` trở đi.\n\n### Yêu cầu\n- Nối đủ 5 bảng: `DocGia`, `PhieuMuon`, `ChiTietMuon`, `Sach`, `TheLoai`.\n- Điều kiện: thể loại là `'Thieu nhi'` **hoặc** `'Khoa hoc'`; **và** phiếu chưa trả; **và** `NgayMuon >= '2025-09-20'` (tính cả ngày 20/09). Cẩn thận thứ tự ưu tiên của `AND` / `OR`.\n- In ra 6 cột theo thứ tự: `HoTen`, `Lop`, `MaPhieu`, `NgayMuon`, `TenSach`, `TenTL`.\n- Sắp xếp theo `NgayMuon` tăng dần; cùng ngày thì theo `MaPhieu` tăng dần; cùng phiếu thì theo `TenSach` tăng dần; cùng tên sách thì theo `MaSach` tăng dần (cột `MaSach` không cần in).",
+  "ghiChu": "Nối 5 bảng + bẫy ưu tiên AND/OR. Công khai 1 dòng (phiếu 103 ngày 2025-09-20, sách S04 Khoa hoc; S02 Van hoc bị loại). Lời giải sai đã thử: (a) quên ngoặc (TenTL='Thieu nhi' OR TenTL='Khoa hoc' AND ...) → bắt bởi mọi bản; (b) [sau duyệt: cùng phiếu sắp TenSach rồi MaSach] ORDER BY NgayMuon, MaPhieu (quên tiêu chí theo sách) hoặc ..., MaSach → bắt bởi an2, an3; quên lọc NgayTra → bắt bởi an1-an3; ORDER BY MaPhieu thay NgayMuon KHÔNG bắt được vì MaPhieu luôn tăng theo NgayMuon ở mọi bản (vô hại); (c) chép cứng MaTL 2/3 kèm NgayMuon > '2025-09-20' → bắt bởi bản công khai (phiếu đúng ngày 20/09); riêng việc chép cứng MaTL không bắt được vì mã thể loại giống nhau ở mọi bản; (d) quên lọc ngày → bắt bởi an1, an2, an3. Sách MaTL NULL (an2/an3) bị INNER JOIN bỏ, không ảnh hưởng vì đề lọc theo tên thể loại."
+}

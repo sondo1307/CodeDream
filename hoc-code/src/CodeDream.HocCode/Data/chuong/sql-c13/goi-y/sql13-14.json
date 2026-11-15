@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chọn một văn phòng: người em lấy ra có đúng là doanh số cao nhất **trong văn phòng đó** không, hay chỉ có một người cao nhất **cả công ty**? Doanh số em tính đã chỉ gồm đơn `'Da giao'` của khách do người đó phụ trách chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **truy vấn con lấy doanh số lớn nhất**: nó phải tính trên bảng dẫn xuất doanh số từng nhân viên, lọc theo văn phòng của dòng đang xét, và lọc đơn `'Da giao'` y hệt bên ngoài. Kiểm tra thêm: em dùng đơn giá trong chi tiết đơn, hay lỡ dùng giá niêm yết của sản phẩm?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Truy vấn con không gọi lại được bảng dẫn xuất của truy vấn ngoài theo tên, nên em phải viết lại nó, và bản viết lại phải **giống hệt** cách tính (cùng chuỗi nối, cùng điều kiện lọc). Ví dụ bảng dẫn xuất tổng giờ làm tháng 12 của từng nhân viên kèm phòng: `SELECT nv.MaPB, nv.MaNV, SUM(cc.SoGio) AS G FROM NhanVien nv JOIN ChamCong cc ON cc.MaNV = nv.MaNV WHERE cc.Thang = 12 GROUP BY nv.MaPB, nv.MaNV;`\nEm thử chạy riêng bảng dẫn xuất của em và tính tay doanh số một nhân viên để đối chiếu?"
+ }
+]

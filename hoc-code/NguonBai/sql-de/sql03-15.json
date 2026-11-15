@@ -1,0 +1,15 @@
+{
+  "id": "sql03-15",
+  "chuong": "sql-c03",
+  "thuTu": 15,
+  "tieuDe": "Phân trang danh sách học sinh",
+  "doKho": 3,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Trang web của trường hiện danh sách học sinh theo **từng trang, mỗi trang 5 em**, xếp theo họ tên A → Z. Em hãy viết câu truy vấn lấy dữ liệu cho **trang thứ 2**.\n\n### Yêu cầu\nSắp xếp toàn bộ bảng `HocSinh` theo `HoTen` tăng dần; hai bạn **trùng họ tên** thì bạn có `MaLop` nhỏ hơn (theo thứ tự chữ cái) đứng trước; nếu trùng cả họ tên lẫn lớp thì theo `MaHS` tăng dần. Bỏ qua 5 dòng đầu (trang 1) và lấy 5 dòng tiếp theo.\n\nIn ra 3 cột theo thứ tự: `MaHS`, `HoTen`, `MaLop`.\n\n### Gợi ý\n`LIMIT n OFFSET k` nghĩa là: bỏ qua k dòng đầu, rồi lấy n dòng. Trang thứ p (mỗi trang n dòng) bắt đầu sau `(p - 1) * n` dòng.",
+  "ghiChu": "LIMIT ... OFFSET (mở rộng của giáo án, giáo án chỉ dạy LIMIT n). Viết LIMIT 5, 5 cũng đúng. Tiêu chí phụ là MaLop rồi MaHS (người duyệt đổi từ chỉ MaHS): an1 có 2 bạn 'Hoang Huu Binh' (HS003 lớp 10A3, HS021 lớp 10A1) nằm giữa trang 2; với tiêu chí phụ chỉ MaHS thì thứ tự trùng thứ tự vật lý nên lỗi quên tiêu chí phụ không bị bắt, nay HS021 phải đứng trước HS003; HoTen có chữ HOA/thường nhưng collation không phân biệt hoa thường nên thứ tự vẫn xác định. Lời giải sai đã thử: (1) OFFSET 10 (nhầm trang 2 bắt đầu sau 2*5 dòng) → bị bắt ở: truonghoc, truonghoc_an1, truonghoc_an2, truonghoc_an3; (2) LIMIT 10 (lấy cả trang 1 và 2) → bị bắt ở: truonghoc, truonghoc_an1, truonghoc_an2, truonghoc_an3; (3) đảo LIMIT 5, 5 thành LIMIT 6, 5 → bị bắt ở: truonghoc, truonghoc_an1, truonghoc_an2, truonghoc_an3; (4) sắp theo MaHS thay vì HoTen → bị bắt ở: truonghoc, truonghoc_an1, truonghoc_an2, truonghoc_an3. Người duyệt thử thêm: (5) quên tiêu chí phụ (ORDER BY HoTen) → bị bắt ở: truonghoc_an1; (6) tiêu chí phụ chỉ MaHS (đề cũ) → bị bắt ở: truonghoc_an1; (7) OFFSET 4 → bị bắt ở mọi bản; (8) HoTen DESC → bị bắt ở mọi bản."
+}

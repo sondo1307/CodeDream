@@ -1,0 +1,15 @@
+{
+  "id": "sql04-07",
+  "chuong": "sql-c04",
+  "thuTu": 7,
+  "tieuDe": "Sách đang nằm ngoài thư viện",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cuối tuần thủ thư kiểm kê: những cuốn sách nào đang được mượn mà **chưa trả**? Phiếu chưa trả có `NgayTra` là NULL. Thông tin cần lấy nằm ở 3 bảng: `PhieuMuon` → `ChiTietMuon` → `Sach`.\n\n### Yêu cầu\n- Nối 3 bảng theo chuỗi: `PhieuMuon` với `ChiTietMuon` (theo `MaPhieu`), rồi với `Sach` (theo `MaSach`).\n- Chỉ lấy phiếu chưa trả.\n- In ra 4 cột theo thứ tự: `MaPhieu`, `NgayMuon`, `MaSach`, `TenSach`.\n- Sắp xếp theo `MaPhieu` tăng dần; cùng phiếu thì theo `TenSach` tăng dần; cùng tên sách thì theo `MaSach` tăng dần.",
+  "ghiChu": "Thứ tự MaSach là thứ tự chuỗi (an3 'S100' < 'S11'), học sinh và đáp án cùng ORDER BY MaSach nên khớp. Lời giải sai đã thử: (a) NgayTra = NULL → rỗng, bắt bởi mọi bản; (b) NgayTra IS NOT NULL → bắt bởi mọi bản; (c) quên ON ở bảng Sach (JOIN Sach s không điều kiện) → bùng nổ, bắt bởi mọi bản; (d) [sau duyệt: tiêu chí phụ đổi thành TenSach rồi MaSach] chỉ ORDER BY MaPhieu, hoặc MaPhieu, MaSach → bắt bởi mọi bản; ORDER BY NgayMuon thay MaPhieu → bắt bởi an1-an3. Tiêu chí cuối MaSach không bao giờ dùng tới (không có phiếu chứa hai sách trùng tên) nhưng giữ để thứ tự xác định. an2/an3 có phiếu rỗng nhưng phiếu rỗng đều đã trả nên không ảnh hưởng."
+}

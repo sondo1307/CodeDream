@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới trường hợp thư viện có **nhiều cuốn** tên \"Tay Du Ky\", và trường hợp **không có cuốn nào**. Câu lệnh của em có chạy được và cho kết quả đúng trong cả hai trường hợp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi là **phép so sánh với truy vấn con**: câu con lấy thể loại có thể trả về nhiều dòng, nên toán tử so sánh một giá trị sẽ hỏng. Chỗ thứ hai là bước **loại chính các cuốn \"Tay Du Ky\"**: phải loại theo tên, không chép mã sách hay mã thể loại từ ví dụ. Em kiểm tra lại cả hai chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Câu con có thể trả về 0, 1 hay nhiều giá trị. Phép `=` chỉ chạy được khi có tối đa một dòng (nhiều dòng sẽ báo lỗi 1242), còn `IN` xử lý được mọi trường hợp, danh sách rỗng thì kết quả rỗng. Ví dụ đơn hàng của các khách ở Huế: `SELECT MaDH FROM DonHang WHERE MaKH IN (SELECT MaKH FROM KhachHang WHERE ThanhPho = 'Hue');`\nCâu của em có chạy được khi có nhiều cuốn \"Tay Du Ky\" không?"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "sql07-08",
+ "tieuDe": "Tác giả viết đều tay",
+ "moTaNgan": "Câu lạc bộ đọc sách muốn mời giao lưu những tác giả có nhiều sách mới trong thư viện.",
+ "nhomTuoi": "",
+ "deBai": "Câu lạc bộ đọc sách muốn mời giao lưu những tác giả có nhiều sách **mới** trong thư viện.\n\n### Yêu cầu\nChỉ xét các sách có `NamXuatBan` **từ năm 2010 trở về sau** (tính cả 2010) và có ghi tác giả. Tìm các tác giả có **ít nhất 2** cuốn như vậy. In ra 3 cột theo thứ tự:\n- `TacGia`\n- `SoSach`: số sách (xuất bản từ 2010) của tác giả.\n- `NamMoiNhat`: năm xuất bản mới nhất trong các sách đó.\n\nSắp xếp theo `SoSach` giảm dần, bằng nhau thì theo `TacGia` tăng dần (A→Z).\n\n### Gợi ý\nMột câu lệnh có cả `WHERE` (lọc từng cuốn sách trước khi gom) và `HAVING` (lọc nhóm sau khi gom).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "TacGia\tSoSach\tNamMoiNhat\nStephen Hawking\t2\t2018"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 3,
+ "maGoc": "SQL07-08",
+ "soSanh": "bang-thu-tu"
+}

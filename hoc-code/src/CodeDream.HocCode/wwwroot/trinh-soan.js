@@ -1,12 +1,13 @@
 // Trình soạn code dùng Monaco (lõi soạn thảo của VS Code): tô màu giống VS Code (Dark+ / Light+ theo nền web),
 // gợi ý hàm có sẵn của từng ngôn ngữ (goi-y-ham.js). Không tải được Monaco thì dùng ô nhập thường.
 import { dangKyGoiY, khoiDongJedi } from "./goi-y-ham.js";
+import { dangKyGoiYSql } from "./goi-y-sql.js";
 
 const BAN = "0.52.2";
 const GOC = `https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/${BAN}/min`;
 
 // id ngôn ngữ của web → id ngôn ngữ của Monaco
-export const NGON_NGU_MONACO = { python: "python", cpp: "cpp", c: "c", java: "java", javascript: "javascript", csharp: "csharp", go: "go" };
+export const NGON_NGU_MONACO = { python: "python", cpp: "cpp", c: "c", java: "java", javascript: "javascript", csharp: "csharp", go: "go", sql: "sql" };
 
 function taiMonaco() {
   if (window.monaco) return Promise.resolve(window.monaco);
@@ -45,6 +46,7 @@ export async function taoTrinhSoan(vung, { value, ngonNgu, chiDoc = false }) {
     return { getValue: () => ta.value, setValue: v => { ta.value = v; }, setOption() { }, refresh() { }, on: (_, f) => nghe.push(f), focus: () => ta.focus() };
   }
   dangKyGoiY(monaco);
+  dangKyGoiYSql(monaco);
   if (ngonNgu === "python" && !chiDoc) khoiDongJedi();
 
   const ed = monaco.editor.create(vung, {

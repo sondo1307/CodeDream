@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một học sinh chỉ có điểm học kỳ 1 ở **2 môn** nhưng điểm rất cao, và một học sinh có trung bình **6,996...** (làm tròn ra 7.00 nhưng thực ra chưa đạt 7). Hai bạn này có bị em đưa vào danh sách không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là `HAVING`: cần **cả hai** điều kiện (số môn và trung bình), so với 7 bằng giá trị **chưa làm tròn**, và đúng biên \"lớn hơn hoặc bằng\". Ngoài ra `ORDER BY` phải theo điểm **đã làm tròn**, bằng nhau thì theo mã. Em kiểm tra thêm đã chỉ lấy học kỳ 1 trong `WHERE` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Có thể đặt nhiều điều kiện nhóm trong cùng `HAVING`, nối bằng `AND`, và điều kiện có thể khác hẳn cột in ra. Ví dụ bảng `CuaHang(MaCH, Thang, DoanhThu)`: cửa hàng chưa tháng nào lỗ và tổng trên 100: `SELECT MaCH, SUM(DoanhThu) FROM CuaHang GROUP BY MaCH HAVING MIN(DoanhThu) >= 0 AND SUM(DoanhThu) > 100;`\nLưu ý `ROUND(4.996, 2)` = 5.00 dù 4.996 < 5. Em so lại giá trị dùng để lọc với giá trị in ra nhé."
+ }
+]

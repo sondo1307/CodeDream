@@ -1,0 +1,20 @@
+{
+ "id": "sql11-03",
+ "tieuDe": "Phiếu mượn có bắt buộc gồm sách không?",
+ "moTaNgan": "Theo nghiệp vụ, một phiếu mượn phải gồm ít nhất 1 cuốn sách (phía Phiếu mượn tham gia toàn bộ vào liên kết …",
+ "nhomTuoi": "",
+ "deBai": "Theo nghiệp vụ, một phiếu mượn phải gồm **ít nhất 1 cuốn sách** (phía Phiếu mượn tham gia **toàn bộ** vào liên kết với Sách qua `ChiTietMuon`). Nhưng CSDL không tự chặn được điều đó: có thể có phiếu được tạo ra mà quên nhập sách. Thủ thư nhờ em kiểm tra dữ liệu thực tế.\n\n### Yêu cầu\nIn ra **một dòng** gồm 4 cột theo thứ tự:\n\n- `TongPhieu`: tổng số phiếu mượn;\n- `PhieuCoSach`: số phiếu có ít nhất 1 dòng trong `ChiTietMuon`;\n- `PhieuRong`: số phiếu không có dòng nào trong `ChiTietMuon`;\n- `ThamGia`: chuỗi `'toan bo'` nếu không có phiếu rỗng nào, ngược lại `'ban phan'`.\n\n### Gợi ý\nNối `PhieuMuon` với `ChiTietMuon` rồi đếm `COUNT(*)` sẽ đếm số **dòng chi tiết**, không phải số phiếu. Hãy nghĩ tới `COUNT(DISTINCT ...)`, `EXISTS` hoặc `LEFT JOIN ... IS NULL`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "TongPhieu\tPhieuCoSach\tPhieuRong\tThamGia\n4\t4\t0\ttoan bo"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "SQL11-03",
+ "soSanh": "bang"
+}

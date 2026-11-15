@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "**Giám đốc** (người không có quản lý) có xuất hiện trong kết quả của em không? Thử nhìn một nhân viên bất kỳ: cột quản lý của người đó có đúng là **cấp trên** của họ, hay lại là cấp dưới?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ hay sai: kiểu `JOIN` (có giữ được người không có quản lý không), **điều kiện `ON`** (vế nào thuộc bí danh nhân viên, vế nào thuộc bí danh quản lý; viết đảo thì sẽ ra cấp dưới thay vì cấp trên), và sắp xếp theo `MaNV` của ai. Em đọc to điều kiện `ON` thành câu tiếng Việt xem có đúng nghĩa \"quản lý của nhân viên này\" không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "SELF JOIN là dùng một bảng hai lần với hai bí danh, mỗi bí danh đóng một vai. Ví dụ tìm các bạn cùng quê với bạn có mã 'HS01': `SELECT b.HoTen FROM HocSinh a JOIN HocSinh b ON a.Que = b.Que WHERE a.MaHS = 'HS01' AND b.MaHS <> a.MaHS;`\n`a` là \"bạn HS01\", `b` là \"bạn cùng quê\". Trong câu của em, mỗi bí danh đóng vai gì, và mỗi cột trong `SELECT`, `ON` có đúng vai đó không?"
+ }
+]

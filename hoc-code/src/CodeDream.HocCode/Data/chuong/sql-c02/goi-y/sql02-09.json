@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ tới ba sản phẩm: một sản phẩm dòng 3 tồn 5 cái, một sản phẩm dòng 2 tồn **đúng 20** cái, và một sản phẩm dòng 1 giá 365 000 tồn 10 cái. Sau lệnh của em, giá của từng sản phẩm là bao nhiêu, có khớp với đề không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Phần đáng nghi nhất là **điều kiện `WHERE`** có trộn `AND` và `OR`: MySQL tính `AND` trước `OR`, nên điều kiện có thể được hiểu khác ý em, khiến điều kiện tồn kho không áp dụng cho cả hai dòng. Ngoài ra em kiểm tra **biểu thức sau `SET`** (làm tròn sau khi đã tăng 10%) và dấu ở mốc 20 (\"dưới 20\" không tính 20). Em soát lại từng chỗ xem?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "`AND` mạnh hơn `OR`, nên `A OR B AND C` được hiểu là `A OR (B AND C)`. Ví dụ bảng `Phim(MaPhim, TheLoai, Nam)`: điều kiện `TheLoai = 'Hai' AND Nam > 2020 OR Nam < 1990` chọn phim hài sau 2020 **và mọi phim** trước 1990, kể cả phim không phải hài. Muốn cả hai mốc năm chỉ áp dụng cho phim hài thì phải gom bằng ngoặc. Em đọc lại điều kiện của mình theo đúng cách MySQL hiểu xem?"
+  }
+]

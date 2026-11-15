@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới hai độc giả **trùng họ tên** nhưng khác `MaDG`: em có lỡ cộng gộp lượt của họ lại không? Và một phiếu mượn 3 cuốn cùng thể loại thì em tính là 3 lượt hay 1?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **cột nhóm và cách đếm**: phải nhóm theo thể loại và `MaDG` (không phải họ tên), và đếm số **dòng chi tiết mượn**, không phải số phiếu. Kiểm tra thêm: em có dùng `LIMIT` làm mất các độc giả đồng hạng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đếm hai tầng: trước tiên đếm theo cặp (nhóm, người), rồi so với số đếm lớn nhất cùng nhóm. Ví dụ đếm số ca trực của từng nhân viên trong từng phòng: `SELECT MaPB, MaNV, COUNT(*) AS SoCa FROM CaTruc GROUP BY MaPB, MaNV;`\nNhóm theo mã chứ không theo tên để người trùng tên không bị gộp. Em kiểm tra cột `GROUP BY` của em xem?"
+ }
+]

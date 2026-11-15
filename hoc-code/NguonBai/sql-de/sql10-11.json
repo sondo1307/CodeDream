@@ -1,0 +1,15 @@
+{
+  "id": "sql10-11",
+  "chuong": "sql-c10",
+  "thuTu": 11,
+  "tieuDe": "Tháng nào nhiều sinh nhật nhất",
+  "doKho": 4,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Đoàn trường tổ chức tiệc sinh nhật chung mỗi tháng cho **cả giáo viên và học sinh**. Ban tổ chức muốn biết mỗi tháng có bao nhiêu người sinh nhật, để chỉ tổ chức ở các tháng có từ 2 người trở lên.\n\n### Yêu cầu\n- Gộp tháng sinh (`MONTH(NgaySinh)`) của mọi giáo viên trong `GiaoVien` và mọi học sinh trong `HocSinh` thành một danh sách. Mỗi người tính **một lần**, hai người cùng tháng sinh vẫn là hai người.\n- Đếm số người theo từng tháng, chỉ giữ các tháng có **từ 2 người trở lên**.\n- In ra 2 cột theo thứ tự: `Thang` (1–12), `SoNguoi`.\n- Sắp xếp theo `SoNguoi` giảm dần; cùng số người thì theo `Thang` tăng dần.\n\n### Gợi ý\nGộp hai danh sách bằng `UNION` hay `UNION ALL`? Hãy nghĩ xem điều gì xảy ra với hai người có cùng tháng sinh. Sau đó đặt phép gộp vào một bảng tạm trong `FROM (...) AS t` để đếm.",
+  "ghiChu": "Trọng tâm UNION vs UNION ALL + bảng dẫn xuất (Hoạt động 4 giáo án: khi nào UNION và UNION ALL khác nhau). Bản công khai 8 tháng (tháng 11 có 3 người). Lời giải sai đã thử: (a) UNION chỉ với cột tháng — mỗi tháng còn 1 dòng, kết quả rỗng, bắt bởi cả 4 bản; (b) UNION với (Thang, HoTen) — bắt bởi an3 (trùng tên cùng tháng sinh); (c) UNION với (Thang, NgaySinh) — bắt bởi an2; (d) HAVING > 2 — bắt bởi cả 4 bản; (e) chỉ đếm HocSinh — bắt bởi cả 4 bản; (f) thiếu tiêu chí phụ Thang — bắt bởi an1, an2, an3. UNION với (MaHS/MaGV, Thang) là cách đúng khác (mã không trùng giữa hai bảng). Lưu ý: dữ liệu ẩn chưa có trường hợp UNION (Thang, HoTen) sai ở an1/an2 — chỉ an3 bắt."
+}

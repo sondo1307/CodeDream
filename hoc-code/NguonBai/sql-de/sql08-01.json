@@ -1,0 +1,15 @@
+{
+  "id": "sql08-01",
+  "chuong": "sql-c08",
+  "thuTu": 1,
+  "tieuDe": "Tên thể loại viết hoa",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thủ thư muốn in bảng tên các thể loại thật nổi bật để dán lên kệ sách: tên viết **HOA toàn bộ**, kèm số ký tự của tên để biết cần làm nhãn dài bao nhiêu.\n\n### Yêu cầu\nVới mỗi thể loại trong bảng `TheLoai`, in ra 3 cột theo đúng thứ tự:\n\n- `MaTL`\n- tên thể loại viết hoa (gợi ý bí danh `TenHoa`)\n- số ký tự của tên thể loại, tính cả dấu cách (gợi ý bí danh `SoKyTu`)\n\nSắp xếp theo `MaTL` tăng dần.\n\n### Gợi ý\nDùng `UPPER(...)` để đổi sang chữ hoa và `CHAR_LENGTH(...)` để đếm số ký tự.",
+  "ghiChu": "Bài khởi động. Lời giải sai đã thử: LOWER thay UPPER → bắt ở mọi bản; đếm ký tự bỏ dấu cách (CHAR_LENGTH(REPLACE(TenTL,' ',''))) → bắt ở mọi bản; chép cứng 4 dòng công khai (WHERE MaTL <= 4) → an1/an2/an3 bắt (8 thể loại). LENGTH thay CHAR_LENGTH vẫn đúng vì dữ liệu không dấu (đề không phân biệt hai hàm này; phần giới thiệu chương có giải thích). Người duyệt thử thêm: ORDER BY TenTL thay MaTL → bắt ở mọi bản; CHAR_LENGTH(TenTL)-1 → bắt ở mọi bản; UCASE + LENGTH + ORDER BY 1 (cách đúng khác) → DUNG."
+}

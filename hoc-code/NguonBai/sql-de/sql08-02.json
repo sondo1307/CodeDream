@@ -1,0 +1,15 @@
+{
+  "id": "sql08-02",
+  "chuong": "sql-c08",
+  "thuTu": 2,
+  "tieuDe": "Mô tả sách kèm tác giả",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Trang web thư viện cần một dòng mô tả ngắn cho mỗi cuốn sách theo mẫu `TenSach (TacGia)`, ví dụ `De Men phieu luu ky (To Hoai)`.\nCó cuốn sách chưa rõ tác giả (`TacGia` là NULL): khi đó thay tên tác giả bằng chữ `Khuyet danh`, ví dụ `Ca dao tuc ngu (Khuyet danh)`.\n\n### Yêu cầu\nIn ra 2 cột theo thứ tự:\n\n- `MaSach`\n- chuỗi mô tả đúng mẫu `TenSach (TacGia)` (một dấu cách trước dấu mở ngoặc, không có dấu cách bên trong ngoặc)\n\nSắp xếp theo `MaSach` tăng dần (so sánh chuỗi bình thường, như `ORDER BY MaSach`).\n\n### Gợi ý\n`CONCAT` trả về NULL nếu chỉ một đối số là NULL. Hàm `IFNULL(x, giá_trị_thay)` giúp thay NULL bằng giá trị khác.",
+  "ghiChu": "Lời giải sai đã thử: CONCAT không IFNULL (sách TacGia NULL ra NULL) → bản công khai đúng, cả an1, an2, an3 đều bắt (mỗi bản có đúng 1 sách TacGia NULL). CONCAT_WS(' ', TenSach, CONCAT('(', TacGia, ')')) → bỏ mất phần ngoặc ở sách NULL, an1–an3 bắt. Quên dấu cách trước \"(\" → bắt ngay ở bản công khai. Người duyệt thử thêm: IFNULL(TacGia,'') → an1–an3 bắt; sắp MaSach theo số (CAST(SUBSTRING(MaSach,2)...)) → an3 bắt (S100 < S11 theo chuỗi), đề đã nói rõ so chuỗi; COALESCE thay IFNULL → DUNG."
+}

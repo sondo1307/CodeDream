@@ -1,0 +1,20 @@
+{
+ "id": "sql09-01",
+ "tieuDe": "Mỗi phiếu đã mượn bao nhiêu ngày?",
+ "moTaNgan": "Thủ thư muốn biết mỗi lần mượn sách kéo dài bao lâu. Chỉ tính được với các phiếu đã trả sách.",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư muốn biết mỗi lần mượn sách kéo dài bao lâu. Chỉ tính được với các phiếu **đã trả sách**.\n\n### Yêu cầu\n- Lấy các phiếu mượn đã trả (`NgayTra` khác NULL).\n- In ra 4 cột: `MaPhieu`, `NgayMuon`, `NgayTra`, số ngày mượn (số ngày từ `NgayMuon` đến `NgayTra`, ví dụ mượn 01/09 trả 10/09 là 9 ngày).\n- Sắp xếp theo `MaPhieu` tăng dần.\n\n### Gợi ý\n`DATEDIFF(ngày_sau, ngày_trước)` trả về số ngày giữa hai mốc. Đừng trừ trực tiếp hai cột ngày bằng dấu `-`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaPhieu\tNgayMuon\tNgayTra\tSoNgayMuon\n101\t2025-09-01\t2025-09-10\t9\n102\t2025-09-03\t2025-09-15\t12\n104\t2025-09-22\t2025-09-29\t7"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "SQL09-01",
+ "soSanh": "bang-thu-tu"
+}

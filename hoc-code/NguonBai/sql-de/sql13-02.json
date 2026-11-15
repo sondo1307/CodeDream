@@ -1,0 +1,15 @@
+{
+  "id": "sql13-02",
+  "chuong": "sql-c13",
+  "thuTu": 2,
+  "tieuDe": "Sách không được mượn trong năm 2025",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Cuối năm, thư viện muốn rà lại những cuốn sách **không được mượn lần nào trong năm 2025** để cân nhắc thanh lý hoặc giới thiệu lại cho học sinh. Lưu ý: một cuốn sách có thể đã được mượn năm 2024 nhưng năm 2025 thì không, cuốn đó vẫn phải có trong danh sách.\n\n### Yêu cầu\n- Năm của lượt mượn tính theo `NgayMuon` của phiếu mượn chứa cuốn sách đó.\n- Lấy các sách **không có** lượt mượn nào có `NgayMuon` thuộc năm 2025 (bao gồm cả sách chưa từng được mượn).\n- In ra: `MaSach`, `TenSach`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nCâu hỏi có chữ \"không có ... nào\": hãy nghĩ tới `NOT EXISTS` hoặc `NOT IN` với một truy vấn con nối `ChiTietMuon` và `PhieuMuon`.",
+  "ghiChu": "NOT EXISTS/NOT IN có lọc năm trong truy vấn con. Lời giải sai đã thử: chỉ lấy sách chưa từng mượn (LEFT JOIN ... IS NULL, không xét năm; bắt ở an1, an2, an3 — bản công khai trùng kết quả); 'có lượt mượn với YEAR <> 2025' (bắt ở cả 4 bản); LEFT JOIN PhieuMuon với điều kiện năm trong ON rồi IS NULL (sách mượn cả 2024 lẫn 2025 vẫn lọt qua dòng 2024; bắt ở an1, an2, an3)."
+}

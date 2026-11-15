@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới hai email `an@gmail.com` và `Binh@GMAIL.com`: kết quả của em in tên miền thế nào, có đúng `gmail.com` viết thường không? Học sinh **không có email** có bị gom thành một nhóm NULL không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **cột tên miền in ra**: MySQL so sánh không phân biệt hoa thường nên vẫn gộp đúng nhóm, nhưng giá trị hiện ra có thể là cách viết của một dòng bất kỳ (`GMAIL.com`). Em cũng soát lại tiêu chí phụ khi hai tên miền cùng số học sinh, và đã bỏ dòng NULL chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`GROUP BY` có thể gom theo một biểu thức chứ không chỉ một cột, và cột in ra nên chính là biểu thức đó. Ví dụ màu sản phẩm gõ lẫn `Do`, `DO`, `do`, muốn in một dạng thống nhất: `SELECT UPPER(Mau) AS MauChuan, COUNT(*) FROM SanPham GROUP BY UPPER(Mau);`\nCột tên miền em in ra đã là giá trị được chuẩn hoá chưa, hay vẫn là chuỗi gốc?"
+ }
+]

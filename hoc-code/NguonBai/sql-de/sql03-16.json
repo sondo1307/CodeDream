@@ -1,0 +1,15 @@
+{
+  "id": "sql03-16",
+  "chuong": "sql-c03",
+  "thuTu": 16,
+  "tieuDe": "Ngoài nhóm sách phổ thông",
+  "doKho": 4,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thư viện gọi một cuốn là **sách phổ thông** nếu nó có giá **không quá 100 000** đồng **và** còn **ít nhất 5 cuốn** trong kho. Thủ thư cần danh sách **mọi cuốn KHÔNG phải sách phổ thông** để xem xét mua thêm hoặc điều chỉnh giá.\n\nMột cuốn **chưa có giá** hoặc **chưa rõ số lượng** (NULL) thì không thể khẳng định là sách phổ thông, nên cũng **phải có** trong danh sách.\n\n### Yêu cầu\nIn ra 4 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`, `SoLuong`.\n\nThứ tự dòng không quan trọng.\n\n### Gợi ý\nCó thể dùng `NOT ( ... )` để phủ định cả điều kiện \"phổ thông\". Nhưng hãy nhớ: phủ định của \"không biết\" (NULL) vẫn là \"không biết\", và `WHERE` sẽ bỏ những dòng đó.",
+  "ghiChu": "NOT + logic ba giá trị với NULL. Ví dụ công khai không có NULL; lỗi quên NULL bị bắt ở cả 3 bản ẩn (mỗi bản có 1 sách SoLuong NULL với giá <= 100000; an2 thêm 1 sách Gia NULL, SoLuong 5). Lời giải tương đương: Gia > 100000 OR SoLuong < 5 OR Gia IS NULL OR SoLuong IS NULL. Lời giải sai đã thử: (1) chỉ NOT (...), quên NULL → bị bắt ở: thuvien_an1, thuvien_an2, thuvien_an3; (2) phủ định sai: Gia > 100000 AND SoLuong < 5 → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (3) phủ định đúng De Morgan nhưng quên NULL → bị bắt ở: thuvien_an1, thuvien_an2, thuvien_an3; (4) biên sai: Gia >= 100000 OR SoLuong <= 5 → bị bắt ở: thuvien_an1, thuvien_an2, thuvien_an3. Người duyệt thử thêm: quên SoLuong IS NULL → an1–an3; quên Gia IS NULL → an2; biên sai NOT (Gia < 100000 AND SoLuong > 5) → an1–an3; phủ định OR thay AND → mọi bản."
+}

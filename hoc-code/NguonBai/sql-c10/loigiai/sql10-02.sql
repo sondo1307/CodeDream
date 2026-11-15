@@ -1,0 +1,4 @@
+SELECT MaSach, TenSach, Gia
+FROM Sach
+WHERE Gia BETWEEN 50000 AND 120000
+ORDER BY Gia, MaSach;

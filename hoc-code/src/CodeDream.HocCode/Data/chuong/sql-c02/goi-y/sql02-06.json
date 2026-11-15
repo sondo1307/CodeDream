@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ tới một khoản thanh toán đúng ngày **2024-01-01**: theo đề nó phải được giữ lại hay bị xoá? Còn khoản ngày 2023-12-31 thì sao? Lệnh của em xử lý hai ngày này có đúng không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là **dấu so sánh trong `WHERE`** ở mốc ngày. \"Trước ngày 01/01/2024\" nghĩa là không bao gồm chính ngày đó, nên `<` và `<=` cho kết quả khác nhau đúng ở ngày biên. Hướng của dấu (xoá cũ hay xoá mới) cũng hay bị đảo. Em đọc lại điều kiện của mình và tự hỏi: ngày 2024-01-01 có thoả điều kiện không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Đổi lời thành dấu so sánh với một mốc ngày X: \"trước X\" là `< X`, \"từ X trở về trước\" là `<= X`, \"từ X trở đi\" là `>= X`, \"sau X\" là `> X`. Ví dụ bảng `ChamCong(MaNV, Ngay)`, \"các ngày sau 2025-06-30\" viết là `Ngay > '2025-06-30'`, nên ngày 2025-06-30 không được tính. Em dịch lại câu \"trước ngày 01/01/2024\" theo cách này và so với dấu trong lệnh của mình nhé?"
+  }
+]

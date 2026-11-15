@@ -1,0 +1,2 @@
+SELECT MaPhieu, MaDG, NgayMuon, DATEDIFF(CURDATE(), NgayMuon) AS SoNgay FROM PhieuMuon WHERE NgayTra IS NULL AND DATEDIFF(CURDATE(), NgayMuon) > 14
+ORDER BY MaDG, SoNgay DESC, MaPhieu;

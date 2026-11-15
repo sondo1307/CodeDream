@@ -1,0 +1,15 @@
+{
+  "id": "sql13-16",
+  "chuong": "sql-c13",
+  "thuTu": 16,
+  "tieuDe": "Hai học sinh dẫn đầu mỗi lớp",
+  "doKho": 5,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Mỗi lớp chọn **2 học sinh có điểm trung bình học kỳ 1 cao nhất** đi thi học sinh giỏi cấp trường. Nếu có đồng hạng ở ranh giới thì lấy cả, nên một lớp có thể có nhiều hơn 2 bạn.\n\n### Yêu cầu\n- Điểm trung bình học kỳ 1 của học sinh = trung bình các điểm `HocKy = 1` của học sinh đó (mọi môn). Học sinh không có điểm học kỳ 1 thì không xét.\n- `DTB` là điểm trung bình học kỳ 1 **làm tròn 2 chữ số** `ROUND(..., 2)`. Mọi phép so sánh đều làm trên giá trị đã làm tròn này.\n- Một học sinh được chọn nếu số bạn **cùng lớp** có `DTB` **cao hơn hẳn** `DTB` của mình **nhỏ hơn 2**.\n- In ra: `MaLop`, `MaHS`, `HoTen`, `DTB`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nKết hợp hai ý: bảng dẫn xuất tính điểm trung bình học kỳ 1 của từng học sinh, và truy vấn con tương quan đếm số bạn cùng lớp có điểm cao hơn.",
+  "ghiChu": "Top-2 mỗi lớp = bảng dẫn xuất ĐTB HK1 + truy vấn con tương quan đếm bạn cùng lớp cao hơn. Người duyệt đã sửa: so sánh trên DTB làm tròn 2 chữ số (lời giải mẫu ROUND ở cả hai bảng dẫn xuất), vì cách đúng ý 'HAVING ... y.TB > AVG(d.DiemSo)' (AVG lúc chạy so với AVG đã lưu 6 chữ số, vd. HS018 an3 6.416667 > 6.4166666...) tự đếm chính mình và bị chấm sai ở an3. Kết quả mới trùng kết quả cũ trên mọi bản. Lời giải sai đã thử: dùng mọi điểm (không lọc HK1; bắt ở cả 4 bản); quên điều kiện cùng lớp (bắt ở cả 4 bản); '< 2' thành '<= 2' (bắt ở cả 4 bản). Không bắt được: COUNT(y.TB >= x.TB) <= 2 và COUNT(DISTINCT TB) — dữ liệu không có hoà ở ranh giới hạng 2. Đã cân nhắc top 3: bản công khai mỗi lớp chỉ ≤ 3 HS có điểm HK1 nên chọn top 2."
+}

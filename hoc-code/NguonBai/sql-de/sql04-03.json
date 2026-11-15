@@ -1,0 +1,15 @@
+{
+  "id": "sql04-03",
+  "chuong": "sql-c04",
+  "thuTu": 3,
+  "tieuDe": "Kế hoạch trưng bày",
+  "doKho": 2,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Cửa hàng muốn mỗi **văn phòng đặt tại Việt Nam** đều trưng bày **mọi dòng sản phẩm đã có mô tả**. Để lên kế hoạch, quản lý cần một bảng liệt kê tất cả các cặp (văn phòng, dòng sản phẩm) như vậy — giống như \"phối đồ\": mỗi văn phòng ghép với mỗi dòng sản phẩm.\n\n### Yêu cầu\n- Ghép **mọi** văn phòng có `QuocGia = 'Viet Nam'` với **mọi** dòng sản phẩm có `MoTa` khác NULL (hai bảng `VanPhong` và `DongSanPham` không có cột chung — đây chính là **tích Đề-các** kèm điều kiện lọc).\n- In ra 3 cột theo thứ tự: `MaVP`, `ThanhPho`, `TenDong`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nTích Đề-các viết bằng dấu phẩy: `FROM VanPhong vp, DongSanPham d`, sau đó dùng `WHERE` để lọc.",
+  "ghiChu": "Bài tích Đề-các thuần (không có điều kiện nối), có chủ đích theo mục 2.2 giáo án; viết CROSS JOIN hay JOIN không ON cũng đúng. Ví dụ 3 VP × 5 dòng = 15; an1/an3 4 × 6 = 24; an2 4 × 7 = 28 (an2 'Do choi go' có MoTa). Lời giải sai đã thử: (a) quên lọc MoTa IS NOT NULL → bắt bởi công khai, an1, an3; (b) MoTa <> NULL → rỗng, bắt bởi mọi bản; (c) chép cứng MaVP IN ('HN','HCM','DN') AND MaDong <= 5 → bắt bởi an1, an2, an3 (có VP 'CT', dòng 6 'Tau hoa mo hinh')."
+}

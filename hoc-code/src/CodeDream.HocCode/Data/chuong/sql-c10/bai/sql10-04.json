@@ -1,0 +1,20 @@
+{
+ "id": "sql10-04",
+ "tieuDe": "Số điện thoại viết liền 10 số",
+ "moTaNgan": "Nhà trường gửi tin nhắn thông báo qua tổng đài, nhưng tổng đài chỉ nhận số điện thoại bắt đầu bằng 09 và vi…",
+ "nhomTuoi": "",
+ "deBai": "Nhà trường gửi tin nhắn thông báo qua tổng đài, nhưng tổng đài chỉ nhận số điện thoại **bắt đầu bằng `09` và viết liền đúng 10 ký tự** (ví dụ `0912000001`). Số có dấu cách như `0987 000 002` sẽ bị từ chối.\n\n### Yêu cầu\n- Lấy học sinh có `SoDienThoai` gồm **đúng 10 ký tự** và bắt đầu bằng `09`.\n- Học sinh chưa có số điện thoại (NULL) không được lấy.\n- In ra 3 cột theo thứ tự: `MaHS`, `HoTen`, `SoDienThoai`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nTrong `LIKE`, mỗi dấu gạch dưới `_` thay cho **đúng một** ký tự. Ví dụ `'_____'` khớp mọi chuỗi dài đúng 5 ký tự. Em cần bao nhiêu dấu `_` sau `09`?",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaHS\tHoTen\tSoDienThoai\nHS01\tNguyen Van An\t0912000001\nHS03\tLe Hoang Cuong\t0905000003\nHS06\tHoang Minh Duc\t0978000006\nHS07\tNguyen Thi Ngoc Anh\t0911000007\nHS10\tBui Gia Huy\t0912000010\nHS11\tDo Khanh Linh\t0987000011"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "SQL10-04",
+ "soSanh": "bang"
+}

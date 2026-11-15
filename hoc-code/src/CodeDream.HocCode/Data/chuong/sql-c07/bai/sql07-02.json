@@ -1,0 +1,20 @@
+{
+ "id": "sql07-02",
+ "tieuDe": "Ba cách đếm",
+ "moTaNgan": "Thầy hiệu phó hỏi: \"Thư viện có bao nhiêu đầu sách, bao nhiêu cuốn ghi rõ tác giả, và có bao nhiêu tác giả …",
+ "nhomTuoi": "",
+ "deBai": "Thầy hiệu phó hỏi: \"Thư viện có bao nhiêu đầu sách, bao nhiêu cuốn ghi rõ tác giả, và có bao nhiêu tác giả khác nhau?\" Ba câu hỏi nghe giống nhau nhưng là ba cách đếm khác nhau.\n\n### Yêu cầu\nTừ bảng `Sach`, in ra **một dòng** gồm 3 cột theo thứ tự:\n- `SoDauSach`: số dòng của bảng `Sach`.\n- `SoSachCoTacGia`: số sách có ghi tác giả (cột `TacGia` khác NULL).\n- `SoTacGia`: số tác giả khác nhau (không tính NULL).\n\n### Gợi ý\nSo sánh `COUNT(*)`, `COUNT(TacGia)` và `COUNT(DISTINCT TacGia)`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "SoDauSach\tSoSachCoTacGia\tSoTacGia\n7\t7\t6"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 1,
+ "maGoc": "SQL07-02",
+ "soSanh": "bang"
+}

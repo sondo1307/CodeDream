@@ -1,0 +1,20 @@
+{
+ "id": "sql04-11",
+ "tieuDe": "Điểm Vật lý học kỳ 1",
+ "moTaNgan": "Thầy dạy Vật lý muốn khen thưởng các bạn đạt từ 6.5 điểm trở lên ở môn Vat ly, học kỳ 1. Điểm nằm ở bảng Di…",
+ "nhomTuoi": "",
+ "deBai": "Thầy dạy Vật lý muốn khen thưởng các bạn đạt **từ 6.5 điểm trở lên** ở môn **Vat ly**, **học kỳ 1**. Điểm nằm ở bảng `Diem`, tên học sinh ở `HocSinh`, tên môn ở `MonHoc`.\n\n### Yêu cầu\n- Nối 3 bảng `HocSinh`, `Diem`, `MonHoc`; lọc theo **tên môn** `TenMon = 'Vat ly'` và `HocKy = 1`, `DiemSo >= 6.5`.\n- In ra 4 cột theo thứ tự: `MaHS`, `HoTen`, `MaLop`, `DiemSo`.\n- Sắp xếp theo `DiemSo` giảm dần; cùng điểm thì theo `HoTen` tăng dần; cùng họ tên thì theo `MaHS` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaHS\tHoTen\tMaLop\tDiemSo\nHS06\tHoang Minh Duc\t11A1\t8.00\nHS03\tLe Hoang Cuong\t10A1\t6.50"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 11,
+ "doKho": 3,
+ "maGoc": "SQL04-11",
+ "soSanh": "bang-thu-tu"
+}

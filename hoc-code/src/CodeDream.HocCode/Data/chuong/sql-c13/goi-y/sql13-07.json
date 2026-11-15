@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một khách **chỉ có đơn bị huỷ**: khách đó có lọt vào danh sách của em không? Còn một khách có đơn năm 2024 **và** một đơn năm 2025 thì sao, em có lỡ giữ khách đó lại không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **điều kiện ngày đặt nằm ở đâu**. Nếu lọc ngày trước 2025 ngay trong `WHERE`, em chỉ còn \"khách có ít nhất một đơn trước 2025\" chứ không phải \"**mọi** đơn đều trước 2025\". Ngoài ra kiểm tra lại: đơn huỷ đã bị bỏ trước khi tính chưa, và mốc là `<` hay `<=`?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Điều kiện kiểu \"**mọi** dòng của nhóm đều ...\" không lọc được bằng `WHERE` (vì `WHERE` xét từng dòng riêng lẻ), mà phải xét cả nhóm bằng hàm gộp trong `HAVING`. Ví dụ học sinh **không có điểm nào dưới 5**, tức điểm nhỏ nhất vẫn từ 5 trở lên: `SELECT MaHS, MIN(DiemSo) FROM Diem GROUP BY MaHS HAVING MIN(DiemSo) >= 5;`\nVới bài của em, \"mọi đơn đều trước 2025\" thì chỉ cần kiểm tra đơn **nào** của khách?"
+ }
+]

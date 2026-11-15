@@ -1,0 +1,20 @@
+{
+ "id": "sql11-08",
+ "tieuDe": "Chuyên biệt hoá: Tài liệu → Sách, Tạp chí, Đĩa",
+ "moTaNgan": "Thư viện không chỉ có sách mà còn có tạp chí và đĩa CD. Mọi loại đều có Mã, Tên, Năm xuất bản chung; riêng …",
+ "nhomTuoi": "",
+ "deBai": "Thư viện không chỉ có sách mà còn có tạp chí và đĩa CD. Mọi loại đều có Mã, Tên, Năm xuất bản chung; riêng sách có Tác giả, Nhà xuất bản; tạp chí có Số kỳ; đĩa có Thời lượng. Gộp hết vào một bảng sẽ có rất nhiều ô NULL, nên ta dùng **chuyên biệt hoá**: một bảng **lớp cha** chứa thuộc tính chung và mỗi **lớp con** một bảng chứa thuộc tính riêng.\n\n### Yêu cầu\nTạo 4 bảng trên CSDL trống:\n\n| Bảng | Cột | Kiểu | Ràng buộc |\n|---|---|---|---|\n| TaiLieu | MaTL | VARCHAR(15) | khoá chính |\n| TaiLieu | Ten | VARCHAR(100) | NOT NULL |\n| TaiLieu | NamXB | INT | cho phép NULL |\n| Sach | MaTL | VARCHAR(15) | (xem dưới) |\n| Sach | TacGia | VARCHAR(100) | cho phép NULL |\n| Sach | NXB | VARCHAR(100) | cho phép NULL |\n| TapChi | MaTL | VARCHAR(15) | (xem dưới) |\n| TapChi | SoKy | INT | cho phép NULL |\n| Dia | MaTL | VARCHAR(15) | (xem dưới) |\n| Dia | ThoiLuong | INT | cho phép NULL |\n\n- Ở mỗi bảng lớp con, `MaTL` **vừa là khoá chính vừa là khoá ngoại** tham chiếu `TaiLieu(MaTL)` (lớp con dùng chung khoá với lớp cha, không có mã riêng).\n- Xoá một tài liệu ở bảng cha thì phần riêng của nó ở bảng con **tự xoá theo**.\n- Không thêm UNIQUE, CHECK hay DEFAULT.\n\nMáy chấm đọc `information_schema` sau khi chạy lệnh của em: với mỗi cột của 4 bảng là tên, kiểu dữ liệu, cho phép NULL hay không, loại khoá (`PRI` khoá chính / `UNI` duy nhất); và danh sách khoá ngoại (cột nào tham chiếu bảng.cột nào, và khoá ngoại có tự xoá theo hay không). Độ dài VARCHAR và tên ràng buộc không bị chấm.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl trong\n@kiemtra SELECT 'cot' AS loai, LOWER(TABLE_NAME) AS bang, LOWER(COLUMN_NAME) AS ten, DATA_TYPE AS a, IS_NULLABLE AS b, CASE COLUMN_KEY WHEN 'PRI' THEN 'PRI' WHEN 'UNI' THEN 'UNI' ELSE '' END AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) IN ('tailieu', 'sach', 'tapchi', 'dia') UNION ALL SELECT 'khoa_ngoai', LOWER(k.TABLE_NAME), LOWER(k.COLUMN_NAME), LOWER(k.REFERENCED_TABLE_NAME), LOWER(k.REFERENCED_COLUMN_NAME), IF(r.DELETE_RULE = 'CASCADE', 'CASCADE', '') FROM information_schema.KEY_COLUMN_USAGE k JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA = k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME = k.CONSTRAINT_NAME AND r.TABLE_NAME = k.TABLE_NAME WHERE k.TABLE_SCHEMA = DATABASE() AND k.REFERENCED_TABLE_NAME IS NOT NULL AND LOWER(k.TABLE_NAME) IN ('tailieu', 'sach', 'tapchi', 'dia') ORDER BY loai, bang, ten",
+   "mongDoi": "loai\tbang\tten\ta\tb\tc\ncot\tdia\tmatl\tvarchar\tNO\tPRI\ncot\tdia\tthoiluong\tint\tYES\t\ncot\tsach\tmatl\tvarchar\tNO\tPRI\ncot\tsach\tnxb\tvarchar\tYES\t\ncot\tsach\ttacgia\tvarchar\tYES\t\ncot\ttailieu\tmatl\tvarchar\tNO\tPRI\ncot\ttailieu\tnamxb\tint\tYES\t\ncot\ttailieu\tten\tvarchar\tNO\t\ncot\ttapchi\tmatl\tvarchar\tNO\tPRI\ncot\ttapchi\tsoky\tint\tYES\t\nkhoa_ngoai\tdia\tmatl\ttailieu\tmatl\tCASCADE\nkhoa_ngoai\tsach\tmatl\ttailieu\tmatl\tCASCADE\nkhoa_ngoai\ttapchi\tmatl\ttailieu\tmatl\tCASCADE"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 3,
+ "maGoc": "SQL11-08",
+ "soSanh": "bang"
+}

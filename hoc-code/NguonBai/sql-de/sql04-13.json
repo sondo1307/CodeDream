@@ -1,0 +1,15 @@
+{
+  "id": "sql04-13",
+  "chuong": "sql-c04",
+  "thuTu": 13,
+  "tieuDe": "Khách Việt Nam mua Board game",
+  "doKho": 4,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Nhà cung cấp board game muốn biết những **khách hàng ở Việt Nam** nào đã từng mua sản phẩm thuộc dòng **'Board game'** (không tính đơn đã huỷ), để gửi quà tri ân. Chuỗi nối: `KhachHang` → `DonHang` → `ChiTietDonHang` → `SanPham` → `DongSanPham`.\n\n### Yêu cầu\n- Chỉ xét khách có `QuocGia = 'Viet Nam'`, đơn có `TrangThai` khác `'Da huy'`, sản phẩm thuộc dòng có `TenDong = 'Board game'`.\n- Mỗi khách hàng chỉ in **một lần** dù mua nhiều lần (khách là duy nhất theo `MaKH`; hai khách khác mã có thể trùng tên).\n- In ra 3 cột theo thứ tự: `MaKH`, `TenKH`, `ThanhPho`.\n- Sắp xếp theo `MaKH` tăng dần.",
+  "ghiChu": "Nối 5 bảng + DISTINCT (đã học chương 3); lời giải dùng IN/EXISTS (chương sau) cũng đúng. Lời giải sai đã thử: (a) quên DISTINCT → bắt bởi mọi bản; (b) quên loại đơn 'Da huy' → bắt bởi an1, an2, an3; (c) chép cứng sp.MaDong = 5 (bỏ bảng DongSanPham) → KHÔNG bắt được vì 'Board game' = 5 ở mọi bản; (d) chỉ lấy TrangThai = 'Da giao' (bỏ sót 'Dang xu ly', 'Tam giu') → bắt bởi an2, an3. an3 có 2 khách trùng tên 'Do choi Tuoi Tho' (KH 5, 18): DISTINCT theo cả MaKH nên vẫn đúng."
+}

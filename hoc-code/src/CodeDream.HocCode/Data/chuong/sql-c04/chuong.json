@@ -1,0 +1,20 @@
+{
+  "id": "sql-c04",
+  "ten": "SQL · Chương 4. Nối bảng (JOIN)",
+  "thuTu": 153,
+  "nhomTuoi": "cap3",
+  "codeMau": {
+    "sql": "-- Viết câu lệnh MySQL của em ở đây\n"
+  },
+  "khaiNiemChuaDay": [
+    "LEFT JOIN / SELF JOIN",
+    "truy vấn con (subquery)",
+    "GROUP BY và hàm gộp",
+    "hàm xử lý chuỗi và CASE",
+    "hàm ngày giờ",
+    "UNION và bảng dẫn xuất",
+    "CTE (WITH) và hàm cửa sổ"
+  ],
+  "bacGoiYToiDa": 3,
+  "gioiThieu": "### Vì sao phải nối bảng?\nĐể không lặp lại dữ liệu, CSDL tách thông tin ra nhiều bảng và liên kết bằng khóa ngoại. Bảng `Sach` chỉ lưu `MaTL` (1, 2, 3...), còn tên thể loại nằm ở bảng `TheLoai`. Muốn thấy \"sách nào thuộc thể loại tên gì\", ta phải **nối (JOIN)** hai bảng lại.\n\n### Tích Đề-các: ghép mọi dòng với mọi dòng\nKhi liệt kê hai bảng sau `FROM`, ngăn bằng dấu phẩy, mỗi dòng bảng này được ghép với **mọi** dòng bảng kia (giống phối 2 áo × 3 quần = 6 bộ):\n\n```sql\nSELECT TenSach, TenTL FROM Sach, TheLoai;   -- 7 x 4 = 28 dòng, phần lớn vô nghĩa\n```\n\nThêm điều kiện \"khóa ngoại = khóa chính\" vào `WHERE` thì chỉ còn các cặp đúng:\n\n```sql\nSELECT TenSach, TenTL\nFROM Sach, TheLoai\nWHERE Sach.MaTL = TheLoai.MaTL;\n```\n\nĐôi khi ta cần đúng tích Đề-các (ví dụ ghép **mọi** văn phòng với **mọi** dòng sản phẩm để lên kế hoạch trưng bày). Khi đó không có điều kiện nối, chỉ dùng `WHERE` để lọc dòng của từng bảng.\n\n### INNER JOIN ... ON\nCách viết chuẩn: **phép nối = tích Đề-các + điều kiện nối**. `INNER JOIN` chỉ giữ các dòng khớp ở cả hai bảng.\n\n```sql\nSELECT s.TenSach, tl.TenTL\nFROM Sach s\nINNER JOIN TheLoai tl ON s.MaTL = tl.MaTL;\n```\n\n- `s`, `tl` là **bí danh** (alias) của bảng, viết `Sach s` hoặc `Sach AS s`. Sau đó gọi cột bằng `s.TenSach`.\n- Cột có ở cả hai bảng (như `MaTL`) **bắt buộc** ghi rõ bảng: `s.MaTL`, nếu không sẽ báo lỗi \"ambiguous\".\n- Chữ `INNER` có thể bỏ: `JOIN` cũng là `INNER JOIN`.\n\n### Nối nhiều bảng (chuỗi xích)\nNối A với B, rồi nối tiếp kết quả với C, D... Mỗi bảng thêm vào cần một `ON`. Câu hỏi \"độc giả nào mượn sách nào?\" đi qua 4 bảng:\n\n```sql\nSELECT dg.HoTen, pm.MaPhieu, s.TenSach\nFROM DocGia dg\nJOIN PhieuMuon   pm ON dg.MaDG    = pm.MaDG\nJOIN ChiTietMuon ct ON pm.MaPhieu = ct.MaPhieu\nJOIN Sach        s  ON ct.MaSach  = s.MaSach;\n```\n\n### ON để nối, WHERE để lọc, ORDER BY để sắp\n| Mệnh đề | Vai trò | Ví dụ |\n|---|---|---|\n| `ON` | Nối hai bảng (khóa chính = khóa ngoại) | `ON s.MaTL = tl.MaTL` |\n| `WHERE` | Lọc dòng sau khi nối | `WHERE tl.TenTL = 'Van hoc'` |\n| `ORDER BY` | Sắp xếp kết quả | `ORDER BY s.Gia DESC` |\n\n```sql\nSELECT s.TenSach, tl.TenTL, s.Gia\nFROM Sach s\nJOIN TheLoai tl ON s.MaTL = tl.MaTL\nWHERE tl.TenTL = 'Van hoc'\nORDER BY s.Gia DESC;\n```\n\n### Lỗi hay gặp\n- **Quên ON** (hoặc quên một điều kiện nối khi viết `FROM a, b, c`): số dòng \"bùng nổ\" thành tích Đề-các.\n- **Nối sai cột**, ví dụ `ON pm.MaPhieu = dg.MaDG`: chạy được nhưng dữ liệu lệch. Luôn nối khóa ngoại với đúng khóa chính nó trỏ tới.\n- **Không ghi bí danh** cho cột trùng tên: lỗi \"Column 'MaDG' in field list is ambiguous\".\n- Dùng `Sach.Gia` khi đã đặt bí danh `Sach s`: phải dùng `s.Gia`.\n- INNER JOIN **bỏ mất** dòng không khớp (ví dụ sách có `MaTL` là NULL). Muốn giữ cả những dòng đó, em sẽ học `LEFT JOIN` ở chương sau."
+}

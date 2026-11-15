@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn **chưa có giá** (`Gia` là NULL): khi sắp giá tăng dần, MySQL đặt nó ở **đầu** danh sách — nó có chen vào 5 dòng của em không? Còn sách **hết hàng** (`SoLuong` bằng 0) thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **điều kiện WHERE**: đã loại đủ sách **hết hàng** (đọc kỹ dấu so sánh với 0 trong đề) **và** sách chưa có giá chưa? Sau đó là **tiêu chí phụ** khi cùng giá, vì bài chấm có xét thứ tự. Em kiểm tra từng điều kiện nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Máy chạy WHERE trước, rồi ORDER BY, cuối cùng mới LIMIT: dòng bị WHERE loại sẽ không chiếm chỗ trong N dòng. Khi sắp tăng dần, NULL đứng **đầu**. Ví dụ khác: 2 món đắt nhất còn đang bán: `SELECT TenMon, Gia FROM MonAn WHERE ConBan = 1 ORDER BY Gia DESC, TenMon LIMIT 2;`\nEm kiểm tra WHERE của em đã loại đủ các dòng đề không xét chưa?"
+ }
+]

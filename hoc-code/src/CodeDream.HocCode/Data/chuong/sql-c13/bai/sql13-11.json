@@ -1,0 +1,20 @@
+{
+ "id": "sql13-11",
+ "tieuDe": "Điểm Toán vượt trung bình lớp",
+ "moTaNgan": "Giáo viên Toán muốn biết những học sinh có điểm Toán học kỳ 1 cao hơn điểm trung bình Toán học kỳ 1 của chí…",
+ "nhomTuoi": "",
+ "deBai": "Giáo viên Toán muốn biết những học sinh có điểm **Toán học kỳ 1** cao hơn điểm trung bình Toán học kỳ 1 **của chính lớp mình** (không phải của cả trường).\n\n### Yêu cầu\n- Chỉ xét điểm có `MaMon = 'TOAN'` và `HocKy = 1`.\n- Trung bình lớp = trung bình điểm Toán học kỳ 1 của các học sinh **cùng lớp** có điểm đó.\n- Lấy học sinh có điểm **lớn hơn hẳn** trung bình lớp (so sánh trên giá trị chưa làm tròn).\n- In ra: `MaLop`, `MaHS`, `HoTen`, `DiemSo`, `DTBLop` (trung bình lớp làm tròn 2 chữ số `ROUND(..., 2)`).\n- Sắp xếp theo `MaLop` tăng dần, rồi `DiemSo` giảm dần, rồi `MaHS` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaLop\tMaHS\tHoTen\tDiemSo\tDTBLop\n10A1\tHS03\tLe Hoang Cuong\t9.50\t7.50\n10A1\tHS01\tNguyen Van An\t8.00\t7.50\n12A1\tHS11\tDo Khanh Linh\t8.00\t7.88"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 11,
+ "doKho": 4,
+ "maGoc": "SQL13-11",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em tự hỏi: một cuốn sách trong bảng `Sach` có **mã riêng** khác mã tài liệu không, hay dùng chính `MaTL` của lớp cha? Và khi xoá một tài liệu ở `TaiLieu`, phần riêng ở bảng con có **tự xoá theo** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là cột `MaTL` ở **mỗi bảng con**: nó phải **vừa là khoá chính vừa là khoá ngoại** có tự xoá theo. Thiếu khoá chính, thêm mã riêng, hay gộp hết vào một bảng đều sai thiết kế đề yêu cầu. Em kiểm tra đủ cả 3 bảng con chưa, và mỗi khoá ngoại chỉ khai báo **một lần**?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một cột có thể **vừa** là khoá chính **vừa** là khoá ngoại: giá trị không được trùng và phải có sẵn ở bảng cha. Em tự kiểm tra cấu trúc đã tạo bằng `information_schema`, ví dụ với bảng `NhanVien`: `SELECT COLUMN_NAME, IS_NULLABLE, COLUMN_KEY FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'NhanVien';`\nEm chạy thử cho từng bảng con: cột chung với lớp cha có `COLUMN_KEY` là `PRI` chưa, và có cột mã thừa nào không?"
+ }
+]

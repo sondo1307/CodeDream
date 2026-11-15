@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Máy chấm xem mọi cột của 5 bảng và đủ **4 khoá ngoại**. Em đếm thử: em có đủ 5 khoá chính và 4 khoá ngoại chưa? Bảng `ChiTietMuon` đã có khoá chính chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần hay sai: thiếu khoá ngoại (nhất là `Sach.MaTL`), khoá chính ghép của `ChiTietMuon` viết sai hoặc thiếu, `Gia` không đúng `DECIMAL(10,2)`, và thêm `NOT NULL` cho cột đề không yêu cầu (chỉ ba cột tên là bắt buộc). Em đối chiếu từng cột với phần Yêu cầu nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cột trùng tên với khoá chính của bảng khác **không** tự thành khoá ngoại: `CREATE TABLE DonHang (MaDon INT PRIMARY KEY, MaKH INT); -- MaKH trùng tên KhachHang.MaKH nhưng CHƯA là khoá ngoại`\nPhải khai báo `FOREIGN KEY ... REFERENCES` tường minh; khoá ngoại cũng không tự cấm NULL. Em lập danh sách 4 quan hệ trong đề và đánh dấu cái nào em đã khai báo?"
+ }
+]

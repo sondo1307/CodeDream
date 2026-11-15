@@ -1,0 +1,20 @@
+{
+ "id": "sql14-08",
+ "tieuDe": "Đơn hàng từng tháng năm 2025, kể cả tháng trống",
+ "moTaNgan": "Báo cáo tháng phải có đủ mọi tháng, kể cả tháng không có đơn nào (ghi 0). Nhưng GROUP BY MONTH(NgayDat) chỉ…",
+ "nhomTuoi": "",
+ "deBai": "Báo cáo tháng phải có **đủ mọi tháng**, kể cả tháng không có đơn nào (ghi 0). Nhưng `GROUP BY MONTH(NgayDat)` chỉ sinh ra những tháng có dữ liệu. Cách làm: dùng **CTE đệ quy** sinh ra dãy tháng 1, 2, ..., 11 rồi `LEFT JOIN` với đơn hàng.\n\n### Yêu cầu\nXét các đơn đặt trong **năm 2025** (theo `NgayDat`). Với **mỗi tháng từ 1 đến 11** (hôm nay là 2025-11-20), in:\n- `Thang`: số tháng (1..11).\n- `SoDon`: số đơn đặt trong tháng, tính **mọi trạng thái** (kể cả đơn huỷ).\n- `DoanhThu`: tổng `SoLuong * DonGia` của các đơn đặt trong tháng có `TrangThai` khác `'Da huy'`; tháng không có thì ghi **0** (không phải NULL).\n\nIn ra 3 cột theo thứ tự: `Thang`, `SoDon`, `DoanhThu`. Sắp xếp theo `Thang` tăng dần.\n\n### Gợi ý\n```sql\nWITH RECURSIVE Thang AS (\n    SELECT 1 AS Thang\n    UNION ALL\n    SELECT Thang + 1 FROM Thang WHERE Thang < 11\n)\nSELECT * FROM Thang;\n```\nCẩn thận: nối thẳng `DonHang` với `ChiTietDonHang` rồi đếm sẽ đếm số **dòng chi tiết**, không phải số đơn.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "Thang\tSoDon\tDoanhThu\n1\t0\t0.00\n2\t0\t0.00\n3\t1\t1880000.00\n4\t0\t0.00\n5\t0\t0.00\n6\t0\t0.00\n7\t1\t5100000.00\n8\t0\t0.00\n9\t0\t0.00\n10\t1\t4200000.00\n11\t2\t2790000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 3,
+ "maGoc": "SQL14-08",
+ "soSanh": "bang-thu-tu"
+}

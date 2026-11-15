@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới ba bạn: một bạn sinh nhật **đúng hôm nay** (phải ra 0 ngày, không phải sang năm sau), một bạn sinh **29/02** (năm sau không nhuận thì ra ngày nào?), và hai bạn còn **cùng số ngày**. Kết quả của em đúng cả ba chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **số năm cộng thêm** vào ngày sinh: tính tuổi rồi cộng 1 sẽ đẩy bạn sinh nhật hôm nay sang năm sau; lấy năm trừ năm thì không xét đã qua sinh nhật chưa. Chỗ thứ hai là ghép chuỗi ngày, vì 29/02 năm không nhuận thành ngày không tồn tại. Em đã kiểm tra tiêu chí phụ `MaHS` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`DATE_ADD(ngày, INTERVAL n YEAR)` cộng năm và tự lùi 29/02 về 28/02 khi năm đích không nhuận. Ví dụ bảng `HopDong(MaHD, NgayKy)`, ngày tròn 3 năm hợp đồng: `SELECT MaHD, DATE_ADD(NgayKy, INTERVAL 3 YEAR) FROM HopDong;`\nKý 29/02/2024 thì ra 28/02/2027. Em thử tự hỏi: với bạn sinh nhật đúng hôm nay, `n` của em ra bao nhiêu?"
+ }
+]

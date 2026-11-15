@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Sau khi chạy, em thử xem sách `S200` có thật sự thuộc thể loại **30** không: cột `MaTL` của nó đã được ghi giá trị chưa, hay đang để trống? Em cũng kiểm tra tên thể loại và các giá trị của sách có đúng từng chữ như đề chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **lệnh `INSERT` vào `Sach`**: có ghi đủ 7 cột, đặc biệt là cột khoá ngoại `MaTL`, không? Nếu thiếu `MaTL`, sách vẫn được thêm nhưng không gắn với thể loại nào, nên máy chấm không thấy nó trong thể loại 30. Em đếm lại số cột và số giá trị trong lệnh của mình xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cột khoá ngoại không được ghi trong `INSERT` sẽ nhận NULL, và dòng con đó không thuộc dòng cha nào. Ví dụ bảng `DonHang(MaDH, NgayDat, MaKH)`: `INSERT INTO DonHang (MaDH, NgayDat) VALUES (5, '2025-01-02');`\nĐơn 5 được thêm nhưng `MaKH` là NULL, nên xem đơn hàng của bất kỳ khách nào cũng không thấy nó. Em đối chiếu từng cột và từng giá trị trong lệnh thêm sách của mình với đề nhé?"
+ }
+]

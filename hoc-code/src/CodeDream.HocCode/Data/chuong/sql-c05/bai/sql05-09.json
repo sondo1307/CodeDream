@@ -1,0 +1,20 @@
+{
+ "id": "sql05-09",
+ "tieuDe": "Giáo viên không phụ trách ai",
+ "moTaNgan": "Trong bảng GiaoVien, cột MaToTruong cho biết mã giáo viên của tổ trưởng phụ trách người đó. Nhà trường muốn…",
+ "nhomTuoi": "",
+ "deBai": "Trong bảng `GiaoVien`, cột `MaToTruong` cho biết **mã giáo viên** của tổ trưởng phụ trách người đó. Nhà trường muốn biết những giáo viên **không là tổ trưởng của bất kỳ giáo viên nào** (không có ai ghi mã của họ ở cột `MaToTruong`).\n\n### Yêu cầu\n- Tìm các giáo viên X sao cho không có giáo viên nào có `MaToTruong` bằng `MaGV` của X.\n- Chú ý: `MaToTruong` của X là NULL **không** có nghĩa X là tổ trưởng của ai đó — phải kiểm tra xem có người nào trỏ về X hay không.\n- In ra 2 cột: `MaGV`, `HoTen`.\n- Sắp xếp theo `MaGV` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaGV\tHoTen\nGV03\tLe Thi Mai\nGV04\tPham Minh Tuan\nGV05\tTon That Minh Khoa\nGV06\tVu Ha\nGV07\tDo Thi Thu Ha\nGV08\tHOANG VAN NAM"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 3,
+ "maGoc": "SQL05-09",
+ "soSanh": "bang-thu-tu"
+}

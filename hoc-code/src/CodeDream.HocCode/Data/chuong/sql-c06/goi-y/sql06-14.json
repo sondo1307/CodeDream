@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một tác giả có **ba cuốn**, và một cuốn sách **không rõ tác giả** (`TacGia` là NULL). Cặp (tác giả, độc giả) của em có bị lặp ba lần không, và có xuất hiện dòng tác giả NULL không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất: tác giả lấy từ bảng `Sach` nên tác giả có nhiều cuốn sinh ra **nhiều dòng giống hệt** nhau. Còn với `TacGia` NULL, điều kiện \"cùng tác giả\" không bao giờ đúng (so sánh với NULL), câu con rỗng nên `NOT EXISTS` luôn đúng và mọi độc giả đều lọt. Em đã xử lý hai chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai khái niệm cần nhớ. Một: nối bảng mà một bên có nhiều dòng thì kết quả bị lặp, `DISTINCT` gộp các dòng giống hệt. Hai: `x = NULL` không bao giờ đúng. Ví dụ liệt kê thành phố có khách đã đặt hàng: `SELECT DISTINCT k.ThanhPho FROM KhachHang k JOIN DonHang d ON d.MaKH = k.MaKH WHERE k.ThanhPho IS NOT NULL;`\nEm thử đếm xem mỗi cặp của em đang xuất hiện mấy lần?"
+ }
+]

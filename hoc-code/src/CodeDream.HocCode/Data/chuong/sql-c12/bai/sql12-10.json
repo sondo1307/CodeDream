@@ -1,0 +1,20 @@
+{
+ "id": "sql12-10",
+ "tieuDe": "Phép tách bị mất thông tin",
+ "moTaNgan": "Một phép tách bảng là bảo toàn thông tin (lossless) khi JOIN các bảng con lại được đúng bảng gốc, không thừ…",
+ "nhomTuoi": "",
+ "deBai": "Một phép tách bảng là **bảo toàn thông tin** (lossless) khi JOIN các bảng con lại được **đúng** bảng gốc, không thừa không thiếu. Quy tắc: cột chung phải là khoá của ít nhất một bảng con. Một bạn đề xuất tách `PhieuMuonPhang` thành:\n\n- `A(MaPhieu, NgayMuon, MaDG)`: các tổ hợp khác nhau của 3 cột này.\n- `B(MaDG, MaSach)`: các tổ hợp khác nhau của 2 cột này (độc giả nào đã mượn sách nào).\n\nCột chung `MaDG` không là khoá của `A` (một độc giả có nhiều phiếu) cũng không là khoá của `B`, nên khi JOIN `A` với `B` theo `MaDG` sẽ sinh ra các **dòng giả**: gán cho một phiếu những cuốn sách mà phiếu đó thật ra không có.\n\n### Yêu cầu\nMô phỏng phép tách trên bằng truy vấn (không cần tạo bảng): lấy `A` và `B` như mô tả, JOIN theo `MaDG`, rồi tìm các cặp (`MaPhieu`, `MaSach`) có trong kết quả JOIN nhưng **không** có dòng nào trong `PhieuMuonPhang` với đúng `MaPhieu` và `MaSach` đó.\n\nIn ra: `MaPhieu`, `MaSach`, mỗi cặp **một lần**.\n\nSắp xếp theo `MaPhieu`, rồi `MaSach` (tăng dần).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl phang",
+   "mongDoi": "MaPhieu\tMaSach\n101\tS02\n101\tS04\n102\tS07\n103\tS01\n103\tS05\n106\tS03"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 10,
+ "doKho": 5,
+ "maGoc": "SQL12-10",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql13-06",
+  "chuong": "sql-c13",
+  "thuTu": 6,
+  "tieuDe": "Thể loại được mượn nhiều hơn mức trung bình",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn biết những thể loại nào \"hút\" bạn đọc hơn mức trung bình để ưu tiên mua thêm sách.\n\n### Yêu cầu\n- Số lượt mượn của một thể loại = số dòng `ChiTietMuon` có sách thuộc thể loại đó. Sách chưa phân loại (`MaTL` NULL) không tính cho thể loại nào.\n- Mức trung bình = trung bình số lượt mượn của **tất cả** thể loại trong bảng `TheLoai`, thể loại không có lượt mượn nào được tính là `0` lượt.\n- Lấy các thể loại có số lượt mượn **lớn hơn hẳn** mức trung bình đó.\n- In ra: `MaTL`, `TenTL`, `SoLuot`.\n- Sắp xếp theo `SoLuot` giảm dần, cùng số lượt thì theo `MaTL` tăng dần.",
+  "ghiChu": "HAVING so với truy vấn con vô hướng: trung bình = tổng lượt (sách có MaTL) / số thể loại. Lời giải sai đã thử: lấy AVG trên các thể loại CÓ lượt mượn (bỏ thể loại 0 lượt, ngưỡng cao hơn; bắt ở thuvien, an1); INNER JOIN (cùng lỗi trên). Không bắt được: chia tổng mọi lượt kể cả sách MaTL NULL (an2/an3 chỉ có 1 sách MaTL NULL, không đổi kết quả) và >= thay vì > (không thể loại nào đúng bằng trung bình) — chấp nhận."
+}

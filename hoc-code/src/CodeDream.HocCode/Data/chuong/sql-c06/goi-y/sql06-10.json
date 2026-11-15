@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em kiểm tra xem câu lệnh của em đang so giá với trung bình **của cả bảng** hay trung bình **của riêng dòng sản phẩm** chứa sản phẩm đó? Thử nghĩ một dòng toàn sản phẩm rẻ: sản phẩm đắt nhất dòng đó có lọt vào kết quả không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là điều kiện **liên kết** trong truy vấn con. Nếu viết `MaDong = MaDong` mà không có bí danh, cả hai vế đều chỉ cùng một bảng trong câu con nên điều kiện luôn đúng, và em đang tính trung bình toàn bảng. Em đã đặt hai bí danh khác nhau chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Truy vấn con **tương quan** dùng cột của câu ngoài nên được tính lại cho từng dòng. Ví dụ nhân viên lương cao hơn người quản lý trực tiếp của mình: `SELECT a.MaNV FROM NhanVien a WHERE a.Luong > (SELECT b.Luong FROM NhanVien b WHERE b.MaNV = a.MaQL);`\nĐể ý hai bí danh `a`, `b` và điều kiện nối câu con với dòng đang xét. Câu con của em đã nối như vậy chưa?"
+ }
+]

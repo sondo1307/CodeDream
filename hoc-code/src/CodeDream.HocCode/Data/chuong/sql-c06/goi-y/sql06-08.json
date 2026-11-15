@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới ba khách: một khách **chỉ có đơn đã huỷ**, một khách **có nhiều đơn đã giao** và chưa trả tiền, một khách **chưa có đơn nào**. Ai phải có trong kết quả, và có ai bị lặp dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **hai điều kiện phải cùng đúng**: (1) có ít nhất một đơn **đúng trạng thái `'Da giao'`** (không phải \"khác huỷ\"), (2) **không có** dòng nào trong `ThanhToan` của chính khách đó. Nếu nối thẳng với `DonHang` thì khách nhiều đơn sẽ lặp. Em soát lại từng điều kiện chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Điều kiện lọc đặt **bên trong** câu con `EXISTS`/`NOT EXISTS` thì chỉ những dòng thoả nó mới được xét. Ví dụ `PhongBan(MaPB)`, `NhanVien(MaNV, MaPB, Luong)`: phòng **không có ai** lương dưới 5 triệu: `SELECT MaPB FROM PhongBan p WHERE NOT EXISTS (SELECT 1 FROM NhanVien n WHERE n.MaPB = p.MaPB AND n.Luong < 5000000);`\nVì không nối thẳng nên mỗi phòng ra một dòng, và có thể ghép thêm điều kiện khác bằng `AND`. Điều kiện trạng thái đơn của em đang nằm ở đâu?"
+ }
+]

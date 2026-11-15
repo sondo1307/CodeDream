@@ -1,0 +1,20 @@
+{
+ "id": "sql12-02",
+ "tieuDe": "Biết tác giả có biết tên sách?",
+ "moTaNgan": "Phụ thuộc hàm X → Y nghĩa là: biết giá trị của X thì xác định duy nhất giá trị của Y. Một bạn trong lớp khẳ…",
+ "nhomTuoi": "",
+ "deBai": "Phụ thuộc hàm `X → Y` nghĩa là: biết giá trị của `X` thì xác định **duy nhất** giá trị của `Y`. Một bạn trong lớp khẳng định trong bảng `PhieuMuonPhang` có `TacGia → TenSach` (\"biết tác giả là biết tên sách\"). Muốn bác bỏ, chỉ cần tìm **phản ví dụ**: một tác giả ứng với từ 2 tên sách khác nhau trở lên.\n\n### Yêu cầu\nLiệt kê các tác giả có **từ 2 tên sách khác nhau trở lên** trong bảng `PhieuMuonPhang` (bỏ qua các dòng chưa rõ tác giả, `TacGia` là NULL).\n\nIn ra: `TacGia`, `SoTenSach` (số tên sách **khác nhau** của tác giả đó).\n\nSắp xếp theo `TacGia` tăng dần.\n\n### Gợi ý\nMột cuốn sách được mượn nhiều lần thì tên của nó xuất hiện ở nhiều dòng; đừng đếm trùng. Dùng `COUNT(DISTINCT ...)` cùng `GROUP BY` và `HAVING`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl phang",
+   "mongDoi": "TacGia\tSoTenSach\nStephen Hawking\t2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 2,
+ "maGoc": "SQL12-02",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql05-11",
+  "chuong": "sql-c05",
+  "thuTu": 11,
+  "tieuDe": "Vắng mặt từ giữa tháng 9",
+  "doKho": 4,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn nhắc những bạn **không mượn sách lần nào kể từ ngày 15/09/2025** (tính cả ngày 15/09/2025) đến nay. Bạn nào chỉ mượn trước ngày đó, hoặc chưa từng mượn, đều nằm trong danh sách.\n\n### Yêu cầu\n- Tìm các độc giả không có phiếu mượn nào có `NgayMuon` từ `'2025-09-15'` trở về sau.\n- In ra 2 cột: `MaDG`, `HoTen`.\n- Sắp xếp theo `MaDG` tăng dần.\n- Mỗi độc giả xuất hiện nhiều nhất một lần.\n\n### Gợi ý\nĐiều kiện về ngày nên đặt ở `ON` hay ở `WHERE`? Hãy thử cả hai và so sánh kết quả với bảng mong đợi.",
+  "ghiChu": "Điều kiện lọc bảng phải đặt ở ON (không phải WHERE) khi dùng LEFT JOIN ... IS NULL — mở rộng mục 2.4. Dùng so sánh ngày dạng chuỗi (chưa cần hàm ngày của c09). Công khai 2 dòng (DG2 chỉ mượn 03/09, DG4 chưa mượn), an1 17, an2 25, an3 52. Lời giải sai đã thử: (a) đưa điều kiện ngày xuống WHERE cùng IS NULL — rỗng, sai mọi bản; (b) WHERE pm.MaPhieu IS NULL OR pm.NgayMuon < '2025-09-15' (+DISTINCT) — lấy cả người có phiếu cũ lẫn mới, sai mọi bản; (c) sai biên > thay vì >= — đúng công khai và an1, sai an2, an3; (d) quên điều kiện ngày (giống bài 03) — sai mọi bản. Đã thử RIGHT JOIN + NOT(... < ...) → đúng."
+}

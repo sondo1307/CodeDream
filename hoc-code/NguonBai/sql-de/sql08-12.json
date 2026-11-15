@@ -1,0 +1,15 @@
+{
+  "id": "sql08-12",
+  "chuong": "sql-c08",
+  "thuTu": 12,
+  "tieuDe": "Phân hạng khách hàng",
+  "doKho": 5,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cửa hàng làm chương trình khách hàng thân thiết. **Tổng mua** của một khách = tổng `SoLuong * DonGia` trên mọi dòng chi tiết của các đơn hàng có `TrangThai = 'Da giao'` của khách đó (đơn đã huỷ, đang xử lý, tạm giữ không tính). Khách chưa có đơn đã giao nào có tổng mua bằng 0.\n\nHạng khách hàng theo tổng mua:\n\n| Tổng mua | Hạng |\n|---|---|\n| từ 10 000 000 trở lên | `Kim cuong` |\n| từ 3 000 000 đến dưới 10 000 000 | `Vang` |\n| lớn hơn 0 và dưới 3 000 000 | `Bac` |\n| bằng 0 | `Moi` |\n\n### Yêu cầu\nVới **mọi** khách hàng, in ra 4 cột theo thứ tự: `MaKH`, `TenKH`, tổng mua (gợi ý `TongMua`), hạng (gợi ý `Hang`).\n\nSắp xếp theo hạng theo thứ tự `Kim cuong`, `Vang`, `Bac`, `Moi` (không phải thứ tự bảng chữ cái!); cùng hạng thì theo `MaKH` tăng dần.\n\n### Lưu ý\nThành tiền phải dùng `DonGia` trong `ChiTietDonHang` (giá bán thực tế), không dùng `GiaBan` của sản phẩm.",
+  "ghiChu": "Bẫy: khách không có đơn / chỉ có đơn huỷ (công khai KH 5, 9–12); KH 11 công khai chỉ có đơn Tam giu; DonGia ≠ GiaBan. Lời giải sai đã thử: LEFT JOIN ... WHERE TrangThai = 'Da giao' → mất khách hạng Moi, bắt ở mọi bản; ORDER BY Hang (bảng chữ cái Bac, Kim cuong, Moi, Vang) → bắt ở mọi bản; ORDER BY TongMua DESC, MaKH (không dùng CASE trong ORDER BY) → bắt ở mọi bản vì trong hạng phải theo MaKH; dùng sp.GiaBan thay DonGia → bắt ở mọi bản; SUM không ELSE 0 / không IFNULL → TongMua NULL ở khách không đơn, bắt. Cách đúng khác: điều kiện TrangThai đặt trong ON của LEFT JOIN DonHang + IFNULL(SUM(...),0) — chấm đúng. Hạn chế: không có khách đúng mốc 3 000 000 / 10 000 000 nên lỗi > vs >= không bị bắt (dữ liệu không có ca biên này). Người duyệt thử thêm: TrangThai <> 'Da huy' (tính cả Tam giu/Dang xu ly) → mọi bản bắt; ORDER BY Hang DESC → mọi bản bắt; ORDER BY FIELD(Hang, ...) (cách đúng khác) → DUNG."
+}

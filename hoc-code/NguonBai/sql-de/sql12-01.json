@@ -1,0 +1,15 @@
+{
+  "id": "sql12-01",
+  "chuong": "sql-c12",
+  "thuTu": 1,
+  "tieuDe": "Đổi lớp phải sửa mấy dòng?",
+  "doKho": 1,
+  "csdl": "phang",
+  "csdlViDu": [
+    "phang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện đang lưu mọi lượt mượn trong **một bảng phẳng** `PhieuMuonPhang`: mỗi dòng là một cuốn sách trong một phiếu, kèm luôn họ tên, lớp của độc giả. Vì thế thông tin của một độc giả bị **lặp lại** ở nhiều dòng. Nếu độc giả đổi lớp, thủ thư phải sửa **tất cả** các dòng đó, sót một dòng là dữ liệu mâu thuẫn (dị thường cập nhật).\n\n### Yêu cầu\nVới mỗi độc giả có thông tin bị lưu lặp (xuất hiện ở **từ 2 dòng trở lên** trong `PhieuMuonPhang`), cho biết nếu độc giả đó đổi lớp thì phải sửa bao nhiêu dòng.\n\nIn ra: `MaDG`, `SoDongPhaiSua` (số dòng của độc giả đó trong bảng).\n\nSắp xếp theo `SoDongPhaiSua` giảm dần; cùng số dòng thì theo `MaDG` tăng dần.\n\n### Gợi ý\nMỗi dòng của bảng phẳng là một cuốn sách, nên một phiếu mượn 3 cuốn chiếm 3 dòng. Đếm **dòng**, không phải đếm phiếu. Điều kiện trên kết quả đếm thì đặt ở `HAVING`.",
+  "ghiChu": "Bám Hoạt động 1 + mục 2.2 Buổi 16 (dị thường cập nhật: An đổi lớp phải sửa mấy chỗ). Kết quả công khai: 1→4, 2/3/4→2. Lời giải sai đã thử: COUNT(DISTINCT MaPhieu) (đếm phiếu) -> sai ở phang (MaDG 1: 2 thay vì 4) và cả 3 bản ẩn; quên HAVING >= 2 -> đúng ở phang (mọi độc giả đều >= 2 dòng) nhưng sai ở an1 (MaDG 12), an2 (MaDG 11), an3 (MaDG 4, 14); HAVING > 2 -> sai ở cả 4 bản; quên tiêu chí phụ MaDG -> tình cờ đúng ở phang nhưng sai cả 3 bản ẩn. | Người duyệt thử thêm: GROUP BY MaDG, HoTen, Lop -> sai an1, an3; COUNT(DISTINCT MaSach) -> sai cả 3 bản ẩn; tiêu chí phụ MaDG DESC -> sai cả 4."
+}

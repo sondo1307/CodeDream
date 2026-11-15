@@ -1,0 +1,20 @@
+{
+ "id": "sql10-02",
+ "tieuDe": "Sách giá từ 50.000 đến 120.000",
+ "moTaNgan": "Một bạn đọc có ngân sách từ 50.000 đến 120.000 đồng và muốn xem các cuốn sách vừa túi tiền.",
+ "nhomTuoi": "",
+ "deBai": "Một bạn đọc có ngân sách từ 50.000 đến 120.000 đồng và muốn xem các cuốn sách vừa túi tiền.\n\n### Yêu cầu\n- Lấy các sách có `Gia` từ 50000 đến 120000, **tính cả hai mức** 50000 và 120000.\n- In ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`.\n- Sắp xếp theo `Gia` tăng dần; cùng giá thì theo `MaSach` tăng dần.\n\n### Gợi ý\n`x BETWEEN a AND b` tương đương `x >= a AND x <= b` (bao gồm cả hai đầu). Nhớ viết số nhỏ trước, số lớn sau.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tGia\nS07\tHoang tu be\t55000.00\nS06\tDai Viet su ky\t90000.00\nS02\tTay Du Ky\t120000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 1,
+ "maGoc": "SQL10-02",
+ "soSanh": "bang-thu-tu"
+}

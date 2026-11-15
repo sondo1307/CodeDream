@@ -1,0 +1,17 @@
+{
+  "id": "sql-c07",
+  "ten": "SQL · Chương 7. GROUP BY và hàm gộp",
+  "thuTu": 156,
+  "nhomTuoi": "cap3",
+  "codeMau": {
+    "sql": "-- Viết câu lệnh MySQL của em ở đây\n"
+  },
+  "khaiNiemChuaDay": [
+    "hàm xử lý chuỗi và CASE",
+    "hàm ngày giờ",
+    "UNION và bảng dẫn xuất",
+    "CTE (WITH) và hàm cửa sổ"
+  ],
+  "bacGoiYToiDa": 3,
+  "gioiThieu": "### Hàm tổng hợp: nhiều dòng vào, một số ra\nHàm tổng hợp gom cả một cột thành **một giá trị**. Mọi hàm (trừ `COUNT(*)`) đều **bỏ qua NULL**.\n\n| Hàm | Ý nghĩa | Ví dụ trên bảng `Sach` |\n| --- | --- | --- |\n| `COUNT(*)` | đếm mọi dòng | số đầu sách |\n| `COUNT(cot)` | đếm dòng có `cot` khác NULL | số sách ghi tác giả |\n| `COUNT(DISTINCT cot)` | đếm số giá trị **khác nhau** | số tác giả |\n| `SUM`, `AVG` | tổng, trung bình | tổng tồn kho, giá trung bình |\n| `MIN`, `MAX` | nhỏ nhất, lớn nhất | sách rẻ nhất, đắt nhất |\n\n```sql\nSELECT COUNT(*) AS SoDauSach, SUM(SoLuong) AS TongTon,\n       MAX(Gia) AS CaoNhat, ROUND(AVG(Gia), 2) AS GiaTB\nFROM Sach;\n```\n`ROUND(x, 2)` làm tròn 2 chữ số thập phân, thường dùng với `AVG`.\n\n### GROUP BY: chia giỏ rồi tính\n`GROUP BY` chia các dòng thành từng **nhóm** có cùng giá trị, rồi tính hàm tổng hợp **trên mỗi nhóm** (mỗi nhóm ra một dòng kết quả).\n```sql\nSELECT MaTL, COUNT(*) AS SoSach, SUM(SoLuong) AS TongTon\nFROM Sach\nGROUP BY MaTL;\n```\n**Quy tắc vàng:** cột nào trong `SELECT` không nằm trong hàm tổng hợp thì phải có trong `GROUP BY`. `SELECT MaTL, TenSach, COUNT(*) ... GROUP BY MaTL` sẽ báo lỗi. Gom nhóm theo nhiều cột: `GROUP BY MaTL, NamXuatBan` (mỗi tổ hợp là một nhóm).\n\n### HAVING: lọc nhóm\n`WHERE` lọc **từng dòng trước** khi gom nhóm, không được chứa hàm tổng hợp. `HAVING` lọc **nhóm sau** khi gom.\n```sql\nSELECT MaTL, COUNT(*) AS SoSach\nFROM Sach\nWHERE Gia >= 50000          -- chỉ xét sách từ 50 000 đồng\nGROUP BY MaTL\nHAVING COUNT(*) >= 2;       -- giữ thể loại có từ 2 cuốn như vậy\n```\nThứ tự thực hiện: `FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT`.\n\n### GROUP BY kết hợp JOIN\nNối bảng trước, gom nhóm sau. Nên gom theo **khoá** (kèm cột tên) vì hai người có thể trùng tên.\n```sql\nSELECT dg.MaDG, dg.HoTen, COUNT(pm.MaPhieu) AS SoPhieu\nFROM DocGia dg\nLEFT JOIN PhieuMuon pm ON pm.MaDG = dg.MaDG\nGROUP BY dg.MaDG, dg.HoTen;\n```\nMuốn hiện cả nhóm **0 phần tử** (độc giả chưa mượn lần nào) thì dùng `LEFT JOIN` và đếm `COUNT(cột bảng bên phải)`: `COUNT(*)` sẽ đếm cả dòng NULL và ra 1.\n\n### \"Nhiều nhất\" khi có đồng hạng\n`ORDER BY SoLuot DESC LIMIT 1` chỉ lấy **một** dòng, sai nếu nhiều nhóm cùng đứng đầu. Cách đúng: so với giá trị lớn nhất tính bằng truy vấn con.\n```sql\nSELECT MaSach, COUNT(*) AS SoLuot\nFROM ChiTietMuon\nGROUP BY MaSach\nHAVING COUNT(*) = (SELECT COUNT(*) FROM ChiTietMuon\n                   GROUP BY MaSach ORDER BY COUNT(*) DESC LIMIT 1);\n```\n\n### Lỗi hay gặp\n- Viết `WHERE COUNT(*) > 2` → lỗi, phải dùng `HAVING`.\n- `SELECT` cột lẻ không có trong `GROUP BY` → lỗi `ONLY_FULL_GROUP_BY`.\n- Dùng `COUNT(*)` khi cần bỏ qua NULL hoặc sau `LEFT JOIN` → nhóm rỗng thành 1.\n- Sau khi JOIN, một dòng bị lặp nhiều lần → cần `COUNT(DISTINCT ...)`.\n- `GROUP BY HoTen` thay vì `GROUP BY MaDG` → gộp nhầm hai người trùng tên.\n- Đặt điều kiện của bảng bên phải ở `WHERE` sau `LEFT JOIN` → mất các nhóm rỗng; hãy đặt trong `ON`."
+}

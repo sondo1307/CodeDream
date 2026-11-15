@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Sau khi chạy lệnh của em, em thử tự hỏi: trong `ChiTietMuon` còn dòng nào mang mã **S05** không? Sách S05 đã biến mất khỏi `Sach` chưa? Và một phiếu mượn có cả S05 lẫn sách khác: dòng của sách khác đó, cùng chính phiếu mượn, có còn nguyên không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai nhất là **điều kiện `WHERE` của lệnh xoá ở `ChiTietMuon`**: lọc theo cột nào thì mới chỉ trúng các dòng của S05? Lọc theo phiếu mượn sẽ kéo theo sách khác cùng phiếu. Ngoài ra, lệnh của em có đụng tới `PhieuMuon`, hoặc có tắt kiểm tra khoá ngoại để xoá cho nhanh không? Đề yêu cầu giữ nguyên mọi phiếu. Em xem lại từng lệnh nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Khoá ngoại RESTRICT không cho xoá dòng cha khi còn dòng con trỏ tới nó (lỗi 1451). Ví dụ bảng `Lop(MaLop)` và `HocSinh(MaHS, MaLop)`: còn học sinh có `MaLop` = 'A1' thì không xoá được lớp A1. Nếu tắt `FOREIGN_KEY_CHECKS` để ép xoá, các học sinh kia vẫn còn và trỏ tới một lớp không tồn tại: dữ liệu bị hỏng. Em kiểm tra xem sau lệnh của mình còn dòng nào trỏ tới S05 không?"
+  }
+]

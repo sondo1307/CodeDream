@@ -1,0 +1,15 @@
+{
+  "id": "sql09-02",
+  "chuong": "sql-c09",
+  "thuTu": 2,
+  "tieuDe": "Hạn phải trả sách",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện cho mượn sách tối đa **14 ngày**. Thủ thư muốn in hạn phải trả của từng phiếu để dán lên bìa sách.\n\n### Yêu cầu\n- Với **mọi** phiếu mượn, tính hạn trả = `NgayMuon` cộng thêm 14 ngày.\n- In ra 3 cột: `MaPhieu`, `NgayMuon`, hạn trả (kiểu ngày, ví dụ `2025-09-15`).\n- Sắp xếp theo `MaPhieu` tăng dần.\n\n### Gợi ý\nDùng `DATE_ADD(ngày, INTERVAL n DAY)` (hoặc `ADDDATE`). Viết `NgayMuon + 14` sẽ không ra một ngày đúng nghĩa.",
+  "ghiChu": "Giáo án B11 mục 2.2 / luyện tập câu 2 (đổi 7 ngày thành 14 cho thống nhất chương: trả trễ là > 14 ngày). Bản ẩn có 2024-02-29 + 14 = 2024-03-14 và 2024-12-31 + 14 qua năm. Lời giải sai đã thử: (a) NgayMuon + 14 → ra số 20250915, sai mọi bản; (b) INTERVAL 7 DAY (theo giáo án gốc) → sai mọi bản. Cách đúng khác: INTERVAL 2 WEEK, ADDDATE(NgayMuon, 14) đều cho kết quả trùng đáp án."
+}

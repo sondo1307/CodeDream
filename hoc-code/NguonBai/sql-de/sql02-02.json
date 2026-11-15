@@ -1,0 +1,15 @@
+{
+  "id": "sql02-02",
+  "chuong": "sql-c02",
+  "thuTu": 2,
+  "tieuDe": "Thêm nhiều độc giả cùng lúc",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": "SELECT MaDG, HoTen, Lop, Email, Lop IS NULL AS LopNull, Email IS NULL AS EmailNull FROM DocGia ORDER BY MaDG",
+  "deBai": "Đầu năm học, thư viện làm thẻ cho hai học sinh mới. Em hãy thêm cả hai bạn vào bảng `DocGia` bằng **một** lệnh `INSERT` chèn nhiều dòng.\n\n### Yêu cầu\nThêm hai độc giả sau:\n\n| MaDG | HoTen | Lop | Email |\n|---|---|---|---|\n| 101 | Vo Thanh Nam | 10A2 | nam101@gmail.com |\n| 102 | Dang Thu Ha | (chưa xếp lớp) | (chưa có) |\n\nBạn thứ hai chưa xếp lớp và chưa có email: hai cột này phải để trống thật sự, tức là giá trị `NULL` (không phải chuỗi `'NULL'`, cũng không phải chuỗi rỗng `''`).\n\nMáy chấm sẽ xem toàn bộ bảng `DocGia` (sắp theo `MaDG`) sau khi chạy lệnh của em, kèm kiểm tra cột nào đang là NULL.\n\n### Gợi ý\nNhiều dòng trong một lệnh: `VALUES (...), (...);`. Muốn để trống một ô thì ghi `NULL` không có dấu nháy, hoặc bỏ hẳn cột đó khỏi danh sách cột.",
+  "ghiChu": "INSERT nhiều dòng + NULL. Câu kiemTra có thêm 2 cột Lop IS NULL, Email IS NULL vì công cụ in chuỗi 'NULL' và giá trị NULL giống nhau. Lời giải sai đã thử: ghi chuỗi 'NULL' -> sai ở cả 4 bản (nhờ cột IS NULL); ghi chuỗi rỗng '' -> sai ở cả 4 bản. Cách đúng khác: hai lệnh INSERT riêng, bỏ cột Lop/Email ở dòng 2 -> đúng (máy chấm không ép 'một lệnh'). Mã 101/102 không trùng bản nào (an3 tối đa 80)."
+}

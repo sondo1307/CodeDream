@@ -1,0 +1,20 @@
+{
+ "id": "sql08-04",
+ "tieuDe": "Sắp xếp học sinh theo tên",
+ "moTaNgan": "Ở Việt Nam, danh sách lớp được sắp theo tên (từ cuối cùng của họ tên) chứ không theo họ. Ví dụ Nguyen Thi N…",
+ "nhomTuoi": "",
+ "deBai": "Ở Việt Nam, danh sách lớp được sắp theo **tên** (từ cuối cùng của họ tên) chứ không theo họ. Ví dụ `Nguyen Thi Ngoc Anh` có tên là `Anh`, `Ly Na` có tên là `Na`.\n\n### Yêu cầu\nVới mọi học sinh trong bảng `HocSinh`, in ra 3 cột theo thứ tự:\n\n- `MaHS`\n- `HoTen` (giữ nguyên như trong bảng)\n- tên của học sinh = từ cuối cùng của `HoTen`, giữ nguyên cách viết hoa/thường (gợi ý bí danh `Ten`)\n\nSắp xếp theo tên tăng dần (so sánh chuỗi bình thường của MySQL, không phân biệt hoa thường); cùng tên thì theo `MaHS` tăng dần.\n\n### Gợi ý\n`SUBSTRING_INDEX(s, ' ', -1)` lấy phần sau dấu cách **cuối cùng** của chuỗi `s`. Họ tên luôn ngăn bằng đúng một dấu cách, không có khoảng trắng thừa.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaHS\tHoTen\tTen\nHS01\tNguyen Van An\tAn\nHS07\tNguyen Thi Ngoc Anh\tAnh\nHS02\tTran Thi Binh\tBinh\nHS03\tLe Hoang Cuong\tCuong\nHS06\tHoang Minh Duc\tDuc\nHS04\tPham Thu Dung\tDung\nHS09\tDANG THI HOA\tHOA\nHS10\tBui Gia Huy\tHuy\nHS11\tDo Khanh Linh\tLinh\nHS05\tLy Na\tNa\nHS12\tNgo Van Son\tSon\nHS08\tVu Quoc Viet\tViet"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "SQL08-04",
+ "soSanh": "bang-thu-tu"
+}

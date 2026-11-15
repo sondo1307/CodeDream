@@ -1,0 +1,20 @@
+{
+ "id": "sql09-04",
+ "tieuDe": "Ngày thanh toán kiểu Việt Nam",
+ "moTaNgan": "Kế toán cửa hàng cần danh sách các khoản thanh toán trong năm 2024, ngày viết theo kiểu Việt Nam dd/mm/yyyy…",
+ "nhomTuoi": "",
+ "deBai": "Kế toán cửa hàng cần danh sách các khoản thanh toán trong **năm 2024**, ngày viết theo kiểu Việt Nam `dd/mm/yyyy` (ví dụ `05/03/2024`: luôn đủ 2 chữ số ngày, 2 chữ số tháng, 4 chữ số năm).\n\n### Yêu cầu\n- Lấy các dòng của bảng `ThanhToan` có `NgayThanhToan` trong năm 2024.\n- In ra 4 cột: `MaKH`, `MaThanhToan`, ngày thanh toán dạng chuỗi `dd/mm/yyyy`, `SoTien`.\n- Sắp xếp theo **ngày thanh toán tăng dần theo thời gian** (cũ trước, mới sau); cùng ngày thì theo `MaKH` tăng dần, rồi theo `MaThanhToan` tăng dần.\n\n### Gợi ý\n`DATE_FORMAT(ngày, '%d/%m/%Y')`. Cẩn thận: chuỗi `'15/03/2024'` đứng sau `'10/12/2024'` khi so như chữ, nên đừng sắp xếp theo cột chuỗi vừa định dạng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaKH\tMaThanhToan\tNgayTT\tSoTien\n2\tCK200101\t01/01/2024\t3150000.00\n1\tCK100102\t10/03/2024\t1160000.00\n4\tCK400101\t15/09/2024\t4150000.00\n7\tCK700101\t31/12/2024\t2990000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "SQL09-04",
+ "soSanh": "bang-thu-tu"
+}

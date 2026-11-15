@@ -1,0 +1,5 @@
+SELECT MaHS, HoTen,
+       CONCAT('+84', SUBSTRING(REPLACE(SoDienThoai, ' ', ''), 2)) AS SDTQuocTe
+FROM HocSinh
+WHERE SoDienThoai IS NOT NULL
+ORDER BY MaHS;

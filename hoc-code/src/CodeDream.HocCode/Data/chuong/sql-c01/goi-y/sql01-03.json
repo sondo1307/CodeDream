@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Máy chấm đọc cả **giá trị mặc định** và việc cột có cho phép NULL. Em kiểm tra: cột `SoChoToiDa` có còn cho phép NULL không, và cột `GhiChu` có đang vô tình có mặc định nào (kể cả chuỗi rỗng) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hay sai nhất là trộn lẫn `NOT NULL` và `DEFAULT`: thêm `NOT NULL` cho cột chỉ cần mặc định, quên `NOT NULL` ở `DiaDiem`, hoặc đặt `DEFAULT ''` cho cột không cần mặc định. Kiểu của `NgayToChuc` cũng phải là ngày, không kèm giờ. Em soát lại bốn chỗ này?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`DEFAULT` và `NOT NULL` là hai ràng buộc độc lập, có cái này chưa chắc có cái kia: `CREATE TABLE DonHang (MaDon INT PRIMARY KEY, TrangThai VARCHAR(20) DEFAULT 'Moi', NgayDat DATE NOT NULL);`\n`TrangThai` có mặc định nhưng vẫn được NULL; `NgayDat` bắt buộc nhập nhưng không có mặc định. Em lập bảng hai cột \"NOT NULL?\" và \"DEFAULT?\" cho từng cột trong đề rồi so với lệnh của em?"
+ }
+]

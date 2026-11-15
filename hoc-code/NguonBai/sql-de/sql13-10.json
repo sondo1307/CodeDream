@@ -1,0 +1,15 @@
+{
+  "id": "sql13-10",
+  "chuong": "sql-c13",
+  "thuTu": 10,
+  "tieuDe": "Hai cuốn đắt nhất mỗi thể loại",
+  "doKho": 4,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện làm tủ trưng bày \"sách quý\": mỗi thể loại chọn **2 cuốn đắt nhất**. Nếu có sách đồng giá ở ranh giới thì lấy cả, nên một thể loại có thể có nhiều hơn 2 cuốn.\n\n### Yêu cầu\n- Chỉ xét sách có `Gia` khác NULL và thuộc một thể loại (`MaTL` khác NULL).\n- Một cuốn sách được chọn nếu số sách **cùng thể loại có giá cao hơn hẳn** nó **nhỏ hơn 2**. (Ví dụ giá trong thể loại là 300, 200, 200, 100 thì chọn 300, 200, 200.)\n- In ra: `TenTL`, `MaSach`, `TenSach`, `Gia`.\n- Sắp xếp theo `MaTL` tăng dần, rồi `Gia` giảm dần, rồi `MaSach` tăng dần (so sánh chuỗi bình thường).\n\n### Gợi ý\nĐây là bài \"top-N mỗi nhóm\" bằng **truy vấn con tương quan**: với cuốn sách `s` đang xét, đếm số cuốn `s2` cùng `MaTL` mà `s2.Gia > s.Gia`.",
+  "ghiChu": "Top-N mỗi nhóm bằng truy vấn con tương quan COUNT(s2.Gia > s.Gia) < 2. Lời giải sai đã thử: quên loại Gia NULL (sách Gia NULL có 0 sách 'đắt hơn' nên lọt vào; bắt ở an2); COUNT(s2.Gia >= s.Gia) <= 2 (loại mất sách đồng giá ở ranh giới; bắt ở an2, an3); COUNT(DISTINCT Gia) (kiểu DENSE_RANK; bắt ở an2); quên điều kiện cùng thể loại (bắt ở cả 4 bản)."
+}

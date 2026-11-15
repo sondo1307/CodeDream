@@ -45,6 +45,7 @@ public sealed record ChuongHoc(
     string NhomTuoi,
     IReadOnlyDictionary<string, string> CodeMau,
     IReadOnlyList<string> KhaiNiemChuaDay,
-    int BacGoiYToiDa = 3);
+    int BacGoiYToiDa = 3,
+    string? GioiThieu = null);    // "Kiến thức cần nhớ" của chương (markdown), hiện ở danh sách bài và trong trang làm bài
 
-public sealed record ChuongTomTat(string Id, string Ten, int ThuTu, int SoBai);
+public sealed record ChuongTomTat(string Id, string Ten, int ThuTu, int SoBai, string? GioiThieu = null);

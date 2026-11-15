@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một phiếu chưa trả mượn đúng **14 ngày** trước hôm nay: câu lệnh của em có lấy nó không (đề nói đúng 14 ngày chưa quá hạn)? Còn một bạn đọc có **hai phiếu** quá hạn thì phiếu nào của em đứng trước?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **biên so sánh** với 14 (đề nói đúng 14 ngày chưa quá hạn) và **thứ tự hai tham số** của `DATEDIFF`: đặt ngược thì con số mang dấu gì? Chỗ thứ hai là **ORDER BY** ba tầng như đề nêu. Em đã kiểm tra điều kiện `NgayTra` là NULL chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`DATEDIFF(a, b)` trả về **a trừ b** tính bằng ngày, nên đổi chỗ hai tham số thì kết quả đổi dấu. Ví dụ bảng `BaiTap(MaBT, HanNop)`, tính số ngày còn lại tới hạn nộp: `SELECT MaBT, DATEDIFF(HanNop, CURDATE()) AS ConLai FROM BaiTap;`\nHạn 01/12/2025 thì hôm 20/11/2025 ra 11; viết ngược sẽ ra -11. Em thử tự tính tay một phiếu của ví dụ rồi so với cột số ngày em in ra nhé?"
+ }
+]

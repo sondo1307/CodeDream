@@ -1,0 +1,15 @@
+{
+  "id": "sql05-05",
+  "chuong": "sql-c05",
+  "thuTu": 5,
+  "tieuDe": "Thể loại và sách (RIGHT JOIN)",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thủ thư muốn xem **mọi thể loại** kèm các cuốn sách thuộc thể loại đó. Thể loại mới mở, chưa có cuốn sách nào, vẫn phải hiện ra để thư viện biết cần bổ sung.\n\nBài này để em luyện **RIGHT JOIN**: hãy viết `FROM Sach ... RIGHT JOIN TheLoai ...` (máy chấm chỉ so kết quả, nên viết bằng `LEFT JOIN` đổi chỗ hai bảng cũng được chấm đúng — hãy thử cả hai cách để thấy chúng tương đương).\n\n### Yêu cầu\n- Mỗi cặp (thể loại, sách thuộc thể loại đó) là một dòng.\n- Thể loại chưa có sách nào vẫn xuất hiện đúng một dòng, hai cột của sách là `NULL`.\n- Sách chưa được phân loại (`MaTL` là NULL) **không** xuất hiện.\n- In ra 4 cột theo thứ tự: `MaTL`, `TenTL`, `MaSach`, `TenSach`.\n- Thứ tự dòng không quan trọng.",
+  "ghiChu": "Giáo án B7 mục 2.3 (RIGHT JOIN). Đề yêu cầu viết RIGHT JOIN nhưng máy chấm chỉ so kết quả; đã thử TheLoai LEFT JOIN Sach → đúng mọi bản. CHÚ Ý: bản công khai mọi thể loại đều có sách nên kết quả ví dụ không có dòng NULL (7 dòng, giống INNER JOIN); dòng NULL chỉ có ở bản ẩn (thể loại 8 'Dia ly' rỗng). an1 41, an2 60, an3 150. Lời giải sai đã thử: (a) INNER JOIN — đúng công khai, sai cả 3 bản ẩn (mất 'Dia ly'); (b) Sach LEFT JOIN TheLoai (nhầm hướng) — đúng công khai, sai cả 3 bản ẩn (mất 'Dia ly'; an2/an3 thêm sách MaTL NULL); (c) in s.MaTL thay vì tl.MaTL — đúng công khai, sai cả 3 bản ẩn (dòng 'Dia ly' có MaTL NULL)."
+}

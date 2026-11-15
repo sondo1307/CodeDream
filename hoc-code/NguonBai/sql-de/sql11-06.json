@@ -1,0 +1,15 @@
+{
+  "id": "sql11-06",
+  "chuong": "sql-c11",
+  "thuTu": 6,
+  "tieuDe": "Thực thể yếu: bản sao của sách",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": "SELECT 'cot' AS loai, LOWER(TABLE_NAME) AS bang, LOWER(COLUMN_NAME) AS ten, DATA_TYPE AS a, IS_NULLABLE AS b, CASE COLUMN_KEY WHEN 'PRI' THEN 'PRI' WHEN 'UNI' THEN 'UNI' ELSE '' END AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) IN ('bansao') UNION ALL SELECT 'khoa_ngoai', LOWER(k.TABLE_NAME), LOWER(k.COLUMN_NAME), LOWER(k.REFERENCED_TABLE_NAME), LOWER(k.REFERENCED_COLUMN_NAME), IF(r.DELETE_RULE = 'CASCADE', 'CASCADE', '') FROM information_schema.KEY_COLUMN_USAGE k JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA = k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME = k.CONSTRAINT_NAME AND r.TABLE_NAME = k.TABLE_NAME WHERE k.TABLE_SCHEMA = DATABASE() AND k.REFERENCED_TABLE_NAME IS NOT NULL AND LOWER(k.TABLE_NAME) IN ('bansao') ORDER BY loai, bang, ten",
+  "deBai": "Mỗi đầu sách trong thư viện có nhiều **bản sao** vật lý, đánh số 1, 2, 3... **trong phạm vi cuốn sách đó** (sách S01 có bản số 1, 2; sách S02 cũng có bản số 1...). Bản sao không tự định danh được: phải biết nó là bản số mấy **của sách nào**. Nếu sách bị xoá khỏi CSDL thì mọi bản sao của nó cũng biến mất. Đó là một **thực thể yếu** với thực thể chủ là `Sach` (bảng `Sach` đã có sẵn).\n\n### Yêu cầu\nTạo bảng `BanSao`:\n\n| Cột | Kiểu | Ràng buộc |\n|---|---|---|\n| MaSach | VARCHAR(10) | khoá ngoại tham chiếu `Sach(MaSach)` |\n| SoThuTu | INT | số thứ tự bản sao trong cuốn sách |\n| TinhTrang | VARCHAR(50) | cho phép NULL |\n\n- Khoá chính gồm **khoá của thực thể chủ + khoá bộ phận**: cặp (MaSach, SoThuTu).\n- Xoá một cuốn sách thì các bản sao của nó **tự động bị xoá theo**.\n- Không thêm UNIQUE, CHECK hay DEFAULT; không sửa bảng `Sach`.\n\nMáy chấm đọc `information_schema` sau khi chạy lệnh của em: với mỗi cột của `BanSao` là tên, kiểu dữ liệu, cho phép NULL hay không, loại khoá (`PRI` khoá chính / `UNI` duy nhất); và danh sách khoá ngoại (cột nào tham chiếu bảng.cột nào, và khoá ngoại có tự xoá theo hay không). Độ dài VARCHAR và tên ràng buộc không bị chấm.\n\n### Gợi ý\nTự xoá theo: thêm `ON DELETE CASCADE` sau `REFERENCES ...` của khoá ngoại.",
+  "ghiChu": "Lời giải đúng khác đã thử và được chấm đúng: tên bảng chữ thường, INTEGER, CONSTRAINT có tên, khoá ngoại thêm bằng ALTER TABLE, thêm ON UPDATE CASCADE (không chấm UPDATE_RULE). Lời giải sai đã thử: quên ON DELETE CASCADE → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3 | khoá chính chỉ SoThuTu (quên khoá của thực thể chủ) → bị bắt ở: cả 4 bản | MaSach kiểu INT → bị bắt ở: cả 4 bản (LOI 3780) | ON DELETE SET NULL → bị bắt ở: cả 4 bản (LOI 1830). Kết quả câu kiểm tra ở mọi bản ẩn giống hệt bản công khai (chỉ đọc cấu trúc bảng mới; các bản thuvien cùng DDL)."
+}

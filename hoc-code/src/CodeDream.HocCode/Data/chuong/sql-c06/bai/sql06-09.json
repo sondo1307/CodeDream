@@ -1,0 +1,20 @@
+{
+ "id": "sql06-09",
+ "tieuDe": "Nhân viên không phụ trách khách nào",
+ "moTaNgan": "Giám đốc muốn biết những nhân viên nào không phụ trách khách hàng nào (không có khách nào có MaNVPhuTrach l…",
+ "nhomTuoi": "",
+ "deBai": "Giám đốc muốn biết những nhân viên nào **không phụ trách khách hàng nào** (không có khách nào có `MaNVPhuTrach` là mã của nhân viên đó). Danh sách gồm mọi nhân viên, không phân biệt chức vụ.\n\n### Yêu cầu\n- Lấy các nhân viên trong `NhanVien` mà không xuất hiện ở cột `KhachHang.MaNVPhuTrach`.\n- Chú ý: có những khách hàng **chưa có nhân viên phụ trách** (`MaNVPhuTrach` là NULL).\n- In ra: `MaNV`, `HoTen`, `ChucVu`.\n- Thứ tự dòng không quan trọng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaNV\tHoTen\tChucVu\n1001\tNguyen Van Hung\tGiam doc\n1002\tTran Thi Lan\tPho giam doc kinh doanh\n1003\tLe Van Minh\tPho giam doc tai chinh\n1004\tPham Quoc Bao\tTruong phong kinh doanh\n1005\tHoang Thi Mai\tTruong phong kinh doanh\n1011\tLy Thi Kim\tKe toan"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 3,
+ "maGoc": "SQL06-09",
+ "soSanh": "bang"
+}

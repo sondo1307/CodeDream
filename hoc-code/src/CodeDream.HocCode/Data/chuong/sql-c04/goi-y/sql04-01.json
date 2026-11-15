@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em đếm thử: kết quả của em có nhiều dòng hơn số cuốn sách không? Nếu một cuốn sách hiện ra nhiều lần với các thể loại khác nhau thì có gì đó chưa ổn. Dữ liệu chấm cũng có thể có thể loại mới mà ví dụ không có."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **điều kiện nối** sau `ON`: nếu thiếu nó (hoặc viết `FROM` hai bảng cách nhau dấu phẩy mà không lọc), mỗi sách sẽ ghép với **mọi** thể loại. Em cũng kiểm tra xem mình có lọc cứng theo mã thể loại thấy trong ví dụ không nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi viết hai bảng mà không có điều kiện nối, mỗi dòng bảng này ghép với **mọi** dòng bảng kia. Ví dụ `Lop` có 3 dòng, `GiaoVien` có 4 dòng: `SELECT * FROM Lop, GiaoVien;`\nra 3 × 4 = 12 dòng, phần lớn là cặp vô nghĩa. Điều kiện nối chỉ giữ lại những cặp có giá trị khớp ở cột chung. Em đếm xem kết quả của em có đúng mỗi sách một dòng (sách nối được) không?"
+ }
+]

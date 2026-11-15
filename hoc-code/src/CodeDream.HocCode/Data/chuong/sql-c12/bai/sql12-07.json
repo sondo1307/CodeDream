@@ -1,0 +1,20 @@
+{
+ "id": "sql12-07",
+ "tieuDe": "Bao đóng của MaHS trên dữ liệu",
+ "moTaNgan": "Bảng điểm phẳng DiemPhang(MaHS, TenHS, MaLop, TenGVCN, MaMon, TenMon, DiemSo) có khoá (MaHS, MaMon). Ở Buổi…",
+ "nhomTuoi": "",
+ "deBai": "Bảng điểm phẳng `DiemPhang(MaHS, TenHS, MaLop, TenGVCN, MaMon, TenMon, DiemSo)` có khoá (`MaHS`, `MaMon`). Ở Buổi 17 ta tính bao đóng `X⁺` bằng các luật suy diễn. Bài này làm ngược lại bằng **dữ liệu**: tìm xem trên dữ liệu hiện có, `MaHS` xác định được những cột nào.\n\n### Yêu cầu\nXét lần lượt **5 cột**: `TenHS`, `MaLop`, `TenGVCN`, `MaMon`, `TenMon`. Một cột `Y` được chọn nếu phụ thuộc hàm `MaHS → Y` **đúng trên dữ liệu** của bảng `DiemPhang`, tức là không có `MaHS` nào ứng với nhiều hơn một giá trị `Y` khác nhau.\n\nIn ra một cột `TenCot`: tên các cột được chọn, viết đúng như trên (ví dụ `'TenHS'`), mỗi tên một dòng. Thứ tự dòng không quan trọng. Không xét `MaHS` (hiển nhiên) và `DiemSo`.\n\n### Gợi ý\nCâu `SELECT 'TenHS'` (không cần bảng, hoặc `FROM DUAL`) in ra đúng một dòng chứa chuỗi đó; thêm điều kiện phù hợp để dòng chỉ xuất hiện khi phụ thuộc hàm đúng, rồi ghép các câu bằng `UNION ALL`. Nhớ: dữ liệu chỉ bác bỏ được phụ thuộc hàm; một phụ thuộc hàm đúng trên dữ liệu chưa chắc đúng theo ngữ nghĩa.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl phang",
+   "mongDoi": "TenCot\nTenHS\nMaLop\nTenGVCN"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 4,
+ "maGoc": "SQL12-07",
+ "soSanh": "bang"
+}

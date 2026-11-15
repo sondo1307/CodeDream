@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới hai người **cùng chức vụ** nhưng báo cáo cho sếp ở **tầng khác nhau** (vd. một người báo cáo thẳng lên cấp cao hơn): `Cap` của em có khác nhau cho hai người đó chưa? Người ở gốc cây (`MaQuanLy` NULL) có mặt trong kết quả với cấp 1 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **cách tính `Cap`**: nếu suy từ tên chức vụ, hoặc nối bảng một số lần cố định, thì sẽ sai khi cây có nhánh nông/sâu khác nhau. Chỗ thứ hai là **điều kiện nối** ở phần đệ quy: con phải nối với cha theo đúng chiều `MaQuanLy`. Cuối cùng, cùng cấp phải sắp theo `MaNV`. Em soát lại xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "CTE đệ quy gồm phần xuất phát và phần \"đi thêm một bước\", lặp đến khi không sinh dòng mới; mỗi bước nối bảng gốc với **các dòng vừa sinh**. Ví dụ đi **ngược lên** tìm mọi thư mục cha của thư mục 7: `WITH RECURSIVE T AS (SELECT MaTM, MaCha FROM ThuMuc WHERE MaTM = 7 UNION ALL SELECT p.MaTM, p.MaCha FROM ThuMuc p JOIN T ON p.MaTM = T.MaCha) SELECT * FROM T;`\nBài của em đi **xuống**: em thử xác định cột nào của bảng phải khớp với cột nào của CTE nhé."
+ }
+]

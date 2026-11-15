@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử so sánh hai sản phẩm tỉ lệ `1:12` và `1:100`: trong kết quả của em, cái nào đứng trước? Còn một sản phẩm **không có tỉ lệ** trong tên, hay có chữ số 1 ở chỗ khác (như `UH-1`), có bị lọt vào hoặc cắt sai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **`ORDER BY`**: sắp theo chuỗi `'1:100'` sẽ đứng trước `'1:12'` vì so từng ký tự; phải sắp theo **giá trị số** của N, cùng N thì theo `MaSP`. Em cũng soát lại điều kiện lọc: `LOCATE` trả về 0 khi không tìm thấy, nên điều kiện `>= 0` sẽ lấy cả mọi sản phẩm."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "So sánh chuỗi chữ số khác so sánh số: chuỗi so **từng ký tự** từ trái, nên `'9'` lớn hơn `'10'` vì `'9' > '1'`. Đổi chuỗi thành số (vd. cộng 0) thì so đúng giá trị: `SELECT '9' < '10'; -- 0 (sai) SELECT '9' + 0 < '10' + 0; -- 1 (đúng)`\nEm kiểm tra xem biểu thức trong `ORDER BY` của em là chuỗi hay số, và nó có đúng chỉ gồm phần N không?"
+ }
+]

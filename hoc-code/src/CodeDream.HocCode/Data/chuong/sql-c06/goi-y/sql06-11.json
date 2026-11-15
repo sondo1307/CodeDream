@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới môn có **hai, ba bạn cùng đạt điểm cao nhất**, hoặc một bạn có điểm HK2 đúng bằng điểm cao nhất HK1. Câu lệnh của em có lấy đủ các bạn đồng hạng và loại được dòng HK2 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: điều kiện **học kỳ** và **phạm vi của MAX**. Em soát xem điều kiện học kỳ đang được áp ở những chỗ nào trong câu lệnh, và câu con đang lấy điểm cao nhất của cả trường hay của riêng môn đang xét. Kết quả có xét thứ tự: em đã sắp theo `MaMon` rồi `MaHS` tăng dần chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Điều kiện lọc ở câu ngoài không tự áp vào câu con. Ví dụ tìm nhân viên nữ có lương cao nhất **trong số nhân viên nữ**: `SELECT MaNV FROM NhanVien WHERE GioiTinh = 'Nu' AND Luong = (SELECT MAX(Luong) FROM NhanVien WHERE GioiTinh = 'Nu');`\nBỏ điều kiện ở câu con thì MAX là của cả công ty. Câu con của em đã lọc đủ những gì câu ngoài lọc chưa?"
+ }
+]

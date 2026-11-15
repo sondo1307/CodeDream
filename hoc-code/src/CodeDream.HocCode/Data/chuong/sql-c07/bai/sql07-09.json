@@ -1,0 +1,20 @@
+{
+ "id": "sql07-09",
+ "tieuDe": "Mỗi độc giả mượn mấy lần",
+ "moTaNgan": "Thủ thư muốn thống kê số lần mượn sách của mọi độc giả, kể cả những bạn chưa từng mượn (để nhắc các bạn ấy …",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư muốn thống kê số lần mượn sách của **mọi** độc giả, kể cả những bạn chưa từng mượn (để nhắc các bạn ấy đến thư viện).\n\n### Yêu cầu\nVới **mỗi** độc giả trong bảng `DocGia`, in ra 3 cột theo thứ tự: `MaDG`, `HoTen`, `SoPhieu` (số phiếu mượn của độc giả đó trong bảng `PhieuMuon`). Độc giả chưa có phiếu nào thì `SoPhieu` = 0.\n\nSắp xếp theo `SoPhieu` giảm dần, bằng nhau thì theo `MaDG` tăng dần.\n\nLưu ý: có thể có hai độc giả **trùng họ tên** — họ là hai người khác nhau.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaDG\tHoTen\tSoPhieu\n1\tNguyen Van An\t2\n2\tTran Thi Binh\t1\n3\tLe Hoang Cuong\t1\n4\tPham Thu Dung\t0"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 3,
+ "maGoc": "SQL07-09",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ tới một phiếu mượn **nhiều cuốn sách**: các cuốn trong cùng phiếu phải xếp theo gì? Và phiếu chưa trả có `NgayTra` là NULL — kết quả của em có đúng những phiếu đó không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Hai chỗ đáng nghi: điều kiện kiểm tra NULL trong `WHERE` (so bằng `=` với NULL không bao giờ đúng), và `ORDER BY` — đề yêu cầu mã phiếu, rồi **tên sách**, rồi mã sách. Em cũng kiểm tra mỗi `JOIN` đều có `ON` riêng chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Khi nối nhiều bảng, **mỗi** `JOIN` cần một `ON` riêng nối bảng mới với bảng đã có. Nếu một `JOIN` thiếu `ON`, mỗi dòng đã có sẽ ghép với **mọi** dòng của bảng mới. Ví dụ đã nối `HocSinh` với `Lop` được 30 dòng, rồi `JOIN MonHoc` (10 môn) mà quên `ON` thì thành 300 dòng. Còn kiểm tra ô trống thì dùng `IS NULL`, ví dụ `WHERE SoDienThoai IS NULL`. Em đếm xem số dòng của em có hợp lý không?"
+  }
+]

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sân chơi SQL · CodeDream</title>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }
+    addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "s") e.preventDefault(); }, true);</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="/"><span class="logo-o" data-icon="bot"></span><span class="chu-logo">CodeDream</span></a>
+    <b class="an-hep">🧪 Sân chơi SQL</b>
+    <div class="giua">
+      <select class="chon-ngon-ngu" id="chon-csdl" aria-label="Chọn cơ sở dữ liệu"></select>
+      <button class="nut xanh" id="nut-chay" disabled title="Ctrl + Enter"><span data-icon="play"></span>Chạy</button>
+    </div>
+    <button class="nut-icon" id="nut-giao-dien" aria-label="Đổi nền sáng/tối"></button>
+    <span id="nguoi-dung"></span>
+  </header>
+
+  <main class="san-choi">
+    <section class="bang">
+      <div class="the-tab"><span class="tab chon" style="padding:6px 10px;font-weight:600;font-size:14px">🗄️ Cơ sở dữ liệu</span></div>
+      <div class="noi-dung de-bai" id="cau-truc"><p class="trong">Đang tải…</p></div>
+    </section>
+    <section class="cot-giua san-choi-giua">
+      <div class="bang">
+        <div class="the-tab">
+          <span class="tab chon" style="padding:6px 10px;font-weight:600;font-size:14px">&lt;/&gt; SQL</span>
+          <div class="day-phai">
+            <label class="phu nho-chu" title="Chạy trên bản sao tạm của CSDL: INSERT/UPDATE/DELETE/CREATE được phép, chạy xong bản sao bị xoá, không ảnh hưởng ai.">
+              <input type="checkbox" id="cho-sua"> Cho sửa dữ liệu (bản sao tạm)</label>
+            <select class="chon-ngon-ngu" id="cau-mau" aria-label="Câu mẫu"><option value="">Câu mẫu…</option></select>
+          </div>
+        </div>
+        <div class="vung-code" id="vung-code"></div>
+      </div>
+      <div class="bang ket-qua-san-choi">
+        <div class="the-tab"><span class="tab chon" style="padding:6px 10px;font-weight:600;font-size:14px">&gt;_ Kết quả</span>
+          <div class="day-phai"><span class="trong" id="trang-thai-chay" style="font-size:13px"></span></div></div>
+        <div class="noi-dung" id="ket-qua"><p class="trong">Viết câu lệnh rồi bấm ▶ Chạy (Ctrl + Enter). Sân chơi không chấm điểm: em thử thoải mái.
+          Máy chấm coi hôm nay là 2025-11-20 (CURDATE()).</p></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { escapeHtml, layJson, hienNguoiDung } from "./app.js";
+    import { taoTrinhSoan } from "./trinh-soan.js";
+    import { datCauTrucSql } from "./goi-y-sql.js";
+    import { bangHtml, csdlHtml } from "./sql-xem.js";
+    const $ = id => document.getElementById(id);
+    const luu = {
+      doc: k => { try { return localStorage.getItem(k); } catch { return null; } },
+      ghi: (k, v) => { try { localStorage.setItem(k, v); } catch { } },
+    };
+    hienNguoiDung($("nguoi-dung"));
+
+    const MAU = {
+      thuvien: [
+        ["Xem bảng Sach", "SELECT * FROM Sach;"],
+        ["3 sách đắt nhất", "SELECT TenSach, Gia\nFROM Sach\nORDER BY Gia DESC\nLIMIT 3;"],
+        ["Phiếu chưa trả", "SELECT * FROM PhieuMuon WHERE NgayTra IS NULL;"],
+        ["Ai mượn sách gì (JOIN)", "SELECT d.HoTen, s.TenSach, p.NgayMuon\nFROM DocGia d\nJOIN PhieuMuon p ON p.MaDG = d.MaDG\nJOIN ChiTietMuon c ON c.MaPhieu = p.MaPhieu\nJOIN Sach s ON s.MaSach = c.MaSach\nORDER BY p.NgayMuon;"],
+        ["Số sách mỗi thể loại (GROUP BY)", "SELECT t.TenTL, COUNT(s.MaSach) AS SoSach\nFROM TheLoai t\nLEFT JOIN Sach s ON s.MaTL = t.MaTL\nGROUP BY t.MaTL, t.TenTL;"],
+        ["Thêm thể loại (bật Cho sửa)", "INSERT INTO TheLoai VALUES (5, 'Tin hoc');\nSELECT * FROM TheLoai;"],
+      ],
+    };
+
+    const { csdl: dsCsdl, lyDo } = await layJson("/api/sql/csdl");
+    if (!dsCsdl.length) { $("cau-truc").innerHTML = `<p class="trong">${escapeHtml(lyDo ?? "Chưa có CSDL nào.")}</p>`; }
+    let csdl = dsCsdl.includes(luu.doc("san-choi-csdl")) ? luu.doc("san-choi-csdl") : dsCsdl.includes("thuvien") ? "thuvien" : dsCsdl[0];
+    $("chon-csdl").innerHTML = dsCsdl.map(c => `<option ${c === csdl ? "selected" : ""}>${escapeHtml(c)}</option>`).join("");
+
+    const editor = await taoTrinhSoan($("vung-code"), { value: luu.doc("san-choi-code") ?? "SELECT * FROM Sach;\n", ngonNgu: "sql" });
+    editor.on("change", () => luu.ghi("san-choi-code", editor.getValue()));
+    editor.ed?.addCommand(editor.monaco.KeyMod.CtrlCmd | editor.monaco.KeyCode.Enter, () => chay());
+
+    async function taiCsdl() {
+      $("cau-truc").innerHTML = `<p class="trong">Đang tải…</p>`;
+      try {
+        const d = await layJson(`/api/sql/csdl/${encodeURIComponent(csdl)}`);
+        datCauTrucSql(d.bang);
+        $("cau-truc").innerHTML = csdlHtml(d);
+        $("cau-truc").querySelector("details")?.setAttribute("open", "");
+      } catch (e) { $("cau-truc").innerHTML = `<p class="trong">${escapeHtml(e.message)}</p>`; }
+      const mau = MAU[csdl] ?? [["Xem các bảng", "SHOW TABLES;"]];
+      $("cau-mau").innerHTML = `<option value="">Câu mẫu…</option>` + mau.map(([t], i) => `<option value="${i}">${escapeHtml(t)}</option>`).join("");
+    }
+    $("chon-csdl").onchange = e => { csdl = e.target.value; luu.ghi("san-choi-csdl", csdl); taiCsdl(); };
+    $("cau-mau").onchange = e => {
+      const m = (MAU[csdl] ?? [["", "SHOW TABLES;"]])[+e.target.value];
+      if (m) { editor.setValue(m[1]); if (/^\s*(INSERT|UPDATE|DELETE|CREATE|ALTER|DROP)/im.test(m[1])) $("cho-sua").checked = true; }
+      e.target.value = "";
+    };
+
+    async function chay() {
+      $("nut-chay").disabled = true;
+      $("trang-thai-chay").textContent = "Đang chạy…";
+      try {
+        const [r] = await layJson("/api/chay", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ngonNgu: "sql", code: editor.getValue(), dauVao: [`@csdl ${csdl}` + ($("cho-sua").checked ? "\n@ghi" : "")] }),
+        });
+        $("ket-qua").innerHTML = r.loaiLoi
+          ? `<pre class="o-xem loi">${escapeHtml(r.thongBaoLoi ?? r.loaiLoi)}</pre>`
+          : (r.dauRa ? bangHtml(r.dauRa) : `<p class="trong">Câu lệnh chạy xong, không có bảng kết quả. Muốn xem dữ liệu thì thêm một câu SELECT ở cuối.</p>`) +
+            `<p class="phu nho-chu">${r.thoiGianMs} ms</p>`;
+      } catch (e) {
+        $("ket-qua").innerHTML = `<pre class="o-xem loi">${escapeHtml(e.message)}</pre>`;
+      } finally {
+        $("trang-thai-chay").textContent = "";
+        $("nut-chay").disabled = false;
+      }
+    }
+    $("nut-chay").onclick = chay;
+    $("nut-chay").disabled = !dsCsdl.length;
+    if (dsCsdl.length) taiCsdl();
+  </script>
+</body>
+</html>

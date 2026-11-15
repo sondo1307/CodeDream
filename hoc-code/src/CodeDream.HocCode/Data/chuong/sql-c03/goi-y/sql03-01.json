@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ tới một độc giả **chưa có email** hoặc **chưa ghi lớp**: kết quả của em có còn hiện độc giả đó không? Em cũng đếm xem kết quả có đủ 4 cột theo đúng thứ tự `MaDG`, `HoTen`, `Lop`, `Email` chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai là **danh sách cột sau `SELECT`** (thiếu cột hoặc đặt sai thứ tự, ví dụ `Email` trước `Lop`) và việc **thêm `WHERE`** dù đề không yêu cầu lọc. Máy chấm so cả số cột lẫn thứ tự cột, và dữ liệu chấm có thể có những dòng khác dữ liệu ví dụ. Câu lệnh của em có lọc bớt dòng nào không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Dấu `*` lấy mọi cột theo đúng thứ tự khai báo trong bảng; không có `WHERE` thì lấy mọi dòng. Ngược lại, thêm điều kiện sẽ làm rơi dòng. Ví dụ bảng `NhanVien(MaNV, HoTen, Luong)`: câu `SELECT HoTen, Luong FROM NhanVien WHERE Luong IS NOT NULL` vừa thiếu cột `MaNV`, vừa bỏ mất người chưa có lương. Em kiểm tra câu lệnh của mình có thiếu cột hay có điều kiện lọc nào như vậy không?"
+  }
+]

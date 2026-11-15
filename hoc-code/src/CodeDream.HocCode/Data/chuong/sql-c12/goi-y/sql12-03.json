@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: nếu một phiếu có 3 cuốn sách thì `MaPhieu` xuất hiện 3 lần, cột `SoMaPhieu` của em ra 1 hay 3? Và số **cặp** (`MaPhieu`, `MaSach`) khác nhau có phải là cộng số phiếu với số sách không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **ba cột đếm khác nhau**: cột 2 cần đếm không trùng, cột 3 và 4 phải đếm **tổ hợp hai cột** cùng lúc (không cộng hai số đếm riêng). Cột 4 phải đúng cặp `MaDG` với `MaSach`. Dữ liệu chấm lớn hơn nên đừng chép số của ví dụ. Em kiểm tra lại thứ tự 4 cột chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một tập cột **không** phải khoá khi có hai dòng trùng trên tập cột đó. Có thể liệt kê các tổ hợp bị trùng bằng GROUP BY nhiều cột. Ví dụ bảng `HocSinh(MaHS, Ho, Ten)`: `SELECT Ho, Ten, COUNT(*) FROM HocSinh GROUP BY Ho, Ten HAVING COUNT(*) > 1;`\nCó dòng hiện ra thì (Ho, Ten) không phải khoá. Bài này lại cần **đếm số tổ hợp**: em đã đếm cả hai cột trong cùng một `COUNT(DISTINCT ...)` chưa?"
+ }
+]

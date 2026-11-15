@@ -1,0 +1,15 @@
+{
+  "id": "sql14-09",
+  "chuong": "sql-c14",
+  "thuTu": 9,
+  "tieuDe": "Cấp bậc trong sơ đồ tổ chức",
+  "doKho": 4,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cột `MaQuanLy` của bảng `NhanVien` cho biết sếp trực tiếp của mỗi người, tạo thành một **cây quản lý**: Giám đốc ở gốc (`MaQuanLy` là NULL), dưới là các phó giám đốc, rồi trưởng phòng, ... Số tầng của cây có thể thay đổi, nên em không nên viết cố định bao nhiêu lần SELF JOIN mà hãy dùng **CTE đệ quy**.\n\n### Yêu cầu\nTính `Cap` (cấp bậc) của **mọi** nhân viên: người có `MaQuanLy` là NULL có cấp 1; người khác có cấp = cấp của sếp trực tiếp + 1.\n\nIn ra 4 cột theo thứ tự: `MaNV`, `HoTen`, `ChucVu`, `Cap`.\n\nSắp xếp theo `Cap` tăng dần, cùng cấp thì theo `MaNV` tăng dần.\n\nLưu ý: cấp bậc tính theo **cây quản lý**, không theo tên chức vụ (hai người cùng chức vụ vẫn có thể khác cấp).\n\n### Gợi ý\n```sql\nWITH RECURSIVE CapBac AS (\n    SELECT ..., 1 AS Cap FROM NhanVien WHERE MaQuanLy IS NULL   -- điểm xuất phát\n    UNION ALL\n    SELECT ..., cb.Cap + 1 FROM NhanVien nv JOIN CapBac cb ON ... -- đi xuống một tầng\n)\n```",
+  "ghiChu": "CTE đệ quy cấp bậc. Sai đã thử: gán Cap bằng CASE theo ChucVu → mọi bản bắt (công khai NV KD 1010 báo cáo thẳng PGĐ 1002 nên ở cấp 3; bản ẩn 'Ke toan' ở cấp 4 dưới 'Ke toan truong'). KHÔNG bắt được: SELF JOIN cố định 3 lần (đủ 4 tầng) — mọi bản CSDL đều sâu đúng 4 tầng; muốn bắt cần một bản có cây sâu 5 tầng (cần bổ sung dữ liệu). Người duyệt thử thêm: sắp cùng cấp theo HoTen → mọi bản bắt; bỏ giám đốc → mọi bản bắt; CASE 3 cấp bằng một SELF JOIN → mọi bản bắt. VẪN TỒN: SELF JOIN cố định đủ 4 tầng không bị bắt (mọi bản cuahang sâu đúng 4 tầng); cần sinh thêm dữ liệu có cây sâu 5 tầng."
+}

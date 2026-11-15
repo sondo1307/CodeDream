@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một phiếu **chưa trả** đã mượn 2 tháng: nó có được đếm là trễ không? Còn phiếu chưa trả mới mượn **hôm nay** thì sao? Một tháng không có phiếu trễ nào có lọt vào kết quả của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **biểu thức xác định phiếu trễ**: với phiếu chưa trả, `NgayTra` là NULL nên phép tính ngày ra NULL và phiếu bị bỏ qua. Chỗ thứ hai là mốc `> 14`, mẫu số là **tổng số phiếu** của nhóm, và điều kiện **HAVING** chỉ giữ tháng có phiếu trễ. Em kiểm tra lại từng chỗ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn đếm số dòng **thoả điều kiện** trong mỗi nhóm, có thể cộng 1 cho dòng thoả, 0 cho dòng không thoả; còn NULL thì `IFNULL(x, giá_trị_thay)` đổi nó thành giá trị dùng được. Ví dụ bảng `NhanVien(MaNV, MaPhong, PhuCap)`, phụ cấp NULL coi như 0: `SELECT MaPhong, COUNT(*), SUM(CASE WHEN IFNULL(PhuCap, 0) = 0 THEN 1 ELSE 0 END) FROM NhanVien GROUP BY MaPhong;`\nVới phiếu chưa trả, em nghĩ \"ngày kết thúc\" của nó nên là ngày nào?"
+ }
+]

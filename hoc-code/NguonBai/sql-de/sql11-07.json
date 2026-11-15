@@ -1,0 +1,15 @@
+{
+  "id": "sql11-07",
+  "chuong": "sql-c11",
+  "thuTu": 7,
+  "tieuDe": "Đọc thiết kế: khoá ngoại nào bắt buộc?",
+  "doKho": 3,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Em được giao bảo trì CSDL trường học mà không có sơ đồ ERD. May là MySQL lưu toàn bộ cấu trúc trong `information_schema`. Hãy lập danh sách mọi khoá ngoại và cho biết phía chứa khoá ngoại tham gia **toàn bộ** (cột khoá ngoại NOT NULL) hay **bán phần** (cho phép NULL).\n\n### Yêu cầu\nVới mỗi cột khoá ngoại trong CSDL hiện tại, in ra 4 cột theo thứ tự:\n\n- `Bang`: tên bảng chứa khoá ngoại;\n- `Cot`: tên cột khoá ngoại;\n- `BangThamChieu`: tên bảng được tham chiếu;\n- `ThamGia`: `'toan bo'` nếu cột đó không cho phép NULL, ngược lại `'ban phan'`.\n\nTên bảng và tên cột in ra **chữ thường** (dùng `LOWER`). Sắp xếp theo `Bang` rồi `Cot` tăng dần.\n\n### Gợi ý\n`information_schema.KEY_COLUMN_USAGE` chứa cả cột khoá chính lẫn khoá ngoại; dòng nào có `REFERENCED_TABLE_NAME` khác NULL mới là khoá ngoại. Thông tin NULL hay không nằm ở cột `IS_NULLABLE` ('YES'/'NO') của `information_schema.COLUMNS`. Nhớ lọc `TABLE_SCHEMA = DATABASE()` ở cả hai bảng.",
+  "ghiChu": "Lời giải đúng khác đã thử và được chấm đúng: JOIN ... USING (TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME), lọc REFERENCED_COLUMN_NAME IS NOT NULL, ORDER BY 1, 2. Lời giải sai đã thử: quên lọc REFERENCED_TABLE_NAME IS NOT NULL (lẫn cả cột khoá chính) → bị bắt ở: truonghoc, truonghoc_an1, truonghoc_an2, truonghoc_an3 | nối COLUMNS thiếu điều kiện TABLE_NAME (MaHS, MaLop... nhân dòng) → bị bắt ở: cả 4 bản | đảo nghĩa IS_NULLABLE → bị bắt ở: cả 4 bản. LƯU Ý: các bản truonghoc_anN có DDL giống hệt bản công khai nên kết quả ẩn trùng ví dụ; bài đọc metadata nên không có cách khác. Kết quả có 7 khoá ngoại, 2 bán phần (GiaoVien.MaToTruong, Lop.MaGVCN). Thứ tự ORDER BY Bang, Cot là duy nhất. [Duyệt] Vì mọi bản truonghoc có cùng cấu trúc, lời giải sắp xếp sai tiêu chí (vd. ORDER BY Bang, REFERENCED_TABLE_NAME) hoặc chép cứng kết quả vẫn qua; không sửa được bằng dữ liệu. Lời giải dùng COLUMN_KEY = 'MUL' bị bắt (mất diem.mahs, thanhvienclb.mahs vì là cột khoá chính)."
+}

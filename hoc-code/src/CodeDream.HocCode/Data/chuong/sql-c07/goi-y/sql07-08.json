@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách xuất bản **đúng năm 2010**, và một tác giả có **đúng 2** cuốn sách mới. Hai trường hợp này có được em tính vào kết quả không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ dễ sai nhất: các phép so sánh ở **biên** (năm 2010 có được tính không? 2 cuốn có đủ không?) và **tiêu chí phụ** khi sắp xếp. Nhiều tác giả có cùng `SoSach` thì phải xếp theo tên tác giả A→Z. Em kiểm tra lại `>` hay `>=` trong cả `WHERE` lẫn `HAVING` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`WHERE` lọc **từng dòng** trước khi gom, `HAVING` lọc **từng nhóm** sau khi gom. Ví dụ bảng `DonHang(MaKH, TrangThai, TongTien)`: khách có tổng tiền đơn đã giao trên 5 triệu: `SELECT MaKH, SUM(TongTien) FROM DonHang WHERE TrangThai = 'Da giao' GROUP BY MaKH HAVING SUM(TongTien) > 5000000;`\nEm xem điều kiện nào thuộc từng cuốn sách, điều kiện nào thuộc cả nhóm, và soát lại các dấu so sánh ở biên nhé."
+ }
+]

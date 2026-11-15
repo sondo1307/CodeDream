@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một sản phẩm được **bán nhiều lần** (xuất hiện ở nhiều đơn), và một dòng sản phẩm **chưa có mẫu nào**. Với hai trường hợp này, `SoMau` và `SoMauDaBan` của em có đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là hàm đếm. Sau khi nối với `ChiTietDonHang`, một sản phẩm bán 3 lần sẽ lặp thành 3 dòng, nên đếm thường sẽ đếm trùng ở **cả hai** cột. Em kiểm tra thêm hai phép nối có đều là nối trái chưa, để dòng sản phẩm rỗng không bị mất?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`COUNT(DISTINCT cot)` chỉ đếm các giá trị **khác nhau** và bỏ qua NULL. Ví dụ bảng `DangKy(MaHS, MaMon)`, một học sinh đăng ký 3 môn có 3 dòng: `SELECT COUNT(*), COUNT(MaHS), COUNT(DISTINCT MaHS) FROM DangKy;`\nHai số đầu là số lượt đăng ký, số cuối mới là số học sinh. Sau các phép nối của em, mỗi sản phẩm xuất hiện bao nhiêu dòng? Em chọn hàm đếm cho từng cột theo đó nhé."
+ }
+]

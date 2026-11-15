@@ -1,0 +1,15 @@
+{
+  "id": "sql03-17",
+  "chuong": "sql-c03",
+  "thuTu": 17,
+  "tieuDe": "Đơn hàng cần theo dõi",
+  "doKho": 4,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Bộ phận chăm sóc khách hàng cần danh sách các đơn hàng **đặt từ ngày 01/01/2025 trở đi**, **không bị huỷ** (`TrangThai` khác `'Da huy'`; cột này luôn có giá trị, không có NULL), và thuộc một trong hai trường hợp sau:\n\n- **chưa giao** (`NgayGiao` là NULL), hoặc\n- **đã giao trễ**, tức là ngày giao thực tế **sau** ngày cần giao (`NgayGiao > NgayCanGiao`). Giao đúng ngày `NgayCanGiao` thì không tính là trễ.\n\n### Yêu cầu\nIn ra 6 cột theo thứ tự: `MaDH`, `MaKH`, `NgayDat`, `NgayCanGiao`, `NgayGiao`, `TrangThai`.\n\nSắp xếp theo `NgayDat` tăng dần, cùng ngày đặt thì theo `MaDH` tăng dần.\n\n### Gợi ý\nNgày viết trong dấu nháy đơn dạng `'YYYY-MM-DD'`. Có thể so sánh hai cột với nhau trong `WHERE`. Cẩn thận thứ tự ưu tiên giữa `AND` và `OR`.",
+  "ghiChu": "WHERE nhiều điều kiện, so sánh hai cột, NULL, ngoặc ưu tiên. Không cần hàm ngày (chương 9). Đơn huỷ luôn có NgayGiao NULL nên quên điều kiện huỷ bị bắt ở bản ẩn có đơn huỷ năm 2025. Lời giải sai đã thử: (1) thiếu ngoặc quanh OR → bị bắt ở: cuahang, cuahang_an1, cuahang_an2, cuahang_an3; (2) quên loại đơn huỷ → bị bắt ở: cuahang_an1, cuahang_an2, cuahang_an3; (3) NgayGiao >= NgayCanGiao (tính cả giao đúng hạn) → bị bắt ở: cuahang_an1, cuahang_an2, cuahang_an3; (4) NgayDat > '2025-01-01' → bị bắt ở: cuahang_an1, cuahang_an2. Người duyệt: thêm câu 'TrangThai luôn có giá trị' (cột NOT NULL ở mọi bản) cho hết băn khoăn của học sinh giải mù. Không bản nào có 2 đơn cùng NgayDat trong kết quả nên quên tiêu chí phụ MaDH không bị bắt (vẫn xác định). Người duyệt thử thêm: (5) NgayGiao = NULL → bị bắt ở mọi bản; (6) so NgayGiao > NgayDat → bị bắt ở mọi bản; (7) bỏ nhánh 'chưa giao' → bị bắt ở mọi bản; (8) quên loại đơn huỷ (viết lại) → an1, an2, an3."
+}

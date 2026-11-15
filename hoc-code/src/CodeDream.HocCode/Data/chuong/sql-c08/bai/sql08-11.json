@@ -1,0 +1,20 @@
+{
+ "id": "sql08-11",
+ "tieuDe": "Xếp loại học lực học kỳ 1",
+ "moTaNgan": "Cuối học kỳ 1, giáo viên chủ nhiệm cần bảng xếp loại học lực cho toàn bộ học sinh dựa trên điểm trung bình …",
+ "nhomTuoi": "",
+ "deBai": "Cuối học kỳ 1, giáo viên chủ nhiệm cần bảng xếp loại học lực cho **toàn bộ** học sinh dựa trên điểm trung bình các môn **học kỳ 1**.\n\n- Điểm trung bình (DiemTB) = trung bình cộng các điểm `DiemSo` có `HocKy = 1` của học sinh, **làm tròn 2 chữ số** thập phân.\n- Xếp loại dựa trên DiemTB **đã làm tròn**:\n\n| DiemTB | Xếp loại |\n|---|---|\n| từ 8.00 trở lên | `Gioi` |\n| từ 6.50 đến dưới 8.00 | `Kha` |\n| từ 5.00 đến dưới 6.50 | `Trung binh` |\n| dưới 5.00 | `Yeu` |\n\nLưu ý: so sánh bằng DiemTB **sau khi làm tròn**, ví dụ trung bình 6.495 làm tròn thành 6.50 nên xếp `Kha`.\n\nHọc sinh **không có điểm học kỳ 1 nào** (kể cả học sinh chỉ có điểm học kỳ 2) vẫn phải có mặt: DiemTB là NULL và xếp loại là `Chua co diem`.\n\n### Yêu cầu\nIn ra 4 cột theo thứ tự: `MaHS`, `HoTen`, DiemTB, xếp loại (gợi ý `XepLoai`). Sắp xếp theo `MaHS` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaHS\tHoTen\tDiemTB\tXepLoai\nHS01\tNguyen Van An\t7.25\tKha\nHS02\tTran Thi Binh\t6.50\tKha\nHS03\tLe Hoang Cuong\t8.00\tGioi\nHS04\tPham Thu Dung\t4.88\tYeu\nHS05\tLy Na\tNULL\tChua co diem\nHS06\tHoang Minh Duc\t7.66\tKha\nHS07\tNguyen Thi Ngoc Anh\t8.50\tGioi\nHS08\tVu Quoc Viet\tNULL\tChua co diem\nHS09\tDANG THI HOA\t6.50\tKha\nHS10\tBui Gia Huy\t6.38\tTrung binh\nHS11\tDo Khanh Linh\t8.63\tGioi\nHS12\tNgo Van Son\t5.50\tTrung binh"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 11,
+ "doKho": 4,
+ "maGoc": "SQL08-11",
+ "soSanh": "bang-thu-tu"
+}

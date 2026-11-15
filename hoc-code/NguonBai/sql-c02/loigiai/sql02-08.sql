@@ -1,0 +1,2 @@
+DELETE FROM ChiTietMuon WHERE MaSach = 'S05';
+DELETE FROM Sach WHERE MaSach = 'S05';

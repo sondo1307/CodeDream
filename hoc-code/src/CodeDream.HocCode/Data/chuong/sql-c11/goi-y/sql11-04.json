@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em tự hỏi: một phòng có thể nằm trong **nhiều đơn**, một đơn có **nhiều phòng**. Vậy cột `MaPhong` có nên nằm trong bảng `DonDatPhong` không? Và trong `ChiTietDat`, một cột `MaDon` một mình có đủ phân biệt các dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là **khoá chính của `ChiTietDat`**: nó phải là **cặp** hai cột, không phải chỉ một cột. Chỗ thứ hai là đủ **hai khoá ngoại** trỏ đúng bảng.cột, và cột `NgayDat`, `SoDem` là NOT NULL, `Tang` cho phép NULL. Em so lại từng dòng của bảng yêu cầu chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khoá chính gồm nhiều cột phải khai báo **một lần ở cuối bảng**, liệt kê các cột trong ngoặc; viết `PRIMARY KEY` sau từng cột là khai báo nhiều khoá chính. Ví dụ lịch trực: mỗi (ngày, ca) chỉ có một dòng: `CREATE TABLE LichTruc (Ngay DATE, Ca INT, NguoiTruc VARCHAR(50), PRIMARY KEY (Ngay, Ca));`\nEm kiểm tra bảng trung gian của em: khoá chính gồm những cột nào, và mỗi cột khoá ngoại tham chiếu đúng bảng.cột chưa?"
+ }
+]

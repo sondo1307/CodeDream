@@ -1,0 +1,15 @@
+{
+  "id": "sql07-10",
+  "chuong": "sql-c07",
+  "thuTu": 10,
+  "tieuDe": "Khen thưởng học kỳ 1",
+  "doKho": 3,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cuối học kỳ 1, nhà trường khen thưởng những học sinh vừa học **đủ nhiều môn** vừa có **điểm trung bình cao**, dựa trên bảng `Diem`.\n\n### Yêu cầu\nChỉ xét điểm **học kỳ 1** (`HocKy = 1`). Một học sinh được khen thưởng nếu có điểm học kỳ 1 ở **ít nhất 3 môn** và **điểm trung bình** các điểm học kỳ 1 đó **lớn hơn hoặc bằng 7**. Khi so với 7, dùng điểm trung bình **chưa làm tròn**.\n\nIn ra 4 cột theo thứ tự:\n- `MaHS`, `HoTen`\n- `SoMon`: số điểm học kỳ 1 của học sinh (mỗi môn một điểm).\n- `DiemTB`: điểm trung bình học kỳ 1, làm tròn 2 chữ số bằng `ROUND(..., 2)`.\n\nSắp xếp theo `DiemTB` **đã làm tròn** (tức giá trị in ra ở cột 4) giảm dần, bằng nhau thì theo `MaHS` tăng dần.\n\nLưu ý: có thể có học sinh khác lớp **trùng họ tên**.",
+  "ghiChu": "HAVING 2 điều kiện (COUNT và AVG), WHERE trước gom nhóm. Người duyệt đổi từ \"≥ 2 môn, TB ≥ 8\" sang \"≥ 3 môn, TB ≥ 7\" vì với ngưỡng cũ điều kiện số môn không có tác dụng ở bản nào. Công khai: HS06 7.66, HS01 7.25. Bẫy: nhiều HS chỉ có 2 điểm HK1 mà TB ≥ 7 (mọi bản); an2 HS041 TB đúng 7.00 (biên), HS007 7.25 và HS010 7.2525 (cùng 7.25 sau làm tròn → phải theo MaHS); an3 HS061 TB 6.9967 (làm tròn thành 7.00 nhưng chưa làm tròn < 7 → không đạt). Sai đã thử: quên COUNT(*) >= 3 → mọi bản bắt; AVG > 7 → an2 bắt; quên WHERE HocKy = 1 → mọi bản bắt; HAVING ROUND(AVG,2) >= 7 → an3 bắt; ORDER BY AVG chưa làm tròn → an2 bắt; GROUP BY HoTen → an1, an2 bắt; dùng SUM(HocKy = 1) >= 3 mà không lọc WHERE (TB tính cả HK2) → mọi bản bắt."
+}

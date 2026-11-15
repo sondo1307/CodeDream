@@ -1,0 +1,20 @@
+{
+ "id": "sql11-07",
+ "tieuDe": "Đọc thiết kế: khoá ngoại nào bắt buộc?",
+ "moTaNgan": "Em được giao bảo trì CSDL trường học mà không có sơ đồ ERD. May là MySQL lưu toàn bộ cấu trúc trong informa…",
+ "nhomTuoi": "",
+ "deBai": "Em được giao bảo trì CSDL trường học mà không có sơ đồ ERD. May là MySQL lưu toàn bộ cấu trúc trong `information_schema`. Hãy lập danh sách mọi khoá ngoại và cho biết phía chứa khoá ngoại tham gia **toàn bộ** (cột khoá ngoại NOT NULL) hay **bán phần** (cho phép NULL).\n\n### Yêu cầu\nVới mỗi cột khoá ngoại trong CSDL hiện tại, in ra 4 cột theo thứ tự:\n\n- `Bang`: tên bảng chứa khoá ngoại;\n- `Cot`: tên cột khoá ngoại;\n- `BangThamChieu`: tên bảng được tham chiếu;\n- `ThamGia`: `'toan bo'` nếu cột đó không cho phép NULL, ngược lại `'ban phan'`.\n\nTên bảng và tên cột in ra **chữ thường** (dùng `LOWER`). Sắp xếp theo `Bang` rồi `Cot` tăng dần.\n\n### Gợi ý\n`information_schema.KEY_COLUMN_USAGE` chứa cả cột khoá chính lẫn khoá ngoại; dòng nào có `REFERENCED_TABLE_NAME` khác NULL mới là khoá ngoại. Thông tin NULL hay không nằm ở cột `IS_NULLABLE` ('YES'/'NO') của `information_schema.COLUMNS`. Nhớ lọc `TABLE_SCHEMA = DATABASE()` ở cả hai bảng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "Bang\tCot\tBangThamChieu\tThamGia\ndiem\tmahs\thocsinh\ttoan bo\ndiem\tmamon\tmonhoc\ttoan bo\ngiaovien\tmatotruong\tgiaovien\tban phan\nhocsinh\tmalop\tlop\ttoan bo\nlop\tmagvcn\tgiaovien\tban phan\nthanhvienclb\tmaclb\tclb\ttoan bo\nthanhvienclb\tmahs\thocsinh\ttoan bo"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 3,
+ "maGoc": "SQL11-07",
+ "soSanh": "bang-thu-tu"
+}

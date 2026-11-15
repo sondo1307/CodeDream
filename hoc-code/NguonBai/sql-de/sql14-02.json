@@ -1,0 +1,15 @@
+{
+  "id": "sql14-02",
+  "chuong": "sql-c14",
+  "thuTu": 2,
+  "tieuDe": "Đơn hàng lớn hơn mức trung bình",
+  "doKho": 2,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Quản lý cửa hàng muốn biết những đơn hàng nào có giá trị **cao hơn giá trị trung bình của một đơn**. Bài này dễ đọc hơn nhiều nếu em đặt tên cho bảng tạm \"tổng tiền mỗi đơn\" bằng `WITH` (CTE) rồi dùng lại nó hai lần.\n\n### Yêu cầu\nBỏ qua các đơn có `TrangThai = 'Da huy'`. Tổng tiền một đơn = tổng `SoLuong * DonGia` của các dòng trong `ChiTietDonHang` thuộc đơn đó (chỉ xét đơn có ít nhất một dòng chi tiết).\n\nGiá trị trung bình là **trung bình của tổng tiền các đơn** đó (không phải trung bình của từng dòng chi tiết). In ra các đơn có tổng tiền **lớn hơn** giá trị trung bình này.\n\nIn ra 3 cột theo thứ tự: `MaDH`, `MaKH`, `TongTien`.\n\nSắp xếp theo `TongTien` giảm dần, bằng nhau thì theo `MaDH` tăng dần.\n\n### Gợi ý\n```sql\nWITH TongDon AS (\n    SELECT ...\n)\nSELECT ... FROM TongDon WHERE TongTien > (SELECT AVG(TongTien) FROM TongDon) ...\n```",
+  "ghiChu": "CTE dùng 2 lần. Đơn 'Da huy' bị loại; đơn rỗng (an1 10001) vốn là Da huy nên không ảnh hưởng. Sai đã thử: so với AVG(SoLuong*DonGia) theo dòng chi tiết → mọi bản bắt; quên loại 'Da huy' → mọi bản bắt. Quên tiêu chí phụ MaDH khi sắp xếp: KHÔNG bản nào bắt (không có hai đơn cùng tổng tiền trong kết quả) — vô hại vì thứ tự vẫn duy nhất. Người duyệt thử thêm: tính AVG trên cả đơn huỷ rồi mới lọc → công khai, an2 bắt. Dùng >= hoặc LEFT JOIN tính đơn rỗng = 0: không bản nào khác (không có đơn bằng đúng trung bình, không có đơn rỗng chưa huỷ) — vô hại."
+}

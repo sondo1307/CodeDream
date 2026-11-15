@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Cuốn sách **chưa từng được mượn** có trong kết quả của em không, với `MaPhieu` là `NULL`? Một cuốn được mượn ở 3 phiếu thì có đủ 3 dòng chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Phần dễ sai là **thứ tự hai bảng** quanh `LEFT JOIN`: bảng cần giữ toàn bộ (sách) phải đứng bên trái. Đề cũng không có điều kiện lọc nào; nếu em thêm `WHERE` hoặc nối thêm bảng với điều kiện phụ thì có thể làm mất dòng. Em kiểm tra lại xem?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Bảng viết **trước** `LEFT JOIN` là bảng được giữ đủ. Ví dụ bảng `CauLacBo` có CLB Cờ vua chưa ai đăng ký, bảng `DangKy` chỉ có người của CLB khác: `CauLacBo LEFT JOIN DangKy` vẫn có một dòng Cờ vua với cột đăng ký `NULL`, còn `DangKy LEFT JOIN CauLacBo` thì không bao giờ có dòng Cờ vua. Em đếm thử số dòng kết quả và so với số sách cộng số lượt mượn xem có khớp không?"
+  }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: chủ tấm thẻ đó có **thẻ thứ hai** (thẻ mới) không? Và trong bảng còn những thẻ 'Bao mat' của **người khác** không? Kết quả của em có đúng một dòng của đúng tấm thẻ đã quẹt chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **điều kiện chọn thẻ** trong WHERE: lọc theo trạng thái 'Bao mat' thì lẫn thẻ mất của người khác, lọc theo học sinh (`MaHS`) thì lẫn thẻ mới của chính chủ thẻ. Mã thẻ ở dữ liệu chấm cũng khác bản ví dụ. Em kiểm tra cả thứ tự 5 cột chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một người có thể có nhiều thẻ, nên lọc theo khoá của **người** và lọc theo khoá của **thẻ** cho số dòng khác nhau. Ví dụ bảng `DonHang(MaDH, MaKH)`: `SELECT * FROM DonHang WHERE MaDH = 'D07'; -- đúng 1 đơn SELECT * FROM DonHang WHERE MaKH = 'K02'; -- mọi đơn của khách`\nEm tự hỏi: đề muốn **một tấm thẻ** hay **mọi thẻ của một người**?"
+ }
+]

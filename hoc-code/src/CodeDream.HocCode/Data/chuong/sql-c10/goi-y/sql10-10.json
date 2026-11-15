@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới hai bạn: một bạn **chỉ có điểm Toán HK2**, chưa có HK1; một bạn có Toán HK1 và có điểm **Văn** HK2 nhưng chưa có Toán HK2. Bạn nào phải có trong kết quả? Kết quả của em đã đúng như vậy chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **truy vấn con của tập bị trừ**: nếu chỉ lọc học kỳ 2 mà quên lọc môn `TOAN`, bạn có điểm môn khác ở HK2 sẽ bị loại oan. Chỗ thứ hai: đừng quên tập \"có Toán HK1\", nếu không bạn chưa có điểm Toán nào cũng lọt vào. Em soát lại điều kiện trong cả hai truy vấn con?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`NOT IN (truy vấn con)` loại mọi mã có trong tập con, nên tập con lọc thiếu điều kiện là loại oan. Với `SanPham(MaSP)` và `Ban(MaSP, Nam)`, tìm sản phẩm không bán được năm 2024: `SELECT MaSP FROM SanPham WHERE MaSP NOT IN (SELECT MaSP FROM Ban WHERE Nam = 2024);`\nBỏ `WHERE Nam = 2024` thì sản phẩm chỉ bán năm khác cũng bị loại. Em thử chạy riêng từng truy vấn con của mình xem nó trả đúng tập cần chưa?"
+ }
+]

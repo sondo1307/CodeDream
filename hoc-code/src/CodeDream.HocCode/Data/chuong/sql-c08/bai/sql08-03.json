@@ -1,0 +1,20 @@
+{
+ "id": "sql08-03",
+ "tieuDe": "Làm sạch họ tên độc giả",
+ "moTaNgan": "Khi nhập liệu, thủ thư đôi khi gõ thừa dấu cách ở đầu hoặc cuối họ tên độc giả (ví dụ '  Le Van Nam '). Em …",
+ "nhomTuoi": "",
+ "deBai": "Khi nhập liệu, thủ thư đôi khi gõ thừa dấu cách ở đầu hoặc cuối họ tên độc giả (ví dụ `'  Le Van Nam '`). Em hãy in danh sách họ tên đã được làm sạch và độ dài thật của chúng.\n\n### Yêu cầu\nVới mọi độc giả trong bảng `DocGia`, in ra 3 cột theo thứ tự:\n\n- `MaDG`\n- họ tên đã bỏ khoảng trắng thừa ở hai đầu (gợi ý bí danh `HoTenChuan`)\n- số ký tự của họ tên đã làm sạch (gợi ý bí danh `SoKyTu`)\n\nSắp xếp theo số ký tự giảm dần; cùng số ký tự thì theo `MaDG` tăng dần.\n\n### Gợi ý\n`TRIM(s)` bỏ khoảng trắng ở hai đầu chuỗi. Nhớ đếm độ dài **sau khi** đã TRIM.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaDG\tHoTenChuan\tSoKyTu\n3\tLe Hoang Cuong\t14\n1\tNguyen Van An\t13\n2\tTran Thi Binh\t13\n4\tPham Thu Dung\t13"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "SQL08-03",
+ "soSanh": "bang-thu-tu"
+}

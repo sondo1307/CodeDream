@@ -1,0 +1,20 @@
+{
+ "id": "sql07-06",
+ "tieuDe": "Thể loại có trên 2 đầu sách",
+ "moTaNgan": "Nhà trường chỉ mở kệ trưng bày riêng cho những thể loại có nhiều hơn 2 đầu sách.",
+ "nhomTuoi": "",
+ "deBai": "Nhà trường chỉ mở kệ trưng bày riêng cho những thể loại có **nhiều hơn 2** đầu sách.\n\n### Yêu cầu\nIn ra các thể loại có **nhiều hơn 2** đầu sách trong bảng `Sach`, gồm 3 cột theo thứ tự: `MaTL`, `TenTL`, `SoSach` (số đầu sách của thể loại đó). Thứ tự dòng không quan trọng.\n\n### Gợi ý\nNối `Sach` với `TheLoai` để lấy tên thể loại, gom nhóm theo thể loại, rồi lọc **nhóm** bằng `HAVING`. Vì sao `WHERE COUNT(*) > 2` lại báo lỗi?",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaTL\tTenTL\tSoSach\n1\tVan hoc\t3"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 2,
+ "maGoc": "SQL07-06",
+ "soSanh": "bang"
+}

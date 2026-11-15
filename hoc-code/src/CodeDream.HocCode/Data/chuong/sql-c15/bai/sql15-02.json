@@ -1,0 +1,20 @@
+{
+ "id": "sql15-02",
+ "tieuDe": "Camera hành lang tầng 3",
+ "moTaNgan": "Camera của 'Hanh lang tang 3' quay thẳng vào cửa Phòng sách quý. Từ hồ sơ vụ án (bài trước), em đã biết sác…",
+ "nhomTuoi": "",
+ "deBai": "Camera của **'Hanh lang tang 3'** quay thẳng vào cửa Phòng sách quý. Từ hồ sơ vụ án (bài trước), em đã biết sách mất trong khung giờ từ lúc thủ thư kiểm tra lần cuối (`GioKiemTraCuoi`) đến lúc phát hiện mất (`GioPhatHien`) của báo cáo ngày 2025-11-12 tại `'Phong sach quy'`. Giờ hãy xem camera ghi lại ai **ra khỏi** phòng trong khung giờ đó. Giáo viên mở cửa bằng chìa khoá và đã được xác minh vô can, nên chỉ xét **học sinh**.\n\n### Yêu cầu\n- Lấy khung giờ từ báo cáo sự cố bằng truy vấn (không gõ tay giờ).\n- Trong bảng `CameraGhiNhan`, tìm các bản ghi có `ViTri = 'Hanh lang tang 3'`, `HanhDong = 'Ra khoi phong sach quy'`, `DoiTuong = 'Hoc sinh'`, và `ThoiGian` nằm trong khung giờ của **ngày 2025-11-12** (tính cả hai đầu mút).\n- In ra: `ThoiGian`, `DongPhucCLB` (tên câu lạc bộ in trên áo đồng phục của người đó), và `SoPhut`: người đó ra khỏi phòng **bao nhiêu phút sau** lúc thủ thư kiểm tra lần cuối, tính bằng `TIMESTAMPDIFF(MINUTE, <thời điểm kiểm tra cuối>, ThoiGian)` (phần giây lẻ bị bỏ).\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\n`GioKiemTraCuoi` có kiểu `TIME` (chỉ có giờ), còn `ThoiGian` có kiểu `DATETIME`. So sánh trực tiếp hai kiểu này sẽ sai ngày. Hàm `TIMESTAMP(NgayBC, GioKiemTraCuoi)` ghép ngày và giờ thành một `DATETIME` hoàn chỉnh.\n\n### Lưu ý chung cho chuỗi bài thám tử\n- Máy chấm còn chạy bài của em trên các bản CSDL ẩn: câu chuyện giống hệt nhưng giờ giấc, tên người, mã thẻ, câu lạc bộ đều khác. Vì vậy **không được gõ cứng** giá trị em tìm được ở bước trước (giờ, mã thẻ, tên CLB...). Hãy lấy lại chúng **từ dữ liệu** bằng truy vấn con, `WITH` (CTE) hoặc biến.\n- Em được viết **nhiều câu lệnh** nối nhau bằng dấu `;`, ví dụ `SET @T = (SELECT ...);` rồi dùng `@T` ở câu sau. Máy chấm chỉ lấy bảng kết quả của câu `SELECT` **cuối cùng**.\n- Dữ liệu chữ trong CSDL viết **không dấu** (vd. `'Phong sach quy'`).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thamtu",
+   "mongDoi": "ThoiGian\tDongPhucCLB\tSoPhut\n2025-11-12 16:28:01\tCo vua\t49"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 3,
+ "maGoc": "SQL15-02",
+ "soSanh": "bang"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "sql01-07",
+ "tieuDe": "Khoá ngoại: bảng Đặt trước sách",
+ "moTaNgan": "Sách hay thường hết, nên thư viện cho độc giả đặt trước. Mỗi lượt đặt trước cho biết độc giả nào đặt cuốn s…",
+ "nhomTuoi": "",
+ "deBai": "Sách hay thường hết, nên thư viện cho độc giả **đặt trước**. Mỗi lượt đặt trước cho biết độc giả nào đặt cuốn sách nào, vào ngày nào. Để không ai đặt được sách \"ma\" hay độc giả không tồn tại, bảng mới phải **liên kết** với các bảng có sẵn bằng khoá ngoại.\n\n### Yêu cầu\nTrong CSDL ThuVien (đã có `DocGia`, `Sach`...), tạo bảng `DatTruoc`:\n\n| Cột | Kiểu | Ràng buộc |\n|---|---|---|\n| MaDat | INT | khoá chính |\n| MaDG | INT | NOT NULL, khoá ngoại tham chiếu `DocGia(MaDG)` |\n| MaSach | cùng kiểu với `Sach.MaSach` | NOT NULL, khoá ngoại tham chiếu `Sach(MaSach)` |\n| NgayDat | DATE | NOT NULL |\n\nMáy chấm đọc `information_schema`: tên, kiểu, cho phép NULL và khoá chính của từng cột trong `DatTruoc`, cùng danh sách khoá ngoại (cột nào tham chiếu tới bảng nào, cột nào). Tên ràng buộc tuỳ em.\n\n### Gợi ý\nCột khoá ngoại phải **cùng kiểu** với cột được tham chiếu (xem cấu trúc bảng `Sach` ở bên cạnh). Cú pháp: `FOREIGN KEY (Cot) REFERENCES BangCha(CotCha)`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT 'cot' AS loai, LOWER(COLUMN_NAME) AS ten, DATA_TYPE AS kieu, IS_NULLABLE AS cho_phep_null, IF(EXISTS (SELECT 1 FROM information_schema.KEY_COLUMN_USAGE k WHERE k.TABLE_SCHEMA = c.TABLE_SCHEMA AND k.TABLE_NAME = c.TABLE_NAME AND k.COLUMN_NAME = c.COLUMN_NAME AND k.CONSTRAINT_NAME = 'PRIMARY'), 'PRI', '') AS khoa_chinh FROM information_schema.COLUMNS c WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) = 'dattruoc' UNION ALL SELECT 'khoa_ngoai', LOWER(COLUMN_NAME), LOWER(REFERENCED_TABLE_NAME), LOWER(REFERENCED_COLUMN_NAME), '' FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA = DATABASE() AND REFERENCED_TABLE_NAME IS NOT NULL AND LOWER(TABLE_NAME) = 'dattruoc' ORDER BY loai, ten",
+   "mongDoi": "loai\tten\tkieu\tcho_phep_null\tkhoa_chinh\ncot\tmadat\tint\tNO\tPRI\ncot\tmadg\tint\tNO\t\ncot\tmasach\tvarchar\tNO\t\ncot\tngaydat\tdate\tNO\t\nkhoa_ngoai\tmadg\tdocgia\tmadg\t\nkhoa_ngoai\tmasach\tsach\tmasach\t"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 3,
+ "maGoc": "SQL01-07",
+ "soSanh": "bang"
+}

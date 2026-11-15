@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một khách có **hai đơn đặt cùng một ngày**: `LuyKe` của đơn có mã nhỏ hơn có chỉ gồm đơn đó (và các đơn trước), hay đã bị cộng luôn đơn còn lại? Các đơn **đã huỷ** có lọt vào tổng lũy kế không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **`ORDER BY` bên trong `OVER`**: nếu chỉ sắp theo `NgayDat`, các đơn cùng ngày được coi là \"ngang nhau\" nên được cộng cùng một lúc. Chỗ thứ hai là phải chia nhóm theo khách và loại đơn `'Da huy'` **trước** khi tính lũy kế. Em soát lại phần `OVER (...)` xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi `ORDER BY` trong `OVER` có hai dòng **bằng nhau**, `SUM() OVER` cộng cả hai cùng lúc nên chúng ra cùng một giá trị. Ví dụ điểm 7, 8, 8, 9: `SELECT Ten, Diem, SUM(Diem) OVER (ORDER BY Diem) AS Cong FROM ThiSinh; -- Cong: 7, 23, 23, 32 (không phải 7, 15, 23, 32)`\nEm thử xem trong cửa sổ của em còn hai đơn nào của cùng khách bị coi là \"ngang nhau\" không?"
+ }
+]

@@ -1,0 +1,5 @@
+SELECT MaDG, COUNT(*) AS SoDongPhaiSua
+FROM PhieuMuonPhang
+GROUP BY MaDG
+HAVING COUNT(*) >= 2
+ORDER BY SoDongPhaiSua DESC, MaDG;

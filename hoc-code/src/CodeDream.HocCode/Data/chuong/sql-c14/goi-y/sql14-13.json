@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một chuỗi **vắt qua năm**, vd. tháng 12 rồi tháng 1 năm sau: kết quả của em có gộp chúng thành **một** chuỗi chưa? Còn một tháng có **nhiều đơn**: `SoThang` có bị đếm thành nhiều tháng không? Dữ liệu chấm có thể có cả hai trường hợp."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **mã chuỗi** (hiệu hai số): số đại diện cho tháng phải tăng đều đúng 1 qua mọi tháng, kể cả từ tháng 12 sang tháng 1 (ghép năm và tháng thành số kiểu `202412` thì không). Chỗ thứ hai là `ROW_NUMBER()` phải đánh trên **từng tháng phân biệt**, không phải trên từng đơn. Đề tính mọi trạng thái đơn. Em soát lại xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Gaps and islands: với các giá trị liên tiếp, `giá trị − ROW_NUMBER()` không đổi nên dùng làm khoá nhóm. Ví dụ các đoạn số ghế liền nhau đã bán: `WITH X AS (SELECT SoGhe, SoGhe - ROW_NUMBER() OVER (ORDER BY SoGhe) AS K FROM GheDaBan) SELECT MIN(SoGhe), MAX(SoGhe), COUNT(*) FROM X GROUP BY K;`\nEm thử: đổi tháng thành số nguyên thế nào để tăng đều đúng như số ghế?"
+ }
+]

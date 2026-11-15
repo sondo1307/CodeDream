@@ -16,7 +16,8 @@ public sealed record YeuCauHoi(
     string? ThongBaoLoi,
     string CauHoi,
     bool GoiYThem,           // học sinh bấm "Gợi ý thêm" → lên một bậc
-    bool TuNutNhanh = false); // câu hỏi từ nút "Vì sao em sai?" / "Gợi ý thêm" (dùng được gợi ý soạn sẵn)
+    bool TuNutNhanh = false, // từ nút bấm nhanh; kèm GoiYThem = nút "Gợi ý": chỉ trả gợi ý soạn sẵn, không gọi model
+    bool PhanTich = false);  // nút "Phân tích lỗi sai": model đọc code, trả lời ở bậc 2 (chỉ ra chỗ sai, chưa nói cách sửa)
 
 public sealed record TraLoi(
     string NoiDung,
@@ -43,7 +44,8 @@ public sealed class TroGiangService(
     // TODO: khi nối hàng chờ trợ giảng, đổi thành "Robo đã gửi câu hỏi cho thầy cô".
     public const string LoiChuyenGiaoVien = "Câu này thầy cô sẽ giúp em tốt hơn Robo! Em bấm \"Hỏi thầy cô\" hoặc giơ tay hỏi thầy cô trong lớp nhé.";
     public const string LoiTuChoi = "Robo chưa trả lời được câu này. Em hỏi về bài đang làm nhé, hoặc bấm \"Hỏi thầy cô\".";
-    const string LoiChoGoiYThem = "Em thử làm theo gợi ý vừa rồi và sửa code trước đã nhé! Sửa xong mà vẫn chưa được thì bấm \"Gợi ý thêm\" lần nữa.";
+    public const string LoiChuaCoGoiYSoanSan = "Lỗi này chưa có gợi ý soạn sẵn. Em bấm **Phân tích lỗi sai** để Robo đọc code của em nhé.";
+    const string LoiChoGoiYThem = "Em thử làm theo gợi ý vừa rồi và sửa code trước đã nhé! Sửa xong mà vẫn chưa được thì bấm \"Gợi ý\" lần nữa.";
 
     readonly TroGiangOptions _opt = options.Value;
     readonly ConcurrentDictionary<string, string> _boNho = new();
@@ -61,6 +63,7 @@ public sealed class TroGiangService(
         if (cauHoi.Length == 0) cauHoi = "Vì sao bài của em chưa đúng?";
 
         var p = phien.LayHoacTao(hocVienId, bai.Id);
+        if (_opt.DungGoiYSoanSan && yc.TuNutNhanh && yc.GoiYThem) return GoiYSoanSanTheoBac(bai, yc, p, cauHoi);
         int bac;
         bool choGoiYThem = false;
         List<TinNhan> lichSu;
@@ -82,7 +85,7 @@ public sealed class TroGiangService(
                 if (p.LanGoiYThemCuoi is { } truoc && now - truoc < TimeSpan.FromSeconds(_opt.GiayChoGoiYThem)) choGoiYThem = true;
                 else { p.SoLanGoiYThem++; p.LanGoiYThemCuoi = now; }
             }
-            bac = TinhBac(bai, p.SoLanGoiYThem);
+            bac = yc.PhanTich ? Math.Min(2, Math.Clamp(bai.BacGoiYToiDa, 1, 4)) : TinhBac(bai, p.SoLanGoiYThem);
             lichSu = PromptBuilder.CatLichSu(p.LichSu, _opt.SoTinNhanLichSu);
         }
 
@@ -273,6 +276,43 @@ public sealed class TroGiangService(
     };
 
     // Lịch sử chỉ lưu câu hỏi ngắn và câu trả lời, không lưu cả code: lượt sau đã gửi code mới nhất.
+    /// <summary>
+    /// Nút "Gợi ý": chỉ dùng gợi ý giáo viên soạn sẵn, 0 token. Mỗi lần bấm lên một bậc (tới bậc tối đa của bài),
+    /// sửa code không làm tụt bậc; đổi loại lỗi (WA → TLE...) thì bắt đầu lại từ bậc 1.
+    /// Bấm lại khi chưa sửa code thì phải chờ GiayChoGoiYThem giây.
+    /// </summary>
+    TraLoi GoiYSoanSanTheoBac(BaiHoc bai, YeuCauHoi yc, Phien p, string cauHoi)
+    {
+        var loai = yc.KetQuaCham.Split(' ', 2)[0].ToUpperInvariant();
+        var maCode = Bam(yc.NgonNgu + "\n" + yc.Code + "\n" + yc.KetQuaCham);
+        var toiDa = Math.Clamp(bai.BacGoiYToiDa, 1, 4);
+        int bac;
+        lock (p.Khoa)
+        {
+            if (p.LoaiLoiSoanSan != loai) { p.LoaiLoiSoanSan = loai; p.SoLanSoanSan = 0; p.LanSoanSanCuoi = null; p.MaCodeSoanSan = null; }
+            var now = phien.BayGio;
+            if (p.LanSoanSanCuoi is { } truoc && p.MaCodeSoanSan == maCode && now - truoc < TimeSpan.FromSeconds(_opt.GiayChoGoiYThem))
+            {
+                thongKe.ChanBamLienTuc();
+                return new TraLoi(LoiChoGoiYThem, Math.Min(p.SoLanSoanSan, toiDa), false, false, "he-thong", "", false, SoanSan: true);
+            }
+            bac = Math.Min(1 + p.SoLanSoanSan, toiDa);
+        }
+        // Thiếu đúng bậc này thì lùi dần xuống bậc thấp hơn còn có gợi ý.
+        GoiYSoanSan? g = null;
+        for (int b = bac; b >= 1 && g is null; b--) g = goiYSoanSan.Tim(bai, yc.NgonNgu, yc.KetQuaCham, yc.ThongBaoLoi, b);
+        if (g is null) return new TraLoi(LoiChuaCoGoiYSoanSan, bac, false, false, "he-thong", "", false, SoanSan: true);
+        lock (p.Khoa)
+        {
+            p.SoLanSoanSan = Math.Min(p.SoLanSoanSan + 1, toiDa);
+            p.LanSoanSanCuoi = phien.BayGio;
+            p.MaCodeSoanSan = maCode;
+        }
+        thongKe.GoiYSoanSan();
+        GhiLichSu(p, cauHoi, g.NoiDung);
+        return new TraLoi(g.NoiDung, g.Bac, false, false, "soan-san", "", false, SoanSan: true);
+    }
+
     static void GhiLichSu(Phien p, string cauHoi, string traLoi)
     {
         lock (p.Khoa)

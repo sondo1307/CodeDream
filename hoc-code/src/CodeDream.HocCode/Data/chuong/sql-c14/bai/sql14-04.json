@@ -1,0 +1,20 @@
+{
+ "id": "sql14-04",
+ "tieuDe": "Hai hạng đầu mỗi môn",
+ "moTaNgan": "Cuối học kỳ 1, nhà trường muốn khen các học sinh đứng hạng 1 và hạng 2 của từng môn (bài toán \"top N mỗi nh…",
+ "nhomTuoi": "",
+ "deBai": "Cuối học kỳ 1, nhà trường muốn khen các học sinh đứng **hạng 1 và hạng 2** của **từng môn** (bài toán \"top N mỗi nhóm\"). Học sinh cùng điểm thì cùng hạng.\n\n### Yêu cầu\nChỉ xét điểm **học kỳ 1** (`HocKy = 1`). Trong mỗi môn, xếp hạng các điểm theo `DiemSo` giảm dần bằng `RANK()` (cùng điểm cùng hạng, hạng sau nhảy cóc: 1, 1, 3, ...). Lấy **mọi** học sinh có hạng **từ 1 đến 2**.\n\nIn ra 5 cột theo thứ tự: `MaMon`, `Hang`, `MaHS`, `HoTen`, `DiemSo`.\n\nSắp xếp theo `MaMon` tăng dần, rồi `Hang` tăng dần, rồi `MaHS` tăng dần.\n\nLưu ý: nếu ba học sinh cùng đạt điểm cao nhất thì cả ba hạng 1 và môn đó **không có ai hạng 2**. Môn không có điểm học kỳ 1 thì không xuất hiện.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaMon\tHang\tMaHS\tHoTen\tDiemSo\nANH\t1\tHS11\tDo Khanh Linh\t9.25\nANH\t2\tHS07\tNguyen Thi Ngoc Anh\t8.00\nLY\t1\tHS06\tHoang Minh Duc\t8.00\nLY\t2\tHS03\tLe Hoang Cuong\t6.50\nTOAN\t1\tHS06\tHoang Minh Duc\t10.00\nTOAN\t2\tHS03\tLe Hoang Cuong\t9.50\nVAN\t1\tHS07\tNguyen Thi Ngoc Anh\t9.00\nVAN\t2\tHS02\tTran Thi Binh\t8.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 3,
+ "maGoc": "SQL14-04",
+ "soSanh": "bang-thu-tu"
+}

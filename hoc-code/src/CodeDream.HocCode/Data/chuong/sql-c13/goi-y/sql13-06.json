@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một **thể loại chưa có lượt mượn nào**: nó có được tính vào mức trung bình (với 0 lượt) không? Nếu bỏ nó đi, mức trung bình của em sẽ cao hơn và có thể làm mất một thể loại lẽ ra được chọn."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **mẫu số của mức trung bình** trong truy vấn con: phải chia cho số **mọi** thể loại trong `TheLoai`, không phải chỉ những thể loại có lượt mượn (INNER JOIN hay AVG trên các nhóm có dữ liệu đều mắc lỗi này). Kế đến là so sánh **lớn hơn hẳn** và sắp xếp phụ theo `MaTL`. Em soát lại cách tính ngưỡng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Trung bình trên các nhóm **có dữ liệu** khác trung bình trên **mọi** nhóm: 3 lớp có 4, 2, 0 học sinh đạt giải; nếu lớp 0 không có dòng nào thì AVG chỉ thấy 4 và 2, ra 3, còn trung bình đúng là 2. Có thể so mỗi nhóm với một truy vấn con vô hướng trong `HAVING`, ví dụ: `SELECT MaKH, SUM(TongTien) FROM DonHang GROUP BY MaKH HAVING SUM(TongTien) > (SELECT AVG(TongTien) FROM DonHang);`\nEm thử chạy riêng truy vấn con của mình và so với con số tính tay?"
+ }
+]

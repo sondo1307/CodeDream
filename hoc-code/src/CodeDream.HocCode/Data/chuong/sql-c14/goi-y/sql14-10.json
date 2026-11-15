@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chọn một nhân viên kinh doanh có **đường đi ngắn hơn** những người khác (sếp trực tiếp ở tầng cao hơn): chuỗi `DuongDi` của em có đủ và đúng người không? Chuỗi có bắt đầu từ **gốc cây** và kết thúc ở chính nhân viên đó, chứ không ngược lại?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ tự các phần trong `CONCAT`** ở phần đệ quy: nó quyết định chuỗi đi từ gốc xuống hay từ dưới ngược lên. Chỗ thứ hai là **dấu ngăn cách** phải đúng `' > '` (có dấu cách hai bên), vì máy chấm so từng ký tự của giá trị. Ngoài ra nối bảng một số lần cố định sẽ sai vì độ sâu mỗi người khác nhau. Em kiểm tra lại xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ghép chuỗi trong CTE đệ quy: mỗi bước lấy chuỗi của dòng trước rồi ghép thêm phần mới; kiểu cột do phần xuất phát quyết định nên cần `CAST` đủ dài. Ví dụ sinh chuỗi đếm ngược `5-4-3-2-1`: `WITH RECURSIVE S AS (SELECT 1 AS n, CAST('1' AS CHAR(50)) AS Day UNION ALL SELECT n + 1, CONCAT(n + 1, '-', Day) FROM S WHERE n < 5) SELECT Day FROM S WHERE n = 5;`\nEm thử đổi vị trí hai phần trong `CONCAT` xem chuỗi ra thế nào nhé."
+ }
+]

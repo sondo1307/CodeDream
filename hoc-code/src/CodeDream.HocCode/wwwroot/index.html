@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Học code cùng Robo · CodeDream</title>
-  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }</script>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }
+    addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "s") e.preventDefault(); }, true);</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="app.css">
@@ -40,7 +41,7 @@
   </div>
 
   <script type="module">
-    import { escapeHtml, layJson, hienTrangThai, hienNguoiDung, layToi, icon, ganNutGiaoDien } from "./app.js";
+    import { escapeHtml, markdown, layJson, hienTrangThai, hienNguoiDung, layToi, icon, ganNutGiaoDien, thayCoVaoThang } from "./app.js";
     const $ = id => document.getElementById(id);
     $("logo-o").innerHTML = icon("bot", 20);
     $("nut-thanh-ben").innerHTML = icon("panel-left");
@@ -49,7 +50,7 @@
     ganNutGiaoDien($("nut-giao-dien"));
     hienTrangThai($("trang-thai"));
     hienNguoiDung($("nguoi-dung"));
-    layToi().then(toi => { if (toi.dangNhap) $("tong-quan").textContent = `Chào ${toi.hoTen}!`; });
+    layToi().then(toi => { if (thayCoVaoThang(toi)) return; if (toi.dangNhap) $("tong-quan").textContent = `Chào ${toi.hoTen}!`; });
 
     // Thanh bên: máy tính thì thu gọn/mở rộng, điện thoại thì trượt ra che nội dung.
     const hep = () => matchMedia("(max-width: 900px)").matches;
@@ -94,22 +95,30 @@
       return `<span class="tien-do" title="${x}/${bc.length} bài hoàn thành"><span class="vach"><span style="width:${p}%"></span></span><span class="so">${x}/${bc.length}</span></span>`;
     };
     const le = ds.filter(b => !b.chuong);
+    const nhomCua = ten => /^Toán và Python/.test(ten) ? "Toán và Python" : /^SQL/.test(ten) ? "SQL · Cơ sở dữ liệu" : /^Newbie/.test(ten) ? "Newbie" : /^Basic/.test(ten) ? "Basic" : "Đề thi";
+    const nhomDs = [];
+    dsChuong.forEach(c => { const n = nhomCua(c.ten), cuoi = nhomDs[nhomDs.length - 1]; cuoi && cuoi[0] === n ? cuoi[1].push(c) : nhomDs.push([n, [c]]); });
     $("ds-bai").innerHTML =
       `<div class="loc-tt" id="loc-tt">${[["tat-ca", "Tất cả", tong], ["chua", "Chưa làm", chua], ["sai", "Làm sai", sai], ["dung", "Hoàn thành", xong]]
         .map(([k, ten, n], i) => `<button class="nut ${i === 0 ? "chon" : ""}" data-loc="${k}">${ten} <span>${n}</span></button>`).join("")}</div>` +
       (le.length ? `<details class="khung chuong" open><summary class="dau-khung">${icon("folder")}<b>Bài làm quen</b>${tienDoChuong(le)}</summary>${bang(le)}</details>` : "") +
-      dsChuong.map((c, i) => { const bc = baiCua(c); return `<details class="khung chuong" id="ch-${escapeHtml(c.id)}" ${i === 0 ? "open" : ""}>
-        <summary class="dau-khung">${icon("folder")}<b>${escapeHtml(c.ten)}</b><small>${c.soBai} bài</small>${tienDoChuong(bc)}<span class="mui">${icon("chevron-right", 16)}</span></summary>
-        ${bang(bc)}</details>`; }).join("") +
+      nhomDs.map(([nhom, cs]) => {
+        const bn = cs.flatMap(baiCua);
+        return `<section class="nhom-ds"><h3 class="dau-nhom-ds">${icon("book-open")}<span>${escapeHtml(nhom)}</span><small>${cs.length} chương · ${bn.length} bài</small>${tienDoChuong(bn)}</h3><div class="con-nhom">` +
+          cs.map(c => { const bc = baiCua(c); return `<details class="khung chuong" id="ch-${escapeHtml(c.id)}" ${c === dsChuong[0] ? "open" : ""}>
+        <summary class="dau-khung">${icon("folder")}<b>${escapeHtml(c.ten.replace(/^(Toán và Python|Newbie|Basic|SQL) · /, ""))}</b><small>${c.soBai} bài</small>${tienDoChuong(bc)}<span class="mui">${icon("chevron-right", 16)}</span></summary>
+        ${c.gioiThieu ? `<details class="chuong-ly-thuyet"><summary>📘 Kiến thức cần nhớ</summary>${markdown(c.gioiThieu)}</details>` : ""}
+        ${bang(bc)}</details>`; }).join("") + `</div></section>`;
+      }).join("") +
       `<p class="trong khong-thay" id="khong-thay" hidden>Không có bài nào khớp.</p>`;
 
     // ---------- Menu thanh bên: nhóm Toán và Python / Newbie / Basic / Đề thi, mỗi chương kèm số bài đã xong ----------
-    const nhomCua = ten => /^Toán và Python/.test(ten) ? "Toán và Python" : /^Newbie/.test(ten) ? "Newbie" : /^Basic/.test(ten) ? "Basic" : "Đề thi";
-    const tenNgan = ten => ten.replace(/^(Newbie|Basic) · Chương /, "").replace(/^Toán và Python · Phần (A|B) · Chương (\d+)\. /, "$1$2. ").replace(/^Toán và Python · /, "");
+    const tenNgan = ten => ten.replace(/^(Newbie|Basic|SQL) · Chương /, "").replace(/^Toán và Python · Phần (A|B) · Chương (\d+)\. /, "$1$2. ").replace(/^Toán và Python · /, "");
     let nhomTruoc = "";
     $("menu-ben").innerHTML = `<div class="nhom-ben">Học tập</div>
       <a class="muc-ben chon" href="#tong-quan">${icon("grid")}<span>Tổng quan</span></a>
-      <a class="muc-ben" href="#ds-bai">${icon("book-open")}<span>Tất cả bài</span><span class="dem-ben">${tong}</span></a>` +
+      <a class="muc-ben" href="#ds-bai">${icon("book-open")}<span>Tất cả bài</span><span class="dem-ben">${tong}</span></a>
+      <a class="muc-ben" href="sql.html">${icon("grid")}<span>Sân chơi SQL</span></a>` +
       dsChuong.map(c => {
         const nhom = nhomCua(c.ten), dau = nhom !== nhomTruoc ? `<div class="nhom-ben">${nhom}</div>` : "";
         nhomTruoc = nhom; const bc = baiCua(c);
@@ -135,6 +144,7 @@
         const n = [...d.querySelectorAll(".dong-bai")].filter(r => !r.hidden).length; con += n;
         d.hidden = !n; d.open = dangLoc ? n > 0 : i === 0;
       });
+      document.querySelectorAll("section.nhom-ds").forEach(g => g.hidden = !g.querySelector("details.chuong:not([hidden])"));
       $("khong-thay").hidden = con > 0;
     };
     $("loc-tt").onclick = e => {

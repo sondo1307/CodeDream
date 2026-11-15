@@ -1,0 +1,15 @@
+{
+  "id": "sql03-01",
+  "chuong": "sql-c03",
+  "thuTu": 1,
+  "tieuDe": "Danh sách độc giả",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Cô thủ thư vừa nhận sổ sách thư viện và muốn xem **toàn bộ** thông tin của mọi độc giả đang có trong hệ thống.\n\n### Yêu cầu\nIn ra tất cả các dòng của bảng `DocGia`, đủ 4 cột theo đúng thứ tự: `MaDG`, `HoTen`, `Lop`, `Email`.\n\nThứ tự dòng không quan trọng.\n\n### Gợi ý\nDấu `*` trong `SELECT` nghĩa là \"lấy tất cả các cột\" theo thứ tự cột của bảng.",
+  "ghiChu": "Bài khởi động, đúng câu 1 phần Luyện tập A của giáo án. Học sinh viết đủ 4 cột thay vì * vẫn đúng. Lời giải sai đã thử: (1) chỉ lấy 2 cột HoTen, Lop → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (2) chép cứng 4 độc giả của CSDL ví dụ → bị bắt ở: thuvien_an1, thuvien_an2, thuvien_an3; (3) lọc bỏ độc giả thiếu Email → bị bắt ở: thuvien_an1, thuvien_an2, thuvien_an3. Người duyệt thử thêm: đổi thứ tự cột Email/Lop → mọi bản; lọc Lop IS NOT NULL → an1, an2, an3."
+}

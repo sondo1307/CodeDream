@@ -1,0 +1,20 @@
+{
+ "id": "sql05-06",
+ "tieuDe": "Nhân viên và người quản lý",
+ "moTaNgan": "Phòng nhân sự của cửa hàng cần bảng \"Nhân viên – Quản lý trực tiếp\". Trong bảng NhanVien, cột MaQuanLy chứa…",
+ "nhomTuoi": "",
+ "deBai": "Phòng nhân sự của cửa hàng cần bảng \"Nhân viên – Quản lý trực tiếp\". Trong bảng `NhanVien`, cột `MaQuanLy` chứa **mã nhân viên** của người quản lý, tức là trỏ về chính bảng `NhanVien`.\n\n### Yêu cầu\n- Liệt kê **tất cả** nhân viên, kèm mã và họ tên người quản lý trực tiếp.\n- Người không có quản lý (Giám đốc) vẫn phải có mặt, hai cột của người quản lý là `NULL`.\n- In ra 4 cột theo thứ tự: `MaNV`, `HoTen` (của nhân viên), mã người quản lý, họ tên người quản lý.\n- Sắp xếp theo `MaNV` tăng dần.\n\n### Gợi ý\nĐây là **SELF JOIN**: dùng bảng `NhanVien` hai lần với hai bí danh khác nhau, ví dụ `nv` (nhân viên) và `ql` (quản lý). Hãy nghĩ xem nên dùng `JOIN` hay `LEFT JOIN`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaNV\tHoTen\tMaQuanLy\tTenQuanLy\n1001\tNguyen Van Hung\tNULL\tNULL\n1002\tTran Thi Lan\t1001\tNguyen Van Hung\n1003\tLe Van Minh\t1001\tNguyen Van Hung\n1004\tPham Quoc Bao\t1002\tTran Thi Lan\n1005\tHoang Thi Mai\t1002\tTran Thi Lan\n1006\tVu Duc Anh\t1004\tPham Quoc Bao\n1007\tDo Thi Thu\t1004\tPham Quoc Bao\n1008\tBui Van Long\t1005\tHoang Thi Mai\n1009\tNgo Thi Hoa\t1005\tHoang Thi Mai\n1010\tDang Minh Tuan\t1002\tTran Thi Lan\n1011\tLy Thi Kim\t1003\tLe Van Minh"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 2,
+ "maGoc": "SQL05-06",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "sql13-15",
+ "tieuDe": "Độc giả mê nhất mỗi thể loại",
+ "moTaNgan": "Thư viện muốn tìm \"fan cứng\" của từng thể loại: độc giả mượn nhiều lượt sách thuộc thể loại đó nhất. Đồng h…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện muốn tìm \"fan cứng\" của từng thể loại: độc giả mượn **nhiều lượt sách thuộc thể loại đó nhất**. Đồng hạng thì lấy tất cả.\n\n### Yêu cầu\n- Một lượt = một dòng `ChiTietMuon`; độc giả của lượt đó là `MaDG` của phiếu mượn chứa nó. Sách chưa phân loại (`MaTL` NULL) bỏ qua.\n- Với mỗi thể loại có ít nhất một lượt mượn, lấy **tất cả** độc giả có số lượt bằng số lượt lớn nhất của thể loại đó.\n- Phân biệt độc giả theo `MaDG` (có những độc giả trùng họ tên).\n- In ra: `TenTL`, `MaDG`, `HoTen`, `SoLuot`.\n- Sắp xếp theo `MaTL` tăng dần, rồi `MaDG` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "TenTL\tMaDG\tHoTen\tSoLuot\nVan hoc\t1\tNguyen Van An\t2\nKhoa hoc\t1\tNguyen Van An\t1\nKhoa hoc\t2\tTran Thi Binh\t1\nThieu nhi\t1\tNguyen Van An\t1\nThieu nhi\t3\tLe Hoang Cuong\t1"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 15,
+ "doKho": 5,
+ "maGoc": "SQL13-15",
+ "soSanh": "bang-thu-tu"
+}

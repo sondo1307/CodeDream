@@ -1,0 +1,15 @@
+{
+  "id": "sql12-06",
+  "chuong": "sql-c12",
+  "thuTu": 6,
+  "tieuDe": "Bảng kiểm tra 8 phụ thuộc hàm",
+  "doKho": 4,
+  "csdl": "phang",
+  "csdlViDu": [
+    "phang"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Theo giáo án, bảng `PhieuMuonPhang` phải thoả các phụ thuộc hàm sau: `MaPhieu → NgayMuon, MaDG`; `MaDG → HoTen, Lop`; `MaSach → TenSach, TacGia, MaTL`; `MaTL → TenTL`. Em hãy viết **một câu truy vấn** kiểm tra cả 8 phụ thuộc hàm (sau khi tách vế phải) trên dữ liệu.\n\n### Yêu cầu\nVới phụ thuộc hàm `X → Y`, gọi **số giá trị vi phạm** là số giá trị `X` khác nhau mà ứng với **nhiều hơn một** giá trị `Y` khác nhau (không tính NULL; nếu `X → Y` đúng thì số này bằng 0).\n\nIn ra **một dòng** gồm 8 cột số, đúng thứ tự:\n\n| Cột | Phụ thuộc hàm |\n|---|---|\n| 1 | `MaPhieu → NgayMuon` |\n| 2 | `MaPhieu → MaDG` |\n| 3 | `MaDG → HoTen` |\n| 4 | `MaDG → Lop` |\n| 5 | `MaSach → TenSach` |\n| 6 | `MaSach → TacGia` |\n| 7 | `MaSach → MaTL` |\n| 8 | `MaTL → TenTL` |\n\nPhụ thuộc hàm không bị vi phạm thì in số **0** (không phải NULL). Ở CSDL ví dụ mọi phụ thuộc hàm đều đúng nên cả 8 cột bằng 0; máy chấm sẽ chạy thêm trên các bản dữ liệu bị nhập sai.\n\n### Gợi ý\nMột câu `SELECT` có thể chứa nhiều truy vấn con vô hướng, mỗi truy vấn con cho một cột. Nhớ: bảng dẫn xuất phải có bí danh.",
+  "ghiChu": "Bám Hoạt động 3 Buổi 16 (liệt kê FD của bảng phẳng) + tập F Buổi 17. Công khai 0×8; an1 0,0,2,0,0,0,0,1; an2 1,0,0,0,1,2,0,0; an3 0,1,0,1,0,0,1,0. Lời giải sai đã thử: đếm số DÒNG vi phạm thay vì số giá trị X (SUM số dòng hoặc COUNT(*) sau JOIN) -> sai cả 3 bản ẩn; COUNT(DISTINCT Y) <> 1 -> cột 4 (Lop NULL của MaDG 7) và cột 6 (TacGia NULL của S05) khác 0 ở mọi bản ẩn; đếm COUNT(Y) > 1 không DISTINCT -> khác 0 ngay ở phang; đảo chiều (vd. HoTen -> MaDG cho cột 3) -> sai an1/an2/an3 (bẫy trùng tên MaDG 2/18). Bẫy đáng chú ý: cách SUM(k = 1) ... trên UNION ALL các nhóm vi phạm ra NULL ở phang (SUM trên tập rỗng) -> sai ở phang, đúng 3 bản ẩn; đề đã ghi rõ phải in 0 (cần IFNULL/COALESCE). Cách đúng khác: 8 câu SELECT nối CROSS JOIN -> đúng (so cột theo vị trí). | Người duyệt: rút gợi ý (bản cũ gần như đưa lời giải). Lời giải sai thêm đã thử: dùng COUNT(DISTINCT HoTen, Lop) cho cả cột 3 và 4 -> sai an1, an3; đảo chiều cột 8 (TenTL -> MaTL) -> sai an2, an3; quên cột 8, in cứng 0 -> chỉ an1 bắt. Cách đúng khác: COUNT(DISTINCT IFNULL(Lop,'?')) > 1 -> trên dữ liệu hiện có vẫn DUNG (không có nhóm NULL lẫn giá trị)."
+}

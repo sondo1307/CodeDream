@@ -1,0 +1,20 @@
+{
+ "id": "sql07-12",
+ "tieuDe": "Thống kê điểm học kỳ 1 từng môn",
+ "moTaNgan": "Tổ chuyên môn cần bảng thống kê điểm học kỳ 1 cho tất cả các môn học, kể cả môn chưa có điểm nào ở học kỳ 1.",
+ "nhomTuoi": "",
+ "deBai": "Tổ chuyên môn cần bảng thống kê điểm **học kỳ 1** cho **tất cả** các môn học, kể cả môn chưa có điểm nào ở học kỳ 1.\n\n### Yêu cầu\nVới **mỗi** môn trong bảng `MonHoc`, in ra 5 cột theo thứ tự:\n- `MaMon`, `TenMon`\n- `SoDiem`: số điểm học kỳ 1 của môn đó.\n- `DiemTB`: điểm trung bình học kỳ 1, làm tròn 2 chữ số bằng `ROUND(..., 2)`.\n- `DiemCaoNhat`: điểm học kỳ 1 cao nhất.\n\nMôn chưa có điểm học kỳ 1 nào vẫn được in, với `SoDiem` = 0, còn `DiemTB` và `DiemCaoNhat` là NULL. Sắp xếp theo `MaMon` tăng dần.\n\n### Gợi ý\nCần `LEFT JOIN` từ `MonHoc`. Hãy cẩn thận: điều kiện \"học kỳ 1\" đặt ở `WHERE` hay ở `ON` sẽ cho kết quả khác nhau!",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaMon\tTenMon\tSoDiem\tDiemTB\tDiemCaoNhat\nANH\tTieng Anh\t4\t7.37\t9.25\nLY\tVat ly\t3\t6.67\t8.00\nTIN\tTin hoc\t0\tNULL\tNULL\nTOAN\tToan\t8\t7.28\t10.00\nVAN\tNgu van\t5\t6.95\t9.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 12,
+ "doKho": 4,
+ "maGoc": "SQL07-12",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sql-c05",
+  "ten": "SQL · Chương 5. LEFT JOIN và SELF JOIN",
+  "thuTu": 154,
+  "nhomTuoi": "cap3",
+  "codeMau": {
+    "sql": "-- Viết câu lệnh MySQL của em ở đây\n"
+  },
+  "khaiNiemChuaDay": [
+    "truy vấn con (subquery)",
+    "GROUP BY và hàm gộp",
+    "hàm xử lý chuỗi và CASE",
+    "hàm ngày giờ",
+    "UNION và bảng dẫn xuất",
+    "CTE (WITH) và hàm cửa sổ"
+  ],
+  "bacGoiYToiDa": 3,
+  "gioiThieu": "### INNER JOIN làm mất dữ liệu\n\n`INNER JOIN` chỉ giữ những dòng **khớp ở cả hai bảng**. Độc giả chưa mượn lần nào, cuốn sách chưa ai mượn... sẽ biến mất khỏi kết quả. Khi đề nói \"liệt kê **tất cả**\", \"kể cả chưa có\", em cần **nối ngoài**.\n\n### LEFT JOIN — giữ toàn bộ bảng bên trái\n\nBảng viết **trước** `LEFT JOIN` là bảng trái. Mọi dòng của nó đều được giữ; dòng nào không có cặp ở bảng phải thì các cột của bảng phải được điền `NULL`.\n\n```sql\nSELECT dg.HoTen, pm.MaPhieu\nFROM DocGia dg\nLEFT JOIN PhieuMuon pm ON dg.MaDG = pm.MaDG;\n```\n\nTrên CSDL thư viện, bạn Pham Thu Dung chưa mượn sách nên vẫn hiện ra với `MaPhieu` là `NULL`.\n\n### Tìm cái \"chưa từng\": LEFT JOIN + IS NULL\n\nGiống điểm danh: cho tất cả đứng vào hàng (`LEFT JOIN`), ai không có mặt ở bảng kia (cột bên phải `IS NULL`) thì mời ra.\n\n```sql\nSELECT s.MaSach, s.TenSach\nFROM Sach s\nLEFT JOIN ChiTietMuon ct ON s.MaSach = ct.MaSach\nWHERE ct.MaSach IS NULL;   -- sách chưa ai mượn\n```\n\nKhi \"chưa từng\" kèm thêm điều kiện cho bảng bên phải (vd. độc giả **không có phiếu nào đang mượn chưa trả**), điều kiện đó phải nằm trong `ON`, không nằm ở `WHERE`:\n\n```sql\nSELECT dg.MaDG, dg.HoTen\nFROM DocGia dg\nLEFT JOIN PhieuMuon pm ON pm.MaDG = dg.MaDG AND pm.NgayTra IS NULL\nWHERE pm.MaPhieu IS NULL;\n```\n\n### RIGHT JOIN\n\n`RIGHT JOIN` giữ toàn bộ bảng **bên phải**. `A LEFT JOIN B` cho cùng kết quả với `B RIGHT JOIN A`, nên người ta thường đổi chỗ hai bảng để luôn viết `LEFT JOIN` cho dễ đọc. MySQL không có `FULL OUTER JOIN`.\n\n### SELF JOIN — nối một bảng với chính nó\n\nDùng khi một cột trỏ về chính bảng đó (nhân viên – quản lý) hoặc khi cần ghép cặp trong cùng một bảng. Bắt buộc đặt **hai bí danh** khác nhau.\n\n```sql\n-- Nhân viên và quản lý trực tiếp (CSDL cửa hàng)\nSELECT nv.HoTen, ql.HoTen AS QuanLy\nFROM NhanVien nv\nLEFT JOIN NhanVien ql ON nv.MaQuanLy = ql.MaNV;\n\n-- Cặp sách cùng thể loại, mỗi cặp một lần\nSELECT a.TenSach, b.TenSach\nFROM Sach a\nJOIN Sach b ON a.MaTL = b.MaTL AND a.MaSach < b.MaSach;\n```\n\nDùng `LEFT JOIN` ở ví dụ đầu vì Giám đốc không có quản lý. Điều kiện `a.MaSach < b.MaSach` giúp không ghép một cuốn với chính nó và không in cùng một cặp hai lần (A–B và B–A).\n\n| Loại JOIN | Giữ lại dòng nào | Dùng khi |\n|---|---|---|\n| INNER | Chỉ các cặp khớp | Chỉ cần dữ liệu có liên kết |\n| LEFT | Toàn bộ bảng trái | Cần cả dòng chưa có cặp (điền NULL) |\n| RIGHT | Toàn bộ bảng phải | Như LEFT, đổi chiều |\n| SELF | Bảng nối với chính nó | Quan hệ trong cùng bảng, ghép cặp |\n\n### Lỗi hay gặp\n\n- Viết `= NULL` thay vì `IS NULL` — kết quả luôn rỗng.\n- Nhầm bảng trái/phải: bảng cần giữ **toàn bộ** phải đứng trước `LEFT JOIN`.\n- Kiểm tra `IS NULL` trên cột của bảng **trái** thay vì bảng phải.\n- Đặt điều kiện lọc bảng phải ở `WHERE` làm `LEFT JOIN` mất tác dụng.\n- Đang `LEFT JOIN` lại nối tiếp bằng `JOIN` thường: các dòng NULL vừa giữ lại bị loại mất.\n- SELF JOIN dùng `<>` thay vì `<` nên mỗi cặp bị in hai lần."
+}

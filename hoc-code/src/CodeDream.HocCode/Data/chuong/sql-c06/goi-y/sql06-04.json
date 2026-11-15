@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một bạn có **nhiều phiếu mượn**, và một bạn có phiếu mượn nhưng **chưa trả** hoặc phiếu không có cuốn nào. Mỗi bạn này có xuất hiện đúng **một lần** trong kết quả của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi là **cách lấy danh sách người đã mượn**: dùng JOIN thì một người nhiều phiếu bị lặp dòng; lọc thêm điều kiện (đã trả, có chi tiết mượn...) sẽ bỏ sót người; còn gõ mã cố định thì sai khi dữ liệu khác. Em xem câu của em có vướng chỗ nào không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`IN` chỉ hỏi \"giá trị có nằm trong danh sách không\", nên dù danh sách có lặp, mỗi dòng ngoài vẫn ra **một lần**; còn JOIN thì mỗi dòng khớp sinh thêm một dòng. Ví dụ sản phẩm thuộc các loại dành cho trẻ em: `SELECT MaSP, TenSP FROM SanPham WHERE MaLoai IN (SELECT MaLoai FROM Loai WHERE NhomTuoi = 'Tre em');`\nDanh sách người đã mượn của em lấy từ bảng nào, và có lọc thừa điều kiện gì không?"
+ }
+]

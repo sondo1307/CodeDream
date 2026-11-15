@@ -1,0 +1,20 @@
+{
+ "id": "sql02-02",
+ "tieuDe": "Thêm nhiều độc giả cùng lúc",
+ "moTaNgan": "Đầu năm học, thư viện làm thẻ cho hai học sinh mới. Em hãy thêm cả hai bạn vào bảng DocGia bằng một lệnh IN…",
+ "nhomTuoi": "",
+ "deBai": "Đầu năm học, thư viện làm thẻ cho hai học sinh mới. Em hãy thêm cả hai bạn vào bảng `DocGia` bằng **một** lệnh `INSERT` chèn nhiều dòng.\n\n### Yêu cầu\nThêm hai độc giả sau:\n\n| MaDG | HoTen | Lop | Email |\n|---|---|---|---|\n| 101 | Vo Thanh Nam | 10A2 | nam101@gmail.com |\n| 102 | Dang Thu Ha | (chưa xếp lớp) | (chưa có) |\n\nBạn thứ hai chưa xếp lớp và chưa có email: hai cột này phải để trống thật sự, tức là giá trị `NULL` (không phải chuỗi `'NULL'`, cũng không phải chuỗi rỗng `''`).\n\nMáy chấm sẽ xem toàn bộ bảng `DocGia` (sắp theo `MaDG`) sau khi chạy lệnh của em, kèm kiểm tra cột nào đang là NULL.\n\n### Gợi ý\nNhiều dòng trong một lệnh: `VALUES (...), (...);`. Muốn để trống một ô thì ghi `NULL` không có dấu nháy, hoặc bỏ hẳn cột đó khỏi danh sách cột.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT MaDG, HoTen, Lop, Email, Lop IS NULL AS LopNull, Email IS NULL AS EmailNull FROM DocGia ORDER BY MaDG",
+   "mongDoi": "MaDG\tHoTen\tLop\tEmail\tLopNull\tEmailNull\n1\tNguyen Van An\t11A1\tan@email.com\t0\t0\n2\tTran Thi Binh\t11A2\tbinh@email.com\t0\t0\n3\tLe Hoang Cuong\t12A1\tcuong@email.com\t0\t0\n4\tPham Thu Dung\t12A3\tdung@email.com\t0\t0\n101\tVo Thanh Nam\t10A2\tnam101@gmail.com\t0\t0\n102\tDang Thu Ha\tNULL\tNULL\t1\t1"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 1,
+ "maGoc": "SQL02-02",
+ "soSanh": "bang-thu-tu"
+}

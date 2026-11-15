@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới đơn đặt **tháng 2/2024** và đơn đặt **tháng 2/2025**: trong kết quả của em, chúng nằm ở hai dòng khác nhau hay bị gộp chung? Còn đơn có trạng thái `'Da huy'` thì em đã loại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **GROUP BY**: chỉ nhóm theo tháng sẽ gộp các năm lại. Chỗ thứ hai là **WHERE** chỉ loại đơn `'Da huy'` (đơn đang xử lý vẫn tính), và **ORDER BY** năm trước, tháng sau. Em kiểm tra số cột và thứ tự cột: năm, tháng, số đơn chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mỗi giá trị khác nhau của **tổ hợp** cột trong `GROUP BY` tạo một nhóm; thiếu một phần thì các nhóm bị gộp. Ví dụ bảng `NhanVien(MaNV, MaPhong, NgayVaoLam)`, đếm người vào làm theo phòng **và** năm: `SELECT MaPhong, YEAR(NgayVaoLam), COUNT(*) FROM NhanVien GROUP BY MaPhong, YEAR(NgayVaoLam);`\nBỏ `MaPhong` thì các phòng cùng năm dồn chung một dòng. Em thử đếm tay hai nhóm tháng 2 của hai năm khác nhau trong ví dụ, rồi so với kết quả của em nhé?"
+ }
+]

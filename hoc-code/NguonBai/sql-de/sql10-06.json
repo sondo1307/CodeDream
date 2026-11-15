@@ -1,0 +1,15 @@
+{
+  "id": "sql10-06",
+  "chuong": "sql-c10",
+  "thuTu": 6,
+  "tieuDe": "Đơn hàng đặt trong năm 2024",
+  "doKho": 2,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Phòng kinh doanh tổng kết năm 2024 và cần danh sách mọi đơn hàng **đặt trong năm 2024**, tức từ ngày 01/01/2024 đến hết ngày 31/12/2024.\n\n### Yêu cầu\n- Lấy các đơn có `NgayDat` từ `'2024-01-01'` đến `'2024-12-31'`, tính cả hai ngày đầu và cuối năm.\n- In ra 4 cột theo thứ tự: `MaDH`, `NgayDat`, `TrangThai`, `MaKH`.\n- Sắp xếp theo `NgayDat` tăng dần; cùng ngày thì theo `MaDH` tăng dần.\n\n### Gợi ý\n`BETWEEN` dùng được cho ngày: `NgayDat BETWEEN 'yyyy-mm-dd' AND 'yyyy-mm-dd'`, bao gồm cả hai đầu.",
+  "ghiChu": "BETWEEN với ngày. Bản công khai 4 đơn (105 ngày 2024-02-29 .. 108); đơn 104 đặt 2023-12-30 không tính. Bản ẩn có đơn đặt đúng 2023-12-31, 2024-01-01, 2024-12-31, 2025-01-01. Lời giải sai đã thử: (a) NgayDat > '2024-01-01' AND NgayDat < '2024-12-31' — bắt bởi an1, an2, an3; (b) BETWEEN '2024-01-01' AND '2025-01-01' — bắt bởi an1, an2, an3; (c) BETWEEN '2023-12-31' AND '2024-12-31' — bắt bởi an1, an2, an3. Bản công khai không bắt được lỗi biên (không có đơn ở biên). YEAR(NgayDat) = 2024 cũng đúng. NgayDat là kiểu DATE nên không có bẫy giờ phút."
+}

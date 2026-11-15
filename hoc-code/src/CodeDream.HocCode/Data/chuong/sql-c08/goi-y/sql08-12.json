@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một khách **chưa có đơn** hoặc **chỉ có đơn đã huỷ / tạm giữ**: khách đó có mặt trong kết quả của em với tổng mua 0 và hạng `Moi` không? Danh sách của em có đúng thứ tự `Kim cuong`, `Vang`, `Bac`, `Moi` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ dễ sai: **lọc trạng thái** đặt ở `WHERE` sau khi nối trái sẽ làm mất khách không có đơn đã giao; và **`ORDER BY`** theo cột hạng sẽ xếp theo bảng chữ cái. Em cũng soát lại thành tiền đã dùng `DonGia` của chi tiết đơn, và tổng không bị NULL chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn sắp theo một thứ tự tự đặt, dùng `CASE` trong `ORDER BY` để đổi mỗi nhãn thành một con số. Ví dụ sắp nhân viên theo chức vụ Giám đốc, Trưởng phòng, còn lại: `SELECT MaNV, ChucVu FROM NhanVien ORDER BY CASE ChucVu WHEN 'Giam doc' THEN 1 WHEN 'Truong phong' THEN 2 ELSE 3 END, MaNV;`\nEm thử áp ý này cho cột hạng."
+ }
+]

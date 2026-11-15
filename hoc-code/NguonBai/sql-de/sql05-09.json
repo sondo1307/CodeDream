@@ -1,0 +1,15 @@
+{
+  "id": "sql05-09",
+  "chuong": "sql-c05",
+  "thuTu": 9,
+  "tieuDe": "Giáo viên không phụ trách ai",
+  "doKho": 3,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Trong bảng `GiaoVien`, cột `MaToTruong` cho biết **mã giáo viên** của tổ trưởng phụ trách người đó. Nhà trường muốn biết những giáo viên **không là tổ trưởng của bất kỳ giáo viên nào** (không có ai ghi mã của họ ở cột `MaToTruong`).\n\n### Yêu cầu\n- Tìm các giáo viên X sao cho không có giáo viên nào có `MaToTruong` bằng `MaGV` của X.\n- Chú ý: `MaToTruong` của X là NULL **không** có nghĩa X là tổ trưởng của ai đó — phải kiểm tra xem có người nào trỏ về X hay không.\n- In ra 2 cột: `MaGV`, `HoTen`.\n- Sắp xếp theo `MaGV` tăng dần.",
+  "ghiChu": "SELF JOIN + LEFT JOIN ... IS NULL trên truonghoc.GiaoVien.MaToTruong. Công khai 6 (GV03–GV08), an1 13, an2 16, an3 21. Bẫy chính: bản ẩn có 1 giáo viên MaToTruong NULL nhưng không quản lý ai (an1 GV04, an2/an3 GV05) — phải xuất hiện. Lời giải sai đã thử: (a) WHERE MaToTruong IS NOT NULL — đúng công khai, sai cả 3 bản ẩn; (b) LEFT JOIN theo chiều 'tổ trưởng của tôi' + IS NOT NULL — đúng công khai, sai cả 3 bản ẩn; (c) JOIN ... ON cd.MaToTruong <> gv.MaGV + DISTINCT — sai mọi bản. Đã thử RIGHT JOIN đổi chỗ → đúng. Bản công khai không bắt được (a),(b) vì không có 'hiệu trưởng' — chấp nhận, bản ẩn bắt."
+}

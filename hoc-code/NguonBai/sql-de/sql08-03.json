@@ -1,0 +1,15 @@
+{
+  "id": "sql08-03",
+  "chuong": "sql-c08",
+  "thuTu": 3,
+  "tieuDe": "Làm sạch họ tên độc giả",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Khi nhập liệu, thủ thư đôi khi gõ thừa dấu cách ở đầu hoặc cuối họ tên độc giả (ví dụ `'  Le Van Nam '`). Em hãy in danh sách họ tên đã được làm sạch và độ dài thật của chúng.\n\n### Yêu cầu\nVới mọi độc giả trong bảng `DocGia`, in ra 3 cột theo thứ tự:\n\n- `MaDG`\n- họ tên đã bỏ khoảng trắng thừa ở hai đầu (gợi ý bí danh `HoTenChuan`)\n- số ký tự của họ tên đã làm sạch (gợi ý bí danh `SoKyTu`)\n\nSắp xếp theo số ký tự giảm dần; cùng số ký tự thì theo `MaDG` tăng dần.\n\n### Gợi ý\n`TRIM(s)` bỏ khoảng trắng ở hai đầu chuỗi. Nhớ đếm độ dài **sau khi** đã TRIM.",
+  "ghiChu": "Bẫy nằm ở thuvien_an2 (MaDG 6 = \"  Tran Minh Khoa \"). Lời giải sai đã thử: không TRIM gì cả → an2 bắt (khoảng trắng đầu + độ dài 17 thay vì 14, đổi cả thứ tự); TRIM ở cột tên nhưng CHAR_LENGTH(HoTen) chưa TRIM → an2 bắt; quên tiêu chí phụ MaDG → an1/an2/an3 bắt (nhiều độc giả cùng độ dài). Bản công khai không có khoảng trắng thừa nên ví dụ không lộ bẫy (cố ý). Lưu ý: máy chấm rstrip từng ô nên RTRIM thay vì TRIM chỉ bị bắt nhờ khoảng trắng ĐẦU và cột độ dài; LTRIM/RTRIM thay vì TRIM đều bị an2 bắt; quên tiêu chí phụ MaDG → an1/an2/an3 bắt. LENGTH thay CHAR_LENGTH vẫn đúng (dữ liệu không dấu) — chấp nhận. Người duyệt thử thêm: ORDER BY CHAR_LENGTH(HoTen) chưa TRIM → an2 bắt; sắp độ dài tăng dần → mọi bản bắt; REPLACE bỏ mọi dấu cách → mọi bản bắt."
+}

@@ -20,13 +20,15 @@ public sealed class BoChayCode
     readonly string _path;
     readonly Dictionary<string, (NgonNguOptions Opt, bool CoSan, string? LyDo)> _ngonNgu;
     readonly HopDocker? _docker;
+    readonly MaySql? _sql;
 
     /// <summary>Code chạy trong container cách ly: cho phép học sinh ở máy khác chạy/nộp bài.</summary>
     public bool CoCachLy => _docker?.SanSang == true;
 
-    public BoChayCode(IOptions<ChayCodeOptions> options)
+    public BoChayCode(IOptions<ChayCodeOptions> options, MaySql? sql = null)
     {
         _opt = options.Value;
+        _sql = sql;
         _hang = new SemaphoreSlim(Math.Max(1, _opt.SoLanChayCungLuc));
         var nha = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var them = _opt.ThuMucTimLenh.Select(d => d.StartsWith('~') ? nha + d[1..] : d);
@@ -37,7 +39,7 @@ public sealed class BoChayCode
         // Ngôn ngữ có sẵn khi chạy thẳng trên máy (khi có Docker thì image có đủ mọi ngôn ngữ).
         _ngonNgu = _opt.NgonNgu.ToDictionary(n => n.Id, n =>
         {
-            if (n.CheDo == "trinh-duyet") return (n, true, (string?)null);
+            if (n.CheDo is "trinh-duyet" or "sql") return (n, true, (string?)null);
             if (!_opt.ChoPhepChayTrenMay) return (n, false, "Máy chủ chưa bật chạy code.");
             var lenh = new[] { n.BienDich.FirstOrDefault(), n.Chay.FirstOrDefault() }
                 .Where(l => l is not null && !l.StartsWith("./")).Select(l => l!).Distinct();
@@ -49,8 +51,9 @@ public sealed class BoChayCode
     public IReadOnlyList<NgonNguThongTin> DanhSach()
     {
         var docker = CoCachLy;
-        return _ngonNgu.Values.Select(v => new NgonNguThongTin(v.Opt.Id, v.Opt.Ten, v.Opt.CheDo, v.Opt.CodeMirror,
-            docker || v.CoSan, docker ? null : v.LyDo)).ToList();
+        return _ngonNgu.Values.Select(v => v.Opt.CheDo == "sql"
+            ? new NgonNguThongTin(v.Opt.Id, v.Opt.Ten, v.Opt.CheDo, v.Opt.CodeMirror, _sql?.SanSang == true, _sql is null ? "Máy chủ chưa bật SQL." : _sql.LyDo)
+            : new NgonNguThongTin(v.Opt.Id, v.Opt.Ten, v.Opt.CheDo, v.Opt.CodeMirror, docker || v.CoSan, docker ? null : v.LyDo)).ToList();
     }
 
     public bool CoNgonNgu(string id) => _ngonNgu.ContainsKey(id);
@@ -73,6 +76,13 @@ public sealed class BoChayCode
         bool choPhepTrinhDuyet = false, int toiDaTest = 20)
     {
         if (!_ngonNgu.TryGetValue(ngonNgu, out var nn)) throw new ArgumentException($"Không hỗ trợ ngôn ngữ '{ngonNgu}'.");
+        // SQL chạy trong MySQL với tài khoản tạm chỉ thấy đúng một CSDL (không đụng máy chủ).
+        if (nn.Opt.CheDo == "sql")
+        {
+            if (code.Length > 50_000) throw new ArgumentException("Code quá dài.");
+            if (dauVao.Count > toiDaTest) throw new ArgumentException("Quá nhiều test.");
+            return _sql is null ? throw new InvalidOperationException("Máy chủ chưa bật SQL.") : await _sql.ChayAsync(code, dauVao, ct, choPhepAn: choPhepTrinhDuyet);
+        }
         var docker = CoCachLy;
         if (nn.Opt.CheDo == "trinh-duyet")
         {

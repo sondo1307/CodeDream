@@ -1,0 +1,20 @@
+{
+ "id": "sql04-01",
+ "tieuDe": "Sách kèm tên thể loại",
+ "moTaNgan": "Bảng Sach chỉ lưu mã thể loại (MaTL = 1, 2, 3...). Thủ thư muốn xem mỗi cuốn sách thuộc thể loại tên gì — t…",
+ "nhomTuoi": "",
+ "deBai": "Bảng `Sach` chỉ lưu **mã** thể loại (`MaTL` = 1, 2, 3...). Thủ thư muốn xem mỗi cuốn sách thuộc thể loại **tên gì** — tên này nằm ở bảng `TheLoai`. Em hãy nối hai bảng lại.\n\n### Yêu cầu\n- Nối `Sach` với `TheLoai` theo cột chung `MaTL` (khóa ngoại `Sach.MaTL` trỏ tới khóa chính `TheLoai.MaTL`).\n- In ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `TenTL`.\n- Chỉ in những sách khớp được với một thể loại. Thứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng `INNER JOIN ... ON`:\n\n```sql\nSELECT ...\nFROM Sach\nINNER JOIN TheLoai ON Sach.MaTL = TheLoai.MaTL;\n```",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tTenTL\nS01\tDe Men phieu luu ky\tVan hoc\nS02\tTay Du Ky\tVan hoc\nS07\tHoang tu be\tVan hoc\nS03\tVu tru trong vo hat de\tKhoa hoc\nS04\tLuoc su thoi gian\tKhoa hoc\nS05\tDoraemon tap 1\tThieu nhi\nS06\tDai Viet su ky\tLich su"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "SQL04-01",
+ "soSanh": "bang"
+}

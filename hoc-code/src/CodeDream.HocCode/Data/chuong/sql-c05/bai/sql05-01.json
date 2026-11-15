@@ -1,0 +1,20 @@
+{
+ "id": "sql05-01",
+ "tieuDe": "Mọi độc giả và phiếu mượn",
+ "moTaNgan": "Cô thủ thư muốn in danh sách tất cả độc giả kèm các phiếu mượn của từng người. Nếu dùng INNER JOIN, những b…",
+ "nhomTuoi": "",
+ "deBai": "Cô thủ thư muốn in **danh sách tất cả độc giả** kèm các phiếu mượn của từng người. Nếu dùng INNER JOIN, những bạn chưa mượn lần nào sẽ biến mất khỏi danh sách — cô không muốn vậy.\n\n### Yêu cầu\n- Liệt kê **mọi** độc giả trong bảng `DocGia`, mỗi phiếu mượn của độc giả đó là một dòng.\n- Độc giả chưa có phiếu mượn nào vẫn phải xuất hiện (đúng một dòng), cột mã phiếu để `NULL`.\n- In ra 3 cột theo thứ tự: `MaDG`, `HoTen`, `MaPhieu`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng `LEFT JOIN` với `DocGia` là bảng bên trái (viết trước `LEFT JOIN`).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaDG\tHoTen\tMaPhieu\n1\tNguyen Van An\t101\n1\tNguyen Van An\t103\n2\tTran Thi Binh\t102\n3\tLe Hoang Cuong\t104\n4\tPham Thu Dung\tNULL"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "SQL05-01",
+ "soSanh": "bang"
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một giáo viên **không có tổ trưởng** (`MaToTruong` là NULL) và cũng **không có ai** ghi mã của mình làm tổ trưởng. Người đó có nằm trong kết quả của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **chiều nối** của SELF JOIN và **cột em kiểm tra `IS NULL`**. Câu hỏi là \"có ai trỏ về X không\", chứ không phải \"X có tổ trưởng không\", nên nhìn `MaToTruong` của chính X không trả lời được. Em đọc lại điều kiện ON: nó đang ghép X với tổ trưởng của X, hay với những người ghi X làm tổ trưởng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mẫu \"giữ mọi dòng rồi lọc dòng không nối được\": ví dụ `KhachHang(MaKH)` và `DonHang(MaDH, MaKH)`, tìm khách **chưa đặt đơn nào**: `SELECT k.MaKH FROM KhachHang k LEFT JOIN DonHang d ON d.MaKH = k.MaKH WHERE d.MaDH IS NULL;`\nVới SELF JOIN cũng vậy, nhưng phải xác định rõ bản nào là X được giữ lại, bản nào là \"những người liên quan\" cần không tồn tại. Em xác định lại vai trò hai bản của em nhé?"
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "id": "sql07-16",
+  "chuong": "sql-c07",
+  "thuTu": 16,
+  "tieuDe": "Khách hàng còn nợ",
+  "doKho": 5,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Kế toán cần danh sách khách hàng **còn nợ tiền** cửa hàng. Lưu ý thanh toán (bảng `ThanhToan`) gắn với **khách hàng**, không gắn với đơn hàng nào.\n\n### Yêu cầu\nVới mỗi khách hàng:\n- `TongMua`: tổng tiền các đơn có `TrangThai = 'Da giao'` của khách, mỗi dòng chi tiết tính `SoLuong * DonGia`.\n- `DaTra`: tổng `SoTien` khách đã thanh toán (mọi khoản trong `ThanhToan`); khách chưa thanh toán lần nào thì `DaTra` = 0.\n- `ConNo` = `TongMua - DaTra`.\n\nIn ra các khách hàng có `ConNo > 0`, gồm 5 cột theo thứ tự: `MaKH`, `TenKH`, `TongMua`, `DaTra`, `ConNo`. Sắp xếp theo `ConNo` giảm dần, bằng nhau thì theo `MaKH` tăng dần.\n\n### Gợi ý\nNếu nối `DonHang`, `ChiTietDonHang` và `ThanhToan` cùng lúc rồi `SUM`, mỗi khoản thanh toán sẽ bị cộng lặp theo số dòng chi tiết đơn (và ngược lại). Hãy tính tổng thanh toán riêng bằng **truy vấn con** theo từng khách. Hàm `IFNULL(x, 0)` trả về 0 khi `x` là NULL.",
+  "ghiChu": "Bài khó: gộp hai bảng con độc lập (ChiTietDonHang và ThanhToan) — bẫy cộng lặp khi JOIN cả hai. Đề cho phép/gợi ý IFNULL (thuộc chương 8) vì cần biến NULL thành 0; học sinh cũng có thể dùng COALESCE. Công khai: KH 3 (nợ 2 100 000), KH 8 (chưa trả, nợ 1 880 000). Sai đã thử: JOIN cả ThanhToan rồi SUM (cộng lặp) → mọi bản bắt; quên IFNULL (khách chưa trả lần nào bị mất) → mọi bản bắt; quên lọc 'Da giao' → mọi bản bắt."
+}

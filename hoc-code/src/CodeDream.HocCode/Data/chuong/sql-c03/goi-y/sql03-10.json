@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách **chưa được phân loại** (`MaTL` là NULL) — dữ liệu chấm có thể có. Câu lệnh của em có đưa nó vào danh sách không? Đề nói nó **phải có** mặt."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **điều kiện WHERE**. Với `MaTL` là NULL, phép `MaTL <> 3` (hay `NOT (MaTL = 3)`) cho ra \"không biết\", và WHERE bỏ dòng đó. Điều kiện của em đã tính riêng trường hợp NULL chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với ô NULL: `NULL = 3`, `NULL <> 3`, `NOT (NULL = 3)` đều ra \"không biết\"; chỉ `IS NULL` mới ra đúng. Ví dụ khác, câu này **bỏ sót** khách chưa có hạng thẻ: `SELECT MaKH FROM KhachHang WHERE NOT (HangThe = 'Vang');`\nEm cần thêm gì vào điều kiện để giữ những dòng NULL như vậy?"
+ }
+]

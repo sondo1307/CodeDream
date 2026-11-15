@@ -1,0 +1,20 @@
+{
+ "id": "sql07-11",
+ "tieuDe": "Dòng sản phẩm: bao nhiêu mẫu, bán được bao nhiêu",
+ "moTaNgan": "Quản lý kho muốn biết mỗi dòng sản phẩm có bao nhiêu mẫu sản phẩm và trong đó bao nhiêu mẫu đã từng bán đượ…",
+ "nhomTuoi": "",
+ "deBai": "Quản lý kho muốn biết mỗi dòng sản phẩm có bao nhiêu mẫu sản phẩm và trong đó bao nhiêu mẫu đã từng bán được, kể cả dòng chưa có sản phẩm nào.\n\n### Yêu cầu\nVới **mỗi** dòng sản phẩm trong bảng `DongSanPham`, in ra 4 cột theo thứ tự:\n- `MaDong`, `TenDong`\n- `SoMau`: số sản phẩm (bảng `SanPham`) thuộc dòng đó.\n- `SoMauDaBan`: số sản phẩm của dòng đó **đã xuất hiện trong ít nhất một dòng** của `ChiTietDonHang` (không quan tâm trạng thái đơn).\n\nDòng sản phẩm chưa có sản phẩm nào vẫn phải được in với hai số đếm bằng 0. Sắp xếp theo `MaDong` tăng dần.\n\n### Gợi ý\nNối trái liên tiếp `DongSanPham` → `SanPham` → `ChiTietDonHang`. Một sản phẩm bán nhiều lần sẽ xuất hiện nhiều dòng sau khi nối: hãy chọn đúng giữa `COUNT(*)`, `COUNT(cot)` và `COUNT(DISTINCT cot)`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaDong\tTenDong\tSoMau\tSoMauDaBan\n1\tXe mo hinh\t4\t3\n2\tMay bay mo hinh\t3\t2\n3\tTau thuyen mo hinh\t2\t2\n4\tDo choi lap rap\t3\t3\n5\tBoard game\t3\t2\n6\tDo choi go\t0\t0"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 11,
+ "doKho": 3,
+ "maGoc": "SQL07-11",
+ "soSanh": "bang-thu-tu"
+}

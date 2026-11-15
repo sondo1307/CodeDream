@@ -1,0 +1,15 @@
+{
+  "id": "sql05-12",
+  "chuong": "sql-c05",
+  "thuTu": 12,
+  "tieuDe": "Hai bạn từng mượn chung sách",
+  "doKho": 5,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn lập **câu lạc bộ đọc sách**: hai độc giả từng mượn **cùng một cuốn sách** (cùng `MaSach`, ở hai phiếu mượn bất kỳ, vào thời điểm bất kỳ) được coi là \"có chung sở thích\". Em hãy liệt kê tất cả các cặp độc giả như vậy.\n\n### Yêu cầu\n- Cặp gồm hai độc giả **khác nhau** (khác `MaDG`); một độc giả mượn cùng một cuốn hai lần không tạo thành cặp với chính mình.\n- Mỗi cặp xuất hiện **đúng một lần** dù hai bạn có chung nhiều cuốn hoặc mượn chung nhiều lần; độc giả có `MaDG` nhỏ hơn đứng trước.\n- In ra 4 cột theo thứ tự: mã độc giả thứ nhất, họ tên độc giả thứ nhất, mã độc giả thứ hai, họ tên độc giả thứ hai.\n- Sắp xếp theo mã độc giả thứ nhất tăng dần, rồi mã độc giả thứ hai tăng dần.\n- Lưu ý: có thể có hai độc giả trùng họ tên — phân biệt bằng `MaDG`.",
+  "ghiChu": "Bài khó: SELF JOIN trên cặp (PhieuMuon, ChiTietMuon) 6 bảng + DISTINCT (DISTINCT đã học ở c03). Công khai 1 cặp (DG1–DG3 cùng mượn S05), an1 124, an2 253, an3 683. an2 có HoTen '  Tran Minh Khoa ' (khoảng trắng thừa) — in nguyên, không ảnh hưởng. Lời giải sai đã thử: (a) quên DISTINCT — đúng công khai, sai cả 3 bản ẩn; (b) so p1.MaPhieu < p2.MaPhieu thay vì MaDG (ra cặp tự thân và cặp đảo chiều) — đúng công khai, sai cả 3 bản ẩn; (c) so theo HoTen < HoTen (mất cặp 2 'Nguyen Van An', đảo chiều) — sai mọi bản; (d) nối c2 thêm điều kiện cùng MaPhieu — rỗng, sai mọi bản. Đã thử thứ tự nối khác (bắt đầu từ DocGia) → đúng."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql13-11",
+  "chuong": "sql-c13",
+  "thuTu": 11,
+  "tieuDe": "Điểm Toán vượt trung bình lớp",
+  "doKho": 4,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Giáo viên Toán muốn biết những học sinh có điểm **Toán học kỳ 1** cao hơn điểm trung bình Toán học kỳ 1 **của chính lớp mình** (không phải của cả trường).\n\n### Yêu cầu\n- Chỉ xét điểm có `MaMon = 'TOAN'` và `HocKy = 1`.\n- Trung bình lớp = trung bình điểm Toán học kỳ 1 của các học sinh **cùng lớp** có điểm đó.\n- Lấy học sinh có điểm **lớn hơn hẳn** trung bình lớp (so sánh trên giá trị chưa làm tròn).\n- In ra: `MaLop`, `MaHS`, `HoTen`, `DiemSo`, `DTBLop` (trung bình lớp làm tròn 2 chữ số `ROUND(..., 2)`).\n- Sắp xếp theo `MaLop` tăng dần, rồi `DiemSo` giảm dần, rồi `MaHS` tăng dần.",
+  "ghiChu": "So sánh với trung bình nhóm của chính dòng đang xét (truy vấn con tương quan qua JOIN HocSinh). Lời giải sai đã thử: so với trung bình Toán HK1 toàn trường (bắt ở cả 4 bản); quên điều kiện HocKy = 1 trong truy vấn con (bắt ở cả 4 bản); >= thay vì > (bắt ở cả 4 bản). Lưu ý an3 11A1: HS005 điểm 8.00 > trung bình 7.99x hiển thị làm tròn thành 8.00 — đúng theo đề (so trên giá trị chưa làm tròn)."
+}

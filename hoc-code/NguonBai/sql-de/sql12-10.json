@@ -1,0 +1,15 @@
+{
+  "id": "sql12-10",
+  "chuong": "sql-c12",
+  "thuTu": 10,
+  "tieuDe": "Phép tách bị mất thông tin",
+  "doKho": 5,
+  "csdl": "phang",
+  "csdlViDu": [
+    "phang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Một phép tách bảng là **bảo toàn thông tin** (lossless) khi JOIN các bảng con lại được **đúng** bảng gốc, không thừa không thiếu. Quy tắc: cột chung phải là khoá của ít nhất một bảng con. Một bạn đề xuất tách `PhieuMuonPhang` thành:\n\n- `A(MaPhieu, NgayMuon, MaDG)`: các tổ hợp khác nhau của 3 cột này.\n- `B(MaDG, MaSach)`: các tổ hợp khác nhau của 2 cột này (độc giả nào đã mượn sách nào).\n\nCột chung `MaDG` không là khoá của `A` (một độc giả có nhiều phiếu) cũng không là khoá của `B`, nên khi JOIN `A` với `B` theo `MaDG` sẽ sinh ra các **dòng giả**: gán cho một phiếu những cuốn sách mà phiếu đó thật ra không có.\n\n### Yêu cầu\nMô phỏng phép tách trên bằng truy vấn (không cần tạo bảng): lấy `A` và `B` như mô tả, JOIN theo `MaDG`, rồi tìm các cặp (`MaPhieu`, `MaSach`) có trong kết quả JOIN nhưng **không** có dòng nào trong `PhieuMuonPhang` với đúng `MaPhieu` và `MaSach` đó.\n\nIn ra: `MaPhieu`, `MaSach`, mỗi cặp **một lần**.\n\nSắp xếp theo `MaPhieu`, rồi `MaSach` (tăng dần).",
+  "ghiChu": "Bám mục 2.5 Buổi 18 (lossless join: cột chung phải là khoá của một bảng con). Dùng bảng dẫn xuất (chương 10) + NOT EXISTS (chương 6). Công khai 6 cặp (101,S02),(101,S04),(102,S07),(103,S01),(103,S05),(106,S03); an1 120, an2 123, an3 102 cặp. Lời giải sai đã thử: quên DISTINCT ở SELECT ngoài -> đúng phang, an1 nhưng sai an2 (phiếu 223 có 2 NgayMuon nên A có 2 dòng 223) và an3 (phiếu 217 có 2 MaDG); NOT IN theo MaSach riêng (thay vì theo cặp) -> rỗng, sai cả 4 bản; in toàn bộ kết quả JOIN (cả dòng thật) -> sai cả 4 bản; so theo (MaDG, MaSach) thay vì (MaPhieu, MaSach) -> rỗng, sai cả 4; sắp xếp MaSach trước -> sai cả 4. Cách đúng khác: LEFT JOIN bảng gốc ... IS NULL, A không DISTINCT -> đúng. | Người duyệt thử thêm: JOIN thẳng bảng gốc với chính nó và NOT EXISTS thêm điều kiện g.MaDG = a.MaDG -> chỉ an3 bắt (phiếu 217 có 2 MaDG); JOIN theo HoTen thay MaDG -> sai cả 3 bản ẩn; quên NOT EXISTS (chỉ loại a.MaPhieu = b.MaPhieu) -> sai cả 3 bản ẩn. Cách đúng khác: tự JOIN bảng gốc với a.MaPhieu <> b.MaPhieu và NOT IN theo MaSach của phiếu -> DUNG."
+}

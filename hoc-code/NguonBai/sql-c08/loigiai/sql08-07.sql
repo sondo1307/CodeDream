@@ -1,0 +1,5 @@
+SELECT LOWER(SUBSTRING_INDEX(Email, '@', -1)) AS TenMien, COUNT(*) AS SoHocSinh
+FROM HocSinh
+WHERE Email IS NOT NULL
+GROUP BY TenMien
+ORDER BY SoHocSinh DESC, TenMien;

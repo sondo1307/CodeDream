@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em kiểm tra xem: một **giám đốc** hay nhân viên chức vụ khác ở văn phòng HCM có bị lọt vào kết quả không? Một nhân viên lương **đúng 12 000 000** có được giữ lại không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **WHERE trộn AND với OR**: máy tính `AND` trước `OR`, nên thiếu dấu ngoặc thì điều kiện chức vụ và lương chỉ áp cho một văn phòng. Sau đó soát **ORDER BY**: cùng lương thì xếp theo `HoTen` A → Z (bài chấm có xét thứ tự). Em kiểm tra dấu ngoặc nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Máy tính `AND` trước `OR`. Ví dụ khác: câu sau được hiểu là \"lớp 10A (mọi điểm)\" **hoặc** \"lớp 10B có điểm từ 8\": `SELECT HoTen FROM HocSinh WHERE MaLop = '10A' OR MaLop = '10B' AND Diem >= 8;`\nNên bạn 10A điểm 3 vẫn lọt. Em xem điều kiện của em có bị máy hiểu lệch như vậy không, và dấu ngoặc nên bao phần nào?"
+ }
+]

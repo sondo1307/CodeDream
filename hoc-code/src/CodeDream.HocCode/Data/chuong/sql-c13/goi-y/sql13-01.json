@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách **chưa ai mượn**: kết quả của em in số lượt là 0 hay 1? Còn một cuốn sách có `MaTL` là NULL thì có còn xuất hiện trong kết quả không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ được đếm** sau `LEFT JOIN`: `COUNT(*)` đếm cả dòng toàn NULL do sách chưa mượn sinh ra. Kế đến là **kiểu JOIN** với `TheLoai` (INNER làm mất sách chưa phân loại) và **tiêu chí sắp xếp phụ** `MaSach` khi hai sách cùng số lượt, vì bài này xét thứ tự dòng. Em soát lại ba chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Sau `LEFT JOIN`, `COUNT(cot)` chỉ đếm giá trị khác NULL nên nhóm không có dòng nối được cho 0. Ví dụ đếm số con của mỗi nhân viên, kể cả người chưa có con: `SELECT nv.MaNV, COUNT(c.MaCon) FROM NhanVien nv LEFT JOIN Con c ON c.MaNV = nv.MaNV GROUP BY nv.MaNV;`\nEm thử so `COUNT(*)` và `COUNT(cot)` trên một sách chưa mượn?"
+ }
+]

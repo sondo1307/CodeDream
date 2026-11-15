@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một bạn sinh ngày **5/11/2010** và một bạn sinh **25/11/2008**: ai đứng trước trong kết quả của em? Đề sắp theo **ngày trong tháng**, không theo cả ngày sinh. Bạn sinh 5/11 có ra `'Da qua'` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là chỗ **so sánh và sắp xếp** đang dùng cả ngày sinh (có năm) thay vì chỉ **ngày trong tháng**: so cả ngày thì ai sinh năm cũ cũng ra `'Da qua'`. Chỗ thứ hai là **ORDER BY**: không theo `NgaySinh`, không theo chuỗi `dd/mm/yyyy`, và có tiêu chí phụ `MaHS`. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`DAY(ngày)` lấy riêng số ngày trong tháng, bỏ qua tháng và năm. Ví dụ bảng `HoaDon(MaHD, NgayLap)`, tìm hoá đơn lập vào **ngày 1** của bất kỳ tháng nào: `SELECT MaHD, NgayLap FROM HoaDon WHERE DAY(NgayLap) = 1;`\nSo `NgayLap` với một ngày cụ thể thì lại xét cả tháng lẫn năm. Em xem phần tình trạng và phần sắp xếp của em đang so/xếp theo **cả ngày sinh** hay chỉ **ngày trong tháng** nhé?"
+ }
+]

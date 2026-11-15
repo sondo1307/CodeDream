@@ -1,0 +1,20 @@
+{
+ "id": "sql01-04",
+ "tieuDe": "Khoá chính ghép: bảng Đánh giá sách",
+ "moTaNgan": "Thư viện cho độc giả chấm sao cho sách đã đọc. Mỗi độc giả chỉ được đánh giá một lần cho mỗi cuốn sách, như…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện cho độc giả chấm sao cho sách đã đọc. Mỗi độc giả chỉ được đánh giá **một lần cho mỗi cuốn sách**, nhưng một độc giả đánh giá được nhiều sách và một sách được nhiều độc giả đánh giá. Vì thế khoá chính phải gồm **cả hai cột** MaDG và MaSach.\n\n### Yêu cầu\nTạo bảng `DanhGia`:\n\n| Cột | Kiểu | Ràng buộc |\n|---|---|---|\n| MaDG | INT | thuộc khoá chính |\n| MaSach | VARCHAR(10) | thuộc khoá chính |\n| SoSao | INT | NOT NULL |\n| NhanXet | VARCHAR(500) | cho phép NULL |\n\nKhoá chính của bảng là cặp **(MaDG, MaSach)** — không hơn, không kém. Bài này chưa cần khoá ngoại. Máy chấm đọc `information_schema`: tên cột, kiểu, cho phép NULL, cột nào thuộc khoá chính.\n\n### Gợi ý\nKhoá chính gồm nhiều cột không viết được ngay sau từng cột (viết `PRIMARY KEY` hai lần sẽ báo lỗi \"Multiple primary key defined\"). Hãy khai báo nó ở cuối, sau cột cuối cùng: `PRIMARY KEY (Cot1, Cot2)`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl trong\n@kiemtra SELECT LOWER(COLUMN_NAME) AS cot, DATA_TYPE AS kieu, IS_NULLABLE AS cho_phep_null, IF(EXISTS (SELECT 1 FROM information_schema.KEY_COLUMN_USAGE k WHERE k.TABLE_SCHEMA = c.TABLE_SCHEMA AND k.TABLE_NAME = c.TABLE_NAME AND k.COLUMN_NAME = c.COLUMN_NAME AND k.CONSTRAINT_NAME = 'PRIMARY'), 'PRI', '') AS khoa_chinh FROM information_schema.COLUMNS c WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) = 'danhgia' ORDER BY cot",
+   "mongDoi": "cot\tkieu\tcho_phep_null\tkhoa_chinh\nmadg\tint\tNO\tPRI\nmasach\tvarchar\tNO\tPRI\nnhanxet\tvarchar\tYES\t\nsosao\tint\tNO\t"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "SQL01-04",
+ "soSanh": "bang"
+}

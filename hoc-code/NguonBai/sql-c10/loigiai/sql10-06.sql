@@ -1,0 +1,4 @@
+SELECT MaDH, NgayDat, TrangThai, MaKH
+FROM DonHang
+WHERE NgayDat BETWEEN '2024-01-01' AND '2024-12-31'
+ORDER BY NgayDat, MaDH;

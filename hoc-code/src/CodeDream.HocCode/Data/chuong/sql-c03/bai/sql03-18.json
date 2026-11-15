@@ -1,0 +1,20 @@
+{
+ "id": "sql03-18",
+ "tieuDe": "Danh sách phụ đạo — trang 2",
+ "moTaNgan": "Nhà trường lập danh sách phụ đạo. Một bản ghi điểm trong bảng Diem được coi là cần phụ đạo nếu:",
+ "nhomTuoi": "",
+ "deBai": "Nhà trường lập danh sách **phụ đạo**. Một bản ghi điểm trong bảng `Diem` được coi là **cần phụ đạo** nếu:\n\n- đó là môn Toán (`MaMon = 'TOAN'`) hoặc Ngữ văn (`MaMon = 'VAN'`) và `DiemSo` **dưới 6.5**, hoặc\n- đó là môn bất kỳ và `DiemSo` **dưới 5** (đúng 5.00 thì không tính).\n\nKhông phân biệt học kỳ. Mỗi cặp (học sinh, môn) chỉ được ghi **một lần** trong danh sách, kể cả khi bạn đó cần phụ đạo môn đó ở cả hai học kỳ.\n\nDanh sách được sắp theo `MaHS` tăng dần, cùng học sinh thì theo `MaMon` tăng dần, và được in thành từng trang, **mỗi trang 4 dòng**.\n\n### Yêu cầu\nIn ra **trang thứ 2** của danh sách, gồm 2 cột theo thứ tự: `MaHS`, `MaMon`.\n\n### Gợi ý\nBa việc phải làm đúng thứ tự: lọc dòng (`WHERE`, cẩn thận `AND`/`OR`), bỏ trùng (`DISTINCT` trên cả 2 cột), rồi mới sắp xếp và cắt trang (`ORDER BY ... LIMIT ... OFFSET ...`).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaHS\tMaMon\nHS09\tLY\nHS10\tVAN"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 18,
+ "doKho": 5,
+ "maGoc": "SQL03-18",
+ "soSanh": "bang-thu-tu"
+}

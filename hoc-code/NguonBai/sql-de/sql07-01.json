@@ -1,0 +1,15 @@
+{
+  "id": "sql07-01",
+  "chuong": "sql-c07",
+  "thuTu": 1,
+  "tieuDe": "Thống kê nhanh kho sách",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Đầu năm học, cô thủ thư cần một dòng số liệu tổng quan về kho sách để báo cáo với nhà trường.\n\n### Yêu cầu\nTừ bảng `Sach`, in ra **một dòng** gồm 5 cột theo đúng thứ tự:\n- `SoDauSach`: số đầu sách (số dòng trong bảng `Sach`).\n- `TongSoCuon`: tổng số cuốn đang có trong kho (tổng cột `SoLuong`).\n- `GiaThapNhat`: giá thấp nhất.\n- `GiaCaoNhat`: giá cao nhất.\n- `GiaTrungBinh`: giá trung bình, làm tròn 2 chữ số thập phân bằng `ROUND(..., 2)`.\n\nSách chưa có giá (`Gia` là NULL) vẫn được tính là một đầu sách, nhưng **không** tham gia vào giá thấp nhất, cao nhất và trung bình.\n\n### Gợi ý\nDùng 5 hàm tổng hợp `COUNT`, `SUM`, `MIN`, `MAX`, `AVG` trong cùng một câu `SELECT`, không cần `GROUP BY`.",
+  "ghiChu": "Giáo án HĐ3 câu 1. Bẫy: thuvien_an2 có 1 sách Gia NULL. Lời giải sai đã thử: COUNT(Gia) thay COUNT(*) → an2 bắt; ROUND(SUM(Gia)/COUNT(*),2) thay AVG → an2 bắt; quên ROUND → mọi bản bắt (kể cả công khai)."
+}

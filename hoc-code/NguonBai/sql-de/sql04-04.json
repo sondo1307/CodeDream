@@ -1,0 +1,15 @@
+{
+  "id": "sql04-04",
+  "chuong": "sql-c04",
+  "thuTu": 4,
+  "tieuDe": "Sách Khoa học từ rẻ đến đắt",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Một bạn học sinh muốn tìm sách **Khoa học** vừa túi tiền. Em hãy liệt kê sách thuộc thể loại có tên `'Khoa hoc'` kèm giá, rẻ nhất lên đầu.\n\n### Yêu cầu\n- Lọc theo **tên** thể loại `TenTL = 'Khoa hoc'` (hãy lọc theo tên thể loại, đừng nhẩm trước mã thể loại).\n- In ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`.\n- Sắp xếp theo `Gia` tăng dần; cùng giá thì theo `TenSach` tăng dần; cùng tên sách thì theo `MaSach` tăng dần.\n\n### Gợi ý\nNối `Sach` với `TheLoai` (`ON`), rồi lọc bằng `WHERE`, cuối cùng `ORDER BY`.",
+  "ghiChu": "Bài 5 luyện tập giáo án. Lời giải sai đã thử: (a) sắp xếp DESC → bắt bởi mọi bản; (b) [sau duyệt: tiêu chí phụ đổi thành TenSach rồi MaSach] chỉ ORDER BY Gia, hoặc Gia, MaSach → bắt bởi an3 (S44/S72 đồng giá 49999, tên ngược thứ tự mã); (c) bỏ JOIN, chép cứng WHERE MaTL = 2 → KHÔNG bắt được vì mã 'Khoa hoc' = 2 ở mọi bản CSDL (cần bản ẩn đổi mã thể loại nếu muốn bắt). Đề chỉ khuyên lọc theo tên."
+}

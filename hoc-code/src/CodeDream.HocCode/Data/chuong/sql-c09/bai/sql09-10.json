@@ -1,0 +1,20 @@
+{
+ "id": "sql09-10",
+ "tieuDe": "Sinh nhật trong tháng này",
+ "moTaNgan": "Đoàn trường muốn làm bảng chúc mừng sinh nhật các bạn học sinh có sinh nhật trong tháng hiện tại. Lưu ý: \"h…",
+ "nhomTuoi": "",
+ "deBai": "Đoàn trường muốn làm bảng chúc mừng sinh nhật các bạn học sinh có sinh nhật trong **tháng hiện tại**. Lưu ý: \"hôm nay\" của máy chấm luôn là **20/11/2025** (`CURDATE()` trả về `2025-11-20`).\n\n### Yêu cầu\n- Lấy các học sinh có tháng sinh trùng với tháng của hôm nay (năm sinh không quan trọng).\n- Cột tình trạng so **ngày trong tháng** của ngày sinh với ngày của hôm nay: nhỏ hơn là `'Da qua'`, bằng là `'Hom nay'`, lớn hơn là `'Sap toi'` (viết đúng như vậy).\n- In ra 4 cột: `MaHS`, `HoTen`, ngày sinh dạng `dd/mm/yyyy`, tình trạng.\n- Sắp xếp theo **ngày trong tháng** của ngày sinh tăng dần (ngày 1 trước, ngày 30 sau, bất kể năm sinh); cùng ngày thì theo `MaHS` tăng dần.\n\n### Gợi ý\nDùng `MONTH(CURDATE())`, `DAY(...)` thay vì viết cứng số 11 hay 20 để câu lệnh dùng được cho mọi ngày.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaHS\tHoTen\tNgaySinhVN\tTinhTrang\nHS02\tTran Thi Binh\t20/11/2010\tHom nay\nHS07\tNguyen Thi Ngoc Anh\t21/11/2009\tSap toi"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 10,
+ "doKho": 3,
+ "maGoc": "SQL09-10",
+ "soSanh": "bang-thu-tu"
+}

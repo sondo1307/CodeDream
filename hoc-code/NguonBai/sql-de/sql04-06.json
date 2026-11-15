@@ -1,0 +1,15 @@
+{
+  "id": "sql04-06",
+  "chuong": "sql-c04",
+  "thuTu": 6,
+  "tieuDe": "Đơn hàng giao trễ",
+  "doKho": 2,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Bộ phận chăm sóc khách hàng muốn gọi điện xin lỗi những khách bị **giao hàng trễ**. Một đơn giao trễ khi ngày giao thực tế `NgayGiao` **sau** ngày cần giao `NgayCanGiao` (giao đúng ngày cần giao thì không tính là trễ).\n\n### Yêu cầu\n- Nối `DonHang` với `KhachHang` theo `MaKH`.\n- Chỉ lấy đơn có `NgayGiao > NgayCanGiao`.\n- In ra 5 cột theo thứ tự: `MaDH`, `TenKH`, `DienThoai` (của khách hàng), `NgayCanGiao`, `NgayGiao`.\n- Thứ tự dòng không quan trọng.",
+  "ghiChu": "Lời giải sai đã thử: (a) NgayGiao >= NgayCanGiao → bắt bởi mọi bản (công khai có đơn 107 giao đúng ngày cần giao); (b) lọc theo GhiChu IS NOT NULL thay vì so ngày → bắt bởi mọi bản; (c) nối sai cột ON dh.MaDH = kh.MaKH → bắt bởi mọi bản. an1 có khách DienThoai NULL trong kết quả (in NULL)."
+}

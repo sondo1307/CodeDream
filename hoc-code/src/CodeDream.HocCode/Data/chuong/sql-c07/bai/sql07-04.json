@@ -1,0 +1,20 @@
+{
+ "id": "sql07-04",
+ "tieuDe": "Nhân sự từng văn phòng",
+ "moTaNgan": "Phòng nhân sự của cửa hàng đồ chơi mô hình cần bảng tóm tắt nhân viên theo từng văn phòng.",
+ "nhomTuoi": "",
+ "deBai": "Phòng nhân sự của cửa hàng đồ chơi mô hình cần bảng tóm tắt nhân viên theo từng văn phòng.\n\n### Yêu cầu\nTừ bảng `NhanVien`, với mỗi văn phòng (`MaVP`) có nhân viên, in ra 4 cột theo thứ tự:\n- `MaVP`\n- `SoNhanVien`: số nhân viên của văn phòng.\n- `SoCoEmail`: số nhân viên đã có email (`Email` khác NULL).\n- `TongLuong`: tổng lương tháng của văn phòng.\n\nVăn phòng không có nhân viên nào thì không in. Sắp xếp theo `MaVP` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaVP\tSoNhanVien\tSoCoEmail\tTongLuong\nDN\t1\t1\t10000000\nHCM\t4\t3\t91500000\nHN\t5\t5\t148000000\nSG\t1\t1\t13500000"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "SQL07-04",
+ "soSanh": "bang-thu-tu"
+}

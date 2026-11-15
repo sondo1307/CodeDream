@@ -1,0 +1,20 @@
+{
+ "id": "sql14-11",
+ "tieuDe": "Quy mô nhánh của mỗi người quản lý",
+ "moTaNgan": "Ban giám đốc muốn biết mỗi người quản lý \"phụ trách\" bao nhiêu người trong cả nhánh của mình: không chỉ cấp…",
+ "nhomTuoi": "",
+ "deBai": "Ban giám đốc muốn biết mỗi người quản lý \"phụ trách\" bao nhiêu người **trong cả nhánh** của mình: không chỉ cấp dưới trực tiếp mà cả cấp dưới của cấp dưới, ... và tổng quỹ lương của nhánh đó.\n\n### Yêu cầu\nNgười B **dưới quyền** người A nếu đi từ B lên theo `MaQuanLy` (sếp, sếp của sếp, ...) sẽ gặp A. Không tính chính A.\n\nVới mỗi nhân viên có **ít nhất một** người dưới quyền, in ra 4 cột theo thứ tự:\n- `MaNV`, `HoTen` của người quản lý.\n- `SoNguoi`: số người dưới quyền (trực tiếp và gián tiếp).\n- `TongLuong`: tổng `Luong` của những người dưới quyền đó (không gồm lương của chính người quản lý).\n\nSắp xếp theo `SoNguoi` giảm dần, bằng nhau thì theo `MaNV` tăng dần.\n\n### Gợi ý\nDùng CTE đệ quy tạo các cặp `(MaSep, MaNV)`: xuất phát từ các cặp sếp trực tiếp, rồi mỗi bước nối thêm cấp dưới của `MaNV`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaNV\tHoTen\tSoNguoi\tTongLuong\n1001\tNguyen Van Hung\t10\t203000000\n1002\tTran Thi Lan\t7\t110000000\n1004\tPham Quoc Bao\t2\t23000000\n1005\tHoang Thi Mai\t2\t23500000\n1003\tLe Van Minh\t1\t15000000"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 11,
+ "doKho": 4,
+ "maGoc": "SQL14-11",
+ "soSanh": "bang-thu-tu"
+}

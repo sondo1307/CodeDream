@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách được **mượn nhiều lần**: tên của nó xuất hiện ở nhiều dòng, em có đếm nó nhiều lần không? Còn **hai mã sách khác nhau nhưng cùng tên** thì tính là 1 hay 2 tên sách?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **cái được đếm trong `COUNT`**: đề hỏi số **tên sách khác nhau**, nên quên DISTINCT hoặc đếm theo mã sách đều có thể sai. Chỗ thứ hai là `GROUP BY` chỉ theo tác giả, và sắp xếp theo `TacGia` tăng dần. Em kiểm tra lại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`COUNT(DISTINCT cot)` đếm số giá trị khác nhau: giá trị lặp lại chỉ tính một lần, NULL bị bỏ qua. Ví dụ bảng `KhachHang(MaKH, ThanhPho)`: `SELECT COUNT(*) AS SoKhach, COUNT(DISTINCT ThanhPho) AS SoThanhPho FROM KhachHang;`\nMười khách ở 3 thành phố thì ra 10 và 3. Em kiểm tra lại: trong mỗi nhóm tác giả, em đang đếm dòng, mã sách hay tên sách?"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "sql07-15",
+ "tieuDe": "Giáo viên chủ nhiệm và sĩ số",
+ "moTaNgan": "Ban giám hiệu cần biết mỗi giáo viên chủ nhiệm đang phụ trách bao nhiêu lớp và tổng cộng bao nhiêu học sinh.",
+ "nhomTuoi": "",
+ "deBai": "Ban giám hiệu cần biết mỗi giáo viên chủ nhiệm đang phụ trách bao nhiêu lớp và tổng cộng bao nhiêu học sinh.\n\n### Yêu cầu\nChỉ xét các giáo viên **đang chủ nhiệm ít nhất một lớp** (có lớp trong bảng `Lop` mà `MaGVCN` là mã của giáo viên đó). Với mỗi giáo viên như vậy, in ra 4 cột theo thứ tự:\n- `MaGV`, `HoTen`\n- `SoLop`: số lớp giáo viên đó chủ nhiệm.\n- `SoHocSinh`: tổng số học sinh của các lớp đó.\n\nGiáo viên chủ nhiệm một lớp **chưa có học sinh nào** vẫn phải được in (khi đó lớp ấy đóng góp 0 học sinh). Sắp xếp theo `MaGV` tăng dần.\n\n### Gợi ý\nMột giáo viên có thể chủ nhiệm nhiều lớp. Sau khi nối `Lop` với `HocSinh`, mỗi lớp lặp lại theo số học sinh — đếm số lớp thế nào cho đúng?",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaGV\tHoTen\tSoLop\tSoHocSinh\nGV03\tLe Thi Mai\t1\t3\nGV04\tPham Minh Tuan\t1\t3\nGV05\tTon That Minh Khoa\t1\t3\nGV06\tVu Ha\t1\t2\nGV08\tHOANG VAN NAM\t1\t0"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 15,
+ "doKho": 4,
+ "maGoc": "SQL07-15",
+ "soSanh": "bang-thu-tu"
+}

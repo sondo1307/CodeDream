@@ -1,0 +1,20 @@
+{
+ "id": "sql08-08",
+ "tieuDe": "Nhãn giá và tình trạng kho",
+ "moTaNgan": "Thủ thư muốn mỗi cuốn sách có hai nhãn tự động: nhãn giá và nhãn tình trạng kho.",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư muốn mỗi cuốn sách có hai nhãn tự động: nhãn **giá** và nhãn **tình trạng kho**.\n\nNhãn giá (theo cột `Gia`):\n\n| Điều kiện | Nhãn |\n|---|---|\n| `Gia` là NULL | `Chua co gia` |\n| `Gia` từ 100000 trở lên | `Dat` |\n| `Gia` từ 50000 đến dưới 100000 | `Vua` |\n| còn lại | `Re` |\n\nNhãn tình trạng (theo cột `SoLuong`): NULL → `Chua kiem kho`; lớn hơn 0 → `Con hang`; bằng 0 → `Het hang`.\n\n### Yêu cầu\nIn ra 4 cột theo thứ tự: `MaSach`, `TenSach`, nhãn giá (gợi ý `PhanLoaiGia`), nhãn tình trạng (gợi ý `TinhTrang`).\nSắp xếp theo `MaSach` tăng dần (so sánh chuỗi bình thường).\n\n### Gợi ý\n`CASE WHEN ... THEN ... WHEN ... THEN ... ELSE ... END` xét các điều kiện từ trên xuống, gặp điều kiện đúng đầu tiên thì dừng. So sánh với NULL luôn không đúng, nên phải kiểm tra `IS NULL` riêng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tPhanLoaiGia\tTinhTrang\nS01\tDe Men phieu luu ky\tRe\tCon hang\nS02\tTay Du Ky\tDat\tCon hang\nS03\tVu tru trong vo hat de\tDat\tCon hang\nS04\tLuoc su thoi gian\tDat\tCon hang\nS05\tDoraemon tap 1\tRe\tCon hang\nS06\tDai Viet su ky\tVua\tCon hang\nS07\tHoang tu be\tVua\tCon hang"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 3,
+ "maGoc": "SQL08-08",
+ "soSanh": "bang-thu-tu"
+}

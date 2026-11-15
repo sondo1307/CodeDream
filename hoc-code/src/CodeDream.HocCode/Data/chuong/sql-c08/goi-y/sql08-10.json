@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một thể loại **chưa có cuốn sách nào**: nó có mặt trong kết quả của em không, và các số đếm có đúng là 0 (không phải 1 hay NULL)? Còn sách có `SoLuong` NULL thì đang bị tính vào cột còn hàng hay hết hàng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **cách đếm sau khi nối**: nối kiểu INNER làm mất thể loại rỗng; `COUNT(*)` đếm cả dòng toàn NULL do nối trái tạo ra. Cột hết hàng tính bằng \"không còn hàng\" hoặc lấy tổng trừ còn hàng sẽ đếm nhầm sách chưa kiểm kho. Em kiểm tra lại điều kiện từng cột và `ELSE 0` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai điều cần nhớ: `COUNT(*)` đếm mọi dòng, còn `COUNT(cot)` bỏ qua dòng có `cot` là NULL; và NULL không thoả `> 0` lẫn `= 0` (cả hai đều cho NULL). Ví dụ trên bảng nhân viên có người chưa khai số điện thoại: `SELECT COUNT(*), COUNT(DienThoai) FROM NhanVien;`\nHai số này khác nhau khi có dòng NULL. Với dòng toàn NULL do nối trái tạo ra, cách đếm của em cho 0 hay 1?"
+ }
+]

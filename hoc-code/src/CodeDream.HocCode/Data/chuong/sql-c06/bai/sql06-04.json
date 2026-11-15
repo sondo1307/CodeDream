@@ -1,0 +1,20 @@
+{
+ "id": "sql06-04",
+ "tieuDe": "Độc giả đã từng mượn sách",
+ "moTaNgan": "Cuối học kỳ, thư viện muốn gửi lời cảm ơn tới các bạn đã từng mượn sách (có ít nhất một phiếu mượn).",
+ "nhomTuoi": "",
+ "deBai": "Cuối học kỳ, thư viện muốn gửi lời cảm ơn tới các bạn **đã từng mượn sách** (có ít nhất một phiếu mượn).\n\n### Yêu cầu\n- Lấy các độc giả có mã nằm trong danh sách `MaDG` của bảng `PhieuMuon`.\n- Mỗi độc giả chỉ xuất hiện **một lần**, dù bạn ấy có nhiều phiếu mượn.\n- In ra: `MaDG`, `HoTen`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng `IN` với một truy vấn con lấy danh sách mã độc giả từ bảng `PhieuMuon`. Nếu em dùng JOIN thì nhớ rằng một độc giả nhiều phiếu sẽ bị lặp dòng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaDG\tHoTen\n1\tNguyen Van An\n2\tTran Thi Binh\n3\tLe Hoang Cuong"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "SQL06-04",
+ "soSanh": "bang"
+}

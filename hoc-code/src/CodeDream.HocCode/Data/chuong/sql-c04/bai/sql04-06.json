@@ -1,0 +1,20 @@
+{
+ "id": "sql04-06",
+ "tieuDe": "Đơn hàng giao trễ",
+ "moTaNgan": "Bộ phận chăm sóc khách hàng muốn gọi điện xin lỗi những khách bị giao hàng trễ. Một đơn giao trễ khi ngày g…",
+ "nhomTuoi": "",
+ "deBai": "Bộ phận chăm sóc khách hàng muốn gọi điện xin lỗi những khách bị **giao hàng trễ**. Một đơn giao trễ khi ngày giao thực tế `NgayGiao` **sau** ngày cần giao `NgayCanGiao` (giao đúng ngày cần giao thì không tính là trễ).\n\n### Yêu cầu\n- Nối `DonHang` với `KhachHang` theo `MaKH`.\n- Chỉ lấy đơn có `NgayGiao > NgayCanGiao`.\n- In ra 5 cột theo thứ tự: `MaDH`, `TenKH`, `DienThoai` (của khách hàng), `NgayCanGiao`, `NgayGiao`.\n- Thứ tự dòng không quan trọng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaDH\tTenKH\tDienThoai\tNgayCanGiao\tNgayGiao\n102\tSieu thi Be Ngoan\t0903111222\t2023-05-10\t2023-05-12\n110\tSieu thi Be Ngoan\t0903111222\t2025-07-26\t2025-07-30"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 2,
+ "maGoc": "SQL04-06",
+ "soSanh": "bang"
+}

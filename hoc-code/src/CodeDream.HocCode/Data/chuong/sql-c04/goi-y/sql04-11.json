@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Một bạn được **đúng 6.5 điểm** môn Vật lý học kỳ 1 có nằm trong kết quả của em không? Còn điểm Vật lý **học kỳ 2** thì sao, em đã loại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ hay sai: dấu so sánh (`>` hay `>=`), quên lọc `HocKy`, và lọc theo tên môn ngay trên bảng `Diem` (cột `MaMon` chứa **mã**, không phải tên). Thêm nữa, đề yêu cầu **thứ tự dòng**: khi hai bạn cùng điểm, em đã sắp theo `HoTen` rồi `MaHS` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi `ORDER BY` có nhiều cột, MySQL chỉ xét cột sau khi các dòng **bằng nhau** ở cột trước. Ví dụ bảng `Sach(TenSach, NamXB, Gia)`: `SELECT TenSach, NamXB, Gia FROM Sach ORDER BY NamXB ASC, Gia DESC;`\nCác sách cùng năm mới được xếp theo giá giảm dần; sách khác năm thì giá không ảnh hưởng. Em đọc lại từng tiêu chí sắp xếp trong đề và đếm xem `ORDER BY` của em đã đủ, đúng thứ tự, đúng chiều chưa?"
+ }
+]

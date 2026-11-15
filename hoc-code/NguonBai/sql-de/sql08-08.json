@@ -1,0 +1,15 @@
+{
+  "id": "sql08-08",
+  "chuong": "sql-c08",
+  "thuTu": 8,
+  "tieuDe": "Nhãn giá và tình trạng kho",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thủ thư muốn mỗi cuốn sách có hai nhãn tự động: nhãn **giá** và nhãn **tình trạng kho**.\n\nNhãn giá (theo cột `Gia`):\n\n| Điều kiện | Nhãn |\n|---|---|\n| `Gia` là NULL | `Chua co gia` |\n| `Gia` từ 100000 trở lên | `Dat` |\n| `Gia` từ 50000 đến dưới 100000 | `Vua` |\n| còn lại | `Re` |\n\nNhãn tình trạng (theo cột `SoLuong`): NULL → `Chua kiem kho`; lớn hơn 0 → `Con hang`; bằng 0 → `Het hang`.\n\n### Yêu cầu\nIn ra 4 cột theo thứ tự: `MaSach`, `TenSach`, nhãn giá (gợi ý `PhanLoaiGia`), nhãn tình trạng (gợi ý `TinhTrang`).\nSắp xếp theo `MaSach` tăng dần (so sánh chuỗi bình thường).\n\n### Gợi ý\n`CASE WHEN ... THEN ... WHEN ... THEN ... ELSE ... END` xét các điều kiện từ trên xuống, gặp điều kiện đúng đầu tiên thì dừng. So sánh với NULL luôn không đúng, nên phải kiểm tra `IS NULL` riêng.",
+  "ghiChu": "Bẫy: các bản ẩn có Gia đúng 49999/50000/100000/99999.50; an2 có 1 sách Gia NULL; an1/an2/an3 đều có 1 sách SoLuong NULL. Lời giải sai đã thử: dùng > thay >= → an1/an2/an3 bắt; không xử lý Gia NULL (ELSE 'Re') → an2 bắt; IF(SoLuong > 0, 'Con hang', 'Het hang') (NULL thành Het hang) → an1/an2/an3 bắt; đảo thứ tự WHEN (>= 50000 trước >= 100000) → bắt ở bản công khai. Người duyệt thử thêm: BETWEEN 50000 AND 100000 → 'Vua' trước 'Dat' (100000 thành Vua) → an1–an3 bắt; CASE SoLuong WHEN NULL ... (CASE dạng đơn không khớp NULL) → an1–an3 bắt; IF lồng không xử lý Gia NULL → an2 bắt."
+}

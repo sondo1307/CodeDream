@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách **chưa được phân loại** (`MaTL` là NULL). Nó phải tạo thành một nhóm riêng với số đếm là 1. Kết quả của em có dòng đó không, và số đếm có bằng 0 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng nghi: em đếm bằng **cột có thể NULL** (nhóm NULL sẽ ra 0), hoặc em nối thêm bảng `TheLoai` (nhóm NULL biến mất, có khi lại thêm thể loại chưa có sách). Đề chỉ cần bảng `Sach`. Em soát lại xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`GROUP BY` gom mọi dòng NULL thành **một nhóm**, còn `COUNT(cot)` bỏ qua NULL. Ví dụ đếm học sinh và số bạn có số điện thoại theo lớp: `SELECT MaLop, COUNT(*), COUNT(SoDT) FROM HocSinh GROUP BY MaLop;`\nỞ nhóm `MaLop` NULL, cột `COUNT(MaLop)` sẽ ra bao nhiêu? Em chọn cách đếm nào cho đúng số sách?"
+ }
+]

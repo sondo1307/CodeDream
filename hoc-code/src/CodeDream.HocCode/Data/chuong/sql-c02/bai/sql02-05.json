@@ -1,0 +1,20 @@
+{
+ "id": "sql02-05",
+ "tieuDe": "Giảm giá sách cũ",
+ "moTaNgan": "Thư viện mở đợt thanh lý: mọi cuốn sách xuất bản trước năm 2010 được giảm 10% giá.",
+ "nhomTuoi": "",
+ "deBai": "Thư viện mở đợt thanh lý: mọi cuốn sách xuất bản **trước năm 2010** được giảm **10%** giá.\n\n### Yêu cầu\nViết lệnh `UPDATE` bảng `Sach`: với các sách có `NamXuatBan` nhỏ hơn 2010, đặt giá mới bằng 90% giá cũ. Sách xuất bản đúng năm 2010 trở về sau, hoặc chưa rõ năm xuất bản (NULL), giữ nguyên giá.\n\nMáy chấm sẽ xem cột `MaSach`, `Gia` của toàn bộ bảng `Sach` sau khi chạy lệnh của em.\n\n### Gợi ý\nVế phải của `SET` có thể là một biểu thức dùng chính giá trị cũ của cột, ví dụ `SET SoLuong = SoLuong + 5`. Nhớ có `WHERE`, nếu không cả bảng sẽ bị giảm giá!",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT MaSach, Gia FROM Sach ORDER BY MaSach",
+   "mongDoi": "MaSach\tGia\nS01\t40500.00\nS02\t120000.00\nS03\t150000.00\nS04\t135000.00\nS05\t16200.00\nS06\t90000.00\nS07\t55000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 2,
+ "maGoc": "SQL02-05",
+ "soSanh": "bang-thu-tu"
+}

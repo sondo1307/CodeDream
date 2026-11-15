@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Dữ liệu chấm có thể có **hai độc giả cùng đạt** số phiếu cao nhất, hoặc hai độc giả **trùng họ tên**. Kết quả của em có in đủ cả hai người không? Người dẫn đầu tháng 9/2025 có phải là người dẫn đầu cả năm mà em đang lấy nhầm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **giá trị lớn nhất dùng để so**: nó cũng phải chỉ tính phiếu trong tháng 9 năm 2025, không phải cả năm hay mọi tháng 9. Kế đến là **biên ngày** (có tính ngày 1 và ngày 30 không), cột trong **GROUP BY** (phải phân biệt theo `MaDG`) và việc lấy hết người hoà thay vì `LIMIT 1`. Em soát lại từng chỗ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`LIMIT 1` cắt mất người hoà; so với giá trị lớn nhất thì giữ được tất cả. Ví dụ mọi sản phẩm có giá cao nhất: `SELECT MaSP, Gia FROM SanPham WHERE Gia = (SELECT MAX(Gia) FROM SanPham);`\nVới số đếm theo nhóm, MAX phải lấy trên một bảng dẫn xuất chứa các số đếm, và bảng đó cần **cùng điều kiện lọc** như truy vấn ngoài. Em thử chạy riêng truy vấn con của mình xem nó ra số mấy?"
+ }
+]

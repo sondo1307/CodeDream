@@ -1,0 +1,20 @@
+{
+ "id": "sql06-02",
+ "tieuDe": "Những cuốn sách đắt nhất",
+ "moTaNgan": "Thư viện muốn trưng bày riêng cuốn sách đắt nhất. Nếu có nhiều cuốn cùng giá cao nhất thì trưng bày tất cả …",
+ "nhomTuoi": "",
+ "deBai": "Thư viện muốn trưng bày riêng cuốn sách **đắt nhất**. Nếu có nhiều cuốn cùng giá cao nhất thì trưng bày **tất cả** các cuốn đó.\n\n### Yêu cầu\n- Lấy mọi sách có `Gia` bằng giá lớn nhất trong bảng `Sach`.\n- Sách chưa có giá (`Gia` là NULL) không được tính là sách đắt nhất.\n- In ra: `MaSach`, `TenSach`, `Gia`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng truy vấn con vô hướng với `MAX(Gia)`. Cách `ORDER BY Gia DESC LIMIT 1` chỉ lấy được một cuốn nên sẽ sai khi có nhiều cuốn đồng giá cao nhất.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tGia\nS03\tVu tru trong vo hat de\t150000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 1,
+ "maGoc": "SQL06-02",
+ "soSanh": "bang"
+}

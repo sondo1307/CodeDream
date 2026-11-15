@@ -1,0 +1,15 @@
+{
+  "id": "sql06-05",
+  "chuong": "sql-c06",
+  "thuTu": 5,
+  "tieuDe": "Độc giả chưa từng mượn sách",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn mời những bạn **chưa từng mượn sách** tới tham gia ngày hội đọc sách.\n\n### Yêu cầu\n- Lấy các độc giả không có phiếu mượn nào trong bảng `PhieuMuon`.\n- In ra: `MaDG`, `HoTen`, `Lop` (lớp có thể là NULL, in nguyên như trong bảng).\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nCó thể dùng `NOT IN` hoặc `NOT EXISTS`. Với `NOT EXISTS`, đừng quên điều kiện nối giữa bảng ở câu con và bảng ở câu ngoài (truy vấn con tương quan), nếu không câu con sẽ luôn tìm thấy dòng.",
+  "ghiChu": "Bài luyện tập 4 của giáo án (NOT IN / NOT EXISTS). PhieuMuon.MaDG không bao giờ NULL nên NOT IN cũng đúng (đã thử, chấm đúng cả 4 bản). Lời giải sai đã thử: MaDG <> (SELECT MaDG FROM PhieuMuon) (lỗi 1242 ở cả 4 bản); NOT EXISTS quên điều kiện tương quan (rỗng, bắt ở cả 4 bản); chép cứng MaDG = 4 (bắt ở an1, an2, an3). Cột Lop có NULL ở bản ẩn. Người duyệt: bỏ hai câu lệnh hoàn chỉnh khỏi Gợi ý (lộ lời giải). Thử thêm: NOT IN (phiếu chưa trả) (bắt cả 4 bản); LEFT JOIN PhieuMuon + WHERE NgayTra IS NULL (bắt cả 4 bản); NOT EXISTS với p.MaDG <> d.MaDG (bắt cả 4 bản)."
+}

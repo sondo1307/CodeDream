@@ -1,0 +1,15 @@
+{
+  "id": "sql03-03",
+  "chuong": "sql-c03",
+  "thuTu": 3,
+  "tieuDe": "Giá trị tồn kho",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Cuối năm, thư viện cần kiểm kê: mỗi đầu sách đang có trong kho \"đáng giá\" bao nhiêu tiền? Giá trị tồn kho của một đầu sách bằng **giá một cuốn nhân với số lượng**.\n\n### Yêu cầu\nVới mọi cuốn sách, in ra 5 cột theo thứ tự:\n\n- `MaSach`\n- `TenSach`\n- `Gia`\n- `SoLuong`\n- giá trị tồn kho `Gia * SoLuong` (nên đặt bí danh `AS GiaTriTonKho`)\n\nNếu sách chưa có giá hoặc chưa rõ số lượng thì phép nhân cho ra NULL — cứ để nguyên như vậy. Thứ tự dòng không quan trọng.\n\n### Gợi ý\nCó thể viết biểu thức tính toán ngay trong `SELECT`, rồi dùng `AS` để đặt tên hiển thị cho cột mới. `AS` chỉ đổi tên cột trong kết quả, không thay đổi dữ liệu trong bảng.",
+  "ghiChu": "Câu 4 phần Luyện tập A (cột tính toán + AS). Bản ẩn có sách SoLuong NULL (mọi bản) và Gia NULL (an2) nên cột tính ra NULL. Lời giải sai đã thử: (1) cộng thay vì nhân → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (2) thiếu cột SoLuong → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (3) lọc bỏ sách có NULL → bị bắt ở: thuvien_an1, thuvien_an2, thuvien_an3. Người duyệt thử thêm: lọc SoLuong > 0 → an1–an3; IFNULL(...,0) thay NULL bằng 0 → an1–an3."
+}

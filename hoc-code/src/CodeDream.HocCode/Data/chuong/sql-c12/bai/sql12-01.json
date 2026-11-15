@@ -1,0 +1,20 @@
+{
+ "id": "sql12-01",
+ "tieuDe": "Đổi lớp phải sửa mấy dòng?",
+ "moTaNgan": "Thư viện đang lưu mọi lượt mượn trong một bảng phẳng PhieuMuonPhang: mỗi dòng là một cuốn sách trong một ph…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện đang lưu mọi lượt mượn trong **một bảng phẳng** `PhieuMuonPhang`: mỗi dòng là một cuốn sách trong một phiếu, kèm luôn họ tên, lớp của độc giả. Vì thế thông tin của một độc giả bị **lặp lại** ở nhiều dòng. Nếu độc giả đổi lớp, thủ thư phải sửa **tất cả** các dòng đó, sót một dòng là dữ liệu mâu thuẫn (dị thường cập nhật).\n\n### Yêu cầu\nVới mỗi độc giả có thông tin bị lưu lặp (xuất hiện ở **từ 2 dòng trở lên** trong `PhieuMuonPhang`), cho biết nếu độc giả đó đổi lớp thì phải sửa bao nhiêu dòng.\n\nIn ra: `MaDG`, `SoDongPhaiSua` (số dòng của độc giả đó trong bảng).\n\nSắp xếp theo `SoDongPhaiSua` giảm dần; cùng số dòng thì theo `MaDG` tăng dần.\n\n### Gợi ý\nMỗi dòng của bảng phẳng là một cuốn sách, nên một phiếu mượn 3 cuốn chiếm 3 dòng. Đếm **dòng**, không phải đếm phiếu. Điều kiện trên kết quả đếm thì đặt ở `HAVING`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl phang",
+   "mongDoi": "MaDG\tSoDongPhaiSua\n1\t4\n2\t2\n3\t2\n4\t2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "SQL12-01",
+ "soSanh": "bang-thu-tu"
+}

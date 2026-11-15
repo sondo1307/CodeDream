@@ -1,0 +1,15 @@
+{
+  "id": "sql13-03",
+  "chuong": "sql-c13",
+  "thuTu": 3,
+  "tieuDe": "Độc giả chăm chỉ tháng khai giảng",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn trao giải \"Độc giả chăm chỉ tháng khai giảng\": người lập **nhiều phiếu mượn nhất trong tháng 9 năm 2025**. Nếu nhiều độc giả cùng đạt số phiếu cao nhất thì tất cả đều được giải.\n\n### Yêu cầu\n- Chỉ tính các phiếu mượn có `NgayMuon` trong tháng 9 năm 2025 (từ `2025-09-01` đến hết `2025-09-30`).\n- Đếm số phiếu mượn (bảng `PhieuMuon`) như vậy của từng độc giả.\n- Lấy **tất cả** độc giả có số phiếu bằng số phiếu lớn nhất (cũng chỉ tính trong tháng 9 năm 2025).\n- Lưu ý: hai độc giả khác nhau có thể trùng họ tên, hãy phân biệt độc giả theo `MaDG`.\n- In ra: `MaDG`, `HoTen`, `SoPhieu`.\n- Sắp xếp theo `MaDG` tăng dần.\n\n### Gợi ý\n`ORDER BY ... LIMIT 1` chỉ lấy được một người. Hãy so số phiếu của mỗi độc giả với giá trị lớn nhất, tính bằng một truy vấn con (có thể dùng bảng dẫn xuất trong `FROM`).",
+  "ghiChu": "Giáo án B15 luyện tập 6, giới hạn trong tháng 9/2025 để dữ liệu có hoà ở vị trí cao nhất (thuvien_an3: MaDG 2 và 3 cùng 4 phiếu) và người dẫn đầu khác người dẫn đầu cả năm (an1: MaDG 24, an2: MaDG 3). Lời giải sai đã thử: ORDER BY ... LIMIT 1 (bắt ở an3); quên lọc tháng trong truy vấn con MAX (bắt ở an1, an2, an3); MONTH = 9 không xét năm (bắt ở an1, an2, an3); GROUP BY HoTen (bắt ở an2, an3: hai 'Nguyen Van An'); đếm phiếu đã trả thay vì mọi phiếu (bắt ở cả 4 bản). Cách đúng khác: >= ALL, YEAR()+MONTH(), BETWEEN '2025-09-01' AND '2025-09-30' (NgayMuon kiểu DATE) đều được chấm đúng. Sai biên ngày (> '2025-09-01' AND < '2025-09-30') bắt ở thuvien, an1, an3."
+}

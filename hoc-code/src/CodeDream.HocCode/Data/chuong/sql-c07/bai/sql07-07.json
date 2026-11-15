@@ -1,0 +1,20 @@
+{
+ "id": "sql07-07",
+ "tieuDe": "Doanh thu theo dòng sản phẩm",
+ "moTaNgan": "Cuối kỳ, giám đốc muốn biết dòng sản phẩm nào mang lại nhiều tiền nhất.",
+ "nhomTuoi": "",
+ "deBai": "Cuối kỳ, giám đốc muốn biết dòng sản phẩm nào mang lại nhiều tiền nhất.\n\n### Yêu cầu\nChỉ tính các đơn hàng có `TrangThai = 'Da giao'`. Với mỗi dòng sản phẩm có bán được trong các đơn đó, in ra 4 cột theo thứ tự:\n- `MaDong`, `TenDong` (bảng `DongSanPham`)\n- `TongSoLuong`: tổng số lượng sản phẩm đã bán (cột `SoLuong` của `ChiTietDonHang`).\n- `DoanhThu`: tổng thành tiền, mỗi dòng chi tiết có thành tiền = `SoLuong * DonGia`.\n\nLưu ý: tính tiền theo **giá bán thực tế** `ChiTietDonHang.DonGia`, không theo `SanPham.GiaBan`. Dòng sản phẩm không có sản phẩm nào được bán trong đơn đã giao thì không in.\n\nSắp xếp theo `DoanhThu` giảm dần, bằng nhau thì theo `MaDong` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaDong\tTenDong\tTongSoLuong\tDoanhThu\n1\tXe mo hinh\t21\t8480000.00\n2\tMay bay mo hinh\t14\t7200000.00\n4\tDo choi lap rap\t31\t6250000.00\n5\tBoard game\t51\t5780000.00\n3\tTau thuyen mo hinh\t9\t4000000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 3,
+ "maGoc": "SQL07-07",
+ "soSanh": "bang-thu-tu"
+}

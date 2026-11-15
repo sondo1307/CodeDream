@@ -1,0 +1,20 @@
+{
+ "id": "sql12-03",
+ "tieuDe": "Tập cột nào có thể là khoá?",
+ "moTaNgan": "Một tập cột là khoá (đúng hơn là siêu khoá) của bảng khi không có hai dòng nào trùng nhau trên tập cột đó. …",
+ "nhomTuoi": "",
+ "deBai": "Một tập cột là **khoá** (đúng hơn là siêu khoá) của bảng khi không có hai dòng nào trùng nhau trên tập cột đó. Kiểm tra trên dữ liệu rất đơn giản: so **tổng số dòng** với **số tổ hợp giá trị khác nhau** của tập cột. Bằng nhau thì dữ liệu hiện có chưa bác bỏ tập cột đó; nhỏ hơn thì chắc chắn tập cột đó **không** phải khoá.\n\n### Yêu cầu\nTrên bảng `PhieuMuonPhang`, in ra **một dòng** gồm 4 cột theo đúng thứ tự:\n\n- `TongSoDong`: tổng số dòng của bảng.\n- `SoMaPhieu`: số giá trị `MaPhieu` khác nhau.\n- `SoCapPhieuSach`: số cặp (`MaPhieu`, `MaSach`) khác nhau.\n- `SoCapDocGiaSach`: số cặp (`MaDG`, `MaSach`) khác nhau.\n\n### Gợi ý\nMySQL cho phép đếm tổ hợp nhiều cột: `COUNT(DISTINCT cot1, cot2)`. Hãy so kết quả ở CSDL ví dụ: cặp (`MaDG`, `MaSach`) có vẻ cũng là khoá, nhưng theo ngữ nghĩa một độc giả hoàn toàn có thể mượn lại cùng một cuốn sách ở phiếu khác. Dữ liệu mẫu nhỏ có thể đánh lừa!",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl phang",
+   "mongDoi": "TongSoDong\tSoMaPhieu\tSoCapPhieuSach\tSoCapDocGiaSach\n10\t6\t10\t10"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "SQL12-03",
+ "soSanh": "bang"
+}

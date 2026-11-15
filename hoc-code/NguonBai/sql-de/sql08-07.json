@@ -1,0 +1,15 @@
+{
+  "id": "sql08-07",
+  "chuong": "sql-c08",
+  "thuTu": 7,
+  "tieuDe": "Học sinh dùng email nào?",
+  "doKho": 3,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Nhà trường muốn biết học sinh dùng dịch vụ email nào nhiều nhất. Tên miền là phần **sau dấu @** của email, ví dụ `an.nguyen@gmail.com` có tên miền `gmail.com`.\nLưu ý email có thể viết hoa lẫn thường (`NgocAnh.Nguyen@GMAIL.com`), nên trước khi thống kê hãy đổi tên miền về **chữ thường**.\n\n### Yêu cầu\nChỉ xét học sinh có email (khác NULL). In ra 2 cột theo thứ tự:\n\n- tên miền viết thường (gợi ý bí danh `TenMien`)\n- số học sinh dùng tên miền đó (gợi ý bí danh `SoHocSinh`)\n\nSắp xếp theo số học sinh giảm dần; cùng số học sinh thì theo tên miền tăng dần.",
+  "ghiChu": "Lời giải sai đã thử: thiếu LOWER (vd SELECT SUBSTRING_INDEX(Email,'@',-1) ... GROUP BY ...) → collation gộp đúng nhóm nhưng giá trị in ra là cách viết của dòng gặp trước (Yahoo.com/GMAIL.com), bắt ở bản công khai (\"Yahoo.com\") và mọi bản ẩn; SUBSTRING_INDEX(Email,'@',1) → bắt ở mọi bản; không lọc NULL → thêm nhóm NULL, bắt ở mọi bản; quên tiêu chí phụ → bắt ở bản công khai (truong.edu.vn và yahoo.com cùng 1 học sinh), bản ẩn không có hoà. Cách đúng khác: SUBSTRING(Email, LOCATE('@', Email) + 1) — chấm đúng. Chép cứng kết quả công khai bị bắt (số lượng khác). Người duyệt thử thêm: SUBSTRING(Email, LOCATE('@',Email)) còn dính '@' → mọi bản bắt; chỉ ORDER BY TenMien → an1–an3 bắt; lấy phần sau dấu '.' cuối → mọi bản bắt."
+}

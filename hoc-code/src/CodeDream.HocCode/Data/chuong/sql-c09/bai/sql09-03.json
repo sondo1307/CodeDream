@@ -1,0 +1,20 @@
+{
+ "id": "sql09-03",
+ "tieuDe": "Phiếu mượn tháng 9/2025",
+ "moTaNgan": "Cuối tháng, thư viện thống kê các phiếu được lập trong tháng 9 năm 2025.",
+ "nhomTuoi": "",
+ "deBai": "Cuối tháng, thư viện thống kê các phiếu được lập trong **tháng 9 năm 2025**.\n\n### Yêu cầu\n- Lấy các phiếu có `NgayMuon` thuộc tháng 9 năm 2025.\n- In ra 3 cột: `MaPhieu`, `MaDG`, `NgayMuon`.\n- Sắp xếp theo `MaPhieu` tăng dần.\n\n### Gợi ý\n`YEAR(ngày)` và `MONTH(ngày)` lấy ra năm và tháng của một ngày. Nhớ kiểm tra **cả năm**, vì dữ liệu thật có nhiều năm.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaPhieu\tMaDG\tNgayMuon\n101\t1\t2025-09-01\n102\t2\t2025-09-03\n103\t1\t2025-09-20\n104\t3\t2025-09-22"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 1,
+ "maGoc": "SQL09-03",
+ "soSanh": "bang-thu-tu"
+}

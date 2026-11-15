@@ -1,0 +1,15 @@
+{
+  "id": "sql04-11",
+  "chuong": "sql-c04",
+  "thuTu": 11,
+  "tieuDe": "Điểm Vật lý học kỳ 1",
+  "doKho": 3,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thầy dạy Vật lý muốn khen thưởng các bạn đạt **từ 6.5 điểm trở lên** ở môn **Vat ly**, **học kỳ 1**. Điểm nằm ở bảng `Diem`, tên học sinh ở `HocSinh`, tên môn ở `MonHoc`.\n\n### Yêu cầu\n- Nối 3 bảng `HocSinh`, `Diem`, `MonHoc`; lọc theo **tên môn** `TenMon = 'Vat ly'` và `HocKy = 1`, `DiemSo >= 6.5`.\n- In ra 4 cột theo thứ tự: `MaHS`, `HoTen`, `MaLop`, `DiemSo`.\n- Sắp xếp theo `DiemSo` giảm dần; cùng điểm thì theo `HoTen` tăng dần; cùng họ tên thì theo `MaHS` tăng dần.",
+  "ghiChu": "Dùng truonghoc an2 có dãy điểm LY HK1 4.99/5.00/6.49/6.50/6.51/... Lời giải sai đã thử: (a) DiemSo > 6.5 → bắt bởi mọi bản (công khai HS03 đúng 6.50); (b) quên HocKy = 1 → bắt bởi an1, an2, an3; (c) [sau duyệt: cùng điểm sắp HoTen rồi MaHS] chỉ ORDER BY DiemSo DESC, hoặc DiemSo DESC, MaHS → bắt bởi an2 (HS039 'Ly Hoang Duc Dung' đứng trước HS018 'Pham Thanh Ha' cùng 10.00; HS024 trước HS012 cùng 6.50); tiêu chí cuối MaHS không dùng tới; (d) lọc d.MaMon = 'Vat ly' (nhầm mã với tên, không nối MonHoc) → rỗng, bắt bởi mọi bản."
+}

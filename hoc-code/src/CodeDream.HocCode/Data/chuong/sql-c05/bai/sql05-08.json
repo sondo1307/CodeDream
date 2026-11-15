@@ -1,0 +1,20 @@
+{
+ "id": "sql05-08",
+ "tieuDe": "Cặp bạn cùng lớp",
+ "moTaNgan": "Cô giáo muốn chia học sinh thành các cặp đôi học tập, mỗi cặp gồm hai bạn cùng lớp. Trước hết cô cần danh s…",
+ "nhomTuoi": "",
+ "deBai": "Cô giáo muốn chia học sinh thành các **cặp đôi học tập**, mỗi cặp gồm hai bạn **cùng lớp**. Trước hết cô cần danh sách mọi cặp có thể ghép được.\n\n### Yêu cầu\n- Liệt kê mọi cặp hai học sinh **khác nhau** cùng `MaLop`; mỗi cặp xuất hiện **đúng một lần**, bạn có `MaHS` nhỏ hơn đứng trước.\n- In ra 5 cột theo thứ tự: `MaLop`, mã học sinh thứ nhất, họ tên học sinh thứ nhất, mã học sinh thứ hai, họ tên học sinh thứ hai.\n- Sắp xếp theo `MaLop` tăng dần, rồi mã học sinh thứ nhất tăng dần, rồi mã học sinh thứ hai tăng dần.\n- Lưu ý: có thể có hai học sinh trùng họ tên — hãy ghép theo mã, không theo tên.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaLop\tMaHS1\tHoTen1\tMaHS2\tHoTen2\n10A1\tHS01\tNguyen Van An\tHS02\tTran Thi Binh\n10A1\tHS01\tNguyen Van An\tHS03\tLe Hoang Cuong\n10A1\tHS02\tTran Thi Binh\tHS03\tLe Hoang Cuong\n10A2\tHS04\tPham Thu Dung\tHS05\tLy Na\n11A1\tHS06\tHoang Minh Duc\tHS07\tNguyen Thi Ngoc Anh\n11A1\tHS06\tHoang Minh Duc\tHS08\tVu Quoc Viet\n11A1\tHS07\tNguyen Thi Ngoc Anh\tHS08\tVu Quoc Viet\n12A1\tHS10\tBui Gia Huy\tHS11\tDo Khanh Linh\n12A1\tHS10\tBui Gia Huy\tHS12\tNgo Van Son\n12A1\tHS11\tDo Khanh Linh\tHS12\tNgo Van Son"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 3,
+ "maGoc": "SQL05-08",
+ "soSanh": "bang-thu-tu"
+}

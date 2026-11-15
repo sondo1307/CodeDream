@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: cùng lúc đó có người quẹt thẻ ở **cổng khác** không? Và nếu giờ ra ghi trên máy quẹt thẻ lệch camera vài chục giây, điều kiện của em còn bắt được lượt đó không? Lượt quẹt cùng giờ nhưng **ngày khác** thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **điều kiện thời gian** trong WHERE: so bằng `=` thường ra rỗng, so chỉ phần giờ (bỏ ngày) thì lẫn các ngày khác, còn quên điều kiện `Cong` thì thừa dòng. Giờ T cũng phải lấy lại từ dữ liệu vì dữ liệu chấm có giờ khác. Em kiểm tra từng chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai nguồn đo lệch nhau thì không so `=` mà chấp nhận một **sai số**: hiệu giữa hai giá trị không vượt quá ngưỡng. Ví dụ bảng `CanHang(MaKien, KhoiLuong)`, tìm kiện nặng xấp xỉ 20 kg (sai số 0,5 kg): `SELECT MaKien FROM CanHang WHERE ABS(KhoiLuong - 20) <= 0.5;`\nEm thử in `@T` (hoặc giờ T) ra trước, xem đúng ngày 12/11 chưa rồi mới lọc nhé?"
+ }
+]

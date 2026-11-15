@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một bạn có **cả phiếu mượn cũ** (trước 15/09/2025) **lẫn phiếu mới**: bạn ấy có bị lọt vào danh sách không? Còn bạn mượn **đúng ngày 15/09/2025** thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **chỗ đặt điều kiện ngày**: đặt ở `WHERE` cùng với `IS NULL` thì nó chạy sau khi nối xong, nên kết quả thường bị rỗng hoặc lẫn người không đúng. Chỗ thứ hai là biên: đề nói \"tính cả ngày 15/09\". Em soát lại hai chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với LEFT JOIN, điều kiện ở `ON` chạy **trong lúc nối** (chỉ quyết định dòng nào được ghép), còn `WHERE` chạy **sau khi nối** và loại cả dòng. Ví dụ `Lop(MaLop)`, `HocSinh(MaHS, MaLop, GioiTinh)`: mọi lớp kèm các bạn nữ, nếu có: `SELECT l.MaLop, h.MaHS FROM Lop l LEFT JOIN HocSinh h ON h.MaLop = l.MaLop AND h.GioiTinh = 'Nu';`\nLớp không có bạn nữ vẫn hiện với `MaHS` NULL; chuyển điều kiện giới tính xuống `WHERE` thì lớp đó biến mất. Em nghĩ điều kiện ngày của em cần chạy lúc nào?"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "sql04-14",
+ "tieuDe": "Truy tìm sách Thiếu nhi và Khoa học",
+ "moTaNgan": "Thư viện chuẩn bị đợt kiểm kê sách Thieu nhi và Khoa hoc. Thủ thư cần danh sách các bạn đang giữ (phiếu chư…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện chuẩn bị đợt kiểm kê sách **Thieu nhi** và **Khoa hoc**. Thủ thư cần danh sách các bạn **đang giữ** (phiếu chưa trả, `NgayTra` là NULL) sách thuộc **một trong hai** thể loại đó, để nhắc mang sách tới. Đợt kiểm kê này chỉ xét các phiếu mượn lập từ ngày `2025-09-20` trở đi.\n\n### Yêu cầu\n- Nối đủ 5 bảng: `DocGia`, `PhieuMuon`, `ChiTietMuon`, `Sach`, `TheLoai`.\n- Điều kiện: thể loại là `'Thieu nhi'` **hoặc** `'Khoa hoc'`; **và** phiếu chưa trả; **và** `NgayMuon >= '2025-09-20'` (tính cả ngày 20/09). Cẩn thận thứ tự ưu tiên của `AND` / `OR`.\n- In ra 6 cột theo thứ tự: `HoTen`, `Lop`, `MaPhieu`, `NgayMuon`, `TenSach`, `TenTL`.\n- Sắp xếp theo `NgayMuon` tăng dần; cùng ngày thì theo `MaPhieu` tăng dần; cùng phiếu thì theo `TenSach` tăng dần; cùng tên sách thì theo `MaSach` tăng dần (cột `MaSach` không cần in).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "HoTen\tLop\tMaPhieu\tNgayMuon\tTenSach\tTenTL\nNguyen Van An\t11A1\t103\t2025-09-20\tLuoc su thoi gian\tKhoa hoc"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 14,
+ "doKho": 5,
+ "maGoc": "SQL04-14",
+ "soSanh": "bang-thu-tu"
+}

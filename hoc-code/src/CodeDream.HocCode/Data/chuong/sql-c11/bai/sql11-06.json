@@ -1,0 +1,20 @@
+{
+ "id": "sql11-06",
+ "tieuDe": "Thực thể yếu: bản sao của sách",
+ "moTaNgan": "Mỗi đầu sách trong thư viện có nhiều bản sao vật lý, đánh số 1, 2, 3... trong phạm vi cuốn sách đó (sách S0…",
+ "nhomTuoi": "",
+ "deBai": "Mỗi đầu sách trong thư viện có nhiều **bản sao** vật lý, đánh số 1, 2, 3... **trong phạm vi cuốn sách đó** (sách S01 có bản số 1, 2; sách S02 cũng có bản số 1...). Bản sao không tự định danh được: phải biết nó là bản số mấy **của sách nào**. Nếu sách bị xoá khỏi CSDL thì mọi bản sao của nó cũng biến mất. Đó là một **thực thể yếu** với thực thể chủ là `Sach` (bảng `Sach` đã có sẵn).\n\n### Yêu cầu\nTạo bảng `BanSao`:\n\n| Cột | Kiểu | Ràng buộc |\n|---|---|---|\n| MaSach | VARCHAR(10) | khoá ngoại tham chiếu `Sach(MaSach)` |\n| SoThuTu | INT | số thứ tự bản sao trong cuốn sách |\n| TinhTrang | VARCHAR(50) | cho phép NULL |\n\n- Khoá chính gồm **khoá của thực thể chủ + khoá bộ phận**: cặp (MaSach, SoThuTu).\n- Xoá một cuốn sách thì các bản sao của nó **tự động bị xoá theo**.\n- Không thêm UNIQUE, CHECK hay DEFAULT; không sửa bảng `Sach`.\n\nMáy chấm đọc `information_schema` sau khi chạy lệnh của em: với mỗi cột của `BanSao` là tên, kiểu dữ liệu, cho phép NULL hay không, loại khoá (`PRI` khoá chính / `UNI` duy nhất); và danh sách khoá ngoại (cột nào tham chiếu bảng.cột nào, và khoá ngoại có tự xoá theo hay không). Độ dài VARCHAR và tên ràng buộc không bị chấm.\n\n### Gợi ý\nTự xoá theo: thêm `ON DELETE CASCADE` sau `REFERENCES ...` của khoá ngoại.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT 'cot' AS loai, LOWER(TABLE_NAME) AS bang, LOWER(COLUMN_NAME) AS ten, DATA_TYPE AS a, IS_NULLABLE AS b, CASE COLUMN_KEY WHEN 'PRI' THEN 'PRI' WHEN 'UNI' THEN 'UNI' ELSE '' END AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) IN ('bansao') UNION ALL SELECT 'khoa_ngoai', LOWER(k.TABLE_NAME), LOWER(k.COLUMN_NAME), LOWER(k.REFERENCED_TABLE_NAME), LOWER(k.REFERENCED_COLUMN_NAME), IF(r.DELETE_RULE = 'CASCADE', 'CASCADE', '') FROM information_schema.KEY_COLUMN_USAGE k JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA = k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME = k.CONSTRAINT_NAME AND r.TABLE_NAME = k.TABLE_NAME WHERE k.TABLE_SCHEMA = DATABASE() AND k.REFERENCED_TABLE_NAME IS NOT NULL AND LOWER(k.TABLE_NAME) IN ('bansao') ORDER BY loai, bang, ten",
+   "mongDoi": "loai\tbang\tten\ta\tb\tc\ncot\tbansao\tmasach\tvarchar\tNO\tPRI\ncot\tbansao\tsothutu\tint\tNO\tPRI\ncot\tbansao\ttinhtrang\tvarchar\tYES\t\nkhoa_ngoai\tbansao\tmasach\tsach\tmasach\tCASCADE"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "SQL11-06",
+ "soSanh": "bang"
+}

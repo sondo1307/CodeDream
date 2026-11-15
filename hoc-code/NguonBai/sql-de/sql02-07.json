@@ -1,0 +1,15 @@
+{
+  "id": "sql02-07",
+  "chuong": "sql-c02",
+  "thuTu": 7,
+  "tieuDe": "Khoá sổ phiếu mượn quá lâu",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": "SELECT MaPhieu, NgayMuon, NgayTra FROM PhieuMuon ORDER BY MaPhieu",
+  "deBai": "Cuối đợt kiểm kê, thư viện đã thu hồi hết sách của những phiếu mượn cũ còn treo. Em cần ghi nhận ngày trả cho các phiếu này.\n\n### Yêu cầu\nVới mọi phiếu mượn **chưa trả** (`NgayTra` đang là NULL) và có `NgayMuon` **từ ngày 31/10/2025 trở về trước** (tính cả ngày 2025-10-31), cập nhật `NgayTra` = **'2025-11-20'**.\n\nCác phiếu đã có ngày trả, hoặc mượn sau ngày 2025-10-31, phải giữ nguyên.\n\nMáy chấm sẽ xem `MaPhieu`, `NgayMuon`, `NgayTra` của toàn bộ bảng `PhieuMuon` sau khi chạy lệnh của em.\n\n### Gợi ý\nKiểm tra một cột đang trống phải dùng `IS NULL`, không dùng `= NULL`. Hai điều kiện nối bằng `AND`.",
+  "ghiChu": "UPDATE với IS NULL + mốc ngày biên. Bản ẩn đều có 1 phiếu chưa trả mượn đúng 2025-10-31. Lời giải sai đã thử: NgayTra = NULL -> không cập nhật gì, sai cả 4 bản; < '2025-10-31' -> đúng ở thuvien, sai an1/an2/an3; quên điều kiện IS NULL -> ghi đè phiếu đã trả, sai cả 4; quên điều kiện ngày -> đúng ở thuvien, sai 3 bản ẩn; chép cứng MaPhieu = 103 -> đúng ở thuvien, sai 3 bản ẩn."
+}

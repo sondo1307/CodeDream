@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới **hai cuốn sách cùng giá**: chúng có nhận hai số khác nhau, và cuốn có `MaSach` nhỏ hơn có đứng trước không? Còn sách **chưa có giá** thì có lỡ được đánh số không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **hàm đánh số và tiêu chí trong `OVER (ORDER BY ...)`**. `RANK()` hay `DENSE_RANK()` cho hai cuốn đồng giá cùng một số, còn thiếu tiêu chí phụ thì số thứ tự của chúng phụ thuộc may rủi. Kiểm tra thêm: tiêu chí phụ đi theo chiều tăng hay giảm?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`ROW_NUMBER()` đánh số theo thứ tự trong `OVER (ORDER BY ...)`; còn `ORDER BY` cuối câu quyết định thứ tự dòng in ra. Hai chỗ này độc lập nhau. Ví dụ đánh số học sinh trong từng lớp theo tên, trùng tên thì theo mã: `SELECT MaLop, HoTen, ROW_NUMBER() OVER (PARTITION BY MaLop ORDER BY HoTen, MaHS) AS STT FROM HocSinh ORDER BY MaLop, STT;`\nEm so thử: đổi `ROW_NUMBER()` thành `RANK()` thì hai bạn trùng tên nhận số gì? Rồi kiểm tra cả hai chỗ `ORDER BY` trong câu lệnh của em."
+ }
+]

@@ -75,11 +75,44 @@ public sealed class ChamBai(BoChayCode chay, BaiHocStore baiHoc)
     static string ChuanHoaDong(string? s) =>
         string.Join('\n', (s ?? "").Replace("\r\n", "\n").Split('\n').Select(d => d.TrimEnd())).TrimEnd('\n');
 
+    /// <summary>
+    /// Bài SQL: kết quả là bảng (dòng đầu tên cột, mỗi dòng sau một bản ghi, ô ngăn bằng TAB). Không so tên cột,
+    /// chỉ so số cột và giá trị; số so theo giá trị (2.5 = 2.5000). "bang": thứ tự dòng tuỳ ý (đề không yêu cầu ORDER BY);
+    /// "bang-thu-tu": phải đúng thứ tự.
+    /// </summary>
+    public static bool KhopBang(string? dauRa, string? mongDoi, bool thuTu)
+    {
+        static List<string>? Doc(string? s, out int soCot)
+        {
+            soCot = -1;
+            var dong = (s ?? "").Replace("\r\n", "\n").TrimEnd('\n').Split('\n');
+            if (dong.Length == 0 || dong[0].Length == 0) return null;
+            soCot = dong[0].Split('\t').Length;
+            return dong.Skip(1).Select(d => string.Join('\t', d.Split('\t').Select(ChuanHoaO))).ToList();
+        }
+        var a = Doc(dauRa, out var cotA);
+        var b = Doc(mongDoi, out var cotB);
+        if (a is null || b is null || cotA != cotB || a.Count != b.Count) return false;
+        if (!thuTu) { a.Sort(StringComparer.Ordinal); b.Sort(StringComparer.Ordinal); }
+        return a.SequenceEqual(b);
+    }
+
+    /// <summary>Ô số đưa về dạng chuẩn (bỏ số 0 thừa sau dấu chấm) để 45000 = 45000.00.</summary>
+    public static string ChuanHoaO(string o)
+    {
+        o = o.TrimEnd();
+        if (o.Length > 0 && (char.IsDigit(o[0]) || o[0] is '-' or '.')
+            && decimal.TryParse(o, NumberStyles.Float, CultureInfo.InvariantCulture, out var x))
+            return x.ToString("0.############################", CultureInfo.InvariantCulture);
+        return o;
+    }
+
     static readonly char[] KhoangTrang = [' ', '\t', '\r', '\n'];
 
     /// <summary>So từng từ (bỏ qua khoảng trắng thừa, dòng trống cuối); so-thuc: số lệch ≤ 1e-6 (tuyệt đối hoặc tương đối) vẫn đúng.</summary>
     public static bool Khop(string? dauRa, string? mongDoi, string soSanh)
     {
+        if (soSanh is "bang" or "bang-thu-tu") return KhopBang(dauRa, mongDoi, soSanh == "bang-thu-tu");
         // Bài vẽ hình: khoảng trắng đầu và giữa dòng có nghĩa, chỉ bỏ khoảng trắng cuối dòng và dòng trống cuối.
         if (soSanh == "dong") return ChuanHoaDong(dauRa) == ChuanHoaDong(mongDoi);
         var a = (dauRa ?? "").Split(KhoangTrang, StringSplitOptions.RemoveEmptyEntries);

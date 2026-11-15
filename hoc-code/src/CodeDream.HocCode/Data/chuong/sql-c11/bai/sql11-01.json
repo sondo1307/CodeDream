@@ -1,0 +1,20 @@
+{
+ "id": "sql11-01",
+ "tieuDe": "1–N bắt buộc: mỗi phòng thuộc một loại phòng",
+ "moTaNgan": "Khách sạn Biển Xanh muốn quản lý phòng. Mỗi loại phòng (Đơn, Đôi, Gia đình...) có nhiều phòng, còn mỗi phòn…",
+ "nhomTuoi": "",
+ "deBai": "Khách sạn Biển Xanh muốn quản lý phòng. Mỗi **loại phòng** (Đơn, Đôi, Gia đình...) có nhiều phòng, còn mỗi **phòng** thuộc **đúng một** loại phòng. Không có phòng nào \"chưa rõ loại\": phía Phòng tham gia **toàn bộ** vào liên kết này. CSDL đang trống.\n\n### Yêu cầu\nTạo hai bảng:\n\n| Bảng | Cột | Kiểu | Ràng buộc |\n|---|---|---|---|\n| LoaiPhong | MaLoai | INT | khoá chính |\n| LoaiPhong | TenLoai | VARCHAR(50) | NOT NULL |\n| Phong | MaPhong | VARCHAR(10) | khoá chính |\n| Phong | Tang | INT | cho phép NULL |\n| Phong | MaLoai | INT | khoá ngoại tham chiếu `LoaiPhong(MaLoai)`, **bắt buộc có** |\n\nKhông thêm UNIQUE, CHECK hay DEFAULT.\n\nMáy chấm đọc `information_schema` sau khi chạy lệnh của em: với mỗi cột của `LoaiPhong` và `Phong` là tên, kiểu dữ liệu, cho phép NULL hay không, loại khoá (`PRI` khoá chính / `UNI` duy nhất); và danh sách khoá ngoại (cột nào tham chiếu bảng.cột nào). Độ dài VARCHAR và tên ràng buộc không bị chấm.\n\n### Gợi ý\nLiên kết 1–N: đặt khoá ngoại ở bảng phía **N** (Phong). Tham gia toàn bộ của phía N được hiện thực bằng `NOT NULL` trên cột khoá ngoại. Bảng được tham chiếu (LoaiPhong) phải được tạo trước.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl trong\n@kiemtra SELECT 'cot' AS loai, LOWER(TABLE_NAME) AS bang, LOWER(COLUMN_NAME) AS ten, DATA_TYPE AS a, IS_NULLABLE AS b, CASE COLUMN_KEY WHEN 'PRI' THEN 'PRI' WHEN 'UNI' THEN 'UNI' ELSE '' END AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) IN ('loaiphong', 'phong') UNION ALL SELECT 'khoa_ngoai', LOWER(k.TABLE_NAME), LOWER(k.COLUMN_NAME), LOWER(k.REFERENCED_TABLE_NAME), LOWER(k.REFERENCED_COLUMN_NAME), '' FROM information_schema.KEY_COLUMN_USAGE k JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA = k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME = k.CONSTRAINT_NAME AND r.TABLE_NAME = k.TABLE_NAME WHERE k.TABLE_SCHEMA = DATABASE() AND k.REFERENCED_TABLE_NAME IS NOT NULL AND LOWER(k.TABLE_NAME) IN ('loaiphong', 'phong') ORDER BY loai, bang, ten",
+   "mongDoi": "loai\tbang\tten\ta\tb\tc\ncot\tloaiphong\tmaloai\tint\tNO\tPRI\ncot\tloaiphong\ttenloai\tvarchar\tNO\t\ncot\tphong\tmaloai\tint\tNO\t\ncot\tphong\tmaphong\tvarchar\tNO\tPRI\ncot\tphong\ttang\tint\tYES\t\nkhoa_ngoai\tphong\tmaloai\tloaiphong\tmaloai\t"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "SQL11-01",
+ "soSanh": "bang"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql06-13",
+  "chuong": "sql-c06",
+  "thuTu": 13,
+  "tieuDe": "Fan cứng của Fujiko F. Fujio",
+  "doKho": 4,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thư viện tặng quà cho \"fan cứng\" của tác giả **Fujiko F. Fujio**: những độc giả đã mượn **tất cả** các cuốn sách của tác giả này có trong thư viện (mỗi cuốn ít nhất một lần, có thể ở các phiếu khác nhau). Chỉ mượn một vài cuốn thì chưa đủ.\n\n### Yêu cầu\n- Sách của tác giả là sách có `TacGia = 'Fujiko F. Fujio'`.\n- Lấy các độc giả mà **không có** cuốn nào của tác giả này họ **chưa từng** mượn.\n- In ra: `MaDG`, `HoTen`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nĐây là bài toán **phép chia**. Đổi câu \"mượn đủ tất cả\" thành câu phủ định: \"không tồn tại cuốn sách nào của Fujiko F. Fujio mà không tồn tại lượt mượn cuốn đó của độc giả này\". Lượt mượn của một độc giả nằm ở `PhieuMuon` nối với `ChiTietMuon`.",
+  "ghiChu": "Bài phép chia trọng tâm của giáo án ('mượn đủ tất cả'). Fujiko F. Fujio: công khai 1 cuốn (kết quả MaDG 1, 3 — trùng với 'đã mượn ít nhất 1 cuốn'), an1 3 cuốn (2 độc giả), an2 3 cuốn (kết quả RỖNG), an3 2 cuốn (2 độc giả). Lời giải sai đã thử: 'đã mượn ít nhất một cuốn' bằng IN (bắt ở an1, an2, an3); NOT EXISTS lồng nhưng quên pm.MaDG = dg.MaDG (bắt ở cả 4 bản); chép cứng MaDG IN (1,3) (bắt ở an1, an2, an3). Lưu ý: ví dụ công khai không phân biệt được 'tất cả' với 'ít nhất một' vì tác giả chỉ có 1 cuốn; học sinh chỉ thấy sai khi nộp. Người duyệt thử thêm: quên lọc TacGia (mượn mọi sách; bắt ở công khai, an1, an3); đòi mượn đủ trong cùng MỘT phiếu (bắt ở an1, an3). Cách đúng khác MaSach NOT IN (sách độc giả đã mượn) chấm đúng."
+}

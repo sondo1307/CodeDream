@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ tới một cuốn sách **không ghi tác giả** (`TacGia` là NULL) và một tác giả viết **hai cuốn**. Ba cột của em có ra ba con số khác nhau đúng như ý từng câu hỏi không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ nhầm là chọn **kiểu đếm** cho từng cột: cột 1 đếm mọi dòng, cột 2 chỉ đếm dòng có tác giả, cột 3 đếm số tác giả **khác nhau**. Dùng cùng một kiểu đếm cho hai cột là đáng nghi. Em kiểm tra lại cả thứ tự ba cột nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Giả sử một cột có 5 dòng với giá trị: `A`, `A`, `B`, NULL, NULL. Khi đó `COUNT(*)` = 5 (đếm mọi dòng), `COUNT(cot)` = 3 (bỏ NULL), `COUNT(DISTINCT cot)` = 2 (bỏ NULL và bỏ trùng). Em thử ghép từng câu hỏi của đề với đúng kiểu đếm, rồi kiểm tra lại cả thứ tự ba cột nhé?"
+  }
+]

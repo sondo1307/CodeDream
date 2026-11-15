@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Một bạn **đang giữ sách** (phiếu chưa trả) có bị lọt vào danh sách \"chưa từng mượn\" của em không? Nếu kết quả em rỗng, em đã thử viết điều kiện với `NULL` thế nào?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Phần dễ sai là điều kiện `WHERE` sau phép nối: so sánh với `NULL` bằng `=` luôn cho kết quả rỗng; với `INNER JOIN` thì không bao giờ có dòng \"không ghép được\"; và cột em đem kiểm tra `NULL` có thể `NULL` vì lý do khác (như phiếu chưa trả) hay không. Em kiểm tra lần lượt ba chỗ đó nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Sau `LEFT JOIN`, dòng bên trái **không ghép được** có mọi cột bảng phải là `NULL`; nhưng dòng ghép được cũng có thể có cột bảng phải `NULL` nếu dữ liệu vốn trống. Ví dụ `KhachHang LEFT JOIN DonHang`: khách có đơn chưa giao thì `NgayGiao` là `NULL`, khách chưa có đơn thì cả `MaDon` lẫn `NgayGiao` đều `NULL`. Cột nào chỉ `NULL` khi thật sự không ghép được? Em chọn cột để kiểm tra theo ý đó nhé?"
+  }
+]

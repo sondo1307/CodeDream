@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: một mã độc giả bị ghi **hai họ tên** ở 5 dòng thì cột 3 tăng thêm bao nhiêu, 1 hay 5? Còn một cuốn sách có `TacGia` là NULL ở mọi dòng thì có tính là vi phạm không? Kết quả của em xử lý hai trường hợp này đúng như đề chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **đơn vị đếm**: đề đếm số **giá trị X** vi phạm, không phải số dòng. Kế đến là điều kiện \"nhiều hơn một giá trị Y khác nhau\" (khác với \"khác 1\" khi Y toàn NULL), **chiều** của từng phụ thuộc hàm (cột nào là X, cột nào là Y) và cột phải ra **0** chứ không NULL. Em soát lại từng cột theo đúng thứ tự 1 đến 8 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đếm số nhóm thoả điều kiện = đếm số dòng của một bảng dẫn xuất chứa các nhóm đó; tập rỗng cho `COUNT(*)` = 0, còn `SUM` trên tập rỗng cho NULL. Ví dụ đếm số lớp có hơn 40 học sinh: `SELECT COUNT(*) FROM (SELECT MaLop FROM HocSinh GROUP BY MaLop HAVING COUNT(*) > 40) AS t;`\nEm thử chạy riêng phần tính một cột trên dữ liệu ví dụ: nó ra 0 hay NULL?"
+ }
+]

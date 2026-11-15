@@ -1,0 +1,20 @@
+{
+ "id": "sql14-07",
+ "tieuDe": "Bao lâu sau độc giả quay lại mượn",
+ "moTaNgan": "Thư viện muốn biết sau mỗi lần mượn, bao nhiêu ngày sau độc giả đó mới mượn lần kế tiếp. Hàm LEAD() lấy giá…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện muốn biết sau mỗi lần mượn, **bao nhiêu ngày sau** độc giả đó mới mượn lần kế tiếp. Hàm `LEAD()` lấy giá trị của dòng **phía sau** trong cùng nhóm, rất hợp với bài này.\n\n### Yêu cầu\nVới mỗi phiếu mượn, xét các phiếu của **cùng độc giả** theo thứ tự `NgayMuon` tăng dần, cùng ngày thì theo `MaPhieu` tăng dần. Phiếu \"kế tiếp\" là phiếu đứng ngay sau trong thứ tự đó.\n\nIn ra 5 cột theo thứ tự:\n- `MaDG`, `MaPhieu`, `NgayMuon`\n- `NgayMuonKeTiep`: `NgayMuon` của phiếu kế tiếp; NULL nếu đây là phiếu cuối cùng của độc giả.\n- `SoNgayCho`: số ngày từ `NgayMuon` tới `NgayMuonKeTiep` (dùng `DATEDIFF`); NULL nếu không có phiếu kế tiếp. Hai phiếu cùng ngày thì ra 0.\n\nSắp xếp theo `MaDG`, rồi `NgayMuon`, rồi `MaPhieu` (đều tăng dần).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaDG\tMaPhieu\tNgayMuon\tNgayMuonKeTiep\tSoNgayCho\n1\t101\t2025-09-01\t2025-09-20\t19\n1\t103\t2025-09-20\tNULL\tNULL\n2\t102\t2025-09-03\tNULL\tNULL\n3\t104\t2025-09-22\tNULL\tNULL"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 3,
+ "maGoc": "SQL14-07",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách **chưa có giá** (`Gia` là NULL). Nó vẫn phải được đếm là một đầu sách, nhưng không được kéo giá trung bình xuống. Câu lệnh của em xử lý cuốn đó thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ hay sai: cột đếm đầu sách phải đếm **mọi dòng**, không đếm theo cột có NULL; và giá trung bình phải bỏ qua sách chưa có giá (tự tính tổng chia số dòng thì sẽ sai). Em đã làm tròn 2 chữ số bằng `ROUND` và đặt đúng thứ tự 5 cột chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hàm gộp `AVG`, `MIN`, `MAX` tự **bỏ qua NULL**, còn `COUNT(*)` đếm mọi dòng. Ví dụ bảng `NhanVien(MaNV, Luong)` có lương NULL: `SELECT COUNT(*), COUNT(Luong), ROUND(AVG(Luong), 2) FROM NhanVien;`\nEm thử chạy so sánh `AVG(Gia)` với `SUM(Gia)/COUNT(*)` xem có khác không?"
+ }
+]

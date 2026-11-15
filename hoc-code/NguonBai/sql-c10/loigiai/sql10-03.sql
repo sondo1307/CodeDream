@@ -1,0 +1,4 @@
+SELECT MaSP, TenSP, GiaBan
+FROM SanPham
+WHERE TenSP LIKE 'Xe%'
+   OR TenSP LIKE '%1:72';

@@ -1,0 +1,15 @@
+{
+  "id": "sql03-14",
+  "chuong": "sql-c03",
+  "thuTu": 14,
+  "tieuDe": "Sản phẩm lãi cao",
+  "doKho": 3,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Chủ cửa hàng muốn biết sản phẩm nào có **tiền lãi trên mỗi sản phẩm** (`GiaBan - GiaNhap`) **ít nhất bằng 60% giá nhập**, tức là `GiaBan - GiaNhap >= GiaNhap * 0.6`.\n\n### Yêu cầu\nIn ra các sản phẩm thoả điều kiện trên, gồm 5 cột theo thứ tự:\n\n- `MaSP`\n- `TenSP`\n- `GiaNhap`\n- `GiaBan`\n- tiền lãi mỗi sản phẩm `GiaBan - GiaNhap` (gợi ý bí danh `AS TienLai`)\n\nSắp xếp theo tiền lãi giảm dần, cùng tiền lãi thì theo `MaSP` tăng dần.\n\n### Gợi ý\n`WHERE` được máy xử lý **trước** `SELECT`, nên trong `WHERE` chưa dùng được bí danh `TienLai` — phải viết lại biểu thức. Còn `ORDER BY` chạy **sau** `SELECT` nên dùng được bí danh.",
+  "ghiChu": "Cột tính toán + thứ tự thực thi (bí danh dùng được ở ORDER BY, không ở WHERE). Lãi đúng 60% có ở ví dụ công khai (TT02: 750000 → 1200000) → bắt > vs >= ngay ở ví dụ; bản ẩn không có SP lãi đúng 60%. Viết GiaBan >= GiaNhap * 1.6 cũng đúng. Lời giải sai đã thử: (1) dùng > thay vì >= → bị bắt ở: cuahang; (2) so tiền lãi với 60% giá bán → bị bắt ở: cuahang, cuahang_an1, cuahang_an2, cuahang_an3; (3) dùng bí danh trong WHERE → bị bắt ở: cuahang, cuahang_an1, cuahang_an2, cuahang_an3; (4) sắp theo GiaBan thay vì tiền lãi → bị bắt ở: cuahang_an1, cuahang_an2, cuahang_an3. Người duyệt thử thêm: tiêu chí phụ TenSP → an3; quên tiêu chí phụ → an3; GiaBan >= GiaNhap*0.6 (quên trừ) → mọi bản; tiền lãi tăng dần → mọi bản; in tỉ lệ lãi thay tiền lãi → mọi bản."
+}

@@ -1,0 +1,20 @@
+{
+ "id": "sql01-03",
+ "tieuDe": "Sự kiện thư viện: NOT NULL và DEFAULT",
+ "moTaNgan": "Thư viện hay tổ chức sự kiện (giao lưu tác giả, ngày hội đọc sách...). Phần lớn sự kiện diễn ra ở Phòng đọc…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện hay tổ chức sự kiện (giao lưu tác giả, ngày hội đọc sách...). Phần lớn sự kiện diễn ra ở **Phòng đọc** và nhận khoảng **30** người, nên thủ thư muốn hai giá trị này được điền sẵn khi không nhập.\n\n### Yêu cầu\nTạo bảng `SuKien`:\n\n| Cột | Kiểu | Ràng buộc |\n|---|---|---|\n| MaSK | INT | khoá chính |\n| TenSK | VARCHAR(200) | NOT NULL |\n| NgayToChuc | DATE | NOT NULL |\n| DiaDiem | VARCHAR(100) | NOT NULL, mặc định `'Phong doc'` |\n| SoChoToiDa | INT | cho phép NULL, mặc định 30 |\n| GhiChu | VARCHAR(255) | cho phép NULL, không có mặc định |\n\nGiá trị mặc định của DiaDiem viết đúng nguyên văn `Phong doc` (không dấu, chữ \"d\" thường). Máy chấm đọc `information_schema`: tên cột, kiểu, cho phép NULL hay không, khoá chính và giá trị mặc định (`COLUMN_DEFAULT`) của từng cột. Độ dài VARCHAR không bị chấm.\n\n### Gợi ý\nRàng buộc viết nối tiếp sau kiểu dữ liệu, ví dụ `TenCot VARCHAR(20) NOT NULL DEFAULT 'abc'`. Ngày dùng kiểu `DATE` (dạng 'YYYY-MM-DD').",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl trong\n@kiemtra SELECT LOWER(COLUMN_NAME) AS cot, DATA_TYPE AS kieu, IS_NULLABLE AS cho_phep_null, IF(EXISTS (SELECT 1 FROM information_schema.KEY_COLUMN_USAGE k WHERE k.TABLE_SCHEMA = c.TABLE_SCHEMA AND k.TABLE_NAME = c.TABLE_NAME AND k.COLUMN_NAME = c.COLUMN_NAME AND k.CONSTRAINT_NAME = 'PRIMARY'), 'PRI', '') AS khoa_chinh, COLUMN_DEFAULT AS mac_dinh FROM information_schema.COLUMNS c WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) = 'sukien' ORDER BY cot",
+   "mongDoi": "cot\tkieu\tcho_phep_null\tkhoa_chinh\tmac_dinh\ndiadiem\tvarchar\tNO\t\tPhong doc\nghichu\tvarchar\tYES\t\tNULL\nmask\tint\tNO\tPRI\tNULL\nngaytochuc\tdate\tNO\t\tNULL\nsochotoida\tint\tYES\t\t30\ntensk\tvarchar\tNO\t\tNULL"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "SQL01-03",
+ "soSanh": "bang"
+}

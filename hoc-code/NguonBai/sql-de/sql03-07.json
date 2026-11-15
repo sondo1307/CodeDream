@@ -1,0 +1,15 @@
+{
+  "id": "sql03-07",
+  "chuong": "sql-c03",
+  "thuTu": 7,
+  "tieuDe": "Văn học còn nhiều",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Lớp 10A1 muốn mượn cả lớp một đầu sách văn học. Thủ thư cần tìm những cuốn thuộc thể loại **Văn học** (`MaTL = 1`) mà **còn ít nhất 5 cuốn** trong kho.\n\n### Yêu cầu\nIn ra các sách thoả **cả hai** điều kiện `MaTL = 1` và `SoLuong >= 5`, gồm 3 cột theo thứ tự: `MaSach`, `TenSach`, `SoLuong`.\n\nThứ tự dòng không quan trọng.\n\n### Gợi ý\nGhép hai điều kiện bằng `AND` (cả hai cùng đúng) — khác với `OR` (chỉ cần một điều kiện đúng).",
+  "ghiChu": "Câu 6 phần Luyện tập A. Ví dụ công khai có S02 SoLuong đúng 5 (bắt > vs >=). Lời giải sai đã thử: (1) dùng OR thay AND → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (2) dùng > 5 → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (3) quên điều kiện thể loại → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3. Người duyệt thử thêm: thêm Gia IS NOT NULL → an2; MaTL = 1 AND NOT SoLuong < 5 OR SoLuong IS NULL (thiếu ngoặc) → an1–an3."
+}

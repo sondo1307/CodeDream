@@ -1,0 +1,15 @@
+{
+  "id": "sql09-03",
+  "chuong": "sql-c09",
+  "thuTu": 3,
+  "tieuDe": "Phiếu mượn tháng 9/2025",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cuối tháng, thư viện thống kê các phiếu được lập trong **tháng 9 năm 2025**.\n\n### Yêu cầu\n- Lấy các phiếu có `NgayMuon` thuộc tháng 9 năm 2025.\n- In ra 3 cột: `MaPhieu`, `MaDG`, `NgayMuon`.\n- Sắp xếp theo `MaPhieu` tăng dần.\n\n### Gợi ý\n`YEAR(ngày)` và `MONTH(ngày)` lấy ra năm và tháng của một ngày. Nhớ kiểm tra **cả năm**, vì dữ liệu thật có nhiều năm.",
+  "ghiChu": "Giáo án B11 mục 2.3 / luyện tập câu 3. Công khai 4 dòng (cả bảng), an1 10, an2 21, an3 37. Lời giải sai đã thử: (a) chỉ MONTH(NgayMuon)=9 (quên năm) — đúng công khai, sai an1/an2/an3 (có phiếu tháng 9/2024); (b) NgayMuon >= '2025-09-01' AND NgayMuon < '2025-09-30' (bỏ sót ngày 30) — sai an1/an2/an3 (có phiếu 2025-09-30); (c) chép cứng MaPhieu 101..104 — sai mọi bản ẩn. Cách đúng khác: BETWEEN '2025-09-01' AND '2025-09-30', DATE_FORMAT(NgayMuon,'%Y-%m')='2025-09', EXTRACT(YEAR_MONTH ...) đều được chấm đúng."
+}

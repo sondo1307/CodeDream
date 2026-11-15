@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới hai khoản thanh toán ngày **15/03/2024** và **10/12/2024**: trong kết quả của em, ngày tháng 3 có đứng trước ngày tháng 12 không? Còn hai khoản **cùng một ngày** thì em xếp chúng thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **ORDER BY**: nếu em sắp theo cột chuỗi `dd/mm/yyyy` vừa định dạng (hoặc bí danh của nó) thì máy so như chữ, ngày đứng trước tháng. Chỗ thứ hai là tiêu chí phụ `MaKH`, `MaThanhToan` khi trùng ngày, và chuỗi định dạng phải đủ số 0 đầu, năm 4 chữ số. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cột đem ra hiển thị và cột dùng để sắp xếp không nhất thiết là một. Ví dụ bảng `SuKien(MaSK, ThoiGian)`, chỉ in giờ:phút nhưng vẫn xếp theo thời điểm thật: `SELECT MaSK, DATE_FORMAT(ThoiGian, '%H:%i') FROM SuKien ORDER BY ThoiGian;`\nNếu xếp theo chuỗi giờ:phút thì sự kiện 08:00 hôm sau sẽ đứng trước 09:00 hôm nay. Em xem `ORDER BY` của em đang dựa vào cột gốc hay chuỗi đã định dạng nhé?"
+ }
+]

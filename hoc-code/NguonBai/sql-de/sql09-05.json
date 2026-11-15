@@ -1,0 +1,15 @@
+{
+  "id": "sql09-05",
+  "chuong": "sql-c09",
+  "thuTu": 5,
+  "tieuDe": "Ai đang giữ sách quá hạn?",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thủ thư muốn nhắc các bạn **chưa trả sách** mà đã mượn **quá 14 ngày** tính đến hôm nay. Lưu ý: \"hôm nay\" của máy chấm luôn là **20/11/2025** (`CURDATE()` trả về `2025-11-20`).\n\n### Yêu cầu\n- Lấy các phiếu chưa trả (`NgayTra` là NULL) và số ngày từ `NgayMuon` đến hôm nay **lớn hơn 14** (đúng 14 ngày thì chưa tính là quá hạn).\n- In ra 4 cột: `MaPhieu`, `MaDG`, `NgayMuon`, số ngày đã mượn tính đến hôm nay.\n- Sắp xếp theo `MaDG` tăng dần để thủ thư nhắc lần lượt từng bạn; cùng một bạn đọc thì phiếu mượn lâu nhất (số ngày đã mượn lớn nhất) đứng trước; nếu vẫn bằng nhau thì theo `MaPhieu` tăng dần.",
+  "ghiChu": "Giáo án B11 luyện tập câu 6 (mở rộng, đổi 7 → 14 ngày). Công khai 1 dòng (103, 61 ngày); an1 10, an2 19, an3 29. Bản ẩn có phiếu chưa trả mượn 2025-11-06 (đúng 14 ngày). Lời giải sai đã thử: (a) >= 14 — sai an1/an2/an3; (b) DATEDIFF(NgayMuon, CURDATE()) đảo dấu → rỗng, sai mọi bản; (c) quên NgayTra IS NULL — sai mọi bản; (d) [người duyệt] thứ tự cũ \"số ngày giảm dần, rồi MaPhieu\" trùng hệt thứ tự MaPhieu (MaPhieu tăng theo NgayMuon ở mọi bản) nên ORDER BY MaPhieu lọt qua → đổi thành MaDG tăng dần, cùng bạn đọc thì số ngày giảm dần, rồi MaPhieu. Đã thử: ORDER BY MaPhieu, ORDER BY SoNgay DESC, MaPhieu, ORDER BY MaDG, SoNgay tăng dần — đều sai an1/an2/an3; chỉ ORDER BY MaDG (quên tiêu chí phụ) — an3 bắt. ORDER BY MaDG, NgayMuon, MaPhieu là cách đúng tương đương."
+}

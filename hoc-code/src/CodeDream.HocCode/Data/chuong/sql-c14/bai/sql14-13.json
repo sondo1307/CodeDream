@@ -1,0 +1,20 @@
+{
+ "id": "sql14-13",
+ "tieuDe": "Chuỗi tháng liên tiếp có đơn hàng",
+ "moTaNgan": "Cửa hàng muốn biết những giai đoạn bán hàng liên tục: một chuỗi các tháng liền nhau mà tháng nào cũng có ít…",
+ "nhomTuoi": "",
+ "deBai": "Cửa hàng muốn biết những **giai đoạn bán hàng liên tục**: một chuỗi các tháng liền nhau mà tháng nào cũng có ít nhất một đơn. Đây là bài kinh điển **\"khoảng trống và chuỗi liên tiếp\"** (gaps and islands).\n\n### Yêu cầu\nXét **mọi** đơn hàng (mọi trạng thái), theo tháng của `NgayDat`. Một **chuỗi** là một nhóm tháng liên tiếp theo lịch (vd. 2023-12, 2024-01, 2024-02 là liên tiếp) mà tháng nào cũng có đơn, và tháng ngay trước lẫn ngay sau chuỗi đều không có đơn. Một tháng có đơn đứng riêng lẻ cũng là một chuỗi dài 1 tháng.\n\nIn **mọi** chuỗi, mỗi chuỗi một dòng, 4 cột theo thứ tự:\n- `ThangDau`, `ThangCuoi`: tháng đầu và tháng cuối của chuỗi, dạng chuỗi `'YYYY-MM'` (vd. `'2024-02'`, dùng `DATE_FORMAT(..., '%Y-%m')`).\n- `SoThang`: số tháng của chuỗi.\n- `SoDon`: tổng số đơn đặt trong chuỗi.\n\nSắp xếp theo `ThangDau` tăng dần.\n\n### Gợi ý\nNếu đánh số các tháng có đơn bằng `ROW_NUMBER()` và đổi mỗi tháng thành một số nguyên tăng đều theo lịch (vd. `TIMESTAMPDIFF(MONTH, '2000-01-01', ngày đầu tháng)`), thì trong một chuỗi liên tiếp hiệu của hai số này **không đổi**. Chú ý một tháng có thể có nhiều đơn.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "ThangDau\tThangCuoi\tSoThang\tSoDon\n2023-02\t2023-02\t1\t1\n2023-05\t2023-05\t1\t1\n2023-08\t2023-08\t1\t1\n2023-12\t2023-12\t1\t1\n2024-02\t2024-02\t1\t1\n2024-06\t2024-06\t1\t1\n2024-09\t2024-09\t1\t1\n2024-12\t2024-12\t1\t1\n2025-03\t2025-03\t1\t1\n2025-07\t2025-07\t1\t1\n2025-10\t2025-11\t2\t3"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 13,
+ "doKho": 5,
+ "maGoc": "SQL14-13",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql11-04",
+  "chuong": "sql-c11",
+  "thuTu": 4,
+  "tieuDe": "N–N: đơn đặt phòng và phòng",
+  "doKho": 2,
+  "csdl": "trong",
+  "csdlViDu": [
+    "trong"
+  ],
+  "soSanh": "bang",
+  "kiemTra": "SELECT 'cot' AS loai, LOWER(TABLE_NAME) AS bang, LOWER(COLUMN_NAME) AS ten, DATA_TYPE AS a, IS_NULLABLE AS b, CASE COLUMN_KEY WHEN 'PRI' THEN 'PRI' WHEN 'UNI' THEN 'UNI' ELSE '' END AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) IN ('phong', 'dondatphong', 'chitietdat') UNION ALL SELECT 'khoa_ngoai', LOWER(k.TABLE_NAME), LOWER(k.COLUMN_NAME), LOWER(k.REFERENCED_TABLE_NAME), LOWER(k.REFERENCED_COLUMN_NAME), '' FROM information_schema.KEY_COLUMN_USAGE k JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA = k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME = k.CONSTRAINT_NAME AND r.TABLE_NAME = k.TABLE_NAME WHERE k.TABLE_SCHEMA = DATABASE() AND k.REFERENCED_TABLE_NAME IS NOT NULL AND LOWER(k.TABLE_NAME) IN ('phong', 'dondatphong', 'chitietdat') ORDER BY loai, bang, ten",
+  "deBai": "Ở khách sạn, một **đơn đặt phòng** có thể đặt nhiều phòng (đoàn khách), và một **phòng** xuất hiện trong nhiều đơn (ở các thời điểm khác nhau). Đây là liên kết **N–N**: CSDL không lưu trực tiếp được, phải tách ra một **bảng trung gian**. Mỗi lần một phòng nằm trong một đơn còn có thông tin riêng: số đêm ở.\n\n### Yêu cầu\nTạo ba bảng trên CSDL trống:\n\n| Bảng | Cột | Kiểu | Ràng buộc |\n|---|---|---|---|\n| Phong | MaPhong | VARCHAR(10) | khoá chính |\n| Phong | Tang | INT | cho phép NULL |\n| DonDatPhong | MaDon | INT | khoá chính |\n| DonDatPhong | NgayDat | DATE | NOT NULL |\n| ChiTietDat | MaDon | INT | khoá ngoại tham chiếu `DonDatPhong(MaDon)` |\n| ChiTietDat | MaPhong | VARCHAR(10) | khoá ngoại tham chiếu `Phong(MaPhong)` |\n| ChiTietDat | SoDem | INT | NOT NULL |\n\nKhoá chính của `ChiTietDat` là **cặp** (MaDon, MaPhong): một phòng không được ghi hai lần trong cùng một đơn. Không thêm UNIQUE, CHECK hay DEFAULT.\n\nMáy chấm đọc `information_schema` sau khi chạy lệnh của em: với mỗi cột của ba bảng là tên, kiểu dữ liệu, cho phép NULL hay không, loại khoá (`PRI` khoá chính / `UNI` duy nhất); và danh sách khoá ngoại (cột nào tham chiếu bảng.cột nào). Độ dài VARCHAR và tên ràng buộc không bị chấm.\n\n### Gợi ý\nKhoá chính ghép phải khai báo ở cuối bảng: `PRIMARY KEY (MaDon, MaPhong)`. Viết `PRIMARY KEY` sau từng cột sẽ báo lỗi \"nhiều khoá chính\".",
+  "ghiChu": "Lời giải đúng khác đã thử và được chấm đúng: tạo DonDatPhong trước Phong, CONSTRAINT pk PRIMARY KEY, khoá ngoại thêm bằng một ALTER TABLE, VARCHAR(20). Lời giải sai đã thử: PRIMARY KEY viết sau từng cột của ChiTietDat → bị bắt ở: trong (LOI 1068), trong_an1 (LOI 1068) | khoá chính chỉ là MaDon → bị bắt ở: trong, trong_an1 | đặt MaPhong vào DonDatPhong (biến N–N thành 1–N) → bị bắt ở: trong, trong_an1. Kết quả câu kiểm tra ở mọi bản ẩn giống hệt bản công khai (bài DDL chỉ đọc cấu trúc; họ `trong` không có dữ liệu)."
+}

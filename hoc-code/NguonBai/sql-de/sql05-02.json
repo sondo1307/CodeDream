@@ -1,0 +1,15 @@
+{
+  "id": "sql05-02",
+  "chuong": "sql-c05",
+  "thuTu": 2,
+  "tieuDe": "Mọi cuốn sách và lượt mượn",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thủ thư cần một bảng liệt kê **tất cả sách** trong thư viện cùng các phiếu mượn có chứa cuốn sách đó. Cuốn nào chưa từng ai mượn thì để trống, để còn biết mà quảng bá.\n\n### Yêu cầu\n- Mỗi cặp (sách, phiếu mượn có sách đó) là một dòng; dữ liệu mượn nằm ở bảng `ChiTietMuon`.\n- Sách chưa xuất hiện trong phiếu mượn nào vẫn phải có (đúng một dòng), cột mã phiếu là `NULL`.\n- In ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `MaPhieu`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nBảng nào cần giữ **toàn bộ** thì đặt bên trái của `LEFT JOIN`.",
+  "ghiChu": "Giáo án B7 luyện tập câu 2 (thêm MaSach). Công khai 8 dòng (S06 NULL), an1 148, an2 210, an3 408. Lời giải sai đã thử: (a) INNER JOIN — sai mọi bản (công khai mất S06); (b) ChiTietMuon LEFT JOIN Sach (nhầm bảng trái) — sai mọi bản; (c) nối thêm PhieuMuon với điều kiện thừa NgayTra IS NULL — sai mọi bản."
+}

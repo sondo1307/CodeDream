@@ -1,0 +1,15 @@
+{
+  "id": "sql10-12",
+  "chuong": "sql-c10",
+  "thuTu": 12,
+  "tieuDe": "Sổ công nợ khách hàng",
+  "doKho": 5,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Kế toán lập **sổ công nợ**: mỗi đơn hàng đã giao làm khách nợ thêm, mỗi lần thanh toán làm khách bớt nợ. Kế toán cần danh sách các khách **chưa cân bằng công nợ**: khách còn nợ (để gọi nhắc) và khách đã trả thừa, ví dụ đặt cọc trước khi giao hàng (để đối chiếu).\n\n### Yêu cầu\n- Tiền hàng của khách = tổng `SoLuong * DonGia` (bảng `ChiTietDonHang`) của mọi đơn có `TrangThai = 'Da giao'` của khách đó. Đơn ở trạng thái khác không tính.\n- Đã trả = tổng `SoTien` trong bảng `ThanhToan` của khách đó (khách chưa trả lần nào thì đã trả là 0).\n- Còn nợ = tiền hàng − đã trả. Số dương là khách còn nợ, số âm là khách trả thừa. Chỉ lấy khách có còn nợ **khác 0**.\n- In ra 3 cột theo thứ tự: `MaKH`, `TenKH`, `ConNo`.\n- Sắp xếp theo `ConNo` giảm dần; cùng số nợ thì theo `MaKH` tăng dần.\n\n### Gợi ý\nCách gọn: gộp các khoản phát sinh thành một bảng hai cột (`MaKH`, `SoTien`): tiền hàng ghi số dương, thanh toán ghi số âm. Đặt bảng gộp đó vào `FROM (...) AS ps` rồi `GROUP BY MaKH` và lấy tổng. Cẩn thận: nối thẳng `DonHang`, `ChiTietDonHang` và `ThanhToan` trong một phép JOIN sẽ nhân bản dòng và cộng sai.",
+  "ghiChu": "Bài tổng hợp: UNION ALL + bảng dẫn xuất lồng hai tầng. (Người duyệt đổi điều kiện từ > 0 sang khác 0 để bắt lỗi UNION thay UNION ALL; gợi ý không còn nói sẵn UNION ALL.) Bản công khai 3 khách (KH 3 nợ 2 100 000, KH 8 nợ 1 880 000, KH 11 đặt cọc cho đơn Tam giu nên −2 000 000); các bản ẩn không có khách trả thừa. Lời giải sai đã thử: (a) dùng UNION thay UNION ALL — bắt bởi an3 (KH 1 có hai dòng chi tiết cùng 2 625 000, đáng lẽ nợ 0, dùng UNION thành −2 625 000); (b) ConNo > 0 (đề cũ) — bắt bởi bản công khai (thiếu KH 11); (c) JOIN thẳng DonHang–ChiTietDonHang–ThanhToan rồi SUM (nhân bản) — bắt bởi cả 4 bản; (d) không lọc 'Da giao' (dùng <> 'Da huy') — bắt bởi cả 4 bản; (e) cộng SoTien thanh toán thay vì trừ — bắt bởi cả 4 bản; (f) hai bảng dẫn xuất nối INNER JOIN với thanh toán (mất khách chưa trả lần nào, vd KH 8) — bắt bởi cả 4 bản; (g) dùng SanPham.GiaBan thay DonGia — bắt bởi cả 4 bản. Cách hai bảng dẫn xuất + LEFT JOIN + COALESCE, hoặc GROUP BY trên phép nối với bảng gộp + HAVING, là cách đúng khác (đã thử, giống đáp án). Không có hoà ConNo trên các bản."
+}

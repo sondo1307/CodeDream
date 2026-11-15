@@ -1,0 +1,15 @@
+{
+  "id": "sql03-05",
+  "chuong": "sql-c03",
+  "thuTu": 5,
+  "tieuDe": "Phiếu mượn chưa trả",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thủ thư cần gọi điện nhắc những bạn **đang mượn sách mà chưa trả**. Trong bảng `PhieuMuon`, phiếu chưa trả là phiếu có `NgayTra` **chưa có giá trị** (NULL).\n\n### Yêu cầu\nIn ra các phiếu chưa trả, gồm 3 cột theo thứ tự: `MaPhieu`, `MaDG`, `NgayMuon`.\n\nThứ tự dòng không quan trọng.\n\n### Gợi ý\nNULL nghĩa là \"chưa có / không biết\", nó không bằng bất cứ thứ gì — kể cả chính NULL. Vì vậy không so sánh với NULL bằng dấu `=`.",
+  "ghiChu": "Câu 8 phần Luyện tập A (phiếu 103 của bạn An). Lỗi = NULL ra bảng rỗng nên bị bắt ngay ở ví dụ công khai. Lời giải sai đã thử: (1) dùng = NULL → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (2) dùng IS NOT NULL (lấy phiếu đã trả) → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (3) so sánh với chuỗi 'NULL' → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3. Người duyệt thử thêm: lọc thêm NgayMuon < '2025-11-01' → an1–an3; chọn nhầm cột MaSach → lỗi (không có cột)."
+}

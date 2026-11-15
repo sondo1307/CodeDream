@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một bạn **chưa khai báo email** (`Email` là NULL). Bạn ấy chắc chắn chưa có Gmail, vậy kết quả của em có bạn ấy chưa? Thêm nữa, một email viết `...@GMAIL.com` có đang bị em tính nhầm là không phải Gmail không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **điều kiện WHERE với dòng NULL**: `Email NOT LIKE ...` khi `Email` là NULL không ra đúng mà ra \"không biết\", nên dòng đó bị bỏ. Ngoài ra, so bằng `<>` thì `%` không còn là ký tự đại diện. Em kiểm tra WHERE của em đã xử lý riêng NULL và đã dùng đúng `NOT LIKE` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "So sánh với NULL (kể cả `LIKE`, `NOT LIKE`, `<>`) không ra đúng hay sai mà ra NULL, nên WHERE bỏ dòng đó. Em thử chạy riêng: `SELECT NULL NOT LIKE '%abc', NULL <> 'abc', NULL IS NULL;`\nHai cột đầu ra NULL, chỉ cột cuối ra 1. Vậy những bạn có `Email` là NULL cần được em đưa vào kết quả bằng điều kiện nào?"
+ }
+]

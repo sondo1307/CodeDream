@@ -1,0 +1,15 @@
+{
+  "id": "sql05-06",
+  "chuong": "sql-c05",
+  "thuTu": 6,
+  "tieuDe": "Nhân viên và người quản lý",
+  "doKho": 2,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Phòng nhân sự của cửa hàng cần bảng \"Nhân viên – Quản lý trực tiếp\". Trong bảng `NhanVien`, cột `MaQuanLy` chứa **mã nhân viên** của người quản lý, tức là trỏ về chính bảng `NhanVien`.\n\n### Yêu cầu\n- Liệt kê **tất cả** nhân viên, kèm mã và họ tên người quản lý trực tiếp.\n- Người không có quản lý (Giám đốc) vẫn phải có mặt, hai cột của người quản lý là `NULL`.\n- In ra 4 cột theo thứ tự: `MaNV`, `HoTen` (của nhân viên), mã người quản lý, họ tên người quản lý.\n- Sắp xếp theo `MaNV` tăng dần.\n\n### Gợi ý\nĐây là **SELF JOIN**: dùng bảng `NhanVien` hai lần với hai bí danh khác nhau, ví dụ `nv` (nhân viên) và `ql` (quản lý). Hãy nghĩ xem nên dùng `JOIN` hay `LEFT JOIN`.",
+  "ghiChu": "Giáo án B7 mục 2.5 (ví dụ employees/reportsTo), trên cuahang.NhanVien.MaQuanLy. Công khai 11 dòng, an1 26, an2 28, an3 27; Giám đốc 1001 có 2 cột NULL. Lời giải sai đã thử: (a) INNER self join — mất Giám đốc, sai mọi bản; (b) đảo điều kiện ON nv.MaNV = ql.MaQuanLy (in cấp dưới thay vì quản lý) — sai mọi bản; (c) RIGHT JOIN đúng nhưng ORDER BY HoTen — sai mọi bản (đã thử RIGHT JOIN + ORDER BY MaNV → đúng mọi bản)."
+}

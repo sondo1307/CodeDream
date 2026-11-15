@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: cùng ngày 12/11 có báo cáo ở **phòng khác** không? Và Phòng sách quý có báo cáo ở **ngày khác** không? Kết quả của em có đúng **một** dòng, đúng phòng, đúng ngày chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **điều kiện WHERE**: chỉ lọc theo ngày, hoặc chỉ lọc theo vị trí, hoặc chỉ lọc `MaSach` khác NULL đều có thể ra thừa dòng. Dữ liệu chấm có giờ và mã sách khác bản ví dụ nên đừng chép kết quả. Em kiểm tra cả thứ tự 3 cột chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`AND` chỉ giữ dòng thoả **mọi** điều kiện; mỗi vế bỏ đi là một lớp dòng thừa lọt vào. Ví dụ bảng `SanPham(MaSP, Gia, TonKho)`, tìm hàng đắt mà đã hết: `SELECT MaSP FROM SanPham WHERE Gia > 500000 AND TonKho = 0;`\nBỏ `TonKho = 0` thì lẫn hàng còn kho. Em thử đếm số dòng của em khi bỏ từng điều kiện, xem điều kiện nào đang thiếu nhé?"
+ }
+]

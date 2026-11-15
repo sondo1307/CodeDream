@@ -1,0 +1,15 @@
+{
+  "id": "sql05-08",
+  "chuong": "sql-c05",
+  "thuTu": 8,
+  "tieuDe": "Cặp bạn cùng lớp",
+  "doKho": 3,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cô giáo muốn chia học sinh thành các **cặp đôi học tập**, mỗi cặp gồm hai bạn **cùng lớp**. Trước hết cô cần danh sách mọi cặp có thể ghép được.\n\n### Yêu cầu\n- Liệt kê mọi cặp hai học sinh **khác nhau** cùng `MaLop`; mỗi cặp xuất hiện **đúng một lần**, bạn có `MaHS` nhỏ hơn đứng trước.\n- In ra 5 cột theo thứ tự: `MaLop`, mã học sinh thứ nhất, họ tên học sinh thứ nhất, mã học sinh thứ hai, họ tên học sinh thứ hai.\n- Sắp xếp theo `MaLop` tăng dần, rồi mã học sinh thứ nhất tăng dần, rồi mã học sinh thứ hai tăng dần.\n- Lưu ý: có thể có hai học sinh trùng họ tên — hãy ghép theo mã, không theo tên.",
+  "ghiChu": "Giáo án B7 (cặp trong cùng bảng, a.Ma < b.Ma) trên truonghoc.HocSinh. Công khai 10 cặp (lớp 11A2 chỉ 1 HS nên không có cặp), an1 86, an2 194, an3 180. Lời giải sai đã thử: (a) a.MaHS <> b.MaHS — sai mọi bản; (b) ghép theo a.HoTen < b.HoTen (bỏ cặp trùng tên, đảo chiều) — sai mọi bản; (c) quên MaLop ở ORDER BY — đúng công khai, sai cả 3 bản ẩn."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql01-05",
+  "chuong": "sql-c01",
+  "thuTu": 5,
+  "tieuDe": "ALTER TABLE: thêm cột cho bảng có sẵn",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": "SELECT 'cot' AS loai, LOWER(TABLE_NAME) AS bang, LOWER(COLUMN_NAME) AS cot, DATA_TYPE AS kieu FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) IN ('sach', 'phieumuon', 'docgia') UNION ALL SELECT 'du_lieu', 'sach', 'so_dong', COUNT(*) FROM Sach UNION ALL SELECT 'du_lieu', 'sach', 'so_dong_nxb_null', COUNT(*) - COUNT(NhaXuatBan) FROM Sach UNION ALL SELECT 'du_lieu', 'phieumuon', 'so_dong_hen_tra_null', COUNT(*) - COUNT(NgayHenTra) FROM PhieuMuon ORDER BY loai, bang, cot",
+  "deBai": "CSDL ThuVien đã có đủ 5 bảng và dữ liệu. Thủ thư muốn lưu thêm hai thông tin mà không được làm mất dữ liệu cũ: **nhà xuất bản** của mỗi cuốn sách và **ngày hẹn trả** của mỗi phiếu mượn.\n\n### Yêu cầu\nDùng `ALTER TABLE` (không xoá bảng) để:\n\n- thêm vào bảng `Sach` cột `NhaXuatBan` kiểu VARCHAR(100), cho phép NULL;\n- thêm vào bảng `PhieuMuon` cột `NgayHenTra` kiểu DATE, cho phép NULL.\n\nKhông đặt giá trị mặc định: các dòng đã có sẽ nhận NULL ở cột mới. Vị trí cột mới trong bảng không quan trọng.\n\nMáy chấm sẽ xem danh sách cột (tên và kiểu dữ liệu) của ba bảng `Sach`, `PhieuMuon`, `DocGia`, đồng thời đếm số dòng của `Sach` và số dòng có cột mới đang NULL — để chắc rằng dữ liệu cũ vẫn còn nguyên.\n\n### Gợi ý\nCú pháp: `ALTER TABLE TenBang ADD COLUMN TenCot KieuDuLieu;` — mỗi bảng một câu lệnh, các câu ngăn cách bằng dấu chấm phẩy.",
+  "ghiChu": "Thứ tự cột không chấm (sắp theo tên cột). Lời giải đúng khác đã thử và được chấm đúng: ADD không có chữ COLUMN, có AFTER, VARCHAR(255). Lời giải sai đã thử: thêm NgayHenTra nhầm vào DocGia → bị bắt ở: thuvien (LOI 1054), thuvien_an1 (LOI 1054), thuvien_an2 (LOI 1054), thuvien_an3 (LOI 1054) | NgayHenTra kiểu VARCHAR → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3 | NhaXuatBan có DEFAULT '' → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3 | chỉ thêm cột cho Sach → bị bắt ở: thuvien (LOI 1054), thuvien_an1 (LOI 1054), thuvien_an2 (LOI 1054), thuvien_an3 (LOI 1054). Kết quả câu kiểm tra khác bản công khai ở: thuvien_an1, thuvien_an2, thuvien_an3."
+}

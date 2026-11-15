@@ -1,0 +1,15 @@
+{
+  "id": "sql03-08",
+  "chuong": "sql-c03",
+  "thuTu": 8,
+  "tieuDe": "Bảng giá sản phẩm",
+  "doKho": 2,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cửa hàng đồ chơi mô hình cần in bảng giá treo ở quầy, sản phẩm **đắt nhất ở trên cùng**.\n\n### Yêu cầu\nIn ra mọi sản phẩm trong bảng `SanPham`, gồm 3 cột theo thứ tự: `MaSP`, `TenSP`, `GiaBan`.\n\nSắp xếp theo `GiaBan` **giảm dần**; các sản phẩm **cùng giá** thì xếp theo `MaSP` **tăng dần** (A → Z).\n\n### Gợi ý\n`ORDER BY` có thể nhận nhiều cột, ngăn cách bởi dấu phẩy: máy so cột đầu trước, chỉ khi cột đầu bằng nhau mới xét đến cột sau. Mỗi cột có `ASC` (tăng, mặc định) hoặc `DESC` (giảm) riêng.",
+  "ghiChu": "ORDER BY nhiều cột. Ví dụ công khai có 2 cặp đồng giá (TT01/BG03 = 450000, XM03/MB03 = 520000); an2 có đồng giá cao nhất (MB008/TT004) và 3 SP đồng giá 50000. Lời giải sai đã thử: (1) quên tiêu chí phụ MaSP → bị bắt ở: cuahang_an1, cuahang_an2, cuahang_an3; (2) tiêu chí phụ giảm dần → bị bắt ở: cuahang, cuahang_an1, cuahang_an2, cuahang_an3; (3) sắp tăng dần → bị bắt ở: cuahang, cuahang_an1, cuahang_an2, cuahang_an3. Người duyệt thử thêm: tiêu chí phụ TenSP → mọi bản; tiêu chí phụ MaSP DESC → mọi bản; tiêu chí phụ GiaNhap DESC → mọi bản."
+}

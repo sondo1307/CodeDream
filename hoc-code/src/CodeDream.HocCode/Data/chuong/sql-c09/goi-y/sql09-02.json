@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới phiếu mượn ngày cuối tháng 12, ví dụ `2023-12-25`: hạn trả của em có ra `2024-01-08` không, hay ra một con số lạ? Em đã cộng đúng **14** ngày như đề chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **cách cộng ngày**: viết `NgayMuon + 14` khiến MySQL coi ngày là một con số (như 20241231) rồi cộng, không ra ngày đúng nghĩa, nhất là khi qua tháng, qua năm. Em soát lại cột hạn trả có đúng kiểu ngày và có tính cho **mọi** phiếu chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cộng thời gian vào một ngày phải dùng hàm ngày tháng với `INTERVAL`; hàm tự xử lý cuối tháng, năm nhuận. Ví dụ cộng 1 tháng: `SELECT DATE_ADD('2024-01-31', INTERVAL 1 MONTH); -- 2024-02-29`\nEm thử tự tính hạn trả của một phiếu mượn ngày 2024-12-25 rồi so với kết quả câu lệnh của em: có ra đúng một ngày của năm 2025 không?"
+ }
+]

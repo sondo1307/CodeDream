@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới trường hợp **nhiều nhân viên cùng phụ trách** số khách lớn nhất, và hai nhân viên **trùng họ tên**. Câu lệnh của em có in đủ mọi người đồng hạng và tách riêng hai người trùng tên không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là cách chọn \"lớn nhất\": `ORDER BY ... LIMIT 1` ở câu ngoài chỉ giữ một người dù có đồng hạng. Chỗ thứ hai là `GROUP BY`: gom theo họ tên sẽ cộng dồn khách của hai người trùng tên. Em kiểm tra cả hai chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "So sánh với một **truy vấn con vô hướng** giữ lại mọi dòng bằng giá trị đó, kể cả đồng hạng. Ví dụ bảng `KetQua(MaHS, Diem)`, các học sinh điểm thấp nhất: `SELECT MaHS, Diem FROM KetQua WHERE Diem = (SELECT MIN(Diem) FROM KetQua);`\nỞ bài này, giá trị cần so là **số khách lớn nhất của một nhân viên**, nên truy vấn con phải đếm theo từng nhân viên (bỏ khách chưa có người phụ trách), và so ở `HAVING`. Em thử nhé."
+ }
+]

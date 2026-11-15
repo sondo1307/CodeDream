@@ -22,6 +22,18 @@ public sealed class TinNhanHoiDap
     public DateTimeOffset Luc { get; set; }
 }
 
+/// <summary>Một test trong lần chạy/nộp gần nhất của học sinh (để thầy cô thấy đầu vào, đáp án, đầu ra của em).</summary>
+public sealed class TestDaChay
+{
+    public string Ten { get; set; } = "";
+    public string? DauVao { get; set; }
+    public string? MongDoi { get; set; }
+    public string? DauRa { get; set; }
+    public string Loai { get; set; } = "";     // AC, WA, TLE, RE, CE, OK (chưa so được)
+    public string? ThongBaoLoi { get; set; }
+    public bool An { get; set; }               // test ẩn của bài
+}
+
 public sealed class CauHoiThayCo
 {
     public string Id { get; set; } = Guid.NewGuid().ToString("N")[..12];
@@ -38,6 +50,8 @@ public sealed class CauHoiThayCo
     public string Code { get; set; } = "";
     public string KetQuaCham { get; set; } = "";
     public string? ThongBaoLoi { get; set; }
+    /// <summary>Các test của lần chạy/nộp gần nhất (cập nhật khi em gửi kèm code mới).</summary>
+    public List<TestDaChay> Tests { get; set; } = [];
     /// <summary>Vài lượt Robo đã gợi ý trước khi hỏi thầy cô (để thầy cô biết em đã được gợi ý gì).</summary>
     public List<string> GoiYCuaRobo { get; set; } = [];
     public string TrangThai { get; set; } = TrangThaiCauHoi.Moi;

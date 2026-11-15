@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới sách giá đúng `50000`, đúng `100000` và `49999`. Theo đề, cuốn nào thuộc `Re`, cuốn nào thuộc `Dat`, cuốn nào không lấy? Kết quả của em có xếp đúng như vậy chưa, và mỗi dòng có đúng nhãn nhóm của nó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **dấu so sánh ở hai mốc giá**: `Re` là nhỏ hơn hẳn 50000, còn `Dat` là từ 100000 trở lên (tính cả 100000). Chỗ thứ hai là nhãn: nếu gộp hai nhóm vào một câu `SELECT` với một nhãn cố định thì sách đắt cũng bị gắn `Re`. Em soát lại hai điều kiện và nhãn của từng phần?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`UNION` nối kết quả của hai `SELECT` cùng số cột; cột hằng chuỗi giúp ghi nhãn nguồn gốc mỗi dòng. Với hai bảng `KhachVIP(Ten)` và `KhachThuong(Ten)`: `SELECT Ten, 'VIP' AS Loai FROM KhachVIP UNION ALL SELECT Ten, 'Thuong' FROM KhachThuong;`\nMỗi phần mang nhãn riêng của nó. Em kiểm tra từng `SELECT` của mình: điều kiện lọc và nhãn có khớp với nhóm đề yêu cầu chưa?"
+ }
+]

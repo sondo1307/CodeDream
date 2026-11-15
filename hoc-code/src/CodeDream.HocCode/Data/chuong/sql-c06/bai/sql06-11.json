@@ -1,0 +1,20 @@
+{
+ "id": "sql06-11",
+ "tieuDe": "Thủ khoa từng môn học kỳ 1",
+ "moTaNgan": "Nhà trường muốn khen thưởng học sinh có điểm học kỳ 1 cao nhất của từng môn. Một môn có thể có nhiều bạn cù…",
+ "nhomTuoi": "",
+ "deBai": "Nhà trường muốn khen thưởng học sinh có **điểm học kỳ 1 cao nhất của từng môn**. Một môn có thể có nhiều bạn cùng đạt điểm cao nhất — khen thưởng **tất cả** các bạn đó.\n\n### Yêu cầu\n- Chỉ xét điểm học kỳ 1 (`HocKy = 1`).\n- Với mỗi môn, lấy các dòng điểm HK1 bằng điểm HK1 lớn nhất của **chính môn đó**. Môn nào không có điểm HK1 thì không xuất hiện.\n- In ra: `MaMon`, `MaHS`, `HoTen` (của học sinh), `DiemSo`.\n- Sắp xếp theo `MaMon` tăng dần, cùng môn thì theo `MaHS` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaMon\tMaHS\tHoTen\tDiemSo\nANH\tHS11\tDo Khanh Linh\t9.25\nLY\tHS06\tHoang Minh Duc\t8.00\nTOAN\tHS06\tHoang Minh Duc\t10.00\nVAN\tHS07\tNguyen Thi Ngoc Anh\t9.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 11,
+ "doKho": 4,
+ "maGoc": "SQL06-11",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới trường hợp có **hai cuốn cùng giá cao nhất**, và một cuốn **chưa có giá** (NULL). Câu lệnh của em có lấy đủ cả hai cuốn và bỏ qua cuốn NULL không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi là **cách chọn \"đắt nhất\"**: `ORDER BY ... LIMIT 1` chỉ lấy một dòng, số gõ tay thì sai khi dữ liệu khác, còn so sánh kiểu `>= ALL` hay \"không có cuốn nào đắt hơn\" dễ hỏng khi có giá NULL. Em xem điều kiện `WHERE` của em thuộc loại nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai ý then chốt: `MAX`/`MIN` **bỏ qua NULL**; còn phép `=` với truy vấn con trả về **mọi** dòng khớp, không dừng ở một dòng như `LIMIT 1`. Ví dụ `SanPham(MaSP, MaLoai)` và `Loai(MaLoai, TenLoai)`: mọi sản phẩm thuộc loại \"Bup be\": `SELECT MaSP FROM SanPham WHERE MaLoai = (SELECT MaLoai FROM Loai WHERE TenLoai = 'Bup be');`\nCó năm sản phẩm loại đó thì cả năm đều ra. Câu của em có giữ được mọi dòng đồng hạng không?"
+ }
+]

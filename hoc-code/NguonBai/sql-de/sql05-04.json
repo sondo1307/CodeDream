@@ -1,0 +1,15 @@
+{
+  "id": "sql05-04",
+  "chuong": "sql-c05",
+  "thuTu": 4,
+  "tieuDe": "Sách chưa ai mượn",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cuối năm, thư viện rà soát những cuốn sách **chưa từng được mượn** để đưa lên kệ \"Sách hay bị bỏ quên\".\n\n### Yêu cầu\n- Tìm các sách chưa xuất hiện trong bất kỳ dòng nào của bảng `ChiTietMuon`.\n- In ra 3 cột: `MaSach`, `TenSach`, `TacGia`.\n- Sắp xếp theo `MaSach` tăng dần (so sánh chuỗi bình thường của MySQL, không cần xử lý gì thêm).\n\n### Gợi ý\n`Sach` bên trái, `ChiTietMuon` bên phải, rồi `WHERE ... IS NULL` trên một cột của bảng bên phải.",
+  "ghiChu": "Giáo án B7 mục 2.4 / luyện tập câu 4. Công khai 1 dòng (S06), an1 8, an2 9, an3 36 (an3 có mã 'S1xx' nên ORDER BY MaSach là thứ tự chuỗi — đề đã nói rõ). Lời giải sai đã thử: (a) ChiTietMuon LEFT JOIN Sach ... IS NULL (nhầm bảng trái) — rỗng, sai mọi bản; (b) WHERE s.MaSach IS NULL (lọc cột bảng trái) — rỗng, sai mọi bản; (c) nối thêm PhieuMuon và lọc pm.NgayTra IS NULL — sai mọi bản."
+}

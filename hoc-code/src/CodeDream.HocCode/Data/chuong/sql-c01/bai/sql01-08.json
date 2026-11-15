@@ -1,0 +1,20 @@
+{
+ "id": "sql01-08",
+ "tieuDe": "ALTER TABLE: sửa và xoá cột",
+ "moTaNgan": "Sau một thời gian dùng CSDL ThuVien, thủ thư nhận ra vài chỗ cần sửa cấu trúc (dữ liệu hiện có phải được gi…",
+ "nhomTuoi": "",
+ "deBai": "Sau một thời gian dùng CSDL ThuVien, thủ thư nhận ra vài chỗ cần sửa cấu trúc (dữ liệu hiện có phải được giữ nguyên):\n\n- Trường không cho phép lưu email học sinh nữa, nên bỏ hẳn cột `Email` của bảng `DocGia`.\n- Có sách tên rất dài: cột `TenSach` của bảng `Sach` phải đổi thành **VARCHAR(255)** và vẫn **bắt buộc nhập** (NOT NULL) như cũ.\n- Sách quý giá có thể trên 100 triệu đồng: cột `Gia` của bảng `Sach` đổi thành **DECIMAL(12,2)**, vẫn cho phép NULL như cũ.\n\n### Yêu cầu\nViết các lệnh `ALTER TABLE` thực hiện đủ ba thay đổi trên, không xoá bảng, không đổi tên hay kiểu của cột nào khác.\n\nMáy chấm sẽ xem danh sách cột của `DocGia` và `Sach` (tên, kiểu, cho phép NULL, độ dài của TenSach, độ chính xác của Gia), cùng số dòng của hai bảng, tổng giá và số sách chưa có giá — để chắc dữ liệu vẫn nguyên vẹn.\n\n### Gợi ý\n`MODIFY COLUMN` khai báo lại **toàn bộ** định nghĩa của cột: ràng buộc nào không viết lại (ví dụ NOT NULL) sẽ bị mất.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT 'cot' AS loai, LOWER(TABLE_NAME) AS bang, LOWER(COLUMN_NAME) AS cot, DATA_TYPE AS kieu, IS_NULLABLE AS cho_phep_null, CASE WHEN DATA_TYPE = 'decimal' THEN CONCAT(NUMERIC_PRECISION, ',', NUMERIC_SCALE) WHEN LOWER(COLUMN_NAME) = 'tensach' THEN CAST(CHARACTER_MAXIMUM_LENGTH AS CHAR) ELSE '' END AS chi_tiet FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) IN ('sach', 'docgia') UNION ALL SELECT 'du_lieu', 'sach', 'so_dong', COUNT(*), '', '' FROM Sach UNION ALL SELECT 'du_lieu', 'sach', 'tong_gia', SUM(Gia), '', '' FROM Sach UNION ALL SELECT 'du_lieu', 'sach', 'so_gia_null', COUNT(*) - COUNT(Gia), '', '' FROM Sach UNION ALL SELECT 'du_lieu', 'docgia', 'so_dong', COUNT(*), '', '' FROM DocGia ORDER BY loai, bang, cot",
+   "mongDoi": "loai\tbang\tcot\tkieu\tcho_phep_null\tchi_tiet\ncot\tdocgia\thoten\tvarchar\tNO\t\ncot\tdocgia\tlop\tvarchar\tYES\t\ncot\tdocgia\tmadg\tint\tNO\t\ncot\tsach\tgia\tdecimal\tYES\t12,2\ncot\tsach\tmasach\tvarchar\tNO\t\ncot\tsach\tmatl\tint\tYES\t\ncot\tsach\tnamxuatban\tint\tYES\t\ncot\tsach\tsoluong\tint\tYES\t\ncot\tsach\ttacgia\tvarchar\tYES\t\ncot\tsach\ttensach\tvarchar\tNO\t255\ndu_lieu\tdocgia\tso_dong\t4\t\t\ndu_lieu\tsach\tso_dong\t7\t\t\ndu_lieu\tsach\tso_gia_null\t0\t\t\ndu_lieu\tsach\ttong_gia\t613000.00\t\t"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 3,
+ "maGoc": "SQL01-08",
+ "soSanh": "bang"
+}

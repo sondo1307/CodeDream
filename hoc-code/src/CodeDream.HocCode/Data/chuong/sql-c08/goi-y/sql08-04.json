@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới hai bạn **cùng tên**, ví dụ `Pham Van Long` và `Do Thi long` (viết thường). Hai bạn này đứng theo thứ tự nào trong kết quả của em? Còn bạn có họ tên chỉ 2 từ hoặc tới 4 từ thì cột tên có đúng là từ **cuối cùng** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **`ORDER BY`**: phải sắp theo cột tên tách ra (không phải `HoTen`), so sánh bình thường không phân biệt hoa thường, và khi trùng tên thì theo `MaHS` tăng dần. Em kiểm tra lại cả tham số `-1` hay `1` trong hàm tách tên nữa nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`SUBSTRING_INDEX(s, dấu, n)`: `n` dương lấy phần **trước** dấu thứ n tính từ trái, `n` âm lấy phần **sau** dấu thứ n tính từ phải. Ví dụ với email: `SELECT SUBSTRING_INDEX('an.nguyen@cty.vn', '.', 1); -- 'an' SELECT SUBSTRING_INDEX('an.nguyen@cty.vn', '.', -1); -- 'vn'`\nEm cần lấy từ ở phía nào của họ tên?"
+ }
+]

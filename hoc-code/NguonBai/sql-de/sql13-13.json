@@ -1,0 +1,15 @@
+{
+  "id": "sql13-13",
+  "chuong": "sql-c13",
+  "thuTu": 13,
+  "tieuDe": "Sản phẩm bán chạy nhất mỗi dòng",
+  "doKho": 4,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Mỗi dòng sản phẩm sẽ có một \"sản phẩm ngôi sao\" được trưng ở cửa kính: sản phẩm có **tổng số lượng bán ra lớn nhất** trong dòng của nó. Nếu đồng hạng thì lấy tất cả.\n\n### Yêu cầu\n- Chỉ tính các đơn có `TrangThai = 'Da giao'`; tổng số lượng = tổng `SoLuong` trong `ChiTietDonHang`.\n- Với mỗi dòng sản phẩm có bán được hàng, lấy **tất cả** sản phẩm có tổng số lượng bằng tổng số lượng lớn nhất **trong dòng đó**.\n- Dòng chưa bán được sản phẩm nào thì không xuất hiện.\n- In ra: `TenDong`, `MaSP`, `TenSP`, `TongSL`.\n- Sắp xếp theo `MaDong` tăng dần, rồi `MaSP` tăng dần.",
+  "ghiChu": "Max mỗi nhóm trên tổng gộp (2 tầng: SUM theo SP rồi MAX theo dòng). Lời giải sai đã thử: không lọc 'Da giao' (bắt ở cả 4 bản); so với MAX(SoLuong) của từng dòng chi tiết thay vì MAX của tổng (bắt ở cả 4 bản). Không bắt được: GROUP BY TenSP thay vì MaSP (an3 có XM001/XM005 trùng tên nhưng không phải SP dẫn đầu). Không có hoà ở vị trí dẫn đầu trong dữ liệu."
+}

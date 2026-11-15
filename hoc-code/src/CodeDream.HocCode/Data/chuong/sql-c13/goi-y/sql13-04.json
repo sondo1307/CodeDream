@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một **dòng sản phẩm chưa bán được gì**: nó có xuất hiện với ba số 0 không? Còn một đơn đã giao mua **hai sản phẩm cùng một dòng**: đơn đó được đếm 1 hay 2 lần trong `SoDon`?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **chỗ đặt điều kiện `TrangThai = 'Da giao'`** khi dùng LEFT JOIN: đặt ở WHERE ngoài sẽ làm mất dòng sản phẩm không có doanh thu. Kế đến là **đếm đơn khác nhau**, giá dùng là `DonGia` của chi tiết đơn (không phải `GiaBan`), các cột phải ra 0 chứ không NULL, và tiêu chí phụ `MaDong` khi hoà doanh thu. Em soát lại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Sau JOIN, một đơn có nhiều dòng chi tiết nên bị lặp; `COUNT(DISTINCT cot)` đếm mỗi giá trị một lần. `SUM` trên nhóm không có dòng nối được cho NULL; `COALESCE(x, 0)` đổi thành 0. Ví dụ số lớp khác nhau và tổng số tiết của mỗi giáo viên: `SELECT gv.MaGV, COUNT(DISTINCT pc.MaLop), COALESCE(SUM(pc.SoTiet), 0) FROM GiaoVien gv LEFT JOIN PhanCong pc ON pc.MaGV = gv.MaGV GROUP BY gv.MaGV;`\nEm thử xem điều kiện 'Da giao' của em có làm mất dòng sản phẩm nào không?"
+ }
+]

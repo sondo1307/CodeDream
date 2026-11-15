@@ -11,6 +11,11 @@ public sealed class Phien
     public int SoLanGoiYThem { get; set; }
     public string? MaBaiNop { get; set; }
     public DateTimeOffset? LanGoiYThemCuoi { get; set; }
+    // Nút "Gợi ý" (soạn sẵn): bậc giữ qua các lần sửa code, chỉ reset khi đổi loại lỗi.
+    public int SoLanSoanSan { get; set; }
+    public string? LoaiLoiSoanSan { get; set; }
+    public string? MaCodeSoanSan { get; set; }
+    public DateTimeOffset? LanSoanSanCuoi { get; set; }
     public Lock Khoa { get; } = new();
 }
 

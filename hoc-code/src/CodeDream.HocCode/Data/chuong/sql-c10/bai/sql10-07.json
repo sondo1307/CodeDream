@@ -1,0 +1,20 @@
+{
+ "id": "sql10-07",
+ "tieuDe": "Gộp nhóm sách Rẻ và Đắt",
+ "moTaNgan": "Thư viện làm bảng giới thiệu hai nhóm sách: nhóm Re (giá dưới 50.000 đồng) và nhóm Dat (giá từ 100.000 đồng…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện làm bảng giới thiệu hai nhóm sách: nhóm **Re** (giá dưới 50.000 đồng) và nhóm **Dat** (giá từ 100.000 đồng trở lên). Hai nhóm cần nằm chung một bảng, có cột nhãn cho biết sách thuộc nhóm nào.\n\n### Yêu cầu\n- Nhóm `Re`: sách có `Gia < 50000`. Nhóm `Dat`: sách có `Gia >= 100000`. Sách ở giữa hai mức hoặc chưa có giá (NULL) không lấy.\n- Dùng `UNION` (hoặc `UNION ALL`) để nối kết quả của hai câu `SELECT`.\n- In ra 4 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`, `Nhom` (giá trị `'Re'` hoặc `'Dat'`, đúng chính tả như vậy).\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nHai câu `SELECT` nối bằng `UNION` phải có **cùng số cột**. Cột nhãn chỉ là một hằng chuỗi: `SELECT ..., 'Re' AS Nhom FROM ...`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tGia\tNhom\nS01\tDe Men phieu luu ky\t45000.00\tRe\nS05\tDoraemon tap 1\t18000.00\tRe\nS02\tTay Du Ky\t120000.00\tDat\nS03\tVu tru trong vo hat de\t150000.00\tDat\nS04\tLuoc su thoi gian\t135000.00\tDat"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 2,
+ "maGoc": "SQL10-07",
+ "soSanh": "bang"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "sql11-02",
+ "tieuDe": "1–1: mỗi độc giả một thẻ thư viện",
+ "moTaNgan": "Thư viện bắt đầu phát thẻ thư viện. Mỗi thẻ cấp cho đúng một độc giả, và mỗi độc giả có nhiều nhất một thẻ …",
+ "nhomTuoi": "",
+ "deBai": "Thư viện bắt đầu phát **thẻ thư viện**. Mỗi thẻ cấp cho **đúng một** độc giả, và mỗi độc giả có **nhiều nhất một** thẻ (độc giả mới có thể chưa được cấp thẻ). Đây là liên kết **1–1**: phía Thẻ tham gia toàn bộ, phía Độc giả tham gia bán phần. Bảng `DocGia` đã có sẵn trong CSDL.\n\n### Yêu cầu\nTạo bảng `TheThuVien`:\n\n| Cột | Kiểu | Ràng buộc |\n|---|---|---|\n| MaThe | VARCHAR(10) | khoá chính |\n| MaDG | INT | khoá ngoại tham chiếu `DocGia(MaDG)`; bắt buộc có; **không hai thẻ nào cùng một độc giả** |\n| NgayCap | DATE | cho phép NULL |\n\nKhông sửa bảng `DocGia`, không thêm CHECK hay DEFAULT.\n\nMáy chấm đọc `information_schema` sau khi chạy lệnh của em: với mỗi cột của `TheThuVien` là tên, kiểu dữ liệu, cho phép NULL hay không, loại khoá (`PRI` khoá chính / `UNI` duy nhất); và danh sách khoá ngoại (cột nào tham chiếu bảng.cột nào). Độ dài VARCHAR và tên ràng buộc không bị chấm.\n\n### Gợi ý\nKhoá ngoại bình thường cho phép nhiều dòng trỏ về cùng một độc giả (đó là 1–N). Muốn \"nhiều nhất một\", thêm `UNIQUE` cho cột khoá ngoại.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT 'cot' AS loai, LOWER(TABLE_NAME) AS bang, LOWER(COLUMN_NAME) AS ten, DATA_TYPE AS a, IS_NULLABLE AS b, CASE COLUMN_KEY WHEN 'PRI' THEN 'PRI' WHEN 'UNI' THEN 'UNI' ELSE '' END AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) IN ('thethuvien') UNION ALL SELECT 'khoa_ngoai', LOWER(k.TABLE_NAME), LOWER(k.COLUMN_NAME), LOWER(k.REFERENCED_TABLE_NAME), LOWER(k.REFERENCED_COLUMN_NAME), '' FROM information_schema.KEY_COLUMN_USAGE k JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA = k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME = k.CONSTRAINT_NAME AND r.TABLE_NAME = k.TABLE_NAME WHERE k.TABLE_SCHEMA = DATABASE() AND k.REFERENCED_TABLE_NAME IS NOT NULL AND LOWER(k.TABLE_NAME) IN ('thethuvien') ORDER BY loai, bang, ten",
+   "mongDoi": "loai\tbang\tten\ta\tb\tc\ncot\tthethuvien\tmadg\tint\tNO\tUNI\ncot\tthethuvien\tmathe\tvarchar\tNO\tPRI\ncot\tthethuvien\tngaycap\tdate\tYES\t\nkhoa_ngoai\tthethuvien\tmadg\tdocgia\tmadg\t"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 2,
+ "maGoc": "SQL11-02",
+ "soSanh": "bang"
+}

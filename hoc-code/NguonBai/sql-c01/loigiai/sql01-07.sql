@@ -1,0 +1,8 @@
+CREATE TABLE DatTruoc (
+    MaDat INT PRIMARY KEY,
+    MaDG INT NOT NULL,
+    MaSach VARCHAR(10) NOT NULL,
+    NgayDat DATE NOT NULL,
+    FOREIGN KEY (MaDG) REFERENCES DocGia(MaDG),
+    FOREIGN KEY (MaSach) REFERENCES Sach(MaSach)
+);

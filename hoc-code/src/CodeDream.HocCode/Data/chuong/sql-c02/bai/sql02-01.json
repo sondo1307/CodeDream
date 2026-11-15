@@ -1,0 +1,20 @@
+{
+ "id": "sql02-01",
+ "tieuDe": "Thêm một thể loại mới",
+ "moTaNgan": "Thư viện vừa nhận một tủ truyện tranh và muốn mở thêm một thể loại mới cho tủ này.",
+ "nhomTuoi": "",
+ "deBai": "Thư viện vừa nhận một tủ truyện tranh và muốn mở thêm một thể loại mới cho tủ này.\n\n### Yêu cầu\nViết lệnh `INSERT` thêm vào bảng `TheLoai` một dòng: mã thể loại `MaTL` = **9**, tên thể loại `TenTL` = **'Truyen tranh'**.\n\nMáy chấm sẽ xem toàn bộ bảng `TheLoai` (sắp theo `MaTL`) sau khi chạy lệnh của em.\n\n### Gợi ý\nCú pháp: `INSERT INTO TenBang (cot1, cot2) VALUES (giatri1, giatri2);`. Chuỗi đặt trong dấu nháy đơn `' '`, số thì không cần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT MaTL, TenTL FROM TheLoai ORDER BY MaTL",
+   "mongDoi": "MaTL\tTenTL\n1\tVan hoc\n2\tKhoa hoc\n3\tThieu nhi\n4\tLich su\n9\tTruyen tranh"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "SQL02-01",
+ "soSanh": "bang-thu-tu"
+}

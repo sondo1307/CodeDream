@@ -1,0 +1,15 @@
+{
+  "id": "sql03-02",
+  "chuong": "sql-c03",
+  "thuTu": 2,
+  "tieuDe": "Chỉ lấy vài cột",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Bạn trực thư viện cần in một tờ danh sách sách thật gọn để dán ở quầy: chỉ cần **tên sách, tác giả và giá**, không cần các thông tin khác.\n\n### Yêu cầu\nVới **mọi** cuốn sách trong bảng `Sach`, in ra 3 cột theo thứ tự: `TenSach`, `TacGia`, `Gia`.\n\nKhông lọc dòng nào, không bỏ dòng trùng. Thứ tự dòng không quan trọng.\n\n### Gợi ý\nĐây là **phép chiếu**: chỉ giữ lại những cột cần xem bằng cách liệt kê tên cột sau `SELECT`, ngăn cách bởi dấu phẩy.",
+  "ghiChu": "Câu 2 phần Luyện tập A. Lỗi DISTINCT chỉ bị bắt nếu có 2 sách trùng cả (TenSach, TacGia, Gia) — xem kết quả thử bên dưới. Lời giải sai đã thử: (1) sai thứ tự cột (TacGia trước TenSach) → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (2) dùng SELECT * → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (3) thêm DISTINCT → bị bắt ở: KHÔNG bản nào. Người duyệt thử thêm: lọc Gia IS NOT NULL → an2; lọc TacGia IS NOT NULL → an1, an2, an3; đổi thứ tự cột → mọi bản. DISTINCT vẫn không bị bắt (không có bộ trùng)."
+}

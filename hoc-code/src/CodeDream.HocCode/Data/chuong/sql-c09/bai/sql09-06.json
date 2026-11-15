@@ -1,0 +1,20 @@
+{
+ "id": "sql09-06",
+ "tieuDe": "Trả đúng hạn hay trễ hạn?",
+ "moTaNgan": "Thư viện quy định mượn tối đa 14 ngày. Với mỗi phiếu đã trả, hãy ghi nhận bạn đọc trả đúng hạn hay trễ hạn.",
+ "nhomTuoi": "",
+ "deBai": "Thư viện quy định mượn tối đa **14 ngày**. Với mỗi phiếu **đã trả**, hãy ghi nhận bạn đọc trả đúng hạn hay trễ hạn.\n\n### Yêu cầu\n- Chỉ xét các phiếu đã trả (`NgayTra` khác NULL).\n- Số ngày mượn = số ngày từ `NgayMuon` đến `NgayTra`.\n- Kết quả là `'Tre han'` nếu số ngày mượn **lớn hơn 14**, ngược lại là `'Dung han'` (trả đúng 14 ngày vẫn là đúng hạn). Viết đúng chính tả không dấu như trên.\n- In ra 3 cột: `MaPhieu`, số ngày mượn, kết quả.\n- Sắp xếp theo `MaPhieu` tăng dần.\n\n### Gợi ý\nKết hợp `DATEDIFF` với `CASE WHEN ... THEN ... ELSE ... END` (hoặc `IF`) đã học ở chương trước.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaPhieu\tSoNgay\tKetQua\n101\t9\tDung han\n102\t12\tDung han\n104\t7\tDung han"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 2,
+ "maGoc": "SQL09-06",
+ "soSanh": "bang-thu-tu"
+}

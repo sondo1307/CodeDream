@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một học sinh **chỉ có điểm học kỳ 2**, và một học sinh **chưa có điểm nào**: hai bạn có mặt trong kết quả của em với xếp loại `Chua co diem` không? Còn bạn có điểm trung bình đúng 6.50 hay 8.00 thì được xếp loại gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **chỗ đặt điều kiện học kỳ**: lọc `HocKy = 1` ở `WHERE` sau khi nối trái sẽ loại mất học sinh không có điểm học kỳ 1. Em cũng soát lại: `CASE` có xét NULL trước tiên chưa, có so bằng điểm **đã làm tròn** với `>=` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với nối trái, điều kiện đặt trong `ON` chỉ lọc dòng bên phải, còn đặt ở `WHERE` sẽ lọc luôn dòng bên trái. Ví dụ liệt kê mọi phòng ban và số dự án năm 2024 (phòng không có vẫn hiện): `SELECT pb.MaPB, COUNT(da.MaDA) FROM PhongBan pb LEFT JOIN DuAn da ON da.MaPB = pb.MaPB AND da.Nam = 2024 GROUP BY pb.MaPB;`\nĐiều kiện học kỳ của em đang nằm ở đâu?"
+ }
+]

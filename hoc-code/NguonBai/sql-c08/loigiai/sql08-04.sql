@@ -1,0 +1,3 @@
+SELECT MaHS, HoTen, SUBSTRING_INDEX(HoTen, ' ', -1) AS Ten
+FROM HocSinh
+ORDER BY Ten, MaHS;

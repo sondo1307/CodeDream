@@ -1,0 +1,15 @@
+{
+  "id": "sql14-14",
+  "chuong": "sql-c14",
+  "thuTu": 14,
+  "tieuDe": "Chuỗi ngày mượn sách dài nhất",
+  "doKho": 5,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn tìm **đợt cao điểm** dài nhất: chuỗi những ngày **liên tiếp** (theo lịch) mà ngày nào cũng có ít nhất một phiếu mượn.\n\n### Yêu cầu\nMột **chuỗi** là một nhóm ngày liên tiếp (vd. 2025-09-30, 2025-10-01, 2025-10-02) mà ngày nào cũng có phiếu mượn (theo `NgayMuon`), còn ngày ngay trước và ngay sau chuỗi không có phiếu nào. Một ngày có phiếu đứng riêng lẻ là chuỗi dài 1 ngày.\n\nTìm (các) chuỗi có **số ngày nhiều nhất**; nếu nhiều chuỗi cùng dài nhất thì in **tất cả**. Mỗi chuỗi in 4 cột theo thứ tự:\n- `NgayDau`, `NgayCuoi`: ngày đầu và ngày cuối của chuỗi.\n- `SoNgay`: số ngày của chuỗi.\n- `SoPhieu`: tổng số phiếu mượn trong các ngày của chuỗi.\n\nSắp xếp theo `NgayDau` tăng dần.\n\nLưu ý: một ngày có thể có **nhiều** phiếu mượn.",
+  "ghiChu": "Gaps and islands theo ngày, lấy mọi chuỗi dài nhất (5 sao). Ví dụ công khai yếu: 4 phiếu ở 4 ngày rời nhau → kết quả là 4 chuỗi dài 1 ngày (đồng hạng). Ẩn: an1 1 chuỗi 3 ngày, an2 2 chuỗi đồng dài 6 ngày, an3 1 chuỗi 8 ngày; nhiều ngày có nhiều phiếu. Sai đã thử: ROW_NUMBER trên từng phiếu (không gộp ngày trước) → an2, an3 bắt; ORDER BY SoNgay DESC LIMIT 1 → công khai, an2 bắt; dùng DAYOFYEAR - ROW_NUMBER → lỗi BIGINT UNSIGNED trên an1–an3 (và sai khi chuỗi vắt qua năm). Người duyệt thử thêm: SoPhieu = số ngày → an2, an3 bắt; SoPhieu đếm dòng ChiTietMuon → mọi bản bắt; ORDER BY SoNgay DESC LIMIT 2 → công khai, an1, an3 bắt."
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: có bạn **cùng CLB** mượn sách đúng giờ đó nhưng ở **ngày khác** không? Có bạn mượn ngay **trước** T0 không? Và bạn khác CLB mượn trong khung đó có lọt vào kết quả của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **điều kiện khoảng thời gian**: phải là **sau** T0 và không quá T0 + 15 phút, so cả ngày lẫn giờ (không chỉ phần giờ, không lấy cả hai phía của T0). Điều kiện CLB phải so với `DongPhucCLB` lấy từ camera, không gõ tay tên CLB. Em kiểm tra cả chuỗi nối `MuonSach` → `TheThuVien` → `HocSinh` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`TIME()` chỉ giữ phần giờ, bỏ mất ngày, nên hai thời điểm khác ngày vẫn có thể \"bằng nhau\". Ví dụ: `SELECT TIME('2025-03-02 08:00:00') = TIME('2025-03-09 08:00:00'); -- ra 1`\nSo trực tiếp hai giá trị `DATETIME` thì xét cả ngày. Em thử in thêm `DATE(ThoiGianMuon)` trong kết quả xem có lượt nào khác ngày T0 không?"
+ }
+]

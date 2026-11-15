@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một khách **chưa trả đồng nào**: khách đó có còn trong kết quả của em không? Còn một khách có 3 dòng chi tiết đơn và 2 lần thanh toán, `DuNo` của em có bị lệch vì số tiền trả bị cộng nhiều lần không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **cách ghép tổng mua với tổng trả**. Nối chung đơn, chi tiết và thanh toán rồi mới `SUM` sẽ nhân bản các khoản trả; còn nối **INNER** với tổng thanh toán thì mất khách chưa trả. Kiểm tra thêm: chỉ tính đơn `'Da giao'` chưa, và thứ tự 6 cột đã đúng đề chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Nối một bảng cha với **hai** bảng con cùng lúc sẽ tạo mọi cặp dòng con. Ví dụ lớp có 3 học sinh và 2 giáo viên được phân công: `SELECT l.MaLop, COUNT(*) FROM Lop l JOIN HocSinh h ON h.MaLop = l.MaLop JOIN PhanCong p ON p.MaLop = l.MaLop GROUP BY l.MaLop;`\nKết quả là 6 chứ không phải 3. Cách tránh: gộp riêng từng bảng con trước rồi mới nối, và bên có thể không có dòng thì không được làm mất dòng, NULL phải thành 0. Em kiểm tra câu lệnh của em theo hai ý đó xem?"
+ }
+]

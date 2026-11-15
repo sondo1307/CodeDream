@@ -1,0 +1,15 @@
+{
+  "id": "sql03-13",
+  "chuong": "sql-c03",
+  "thuTu": 13,
+  "tieuDe": "Nhân viên kinh doanh hai miền",
+  "doKho": 3,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Phó giám đốc kinh doanh muốn chọn người đi tập huấn: phải là **nhân viên kinh doanh** (`ChucVu = 'Nhan vien kinh doanh'`), làm ở văn phòng **Hà Nội hoặc TP Hồ Chí Minh** (`MaVP` là `'HN'` hoặc `'HCM'`), và có lương **từ 12 000 000 trở lên**.\n\n### Yêu cầu\nIn ra 4 cột theo thứ tự: `MaNV`, `HoTen`, `MaVP`, `Luong`.\n\nSắp xếp theo `Luong` giảm dần; cùng lương thì theo `HoTen` tăng dần (A → Z); nếu trùng cả họ tên thì theo `MaNV` tăng dần.\n\n### Gợi ý\n`AND` được máy ưu tiên tính trước `OR`. Khi trộn hai loại này trong một điều kiện, hãy dùng dấu ngoặc `( )` để nhóm cho đúng ý. Giá trị chuỗi phải đặt trong dấu nháy đơn.",
+  "ghiChu": "Thứ tự ưu tiên AND/OR và dấu ngoặc (lỗi hay gặp số 4 của giáo án). Kiểu BTVN classicmodels (employees). Học sinh dùng IN (...) vẫn đúng. Tiêu chí phụ là HoTen (không phải MaNV) vì thứ tự MaNV trùng thứ tự vật lý nên lỗi quên tiêu chí phụ sẽ không bị bắt; MaNV là tiêu chí thứ ba chỉ để bảo đảm xác định (an3 có 2 \"Pham Bao Linh\" nhưng khác văn phòng/lương, nên trong kết quả không bản nào trùng (Luong, HoTen); thiếu MaNV vẫn DUNG). Lời giải sai đã thử: (1) thiếu ngoặc quanh OR → bị bắt ở: cuahang, cuahang_an1, cuahang_an2, cuahang_an3; (2) quên điều kiện chức vụ → bị bắt ở: cuahang, cuahang_an1, cuahang_an2, cuahang_an3; (3) Luong > 12000000 → bị bắt ở: cuahang; (4) quên tiêu chí phụ HoTen (chỉ ORDER BY Luong DESC) → bị bắt ở: cuahang_an1, cuahang_an3; (5) tiêu chí phụ MaNV thay vì HoTen → bị bắt ở: cuahang_an1, cuahang_an3. Người duyệt thử thêm: (6) thay chức vụ bằng ChucVu <> 'Giam doc' → bị bắt ở mọi bản; (7) MaVP <> 'DN' → bị bắt ở mọi bản; (8) HoTen DESC → an1, an3."
+}

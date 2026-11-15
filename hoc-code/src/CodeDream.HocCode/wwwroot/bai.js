@@ -1,5 +1,7 @@
 import { escapeHtml, markdown, layJson, hienTrangThai, hienNguoiDung, layToi, thoiGian, TEN_TRANG_THAI } from "./app.js";
 import { taoTrinhSoan } from "./trinh-soan.js";
+import { datCauTrucSql } from "./goi-y-sql.js";
+import { docDauVaoSql, khopBang, bangHtml, csdlHtml } from "./sql-xem.js";
 
 const $ = id => document.getElementById(id);
 const luu = {
@@ -41,15 +43,37 @@ $("chon-bai").onchange = e => { location.href = `bai.html?id=${encodeURIComponen
 }
 
 // ---------- Đề bài ----------
+// Bài SQL: chương chỉ có code mẫu SQL. Ví dụ hiện CSDL dùng để chạy và bảng kết quả mong đợi thay cho đầu vào/đầu ra chữ.
+const laBaiSql = !!bai.codeMau.sql;
 const viDu = bai.soTestAn > 0 ? bai.tests : bai.tests.slice(0, 2);
 $("de-bai").innerHTML = `<h1>${bai.thuTu ? bai.thuTu + ". " : ""}${escapeHtml(bai.tieuDe)}<span id="dau-tich" class="dau-tich" title="Đã hoàn thành" hidden>✓</span></h1>` +
   (bai.maGoc ? `<p class="phu">Mã bài ${escapeHtml(bai.maGoc)}${bai.doKho ? ` · <span class="sao">${"★".repeat(bai.doKho)}</span>` : ""}` +
-    `${bai.soTestAn ? ` · nộp bài chấm thêm ${bai.soTestAn} test ẩn` : ""}${bai.coKiemTra ? " · nhiều đáp án đúng" : ""}</p>` : "") +
+    `${bai.soTestAn ? ` · nộp bài chấm thêm ${bai.soTestAn} test ẩn${laBaiSql ? " (CSDL khác, cùng cấu trúc)" : ""}` : ""}${bai.coKiemTra ? " · nhiều đáp án đúng" : ""}</p>` : "") +
   markdown(bai.deBai) +
+  (laBaiSql ? `<div id="csdl-de"></div>` + viDu.map((t, i) => {
+    const v = docDauVaoSql(t.dauVao);
+    return `<div class="vi-du"><div><b>Ví dụ ${i + 1}</b> · chạy trên CSDL <code>${escapeHtml(v.csdl)}</code></div>
+      ${v.kiemTra ? `<div class="phu">Chạy xong lệnh của em, máy chấm xem kết quả bằng câu:</div><pre>${escapeHtml(v.kiemTra)}</pre>` : ""}
+      <div><b>Kết quả mong đợi</b>${bai.soSanh === "bang" ? ` <span class="phu">(thứ tự các dòng không quan trọng)</span>` : ""}</div>${bangHtml(t.mongDoi)}</div>`;
+  }).join("") :
   viDu.map((t, i) => `
     <div class="vi-du"><div><b>Ví dụ ${i + 1}</b></div>
       <div><b>Đầu vào:</b><pre>${escapeHtml(t.dauVao)}</pre></div>
-      <div><b>Đầu ra:</b><pre>${escapeHtml(t.mongDoi)}</pre></div></div>`).join("");
+      <div><b>Đầu ra:</b><pre>${escapeHtml(t.mongDoi)}</pre></div></div>`).join(""));
+
+async function veCsdl() {
+  const ten = [...new Set(bai.tests.map(t => docDauVaoSql(t.dauVao).csdl).filter(Boolean))];
+  const ds = [];
+  for (const c of ten) { try { ds.push(await layJson(`/api/sql/csdl/${encodeURIComponent(c)}`)); } catch (e) { ds.push({ ten: c, loi: e.message }); } }
+  datCauTrucSql(ds.flatMap(d => d.bang ?? []));
+  $("csdl-de").innerHTML = ds.map(csdlHtml).join("");
+}
+if (laBaiSql) veCsdl();
+// Tab "Kiến thức": tóm tắt kiến thức của chương (nếu chương có).
+{
+  const ch = dsChuong.find(c => c.id === bai.chuong);
+  if (ch?.gioiThieu) { $("tab-kien-thuc").hidden = false; $("kien-thuc").innerHTML = `<h1>📘 ${escapeHtml(ch.ten)}</h1>` + markdown(ch.gioiThieu); }
+}
 
 // ---------- Tab ----------
 function ganTab(nhom) {
@@ -69,7 +93,7 @@ const chonTabChat = ganTab("chat");
 // ---------- Ngôn ngữ + trình soạn code ----------
 const theoId = Object.fromEntries(dsNgonNgu.map(n => [n.id, n]));
 let ngonNgu = luu.doc("ngon-ngu") ?? "python";
-if (!theoId[ngonNgu]?.coSan || !bai.codeMau[ngonNgu]) ngonNgu = "python";
+if (!theoId[ngonNgu]?.coSan || !bai.codeMau[ngonNgu]) ngonNgu = bai.codeMau.python ? "python" : Object.keys(bai.codeMau)[0] ?? "python";
 
 $("chon-ngon-ngu").innerHTML = dsNgonNgu
   .filter(n => bai.codeMau[n.id])
@@ -88,7 +112,7 @@ $("chon-ngon-ngu").onchange = e => {
   luu.ghi("ngon-ngu", ngonNgu);
   editor.setOption("mode", ngonNgu);
   editor.setValue(luu.doc(khoaCode()) ?? codeBanDau());
-  ketQuaCham = "chưa chạy"; thongBaoLoi = null;
+  ketQuaCham = "chưa chạy"; thongBaoLoi = null; testsCham = []; ketQuaMoiNhat = "chưa chạy"; loiMoiNhat = null;
   capNhatNutHoi();
 };
 $("nut-lam-lai").onclick = () => {
@@ -106,7 +130,14 @@ function veChipTest() {
   const c = cacCa[caChon];
   $("o-dau-vao").value = c.dauVao;
   $("khung-mong-doi").hidden = c.mongDoi === null;
-  $("o-mong-doi").textContent = c.mongDoi ?? "";
+  if (laBaiSql) { $("o-mong-doi").innerHTML = c.mongDoi === null ? "" : bangHtml(c.mongDoi); $("them-ca").style.display = "none"; }
+  else $("o-mong-doi").textContent = c.mongDoi ?? "";
+}
+if (laBaiSql) {
+  // Bài SQL: "đầu vào" là CSDL máy chấm dùng, không phải chữ em gõ.
+  $("o-dau-vao").readOnly = true;
+  $("o-dau-vao").previousElementSibling.textContent = "CSDL dùng để chạy";
+  $("o-mong-doi").replaceWith(Object.assign(document.createElement("div"), { id: "o-mong-doi" }));
 }
 $("o-dau-vao").oninput = e => { cacCa[caChon].dauVao = e.target.value; };
 veChipTest();
@@ -153,7 +184,7 @@ async function chayNhieu(code, dsVao) {
     }
     return kq;
   }
-  $("trang-thai-chay").textContent = "Đang biên dịch và chạy…";
+  $("trang-thai-chay").textContent = ngonNgu === "sql" ? "Đang chạy SQL…" : "Đang biên dịch và chạy…";
   return layJson("/api/chay", {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ngonNgu, code, dauVao: dsVao }),
@@ -162,6 +193,7 @@ async function chayNhieu(code, dsVao) {
 
 // So như máy chủ (ChamBai.Khop): từng từ; "so-thuc" cho phép lệch ≤ 1e-6.
 function khop(ra, mong, soSanh) {
+  if (soSanh === "bang" || soSanh === "bang-thu-tu") return khopBang(ra, mong, soSanh === "bang-thu-tu");
   if (soSanh === "dong") {
     const d = s => String(s ?? "").replace(/\r\n/g, "\n").split("\n").map(x => x.trimEnd()).join("\n").replace(/\n+$/, "");
     return d(ra) === d(mong);
@@ -179,6 +211,14 @@ const TEN_KET_QUA = { AC: "Đúng hết", WA: "Sai đáp án", CE: "Lỗi biên 
 
 // Kết quả chấm gần nhất: gửi cho Robo làm ngữ cảnh.
 let ketQuaCham = "chưa chạy", thongBaoLoi = null;
+// Các test của lần chạy/nộp đó: gửi kèm khi hỏi thầy cô để thầy cô thấy đầu vào, đáp án và đầu ra của em.
+// Luôn là lần chạy MỚI NHẤT (kể cả khi đúng hết), khác ketQuaCham vốn giữ lần sai gần nhất cho Robo.
+let testsCham = [], ketQuaMoiNhat = "chưa chạy", loiMoiNhat = null;
+const ganTestsCham = (ds, th) => {
+  ketQuaMoiNhat = th.text; loiMoiNhat = th.loi;
+  testsCham = ds.map(c => ({ ten: c.ten ?? "", dauVao: c.dauVao ?? null, mongDoi: c.mongDoi ?? null, dauRa: c.dauRa ?? null,
+    loai: c.loai ?? "", thongBaoLoi: c.thongBaoLoi ?? null, an: !!c.an }));
+};
 
 function chamKetQua(ca, kq) {
   // CE: một kết quả dùng cho mọi ca.
@@ -214,9 +254,13 @@ function veKetQua(dsCham, laNop, thMayChu = null) {
         <span class="cham ${x.loai === "AC" ? "dat" : x.loai === "OK" ? "" : "truot"}"></span>${escapeHtml(x.ten)}</button>`).join("")}</div>
       ${c.an && c.dauVao == null ? `<p class="phu">Đây là test ẩn: em không xem được đầu vào và đáp án.</p>` : `
       ${c.an && [c.dauVao, c.dauRa, c.mongDoi].some(x => String(x ?? "").endsWith("...")) ? `<p class="phu">Test lớn nên chỉ hiện phần đầu, giống trang chấm của oj.codedream.</p>` : ""}
+      ${laBaiSql ? `
+      <div class="nhan-o">CSDL</div><pre class="o-xem">${escapeHtml(c.dauVao)}</pre>
+      <div class="nhan-o">Kết quả của em</div>${c.loai === "CE" || c.loai === "RE" || c.loai === "TLE" ? `<p class="phu">(không có)</p>` : bangHtml(c.dauRa, c.mongDoi, bai.soSanh === "bang-thu-tu")}
+      ${c.mongDoi !== null ? `<div class="nhan-o">Mong đợi${bai.soSanh === "bang" ? ` <span class="phu">(thứ tự dòng không quan trọng)</span>` : ""}</div>${bangHtml(c.mongDoi, c.loai === "WA" ? c.dauRa : null, bai.soSanh === "bang-thu-tu")}` : ""}` : `
       <div class="nhan-o">Đầu vào</div><pre class="o-xem">${escapeHtml(c.dauVao)}</pre>
       <div class="nhan-o">Đầu ra của em</div><pre class="o-xem">${escapeHtml(c.dauRa || "(không in gì)")}</pre>
-      ${c.mongDoi !== null ? `<div class="nhan-o">Mong đợi</div><pre class="o-xem">${escapeHtml(c.mongDoi)}</pre>` : ""}`}
+      ${c.mongDoi !== null ? `<div class="nhan-o">Mong đợi</div><pre class="o-xem">${escapeHtml(c.mongDoi)}</pre>` : ""}`}`}
       ${c.thongBaoLoi ? `<div class="nhan-o">Thông báo lỗi</div><pre class="o-xem loi">${escapeHtml(c.thongBaoLoi)}</pre>` : ""}`}`;
     $("ket-qua").querySelectorAll("[data-i]").forEach(b => b.onclick = () => { chon = +b.dataset.i; ve(); });
   };
@@ -237,7 +281,7 @@ async function nopMayChu() {
     const dsCham = kq.tests.map(t => ({ ...t, mongDoi: t.mongDoi ?? null }));
     const th = { loai: kq.tomTat.loai, text: kq.tomTat.text, loi: kq.tomTat.loi };
     const { ms } = veKetQua(dsCham, true, th);
-    ketQuaCham = th.text; thongBaoLoi = th.loi;
+    ketQuaCham = th.text; thongBaoLoi = th.loi; ganTestsCham(dsCham, th);
     capNhatNutHoi();
     ghiBaiNop(th.loai);
   } catch (e) {
@@ -256,6 +300,7 @@ async function chayVaCham(ca, laNop) {
     const dsCham = chamKetQua(ca, kq);
     const { th, ms } = veKetQua(dsCham, laNop);
     if (th.loai !== "AC" || laNop) { ketQuaCham = th.text; thongBaoLoi = th.loi; }
+    ganTestsCham(dsCham, th);
     capNhatNutHoi();
   } catch (e) {
     $("ket-qua").innerHTML = `<pre class="o-xem loi">${escapeHtml(e.message)}</pre>`;
@@ -352,28 +397,28 @@ function themTin(loai, html) {
   dong.scrollTop = dong.scrollHeight;
   return d;
 }
-themTin("robo", markdown("Chào em! Em chọn ngôn ngữ, viết code rồi bấm **Nộp bài**. Nếu chưa đúng, bấm **Vì sao em sai?** để Robo gợi ý nhé."));
+themTin("robo", markdown(laBaiSql ? "Chào em! Em xem **Cơ sở dữ liệu** trong đề, viết câu lệnh MySQL rồi bấm ▶ **Chạy** để so với ví dụ, xong thì **Nộp bài** để chấm thêm trên các CSDL ẩn. Nếu chưa đúng, bấm **Gợi ý** để xem gợi ý của thầy cô, hoặc **Phân tích lỗi sai** để Robo đọc câu lệnh của em nhé." : "Chào em! Em chọn ngôn ngữ, viết code rồi bấm **Nộp bài**. Nếu chưa đúng, bấm **Gợi ý** để xem gợi ý của thầy cô, hoặc **Phân tích lỗi sai** để Robo đọc code của em nhé."));
 
-// Chống bấm liên tục: "Vì sao em sai?" chỉ mở sau khi đã chạy code;
-// "Gợi ý thêm" phải sửa code hoặc chờ GIAY_CHO giây (server cũng kiểm tra lại).
+// Chống bấm liên tục: hai nút chỉ mở sau khi đã chạy code;
+// "Gợi ý" phải sửa code hoặc chờ GIAY_CHO giây mới lên bậc tiếp (server cũng kiểm tra lại).
 const GIAY_CHO = 20;
 let lanGoiYCuoi = 0, codeLucGoiY = null;
 function capNhatNutHoi() {
   const daChay = ketQuaCham !== "chưa chạy";
-  $("nut-vi-sao").disabled = !daChay;
-  $("nut-vi-sao").title = daChay ? "" : "Em bấm ▶ Chạy hoặc ☁ Nộp bài trước đã nhé";
+  $("nut-phan-tich").disabled = !daChay;
+  $("nut-phan-tich").title = daChay ? "Robo đọc code của em và chỉ ra chỗ sai" : "Em bấm ▶ Chạy hoặc ☁ Nộp bài trước đã nhé";
   const conLai = Math.ceil(GIAY_CHO - (Date.now() - lanGoiYCuoi) / 1000);
   const daSua = codeLucGoiY === null || editor.getValue() !== codeLucGoiY;
   const cho = !daSua && conLai > 0;
   $("nut-goi-y").disabled = !daChay || cho;
-  $("nut-goi-y").textContent = cho ? `Gợi ý thêm (${conLai}s)` : "Gợi ý thêm";
-  $("nut-goi-y").title = !daChay ? "Em chạy code trước đã nhé" : cho ? "Em thử sửa code theo gợi ý trước, hoặc chờ một chút" : "";
+  $("nut-goi-y").textContent = cho ? `Gợi ý (${conLai}s)` : "Gợi ý";
+  $("nut-goi-y").title = !daChay ? "Em chạy code trước đã nhé" : cho ? "Em thử sửa code theo gợi ý trước, hoặc chờ một chút" : "Gợi ý thầy cô soạn sẵn, mỗi lần bấm rõ hơn một chút";
 }
 setInterval(capNhatNutHoi, 1000);
 capNhatNutHoi();
 
 let dangHoi = false;
-async function hoi(cauHoi, goiYThem = false, tuNutNhanh = false) {
+async function hoi(cauHoi, goiYThem = false, tuNutNhanh = false, phanTich = false) {
   if (dangHoi) return;
   dangHoi = true;
   themTin("hs", escapeHtml(cauHoi));
@@ -385,15 +430,15 @@ async function hoi(cauHoi, goiYThem = false, tuNutNhanh = false) {
     const tl = await layJson("/api/tro-giang/hoi", {
       signal: huy.signal,
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ baiId: bai.id, ngonNgu, code: editor.getValue(), ketQuaCham, thongBaoLoi, cauHoi, goiYThem, tuNutNhanh }),
+      body: JSON.stringify({ baiId: bai.id, ngonNgu, code: editor.getValue(), ketQuaCham, thongBaoLoi, cauHoi, goiYThem, tuNutNhanh, phanTich }),
     });
     cho.remove();
-    if (goiYThem) { lanGoiYCuoi = Date.now(); codeLucGoiY = editor.getValue(); capNhatNutHoi(); }
-    const nhan = [`gợi ý bậc ${tl.bac}`];
+    if (goiYThem && tl.nhaCungCap === "soan-san") { lanGoiYCuoi = Date.now(); codeLucGoiY = editor.getValue(); capNhatNutHoi(); }
+    const nhan = tl.nhaCungCap === "he-thong" ? [] : [phanTich ? "phân tích code" : `gợi ý bậc ${tl.bac}`];
     if (tl.soanSan && tl.nhaCungCap === "soan-san") nhan.push("gợi ý soạn sẵn");
     if (tl.tuBoNho) nhan.push("trả lời đã lưu");
     if (tl.cheDoThu && !tl.soanSan) nhan.push("chế độ thử");
-    const tin = themTin(tl.chuyenGiaoVien ? "he-thong" : "robo", markdown(tl.noiDung) + `<span class="nhan">${nhan.join(" · ")}</span>`);
+    const tin = themTin(tl.chuyenGiaoVien ? "he-thong" : "robo", markdown(tl.noiDung) + (nhan.length ? `<span class="nhan">${nhan.join(" · ")}</span>` : ""));
     if (!tl.chuyenGiaoVien) goiYCuaRobo.push(tl.noiDung);
     else {
       const nut = Object.assign(document.createElement("button"), { className: "nut nho", textContent: "Gửi câu này cho thầy cô" });
@@ -408,8 +453,8 @@ async function hoi(cauHoi, goiYThem = false, tuNutNhanh = false) {
     dangHoi = false;
   }
 }
-$("nut-vi-sao").onclick = () => hoi("Vì sao bài của em chưa đúng?", false, true);
-$("nut-goi-y").onclick = () => hoi("Gợi ý thêm cho em với", true, true);
+$("nut-goi-y").onclick = () => hoi("Cho em xin gợi ý", true, true);
+$("nut-phan-tich").onclick = () => hoi("Robo phân tích giúp em lỗi sai trong code này với", false, false, true);
 $("nut-thay-co").onclick = () => moHoiThayCo("");
 $("form-hoi").onsubmit = e => {
   e.preventDefault();
@@ -481,7 +526,7 @@ function veFormMoi(cauGoiY) {
       ${lop.length > 1 ? `<label>Gửi cho lớp <select class="chon-ngon-ngu" id="tc-lop">${lop.map(l => `<option value="${l.id}">${escapeHtml(l.ten)}</option>`).join("")}</select></label>`
         : lop.length === 1 ? `<p class="trong">Gửi cho thầy cô của 🏫 <b>${escapeHtml(lop[0].ten)}</b>${lop[0].giaoVien ? ` (${escapeHtml(lop[0].giaoVien.hoTen)})` : ""}</p>` : ""}
       <textarea class="o-test" id="tc-noi-dung" rows="5" maxlength="2000" placeholder="Em đang vướng ở đâu? Em đã thử những gì?">${escapeHtml(cauGoiY)}</textarea>
-      <p class="trong">Thầy cô sẽ thấy code ${escapeHtml(theoId[ngonNgu].ten)} hiện tại của em, kết quả chấm gần nhất${goiYCuaRobo.length ? " và các gợi ý Robo đã đưa" : ""}.</p>
+      <p class="trong">Thầy cô sẽ thấy đề bài, code ${escapeHtml(theoId[ngonNgu].ten)} hiện tại của em${testsCham.length ? `, ${testsCham.length} test lần chạy gần nhất (đầu vào, đáp án, đầu ra của em)` : ""}${goiYCuaRobo.length ? " và các gợi ý Robo đã đưa" : ""}.${testsCham.length ? "" : " Em bấm ▶ Chạy hoặc ☁ Nộp bài trước để thầy cô thấy cả kết quả chạy nhé."}</p>
       <button class="nut" type="submit">Gửi thầy cô</button>
     </form>`;
   $("tc-quay").onclick = () => veThayCo({ che: "ds" });
@@ -492,8 +537,8 @@ function veFormMoi(cauGoiY) {
     try {
       const c = await layJson("/api/hoi-thay-co", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ baiId: bai.id, ngonNgu, code: editor.getValue(), ketQuaCham, thongBaoLoi,
-          noiDung: $("tc-noi-dung").value, lopId: $("tc-lop")?.value || null, goiYCuaRobo }),
+        body: JSON.stringify({ baiId: bai.id, ngonNgu, code: editor.getValue(), ketQuaCham: ketQuaMoiNhat, thongBaoLoi: loiMoiNhat,
+          noiDung: $("tc-noi-dung").value, lopId: $("tc-lop")?.value || null, goiYCuaRobo, tests: testsCham }),
       });
       veThayCo({ che: "xem", id: c.id });
     } catch (err) {
@@ -520,7 +565,7 @@ async function veCuocTroChuyen(id) {
       </div>`).join("")}</div>
     <form id="tc-form-tra-loi" class="form-tc">
       <textarea class="o-test" id="tc-tra-loi" rows="2" maxlength="2000" placeholder="Nhắn thầy cô…"></textarea>
-      <label class="trong"><input type="checkbox" id="tc-kem-code"> Gửi kèm code hiện tại</label>
+      <label class="trong"><input type="checkbox" id="tc-kem-code"> Gửi kèm code hiện tại và kết quả chạy gần nhất</label>
       <button class="nut nho" type="submit">Gửi</button>
     </form>`;
   $("tc-tra-loi").value = nhap;
@@ -533,7 +578,9 @@ async function veCuocTroChuyen(id) {
     if (!noiDung) return;
     await layJson(`/api/hoi-thay-co/${encodeURIComponent(id)}/tin-nhan`, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ noiDung, code: $("tc-kem-code").checked ? editor.getValue() : null }),
+      body: JSON.stringify($("tc-kem-code").checked
+        ? { noiDung, code: editor.getValue(), ketQuaCham: ketQuaMoiNhat, thongBaoLoi: loiMoiNhat, tests: testsCham }
+        : { noiDung }),
     }).catch(err => alert(err.message));
     $("tc-tra-loi").value = "";
     veThayCo();

@@ -1,0 +1,20 @@
+{
+ "id": "sql06-10",
+ "tieuDe": "Đắt hơn trung bình dòng của mình",
+ "moTaNgan": "Cửa hàng muốn đánh dấu các sản phẩm \"cao cấp\": sản phẩm có giá bán cao hơn giá bán trung bình của các sản p…",
+ "nhomTuoi": "",
+ "deBai": "Cửa hàng muốn đánh dấu các sản phẩm \"cao cấp\": sản phẩm có giá bán **cao hơn giá bán trung bình của các sản phẩm cùng dòng sản phẩm** với nó (cùng `MaDong`, kể cả chính nó).\n\n### Yêu cầu\n- So sánh `GiaBan` của từng sản phẩm với trung bình `GiaBan` của các sản phẩm có cùng `MaDong` (lớn hơn hẳn, không tính bằng).\n- In ra: `MaSP`, `TenSP`, `MaDong`, `GiaBan`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nĐây là truy vấn con **tương quan**: câu con tính `AVG(GiaBan)` nhưng chỉ trên các sản phẩm có `MaDong` bằng `MaDong` của sản phẩm đang xét ở câu ngoài. Hãy đặt bí danh khác nhau cho bảng `SanPham` ở câu ngoài và câu con.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaSP\tTenSP\tMaDong\tGiaBan\nBG03\tCo tuong go cao cap\t5\t450000.00\nLR02\tBo lap rap Robot Bien Hinh\t4\t350000.00\nMB01\tMay bay Boeing 787 1:200\t2\t950000.00\nTT02\tThuyen buom Mayflower 1:100\t3\t1200000.00\nXM01\tXe Vinfast Lux A 1:18\t1\t690000.00\nXM03\tXe Ferrari F40 1:24\t1\t520000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 10,
+ "doKho": 3,
+ "maGoc": "SQL06-10",
+ "soSanh": "bang"
+}

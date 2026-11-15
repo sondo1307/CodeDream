@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một **môn chưa có điểm học kỳ 1** nào (có thể chỉ có điểm học kỳ 2): môn đó có xuất hiện với `SoHS` = 0 và `SoGioi` = 0 không? Còn một học sinh được **đúng 8.00** điểm có được tính là điểm giỏi không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **vị trí điều kiện `HocKy = 1`**: đặt ở WHERE sau LEFT JOIN sẽ loại luôn môn không có điểm học kỳ 1. Kế đến là **cách đếm** (`COUNT(*)` cho môn không điểm ra 1), cách đếm điểm giỏi với mốc **>=** 8 và làm tròn `ROUND(..., 2)`. Em soát lại ba chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Sau `LEFT JOIN`, nhóm không nối được có một dòng toàn NULL ở bảng phải: `COUNT(cot)` cho 0, `AVG` cho NULL, `SUM(CASE WHEN ... THEN 1 ELSE 0 END)` cho 0. Nhưng điều kiện đặt ở `WHERE` sẽ loại luôn dòng NULL đó. Ví dụ đếm đơn trên 1 triệu của mỗi khách: `SELECT kh.MaKH, SUM(CASE WHEN dh.TongTien > 1000000 THEN 1 ELSE 0 END) FROM KhachHang kh LEFT JOIN DonHang dh ON dh.MaKH = kh.MaKH GROUP BY kh.MaKH;`\nMôn chưa có điểm học kỳ 1 còn dòng nào sau phần lọc của em không?"
+ }
+]

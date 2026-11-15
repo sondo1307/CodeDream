@@ -1,0 +1,15 @@
+{
+  "id": "sql13-12",
+  "chuong": "sql-c13",
+  "thuTu": 12,
+  "tieuDe": "Báo cáo tổng hợp theo văn phòng",
+  "doKho": 4,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Ban giám đốc muốn một bảng tổng hợp cho từng **văn phòng**: có bao nhiêu nhân viên, phụ trách bao nhiêu khách, và mang về bao nhiêu doanh thu. Văn phòng mới mở chưa có ai cũng phải có mặt.\n\n### Yêu cầu\n- `SoNV`: số nhân viên thuộc văn phòng (mọi chức vụ).\n- `SoKH`: số khách hàng có nhân viên phụ trách (`MaNVPhuTrach`) thuộc văn phòng đó. Khách không có nhân viên phụ trách không thuộc văn phòng nào.\n- `DoanhThu`: tổng `SoLuong * DonGia` của các đơn `TrangThai = 'Da giao'` của những khách đó.\n- Văn phòng không có nhân viên/khách/doanh thu thì cột tương ứng là `0`.\n- In ra: `MaVP`, `ThanhPho`, `SoNV`, `SoKH`, `DoanhThu`.\n- Sắp xếp theo `DoanhThu` giảm dần, cùng doanh thu thì theo `MaVP` tăng dần.\n\n### Lưu ý\nNối hết `NhanVien`, `KhachHang`, `DonHang`, `ChiTietDonHang` rồi `COUNT(*)` sẽ đếm lặp. Hãy tính từng cột bằng một truy vấn con riêng, hoặc dùng `COUNT(DISTINCT ...)` đúng chỗ.",
+  "ghiChu": "Báo cáo tổng hợp nhiều cấp, bẫy fan-out. Lời giải mẫu dùng 3 truy vấn con vô hướng. Lời giải sai đã thử: LEFT JOIN cả chuỗi rồi COUNT không DISTINCT (đếm lặp NV/KH; bắt ở cả 4 bản); INNER JOIN NhanVien + lọc TrangThai ở WHERE (mất VP không có NV 'TK'/'CT' và mất khách chỉ có đơn chưa giao; bắt ở cả 4 bản). Cách LEFT JOIN cả chuỗi với COUNT(DISTINCT) và điều kiện TrangThai trong ON là cách đúng khác, đã thử và được chấm đúng."
+}

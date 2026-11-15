@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới số `0987 000 002`: bắt đầu bằng `09` nhưng có dấu cách nên dài 12 ký tự. Và một số `0812345678` dài đúng 10 ký tự nhưng không bắt đầu bằng `09`. Câu lệnh của em có loại cả hai số này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **mẫu trong `LIKE`**: dấu `%` cho phép chuỗi dài bao nhiêu cũng được, nên không giới hạn độ dài. Mẫu cũng phải ràng buộc cả hai điều: bắt đầu bằng `09` **và** tổng đúng 10 ký tự. Em đếm lại: sau `09` mẫu của em cho phép đúng bao nhiêu ký tự?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mỗi `_` thay cho **đúng một** ký tự. Với bảng `SanPham(MaSP, MaVach)`, lấy mã vạch bắt đầu `89` và dài đúng 6 ký tự: `SELECT MaSP, MaVach FROM SanPham WHERE MaVach LIKE '89____';`\n`'89____'` có 2 + 4 = 6 ký tự. Em đếm số `_` mình cần sau `09` để đủ 10?"
+ }
+]

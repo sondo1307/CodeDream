@@ -1,0 +1,3 @@
+SELECT MaDG, HoTen
+FROM DocGia
+WHERE MaDG IN (SELECT MaDG FROM PhieuMuon);

@@ -1,0 +1,20 @@
+{
+ "id": "sql10-11",
+ "tieuDe": "Tháng nào nhiều sinh nhật nhất",
+ "moTaNgan": "Đoàn trường tổ chức tiệc sinh nhật chung mỗi tháng cho cả giáo viên và học sinh. Ban tổ chức muốn biết mỗi …",
+ "nhomTuoi": "",
+ "deBai": "Đoàn trường tổ chức tiệc sinh nhật chung mỗi tháng cho **cả giáo viên và học sinh**. Ban tổ chức muốn biết mỗi tháng có bao nhiêu người sinh nhật, để chỉ tổ chức ở các tháng có từ 2 người trở lên.\n\n### Yêu cầu\n- Gộp tháng sinh (`MONTH(NgaySinh)`) của mọi giáo viên trong `GiaoVien` và mọi học sinh trong `HocSinh` thành một danh sách. Mỗi người tính **một lần**, hai người cùng tháng sinh vẫn là hai người.\n- Đếm số người theo từng tháng, chỉ giữ các tháng có **từ 2 người trở lên**.\n- In ra 2 cột theo thứ tự: `Thang` (1–12), `SoNguoi`.\n- Sắp xếp theo `SoNguoi` giảm dần; cùng số người thì theo `Thang` tăng dần.\n\n### Gợi ý\nGộp hai danh sách bằng `UNION` hay `UNION ALL`? Hãy nghĩ xem điều gì xảy ra với hai người có cùng tháng sinh. Sau đó đặt phép gộp vào một bảng tạm trong `FROM (...) AS t` để đếm.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "Thang\tSoNguoi\n11\t3\n1\t2\n2\t2\n3\t2\n5\t2\n7\t2\n9\t2\n12\t2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 11,
+ "doKho": 4,
+ "maGoc": "SQL10-11",
+ "soSanh": "bang-thu-tu"
+}

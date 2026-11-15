@@ -1,0 +1,20 @@
+{
+ "id": "sql08-07",
+ "tieuDe": "Học sinh dùng email nào?",
+ "moTaNgan": "Nhà trường muốn biết học sinh dùng dịch vụ email nào nhiều nhất. Tên miền là phần sau dấu @ của email, ví d…",
+ "nhomTuoi": "",
+ "deBai": "Nhà trường muốn biết học sinh dùng dịch vụ email nào nhiều nhất. Tên miền là phần **sau dấu @** của email, ví dụ `an.nguyen@gmail.com` có tên miền `gmail.com`.\nLưu ý email có thể viết hoa lẫn thường (`NgocAnh.Nguyen@GMAIL.com`), nên trước khi thống kê hãy đổi tên miền về **chữ thường**.\n\n### Yêu cầu\nChỉ xét học sinh có email (khác NULL). In ra 2 cột theo thứ tự:\n\n- tên miền viết thường (gợi ý bí danh `TenMien`)\n- số học sinh dùng tên miền đó (gợi ý bí danh `SoHocSinh`)\n\nSắp xếp theo số học sinh giảm dần; cùng số học sinh thì theo tên miền tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "TenMien\tSoHocSinh\ngmail.com\t5\noutlook.com\t2\ntruong.edu.vn\t1\nyahoo.com\t1"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 3,
+ "maGoc": "SQL08-07",
+ "soSanh": "bang-thu-tu"
+}

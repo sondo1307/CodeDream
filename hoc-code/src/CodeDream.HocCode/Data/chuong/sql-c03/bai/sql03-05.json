@@ -1,0 +1,20 @@
+{
+ "id": "sql03-05",
+ "tieuDe": "Phiếu mượn chưa trả",
+ "moTaNgan": "Thủ thư cần gọi điện nhắc những bạn đang mượn sách mà chưa trả. Trong bảng PhieuMuon, phiếu chưa trả là phi…",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư cần gọi điện nhắc những bạn **đang mượn sách mà chưa trả**. Trong bảng `PhieuMuon`, phiếu chưa trả là phiếu có `NgayTra` **chưa có giá trị** (NULL).\n\n### Yêu cầu\nIn ra các phiếu chưa trả, gồm 3 cột theo thứ tự: `MaPhieu`, `MaDG`, `NgayMuon`.\n\nThứ tự dòng không quan trọng.\n\n### Gợi ý\nNULL nghĩa là \"chưa có / không biết\", nó không bằng bất cứ thứ gì — kể cả chính NULL. Vì vậy không so sánh với NULL bằng dấu `=`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaPhieu\tMaDG\tNgayMuon\n103\t1\t2025-09-20"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 2,
+ "maGoc": "SQL03-05",
+ "soSanh": "bang"
+}

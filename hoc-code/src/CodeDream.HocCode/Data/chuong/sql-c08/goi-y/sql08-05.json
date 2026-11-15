@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một độc giả **chưa có lớp** (`Lop` là NULL): dòng chữ trên thẻ của em ra gì, có bị NULL cả dòng hay thừa `' - '` ở cuối không? Còn độc giả có `MaDG` là 25 thì số thẻ có ra `DG0025` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **cách nối chuỗi**: `CONCAT` gặp một đối số NULL thì cả kết quả thành NULL, còn thay NULL bằng chuỗi rỗng thì vẫn thừa dấu ngăn. Em cũng soát lại số thẻ có đệm đủ 4 chữ số bằng hàm thay vì ghép cứng `'DG000'`, và họ tên đã bỏ khoảng trắng hai đầu chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`CONCAT_WS` nối bằng dấu ngăn và tự bỏ qua đối số NULL, nên không thừa dấu ngăn. Ví dụ ghép địa chỉ nhân viên, có người thiếu số nhà: `SELECT CONCAT_WS(', ', SoNha, Duong, ThanhPho) AS DiaChi FROM NhanVien;`\nEm thử xem phần nào trên thẻ cần ghép **không** có dấu ngăn (như `DG` và số) và phần nào cần dấu `' - '`."
+ }
+]

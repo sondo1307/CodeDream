@@ -1,0 +1,15 @@
+{
+  "id": "sql06-10",
+  "chuong": "sql-c06",
+  "thuTu": 10,
+  "tieuDe": "Đắt hơn trung bình dòng của mình",
+  "doKho": 3,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Cửa hàng muốn đánh dấu các sản phẩm \"cao cấp\": sản phẩm có giá bán **cao hơn giá bán trung bình của các sản phẩm cùng dòng sản phẩm** với nó (cùng `MaDong`, kể cả chính nó).\n\n### Yêu cầu\n- So sánh `GiaBan` của từng sản phẩm với trung bình `GiaBan` của các sản phẩm có cùng `MaDong` (lớn hơn hẳn, không tính bằng).\n- In ra: `MaSP`, `TenSP`, `MaDong`, `GiaBan`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nĐây là truy vấn con **tương quan**: câu con tính `AVG(GiaBan)` nhưng chỉ trên các sản phẩm có `MaDong` bằng `MaDong` của sản phẩm đang xét ở câu ngoài. Hãy đặt bí danh khác nhau cho bảng `SanPham` ở câu ngoài và câu con.",
+  "ghiChu": "Truy vấn con tương quan với AVG theo MaDong (chưa dùng GROUP BY). Lời giải sai đã thử: so với AVG toàn bảng (bắt ở cả 4 bản); viết WHERE MaDong = MaDong trong câu con không có bí danh (thành điều kiện luôn đúng; bắt ở cả 4 bản); dùng >= KHÔNG bị bắt (không có sản phẩm nào có giá đúng bằng trung bình dòng của nó) — chấp nhận vì đề đã nói 'lớn hơn hẳn'. Người duyệt thử thêm: GiaBan > ALL giá các sản phẩm khác cùng dòng (đắt nhất dòng; bắt cả 4 bản); so với AVG(GiaNhap) cùng dòng (bắt cả 4 bản). Lưu ý: so với trung bình các sản phẩm KHÁC cùng dòng tương đương về toán học (x > TB cả nhóm ⇔ x > TB phần còn lại), chấm đúng — không phải lỗi."
+}

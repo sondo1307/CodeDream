@@ -1,0 +1,20 @@
+{
+ "id": "sql15-01",
+ "tieuDe": "Hồ sơ vụ án: đọc báo cáo sự cố",
+ "moTaNgan": "Chiều 12/11/2025, thủ thư trường phát hiện một cuốn sách quý trong Phòng sách quý đã biến mất. Phòng này ch…",
+ "nhomTuoi": "",
+ "deBai": "Chiều 12/11/2025, thủ thư trường phát hiện một cuốn sách quý trong **Phòng sách quý** đã biến mất. Phòng này chỉ mở được bằng cách quẹt thẻ thư viện (giáo viên dùng chìa khoá). Hiệu trưởng giao cho em, thám tử SQL của trường, toàn bộ CSDL của thư viện: học sinh, thẻ thư viện, sách, lượt mượn, nhật ký quẹt thẻ, camera hành lang, báo cáo sự cố và lời khai. Bước đầu tiên của mọi thám tử: đọc hồ sơ.\n\n### Yêu cầu\n- Tìm trong bảng `BaoCaoSuCo` báo cáo lập **ngày 2025-11-12** tại vị trí `'Phong sach quy'`.\n- In ra: `MaSach` (cuốn sách bị mất), `GioKiemTraCuoi` (giờ thủ thư kiểm tra lần cuối còn thấy sách), `GioPhatHien` (giờ phát hiện mất).\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nCùng ngày còn có báo cáo ở phòng khác, và Phòng sách quý cũng có báo cáo ở những ngày khác. Cần lọc **cả hai** điều kiện bằng `AND`.\n\nGhi nhớ kết quả: khung giờ từ `GioKiemTraCuoi` đến `GioPhatHien` là lúc kẻ trộm ra tay. Đó là manh mối cho bài sau.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thamtu",
+   "mongDoi": "MaSach\tGioKiemTraCuoi\tGioPhatHien\nSQ04\t15:39:00\t17:15:00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "SQL15-01",
+ "soSanh": "bang"
+}

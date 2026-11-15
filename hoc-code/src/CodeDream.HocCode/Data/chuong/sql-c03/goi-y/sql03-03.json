@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách **chưa rõ số lượng** hoặc **chưa có giá**: dòng đó có còn trong kết quả của em, và cột giá trị tồn kho của nó có để nguyên NULL không? Em cũng đếm xem kết quả đã đủ 5 cột theo đúng thứ tự chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **danh sách 5 cột sau `SELECT`** (thiếu `SoLuong` hoặc sai thứ tự) và **biểu thức tính** (phải là nhân). Đề dặn để nguyên NULL, nên mọi `WHERE` lọc bỏ dòng thiếu dữ liệu hay hàm thay NULL bằng 0 đều làm kết quả khác đáp án. Em xem câu lệnh mình có thêm gì ngoài yêu cầu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Có thể tính một cột mới ngay trong `SELECT` và đặt tên bằng `AS`; nếu một vế là NULL thì kết quả là NULL, và dòng đó vẫn được in ra. Ví dụ bảng `SanPham(MaSP, GiaNhap, GiaBan)`: `SELECT MaSP, GiaBan - GiaNhap AS Lai FROM SanPham;`\nSản phẩm chưa có giá nhập sẽ có `Lai` là NULL. Em đếm lại số cột, thứ tự cột và phép tính trong câu lệnh của mình nhé?"
+ }
+]

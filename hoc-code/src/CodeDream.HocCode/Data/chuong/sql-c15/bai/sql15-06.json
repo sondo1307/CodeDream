@@ -1,0 +1,20 @@
+{
+ "id": "sql15-06",
+ "tieuDe": "Kẻ nhặt được thẻ",
+ "moTaNgan": "Ghép các manh mối lại: kẻ trộm đã có mặt ở quầy và mượn sách trong vòng 15 phút sau lần mượn cuối của tấm t…",
+ "nhomTuoi": "",
+ "deBai": "Ghép các manh mối lại: kẻ trộm đã có mặt ở quầy và **mượn sách** trong vòng 15 phút sau lần mượn cuối của tấm thẻ bị mất (T0, bài trước), và kẻ trộm mặc **đồng phục câu lạc bộ** mà camera hành lang tầng 3 ghi được (bài sql15-02). Học sinh mượn sách thì quẹt thẻ của chính mình, nên bảng `MuonSach` sẽ lộ danh tính.\n\n### Yêu cầu\n- Tìm lại từ dữ liệu: T0 và tên CLB trên đồng phục (không gõ tay).\n- Tìm các lượt mượn có `ThoiGianMuon` **sau T0** và **không quá T0 + 15 phút** (T0 < ThoiGianMuon <= T0 + 15 phút), của học sinh có `CauLacBo` trùng với `DongPhucCLB` camera ghi được.\n- In ra: `MaHS`, `HoTen`, `Lop`, `ThoiGianMuon`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nNối `MuonSach` → `TheThuVien` → `HocSinh`. Cẩn thận: có bạn cùng CLB mượn sách đúng giờ đó nhưng ở **ngày khác**, nên phải so cả ngày lẫn giờ (so trực tiếp hai giá trị `DATETIME`).\n\n### Lưu ý chung cho chuỗi bài thám tử\n- Máy chấm còn chạy bài của em trên các bản CSDL ẩn: câu chuyện giống hệt nhưng giờ giấc, tên người, mã thẻ, câu lạc bộ đều khác. Vì vậy **không được gõ cứng** giá trị em tìm được ở bước trước (giờ, mã thẻ, tên CLB...). Hãy lấy lại chúng **từ dữ liệu** bằng truy vấn con, `WITH` (CTE) hoặc biến.\n- Em được viết **nhiều câu lệnh** nối nhau bằng dấu `;`, ví dụ `SET @T = (SELECT ...);` rồi dùng `@T` ở câu sau. Máy chấm chỉ lấy bảng kết quả của câu `SELECT` **cuối cùng**.\n- Dữ liệu chữ trong CSDL viết **không dấu** (vd. `'Phong sach quy'`).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thamtu",
+   "mongDoi": "MaHS\tHoTen\tLop\tThoiGianMuon\n1050\tPhan Hoang Giang\t10A1\t2025-11-07 08:12:28"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 5,
+ "maGoc": "SQL15-06",
+ "soSanh": "bang"
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một đơn **bị huỷ** có giá trị rất lớn: nó có làm trung bình của em tăng lên không? Và trung bình em đang tính là của **tổng tiền từng đơn** hay của **từng dòng chi tiết**?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **giá trị trung bình đem so**: nó phải là `AVG` trên các tổng tiền mỗi đơn (sau khi đã bỏ đơn huỷ), không phải `AVG(SoLuong * DonGia)` trên chi tiết. Nếu đơn huỷ chỉ bị lọc ở truy vấn ngoài thì trung bình vẫn bị tính sai. Em kiểm tra xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mọi lần nhắc tên CTE đều dùng **cùng một** bảng tạm: điều kiện lọc đặt trong CTE có tác dụng ở mọi chỗ dùng nó, còn lọc ở truy vấn ngoài thì truy vấn con không bị ảnh hưởng. Ví dụ đếm và tính lương trung bình chỉ của nhân viên đang làm: `WITH DangLam AS (SELECT MaNV, Luong FROM NhanVien WHERE NghiViec = 0) SELECT COUNT(*), AVG(Luong) FROM DangLam;`\nEm xem trong câu lệnh của em, đơn huỷ đang bị loại ở chỗ nào, và trung bình được tính trên những đơn nào?"
+ }
+]

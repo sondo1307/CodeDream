@@ -1,0 +1,15 @@
+{
+  "id": "sql07-11",
+  "chuong": "sql-c07",
+  "thuTu": 11,
+  "tieuDe": "Dòng sản phẩm: bao nhiêu mẫu, bán được bao nhiêu",
+  "doKho": 3,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Quản lý kho muốn biết mỗi dòng sản phẩm có bao nhiêu mẫu sản phẩm và trong đó bao nhiêu mẫu đã từng bán được, kể cả dòng chưa có sản phẩm nào.\n\n### Yêu cầu\nVới **mỗi** dòng sản phẩm trong bảng `DongSanPham`, in ra 4 cột theo thứ tự:\n- `MaDong`, `TenDong`\n- `SoMau`: số sản phẩm (bảng `SanPham`) thuộc dòng đó.\n- `SoMauDaBan`: số sản phẩm của dòng đó **đã xuất hiện trong ít nhất một dòng** của `ChiTietDonHang` (không quan tâm trạng thái đơn).\n\nDòng sản phẩm chưa có sản phẩm nào vẫn phải được in với hai số đếm bằng 0. Sắp xếp theo `MaDong` tăng dần.\n\n### Gợi ý\nNối trái liên tiếp `DongSanPham` → `SanPham` → `ChiTietDonHang`. Một sản phẩm bán nhiều lần sẽ xuất hiện nhiều dòng sau khi nối: hãy chọn đúng giữa `COUNT(*)`, `COUNT(cot)` và `COUNT(DISTINCT cot)`.",
+  "ghiChu": "COUNT(DISTINCT) sau 2 LEFT JOIN, nhóm 0 phần tử ('Do choi go' không có SP ở mọi bản). Sai đã thử: COUNT(sp.MaSP) không DISTINCT → mọi bản bắt; COUNT(ct.MaSP) không DISTINCT → mọi bản bắt; INNER JOIN SanPham (mất 'Do choi go') → mọi bản bắt."
+}

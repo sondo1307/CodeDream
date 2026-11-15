@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử cộng cột `PhanTram` của mọi sản phẩm trong **cùng một dòng sản phẩm**: tổng có xấp xỉ 100 không? Nếu cả bảng mới cộng ra 100 thì mẫu số đang sai. Một sản phẩm chỉ nằm trong **đơn huỷ** có bị in ra không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **mẫu số**: tổng nhóm phải chia theo `MaDong`, không phải tổng toàn bộ, và cũng phải loại đơn `'Da huy'` giống tử số. Chỗ thứ hai là giá: doanh thu tính theo giá **trong chi tiết đơn**, không theo giá niêm yết của sản phẩm. Em kiểm tra lại cả hai chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`SUM(...) OVER (PARTITION BY nhóm)` hay `AVG(...) OVER (...)` đặt giá trị của cả nhóm ngay cạnh từng dòng mà không gộp dòng; `OVER ()` là của cả bảng. Ví dụ chênh lệch lương so với trung bình phòng: `SELECT MaPB, MaNV, Luong - AVG(Luong) OVER (PARTITION BY MaPB) AS ChenhLech FROM NhanVien;`\nEm thử cộng tay doanh thu của một dòng sản phẩm rồi so với mẫu số của em nhé."
+ }
+]

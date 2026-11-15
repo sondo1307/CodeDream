@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới **người đứng đầu** (không có quản lý) và những người mà quản lý của họ lại không có quản lý. Họ có còn xuất hiện trong kết quả của em, với các ô NULL đúng chỗ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi là **kiểu JOIN ở cả hai lần nối**: chỉ cần một lần là INNER thì những người thiếu cấp trên sẽ biến mất. Chỗ thứ hai là điều kiện ON của lần nối thứ hai: phải lấy quản lý **của người quản lý**, không phải của chính nhân viên. Em kiểm tra lại cả hai chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi nối nhiều lần liên tiếp, lần nối sau thường dùng cột của **bảng vừa nối**, và NULL sẽ \"lan\" tiếp. Ví dụ `HocSinh(MaHS, MaLop)`, `Lop(MaLop, MaGVCN)`, `GiaoVien(MaGV, HoTen)`: mỗi học sinh kèm tên GVCN, giữ cả bạn chưa xếp lớp: `SELECT h.MaHS, g.HoTen FROM HocSinh h LEFT JOIN Lop l ON h.MaLop = l.MaLop LEFT JOIN GiaoVien g ON l.MaGVCN = g.MaGV;`\nNếu lần nối thứ hai là JOIN thường, bạn chưa có lớp sẽ mất. Em đối chiếu từng lần nối của em nhé?"
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "id": "sql07-13",
+  "chuong": "sql-c07",
+  "thuTu": 13,
+  "tieuDe": "Sách được mượn nhiều nhất",
+  "doKho": 4,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn trao danh hiệu \"Cuốn sách được yêu thích nhất\" cho cuốn có nhiều lượt mượn nhất. Mỗi dòng trong `ChiTietMuon` là một lượt mượn.\n\n### Yêu cầu\nTìm (các) cuốn sách có số lượt mượn **lớn nhất**. Nếu nhiều cuốn **cùng** đạt số lượt lớn nhất thì in **tất cả**. In ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `SoLuot`. Sắp xếp theo `MaSach` tăng dần.\n\n### Gợi ý\n`ORDER BY SoLuot DESC LIMIT 1` chỉ lấy được một cuốn — sai khi có nhiều cuốn đồng hạng. Hãy dùng `HAVING COUNT(*) = (truy vấn con tính ra số lượt lớn nhất)`.",
+  "ghiChu": "Giáo án HĐ4 (sách mượn nhiều nhất), sửa thành bản đúng khi đồng hạng. Lời giải dùng truy vấn con vô hướng ... ORDER BY COUNT(*) DESC LIMIT 1 trong HAVING (chỉ dùng kiến thức chương 3 + 6, không cần bảng dẫn xuất); học sinh dùng MAX qua bảng dẫn xuất hoặc >= ALL cũng đúng. an2: S02 và S03 đồng hạng 22 lượt. Sai đã thử: ORDER BY ... LIMIT 1 → an2 bắt; chép cứng S05 → an1, an2 bắt. Không bắt được GROUP BY TenSach (sách trùng tên ở an2 không nằm ở hạng nhất) — chấp nhận."
+}

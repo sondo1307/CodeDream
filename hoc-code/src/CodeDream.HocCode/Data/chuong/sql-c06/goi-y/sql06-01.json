@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tưởng tượng chủ cửa hàng **đổi giá** hoặc thêm vài sản phẩm mới: giá trung bình thay đổi. Câu lệnh của em có tự tính lại không, hay đang dùng một con số cố định?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **giá trị đem so sánh** trong `WHERE`: nếu đó là con số em tự tính hay chép từ bảng ví dụ, nó sẽ sai khi dữ liệu chấm khác. Cũng đáng nghi nếu giá trị đó lấy từ bảng khác `SanPham`, hoặc em dùng `LIMIT` để đoán số dòng. Ngoài ra đề cần \"lớn hơn hẳn\". Giá trị so sánh của em có tự thay đổi theo dữ liệu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Truy vấn con vô hướng (trong ngoặc) trả về **một giá trị**, được tính lại mỗi lần chạy, nên dùng được ở mọi chỗ cần một con số. Ví dụ `NhanVien(MaNV, Luong)`: in mỗi người kèm mức chênh so với lương trung bình: `SELECT MaNV, Luong - (SELECT AVG(Luong) FROM NhanVien) AS ChenhLech FROM NhanVien;`\nĐổi lương một người thì cột chênh lệch tự đổi theo. Trong câu của em, chỗ nào đang là con số cố định?"
+ }
+]

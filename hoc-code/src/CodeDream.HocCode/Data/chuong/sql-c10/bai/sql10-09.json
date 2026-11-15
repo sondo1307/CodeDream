@@ -1,0 +1,20 @@
+{
+ "id": "sql10-09",
+ "tieuDe": "Khách cũ quay lại",
+ "moTaNgan": "Cửa hàng muốn gửi thư cảm ơn khách cũ quay lại: khách có đặt ít nhất một đơn trong năm 2023 và có đặt ít nh…",
+ "nhomTuoi": "",
+ "deBai": "Cửa hàng muốn gửi thư cảm ơn **khách cũ quay lại**: khách có đặt ít nhất một đơn trong năm 2023 **và** có đặt ít nhất một đơn trong năm 2025 (năm 2024 có đặt hay không đều được, đơn ở trạng thái nào cũng tính).\n\n### Yêu cầu\n- Lấy khách hàng nằm trong **cả hai** tập: tập khách có đơn đặt từ `2023-01-01` đến `2023-12-31`, và tập khách có đơn đặt từ `2025-01-01` đến `2025-12-31`.\n- Mỗi khách chỉ in **một lần**.\n- In ra 2 cột theo thứ tự: `MaKH`, `TenKH`.\n- Sắp xếp theo `MaKH` tăng dần.\n\n### Gợi ý\nMySQL 8 không có `INTERSECT` (phần giao). Em có thể mô phỏng: `WHERE MaKH IN (tập thứ nhất) AND MaKH IN (tập thứ hai)`. Một đơn hàng không thể vừa đặt năm 2023 vừa đặt năm 2025, nên điều kiện `AND` trên cùng một dòng `DonHang` sẽ không ra gì.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaKH\tTenKH\n1\tDo choi Tuoi Tho\n3\tSieu thi Be Ngoan\n6\tHobby Corner"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 3,
+ "maGoc": "SQL10-09",
+ "soSanh": "bang-thu-tu"
+}

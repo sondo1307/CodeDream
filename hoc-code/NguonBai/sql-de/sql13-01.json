@@ -1,0 +1,15 @@
+{
+  "id": "sql13-01",
+  "chuong": "sql-c13",
+  "thuTu": 1,
+  "tieuDe": "Bảng xếp hạng lượt mượn sách",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thủ thư muốn in một bảng xếp hạng: mỗi cuốn sách đã được mượn bao nhiêu lượt, kèm tên thể loại. Sách chưa ai mượn cũng phải có mặt (0 lượt) để thủ thư biết cuốn nào đang \"nằm im\" trên kệ.\n\n### Yêu cầu\n- Mỗi dòng trong `ChiTietMuon` là một **lượt mượn** của một cuốn sách.\n- Liệt kê **mọi** cuốn sách trong bảng `Sach`, kể cả sách chưa được mượn lần nào (khi đó số lượt là `0`).\n- Sách chưa được phân loại (`MaTL` là NULL) vẫn phải có mặt, khi đó cột tên thể loại là NULL.\n- In ra: `MaSach`, `TenSach`, `TenTL`, `SoLuot`.\n- Sắp xếp theo số lượt **giảm dần**; cùng số lượt thì theo `MaSach` tăng dần (so sánh chuỗi bình thường).\n\n### Gợi ý\nĐi từ bảng `Sach` và dùng `LEFT JOIN` cho cả `TheLoai` lẫn `ChiTietMuon`. Nhớ đếm đúng cột để sách chưa mượn ra `0` chứ không phải `1`.",
+  "ghiChu": "Giáo án B15 luyện tập 1+2 gộp lại, thêm LEFT JOIN để giữ sách 0 lượt và sách MaTL NULL. Lời giải sai đã thử: COUNT(*) sau LEFT JOIN (sách chưa mượn ra 1; bắt ở cả 4 bản); INNER JOIN TheLoai (mất sách MaTL NULL; bắt ở an2, an3); đi từ ChiTietMuon nên mất sách 0 lượt (bắt ở cả 4 bản); quên tiêu chí phụ MaSach (bắt ở an1, an2). ORDER BY MaSach là so sánh chuỗi ('S100' < 'S11' ở an3), đề đã nói rõ."
+}

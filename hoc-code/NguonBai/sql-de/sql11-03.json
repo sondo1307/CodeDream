@@ -1,0 +1,15 @@
+{
+  "id": "sql11-03",
+  "chuong": "sql-c11",
+  "thuTu": 3,
+  "tieuDe": "Phiếu mượn có bắt buộc gồm sách không?",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Theo nghiệp vụ, một phiếu mượn phải gồm **ít nhất 1 cuốn sách** (phía Phiếu mượn tham gia **toàn bộ** vào liên kết với Sách qua `ChiTietMuon`). Nhưng CSDL không tự chặn được điều đó: có thể có phiếu được tạo ra mà quên nhập sách. Thủ thư nhờ em kiểm tra dữ liệu thực tế.\n\n### Yêu cầu\nIn ra **một dòng** gồm 4 cột theo thứ tự:\n\n- `TongPhieu`: tổng số phiếu mượn;\n- `PhieuCoSach`: số phiếu có ít nhất 1 dòng trong `ChiTietMuon`;\n- `PhieuRong`: số phiếu không có dòng nào trong `ChiTietMuon`;\n- `ThamGia`: chuỗi `'toan bo'` nếu không có phiếu rỗng nào, ngược lại `'ban phan'`.\n\n### Gợi ý\nNối `PhieuMuon` với `ChiTietMuon` rồi đếm `COUNT(*)` sẽ đếm số **dòng chi tiết**, không phải số phiếu. Hãy nghĩ tới `COUNT(DISTINCT ...)`, `EXISTS` hoặc `LEFT JOIN ... IS NULL`.",
+  "ghiChu": "Lời giải đúng khác đã thử và được chấm đúng: dùng COUNT(DISTINCT MaPhieu) FROM ChiTietMuon và IF(...). Lời giải sai đã thử: LEFT JOIN rồi COUNT(*) làm PhieuCoSach (đếm dòng chi tiết) → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3 | INNER JOIN rồi đếm phiếu (mất phiếu rỗng) → bị bắt ở: thuvien_an2, thuvien_an3 | chép cứng PhieuRong = 0, 'toan bo' → bị bắt ở: thuvien_an2, thuvien_an3. Bản công khai và an1 không có phiếu rỗng (kết quả 'toan bo'); an2 có 3, an3 có 5 phiếu rỗng ('ban phan')."
+}

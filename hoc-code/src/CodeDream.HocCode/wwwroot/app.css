@@ -398,6 +398,20 @@ body.thu-thanh-ben .thanh-ben { visibility: hidden; }
 .the-kpi small { font-size: 13px; opacity: .9; }
 
 .khung { background: var(--the); border: 1px solid var(--vien); border-radius: var(--bo); box-shadow: var(--bong); margin-bottom: 14px; overflow: hidden; }
+.nhom-ds { margin-top: 26px; }
+.nhom-ds[hidden] { display: none; }
+.dau-nhom-ds { display: flex; align-items: center; gap: 10px; margin: 0 2px 12px; padding-bottom: 10px; border-bottom: 1px solid var(--vien); font-size: 18px; font-weight: 700; }
+.dau-nhom-ds > .icon { color: var(--tim); }
+.con-nhom { margin-left: 9px; padding-left: 28px; }
+.con-nhom > details.chuong { position: relative; overflow: visible; }
+.con-nhom > details.chuong::before { content: ""; position: absolute; left: -28px; top: 26px; width: 26px; border-top: 2px solid var(--vien); }
+.con-nhom > details.chuong::after { content: ""; position: absolute; left: -28px; top: -15px; bottom: -15px; border-left: 2px solid var(--vien); }
+.con-nhom > details.chuong:first-child::after { top: -12px; }
+.con-nhom > details.chuong:last-child::after { bottom: auto; height: 43px; }
+.con-nhom > details.chuong > .bang-bai { border-radius: 0 0 var(--bo) var(--bo); overflow: hidden; }
+.dau-nhom-ds small { color: var(--chu-phu); font-size: 13px; font-weight: 500; }
+.dau-nhom-ds .tien-do { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; color: var(--chu-phu); padding-right: 44px; }
+.dau-nhom-ds { position: relative; }
 .dau-khung { display: flex; align-items: center; gap: 10px; padding: 14px 18px; font-size: 15px; }
 .dau-khung > .icon { color: var(--tim); }
 .dau-khung b { font-weight: 600; }
@@ -451,3 +465,32 @@ body.co-thanh-ben .thanh-tren { flex-wrap: nowrap; }
 .chuyen-bai { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .chuyen-bai select { min-width: 0; max-width: 320px; height: 38px; }
 .nut-icon:disabled { opacity: .4; cursor: not-allowed; color: var(--chu-phu); border-color: var(--vien); }
+
+/* ---------- Bài SQL: bảng kết quả, cấu trúc CSDL ---------- */
+.bang-sql-boc { overflow: auto; max-height: 340px; border: 1px solid var(--vien); border-radius: 8px; margin: 6px 0 2px; background: var(--the); }
+.bang-sql { border-collapse: collapse; font-size: 13px; font-family: "JetBrains Mono", ui-monospace, monospace; min-width: 100%; }
+.bang-sql th { position: sticky; top: 0; background: var(--the-2); font-weight: 600; text-align: left; }
+.bang-sql th, .bang-sql td { padding: 4px 10px; border-bottom: 1px solid var(--vien); white-space: nowrap; }
+.bang-sql tr.lech td { background: var(--do-nhat); }
+.bang-sql td.o-null { color: var(--chu-phu); font-style: italic; }
+.nho-chu { font-size: 12px; }
+.chu-lech { color: var(--do); }
+.csdl { border: 1px solid var(--vien); border-radius: 10px; padding: 8px 12px; margin: 12px 0; background: var(--the-2); }
+.csdl-dau { font-weight: 600; margin-bottom: 4px; }
+.csdl-bang { margin: 4px 0; }
+.csdl-bang > summary { cursor: pointer; padding: 4px 0; }
+.csdl-bang .cau-truc { font-family: inherit; margin: 4px 0 6px; }
+.csdl-bang .cau-truc td, .csdl-bang .cau-truc th { white-space: normal; }
+.chuong-ly-thuyet { margin: 0 18px 12px; padding: 10px 14px; border-radius: 10px; background: var(--tim-nhat); font-size: 14px; }
+.chuong-ly-thuyet > summary { cursor: pointer; font-weight: 600; }
+
+/* ---------- Sân chơi SQL ---------- */
+.san-choi { display: grid; grid-template-columns: minmax(260px, 34%) 1fr; gap: 8px; padding: 8px; height: calc(100vh - 62px); }
+.san-choi > .bang > .noi-dung { overflow: auto; padding: 4px 14px 14px; }
+.san-choi-giua { display: grid; grid-template-rows: 1fr 1fr; gap: 8px; min-height: 0; }
+.ket-qua-san-choi > .noi-dung { overflow: auto; padding: 10px 14px; }
+.ket-qua-san-choi .bang-sql-boc { max-height: none; }
+@media (max-width: 860px) {
+  .san-choi { display: flex; flex-direction: column; height: auto; }
+  .san-choi-giua { grid-template-rows: 380px auto; }
+}

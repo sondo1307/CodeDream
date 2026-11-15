@@ -1,0 +1,20 @@
+{
+ "id": "sql03-02",
+ "tieuDe": "Chỉ lấy vài cột",
+ "moTaNgan": "Bạn trực thư viện cần in một tờ danh sách sách thật gọn để dán ở quầy: chỉ cần tên sách, tác giả và giá, kh…",
+ "nhomTuoi": "",
+ "deBai": "Bạn trực thư viện cần in một tờ danh sách sách thật gọn để dán ở quầy: chỉ cần **tên sách, tác giả và giá**, không cần các thông tin khác.\n\n### Yêu cầu\nVới **mọi** cuốn sách trong bảng `Sach`, in ra 3 cột theo thứ tự: `TenSach`, `TacGia`, `Gia`.\n\nKhông lọc dòng nào, không bỏ dòng trùng. Thứ tự dòng không quan trọng.\n\n### Gợi ý\nĐây là **phép chiếu**: chỉ giữ lại những cột cần xem bằng cách liệt kê tên cột sau `SELECT`, ngăn cách bởi dấu phẩy.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "TenSach\tTacGia\tGia\nDe Men phieu luu ky\tTo Hoai\t45000.00\nTay Du Ky\tNgo Thua An\t120000.00\nVu tru trong vo hat de\tStephen Hawking\t150000.00\nLuoc su thoi gian\tStephen Hawking\t135000.00\nDoraemon tap 1\tFujiko F. Fujio\t18000.00\nDai Viet su ky\tLe Van Huu\t90000.00\nHoang tu be\tSaint-Exupery\t55000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 1,
+ "maGoc": "SQL03-02",
+ "soSanh": "bang"
+}

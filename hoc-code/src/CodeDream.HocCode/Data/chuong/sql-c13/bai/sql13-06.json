@@ -1,0 +1,20 @@
+{
+ "id": "sql13-06",
+ "tieuDe": "Thể loại được mượn nhiều hơn mức trung bình",
+ "moTaNgan": "Thư viện muốn biết những thể loại nào \"hút\" bạn đọc hơn mức trung bình để ưu tiên mua thêm sách.",
+ "nhomTuoi": "",
+ "deBai": "Thư viện muốn biết những thể loại nào \"hút\" bạn đọc hơn mức trung bình để ưu tiên mua thêm sách.\n\n### Yêu cầu\n- Số lượt mượn của một thể loại = số dòng `ChiTietMuon` có sách thuộc thể loại đó. Sách chưa phân loại (`MaTL` NULL) không tính cho thể loại nào.\n- Mức trung bình = trung bình số lượt mượn của **tất cả** thể loại trong bảng `TheLoai`, thể loại không có lượt mượn nào được tính là `0` lượt.\n- Lấy các thể loại có số lượt mượn **lớn hơn hẳn** mức trung bình đó.\n- In ra: `MaTL`, `TenTL`, `SoLuot`.\n- Sắp xếp theo `SoLuot` giảm dần, cùng số lượt thì theo `MaTL` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaTL\tTenTL\tSoLuot\n1\tVan hoc\t3\n2\tKhoa hoc\t2\n3\tThieu nhi\t2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "SQL13-06",
+ "soSanh": "bang-thu-tu"
+}

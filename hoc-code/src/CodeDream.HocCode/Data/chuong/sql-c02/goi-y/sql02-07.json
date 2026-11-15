@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ tới hai phiếu: một phiếu chưa trả mượn **đúng ngày 2025-10-31**, và một phiếu mượn sớm nhưng **đã có ngày trả**. Sau lệnh của em, phiếu đầu có được cập nhật, còn phiếu sau có được giữ nguyên ngày trả cũ không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Phần đáng nghi nhất là **điều kiện `WHERE`**: nó cần đủ hai ý nối bằng `AND`. Ý \"chưa trả\" phải viết bằng `IS NULL`, vì `= NULL` không bao giờ đúng nên lệnh sẽ không cập nhật dòng nào. Ý về ngày mượn phải **tính cả** ngày 2025-10-31. Em kiểm tra lại từng ý một xem?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Mọi so sánh với NULL bằng `=`, `<>`, `<`... đều cho kết quả không xác định, nên `WHERE` bỏ qua dòng đó; muốn bắt ô trống phải dùng `IS NULL`. Ví dụ bảng `HocSinh(MaHS, SoDienThoai)`: `WHERE SoDienThoai = NULL` không chọn được học sinh nào, kể cả người chưa có số. Còn \"đến hết ngày X\" thì phải tính cả X. Em kiểm tra cả hai ý trong điều kiện của mình nhé?"
+  }
+]

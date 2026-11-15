@@ -1,0 +1,21 @@
+{
+  "id": "sql-c01",
+  "ten": "SQL · Chương 1. Tạo bảng (DDL)",
+  "thuTu": 150,
+  "nhomTuoi": "cap3",
+  "codeMau": {
+    "sql": "-- Viết câu lệnh MySQL của em ở đây\n"
+  },
+  "khaiNiemChuaDay": [
+    "JOIN",
+    "LEFT JOIN / SELF JOIN",
+    "truy vấn con (subquery)",
+    "GROUP BY và hàm gộp",
+    "hàm xử lý chuỗi và CASE",
+    "hàm ngày giờ",
+    "UNION và bảng dẫn xuất",
+    "CTE (WITH) và hàm cửa sổ"
+  ],
+  "bacGoiYToiDa": 3,
+  "gioiThieu": "### Bảng, dòng, cột và kiểu dữ liệu\nMột CSDL quan hệ gồm nhiều **bảng**. Mỗi **cột** có tên và **kiểu dữ liệu** (miền giá trị), mỗi **dòng** là một bản ghi. Nhóm lệnh tạo và sửa cấu trúc bảng gọi là **DDL**: `CREATE TABLE`, `ALTER TABLE`, `DROP TABLE`.\n\n| Kiểu | Dùng cho | Ví dụ |\n|---|---|---|\n| INT | số nguyên | NamXuatBan, SoLuong, MaTL |\n| VARCHAR(n) | chuỗi tối đa n ký tự | MaSach, TenSach |\n| DECIMAL(m,d) | số chính xác: m chữ số, d chữ số sau dấu phẩy | Gia DECIMAL(10,2) |\n| DATE | ngày 'YYYY-MM-DD' | NgayMuon, NgayTra |\n\n### CREATE TABLE và ràng buộc\n```sql\nCREATE TABLE Sach (\n    MaSach VARCHAR(10) PRIMARY KEY,\n    TenSach VARCHAR(200) NOT NULL,\n    SoLuong INT NOT NULL DEFAULT 0 CHECK (SoLuong >= 0),\n    Gia DECIMAL(10,2),\n    MaTL INT,\n    FOREIGN KEY (MaTL) REFERENCES TheLoai(MaTL)\n);\n```\n- `PRIMARY KEY`: khoá chính, không trùng và không NULL. Mỗi bảng chỉ có **một** khoá chính.\n- `NOT NULL`: bắt buộc nhập. `DEFAULT x`: giá trị tự điền khi không nhập.\n- `UNIQUE`: không được trùng (nhưng vẫn có thể NULL nếu không ghi NOT NULL).\n- `CHECK (điều kiện)`: mỗi dòng phải thoả điều kiện.\n- `FOREIGN KEY (cot) REFERENCES BangCha(cotCha)`: khoá ngoại, chỉ nhận giá trị đã có ở bảng cha. Cột khoá ngoại phải **cùng kiểu** với cột được tham chiếu.\n\n### Khoá chính ghép và bảng trung gian\nQuan hệ N–N (một phiếu có nhiều sách, một sách nằm trong nhiều phiếu) được tách thành bảng trung gian. Khoá chính gồm nhiều cột phải viết ở cuối bảng:\n```sql\nCREATE TABLE ChiTietMuon (\n    MaPhieu INT,\n    MaSach VARCHAR(10),\n    PRIMARY KEY (MaPhieu, MaSach),\n    FOREIGN KEY (MaPhieu) REFERENCES PhieuMuon(MaPhieu),\n    FOREIGN KEY (MaSach) REFERENCES Sach(MaSach)\n);\n```\nQuan hệ 1–N thì đưa khoá chính của bên \"1\" sang làm khoá ngoại ở bên \"N\" (MaTL của TheLoai thành cột MaTL trong Sach).\n\n### ALTER TABLE: sửa bảng đã có dữ liệu\nThử trên CSDL thuvien:\n```sql\nALTER TABLE Sach ADD COLUMN NhaXuatBan VARCHAR(100);       -- thêm cột (dòng cũ nhận NULL)\nALTER TABLE Sach MODIFY COLUMN TenSach VARCHAR(255) NOT NULL; -- đổi kiểu, phải viết lại NOT NULL\nALTER TABLE DocGia DROP COLUMN Email;                      -- xoá cột và toàn bộ dữ liệu của nó\n```\n`MODIFY COLUMN` khai báo lại **toàn bộ** cột: ràng buộc nào không viết lại sẽ bị mất.\n\n### DROP TABLE\n`DROP TABLE TenBang;` xoá cả cấu trúc lẫn dữ liệu, không hoàn tác được. Bảng đang được bảng khác tham chiếu thì phải xoá bảng con trước:\n```sql\nDROP TABLE ChiTietMuon;\nDROP TABLE PhieuMuon;\n```\n\n### Lỗi hay gặp\n- Tạo bảng con trước bảng cha → lỗi 1824 (bảng được tham chiếu chưa tồn tại). Thứ tự đúng: TheLoai, DocGia → Sach, PhieuMuon → ChiTietMuon.\n- Viết `PRIMARY KEY` sau hai cột để làm khoá ghép → lỗi 1068 \"Multiple primary key defined\".\n- Dùng `UNIQUE NOT NULL` thay cho `PRIMARY KEY`: cũng chặn trùng và NULL, nhưng bảng vẫn **chưa có khoá chính**. Đề yêu cầu khoá chính thì phải viết `PRIMARY KEY`.\n- Khoá ngoại lệch kiểu (MaSach INT tham chiếu VARCHAR) → lỗi 3780.\n- `DROP TABLE PhieuMuon` khi ChiTietMuon còn tham chiếu → lỗi 3730.\n- Dùng `FLOAT` hay `DECIMAL(5,2)` cho tiền: sai số hoặc không đủ chỗ (tối đa 999.99).\n- Quên dấu phẩy giữa các cột, hoặc thừa dấu phẩy sau cột cuối → lỗi 1064."
+}

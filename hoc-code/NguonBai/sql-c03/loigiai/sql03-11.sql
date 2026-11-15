@@ -1,0 +1,4 @@
+SELECT MaTL, MaSach, TenSach, Gia
+FROM Sach
+WHERE MaTL IS NOT NULL
+ORDER BY MaTL ASC, Gia DESC, MaSach ASC;

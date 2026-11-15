@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em đếm số dòng kết quả: có **đủ 11 tháng** chưa, kể cả tháng không có đơn nào? Với tháng trống, `SoDon` có ra 0 (không phải 1) và `DoanhThu` có ra 0 (không phải NULL) chưa? Còn một đơn có **nhiều dòng chi tiết** thì có bị đếm thành nhiều đơn không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đếm sau `LEFT JOIN`**: `COUNT(*)` đếm cả dòng toàn NULL của tháng trống, còn nối thẳng với chi tiết đơn thì mỗi dòng chi tiết thành một lần đếm. Chỗ thứ hai: `SoDon` tính mọi trạng thái nhưng `DoanhThu` lại bỏ đơn `'Da huy'`, và chỉ xét năm 2025. Em kiểm tra lại xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Sau `LEFT JOIN`, `COUNT(cot)` bỏ qua NULL nên nhóm không khớp ra 0, còn `SUM` ra NULL nên cần `COALESCE`. Ví dụ đếm học viên mỗi lớp, kể cả lớp trống: `SELECT l.MaLop, COUNT(DISTINCT dk.MaHV), COALESCE(SUM(dk.HocPhi), 0) FROM Lop l LEFT JOIN DangKy dk ON dk.MaLop = l.MaLop GROUP BY l.MaLop;`\nEm thử áp ý này vào dãy tháng của em nhé."
+ }
+]

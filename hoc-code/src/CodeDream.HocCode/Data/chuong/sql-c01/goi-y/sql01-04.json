@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Khoá chính phải là **đúng cặp** (`MaDG`, `MaSach`). Em tự hỏi: nếu khoá chính chỉ có `MaDG`, một độc giả có đánh giá được cuốn sách thứ hai không? Còn nếu thêm `SoSao` vào khoá, một người có chấm một cuốn hai lần được không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **danh sách cột của khoá chính**: chỉ một cột, ba cột, hoặc thêm một cột mã mới làm khoá đều bị chấm sai. Khoá ghép phải khai báo một lần ở cuối bảng. Em đếm xem khoá chính của em gồm mấy cột?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khoá ghép dùng khi từng cột riêng lẻ đều có thể trùng, chỉ **tổ hợp** mới duy nhất. Ví dụ khách sạn: phòng số 1 có ở nhiều tầng, nhưng cặp (tầng, số phòng) thì không trùng: `CREATE TABLE PhongKS (Tang INT, SoPhong INT, LoaiPhong VARCHAR(20), PRIMARY KEY (Tang, SoPhong));`\nEm liệt kê các cột trong khoá chính của em: có đúng và đủ những cột đề yêu cầu, không thừa cột nào?"
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "id": "sql13-08",
+  "chuong": "sql-c13",
+  "thuTu": 8,
+  "tieuDe": "Khách hàng nợ và hạn mức tín dụng",
+  "doKho": 4,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Kế toán trưởng cần danh sách các khách **đang còn nợ** và so số nợ với **hạn mức tín dụng** của khách, để biết ai đã vượt hạn mức.\n\n### Yêu cầu\n- Tổng mua của khách = tổng `SoLuong * DonGia` của các đơn có `TrangThai = 'Da giao'`.\n- Tổng đã trả = tổng `SoTien` trong `ThanhToan` của khách (khách chưa trả lần nào thì là 0). Thanh toán gắn với khách, không gắn với đơn.\n- Dư nợ = tổng mua − tổng đã trả. Chỉ lấy khách có dư nợ **lớn hơn 0**.\n- `PhanTram` = dư nợ × 100 / `HanMucTinDung`, làm tròn 2 chữ số `ROUND(..., 2)`; nếu hạn mức bằng 0 thì `PhanTram` là NULL.\n- `TinhTrang` là chuỗi `'Vuot han muc'` nếu dư nợ **lớn hơn** hạn mức, ngược lại là `'Trong han muc'`.\n- In ra: `MaKH`, `TenKH`, `HanMucTinDung`, `DuNo`, `PhanTram`, `TinhTrang`.\n- Sắp xếp theo `DuNo` giảm dần, cùng dư nợ thì theo `MaKH` tăng dần.\n\n### Lưu ý\nNếu nối cùng lúc `DonHang`, `ChiTietDonHang` và `ThanhToan` rồi mới `SUM`, mỗi khoản thanh toán sẽ bị nhân lên theo số dòng chi tiết. Hãy tính tổng mua và tổng trả **riêng** (bảng dẫn xuất hoặc truy vấn con) rồi mới ghép lại.",
+  "ghiChu": "Khách vượt hạn mức tín dụng: tổng mua (đơn đã giao) và tổng trả tính riêng trong 2 bảng dẫn xuất. Ở bản công khai không ai vượt hạn mức (chỉ 2 khách còn nợ); an1 có 3, an2 1, an3 1 khách 'Vuot han muc'. Lời giải sai đã thử: JOIN DonHang+ChiTiet+ThanhToan rồi SUM (fan-out; bắt ở cả 4 bản); INNER JOIN với tổng thanh toán (mất khách chưa trả đồng nào như KH 8; bắt ở cả 4 bản); tính cả đơn chưa giao (bắt ở cả 4 bản). Không bắt được: >= thay vì > ở TinhTrang (không ai nợ đúng bằng hạn mức). Nhánh 'hạn mức 0 → PhanTram NULL' không xảy ra trong dữ liệu (không khách hạn mức 0 nào còn nợ); MySQL chia cho 0 cũng trả NULL nên cách viết không NULLIF vẫn đúng."
+}

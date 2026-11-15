@@ -1,0 +1,15 @@
+{
+  "id": "sql14-11",
+  "chuong": "sql-c14",
+  "thuTu": 11,
+  "tieuDe": "Quy mô nhánh của mỗi người quản lý",
+  "doKho": 4,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Ban giám đốc muốn biết mỗi người quản lý \"phụ trách\" bao nhiêu người **trong cả nhánh** của mình: không chỉ cấp dưới trực tiếp mà cả cấp dưới của cấp dưới, ... và tổng quỹ lương của nhánh đó.\n\n### Yêu cầu\nNgười B **dưới quyền** người A nếu đi từ B lên theo `MaQuanLy` (sếp, sếp của sếp, ...) sẽ gặp A. Không tính chính A.\n\nVới mỗi nhân viên có **ít nhất một** người dưới quyền, in ra 4 cột theo thứ tự:\n- `MaNV`, `HoTen` của người quản lý.\n- `SoNguoi`: số người dưới quyền (trực tiếp và gián tiếp).\n- `TongLuong`: tổng `Luong` của những người dưới quyền đó (không gồm lương của chính người quản lý).\n\nSắp xếp theo `SoNguoi` giảm dần, bằng nhau thì theo `MaNV` tăng dần.\n\n### Gợi ý\nDùng CTE đệ quy tạo các cặp `(MaSep, MaNV)`: xuất phát từ các cặp sếp trực tiếp, rồi mỗi bước nối thêm cấp dưới của `MaNV`.",
+  "ghiChu": "Bao đóng bắc cầu bằng CTE đệ quy cặp (MaSep, MaNV). Sai đã thử: chỉ đếm cấp dưới trực tiếp (SELF JOIN 1 lần) → mọi bản bắt; xuất phát từ (MaNV, MaNV) nên đếm cả chính mình → mọi bản bắt. Người duyệt thử thêm: TongLuong cộng cả lương người quản lý → mọi bản bắt; chỉ đếm 2 tầng → mọi bản bắt."
+}

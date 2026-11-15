@@ -1,0 +1,20 @@
+{
+ "id": "sql09-12",
+ "tieuDe": "Sinh nhật sắp tới (kể cả 29/02)",
+ "moTaNgan": "Đoàn trường muốn biết sinh nhật gần nhất sắp tới của từng học sinh và còn bao nhiêu ngày nữa. Lưu ý: \"hôm n…",
+ "nhomTuoi": "",
+ "deBai": "Đoàn trường muốn biết **sinh nhật gần nhất sắp tới** của từng học sinh và còn bao nhiêu ngày nữa. Lưu ý: \"hôm nay\" của máy chấm luôn là **20/11/2025** (`CURDATE()` trả về `2025-11-20`).\n\n### Yêu cầu\n- Sinh nhật sắp tới là ngày kỷ niệm sinh nhật **đầu tiên tính từ hôm nay trở đi**: nếu hôm nay đúng là sinh nhật thì lấy chính hôm nay (còn 0 ngày); nếu sinh nhật năm nay đã qua thì lấy sinh nhật năm sau.\n- Bạn sinh ngày **29/02**: năm không nhuận không có ngày này, khi đó tính sinh nhật là ngày **28/02** của năm đó.\n- In ra 4 cột: `MaHS`, `HoTen`, ngày sinh nhật sắp tới (kiểu ngày, ví dụ `2026-02-28`), số ngày còn lại tính từ hôm nay.\n- Sắp xếp theo số ngày còn lại tăng dần; bằng nhau thì theo `MaHS` tăng dần.\n\n### Gợi ý\nGhép chuỗi kiểu `CONCAT(2026, '-02-29')` sẽ ra một ngày không tồn tại. Thử nghĩ: `DATE_ADD(NgaySinh, INTERVAL n YEAR)` xử lý 29/02 thế nào, và `n` có thể tính bằng `TIMESTAMPDIFF` ra sao.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaHS\tHoTen\tSinhNhatToi\tSoNgayNua\nHS02\tTran Thi Binh\t2025-11-20\t0\nHS07\tNguyen Thi Ngoc Anh\t2025-11-21\t1\nHS05\tLy Na\t2025-12-31\t41\nHS03\tLe Hoang Cuong\t2026-01-01\t42\nHS10\tBui Gia Huy\t2026-02-28\t100\nHS08\tVu Quoc Viet\t2026-03-08\t108\nHS01\tNguyen Van An\t2026-04-12\t143\nHS06\tHoang Minh Duc\t2026-05-20\t181\nHS11\tDo Khanh Linh\t2026-06-15\t207\nHS04\tPham Thu Dung\t2026-07-30\t252\nHS09\tDANG THI HOA\t2026-09-02\t286\nHS12\tNgo Van Son\t2026-10-10\t324"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 12,
+ "doKho": 5,
+ "maGoc": "SQL09-12",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql07-06",
+  "chuong": "sql-c07",
+  "thuTu": 6,
+  "tieuDe": "Thể loại có trên 2 đầu sách",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Nhà trường chỉ mở kệ trưng bày riêng cho những thể loại có **nhiều hơn 2** đầu sách.\n\n### Yêu cầu\nIn ra các thể loại có **nhiều hơn 2** đầu sách trong bảng `Sach`, gồm 3 cột theo thứ tự: `MaTL`, `TenTL`, `SoSach` (số đầu sách của thể loại đó). Thứ tự dòng không quan trọng.\n\n### Gợi ý\nNối `Sach` với `TheLoai` để lấy tên thể loại, gom nhóm theo thể loại, rồi lọc **nhóm** bằng `HAVING`. Vì sao `WHERE COUNT(*) > 2` lại báo lỗi?",
+  "ghiChu": "Giáo án HĐ3 câu 6 (HAVING COUNT(*) > 2). Công khai: chỉ Van hoc (3); Khoa hoc có đúng 2 → bắt biên. Sai đã thử: HAVING COUNT(*) >= 2 → công khai + an1 bắt; WHERE COUNT(*) > 2 → lỗi 1111 (Invalid use of group function). Sách MaTL NULL ở an2/an3 không ảnh hưởng (bị loại khi JOIN, và đề chỉ hỏi thể loại)."
+}

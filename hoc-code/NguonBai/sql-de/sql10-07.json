@@ -1,0 +1,15 @@
+{
+  "id": "sql10-07",
+  "chuong": "sql-c10",
+  "thuTu": 7,
+  "tieuDe": "Gộp nhóm sách Rẻ và Đắt",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thư viện làm bảng giới thiệu hai nhóm sách: nhóm **Re** (giá dưới 50.000 đồng) và nhóm **Dat** (giá từ 100.000 đồng trở lên). Hai nhóm cần nằm chung một bảng, có cột nhãn cho biết sách thuộc nhóm nào.\n\n### Yêu cầu\n- Nhóm `Re`: sách có `Gia < 50000`. Nhóm `Dat`: sách có `Gia >= 100000`. Sách ở giữa hai mức hoặc chưa có giá (NULL) không lấy.\n- Dùng `UNION` (hoặc `UNION ALL`) để nối kết quả của hai câu `SELECT`.\n- In ra 4 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`, `Nhom` (giá trị `'Re'` hoặc `'Dat'`, đúng chính tả như vậy).\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nHai câu `SELECT` nối bằng `UNION` phải có **cùng số cột**. Cột nhãn chỉ là một hằng chuỗi: `SELECT ..., 'Re' AS Nhom FROM ...`.",
+  "ghiChu": "Luyện tập 1 giáo án (UNION gộp hai nhóm có nhãn); thêm MaSach để mỗi dòng xác định (an2 có 3 cuốn 'Tay Du Ky'). Bản ẩn có sách giá đúng 49999, 50000, 100000. Lời giải sai đã thử: (a) Gia <= 50000 ... Gia > 100000 — bắt bởi an1, an2, an3; (b) Gia < 50000 ... Gia > 100000 — bắt bởi an1, an2, an3; (c) một SELECT với OR và nhãn 'Re' cố định — bắt bởi cả 4 bản; (d) hai SELECT khác số cột — lỗi 1222. Cách dùng CASE (chương 8) với WHERE Gia < 50000 OR Gia >= 100000 cũng cho kết quả đúng. Sách Gia NULL (an2) bị loại tự nhiên."
+}

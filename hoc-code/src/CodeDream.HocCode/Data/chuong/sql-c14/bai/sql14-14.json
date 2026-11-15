@@ -1,0 +1,20 @@
+{
+ "id": "sql14-14",
+ "tieuDe": "Chuỗi ngày mượn sách dài nhất",
+ "moTaNgan": "Thư viện muốn tìm đợt cao điểm dài nhất: chuỗi những ngày liên tiếp (theo lịch) mà ngày nào cũng có ít nhất…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện muốn tìm **đợt cao điểm** dài nhất: chuỗi những ngày **liên tiếp** (theo lịch) mà ngày nào cũng có ít nhất một phiếu mượn.\n\n### Yêu cầu\nMột **chuỗi** là một nhóm ngày liên tiếp (vd. 2025-09-30, 2025-10-01, 2025-10-02) mà ngày nào cũng có phiếu mượn (theo `NgayMuon`), còn ngày ngay trước và ngay sau chuỗi không có phiếu nào. Một ngày có phiếu đứng riêng lẻ là chuỗi dài 1 ngày.\n\nTìm (các) chuỗi có **số ngày nhiều nhất**; nếu nhiều chuỗi cùng dài nhất thì in **tất cả**. Mỗi chuỗi in 4 cột theo thứ tự:\n- `NgayDau`, `NgayCuoi`: ngày đầu và ngày cuối của chuỗi.\n- `SoNgay`: số ngày của chuỗi.\n- `SoPhieu`: tổng số phiếu mượn trong các ngày của chuỗi.\n\nSắp xếp theo `NgayDau` tăng dần.\n\nLưu ý: một ngày có thể có **nhiều** phiếu mượn.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "NgayDau\tNgayCuoi\tSoNgay\tSoPhieu\n2025-09-01\t2025-09-01\t1\t1\n2025-09-03\t2025-09-03\t1\t1\n2025-09-20\t2025-09-20\t1\t1\n2025-09-22\t2025-09-22\t1\t1"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 14,
+ "doKho": 5,
+ "maGoc": "SQL14-14",
+ "soSanh": "bang-thu-tu"
+}

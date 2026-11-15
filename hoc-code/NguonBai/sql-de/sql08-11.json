@@ -1,0 +1,15 @@
+{
+  "id": "sql08-11",
+  "chuong": "sql-c08",
+  "thuTu": 11,
+  "tieuDe": "Xếp loại học lực học kỳ 1",
+  "doKho": 4,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cuối học kỳ 1, giáo viên chủ nhiệm cần bảng xếp loại học lực cho **toàn bộ** học sinh dựa trên điểm trung bình các môn **học kỳ 1**.\n\n- Điểm trung bình (DiemTB) = trung bình cộng các điểm `DiemSo` có `HocKy = 1` của học sinh, **làm tròn 2 chữ số** thập phân.\n- Xếp loại dựa trên DiemTB **đã làm tròn**:\n\n| DiemTB | Xếp loại |\n|---|---|\n| từ 8.00 trở lên | `Gioi` |\n| từ 6.50 đến dưới 8.00 | `Kha` |\n| từ 5.00 đến dưới 6.50 | `Trung binh` |\n| dưới 5.00 | `Yeu` |\n\nLưu ý: so sánh bằng DiemTB **sau khi làm tròn**, ví dụ trung bình 6.495 làm tròn thành 6.50 nên xếp `Kha`.\n\nHọc sinh **không có điểm học kỳ 1 nào** (kể cả học sinh chỉ có điểm học kỳ 2) vẫn phải có mặt: DiemTB là NULL và xếp loại là `Chua co diem`.\n\n### Yêu cầu\nIn ra 4 cột theo thứ tự: `MaHS`, `HoTen`, DiemTB, xếp loại (gợi ý `XepLoai`). Sắp xếp theo `MaHS` tăng dần.",
+  "ghiChu": "Bẫy: học sinh không có điểm; an1–an3 có HS002 chỉ có điểm HK2 (LEFT JOIN rồi WHERE d.HocKy = 1 sẽ làm mất em này → đúng phải đặt điều kiện HocKy trong ON hoặc dùng CASE trong AVG); điểm đúng ngưỡng 5.00/6.50/8.00. Lời giải sai đã thử: INNER JOIN Diem → mất học sinh không điểm, bắt ở mọi bản (công khai HS05, HS08); LEFT JOIN ... WHERE d.HocKy = 1 → mất HS05/HS08 công khai và HS002 ở bản ẩn, bắt; dùng > thay >= → bắt ở bản công khai (HS02 6.50, HS03 8.00); không lọc HocKy (tính cả HK2) → bắt ở mọi bản; ELSE 'Yeu' không xử lý NULL → học sinh không điểm thành Yeu, bắt. Cách đúng khác: AVG(CASE WHEN d.HocKy = 1 THEN d.DiemSo END) với LEFT JOIN không điều kiện; ĐÃ THỬ so sánh trên AVG chưa làm tròn → an2, an3 bắt (an2 HS008 TB 6.495, an3 HS041 4.995 và HS044 6.495 làm tròn lên đúng mốc) — đề đã nói rõ và có ví dụ 6.495 nên không phải bẫy ngầm, nhưng người duyệt cân nhắc. Người duyệt thử thêm: AVG(CASE WHEN HocKy=1 THEN DiemSo ELSE 0 END) (ELSE 0 kéo điểm xuống) → mọi bản bắt; IFNULL(DiemTB,0) → mọi bản bắt; TRUNCATE thay ROUND → mọi bản bắt."
+}

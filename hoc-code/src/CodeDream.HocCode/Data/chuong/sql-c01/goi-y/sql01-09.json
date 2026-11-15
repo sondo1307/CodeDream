@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Máy chấm xem cấu trúc hai bảng mới, mọi khoá ngoại trong CSDL và số dòng. Em kiểm tra: `PhieuMuon`, `ChiTietMuon` của em có thật sự được **tạo lại** (rỗng, đúng các cột trong đề) hay vẫn là bảng cũ chỉ được sửa thêm cột? `DocGia`, `Sach` còn nguyên không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đáng nghi nhất là **ràng buộc từng cột** của hai bảng mới: `NgayHenTra` bắt buộc nhập còn `NgayTra` thì không; `ChiTietMuon` cần khoá chính ghép và mỗi cột tham chiếu cần một khoá ngoại riêng; chỉ `SoLuong` có mặc định. Em đối chiếu từng dòng hai bảng trong đề với lệnh của em?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khoá chính ghép và khoá ngoại là hai việc khác nhau: khai báo `PRIMARY KEY (a, b)` không làm `a`, `b` tham chiếu tới đâu. Ví dụ ghế trong phòng chiếu: `CREATE TABLE Ghe (MaPhong INT, SoGhe INT, PRIMARY KEY (MaPhong, SoGhe), FOREIGN KEY (MaPhong) REFERENCES Phong(MaPhong));`\nỞ đây chỉ `MaPhong` là khoá ngoại. Em đếm: trong đề, những cột nào phải tham chiếu bảng khác, và em đã khai báo đủ chưa?"
+ }
+]

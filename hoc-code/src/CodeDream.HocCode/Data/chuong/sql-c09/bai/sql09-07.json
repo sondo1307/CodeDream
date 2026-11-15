@@ -1,0 +1,20 @@
+{
+ "id": "sql09-07",
+ "tieuDe": "Tuổi chính xác của học sinh",
+ "moTaNgan": "Phòng giáo vụ cần tuổi tròn của từng học sinh tính đến hôm nay: bạn nào chưa tới sinh nhật trong năm nay th…",
+ "nhomTuoi": "",
+ "deBai": "Phòng giáo vụ cần tuổi **tròn** của từng học sinh tính đến hôm nay: bạn nào **chưa tới sinh nhật** trong năm nay thì chưa được cộng thêm tuổi. Ví dụ bạn sinh 21/11/2009 thì hôm nay vẫn **15** tuổi, bạn sinh 20/11/2010 thì hôm nay vừa tròn **15** tuổi. Lưu ý: \"hôm nay\" của máy chấm luôn là **20/11/2025** (`CURDATE()` trả về `2025-11-20`).\n\n### Yêu cầu\n- In ra 4 cột: `MaHS`, `HoTen`, `NgaySinh`, tuổi tròn (số nguyên).\n- Sắp xếp theo `MaHS` tăng dần.\n\n### Gợi ý\n`YEAR(CURDATE()) - YEAR(NgaySinh)` chỉ trừ năm nên sai với bạn chưa tới sinh nhật. Hãy dùng `TIMESTAMPDIFF(YEAR, ngày_đầu, ngày_cuối)`: nó đếm số năm **trọn vẹn**.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaHS\tHoTen\tNgaySinh\tTuoi\nHS01\tNguyen Van An\t2010-04-12\t15\nHS02\tTran Thi Binh\t2010-11-20\t15\nHS03\tLe Hoang Cuong\t2010-01-01\t15\nHS04\tPham Thu Dung\t2010-07-30\t15\nHS05\tLy Na\t2010-12-31\t14\nHS06\tHoang Minh Duc\t2009-05-20\t16\nHS07\tNguyen Thi Ngoc Anh\t2009-11-21\t15\nHS08\tVu Quoc Viet\t2009-03-08\t16\nHS09\tDANG THI HOA\t2009-09-02\t16\nHS10\tBui Gia Huy\t2008-02-29\t17\nHS11\tDo Khanh Linh\t2008-06-15\t17\nHS12\tNgo Van Son\t2007-10-10\t18"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 2,
+ "maGoc": "SQL09-07",
+ "soSanh": "bang-thu-tu"
+}

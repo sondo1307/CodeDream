@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một bạn bị điểm Toán thấp ở **cả hai học kỳ**, và một bạn được đúng **5.00** môn Lý. Mỗi trường hợp có xuất hiện đúng như đề yêu cầu (một lần / không có) trong danh sách của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ dễ sai: điều kiện `WHERE` (ngoặc quanh phần Toán/Văn, dấu `<` hay `<=` ở 6.5 và 5), việc bỏ trùng cặp (học sinh, môn), và số dòng bỏ qua ở `OFFSET` cho **trang 2** khi mỗi trang 4 dòng. Em soát lại từng chỗ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Chia trang: trang thứ k, mỗi trang n dòng thì bỏ qua (k − 1) × n dòng đầu. Ví dụ bảng `SanPham(MaSP, Gia)`, mỗi trang 5 dòng, xem **trang 3**: `SELECT MaSP, Gia FROM SanPham ORDER BY MaSP LIMIT 5 OFFSET 10;`\nLưu ý `DISTINCT` bỏ trùng theo **cả bộ các cột** được chọn, nên thêm cột nào vào `SELECT` là đổi cách bỏ trùng. Em kiểm tra lại số dòng bỏ qua và các cột sau `DISTINCT` của mình nhé."
+ }
+]

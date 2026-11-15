@@ -1,0 +1,20 @@
+{
+ "id": "sql15-04",
+ "tieuDe": "Chủ nhân tấm thẻ",
+ "moTaNgan": "Em đã có mã thẻ đã mở cửa Phòng sách quý (bài trước: lượt quẹt cửa 'Phong sach quy' có giờ ra khớp, lệch kh…",
+ "nhomTuoi": "",
+ "deBai": "Em đã có mã thẻ đã mở cửa Phòng sách quý (bài trước: lượt quẹt cửa 'Phong sach quy' có giờ ra khớp, lệch không quá 60 giây, với giờ camera thấy học sinh ra khỏi phòng). Tấm thẻ đó là của ai? Tra bảng `TheThuVien` và `HocSinh` sẽ có một bất ngờ...\n\n### Yêu cầu\n- Tìm lại mã thẻ từ dữ liệu theo chuỗi manh mối (báo cáo sự cố → camera → nhật ký quẹt thẻ), không gõ tay.\n- In thông tin của **tấm thẻ đó** và chủ thẻ: `MaHS`, `HoTen`, `Lop`, `TrangThai` (trạng thái của tấm thẻ), `NgayBaoMat`.\n- Kết quả chỉ gồm dòng của đúng tấm thẻ đã quẹt (chủ thẻ có thể còn thẻ khác, không in thẻ khác).\n- Thứ tự dòng không quan trọng.\n\n### Lưu ý chung cho chuỗi bài thám tử\n- Máy chấm còn chạy bài của em trên các bản CSDL ẩn: câu chuyện giống hệt nhưng giờ giấc, tên người, mã thẻ, câu lạc bộ đều khác. Vì vậy **không được gõ cứng** giá trị em tìm được ở bước trước (giờ, mã thẻ, tên CLB...). Hãy lấy lại chúng **từ dữ liệu** bằng truy vấn con, `WITH` (CTE) hoặc biến.\n- Em được viết **nhiều câu lệnh** nối nhau bằng dấu `;`, ví dụ `SET @T = (SELECT ...);` rồi dùng `@T` ở câu sau. Máy chấm chỉ lấy bảng kết quả của câu `SELECT` **cuối cùng**.\n- Dữ liệu chữ trong CSDL viết **không dấu** (vd. `'Phong sach quy'`).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thamtu",
+   "mongDoi": "MaHS\tHoTen\tLop\tTrangThai\tNgayBaoMat\n1001\tLy Tuan Son\t11A3\tBao mat\t2025-11-07"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 4,
+ "maGoc": "SQL15-04",
+ "soSanh": "bang"
+}

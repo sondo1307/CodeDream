@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một sản phẩm được **bán giảm giá** trong đơn (giá trong chi tiết đơn khác giá niêm yết), và một đơn đặt đúng ngày **01/01/2025**. Kết quả của em tính tiền và lọc hai trường hợp này đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là cột giá em đem nhân: hai bảng đều có một cột giá, nhưng đề nói rõ cột nào là giá bán thực tế của từng dòng. Kế đến là `ORDER BY`: chiều sắp của thành tiền trong cùng đơn. Em kiểm tra cả điều kiện trạng thái và biên ngày đặt chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Có thể đặt bí danh cho cột tính toán rồi sắp xếp theo bí danh đó, kèm chiều riêng. Ví dụ bảng `NhanVien(MaNV, LuongCB, HeSo)`: lương thực nhận cao nhất lên đầu: `SELECT MaNV, LuongCB * HeSo AS ThucNhan FROM NhanVien ORDER BY ThucNhan DESC;`\nKhi nối nhiều bảng có cột cùng ý nghĩa (như hai cột giá), em phải chọn đúng cột theo đề. Em soát lại cột giá và chiều sắp xếp nhé."
+ }
+]

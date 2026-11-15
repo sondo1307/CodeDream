@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách được mượn **cả năm 2024 lẫn năm 2025**: nó có lọt vào kết quả của em không? Còn một cuốn **chỉ** được mượn năm 2024, hoặc chưa ai mượn bao giờ, có xuất hiện không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **cách diễn đạt \"không có lượt mượn nào trong 2025\"**: nó không giống \"có một lượt mượn ngoài năm 2025\", và cũng không giống \"chưa từng được mượn\". Lọc năm ở WHERE ngoài hay ở ON của LEFT JOIN đều dễ để lọt sách có cả lượt 2024 lẫn 2025. Em soát lại điều kiện năm đang nằm ở đâu chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "\"Không có ... nào thoả X\" là phủ định của \"có ít nhất một ... thoả X\": phần phủ định nằm ngoài, điều kiện X nằm **bên trong** truy vấn con. Ví dụ học sinh không có điểm nào dưới 5 (tức mọi điểm từ 5 trở lên): `SELECT MaHS FROM HocSinh h WHERE NOT EXISTS ( SELECT 1 FROM Diem d WHERE d.MaHS = h.MaHS AND d.DiemSo < 5);`\nEm thử phát biểu lại đề theo dạng \"không tồn tại lượt mượn nào thoả ...\"?"
+ }
+]

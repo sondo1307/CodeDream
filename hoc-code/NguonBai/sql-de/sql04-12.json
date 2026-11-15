@@ -1,0 +1,15 @@
+{
+  "id": "sql04-12",
+  "chuong": "sql-c04",
+  "thuTu": 12,
+  "tieuDe": "Khách ở xa văn phòng",
+  "doKho": 4,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Mỗi khách hàng có một nhân viên kinh doanh phụ trách (`KhachHang.MaNVPhuTrach`), và mỗi nhân viên làm việc tại một văn phòng (`NhanVien.MaVP`). Giám đốc muốn biết những khách hàng nào **không ở cùng thành phố** với văn phòng của nhân viên phụ trách mình (để tính chi phí đi lại).\n\n### Yêu cầu\n- Nối `KhachHang` → `NhanVien` (theo `MaNVPhuTrach = MaNV`) → `VanPhong` (theo `MaVP`). Khách chưa có nhân viên phụ trách thì không xét.\n- Chỉ lấy khách có thành phố **khác** thành phố của văn phòng đó. Chú ý: cả `KhachHang` và `VanPhong` đều có cột `ThanhPho`.\n- In ra 5 cột theo thứ tự: `MaKH`, `TenKH`, thành phố của khách, `HoTen` của nhân viên phụ trách, thành phố của văn phòng.\n- Sắp xếp theo `MaKH` tăng dần.",
+  "ghiChu": "Cột ThanhPho trùng tên ở KhachHang và VanPhong (không bí danh → lỗi 1052); kết quả có 2 cột cùng tên ThanhPho, máy chấm không so tên cột nên không sao. Khách MaNVPhuTrach NULL bị INNER JOIN bỏ — đề nói rõ. Lời giải sai đã thử: (a) so QuocGia thay vì ThanhPho → bắt bởi mọi bản; (b) quên WHERE → bắt bởi mọi bản; (c) dùng = thay vì <> → bắt bởi mọi bản; (d) viết FROM a, b, c WHERE quên điều kiện kh.MaNVPhuTrach = nv.MaNV → bùng nổ, bắt bởi mọi bản."
+}

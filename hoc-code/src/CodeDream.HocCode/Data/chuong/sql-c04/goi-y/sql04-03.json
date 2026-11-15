@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một dòng sản phẩm **chưa có mô tả** (`MoTa` là NULL) và một văn phòng **mới mở ở Việt Nam** mà ví dụ không có. Kết quả của em có loại dòng đầu và giữ văn phòng sau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là điều kiện về `MoTa` trong `WHERE`: so sánh với NULL bằng `=` hay `<>` luôn cho kết quả \"không biết\", nên dòng bị loại hết. Em cũng kiểm tra xem mình có lọc cứng theo mã văn phòng hay mã dòng thấy trong ví dụ không nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tích Đề-các ghép mọi dòng bảng này với mọi dòng bảng kia, nên số dòng = số dòng bảng 1 × số dòng bảng 2. Ví dụ 3 áo × 4 quần = 12 bộ; nếu chỉ lấy áo màu trắng (2 cái) thì còn 2 × 4 = 8 bộ: `SELECT a.TenAo, q.TenQuan FROM Ao a, Quan q WHERE a.Mau = 'Trang';`\nEm đếm trên ví dụ: có bao nhiêu văn phòng thoả điều kiện, bao nhiêu dòng sản phẩm thoả điều kiện? Tích của chúng có bằng số dòng em ra không?"
+ }
+]

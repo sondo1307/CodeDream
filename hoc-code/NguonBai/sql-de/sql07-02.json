@@ -1,0 +1,15 @@
+{
+  "id": "sql07-02",
+  "chuong": "sql-c07",
+  "thuTu": 2,
+  "tieuDe": "Ba cách đếm",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thầy hiệu phó hỏi: \"Thư viện có bao nhiêu đầu sách, bao nhiêu cuốn ghi rõ tác giả, và có bao nhiêu tác giả khác nhau?\" Ba câu hỏi nghe giống nhau nhưng là ba cách đếm khác nhau.\n\n### Yêu cầu\nTừ bảng `Sach`, in ra **một dòng** gồm 3 cột theo thứ tự:\n- `SoDauSach`: số dòng của bảng `Sach`.\n- `SoSachCoTacGia`: số sách có ghi tác giả (cột `TacGia` khác NULL).\n- `SoTacGia`: số tác giả khác nhau (không tính NULL).\n\n### Gợi ý\nSo sánh `COUNT(*)`, `COUNT(TacGia)` và `COUNT(DISTINCT TacGia)`.",
+  "ghiChu": "Giáo án 2.1 (phân biệt 3 kiểu COUNT). Công khai: 7/7/6 (Stephen Hawking 2 cuốn); bản ẩn có 1 TacGia NULL. Sai đã thử: COUNT(*) cả 3 cột → mọi bản bắt; COUNT(*) ở cột 2 → an1/an2/an3 bắt; COUNT(TacGia) ở cột 1 → an1/an2/an3 bắt."
+}

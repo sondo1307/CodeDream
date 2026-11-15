@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một môn có **ba học sinh cùng đạt điểm cao nhất**: kết quả của em có in cả ba ở hạng 1 và **không có ai hạng 2** chưa? Còn môn có hai người đồng hạng 2 thì em có in đủ cả hai không? Dữ liệu chấm có thể có những trường hợp này."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **hàm xếp hạng**: `ROW_NUMBER()` cắt bớt người đồng điểm, `DENSE_RANK()` lại cho thêm người \"hạng 2\" lẽ ra là hạng 3. Chỗ thứ hai là lọc `HocKy = 1` phải làm **trước** khi xếp hạng, và hạng phải tính riêng **từng môn**. Em kiểm tra lại cả ba điểm này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hàm cửa sổ không dùng được trong `WHERE` cùng tầng, nên muốn lọc theo kết quả của nó thì tính trong CTE rồi lọc ở câu ngoài. Ví dụ nhân viên lương cao hơn trung bình phòng mình: `WITH X AS (SELECT MaNV, Luong, AVG(Luong) OVER (PARTITION BY MaPB) AS TB FROM NhanVien) SELECT MaNV FROM X WHERE Luong > TB;`\nEm thử viết tay hạng của một môn có điểm 10, 10, 10, 8 rồi so với kết quả của em nhé."
+ }
+]

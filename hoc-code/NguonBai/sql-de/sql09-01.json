@@ -1,0 +1,15 @@
+{
+  "id": "sql09-01",
+  "chuong": "sql-c09",
+  "thuTu": 1,
+  "tieuDe": "Mỗi phiếu đã mượn bao nhiêu ngày?",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thủ thư muốn biết mỗi lần mượn sách kéo dài bao lâu. Chỉ tính được với các phiếu **đã trả sách**.\n\n### Yêu cầu\n- Lấy các phiếu mượn đã trả (`NgayTra` khác NULL).\n- In ra 4 cột: `MaPhieu`, `NgayMuon`, `NgayTra`, số ngày mượn (số ngày từ `NgayMuon` đến `NgayTra`, ví dụ mượn 01/09 trả 10/09 là 9 ngày).\n- Sắp xếp theo `MaPhieu` tăng dần.\n\n### Gợi ý\n`DATEDIFF(ngày_sau, ngày_trước)` trả về số ngày giữa hai mốc. Đừng trừ trực tiếp hai cột ngày bằng dấu `-`.",
+  "ghiChu": "Giáo án B11 mục 2.1 / luyện tập câu 1. Công khai 3 dòng. Lời giải sai đã thử: (a) NgayTra - NgayMuon (trừ trực tiếp) — đúng ở bản công khai (cùng tháng) nhưng sai ở an1, an2, an3 (phiếu qua tháng/qua năm); (b) DATEDIFF(NgayMuon, NgayTra) đảo tham số → số âm, sai mọi bản; (c) quên WHERE NgayTra IS NOT NULL → thêm dòng NULL, sai mọi bản."
+}

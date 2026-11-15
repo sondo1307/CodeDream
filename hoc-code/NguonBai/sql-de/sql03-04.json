@@ -1,0 +1,15 @@
+{
+  "id": "sql03-04",
+  "chuong": "sql-c03",
+  "thuTu": 4,
+  "tieuDe": "Sách từ 100 nghìn trở lên",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Một phụ huynh hỏi thủ thư: \"Thư viện có những cuốn sách nào giá **từ 100 000 đồng trở lên**?\"\n\n### Yêu cầu\nIn ra các sách có `Gia` lớn hơn hoặc bằng 100000, gồm 3 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`.\n\nThứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng mệnh đề `WHERE` với toán tử so sánh. Chú ý \"từ ... trở lên\" là `>=`, không phải `>`. Với số thì viết trực tiếp, không đặt trong dấu nháy và không có dấu chấm ngăn cách hàng nghìn.",
+  "ghiChu": "Câu 5 phần Luyện tập A. Mọi bản ẩn có sách giá đúng 100000 (bắt > vs >=). Lời giải sai đã thử: (1) dùng > thay vì >= → bị bắt ở: thuvien_an1, thuvien_an2, thuvien_an3; (2) nhầm thành giá dưới 100000 → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (3) viết nhầm 10000 (thiếu một số 0) → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3. Người duyệt thử thêm: thêm OR Gia IS NULL → an2; Gia > 99999 AND SoLuong > 0 → an1–an3."
+}

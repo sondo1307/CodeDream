@@ -1,0 +1,15 @@
+{
+  "id": "sql01-02",
+  "chuong": "sql-c01",
+  "thuTu": 2,
+  "tieuDe": "Chọn kiểu dữ liệu cho bảng Sách",
+  "doKho": 2,
+  "csdl": "trong",
+  "csdlViDu": [
+    "trong"
+  ],
+  "soSanh": "bang",
+  "kiemTra": "SELECT LOWER(COLUMN_NAME) AS cot, DATA_TYPE AS kieu, IS_NULLABLE AS cho_phep_null, IF(EXISTS (SELECT 1 FROM information_schema.KEY_COLUMN_USAGE k WHERE k.TABLE_SCHEMA = c.TABLE_SCHEMA AND k.TABLE_NAME = c.TABLE_NAME AND k.COLUMN_NAME = c.COLUMN_NAME AND k.CONSTRAINT_NAME = 'PRIMARY'), 'PRI', '') AS khoa_chinh, IF(DATA_TYPE = 'decimal', CONCAT(NUMERIC_PRECISION, ',', NUMERIC_SCALE), '') AS do_chinh_xac FROM information_schema.COLUMNS c WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) = 'sach' ORDER BY cot",
+  "deBai": "Thủ thư cần một bảng lưu thông tin từng đầu sách. Mỗi cột phải chọn **đúng kiểu dữ liệu**: mã và tên là chuỗi, năm và số lượng là số nguyên, còn giá tiền phải là số thực chính xác.\n\n### Yêu cầu\nTạo bảng `Sach` gồm đúng 6 cột sau (chưa cần cột thể loại):\n\n| Cột | Kiểu | Ràng buộc |\n|---|---|---|\n| MaSach | chuỗi tối đa 10 ký tự | khoá chính |\n| TenSach | chuỗi tối đa 200 ký tự | NOT NULL |\n| TacGia | chuỗi tối đa 100 ký tự | cho phép NULL |\n| NamXuatBan | số nguyên | cho phép NULL |\n| SoLuong | số nguyên | cho phép NULL |\n| Gia | DECIMAL(10,2) | cho phép NULL |\n\nMáy chấm đọc `information_schema` để xem tên cột, kiểu dữ liệu (`varchar`, `int`, `decimal`...), cột nào cho phép NULL, khoá chính và **độ chính xác của cột Gia** (phải đúng 10 chữ số, 2 chữ số sau dấu phẩy). Độ dài VARCHAR không bị chấm.\n\n### Gợi ý\nVì sao không dùng `DECIMAL(5,2)` cho giá? Kiểu đó chỉ chứa tối đa 999.99 — không đủ cho giá sách tính bằng đồng. Cũng đừng dùng `FLOAT` cho tiền vì số thực dấu phẩy động có thể bị sai số.",
+  "ghiChu": "Lời giải đúng khác đã thử và được chấm đúng: INTEGER + NUMERIC(10,2) + PRIMARY KEY ở cuối + VARCHAR(255). Lời giải sai đã thử: Gia FLOAT → bị bắt ở: trong, trong_an1 | Gia DECIMAL(5,2) → bị bắt ở: trong, trong_an1 | NamXuatBan kiểu DATE → bị bắt ở: trong, trong_an1 | Gia chỉ ghi DECIMAL (mặc định 10,0) → bị bắt ở: trong, trong_an1. Kết quả câu kiểm tra ở mọi bản ẩn giống hệt bản công khai (bài DDL chỉ đọc cấu trúc; họ `trong` không có dữ liệu). [Duyệt] Khoá chính được xác định qua KEY_COLUMN_USAGE (CONSTRAINT_NAME = 'PRIMARY'), không dùng COLUMN_KEY = 'PRI', vì MySQL hiển thị cột UNIQUE NOT NULL là PRI khi bảng không có khoá chính; trước khi sửa, lời giải dùng UNIQUE NOT NULL thay PRIMARY KEY được chấm đúng."
+}

@@ -1,0 +1,20 @@
+{
+ "id": "sql02-04",
+ "tieuDe": "Cha trước, con sau",
+ "moTaNgan": "Thư viện mua cuốn sách ẩm thực đầu tiên, nhưng trong bảng TheLoai chưa có thể loại \"Am thuc\". Vì Sach.MaTL …",
+ "nhomTuoi": "",
+ "deBai": "Thư viện mua cuốn sách ẩm thực đầu tiên, nhưng trong bảng `TheLoai` chưa có thể loại \"Am thuc\". Vì `Sach.MaTL` là khoá ngoại tham chiếu `TheLoai(MaTL)`, em phải tạo thể loại trước rồi mới thêm sách.\n\n### Yêu cầu\nViết các lệnh `INSERT` để:\n\n- thêm thể loại `MaTL` = **30**, `TenTL` = **'Am thuc'**;\n- thêm sách `MaSach` = **'S200'**, `TenSach` = **'Mon ngon Ha Noi'**, `TacGia` = **'Vu Bang'**, `NamXuatBan` = **2019**, `SoLuong` = **6**, `Gia` = **85000**, thuộc thể loại **30**.\n\nMáy chấm sẽ xem thể loại 30 cùng các sách thuộc thể loại đó sau khi chạy lệnh của em.\n\n### Gợi ý\nNếu chèn sách trước khi có thể loại 30, MySQL báo lỗi **1452** (vi phạm khoá ngoại). Thứ tự đúng: bảng cha (`TheLoai`) trước, bảng con (`Sach`) sau.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT t.MaTL, t.TenTL, s.MaSach, s.TenSach, s.TacGia, s.NamXuatBan, s.SoLuong, s.Gia, (SELECT COUNT(*) FROM Sach) AS SoSach FROM TheLoai t LEFT JOIN Sach s ON s.MaTL = t.MaTL WHERE t.MaTL = 30",
+   "mongDoi": "MaTL\tTenTL\tMaSach\tTenSach\tTacGia\tNamXuatBan\tSoLuong\tGia\tSoSach\n30\tAm thuc\tS200\tMon ngon Ha Noi\tVu Bang\t2019\t6\t85000.00\t8"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "SQL02-04",
+ "soSanh": "bang"
+}

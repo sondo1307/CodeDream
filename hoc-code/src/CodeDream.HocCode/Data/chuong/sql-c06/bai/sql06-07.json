@@ -1,0 +1,20 @@
+{
+ "id": "sql06-07",
+ "tieuDe": "Cùng thể loại với Tây Du Ký",
+ "moTaNgan": "Một bạn đọc rất thích cuốn \"Tay Du Ky\" và nhờ thủ thư gợi ý thêm các sách cùng thể loại. Lưu ý: thư viện có…",
+ "nhomTuoi": "",
+ "deBai": "Một bạn đọc rất thích cuốn \"Tay Du Ky\" và nhờ thủ thư gợi ý thêm các sách **cùng thể loại**. Lưu ý: thư viện có thể có **nhiều cuốn** cùng tên \"Tay Du Ky\" (các lần xuất bản khác nhau), cũng có thể không có cuốn nào.\n\n### Yêu cầu\n- Lấy các sách có `MaTL` thuộc thể loại của (các) sách có `TenSach` là `'Tay Du Ky'`.\n- **Không** lấy chính các cuốn tên `'Tay Du Ky'`.\n- In ra: `MaSach`, `TenSach`, `MaTL`.\n- Thứ tự dòng không quan trọng. Nếu thư viện không có cuốn \"Tay Du Ky\" nào thì kết quả rỗng.\n\n### Gợi ý\nTruy vấn con lấy thể loại của \"Tay Du Ky\" có thể trả về **nhiều dòng**, nên hãy nghĩ xem nên so sánh bằng `=` hay bằng `IN`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tMaTL\nS01\tDe Men phieu luu ky\t1\nS07\tHoang tu be\t1"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 3,
+ "maGoc": "SQL06-07",
+ "soSanh": "bang"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử đếm: kết quả của em có đúng **mỗi phiếu mượn một dòng** không? Nếu ra rỗng hoặc một phiếu lặp lại với nhiều họ tên khác nhau thì điều kiện ghép đang có vấn đề."
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là điều kiện sau `ON`: hai cột được so phải mang **cùng một ý nghĩa** ở hai bảng. Hai cột khác ý nghĩa (dù cùng là số) chỉ trùng nhau ngẫu nhiên, nên kết quả rỗng hoặc ghép nhầm người. Em đọc lại hai cột em đang so: mỗi cột là mã của cái gì?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Cột nối không nhất thiết trùng tên, quan trọng là cùng ý nghĩa. Ví dụ `Lop(MaLop, MaGVCN)` và `GiaoVien(MaGV, HoTen)`: `MaGVCN` là mã giáo viên chủ nhiệm, nên nó khớp với `MaGV`; còn so `MaLop` với `MaGV` thì vô nghĩa dù cả hai đều là số. Khi hai bảng có cột **cùng tên**, phải ghi rõ bảng (`l.`, `g.`) để MySQL biết em nói cột nào. Em kiểm tra lại cả hai điều này trong câu lệnh của mình nhé."
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "id": "sql-c03",
+  "ten": "SQL · Chương 3. Truy vấn một bảng (SELECT)",
+  "thuTu": 152,
+  "nhomTuoi": "cap3",
+  "codeMau": {
+    "sql": "-- Viết câu lệnh MySQL của em ở đây\n"
+  },
+  "khaiNiemChuaDay": [
+    "JOIN",
+    "LEFT JOIN / SELF JOIN",
+    "truy vấn con (subquery)",
+    "GROUP BY và hàm gộp",
+    "hàm xử lý chuỗi và CASE",
+    "hàm ngày giờ",
+    "UNION và bảng dẫn xuất",
+    "CTE (WITH) và hàm cửa sổ"
+  ],
+  "bacGoiYToiDa": 3,
+  "gioiThieu": "### Câu lệnh SELECT\nMột câu `SELECT` vừa **chiếu** (chọn cột cần xem) vừa **chọn** (lọc dòng thoả điều kiện). Viết theo thứ tự:\n\n```sql\nSELECT   cot1, cot2, ...    -- chọn / tính các cột\nFROM     ten_bang           -- bảng nguồn\nWHERE    dieu_kien          -- lọc dòng (tuỳ chọn)\nORDER BY cot [ASC|DESC]     -- sắp xếp (tuỳ chọn)\nLIMIT    n;                 -- lấy n dòng đầu (tuỳ chọn)\n```\n\nNhưng máy **xử lý** theo thứ tự: FROM → WHERE → SELECT → DISTINCT → ORDER BY → LIMIT. Vì WHERE chạy trước SELECT nên trong WHERE **chưa dùng được bí danh** đặt bằng AS; ORDER BY chạy sau nên dùng được.\n\n### Chọn cột, bí danh và cột tính toán\n```sql\nSELECT TenSach, Gia AS GiaBan, Gia * SoLuong AS GiaTriTonKho\nFROM Sach;\n```\n`SELECT *` lấy mọi cột. `AS` chỉ đổi tên hiển thị, không sửa dữ liệu trong bảng. Phép tính với NULL cho ra NULL.\n\n### Lọc dòng với WHERE\n| Nhóm | Toán tử |\n|---|---|\n| So sánh | `=` `<>` `>` `<` `>=` `<=` |\n| Logic | `AND` (cả hai đúng), `OR` (một trong hai đúng), `NOT` (phủ định) |\n\n```sql\nSELECT MaSP, TenSP, GiaBan FROM SanPham\nWHERE (MaDong = 1 OR MaDong = 2) AND GiaBan < 600000;\n```\nChuỗi và ngày đặt trong nháy đơn: `TacGia = 'To Hoai'`, `NgayDat >= '2025-01-01'`. Số viết trực tiếp: `Gia > 50000`. `AND` được tính trước `OR` — hãy dùng ngoặc cho rõ ý.\n\n### NULL: dùng IS NULL, không dùng = NULL\nNULL là \"chưa có / không biết\", khác 0 và khác chuỗi rỗng. Mọi phép so sánh với NULL (kể cả `<>`) đều cho kết quả \"không biết\", và WHERE bỏ dòng đó.\n```sql\nSELECT MaPhieu, MaDG FROM PhieuMuon WHERE NgayTra IS NULL;   -- phiếu chưa trả\n```\nMuốn lấy cả dòng NULL khi phủ định, phải thêm rõ: `WHERE MaTL <> 3 OR MaTL IS NULL`.\n\n### DISTINCT, ORDER BY, LIMIT\n```sql\nSELECT DISTINCT TacGia FROM Sach;          -- mỗi tác giả một lần\n\nSELECT MaTL, TenSach, Gia FROM Sach\nORDER BY MaTL ASC, Gia DESC, MaSach ASC;   -- nhiều cột: xét cột đầu trước\n\nSELECT TenSach, Gia FROM Sach\nORDER BY Gia DESC, MaSach LIMIT 3;         -- Top-3 đắt nhất\n\nSELECT TenSach, Gia FROM Sach\nORDER BY Gia DESC, MaSach LIMIT 3 OFFSET 3; -- bỏ 3 dòng đầu, lấy 3 dòng kế\n```\n`DISTINCT` áp dụng cho **cả bộ cột** đứng sau nó. `ASC` (mặc định) tăng dần, `DESC` giảm dần, mỗi cột ghi riêng. Khi có giá trị bằng nhau, hãy thêm **tiêu chí phụ** (thường là khoá chính) để thứ tự luôn xác định. `LIMIT n OFFSET k` = bỏ k dòng, lấy n dòng; trang p (mỗi trang n dòng) bỏ qua (p - 1) × n dòng đầu. Sau `LIMIT`/`OFFSET` phải viết **số đã tính sẵn**, không viết phép tính: trang 3, mỗi trang 5 dòng là `LIMIT 5 OFFSET 10`.\n\n### Lỗi hay gặp\n- Viết `= NULL` thay cho `IS NULL` → kết quả luôn rỗng.\n- Quên nháy đơn quanh chuỗi: `WHERE TacGia = To Hoai` là lỗi.\n- Đặt sai thứ tự mệnh đề: `ORDER BY` phải đứng sau `WHERE`, `LIMIT` đứng cuối cùng.\n- Quên ngoặc khi trộn `AND` với `OR`.\n- Nhầm `>` với `>=` (\"từ ... trở lên\" là `>=`).\n- Dùng `LIMIT` mà không `ORDER BY` → không biết lấy được những dòng nào.\n- Dùng bí danh của SELECT trong WHERE → lỗi \"Unknown column\"."
+}

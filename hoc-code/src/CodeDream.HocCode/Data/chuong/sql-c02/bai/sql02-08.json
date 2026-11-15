@@ -1,0 +1,20 @@
+{
+ "id": "sql02-08",
+ "tieuDe": "Thanh lý một đầu sách",
+ "moTaNgan": "Cuốn sách mã 'S05' đã rách nát, thư viện quyết định xoá hẳn đầu sách này khỏi CSDL, kể cả lịch sử mượn của nó.",
+ "nhomTuoi": "",
+ "deBai": "Cuốn sách mã **'S05'** đã rách nát, thư viện quyết định xoá hẳn đầu sách này khỏi CSDL, kể cả lịch sử mượn của nó.\n\n### Yêu cầu\nXoá sách có `MaSach` = **'S05'** khỏi bảng `Sach`, cùng mọi dòng của sách này trong bảng `ChiTietMuon`. Lưu ý: `ChiTietMuon.MaSach` là khoá ngoại tham chiếu `Sach(MaSach)` với cơ chế mặc định RESTRICT, nên em cần nghĩ xem phải xoá bảng nào trước.\n\nChỉ xoá đúng những gì liên quan đến S05: các sách khác, các dòng chi tiết của sách khác và **mọi phiếu mượn** (bảng `PhieuMuon`) phải giữ nguyên, kể cả phiếu chỉ còn lại không cuốn nào.\n\nMáy chấm sẽ đếm số dòng của `Sach`, `ChiTietMuon`, `PhieuMuon`, `TheLoai` và kiểm tra S05 đã biến mất sau khi chạy lệnh của em.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT (SELECT COUNT(*) FROM Sach) AS SoSach, (SELECT COUNT(*) FROM Sach WHERE MaSach = 'S05') AS ConS05, (SELECT COUNT(*) FROM ChiTietMuon) AS SoChiTiet, (SELECT COUNT(*) FROM ChiTietMuon WHERE MaSach = 'S05') AS ChiTietS05, (SELECT COUNT(*) FROM PhieuMuon) AS SoPhieu, (SELECT COUNT(*) FROM TheLoai) AS SoTheLoai",
+   "mongDoi": "SoSach\tConS05\tSoChiTiet\tChiTietS05\tSoPhieu\tSoTheLoai\n6\t0\t5\t0\t4\t4"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 3,
+ "maGoc": "SQL02-08",
+ "soSanh": "bang"
+}

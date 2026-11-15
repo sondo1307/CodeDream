@@ -10,9 +10,10 @@ public sealed class LoiHoiDap(string message, int status = 400) : Exception(mess
 
 public sealed record YeuCauHoiThayCo(
     string BaiId, string NgonNgu, string Code, string KetQuaCham, string? ThongBaoLoi,
-    string NoiDung, Guid? LopId = null, List<string>? GoiYCuaRobo = null);
+    string NoiDung, Guid? LopId = null, List<string>? GoiYCuaRobo = null, List<TestDaChay>? Tests = null);
 
-public sealed record TinNhanMoi(string NoiDung, string? Code = null);
+/// <summary>Gửi kèm code mới thì gửi luôn kết quả chấm và các test của lần chạy gần nhất.</summary>
+public sealed record TinNhanMoi(string NoiDung, string? Code = null, string? KetQuaCham = null, string? ThongBaoLoi = null, List<TestDaChay>? Tests = null);
 
 /// <summary>
 /// Học sinh gửi câu hỏi cho thầy cô của lớp mình (lấy từ QLĐT), thầy cô trả lời.
@@ -23,6 +24,8 @@ public sealed class HoiDapService(HoiDapStore store, IQldtClient qldt, BaiHocSto
 {
     public const int SoCauMoiNgayToiDa = 10;
     const int SoKyTuToiDa = 2000;
+    public const int SoTestToiDa = 30;
+    public const int SoKyTuMoiOTest = 4000;
 
     // ---------- Học sinh ----------
 
@@ -53,7 +56,7 @@ public sealed class HoiDapService(HoiDapStore store, IQldtClient qldt, BaiHocSto
             HocSinhUserId = hs.UserId, HocVienId = hs.HocVienId.Value, HocSinhTen = hocSinh.HoTen,
             LopId = lop.Id, LopTen = lop.Ten, NguoiDayIds = nguoiDay,
             BaiId = bai.Id, BaiTen = bai.TieuDe, NgonNgu = yc.NgonNgu, Code = yc.Code,
-            KetQuaCham = yc.KetQuaCham, ThongBaoLoi = yc.ThongBaoLoi,
+            KetQuaCham = Cat(yc.KetQuaCham, SoKyTuMoiOTest) ?? "", ThongBaoLoi = Cat(yc.ThongBaoLoi, SoKyTuMoiOTest), Tests = GonTests(yc.Tests),
             GoiYCuaRobo = (yc.GoiYCuaRobo ?? []).TakeLast(3).Select(s => s.Length > 600 ? s[..600] : s).ToList(),
             TaoLuc = now, CapNhatLuc = now, HocSinhDocLuc = now,
             TinNhan = [new TinNhanHoiDap { Tu = "hoc-sinh", NguoiGuiId = hs.UserId, TenNguoiGui = hocSinh.HoTen, NoiDung = noiDung, Luc = now }],
@@ -92,7 +95,14 @@ public sealed class HoiDapService(HoiDapStore store, IQldtClient qldt, BaiHocSto
         return store.Sua(id, x =>
         {
             x.TinNhan.Add(new TinNhanHoiDap { Tu = "hoc-sinh", NguoiGuiId = hs.UserId, TenNguoiGui = x.HocSinhTen, NoiDung = noiDung, Code = code, Luc = now });
-            if (code is not null) x.Code = code;
+            if (code is not null)
+            {
+                x.Code = code;
+                // Code mới thì kết quả chấm cũ không còn đúng: thay bằng lần chạy gần nhất em gửi kèm (không có thì xoá).
+                x.KetQuaCham = Cat(tn.KetQuaCham, SoKyTuMoiOTest) ?? "chưa chạy";
+                x.ThongBaoLoi = Cat(tn.ThongBaoLoi, SoKyTuMoiOTest);
+                x.Tests = GonTests(tn.Tests);
+            }
             if (x.TrangThai == TrangThaiCauHoi.DaXong) x.TrangThai = TrangThaiCauHoi.DangTraoDoi; // hỏi tiếp thì mở lại
             x.CapNhatLuc = now;
             x.HocSinhDocLuc = now;
@@ -154,6 +164,30 @@ public sealed class HoiDapService(HoiDapStore store, IQldtClient qldt, BaiHocSto
     {
         BatBuocNguoiDay(nd);
         return await qldt.LopCuaNguoiDayAsync(nd.UserId, boQuaBoNho: true, ct: ct);
+    }
+
+    static string? Cat(string? s, int toiDa) => s is null || s.Length <= toiDa ? s : s[..toiDa] + "...";
+
+    /// <summary>
+    /// Giữ tối đa SoTestToiDa test, ưu tiên test sai (bài nhiều test ẩn: test sai thường nằm sau test thứ 30),
+    /// giữ nguyên thứ tự; mỗi ô tối đa SoKyTuMoiOTest ký tự (test lớn chỉ giữ phần đầu).
+    /// </summary>
+    public static List<TestDaChay> GonTests(List<TestDaChay>? ds)
+    {
+        var co = (ds ?? []).Where(t => t is not null).Select((t, i) => (t, i)).ToList();
+        static bool Dung(TestDaChay t) => t.Loai is "AC" or "OK";
+        var giu = co.Where(x => !Dung(x.t)).Take(SoTestToiDa).ToList();
+        giu.AddRange(co.Where(x => Dung(x.t)).Take(SoTestToiDa - giu.Count));
+        return giu.OrderBy(x => x.i).Select(x => x.t).Select(t => new TestDaChay
+    {
+        Ten = Cat(t.Ten ?? "", 60)!,
+        DauVao = Cat(t.DauVao, SoKyTuMoiOTest),
+        MongDoi = Cat(t.MongDoi, SoKyTuMoiOTest),
+        DauRa = Cat(t.DauRa, SoKyTuMoiOTest),
+        Loai = Cat(t.Loai ?? "", 10)!,
+        ThongBaoLoi = Cat(t.ThongBaoLoi, SoKyTuMoiOTest),
+        An = t.An,
+    }).ToList();
     }
 
     static (string NoiDung, string? Code) KiemTra(TinNhanMoi tn)

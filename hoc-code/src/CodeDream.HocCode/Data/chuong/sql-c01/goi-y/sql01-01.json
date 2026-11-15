@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Máy chấm xem từng cột: kiểu, có cho phép NULL không, có phải khoá chính không. Em đọc lại bảng yêu cầu: cột `MaTL` đã thật sự được đánh dấu **khoá chính** chưa, và `TenTL` đã bị cấm để trống chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là **ràng buộc** viết sau kiểu dữ liệu: quên `PRIMARY KEY` ở `MaTL` hoặc quên `NOT NULL` ở `TenTL`. Cũng đáng nghi nếu `MaTL` khai báo kiểu chuỗi thay vì số nguyên. Em soát lại từng cột với bảng trong đề nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`PRIMARY KEY` tự cấm NULL và cấm trùng; cột nào không ghi `NOT NULL` thì được để trống. Ví dụ bảng lớp học: `CREATE TABLE Lop (MaLop VARCHAR(10) PRIMARY KEY, SiSo INT, GVCN VARCHAR(50));`\nỞ đây `SiSo` và `GVCN` đều được NULL. Em đọc lại từng cột của em: cột nào đã có ràng buộc, cột nào đang thiếu so với bảng trong đề?"
+ }
+]

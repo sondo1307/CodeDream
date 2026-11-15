@@ -1,0 +1,3 @@
+SELECT MaTL, COUNT(*) AS SoSach
+FROM Sach
+GROUP BY MaTL;

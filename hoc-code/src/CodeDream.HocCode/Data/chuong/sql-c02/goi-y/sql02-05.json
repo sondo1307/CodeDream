@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ tới một cuốn sách xuất bản **đúng năm 2010**: theo đề nó có bị giảm giá không? Còn sách có giá 80 000 thì sau khi giảm 10% phải còn bao nhiêu, và lệnh của em cho ra con số đó chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Có hai chỗ hay sai: **điều kiện `WHERE`** (dấu so sánh ở mốc 2010, vì \"trước năm 2010\" không bao gồm chính năm 2010) và **biểu thức sau `SET`** (giảm 10% là giữ lại 90% giá cũ, không phải trừ 10 đồng hay lấy 10% giá). Em kiểm tra lại cả hai chỗ này xem?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Đổi phần trăm thành phép nhân: tăng 8% là nhân `1.08`, giảm 25% là nhân `0.75`. Còn với `WHERE`, dòng có cột so sánh là NULL thì điều kiện không đúng, nên dòng đó không bị đổi. Ví dụ bảng `VeXe(MaVe, GiaVe)`: vé 200 000 giảm 25% còn 150 000, chứ không phải 199 975 hay 50 000. Em tự tính tay giá mới của một cuốn sách rồi so với kết quả lệnh của mình xem?"
+  }
+]

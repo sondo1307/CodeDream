@@ -1,0 +1,15 @@
+{
+  "id": "sql06-14",
+  "chuong": "sql-c06",
+  "thuTu": 14,
+  "tieuDe": "Đọc trọn bộ tác giả",
+  "doKho": 5,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn lập \"bảng vàng đọc trọn bộ\": mỗi dòng là một cặp (tác giả, độc giả) mà độc giả đó đã mượn **tất cả** các cuốn sách của tác giả đó có trong thư viện (mỗi cuốn ít nhất một lần, ở phiếu nào cũng được). Tác giả chỉ có một cuốn thì mượn cuốn đó là đủ.\n\n### Yêu cầu\n- Xét mọi tác giả xuất hiện trong bảng `Sach`; **bỏ qua** sách không rõ tác giả (`TacGia` là NULL), tức là không có dòng nào có tác giả NULL.\n- Mỗi cặp (tác giả, độc giả) chỉ xuất hiện **một lần**.\n- In ra: `TacGia`, `MaDG`, `HoTen`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nGhép mỗi tác giả với mỗi độc giả (tích Đề-các), rồi giữ lại các cặp thoả điều kiện \"không tồn tại sách của tác giả này mà độc giả chưa mượn\". Cẩn thận: một tác giả nhiều sách sẽ sinh ra nhiều dòng trùng.",
+  "ghiChu": "Phép chia tổng quát (mọi tác giả × mọi độc giả) bằng tích Đề-các (sql-c04) + NOT EXISTS lồng; không dùng bảng dẫn xuất (chương 10). Số dòng: công khai 5, an1 57, an2 76, an3 55. Lời giải sai đã thử: thiếu DISTINCT (lặp theo số sách của tác giả; bắt ở an1, an2, an3); không loại TacGia NULL (với s0.TacGia NULL câu con rỗng nên mọi độc giả đều lọt, sinh dòng tác giả NULL; bắt ở an1, an2, an3 — bản công khai không có TacGia NULL); 'đã mượn ít nhất một cuốn' bằng JOIN (bắt ở cả 4 bản). Cách đúng khác dùng s.MaSach NOT IN (sách độc giả đã mượn) đã thử, chấm đúng. Người duyệt thử thêm: câu con giữa quên s.TacGia = s0.TacGia (bắt cả 4 bản); s.MaSach = s0.MaSach (thành 'mượn ít nhất 1 cuốn'; bắt cả 4 bản); chỉ xét tác giả có từ 2 cuốn (bắt cả 4 bản). Cách đúng khác NOT IN chấm đúng."
+}

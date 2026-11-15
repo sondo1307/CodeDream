@@ -1,0 +1,5 @@
+SELECT ROW_NUMBER() OVER (ORDER BY Gia DESC, MaSach) AS STT,
+       MaSach, TenSach, Gia
+FROM Sach
+WHERE Gia IS NOT NULL
+ORDER BY STT;

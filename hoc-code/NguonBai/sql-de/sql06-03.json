@@ -1,0 +1,15 @@
+{
+  "id": "sql06-03",
+  "chuong": "sql-c06",
+  "thuTu": 3,
+  "tieuDe": "Nhiều hơn cuốn S01",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thủ thư lấy cuốn sách có mã `'S01'` làm mốc và muốn biết những cuốn nào đang có **số lượng nhiều hơn** cuốn này.\n\n### Yêu cầu\n- Lấy các sách có `SoLuong` lớn hơn hẳn `SoLuong` của sách `'S01'` (không lấy sách bằng số lượng, nên cũng không lấy chính `'S01'`).\n- Số lượng của `'S01'` phải lấy bằng truy vấn con, không gõ số tay.\n- In ra: `MaSach`, `TenSach`, `SoLuong`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\n`MaSach` là khoá chính nên `(SELECT SoLuong FROM Sach WHERE MaSach = 'S01')` trả về đúng một giá trị.",
+  "ghiChu": "Bài luyện tập 2 của giáo án. Ở mọi bản ẩn S01 có SoLuong = 0 nên kết quả gần như toàn bộ sách có SoLuong > 0 (sách SoLuong NULL tự bị loại). Lời giải sai đã thử: dùng >= (lấy cả S01 và các sách SoLuong = 0; bắt ở cả 4 bản); chép cứng SoLuong > 10 (bắt ở an1, an2, an3). Người duyệt thử thêm: lấy mốc theo TenSach 'De Men phieu luu ky' thay vì MaSach (bắt ở an2, an3); MaSach <> 'S01' AND SoLuong >= ... (bắt ở an1, an2, an3); so với AVG(SoLuong) (bắt cả 4 bản)."
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách **chưa rõ tác giả** (`TacGia` là NULL): dòng mô tả của nó có ra `... (Khuyet danh)` không, hay ra NULL hoặc mất phần ngoặc?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là cách ghép chuỗi khi có NULL: chỉ cần một phần là NULL thì cả chuỗi `CONCAT` thành NULL. Chỗ thứ hai là định dạng: đúng **một** dấu cách trước dấu mở ngoặc, không có dấu cách trong ngoặc. Em kiểm tra thêm `ORDER BY MaSach` theo chuỗi bình thường chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`CONCAT('Ha', NULL)` cho NULL, nên phải thay NULL **trước** khi ghép. `IFNULL(x, giá_trị_thay)` trả về `x`, hoặc giá trị thay nếu `x` là NULL. Ví dụ bảng `SanPham(MaSP, GiamGia)`: `SELECT MaSP, IFNULL(GiamGia, 0) FROM SanPham;`\nSản phẩm chưa có giảm giá ra 0 thay vì NULL. Em xem trong chuỗi mô tả, phần nào có thể là NULL nhé."
+ }
+]

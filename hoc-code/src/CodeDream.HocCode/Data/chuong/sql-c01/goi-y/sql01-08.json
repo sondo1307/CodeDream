@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Máy chấm xem cả cột cho phép NULL và độ chính xác. Em kiểm tra: sau khi sửa, `TenSach` có còn **bắt buộc nhập** như trước không? `Gia` có còn giữ được phần lẻ và vẫn cho phép NULL không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là `MODIFY COLUMN`: nó thay **toàn bộ** định nghĩa cột, nên quên ghi lại `NOT NULL` thì ràng buộc mất; thêm `NOT NULL` cho `Gia` lại là thừa. Ngoài ra kiểm tra em có xoá đúng cột `Email` không, không phải cột khác. Em soát lại ba lệnh nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`MODIFY COLUMN` thay **cả** định nghĩa cũ. Giả sử cột `SoGio INT NOT NULL DEFAULT 40`, chạy: `ALTER TABLE NhanVien MODIFY COLUMN SoGio SMALLINT;`\nthì `SoGio` mất cả `NOT NULL` lẫn `DEFAULT 40`. Còn `DECIMAL(12)` nghĩa là không có chữ số sau dấu phẩy. Em đọc lại từng lệnh của em: ràng buộc nào cần giữ đã được viết lại chưa, và không có ràng buộc nào bị thêm thừa?"
+ }
+]

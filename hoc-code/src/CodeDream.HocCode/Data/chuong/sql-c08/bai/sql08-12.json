@@ -1,0 +1,20 @@
+{
+ "id": "sql08-12",
+ "tieuDe": "Phân hạng khách hàng",
+ "moTaNgan": "Cửa hàng làm chương trình khách hàng thân thiết. Tổng mua của một khách = tổng SoLuong  DonGia trên mọi dòn…",
+ "nhomTuoi": "",
+ "deBai": "Cửa hàng làm chương trình khách hàng thân thiết. **Tổng mua** của một khách = tổng `SoLuong * DonGia` trên mọi dòng chi tiết của các đơn hàng có `TrangThai = 'Da giao'` của khách đó (đơn đã huỷ, đang xử lý, tạm giữ không tính). Khách chưa có đơn đã giao nào có tổng mua bằng 0.\n\nHạng khách hàng theo tổng mua:\n\n| Tổng mua | Hạng |\n|---|---|\n| từ 10 000 000 trở lên | `Kim cuong` |\n| từ 3 000 000 đến dưới 10 000 000 | `Vang` |\n| lớn hơn 0 và dưới 3 000 000 | `Bac` |\n| bằng 0 | `Moi` |\n\n### Yêu cầu\nVới **mọi** khách hàng, in ra 4 cột theo thứ tự: `MaKH`, `TenKH`, tổng mua (gợi ý `TongMua`), hạng (gợi ý `Hang`).\n\nSắp xếp theo hạng theo thứ tự `Kim cuong`, `Vang`, `Bac`, `Moi` (không phải thứ tự bảng chữ cái!); cùng hạng thì theo `MaKH` tăng dần.\n\n### Lưu ý\nThành tiền phải dùng `DonGia` trong `ChiTietDonHang` (giá bán thực tế), không dùng `GiaBan` của sản phẩm.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaKH\tTenKH\tTongMua\tHang\n3\tSieu thi Be Ngoan\t13150000.00\tKim cuong\n1\tDo choi Tuoi Tho\t3290000.00\tVang\n2\tShop Mo Hinh 3D\t3150000.00\tVang\n4\tNha sach Phuong Nam\t4150000.00\tVang\n6\tHobby Corner\t3100000.00\tVang\n7\tKids Planet\t2990000.00\tBac\n8\tMo hinh Hai Phong\t1880000.00\tBac\n5\tCua hang Dong Xanh\t0.00\tMoi\n9\tTokyo Toy Box\t0.00\tMoi\n10\tDo choi Go Viet\t0.00\tMoi\n11\tBoard Game Cafe\t0.00\tMoi\n12\tCua hang Ban Mai\t0.00\tMoi"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 12,
+ "doKho": 5,
+ "maGoc": "SQL08-12",
+ "soSanh": "bang-thu-tu"
+}

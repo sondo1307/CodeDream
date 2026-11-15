@@ -1,0 +1,20 @@
+{
+ "id": "sql15-07",
+ "tieuDe": "Kết luận vụ án: một câu truy vấn",
+ "moTaNgan": "Thám tử giỏi phải xác minh trước khi kết luận. Nghi phạm (bài trước) đã có lời khai trong bảng LoiKhai về v…",
+ "nhomTuoi": "",
+ "deBai": "Thám tử giỏi phải **xác minh** trước khi kết luận. Nghi phạm (bài trước) đã có lời khai trong bảng `LoiKhai` về việc mình ở đâu chiều 12/11. Nhật ký quẹt thẻ không biết nói dối: các lượt quẹt thẻ **của chính em ấy** trong ngày 12/11 sẽ cho biết lời khai đó thật hay giả.\n\n### Yêu cầu\n- Viết **một câu truy vấn duy nhất** (được dùng `WITH`, truy vấn con, JOIN; không dùng biến `@`) đi lại toàn bộ chuỗi manh mối: báo cáo sự cố ngày 2025-11-12 tại `'Phong sach quy'` → camera `'Hanh lang tang 3'` (học sinh ra khỏi phòng sách quý trong khung giờ) → lượt quẹt cửa `'Phong sach quy'` lệch không quá 60 giây → lần mượn cuối T0 của thẻ đó → học sinh cùng CLB đồng phục mượn sách trong (T0, T0 + 15 phút] → thủ phạm.\n- In mọi lượt quẹt thẻ (bảng `NhatKyRaVao`) có `ThoiGianVao` trong **ngày 2025-11-12** của các thẻ **thuộc về thủ phạm** (thẻ có `MaHS` của thủ phạm), gồm các cột: `HoTen` (họ tên thủ phạm), `Cong`, `ThoiGianVao`, `ThoiGianRa`.\n- Thứ tự dòng không quan trọng.\n\nCột đầu tiên chính là lời giải của vụ án!\n\n### Lưu ý\nMáy chấm chạy câu truy vấn của em trên các bản CSDL ẩn có thủ phạm khác. Không gõ cứng bất kỳ giá trị nào ngoài các dữ kiện đề cho: ngày 2025-11-12, `'Phong sach quy'`, `'Hanh lang tang 3'`, `'Ra khoi phong sach quy'`, `'Hoc sinh'`, 60 giây, 15 phút.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thamtu",
+   "mongDoi": "HoTen\tCong\tThoiGianVao\tThoiGianRa\nPhan Hoang Giang\tCong chinh\t2025-11-12 13:14:47\t2025-11-12 16:36:51"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 5,
+ "maGoc": "SQL15-07",
+ "soSanh": "bang"
+}

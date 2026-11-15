@@ -1,0 +1,14 @@
+CREATE TABLE DocGia AS
+SELECT DISTINCT MaDG, HoTen, Lop FROM PhieuMuonPhang;
+
+CREATE TABLE TheLoai AS
+SELECT DISTINCT MaTL, TenTL FROM PhieuMuonPhang;
+
+CREATE TABLE Sach AS
+SELECT DISTINCT MaSach, TenSach, TacGia, MaTL FROM PhieuMuonPhang;
+
+CREATE TABLE PhieuMuon AS
+SELECT DISTINCT MaPhieu, NgayMuon, MaDG FROM PhieuMuonPhang;
+
+CREATE TABLE ChiTietMuon AS
+SELECT MaPhieu, MaSach FROM PhieuMuonPhang;

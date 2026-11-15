@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một sản phẩm bán ít lần nhưng **mỗi lần số lượng lớn**, và một sản phẩm bán nhiều lần lẻ: em đang so **tổng** số lượng hay số lượng của **một dòng** chi tiết? Đơn chưa giao đã bị loại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **giá trị lớn nhất đem so**: nó phải là `MAX` của các **tổng** số lượng từng sản phẩm trong cùng dòng (gộp hai tầng), không phải `MAX(SoLuong)` của chi tiết. Truy vấn con đó cũng phải lọc `'Da giao'` giống bên ngoài. Em kiểm tra lại xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn \"lớn nhất của các tổng\", trước hết tạo bảng dẫn xuất chứa tổng từng đối tượng, rồi lấy `MAX` trên bảng đó theo nhóm. Ví dụ tổng giờ làm lớn nhất của nhân viên trong phòng `'P1'`: `SELECT MAX(t.TongGio) FROM (SELECT MaNV, SUM(SoGio) AS TongGio FROM ChamCong WHERE MaPB = 'P1' GROUP BY MaNV) t;`\nEm thử làm tương tự với từng dòng sản phẩm?"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "sql03-15",
+ "tieuDe": "Phân trang danh sách học sinh",
+ "moTaNgan": "Trang web của trường hiện danh sách học sinh theo từng trang, mỗi trang 5 em, xếp theo họ tên A → Z. Em hãy…",
+ "nhomTuoi": "",
+ "deBai": "Trang web của trường hiện danh sách học sinh theo **từng trang, mỗi trang 5 em**, xếp theo họ tên A → Z. Em hãy viết câu truy vấn lấy dữ liệu cho **trang thứ 2**.\n\n### Yêu cầu\nSắp xếp toàn bộ bảng `HocSinh` theo `HoTen` tăng dần; hai bạn **trùng họ tên** thì bạn có `MaLop` nhỏ hơn (theo thứ tự chữ cái) đứng trước; nếu trùng cả họ tên lẫn lớp thì theo `MaHS` tăng dần. Bỏ qua 5 dòng đầu (trang 1) và lấy 5 dòng tiếp theo.\n\nIn ra 3 cột theo thứ tự: `MaHS`, `HoTen`, `MaLop`.\n\n### Gợi ý\n`LIMIT n OFFSET k` nghĩa là: bỏ qua k dòng đầu, rồi lấy n dòng. Trang thứ p (mỗi trang n dòng) bắt đầu sau `(p - 1) * n` dòng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaHS\tHoTen\tMaLop\nHS05\tLy Na\t10A2\nHS12\tNgo Van Son\t12A1\nHS07\tNguyen Thi Ngoc Anh\t11A1\nHS01\tNguyen Van An\t10A1\nHS04\tPham Thu Dung\t10A2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 15,
+ "doKho": 3,
+ "maGoc": "SQL03-15",
+ "soSanh": "bang-thu-tu"
+}

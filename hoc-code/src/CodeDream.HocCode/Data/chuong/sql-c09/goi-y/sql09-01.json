@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một phiếu mượn ngày 25/01 và trả ngày 05/02 (qua tháng): kết quả của em có ra 11 ngày không? Còn phiếu **chưa trả** (`NgayTra` NULL) có đang lọt vào kết quả không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **cách tính số ngày**: trừ trực tiếp hai cột ngày bằng `-` chỉ tình cờ đúng khi cùng tháng. Em cũng soát lại thứ tự hai tham số của hàm tính khoảng cách (ngày sau đứng trước, nếu ra số âm là đảo ngược) và `WHERE` đã loại phiếu chưa trả chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`DATEDIFF(a, b)` trả về số ngày từ `b` đến `a`, tức ngày **sau** viết trước; đảo lại sẽ ra số âm. Hàm tự tính đúng qua tháng, qua năm, cả năm nhuận: `SELECT DATEDIFF('2024-03-01', '2024-02-27'); -- 3 SELECT DATEDIFF('2024-02-27', '2024-03-01'); -- -3`\nEm thử tính tay số ngày của một phiếu qua tháng rồi so với kết quả câu lệnh của em."
+ }
+]

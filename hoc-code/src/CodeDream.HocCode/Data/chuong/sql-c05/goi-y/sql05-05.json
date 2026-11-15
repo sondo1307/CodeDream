@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Một **thể loại chưa có cuốn sách nào** có xuất hiện trong kết quả của em, với hai cột sách là `NULL` không? Sách chưa phân loại có bị lọt vào không? (Dữ liệu chấm có thể khác ví dụ.)"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Hai chỗ hay sai: **hướng của phép nối** (bảng cần giữ đủ phải ở phía được giữ của `RIGHT JOIN` hoặc `LEFT JOIN`), và **cột `MaTL` in ra lấy từ bảng nào**. Hai bảng đều có `MaTL`, nhưng ở dòng thể loại không có sách, một trong hai cột đó sẽ là `NULL`. Em nghĩ xem đó là cột của bảng nào?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "`A RIGHT JOIN B` giữ mọi dòng của **B**, tương đương `B LEFT JOIN A`. Ví dụ bảng `Lop` có L1, L2 và `HocSinh` chỉ có bạn lớp L1: `HocSinh RIGHT JOIN Lop` vẫn có dòng L2, nhưng ở dòng đó mọi cột của `HocSinh` (kể cả `HocSinh.MaLop`) là `NULL`, chỉ `Lop.MaLop` còn giá trị. Em kiểm tra từng cột trong `SELECT` của em xem ở dòng thể loại trống nó có giá trị không?"
+  }
+]

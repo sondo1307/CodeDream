@@ -1,0 +1,20 @@
+{
+ "id": "sql07-05",
+ "tieuDe": "Khách hàng theo quốc gia và thành phố",
+ "moTaNgan": "Bộ phận kinh doanh muốn xem khách hàng đã được cấp tín dụng phân bố ở đâu: mỗi cặp (quốc gia, thành phố) có…",
+ "nhomTuoi": "",
+ "deBai": "Bộ phận kinh doanh muốn xem khách hàng **đã được cấp tín dụng** phân bố ở đâu: mỗi cặp (quốc gia, thành phố) có bao nhiêu khách.\n\n### Yêu cầu\nChỉ xét các khách hàng có `HanMucTinDung` **lớn hơn 0**. Gom nhóm theo **cả hai cột** `QuocGia` và `ThanhPho` của bảng `KhachHang`, in ra 4 cột theo thứ tự:\n- `QuocGia`\n- `ThanhPho`\n- `SoKhach`: số khách hàng trong nhóm.\n- `HanMucCaoNhat`: hạn mức tín dụng cao nhất trong nhóm.\n\nSắp xếp theo `QuocGia` tăng dần, cùng quốc gia thì theo `ThanhPho` tăng dần.\n\n### Gợi ý\nĐiều kiện trên từng khách hàng (chưa gom nhóm) đặt ở `WHERE`. `GROUP BY` có thể liệt kê nhiều cột, mỗi tổ hợp giá trị là một nhóm.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "QuocGia\tThanhPho\tSoKhach\tHanMucCaoNhat\nSingapore\tSingapore\t2\t60000000.00\nViet Nam\tDa Nang\t1\t20000000.00\nViet Nam\tHa Noi\t3\t50000000.00\nViet Nam\tHai Phong\t1\t25000000.00\nViet Nam\tHue\t1\t15000000.00\nViet Nam\tTP Ho Chi Minh\t2\t80000000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 2,
+ "maGoc": "SQL07-05",
+ "soSanh": "bang-thu-tu"
+}

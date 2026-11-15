@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới khách có **hạn mức bằng 0** sống cùng thành phố với khách có hạn mức lớn. Khách đó có đang bị đếm vào `SoKhach` của em không? Và hai thành phố cùng tên ở hai quốc gia khác nhau có bị gộp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **chỗ đặt điều kiện hạn mức**: lọc từng khách trước khi gom hay lọc cả nhóm sau khi gom cho ra `SoKhach` khác nhau. Nếu chỉ xét `MAX` của nhóm thì khách hạn mức 0 trong nhóm vẫn bị đếm. Em cũng soát `GROUP BY` đủ cả hai cột và thứ tự sắp xếp chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`WHERE` lọc **dòng** trước khi gom, `HAVING` lọc **nhóm** sau khi gom. Ví dụ: `SELECT MaPB, COUNT(*) FROM NhanVien WHERE GioiTinh = 'Nu' GROUP BY MaPB; SELECT MaPB, COUNT(*) FROM NhanVien GROUP BY MaPB HAVING SUM(Luong) > 100;`\nCâu đầu đếm nhân viên nữ mỗi phòng; câu sau giữ phòng có tổng lương trên 100. Điều kiện của đề là trên từng khách hay trên cả nhóm?"
+ }
+]

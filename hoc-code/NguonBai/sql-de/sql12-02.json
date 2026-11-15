@@ -1,0 +1,15 @@
+{
+  "id": "sql12-02",
+  "chuong": "sql-c12",
+  "thuTu": 2,
+  "tieuDe": "Biết tác giả có biết tên sách?",
+  "doKho": 2,
+  "csdl": "phang",
+  "csdlViDu": [
+    "phang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Phụ thuộc hàm `X → Y` nghĩa là: biết giá trị của `X` thì xác định **duy nhất** giá trị của `Y`. Một bạn trong lớp khẳng định trong bảng `PhieuMuonPhang` có `TacGia → TenSach` (\"biết tác giả là biết tên sách\"). Muốn bác bỏ, chỉ cần tìm **phản ví dụ**: một tác giả ứng với từ 2 tên sách khác nhau trở lên.\n\n### Yêu cầu\nLiệt kê các tác giả có **từ 2 tên sách khác nhau trở lên** trong bảng `PhieuMuonPhang` (bỏ qua các dòng chưa rõ tác giả, `TacGia` là NULL).\n\nIn ra: `TacGia`, `SoTenSach` (số tên sách **khác nhau** của tác giả đó).\n\nSắp xếp theo `TacGia` tăng dần.\n\n### Gợi ý\nMột cuốn sách được mượn nhiều lần thì tên của nó xuất hiện ở nhiều dòng; đừng đếm trùng. Dùng `COUNT(DISTINCT ...)` cùng `GROUP BY` và `HAVING`.",
+  "ghiChu": "Bám mục 2.3–2.4 Buổi 16 (FD xác định bằng ngữ nghĩa, chiều ngược thường sai; dữ liệu chỉ dùng để bác bỏ). Công khai: Stephen Hawking 2. Lời giải sai đã thử: COUNT(TenSach) > 1 (quên DISTINCT) -> sai ở phang (thêm Fujiko, Saint-Exupery, To Hoai) và cả 3 bản ẩn; COUNT(DISTINCT MaSach) thay cho TenSach -> đúng ở phang nhưng sai an1 (Nam Cao 3 thay vì 2: S03/S20 cùng tên) và an2 (Paulo Coelho), an3 (Ngo Thua An); quên WHERE TacGia IS NOT NULL -> vẫn đúng ở cả 4 bản (nhóm NULL chỉ có 1 tên sách S05 nên HAVING loại; chấp nhận được); chép cứng 'Stephen Hawking' -> sai cả 3 bản ẩn. | Người duyệt thử thêm: GROUP BY TacGia, MaTL -> sai cả 3 bản ẩn; ORDER BY SoTenSach DESC thay vì TacGia -> chỉ an2 bắt."
+}

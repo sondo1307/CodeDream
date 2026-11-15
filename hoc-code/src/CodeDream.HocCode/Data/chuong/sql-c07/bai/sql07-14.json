@@ -1,0 +1,20 @@
+{
+ "id": "sql07-14",
+ "tieuDe": "Nhân viên phụ trách nhiều khách nhất",
+ "moTaNgan": "Trưởng phòng kinh doanh muốn biết nhân viên nào đang chăm sóc nhiều khách hàng nhất để chia bớt việc.",
+ "nhomTuoi": "",
+ "deBai": "Trưởng phòng kinh doanh muốn biết nhân viên nào đang chăm sóc nhiều khách hàng nhất để chia bớt việc.\n\n### Yêu cầu\nMỗi khách hàng có cột `MaNVPhuTrach` là mã nhân viên phụ trách (NULL nếu chưa có ai). Đếm số khách hàng mà mỗi nhân viên phụ trách, rồi in ra (các) nhân viên có số khách **lớn nhất**. Nếu nhiều nhân viên **cùng** đạt số lớn nhất thì in **tất cả**.\n\nIn ra 3 cột theo thứ tự: `MaNV`, `HoTen`, `SoKhach`. Sắp xếp theo `MaNV` tăng dần.\n\nLưu ý: có thể có nhân viên **trùng họ tên** — hãy gom nhóm theo mã.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaNV\tHoTen\tSoKhach\n1006\tVu Duc Anh\t2\n1007\tDo Thi Thu\t2\n1008\tBui Van Long\t2\n1009\tNgo Thi Hoa\t2\n1010\tDang Minh Tuan\t2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 14,
+ "doKho": 4,
+ "maGoc": "SQL07-14",
+ "soSanh": "bang-thu-tu"
+}

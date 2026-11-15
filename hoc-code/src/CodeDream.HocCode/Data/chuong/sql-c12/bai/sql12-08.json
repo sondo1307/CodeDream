@@ -1,0 +1,20 @@
+{
+ "id": "sql12-08",
+ "tieuDe": "Tách bảng điểm về 2NF",
+ "moTaNgan": "Bảng DiemPhang(MaHS, TenHS, MaLop, TenGVCN, MaMon, TenMon, DiemSo) có khoá (MaHS, MaMon) và chưa đạt 2NF: T…",
+ "nhomTuoi": "",
+ "deBai": "Bảng `DiemPhang(MaHS, TenHS, MaLop, TenGVCN, MaMon, TenMon, DiemSo)` có khoá (`MaHS`, `MaMon`) và chưa đạt 2NF: `TenHS, MaLop, TenGVCN` chỉ phụ thuộc **một phần khoá** là `MaHS`, còn `TenMon` chỉ phụ thuộc `MaMon`. Ta tách bảng để bỏ các phụ thuộc bộ phận này (bài này **chỉ** xét 2NF, chưa tách tiếp `MaLop → TenGVCN`).\n\n### Yêu cầu\nTừ dữ liệu của `DiemPhang`, tạo 3 bảng mới (giữ nguyên `DiemPhang`), tên bảng và tên cột đúng như sau, **không thừa không thiếu cột**:\n\n- `HocSinh(MaHS, TenHS, MaLop, TenGVCN)`: mỗi tổ hợp giá trị khác nhau đúng một dòng.\n- `MonHoc(MaMon, TenMon)`: mỗi tổ hợp giá trị khác nhau đúng một dòng.\n- `Diem(MaHS, MaMon, DiemSo)`: mỗi dòng của `DiemPhang` thành một dòng, giữ nguyên NULL.\n\nDùng `CREATE TABLE ... AS SELECT ...` hoặc tạo bảng rồi `INSERT INTO ... SELECT ...`, tuỳ em. **Không** đặt khoá chính cho `HocSinh`, `MonHoc`: nếu dữ liệu gốc bị nhập sai, bảng mới sẽ có hai dòng cùng mã, và đó chính là dấu hiệu để thủ thư đi sửa.\n\nMáy chấm sẽ đọc danh sách cột và toàn bộ dữ liệu của 3 bảng `HocSinh`, `MonHoc`, `Diem` sau khi chạy lệnh của em (không kiểm tra kiểu dữ liệu).\n\n### Gợi ý\n`SELECT DISTINCT` giúp mỗi học sinh, mỗi môn chỉ còn một dòng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl phang\n@kiemtra SELECT 'HocSinh' AS Bang, CONCAT_WS(' | ', MaHS, TenHS, MaLop, TenGVCN) AS Dong FROM HocSinh UNION ALL SELECT 'MonHoc', CONCAT_WS(' | ', MaMon, TenMon) FROM MonHoc UNION ALL SELECT 'Diem', CONCAT_WS(' | ', MaHS, MaMon, IFNULL(CAST(DiemSo AS DECIMAL(4,2)), 'NULL')) FROM Diem UNION ALL SELECT 'Cot', CONCAT(LOWER(TABLE_NAME), '.', LOWER(COLUMN_NAME)) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) IN ('hocsinh', 'monhoc', 'diem')",
+   "mongDoi": "Bang\tDong\nHocSinh\tHS01 | Nguyen Van An | 11A1 | Do Thi Hoa\nHocSinh\tHS02 | Tran Thi Binh | 11A1 | Do Thi Hoa\nHocSinh\tHS03 | Le Hoang Cuong | 11A2 | Vu Minh Khang\nMonHoc\tM01 | Toan\nMonHoc\tM02 | Ngu van\nMonHoc\tM03 | Tin hoc\nDiem\tHS01 | M01 | 8.50\nDiem\tHS01 | M02 | 7.00\nDiem\tHS01 | M03 | 9.00\nDiem\tHS02 | M01 | 6.50\nDiem\tHS02 | M03 | 8.00\nDiem\tHS03 | M01 | 9.50\nDiem\tHS03 | M02 | 7.50\nDiem\tHS03 | M03 | 7.00\nCot\tdiem.diemso\nCot\tdiem.mahs\nCot\tdiem.mamon\nCot\thocsinh.mahs\nCot\thocsinh.malop\nCot\thocsinh.tengvcn\nCot\thocsinh.tenhs\nCot\tmonhoc.mamon\nCot\tmonhoc.tenmon"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 3,
+ "maGoc": "SQL12-08",
+ "soSanh": "bang"
+}

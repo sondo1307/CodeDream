@@ -1,0 +1,20 @@
+{
+ "id": "sql13-08",
+ "tieuDe": "Khách hàng nợ và hạn mức tín dụng",
+ "moTaNgan": "Kế toán trưởng cần danh sách các khách đang còn nợ và so số nợ với hạn mức tín dụng của khách, để biết ai đ…",
+ "nhomTuoi": "",
+ "deBai": "Kế toán trưởng cần danh sách các khách **đang còn nợ** và so số nợ với **hạn mức tín dụng** của khách, để biết ai đã vượt hạn mức.\n\n### Yêu cầu\n- Tổng mua của khách = tổng `SoLuong * DonGia` của các đơn có `TrangThai = 'Da giao'`.\n- Tổng đã trả = tổng `SoTien` trong `ThanhToan` của khách (khách chưa trả lần nào thì là 0). Thanh toán gắn với khách, không gắn với đơn.\n- Dư nợ = tổng mua − tổng đã trả. Chỉ lấy khách có dư nợ **lớn hơn 0**.\n- `PhanTram` = dư nợ × 100 / `HanMucTinDung`, làm tròn 2 chữ số `ROUND(..., 2)`; nếu hạn mức bằng 0 thì `PhanTram` là NULL.\n- `TinhTrang` là chuỗi `'Vuot han muc'` nếu dư nợ **lớn hơn** hạn mức, ngược lại là `'Trong han muc'`.\n- In ra: `MaKH`, `TenKH`, `HanMucTinDung`, `DuNo`, `PhanTram`, `TinhTrang`.\n- Sắp xếp theo `DuNo` giảm dần, cùng dư nợ thì theo `MaKH` tăng dần.\n\n### Lưu ý\nNếu nối cùng lúc `DonHang`, `ChiTietDonHang` và `ThanhToan` rồi mới `SUM`, mỗi khoản thanh toán sẽ bị nhân lên theo số dòng chi tiết. Hãy tính tổng mua và tổng trả **riêng** (bảng dẫn xuất hoặc truy vấn con) rồi mới ghép lại.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaKH\tTenKH\tHanMucTinDung\tDuNo\tPhanTram\tTinhTrang\n3\tSieu thi Be Ngoan\t80000000.00\t2100000.00\t2.63\tTrong han muc\n8\tMo hinh Hai Phong\t25000000.00\t1880000.00\t7.52\tTrong han muc"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 4,
+ "maGoc": "SQL13-08",
+ "soSanh": "bang-thu-tu"
+}

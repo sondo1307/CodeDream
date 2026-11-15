@@ -1,0 +1,20 @@
+{
+ "id": "sql06-14",
+ "tieuDe": "Đọc trọn bộ tác giả",
+ "moTaNgan": "Thư viện muốn lập \"bảng vàng đọc trọn bộ\": mỗi dòng là một cặp (tác giả, độc giả) mà độc giả đó đã mượn tất…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện muốn lập \"bảng vàng đọc trọn bộ\": mỗi dòng là một cặp (tác giả, độc giả) mà độc giả đó đã mượn **tất cả** các cuốn sách của tác giả đó có trong thư viện (mỗi cuốn ít nhất một lần, ở phiếu nào cũng được). Tác giả chỉ có một cuốn thì mượn cuốn đó là đủ.\n\n### Yêu cầu\n- Xét mọi tác giả xuất hiện trong bảng `Sach`; **bỏ qua** sách không rõ tác giả (`TacGia` là NULL), tức là không có dòng nào có tác giả NULL.\n- Mỗi cặp (tác giả, độc giả) chỉ xuất hiện **một lần**.\n- In ra: `TacGia`, `MaDG`, `HoTen`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nGhép mỗi tác giả với mỗi độc giả (tích Đề-các), rồi giữ lại các cặp thoả điều kiện \"không tồn tại sách của tác giả này mà độc giả chưa mượn\". Cẩn thận: một tác giả nhiều sách sẽ sinh ra nhiều dòng trùng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "TacGia\tMaDG\tHoTen\nFujiko F. Fujio\t1\tNguyen Van An\nFujiko F. Fujio\t3\tLe Hoang Cuong\nNgo Thua An\t1\tNguyen Van An\nSaint-Exupery\t3\tLe Hoang Cuong\nTo Hoai\t1\tNguyen Van An"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 14,
+ "doKho": 5,
+ "maGoc": "SQL06-14",
+ "soSanh": "bang"
+}

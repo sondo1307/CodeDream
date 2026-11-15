@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em tự hỏi: sách S01 và S02 đều có **bản số 1**. Nếu khoá chính chỉ là `SoThuTu` thì hai bản đó có cùng tồn tại được không? Và khi xoá một cuốn sách, các bản sao của nó có **tự xoá theo** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng nghi nhất: **khoá chính** phải gồm cả khoá của thực thể chủ lẫn khoá bộ phận, và **khoá ngoại** phải có hành vi tự xoá theo (không phải đặt NULL, vì cột đó nằm trong khoá chính). Ngoài ra `MaSach` phải cùng kiểu với `Sach.MaSach`. Em so lại từng chỗ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`ON DELETE CASCADE` đặt sau `REFERENCES ...` của khoá ngoại: xoá dòng cha thì dòng con tự xoá. `SET NULL` không dùng được với cột thuộc khoá chính vì khoá chính không nhận NULL. Ví dụ bình luận của bài viết: `CREATE TABLE BinhLuan (MaBL INT PRIMARY KEY, MaBai INT, FOREIGN KEY (MaBai) REFERENCES BaiViet(MaBai) ON DELETE CASCADE);`\nỞ đây `MaBL` tự định danh được nên khoá chính chỉ một cột. Bản sao thì tự định danh được không?"
+ }
+]

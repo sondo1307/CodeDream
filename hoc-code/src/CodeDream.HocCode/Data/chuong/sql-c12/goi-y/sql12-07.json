@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Dữ liệu chấm có thể có một học sinh mang **hai giáo viên chủ nhiệm** nhưng vẫn chỉ một `MaLop`. Khi đó `TenGVCN` có còn được chọn không? Kết quả của em được tính từ dữ liệu thật, hay em đang dựa vào suy luận lý thuyết (bắc cầu) rồi in cứng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **điều kiện của từng nhánh**: mỗi cột phải được kiểm tra **riêng** trên dữ liệu (không suy ra từ kết quả của cột khác), đúng chiều `MaHS → Y`, và nhánh chỉ được in khi phụ thuộc hàm **đúng**, không phải khi bị vi phạm. Em thử chạy riêng phần kiểm tra của từng nhánh xem nó trả về gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một câu `SELECT` chuỗi kèm WHERE chỉ in ra khi điều kiện đúng; `EXISTS` đúng khi truy vấn con có ít nhất một dòng, `NOT EXISTS` thì ngược lại. Ví dụ in 'CanNhapHang' khi có sản phẩm hết hàng: `SELECT 'CanNhapHang' FROM DUAL WHERE EXISTS (SELECT 1 FROM SanPham WHERE SoLuong = 0);`\nVới mỗi nhánh của em, truy vấn con đang tìm nhóm **vi phạm** hay nhóm **đúng**, và em cần in tên cột khi nó có hay không có dòng?"
+ }
+]

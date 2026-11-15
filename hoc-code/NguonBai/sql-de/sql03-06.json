@@ -1,0 +1,15 @@
+{
+  "id": "sql03-06",
+  "chuong": "sql-c03",
+  "thuTu": 6,
+  "tieuDe": "Danh sách tác giả",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn làm bảng tên các tác giả có sách trong kho. Một tác giả có thể viết nhiều cuốn, nhưng trong danh sách mỗi tác giả chỉ được xuất hiện **một lần**.\n\n### Yêu cầu\nIn ra **một cột** `TacGia` gồm các tác giả khác nhau trong bảng `Sach`. Sách chưa rõ tác giả (`TacGia` là NULL) thì **không** đưa vào danh sách.\n\nThứ tự dòng không quan trọng.\n\n### Gợi ý\nTừ khoá `DISTINCT` đặt ngay sau `SELECT` sẽ loại bỏ các dòng kết quả trùng nhau. Kết hợp thêm điều kiện lọc NULL đúng cách.",
+  "ghiChu": "Câu 9 phần Luyện tập A, thêm yêu cầu bỏ NULL (mỗi bản ẩn có đúng 1 sách TacGia NULL). Ví dụ công khai có Stephen Hawking 2 cuốn nên bắt được lỗi quên DISTINCT. Lời giải sai đã thử: (1) quên DISTINCT → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (2) quên bỏ NULL → bị bắt ở: thuvien_an1, thuvien_an2, thuvien_an3; (3) dùng <> NULL → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3. Người duyệt thử thêm: thêm điều kiện Gia IS NOT NULL → an2; DISTINCT TacGia, MaTL → mọi bản. (TacGia <> '' tương đương IS NOT NULL trên dữ liệu này → đúng.)"
+}

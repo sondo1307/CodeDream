@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Máy chấm soi cả **độ chính xác** của cột `Gia`, không chỉ tên kiểu. Em kiểm tra: giá một cuốn sách 150000 đồng có vừa với kiểu em chọn cho `Gia` không, và có bị mất phần lẻ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là cột `Gia`: dùng `FLOAT`, dùng `DECIMAL` không ghi số, hoặc ghi số chữ số quá nhỏ đều bị chấm sai. Ngoài ra, `NamXuatBan` là **số nguyên** chứ không phải kiểu ngày. Em xem lại hai cột này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`DECIMAL(p,s)`: `p` là tổng số chữ số, `s` là số chữ số sau dấu phẩy. Ví dụ lưu lương: `CREATE TABLE NhanVien (MaNV INT PRIMARY KEY, Luong DECIMAL(12,2));`\n`DECIMAL` không ghi gì tương đương `DECIMAL(10,0)`: mất phần lẻ. Em tính xem `Gia` của em chứa được tối đa bao nhiêu?"
+ }
+]

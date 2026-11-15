@@ -1,0 +1,20 @@
+{
+ "id": "sql02-06",
+ "tieuDe": "Dọn sổ thanh toán cũ",
+ "moTaNgan": "Kế toán cửa hàng đã chuyển các khoản thanh toán cũ sang sổ lưu trữ giấy và muốn xoá chúng khỏi bảng ThanhTo…",
+ "nhomTuoi": "",
+ "deBai": "Kế toán cửa hàng đã chuyển các khoản thanh toán cũ sang sổ lưu trữ giấy và muốn xoá chúng khỏi bảng `ThanhToan` cho gọn.\n\n### Yêu cầu\nViết lệnh `DELETE` xoá mọi khoản thanh toán có `NgayThanhToan` **trước ngày 01/01/2024** (tức là thuộc năm 2023 trở về trước). Các khoản từ ngày 2024-01-01 trở đi phải được giữ lại.\n\nMáy chấm sẽ xem toàn bộ bảng `ThanhToan` (sắp theo `MaKH`, `MaThanhToan`) sau khi chạy lệnh của em.\n\n### Gợi ý\nNgày viết dạng chuỗi `'YYYY-MM-DD'` và so sánh được bằng `<`, `<=`, `>`, `>=`. Cẩn thận chọn đúng dấu so sánh ở mốc 2024-01-01.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang\n@kiemtra SELECT MaKH, MaThanhToan, NgayThanhToan, SoTien FROM ThanhToan ORDER BY MaKH, MaThanhToan",
+   "mongDoi": "MaKH\tMaThanhToan\tNgayThanhToan\tSoTien\n1\tCK100102\t2024-03-10\t1160000.00\n2\tCK200101\t2024-01-01\t3150000.00\n3\tTM300102\t2025-08-05\t3000000.00\n4\tCK400101\t2024-09-15\t4150000.00\n7\tCK700101\t2024-12-31\t2990000.00\n11\tCK110001\t2025-10-30\t2000000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 2,
+ "maGoc": "SQL02-06",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "sql14-12",
+ "tieuDe": "Doanh thu tháng so với tháng trước",
+ "moTaNgan": "Báo cáo năm 2024 cần cho mỗi tháng doanh thu và mức tăng/giảm so với tháng liền trước. Tháng không có đơn v…",
+ "nhomTuoi": "",
+ "deBai": "Báo cáo năm 2024 cần cho **mỗi tháng** doanh thu và mức **tăng/giảm so với tháng liền trước**. Tháng không có đơn vẫn phải có mặt với doanh thu 0, và tháng 1/2024 phải so với **tháng 12/2023**.\n\n### Yêu cầu\nDoanh thu một tháng = tổng `SoLuong * DonGia` của các đơn có `NgayDat` trong tháng đó và `TrangThai` khác `'Da huy'`; tháng không có thì là 0.\n\nVới mỗi tháng từ 1 đến 12 **của năm 2024**, in ra 4 cột theo thứ tự:\n- `Thang`: số tháng (1..12).\n- `DoanhThu`: doanh thu tháng đó.\n- `ThangTruoc`: doanh thu của tháng **liền trước theo lịch** (tháng 1 thì lấy tháng 12/2023), bằng 0 nếu tháng trước không có đơn.\n- `ChenhLech` = `DoanhThu` − `ThangTruoc`.\n\nSắp xếp theo `Thang` tăng dần.\n\n### Gợi ý\nSinh dãy tháng bằng CTE đệ quy (bắt đầu từ `DATE('2023-12-01')`, mỗi bước `DATE_ADD(..., INTERVAL 1 MONTH)`), tính doanh thu từng tháng, rồi dùng `LAG()`. Lọc năm 2024 **sau** khi đã dùng `LAG()`, nếu không tháng 1 sẽ không có tháng trước.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "Thang\tDoanhThu\tThangTruoc\tChenhLech\n1\t0.00\t3150000.00\t-3150000.00\n2\t1160000.00\t0.00\t1160000.00\n3\t0.00\t1160000.00\t-1160000.00\n4\t0.00\t0.00\t0.00\n5\t0.00\t0.00\t0.00\n6\t0.00\t0.00\t0.00\n7\t0.00\t0.00\t0.00\n8\t0.00\t0.00\t0.00\n9\t4150000.00\t0.00\t4150000.00\n10\t0.00\t4150000.00\t-4150000.00\n11\t0.00\t0.00\t0.00\n12\t2990000.00\t0.00\t2990000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 12,
+ "doKho": 4,
+ "maGoc": "SQL14-12",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql14-01",
+  "chuong": "sql-c14",
+  "thuTu": 1,
+  "tieuDe": "Đánh số thứ tự sách theo giá",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thủ thư muốn in bảng giá sách có cột **số thứ tự** 1, 2, 3, ... từ cuốn đắt nhất đến cuốn rẻ nhất. Thay vì đếm tay, em dùng **hàm cửa sổ** `ROW_NUMBER()`.\n\n### Yêu cầu\nChỉ xét các sách **đã có giá** (`Gia` khác NULL). Đánh số thứ tự theo `Gia` giảm dần; hai sách **cùng giá** thì cuốn có `MaSach` nhỏ hơn (so như chuỗi) đứng trước và nhận số nhỏ hơn.\n\nIn ra 4 cột theo thứ tự: `STT`, `MaSach`, `TenSach`, `Gia`.\n\nSắp xếp theo `STT` tăng dần.\n\n### Gợi ý\n```sql\nROW_NUMBER() OVER (ORDER BY ... DESC, ...) AS STT\n```\nMỗi dòng nhận một số khác nhau, kể cả khi giá bằng nhau, nên cần tiêu chí phụ trong `OVER (ORDER BY ...)`.",
+  "ghiChu": "ROW_NUMBER() với tiêu chí phụ. Sai đã thử: RANK() thay ROW_NUMBER → an1, an2, an3 bắt (có sách đồng giá; công khai không có đồng giá nên không bắt); ROW_NUMBER() OVER (ORDER BY Gia DESC) thiếu MaSach → an1, an2 bắt (an3 tình cờ khớp thứ tự vật lý); quên WHERE Gia IS NOT NULL → an2 bắt (sách Gia NULL). an3 có MaSach 'S100'..: tiêu chí phụ so như chuỗi, đề đã nói rõ. Người duyệt thử thêm: tiêu chí phụ MaSach DESC → an1–an3 bắt; DENSE_RANK → an1–an3 bắt; MaSach so như số → an3 bắt."
+}

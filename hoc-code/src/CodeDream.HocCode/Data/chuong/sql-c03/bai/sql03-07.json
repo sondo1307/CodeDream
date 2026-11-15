@@ -1,0 +1,20 @@
+{
+ "id": "sql03-07",
+ "tieuDe": "Văn học còn nhiều",
+ "moTaNgan": "Lớp 10A1 muốn mượn cả lớp một đầu sách văn học. Thủ thư cần tìm những cuốn thuộc thể loại Văn học (MaTL = 1…",
+ "nhomTuoi": "",
+ "deBai": "Lớp 10A1 muốn mượn cả lớp một đầu sách văn học. Thủ thư cần tìm những cuốn thuộc thể loại **Văn học** (`MaTL = 1`) mà **còn ít nhất 5 cuốn** trong kho.\n\n### Yêu cầu\nIn ra các sách thoả **cả hai** điều kiện `MaTL = 1` và `SoLuong >= 5`, gồm 3 cột theo thứ tự: `MaSach`, `TenSach`, `SoLuong`.\n\nThứ tự dòng không quan trọng.\n\n### Gợi ý\nGhép hai điều kiện bằng `AND` (cả hai cùng đúng) — khác với `OR` (chỉ cần một điều kiện đúng).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tSoLuong\nS01\tDe Men phieu luu ky\t10\nS02\tTay Du Ky\t5\nS07\tHoang tu be\t8"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 2,
+ "maGoc": "SQL03-07",
+ "soSanh": "bang"
+}

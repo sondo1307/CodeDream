@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới **lớp chưa có học sinh nào**. Với lớp đó, câu \"không có học sinh nào chưa có điểm\" có đúng không? Lớp ấy có đang lọt vào kết quả của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là cách em xử lý **lớp rỗng**: với lớp không có học sinh, câu con tìm \"học sinh chưa có điểm\" trả về rỗng nên `NOT EXISTS` luôn đúng. Em cũng soát lại câu con giữa đã gắn học sinh với **đúng lớp** đang xét chưa, và có lỡ chỉ tính một học kỳ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`NOT EXISTS` trên tập rỗng luôn đúng (\"đúng hiển nhiên\"). Ví dụ tìm đội bóng mà không có cầu thủ nào dưới 18 tuổi: `SELECT d.MaDoi FROM Doi d WHERE NOT EXISTS (SELECT 1 FROM CauThu c WHERE c.MaDoi = d.MaDoi AND c.Tuoi < 18);`\nĐội chưa có cầu thủ nào cũng lọt vào kết quả. Đề của em có cho phép lớp rỗng lọt vào không?"
+ }
+]

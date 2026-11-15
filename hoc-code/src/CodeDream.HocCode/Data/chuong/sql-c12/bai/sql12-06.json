@@ -1,0 +1,20 @@
+{
+ "id": "sql12-06",
+ "tieuDe": "Bảng kiểm tra 8 phụ thuộc hàm",
+ "moTaNgan": "Theo giáo án, bảng PhieuMuonPhang phải thoả các phụ thuộc hàm sau: MaPhieu → NgayMuon, MaDG; MaDG → HoTen, …",
+ "nhomTuoi": "",
+ "deBai": "Theo giáo án, bảng `PhieuMuonPhang` phải thoả các phụ thuộc hàm sau: `MaPhieu → NgayMuon, MaDG`; `MaDG → HoTen, Lop`; `MaSach → TenSach, TacGia, MaTL`; `MaTL → TenTL`. Em hãy viết **một câu truy vấn** kiểm tra cả 8 phụ thuộc hàm (sau khi tách vế phải) trên dữ liệu.\n\n### Yêu cầu\nVới phụ thuộc hàm `X → Y`, gọi **số giá trị vi phạm** là số giá trị `X` khác nhau mà ứng với **nhiều hơn một** giá trị `Y` khác nhau (không tính NULL; nếu `X → Y` đúng thì số này bằng 0).\n\nIn ra **một dòng** gồm 8 cột số, đúng thứ tự:\n\n| Cột | Phụ thuộc hàm |\n|---|---|\n| 1 | `MaPhieu → NgayMuon` |\n| 2 | `MaPhieu → MaDG` |\n| 3 | `MaDG → HoTen` |\n| 4 | `MaDG → Lop` |\n| 5 | `MaSach → TenSach` |\n| 6 | `MaSach → TacGia` |\n| 7 | `MaSach → MaTL` |\n| 8 | `MaTL → TenTL` |\n\nPhụ thuộc hàm không bị vi phạm thì in số **0** (không phải NULL). Ở CSDL ví dụ mọi phụ thuộc hàm đều đúng nên cả 8 cột bằng 0; máy chấm sẽ chạy thêm trên các bản dữ liệu bị nhập sai.\n\n### Gợi ý\nMột câu `SELECT` có thể chứa nhiều truy vấn con vô hướng, mỗi truy vấn con cho một cột. Nhớ: bảng dẫn xuất phải có bí danh.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl phang",
+   "mongDoi": "PhieuNgay\tPhieuDocGia\tDocGiaHoTen\tDocGiaLop\tSachTen\tSachTacGia\tSachTheLoai\tTheLoaiTen\n0\t0\t0\t0\t0\t0\t0\t0"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 4,
+ "maGoc": "SQL12-06",
+ "soSanh": "bang"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "sql04-02",
+ "tieuDe": "Phiếu mượn của ai?",
+ "moTaNgan": "Bảng PhieuMuon chỉ ghi mã độc giả MaDG. Thủ thư muốn nhìn danh sách phiếu mượn mà thấy luôn họ tên người mượn.",
+ "nhomTuoi": "",
+ "deBai": "Bảng `PhieuMuon` chỉ ghi mã độc giả `MaDG`. Thủ thư muốn nhìn danh sách phiếu mượn mà thấy luôn **họ tên** người mượn.\n\n### Yêu cầu\n- Nối `PhieuMuon` với `DocGia` theo `MaDG`.\n- In ra 3 cột theo thứ tự: `MaPhieu`, `HoTen`, `NgayMuon` — mỗi phiếu mượn một dòng.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nĐặt **bí danh** cho bảng để viết gọn: `FROM PhieuMuon pm INNER JOIN DocGia dg ON ...`, rồi gọi `pm.MaPhieu`, `dg.HoTen`. Cột `MaDG` có ở cả hai bảng, nên khi nhắc tới nó phải ghi rõ bảng nào.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaPhieu\tHoTen\tNgayMuon\n101\tNguyen Van An\t2025-09-01\n102\tTran Thi Binh\t2025-09-03\n103\tNguyen Van An\t2025-09-20\n104\tLe Hoang Cuong\t2025-09-22"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 1,
+ "maGoc": "SQL04-02",
+ "soSanh": "bang"
+}

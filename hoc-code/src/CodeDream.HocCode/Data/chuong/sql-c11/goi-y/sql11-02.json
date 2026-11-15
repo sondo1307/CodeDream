@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tưởng tượng cấp **hai thẻ cho cùng một độc giả**, hoặc một thẻ **không ghi độc giả**. Đề nói cả hai đều không được phép. Bảng `TheThuVien` của em có chặn được cả hai trường hợp này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là cột **`MaDG`**: nó cần đồng thời ba thứ, khoá ngoại tới `DocGia(MaDG)`, `NOT NULL` và **duy nhất**. Thiếu duy nhất thì thành 1–N; lấy `MaDG` làm khoá chính thì trái đề vì khoá chính là `MaThe`. Em soát lại từng ràng buộc của `MaDG` và `NgayCap` có đang cho phép NULL không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`UNIQUE` cấm hai dòng trùng giá trị ở cột đó nhưng **vẫn cho NULL**, khác khoá chính. Ví dụ tài khoản có email không trùng, có thể chưa khai: `CREATE TABLE TaiKhoan (TenDN VARCHAR(20) PRIMARY KEY, Email VARCHAR(50) UNIQUE);`\nNếu bắt buộc có email thì phải thêm ràng buộc gì? Em đối chiếu cột `MaDG` của mình với đủ các yêu cầu trong bảng đề: tham chiếu, bắt buộc, không trùng?"
+ }
+]

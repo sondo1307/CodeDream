@@ -1,0 +1,15 @@
+{
+  "id": "sql03-09",
+  "chuong": "sql-c03",
+  "thuTu": 9,
+  "tieuDe": "Ba cuốn đắt nhất",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thủ thư muốn đặt **3 cuốn sách đắt nhất** vào tủ kính riêng để bảo quản cẩn thận.\n\n### Yêu cầu\nIn ra đúng **3 cuốn** có giá cao nhất, gồm 3 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`.\n\nSắp xếp theo `Gia` giảm dần; nếu hai cuốn **cùng giá** thì cuốn có `MaSach` nhỏ hơn (theo thứ tự chữ cái, tăng dần) đứng trước. Lấy 3 dòng đầu tiên của danh sách đã sắp xếp đó.\n\n### Gợi ý\nBài toán Top-N: sắp xếp trước bằng `ORDER BY`, rồi cắt lấy N dòng đầu bằng `LIMIT N` (đặt ở cuối câu lệnh).",
+  "ghiChu": "Câu 10 phần Luyện tập A, thêm tiêu chí phụ vì bản ẩn có 2 sách đồng giá cao nhất. Gia NULL (an2) tự xếp cuối khi DESC nên không ảnh hưởng. Lời giải sai đã thử: (1) LIMIT không ORDER BY → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (2) sắp tăng dần (3 cuốn rẻ nhất) → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (3) quên tiêu chí phụ MaSach → bị bắt ở: thuvien_an1, thuvien_an2, thuvien_an3; (4) tiêu chí phụ MaSach DESC → bị bắt ở: thuvien_an1, thuvien_an2, thuvien_an3. Người duyệt thử thêm: tiêu chí phụ TenSach → an1, an2; LIMIT 4 → mọi bản."
+}

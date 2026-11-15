@@ -1,0 +1,20 @@
+{
+ "id": "sql12-05",
+ "tieuDe": "Những dòng gây dị thường của độc giả",
+ "moTaNgan": "Phụ thuộc hàm MaDG → HoTen, Lop phải luôn đúng: một mã độc giả chỉ có một họ tên và một lớp. Khi bảng phẳng…",
+ "nhomTuoi": "",
+ "deBai": "Phụ thuộc hàm `MaDG → HoTen, Lop` phải luôn đúng: một mã độc giả chỉ có một họ tên và một lớp. Khi bảng phẳng bị sửa sót (dị thường cập nhật), cùng một `MaDG` lại mang hai họ tên hoặc hai lớp khác nhau. Thủ thư muốn xem **toàn bộ các dòng** của những độc giả bị mâu thuẫn để sửa lại cho khớp.\n\n### Yêu cầu\nTìm các `MaDG` vi phạm `MaDG → HoTen` hoặc vi phạm `MaDG → Lop` (có nhiều hơn một `HoTen` khác nhau, hoặc nhiều hơn một `Lop` khác nhau). Một độc giả có `Lop` là NULL ở mọi dòng của mình **không** tính là vi phạm.\n\nIn ra **mọi dòng** của bảng `PhieuMuonPhang` thuộc các độc giả đó (kể cả những dòng đang ghi đúng), gồm các cột: `MaDG`, `MaPhieu`, `MaSach`, `HoTen`, `Lop`.\n\nSắp xếp theo `MaDG`, rồi `MaPhieu`, rồi `MaSach` (đều tăng dần).\n\nLưu ý: dữ liệu ở CSDL ví dụ được nhập cẩn thận nên kết quả đúng ở đó là **bảng rỗng**. Máy chấm còn chạy trên các bản dữ liệu bị nhập sai.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl phang",
+   "mongDoi": "MaDG\tMaPhieu\tMaSach\tHoTen\tLop"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 3,
+ "maGoc": "SQL12-05",
+ "soSanh": "bang-thu-tu"
+}

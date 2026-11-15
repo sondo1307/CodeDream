@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một môn **chưa có điểm học kỳ 1 nào**: môn đó có xuất hiện không, và `SoDiem` có đúng bằng 0 (không phải 1), `DiemTB`, `DiemCaoNhat` là NULL không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **vị trí** điều kiện học kỳ 1. Đặt ở `WHERE` thì nó lọc sau khi nối, loại luôn dòng NULL của môn chưa có điểm, nên nối trái mất tác dụng. Chỗ thứ hai là hàm đếm: `COUNT(*)` vẫn đếm dòng NULL đó. Em kiểm tra cả hai chỗ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với nối trái, điều kiện ở `ON` chỉ quyết định dòng nào bên phải được ghép; bảng bên trái vẫn giữ đủ. Điều kiện ở `WHERE` lọc **sau** khi nối nên có thể xoá dòng NULL. Ví dụ liệt kê mọi khách kèm đơn năm 2024 (nếu có): `SELECT kh.MaKH, dh.MaDH FROM KhachHang kh LEFT JOIN DonHang dh ON dh.MaKH = kh.MaKH AND dh.Nam = 2024;`\nKhách không có đơn 2024 vẫn có một dòng với `MaDH` NULL. Em thử đặt điều kiện học kỳ ở chỗ khác xem sao."
+ }
+]

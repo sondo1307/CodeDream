@@ -1,0 +1,20 @@
+{
+ "id": "sql01-05",
+ "tieuDe": "ALTER TABLE: thêm cột cho bảng có sẵn",
+ "moTaNgan": "CSDL ThuVien đã có đủ 5 bảng và dữ liệu. Thủ thư muốn lưu thêm hai thông tin mà không được làm mất dữ liệu …",
+ "nhomTuoi": "",
+ "deBai": "CSDL ThuVien đã có đủ 5 bảng và dữ liệu. Thủ thư muốn lưu thêm hai thông tin mà không được làm mất dữ liệu cũ: **nhà xuất bản** của mỗi cuốn sách và **ngày hẹn trả** của mỗi phiếu mượn.\n\n### Yêu cầu\nDùng `ALTER TABLE` (không xoá bảng) để:\n\n- thêm vào bảng `Sach` cột `NhaXuatBan` kiểu VARCHAR(100), cho phép NULL;\n- thêm vào bảng `PhieuMuon` cột `NgayHenTra` kiểu DATE, cho phép NULL.\n\nKhông đặt giá trị mặc định: các dòng đã có sẽ nhận NULL ở cột mới. Vị trí cột mới trong bảng không quan trọng.\n\nMáy chấm sẽ xem danh sách cột (tên và kiểu dữ liệu) của ba bảng `Sach`, `PhieuMuon`, `DocGia`, đồng thời đếm số dòng của `Sach` và số dòng có cột mới đang NULL — để chắc rằng dữ liệu cũ vẫn còn nguyên.\n\n### Gợi ý\nCú pháp: `ALTER TABLE TenBang ADD COLUMN TenCot KieuDuLieu;` — mỗi bảng một câu lệnh, các câu ngăn cách bằng dấu chấm phẩy.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT 'cot' AS loai, LOWER(TABLE_NAME) AS bang, LOWER(COLUMN_NAME) AS cot, DATA_TYPE AS kieu FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) IN ('sach', 'phieumuon', 'docgia') UNION ALL SELECT 'du_lieu', 'sach', 'so_dong', COUNT(*) FROM Sach UNION ALL SELECT 'du_lieu', 'sach', 'so_dong_nxb_null', COUNT(*) - COUNT(NhaXuatBan) FROM Sach UNION ALL SELECT 'du_lieu', 'phieumuon', 'so_dong_hen_tra_null', COUNT(*) - COUNT(NgayHenTra) FROM PhieuMuon ORDER BY loai, bang, cot",
+   "mongDoi": "loai\tbang\tcot\tkieu\ncot\tdocgia\temail\tvarchar\ncot\tdocgia\thoten\tvarchar\ncot\tdocgia\tlop\tvarchar\ncot\tdocgia\tmadg\tint\ncot\tphieumuon\tmadg\tint\ncot\tphieumuon\tmaphieu\tint\ncot\tphieumuon\tngayhentra\tdate\ncot\tphieumuon\tngaymuon\tdate\ncot\tphieumuon\tngaytra\tdate\ncot\tsach\tgia\tdecimal\ncot\tsach\tmasach\tvarchar\ncot\tsach\tmatl\tint\ncot\tsach\tnamxuatban\tint\ncot\tsach\tnhaxuatban\tvarchar\ncot\tsach\tsoluong\tint\ncot\tsach\ttacgia\tvarchar\ncot\tsach\ttensach\tvarchar\ndu_lieu\tphieumuon\tso_dong_hen_tra_null\t4\ndu_lieu\tsach\tso_dong\t7\ndu_lieu\tsach\tso_dong_nxb_null\t7"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 2,
+ "maGoc": "SQL01-05",
+ "soSanh": "bang"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql09-07",
+  "chuong": "sql-c09",
+  "thuTu": 7,
+  "tieuDe": "Tuổi chính xác của học sinh",
+  "doKho": 2,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Phòng giáo vụ cần tuổi **tròn** của từng học sinh tính đến hôm nay: bạn nào **chưa tới sinh nhật** trong năm nay thì chưa được cộng thêm tuổi. Ví dụ bạn sinh 21/11/2009 thì hôm nay vẫn **15** tuổi, bạn sinh 20/11/2010 thì hôm nay vừa tròn **15** tuổi. Lưu ý: \"hôm nay\" của máy chấm luôn là **20/11/2025** (`CURDATE()` trả về `2025-11-20`).\n\n### Yêu cầu\n- In ra 4 cột: `MaHS`, `HoTen`, `NgaySinh`, tuổi tròn (số nguyên).\n- Sắp xếp theo `MaHS` tăng dần.\n\n### Gợi ý\n`YEAR(CURDATE()) - YEAR(NgaySinh)` chỉ trừ năm nên sai với bạn chưa tới sinh nhật. Hãy dùng `TIMESTAMPDIFF(YEAR, ngày_đầu, ngày_cuối)`: nó đếm số năm **trọn vẹn**.",
+  "ghiChu": "Mục 2.4 (tuổi) + 'hàm hữu ích khác' TIMESTAMPDIFF. Bản công khai có HS02 sinh nhật hôm nay, HS07 sinh 21/11 (ngày mai), HS05 31/12, HS10 29/02. Lời giải sai đã thử: (a) YEAR(CURDATE())-YEAR(NgaySinh) — sai mọi bản; (b) FLOOR(DATEDIFF(CURDATE(),NgaySinh)/365) — sai mọi bản (HS07 ra 16); (c) ROUND(DATEDIFF/365) — sai mọi bản. KHÔNG bắt được: FLOOR(DATEDIFF/365.25) — gần đúng nhưng với dữ liệu hiện có (tuổi 14–18, các ngày sinh đúng/sát hôm nay) cho kết quả trùng đáp án ở cả 4 bản; cần học sinh sinh đúng hôm nay ở năm khiến số ngày nhuận lệch mới bắt được. Chấp nhận."
+}

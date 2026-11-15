@@ -1,0 +1,20 @@
+{
+ "id": "sql10-01",
+ "tieuDe": "Sách thuộc thể loại 1, 2, 4",
+ "moTaNgan": "Cô thủ thư cần lấy sách của ba kệ: Văn học (mã thể loại 1), Khoa học (2) và Lịch sử (4). Thay vì viết MaTL …",
+ "nhomTuoi": "",
+ "deBai": "Cô thủ thư cần lấy sách của ba kệ: Văn học (mã thể loại 1), Khoa học (2) và Lịch sử (4). Thay vì viết `MaTL = 1 OR MaTL = 2 OR MaTL = 4`, em hãy dùng toán tử `IN` cho gọn.\n\n### Yêu cầu\n- Lấy các sách có `MaTL` là 1, 2 hoặc 4.\n- In ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `MaTL`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\n`WHERE cot IN (giá_trị_1, giá_trị_2, ...)` đúng khi `cot` bằng một trong các giá trị trong ngoặc.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tMaTL\nS01\tDe Men phieu luu ky\t1\nS02\tTay Du Ky\t1\nS07\tHoang tu be\t1\nS03\tVu tru trong vo hat de\t2\nS04\tLuoc su thoi gian\t2\nS06\tDai Viet su ky\t4"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "SQL10-01",
+ "soSanh": "bang"
+}

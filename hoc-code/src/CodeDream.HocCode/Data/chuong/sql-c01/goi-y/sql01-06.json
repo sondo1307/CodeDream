@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Máy chấm đọc từng CHECK và từng cột. Em thử nghĩ: một cuốn sách đang hết (số lượng **bằng 0**) có được phép lưu không? Một cuốn giá bằng 0 thì sao? Điều kiện của em đã đúng biên chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đáng nghi nhất là **dấu so sánh trong CHECK** (`>` hay `>=`) và cách viết: đề yêu cầu hai CHECK riêng, không gộp bằng `AND`. Ngoài ra kiểm tra `ISBN` đã có `UNIQUE` chưa và `SoLuong` có mặc định 0 chưa. Em soát lại ba chỗ này?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`<=` cho phép giá trị bằng biên, `<` thì không. Ví dụ điểm thi tối đa 10: `CREATE TABLE ThiSinh (SoBD VARCHAR(10) PRIMARY KEY, Diem DECIMAL(4,2) CHECK (Diem <= 10));`\nNếu viết `Diem < 10` thì bài 10 điểm bị chặn. Ngoài ra `UNIQUE` chỉ cấm trùng, không cấm NULL. Em đọc lại đề: chỗ nào là \"lớn hơn hoặc bằng\", chỗ nào là \"lớn hơn\", cột nào vừa cấm trùng vừa cấm trống?"
+ }
+]

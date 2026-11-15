@@ -1,0 +1,20 @@
+{
+ "id": "sql12-04",
+ "tieuDe": "Kiểm tra MaSach → TenSach, TacGia",
+ "moTaNgan": "Theo ngữ nghĩa, mỗi mã sách chỉ có một tên sách và một tác giả: MaSach → TenSach, TacGia. Nhưng bảng phẳng …",
+ "nhomTuoi": "",
+ "deBai": "Theo ngữ nghĩa, mỗi mã sách chỉ có một tên sách và một tác giả: `MaSach → TenSach, TacGia`. Nhưng bảng phẳng `PhieuMuonPhang` lưu tên sách, tác giả lặp lại ở mọi lượt mượn, nên có thể bị gõ sai ở vài dòng. Thủ thư cần một **bảng kiểm tra** cho từng cuốn sách.\n\n### Yêu cầu\nVới **mỗi** `MaSach` có trong bảng `PhieuMuonPhang`, in ra:\n\n- `MaSach`\n- `SoTenSach`: số tên sách khác nhau của mã sách đó.\n- `SoTacGia`: số tác giả khác nhau (không tính NULL).\n- `KetLuan`: chuỗi `'Vi pham'` nếu mã sách đó có **nhiều hơn một** tên sách hoặc **nhiều hơn một** tác giả; ngược lại là `'Dung'`.\n\nMột cuốn sách chưa rõ tác giả (`TacGia` NULL ở mọi dòng của nó) có `SoTacGia` = 0 và vẫn kết luận `'Dung'` (NULL không mâu thuẫn với chính nó).\n\nSắp xếp theo `MaSach` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl phang",
+   "mongDoi": "MaSach\tSoTenSach\tSoTacGia\tKetLuan\nS01\t1\t1\tDung\nS02\t1\t1\tDung\nS03\t1\t1\tDung\nS04\t1\t1\tDung\nS05\t1\t1\tDung\nS06\t1\t1\tDung\nS07\t1\t1\tDung"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 3,
+ "maGoc": "SQL12-04",
+ "soSanh": "bang-thu-tu"
+}

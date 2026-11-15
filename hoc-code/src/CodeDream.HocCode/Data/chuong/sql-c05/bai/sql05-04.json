@@ -1,0 +1,20 @@
+{
+ "id": "sql05-04",
+ "tieuDe": "Sách chưa ai mượn",
+ "moTaNgan": "Cuối năm, thư viện rà soát những cuốn sách chưa từng được mượn để đưa lên kệ \"Sách hay bị bỏ quên\".",
+ "nhomTuoi": "",
+ "deBai": "Cuối năm, thư viện rà soát những cuốn sách **chưa từng được mượn** để đưa lên kệ \"Sách hay bị bỏ quên\".\n\n### Yêu cầu\n- Tìm các sách chưa xuất hiện trong bất kỳ dòng nào của bảng `ChiTietMuon`.\n- In ra 3 cột: `MaSach`, `TenSach`, `TacGia`.\n- Sắp xếp theo `MaSach` tăng dần (so sánh chuỗi bình thường của MySQL, không cần xử lý gì thêm).\n\n### Gợi ý\n`Sach` bên trái, `ChiTietMuon` bên phải, rồi `WHERE ... IS NULL` trên một cột của bảng bên phải.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tTacGia\nS06\tDai Viet su ky\tLe Van Huu"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "SQL05-04",
+ "soSanh": "bang-thu-tu"
+}

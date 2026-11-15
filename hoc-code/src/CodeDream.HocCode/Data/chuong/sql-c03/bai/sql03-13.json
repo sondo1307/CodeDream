@@ -1,0 +1,20 @@
+{
+ "id": "sql03-13",
+ "tieuDe": "Nhân viên kinh doanh hai miền",
+ "moTaNgan": "Phó giám đốc kinh doanh muốn chọn người đi tập huấn: phải là nhân viên kinh doanh (ChucVu = 'Nhan vien kinh…",
+ "nhomTuoi": "",
+ "deBai": "Phó giám đốc kinh doanh muốn chọn người đi tập huấn: phải là **nhân viên kinh doanh** (`ChucVu = 'Nhan vien kinh doanh'`), làm ở văn phòng **Hà Nội hoặc TP Hồ Chí Minh** (`MaVP` là `'HN'` hoặc `'HCM'`), và có lương **từ 12 000 000 trở lên**.\n\n### Yêu cầu\nIn ra 4 cột theo thứ tự: `MaNV`, `HoTen`, `MaVP`, `Luong`.\n\nSắp xếp theo `Luong` giảm dần; cùng lương thì theo `HoTen` tăng dần (A → Z); nếu trùng cả họ tên thì theo `MaNV` tăng dần.\n\n### Gợi ý\n`AND` được máy ưu tiên tính trước `OR`. Khi trộn hai loại này trong một điều kiện, hãy dùng dấu ngoặc `( )` để nhóm cho đúng ý. Giá trị chuỗi phải đặt trong dấu nháy đơn.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaNV\tHoTen\tMaVP\tLuong\n1008\tBui Van Long\tHCM\t13500000\n1006\tVu Duc Anh\tHN\t12000000"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 13,
+ "doKho": 3,
+ "maGoc": "SQL03-13",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một **phiếu không có cuốn sách nào** và một **cuốn sách chưa ai mượn**: cả hai có được tính với số đếm là 0 không? Dữ liệu chấm có thể có phiếu rỗng, nên `NhoNhat` của dòng `'phieu'` có thể là 0."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **hai bảng dẫn xuất đếm**: đếm thẳng từ `ChiTietMuon` sẽ mất phiếu rỗng/sách chưa mượn; dùng LEFT JOIN mà `COUNT(*)` thì dòng không nối được thành 1. Phải làm đúng ở **cả hai phía**. Em cũng kiểm tra thứ tự cột và dòng `'phieu'` đứng trước chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`UNION ALL` ghép kết quả của các câu SELECT có **cùng số cột** thành nhiều dòng; một cột hằng chuỗi giúp đánh nhãn từng dòng. Ví dụ bảng `NhanVien(MaNV, GioiTinh)`: `SELECT 'nam' AS Nhom, COUNT(*) FROM NhanVien WHERE GioiTinh = 'Nam' UNION ALL SELECT 'nu', COUNT(*) FROM NhanVien WHERE GioiTinh = 'Nu';`\nEm kiểm tra: mỗi nửa của em có lấy MIN/MAX trên một bảng đếm giữ được cả các dòng có số đếm 0 chưa?"
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "id": "sql04-08",
+  "chuong": "sql-c04",
+  "thuTu": 8,
+  "tieuDe": "Nguyen Van An đã mượn gì?",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Phụ huynh hỏi thư viện: con tôi tên **Nguyen Van An**, cháu đã mượn những cuốn sách nào? Thông tin trải trên 4 bảng: `DocGia` → `PhieuMuon` → `ChiTietMuon` → `Sach`.\n\n### Yêu cầu\n- Lấy mọi lượt mượn sách của (các) độc giả có `HoTen = 'Nguyen Van An'`. Lưu ý: có thể có **nhiều độc giả trùng tên** — lấy hết, không được viết cứng mã độc giả.\n- In ra 5 cột theo thứ tự: `MaDG`, `MaPhieu`, `NgayMuon`, `MaSach`, `TenSach`.\n- Sắp xếp theo `MaDG` tăng dần, rồi `MaPhieu` tăng dần, rồi `TenSach` tăng dần, cuối cùng `MaSach` tăng dần.",
+  "ghiChu": "Bài 4 luyện tập giáo án. Công khai: 1 'Nguyen Van An' (MaDG 1, 4 dòng). Bản ẩn: 2 người trùng tên MaDG 2 và 3, còn MaDG 1 là người khác. Lời giải sai đã thử: (a) chép cứng WHERE pm.MaDG = 1 (bỏ bảng DocGia) → bắt bởi an1, an2, an3; (b) ORDER BY MaPhieu, TenSach → bắt bởi mọi bản; (c) [sau duyệt: thêm TenSach trước MaSach] ORDER BY MaDG, MaPhieu (quên tiêu chí theo sách) hoặc MaDG, MaPhieu, MaSach → bắt bởi mọi bản; LIKE 'Nguyen Van An%' không bắt được (không có tên dài hơn) — LIKE là chương 10; (d) LIMIT 3 → bắt bởi mọi bản."
+}

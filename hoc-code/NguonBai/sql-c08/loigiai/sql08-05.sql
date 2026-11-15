@@ -1,0 +1,3 @@
+SELECT CONCAT_WS(' - ', CONCAT('DG', LPAD(MaDG, 4, '0')), TRIM(HoTen), Lop) AS TheDocGia
+FROM DocGia
+ORDER BY MaDG;

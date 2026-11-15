@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một phiếu mượn đúng ngày **30/09/2025**: nó có nằm trong kết quả của em không? Và một phiếu có nhiều sách thì các sách xếp theo gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: biên ngày cuối trong `WHERE` (\"đến hết 30/09\" nghĩa là tính cả ngày đó), và `ORDER BY` — đề sắp theo **họ tên**, rồi mã phiếu, rồi **mã sách** (không phải tên sách, dù mã sách không in ra). Em kiểm tra cả hai chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "\"Từ A đến B, tính cả hai đầu\" nghĩa là dùng `>=` ở đầu và `<=` ở cuối; dùng `<` thì mất giá trị đúng bằng B. Ví dụ bảng `Diem(MaHS, DiemSo)`: lấy điểm từ 5 đến 8, sắp theo một cột **không in ra**: `SELECT DiemSo FROM Diem WHERE DiemSo >= 5 AND DiemSo <= 8 ORDER BY MaHS;`\n`ORDER BY` được dùng cột không có trong `SELECT`. Em soát lại biên ngày và cột cuối trong `ORDER BY` của mình nhé."
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "sql03-14",
+ "tieuDe": "Sản phẩm lãi cao",
+ "moTaNgan": "Chủ cửa hàng muốn biết sản phẩm nào có tiền lãi trên mỗi sản phẩm (GiaBan - GiaNhap) ít nhất bằng 60% giá n…",
+ "nhomTuoi": "",
+ "deBai": "Chủ cửa hàng muốn biết sản phẩm nào có **tiền lãi trên mỗi sản phẩm** (`GiaBan - GiaNhap`) **ít nhất bằng 60% giá nhập**, tức là `GiaBan - GiaNhap >= GiaNhap * 0.6`.\n\n### Yêu cầu\nIn ra các sản phẩm thoả điều kiện trên, gồm 5 cột theo thứ tự:\n\n- `MaSP`\n- `TenSP`\n- `GiaNhap`\n- `GiaBan`\n- tiền lãi mỗi sản phẩm `GiaBan - GiaNhap` (gợi ý bí danh `AS TienLai`)\n\nSắp xếp theo tiền lãi giảm dần, cùng tiền lãi thì theo `MaSP` tăng dần.\n\n### Gợi ý\n`WHERE` được máy xử lý **trước** `SELECT`, nên trong `WHERE` chưa dùng được bí danh `TienLai` — phải viết lại biểu thức. Còn `ORDER BY` chạy **sau** `SELECT` nên dùng được bí danh.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaSP\tTenSP\tGiaNhap\tGiaBan\tTienLai\nTT02\tThuyen buom Mayflower 1:100\t750000.00\t1200000.00\t450000.00\nXM03\tXe Ferrari F40 1:24\t320000.00\t520000.00\t200000.00\nTT01\tTau Titanic 1:700\t280000.00\t450000.00\t170000.00\nLR02\tBo lap rap Robot Bien Hinh\t210000.00\t350000.00\t140000.00\nXM02\tXe Honda Cub 1:12\t180000.00\t290000.00\t110000.00\nXM04\tXe buyt Hai Phong 1:43\t150000.00\t250000.00\t100000.00\nBG01\tCo ty phu Viet Nam\t85000.00\t150000.00\t65000.00\nLR01\tBo lap rap Chua Mot Cot\t90000.00\t150000.00\t60000.00\nBG02\tMa soi phien ban Viet\t45000.00\t85000.00\t40000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 14,
+ "doKho": 3,
+ "maGoc": "SQL03-14",
+ "soSanh": "bang-thu-tu"
+}

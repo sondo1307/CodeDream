@@ -1,0 +1,15 @@
+{
+  "id": "sql08-06",
+  "chuong": "sql-c08",
+  "thuTu": 6,
+  "tieuDe": "Chuẩn hoá số điện thoại",
+  "doKho": 3,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Nhà trường gửi tin nhắn qua một hệ thống chỉ nhận số điện thoại dạng quốc tế: bỏ hết dấu cách, bỏ số `0` ở đầu và thay bằng `+84`.\nVí dụ `0987 000 002` → `+84987000002`, `0912000001` → `+84912000001`.\n\n### Yêu cầu\nVới các học sinh **có** số điện thoại (`SoDienThoai` khác NULL), in ra 3 cột theo thứ tự:\n\n- `MaHS`\n- `HoTen`\n- số điện thoại dạng quốc tế (gợi ý bí danh `SDTQuocTe`)\n\nSắp xếp theo `MaHS` tăng dần. Mọi số điện thoại trong bảng đều bắt đầu bằng `0` và chỉ gồm chữ số và dấu cách.\n\n### Gợi ý\n`REPLACE(s, ' ', '')` xoá mọi dấu cách. Nhớ: SQL đánh số ký tự **từ 1**, nên muốn bỏ ký tự đầu tiên thì cắt từ vị trí 2.",
+  "ghiChu": "Lời giải sai đã thử: SUBSTRING(...,1) (nhầm chỉ số từ 0) → \"+840...\" bắt ở mọi bản; TRIM thay cho REPLACE (không bỏ dấu cách giữa) → bắt ở mọi bản (bản công khai có 4 số có dấu cách); quên WHERE SoDienThoai IS NOT NULL → thừa dòng NULL, bắt ở mọi bản; REPLACE(SoDienThoai, '0', '+84') → thay mọi số 0, bắt ở mọi bản. Cách đúng khác: CONCAT('+84', RIGHT(REPLACE(...), 9)) cũng đúng vì mọi số đều 10 chữ số. Người duyệt thử thêm: không REPLACE dấu cách → mọi bản bắt; thiếu dấu '+' → mọi bản bắt; REPLACE sau SUBSTRING (cách đúng khác) → DUNG."
+}

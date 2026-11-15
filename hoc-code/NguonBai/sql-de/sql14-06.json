@@ -1,0 +1,15 @@
+{
+  "id": "sql14-06",
+  "chuong": "sql-c14",
+  "thuTu": 6,
+  "tieuDe": "Sản phẩm chiếm bao nhiêu phần trăm doanh thu dòng",
+  "doKho": 3,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Quản lý muốn biết trong mỗi **dòng sản phẩm**, từng sản phẩm đóng góp bao nhiêu **phần trăm** doanh thu của cả dòng. Đây là bài \"tỉ lệ trên tổng nhóm\": tổng của nhóm có thể tính ngay cạnh từng dòng bằng `SUM(...) OVER (PARTITION BY ...)`.\n\n### Yêu cầu\nDoanh thu của một sản phẩm = tổng `SoLuong * DonGia` trong `ChiTietDonHang` của sản phẩm đó, **chỉ tính các đơn có `TrangThai` khác `'Da huy'`**. Chỉ in các sản phẩm có doanh thu (sản phẩm chưa bán được, hoặc chỉ nằm trong đơn huỷ, thì bỏ qua).\n\n`PhanTram` = 100 × doanh thu sản phẩm / tổng doanh thu của **cùng dòng sản phẩm** (`MaDong`), làm tròn 2 chữ số bằng `ROUND(..., 2)`.\n\nIn ra 4 cột theo thứ tự: `MaDong`, `MaSP`, `DoanhThu`, `PhanTram`.\n\nSắp xếp theo `MaDong` tăng dần, rồi `DoanhThu` giảm dần, rồi `MaSP` tăng dần.",
+  "ghiChu": "Tỉ lệ trên tổng nhóm: SUM(DoanhThu) OVER (PARTITION BY MaDong). Sắp xếp theo DoanhThu (không theo PhanTram đã làm tròn) để tránh hoà do làm tròn. Sai đã thử: chia cho tổng toàn bộ SUM() OVER () → mọi bản bắt; quên loại 'Da huy' → mọi bản bắt; dùng GiaBan thay DonGia → mọi bản bắt. Người duyệt thử thêm: mẫu số gồm cả đơn huỷ → mọi bản bắt; dùng GiaBan → mọi bản bắt. Cách đúng khác: ROUND(DoanhThu/SUM()*100, 2), sắp theo PhanTram → khớp mọi bản."
+}

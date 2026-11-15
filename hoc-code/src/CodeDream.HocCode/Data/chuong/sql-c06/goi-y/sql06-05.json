@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một bạn **chưa từng có phiếu mượn nào**, và một bạn có phiếu nhưng **chưa trả sách**. Bạn nào phải có trong danh sách, bạn nào không? Câu của em có phân biệt được không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **truy vấn con của em có liên hệ với dòng đang xét ở câu ngoài không**: `NOT EXISTS` mà câu con không có điều kiện nối với độc giả bên ngoài thì gần như luôn ra rỗng. Ngoài ra đừng thêm điều kiện về ngày trả, và in đủ 3 cột (kể cả `Lop` NULL). Em kiểm tra lại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Truy vấn con **tương quan** dùng cột của dòng đang xét ở câu ngoài. Ví dụ `SanPham(MaSP, MaLoai, Gia)`: sản phẩm **rẻ nhất trong loại** của nó (không có sản phẩm cùng loại nào rẻ hơn): `SELECT MaSP FROM SanPham s WHERE NOT EXISTS (SELECT 1 FROM SanPham t WHERE t.MaLoai = s.MaLoai AND t.Gia < s.Gia);`\nBỏ `s.MaLoai`, `s.Gia` đi thì câu con chỉ hỏi \"có sản phẩm nào đó không\", luôn có, nên kết quả rỗng. Câu con của em có nhắc tới bảng ngoài không?"
+ }
+]

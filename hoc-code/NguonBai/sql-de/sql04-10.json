@@ -1,0 +1,15 @@
+{
+  "id": "sql04-10",
+  "chuong": "sql-c04",
+  "thuTu": 10,
+  "tieuDe": "Thành tiền từng dòng đơn hàng",
+  "doKho": 3,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Kế toán cần đối chiếu các đơn **đã giao** trong năm 2025: mỗi sản phẩm trong đơn bán bao nhiêu cái, giá bao nhiêu và thành tiền bao nhiêu.\n\n### Yêu cầu\n- Nối `DonHang`, `ChiTietDonHang`, `SanPham`.\n- Chỉ lấy đơn có `TrangThai = 'Da giao'` và `NgayDat` từ `'2025-01-01'` trở đi.\n- In ra 5 cột theo thứ tự: `MaDH`, `TenSP`, `SoLuong`, `DonGia`, `ThanhTien` với `ThanhTien = SoLuong * DonGia`.\n- **Chú ý:** giá bán thực tế của từng dòng là `ChiTietDonHang.DonGia` (có thể đã giảm giá), **không phải** `SanPham.GiaBan`.\n- Sắp xếp theo `MaDH` tăng dần; cùng đơn thì theo `ThanhTien` giảm dần (dòng nhiều tiền nhất lên trước); cùng thành tiền thì theo `MaSP` tăng dần (cột `MaSP` không cần in ra).",
+  "ghiChu": "Bẫy chính: DonGia ≠ SanPham.GiaBan. Lời giải sai đã thử: (a) dùng sp.GiaBan → bắt bởi mọi bản; (b) quên lọc TrangThai = 'Da giao' → bắt bởi mọi bản; (c) NgayDat > '2025-01-01' → bắt bởi an1, an2, an3 (có đơn đặt đúng 2025-01-01); (d) [sau duyệt: cùng đơn sắp ThanhTien giảm dần rồi MaSP] ORDER BY MaDH, hoặc MaDH, MaSP, hoặc MaDH, ThanhTien tăng dần → bắt bởi bản công khai; NgayGiao thay NgayDat → bắt bởi an1-an3. ORDER BY MaDH, SoLuong DESC, MaSP không bắt được (thứ tự SoLuong trùng thứ tự ThanhTien trong mọi đơn)."
+}

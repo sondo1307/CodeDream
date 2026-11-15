@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một đơn **đã bị huỷ** năm 2025 (đơn huỷ thì chưa có `NgayGiao`), và một đơn **giao đúng ngày cần giao**. Câu lệnh của em có loại cả hai đơn này ra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là cách ghép `AND` với `OR` trong `WHERE`: `AND` được tính trước `OR`, nên nếu không có ngoặc thì điều kiện ngày đặt và điều kiện huỷ chỉ áp lên một nhánh. Em cũng soát lại biên: \"từ 01/01/2025 trở đi\" và \"sau ngày cần giao\" dùng dấu nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`AND` được tính **trước** `OR`. Ví dụ bảng `SanPham(MaSP, Loai, Gia)`: `SELECT MaSP FROM SanPham WHERE Loai = 'A' OR Loai = 'B' AND Gia < 100;`\nCâu này hiểu là: mọi sản phẩm loại A (giá nào cũng được), cộng với sản phẩm loại B giá dưới 100. Muốn \"loại A hoặc B, và giá dưới 100\" thì phải đặt ngoặc. Em đọc lại `WHERE` của mình: điều kiện nào đang chỉ gắn với một vế của `OR`?"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "id": "sql13-10",
+ "tieuDe": "Hai cuốn đắt nhất mỗi thể loại",
+ "moTaNgan": "Thư viện làm tủ trưng bày \"sách quý\": mỗi thể loại chọn 2 cuốn đắt nhất. Nếu có sách đồng giá ở ranh giới t…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện làm tủ trưng bày \"sách quý\": mỗi thể loại chọn **2 cuốn đắt nhất**. Nếu có sách đồng giá ở ranh giới thì lấy cả, nên một thể loại có thể có nhiều hơn 2 cuốn.\n\n### Yêu cầu\n- Chỉ xét sách có `Gia` khác NULL và thuộc một thể loại (`MaTL` khác NULL).\n- Một cuốn sách được chọn nếu số sách **cùng thể loại có giá cao hơn hẳn** nó **nhỏ hơn 2**. (Ví dụ giá trong thể loại là 300, 200, 200, 100 thì chọn 300, 200, 200.)\n- In ra: `TenTL`, `MaSach`, `TenSach`, `Gia`.\n- Sắp xếp theo `MaTL` tăng dần, rồi `Gia` giảm dần, rồi `MaSach` tăng dần (so sánh chuỗi bình thường).\n\n### Gợi ý\nĐây là bài \"top-N mỗi nhóm\" bằng **truy vấn con tương quan**: với cuốn sách `s` đang xét, đếm số cuốn `s2` cùng `MaTL` mà `s2.Gia > s.Gia`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "TenTL\tMaSach\tTenSach\tGia\nVan hoc\tS02\tTay Du Ky\t120000.00\nVan hoc\tS07\tHoang tu be\t55000.00\nKhoa hoc\tS03\tVu tru trong vo hat de\t150000.00\nKhoa hoc\tS04\tLuoc su thoi gian\t135000.00\nThieu nhi\tS05\tDoraemon tap 1\t18000.00\nLich su\tS06\tDai Viet su ky\t90000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 10,
+ "doKho": 4,
+ "maGoc": "SQL13-10",
+ "soSanh": "bang-thu-tu"
+}

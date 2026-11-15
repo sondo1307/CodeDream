@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Ví dụ công khai chỉ có **một** cuốn của tác giả này nên \"mượn tất cả\" và \"mượn ít nhất một cuốn\" ra giống nhau. Em thử nghĩ nếu tác giả có 3 cuốn mà độc giả chỉ mượn 1: câu lệnh của em có loại độc giả đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Đây là **phép chia**, dễ sai ở hai chỗ: dùng `IN`/`JOIN` (chỉ kiểm tra \"có mượn\") thay vì \"không thiếu cuốn nào\"; và trong câu con trong cùng quên gắn lượt mượn với **đúng độc giả** đang xét ở câu ngoài. Em soát lại hai chỗ đó chưa? Em có lỡ chép cứng mã độc giả từ ví dụ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Câu \"**mọi** phần tử đều thoả\" đổi thành \"**không có** phần tử nào vi phạm\". Ví dụ phòng ban mà mọi nhân viên đều có lương từ 5 trở lên: `SELECT p.MaPB FROM PhongBan p WHERE NOT EXISTS (SELECT 1 FROM NhanVien n WHERE n.MaPB = p.MaPB AND n.Luong < 5);`\nỞ bài của em, \"vi phạm\" là một cuốn sách độc giả **chưa từng** mượn, mà \"chưa từng\" lại là một phủ định nữa. Em đã viết đủ hai tầng phủ định chưa?"
+ }
+]

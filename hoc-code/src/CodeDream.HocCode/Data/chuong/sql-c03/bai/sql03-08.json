@@ -1,0 +1,20 @@
+{
+ "id": "sql03-08",
+ "tieuDe": "Bảng giá sản phẩm",
+ "moTaNgan": "Cửa hàng đồ chơi mô hình cần in bảng giá treo ở quầy, sản phẩm đắt nhất ở trên cùng.",
+ "nhomTuoi": "",
+ "deBai": "Cửa hàng đồ chơi mô hình cần in bảng giá treo ở quầy, sản phẩm **đắt nhất ở trên cùng**.\n\n### Yêu cầu\nIn ra mọi sản phẩm trong bảng `SanPham`, gồm 3 cột theo thứ tự: `MaSP`, `TenSP`, `GiaBan`.\n\nSắp xếp theo `GiaBan` **giảm dần**; các sản phẩm **cùng giá** thì xếp theo `MaSP` **tăng dần** (A → Z).\n\n### Gợi ý\n`ORDER BY` có thể nhận nhiều cột, ngăn cách bởi dấu phẩy: máy so cột đầu trước, chỉ khi cột đầu bằng nhau mới xét đến cột sau. Mỗi cột có `ASC` (tăng, mặc định) hoặc `DESC` (giảm) riêng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaSP\tTenSP\tGiaBan\nTT02\tThuyen buom Mayflower 1:100\t1200000.00\nMB01\tMay bay Boeing 787 1:200\t950000.00\nXM01\tXe Vinfast Lux A 1:18\t690000.00\nMB03\tTruc thang UH-1 1:72\t520000.00\nXM03\tXe Ferrari F40 1:24\t520000.00\nBG03\tCo tuong go cao cap\t450000.00\nTT01\tTau Titanic 1:700\t450000.00\nLR02\tBo lap rap Robot Bien Hinh\t350000.00\nMB02\tMay bay Airbus A321 1:400\t350000.00\nXM02\tXe Honda Cub 1:12\t290000.00\nXM04\tXe buyt Hai Phong 1:43\t250000.00\nLR03\tBo lap rap Xe cuu hoa\t190000.00\nBG01\tCo ty phu Viet Nam\t150000.00\nLR01\tBo lap rap Chua Mot Cot\t150000.00\nBG02\tMa soi phien ban Viet\t85000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 2,
+ "maGoc": "SQL03-08",
+ "soSanh": "bang-thu-tu"
+}

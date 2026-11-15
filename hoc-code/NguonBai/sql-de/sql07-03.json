@@ -1,0 +1,15 @@
+{
+  "id": "sql07-03",
+  "chuong": "sql-c07",
+  "thuTu": 3,
+  "tieuDe": "Số đầu sách mỗi thể loại",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thủ thư muốn biết mỗi thể loại đang có bao nhiêu đầu sách để cân đối việc mua thêm.\n\n### Yêu cầu\nĐếm số đầu sách theo từng giá trị của cột `MaTL` trong bảng `Sach`. In ra 2 cột: `MaTL`, `SoSach`.\n\nCác sách chưa được phân loại (`MaTL` là NULL) cũng gom thành **một nhóm riêng** (dòng có `MaTL` là NULL) và phải được đếm đúng số sách. Chỉ in các mã thể loại có xuất hiện trong bảng `Sach`. Thứ tự dòng không quan trọng.\n\n### Gợi ý\n`GROUP BY MaTL` chia sách thành từng \"giỏ\" theo thể loại, rồi đếm số dòng trong mỗi giỏ. Hãy nghĩ xem nên đếm `COUNT(*)` hay `COUNT(MaTL)`.",
+  "ghiChu": "Giáo án HĐ3 câu 2. Bẫy: an2, an3 có 1 sách MaTL NULL (phải là 1 nhóm riêng, đếm 1). Sai đã thử: COUNT(MaTL) (nhóm NULL ra 0) → an2, an3 bắt; JOIN TheLoai (mất nhóm NULL) → an2, an3 bắt; LEFT JOIN từ TheLoai + COUNT(s.MaSach) (thêm 'Dia ly' 0 sách, mất nhóm NULL) → an1/an2/an3 bắt. Công khai không phân biệt được các lỗi này (mọi sách đều có MaTL)."
+}

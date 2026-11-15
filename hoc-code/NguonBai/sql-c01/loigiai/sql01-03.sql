@@ -1,0 +1,8 @@
+CREATE TABLE SuKien (
+    MaSK INT PRIMARY KEY,
+    TenSK VARCHAR(200) NOT NULL,
+    NgayToChuc DATE NOT NULL,
+    DiaDiem VARCHAR(100) NOT NULL DEFAULT 'Phong doc',
+    SoChoToiDa INT DEFAULT 30,
+    GhiChu VARCHAR(255)
+);

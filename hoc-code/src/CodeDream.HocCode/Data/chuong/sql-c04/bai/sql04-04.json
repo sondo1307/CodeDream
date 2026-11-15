@@ -1,0 +1,20 @@
+{
+ "id": "sql04-04",
+ "tieuDe": "Sách Khoa học từ rẻ đến đắt",
+ "moTaNgan": "Một bạn học sinh muốn tìm sách Khoa học vừa túi tiền. Em hãy liệt kê sách thuộc thể loại có tên 'Khoa hoc' …",
+ "nhomTuoi": "",
+ "deBai": "Một bạn học sinh muốn tìm sách **Khoa học** vừa túi tiền. Em hãy liệt kê sách thuộc thể loại có tên `'Khoa hoc'` kèm giá, rẻ nhất lên đầu.\n\n### Yêu cầu\n- Lọc theo **tên** thể loại `TenTL = 'Khoa hoc'` (hãy lọc theo tên thể loại, đừng nhẩm trước mã thể loại).\n- In ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`.\n- Sắp xếp theo `Gia` tăng dần; cùng giá thì theo `TenSach` tăng dần; cùng tên sách thì theo `MaSach` tăng dần.\n\n### Gợi ý\nNối `Sach` với `TheLoai` (`ON`), rồi lọc bằng `WHERE`, cuối cùng `ORDER BY`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tGia\nS04\tLuoc su thoi gian\t135000.00\nS03\tVu tru trong vo hat de\t150000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "SQL04-04",
+ "soSanh": "bang-thu-tu"
+}

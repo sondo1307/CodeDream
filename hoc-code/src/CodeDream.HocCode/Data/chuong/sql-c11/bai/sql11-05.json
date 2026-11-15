@@ -1,0 +1,20 @@
+{
+ "id": "sql11-05",
+ "tieuDe": "Bản số thực tế của liên kết Độc giả – Phiếu mượn",
+ "moTaNgan": "Liên kết Độc giả – Phiếu mượn là 1–N, phía Độc giả tham gia bán phần (có bạn chưa mượn lần nào). Thủ thư mu…",
+ "nhomTuoi": "",
+ "deBai": "Liên kết Độc giả – Phiếu mượn là **1–N**, phía Độc giả tham gia **bán phần** (có bạn chưa mượn lần nào). Thủ thư muốn xem dữ liệu thật để ghi ký hiệu `min..max` cho phía Độc giả: một độc giả có **ít nhất** bao nhiêu và **nhiều nhất** bao nhiêu phiếu mượn.\n\n### Yêu cầu\nIn ra **một dòng** gồm 4 cột theo thứ tự:\n\n- `SoDocGia`: tổng số độc giả;\n- `SoDocGiaDaMuon`: số độc giả có ít nhất 1 phiếu mượn;\n- `MinPhieu`: số phiếu ít nhất của một độc giả (độc giả chưa mượn tính là 0 phiếu);\n- `MaxPhieu`: số phiếu nhiều nhất của một độc giả.\n\n### Gợi ý\nTrước hết tính số phiếu của **từng** độc giả (kể cả người 0 phiếu) trong một bảng dẫn xuất, rồi lấy MIN/MAX trên bảng đó.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "SoDocGia\tSoDocGiaDaMuon\tMinPhieu\tMaxPhieu\n4\t3\t0\t2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 3,
+ "maGoc": "SQL11-05",
+ "soSanh": "bang"
+}

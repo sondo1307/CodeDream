@@ -1,0 +1,15 @@
+{
+  "id": "sql10-02",
+  "chuong": "sql-c10",
+  "thuTu": 2,
+  "tieuDe": "Sách giá từ 50.000 đến 120.000",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Một bạn đọc có ngân sách từ 50.000 đến 120.000 đồng và muốn xem các cuốn sách vừa túi tiền.\n\n### Yêu cầu\n- Lấy các sách có `Gia` từ 50000 đến 120000, **tính cả hai mức** 50000 và 120000.\n- In ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`.\n- Sắp xếp theo `Gia` tăng dần; cùng giá thì theo `MaSach` tăng dần.\n\n### Gợi ý\n`x BETWEEN a AND b` tương đương `x >= a AND x <= b` (bao gồm cả hai đầu). Nhớ viết số nhỏ trước, số lớn sau.",
+  "ghiChu": "Luyện tập 3 giáo án. Bản công khai có S02 giá đúng 120000; các bản ẩn có nhiều sách giá đúng 50000 và 120000 (an1 3/3, an2 5/4, an3 11/7). Lời giải sai đã thử: (a) Gia > 50000 AND Gia < 120000 — bắt bởi cả 4 bản; (b) Gia >= 50000 AND Gia < 120000 — bắt bởi cả 4 bản; (c) BETWEEN 120000 AND 50000 (đảo đầu) — rỗng, bắt bởi cả 4 bản; (d) quên tiêu chí phụ ORDER BY Gia — bắt bởi an2, an3. Sách Gia NULL (an2) không thuộc khoảng."
+}

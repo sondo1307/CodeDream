@@ -1,0 +1,20 @@
+{
+ "id": "sql03-17",
+ "tieuDe": "Đơn hàng cần theo dõi",
+ "moTaNgan": "Bộ phận chăm sóc khách hàng cần danh sách các đơn hàng đặt từ ngày 01/01/2025 trở đi, không bị huỷ (TrangTh…",
+ "nhomTuoi": "",
+ "deBai": "Bộ phận chăm sóc khách hàng cần danh sách các đơn hàng **đặt từ ngày 01/01/2025 trở đi**, **không bị huỷ** (`TrangThai` khác `'Da huy'`; cột này luôn có giá trị, không có NULL), và thuộc một trong hai trường hợp sau:\n\n- **chưa giao** (`NgayGiao` là NULL), hoặc\n- **đã giao trễ**, tức là ngày giao thực tế **sau** ngày cần giao (`NgayGiao > NgayCanGiao`). Giao đúng ngày `NgayCanGiao` thì không tính là trễ.\n\n### Yêu cầu\nIn ra 6 cột theo thứ tự: `MaDH`, `MaKH`, `NgayDat`, `NgayCanGiao`, `NgayGiao`, `TrangThai`.\n\nSắp xếp theo `NgayDat` tăng dần, cùng ngày đặt thì theo `MaDH` tăng dần.\n\n### Gợi ý\nNgày viết trong dấu nháy đơn dạng `'YYYY-MM-DD'`. Có thể so sánh hai cột với nhau trong `WHERE`. Cẩn thận thứ tự ưu tiên giữa `AND` và `OR`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaDH\tMaKH\tNgayDat\tNgayCanGiao\tNgayGiao\tTrangThai\n110\t3\t2025-07-19\t2025-07-26\t2025-07-30\tDa giao\n111\t11\t2025-10-28\t2025-11-04\tNULL\tTam giu\n112\t6\t2025-11-15\t2025-11-22\tNULL\tDang xu ly\n113\t1\t2025-11-18\t2025-11-25\tNULL\tDang xu ly"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 17,
+ "doKho": 4,
+ "maGoc": "SQL03-17",
+ "soSanh": "bang-thu-tu"
+}

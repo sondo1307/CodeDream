@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: trong khung giờ đó, camera có ghi cả **giáo viên** ra khỏi phòng, hay học sinh **đi vào** phòng không? Và khi em so `ThoiGian` với `GioKiemTraCuoi`, MySQL hiểu giờ đó là của **ngày nào**?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **so sánh thời gian**: `GioKiemTraCuoi` chỉ có giờ (`TIME`) còn `ThoiGian` là `DATETIME`, so trực tiếp sẽ gắn sai ngày. Cột `SoPhut` cũng dễ sai nếu em gõ tay mốc giờ hoặc tự làm tròn từ số giây. Em kiểm tra `HanhDong` đã so **bằng đúng** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ghép ngày và giờ thành `DATETIME` bằng `TIMESTAMP(ngay, gio)`, rồi `TIMESTAMPDIFF(MINUTE, a, b)` cho số phút trọn (bỏ giây lẻ). Ví dụ bảng `CaTruc(Ngay, GioBatDau)` và `ChamCong(ThoiGianDen)`: `SELECT TIMESTAMPDIFF(MINUTE, TIMESTAMP(c.Ngay, c.GioBatDau), t.ThoiGianDen) FROM CaTruc c JOIN ChamCong t ON DATE(t.ThoiGianDen) = c.Ngay;`\nEm thử in riêng mốc đã ghép xem đúng ngày chưa?"
+ }
+]

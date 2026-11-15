@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Một độc giả **chưa mượn lần nào** có xuất hiện trong kết quả của em không? Nếu có, cột `MaPhieu` của bạn ấy có là `NULL` không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Phần dễ sai là **kiểu JOIN và bảng nào đứng bên trái**: `INNER JOIN` bỏ mất người không có phiếu; `LEFT JOIN` giữ toàn bộ bảng **bên trái**, nên bảng cần giữ đủ phải viết trước. Em cũng xem lại điều kiện `ON` đã nối đúng cột mã độc giả ở cả hai bảng chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "`LEFT JOIN` giữ **mọi dòng của bảng bên trái**; dòng không ghép được thì các cột bảng phải là `NULL`. Ví dụ bảng `Lop` có L1, L2, còn `HocSinh` chỉ có hai bạn lớp L1: `Lop LEFT JOIN HocSinh` cho 3 dòng (L1 với từng bạn, L2 một dòng với cột học sinh `NULL`); đổi thành `HocSinh LEFT JOIN Lop` thì L2 biến mất. Trong câu của em, bảng nào đang được giữ đủ?"
+  }
+]

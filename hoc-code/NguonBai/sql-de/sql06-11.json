@@ -1,0 +1,15 @@
+{
+  "id": "sql06-11",
+  "chuong": "sql-c06",
+  "thuTu": 11,
+  "tieuDe": "Thủ khoa từng môn học kỳ 1",
+  "doKho": 4,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Nhà trường muốn khen thưởng học sinh có **điểm học kỳ 1 cao nhất của từng môn**. Một môn có thể có nhiều bạn cùng đạt điểm cao nhất — khen thưởng **tất cả** các bạn đó.\n\n### Yêu cầu\n- Chỉ xét điểm học kỳ 1 (`HocKy = 1`).\n- Với mỗi môn, lấy các dòng điểm HK1 bằng điểm HK1 lớn nhất của **chính môn đó**. Môn nào không có điểm HK1 thì không xuất hiện.\n- In ra: `MaMon`, `MaHS`, `HoTen` (của học sinh), `DiemSo`.\n- Sắp xếp theo `MaMon` tăng dần, cùng môn thì theo `MaHS` tăng dần.",
+  "ghiChu": "Truy vấn con tương quan với MAX, có đồng hạng (an1 3 HS 10 Toan, an2/an3 nhiều môn đồng hạng). Lời giải sai đã thử: câu con không tương quan theo MaMon (chỉ lấy max toàn trường; bắt ở cả 4 bản); câu con quên HocKy = 1 (bắt ở an1, an2, an3); câu ngoài quên HocKy = 1 (lấy cả điểm HK2 bằng max HK1; bắt ở an1, an2, an3). Quên tiêu chí phụ MaHS khi sắp xếp KHÔNG bị bắt (thứ tự vật lý trùng khoá chính) — đề vẫn yêu cầu, chấm bang-thu-tu. Bản công khai không có đồng hạng. Người duyệt thử thêm: so với MAX toàn trường bằng IN (bắt cả 4 bản); câu con không lọc HocKy dùng >= ALL (bắt ở an1, an2, an3); sắp xếp phụ theo HoTen (bắt ở an1, an2, an3); MaHS giảm dần (bắt ở an1, an2, an3). Bỏ hẳn tiêu chí phụ vẫn không bị bắt (thứ tự đọc theo khoá chính/chỉ mục MaMon trùng MaHS tăng)."
+}

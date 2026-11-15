@@ -1,22 +1,273 @@
 [
-  { "loai": "CE", "bac": 1, "ngonNgu": ["python"], "chua": "expected ':'",
-    "noiDung": "Máy báo **expected ':'** nghĩa là thiếu dấu hai chấm. Trong Python, dòng bắt đầu bằng `for`, `if`, `while` phải kết thúc bằng gì nhỉ? Em xem dòng máy chỉ ra nhé." },
-  { "loai": "CE", "bac": 1, "ngonNgu": ["python"], "chua": "was never closed",
-    "noiDung": "Máy báo **was never closed** nghĩa là có một dấu ngoặc mở mà chưa đóng. Em thử đếm số dấu `(` và `)` ở dòng máy chỉ ra xem có bằng nhau không?" },
-  { "loai": "CE", "bac": 1, "ngonNgu": ["python"], "chua": "IndentationError",
-    "noiDung": "Máy báo **IndentationError** là lỗi thụt lề. Các dòng nằm trong cùng một khối `for`/`if` phải thụt vào bằng nhau. Em xem dòng máy chỉ ra có thụt lề giống các dòng xung quanh không?" },
-  { "loai": "CE", "bac": 1, "ngonNgu": ["cpp", "c", "java", "csharp"], "chua": "expected ';'",
-    "noiDung": "Máy báo **expected ';'** nghĩa là thiếu dấu chấm phẩy. Mỗi câu lệnh phải kết thúc bằng `;`. Em xem dòng máy chỉ ra, hoặc dòng ngay phía trên nó nhé." },
-  { "loai": "CE", "bac": 1, "ngonNgu": ["java", "csharp"], "chua": "';' expected",
-    "noiDung": "Máy báo **';' expected** nghĩa là thiếu dấu chấm phẩy. Mỗi câu lệnh phải kết thúc bằng `;`. Em xem dòng máy chỉ ra nhé." },
-  { "loai": "CE", "bac": 1, "ngonNgu": ["cpp", "c"], "chua": "was not declared",
-    "noiDung": "Máy báo **was not declared** nghĩa là em dùng một tên (biến hoặc hàm) mà máy chưa biết. Em kiểm tra xem đã khai báo nó chưa, và viết có đúng chính tả, đúng chữ hoa chữ thường không?" },
-  { "loai": "CE", "bac": 1, "ngonNgu": ["java"], "chua": "cannot find symbol",
-    "noiDung": "Máy báo **cannot find symbol** nghĩa là em dùng một tên mà Java chưa biết. Em kiểm tra chính tả, chữ hoa chữ thường, và đã khai báo biến đó chưa nhé." },
-  { "loai": "RE", "bac": 1, "ngonNgu": ["python"], "chua": "can only concatenate str",
-    "noiDung": "Lỗi này xảy ra khi em cộng một chuỗi chữ với một số. `input()` luôn trả về chữ. Em muốn làm phép tính với số thì cần đổi chữ thành số bằng cách nào nhỉ?" },
-  { "loai": "RE", "bac": 1, "ngonNgu": ["python"], "chua": "EOFError",
-    "noiDung": "**EOFError** nghĩa là chương trình đọc đầu vào nhiều lần hơn số dòng có sẵn. Em đếm xem chương trình gọi `input()` mấy lần, còn đề bài cho mấy dòng đầu vào?" },
-  { "loai": "TLE", "bac": 1,
-    "noiDung": "Chương trình chạy mãi không dừng. Em tìm vòng lặp trong code: biến dùng để kiểm tra điều kiện dừng có thay đổi sau mỗi vòng không? Nếu không đổi thì vòng lặp có bao giờ dừng không?" }
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "expected ':'",
+  "noiDung": "Máy báo **expected ':'** nghĩa là thiếu dấu hai chấm. Trong Python, dòng bắt đầu bằng `for`, `if`, `while` phải kết thúc bằng gì nhỉ? Em xem dòng máy chỉ ra nhé."
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "was never closed",
+  "noiDung": "Máy báo **was never closed** nghĩa là có một dấu ngoặc mở mà chưa đóng. Em thử đếm số dấu `(` và `)` ở dòng máy chỉ ra xem có bằng nhau không?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "IndentationError",
+  "noiDung": "Máy báo **IndentationError** là lỗi thụt lề. Các dòng nằm trong cùng một khối `for`/`if` phải thụt vào bằng nhau. Em xem dòng máy chỉ ra có thụt lề giống các dòng xung quanh không?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "cpp",
+   "c",
+   "java",
+   "csharp"
+  ],
+  "chua": "expected ';'",
+  "noiDung": "Máy báo **expected ';'** nghĩa là thiếu dấu chấm phẩy. Mỗi câu lệnh phải kết thúc bằng `;`. Em xem dòng máy chỉ ra, hoặc dòng ngay phía trên nó nhé."
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "java",
+   "csharp"
+  ],
+  "chua": "';' expected",
+  "noiDung": "Máy báo **';' expected** nghĩa là thiếu dấu chấm phẩy. Mỗi câu lệnh phải kết thúc bằng `;`. Em xem dòng máy chỉ ra nhé."
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "cpp",
+   "c"
+  ],
+  "chua": "was not declared",
+  "noiDung": "Máy báo **was not declared** nghĩa là em dùng một tên (biến hoặc hàm) mà máy chưa biết. Em kiểm tra xem đã khai báo nó chưa, và viết có đúng chính tả, đúng chữ hoa chữ thường không?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "java"
+  ],
+  "chua": "cannot find symbol",
+  "noiDung": "Máy báo **cannot find symbol** nghĩa là em dùng một tên mà Java chưa biết. Em kiểm tra chính tả, chữ hoa chữ thường, và đã khai báo biến đó chưa nhé."
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "can only concatenate str",
+  "noiDung": "Lỗi này xảy ra khi em cộng một chuỗi chữ với một số. `input()` luôn trả về chữ. Em muốn làm phép tính với số thì cần đổi chữ thành số bằng cách nào nhỉ?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "EOFError",
+  "noiDung": "**EOFError** nghĩa là chương trình đọc đầu vào nhiều lần hơn số dòng có sẵn. Em đếm xem chương trình gọi `input()` mấy lần, còn đề bài cho mấy dòng đầu vào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình chạy mãi không dừng. Em tìm vòng lặp trong code: biến dùng để kiểm tra điều kiện dừng có thay đổi sau mỗi vòng không? Nếu không đổi thì vòng lặp có bao giờ dừng không?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1064",
+  "noiDung": "MySQL báo **sai cú pháp** và chỉ ra đoạn ngay sau chỗ sai (phần `near '...'`). Em nhìn ngay **trước** đoạn đó: có thiếu dấu phẩy giữa các cột, thừa dấu phẩy trước `FROM`, viết sai từ khoá (`SELEC`, `FORM`), hay quên đóng dấu nháy `'` không?"
+ },
+ {
+  "loai": "CE",
+  "bac": 2,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1064",
+  "noiDung": "Em kiểm tra **thứ tự các mệnh đề**: `SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT`. Viết sai thứ tự (vd. `WHERE` sau `GROUP BY`, `ORDER BY` trước `WHERE`) cũng làm MySQL báo lỗi 1064. Chuỗi và ngày phải nằm trong nháy đơn: `'Van hoc'`, `'2025-09-01'`."
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1054",
+  "noiDung": "MySQL không tìm thấy **cột** em ghi. Em mở phần **Cơ sở dữ liệu** trong đề, so lại tên cột từng chữ một (vd. `MaSach` khác `MaSach_`). Cột đó có nằm trong bảng em đã đưa vào `FROM`/`JOIN` không? Nếu là bí danh đặt ở `SELECT` thì lưu ý `WHERE` chưa dùng được bí danh đó."
+ },
+ {
+  "loai": "RE",
+  "bac": 2,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1054",
+  "noiDung": "Một lỗi hay gặp: dùng **bí danh** (`AS ...`) của `SELECT` ngay trong `WHERE`. Máy chạy `WHERE` **trước** `SELECT` nên chưa biết bí danh. Em viết lại biểu thức đầy đủ trong `WHERE`, hoặc dùng `HAVING`/`ORDER BY` (chạy sau `SELECT`)."
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1146",
+  "noiDung": "MySQL không thấy **bảng** em ghi. Em xem lại tên bảng trong phần Cơ sở dữ liệu của đề (đúng chính tả, không có dấu cách). Máy chấm đã chọn sẵn CSDL cho em nên không cần `USE` hay ghi `TenCSDL.TenBang`."
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1052",
+  "noiDung": "Cột này có ở **nhiều bảng** em đang nối, nên MySQL không biết em muốn cột của bảng nào. Em ghi rõ `TenBang.TenCot` (hoặc `bi_danh.TenCot`) ở mọi chỗ dùng cột đó, kể cả trong `SELECT`, `WHERE`, `ORDER BY` nhé."
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1055",
+  "noiDung": "Khi có `GROUP BY`, mỗi cột trong `SELECT` phải **hoặc nằm trong GROUP BY, hoặc nằm trong một hàm gộp** (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`). Cột nào em đang để trần mà không thuộc hai loại đó?"
+ },
+ {
+  "loai": "RE",
+  "bac": 2,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1055",
+  "noiDung": "Muốn hiện thêm tên (vd. `TenSach`) bên cạnh mã đang gom nhóm, em có thể **thêm cột đó vào GROUP BY** (vì mỗi mã chỉ có một tên). Còn nếu cột đó có nhiều giá trị trong một nhóm thì câu hỏi cần một hàm gộp, em đọc lại đề xem muốn lấy giá trị nào."
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1111",
+  "noiDung": "Hàm gộp (`COUNT`, `SUM`, `AVG`...) **không được đặt trong WHERE**, vì `WHERE` lọc từng dòng trước khi gom nhóm. Điều kiện trên kết quả gộp phải đặt ở mệnh đề nào nhỉ?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1242",
+  "noiDung": "Truy vấn con của em trả về **nhiều hơn một dòng**, nhưng em lại so sánh bằng `=` (hoặc `>`, `<`) vốn chỉ nhận một giá trị. Em muốn \"bằng một trong các giá trị\" thì dùng toán tử nào? Hay em cần thêm điều kiện/hàm gộp để truy vấn con chỉ còn một giá trị?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1222",
+  "noiDung": "Hai (hoặc nhiều) câu `SELECT` nối bằng `UNION` phải có **cùng số cột**, cột tương ứng cùng ý nghĩa. Em đếm lại số cột ở mỗi `SELECT` nhé."
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1452",
+  "noiDung": "**Vi phạm khoá ngoại**: em đang thêm/sửa một dòng ở bảng con mà giá trị khoá ngoại chưa có ở bảng cha. Em kiểm tra giá trị đó có trong bảng cha chưa, và nhớ thứ tự: nhập bảng **cha** trước, bảng **con** sau."
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1451",
+  "noiDung": "Dòng em muốn xoá/sửa đang được **bảng khác tham chiếu** (khoá ngoại). Muốn xoá dòng cha thì phải xử lý các dòng con trỏ tới nó trước. Đề có yêu cầu xoá cả các dòng con không?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1062",
+  "noiDung": "**Trùng khoá chính** (hoặc trùng giá trị UNIQUE): giá trị em thêm đã có trong bảng. Em kiểm tra lại mã em nhập, hoặc em đang chạy lệnh `INSERT` hai lần?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1048",
+  "noiDung": "Cột này khai báo **NOT NULL** nên không được để trống, nhưng câu lệnh của em không đưa giá trị (hoặc đưa `NULL`). Em liệt kê đủ các cột bắt buộc trong `INSERT` nhé."
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1136",
+  "noiDung": "Số giá trị trong `VALUES (...)` **không khớp** số cột. Em đếm lại: liệt kê bao nhiêu cột sau tên bảng thì `VALUES` phải có đúng bấy nhiêu giá trị, theo đúng thứ tự."
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "Lỗi 1050",
+  "noiDung": "Bảng này **đã tồn tại** trong CSDL. Em đọc lại đề: bài muốn em tạo bảng mới với tên khác, hay sửa bảng có sẵn bằng `ALTER TABLE`?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "không được phép",
+  "noiDung": "Bài này chỉ cho **đọc dữ liệu** (SELECT). Lệnh `INSERT`, `UPDATE`, `DELETE`, `CREATE`... sẽ bị chặn. Em chỉ cần viết một câu `SELECT` trả về đúng bảng kết quả đề yêu cầu."
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "hơn 5000 dòng",
+  "noiDung": "Kết quả quá nhiều dòng thường là do **nối bảng thiếu điều kiện** (tích Đề-các: mỗi dòng bảng này ghép với mọi dòng bảng kia). Em kiểm tra mỗi `JOIN` đã có `ON bang1.khoa = bang2.khoa` chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "ngonNgu": [
+   "sql"
+  ],
+  "chua": "quá",
+  "noiDung": "Câu lệnh chạy quá lâu. Thường do **nối bảng thiếu điều kiện** (tạo ra rất nhiều dòng) hoặc truy vấn con lồng nhau chạy lại cho từng dòng. Em kiểm tra điều kiện `ON` của từng `JOIN` nhé."
+ }
 ]

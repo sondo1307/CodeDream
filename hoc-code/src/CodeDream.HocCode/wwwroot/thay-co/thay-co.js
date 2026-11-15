@@ -11,9 +11,11 @@ $("link-qldt").href = toi.diaChiQldt ?? "#";
 $("link-qldt").target = "_blank";
 $("link-qldt").onclick = async e => {
   e.preventDefault();
+  // Mở tab ngay lúc bấm (mở sau await dễ bị chặn popup), kiểm tra xong mới điều hướng tab đó.
+  const tab = window.open("about:blank", "_blank");
   const kt = await layJson("/api/qldt/kiem-tra").catch(() => ({ chay: false, diaChi: toi.diaChiQldt }));
-  if (kt.chay) window.open(kt.diaChi, "_blank", "noopener");
-  else alert(`Web QLĐT chưa chạy ở ${kt.diaChi}.\nHãy bật web QLĐT (dự án CodeDream.Web) rồi bấm lại.\nĐịa chỉ này đổi được ở mục LienKetQldt.DiaChiWeb trong appsettings.json.`);
+  if (kt.chay) { if (tab) { tab.opener = null; tab.location.href = kt.diaChi; } else window.open(kt.diaChi, "_blank", "noopener"); }
+  else { tab?.close(); alert(`Web QLĐT chưa chạy ở ${kt.diaChi}.\nHãy bật web QLĐT (dự án CodeDream.Web) rồi bấm lại.\nĐịa chỉ này đổi được ở mục LienKetQldt.DiaChiWeb trong appsettings.json.`); }
 };
 if (toi.dangNhap && toi.vaiTro === "hoc-sinh") {
   document.querySelector("main").innerHTML = `<div class="trang"><p class="trong-giua">Trang này dành cho thầy cô. <a href="/">Về trang học bài</a></p></div>`;
@@ -54,6 +56,37 @@ async function taiDanhSach() {
 
 // ---------- Một câu hỏi ----------
 let henGio = null;
+// Câu đang xem tự tải lại mỗi 8 giây: giữ test đang chọn và trạng thái mở/đóng của đề bài, test.
+const giuMo = { id: null, deBai: false, tests: true, testChon: null };
+const deBaiCache = new Map(), deBaiDaTai = new Map();   // đề đã tải xong thì vẽ ngay, không làm trang nhảy khi tự tải lại
+const layDeBai = id => {
+  if (!deBaiCache.has(id)) deBaiCache.set(id, layJson(`/api/bai-hoc/${encodeURIComponent(id)}`)
+    .then(b => { deBaiDaTai.set(id, b); return b; })
+    .catch(e => { deBaiCache.delete(id); throw e; }));
+  return deBaiCache.get(id);
+};
+const TEN_LOAI = { AC: "Đúng", WA: "Sai đáp án", TLE: "Quá thời gian", RE: "Lỗi khi chạy", CE: "Lỗi biên dịch", OK: "Đã chạy" };
+
+function veDeBai(bai) {
+  const viDu = bai.soTestAn > 0 ? bai.tests : bai.tests.slice(0, 2);
+  return `${bai.maGoc ? `<p class="trong">Mã bài ${escapeHtml(bai.maGoc)}${bai.soTestAn ? ` · ${bai.soTestAn} test ẩn` : ""}${bai.coKiemTra ? " · nhiều đáp án đúng" : ""}</p>` : ""}
+    <div class="noi-de">${markdown(bai.deBai)}</div>
+    ${viDu.map((t, i) => `<div class="vi-du"><div><b>Ví dụ ${i + 1}</b></div>
+      <div><b>Đầu vào:</b><pre>${escapeHtml(t.dauVao)}</pre></div>
+      <div><b>Đầu ra:</b><pre>${escapeHtml(t.mongDoi)}</pre></div></div>`).join("")}`;
+}
+
+function veTests(tests, chon) {
+  const t = tests[chon];
+  const cat = [t.dauVao, t.dauRa, t.mongDoi].some(x => String(x ?? "").endsWith("..."));
+  return `<div class="chip-hang">${tests.map((x, i) => `<button type="button" class="chip ${i === chon ? "chon" : ""}" data-test="${i}">
+      <span class="cham ${x.loai === "AC" ? "dat" : x.loai === "OK" ? "" : "truot"}"></span>${escapeHtml(x.ten || `Test ${i + 1}`)}</button>`).join("")}</div>
+    <p class="trong">${escapeHtml(TEN_LOAI[t.loai] ?? t.loai)}${t.an ? " · test ẩn" : ""}${cat ? " · test lớn nên chỉ giữ phần đầu" : ""}</p>
+    ${t.dauVao == null ? `<p class="trong">Không có đầu vào của test này.</p>` : `<div class="nhan-o">Đầu vào</div><pre class="o-xem">${escapeHtml(t.dauVao)}</pre>`}
+    ${t.loai === "CE" ? "" : `<div class="nhan-o">Đầu ra của em</div><pre class="o-xem">${escapeHtml(t.dauRa || "(không in gì)")}</pre>`}
+    ${t.mongDoi != null ? `<div class="nhan-o">Mong đợi</div><pre class="o-xem">${escapeHtml(t.mongDoi)}</pre>` : ""}
+    ${t.thongBaoLoi ? `<div class="nhan-o">Thông báo lỗi</div><pre class="o-xem loi">${escapeHtml(t.thongBaoLoi)}</pre>` : ""}`;
+}
 async function moCauHoi(id) {
   dangXem = id;
   history.replaceState(null, "", `#${id}`);
@@ -69,8 +102,17 @@ async function veCauHoi(cuonXuong = false) {
   catch (e) { $("chi-tiet").innerHTML = `<p class="tin he-thong">${escapeHtml(e.message)}</p>`; return; }
 
   const nhap = $("o-tra-loi")?.value ?? "";
-  const dong = $("chi-tiet").querySelector(".dong-tin");
-  const oCuoi = cuonXuong || !dong || dong.scrollHeight - dong.scrollTop - dong.clientHeight < 40;
+  if (giuMo.id !== c.id) Object.assign(giuMo, { id: c.id, deBai: false, tests: true, testChon: null });
+  else {
+    giuMo.deBai = $("tc-de-bai")?.open ?? giuMo.deBai;
+    giuMo.tests = $("tc-tests")?.open ?? giuMo.tests;
+  }
+  const tests = c.tests ?? [];
+  if (giuMo.testChon === null || giuMo.testChon >= tests.length)
+    giuMo.testChon = Math.max(0, tests.findIndex(t => t.loai !== "AC" && t.loai !== "OK"));
+  // Chỉ kéo xuống cuối khi mới mở câu hoặc thầy cô đang ở cuối; đang đọc đề/test ở trên thì giữ nguyên chỗ.
+  const vung = $("chi-tiet"), cuonCu = vung.scrollTop;
+  const oCuoi = cuonXuong || vung.scrollHeight - vung.scrollTop - vung.clientHeight < 40;
   $("chi-tiet").innerHTML = `
     <div class="dau-cau">
       <h2>${escapeHtml(c.hocSinhTen)}</h2>
@@ -86,7 +128,13 @@ async function veCauHoi(cuonXuong = false) {
       <dt>Gửi lúc</dt><dd>${new Date(c.taoLuc).toLocaleString("vi-VN")}</dd>
     </dl>
     ${c.thongBaoLoi ? `<pre class="o-xem loi">${escapeHtml(c.thongBaoLoi)}</pre>` : ""}
+    <details class="khoi-tc" id="tc-de-bai" ${giuMo.deBai ? "open" : ""}><summary>📄 Đề bài</summary><div id="tc-noi-de-bai">${deBaiDaTai.has(c.baiId) ? veDeBai(deBaiDaTai.get(c.baiId)) : `<p class="trong">Đang tải đề…</p>`}</div></details>
+    <div class="nhan-o">Code hiện tại của em</div>
     <div class="code-hs" id="code-hs"></div>
+    ${tests.length ? `<details class="khoi-tc" id="tc-tests" ${giuMo.tests ? "open" : ""}>
+      <summary>🧪 Lần chạy gần nhất: ${tests.filter(t => t.loai === "AC").length}/${tests.length} test đúng</summary>
+      <div id="tc-test">${veTests(tests, giuMo.testChon)}</div></details>`
+      : `<p class="trong">Em chưa chạy code trước khi hỏi, nên chưa có đầu vào / đầu ra.</p>`}
     ${c.goiYCuaRobo?.length ? `<details class="goi-y-robo"><summary>🤖 Robo đã gợi ý ${c.goiYCuaRobo.length} lần trước khi em hỏi</summary>
       ${c.goiYCuaRobo.map(g => `<div class="tin robo" style="margin-top:8px">${markdown(g)}</div>`).join("")}</details>` : ""}
     <div class="dong-tin">${c.tinNhan.map(t => `
@@ -102,13 +150,21 @@ async function veCauHoi(cuonXuong = false) {
     </form>`;
 
   // Code của học sinh: Monaco chỉ đọc, màu giống VS Code như trang làm bài.
-  const vung = $("code-hs");
-  vung.style.height = Math.min(320, String(c.code).split("\n").length * 22 + 24) + "px";
+  const oCode = $("code-hs");
+  oCode.style.height = Math.min(320, String(c.code).split("\n").length * 22 + 24) + "px";
   soanCu?.ed?.dispose();
-  taoTrinhSoan(vung, { value: c.code, ngonNgu: c.ngonNgu, chiDoc: true }).then(t => { soanCu = t; });
+  taoTrinhSoan(oCode, { value: c.code, ngonNgu: c.ngonNgu, chiDoc: true }).then(t => { soanCu = t; });
+
+  if (!deBaiDaTai.has(c.baiId)) layDeBai(c.baiId).then(b => { if (giuMo.id === c.id && $("tc-noi-de-bai")) $("tc-noi-de-bai").innerHTML = veDeBai(b); })
+    .catch(e => { if (giuMo.id === c.id && $("tc-noi-de-bai")) $("tc-noi-de-bai").innerHTML = `<p class="tin he-thong">Không tải được đề: ${escapeHtml(e.message)}</p>`; });
+  $("tc-test")?.addEventListener("click", e => {
+    const b = e.target.closest("[data-test]"); if (!b) return;
+    giuMo.testChon = +b.dataset.test;
+    $("tc-test").innerHTML = veTests(tests, giuMo.testChon);
+  });
 
   $("o-tra-loi").value = nhap;
-  if (oCuoi) $("chi-tiet").scrollTop = $("chi-tiet").scrollHeight;
+  vung.scrollTop = oCuoi ? vung.scrollHeight : cuonCu;
 
   $("chi-tiet").querySelectorAll("[data-tt]").forEach(b => b.onclick = () => doiTrangThai(b.dataset.tt));
   $("form-tra-loi").onsubmit = async e => {

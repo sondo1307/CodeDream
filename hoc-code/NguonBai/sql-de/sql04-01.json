@@ -1,0 +1,15 @@
+{
+  "id": "sql04-01",
+  "chuong": "sql-c04",
+  "thuTu": 1,
+  "tieuDe": "Sách kèm tên thể loại",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Bảng `Sach` chỉ lưu **mã** thể loại (`MaTL` = 1, 2, 3...). Thủ thư muốn xem mỗi cuốn sách thuộc thể loại **tên gì** — tên này nằm ở bảng `TheLoai`. Em hãy nối hai bảng lại.\n\n### Yêu cầu\n- Nối `Sach` với `TheLoai` theo cột chung `MaTL` (khóa ngoại `Sach.MaTL` trỏ tới khóa chính `TheLoai.MaTL`).\n- In ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `TenTL`.\n- Chỉ in những sách khớp được với một thể loại. Thứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng `INNER JOIN ... ON`:\n\n```sql\nSELECT ...\nFROM Sach\nINNER JOIN TheLoai ON Sach.MaTL = TheLoai.MaTL;\n```",
+  "ghiChu": "Bài 1 luyện tập giáo án. Ví dụ 7 dòng; an1 40, an2 59, an3 149 (an2/an3 có 1 sách MaTL NULL bị INNER JOIN bỏ). Lời giải sai đã thử: (a) tích Đề-các quên điều kiện nối FROM Sach s, TheLoai tl → bắt bởi mọi bản (kể cả công khai: 28 dòng); (b) chép cứng WHERE MaTL <= 4 → bắt bởi an1, an2, an3 (có thể loại 5–7); (c) LEFT JOIN (chương sau) → bắt bởi an2, an3 (sách MaTL NULL)."
+}

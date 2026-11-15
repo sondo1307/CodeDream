@@ -1,0 +1,15 @@
+{
+  "id": "sql09-06",
+  "chuong": "sql-c09",
+  "thuTu": 6,
+  "tieuDe": "Trả đúng hạn hay trễ hạn?",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện quy định mượn tối đa **14 ngày**. Với mỗi phiếu **đã trả**, hãy ghi nhận bạn đọc trả đúng hạn hay trễ hạn.\n\n### Yêu cầu\n- Chỉ xét các phiếu đã trả (`NgayTra` khác NULL).\n- Số ngày mượn = số ngày từ `NgayMuon` đến `NgayTra`.\n- Kết quả là `'Tre han'` nếu số ngày mượn **lớn hơn 14**, ngược lại là `'Dung han'` (trả đúng 14 ngày vẫn là đúng hạn). Viết đúng chính tả không dấu như trên.\n- In ra 3 cột: `MaPhieu`, số ngày mượn, kết quả.\n- Sắp xếp theo `MaPhieu` tăng dần.\n\n### Gợi ý\nKết hợp `DATEDIFF` với `CASE WHEN ... THEN ... ELSE ... END` (hoặc `IF`) đã học ở chương trước.",
+  "ghiChu": "Giáo án B11 Hoạt động 4 (vận dụng: DATEDIFF + CASE). Bản công khai cả 3 phiếu đã trả đều 'Dung han' (dữ liệu giáo trình) — ví dụ công khai hơi đơn điệu, phần 'Tre han' chỉ thấy ở bản ẩn. Lời giải sai đã thử: (a) >= 14 — sai an1/an2/an3 (nhiều phiếu đúng 14 ngày); (b) quên lọc NgayTra IS NOT NULL — sai mọi bản; (c) dùng mốc 7 ngày — sai mọi bản; (d) chép cứng 'Dung han' — đúng công khai, sai cả 3 bản ẩn."
+}

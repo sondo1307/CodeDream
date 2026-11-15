@@ -1,0 +1,20 @@
+{
+ "id": "sql02-03",
+ "tieuDe": "Khách hàng mới chưa đủ thông tin",
+ "moTaNgan": "Cửa hàng đồ chơi mô hình có một khách sỉ mới gọi điện đặt hàng nhưng mới chỉ để lại tên cửa hàng và địa chỉ…",
+ "nhomTuoi": "",
+ "deBai": "Cửa hàng đồ chơi mô hình có một khách sỉ mới gọi điện đặt hàng nhưng mới chỉ để lại tên cửa hàng và địa chỉ. Em hãy lưu khách này vào bảng `KhachHang`.\n\n### Yêu cầu\nThêm khách hàng: `MaKH` = **100**, `TenKH` = **'Shop Do Choi Ha Long'**, `ThanhPho` = **'Ha Long'**, `QuocGia` = **'Viet Nam'**.\n\n- Chưa có người liên hệ, số điện thoại và nhân viên phụ trách: ba cột `NguoiLienHe`, `DienThoai`, `MaNVPhuTrach` phải là `NULL`.\n- Cột `HanMucTinDung` **không được ghi giá trị**: để MySQL tự lấy giá trị mặc định (`DEFAULT`) đã khai báo khi tạo bảng. Em xem cấu trúc bảng để biết giá trị mặc định đó là bao nhiêu.\n\nMáy chấm sẽ xem dòng có `MaKH` = 100 sau khi chạy lệnh của em (và đếm lại số khách hàng).\n\n### Gợi ý\nChỉ liệt kê những cột em có dữ liệu trong `INSERT INTO KhachHang (...)`. Cột không được nhắc tới sẽ nhận giá trị mặc định, hoặc `NULL` nếu không khai báo mặc định. Cột `NOT NULL` thì không được gán `NULL`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang\n@kiemtra SELECT MaKH, TenKH, NguoiLienHe IS NULL AS NLHNull, DienThoai IS NULL AS DTNull, ThanhPho, QuocGia, MaNVPhuTrach IS NULL AS NVNull, HanMucTinDung, (SELECT COUNT(*) FROM KhachHang) AS SoKhach FROM KhachHang WHERE MaKH = 100",
+   "mongDoi": "MaKH\tTenKH\tNLHNull\tDTNull\tThanhPho\tQuocGia\tNVNull\tHanMucTinDung\tSoKhach\n100\tShop Do Choi Ha Long\t1\t1\tHa Long\tViet Nam\t1\t0.00\t13"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "SQL02-03",
+ "soSanh": "bang"
+}

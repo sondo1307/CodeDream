@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới thể loại có **đúng 2** đầu sách. Đề hỏi \"nhiều hơn 2\": thể loại đó có đang lọt vào kết quả của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phép so sánh** trong điều kiện lọc nhóm: \"nhiều hơn 2\" có bao gồm trường hợp đúng 2 không? Thể loại có đúng 2 đầu sách là trường hợp biên dễ sai. Em kiểm tra thêm 3 cột đúng thứ tự `MaTL`, `TenTL`, `SoSach` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cách đọc đề sang phép so sánh: \"**ít nhất** N\" là `>= N`, \"**nhiều hơn** N\" là `> N`, \"**không quá** N\" là `<= N`. Ví dụ khách có ít nhất 3 đơn hàng: `SELECT MaKH, COUNT(*) FROM DonHang GROUP BY MaKH HAVING COUNT(*) >= 3;`\nKhách có đúng 3 đơn được lấy. Với \"nhiều hơn 2\" của đề, thể loại có đúng 2 sách thì sao?"
+ }
+]

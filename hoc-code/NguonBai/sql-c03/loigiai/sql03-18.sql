@@ -1,0 +1,6 @@
+SELECT DISTINCT MaHS, MaMon
+FROM Diem
+WHERE ((MaMon = 'TOAN' OR MaMon = 'VAN') AND DiemSo < 6.5)
+   OR DiemSo < 5
+ORDER BY MaHS ASC, MaMon ASC
+LIMIT 4 OFFSET 4;

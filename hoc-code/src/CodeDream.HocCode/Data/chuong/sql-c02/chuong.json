@@ -1,0 +1,21 @@
+{
+  "id": "sql-c02",
+  "ten": "SQL · Chương 2. Thêm, sửa, xoá dữ liệu (DML)",
+  "thuTu": 151,
+  "nhomTuoi": "cap3",
+  "codeMau": {
+    "sql": "-- Viết câu lệnh MySQL của em ở đây\n"
+  },
+  "khaiNiemChuaDay": [
+    "JOIN",
+    "LEFT JOIN / SELF JOIN",
+    "truy vấn con (subquery)",
+    "GROUP BY và hàm gộp",
+    "hàm xử lý chuỗi và CASE",
+    "hàm ngày giờ",
+    "UNION và bảng dẫn xuất",
+    "CTE (WITH) và hàm cửa sổ"
+  ],
+  "bacGoiYToiDa": 3,
+  "gioiThieu": "### DDL và DML\nỞ chương trước em dùng **DDL** (`CREATE`, `ALTER`, `DROP`) để đóng \"cái tủ\" là các bảng. Chương này dùng **DML** để xếp, sửa và bỏ \"sách\" trong tủ: `INSERT` thêm dòng, `UPDATE` sửa dòng, `DELETE` xoá dòng.\n\n### INSERT — thêm dữ liệu\n```sql\nINSERT INTO TheLoai (MaTL, TenTL) VALUES (5, 'Ngoai ngu');\n\n-- Thêm nhiều dòng trong một lệnh\nINSERT INTO DocGia (MaDG, HoTen, Lop, Email) VALUES\n(5, 'Ngo Bao Chau', '11A1', 'chau@email.com'),\n(6, 'Ly Thu Trang', '11A2', NULL);\n```\n- Thứ tự giá trị phải khớp thứ tự cột đã liệt kê. Chuỗi và ngày đặt trong nháy đơn `' '`, số thì không.\n- Cột không được liệt kê sẽ nhận giá trị `DEFAULT` (nếu có), nếu không thì là `NULL`. Ví dụ `INSERT INTO DocGia (MaDG, HoTen) VALUES (7, 'Mai Anh');` thì `Lop` và `Email` của bạn Mai Anh là `NULL`. Cột `NOT NULL` không có `DEFAULT` thì bắt buộc phải ghi giá trị.\n- `NULL` viết không có nháy. `'NULL'` là một chuỗi bốn chữ cái, còn `''` là chuỗi rỗng: cả hai đều KHÔNG phải ô trống.\n\n### INSERT ... SELECT — chép dữ liệu từ bảng khác\n```sql\nCREATE TABLE SachCu (MaSach VARCHAR(10) PRIMARY KEY, TenSach VARCHAR(200));\n\nINSERT INTO SachCu (MaSach, TenSach)\nSELECT MaSach, TenSach FROM Sach WHERE NamXuatBan < 2010;\n```\nKhông có `VALUES`: mỗi dòng mà `SELECT` trả về được chèn thành một dòng mới. Số cột và thứ tự cột hai bên phải khớp nhau.\n\n### UPDATE — sửa dữ liệu\n```sql\nUPDATE Sach SET SoLuong = SoLuong + 5 WHERE MaSach = 'S03';\nUPDATE Sach SET Gia = Gia * 1.05 WHERE MaTL = 2;   -- tăng 5% giá sách khoa học\nUPDATE DocGia SET Lop = '12A2', Email = 'dung12@email.com' WHERE MaDG = 4;\n```\n- Vế phải của `SET` có thể dùng giá trị cũ: tăng 10% là `Gia * 1.1`, giảm 10% là `Gia * 0.9`.\n- Sửa nhiều cột cùng lúc: `SET cot1 = ..., cot2 = ...`.\n- **Luôn có WHERE.** Quên `WHERE` thì lệnh sửa TOÀN BỘ bảng.\n\n### DELETE — xoá dữ liệu\n```sql\nDELETE FROM Sach WHERE SoLuong = 0;\nDELETE FROM DocGia WHERE Email IS NULL;\n```\n`DELETE FROM Sach;` không có `WHERE` sẽ xoá sạch bảng (cấu trúc bảng vẫn còn). Nếu dòng muốn xoá còn được bảng khác trỏ tới qua khoá ngoại (vd. `DELETE FROM PhieuMuon WHERE NgayTra IS NOT NULL` khi `ChiTietMuon` còn dòng của các phiếu đó) thì MySQL báo lỗi, xem mục dưới.\n\n### Khoá ngoại: cha trước, con sau\n| Việc | Thứ tự đúng | Làm ngược thì |\n|---|---|---|\n| Thêm | bảng cha (`TheLoai`) rồi bảng con (`Sach`) | lỗi **1452** |\n| Xoá | bảng con (`ChiTietMuon`) rồi bảng cha (`Sach`) | lỗi **1451** |\n\n```sql\nDELETE FROM ChiTietMuon WHERE MaSach = 'S03';   -- con trước\nDELETE FROM Sach WHERE MaSach = 'S03';          -- cha sau\n```\nKhi khai báo khoá ngoại có thể chọn cách ứng xử lúc xoá cha: **RESTRICT** (mặc định, cấm xoá khi còn con), **CASCADE** (xoá cha thì xoá luôn con), **SET NULL** (xoá cha thì cột khoá ngoại của con thành NULL). CSDL ThuVien dùng mặc định RESTRICT.\n\n### Lỗi hay gặp\n- Viết `WHERE NgayTra = NULL`: không dòng nào khớp. Phải viết `IS NULL` / `IS NOT NULL`.\n- Phép tính với `NULL` cho ra `NULL`: `NULL + 10` vẫn là `NULL`, `NULL * 0.9` vẫn là `NULL`.\n- `AND` được tính trước `OR`: `MaTL = 1 OR MaTL = 2 AND SoLuong < 5` khác với `(MaTL = 1 OR MaTL = 2) AND SoLuong < 5`. Không chắc thì cứ thêm ngoặc.\n- Chọn nhầm `<` và `<=` ở mốc ngày, mốc năm (vd. \"trước 2010\" là `< 2010`).\n- Chạy nhiều lệnh thì thứ tự quan trọng: lệnh sau nhìn thấy dữ liệu mà lệnh trước đã sửa.\n- Mẹo an toàn: viết `SELECT * FROM Sach WHERE ...` trước để xem những dòng nào sẽ bị sửa/xoá, đúng rồi mới đổi thành `UPDATE`/`DELETE`."
+}

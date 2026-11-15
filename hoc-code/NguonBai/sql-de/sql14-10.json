@@ -1,0 +1,15 @@
+{
+  "id": "sql14-10",
+  "chuong": "sql-c14",
+  "thuTu": 10,
+  "tieuDe": "Đường đi từ giám đốc tới nhân viên kinh doanh",
+  "doKho": 4,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Để biết một yêu cầu của nhân viên kinh doanh phải qua những ai mới tới Giám đốc, em hãy in **chuỗi mã nhân viên** trên đường đi trong cây quản lý.\n\n### Yêu cầu\nVới mỗi nhân viên có `ChucVu = 'Nhan vien kinh doanh'`, in `DuongDi`: các `MaNV` từ người ở **gốc cây** (người có `MaQuanLy` là NULL) đi xuống tới chính nhân viên đó, ngăn cách bằng `' > '` (dấu cách, dấu lớn hơn, dấu cách). Ví dụ: `1001 > 1002 > 1004 > 1006`.\n\nIn ra 3 cột theo thứ tự: `MaNV`, `HoTen`, `DuongDi`. Sắp xếp theo `MaNV` tăng dần.\n\nLưu ý: số người trên đường đi có thể khác nhau giữa các nhân viên.\n\n### Gợi ý\nTrong CTE đệ quy của MySQL, **kiểu và độ dài** của mỗi cột được quyết định bởi phần xuất phát (trước `UNION ALL`). Nếu phần xuất phát chỉ là `MaNV` thì chuỗi ghép dài hơn sẽ bị báo lỗi \"Data too long\". Hãy ép kiểu ngay từ đầu: `CAST(MaNV AS CHAR(200))`.",
+  "ghiChu": "CTE đệ quy ghép chuỗi đường đi; bẫy chính là kiểu cột lấy từ phần xuất phát. Sai đã thử: phần xuất phát CONCAT(MaNV,'') không CAST → MySQL báo lỗi 'Data too long' trên mọi bản (đề đã gợi ý CAST); SELF JOIN cố định 4 tầng → chỉ công khai bắt (NV 1010 chỉ có 3 tầng; ở mọi bản ẩn mọi NV KD đều sâu đúng 4 tầng). Người duyệt thử thêm: đường đi đảo chiều → mọi bản bắt; ngăn cách '>' không dấu cách → mọi bản bắt. Gốc theo ChucVu = 'Giam doc' thay MaQuanLy IS NULL: tương đương trên dữ liệu."
+}

@@ -1,0 +1,4 @@
+SELECT MaSach, TenSach, Gia
+FROM Sach
+ORDER BY Gia DESC, MaSach ASC
+LIMIT 3;

@@ -1,0 +1,20 @@
+{
+ "id": "sql10-10",
+ "tieuDe": "Có điểm Toán HK1 nhưng thiếu HK2",
+ "moTaNgan": "Giáo viên bộ môn Toán rà soát sổ điểm: những học sinh đã có điểm Toán học kỳ 1 nhưng chưa có điểm Toán học …",
+ "nhomTuoi": "",
+ "deBai": "Giáo viên bộ môn Toán rà soát sổ điểm: những học sinh **đã có điểm Toán học kỳ 1** nhưng **chưa có điểm Toán học kỳ 2** cần được nhắc kiểm tra bù.\n\n### Yêu cầu\n- Môn Toán có `MaMon = 'TOAN'`.\n- Lấy học sinh nằm trong tập \"có điểm `TOAN` học kỳ 1\" nhưng **không** nằm trong tập \"có điểm `TOAN` học kỳ 2\". Điểm học kỳ 2 của các môn khác không liên quan.\n- In ra 3 cột theo thứ tự: `MaHS`, `HoTen`, `MaLop`.\n- Sắp xếp theo `MaHS` tăng dần.\n\n### Gợi ý\nMySQL 8 không có `EXCEPT` (phép trừ). Em mô phỏng bằng `WHERE MaHS IN (tập A) AND MaHS NOT IN (tập B)`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaHS\tHoTen\tMaLop\nHS03\tLe Hoang Cuong\t10A1\nHS04\tPham Thu Dung\t10A2\nHS06\tHoang Minh Duc\t11A1\nHS09\tDANG THI HOA\t11A2\nHS10\tBui Gia Huy\t12A1\nHS11\tDo Khanh Linh\t12A1"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 10,
+ "doKho": 3,
+ "maGoc": "SQL10-10",
+ "soSanh": "bang-thu-tu"
+}

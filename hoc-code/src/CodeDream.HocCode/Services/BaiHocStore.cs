@@ -95,7 +95,7 @@ public sealed class BaiHocStore
             .Select(b => new BaiHocTomTat(b.Id, b.TieuDe, b.MoTaNgan, b.NhomTuoi, b.Chuong, b.ThuTu, b.DoKho, b.MaGoc)).ToList();
 
     public IReadOnlyList<ChuongTomTat> DanhSachChuong() =>
-        _chuong.Select(c => new ChuongTomTat(c.Id, c.Ten, c.ThuTu, _bai.Values.Count(b => b.Chuong == c.Id))).ToList();
+        _chuong.Select(c => new ChuongTomTat(c.Id, c.Ten, c.ThuTu, _bai.Values.Count(b => b.Chuong == c.Id), c.GioiThieu)).ToList();
 
     public BaiHoc? Lay(string id) => _bai.GetValueOrDefault(id);
 

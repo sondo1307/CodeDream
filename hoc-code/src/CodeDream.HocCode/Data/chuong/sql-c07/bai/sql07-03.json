@@ -1,0 +1,20 @@
+{
+ "id": "sql07-03",
+ "tieuDe": "Số đầu sách mỗi thể loại",
+ "moTaNgan": "Thủ thư muốn biết mỗi thể loại đang có bao nhiêu đầu sách để cân đối việc mua thêm.",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư muốn biết mỗi thể loại đang có bao nhiêu đầu sách để cân đối việc mua thêm.\n\n### Yêu cầu\nĐếm số đầu sách theo từng giá trị của cột `MaTL` trong bảng `Sach`. In ra 2 cột: `MaTL`, `SoSach`.\n\nCác sách chưa được phân loại (`MaTL` là NULL) cũng gom thành **một nhóm riêng** (dòng có `MaTL` là NULL) và phải được đếm đúng số sách. Chỉ in các mã thể loại có xuất hiện trong bảng `Sach`. Thứ tự dòng không quan trọng.\n\n### Gợi ý\n`GROUP BY MaTL` chia sách thành từng \"giỏ\" theo thể loại, rồi đếm số dòng trong mỗi giỏ. Hãy nghĩ xem nên đếm `COUNT(*)` hay `COUNT(MaTL)`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaTL\tSoSach\n1\t3\n2\t2\n3\t1\n4\t1"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 1,
+ "maGoc": "SQL07-03",
+ "soSanh": "bang"
+}

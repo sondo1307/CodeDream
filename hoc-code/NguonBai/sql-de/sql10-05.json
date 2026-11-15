@@ -1,0 +1,15 @@
+{
+  "id": "sql10-05",
+  "chuong": "sql-c10",
+  "thuTu": 5,
+  "tieuDe": "Học sinh không dùng Gmail",
+  "doKho": 2,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thầy chủ nhiệm muốn tạo lớp học trực tuyến bằng tài khoản Gmail. Thầy cần danh sách các bạn **chưa có địa chỉ Gmail** để nhắc tạo: gồm bạn dùng email khác và bạn chưa khai báo email.\n\n### Yêu cầu\n- Email Gmail là email kết thúc bằng `@gmail.com` (viết hoa hay viết thường đều tính là Gmail, ví dụ `...@GMAIL.com` vẫn là Gmail).\n- Lấy học sinh có `Email` **không** kết thúc bằng `@gmail.com`, **kể cả** học sinh có `Email` là NULL.\n- In ra 3 cột theo thứ tự: `MaHS`, `HoTen`, `Email`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\n`NOT LIKE` dùng để loại trừ theo mẫu. Nhưng so sánh với NULL (kể cả `NOT LIKE`) không cho kết quả đúng, nên dòng NULL cần một điều kiện riêng.",
+  "ghiChu": "NOT LIKE + bẫy NULL. Bản công khai: 4 học sinh email khác + 3 NULL = 7 dòng. Lời giải sai đã thử: (a) chỉ NOT LIKE, quên OR Email IS NULL — bắt bởi cả 4 bản; (b) Email <> '%@gmail.com' (quên LIKE) — bắt bởi cả 4 bản; (c) BINARY Email NOT LIKE '%@gmail.com' — bắt bởi cả 4 bản (HS07 'NgocAnh.Nguyen@GMAIL.com'; đề đã nói hoa thường đều là Gmail); (d) NOT LIKE '@gmail.com' (quên %) — bắt bởi cả 4 bản. NOT LIKE '%gmail%' cho cùng kết quả (chấp nhận được)."
+}

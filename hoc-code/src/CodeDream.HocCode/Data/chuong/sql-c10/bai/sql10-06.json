@@ -1,0 +1,20 @@
+{
+ "id": "sql10-06",
+ "tieuDe": "Đơn hàng đặt trong năm 2024",
+ "moTaNgan": "Phòng kinh doanh tổng kết năm 2024 và cần danh sách mọi đơn hàng đặt trong năm 2024, tức từ ngày 01/01/2024…",
+ "nhomTuoi": "",
+ "deBai": "Phòng kinh doanh tổng kết năm 2024 và cần danh sách mọi đơn hàng **đặt trong năm 2024**, tức từ ngày 01/01/2024 đến hết ngày 31/12/2024.\n\n### Yêu cầu\n- Lấy các đơn có `NgayDat` từ `'2024-01-01'` đến `'2024-12-31'`, tính cả hai ngày đầu và cuối năm.\n- In ra 4 cột theo thứ tự: `MaDH`, `NgayDat`, `TrangThai`, `MaKH`.\n- Sắp xếp theo `NgayDat` tăng dần; cùng ngày thì theo `MaDH` tăng dần.\n\n### Gợi ý\n`BETWEEN` dùng được cho ngày: `NgayDat BETWEEN 'yyyy-mm-dd' AND 'yyyy-mm-dd'`, bao gồm cả hai đầu.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaDH\tNgayDat\tTrangThai\tMaKH\n105\t2024-02-29\tDa giao\t1\n106\t2024-06-10\tDa huy\t5\n107\t2024-09-02\tDa giao\t4\n108\t2024-12-15\tDa giao\t7"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 2,
+ "maGoc": "SQL10-06",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql04-02",
+  "chuong": "sql-c04",
+  "thuTu": 2,
+  "tieuDe": "Phiếu mượn của ai?",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Bảng `PhieuMuon` chỉ ghi mã độc giả `MaDG`. Thủ thư muốn nhìn danh sách phiếu mượn mà thấy luôn **họ tên** người mượn.\n\n### Yêu cầu\n- Nối `PhieuMuon` với `DocGia` theo `MaDG`.\n- In ra 3 cột theo thứ tự: `MaPhieu`, `HoTen`, `NgayMuon` — mỗi phiếu mượn một dòng.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nĐặt **bí danh** cho bảng để viết gọn: `FROM PhieuMuon pm INNER JOIN DocGia dg ON ...`, rồi gọi `pm.MaPhieu`, `dg.HoTen`. Cột `MaDG` có ở cả hai bảng, nên khi nhắc tới nó phải ghi rõ bảng nào.",
+  "ghiChu": "Bài 2 luyện tập giáo án. Lời giải sai đã thử: (a) nối sai cột ON pm.MaPhieu = dg.MaDG → bắt bởi mọi bản (rỗng); (b) quên điều kiện nối FROM PhieuMuon pm, DocGia dg → bắt bởi mọi bản; (c) không ghi bí danh ON MaDG = MaDG → lỗi 1052 'ambiguous', bắt bởi mọi bản."
+}

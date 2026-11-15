@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới trường hợp **hai chuỗi cùng dài nhất**: kết quả của em có in **cả hai** chưa, hay chỉ một? Còn một ngày có **nhiều phiếu mượn**: `SoNgay` có bị đếm thành nhiều ngày không, và `SoPhieu` có đếm đủ số phiếu chứ không phải số ngày?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **cách chọn chuỗi dài nhất**: sắp giảm dần rồi lấy một số dòng cố định sẽ sai khi có đồng hạng. Chỗ thứ hai là phải **gộp theo ngày** trước khi đánh số thứ tự, nếu không ngày nhiều phiếu làm lệch mã chuỗi. Số đại diện cho ngày cũng phải tăng đều qua cả ranh giới tháng và năm. Em kiểm tra lại xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Lấy **mọi** dòng đạt giá trị lớn nhất (kể cả đồng hạng) bằng so sánh với `MAX` trong truy vấn con, thay cho `LIMIT`. Ví dụ mọi nhân viên lương cao nhất: `WITH X AS (SELECT MaNV, Luong FROM NhanVien) SELECT * FROM X WHERE Luong = (SELECT MAX(Luong) FROM X);`\nEm thử áp ý này lên bảng các chuỗi của em nhé."
+ }
+]

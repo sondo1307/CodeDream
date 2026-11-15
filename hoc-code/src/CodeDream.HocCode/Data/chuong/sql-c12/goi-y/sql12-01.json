@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một độc giả có **một phiếu mượn 3 cuốn**: phải sửa mấy dòng khi bạn ấy đổi lớp, 1 hay 3? Còn một độc giả chỉ có **đúng 1 dòng** thì có nên xuất hiện trong kết quả không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **hàm đếm**: phải đếm **dòng**, không đếm phiếu hay sách khác nhau. Chỗ thứ hai là điều kiện \"từ 2 dòng trở lên\" đặt ở `HAVING` với đúng biên. Chỗ thứ ba là **tiêu chí sắp xếp phụ** theo `MaDG` tăng dần khi cùng số dòng. Em xem lại cả ba chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`COUNT(*)` đếm mọi **dòng** trong nhóm, còn `COUNT(DISTINCT cot)` chỉ đếm số giá trị khác nhau. Lọc theo kết quả gộp thì dùng `HAVING`. Ví dụ phòng ban có tổng lương trên 50 triệu, bảng `NhanVien(MaNV, MaPB, Luong)`: `SELECT MaPB, SUM(Luong) AS TongLuong FROM NhanVien GROUP BY MaPB HAVING SUM(Luong) > 50000000;`\nEm thử nghĩ: số dòng phải sửa ứng với cái gì được đếm, và biên \"từ 2 trở lên\" viết thế nào?"
+ }
+]

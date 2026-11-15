@@ -1,0 +1,20 @@
+{
+ "id": "sql04-09",
+ "tieuDe": "Ai mượn gì trong tháng 9/2025",
+ "moTaNgan": "Thư viện tổng kết tháng khai giảng: liệt kê mọi lượt mượn sách của các phiếu có ngày mượn trong tháng 9 năm…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện tổng kết tháng khai giảng: liệt kê **mọi lượt mượn sách** của các phiếu có ngày mượn trong **tháng 9 năm 2025** (từ `2025-09-01` đến hết `2025-09-30`), kèm tên người mượn và tên sách.\n\n### Yêu cầu\n- Nối 4 bảng `DocGia`, `PhieuMuon`, `ChiTietMuon`, `Sach`.\n- Chỉ lấy phiếu có `NgayMuon` từ `'2025-09-01'` đến `'2025-09-30'` (tính cả hai đầu).\n- In ra 3 cột theo thứ tự: `HoTen`, `MaPhieu`, `TenSach`.\n- Sắp xếp theo `HoTen` tăng dần; cùng họ tên thì theo `MaPhieu` tăng dần; cùng phiếu thì theo `MaSach` tăng dần (cột `MaSach` không cần in ra).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "HoTen\tMaPhieu\tTenSach\nLe Hoang Cuong\t104\tDoraemon tap 1\nLe Hoang Cuong\t104\tHoang tu be\nNguyen Van An\t101\tDe Men phieu luu ky\nNguyen Van An\t101\tDoraemon tap 1\nNguyen Van An\t103\tTay Du Ky\nNguyen Van An\t103\tLuoc su thoi gian\nTran Thi Binh\t102\tVu tru trong vo hat de"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 3,
+ "maGoc": "SQL04-09",
+ "soSanh": "bang-thu-tu"
+}

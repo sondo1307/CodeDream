@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một bạn sinh ngày **21/11** (ngày mai so với hôm nay của máy chấm): tuổi em tính ra đã được cộng thêm 1 chưa? Bạn đó **chưa tới sinh nhật** nên chưa được cộng. Bạn sinh đúng hôm nay thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **cách tính tuổi**: lấy năm trừ năm thì không xét đã tới sinh nhật chưa; chia số ngày cho 365 rồi làm tròn thì lệch vì năm nhuận và vì làm tròn lên. Đề cần số năm **trọn vẹn**. Em đang dùng hàm nào để tính tuổi?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`TIMESTAMPDIFF(đơn_vị, đầu, cuối)` chỉ đếm số đơn vị **trọn vẹn**, phần lẻ bị bỏ. Ví dụ bảng `HopDong(MaHD, NgayKy, NgayHet)`, tính số tháng trọn của hợp đồng: `SELECT MaHD, TIMESTAMPDIFF(MONTH, NgayKy, NgayHet) FROM HopDong;`\nKý 15/01/2025, hết 14/03/2025 thì ra **1** tháng (chưa đủ 2). Em thử tính tay tuổi một bạn sinh 21/11 trong ví dụ, rồi so với kết quả câu lệnh của em nhé?"
+ }
+]

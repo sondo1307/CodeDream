@@ -1,0 +1,20 @@
+{
+ "id": "sql04-03",
+ "tieuDe": "Kế hoạch trưng bày",
+ "moTaNgan": "Cửa hàng muốn mỗi văn phòng đặt tại Việt Nam đều trưng bày mọi dòng sản phẩm đã có mô tả. Để lên kế hoạch, …",
+ "nhomTuoi": "",
+ "deBai": "Cửa hàng muốn mỗi **văn phòng đặt tại Việt Nam** đều trưng bày **mọi dòng sản phẩm đã có mô tả**. Để lên kế hoạch, quản lý cần một bảng liệt kê tất cả các cặp (văn phòng, dòng sản phẩm) như vậy — giống như \"phối đồ\": mỗi văn phòng ghép với mỗi dòng sản phẩm.\n\n### Yêu cầu\n- Ghép **mọi** văn phòng có `QuocGia = 'Viet Nam'` với **mọi** dòng sản phẩm có `MoTa` khác NULL (hai bảng `VanPhong` và `DongSanPham` không có cột chung — đây chính là **tích Đề-các** kèm điều kiện lọc).\n- In ra 3 cột theo thứ tự: `MaVP`, `ThanhPho`, `TenDong`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nTích Đề-các viết bằng dấu phẩy: `FROM VanPhong vp, DongSanPham d`, sau đó dùng `WHERE` để lọc.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaVP\tThanhPho\tTenDong\nHN\tHa Noi\tXe mo hinh\nHCM\tTP Ho Chi Minh\tXe mo hinh\nDN\tDa Nang\tXe mo hinh\nHN\tHa Noi\tMay bay mo hinh\nHCM\tTP Ho Chi Minh\tMay bay mo hinh\nDN\tDa Nang\tMay bay mo hinh\nHN\tHa Noi\tTau thuyen mo hinh\nHCM\tTP Ho Chi Minh\tTau thuyen mo hinh\nDN\tDa Nang\tTau thuyen mo hinh\nHN\tHa Noi\tDo choi lap rap\nHCM\tTP Ho Chi Minh\tDo choi lap rap\nDN\tDa Nang\tDo choi lap rap\nHN\tHa Noi\tBoard game\nHCM\tTP Ho Chi Minh\tBoard game\nDN\tDa Nang\tBoard game"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "SQL04-03",
+ "soSanh": "bang"
+}

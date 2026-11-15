@@ -1,0 +1,15 @@
+{
+  "id": "sql15-05",
+  "chuong": "sql-c15",
+  "thuTu": 5,
+  "tieuDe": "Lần cuối tấm thẻ được dùng",
+  "doKho": 4,
+  "csdl": "thamtu",
+  "csdlViDu": [
+    "thamtu"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Tấm thẻ đã mở cửa Phòng sách quý hoá ra là thẻ **đã báo mất** từ trước (bài trước). Chủ thẻ có thẻ mới và có chứng cứ ngoại phạm. Lời khai của chủ thẻ trong bảng `LoiKhai`:\n\n\"Lần cuối em dùng thẻ đó là lúc mượn sách ở quầy thư viện, sau đó em để quên thẻ trên quầy. Khoảng **15 phút** sau em quay lại thì thẻ đã biến mất.\"\n\nVậy kẻ nhặt được thẻ đã ở quầy thư viện trong 15 phút sau lần mượn cuối cùng đó. Hãy xác định chính xác khoảng thời gian này.\n\n### Yêu cầu\n- Tìm lại mã thẻ đã quẹt cửa Phòng sách quý theo chuỗi manh mối, không gõ tay.\n- Trong bảng `MuonSach`, tìm thời điểm mượn sách **muộn nhất** của **chính tấm thẻ đó** (gọi là T0).\n- In ra một dòng: `MaThe`, T0, và thời điểm T0 cộng thêm 15 phút.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng `MAX(ThoiGianMuon)` hoặc `ORDER BY ThoiGianMuon DESC LIMIT 1`. Cộng thời gian: `ThoiGianMuon + INTERVAL 15 MINUTE` hoặc `DATE_ADD(ThoiGianMuon, INTERVAL 15 MINUTE)`.\n\n### Lưu ý chung cho chuỗi bài thám tử\n- Máy chấm còn chạy bài của em trên các bản CSDL ẩn: câu chuyện giống hệt nhưng giờ giấc, tên người, mã thẻ, câu lạc bộ đều khác. Vì vậy **không được gõ cứng** giá trị em tìm được ở bước trước (giờ, mã thẻ, tên CLB...). Hãy lấy lại chúng **từ dữ liệu** bằng truy vấn con, `WITH` (CTE) hoặc biến.\n- Em được viết **nhiều câu lệnh** nối nhau bằng dấu `;`, ví dụ `SET @T = (SELECT ...);` rồi dùng `@T` ở câu sau. Máy chấm chỉ lấy bảng kết quả của câu `SELECT` **cuối cùng**.\n- Dữ liệu chữ trong CSDL viết **không dấu** (vd. `'Phong sach quy'`).",
+  "ghiChu": "Bước B5. Kết quả: thamtu TV2619 2025-11-07 08:08:17 / 08:23:17; an1 TV8228 2025-11-07 10:23:20 / 10:38:20; an2 TV3580 2025-11-05 12:35:44 / 12:50:44. Lời giải sai đã thử: MIN thay MAX (bắt ở cả 3 bản); MAX trên toàn bảng MuonSach (bắt ở cả 3 bản); chép cứng T0 công khai (bắt ở an1, an2). KHÔNG bắt được (dữ liệu trùng hợp): lấy lượt mượn cuối của MỌI thẻ của chủ thẻ (thẻ mới chưa từng mượn ở cả 3 bản), và lượt mượn cuối của mọi thẻ 'Bao mat' (thẻ bị đánh cắp là thẻ mất gần nhất). Hai cách này sai về lập luận nhưng vẫn ra đúng đáp án."
+}

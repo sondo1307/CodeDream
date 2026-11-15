@@ -1,0 +1,20 @@
+{
+ "id": "sql03-09",
+ "tieuDe": "Ba cuốn đắt nhất",
+ "moTaNgan": "Thủ thư muốn đặt 3 cuốn sách đắt nhất vào tủ kính riêng để bảo quản cẩn thận.",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư muốn đặt **3 cuốn sách đắt nhất** vào tủ kính riêng để bảo quản cẩn thận.\n\n### Yêu cầu\nIn ra đúng **3 cuốn** có giá cao nhất, gồm 3 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`.\n\nSắp xếp theo `Gia` giảm dần; nếu hai cuốn **cùng giá** thì cuốn có `MaSach` nhỏ hơn (theo thứ tự chữ cái, tăng dần) đứng trước. Lấy 3 dòng đầu tiên của danh sách đã sắp xếp đó.\n\n### Gợi ý\nBài toán Top-N: sắp xếp trước bằng `ORDER BY`, rồi cắt lấy N dòng đầu bằng `LIMIT N` (đặt ở cuối câu lệnh).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tGia\nS03\tVu tru trong vo hat de\t150000.00\nS04\tLuoc su thoi gian\t135000.00\nS02\tTay Du Ky\t120000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 2,
+ "maGoc": "SQL03-09",
+ "soSanh": "bang-thu-tu"
+}

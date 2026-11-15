@@ -1,0 +1,20 @@
+{
+ "id": "sql14-06",
+ "tieuDe": "Sản phẩm chiếm bao nhiêu phần trăm doanh thu dòng",
+ "moTaNgan": "Quản lý muốn biết trong mỗi dòng sản phẩm, từng sản phẩm đóng góp bao nhiêu phần trăm doanh thu của cả dòng…",
+ "nhomTuoi": "",
+ "deBai": "Quản lý muốn biết trong mỗi **dòng sản phẩm**, từng sản phẩm đóng góp bao nhiêu **phần trăm** doanh thu của cả dòng. Đây là bài \"tỉ lệ trên tổng nhóm\": tổng của nhóm có thể tính ngay cạnh từng dòng bằng `SUM(...) OVER (PARTITION BY ...)`.\n\n### Yêu cầu\nDoanh thu của một sản phẩm = tổng `SoLuong * DonGia` trong `ChiTietDonHang` của sản phẩm đó, **chỉ tính các đơn có `TrangThai` khác `'Da huy'`**. Chỉ in các sản phẩm có doanh thu (sản phẩm chưa bán được, hoặc chỉ nằm trong đơn huỷ, thì bỏ qua).\n\n`PhanTram` = 100 × doanh thu sản phẩm / tổng doanh thu của **cùng dòng sản phẩm** (`MaDong`), làm tròn 2 chữ số bằng `ROUND(..., 2)`.\n\nIn ra 4 cột theo thứ tự: `MaDong`, `MaSP`, `DoanhThu`, `PhanTram`.\n\nSắp xếp theo `MaDong` tăng dần, rồi `DoanhThu` giảm dần, rồi `MaSP` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaDong\tMaSP\tDoanhThu\tPhanTram\n1\tXM02\t4060000.00\t45.11\n1\tXM01\t3420000.00\t38.00\n1\tXM03\t1520000.00\t16.89\n2\tMB02\t5500000.00\t59.14\n2\tMB01\t3800000.00\t40.86\n3\tTT01\t4000000.00\t100.00\n4\tLR02\t6300000.00\t60.29\n4\tLR01\t2250000.00\t21.53\n4\tLR03\t1900000.00\t18.18\n5\tBG01\t3400000.00\t57.14\n5\tBG02\t2550000.00\t42.86"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "SQL14-06",
+ "soSanh": "bang-thu-tu"
+}

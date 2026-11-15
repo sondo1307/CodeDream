@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách giá **đúng 50000** và một cuốn giá **đúng 120000**: câu lệnh của em có lấy cả hai không? Hai cuốn **cùng giá** thì cuốn nào đứng trước?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **biên của khoảng** trong WHERE: dùng `>` hoặc `<` sẽ bỏ mất sách giá đúng ở mốc; viết `BETWEEN` với số lớn trước thì ra rỗng. Chỗ thứ hai là **ORDER BY** có tiêu chí phụ `MaSach` khi trùng giá. Em kiểm tra lại cả hai chỗ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`x BETWEEN a AND b` lấy cả hai đầu a và b, và phải có a ≤ b, nếu không sẽ ra rỗng. Ví dụ bảng `HoaDon(MaHD, NgayLap)`, lấy hoá đơn từ 01/03 đến 10/03/2025: `SELECT MaHD FROM HoaDon WHERE NgayLap BETWEEN '2025-03-01' AND '2025-03-10';`\nHoá đơn lập đúng ngày 01/03 hay 10/03 vẫn được lấy. Em thử tìm trong ví dụ cuốn sách có giá đúng bằng một mốc và xem nó có trong kết quả của em không nhé?"
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "id": "sql14-04",
+  "chuong": "sql-c14",
+  "thuTu": 4,
+  "tieuDe": "Hai hạng đầu mỗi môn",
+  "doKho": 3,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cuối học kỳ 1, nhà trường muốn khen các học sinh đứng **hạng 1 và hạng 2** của **từng môn** (bài toán \"top N mỗi nhóm\"). Học sinh cùng điểm thì cùng hạng.\n\n### Yêu cầu\nChỉ xét điểm **học kỳ 1** (`HocKy = 1`). Trong mỗi môn, xếp hạng các điểm theo `DiemSo` giảm dần bằng `RANK()` (cùng điểm cùng hạng, hạng sau nhảy cóc: 1, 1, 3, ...). Lấy **mọi** học sinh có hạng **từ 1 đến 2**.\n\nIn ra 5 cột theo thứ tự: `MaMon`, `Hang`, `MaHS`, `HoTen`, `DiemSo`.\n\nSắp xếp theo `MaMon` tăng dần, rồi `Hang` tăng dần, rồi `MaHS` tăng dần.\n\nLưu ý: nếu ba học sinh cùng đạt điểm cao nhất thì cả ba hạng 1 và môn đó **không có ai hạng 2**. Môn không có điểm học kỳ 1 thì không xuất hiện.",
+  "ghiChu": "Top-N mỗi nhóm có đồng hạng (RANK <= 2). Công khai KHÔNG có đồng điểm ở top 2 nên ví dụ không phân biệt RANK/DENSE_RANK/ROW_NUMBER; bản ẩn có (an1: HOA 2 người 10 điểm, TOAN 3 người 10 điểm → không có hạng 2; ANH đồng hạng 2). Sai đã thử: ROW_NUMBER <= 2 → an1, an2, an3 bắt; DENSE_RANK <= 2 → an1, an2, an3 bắt; quên HocKy = 1 → mọi bản bắt. Người duyệt thử thêm: xếp hạng trên cả hai học kỳ rồi mới lọc HocKy → mọi bản bắt; Hang < 2 → mọi bản bắt; sắp theo DiemSo DESC, HoTen → an1–an3 bắt."
+}

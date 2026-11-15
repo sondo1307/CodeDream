@@ -1,0 +1,15 @@
+{
+  "id": "sql14-03",
+  "chuong": "sql-c14",
+  "thuTu": 3,
+  "tieuDe": "Bảng xếp hạng lương có đồng hạng",
+  "doKho": 2,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Phòng nhân sự xếp hạng lương các **nhân viên kinh doanh**. Khi hai người cùng lương thì họ cùng hạng, nhưng có hai cách đánh hạng tiếp theo: `RANK()` nhảy cóc (1, 1, 3) và `DENSE_RANK()` không nhảy cóc (1, 1, 2). Em hãy in cả hai để so sánh.\n\n### Yêu cầu\nChỉ xét nhân viên có `ChucVu = 'Nhan vien kinh doanh'`. Hạng tính theo `Luong` giảm dần (lương cao nhất hạng 1).\n\nIn ra 5 cột theo thứ tự:\n- `MaNV`, `HoTen`, `Luong`\n- `HangRank`: hạng tính bằng `RANK()`.\n- `HangDense`: hạng tính bằng `DENSE_RANK()`.\n\nSắp xếp theo `Luong` giảm dần, bằng nhau thì theo `MaNV` tăng dần.",
+  "ghiChu": "So sánh RANK và DENSE_RANK; công khai có 1008 = 1010 (13,5 tr) cùng hạng 1. Sai đã thử: dùng ROW_NUMBER cho HangRank → mọi bản bắt; đảo thứ tự cột RANK/DENSE_RANK → mọi bản bắt. Quên MaNV trong ORDER BY ngoài: không bản nào bắt (thứ tự vật lý trùng MaNV) — chấm theo thứ tự nên về lý thuyết có thể bị chấm sai ngẫu nhiên, đề đã nêu rõ tiêu chí phụ. Người duyệt thử thêm: xếp hạng trên mọi nhân viên rồi mới lọc chức vụ → mọi bản bắt; PARTITION BY MaVP → mọi bản bắt."
+}

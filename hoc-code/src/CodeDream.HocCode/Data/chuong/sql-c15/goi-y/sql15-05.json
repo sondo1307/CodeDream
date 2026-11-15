@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: tấm thẻ đó đã mượn sách **mấy lần**? Em đang lấy lần **sớm nhất** hay **muộn nhất**? Và có chắc chỉ xét lượt mượn của **đúng tấm thẻ đó**, không lẫn thẻ khác không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **hàm gộp và điều kiện lọc**: dùng `MIN` thay `MAX`, hoặc tính `MAX` trên cả bảng `MuonSach` mà quên lọc theo mã thẻ. Mã thẻ phải lấy lại từ chuỗi manh mối vì dữ liệu chấm khác. Em kiểm tra cột thứ ba đã cộng **15 phút** (không phải 15 giây hay 15 giờ) chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hàm gộp tính trên những dòng **còn lại sau WHERE**, nên phải lọc đúng đối tượng trước. Ví dụ bảng `NhanVien(MaNV, PhongBan, Luong)`: `SELECT MAX(Luong) FROM NhanVien WHERE PhongBan = 'Ke toan';`\nBỏ `WHERE` thì ra lương cao nhất **cả công ty**. Em thử chạy riêng phần lọc lượt mượn (chưa gộp) xem có đúng chỉ một mã thẻ không?"
+ }
+]

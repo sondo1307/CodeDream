@@ -1,0 +1,15 @@
+{
+  "id": "sql09-08",
+  "chuong": "sql-c09",
+  "thuTu": 8,
+  "tieuDe": "Số đơn hàng theo từng tháng",
+  "doKho": 3,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Chủ cửa hàng muốn xem mỗi tháng có bao nhiêu đơn hàng để biết mùa nào bán chạy. Đơn **đã huỷ** (`TrangThai = 'Da huy'`) không được tính.\n\n### Yêu cầu\n- Đếm số đơn hàng (không tính đơn `'Da huy'`) theo **từng tháng của từng năm** dựa vào `NgayDat`. Tháng 2/2024 và tháng 2/2025 là hai nhóm khác nhau.\n- Chỉ in các tháng có ít nhất 1 đơn (tháng không có đơn thì không cần in).\n- In ra 3 cột: năm, tháng (số 1–12), số đơn.\n- Sắp xếp theo năm tăng dần, rồi tháng tăng dần.",
+  "ghiChu": "Trọng tâm 'đơn theo tháng (GROUP BY YEAR, MONTH)'; ôn GROUP BY chương 7. Công khai 11 dòng; mỗi bản ẩn 33 dòng (đủ 35 tháng trừ vài tháng). Lời giải sai đã thử: (a) GROUP BY MONTH(NgayDat) (gộp các năm; với ONLY_FULL_GROUP_BY sẽ báo lỗi 1055 nếu SELECT YEAR) — sai mọi bản; (b) quên loại 'Da huy' — sai mọi bản; (c) ORDER BY Thang, Nam — sai mọi bản; (d) chỉ đếm 'Da giao' (bỏ cả đơn đang xử lý/tạm giữ) — sai mọi bản."
+}

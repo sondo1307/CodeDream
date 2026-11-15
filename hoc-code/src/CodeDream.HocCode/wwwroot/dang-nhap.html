@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Đăng nhập · CodeDream</title>
-  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }</script>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }
+    addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "s") e.preventDefault(); }, true);</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="app.css">
@@ -23,7 +24,11 @@
   <main class="trang">
     <div class="khung hop-dang-nhap">
       <h1 style="font-size:22px">Đăng nhập</h1>
-      <p class="phu" style="margin-bottom:16px">Dùng tài khoản hệ thống quản lý đào tạo CodeDream. Học sinh vào trung tâm là có tài khoản ngay, em hỏi thầy cô tên đăng nhập và mật khẩu nhé.</p>
+      <p class="phu" style="margin-bottom:8px">Dùng tài khoản hệ thống quản lý đào tạo CodeDream.</p>
+      <ul class="phu" style="margin:0 0 16px; padding-left:18px; font-size:14px">
+        <li><b>Học sinh:</b> vào trung tâm là có tài khoản ngay, em hỏi thầy cô tên đăng nhập và mật khẩu nhé.</li>
+        <li><b>Thầy cô, trợ giảng, quản lý:</b> đăng nhập bằng đúng số điện thoại (hoặc email) và mật khẩu QLĐT. Đổi mật khẩu bên QLĐT thì ở đây đổi theo.</li>
+      </ul>
       <form id="form">
         <label>Tài khoản <input id="tai-khoan" autocomplete="username" placeholder="Tên đăng nhập, số điện thoại hoặc email" required></label>
         <label>Mật khẩu <input id="mat-khau" type="password" autocomplete="current-password" required></label>

@@ -1,0 +1,4 @@
+SELECT MaHS, HoTen, NgaySinh,
+       TIMESTAMPDIFF(YEAR, NgaySinh, CURDATE()) AS Tuoi
+FROM HocSinh
+ORDER BY MaHS;

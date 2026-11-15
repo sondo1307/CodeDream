@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một **độc giả chưa mượn lần nào**: bạn ấy có xuất hiện trong bảng đếm của em không, và được đếm là 0 hay 1 phiếu? Còn hai độc giả **trùng họ tên** thì có bị gộp làm một không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **bảng dẫn xuất đếm phiếu từng độc giả**: kiểu nối (INNER làm mất người 0 phiếu, khiến `MinPhieu` thành 1), hàm đếm (`COUNT(*)` sau LEFT JOIN đếm dòng NULL thành 1) và cột trong `GROUP BY` (nhóm theo tên thay vì mã). Em xem lại cả ba chỗ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`COUNT(*)` đếm mọi dòng, còn `COUNT(cot)` bỏ qua các ô NULL. Sau LEFT JOIN, dòng không nối được có mọi cột của bảng bên phải là NULL. Ví dụ bảng `KhachHang(MaKH, SoDT)`, khách chưa có số điện thoại để NULL: `SELECT COUNT(*) AS SoKH, COUNT(SoDT) AS CoSoDT FROM KhachHang;`\nHai số này khác nhau khi nào? Em áp dụng ý đó để độc giả chưa mượn được đếm đúng là 0 nhé."
+ }
+]

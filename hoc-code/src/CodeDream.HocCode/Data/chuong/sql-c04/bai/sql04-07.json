@@ -1,0 +1,20 @@
+{
+ "id": "sql04-07",
+ "tieuDe": "Sách đang nằm ngoài thư viện",
+ "moTaNgan": "Cuối tuần thủ thư kiểm kê: những cuốn sách nào đang được mượn mà chưa trả? Phiếu chưa trả có NgayTra là NUL…",
+ "nhomTuoi": "",
+ "deBai": "Cuối tuần thủ thư kiểm kê: những cuốn sách nào đang được mượn mà **chưa trả**? Phiếu chưa trả có `NgayTra` là NULL. Thông tin cần lấy nằm ở 3 bảng: `PhieuMuon` → `ChiTietMuon` → `Sach`.\n\n### Yêu cầu\n- Nối 3 bảng theo chuỗi: `PhieuMuon` với `ChiTietMuon` (theo `MaPhieu`), rồi với `Sach` (theo `MaSach`).\n- Chỉ lấy phiếu chưa trả.\n- In ra 4 cột theo thứ tự: `MaPhieu`, `NgayMuon`, `MaSach`, `TenSach`.\n- Sắp xếp theo `MaPhieu` tăng dần; cùng phiếu thì theo `TenSach` tăng dần; cùng tên sách thì theo `MaSach` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaPhieu\tNgayMuon\tMaSach\tTenSach\n103\t2025-09-20\tS04\tLuoc su thoi gian\n103\t2025-09-20\tS02\tTay Du Ky"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 3,
+ "maGoc": "SQL04-07",
+ "soSanh": "bang-thu-tu"
+}

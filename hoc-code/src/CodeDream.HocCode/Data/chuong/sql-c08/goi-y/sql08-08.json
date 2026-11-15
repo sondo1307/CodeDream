@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới sách có `Gia` **đúng bằng** 100000 hoặc 50000, sách **chưa có giá** (NULL) và sách **chưa kiểm kho** (`SoLuong` NULL). Mỗi trường hợp đó ra nhãn gì trong kết quả của em?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **thứ tự và biên các nhánh `WHEN`**: `CASE` dừng ở nhánh đúng đầu tiên, nên xét `>= 50000` trước `>= 100000` sẽ không bao giờ ra `Dat`; dùng `>` thay `>=` làm sai ở đúng mốc. NULL không khớp với so sánh nào nên rơi vào `ELSE` nếu không xét `IS NULL` riêng. Em soát lại cả hai `CASE` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`CASE` dừng ở nhánh **đúng đầu tiên**, nên thứ tự nhánh quan trọng. Ví dụ xếp loại điểm: `CASE WHEN Diem >= 5 THEN 'Dat' WHEN Diem >= 8 THEN 'Gioi' END`\nVới `Diem` = 9 sẽ ra `Dat` vì nhánh đầu đã đúng; còn `Diem` NULL không thoả nhánh nào nên rơi vào `ELSE` (hoặc NULL nếu không có `ELSE`). Em thử đi qua từng nhánh `CASE` của em với giá trị NULL và giá trị đúng mốc."
+ }
+]

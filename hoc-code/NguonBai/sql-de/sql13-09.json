@@ -1,0 +1,15 @@
+{
+  "id": "sql13-09",
+  "chuong": "sql-c13",
+  "thuTu": 9,
+  "tieuDe": "Học sinh giỏi nhất mỗi lớp",
+  "doKho": 4,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Cuối kỳ, mỗi lớp tuyên dương học sinh có **điểm trung bình cao nhất lớp**. Nếu nhiều bạn cùng điểm cao nhất thì tuyên dương tất cả.\n\n### Yêu cầu\n- Điểm trung bình của một học sinh = trung bình **mọi** điểm của học sinh đó trong bảng `Diem` (cả hai học kỳ, mọi môn).\n- Học sinh không có điểm nào thì không xét. Lớp không có học sinh nào có điểm thì không xuất hiện.\n- Với mỗi lớp, lấy **tất cả** học sinh có `DTB` bằng `DTB` cao nhất của lớp đó.\n- `DTB` là điểm trung bình **làm tròn 2 chữ số** `ROUND(..., 2)`. Mọi phép so sánh đều làm trên giá trị đã làm tròn này, ở cả truy vấn ngoài lẫn truy vấn con.\n- In ra: `MaLop`, `MaHS`, `HoTen`, `DTB`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nCần \"giá trị lớn nhất **của cùng lớp**\": một truy vấn con tương quan lấy `MAX` trên bảng dẫn xuất chứa `DTB` của từng học sinh, lọc theo lớp của học sinh đang xét.",
+  "ghiChu": "Max mỗi nhóm bằng truy vấn con tương quan trên bảng dẫn xuất (chưa dùng hàm cửa sổ). Người duyệt đã sửa: lời giải cũ so HAVING AVG(...) (tính lúc chạy, độ chính xác cao) với AVG đã lưu trong bảng dẫn xuất (6 chữ số thập phân) nên mất mọi học sinh có ĐTB vô hạn tuần hoàn (vd. HS04 5.583333...). Đề nay quy định so sánh trên DTB đã làm tròn 2 chữ số; lời giải mẫu dùng ROUND(AVG, 2) ở cả hai phía. Trên mọi bản, so trên giá trị làm tròn và chưa làm tròn (bảng dẫn xuất cả hai phía) cho cùng kết quả. Lời giải sai đã thử: so với max toàn trường, chỉ dùng điểm HK1, so trên giá trị làm tròn 1 chữ số, so MAX(DiemSo) đơn lẻ thay vì ĐTB, LEFT JOIN cả học sinh không điểm với >= ALL (đều bắt ở cả 4 bản). Không bắt được: GROUP BY MaLop, HoTen thay vì MaHS (các cặp trùng tên đều khác lớp). Không có hoà ở vị trí cao nhất lớp trong dữ liệu. Lưu ý: HAVING AVG(...) = (MAX trên bảng dẫn xuất chưa làm tròn) vẫn bị chấm sai do sai số độ chính xác của MySQL; đề đã yêu cầu so trên giá trị làm tròn."
+}

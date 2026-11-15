@@ -1,0 +1,15 @@
+{
+  "id": "sql04-09",
+  "chuong": "sql-c04",
+  "thuTu": 9,
+  "tieuDe": "Ai mượn gì trong tháng 9/2025",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện tổng kết tháng khai giảng: liệt kê **mọi lượt mượn sách** của các phiếu có ngày mượn trong **tháng 9 năm 2025** (từ `2025-09-01` đến hết `2025-09-30`), kèm tên người mượn và tên sách.\n\n### Yêu cầu\n- Nối 4 bảng `DocGia`, `PhieuMuon`, `ChiTietMuon`, `Sach`.\n- Chỉ lấy phiếu có `NgayMuon` từ `'2025-09-01'` đến `'2025-09-30'` (tính cả hai đầu).\n- In ra 3 cột theo thứ tự: `HoTen`, `MaPhieu`, `TenSach`.\n- Sắp xếp theo `HoTen` tăng dần; cùng họ tên thì theo `MaPhieu` tăng dần; cùng phiếu thì theo `MaSach` tăng dần (cột `MaSach` không cần in ra).",
+  "ghiChu": "Bài 6 (mở rộng) giáo án, thêm lọc tháng 9/2025 để kết quả vừa phải (công khai cả 4 phiếu đều tháng 9 → 7 dòng; an1 17, an2 32, an3 92). an2 MaDG 6 HoTen '  Tran Minh Khoa ' (khoảng trắng đầu) đứng đầu kết quả, in nguyên khoảng trắng. Lời giải sai đã thử: (a) NgayMuon < '2025-09-30' (sai biên) → bắt bởi an1, an2, an3 (có phiếu 2025-09-30); (b) tiêu chí cuối TenSach thay vì MaSach → bắt bởi mọi bản; (c) chỉ ORDER BY HoTen → bắt bởi an1, an2, an3; (d) ORDER BY MaDG thay vì HoTen → bắt bởi mọi bản."
+}

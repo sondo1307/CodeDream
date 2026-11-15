@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Sau khi chạy lệnh, em thử xem lại dòng `MaKH` = 100: ba cột người liên hệ, điện thoại, nhân viên phụ trách có thật sự là `NULL` không, hay đang là chuỗi rỗng `''`? Còn `HanMucTinDung` có đúng bằng giá trị mặc định khai báo trong cấu trúc bảng không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là **danh sách cột trong `INSERT INTO KhachHang (...)`** và các giá trị đi kèm. Chuỗi rỗng `''` khác hẳn `NULL`: máy chấm coi đó là có dữ liệu. Còn cột có `DEFAULT` chỉ nhận mặc định khi em **không ghi gì** cho nó. Em đối chiếu lại từng cột em đã liệt kê xem có cột nào thừa không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "`NULL` là \"chưa có giá trị\", khác hẳn chuỗi rỗng `''` và khác chuỗi `'NULL'` viết trong nháy (đó là bốn chữ cái). Ví dụ bảng `Lop(MaLop, GVCN)`: lớp ghi `GVCN = ''` bị coi là đã có dữ liệu, chỉ lớp có `GVCN` thật sự là NULL mới được tính là \"chưa có chủ nhiệm\". Còn `DEFAULT` chỉ áp dụng khi cột được để MySQL tự điền. Em kiểm tra xem mình có ghi `''`, `'NULL'` hay một con số tự nghĩ ra vào cột nào không?"
+  }
+]

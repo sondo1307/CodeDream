@@ -1,0 +1,20 @@
+{
+ "id": "sql03-10",
+ "tieuDe": "Không phải sách thiếu nhi",
+ "moTaNgan": "Phòng đọc dành cho học sinh lớp 12 chỉ trưng bày sách không thuộc thể loại Thiếu nhi (MaTL = 3). Lưu ý: có …",
+ "nhomTuoi": "",
+ "deBai": "Phòng đọc dành cho học sinh lớp 12 chỉ trưng bày sách **không thuộc** thể loại Thiếu nhi (`MaTL = 3`). Lưu ý: có thể có sách **chưa được phân loại** (`MaTL` là NULL) — những cuốn này chắc chắn không phải sách thiếu nhi nên **cũng phải được đưa vào** danh sách.\n\n### Yêu cầu\nIn ra các sách không thuộc thể loại 3, kể cả sách có `MaTL` là NULL, gồm 3 cột theo thứ tự: `MaSach`, `TenSach`, `MaTL`.\n\nThứ tự dòng không quan trọng.\n\n### Gợi ý\nThử nghĩ: với một sách có `MaTL` là NULL thì `MaTL <> 3` cho ra đúng, sai hay \"không biết\"? `WHERE` chỉ giữ dòng có điều kiện **đúng**.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tMaTL\nS01\tDe Men phieu luu ky\t1\nS02\tTay Du Ky\t1\nS07\tHoang tu be\t1\nS03\tVu tru trong vo hat de\t2\nS04\tLuoc su thoi gian\t2\nS06\tDai Viet su ky\t4"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 10,
+ "doKho": 3,
+ "maGoc": "SQL03-10",
+ "soSanh": "bang"
+}

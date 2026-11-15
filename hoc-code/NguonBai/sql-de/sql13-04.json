@@ -1,0 +1,15 @@
+{
+  "id": "sql13-04",
+  "chuong": "sql-c13",
+  "thuTu": 4,
+  "tieuDe": "Doanh thu theo dòng sản phẩm",
+  "doKho": 3,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Giám đốc cửa hàng cần báo cáo doanh thu theo từng **dòng sản phẩm** để quyết định nhập hàng cho năm sau. Chỉ những đơn hàng **đã giao** mới được tính là doanh thu.\n\n### Yêu cầu\n- Chỉ tính các đơn có `TrangThai = 'Da giao'`.\n- Thành tiền của một dòng chi tiết = `SoLuong * DonGia` (dùng `DonGia` trong `ChiTietDonHang`, **không** dùng `GiaBan` của sản phẩm).\n- Với mỗi dòng sản phẩm, tính: số đơn hàng khác nhau có mua sản phẩm thuộc dòng đó, tổng số lượng đã bán, tổng doanh thu.\n- Liệt kê **mọi** dòng sản phẩm trong `DongSanPham`; dòng chưa có doanh thu thì ba cột số đều là `0` (không để NULL).\n- In ra: `MaDong`, `TenDong`, `SoDon`, `TongSoLuong`, `DoanhThu`.\n- Sắp xếp theo `DoanhThu` giảm dần, cùng doanh thu thì theo `MaDong` tăng dần.",
+  "ghiChu": "Báo cáo doanh thu theo dòng sản phẩm (classicmodels productlines). Lời giải mẫu lọc 'Da giao' trong bảng dẫn xuất rồi LEFT JOIN để giữ dòng 'Do choi go'. Lời giải sai đã thử: INNER JOIN (mất dòng không có doanh thu; bắt ở cả 4 bản); dùng SanPham.GiaBan thay DonGia (bắt ở cả 4 bản); COUNT(MaDH) không DISTINCT (đơn có 2 SP cùng dòng bị đếm 2 lần; bắt ở cả 4 bản); tính mọi đơn không huỷ thay vì chỉ 'Da giao' (bắt ở cả 4 bản)."
+}

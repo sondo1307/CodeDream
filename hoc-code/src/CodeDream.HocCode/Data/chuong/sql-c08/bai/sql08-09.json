@@ -1,0 +1,20 @@
+{
+ "id": "sql08-09",
+ "tieuDe": "Tỉ lệ mô hình",
+ "moTaNgan": "Nhiều sản phẩm mô hình ghi tỉ lệ thu nhỏ ở cuối tên, ví dụ Xe Honda Cub 1:12 (tên mô hình Xe Honda Cub, tỉ …",
+ "nhomTuoi": "",
+ "deBai": "Nhiều sản phẩm mô hình ghi **tỉ lệ thu nhỏ** ở cuối tên, ví dụ `Xe Honda Cub 1:12` (tên mô hình `Xe Honda Cub`, tỉ lệ `1:12`). Cửa hàng muốn tách hai phần này ra và xếp sản phẩm từ mô hình **to nhất** (1:12) đến **nhỏ nhất** (1:700).\n\nQuy ước: sản phẩm có tỉ lệ là sản phẩm mà tên chứa chuỗi `' 1:'` (dấu cách, số 1, dấu hai chấm). Khi đó tỉ lệ luôn là phần cuối tên, dạng `1:N` với N là số nguyên dương, và không có dấu hai chấm nào khác trong tên.\n\n### Yêu cầu\nChỉ xét các sản phẩm có tỉ lệ. In ra 3 cột theo thứ tự:\n\n- `MaSP`\n- tên mô hình = phần tên **trước** dấu cách đứng ngay trước tỉ lệ (gợi ý `TenMoHinh`)\n- tỉ lệ, ví dụ `1:12` (gợi ý `TiLe`)\n\nSắp xếp theo N (mẫu số của tỉ lệ) tăng dần **theo giá trị số** (1:12 trước 1:100); cùng N thì theo `MaSP` tăng dần.\n\n### Gợi ý\n`LOCATE(chuỗi_con, s)` trả về vị trí (tính từ 1) chỗ xuất hiện đầu tiên của chuỗi con, hoặc **0** nếu không có. Chuỗi chỉ gồm chữ số cộng với 0 sẽ thành số: `'100' + 0 = 100`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaSP\tTenMoHinh\tTiLe\nXM02\tXe Honda Cub\t1:12\nXM01\tXe Vinfast Lux A\t1:18\nXM03\tXe Ferrari F40\t1:24\nXM04\tXe buyt Hai Phong\t1:43\nMB03\tTruc thang UH-1\t1:72\nTT02\tThuyen buom Mayflower\t1:100\nMB01\tMay bay Boeing 787\t1:200\nMB02\tMay bay Airbus A321\t1:400\nTT01\tTau Titanic\t1:700"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 4,
+ "maGoc": "SQL08-09",
+ "soSanh": "bang-thu-tu"
+}

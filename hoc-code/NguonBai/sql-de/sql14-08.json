@@ -1,0 +1,15 @@
+{
+  "id": "sql14-08",
+  "chuong": "sql-c14",
+  "thuTu": 8,
+  "tieuDe": "Đơn hàng từng tháng năm 2025, kể cả tháng trống",
+  "doKho": 3,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Báo cáo tháng phải có **đủ mọi tháng**, kể cả tháng không có đơn nào (ghi 0). Nhưng `GROUP BY MONTH(NgayDat)` chỉ sinh ra những tháng có dữ liệu. Cách làm: dùng **CTE đệ quy** sinh ra dãy tháng 1, 2, ..., 11 rồi `LEFT JOIN` với đơn hàng.\n\n### Yêu cầu\nXét các đơn đặt trong **năm 2025** (theo `NgayDat`). Với **mỗi tháng từ 1 đến 11** (hôm nay là 2025-11-20), in:\n- `Thang`: số tháng (1..11).\n- `SoDon`: số đơn đặt trong tháng, tính **mọi trạng thái** (kể cả đơn huỷ).\n- `DoanhThu`: tổng `SoLuong * DonGia` của các đơn đặt trong tháng có `TrangThai` khác `'Da huy'`; tháng không có thì ghi **0** (không phải NULL).\n\nIn ra 3 cột theo thứ tự: `Thang`, `SoDon`, `DoanhThu`. Sắp xếp theo `Thang` tăng dần.\n\n### Gợi ý\n```sql\nWITH RECURSIVE Thang AS (\n    SELECT 1 AS Thang\n    UNION ALL\n    SELECT Thang + 1 FROM Thang WHERE Thang < 11\n)\nSELECT * FROM Thang;\n```\nCẩn thận: nối thẳng `DonHang` với `ChiTietDonHang` rồi đếm sẽ đếm số **dòng chi tiết**, không phải số đơn.",
+  "ghiChu": "CTE đệ quy sinh tháng 1..11 + LEFT JOIN. Công khai năm 2025 chỉ có đơn ở tháng 3, 7, 10, 11 → nhiều tháng 0. an2 không có tháng 2025 nào trống (an1 tháng 7, an3 tháng 6 trống). Sai đã thử: GROUP BY MONTH không sinh dãy (thiếu tháng trống) → công khai, an1, an3 bắt; COUNT(*) sau LEFT JOIN (tháng trống ra 1, và đếm dòng chi tiết) → công khai, an1, an3 bắt; COUNT(dh.MaDH) sau khi nối ChiTietDonHang (đếm dòng chi tiết) + DoanhThu NULL → mọi bản bắt. Đã thử cách đúng khác COUNT(DISTINCT dh.MaDH) với JOIN chi tiết → khớp mọi bản. Người duyệt thử thêm: SoDon chỉ đếm đơn không huỷ → an1–an3 bắt; DoanhThu gồm đơn huỷ → an1–an3 bắt; quên lọc năm 2025 → mọi bản bắt."
+}

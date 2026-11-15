@@ -1,0 +1,15 @@
+{
+  "id": "sql13-15",
+  "chuong": "sql-c13",
+  "thuTu": 15,
+  "tieuDe": "Độc giả mê nhất mỗi thể loại",
+  "doKho": 5,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn tìm \"fan cứng\" của từng thể loại: độc giả mượn **nhiều lượt sách thuộc thể loại đó nhất**. Đồng hạng thì lấy tất cả.\n\n### Yêu cầu\n- Một lượt = một dòng `ChiTietMuon`; độc giả của lượt đó là `MaDG` của phiếu mượn chứa nó. Sách chưa phân loại (`MaTL` NULL) bỏ qua.\n- Với mỗi thể loại có ít nhất một lượt mượn, lấy **tất cả** độc giả có số lượt bằng số lượt lớn nhất của thể loại đó.\n- Phân biệt độc giả theo `MaDG` (có những độc giả trùng họ tên).\n- In ra: `TenTL`, `MaDG`, `HoTen`, `SoLuot`.\n- Sắp xếp theo `MaTL` tăng dần, rồi `MaDG` tăng dần.",
+  "ghiChu": "Max mỗi nhóm trên số đếm 2 tầng (thể loại × độc giả). Bản công khai đã có hoà (Khoa hoc, Thieu nhi mỗi loại 2 độc giả 1 lượt). Lời giải sai đã thử: GROUP BY HoTen (gộp 2 'Nguyen Van An'; bắt ở an1, an2, an3); thêm LIMIT cắt bớt (bắt ở an1); đếm số phiếu COUNT(DISTINCT MaPhieu) thay vì số lượt sách (bắt ở an1, an2, an3)."
+}

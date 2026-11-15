@@ -1,0 +1,15 @@
+{
+  "id": "sql08-05",
+  "chuong": "sql-c08",
+  "thuTu": 5,
+  "tieuDe": "In thẻ độc giả",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện in thẻ cho từng độc giả. Dòng chữ trên thẻ gồm số thẻ, họ tên và lớp, ngăn nhau bằng `' - '`, ví dụ `DG0001 - Nguyen Van An - 11A1`.\n\n- Số thẻ = chữ `DG` ghép với `MaDG` được thêm các chữ số 0 ở bên trái cho đủ 4 chữ số (MaDG 7 → `DG0007`, MaDG 25 → `DG0025`).\n- Họ tên lấy sau khi bỏ khoảng trắng thừa ở hai đầu.\n- Độc giả chưa có lớp (`Lop` là NULL) thì bỏ hẳn phần lớp, **không** để thừa dấu ngăn: ví dụ `DG0012 - Le Van Nam`.\n\n### Yêu cầu\nIn ra đúng 1 cột là dòng chữ trên thẻ (gợi ý bí danh `TheDocGia`) cho mọi độc giả, sắp xếp theo `MaDG` tăng dần.\n\n### Gợi ý\n`LPAD(s, n, '0')` thêm ký tự `'0'` bên trái cho đủ `n` ký tự. `CONCAT_WS(dấu_ngăn, a, b, c)` nối các chuỗi bằng dấu ngăn và tự **bỏ qua** đối số NULL.",
+  "ghiChu": "Lời giải sai đã thử: CONCAT('DG', LPAD(...), ' - ', HoTen, ' - ', Lop) → dòng Lop NULL ra NULL, an1/an2/an3 bắt (bản công khai không có Lop NULL); CONCAT('DG000', MaDG) → bắt ở mọi bản ẩn (MaDG ≥ 10); không TRIM HoTen → an2 bắt (MaDG 6 có khoảng trắng đầu). CONCAT_WS(' - ', ..., IFNULL(Lop,'')) để thừa \" - \" ở cuối — máy chấm rstrip ô nên \"DG0004 - Vu Hoang Cuong -\" vẫn khác vì còn dấu \"-\" → bắt. Người duyệt thử thêm: LPAD 3 chữ số → mọi bản bắt; CONCAT_WS(' - ','DG',LPAD(...),...) ra 'DG - 0001' → mọi bản bắt; sắp theo HoTen → mọi bản bắt."
+}

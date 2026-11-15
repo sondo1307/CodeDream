@@ -1,0 +1,15 @@
+{
+  "id": "sql04-05",
+  "chuong": "sql-c04",
+  "thuTu": 5,
+  "tieuDe": "Sách trên 100.000 đồng",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thư viện cần kiểm kê riêng các cuốn sách **có giá trên 100.000 đồng**, kèm tên thể loại để xếp đúng kệ.\n\n### Yêu cầu\n- Chỉ lấy sách có `Gia` **lớn hơn** 100000 (sách đúng 100000 không tính) và nối được với một thể loại.\n- In ra 4 cột theo thứ tự: `MaSach`, `TenSach`, `TenTL`, `Gia`.\n- Thứ tự dòng không quan trọng.",
+  "ghiChu": "Hoạt động 4 giáo án. Ở an2/an3 có 1 sách MaTL NULL: đề nói rõ 'nối được với một thể loại'. Lời giải sai đã thử: (a) Gia >= 100000 → bắt bởi an1, an2, an3 (có sách đúng 100000); (b) quên điều kiện nối FROM Sach s, TheLoai tl → bắt bởi mọi bản; (c) nối sai cột ON s.MaSach = tl.MaTL → bắt bởi mọi bản (rỗng)."
+}

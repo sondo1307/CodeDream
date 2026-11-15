@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử lấy một ngày **thứ Bảy** cụ thể mà em biết, rồi xem `DAYOFWEEK` trả về số mấy. Câu lệnh của em có lấy đúng thứ Bảy và Chủ nhật, và nhãn `'Thu bay'`, `'Chu nhat'` có gắn đúng ngày không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **các con số** của hàm thứ trong tuần: `DAYOFWEEK` đếm kiểu Mỹ, 1 là Chủ nhật, 7 là thứ Bảy; còn `WEEKDAY` lại đếm khác (0 là thứ Hai). Nhầm số sẽ vừa lọc sai vừa đặt nhãn ngược. Em kiểm tra cả điều kiện **WHERE** lẫn phần **CASE** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mỗi hàm thứ trong tuần có cách đánh số riêng, nên hãy thử trên ngày đã biết trước. Ví dụ bảng `CaTruc(MaCa, Ngay)`, lấy ca trực thứ Hai: `SELECT MaCa, Ngay FROM CaTruc WHERE DAYOFWEEK(Ngay) = 2;`\nVì `DAYOFWEEK` coi 1 là Chủ nhật nên thứ Hai là 2. Em thử chạy `DAYOFWEEK` trên một ngày thứ Bảy em biết nhé."
+ }
+]

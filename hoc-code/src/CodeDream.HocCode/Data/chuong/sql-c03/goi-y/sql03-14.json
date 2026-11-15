@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với một sản phẩm có lãi **đúng bằng 60% giá nhập**: câu lệnh của em có giữ nó không? Và em đang so tiền lãi với 60% của **giá nhập** hay của giá bán?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **điều kiện WHERE** (dấu `>=` và đúng cột gốc để tính 60%) và **ORDER BY**: phải sắp theo **tiền lãi** chứ không phải giá bán, cùng lãi thì theo `MaSP` tăng dần. Nhớ: trong WHERE chưa dùng được bí danh, phải viết lại biểu thức. Em soát từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bí danh đặt ở SELECT dùng được trong ORDER BY nhưng **không** dùng được trong WHERE (WHERE chạy trước). Ví dụ khác: giá sau khi tăng 10%, chỉ lấy món trên 50 000: `SELECT TenMon, Gia * 1.1 AS GiaMoi FROM MonAn WHERE Gia * 1.1 > 50000 ORDER BY GiaMoi DESC;`\nEm kiểm tra lại: 60% được tính trên cột nào, và có tính trường hợp bằng không?"
+ }
+]

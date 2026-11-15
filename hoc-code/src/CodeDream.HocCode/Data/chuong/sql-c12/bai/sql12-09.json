@@ -1,0 +1,20 @@
+{
+ "id": "sql12-09",
+ "tieuDe": "Chuẩn hoá bảng phẳng thư viện về 3NF",
+ "moTaNgan": "Đây là bước cuối của Buổi 18: chuẩn hoá bảng phẳng PhieuMuonPhang(MaPhieu, NgayMuon, MaDG, HoTen, Lop, MaSa…",
+ "nhomTuoi": "",
+ "deBai": "Đây là bước cuối của Buổi 18: chuẩn hoá bảng phẳng `PhieuMuonPhang(MaPhieu, NgayMuon, MaDG, HoTen, Lop, MaSach, TenSach, TacGia, MaTL, TenTL)` về **3NF**. Các phụ thuộc hàm: `MaPhieu → NgayMuon, MaDG`; `MaDG → HoTen, Lop`; `MaSach → TenSach, TacGia, MaTL`; `MaTL → TenTL`; khoá là (`MaPhieu`, `MaSach`). Mỗi phụ thuộc hàm cho một bảng, cộng thêm một bảng giữ khoá gốc.\n\n### Yêu cầu\nTừ dữ liệu của `PhieuMuonPhang`, tạo 5 bảng mới (giữ nguyên bảng phẳng), tên bảng và tên cột đúng như sau, **không thừa không thiếu cột**:\n\n- `DocGia(MaDG, HoTen, Lop)`\n- `TheLoai(MaTL, TenTL)`\n- `Sach(MaSach, TenSach, TacGia, MaTL)`\n- `PhieuMuon(MaPhieu, NgayMuon, MaDG)`\n- `ChiTietMuon(MaPhieu, MaSach)`\n\nMỗi bảng chứa các tổ hợp giá trị **khác nhau** lấy từ bảng phẳng (không có dòng trùng hoàn toàn), giữ nguyên NULL. **Không** đặt khoá chính: nếu dữ liệu gốc bị nhập sai thì một mã có thể xuất hiện ở hai dòng, máy chấm chấp nhận điều đó.\n\nMáy chấm sẽ đọc danh sách cột và toàn bộ dữ liệu của cả 5 bảng sau khi chạy lệnh của em (không kiểm tra kiểu dữ liệu).\n\n### Gợi ý\nBảng `Sach` chỉ giữ `MaTL`, không giữ `TenTL` (vì `MaSach → MaTL → TenTL` là phụ thuộc bắc cầu). Tương tự `PhieuMuon` chỉ giữ `MaDG`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl phang\n@kiemtra SELECT 'DocGia' AS Bang, CONCAT_WS(' | ', MaDG, HoTen, IFNULL(Lop, 'NULL')) AS Dong FROM DocGia UNION ALL SELECT 'TheLoai', CONCAT_WS(' | ', MaTL, TenTL) FROM TheLoai UNION ALL SELECT 'Sach', CONCAT_WS(' | ', MaSach, TenSach, IFNULL(TacGia, 'NULL'), MaTL) FROM Sach UNION ALL SELECT 'PhieuMuon', CONCAT_WS(' | ', MaPhieu, CAST(NgayMuon AS DATE), MaDG) FROM PhieuMuon UNION ALL SELECT 'ChiTietMuon', CONCAT_WS(' | ', MaPhieu, MaSach) FROM ChiTietMuon UNION ALL SELECT 'Cot', CONCAT(LOWER(TABLE_NAME), '.', LOWER(COLUMN_NAME)) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) IN ('docgia', 'theloai', 'sach', 'phieumuon', 'chitietmuon')",
+   "mongDoi": "Bang\tDong\nDocGia\t1 | Nguyen Van An | 11A1\nDocGia\t2 | Tran Thi Binh | 11A2\nDocGia\t3 | Le Hoang Cuong | 12A1\nDocGia\t4 | Pham Thu Dung | 12A3\nTheLoai\t1 | Van hoc\nTheLoai\t3 | Thieu nhi\nTheLoai\t2 | Khoa hoc\nTheLoai\t4 | Lich su\nSach\tS01 | De Men phieu luu ky | To Hoai | 1\nSach\tS05 | Doraemon tap 1 | Fujiko F. Fujio | 3\nSach\tS03 | Vu tru trong vo hat de | Stephen Hawking | 2\nSach\tS02 | Tay Du Ky | Ngo Thua An | 1\nSach\tS04 | Luoc su thoi gian | Stephen Hawking | 2\nSach\tS07 | Hoang tu be | Saint-Exupery | 1\nSach\tS06 | Dai Viet su ky | Le Van Huu | 4\nPhieuMuon\t101 | 2025-09-01 | 1\nPhieuMuon\t102 | 2025-09-03 | 2\nPhieuMuon\t103 | 2025-09-20 | 1\nPhieuMuon\t104 | 2025-09-22 | 3\nPhieuMuon\t105 | 2025-10-02 | 4\nPhieuMuon\t106 | 2025-10-05 | 2\nChiTietMuon\t101 | S01\nChiTietMuon\t101 | S05\nChiTietMuon\t102 | S03\nChiTietMuon\t103 | S02\nChiTietMuon\t103 | S04\nChiTietMuon\t104 | S05\nChiTietMuon\t104 | S07\nChiTietMuon\t105 | S01\nChiTietMuon\t105 | S06\nChiTietMuon\t106 | S07\nCot\tchitietmuon.maphieu\nCot\tchitietmuon.masach\nCot\tdocgia.hoten\nCot\tdocgia.lop\nCot\tdocgia.madg\nCot\tphieumuon.madg\nCot\tphieumuon.maphieu\nCot\tphieumuon.ngaymuon\nCot\tsach.masach\nCot\tsach.matl\nCot\tsach.tacgia\nCot\tsach.tensach\nCot\ttheloai.matl\nCot\ttheloai.tentl"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 4,
+ "maGoc": "SQL12-09",
+ "soSanh": "bang"
+}

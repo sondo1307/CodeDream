@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một phiếu trả sau đúng **14 ngày**: câu lệnh của em ghi `'Dung han'` hay `'Tre han'`? Còn phiếu **chưa trả** (`NgayTra` là NULL) thì có lọt vào kết quả của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **biên so sánh** trong `CASE`: đề nói lớn hơn 14 mới trễ, nên `>=` sẽ sai với phiếu đúng 14 ngày. Chỗ thứ hai là điều kiện **WHERE** chỉ giữ phiếu đã trả. Ví dụ công khai toàn `'Dung han'` nên dễ đúng tình cờ; dữ liệu chấm có thể có nhiều phiếu trễ. Em kiểm tra lại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ở `CASE WHEN`, chỗ hay sai là **mốc biên**: `>` và `>=` khác nhau đúng ở giá trị bằng mốc. Ví dụ bảng `Diem(MaHS, DiemTB)`, đạt khi điểm **từ 5 trở lên**: `SELECT MaHS, CASE WHEN DiemTB >= 5 THEN 'Dat' ELSE 'Truot' END FROM Diem;`\nBạn được đúng 5 điểm ra `'Dat'`; nếu viết `> 5` thì bạn ấy bị `'Truot'` oan. Em đọc lại đề: đúng 14 ngày thuộc nhãn nào, và điều kiện của em có khớp không?"
+ }
+]

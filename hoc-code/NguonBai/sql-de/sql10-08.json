@@ -1,0 +1,15 @@
+{
+  "id": "sql10-08",
+  "chuong": "sql-c10",
+  "thuTu": 8,
+  "tieuDe": "Phiếu mượn từ 2 cuốn trở lên",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thủ thư muốn biết những phiếu mượn \"nặng\": phiếu có **từ 2 cuốn sách trở lên**, kèm tên người mượn và ngày mượn.\n\n### Yêu cầu\n- Đếm số cuốn sách của mỗi phiếu trong bảng `ChiTietMuon`, chỉ giữ các phiếu có số cuốn **lớn hơn hoặc bằng 2**.\n- In ra 4 cột theo thứ tự: `MaPhieu`, `HoTen` (của độc giả lập phiếu), `NgayMuon`, `SoCuon`.\n- Sắp xếp theo `SoCuon` giảm dần; cùng số cuốn thì theo `MaPhieu` tăng dần.\n\n### Gợi ý\nHãy tạo trước một **bảng tạm** (bảng dẫn xuất) đếm số cuốn theo phiếu: `FROM (SELECT MaPhieu, COUNT(*) AS SoCuon FROM ChiTietMuon GROUP BY MaPhieu) AS t`, rồi lọc và nối tiếp với `PhieuMuon`, `DocGia`. Bảng tạm bắt buộc phải có bí danh.",
+  "ghiChu": "Luyện tập (Mở rộng) giáo án: bảng dẫn xuất trong FROM rồi lọc trên cột đếm. Bản công khai 3 phiếu (101, 103, 104 đều 2 cuốn). an2 có 2 'Nguyen Van An' (MaDG 2, 3) — in theo phiếu nên không ảnh hưởng. Lời giải sai đã thử: (a) SoCuon > 2 — bắt bởi cả 4 bản (bản công khai thành rỗng); (b) quên tiêu chí phụ ORDER BY SoCuon DESC — bắt bởi an1, an2; (c) ORDER BY MaPhieu — bắt bởi an1, an2, an3; (d) chỉ in MaPhieu, SoCuon như phụ lục giáo án — sai số cột, bắt bởi cả 4 bản; (e) quên alias bảng tạm — lỗi 1248. Cách GROUP BY + HAVING COUNT(*) >= 2 trên phép nối cũng được chấm đúng (đã thử)."
+}

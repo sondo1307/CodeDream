@@ -1,0 +1,15 @@
+{
+  "id": "sql05-07",
+  "chuong": "sql-c05",
+  "thuTu": 7,
+  "tieuDe": "Cặp sách cùng thể loại",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn gợi ý \"đọc kèm\": hai cuốn sách **cùng thể loại** thì có thể giới thiệu cùng nhau. Em hãy liệt kê tất cả các cặp như vậy.\n\n### Yêu cầu\n- Mỗi cặp hai cuốn sách **khác nhau** có cùng `MaTL` xuất hiện **đúng một lần**: cuốn có `MaSach` nhỏ hơn đứng trước (so sánh chuỗi bình thường của MySQL).\n- Không ghép một cuốn với chính nó. Sách chưa phân loại (`MaTL` là NULL) không thuộc cặp nào.\n- In ra 3 cột theo thứ tự: mã sách thứ nhất, mã sách thứ hai, `MaTL`.\n- Sắp xếp theo mã sách thứ nhất tăng dần, rồi mã sách thứ hai tăng dần.",
+  "ghiChu": "Giáo án B7 mục 2.5 / luyện tập câu 5 (in mã thay vì tên vì an2 có 3 cuốn 'Tay Du Ky'). Công khai 4 cặp, an1 134, an2 294, an3 1571 (an2/an3 có sách MaTL NULL — điều kiện a.MaTL = b.MaTL tự loại). Lời giải sai đã thử: (a) a.MaSach <> b.MaSach (cặp bị lặp 2 chiều) — sai mọi bản; (b) a.MaSach <= b.MaSach (tự ghép chính nó) — sai mọi bản; (c) ORDER BY MaTL trước — đúng công khai (tình cờ), sai cả 3 bản ẩn. Cũng đã thử cú pháp FROM Sach a, Sach b WHERE ... → đúng."
+}

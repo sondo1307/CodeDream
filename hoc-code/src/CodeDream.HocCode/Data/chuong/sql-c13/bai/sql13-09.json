@@ -1,0 +1,20 @@
+{
+ "id": "sql13-09",
+ "tieuDe": "Học sinh giỏi nhất mỗi lớp",
+ "moTaNgan": "Cuối kỳ, mỗi lớp tuyên dương học sinh có điểm trung bình cao nhất lớp. Nếu nhiều bạn cùng điểm cao nhất thì…",
+ "nhomTuoi": "",
+ "deBai": "Cuối kỳ, mỗi lớp tuyên dương học sinh có **điểm trung bình cao nhất lớp**. Nếu nhiều bạn cùng điểm cao nhất thì tuyên dương tất cả.\n\n### Yêu cầu\n- Điểm trung bình của một học sinh = trung bình **mọi** điểm của học sinh đó trong bảng `Diem` (cả hai học kỳ, mọi môn).\n- Học sinh không có điểm nào thì không xét. Lớp không có học sinh nào có điểm thì không xuất hiện.\n- Với mỗi lớp, lấy **tất cả** học sinh có `DTB` bằng `DTB` cao nhất của lớp đó.\n- `DTB` là điểm trung bình **làm tròn 2 chữ số** `ROUND(..., 2)`. Mọi phép so sánh đều làm trên giá trị đã làm tròn này, ở cả truy vấn ngoài lẫn truy vấn con.\n- In ra: `MaLop`, `MaHS`, `HoTen`, `DTB`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nCần \"giá trị lớn nhất **của cùng lớp**\": một truy vấn con tương quan lấy `MAX` trên bảng dẫn xuất chứa `DTB` của từng học sinh, lọc theo lớp của học sinh đang xét.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaLop\tMaHS\tHoTen\tDTB\n10A1\tHS03\tLe Hoang Cuong\t8.00\n10A2\tHS04\tPham Thu Dung\t5.58\n11A1\tHS07\tNguyen Thi Ngoc Anh\t8.50\n11A2\tHS09\tDANG THI HOA\t3.25\n12A1\tHS11\tDo Khanh Linh\t8.63"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 4,
+ "maGoc": "SQL13-09",
+ "soSanh": "bang"
+}

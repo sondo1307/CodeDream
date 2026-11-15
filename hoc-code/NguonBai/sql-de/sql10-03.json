@@ -1,0 +1,15 @@
+{
+  "id": "sql10-03",
+  "chuong": "sql-c10",
+  "thuTu": 3,
+  "tieuDe": "Mẫu xe và mô hình tỉ lệ 1:72",
+  "doKho": 2,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Một khách sưu tầm nhờ cửa hàng lọc danh mục: khách muốn xem **mọi mẫu xe** (sản phẩm có tên bắt đầu bằng `Xe`), và thêm **mọi mô hình có tên kết thúc bằng tỉ lệ `1:72`** (máy bay, trực thăng, khinh khí cầu... đều được).\n\n### Yêu cầu\n- Lấy sản phẩm có `TenSP` bắt đầu bằng `Xe` **hoặc** kết thúc bằng `1:72`.\n- Lưu ý: chữ `Xe` phải đứng ở **đầu** tên (ví dụ `Bo lap rap Xe cuu hoa` không tính); tỉ lệ `1:700` không phải `1:72`. Viết hoa hay viết thường đều được tính (`XE ...` vẫn là mẫu xe).\n- In ra 3 cột theo thứ tự: `MaSP`, `TenSP`, `GiaBan`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nTrong `LIKE`, dấu `%` thay cho một chuỗi bất kỳ (kể cả rỗng): `'abc%'` là bắt đầu bằng abc, `'%abc'` là kết thúc bằng abc, còn `'%abc%'` là chứa abc ở bất kỳ đâu.",
+  "ghiChu": "LIKE với % (bắt đầu / kết thúc). (Người duyệt đổi vế đầu từ 'May bay%' sang 'Xe%' vì dữ liệu không có tên nào chứa 'May bay' ở giữa, nên lỗi '%May bay%' không bị bắt; nay 'Bo lap rap Xe cuu hoa' bắt lỗi '%Xe%'.) Bản công khai 5 dòng: 4 xe XM01–XM04 + MB03 Truc thang UH-1 1:72; an1 16, an2 14, an3 11. Lời giải sai đã thử: (a) '%Xe%' OR '%1:72' — bắt bởi bản công khai, an2, an3; (b) 'Xe%' OR '%1:7%' — bắt bởi cả 4 bản (Tau Titanic 1:700, Thuyen rong 1:700...); (c) MaDong IN (1, 2) — bắt bởi cả 4 bản; (d) 'Xe%' OR MaDong = 2 — bắt bởi cả 4 bản; (e) quên % ('Xe', '1:72') — bắt bởi cả 4 bản; (f) BINARY TenSP LIKE 'Xe%' — bắt bởi an3 (XE LAMBORGHINI 1:43). Không bắt được (coi là cách đúng khác vì không có tên chứa 1:720 hay kết thúc bằng 72 mà không phải 1:72): '%1:72%', '%72'; MaDong = 1 thay cho 'Xe%' cũng trùng kết quả trên mọi bản (dòng xe mô hình đều có tên bắt đầu bằng Xe)."
+}

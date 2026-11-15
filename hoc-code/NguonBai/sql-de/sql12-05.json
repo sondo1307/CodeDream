@@ -1,0 +1,15 @@
+{
+  "id": "sql12-05",
+  "chuong": "sql-c12",
+  "thuTu": 5,
+  "tieuDe": "Những dòng gây dị thường của độc giả",
+  "doKho": 3,
+  "csdl": "phang",
+  "csdlViDu": [
+    "phang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Phụ thuộc hàm `MaDG → HoTen, Lop` phải luôn đúng: một mã độc giả chỉ có một họ tên và một lớp. Khi bảng phẳng bị sửa sót (dị thường cập nhật), cùng một `MaDG` lại mang hai họ tên hoặc hai lớp khác nhau. Thủ thư muốn xem **toàn bộ các dòng** của những độc giả bị mâu thuẫn để sửa lại cho khớp.\n\n### Yêu cầu\nTìm các `MaDG` vi phạm `MaDG → HoTen` hoặc vi phạm `MaDG → Lop` (có nhiều hơn một `HoTen` khác nhau, hoặc nhiều hơn một `Lop` khác nhau). Một độc giả có `Lop` là NULL ở mọi dòng của mình **không** tính là vi phạm.\n\nIn ra **mọi dòng** của bảng `PhieuMuonPhang` thuộc các độc giả đó (kể cả những dòng đang ghi đúng), gồm các cột: `MaDG`, `MaPhieu`, `MaSach`, `HoTen`, `Lop`.\n\nSắp xếp theo `MaDG`, rồi `MaPhieu`, rồi `MaSach` (đều tăng dần).\n\nLưu ý: dữ liệu ở CSDL ví dụ được nhập cẩn thận nên kết quả đúng ở đó là **bảng rỗng**. Máy chấm còn chạy trên các bản dữ liệu bị nhập sai.",
+  "ghiChu": "Bám mục 2.2 (dị thường cập nhật) + 2.4 Buổi 16. Kết quả công khai RỖNG CÓ CHỦ Ý (phang sạch, đề có nói); an1: MaDG 17 (6 dòng), 18 (3 dòng); an2 rỗng; an3: MaDG 15 (3 dòng). Lời giải sai đã thử: chỉ xét HoTen -> chỉ an3 bắt được (bỏ sót MaDG 15 đổi lớp); dùng COUNT(DISTINCT ...) <> 1 -> kéo thêm MaDG 7 (Lop NULL), sai cả 3 bản ẩn; chỉ in các dòng 'lệch' bằng GROUP BY MaDG, HoTen, Lop HAVING COUNT(*) = 1 -> sai cả 3 bản ẩn; chép cứng rỗng -> sai an1, an3. Cách đúng khác: JOIN với bảng dẫn xuất các MaDG vi phạm -> đúng; HAVING COUNT(DISTINCT HoTen, Lop) > 1 -> cũng đúng trên cả 4 bản (khác biệt chỉ khi NULL lẫn giá trị, dữ liệu không có). | Người duyệt thử thêm: AND thay OR -> sai an1, an3; chỉ xét Lop -> chỉ an1 bắt; tìm theo HoTen trùng nhiều MaDG (đảo chiều) -> sai cả 3 bản ẩn. Không bắt được: quên MaSach ở ORDER BY (InnoDB trả theo khoá chính nên thứ tự vẫn đúng)."
+}

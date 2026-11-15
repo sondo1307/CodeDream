@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ tới một cuốn sách **chưa rõ số lượng** (`SoLuong` là NULL): nó có được chép vào `SachSapHet` với giá trị NULL không, và sau khi nhập thêm thì số lượng của nó trong `Sach` có thành 10 không? Lệnh chép của em chạy trước hay sau lệnh nhập thêm hàng?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Có ba chỗ đáng nghi: **thứ tự các lệnh** (mỗi lệnh nhìn thấy dữ liệu đã bị các lệnh trước đó thay đổi), **cách xử lý NULL** (vì `NULL + 10` vẫn là NULL, và `SoLuong < 5` không đúng với NULL), và **bảng mới có khoá chính** theo đúng cấu trúc đề yêu cầu. Em xem lại lần lượt ba chỗ này nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Phép tính với NULL luôn ra NULL, và so sánh với NULL không bao giờ đúng. Ví dụ bảng `NhanVien(MaNV, Thuong)`: lệnh `UPDATE NhanVien SET Thuong = Thuong * 2` để người chưa có thưởng vẫn là NULL, còn `WHERE Thuong < 500` không chọn họ. Ngoài ra các lệnh chạy lần lượt: nếu tăng giá trước rồi mới sao chép bảng giá thì bản sao mang giá mới. Em thử lần theo một cuốn sách có `SoLuong` là NULL qua từng lệnh của mình xem?"
+  }
+]

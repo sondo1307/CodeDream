@@ -1,0 +1,15 @@
+{
+  "id": "sql08-10",
+  "chuong": "sql-c08",
+  "thuTu": 10,
+  "tieuDe": "Đếm sách còn và hết theo thể loại",
+  "doKho": 4,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thủ thư cần báo cáo kho theo thể loại trong **một** câu truy vấn: mỗi thể loại có bao nhiêu đầu sách, bao nhiêu đầu sách còn hàng và bao nhiêu đã hết hàng.\nThể loại chưa có cuốn sách nào vẫn phải có mặt trong báo cáo với các số đếm bằng 0.\n\n### Yêu cầu\nIn ra 5 cột theo thứ tự:\n\n- `MaTL`\n- `TenTL`\n- tổng số đầu sách thuộc thể loại (gợi ý `TongSach`)\n- số đầu sách còn hàng, tức `SoLuong > 0` (gợi ý `ConHang`)\n- số đầu sách hết hàng, tức `SoLuong = 0` (gợi ý `HetHang`)\n\nSách có `SoLuong` là NULL (chưa kiểm kho) vẫn tính vào tổng nhưng **không** tính là còn hàng hay hết hàng. Sách chưa có thể loại (`MaTL` NULL) không thuộc dòng nào.\nSắp xếp theo `MaTL` tăng dần.\n\n### Gợi ý\nĐếm có điều kiện: `SUM(CASE WHEN điều_kiện THEN 1 ELSE 0 END)`.",
+  "ghiChu": "Bẫy: thể loại 8 \"Dia ly\" không có sách ở mọi bản ẩn; sách SoLuong NULL (an1 S10/MaTL 1, an2 S10/MaTL 1, an3 S10/MaTL 2); an2/an3 có sách MaTL NULL. Lời giải sai đã thử: INNER JOIN → mất \"Dia ly\", an1/an2/an3 bắt; COUNT(*) sau LEFT JOIN → \"Dia ly\" ra 1, an1–an3 bắt; HetHang = SUM(IF(SoLuong > 0, 0, 1)) hoặc SUM(CASE WHEN SoLuong > 0 THEN 0 ELSE 1 END) → đếm sách NULL là hết hàng, an1–an3 bắt; HetHang = TongSach - ConHang → an1–an3 bắt; SUM(CASE ...) không ELSE 0 → \"Dia ly\" ra NULL, an1–an3 bắt. Bản công khai không có thể loại rỗng/NULL nên ví dụ không lộ bẫy. Người duyệt thử thêm: SUM(s.SoLuong > 0) không IFNULL → Dia ly ra NULL, an1–an3 bắt; TongSach = COUNT(s.SoLuong) → an1–an3 bắt; COUNT(CASE ... ELSE 0 END) → mọi bản bắt; IFNULL(SUM(SoLuong > 0),0) (cách đúng khác) → DUNG."
+}

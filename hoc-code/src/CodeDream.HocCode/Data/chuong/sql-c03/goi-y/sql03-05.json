@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: một phiếu **chưa trả** thì ô `NgayTra` của nó chứa gì? Câu lệnh của em có giữ lại đúng những phiếu đó chưa, hay lại ra bảng rỗng / ra các phiếu đã trả?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **điều kiện trong WHERE** khi so với NULL. Phép so sánh `=` với NULL không bao giờ cho kết quả \"đúng\", nên WHERE sẽ bỏ hết dòng. Viết NULL trong dấu nháy cũng không phải NULL thật đâu. Em xem lại điều kiện của em thuộc loại nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với NULL, phép `=` hay `<>` đều cho \"không biết\", nên WHERE bỏ dòng; muốn hỏi \"ô có trống không\" phải dùng `IS NULL`. Ví dụ khác: tìm khách thiếu email **hoặc** thiếu số điện thoại: `SELECT TenKH FROM KhachHang WHERE Email IS NULL OR SoDT IS NULL;`\nEm xem điều kiện của em đang hỏi theo kiểu nào?"
+ }
+]

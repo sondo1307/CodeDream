@@ -1,0 +1,15 @@
+{
+  "id": "sql05-10",
+  "chuong": "sql-c05",
+  "thuTu": 10,
+  "tieuDe": "Sơ đồ quản lý hai cấp",
+  "doKho": 4,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Giám đốc muốn xem sơ đồ tổ chức theo dạng bảng: với mỗi nhân viên, ai là **quản lý trực tiếp**, và ai là **quản lý của người quản lý đó** (cấp trên hai bậc).\n\n### Yêu cầu\n- Liệt kê **tất cả** nhân viên trong bảng `NhanVien`.\n- In ra 4 cột theo thứ tự: `MaNV`, `HoTen` của nhân viên, họ tên quản lý trực tiếp, họ tên quản lý của người quản lý trực tiếp.\n- Nếu nhân viên không có quản lý trực tiếp thì cả hai cột cuối là `NULL`; nếu người quản lý trực tiếp không có quản lý thì cột cuối là `NULL`.\n- Sắp xếp theo `MaNV` tăng dần.",
+  "ghiChu": "Hai SELF LEFT JOIN nối tiếp (3 bản NhanVien). Công khai 11 dòng (1001: NULL,NULL; 1002, 1003: cột cuối NULL), an1 26, an2 28, an3 27. Lời giải sai đã thử: (a) cả hai JOIN đều INNER — mất 1001–1003, sai mọi bản; (b) LEFT rồi INNER ở lần nối thứ hai (lỗi trộn LEFT/INNER) — sai mọi bản; (c) nối ql2 bằng nv.MaQuanLy thay vì ql.MaQuanLy — sai mọi bản."
+}

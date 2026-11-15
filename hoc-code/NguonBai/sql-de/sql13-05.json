@@ -1,0 +1,15 @@
+{
+  "id": "sql13-05",
+  "chuong": "sql-c13",
+  "thuTu": 5,
+  "tieuDe": "Báo cáo điểm học kỳ 1 theo môn",
+  "doKho": 3,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Phòng đào tạo cần một bảng tổng kết **học kỳ 1** cho từng môn học. Môn nào chưa có điểm học kỳ 1 cũng phải xuất hiện trong báo cáo để nhà trường biết mà nhắc giáo viên nhập điểm.\n\n### Yêu cầu\n- Chỉ xét các điểm có `HocKy = 1`.\n- Với mỗi môn trong bảng `MonHoc`, tính: số điểm học kỳ 1 của môn (mỗi học sinh có tối đa một điểm học kỳ 1 cho một môn, nên đây cũng là số học sinh), điểm trung bình làm tròn 2 chữ số `ROUND(..., 2)`, và số điểm **từ 8.00 trở lên**.\n- Môn chưa có điểm học kỳ 1: số học sinh `0`, điểm trung bình NULL, số điểm giỏi `0`.\n- In ra: `MaMon`, `TenMon`, `SoHS`, `DTB`, `SoGioi`.\n- Sắp xếp theo `MaMon` tăng dần.\n\n### Gợi ý\nĐiều kiện `HocKy = 1` nên đặt ở đâu để môn không có điểm không bị mất khi dùng `LEFT JOIN`: trong `ON` hay trong `WHERE`?",
+  "ghiChu": "LEFT JOIN với điều kiện HocKy = 1 đặt trong ON + SUM(CASE). Lời giải sai đã thử: HocKy = 1 đặt trong WHERE (mất môn không có điểm; bắt ở cả 4 bản); COUNT(*) (môn không điểm ra 1; bắt ở cả 4 bản); DiemSo > 8 thay vì >= 8 (bắt ở cả 4 bản). COUNT(CASE WHEN ... THEN 1 END) là cách đúng khác, được chấm đúng."
+}

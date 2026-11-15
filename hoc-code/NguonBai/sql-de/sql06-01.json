@@ -1,0 +1,15 @@
+{
+  "id": "sql06-01",
+  "chuong": "sql-c06",
+  "thuTu": 1,
+  "tieuDe": "Sản phẩm đắt hơn giá trung bình",
+  "doKho": 1,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Chủ cửa hàng đồ chơi muốn biết những sản phẩm nào có giá bán **cao hơn giá bán trung bình** của tất cả sản phẩm trong cửa hàng. Giá trung bình phải được tính ngay trong câu lệnh, vì khi giá thay đổi thì kết quả cũng phải thay đổi theo.\n\n### Yêu cầu\n- Lấy các sản phẩm có `GiaBan` lớn hơn (không tính bằng) giá bán trung bình của bảng `SanPham`.\n- In ra: `MaSP`, `TenSP`, `GiaBan`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nViết một truy vấn con dùng `AVG` trả về **một giá trị**, rồi so sánh `GiaBan` với nó ở mệnh đề `WHERE`. Đừng tự tính rồi gõ con số vào câu lệnh.",
+  "ghiChu": "Bài luyện tập 1 / Hoạt động 1 của giáo án Buổi 8 (truy vấn con vô hướng với AVG), chuyển sang CSDL cuahang (bảng SanPham) vì trên thuvien lời giải chép cứng giá TB công khai (Gia > 87571.43) KHÔNG bị bắt: giá TB các bản ẩn (82875, 85034, 87047) đều thấp hơn và không có sách nào giá nằm giữa; trên cuahang giá TB công khai 439666.67, các bản ẩn 746800 / 809091 / 795729 nên chép cứng bị bắt. Ví dụ thuvien của giáo án vẫn nằm ở phần giới thiệu chương. Số dòng: công khai 7, an1 19, an2 22, an3 19. Lời giải sai đã thử: chép cứng GiaBan > 439666.67 và GiaBan > 440000 (bắt ở an1, an2, an3); ORDER BY GiaBan DESC LIMIT 7 (bắt ở an1, an2, an3); so với AVG(DonGia) của ChiTietDonHang (bắt ở an1, an2, an3). Dùng >= không bị bắt (không sản phẩm nào có giá đúng bằng trung bình) — chấp nhận, đề đã nói 'không tính bằng'."
+}

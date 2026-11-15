@@ -1,0 +1,15 @@
+{
+  "id": "sql15-01",
+  "chuong": "sql-c15",
+  "thuTu": 1,
+  "tieuDe": "Hồ sơ vụ án: đọc báo cáo sự cố",
+  "doKho": 1,
+  "csdl": "thamtu",
+  "csdlViDu": [
+    "thamtu"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Chiều 12/11/2025, thủ thư trường phát hiện một cuốn sách quý trong **Phòng sách quý** đã biến mất. Phòng này chỉ mở được bằng cách quẹt thẻ thư viện (giáo viên dùng chìa khoá). Hiệu trưởng giao cho em, thám tử SQL của trường, toàn bộ CSDL của thư viện: học sinh, thẻ thư viện, sách, lượt mượn, nhật ký quẹt thẻ, camera hành lang, báo cáo sự cố và lời khai. Bước đầu tiên của mọi thám tử: đọc hồ sơ.\n\n### Yêu cầu\n- Tìm trong bảng `BaoCaoSuCo` báo cáo lập **ngày 2025-11-12** tại vị trí `'Phong sach quy'`.\n- In ra: `MaSach` (cuốn sách bị mất), `GioKiemTraCuoi` (giờ thủ thư kiểm tra lần cuối còn thấy sách), `GioPhatHien` (giờ phát hiện mất).\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nCùng ngày còn có báo cáo ở phòng khác, và Phòng sách quý cũng có báo cáo ở những ngày khác. Cần lọc **cả hai** điều kiện bằng `AND`.\n\nGhi nhớ kết quả: khung giờ từ `GioKiemTraCuoi` đến `GioPhatHien` là lúc kẻ trộm ra tay. Đó là manh mối cho bài sau.",
+  "ghiChu": "Bước B1 của thamtu-cot-truyen.md. Kết quả: thamtu SQ04 15:39–17:15; an1 SQ05 15:25–17:07; an2 SQ06 15:34–17:12. Lời giải sai đã thử: chỉ lọc NgayBC = '2025-11-12' (2 dòng, có báo cáo 'Phong doc' — bắt ở cả 3 bản); chỉ lọc MaSach IS NOT NULL (4–5 dòng, bắt ở cả 3 bản); chép cứng 'SQ04','15:39:00','17:15:00' (bắt ở an1, an2). Lọc ViTri mà quên NgayBC cũng ra nhiều dòng ở cả 3 bản."
+}

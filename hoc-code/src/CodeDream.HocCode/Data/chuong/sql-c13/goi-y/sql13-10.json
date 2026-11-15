@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách có `Gia` **NULL**: nó có \"0 cuốn đắt hơn\" rồi lọt vào kết quả không? Và nếu một thể loại có giá 300, 200, 200, 100 thì em có lấy đủ **cả hai** cuốn 200 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **điều kiện đếm trong truy vấn con**: phải đếm sách **cùng thể loại** có giá **lớn hơn hẳn** (không phải `>=`), không đếm giá phân biệt, và so với `< 2`. Đổi bất kỳ chỗ nào trong ba chỗ đó là kết quả ở ranh giới đồng giá sẽ lệch. Em kiểm tra lại từng chỗ xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mọi phép so sánh với NULL đều không đúng, nên khi đếm \"số dòng hơn mình\" bằng truy vấn con, một dòng có giá trị NULL sẽ đếm được 0 và trông như đứng đầu. Ví dụ tìm nhân viên lương cao nhất: `SELECT MaNV FROM NhanVien a WHERE (SELECT COUNT(*) FROM NhanVien b WHERE b.Luong > a.Luong) = 0;`\nNhân viên có `Luong` NULL cũng lọt vào. Em thử tính tay với giá 300, 200, 200, 100 và một cuốn giá NULL trong cùng thể loại xem câu lệnh của em chọn những cuốn nào?"
+ }
+]

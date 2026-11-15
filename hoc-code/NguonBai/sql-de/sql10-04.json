@@ -1,0 +1,15 @@
+{
+  "id": "sql10-04",
+  "chuong": "sql-c10",
+  "thuTu": 4,
+  "tieuDe": "Số điện thoại viết liền 10 số",
+  "doKho": 2,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Nhà trường gửi tin nhắn thông báo qua tổng đài, nhưng tổng đài chỉ nhận số điện thoại **bắt đầu bằng `09` và viết liền đúng 10 ký tự** (ví dụ `0912000001`). Số có dấu cách như `0987 000 002` sẽ bị từ chối.\n\n### Yêu cầu\n- Lấy học sinh có `SoDienThoai` gồm **đúng 10 ký tự** và bắt đầu bằng `09`.\n- Học sinh chưa có số điện thoại (NULL) không được lấy.\n- In ra 3 cột theo thứ tự: `MaHS`, `HoTen`, `SoDienThoai`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nTrong `LIKE`, mỗi dấu gạch dưới `_` thay cho **đúng một** ký tự. Ví dụ `'_____'` khớp mọi chuỗi dài đúng 5 ký tự. Em cần bao nhiêu dấu `_` sau `09`?",
+  "ghiChu": "LIKE với _ (đúng N ký tự): '09' + 8 dấu _. Số có dấu cách dài 12 ký tự. Lời giải sai đã thử: (a) LIKE '09%' — bắt bởi cả 4 bản (số 09 có dấu cách); (b) LIKE '%_________' (9 dấu _, nghĩa là ít nhất 9 ký tự) — bắt bởi cả 4 bản; (c) NOT LIKE '% %' (quên đầu 09) — đúng trên bản công khai (mọi số đều đầu 09), bắt bởi an1, an2, an3 (có đầu 03/07/08). Cách đúng khác: LIKE '09%' AND LENGTH(SoDienThoai) = 10, hoặc LIKE '09%' AND NOT LIKE '% %' — cho cùng kết quả trên mọi bản."
+}

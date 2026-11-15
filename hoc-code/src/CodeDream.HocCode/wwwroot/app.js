@@ -79,11 +79,28 @@ export async function hienNguoiDung(el) {
   const laThayCo = toi.vaiTro !== "hoc-sinh";
   const chuDau = String(toi.hoTen).trim().split(/\s+/).slice(-2).map(t => t[0] ?? "").join("").toUpperCase();
   const vaiTro = { "hoc-sinh": "Học viên", "thay-co": "Thầy cô", "quan-tri": "Quản trị" }[toi.vaiTro] ?? "";
-  el.innerHTML = `${laThayCo && !location.pathname.startsWith("/thay-co") ? `<a class="nut phu nho" href="/thay-co/">${icon("users")}<span class="an-hep">Trang thầy cô</span></a>` : ""}
+  const oTrangThayCo = location.pathname.startsWith("/thay-co");
+  const nutChuyen = !laThayCo ? "" : oTrangThayCo
+    ? `<a class="nut phu nho" href="/" id="nut-ve-bai-tap">${icon("book-open")}<span class="an-hep">Bài tập</span></a>`
+    : `<a class="nut phu nho" href="/thay-co/">${icon("users")}<span class="an-hep">Trang thầy cô</span></a>`;
+  el.innerHTML = `${nutChuyen}
     <span class="o-nguoi"><span class="avatar">${escapeHtml(chuDau)}</span>
       <span class="ten-nguoi"><b>${escapeHtml(toi.hoTen)}</b><small>${vaiTro}</small></span></span>
     <button class="nut-icon" id="nut-dang-xuat" title="Đăng xuất" aria-label="Đăng xuất">${icon("log-out")}</button>`;
   el.querySelector("#nut-dang-xuat").onclick = dangXuat;
+  const veBai = el.querySelector("#nut-ve-bai-tap");
+  if (veBai) veBai.onclick = () => { try { sessionStorage.setItem(KHOA_XEM_BAI, "1"); } catch {} };
+}
+
+const KHOA_XEM_BAI = "thayCoXemBaiTap";
+/** Thầy cô mở web (tab mới) thì vào thẳng trang thầy cô; đã bấm "Bài tập" trong tab này thì ở lại trang bài tập. */
+export function thayCoVaoThang(toi) {
+  if (!toi.dangNhap || toi.vaiTro === "hoc-sinh") return false;
+  let daChon = false;
+  try { daChon = sessionStorage.getItem(KHOA_XEM_BAI) === "1"; } catch {}
+  if (daChon) return false;
+  location.replace("/thay-co/");
+  return true;
 }
 
 // ---------- Icon (nét vẽ kiểu Lucide, tô theo màu chữ) ----------

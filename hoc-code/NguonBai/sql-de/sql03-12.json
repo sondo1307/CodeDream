@@ -1,0 +1,15 @@
+{
+  "id": "sql03-12",
+  "chuong": "sql-c03",
+  "thuTu": 12,
+  "tieuDe": "Năm cuốn rẻ nhất còn trong kho",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thử thách \"báo cáo thủ thư\": trường muốn tặng sách cho thư viện xã, thủ thư cần danh sách **5 cuốn rẻ nhất nhưng vẫn còn trong kho** (`SoLuong > 0`). Sách **chưa có giá** (`Gia` là NULL) thì không xét.\n\n### Yêu cầu\nViết **một** câu truy vấn in ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`.\n\nSắp xếp theo `Gia` tăng dần, cùng giá thì theo `MaSach` tăng dần, rồi lấy **5 dòng đầu**.\n\nSách có `SoLuong` là NULL (chưa rõ còn hay hết) cũng **không** xét.",
+  "ghiChu": "Hoạt động 4 (Vận dụng) của giáo án, thêm bỏ Gia NULL và tiêu chí phụ. an2: sách S13 Gia NULL SoLuong 5 — MySQL xếp NULL đầu tiên khi tăng dần nên quên \"Gia IS NOT NULL\" bị bắt. Câu \"SoLuong IS NULL không xét\" chỉ để rõ nghĩa: SoLuong > 0 tự loại NULL. Lời giải sai đã thử: (1) quên SoLuong > 0 → bị bắt ở: thuvien_an1, thuvien_an2; (2) quên bỏ Gia NULL → bị bắt ở: thuvien_an2; (3) quên tiêu chí phụ MaSach → bị bắt ở: thuvien_an1, thuvien_an2; (4) SoLuong >= 0 → bị bắt ở: thuvien_an1, thuvien_an2. Người duyệt thử thêm: tiêu chí phụ TenSach → an3; LIMIT 6 → mọi bản; Gia DESC → mọi bản; OR thay AND → an1, an2; giữ SoLuong NULL → an1."
+}

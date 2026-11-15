@@ -1,0 +1,20 @@
+{
+ "id": "sql13-07",
+ "tieuDe": "Khách hàng ngừng đặt hàng",
+ "moTaNgan": "Bộ phận chăm sóc khách hàng muốn gọi điện cho những khách đã lâu không mua: khách từng có đơn nhưng từ đầu …",
+ "nhomTuoi": "",
+ "deBai": "Bộ phận chăm sóc khách hàng muốn gọi điện cho những khách đã lâu không mua: khách **từng có đơn** nhưng từ đầu năm 2025 đến nay **không có đơn nào**. Đơn bị huỷ không được coi là một lần mua.\n\n### Yêu cầu\n- Bỏ qua các đơn có `TrangThai = 'Da huy'`.\n- Lấy các khách có ít nhất một đơn (không huỷ) và **mọi** đơn (không huỷ) của khách đều đặt **trước ngày 2025-01-01**.\n- Với mỗi khách, in ngày đặt của đơn (không huỷ) gần nhất.\n- In ra: `MaKH`, `TenKH`, `DonGanNhat`.\n- Sắp xếp theo `DonGanNhat` giảm dần (khách mới \"ngủ\" gần đây lên trước), cùng ngày thì theo `MaKH` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaKH\tTenKH\tDonGanNhat\n7\tKids Planet\t2024-12-15\n4\tNha sach Phuong Nam\t2024-09-02\n2\tShop Mo Hinh 3D\t2023-12-30"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 3,
+ "maGoc": "SQL13-07",
+ "soSanh": "bang-thu-tu"
+}

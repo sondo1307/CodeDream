@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một phiếu có **đúng 2 cuốn**. Theo đề phiếu đó phải có trong kết quả, của em có chưa? Thêm nữa, nếu hai phiếu cùng số cuốn thì phiếu nào đứng trước?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai nhất: **điều kiện lọc trên cột đếm** (\"từ 2 trở lên\" là có cả 2) và **ORDER BY** (cần `SoCuon` giảm dần rồi `MaPhieu` tăng dần). Ngoài ra máy chấm so đúng **4 cột theo thứ tự** `MaPhieu`, `HoTen`, `NgayMuon`, `SoCuon`; thiếu tên hay ngày là sai. Em soát lại ba chỗ này?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bảng dẫn xuất là một `SELECT` đặt trong `FROM`, bắt buộc có bí danh; cột tính trong đó dùng được ở WHERE bên ngoài. Với `KetQua(MaLop, Diem)`, tìm lớp có điểm trung bình dưới 5: `SELECT t.MaLop, t.DiemTB FROM (SELECT MaLop, AVG(Diem) AS DiemTB FROM KetQua GROUP BY MaLop) AS t WHERE t.DiemTB < 5;`\nBảng tạm cũng nối tiếp với bảng khác được như bảng thường. Em kiểm tra bảng tạm của mình đã đủ để lấy cả tên và ngày mượn chưa?"
+ }
+]

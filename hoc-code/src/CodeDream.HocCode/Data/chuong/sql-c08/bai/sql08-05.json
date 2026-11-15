@@ -1,0 +1,20 @@
+{
+ "id": "sql08-05",
+ "tieuDe": "In thẻ độc giả",
+ "moTaNgan": "Thư viện in thẻ cho từng độc giả. Dòng chữ trên thẻ gồm số thẻ, họ tên và lớp, ngăn nhau bằng ' - ', ví dụ …",
+ "nhomTuoi": "",
+ "deBai": "Thư viện in thẻ cho từng độc giả. Dòng chữ trên thẻ gồm số thẻ, họ tên và lớp, ngăn nhau bằng `' - '`, ví dụ `DG0001 - Nguyen Van An - 11A1`.\n\n- Số thẻ = chữ `DG` ghép với `MaDG` được thêm các chữ số 0 ở bên trái cho đủ 4 chữ số (MaDG 7 → `DG0007`, MaDG 25 → `DG0025`).\n- Họ tên lấy sau khi bỏ khoảng trắng thừa ở hai đầu.\n- Độc giả chưa có lớp (`Lop` là NULL) thì bỏ hẳn phần lớp, **không** để thừa dấu ngăn: ví dụ `DG0012 - Le Van Nam`.\n\n### Yêu cầu\nIn ra đúng 1 cột là dòng chữ trên thẻ (gợi ý bí danh `TheDocGia`) cho mọi độc giả, sắp xếp theo `MaDG` tăng dần.\n\n### Gợi ý\n`LPAD(s, n, '0')` thêm ký tự `'0'` bên trái cho đủ `n` ký tự. `CONCAT_WS(dấu_ngăn, a, b, c)` nối các chuỗi bằng dấu ngăn và tự **bỏ qua** đối số NULL.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "TheDocGia\nDG0001 - Nguyen Van An - 11A1\nDG0002 - Tran Thi Binh - 11A2\nDG0003 - Le Hoang Cuong - 12A1\nDG0004 - Pham Thu Dung - 12A3"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 2,
+ "maGoc": "SQL08-05",
+ "soSanh": "bang-thu-tu"
+}

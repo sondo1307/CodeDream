@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới trường hợp **hai cuốn sách cùng đạt** số lượt mượn lớn nhất. Câu lệnh của em có in ra **cả hai** cuốn không, hay chỉ một?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là cách em chọn \"lớn nhất\". `ORDER BY ... LIMIT 1` ở câu ngoài luôn cắt còn đúng một dòng nên mất các cuốn đồng hạng; chép cứng mã sách từ ví dụ cũng sai với dữ liệu chấm. Em kiểm tra xem điều kiện lọc nhóm có so với một **con số lớn nhất tính ra được** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "So sánh với một **truy vấn con vô hướng** giữ lại mọi dòng bằng giá trị đó, nên không mất các dòng đồng hạng. Ví dụ bảng `SanPham(TenSP, Gia)`, các sản phẩm đắt nhất: `SELECT TenSP, Gia FROM SanPham WHERE Gia = (SELECT MAX(Gia) FROM SanPham);`\nHai sản phẩm cùng giá cao nhất đều được in. Ở bài này, \"giá trị lớn nhất\" là một **số đếm của nhóm**; em nghĩ xem truy vấn con nào tính ra nó, và so ở `WHERE` hay `HAVING`?"
+ }
+]

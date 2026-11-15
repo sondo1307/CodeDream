@@ -114,6 +114,57 @@ public class HoiDapServiceTests
     }
 
     [Fact]
+    public async Task CauHoi_KemTestLanChayGanNhat_ThayCoXemDuoc_TestLonBiCat()
+    {
+        var (svc, _) = Tao();
+        var lon = new string('9', HoiDapService.SoKyTuMoiOTest + 500);
+        var tests = new List<TestDaChay>
+        {
+            new() { Ten = "Ví dụ 1", DauVao = "5", MongDoi = "15", DauRa = "15", Loai = "AC" },
+            new() { Ten = "Test ẩn 1", DauVao = lon, MongDoi = "1", DauRa = "", Loai = "TLE", ThongBaoLoi = "quá 2 giây", An = true },
+        };
+        tests.AddRange(Enumerable.Range(0, 40).Select(i => new TestDaChay { Ten = $"t{i}", Loai = "AC" }));
+        var c = await svc.GuiCauHoiAsync(An, Hoi() with { Tests = tests });
+
+        var xem = await svc.XemCuaThayCoAsync(CoHang, c.Id);
+        Assert.Equal(HoiDapService.SoTestToiDa, xem.Tests.Count);
+        Assert.Equal("15", xem.Tests[0].DauRa);
+        Assert.True(xem.Tests[1].An);
+        Assert.Equal("quá 2 giây", xem.Tests[1].ThongBaoLoi);
+        Assert.Equal(HoiDapService.SoKyTuMoiOTest + 3, xem.Tests[1].DauVao!.Length);
+        Assert.EndsWith("...", xem.Tests[1].DauVao);
+    }
+
+    [Fact]
+    public void GonTests_NhieuTest_UuTienGiuTestSai_GiuThuTu()
+    {
+        var ds = Enumerable.Range(1, 50).Select(i => new TestDaChay { Ten = $"t{i}", Loai = i == 40 ? "WA" : "AC" }).ToList();
+        var gon = HoiDapService.GonTests(ds);
+        Assert.Equal(HoiDapService.SoTestToiDa, gon.Count);
+        Assert.Contains(gon, t => t.Ten == "t40" && t.Loai == "WA");
+        Assert.Equal(gon.OrderBy(t => int.Parse(t.Ten[1..])).Select(t => t.Ten), gon.Select(t => t.Ten));
+    }
+
+    [Fact]
+    public async Task NhanTiepKemCode_ThayKetQuaVaTestCu()
+    {
+        var (svc, _) = Tao();
+        var c = await svc.GuiCauHoiAsync(An, Hoi() with { Tests = [new() { Ten = "Ví dụ 1", DauVao = "5", MongDoi = "15", DauRa = "10", Loai = "WA" }] });
+
+        var khongCode = svc.HocSinhNhanTiep(An, c.Id, new("Em hỏi thêm"));
+        Assert.Equal("WA test 1", khongCode.KetQuaCham);   // không gửi code mới: giữ kết quả cũ
+        Assert.Single(khongCode.Tests);
+
+        var moi = svc.HocSinhNhanTiep(An, c.Id, new("Em sửa rồi", "print(15)", "AC", null, [new() { Ten = "Ví dụ 1", DauVao = "5", MongDoi = "15", DauRa = "15", Loai = "AC" }]));
+        Assert.Equal("AC", moi.KetQuaCham);
+        Assert.Equal("15", moi.Tests[0].DauRa);
+
+        var chuaChay = svc.HocSinhNhanTiep(An, c.Id, new("Code khác, chưa chạy", "print(0)"));
+        Assert.Equal("chưa chạy", chuaChay.KetQuaCham);   // code mới mà không kèm kết quả: không giữ kết quả của code cũ
+        Assert.Empty(chuaChay.Tests);
+    }
+
+    [Fact]
     public async Task HocSinhKhongGuiDuocChoLopKhongHoc()
     {
         var (svc, _) = Tao();

@@ -1,0 +1,20 @@
+{
+ "id": "sql13-04",
+ "tieuDe": "Doanh thu theo dòng sản phẩm",
+ "moTaNgan": "Giám đốc cửa hàng cần báo cáo doanh thu theo từng dòng sản phẩm để quyết định nhập hàng cho năm sau. Chỉ nh…",
+ "nhomTuoi": "",
+ "deBai": "Giám đốc cửa hàng cần báo cáo doanh thu theo từng **dòng sản phẩm** để quyết định nhập hàng cho năm sau. Chỉ những đơn hàng **đã giao** mới được tính là doanh thu.\n\n### Yêu cầu\n- Chỉ tính các đơn có `TrangThai = 'Da giao'`.\n- Thành tiền của một dòng chi tiết = `SoLuong * DonGia` (dùng `DonGia` trong `ChiTietDonHang`, **không** dùng `GiaBan` của sản phẩm).\n- Với mỗi dòng sản phẩm, tính: số đơn hàng khác nhau có mua sản phẩm thuộc dòng đó, tổng số lượng đã bán, tổng doanh thu.\n- Liệt kê **mọi** dòng sản phẩm trong `DongSanPham`; dòng chưa có doanh thu thì ba cột số đều là `0` (không để NULL).\n- In ra: `MaDong`, `TenDong`, `SoDon`, `TongSoLuong`, `DoanhThu`.\n- Sắp xếp theo `DoanhThu` giảm dần, cùng doanh thu thì theo `MaDong` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaDong\tTenDong\tSoDon\tTongSoLuong\tDoanhThu\n1\tXe mo hinh\t5\t21\t8480000.00\n2\tMay bay mo hinh\t2\t14\t7200000.00\n4\tDo choi lap rap\t2\t31\t6250000.00\n5\tBoard game\t3\t51\t5780000.00\n3\tTau thuyen mo hinh\t2\t9\t4000000.00\n6\tDo choi go\t0\t0\t0.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 3,
+ "maGoc": "SQL13-04",
+ "soSanh": "bang-thu-tu"
+}

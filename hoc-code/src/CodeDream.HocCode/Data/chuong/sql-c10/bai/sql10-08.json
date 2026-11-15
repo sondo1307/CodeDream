@@ -1,0 +1,20 @@
+{
+ "id": "sql10-08",
+ "tieuDe": "Phiếu mượn từ 2 cuốn trở lên",
+ "moTaNgan": "Thủ thư muốn biết những phiếu mượn \"nặng\": phiếu có từ 2 cuốn sách trở lên, kèm tên người mượn và ngày mượn.",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư muốn biết những phiếu mượn \"nặng\": phiếu có **từ 2 cuốn sách trở lên**, kèm tên người mượn và ngày mượn.\n\n### Yêu cầu\n- Đếm số cuốn sách của mỗi phiếu trong bảng `ChiTietMuon`, chỉ giữ các phiếu có số cuốn **lớn hơn hoặc bằng 2**.\n- In ra 4 cột theo thứ tự: `MaPhieu`, `HoTen` (của độc giả lập phiếu), `NgayMuon`, `SoCuon`.\n- Sắp xếp theo `SoCuon` giảm dần; cùng số cuốn thì theo `MaPhieu` tăng dần.\n\n### Gợi ý\nHãy tạo trước một **bảng tạm** (bảng dẫn xuất) đếm số cuốn theo phiếu: `FROM (SELECT MaPhieu, COUNT(*) AS SoCuon FROM ChiTietMuon GROUP BY MaPhieu) AS t`, rồi lọc và nối tiếp với `PhieuMuon`, `DocGia`. Bảng tạm bắt buộc phải có bí danh.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaPhieu\tHoTen\tNgayMuon\tSoCuon\n101\tNguyen Van An\t2025-09-01\t2\n103\tNguyen Van An\t2025-09-20\t2\n104\tLe Hoang Cuong\t2025-09-22\t2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 3,
+ "maGoc": "SQL10-08",
+ "soSanh": "bang-thu-tu"
+}

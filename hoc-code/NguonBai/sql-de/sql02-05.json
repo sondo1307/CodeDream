@@ -1,0 +1,15 @@
+{
+  "id": "sql02-05",
+  "chuong": "sql-c02",
+  "thuTu": 5,
+  "tieuDe": "Giảm giá sách cũ",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": "SELECT MaSach, Gia FROM Sach ORDER BY MaSach",
+  "deBai": "Thư viện mở đợt thanh lý: mọi cuốn sách xuất bản **trước năm 2010** được giảm **10%** giá.\n\n### Yêu cầu\nViết lệnh `UPDATE` bảng `Sach`: với các sách có `NamXuatBan` nhỏ hơn 2010, đặt giá mới bằng 90% giá cũ. Sách xuất bản đúng năm 2010 trở về sau, hoặc chưa rõ năm xuất bản (NULL), giữ nguyên giá.\n\nMáy chấm sẽ xem cột `MaSach`, `Gia` của toàn bộ bảng `Sach` sau khi chạy lệnh của em.\n\n### Gợi ý\nVế phải của `SET` có thể là một biểu thức dùng chính giá trị cũ của cột, ví dụ `SET SoLuong = SoLuong + 5`. Nhớ có `WHERE`, nếu không cả bảng sẽ bị giảm giá!",
+  "ghiChu": "Đúng nhiệm vụ 2 của giáo án (giảm 10% sách trước 2010). Bản công khai có S02 NamXuatBan = 2010, bản ẩn có 3–4 sách năm 2010 và 1 sách NULL năm. Lời giải sai đã thử: <= 2010 -> sai ở cả 4 bản; Gia - 10 -> sai cả 4; Gia * 0.1 -> sai cả 4; chép cứng WHERE MaSach IN ('S01','S05') -> đúng ở thuvien nhưng sai an1/an2/an3. Cách đúng khác: Gia - Gia*10/100 -> đúng."
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ tới một cuốn sách **chưa ghi tác giả** hoặc **chưa có giá**: nó có còn xuất hiện trong kết quả của em không? Em cũng đếm xem kết quả có đúng 3 cột theo thứ tự `TenSach`, `TacGia`, `Gia` chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Phần dễ sai nhất là **danh sách cột sau `SELECT`**: dùng `*` sẽ ra thừa cột, còn đổi chỗ `TacGia` và `TenSach` thì sai thứ tự cột, và máy chấm so theo thứ tự cột chứ không theo tên. Ngoài ra đề yêu cầu **mọi** cuốn sách, nên mọi điều kiện `WHERE` đều thừa. Em kiểm tra lại hai chỗ này nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Phép chiếu giữ lại đúng các cột liệt kê sau `SELECT`, theo đúng thứ tự em viết, không phụ thuộc thứ tự cột trong bảng. Ví dụ bảng `NhanVien(MaNV, HoTen, Luong)`: viết `SELECT Luong, MaNV` thì cột lương đứng đầu, còn `SELECT *` thì ra cả 3 cột. Máy chấm không nhìn tên cột mà nhìn vị trí. Em đối chiếu từng vị trí cột của mình với đề xem?"
+  }
+]

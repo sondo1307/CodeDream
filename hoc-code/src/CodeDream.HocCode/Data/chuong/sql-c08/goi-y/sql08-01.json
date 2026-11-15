@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em so kết quả của em với ví dụ: tên có viết **HOA toàn bộ** chưa? Với một tên có **dấu cách** như `Khoa hoc`, số ký tự của em có tính cả dấu cách không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **thứ tự cột** (mã, tên hoa, số ký tự) và hàm đếm ký tự: không được bỏ dấu cách hay trừ bớt. Chỗ thứ hai là `ORDER BY` theo **mã**, không theo tên. Em có lọc bớt dòng nào không? Dữ liệu chấm có thể có nhiều thể loại hơn ví dụ."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hàm chuỗi được tính trên từng dòng như một cột tính toán. Ví dụ bảng `SanPham(MaSP, TenSP)`: `SELECT MaSP, LOWER(TenSP) AS TenThuong FROM SanPham;`\n`Ban Go` thành `ban go`. Còn `CHAR_LENGTH('Ban Go')` = 6 vì dấu cách cũng là một ký tự. Em so từng cột của em (đúng thứ tự) với bảng kết quả mong đợi nhé."
+ }
+]

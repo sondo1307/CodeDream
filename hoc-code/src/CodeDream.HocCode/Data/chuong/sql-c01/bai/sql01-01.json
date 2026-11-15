@@ -1,0 +1,20 @@
+{
+ "id": "sql01-01",
+ "tieuDe": "Bảng Thể loại đầu tiên",
+ "moTaNgan": "Thư viện trường bắt đầu số hoá. Việc đầu tiên là có một bảng lưu các thể loại sách (Văn học, Khoa học, Thiế…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện trường bắt đầu số hoá. Việc đầu tiên là có một bảng lưu các **thể loại sách** (Văn học, Khoa học, Thiếu nhi...). CSDL hiện đang trống, em hãy tạo bảng này.\n\n### Yêu cầu\nViết câu lệnh `CREATE TABLE` tạo bảng `TheLoai` gồm 2 cột:\n\n| Cột | Kiểu | Ràng buộc |\n|---|---|---|\n| MaTL | INT | khoá chính |\n| TenTL | VARCHAR(50) | không được để trống (NOT NULL) |\n\nMáy chấm sẽ đọc cấu trúc bảng `TheLoai` trong `information_schema` sau khi chạy lệnh của em: tên cột, kiểu dữ liệu, cột nào cho phép NULL, cột nào là khoá chính.\n\n### Gợi ý\nKhoá chính có thể viết ngay sau kiểu dữ liệu của cột: `TenCot INT PRIMARY KEY`. Các cột ngăn cách bằng dấu phẩy, cột cuối cùng không có dấu phẩy.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl trong\n@kiemtra SELECT LOWER(COLUMN_NAME) AS cot, DATA_TYPE AS kieu, IS_NULLABLE AS cho_phep_null, IF(EXISTS (SELECT 1 FROM information_schema.KEY_COLUMN_USAGE k WHERE k.TABLE_SCHEMA = c.TABLE_SCHEMA AND k.TABLE_NAME = c.TABLE_NAME AND k.COLUMN_NAME = c.COLUMN_NAME AND k.CONSTRAINT_NAME = 'PRIMARY'), 'PRI', '') AS khoa_chinh FROM information_schema.COLUMNS c WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) = 'theloai' ORDER BY cot",
+   "mongDoi": "cot\tkieu\tcho_phep_null\tkhoa_chinh\nmatl\tint\tNO\tPRI\ntentl\tvarchar\tNO\t"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "SQL01-01",
+ "soSanh": "bang"
+}

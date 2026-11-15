@@ -1,0 +1,20 @@
+{
+ "id": "sql07-01",
+ "tieuDe": "Thống kê nhanh kho sách",
+ "moTaNgan": "Đầu năm học, cô thủ thư cần một dòng số liệu tổng quan về kho sách để báo cáo với nhà trường.",
+ "nhomTuoi": "",
+ "deBai": "Đầu năm học, cô thủ thư cần một dòng số liệu tổng quan về kho sách để báo cáo với nhà trường.\n\n### Yêu cầu\nTừ bảng `Sach`, in ra **một dòng** gồm 5 cột theo đúng thứ tự:\n- `SoDauSach`: số đầu sách (số dòng trong bảng `Sach`).\n- `TongSoCuon`: tổng số cuốn đang có trong kho (tổng cột `SoLuong`).\n- `GiaThapNhat`: giá thấp nhất.\n- `GiaCaoNhat`: giá cao nhất.\n- `GiaTrungBinh`: giá trung bình, làm tròn 2 chữ số thập phân bằng `ROUND(..., 2)`.\n\nSách chưa có giá (`Gia` là NULL) vẫn được tính là một đầu sách, nhưng **không** tham gia vào giá thấp nhất, cao nhất và trung bình.\n\n### Gợi ý\nDùng 5 hàm tổng hợp `COUNT`, `SUM`, `MIN`, `MAX`, `AVG` trong cùng một câu `SELECT`, không cần `GROUP BY`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "SoDauSach\tTongSoCuon\tGiaThapNhat\tGiaCaoNhat\tGiaTrungBinh\n7\t52\t18000.00\t150000.00\t87571.43"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "SQL07-01",
+ "soSanh": "bang"
+}

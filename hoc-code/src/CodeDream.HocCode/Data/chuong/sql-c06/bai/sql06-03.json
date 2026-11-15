@@ -1,0 +1,20 @@
+{
+ "id": "sql06-03",
+ "tieuDe": "Nhiều hơn cuốn S01",
+ "moTaNgan": "Thủ thư lấy cuốn sách có mã 'S01' làm mốc và muốn biết những cuốn nào đang có số lượng nhiều hơn cuốn này.",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư lấy cuốn sách có mã `'S01'` làm mốc và muốn biết những cuốn nào đang có **số lượng nhiều hơn** cuốn này.\n\n### Yêu cầu\n- Lấy các sách có `SoLuong` lớn hơn hẳn `SoLuong` của sách `'S01'` (không lấy sách bằng số lượng, nên cũng không lấy chính `'S01'`).\n- Số lượng của `'S01'` phải lấy bằng truy vấn con, không gõ số tay.\n- In ra: `MaSach`, `TenSach`, `SoLuong`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\n`MaSach` là khoá chính nên `(SELECT SoLuong FROM Sach WHERE MaSach = 'S01')` trả về đúng một giá trị.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tSoLuong\nS05\tDoraemon tap 1\t20"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "SQL06-03",
+ "soSanh": "bang"
+}

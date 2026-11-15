@@ -1,0 +1,15 @@
+{
+  "id": "sql06-06",
+  "chuong": "sql-c06",
+  "thuTu": 6,
+  "tieuDe": "Thể loại đang có sách",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Khi in biển chỉ dẫn cho các kệ sách, thư viện chỉ in tên những **thể loại hiện có ít nhất một cuốn sách**.\n\n### Yêu cầu\n- Lấy các thể loại trong bảng `TheLoai` mà có ít nhất một sách thuộc thể loại đó.\n- Mỗi thể loại chỉ xuất hiện **một lần**.\n- In ra: `MaTL`, `TenTL`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng `EXISTS` với truy vấn con **tương quan**: câu con tìm trong `Sach` những cuốn có `MaTL` bằng `MaTL` của thể loại đang xét ở câu ngoài.",
+  "ghiChu": "Bài luyện tập 5 của giáo án (EXISTS tương quan). Công khai mọi thể loại đều có sách nên kết quả = cả bảng; ở bản ẩn thể loại 8 'Dia ly' không có sách. Lời giải sai đã thử: JOIN Sach không DISTINCT (bắt ở cả 4 bản); EXISTS quên điều kiện tương quan (bắt ở an1, an2, an3); SELECT cả bảng TheLoai (bắt ở an1, an2, an3). Biến thể 'thể loại chưa có sách' (NOT EXISTS) không ra đề riêng vì bản công khai cho kết quả rỗng; ý NOT IN gặp NULL được dạy ở sql06-09. Người duyệt thử thêm: EXISTS tương quan nhầm sang bảng TheLoai thứ hai trong câu con (luôn đúng; bắt ở an1, an2, an3). Cách đúng khác MaTL IN (SELECT MaTL FROM Sach) chấm đúng (NULL trong danh sách không ảnh hưởng IN); hiểu 'đang có' là SoLuong > 0 cũng ra cùng kết quả ở mọi bản."
+}

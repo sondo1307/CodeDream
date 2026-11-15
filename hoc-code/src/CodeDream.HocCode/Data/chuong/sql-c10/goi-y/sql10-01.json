@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: nếu dữ liệu chấm có thêm sách thể loại **5, 6** hay **7**, câu lệnh của em có lấy nhầm chúng không? Em đã liệt kê đủ **cả ba** mã 1, 2 và 4 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **điều kiện WHERE**: viết kiểu loại trừ (\"khác 3\") chỉ đúng khi dữ liệu có đúng 4 thể loại như ví dụ; dữ liệu chấm có thể có nhiều thể loại hơn. Chỗ thứ hai là **thứ tự cột**: `MaSach`, `TenSach`, `MaTL`. Em kiểm tra danh sách giá trị trong ngoặc chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`IN (...)` liệt kê **chính xác** các giá trị được nhận; giá trị nào không có trong ngoặc (kể cả NULL) đều bị loại. Ví dụ bảng `DonHang(MaDH, TrangThai)`, lấy đơn đang chờ hoặc đang giao: `SELECT MaDH FROM DonHang WHERE TrangThai IN ('Cho xu ly', 'Dang giao');`\nNếu viết kiểu loại trừ `NOT IN ('Da giao')` thì đơn `'Da huy'` sẽ lọt vào. Em kiểm tra điều kiện của em là liệt kê hay loại trừ nhé?"
+ }
+]

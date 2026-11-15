@@ -1,0 +1,20 @@
+{
+ "id": "sql02-07",
+ "tieuDe": "Khoá sổ phiếu mượn quá lâu",
+ "moTaNgan": "Cuối đợt kiểm kê, thư viện đã thu hồi hết sách của những phiếu mượn cũ còn treo. Em cần ghi nhận ngày trả c…",
+ "nhomTuoi": "",
+ "deBai": "Cuối đợt kiểm kê, thư viện đã thu hồi hết sách của những phiếu mượn cũ còn treo. Em cần ghi nhận ngày trả cho các phiếu này.\n\n### Yêu cầu\nVới mọi phiếu mượn **chưa trả** (`NgayTra` đang là NULL) và có `NgayMuon` **từ ngày 31/10/2025 trở về trước** (tính cả ngày 2025-10-31), cập nhật `NgayTra` = **'2025-11-20'**.\n\nCác phiếu đã có ngày trả, hoặc mượn sau ngày 2025-10-31, phải giữ nguyên.\n\nMáy chấm sẽ xem `MaPhieu`, `NgayMuon`, `NgayTra` của toàn bộ bảng `PhieuMuon` sau khi chạy lệnh của em.\n\n### Gợi ý\nKiểm tra một cột đang trống phải dùng `IS NULL`, không dùng `= NULL`. Hai điều kiện nối bằng `AND`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT MaPhieu, NgayMuon, NgayTra FROM PhieuMuon ORDER BY MaPhieu",
+   "mongDoi": "MaPhieu\tNgayMuon\tNgayTra\n101\t2025-09-01\t2025-09-10\n102\t2025-09-03\t2025-09-15\n103\t2025-09-20\t2025-11-20\n104\t2025-09-22\t2025-09-29"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 3,
+ "maGoc": "SQL02-07",
+ "soSanh": "bang-thu-tu"
+}

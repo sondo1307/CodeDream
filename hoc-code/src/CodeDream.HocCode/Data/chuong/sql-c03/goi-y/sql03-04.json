@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách có giá **đúng 100 000 đồng**: theo đề nó có được in ra không, và câu lệnh của em có in ra nó không? Còn sách chưa có giá thì có nên xuất hiện không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **điều kiện `WHERE`**: \"từ 100 000 trở lên\" phải tính cả giá bằng mốc, và con số phải viết đúng số chữ số 0, không có dấu chấm ngăn hàng nghìn (`100.000` là một trăm). Đề chỉ có một điều kiện về giá, nên điều kiện thêm như số lượng hay `OR ... IS NULL` sẽ làm sai. Em đọc lại điều kiện của mình nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đổi lời thành dấu so sánh: \"trên X\" là `> X`, \"từ X trở lên\" là `>= X`, \"dưới X\" là `< X`, \"không quá X\" là `<= X`. Ví dụ bảng `HocSinh(MaHS, Diem)`, \"học sinh không quá 5 điểm\": `SELECT MaHS FROM HocSinh WHERE Diem <= 5;`\nHọc sinh đúng 5 điểm vẫn được lấy. Em dịch lại lời đề theo cách này rồi so với dấu và con số trong lệnh của mình xem?"
+ }
+]

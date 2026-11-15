@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em xem dòng **tháng 1**: `ThangTruoc` của em có lấy doanh thu **tháng 12/2023** (không phải NULL) chưa? Có đủ 12 dòng, kể cả tháng không có đơn với doanh thu 0 không? Thử nghĩ tới một tháng trống nằm giữa hai tháng có đơn: tháng sau nó có so với 0 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thời điểm lọc năm 2024**: lọc trước khi lấy tháng trước thì tháng 1 không còn gì để so. Chỗ thứ hai là **dãy tháng** phải đủ (kể cả tháng trống), nếu không \"tháng trước\" sẽ thành tháng có đơn gần nhất. Cuối cùng, điều kiện loại đơn huỷ đặt ở `WHERE` sau `LEFT JOIN` sẽ làm mất tháng trống. Em kiểm tra lại xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`LAG(cot)` lấy dòng ngay trước trong cửa sổ; muốn dòng đầu tiên có \"dòng trước\" thì phải đưa nó vào trước rồi mới lọc ở câu ngoài. Ví dụ so điểm với lần thi trước, chỉ in năm nay: `WITH X AS (SELECT Nam, Diem, LAG(Diem) OVER (ORDER BY Nam) AS Truoc FROM KetQua) SELECT * FROM X WHERE Nam = 2024;`\nEm thử áp thứ tự \"tính rồi mới lọc\" này nhé."
+ }
+]

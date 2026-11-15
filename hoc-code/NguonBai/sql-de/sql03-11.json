@@ -1,0 +1,15 @@
+{
+  "id": "sql03-11",
+  "chuong": "sql-c03",
+  "thuTu": 11,
+  "tieuDe": "Sắp theo thể loại rồi theo giá",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thủ thư sắp lại kệ sách: các sách **cùng thể loại** đứng cạnh nhau, và trong mỗi thể loại thì cuốn **đắt hơn đứng trước**.\n\n### Yêu cầu\nChỉ xét các sách **đã có thể loại** (`MaTL` khác NULL). In ra 4 cột theo thứ tự: `MaTL`, `MaSach`, `TenSach`, `Gia`.\n\nSắp xếp theo `MaTL` tăng dần; trong cùng thể loại theo `Gia` giảm dần; nếu vẫn bằng nhau thì theo `MaSach` tăng dần.\n\nNếu có sách chưa có giá (`Gia` là NULL) thì để MySQL tự xếp như mặc định (khi sắp giảm dần, NULL nằm cuối nhóm) — em không cần xử lý gì thêm.",
+  "ghiChu": "Câu 11 phần Luyện tập A. Thêm điều kiện MaTL IS NOT NULL để tránh phụ thuộc cách MySQL xếp NULL ở MaTL; an2 có 1 sách Gia NULL trong MaTL 1 (MySQL xếp cuối khi DESC — đề đã nói rõ). Lời giải sai đã thử: (1) quên lọc MaTL NULL → bị bắt ở: thuvien_an2, thuvien_an3; (2) đảo thứ tự ưu tiên (Gia trước MaTL) → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (3) DESC đặt nhầm cho MaTL (ORDER BY MaTL DESC, Gia) → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3; (4) quên tiêu chí phụ MaSach → bị bắt ở: thuvien_an1, thuvien_an2. Người duyệt thử thêm: tiêu chí phụ TenSach → an1–an3; Gia tăng dần → mọi bản; bỏ sách Gia NULL → an2."
+}

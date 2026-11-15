@@ -1,0 +1,20 @@
+{
+ "id": "sql06-01",
+ "tieuDe": "Sản phẩm đắt hơn giá trung bình",
+ "moTaNgan": "Chủ cửa hàng đồ chơi muốn biết những sản phẩm nào có giá bán cao hơn giá bán trung bình của tất cả sản phẩm…",
+ "nhomTuoi": "",
+ "deBai": "Chủ cửa hàng đồ chơi muốn biết những sản phẩm nào có giá bán **cao hơn giá bán trung bình** của tất cả sản phẩm trong cửa hàng. Giá trung bình phải được tính ngay trong câu lệnh, vì khi giá thay đổi thì kết quả cũng phải thay đổi theo.\n\n### Yêu cầu\n- Lấy các sản phẩm có `GiaBan` lớn hơn (không tính bằng) giá bán trung bình của bảng `SanPham`.\n- In ra: `MaSP`, `TenSP`, `GiaBan`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nViết một truy vấn con dùng `AVG` trả về **một giá trị**, rồi so sánh `GiaBan` với nó ở mệnh đề `WHERE`. Đừng tự tính rồi gõ con số vào câu lệnh.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaSP\tTenSP\tGiaBan\nBG03\tCo tuong go cao cap\t450000.00\nMB01\tMay bay Boeing 787 1:200\t950000.00\nMB03\tTruc thang UH-1 1:72\t520000.00\nTT01\tTau Titanic 1:700\t450000.00\nTT02\tThuyen buom Mayflower 1:100\t1200000.00\nXM01\tXe Vinfast Lux A 1:18\t690000.00\nXM03\tXe Ferrari F40 1:24\t520000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "SQL06-01",
+ "soSanh": "bang"
+}

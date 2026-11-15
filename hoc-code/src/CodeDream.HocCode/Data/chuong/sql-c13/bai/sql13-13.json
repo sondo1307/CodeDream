@@ -1,0 +1,20 @@
+{
+ "id": "sql13-13",
+ "tieuDe": "Sản phẩm bán chạy nhất mỗi dòng",
+ "moTaNgan": "Mỗi dòng sản phẩm sẽ có một \"sản phẩm ngôi sao\" được trưng ở cửa kính: sản phẩm có tổng số lượng bán ra lớn…",
+ "nhomTuoi": "",
+ "deBai": "Mỗi dòng sản phẩm sẽ có một \"sản phẩm ngôi sao\" được trưng ở cửa kính: sản phẩm có **tổng số lượng bán ra lớn nhất** trong dòng của nó. Nếu đồng hạng thì lấy tất cả.\n\n### Yêu cầu\n- Chỉ tính các đơn có `TrangThai = 'Da giao'`; tổng số lượng = tổng `SoLuong` trong `ChiTietDonHang`.\n- Với mỗi dòng sản phẩm có bán được hàng, lấy **tất cả** sản phẩm có tổng số lượng bằng tổng số lượng lớn nhất **trong dòng đó**.\n- Dòng chưa bán được sản phẩm nào thì không xuất hiện.\n- In ra: `TenDong`, `MaSP`, `TenSP`, `TongSL`.\n- Sắp xếp theo `MaDong` tăng dần, rồi `MaSP` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "TenDong\tMaSP\tTenSP\tTongSL\nXe mo hinh\tXM02\tXe Honda Cub 1:12\t14\nMay bay mo hinh\tMB02\tMay bay Airbus A321 1:400\t10\nTau thuyen mo hinh\tTT01\tTau Titanic 1:700\t9\nDo choi lap rap\tLR01\tBo lap rap Chua Mot Cot\t15\nBoard game\tBG02\tMa soi phien ban Viet\t28"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 13,
+ "doKho": 4,
+ "maGoc": "SQL13-13",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "sql10-12",
+ "tieuDe": "Sổ công nợ khách hàng",
+ "moTaNgan": "Kế toán lập sổ công nợ: mỗi đơn hàng đã giao làm khách nợ thêm, mỗi lần thanh toán làm khách bớt nợ. Kế toá…",
+ "nhomTuoi": "",
+ "deBai": "Kế toán lập **sổ công nợ**: mỗi đơn hàng đã giao làm khách nợ thêm, mỗi lần thanh toán làm khách bớt nợ. Kế toán cần danh sách các khách **chưa cân bằng công nợ**: khách còn nợ (để gọi nhắc) và khách đã trả thừa, ví dụ đặt cọc trước khi giao hàng (để đối chiếu).\n\n### Yêu cầu\n- Tiền hàng của khách = tổng `SoLuong * DonGia` (bảng `ChiTietDonHang`) của mọi đơn có `TrangThai = 'Da giao'` của khách đó. Đơn ở trạng thái khác không tính.\n- Đã trả = tổng `SoTien` trong bảng `ThanhToan` của khách đó (khách chưa trả lần nào thì đã trả là 0).\n- Còn nợ = tiền hàng − đã trả. Số dương là khách còn nợ, số âm là khách trả thừa. Chỉ lấy khách có còn nợ **khác 0**.\n- In ra 3 cột theo thứ tự: `MaKH`, `TenKH`, `ConNo`.\n- Sắp xếp theo `ConNo` giảm dần; cùng số nợ thì theo `MaKH` tăng dần.\n\n### Gợi ý\nCách gọn: gộp các khoản phát sinh thành một bảng hai cột (`MaKH`, `SoTien`): tiền hàng ghi số dương, thanh toán ghi số âm. Đặt bảng gộp đó vào `FROM (...) AS ps` rồi `GROUP BY MaKH` và lấy tổng. Cẩn thận: nối thẳng `DonHang`, `ChiTietDonHang` và `ThanhToan` trong một phép JOIN sẽ nhân bản dòng và cộng sai.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaKH\tTenKH\tConNo\n3\tSieu thi Be Ngoan\t2100000.00\n8\tMo hinh Hai Phong\t1880000.00\n11\tBoard Game Cafe\t-2000000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 12,
+ "doKho": 5,
+ "maGoc": "SQL10-12",
+ "soSanh": "bang-thu-tu"
+}

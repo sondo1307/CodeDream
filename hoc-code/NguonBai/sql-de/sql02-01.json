@@ -1,0 +1,15 @@
+{
+  "id": "sql02-01",
+  "chuong": "sql-c02",
+  "thuTu": 1,
+  "tieuDe": "Thêm một thể loại mới",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": "SELECT MaTL, TenTL FROM TheLoai ORDER BY MaTL",
+  "deBai": "Thư viện vừa nhận một tủ truyện tranh và muốn mở thêm một thể loại mới cho tủ này.\n\n### Yêu cầu\nViết lệnh `INSERT` thêm vào bảng `TheLoai` một dòng: mã thể loại `MaTL` = **9**, tên thể loại `TenTL` = **'Truyen tranh'**.\n\nMáy chấm sẽ xem toàn bộ bảng `TheLoai` (sắp theo `MaTL`) sau khi chạy lệnh của em.\n\n### Gợi ý\nCú pháp: `INSERT INTO TenBang (cot1, cot2) VALUES (giatri1, giatri2);`. Chuỗi đặt trong dấu nháy đơn `' '`, số thì không cần.",
+  "ghiChu": "Bài khởi động, bám ví dụ đầu Buổi 4. MaTL 9 chưa có ở mọi bản (bản ẩn có 1..8). Lời giải sai đã thử: dùng MaTL 5 (nối tiếp bản công khai) -> sai ở thuvien, LỖI 1062 trùng khoá ở an1/an2/an3; đảo thứ tự giá trị VALUES('Truyen tranh', 9) không ghi cột -> lỗi ở mọi bản; tên sai chữ/khoảng trắng 'Truyen Tranh ' -> sai ở mọi bản (khoảng trắng cuối bị bắt vì NO PAD). Cách đúng khác đã thử: INSERT không ghi danh sách cột -> đúng. Bản ẩn chủ yếu bắt việc chép mã 5."
+}

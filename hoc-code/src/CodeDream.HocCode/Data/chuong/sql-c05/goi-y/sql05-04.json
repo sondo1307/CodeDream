@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Kết quả của em có bị **rỗng** không? Một cuốn sách **đang được mượn** (phiếu chưa trả) có bị em tính nhầm là \"chưa ai mượn\" không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Phần dễ sai là **cột đặt sau `IS NULL`**: phải là cột của bảng **bên phải** (`ChiTietMuon`), vì cột bảng trái luôn có giá trị. Cũng kiểm tra bảng nào đứng bên trái `LEFT JOIN`, và đừng dùng `NgayTra` (đó là chuyện trả sách, không phải chưa mượn). Thứ tự dòng theo `MaSach` cũng được chấm. Em xem lại nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "`IS NULL` sau `LEFT JOIN` chỉ có ý nghĩa trên cột có thể bị `NULL` do **không ghép được**. Ví dụ bảng `Lop` có L1, L2 và `HocSinh` chỉ có bạn lớp L1: sau `Lop LEFT JOIN HocSinh`, cột mã lớp của bảng `Lop` luôn có giá trị (L1, L2), còn cột của bảng `HocSinh` ở dòng L2 là `NULL`. Vậy lọc `NULL` trên cột của bảng nào mới tìm ra L2? Em áp dụng suy luận đó cho câu của em nhé?"
+  }
+]

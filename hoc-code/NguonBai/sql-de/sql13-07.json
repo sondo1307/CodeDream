@@ -1,0 +1,15 @@
+{
+  "id": "sql13-07",
+  "chuong": "sql-c13",
+  "thuTu": 7,
+  "tieuDe": "Khách hàng ngừng đặt hàng",
+  "doKho": 3,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Bộ phận chăm sóc khách hàng muốn gọi điện cho những khách đã lâu không mua: khách **từng có đơn** nhưng từ đầu năm 2025 đến nay **không có đơn nào**. Đơn bị huỷ không được coi là một lần mua.\n\n### Yêu cầu\n- Bỏ qua các đơn có `TrangThai = 'Da huy'`.\n- Lấy các khách có ít nhất một đơn (không huỷ) và **mọi** đơn (không huỷ) của khách đều đặt **trước ngày 2025-01-01**.\n- Với mỗi khách, in ngày đặt của đơn (không huỷ) gần nhất.\n- In ra: `MaKH`, `TenKH`, `DonGanNhat`.\n- Sắp xếp theo `DonGanNhat` giảm dần (khách mới \"ngủ\" gần đây lên trước), cùng ngày thì theo `MaKH` tăng dần.",
+  "ghiChu": "GROUP BY + HAVING MAX(NgayDat) < '2025-01-01' sau khi bỏ đơn huỷ (hoặc NOT EXISTS). Lời giải sai đã thử: không bỏ đơn huỷ (KH 5 công khai chỉ có đơn huỷ lọt vào; bắt ở cả 4 bản); lọc NgayDat < 2025 trong WHERE (thành 'mọi khách có đơn trước 2025'; bắt ở cả 4 bản); <= '2025-01-01' (bắt ở an1, an3 nhờ đơn ngày 2025-01-01)."
+}

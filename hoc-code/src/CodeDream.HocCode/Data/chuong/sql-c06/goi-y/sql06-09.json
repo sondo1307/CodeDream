@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới **khách hàng chưa có nhân viên phụ trách** (`MaNVPhuTrach` là NULL). Nếu cột đó có NULL, câu lệnh của em còn trả về được nhân viên nào không, hay ra bảng rỗng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là `NOT IN` với một truy vấn con mà cột trả về **có NULL**: so sánh với NULL không bao giờ ra đúng, nên cả điều kiện có thể không lọc ra dòng nào. Ngoài ra em có lỡ lọc theo `ChucVu` không? Đề nói lấy **mọi** nhân viên."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`NOT IN` thực chất là chuỗi phép so sánh `<>` nối bằng `AND`. Chỉ cần danh sách có một NULL, kết quả không còn là đúng mà thành NULL (không biết): `SELECT 3 NOT IN (1, 2), 3 NOT IN (1, 2, NULL);`\nCột đầu ra 1, cột sau ra NULL. Em thử xem danh sách trong câu con của em có thể chứa NULL không, và cách nào để tránh?"
+ }
+]

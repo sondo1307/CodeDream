@@ -1,0 +1,15 @@
+{
+  "id": "sql08-09",
+  "chuong": "sql-c08",
+  "thuTu": 9,
+  "tieuDe": "Tỉ lệ mô hình",
+  "doKho": 4,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Nhiều sản phẩm mô hình ghi **tỉ lệ thu nhỏ** ở cuối tên, ví dụ `Xe Honda Cub 1:12` (tên mô hình `Xe Honda Cub`, tỉ lệ `1:12`). Cửa hàng muốn tách hai phần này ra và xếp sản phẩm từ mô hình **to nhất** (1:12) đến **nhỏ nhất** (1:700).\n\nQuy ước: sản phẩm có tỉ lệ là sản phẩm mà tên chứa chuỗi `' 1:'` (dấu cách, số 1, dấu hai chấm). Khi đó tỉ lệ luôn là phần cuối tên, dạng `1:N` với N là số nguyên dương, và không có dấu hai chấm nào khác trong tên.\n\n### Yêu cầu\nChỉ xét các sản phẩm có tỉ lệ. In ra 3 cột theo thứ tự:\n\n- `MaSP`\n- tên mô hình = phần tên **trước** dấu cách đứng ngay trước tỉ lệ (gợi ý `TenMoHinh`)\n- tỉ lệ, ví dụ `1:12` (gợi ý `TiLe`)\n\nSắp xếp theo N (mẫu số của tỉ lệ) tăng dần **theo giá trị số** (1:12 trước 1:100); cùng N thì theo `MaSP` tăng dần.\n\n### Gợi ý\n`LOCATE(chuỗi_con, s)` trả về vị trí (tính từ 1) chỗ xuất hiện đầu tiên của chuỗi con, hoặc **0** nếu không có. Chuỗi chỉ gồm chữ số cộng với 0 sẽ thành số: `'100' + 0 = 100`.",
+  "ghiChu": "Lời giải sai đã thử: ORDER BY TiLe (so chuỗi, \"1:100\" < \"1:12\") → bắt ở bản công khai và mọi bản ẩn; LOCATE(' 1:', TenSP) >= 0 → lấy cả sản phẩm không có tỉ lệ (Bo lap rap..., Co ty phu...), bắt ở mọi bản (với các dòng đó LEFT(...,-1) ra chuỗi rỗng); LOCATE('1', TenSP) → cắt sai ở \"Truc thang UH-1 1:72\" (công khai MB03) và \"Porsche 911\" (an2); LEFT(TenSP, LOCATE(...)) (quên -1) → thừa dấu cách cuối nhưng máy chấm rstrip ô nên KHÔNG bắt được — chấp nhận được vì kết quả hiển thị như nhau; quên tiêu chí phụ MaSP → an1/an2/an3 bắt (nhiều SP cùng tỉ lệ). Cách đúng khác: CAST(SUBSTRING_INDEX(TenSP,':',-1) AS UNSIGNED), SUBSTRING_INDEX(TenSP, ' ', -1) cho TiLe. Người duyệt thử thêm: TiLe = RIGHT(TenSP,4) → mọi bản bắt; sắp N giảm dần → mọi bản bắt; LIKE '%1:%' + SUBSTRING_INDEX + sắp theo độ dài rồi chuỗi (cách đúng khác) → DUNG."
+}

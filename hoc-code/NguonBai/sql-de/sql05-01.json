@@ -1,0 +1,15 @@
+{
+  "id": "sql05-01",
+  "chuong": "sql-c05",
+  "thuTu": 1,
+  "tieuDe": "Mọi độc giả và phiếu mượn",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Cô thủ thư muốn in **danh sách tất cả độc giả** kèm các phiếu mượn của từng người. Nếu dùng INNER JOIN, những bạn chưa mượn lần nào sẽ biến mất khỏi danh sách — cô không muốn vậy.\n\n### Yêu cầu\n- Liệt kê **mọi** độc giả trong bảng `DocGia`, mỗi phiếu mượn của độc giả đó là một dòng.\n- Độc giả chưa có phiếu mượn nào vẫn phải xuất hiện (đúng một dòng), cột mã phiếu để `NULL`.\n- In ra 3 cột theo thứ tự: `MaDG`, `HoTen`, `MaPhieu`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng `LEFT JOIN` với `DocGia` là bảng bên trái (viết trước `LEFT JOIN`).",
+  "ghiChu": "Giáo án B7 luyện tập câu 1 (thêm MaDG để phân biệt 2 'Nguyen Van An' ở bản ẩn). Kết quả: công khai 5 dòng (DG4 NULL), an1 79, an2 122, an3 203. Lời giải sai đã thử: (a) INNER JOIN — sai ở mọi bản (mất DG4 công khai, 9/12/23 độc giả 0 phiếu ở bản ẩn); (b) PhieuMuon LEFT JOIN DocGia (nhầm bảng trái) — sai mọi bản; (c) ON dg.MaDG = pm.MaPhieu (nối nhầm cột) — sai mọi bản."
+}

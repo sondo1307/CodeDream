@@ -1,0 +1,15 @@
+{
+  "id": "sql02-10",
+  "chuong": "sql-c02",
+  "thuTu": 10,
+  "tieuDe": "Lập danh sách sách sắp hết rồi nhập thêm",
+  "doKho": 5,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": "SELECT 'SachSapHet' AS Bang, MaSach, TenSach, SoLuong FROM SachSapHet UNION ALL SELECT 'Sach', MaSach, TenSach, SoLuong FROM Sach UNION ALL SELECT 'KhoaChinh', LOWER(k.COLUMN_NAME), NULL, NULL FROM information_schema.KEY_COLUMN_USAGE k WHERE k.TABLE_SCHEMA = DATABASE() AND LOWER(k.TABLE_NAME) = 'sachsaphet' AND k.CONSTRAINT_NAME = 'PRIMARY'",
+  "deBai": "Thủ thư muốn giữ lại danh sách các đầu sách **sắp hết** trước khi nhập thêm hàng, để cuối tháng báo cáo với nhà trường. Sách sắp hết là sách có `SoLuong` **dưới 5**, hoặc chưa rõ số lượng (`SoLuong` là NULL).\n\n### Yêu cầu\nEm làm lần lượt ba việc:\n\n- Tạo bảng mới **`SachSapHet`** (đặt đúng tên này) có đúng ba cột theo thứ tự: `MaSach VARCHAR(10)` là khoá chính, `TenSach VARCHAR(200)`, `SoLuong INT`.\n- Dùng **`INSERT ... SELECT`** chép từ bảng `Sach` sang `SachSapHet` mọi sách sắp hết, với `SoLuong` là **số lượng hiện có trước khi nhập thêm** (sách chưa rõ số lượng thì chép NULL).\n- Nhập thêm hàng trong bảng `Sach`: mỗi sách sắp hết có số lượng được **cộng thêm 10**; riêng sách chưa rõ số lượng (NULL) thì đặt `SoLuong` = **10**. Sách khác giữ nguyên.\n\nMáy chấm sẽ xem toàn bộ bảng `SachSapHet` (kể cả khoá chính của nó) và cột `MaSach`, `TenSach`, `SoLuong` của toàn bộ bảng `Sach` sau khi chạy lệnh của em (thứ tự dòng không quan trọng).",
+  "ghiChu": "Bài tổng hợp: CREATE TABLE (chương 1) + INSERT ... SELECT + 2 UPDATE, bẫy thứ tự lệnh và NULL + 10. kiemTra gộp 2 bảng bằng UNION ALL, soSanh 'bang'; không phụ thuộc độ dài VARCHAR hay tên ràng buộc. Lời giải sai đã thử: UPDATE trước rồi mới INSERT...SELECT -> sai cả 4 (SachSapHet rỗng/sai); SoLuong = SoLuong + 10 cho cả NULL -> đúng ở thuvien (không có NULL) nhưng sai an1/an2/an3; quên sách NULL -> đúng thuvien, sai 3 bản ẩn; dùng <= 5 -> sai cả 4. Cách đúng khác đã thử: đặt NULL = 0 trước rồi +10; tạo bảng với PRIMARY KEY ở cuối và VARCHAR(255); UPDATE dựa trên WHERE MaSach IN (SELECT ... FROM SachSapHet) -> đều đúng. Lưu ý: tên bảng/cột SachSapHet phải đúng như đề vì câu kiểm tra đọc theo tên. [Duyệt] Thêm vào kiemTra một phần UNION ALL đọc khoá chính của SachSapHet từ information_schema.KEY_COLUMN_USAGE (CONSTRAINT_NAME = 'PRIMARY', không phụ thuộc tên ràng buộc): trước đó CREATE TABLE ... AS SELECT (không khoá chính, không dùng INSERT ... SELECT) vẫn được chấm đúng. Bỏ phần Gợi ý vì nó chỉ thẳng hai bẫy (thứ tự lệnh, NULL + 10) của bài 5 sao. Thêm lời sai đã thử: CTAS -> sai cả 4; bảng không khoá chính -> sai cả 4; đặt NULL = 0 trước rồi mới INSERT ... SELECT -> đúng thuvien, sai 3 bản ẩn. Cách đúng khác đã thử: VARCHAR(20)/VARCHAR(255), INTEGER, CONSTRAINT pk_ssh PRIMARY KEY (MaSach), <= 4, IFNULL(SoLuong,0)+10 với IN (SELECT ... FROM SachSapHet); viết toàn chữ thường + COALESCE -> đều đúng. Lưu ý: máy chủ thử có lower_case_table_names = 2; nếu máy chấm thật chạy Linux với giá trị 0 thì học sinh đặt tên bảng khác hoa/thường (sachsaphet) sẽ bị lỗi ở câu kiểm tra."
+}

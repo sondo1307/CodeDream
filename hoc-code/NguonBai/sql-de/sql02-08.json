@@ -1,0 +1,15 @@
+{
+  "id": "sql02-08",
+  "chuong": "sql-c02",
+  "thuTu": 8,
+  "tieuDe": "Thanh lý một đầu sách",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": "SELECT (SELECT COUNT(*) FROM Sach) AS SoSach, (SELECT COUNT(*) FROM Sach WHERE MaSach = 'S05') AS ConS05, (SELECT COUNT(*) FROM ChiTietMuon) AS SoChiTiet, (SELECT COUNT(*) FROM ChiTietMuon WHERE MaSach = 'S05') AS ChiTietS05, (SELECT COUNT(*) FROM PhieuMuon) AS SoPhieu, (SELECT COUNT(*) FROM TheLoai) AS SoTheLoai",
+  "deBai": "Cuốn sách mã **'S05'** đã rách nát, thư viện quyết định xoá hẳn đầu sách này khỏi CSDL, kể cả lịch sử mượn của nó.\n\n### Yêu cầu\nXoá sách có `MaSach` = **'S05'** khỏi bảng `Sach`, cùng mọi dòng của sách này trong bảng `ChiTietMuon`. Lưu ý: `ChiTietMuon.MaSach` là khoá ngoại tham chiếu `Sach(MaSach)` với cơ chế mặc định RESTRICT, nên em cần nghĩ xem phải xoá bảng nào trước.\n\nChỉ xoá đúng những gì liên quan đến S05: các sách khác, các dòng chi tiết của sách khác và **mọi phiếu mượn** (bảng `PhieuMuon`) phải giữ nguyên, kể cả phiếu chỉ còn lại không cuốn nào.\n\nMáy chấm sẽ đếm số dòng của `Sach`, `ChiTietMuon`, `PhieuMuon`, `TheLoai` và kiểm tra S05 đã biến mất sau khi chạy lệnh của em.",
+  "ghiChu": "Xoá con -> cha (RESTRICT, lỗi 1451). Đề dùng mã cụ thể S05 (có ở mọi bản, bản ẩn S05 nằm trong 9/9/36 dòng ChiTietMuon) để tránh phải dùng truy vấn con (chương 6). Lời giải sai đã thử: xoá Sach trước -> LỖI 1451 ở mọi bản; chỉ xoá ChiTietMuon -> sai cả 4; DELETE FROM ChiTietMuon không WHERE -> sai cả 4; chép cứng xoá chi tiết theo MaPhieu 101, 104 (các phiếu chứa S05 ở bản công khai) -> sai ở thuvien (xoá thừa S01, S07) và LỖI 1451 ở 3 bản ẩn. [Duyệt] Bỏ câu chỉ sẵn thứ tự xoá và phần Gợi ý (doKho 3, thứ tự con trước cha là điểm chính của bài). Thêm lời sai đã thử: SET FOREIGN_KEY_CHECKS = 0 rồi xoá Sach -> sai cả 4 (ChiTietS05 còn); xoá thêm phiếu 101 -> LỖI 1451 ở thuvien/an1."
+}

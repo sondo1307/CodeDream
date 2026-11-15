@@ -1,0 +1,20 @@
+{
+ "id": "sql13-14",
+ "tieuDe": "Nhân viên bán giỏi nhất mỗi văn phòng",
+ "moTaNgan": "Cuối năm, mỗi văn phòng bầu \"Nhân viên bán hàng xuất sắc\": người có doanh số cao nhất văn phòng. Nếu nhiều …",
+ "nhomTuoi": "",
+ "deBai": "Cuối năm, mỗi văn phòng bầu \"Nhân viên bán hàng xuất sắc\": người có **doanh số cao nhất văn phòng**. Nếu nhiều người đồng hạng thì cùng được khen.\n\n### Yêu cầu\n- Doanh số của một nhân viên = tổng `SoLuong * DonGia` của các đơn `TrangThai = 'Da giao'` của **những khách hàng do nhân viên đó phụ trách** (`KhachHang.MaNVPhuTrach`).\n- Chỉ xét nhân viên có doanh số (có ít nhất một đơn đã giao). Văn phòng không có nhân viên nào có doanh số thì không xuất hiện.\n- Với mỗi văn phòng, lấy **tất cả** nhân viên có doanh số bằng doanh số cao nhất **của văn phòng đó**.\n- In ra: `MaVP`, `MaNV`, `HoTen`, `DoanhSo`.\n- Sắp xếp theo `MaVP` tăng dần, rồi `MaNV` tăng dần.\n\n### Gợi ý\nChưa dùng CTE hay hàm cửa sổ: hãy tạo bảng dẫn xuất \"doanh số từng nhân viên\" rồi so mỗi dòng với `MAX` của bảng dẫn xuất đó trong cùng văn phòng (truy vấn con tương quan).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaVP\tMaNV\tHoTen\tDoanhSo\nHCM\t1008\tBui Van Long\t17300000.00\nHN\t1006\tVu Duc Anh\t6440000.00\nSG\t1010\tDang Minh Tuan\t6090000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 14,
+ "doKho": 5,
+ "maGoc": "SQL13-14",
+ "soSanh": "bang-thu-tu"
+}

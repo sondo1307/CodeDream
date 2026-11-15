@@ -1,0 +1,20 @@
+{
+ "id": "sql14-09",
+ "tieuDe": "Cấp bậc trong sơ đồ tổ chức",
+ "moTaNgan": "Cột MaQuanLy của bảng NhanVien cho biết sếp trực tiếp của mỗi người, tạo thành một cây quản lý: Giám đốc ở …",
+ "nhomTuoi": "",
+ "deBai": "Cột `MaQuanLy` của bảng `NhanVien` cho biết sếp trực tiếp của mỗi người, tạo thành một **cây quản lý**: Giám đốc ở gốc (`MaQuanLy` là NULL), dưới là các phó giám đốc, rồi trưởng phòng, ... Số tầng của cây có thể thay đổi, nên em không nên viết cố định bao nhiêu lần SELF JOIN mà hãy dùng **CTE đệ quy**.\n\n### Yêu cầu\nTính `Cap` (cấp bậc) của **mọi** nhân viên: người có `MaQuanLy` là NULL có cấp 1; người khác có cấp = cấp của sếp trực tiếp + 1.\n\nIn ra 4 cột theo thứ tự: `MaNV`, `HoTen`, `ChucVu`, `Cap`.\n\nSắp xếp theo `Cap` tăng dần, cùng cấp thì theo `MaNV` tăng dần.\n\nLưu ý: cấp bậc tính theo **cây quản lý**, không theo tên chức vụ (hai người cùng chức vụ vẫn có thể khác cấp).\n\n### Gợi ý\n```sql\nWITH RECURSIVE CapBac AS (\n    SELECT ..., 1 AS Cap FROM NhanVien WHERE MaQuanLy IS NULL   -- điểm xuất phát\n    UNION ALL\n    SELECT ..., cb.Cap + 1 FROM NhanVien nv JOIN CapBac cb ON ... -- đi xuống một tầng\n)\n```",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaNV\tHoTen\tChucVu\tCap\n1001\tNguyen Van Hung\tGiam doc\t1\n1002\tTran Thi Lan\tPho giam doc kinh doanh\t2\n1003\tLe Van Minh\tPho giam doc tai chinh\t2\n1004\tPham Quoc Bao\tTruong phong kinh doanh\t3\n1005\tHoang Thi Mai\tTruong phong kinh doanh\t3\n1010\tDang Minh Tuan\tNhan vien kinh doanh\t3\n1011\tLy Thi Kim\tKe toan\t3\n1006\tVu Duc Anh\tNhan vien kinh doanh\t4\n1007\tDo Thi Thu\tNhan vien kinh doanh\t4\n1008\tBui Van Long\tNhan vien kinh doanh\t4\n1009\tNgo Thi Hoa\tNhan vien kinh doanh\t4"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 4,
+ "maGoc": "SQL14-09",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "sql09-09",
+ "tieuDe": "Đơn đặt vào cuối tuần",
+ "moTaNgan": "Cửa hàng muốn biết khách có hay đặt hàng vào cuối tuần không để bố trí người trực.",
+ "nhomTuoi": "",
+ "deBai": "Cửa hàng muốn biết khách có hay đặt hàng vào **cuối tuần** không để bố trí người trực.\n\n### Yêu cầu\n- Lấy các đơn hàng có `NgayDat` rơi vào **thứ Bảy** hoặc **Chủ nhật**.\n- In ra 3 cột: `MaDH`, `NgayDat`, tên thứ: `'Thu bay'` hoặc `'Chu nhat'` (viết đúng như vậy).\n- Sắp xếp theo `MaDH` tăng dần.\n\n### Gợi ý\n`DAYOFWEEK(ngày)` trả về số thứ tự trong tuần theo kiểu Mỹ: **1 = Chủ nhật**, 2 = thứ Hai, ..., **7 = thứ Bảy**. Đừng nhầm với cách gọi \"thứ 2 … thứ 7\" của mình.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaDH\tNgayDat\tThu\n104\t2023-12-30\tThu bay\n108\t2024-12-15\tChu nhat\n109\t2025-03-08\tThu bay\n110\t2025-07-19\tThu bay\n112\t2025-11-15\tThu bay"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 3,
+ "maGoc": "SQL09-09",
+ "soSanh": "bang-thu-tu"
+}

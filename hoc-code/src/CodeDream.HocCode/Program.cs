@@ -10,7 +10,8 @@ using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddHttpClient("ai", c => c.Timeout = TimeSpan.FromSeconds(30));
+// Mỗi lượt gọi tối đa 15s: model quá tải thì còn đủ thời gian lùi xuống model khác trong hạn 40s của cả câu.
+builder.Services.AddHttpClient("ai", c => c.Timeout = TimeSpan.FromSeconds(15));
 builder.Services.AddSingleton(TimeProvider.System);
 // Điền API key vào file này (tạo sẵn với ô trống ở lần chạy đầu). Sửa xong thì khởi động lại server.
 builder.Services.AddSingleton(ApiKeyFile.DocHoacTao(Path.Combine(builder.Environment.ContentRootPath, ApiKeyFile.TenFile)));
@@ -25,6 +26,10 @@ builder.Services.AddSingleton<PhienStore>();
 builder.Services.AddSingleton<ThongKeToken>();
 builder.Services.AddSingleton<TroGiangService>();
 builder.Services.Configure<ChayCodeOptions>(builder.Configuration.GetSection("ChayCode"));
+// Máy chấm SQL: MySQL riêng do web tự bật (hoặc MySQL có sẵn theo Sql:ChuoiKetNoiQuanTri).
+builder.Services.Configure<SqlOptions>(builder.Configuration.GetSection("Sql"));
+builder.Services.AddSingleton<MaySql>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<MaySql>());
 builder.Services.AddSingleton<BoChayCode>();
 builder.Services.AddSingleton<ChamBai>();
 
@@ -171,17 +176,27 @@ api.MapGet("/thong-ke", (ThongKeToken t) => t.Xem());
 
 api.MapGet("/ngon-ngu", (BoChayCode b) => b.DanhSach());
 
+api.MapGet("/sql/csdl", (MaySql sql) => new { sanSang = sql.SanSang, lyDo = sql.LyDo, csdl = sql.DanhSachCongKhai() });
+// Cấu trúc + dữ liệu một CSDL công khai của bài SQL (hiện trong đề và gợi ý tên bảng/cột). CSDL ẩn (_an) không xem được.
+api.MapGet("/sql/csdl/{ten}", async (string ten, MaySql sql, HttpContext ctx) =>
+{
+    try { return Results.Ok(await sql.CauTrucAsync(ten, ctx.RequestAborted)); }
+    catch (ArgumentException e) { return Results.NotFound(new { loi = e.Message }); }
+    catch (InvalidOperationException e) { return Results.Json(new { loi = e.Message }, statusCode: 503); }
+});
+
 api.MapHoiDap();
 
 // Chạy code trên chính máy này: chỉ nhận request từ localhost (không phải sandbox).
 // Chạy/nộp code: có hộp cách ly thì mọi người đã đăng nhập đều dùng được (code chạy trong hộp, không đụng máy chủ);
 // không có hộp thì chỉ cho chính máy chủ (code chạy thẳng trên máy).
-static bool DuocChayCode(HttpContext ctx, BoChayCode b) =>
-    b.CoCachLy || (ctx.Connection.RemoteIpAddress is { } ip && System.Net.IPAddress.IsLoopback(ip));
+// SQL luôn chạy trong MySQL với tài khoản tạm chỉ thấy một CSDL, nên ai đã vào web cũng chạy được.
+static bool DuocChayCode(HttpContext ctx, BoChayCode b, string ngonNgu = "") =>
+    ngonNgu == "sql" || b.CoCachLy || (ctx.Connection.RemoteIpAddress is { } ip && System.Net.IPAddress.IsLoopback(ip));
 
 api.MapPost("/chay", async (YeuCauChay yc, HttpContext ctx, BoChayCode b) =>
 {
-    if (!DuocChayCode(ctx, b))
+    if (!DuocChayCode(ctx, b, yc.NgonNgu))
         return Results.Json(new { loi = "Chỉ chạy code được khi mở web trên chính máy chủ (máy chủ chưa bật hộp cách ly)." }, statusCode: 403);
     try
     {
@@ -203,7 +218,7 @@ api.MapGet("/bai-nop/{baiId}", (string baiId, HttpContext ctx, CodeDream.HocCode
 
 api.MapPost("/nop", async (YeuCauNop yc, HttpContext ctx, ChamBai cham, BoChayCode b, CodeDream.HocCode.TienDo.BaiNopStore nop) =>
 {
-    if (!DuocChayCode(ctx, b))
+    if (!DuocChayCode(ctx, b, yc.NgonNgu))
         return Results.Json(new { loi = "Chỉ chấm bài được khi mở web trên chính máy chủ (máy chủ chưa bật hộp cách ly)." }, statusCode: 403);
     try
     {

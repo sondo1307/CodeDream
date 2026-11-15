@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tưởng tượng thêm một phòng mà **không ghi loại phòng** (MaLoai trống). Đề nói không được có phòng như vậy, vậy bảng của em có chặn được không? Và bảng nào của em đang giữ khoá ngoại: `Phong` hay `LoaiPhong`?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là cột **`Phong.MaLoai`**: nó phải vừa là khoá ngoại tham chiếu `LoaiPhong(MaLoai)`, vừa **không được NULL** (tham gia toàn bộ). Quên một trong hai, hoặc đặt khoá ngoại ở phía 1 (`LoaiPhong`), đều sai. Em soát lại: cột `Tang` có đang vô tình bị NOT NULL không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`NOT NULL` trên cột khoá ngoại nghĩa là tham gia **toàn bộ**; cho phép NULL là tham gia **bán phần**. Ví dụ sinh viên có thể chưa chọn đề tài: `CREATE TABLE SinhVien (MaSV INT PRIMARY KEY, MaDT INT, FOREIGN KEY (MaDT) REFERENCES DeTai(MaDT));`\nỞ đây `MaDT` được NULL vì tham gia bán phần, và `DeTai` phải có trước. Phòng của đề thuộc kiểu tham gia nào? Em đối chiếu từng cột của mình với bảng yêu cầu chưa?"
+ }
+]

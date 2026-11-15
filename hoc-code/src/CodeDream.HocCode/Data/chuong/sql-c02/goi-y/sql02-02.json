@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Máy chấm kiểm tra riêng ô nào **thật sự là NULL**. Em tự hỏi: với bạn chưa xếp lớp, ô `Lop` của em đang là giá trị trống thật, hay là chuỗi chữ \"NULL\", hay là chuỗi rỗng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là cách ghi **ô trống** ở dòng thứ hai: đặt `NULL` trong dấu nháy biến nó thành chuỗi chữ \"NULL\", còn `''` là chuỗi rỗng, cả hai đều không phải NULL. Em cũng soát lại mã, họ tên, lớp, email của bạn thứ nhất xem có gõ sai chữ nào không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ba thứ khác nhau: `NULL` (không nháy) là **chưa có giá trị**; `'NULL'` là chuỗi 4 chữ cái; `''` là chuỗi rỗng. Cột không có trong danh sách cột cũng nhận NULL (nếu không có mặc định): `INSERT INTO SanPham (MaSP, TenSP) VALUES (5, 'But chi'); -- GhiChu nhận NULL`\nEm kiểm tra hai ô trống của bạn thứ hai đang là loại nào trong ba loại trên?"
+ }
+]

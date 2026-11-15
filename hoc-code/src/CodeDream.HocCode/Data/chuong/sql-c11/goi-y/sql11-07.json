@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới cột `MaHS` trong bảng điểm: nó vừa là **một phần khoá chính** vừa là **khoá ngoại**. Kết quả của em có cột đó không? Và có dòng nào là cột khoá chính thuần (không tham chiếu bảng nào) lọt vào không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **điều kiện lọc và điều kiện nối**: chỉ dòng có bảng tham chiếu khác NULL mới là khoá ngoại; khi nối hai bảng `information_schema` phải khớp đủ schema, **tên bảng** và tên cột, thiếu một cái là nhân dòng. Chỗ thứ ba là nghĩa của `IS_NULLABLE` ('NO' mới là toàn bộ). Em kiểm tra lại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Nối hai bảng mô tả cột phải khớp mọi phần định danh. Ví dụ ghép lương với nhân viên theo cả mã chi nhánh lẫn mã nhân viên: `SELECT n.MaNV, l.Luong FROM NhanVien n JOIN BangLuong l ON l.MaCN = n.MaCN AND l.MaNV = n.MaNV WHERE l.Luong IS NOT NULL;`\nEm xem điều kiện nối của em đã đủ chưa, và có sắp theo `Bang` rồi `Cot` chưa?"
+ }
+]

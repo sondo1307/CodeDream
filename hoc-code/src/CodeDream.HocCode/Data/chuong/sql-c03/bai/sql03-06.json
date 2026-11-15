@@ -1,0 +1,20 @@
+{
+ "id": "sql03-06",
+ "tieuDe": "Danh sách tác giả",
+ "moTaNgan": "Thư viện muốn làm bảng tên các tác giả có sách trong kho. Một tác giả có thể viết nhiều cuốn, nhưng trong d…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện muốn làm bảng tên các tác giả có sách trong kho. Một tác giả có thể viết nhiều cuốn, nhưng trong danh sách mỗi tác giả chỉ được xuất hiện **một lần**.\n\n### Yêu cầu\nIn ra **một cột** `TacGia` gồm các tác giả khác nhau trong bảng `Sach`. Sách chưa rõ tác giả (`TacGia` là NULL) thì **không** đưa vào danh sách.\n\nThứ tự dòng không quan trọng.\n\n### Gợi ý\nTừ khoá `DISTINCT` đặt ngay sau `SELECT` sẽ loại bỏ các dòng kết quả trùng nhau. Kết hợp thêm điều kiện lọc NULL đúng cách.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "TacGia\nTo Hoai\nNgo Thua An\nStephen Hawking\nFujiko F. Fujio\nLe Van Huu\nSaint-Exupery"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 2,
+ "maGoc": "SQL03-06",
+ "soSanh": "bang"
+}

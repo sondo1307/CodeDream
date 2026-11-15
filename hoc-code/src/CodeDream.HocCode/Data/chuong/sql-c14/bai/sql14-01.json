@@ -1,0 +1,20 @@
+{
+ "id": "sql14-01",
+ "tieuDe": "Đánh số thứ tự sách theo giá",
+ "moTaNgan": "Thủ thư muốn in bảng giá sách có cột số thứ tự 1, 2, 3, ... từ cuốn đắt nhất đến cuốn rẻ nhất. Thay vì đếm …",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư muốn in bảng giá sách có cột **số thứ tự** 1, 2, 3, ... từ cuốn đắt nhất đến cuốn rẻ nhất. Thay vì đếm tay, em dùng **hàm cửa sổ** `ROW_NUMBER()`.\n\n### Yêu cầu\nChỉ xét các sách **đã có giá** (`Gia` khác NULL). Đánh số thứ tự theo `Gia` giảm dần; hai sách **cùng giá** thì cuốn có `MaSach` nhỏ hơn (so như chuỗi) đứng trước và nhận số nhỏ hơn.\n\nIn ra 4 cột theo thứ tự: `STT`, `MaSach`, `TenSach`, `Gia`.\n\nSắp xếp theo `STT` tăng dần.\n\n### Gợi ý\n```sql\nROW_NUMBER() OVER (ORDER BY ... DESC, ...) AS STT\n```\nMỗi dòng nhận một số khác nhau, kể cả khi giá bằng nhau, nên cần tiêu chí phụ trong `OVER (ORDER BY ...)`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "STT\tMaSach\tTenSach\tGia\n1\tS03\tVu tru trong vo hat de\t150000.00\n2\tS04\tLuoc su thoi gian\t135000.00\n3\tS02\tTay Du Ky\t120000.00\n4\tS06\tDai Viet su ky\t90000.00\n5\tS07\tHoang tu be\t55000.00\n6\tS01\tDe Men phieu luu ky\t45000.00\n7\tS05\tDoraemon tap 1\t18000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "SQL14-01",
+ "soSanh": "bang-thu-tu"
+}

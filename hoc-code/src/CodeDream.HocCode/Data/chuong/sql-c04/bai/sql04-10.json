@@ -1,0 +1,20 @@
+{
+ "id": "sql04-10",
+ "tieuDe": "Thành tiền từng dòng đơn hàng",
+ "moTaNgan": "Kế toán cần đối chiếu các đơn đã giao trong năm 2025: mỗi sản phẩm trong đơn bán bao nhiêu cái, giá bao nhi…",
+ "nhomTuoi": "",
+ "deBai": "Kế toán cần đối chiếu các đơn **đã giao** trong năm 2025: mỗi sản phẩm trong đơn bán bao nhiêu cái, giá bao nhiêu và thành tiền bao nhiêu.\n\n### Yêu cầu\n- Nối `DonHang`, `ChiTietDonHang`, `SanPham`.\n- Chỉ lấy đơn có `TrangThai = 'Da giao'` và `NgayDat` từ `'2025-01-01'` trở đi.\n- In ra 5 cột theo thứ tự: `MaDH`, `TenSP`, `SoLuong`, `DonGia`, `ThanhTien` với `ThanhTien = SoLuong * DonGia`.\n- **Chú ý:** giá bán thực tế của từng dòng là `ChiTietDonHang.DonGia` (có thể đã giảm giá), **không phải** `SanPham.GiaBan`.\n- Sắp xếp theo `MaDH` tăng dần; cùng đơn thì theo `ThanhTien` giảm dần (dòng nhiều tiền nhất lên trước); cùng thành tiền thì theo `MaSP` tăng dần (cột `MaSP` không cần in ra).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaDH\tTenSP\tSoLuong\tDonGia\tThanhTien\n109\tCo ty phu Viet Nam\t8\t150000.00\t1200000.00\n109\tMa soi phien ban Viet\t8\t85000.00\t680000.00\n110\tXe Honda Cub 1:12\t10\t290000.00\t2900000.00\n110\tTau Titanic 1:700\t5\t440000.00\t2200000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 10,
+ "doKho": 3,
+ "maGoc": "SQL04-10",
+ "soSanh": "bang-thu-tu"
+}

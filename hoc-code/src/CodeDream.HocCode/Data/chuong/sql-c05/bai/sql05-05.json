@@ -1,0 +1,20 @@
+{
+ "id": "sql05-05",
+ "tieuDe": "Thể loại và sách (RIGHT JOIN)",
+ "moTaNgan": "Thủ thư muốn xem mọi thể loại kèm các cuốn sách thuộc thể loại đó. Thể loại mới mở, chưa có cuốn sách nào, …",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư muốn xem **mọi thể loại** kèm các cuốn sách thuộc thể loại đó. Thể loại mới mở, chưa có cuốn sách nào, vẫn phải hiện ra để thư viện biết cần bổ sung.\n\nBài này để em luyện **RIGHT JOIN**: hãy viết `FROM Sach ... RIGHT JOIN TheLoai ...` (máy chấm chỉ so kết quả, nên viết bằng `LEFT JOIN` đổi chỗ hai bảng cũng được chấm đúng — hãy thử cả hai cách để thấy chúng tương đương).\n\n### Yêu cầu\n- Mỗi cặp (thể loại, sách thuộc thể loại đó) là một dòng.\n- Thể loại chưa có sách nào vẫn xuất hiện đúng một dòng, hai cột của sách là `NULL`.\n- Sách chưa được phân loại (`MaTL` là NULL) **không** xuất hiện.\n- In ra 4 cột theo thứ tự: `MaTL`, `TenTL`, `MaSach`, `TenSach`.\n- Thứ tự dòng không quan trọng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaTL\tTenTL\tMaSach\tTenSach\n1\tVan hoc\tS01\tDe Men phieu luu ky\n1\tVan hoc\tS02\tTay Du Ky\n1\tVan hoc\tS07\tHoang tu be\n2\tKhoa hoc\tS03\tVu tru trong vo hat de\n2\tKhoa hoc\tS04\tLuoc su thoi gian\n3\tThieu nhi\tS05\tDoraemon tap 1\n4\tLich su\tS06\tDai Viet su ky"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 2,
+ "maGoc": "SQL05-05",
+ "soSanh": "bang"
+}

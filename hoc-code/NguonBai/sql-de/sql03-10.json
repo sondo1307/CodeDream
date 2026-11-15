@@ -1,0 +1,15 @@
+{
+  "id": "sql03-10",
+  "chuong": "sql-c03",
+  "thuTu": 10,
+  "tieuDe": "Không phải sách thiếu nhi",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Phòng đọc dành cho học sinh lớp 12 chỉ trưng bày sách **không thuộc** thể loại Thiếu nhi (`MaTL = 3`). Lưu ý: có thể có sách **chưa được phân loại** (`MaTL` là NULL) — những cuốn này chắc chắn không phải sách thiếu nhi nên **cũng phải được đưa vào** danh sách.\n\n### Yêu cầu\nIn ra các sách không thuộc thể loại 3, kể cả sách có `MaTL` là NULL, gồm 3 cột theo thứ tự: `MaSach`, `TenSach`, `MaTL`.\n\nThứ tự dòng không quan trọng.\n\n### Gợi ý\nThử nghĩ: với một sách có `MaTL` là NULL thì `MaTL <> 3` cho ra đúng, sai hay \"không biết\"? `WHERE` chỉ giữ dòng có điều kiện **đúng**.",
+  "ghiChu": "Câu 7 phần Luyện tập A, nâng thành bài NULL trong điều kiện phủ định. Ví dụ công khai không có MaTL NULL nên lỗi \"chỉ MaTL <> 3\" chỉ bị bắt ở bản ẩn an2, an3 (mỗi bản 1 sách MaTL NULL). Lời giải sai đã thử: (1) chỉ MaTL <> 3 → bị bắt ở: thuvien_an2, thuvien_an3; (2) NOT (MaTL = 3) → bị bắt ở: thuvien_an2, thuvien_an3; (3) MaTL = 3 (ngược đề) → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3. Người duyệt thử thêm: MaTL <> 3 OR MaTL = NULL → an2, an3; MaTL < 3 OR MaTL IS NULL → mọi bản; MaTL > 3 OR MaTL < 3 → an2, an3."
+}

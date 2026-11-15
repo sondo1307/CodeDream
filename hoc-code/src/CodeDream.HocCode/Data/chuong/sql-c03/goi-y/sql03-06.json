@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em kiểm tra xem: một tác giả viết **2 cuốn** thì trong kết quả của em có bị in 2 lần không? Còn sách **chưa rõ tác giả** (`TacGia` là NULL) — dữ liệu chấm có thể có — có lọt vào danh sách không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ hay sai: thiếu `DISTINCT` (tên trùng lặp), và **điều kiện bỏ NULL** trong WHERE. Viết `<> NULL` trông có vẻ đúng nhưng luôn cho \"không biết\", nên kết quả sẽ rỗng. Ngoài ra kết quả chỉ được có **một cột**. Em xem lại từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`DISTINCT` xét **cả dòng**: chỉ khi mọi cột giống nhau mới gộp. Ví dụ liệt kê các cặp (lớp, giới tính) khác nhau: `SELECT DISTINCT MaLop, GioiTinh FROM HocSinh;`\nNếu thêm cột thì dòng có thể lại \"khác nhau\". Còn `<> NULL` luôn là \"không biết\", khác hẳn `IS NOT NULL`. Em kiểm tra số cột và điều kiện lọc của em?"
+ }
+]

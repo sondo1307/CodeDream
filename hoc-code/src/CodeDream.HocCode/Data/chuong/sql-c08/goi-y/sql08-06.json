@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự đổi tay số `0987 000 002`: kết quả của em có đúng là `+84987000002` không, hay còn dấu cách ở giữa, hay ra `+840...`? Còn học sinh **không có** số điện thoại thì có đang lọt vào kết quả không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **bước cắt bỏ số 0 đầu**: SQL đánh số ký tự từ 1, nên cắt từ vị trí 1 là giữ nguyên chuỗi. Thay mọi chữ `'0'` cũng sai vì số 0 ở giữa bị đổi theo. Em cũng soát lại `WHERE` đã loại dòng NULL và đã bỏ **mọi** dấu cách (không chỉ hai đầu) chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`SUBSTRING(s, k)` lấy từ ký tự thứ `k` (đếm từ 1) đến hết; `REPLACE(s, a, b)` thay **mọi** chỗ có `a` bằng `b`. Ví dụ: `SELECT SUBSTRING('ABCDE', 3); -- 'CDE' SELECT REPLACE('a-b-c', '-', ''); -- 'abc'`\nEm thử chạy riêng từng hàm của em trên một số điện thoại có dấu cách để xem kết quả từng bước có đúng ý không."
+ }
+]

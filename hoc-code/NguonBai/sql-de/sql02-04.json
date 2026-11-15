@@ -1,0 +1,15 @@
+{
+  "id": "sql02-04",
+  "chuong": "sql-c02",
+  "thuTu": 4,
+  "tieuDe": "Cha trước, con sau",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": "SELECT t.MaTL, t.TenTL, s.MaSach, s.TenSach, s.TacGia, s.NamXuatBan, s.SoLuong, s.Gia, (SELECT COUNT(*) FROM Sach) AS SoSach FROM TheLoai t LEFT JOIN Sach s ON s.MaTL = t.MaTL WHERE t.MaTL = 30",
+  "deBai": "Thư viện mua cuốn sách ẩm thực đầu tiên, nhưng trong bảng `TheLoai` chưa có thể loại \"Am thuc\". Vì `Sach.MaTL` là khoá ngoại tham chiếu `TheLoai(MaTL)`, em phải tạo thể loại trước rồi mới thêm sách.\n\n### Yêu cầu\nViết các lệnh `INSERT` để:\n\n- thêm thể loại `MaTL` = **30**, `TenTL` = **'Am thuc'**;\n- thêm sách `MaSach` = **'S200'**, `TenSach` = **'Mon ngon Ha Noi'**, `TacGia` = **'Vu Bang'**, `NamXuatBan` = **2019**, `SoLuong` = **6**, `Gia` = **85000**, thuộc thể loại **30**.\n\nMáy chấm sẽ xem thể loại 30 cùng các sách thuộc thể loại đó sau khi chạy lệnh của em.\n\n### Gợi ý\nNếu chèn sách trước khi có thể loại 30, MySQL báo lỗi **1452** (vi phạm khoá ngoại). Thứ tự đúng: bảng cha (`TheLoai`) trước, bảng con (`Sach`) sau.",
+  "ghiChu": "Thứ tự cha trước con, lỗi 1452 theo giáo án. Lời giải sai đã thử: chèn Sach trước TheLoai -> LỖI 1452 ở mọi bản; chèn Sach không có MaTL rồi mới thêm TheLoai -> sai ở mọi bản (LEFT JOIN không thấy sách). Cách đúng khác: INSERT không ghi cột, số viết trong nháy '2019' -> đúng (MySQL tự ép kiểu). S200 và MaTL 30 không trùng bản nào."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql03-18",
+  "chuong": "sql-c03",
+  "thuTu": 18,
+  "tieuDe": "Danh sách phụ đạo — trang 2",
+  "doKho": 5,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Nhà trường lập danh sách **phụ đạo**. Một bản ghi điểm trong bảng `Diem` được coi là **cần phụ đạo** nếu:\n\n- đó là môn Toán (`MaMon = 'TOAN'`) hoặc Ngữ văn (`MaMon = 'VAN'`) và `DiemSo` **dưới 6.5**, hoặc\n- đó là môn bất kỳ và `DiemSo` **dưới 5** (đúng 5.00 thì không tính).\n\nKhông phân biệt học kỳ. Mỗi cặp (học sinh, môn) chỉ được ghi **một lần** trong danh sách, kể cả khi bạn đó cần phụ đạo môn đó ở cả hai học kỳ.\n\nDanh sách được sắp theo `MaHS` tăng dần, cùng học sinh thì theo `MaMon` tăng dần, và được in thành từng trang, **mỗi trang 4 dòng**.\n\n### Yêu cầu\nIn ra **trang thứ 2** của danh sách, gồm 2 cột theo thứ tự: `MaHS`, `MaMon`.\n\n### Gợi ý\nBa việc phải làm đúng thứ tự: lọc dòng (`WHERE`, cẩn thận `AND`/`OR`), bỏ trùng (`DISTINCT` trên cả 2 cột), rồi mới sắp xếp và cắt trang (`ORDER BY ... LIMIT ... OFFSET ...`).",
+  "ghiChu": "Bài tổng hợp chương: WHERE với ngoặc AND/OR + biên < vs <= + DISTINCT nhiều cột + ORDER BY nhiều cột + LIMIT/OFFSET. Ví dụ công khai: danh sách đầy đủ có 6 cặp, trang 2 có 2 dòng (HS09 LY, HS10 VAN); HS02 TOAN có ở cả 2 học kỳ nên quên DISTINCT bị bắt ngay ở ví dụ. Học sinh dùng IN ('TOAN','VAN') vẫn đúng. Lời giải sai đã thử: (1) quên DISTINCT → bị bắt ở: truonghoc, truonghoc_an1, truonghoc_an2, truonghoc_an3; (2) thiếu ngoặc: TOAN OR (VAN AND <6.5) → bị bắt ở: truonghoc, truonghoc_an1, truonghoc_an2, truonghoc_an3; (3) DiemSo <= 5 → bị bắt ở: truonghoc_an1, truonghoc_an2, truonghoc_an3; (4) DiemSo <= 6.5 → bị bắt ở: truonghoc, truonghoc_an1, truonghoc_an2, truonghoc_an3; (5) OFFSET 8 (nhầm trang) → bị bắt ở: truonghoc, truonghoc_an1, truonghoc_an2, truonghoc_an3. Người duyệt thử thêm: OFFSET 3 → mọi bản; sắp MaMon trước MaHS → mọi bản; bỏ nhánh DiemSo < 5 → mọi bản; trang 1 (không OFFSET) → mọi bản; DISTINCT thêm HocKy → mọi bản."
+}

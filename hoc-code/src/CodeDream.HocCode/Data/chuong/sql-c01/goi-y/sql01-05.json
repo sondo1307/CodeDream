@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Máy chấm đếm số dòng của `Sach` và số dòng đang NULL ở mỗi cột mới. Em kiểm tra: sau lệnh của em, các sách cũ có cột `NhaXuatBan` **thật sự trống (NULL)** không, hay đã bị điền sẵn một giá trị nào đó? Số dòng của `Sach` còn nguyên không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **định nghĩa cột mới**: `NgayHenTra` phải là kiểu ngày (không phải chuỗi, cũng không kèm giờ); kèm `DEFAULT` hoặc `NOT NULL` có thể làm dòng cũ bị điền giá trị thay vì NULL. Xoá rồi tạo lại bảng thì mất dữ liệu. Em soát lại kiểu và phần sau kiểu của từng cột mới?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi thêm cột vào bảng đã có dữ liệu, các dòng cũ nhận giá trị mặc định của cột. Ví dụ: `ALTER TABLE NhanVien ADD COLUMN SoGioLam INT DEFAULT 40;`\nMọi nhân viên cũ sẽ có `SoGioLam` = 40 chứ không phải NULL; không ghi `DEFAULT` thì dòng cũ nhận NULL. Em xem lệnh của em có phần nào khiến dòng cũ không còn NULL không?"
+ }
+]

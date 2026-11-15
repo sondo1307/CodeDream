@@ -1,0 +1,3 @@
+SELECT MaTL, TenTL
+FROM TheLoai tl
+WHERE EXISTS (SELECT 1 FROM Sach s WHERE s.MaTL = tl.MaTL);

@@ -1,0 +1,20 @@
+{
+ "id": "sql03-04",
+ "tieuDe": "Sách từ 100 nghìn trở lên",
+ "moTaNgan": "Một phụ huynh hỏi thủ thư: \"Thư viện có những cuốn sách nào giá từ 100 000 đồng trở lên?\"",
+ "nhomTuoi": "",
+ "deBai": "Một phụ huynh hỏi thủ thư: \"Thư viện có những cuốn sách nào giá **từ 100 000 đồng trở lên**?\"\n\n### Yêu cầu\nIn ra các sách có `Gia` lớn hơn hoặc bằng 100000, gồm 3 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`.\n\nThứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng mệnh đề `WHERE` với toán tử so sánh. Chú ý \"từ ... trở lên\" là `>=`, không phải `>`. Với số thì viết trực tiếp, không đặt trong dấu nháy và không có dấu chấm ngăn cách hàng nghìn.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tGia\nS02\tTay Du Ky\t120000.00\nS03\tVu tru trong vo hat de\t150000.00\nS04\tLuoc su thoi gian\t135000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 1,
+ "maGoc": "SQL03-04",
+ "soSanh": "bang"
+}

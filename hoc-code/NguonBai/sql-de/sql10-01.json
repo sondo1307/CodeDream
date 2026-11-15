@@ -1,0 +1,15 @@
+{
+  "id": "sql10-01",
+  "chuong": "sql-c10",
+  "thuTu": 1,
+  "tieuDe": "Sách thuộc thể loại 1, 2, 4",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Cô thủ thư cần lấy sách của ba kệ: Văn học (mã thể loại 1), Khoa học (2) và Lịch sử (4). Thay vì viết `MaTL = 1 OR MaTL = 2 OR MaTL = 4`, em hãy dùng toán tử `IN` cho gọn.\n\n### Yêu cầu\n- Lấy các sách có `MaTL` là 1, 2 hoặc 4.\n- In ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `MaTL`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\n`WHERE cot IN (giá_trị_1, giá_trị_2, ...)` đúng khi `cot` bằng một trong các giá trị trong ngoặc.",
+  "ghiChu": "Luyện tập 2 giáo án Buổi 12 (IN thay nhiều OR). Lời giải sai đã thử: (a) MaTL NOT IN (3) — đúng trên bản công khai nhưng bắt bởi an1, an2, an3 (có thể loại 5, 6, 7); (b) MaTL IN (1, 2) — bắt bởi cả 4 bản; (c) viết OR đầy đủ cho kết quả giống hệt (cách đúng khác). Sách MaTL NULL (an2, an3) tự động không khớp IN."
+}

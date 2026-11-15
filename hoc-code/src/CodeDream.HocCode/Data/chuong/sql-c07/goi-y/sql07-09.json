@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một độc giả **chưa mượn lần nào**: bạn ấy có xuất hiện với `SoPhieu` = 0 không, hay bị mất hoặc ra 1? Còn hai độc giả **trùng họ tên** thì có bị gộp thành một dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **kiểu nối** và **cách đếm**. Kiểu nối của em có giữ được độc giả không có phiếu nào không? Nếu giữ được, dòng của độc giả đó vẫn tồn tại (các cột phiếu là NULL), vậy hàm đếm của em ra 0 hay 1? Em kiểm tra thêm `GROUP BY` có theo **mã** độc giả chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`COUNT(*)` đếm mọi dòng, còn `COUNT(cot)` bỏ qua dòng mà `cot` là NULL. Ví dụ bảng `NhanVien(MaNV, SoDienThoai)` có 3 người, 1 người chưa có số điện thoại: `SELECT COUNT(*), COUNT(SoDienThoai) FROM NhanVien;`\nKết quả là 3 và 2. Sau một phép nối trái, các cột của bảng bên phải là NULL ở dòng không ghép được. Em nghĩ xem nên đếm theo cột nào?"
+ }
+]

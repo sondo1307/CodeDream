@@ -1,0 +1,15 @@
+{
+  "id": "sql14-13",
+  "chuong": "sql-c14",
+  "thuTu": 13,
+  "tieuDe": "Chuỗi tháng liên tiếp có đơn hàng",
+  "doKho": 5,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cửa hàng muốn biết những **giai đoạn bán hàng liên tục**: một chuỗi các tháng liền nhau mà tháng nào cũng có ít nhất một đơn. Đây là bài kinh điển **\"khoảng trống và chuỗi liên tiếp\"** (gaps and islands).\n\n### Yêu cầu\nXét **mọi** đơn hàng (mọi trạng thái), theo tháng của `NgayDat`. Một **chuỗi** là một nhóm tháng liên tiếp theo lịch (vd. 2023-12, 2024-01, 2024-02 là liên tiếp) mà tháng nào cũng có đơn, và tháng ngay trước lẫn ngay sau chuỗi đều không có đơn. Một tháng có đơn đứng riêng lẻ cũng là một chuỗi dài 1 tháng.\n\nIn **mọi** chuỗi, mỗi chuỗi một dòng, 4 cột theo thứ tự:\n- `ThangDau`, `ThangCuoi`: tháng đầu và tháng cuối của chuỗi, dạng chuỗi `'YYYY-MM'` (vd. `'2024-02'`, dùng `DATE_FORMAT(..., '%Y-%m')`).\n- `SoThang`: số tháng của chuỗi.\n- `SoDon`: tổng số đơn đặt trong chuỗi.\n\nSắp xếp theo `ThangDau` tăng dần.\n\n### Gợi ý\nNếu đánh số các tháng có đơn bằng `ROW_NUMBER()` và đổi mỗi tháng thành một số nguyên tăng đều theo lịch (vd. `TIMESTAMPDIFF(MONTH, '2000-01-01', ngày đầu tháng)`), thì trong một chuỗi liên tiếp hiệu của hai số này **không đổi**. Chú ý một tháng có thể có nhiều đơn.",
+  "ghiChu": "Gaps and islands theo tháng (5 sao). Công khai: 11 chuỗi, chỉ chuỗi 2025-10..2025-11 dài 2; ẩn: 2–3 chuỗi dài, có chuỗi vắt qua năm (12 → 1). Sai đã thử: ROW_NUMBER trên từng đơn thay vì từng tháng phân biệt → mọi bản bắt; khoá tháng YEAR*100+MONTH (đứt chuỗi ở 12 → 1) → an1, an2, an3 bắt (công khai không có 2 tháng liên tiếp qua năm). Đã thử cách đúng khác (LAG + PERIOD_DIFF + SUM cờ lũy kế) → khớp mọi bản. Người duyệt thử thêm: bỏ đơn huỷ → mọi bản bắt; MONTH − ROW_NUMBER (bỏ năm) → mọi bản bắt (lỗi BIGINT UNSIGNED hoặc sai)."
+}

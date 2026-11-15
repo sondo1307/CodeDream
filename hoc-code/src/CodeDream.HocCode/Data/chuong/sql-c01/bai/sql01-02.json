@@ -1,0 +1,20 @@
+{
+ "id": "sql01-02",
+ "tieuDe": "Chọn kiểu dữ liệu cho bảng Sách",
+ "moTaNgan": "Thủ thư cần một bảng lưu thông tin từng đầu sách. Mỗi cột phải chọn đúng kiểu dữ liệu: mã và tên là chuỗi, …",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư cần một bảng lưu thông tin từng đầu sách. Mỗi cột phải chọn **đúng kiểu dữ liệu**: mã và tên là chuỗi, năm và số lượng là số nguyên, còn giá tiền phải là số thực chính xác.\n\n### Yêu cầu\nTạo bảng `Sach` gồm đúng 6 cột sau (chưa cần cột thể loại):\n\n| Cột | Kiểu | Ràng buộc |\n|---|---|---|\n| MaSach | chuỗi tối đa 10 ký tự | khoá chính |\n| TenSach | chuỗi tối đa 200 ký tự | NOT NULL |\n| TacGia | chuỗi tối đa 100 ký tự | cho phép NULL |\n| NamXuatBan | số nguyên | cho phép NULL |\n| SoLuong | số nguyên | cho phép NULL |\n| Gia | DECIMAL(10,2) | cho phép NULL |\n\nMáy chấm đọc `information_schema` để xem tên cột, kiểu dữ liệu (`varchar`, `int`, `decimal`...), cột nào cho phép NULL, khoá chính và **độ chính xác của cột Gia** (phải đúng 10 chữ số, 2 chữ số sau dấu phẩy). Độ dài VARCHAR không bị chấm.\n\n### Gợi ý\nVì sao không dùng `DECIMAL(5,2)` cho giá? Kiểu đó chỉ chứa tối đa 999.99 — không đủ cho giá sách tính bằng đồng. Cũng đừng dùng `FLOAT` cho tiền vì số thực dấu phẩy động có thể bị sai số.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl trong\n@kiemtra SELECT LOWER(COLUMN_NAME) AS cot, DATA_TYPE AS kieu, IS_NULLABLE AS cho_phep_null, IF(EXISTS (SELECT 1 FROM information_schema.KEY_COLUMN_USAGE k WHERE k.TABLE_SCHEMA = c.TABLE_SCHEMA AND k.TABLE_NAME = c.TABLE_NAME AND k.COLUMN_NAME = c.COLUMN_NAME AND k.CONSTRAINT_NAME = 'PRIMARY'), 'PRI', '') AS khoa_chinh, IF(DATA_TYPE = 'decimal', CONCAT(NUMERIC_PRECISION, ',', NUMERIC_SCALE), '') AS do_chinh_xac FROM information_schema.COLUMNS c WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) = 'sach' ORDER BY cot",
+   "mongDoi": "cot\tkieu\tcho_phep_null\tkhoa_chinh\tdo_chinh_xac\ngia\tdecimal\tYES\t\t10,2\nmasach\tvarchar\tNO\tPRI\t\nnamxuatban\tint\tYES\t\t\nsoluong\tint\tYES\t\t\ntacgia\tvarchar\tYES\t\t\ntensach\tvarchar\tNO\t\t"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 2,
+ "maGoc": "SQL01-02",
+ "soSanh": "bang"
+}

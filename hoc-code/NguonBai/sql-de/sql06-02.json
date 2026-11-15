@@ -1,0 +1,15 @@
+{
+  "id": "sql06-02",
+  "chuong": "sql-c06",
+  "thuTu": 2,
+  "tieuDe": "Những cuốn sách đắt nhất",
+  "doKho": 1,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn trưng bày riêng cuốn sách **đắt nhất**. Nếu có nhiều cuốn cùng giá cao nhất thì trưng bày **tất cả** các cuốn đó.\n\n### Yêu cầu\n- Lấy mọi sách có `Gia` bằng giá lớn nhất trong bảng `Sach`.\n- Sách chưa có giá (`Gia` là NULL) không được tính là sách đắt nhất.\n- In ra: `MaSach`, `TenSach`, `Gia`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng truy vấn con vô hướng với `MAX(Gia)`. Cách `ORDER BY Gia DESC LIMIT 1` chỉ lấy được một cuốn nên sẽ sai khi có nhiều cuốn đồng giá cao nhất.",
+  "ghiChu": "Ví dụ 'sách đắt nhất' của giáo án (= (SELECT MAX(Gia) ...)). Công khai 1 dòng (S03); an1, an2, an3 đều có 2 sách đồng giá cao nhất. Lời giải sai đã thử: ORDER BY Gia DESC LIMIT 1 (bắt ở an1, an2, an3); chép cứng Gia = 150000 (bắt ở an1, an2, an3). Người duyệt thử thêm: Gia >= ALL (SELECT Gia FROM Sach) (an2 có Gia NULL nên ALL ra rỗng; bắt ở an2); NOT EXISTS (sách khác đắt hơn) (lọt cả sách Gia NULL; bắt ở an2); chép cứng Gia >= 150000 (bắt ở an1, an2, an3). Đã thêm câu nói rõ sách Gia NULL không tính."
+}

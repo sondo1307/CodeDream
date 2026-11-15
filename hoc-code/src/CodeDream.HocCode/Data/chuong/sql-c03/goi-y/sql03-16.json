@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn giá rẻ nhưng **chưa rõ số lượng** (`SoLuong` là NULL), hoặc một cuốn **chưa có giá**: câu lệnh của em có đưa chúng vào danh sách không? Đề nói chúng **phải có** mặt, và dữ liệu chấm có thể có những cuốn như vậy."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phủ định trong WHERE**. Nếu em tự \"lật\" điều kiện thay vì dùng `NOT ( ... )`, em đã đổi đúng **từ nối** và **dấu biên** chưa? Và với dòng có NULL, cả điều kiện \"phổ thông\" lẫn phủ định của nó đều ra \"không biết\", nên WHERE bỏ dòng đó. Câu của em xử lý trường hợp này thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phủ định đổi `AND` thành `OR` (và ngược lại) và lật dấu: `NOT (A OR B)` = `NOT A AND NOT B`. Ví dụ khác, hai câu sau tương đương: `WHERE NOT (MaLop = '10A' OR Diem < 5) WHERE MaLop <> '10A' AND Diem >= 5`\nNhưng cả hai đều **bỏ** bạn có `Diem` là NULL. Em thử tính tay câu của em với một cuốn giá 50 000, số lượng NULL?"
+ }
+]

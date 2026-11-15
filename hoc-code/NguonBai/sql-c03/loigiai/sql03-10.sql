@@ -1,0 +1,3 @@
+SELECT MaSach, TenSach, MaTL
+FROM Sach
+WHERE MaTL <> 3 OR MaTL IS NULL;

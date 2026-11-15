@@ -1,0 +1,20 @@
+{
+ "id": "sql13-01",
+ "tieuDe": "Bảng xếp hạng lượt mượn sách",
+ "moTaNgan": "Thủ thư muốn in một bảng xếp hạng: mỗi cuốn sách đã được mượn bao nhiêu lượt, kèm tên thể loại. Sách chưa a…",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư muốn in một bảng xếp hạng: mỗi cuốn sách đã được mượn bao nhiêu lượt, kèm tên thể loại. Sách chưa ai mượn cũng phải có mặt (0 lượt) để thủ thư biết cuốn nào đang \"nằm im\" trên kệ.\n\n### Yêu cầu\n- Mỗi dòng trong `ChiTietMuon` là một **lượt mượn** của một cuốn sách.\n- Liệt kê **mọi** cuốn sách trong bảng `Sach`, kể cả sách chưa được mượn lần nào (khi đó số lượt là `0`).\n- Sách chưa được phân loại (`MaTL` là NULL) vẫn phải có mặt, khi đó cột tên thể loại là NULL.\n- In ra: `MaSach`, `TenSach`, `TenTL`, `SoLuot`.\n- Sắp xếp theo số lượt **giảm dần**; cùng số lượt thì theo `MaSach` tăng dần (so sánh chuỗi bình thường).\n\n### Gợi ý\nĐi từ bảng `Sach` và dùng `LEFT JOIN` cho cả `TheLoai` lẫn `ChiTietMuon`. Nhớ đếm đúng cột để sách chưa mượn ra `0` chứ không phải `1`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tTenTL\tSoLuot\nS05\tDoraemon tap 1\tThieu nhi\t2\nS01\tDe Men phieu luu ky\tVan hoc\t1\nS02\tTay Du Ky\tVan hoc\t1\nS03\tVu tru trong vo hat de\tKhoa hoc\t1\nS04\tLuoc su thoi gian\tKhoa hoc\t1\nS07\tHoang tu be\tVan hoc\t1\nS06\tDai Viet su ky\tLich su\t0"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 2,
+ "maGoc": "SQL13-01",
+ "soSanh": "bang-thu-tu"
+}

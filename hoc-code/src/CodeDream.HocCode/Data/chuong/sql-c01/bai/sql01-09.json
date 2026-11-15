@@ -1,0 +1,20 @@
+{
+ "id": "sql01-09",
+ "tieuDe": "DROP TABLE: làm lại phần mượn sách",
+ "moTaNgan": "Thư viện đổi quy trình mượn: phiếu nào cũng phải có độc giả, ngày mượn và ngày hẹn trả; mỗi dòng chi tiết c…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện đổi quy trình mượn: phiếu nào cũng phải có độc giả, ngày mượn và **ngày hẹn trả**; mỗi dòng chi tiết còn ghi **số cuốn** mượn. Dữ liệu mượn cũ đã được lưu trữ ở nơi khác, nên em được phép **xoá hẳn** hai bảng `ChiTietMuon`, `PhieuMuon` rồi tạo lại theo thiết kế mới. Các bảng `TheLoai`, `DocGia`, `Sach` và dữ liệu của chúng phải giữ nguyên.\n\n### Yêu cầu\nXoá hai bảng cũ (chú ý thứ tự vì có khoá ngoại), rồi tạo lại:\n\nBảng `PhieuMuon`:\n\n| Cột | Kiểu | Ràng buộc |\n|---|---|---|\n| MaPhieu | INT | khoá chính |\n| MaDG | INT | NOT NULL, khoá ngoại tham chiếu `DocGia(MaDG)` |\n| NgayMuon | DATE | NOT NULL |\n| NgayHenTra | DATE | NOT NULL |\n| NgayTra | DATE | cho phép NULL (chưa trả) |\n\nBảng `ChiTietMuon`:\n\n| Cột | Kiểu | Ràng buộc |\n|---|---|---|\n| MaPhieu | INT | thuộc khoá chính, khoá ngoại tham chiếu `PhieuMuon(MaPhieu)` |\n| MaSach | cùng kiểu với `Sach.MaSach` | thuộc khoá chính, khoá ngoại tham chiếu `Sach(MaSach)` |\n| SoLuong | INT | NOT NULL, mặc định 1 |\n\nKhoá chính của `ChiTietMuon` là cặp (MaPhieu, MaSach). Không cột nào khác có giá trị mặc định. Tên hai bảng mới viết **đúng chữ hoa, chữ thường** như trên: `PhieuMuon`, `ChiTietMuon`.\n\nMáy chấm sẽ xem: danh sách bảng trong CSDL; tên, kiểu, cho phép NULL, khoá chính, giá trị mặc định của từng cột trong hai bảng mới; mọi khoá ngoại trong CSDL; số dòng của `DocGia`, `Sach` (phải còn nguyên) và của hai bảng mới (phải rỗng).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT 'cot' AS loai, LOWER(TABLE_NAME) AS bang, LOWER(COLUMN_NAME) AS ten, DATA_TYPE AS a, IS_NULLABLE AS b, IF(EXISTS (SELECT 1 FROM information_schema.KEY_COLUMN_USAGE k WHERE k.TABLE_SCHEMA = c.TABLE_SCHEMA AND k.TABLE_NAME = c.TABLE_NAME AND k.COLUMN_NAME = c.COLUMN_NAME AND k.CONSTRAINT_NAME = 'PRIMARY'), 'PRI', '') AS c, COLUMN_DEFAULT AS d FROM information_schema.COLUMNS c WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) IN ('phieumuon', 'chitietmuon') UNION ALL SELECT 'khoa_ngoai', LOWER(TABLE_NAME), LOWER(COLUMN_NAME), LOWER(REFERENCED_TABLE_NAME), LOWER(REFERENCED_COLUMN_NAME), '', '' FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA = DATABASE() AND REFERENCED_TABLE_NAME IS NOT NULL UNION ALL SELECT 'bang', LOWER(TABLE_NAME), '', '', '', '', '' FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() UNION ALL SELECT 'du_lieu', 'docgia', 'so_dong', COUNT(*), '', '', '' FROM DocGia UNION ALL SELECT 'du_lieu', 'sach', 'so_dong', COUNT(*), '', '', '' FROM Sach UNION ALL SELECT 'du_lieu', 'phieumuon', 'so_dong', COUNT(*), '', '', '' FROM PhieuMuon UNION ALL SELECT 'du_lieu', 'chitietmuon', 'so_dong', COUNT(*), '', '', '' FROM ChiTietMuon ORDER BY loai, bang, ten",
+   "mongDoi": "loai\tbang\tten\ta\tb\tc\td\nbang\tchitietmuon\t\t\t\t\t\nbang\tdocgia\t\t\t\t\t\nbang\tphieumuon\t\t\t\t\t\nbang\tsach\t\t\t\t\t\nbang\ttheloai\t\t\t\t\t\ncot\tchitietmuon\tmaphieu\tint\tNO\tPRI\tNULL\ncot\tchitietmuon\tmasach\tvarchar\tNO\tPRI\tNULL\ncot\tchitietmuon\tsoluong\tint\tNO\t\t1\ncot\tphieumuon\tmadg\tint\tNO\t\tNULL\ncot\tphieumuon\tmaphieu\tint\tNO\tPRI\tNULL\ncot\tphieumuon\tngayhentra\tdate\tNO\t\tNULL\ncot\tphieumuon\tngaymuon\tdate\tNO\t\tNULL\ncot\tphieumuon\tngaytra\tdate\tYES\t\tNULL\ndu_lieu\tchitietmuon\tso_dong\t0\t\t\t\ndu_lieu\tdocgia\tso_dong\t4\t\t\t\ndu_lieu\tphieumuon\tso_dong\t0\t\t\t\ndu_lieu\tsach\tso_dong\t7\t\t\t\nkhoa_ngoai\tchitietmuon\tmaphieu\tphieumuon\tmaphieu\t\t\nkhoa_ngoai\tchitietmuon\tmasach\tsach\tmasach\t\t\nkhoa_ngoai\tphieumuon\tmadg\tdocgia\tmadg\t\t\nkhoa_ngoai\tsach\tmatl\ttheloai\tmatl\t\t"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 4,
+ "maGoc": "SQL01-09",
+ "soSanh": "bang"
+}

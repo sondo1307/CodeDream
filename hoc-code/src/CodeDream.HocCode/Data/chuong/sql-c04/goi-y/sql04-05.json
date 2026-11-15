@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách có giá **đúng 100000**: theo đề nó có được tính không? Kết quả của em có cuốn đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng nghi: dấu so sánh với 100000 trong `WHERE` (\"lớn hơn\" khác \"từ ... trở lên\"), và điều kiện nối sau `ON` — nếu nối nhầm cột thì kết quả rỗng hoặc ghép sai thể loại. Em kiểm tra hai cột em so có cùng là mã thể loại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Chữ trong đề quyết định có tính điểm biên hay không. Ví dụ bảng `KhachHang(MaKH, Tuoi)`: \"**dưới** 18 tuổi\" không tính người đúng 18, còn \"**không quá** 18 tuổi\" thì có tính: `SELECT MaKH FROM KhachHang WHERE Tuoi < 18; -- dưới 18 SELECT MaKH FROM KhachHang WHERE Tuoi <= 18; -- không quá 18`\nEm đọc lại chữ trong đề và kiểm tra dấu của mình nhé."
+ }
+]

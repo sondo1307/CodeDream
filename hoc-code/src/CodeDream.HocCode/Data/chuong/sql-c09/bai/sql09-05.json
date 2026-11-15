@@ -1,0 +1,20 @@
+{
+ "id": "sql09-05",
+ "tieuDe": "Ai đang giữ sách quá hạn?",
+ "moTaNgan": "Thủ thư muốn nhắc các bạn chưa trả sách mà đã mượn quá 14 ngày tính đến hôm nay. Lưu ý: \"hôm nay\" của máy c…",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư muốn nhắc các bạn **chưa trả sách** mà đã mượn **quá 14 ngày** tính đến hôm nay. Lưu ý: \"hôm nay\" của máy chấm luôn là **20/11/2025** (`CURDATE()` trả về `2025-11-20`).\n\n### Yêu cầu\n- Lấy các phiếu chưa trả (`NgayTra` là NULL) và số ngày từ `NgayMuon` đến hôm nay **lớn hơn 14** (đúng 14 ngày thì chưa tính là quá hạn).\n- In ra 4 cột: `MaPhieu`, `MaDG`, `NgayMuon`, số ngày đã mượn tính đến hôm nay.\n- Sắp xếp theo `MaDG` tăng dần để thủ thư nhắc lần lượt từng bạn; cùng một bạn đọc thì phiếu mượn lâu nhất (số ngày đã mượn lớn nhất) đứng trước; nếu vẫn bằng nhau thì theo `MaPhieu` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaPhieu\tMaDG\tNgayMuon\tSoNgay\n103\t1\t2025-09-20\t61"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 2,
+ "maGoc": "SQL09-05",
+ "soSanh": "bang-thu-tu"
+}

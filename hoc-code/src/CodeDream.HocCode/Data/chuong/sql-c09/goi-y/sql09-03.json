@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: nếu dữ liệu chấm có một phiếu lập ngày **tháng 9 năm 2024**, câu lệnh của em có lấy nhầm nó không? Còn phiếu lập đúng ngày **30/9/2025** thì em có bỏ sót không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là điều kiện **WHERE**: chỉ xét tháng mà quên xét **năm**, hoặc viết khoảng ngày bị hụt ngày cuối tháng (dùng `<` với ngày 30). Ví dụ công khai có ít dòng nên dễ đúng tình cờ. Em kiểm tra lại cả hai mốc đầu và cuối tháng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`MONTH(ngày)` chỉ cho biết tháng, **không** quan tâm năm. Ví dụ bảng `NhanVien(MaNV, NgaySinh)`, tìm người có sinh nhật trong tháng 3 của **mọi năm**: `SELECT MaNV FROM NhanVien WHERE MONTH(NgaySinh) = 3;`\nỞ đây bỏ qua năm là đúng ý, vì sinh nhật năm nào cũng có. Còn đề của em chỉ cần **một** tháng của **một** năm cụ thể: điều kiện của em đã ràng buộc đủ chưa? Nếu dùng khoảng ngày, mốc cuối có bao gồm ngày cuối tháng không?"
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "id": "sql15-07",
+  "chuong": "sql-c15",
+  "thuTu": 7,
+  "tieuDe": "Kết luận vụ án: một câu truy vấn",
+  "doKho": 5,
+  "csdl": "thamtu",
+  "csdlViDu": [
+    "thamtu"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Thám tử giỏi phải **xác minh** trước khi kết luận. Nghi phạm (bài trước) đã có lời khai trong bảng `LoiKhai` về việc mình ở đâu chiều 12/11. Nhật ký quẹt thẻ không biết nói dối: các lượt quẹt thẻ **của chính em ấy** trong ngày 12/11 sẽ cho biết lời khai đó thật hay giả.\n\n### Yêu cầu\n- Viết **một câu truy vấn duy nhất** (được dùng `WITH`, truy vấn con, JOIN; không dùng biến `@`) đi lại toàn bộ chuỗi manh mối: báo cáo sự cố ngày 2025-11-12 tại `'Phong sach quy'` → camera `'Hanh lang tang 3'` (học sinh ra khỏi phòng sách quý trong khung giờ) → lượt quẹt cửa `'Phong sach quy'` lệch không quá 60 giây → lần mượn cuối T0 của thẻ đó → học sinh cùng CLB đồng phục mượn sách trong (T0, T0 + 15 phút] → thủ phạm.\n- In mọi lượt quẹt thẻ (bảng `NhatKyRaVao`) có `ThoiGianVao` trong **ngày 2025-11-12** của các thẻ **thuộc về thủ phạm** (thẻ có `MaHS` của thủ phạm), gồm các cột: `HoTen` (họ tên thủ phạm), `Cong`, `ThoiGianVao`, `ThoiGianRa`.\n- Thứ tự dòng không quan trọng.\n\nCột đầu tiên chính là lời giải của vụ án!\n\n### Lưu ý\nMáy chấm chạy câu truy vấn của em trên các bản CSDL ẩn có thủ phạm khác. Không gõ cứng bất kỳ giá trị nào ngoài các dữ kiện đề cho: ngày 2025-11-12, `'Phong sach quy'`, `'Hanh lang tang 3'`, `'Ra khoi phong sach quy'`, `'Hoc sinh'`, 60 giây, 15 phút.",
+  "ghiChu": "Bước B6 + B7 gộp, lời giải một câu bằng CTE (dựa trên lời giải một câu trong thamtu-cot-truyen.md, thêm bước nối NhatKyRaVao). Kết quả (1 dòng mỗi bản): thamtu Phan Hoang Giang 'Cong chinh' 13:14:47 → 16:36:51; an1 Phan Thi Phong 'Cong chinh' 13:24:44 → 16:56:43; an2 Hoang Huu Dung 'Cong chinh' 13:16:50 → 16:12:12. Lời giải sai đã thử: quên lọc ngày 12/11 (in mọi lượt quẹt của thủ phạm — nhiều dòng, bắt ở thamtu và an1); nối nhầm sang thẻ bị đánh cắp (ra lượt 'Phong sach quy' — bắt ở cả 3 bản); chép cứng HoTen/giờ công khai (bắt ở an1, an2). CHÚ Ý NGƯỜI DUYỆT: (1) máy chấm không ép được 'một câu duy nhất / không dùng biến', đó chỉ là thử thách; (2) đường tắt LoiKhai.NoiDung LIKE '%nghi hoc o nha%' + nối thẻ + lọc ngày 12/11 ra đúng ở cả 3 bản (cốt truyện cố ý: thủ phạm luôn khai 'nghỉ học ở nhà' và là người duy nhất khai như vậy) — bản ẩn không bắt được đường tắt này. NGƯỜI DUYỆT: đã bỏ câu trích nội dung lời khai ('nghỉ học ở nhà') khỏi đề để không gợi ý đường tắt LIKE; đường tắt vẫn tồn tại nếu học sinh tự đọc bảng LoiKhai (cần sửa dữ liệu mới chặn được, ví dụ thêm một học sinh khác cùng khai 'nghi hoc o nha'). Người duyệt thử thêm: lọc NhatKyRaVao theo Cong = 'Phong sach quy' (rỗng — bắt cả 3 bản); lọc lượt quẹt trong khung [C, D] thay vì cả ngày (bắt cả 3 bản); bỏ bước T0, lọc theo CLB đồng phục + 'Cong chinh' + ThoiGianRa > T (bắt ở thamtu); lọc theo DATE(ThoiGianRa) thay DATE(ThoiGianVao) và lọc thêm chiều 12/11 đều ra đúng (chấp nhận)."
+}

@@ -1,0 +1,20 @@
+{
+ "id": "sql04-08",
+ "tieuDe": "Nguyen Van An đã mượn gì?",
+ "moTaNgan": "Phụ huynh hỏi thư viện: con tôi tên Nguyen Van An, cháu đã mượn những cuốn sách nào? Thông tin trải trên 4 …",
+ "nhomTuoi": "",
+ "deBai": "Phụ huynh hỏi thư viện: con tôi tên **Nguyen Van An**, cháu đã mượn những cuốn sách nào? Thông tin trải trên 4 bảng: `DocGia` → `PhieuMuon` → `ChiTietMuon` → `Sach`.\n\n### Yêu cầu\n- Lấy mọi lượt mượn sách của (các) độc giả có `HoTen = 'Nguyen Van An'`. Lưu ý: có thể có **nhiều độc giả trùng tên** — lấy hết, không được viết cứng mã độc giả.\n- In ra 5 cột theo thứ tự: `MaDG`, `MaPhieu`, `NgayMuon`, `MaSach`, `TenSach`.\n- Sắp xếp theo `MaDG` tăng dần, rồi `MaPhieu` tăng dần, rồi `TenSach` tăng dần, cuối cùng `MaSach` tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaDG\tMaPhieu\tNgayMuon\tMaSach\tTenSach\n1\t101\t2025-09-01\tS01\tDe Men phieu luu ky\n1\t101\t2025-09-01\tS05\tDoraemon tap 1\n1\t103\t2025-09-20\tS04\tLuoc su thoi gian\n1\t103\t2025-09-20\tS02\tTay Du Ky"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 3,
+ "maGoc": "SQL04-08",
+ "soSanh": "bang-thu-tu"
+}

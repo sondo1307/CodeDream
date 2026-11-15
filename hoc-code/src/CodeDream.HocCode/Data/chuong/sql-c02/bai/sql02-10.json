@@ -1,0 +1,20 @@
+{
+ "id": "sql02-10",
+ "tieuDe": "Lập danh sách sách sắp hết rồi nhập thêm",
+ "moTaNgan": "Thủ thư muốn giữ lại danh sách các đầu sách sắp hết trước khi nhập thêm hàng, để cuối tháng báo cáo với nhà…",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư muốn giữ lại danh sách các đầu sách **sắp hết** trước khi nhập thêm hàng, để cuối tháng báo cáo với nhà trường. Sách sắp hết là sách có `SoLuong` **dưới 5**, hoặc chưa rõ số lượng (`SoLuong` là NULL).\n\n### Yêu cầu\nEm làm lần lượt ba việc:\n\n- Tạo bảng mới **`SachSapHet`** (đặt đúng tên này) có đúng ba cột theo thứ tự: `MaSach VARCHAR(10)` là khoá chính, `TenSach VARCHAR(200)`, `SoLuong INT`.\n- Dùng **`INSERT ... SELECT`** chép từ bảng `Sach` sang `SachSapHet` mọi sách sắp hết, với `SoLuong` là **số lượng hiện có trước khi nhập thêm** (sách chưa rõ số lượng thì chép NULL).\n- Nhập thêm hàng trong bảng `Sach`: mỗi sách sắp hết có số lượng được **cộng thêm 10**; riêng sách chưa rõ số lượng (NULL) thì đặt `SoLuong` = **10**. Sách khác giữ nguyên.\n\nMáy chấm sẽ xem toàn bộ bảng `SachSapHet` (kể cả khoá chính của nó) và cột `MaSach`, `TenSach`, `SoLuong` của toàn bộ bảng `Sach` sau khi chạy lệnh của em (thứ tự dòng không quan trọng).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien\n@kiemtra SELECT 'SachSapHet' AS Bang, MaSach, TenSach, SoLuong FROM SachSapHet UNION ALL SELECT 'Sach', MaSach, TenSach, SoLuong FROM Sach UNION ALL SELECT 'KhoaChinh', LOWER(k.COLUMN_NAME), NULL, NULL FROM information_schema.KEY_COLUMN_USAGE k WHERE k.TABLE_SCHEMA = DATABASE() AND LOWER(k.TABLE_NAME) = 'sachsaphet' AND k.CONSTRAINT_NAME = 'PRIMARY'",
+   "mongDoi": "Bang\tMaSach\tTenSach\tSoLuong\nSachSapHet\tS03\tVu tru trong vo hat de\t3\nSachSapHet\tS04\tLuoc su thoi gian\t4\nSachSapHet\tS06\tDai Viet su ky\t2\nSach\tS01\tDe Men phieu luu ky\t10\nSach\tS02\tTay Du Ky\t5\nSach\tS03\tVu tru trong vo hat de\t13\nSach\tS04\tLuoc su thoi gian\t14\nSach\tS05\tDoraemon tap 1\t20\nSach\tS06\tDai Viet su ky\t12\nSach\tS07\tHoang tu be\t8\nKhoaChinh\tmasach\tNULL\tNULL"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 10,
+ "doKho": 5,
+ "maGoc": "SQL02-10",
+ "soSanh": "bang"
+}

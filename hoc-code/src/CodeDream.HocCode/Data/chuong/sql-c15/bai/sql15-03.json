@@ -1,0 +1,20 @@
+{
+ "id": "sql15-03",
+ "tieuDe": "Dấu vết trên máy quẹt thẻ",
+ "moTaNgan": "Camera đã ghi lại một học sinh ra khỏi Phòng sách quý lúc T (kết quả bài trước: học sinh ra khỏi phòng sách…",
+ "nhomTuoi": "",
+ "deBai": "Camera đã ghi lại một học sinh ra khỏi Phòng sách quý lúc T (kết quả bài trước: học sinh ra khỏi phòng sách quý trên camera 'Hanh lang tang 3' trong khung giờ của báo cáo sự cố). Cửa phòng chỉ mở bằng thẻ thư viện, và máy quẹt thẻ lưu cả giờ vào lẫn giờ ra. Nhưng đồng hồ camera và đồng hồ máy quẹt thẻ **lệch nhau tối đa 60 giây**.\n\n### Yêu cầu\n- Tìm lại giờ T từ dữ liệu (như bài trước), không gõ tay.\n- Trong bảng `NhatKyRaVao`, tìm lượt quẹt có `Cong = 'Phong sach quy'` và `ThoiGianRa` lệch với T **không quá 60 giây** (sớm hơn hoặc muộn hơn).\n- In ra: `MaThe`, `ThoiGianVao`, `ThoiGianRa`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nCó thể viết `ThoiGianRa BETWEEN @T - INTERVAL 60 SECOND AND @T + INTERVAL 60 SECOND`, hoặc `ABS(TIMESTAMPDIFF(SECOND, ThoiGianRa, @T)) <= 60`. Đừng so bằng `=`: hai đồng hồ không khớp nhau từng giây. Cũng đừng quên điều kiện cổng: cùng lúc đó có người quẹt ở cổng khác.\n\n### Lưu ý chung cho chuỗi bài thám tử\n- Máy chấm còn chạy bài của em trên các bản CSDL ẩn: câu chuyện giống hệt nhưng giờ giấc, tên người, mã thẻ, câu lạc bộ đều khác. Vì vậy **không được gõ cứng** giá trị em tìm được ở bước trước (giờ, mã thẻ, tên CLB...). Hãy lấy lại chúng **từ dữ liệu** bằng truy vấn con, `WITH` (CTE) hoặc biến.\n- Em được viết **nhiều câu lệnh** nối nhau bằng dấu `;`, ví dụ `SET @T = (SELECT ...);` rồi dùng `@T` ở câu sau. Máy chấm chỉ lấy bảng kết quả của câu `SELECT` **cuối cùng**.\n- Dữ liệu chữ trong CSDL viết **không dấu** (vd. `'Phong sach quy'`).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thamtu",
+   "mongDoi": "MaThe\tThoiGianVao\tThoiGianRa\nTV2619\t2025-11-12 16:20:42\t2025-11-12 16:27:27"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 4,
+ "maGoc": "SQL15-03",
+ "soSanh": "bang"
+}

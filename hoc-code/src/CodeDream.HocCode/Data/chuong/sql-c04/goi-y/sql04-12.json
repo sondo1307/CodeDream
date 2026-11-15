@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Một khách ở Hà Nội có nhân viên phụ trách làm ở văn phòng Đà Nẵng: dòng đó có trong kết quả của em không? Còn khách ở **cùng** thành phố với văn phòng thì em đã loại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là điều kiện `WHERE` so hai cột `ThanhPho`: hai bảng đều có cột này, nên mỗi lần viết `ThanhPho` em cần biết nó là của bảng nào. Em cũng kiểm tra lại phép so sánh có đúng ý \"không ở cùng thành phố\" trong đề, và cột thứ 3, thứ 5 của kết quả đang lấy từ bảng nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi hai bảng có cột trùng tên, phải ghi bí danh trước tên cột; trong `WHERE` em cũng có thể so cột của hai bảng khác nhau với nhau. Ví dụ tìm sản phẩm bán đắt hơn giá trần của danh mục: `SELECT sp.Ten, dm.Ten FROM SanPham sp JOIN DanhMuc dm ON sp.MaDM = dm.MaDM WHERE sp.Gia > dm.GiaTran;`\nEm thử ghi bí danh trước mọi cột trong câu của em, kể cả trong `SELECT`, xem có chỗ nào đang lấy nhầm bảng không?"
+ }
+]

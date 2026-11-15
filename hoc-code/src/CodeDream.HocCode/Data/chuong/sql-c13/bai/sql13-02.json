@@ -1,0 +1,20 @@
+{
+ "id": "sql13-02",
+ "tieuDe": "Sách không được mượn trong năm 2025",
+ "moTaNgan": "Cuối năm, thư viện muốn rà lại những cuốn sách không được mượn lần nào trong năm 2025 để cân nhắc thanh lý …",
+ "nhomTuoi": "",
+ "deBai": "Cuối năm, thư viện muốn rà lại những cuốn sách **không được mượn lần nào trong năm 2025** để cân nhắc thanh lý hoặc giới thiệu lại cho học sinh. Lưu ý: một cuốn sách có thể đã được mượn năm 2024 nhưng năm 2025 thì không, cuốn đó vẫn phải có trong danh sách.\n\n### Yêu cầu\n- Năm của lượt mượn tính theo `NgayMuon` của phiếu mượn chứa cuốn sách đó.\n- Lấy các sách **không có** lượt mượn nào có `NgayMuon` thuộc năm 2025 (bao gồm cả sách chưa từng được mượn).\n- In ra: `MaSach`, `TenSach`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nCâu hỏi có chữ \"không có ... nào\": hãy nghĩ tới `NOT EXISTS` hoặc `NOT IN` với một truy vấn con nối `ChiTietMuon` và `PhieuMuon`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\nS06\tDai Viet su ky"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 2,
+ "maGoc": "SQL13-02",
+ "soSanh": "bang"
+}

@@ -1,0 +1,5 @@
+SELECT MaDH, NgayDat,
+       CASE DAYOFWEEK(NgayDat) WHEN 1 THEN 'Chu nhat' ELSE 'Thu bay' END AS Thu
+FROM DonHang
+WHERE DAYOFWEEK(NgayDat) = 1 OR DAYOFWEEK(NgayDat) = 7
+ORDER BY MaDH;

@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: nếu cuốn `'S01'` có số lượng khác với bảng ví dụ, câu lệnh của em có tự đổi mốc theo không? Những cuốn có số lượng **bằng** đúng cuốn mốc, kể cả chính `'S01'`, có bị lấy nhầm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **phép so sánh và giá trị mốc**: đề cần \"lớn hơn hẳn\" (không lấy bằng), và mốc phải lấy bằng truy vấn con theo **mã sách** `'S01'`, không gõ số, không tìm theo tên sách (tên có thể trùng). Em soát lại toán tử và câu con chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Truy vấn con lọc theo **khoá chính** chắc chắn trả về tối đa một giá trị, và tự đổi khi dữ liệu đổi. Ví dụ `KetQua(MaHS, MaMon, Diem)` và `MonHoc(MaMon, DiemDat)`: các bài thi Toán chưa đạt điểm sàn: `SELECT MaHS FROM KetQua WHERE MaMon = 'TOAN' AND Diem < (SELECT DiemDat FROM MonHoc WHERE MaMon = 'TOAN');`\nNếu lọc câu con theo tên môn thì có thể ra nhiều dòng và lỗi. Câu con của em lọc theo cột nào?"
+ }
+]

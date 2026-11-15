@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một học sinh có điểm **học kỳ 2** rất cao: điểm đó có lỡ được tính vào trung bình của em không? Và một lớp có 4 bạn thì em có đang lấy 2 hay lỡ lấy 3 bạn?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **truy vấn con đếm bạn cao hơn**: phải đếm bạn **cùng lớp**, có `DTB` **lớn hơn hẳn** (không tính chính mình), và so với `< 2` chứ không phải `<= 2`. Cả hai bảng dẫn xuất cũng phải chỉ lấy điểm học kỳ 1 và làm tròn 2 chữ số. Em kiểm tra lại từng chỗ?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Xếp hạng bằng cách \"đếm số người **hơn hẳn** mình\" tự xử lý đồng hạng: điểm 9, 8, 8, 7 có số người hơn lần lượt 0, 1, 1, 3. Còn điều kiện lọc như học kỳ phải đặt **trước khi gộp**, trong mọi bảng dẫn xuất. Ví dụ trung bình giờ làm tháng 1 của từng nhân viên: `SELECT MaNV, ROUND(AVG(SoGio), 2) AS TB FROM ChamCong WHERE Thang = 1 GROUP BY MaNV;`\nEm chạy riêng bảng dẫn xuất của em và đối chiếu `DTB` của một bạn với tính tay xem?"
+ }
+]

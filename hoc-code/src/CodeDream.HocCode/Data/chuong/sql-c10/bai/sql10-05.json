@@ -1,0 +1,20 @@
+{
+ "id": "sql10-05",
+ "tieuDe": "Học sinh không dùng Gmail",
+ "moTaNgan": "Thầy chủ nhiệm muốn tạo lớp học trực tuyến bằng tài khoản Gmail. Thầy cần danh sách các bạn chưa có địa chỉ…",
+ "nhomTuoi": "",
+ "deBai": "Thầy chủ nhiệm muốn tạo lớp học trực tuyến bằng tài khoản Gmail. Thầy cần danh sách các bạn **chưa có địa chỉ Gmail** để nhắc tạo: gồm bạn dùng email khác và bạn chưa khai báo email.\n\n### Yêu cầu\n- Email Gmail là email kết thúc bằng `@gmail.com` (viết hoa hay viết thường đều tính là Gmail, ví dụ `...@GMAIL.com` vẫn là Gmail).\n- Lấy học sinh có `Email` **không** kết thúc bằng `@gmail.com`, **kể cả** học sinh có `Email` là NULL.\n- In ra 3 cột theo thứ tự: `MaHS`, `HoTen`, `Email`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\n`NOT LIKE` dùng để loại trừ theo mẫu. Nhưng so sánh với NULL (kể cả `NOT LIKE`) không cho kết quả đúng, nên dòng NULL cần một điều kiện riêng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaHS\tHoTen\tEmail\nHS02\tTran Thi Binh\tBinhTran@Yahoo.com\nHS03\tLe Hoang Cuong\tNULL\nHS05\tLy Na\tlyna10@outlook.com\nHS06\tHoang Minh Duc\ths06@truong.edu.vn\nHS08\tVu Quoc Viet\tNULL\nHS10\tBui Gia Huy\thuybui08@outlook.com\nHS12\tNgo Van Son\tNULL"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 2,
+ "maGoc": "SQL10-05",
+ "soSanh": "bang"
+}

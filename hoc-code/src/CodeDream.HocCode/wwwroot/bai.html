@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Làm bài · CodeDream</title>
-  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }</script>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }
+    addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "s") e.preventDefault(); }, true);</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="app.css">
@@ -32,8 +33,10 @@
       <div class="the-tab" data-nhom="trai">
         <button class="tab chon" data-tab="de-bai">📄 Đề bài</button>
         <button class="tab" data-tab="bai-nop">🕘 Bài nộp</button>
+        <button class="tab" data-tab="kien-thuc" id="tab-kien-thuc" hidden>📘 Kiến thức</button>
       </div>
       <div class="noi-dung" data-noi="de-bai"><div id="trang-thai-bai"></div><div class="de-bai" id="de-bai"></div></div>
+      <div class="noi-dung" data-noi="kien-thuc" hidden><div class="de-bai" id="kien-thuc"></div></div>
       <div class="noi-dung" data-noi="bai-nop" hidden>
         <table class="ds-nop"><thead><tr><th>Kết quả</th><th>Ngôn ngữ</th><th>Thời gian</th><th>Lúc</th><th></th></tr></thead><tbody id="ds-nop"></tbody></table>
         <p class="trong" id="chua-nop">Em chưa nộp bài nào.</p>
@@ -92,8 +95,8 @@
       <div class="dong-tin" id="dong-tin" aria-live="polite"></div>
       <div class="day">
         <div class="nut-nhanh">
-          <button class="nut phu nho" id="nut-vi-sao">Vì sao em sai?</button>
-          <button class="nut phu nho" id="nut-goi-y">Gợi ý thêm</button>
+          <button class="nut phu nho" id="nut-goi-y" title="Gợi ý thầy cô soạn sẵn, mỗi lần bấm rõ hơn một chút">Gợi ý</button>
+          <button class="nut phu nho" id="nut-phan-tich" title="Robo đọc code của em và chỉ ra chỗ sai">Phân tích lỗi sai</button>
           <button class="nut phu nho" id="nut-thay-co">Hỏi thầy cô</button>
         </div>
         <form id="form-hoi">

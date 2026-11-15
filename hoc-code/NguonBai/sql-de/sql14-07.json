@@ -1,0 +1,15 @@
+{
+  "id": "sql14-07",
+  "chuong": "sql-c14",
+  "thuTu": 7,
+  "tieuDe": "Bao lâu sau độc giả quay lại mượn",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn biết sau mỗi lần mượn, **bao nhiêu ngày sau** độc giả đó mới mượn lần kế tiếp. Hàm `LEAD()` lấy giá trị của dòng **phía sau** trong cùng nhóm, rất hợp với bài này.\n\n### Yêu cầu\nVới mỗi phiếu mượn, xét các phiếu của **cùng độc giả** theo thứ tự `NgayMuon` tăng dần, cùng ngày thì theo `MaPhieu` tăng dần. Phiếu \"kế tiếp\" là phiếu đứng ngay sau trong thứ tự đó.\n\nIn ra 5 cột theo thứ tự:\n- `MaDG`, `MaPhieu`, `NgayMuon`\n- `NgayMuonKeTiep`: `NgayMuon` của phiếu kế tiếp; NULL nếu đây là phiếu cuối cùng của độc giả.\n- `SoNgayCho`: số ngày từ `NgayMuon` tới `NgayMuonKeTiep` (dùng `DATEDIFF`); NULL nếu không có phiếu kế tiếp. Hai phiếu cùng ngày thì ra 0.\n\nSắp xếp theo `MaDG`, rồi `NgayMuon`, rồi `MaPhieu` (đều tăng dần).",
+  "ghiChu": "LEAD theo độc giả. Bản ẩn có độc giả mượn 2–3 phiếu cùng ngày (an2: MaDG 2 ngày 2025-05-31, 2025-09-10; an3: MaDG 2 ngày 2025-09-15 có 3 phiếu) → SoNgayCho = 0, thứ tự phụ MaPhieu quan trọng. Sai đã thử: thiếu PARTITION BY MaDG → mọi bản bắt; dùng LAG thay LEAD → mọi bản bắt; LEAD với ORDER BY NgayMuon DESC → mọi bản bắt. Người duyệt thử thêm: DATEDIFF đảo dấu → mọi bản bắt; COALESCE(SoNgayCho, 0) → mọi bản bắt. LEAD theo ORDER BY MaPhieu: không bản nào khác (MaPhieu tăng theo ngày) — vô hại."
+}

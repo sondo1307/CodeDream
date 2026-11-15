@@ -1,0 +1,20 @@
+{
+ "id": "sql14-02",
+ "tieuDe": "Đơn hàng lớn hơn mức trung bình",
+ "moTaNgan": "Quản lý cửa hàng muốn biết những đơn hàng nào có giá trị cao hơn giá trị trung bình của một đơn. Bài này dễ…",
+ "nhomTuoi": "",
+ "deBai": "Quản lý cửa hàng muốn biết những đơn hàng nào có giá trị **cao hơn giá trị trung bình của một đơn**. Bài này dễ đọc hơn nhiều nếu em đặt tên cho bảng tạm \"tổng tiền mỗi đơn\" bằng `WITH` (CTE) rồi dùng lại nó hai lần.\n\n### Yêu cầu\nBỏ qua các đơn có `TrangThai = 'Da huy'`. Tổng tiền một đơn = tổng `SoLuong * DonGia` của các dòng trong `ChiTietDonHang` thuộc đơn đó (chỉ xét đơn có ít nhất một dòng chi tiết).\n\nGiá trị trung bình là **trung bình của tổng tiền các đơn** đó (không phải trung bình của từng dòng chi tiết). In ra các đơn có tổng tiền **lớn hơn** giá trị trung bình này.\n\nIn ra 3 cột theo thứ tự: `MaDH`, `MaKH`, `TongTien`.\n\nSắp xếp theo `TongTien` giảm dần, bằng nhau thì theo `MaDH` tăng dần.\n\n### Gợi ý\n```sql\nWITH TongDon AS (\n    SELECT ...\n)\nSELECT ... FROM TongDon WHERE TongTien > (SELECT AVG(TongTien) FROM TongDon) ...\n```",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaDH\tMaKH\tTongTien\n102\t3\t8050000.00\n110\t3\t5100000.00\n111\t11\t4200000.00\n107\t4\t4150000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 2,
+ "maGoc": "SQL14-02",
+ "soSanh": "bang-thu-tu"
+}

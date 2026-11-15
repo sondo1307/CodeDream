@@ -1,0 +1,15 @@
+{
+  "id": "sql06-07",
+  "chuong": "sql-c06",
+  "thuTu": 7,
+  "tieuDe": "Cùng thể loại với Tây Du Ký",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Một bạn đọc rất thích cuốn \"Tay Du Ky\" và nhờ thủ thư gợi ý thêm các sách **cùng thể loại**. Lưu ý: thư viện có thể có **nhiều cuốn** cùng tên \"Tay Du Ky\" (các lần xuất bản khác nhau), cũng có thể không có cuốn nào.\n\n### Yêu cầu\n- Lấy các sách có `MaTL` thuộc thể loại của (các) sách có `TenSach` là `'Tay Du Ky'`.\n- **Không** lấy chính các cuốn tên `'Tay Du Ky'`.\n- In ra: `MaSach`, `TenSach`, `MaTL`.\n- Thứ tự dòng không quan trọng. Nếu thư viện không có cuốn \"Tay Du Ky\" nào thì kết quả rỗng.\n\n### Gợi ý\nTruy vấn con lấy thể loại của \"Tay Du Ky\" có thể trả về **nhiều dòng**, nên hãy nghĩ xem nên so sánh bằng `=` hay bằng `IN`.",
+  "ghiChu": "Bẫy dùng = với truy vấn con trả nhiều dòng (giáo án 2.2). an2 và an3 có 3 cuốn 'Tay Du Ky'; an1 không có cuốn nào nên kết quả an1 RỖNG (đề đã nói rõ trường hợp này). Lời giải sai đã thử: MaTL = (SELECT ...) (lỗi 1242 ở an2, an3); quên loại chính các cuốn 'Tay Du Ky' (bắt ở công khai, an2, an3); loại bằng MaSach <> 'S02' chép từ ví dụ (bắt ở an2, an3); chép cứng MaTL = 1 (bắt ở an1). Người duyệt thử thêm: MaTL IN thể loại tên 'Van hoc' chép từ ví dụ (bắt ở an1); MaTL = (SELECT ... LIMIT 1) KHÔNG bị bắt (mọi cuốn 'Tay Du Ky' ở an2/an3 đều MaTL 1) — lỗi '=' gốc vẫn bị bắt bằng lỗi 1242. Cách đúng khác (MaSach NOT IN các cuốn Tay Du Ky) chấm đúng."
+}

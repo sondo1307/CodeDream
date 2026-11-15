@@ -1,0 +1,15 @@
+{
+  "id": "sql10-10",
+  "chuong": "sql-c10",
+  "thuTu": 10,
+  "tieuDe": "Có điểm Toán HK1 nhưng thiếu HK2",
+  "doKho": 3,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Giáo viên bộ môn Toán rà soát sổ điểm: những học sinh **đã có điểm Toán học kỳ 1** nhưng **chưa có điểm Toán học kỳ 2** cần được nhắc kiểm tra bù.\n\n### Yêu cầu\n- Môn Toán có `MaMon = 'TOAN'`.\n- Lấy học sinh nằm trong tập \"có điểm `TOAN` học kỳ 1\" nhưng **không** nằm trong tập \"có điểm `TOAN` học kỳ 2\". Điểm học kỳ 2 của các môn khác không liên quan.\n- In ra 3 cột theo thứ tự: `MaHS`, `HoTen`, `MaLop`.\n- Sắp xếp theo `MaHS` tăng dần.\n\n### Gợi ý\nMySQL 8 không có `EXCEPT` (phép trừ). Em mô phỏng bằng `WHERE MaHS IN (tập A) AND MaHS NOT IN (tập B)`.",
+  "ghiChu": "Mô phỏng EXCEPT bằng IN ... AND NOT IN. Diem.MaHS không NULL nên NOT IN an toàn. Bản công khai 6 học sinh (HS03, HS04, HS06, HS09, HS10, HS11). Lời giải sai đã thử: (a) NOT IN (SELECT MaHS FROM Diem WHERE HocKy = 2) quên lọc môn — bắt bởi cả 4 bản; (b) JOIN Diem với HocKy = 1 AND HocKy <> 2 trên cùng dòng — ra mọi người có Toán HK1, bắt bởi cả 4 bản; (c) chỉ NOT IN tập HK2, quên tập HK1 (lấy cả học sinh không có điểm Toán nào) — bắt bởi cả 4 bản; ở bản ẩn HS002 chỉ có Toán HK2. Cách NOT EXISTS hoặc LEFT JOIN ... IS NULL cũng đúng."
+}

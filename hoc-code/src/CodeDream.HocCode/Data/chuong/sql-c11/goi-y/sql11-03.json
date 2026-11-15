@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một **phiếu mượn được tạo nhưng quên nhập sách**: phiếu đó có được tính vào `TongPhieu` và `PhieuRong` không? Còn một phiếu mượn 3 cuốn, em đếm nó là 1 phiếu hay 3?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **cách đếm** và **kiểu nối**: nối với `ChiTietMuon` rồi `COUNT(*)` sẽ đếm số dòng chi tiết; còn INNER JOIN làm phiếu rỗng biến mất. Dữ liệu chấm có thể có phiếu rỗng, nên `PhieuRong` và `ThamGia` không được chép cứng. Em xem lại từng cột đã đếm đúng **phiếu** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn đếm có điều kiện mà vẫn ra **một dòng**, em có thể cộng 1/0 bằng `SUM(CASE WHEN ... THEN 1 ELSE 0 END)`; điều kiện trong CASE có thể là bất kỳ điều kiện nào em đã học. Ví dụ với bảng `NhanVien(MaNV, Luong)`: `SELECT COUNT(*) AS TongNV, SUM(CASE WHEN Luong > 10000000 THEN 1 ELSE 0 END) AS LuongCao FROM NhanVien;`\nEm thử nghĩ: điều kiện nào cho biết một phiếu \"có sách\", và em đang đếm theo đơn vị phiếu chưa?"
+ }
+]

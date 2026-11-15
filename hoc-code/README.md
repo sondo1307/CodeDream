@@ -133,10 +133,11 @@ Mọi bài trên web được xếp theo chương trong `Data/chuong/<id>/` (2 b
 - `test-an/<id>.json.gz`: test ẩn (nén gzip, máy chủ chỉ đọc khi có người nộp bài đó; số test ghi ở `test-an/_so-luong.json`). Không hiện trong đề; chỉ trả về cùng kết quả sau khi nộp. Cũng đọc được file `.json` chưa nén.
 - `kiem-tra/<id>.py` (bài nhiều đáp án đúng): chạy `python3 -I kiem-tra/<id>.py <đầu vào> <đầu ra của em> <đáp án>`, thoát mã 0 là đúng.
 
-Hiện có **921 bài**, chia 27 chương:
+Hiện có **1108 bài**, chia 42 chương:
 
 - *Toán và Python* (254 bài, 10 chương, xếp đầu danh sách): Phần A (Toán học) chương 1–3, Phần B (Lập trình Python) chương 1–6, và 36 bài **Đề kiểm tra** (cuối khoá 1, kiểm tra chương 1–3, cuối khoá 2, mỗi kỳ 2 mã đề). Đề bài sách chép từ sách; đề kiểm tra lấy từ nhóm *Code Dream KHBD - Toán và Python* trên OJ. Chỗ nào sách tự mâu thuẫn (ví dụ ngược với đề) thì đề trên web sửa theo đáp án của OJ. Danh sách các chỗ đã sửa (và 4 chỗ thầy cô cần xác nhận) ở `NguonBai/toan-va-python-ghi-chu.md`.
 - *Tuyển tập bài tập lập trình C++ Newbie & Basic* (667 bài, 17 chương): Newbie chương 1–6, Basic chương 1–10 và Đề thi HSG THCS 2023-2024. Đề chép từ sách.
+- *SQL · Cơ sở dữ liệu* (187 bài, 15 chương, MySQL): theo giáo án CSDL của trung tâm (buổi 3–18, xem phần **Khoá SQL** bên dưới).
 
 - Test lấy từ trang kết quả chấm trên oj.codedream. Test bị OJ cắt bớt khi hiển thị thì bỏ.
 - Bài có dưới 5 test OJ dùng được (gồm cả đề HSG, vì OJ đọc file nên không hiện test) thì thêm test tự sinh.
@@ -155,6 +156,44 @@ Kiểm lại toàn bộ (vài phút) bằng lệnh `CHAM_TOAN_BO=1 dotnet test -
 - **Chưa làm**: chưa nộp lần nào.
 
 Trang chủ liệt kê bài theo chương dạng bảng: trạng thái (vòng tròn trống, ✓ xanh, ✗ đỏ), tên bài, độ khó 1–5 sao; mỗi chương ghi số bài hoàn thành, có bộ lọc theo trạng thái. Bài đã hoàn thành có dấu ✓ cạnh tên đề và trong danh sách chọn bài ở trên cùng. Tab **Bài nộp** ở trang làm bài liệt kê mọi lần nộp (kết quả, số test đúng, ngôn ngữ, thời gian, lúc nộp) và bấm **Xem code** để mở lại code. API: `GET /api/tien-do` trả trạng thái các bài đã nộp; `GET /api/bai-nop/{baiId}` trả lịch sử nộp một bài. Nút **Chạy** chỉ chạy thử, không lưu vào tiến độ.
+
+## Khoá SQL (MySQL)
+
+187 bài kiểu HackerRank theo giáo án CSDL của trung tâm (Google Drive "Giáo án CSDL", buổi 3–18):
+
+| Chương | Nội dung | Bài |
+| --- | --- | --- |
+| 1 | Tạo bảng (DDL): kiểu dữ liệu, khoá chính, khoá ngoại, NOT NULL, UNIQUE, CHECK, ALTER, DROP | 10 |
+| 2 | Thêm, sửa, xoá dữ liệu (DML) | 10 |
+| 3 | Truy vấn một bảng: chọn/chiếu, AS, WHERE, NULL, DISTINCT, ORDER BY, LIMIT | 18 |
+| 4 | Nối bảng (JOIN) | 14 |
+| 5 | LEFT JOIN và SELF JOIN | 12 |
+| 6 | Truy vấn con và phép chia | 14 |
+| 7 | GROUP BY và hàm gộp | 16 |
+| 8 | Xử lý chuỗi và CASE | 12 |
+| 9 | Ngày giờ | 12 |
+| 10 | UNION, IN, LIKE, BETWEEN và bảng dẫn xuất | 12 |
+| 11 | Thiết kế CSDL: bản số, thực thể yếu, chuyên biệt hoá | 10 |
+| 12 | Chuẩn hoá và phụ thuộc hàm | 10 |
+| 13 | Ôn tập tổng hợp | 16 |
+| 14 | Nâng cao (ngoài giáo án): CTE, CTE đệ quy, hàm cửa sổ | 14 |
+| 15 | Thám tử SQL: vụ mất sách quý (chuỗi bài theo một vụ án) | 7 |
+
+**Máy chấm.** Web tự bật một MySQL riêng (`/usr/local/mysql`, Homebrew hoặc PATH), dữ liệu ở `du-lieu/mysql/` (không đưa lên git), chỉ nghe `127.0.0.1:3398`; mật khẩu quản trị ngẫu nhiên lưu ở `du-lieu/mysql/mat-khau-quan-tri.txt`. Dùng MySQL có sẵn thì điền `Sql:ChuoiKetNoiQuanTri` trong `appsettings.json`. Mỗi lần chạy, web tạo một tài khoản MySQL tạm chỉ thấy đúng một CSDL rồi xoá:
+
+- Bài truy vấn: chỉ được `SELECT` trên CSDL mẫu `mau_<tên>` (nạp một lần từ `Data/sql/csdl/<tên>.sql`).
+- Bài thay đổi dữ liệu/cấu trúc (test có `@kiemtra`): chạy trên bản sao tạm `t_xxx`, sau đó máy chấm chạy câu kiểm tra (thường đọc lại bảng hoặc `information_schema`) và so kết quả của câu đó.
+- Mỗi câu lệnh tối đa 3 giây (`Sql:GiayChayToiDa`), tối đa 5000 dòng kết quả. `CURDATE()`/`NOW()` luôn là `2025-11-20 09:00:00` (`Sql:HomNay`) để đáp án không đổi theo ngày chấm.
+- Học sinh không đọc được CSDL ẩn hay bài của bạn khác, không có quyền FILE. Vì vậy học sinh ở máy khác chạy/nộp bài SQL được ngay cả khi máy chủ chưa có hộp cách ly Docker.
+- `USE ...;` và `CREATE DATABASE ...;` trong bài của em được bỏ qua (máy chấm đã chọn sẵn CSDL).
+
+**So kết quả** (`soSanh`): `bang` (thứ tự dòng tuỳ ý) hoặc `bang-thu-tu` (đề yêu cầu sắp xếp). Không so tên cột; so số cột, thứ tự cột và giá trị từng ô; số so theo giá trị (`45000` = `45000.00`). Đầu vào của mỗi test là dòng `@csdl <tên>` (và `@kiemtra <câu SELECT>`).
+
+**CSDL** (`Data/sql/csdl/`): `thuvien` (đúng như giáo án), `cuahang` (bán hàng, kiểu classicmodels nhưng dữ liệu tự soạn), `truonghoc`, `phang` (bảng chưa chuẩn hoá), `thamtu` (vụ án), `trong` (rỗng, cho bài DDL). Tên không có `_an` là CSDL công khai: học sinh xem cấu trúc + dữ liệu ngay trong đề. Các bản `<tên>_an1..4` cùng cấu trúc, dữ liệu khác (NULL, hoà, giá trị đúng biên, dòng không nối được, mã đổi...) để bắt bài làm sai hoặc chép cứng kết quả; chỉ dùng khi nộp bài, nút Chạy không chạy được trên chúng. Mô tả từng bảng/cột và bẫy dữ liệu: `NguonBai/sql-csdl/README-*.md`; script sinh dữ liệu: `NguonBai/sql-csdl/sinh/`.
+
+**Trang làm bài SQL**: đề hiện cấu trúc và dữ liệu CSDL công khai, ví dụ hiện bảng kết quả mong đợi; kết quả chạy hiện dạng bảng, dòng lệch tô đỏ; trình soạn gợi ý tên bảng, cột và hàm MySQL (giải thích tiếng Việt); lỗi MySQL hay gặp có giải thích kèm theo. Mỗi chương có **Kiến thức cần nhớ** (ở trang chủ và tab 📘 Kiến thức). **Sân chơi SQL** (`/sql.html`, có ở thanh bên): chọn CSDL công khai, gõ truy vấn tuỳ ý, không chấm điểm; bật "Cho sửa dữ liệu" để thử INSERT/UPDATE/DELETE trên bản sao tạm.
+
+**Soạn bài.** Đề và lời giải mẫu do AI soạn theo giáo án; mỗi bài được một agent khác **giải mù** (chỉ đọc đề, không xem lời giải) rồi so trên mọi CSDL để bắt đề mơ hồ, sau đó được duyệt: thử lời giải sai hay gặp và chỉnh dữ liệu ẩn cho tới khi bị bắt. Bản gốc đề (`NguonBai/sql-de/<id>.json`, có `ghiChu` ghi các lời giải sai đã thử), lời giải mẫu `NguonBai/sql-cNN/loigiai/<id>.sql`, công cụ soạn/gộp (`NguonBai/sql-cong-cu/`). Thầy cô nên đọc lại trước khi dùng rộng. Lưu ý: tên bảng phân biệt hoa/thường tuỳ hệ điều hành của máy chấm (macOS/Windows không phân biệt); vài bài tạo bảng yêu cầu đặt đúng tên như đề.
 
 ## Hỏi thầy cô và liên kết với QLĐT
 
@@ -212,7 +251,7 @@ Danh sách đầy đủ, trạng thái và số liệu đo được theo dõi �
 | Bộ kiểm thử gửi theo lô (Claude, −50%) | `kiem-thu --lo` |
 | Hướng dẫn tiếng Anh: **đã thử, không dùng** (−8% token nhưng chất lượng giảm) | `NgonNguHuongDan` = `vi` |
 
-Mỗi bài (cả 921 bài) có sẵn 6 gợi ý ở `Data/chuong/<chương>/goi-y/<id>.json`: WA và TLE, mỗi loại bậc 1–3. Học sinh bấm "Vì sao em sai?" rồi "Gợi ý thêm" thì Robo trả ngay, không gọi model. Lỗi biên dịch (CE) hoặc lỗi khi chạy (RE) chưa có trong gợi ý chung, và câu học sinh tự gõ, vẫn hỏi model. Gợi ý theo bài không biết code của em, nên chỉ nhắc các lỗi hay gặp của bài đó. Các gợi ý do AI soạn rồi được AI duyệt lại (không lộ lời giải, đúng bậc, không dùng khái niệm chương chưa dạy); thầy cô nên đọc lại trước khi dùng rộng. Gợi ý không gửi xuống trình duyệt. Gợi ý khớp nhiều điều kiện hơn thắng: lỗi CE khớp đúng thông báo lỗi trong `Data/goi-y-chung.json` vẫn được ưu tiên. Thêm gợi ý riêng: thêm phần tử vào file `goi-y` của bài (khớp theo `loai`, `bac`, và tùy chọn `dauVao`, `nhan`, `chua`, `ngonNgu`). Gợi ý chỉ dùng cho nút "Vì sao em sai?" và "Gợi ý thêm", không cho câu học sinh tự gõ.
+Mỗi bài có sẵn gợi ý ở `Data/chuong/<chương>/goi-y/<id>.json`: bài lập trình 6 gợi ý (WA và TLE, mỗi loại bậc 1–3), bài SQL 3 gợi ý WA bậc 1–3 (lỗi MySQL theo mã lỗi có gợi ý chung trong `Data/goi-y-chung.json`). Nút **Gợi ý** chỉ trả gợi ý soạn sẵn (không gọi model): mỗi lần bấm lên một bậc, sửa code không làm tụt bậc, đổi loại lỗi thì về bậc 1. Nút **Phân tích lỗi sai** gửi code cho model đọc và trả lời ở bậc 2 (tính vào hạn mức câu hỏi). Lỗi không có gợi ý soạn sẵn thì nút Gợi ý nhắc em bấm Phân tích lỗi sai; câu học sinh tự gõ luôn hỏi model. Gợi ý theo bài không biết code của em, nên chỉ nhắc các lỗi hay gặp của bài đó. Các gợi ý do AI soạn rồi được AI duyệt lại (không lộ lời giải, đúng bậc, không dùng khái niệm chương chưa dạy); thầy cô nên đọc lại trước khi dùng rộng. Gợi ý không gửi xuống trình duyệt. Gợi ý khớp nhiều điều kiện hơn thắng: lỗi CE khớp đúng thông báo lỗi trong `Data/goi-y-chung.json` vẫn được ưu tiên. Thêm gợi ý riêng: thêm phần tử vào file `goi-y` của bài (khớp theo `loai`, `bac`, và tùy chọn `dauVao`, `nhan`, `chua`, `ngonNgu`). Gợi ý soạn sẵn chỉ dùng cho nút Gợi ý, không cho câu học sinh tự gõ.
 
 Khi model quá tải (503, hết giờ chờ) hoặc hết hạn mức, Robo thử lại vài lần rồi lùi xuống nấc dưới. Mỗi câu hỏi chờ tối đa `GiayToiDaMotCau` (40) giây tính cả thử lại, lùi nấc và lượt kiểm tra; quá hạn thì báo em hỏi lại và không tính lượt. Trình duyệt tự dừng chờ sau 60 giây. Việc cần làm tiếp để giảm token và thời gian trả lời nằm ở cuối tab "Theo dõi tối ưu token".
 

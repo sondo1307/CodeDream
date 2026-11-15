@@ -1,0 +1,15 @@
+{
+  "id": "sql07-15",
+  "chuong": "sql-c07",
+  "thuTu": 15,
+  "tieuDe": "Giáo viên chủ nhiệm và sĩ số",
+  "doKho": 4,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Ban giám hiệu cần biết mỗi giáo viên chủ nhiệm đang phụ trách bao nhiêu lớp và tổng cộng bao nhiêu học sinh.\n\n### Yêu cầu\nChỉ xét các giáo viên **đang chủ nhiệm ít nhất một lớp** (có lớp trong bảng `Lop` mà `MaGVCN` là mã của giáo viên đó). Với mỗi giáo viên như vậy, in ra 4 cột theo thứ tự:\n- `MaGV`, `HoTen`\n- `SoLop`: số lớp giáo viên đó chủ nhiệm.\n- `SoHocSinh`: tổng số học sinh của các lớp đó.\n\nGiáo viên chủ nhiệm một lớp **chưa có học sinh nào** vẫn phải được in (khi đó lớp ấy đóng góp 0 học sinh). Sắp xếp theo `MaGV` tăng dần.\n\n### Gợi ý\nMột giáo viên có thể chủ nhiệm nhiều lớp. Sau khi nối `Lop` với `HocSinh`, mỗi lớp lặp lại theo số học sinh — đếm số lớp thế nào cho đúng?",
+  "ghiChu": "COUNT(DISTINCT) vs COUNT(*), LEFT JOIN cho lớp rỗng, GROUP BY + JOIN 3 bảng (truonghoc). Công khai: GV08 chủ nhiệm 12A2 không có HS (SoHocSinh 0); an3: GV25 chủ nhiệm 2 lớp (10A1, 12A4). Sai đã thử: COUNT(*) cho SoHocSinh → mọi bản bắt; COUNT(l.MaLop) không DISTINCT → mọi bản bắt; INNER JOIN HocSinh → mọi bản bắt; LEFT JOIN từ GiaoVien (in cả GV không chủ nhiệm) → mọi bản bắt."
+}

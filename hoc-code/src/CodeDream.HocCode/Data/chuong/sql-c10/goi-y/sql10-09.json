@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ tới một khách có **hai đơn cùng năm 2023** nhưng không có đơn nào năm 2025. Khách đó có bị lọt vào kết quả của em không? Còn khách có đơn ngày `2023-01-01` hoặc `2025-12-31` thì em có bỏ sót không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Phần dễ sai nhất là **cách ghép hai điều kiện năm**: đếm số đơn trong hai năm thì khách có 2 đơn cùng một năm cũng đạt; gộp hai tập bằng `UNION` là lấy khách có **một trong hai** năm. Cần khách nằm trong **cả hai** tập. Em kiểm tra điều kiện của em có thật sự đòi cả 2023 và 2025 không, và biên ngày có tính cả ngày đầu, ngày cuối chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Điều kiện trong WHERE xét **từng dòng một**: một dòng `ChamCong(MaNV, Thang)` không thể có `Thang = 1 AND Thang = 6`, nên ghép hai năm trên cùng dòng luôn rỗng. Muốn \"thuộc cả hai\", mỗi điều kiện phải là **một tập riêng** (một truy vấn con riêng), rồi đòi mã nằm trong tập này **và** tập kia. Em thử chạy riêng từng tập của mình xem mỗi tập có đúng khách cần không, rồi mới ghép?"
+  }
+]

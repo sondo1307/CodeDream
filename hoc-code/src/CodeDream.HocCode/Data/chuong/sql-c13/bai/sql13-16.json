@@ -1,0 +1,20 @@
+{
+ "id": "sql13-16",
+ "tieuDe": "Hai học sinh dẫn đầu mỗi lớp",
+ "moTaNgan": "Mỗi lớp chọn 2 học sinh có điểm trung bình học kỳ 1 cao nhất đi thi học sinh giỏi cấp trường. Nếu có đồng h…",
+ "nhomTuoi": "",
+ "deBai": "Mỗi lớp chọn **2 học sinh có điểm trung bình học kỳ 1 cao nhất** đi thi học sinh giỏi cấp trường. Nếu có đồng hạng ở ranh giới thì lấy cả, nên một lớp có thể có nhiều hơn 2 bạn.\n\n### Yêu cầu\n- Điểm trung bình học kỳ 1 của học sinh = trung bình các điểm `HocKy = 1` của học sinh đó (mọi môn). Học sinh không có điểm học kỳ 1 thì không xét.\n- `DTB` là điểm trung bình học kỳ 1 **làm tròn 2 chữ số** `ROUND(..., 2)`. Mọi phép so sánh đều làm trên giá trị đã làm tròn này.\n- Một học sinh được chọn nếu số bạn **cùng lớp** có `DTB` **cao hơn hẳn** `DTB` của mình **nhỏ hơn 2**.\n- In ra: `MaLop`, `MaHS`, `HoTen`, `DTB`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nKết hợp hai ý: bảng dẫn xuất tính điểm trung bình học kỳ 1 của từng học sinh, và truy vấn con tương quan đếm số bạn cùng lớp có điểm cao hơn.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaLop\tMaHS\tHoTen\tDTB\n10A1\tHS01\tNguyen Van An\t7.25\n10A1\tHS03\tLe Hoang Cuong\t8.00\n10A2\tHS04\tPham Thu Dung\t4.88\n11A1\tHS06\tHoang Minh Duc\t7.66\n11A1\tHS07\tNguyen Thi Ngoc Anh\t8.50\n11A2\tHS09\tDANG THI HOA\t6.50\n12A1\tHS10\tBui Gia Huy\t6.38\n12A1\tHS11\tDo Khanh Linh\t8.63"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 16,
+ "doKho": 5,
+ "maGoc": "SQL13-16",
+ "soSanh": "bang"
+}

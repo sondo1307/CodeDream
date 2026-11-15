@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới bạn A và bạn B cùng mượn **hai cuốn chung**, hoặc một bạn mượn **cùng một cuốn hai lần**. Kết quả của em có lặp cặp, có cặp \"tự thân\" hay cặp đảo chiều (B, A) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **điều kiện so sánh để loại cặp**: phải so `MaDG` của hai độc giả (không so mã phiếu, không so họ tên vì có thể trùng tên). Chỗ thứ hai là việc mỗi cặp chỉ xuất hiện **một lần** khi có nhiều sách chung. Cuối cùng soát thứ tự 4 cột và `ORDER BY`. Em kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi nối bảng với chính nó, mỗi cặp có thể ra dạng (A, B), (B, A) và (A, A). Ví dụ `Doi(MaDoi)`: lập lịch đấu vòng tròn, mỗi cặp đội gặp nhau một lần: `SELECT a.MaDoi, b.MaDoi FROM Doi a JOIN Doi b ON a.MaDoi < b.MaDoi;`\nVới `<>` mỗi trận ra hai lần; với `<` chỉ một lần và không có đội tự đấu. Còn khi phép nối sinh nhiều dòng giống hệt nhau thì `DISTINCT` gộp lại. Em kiểm tra câu của em xử lý cả hai chuyện này chưa?"
+ }
+]

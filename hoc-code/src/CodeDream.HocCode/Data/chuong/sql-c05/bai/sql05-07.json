@@ -1,0 +1,20 @@
+{
+ "id": "sql05-07",
+ "tieuDe": "Cặp sách cùng thể loại",
+ "moTaNgan": "Thư viện muốn gợi ý \"đọc kèm\": hai cuốn sách cùng thể loại thì có thể giới thiệu cùng nhau. Em hãy liệt kê …",
+ "nhomTuoi": "",
+ "deBai": "Thư viện muốn gợi ý \"đọc kèm\": hai cuốn sách **cùng thể loại** thì có thể giới thiệu cùng nhau. Em hãy liệt kê tất cả các cặp như vậy.\n\n### Yêu cầu\n- Mỗi cặp hai cuốn sách **khác nhau** có cùng `MaTL` xuất hiện **đúng một lần**: cuốn có `MaSach` nhỏ hơn đứng trước (so sánh chuỗi bình thường của MySQL).\n- Không ghép một cuốn với chính nó. Sách chưa phân loại (`MaTL` là NULL) không thuộc cặp nào.\n- In ra 3 cột theo thứ tự: mã sách thứ nhất, mã sách thứ hai, `MaTL`.\n- Sắp xếp theo mã sách thứ nhất tăng dần, rồi mã sách thứ hai tăng dần.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach1\tMaSach2\tMaTL\nS01\tS02\t1\nS01\tS07\t1\nS02\tS07\t1\nS03\tS04\t2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 7,
+ "doKho": 3,
+ "maGoc": "SQL05-07",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql09-10",
+  "chuong": "sql-c09",
+  "thuTu": 10,
+  "tieuDe": "Sinh nhật trong tháng này",
+  "doKho": 3,
+  "csdl": "truonghoc",
+  "csdlViDu": [
+    "truonghoc"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Đoàn trường muốn làm bảng chúc mừng sinh nhật các bạn học sinh có sinh nhật trong **tháng hiện tại**. Lưu ý: \"hôm nay\" của máy chấm luôn là **20/11/2025** (`CURDATE()` trả về `2025-11-20`).\n\n### Yêu cầu\n- Lấy các học sinh có tháng sinh trùng với tháng của hôm nay (năm sinh không quan trọng).\n- Cột tình trạng so **ngày trong tháng** của ngày sinh với ngày của hôm nay: nhỏ hơn là `'Da qua'`, bằng là `'Hom nay'`, lớn hơn là `'Sap toi'` (viết đúng như vậy).\n- In ra 4 cột: `MaHS`, `HoTen`, ngày sinh dạng `dd/mm/yyyy`, tình trạng.\n- Sắp xếp theo **ngày trong tháng** của ngày sinh tăng dần (ngày 1 trước, ngày 30 sau, bất kể năm sinh); cùng ngày thì theo `MaHS` tăng dần.\n\n### Gợi ý\nDùng `MONTH(CURDATE())`, `DAY(...)` thay vì viết cứng số 11 hay 20 để câu lệnh dùng được cho mọi ngày.",
+  "ghiChu": "Trọng tâm 'sinh nhật trong tháng này'. Công khai 2 dòng (HS02 'Hom nay', HS07 'Sap toi'); an1 7, an2 5, an3 8 (có 'Da qua'). Lời giải sai đã thử: (a) ORDER BY NgaySinh (theo cả năm) — sai mọi bản; (b) so sánh cả ngày NgaySinh < CURDATE() (luôn đúng vì sinh năm cũ → mọi bạn 'Da qua') — sai mọi bản; (c) gộp '<=' thành 'Da qua', bỏ 'Hom nay' — sai mọi bản; (d) ORDER BY chuỗi dd/mm/yyyy — chỉ an3 bắt (hai bạn cùng ngày 21/11 khác năm, chuỗi '21/11/2008' < '21/11/2009' trùng thứ tự MaHS ở các bản khác). Chép cứng MONTH=11 và DAY 20 vẫn được chấm đúng vì máy chấm cố định hôm nay."
+}

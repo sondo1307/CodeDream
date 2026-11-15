@@ -1,0 +1,20 @@
+{
+ "id": "sql05-12",
+ "tieuDe": "Hai bạn từng mượn chung sách",
+ "moTaNgan": "Thư viện muốn lập câu lạc bộ đọc sách: hai độc giả từng mượn cùng một cuốn sách (cùng MaSach, ở hai phiếu m…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện muốn lập **câu lạc bộ đọc sách**: hai độc giả từng mượn **cùng một cuốn sách** (cùng `MaSach`, ở hai phiếu mượn bất kỳ, vào thời điểm bất kỳ) được coi là \"có chung sở thích\". Em hãy liệt kê tất cả các cặp độc giả như vậy.\n\n### Yêu cầu\n- Cặp gồm hai độc giả **khác nhau** (khác `MaDG`); một độc giả mượn cùng một cuốn hai lần không tạo thành cặp với chính mình.\n- Mỗi cặp xuất hiện **đúng một lần** dù hai bạn có chung nhiều cuốn hoặc mượn chung nhiều lần; độc giả có `MaDG` nhỏ hơn đứng trước.\n- In ra 4 cột theo thứ tự: mã độc giả thứ nhất, họ tên độc giả thứ nhất, mã độc giả thứ hai, họ tên độc giả thứ hai.\n- Sắp xếp theo mã độc giả thứ nhất tăng dần, rồi mã độc giả thứ hai tăng dần.\n- Lưu ý: có thể có hai độc giả trùng họ tên — phân biệt bằng `MaDG`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaDG1\tHoTen1\tMaDG2\tHoTen2\n1\tNguyen Van An\t3\tLe Hoang Cuong"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 12,
+ "doKho": 5,
+ "maGoc": "SQL05-12",
+ "soSanh": "bang-thu-tu"
+}

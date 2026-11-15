@@ -1,0 +1,20 @@
+{
+ "id": "sql13-12",
+ "tieuDe": "Báo cáo tổng hợp theo văn phòng",
+ "moTaNgan": "Ban giám đốc muốn một bảng tổng hợp cho từng văn phòng: có bao nhiêu nhân viên, phụ trách bao nhiêu khách, …",
+ "nhomTuoi": "",
+ "deBai": "Ban giám đốc muốn một bảng tổng hợp cho từng **văn phòng**: có bao nhiêu nhân viên, phụ trách bao nhiêu khách, và mang về bao nhiêu doanh thu. Văn phòng mới mở chưa có ai cũng phải có mặt.\n\n### Yêu cầu\n- `SoNV`: số nhân viên thuộc văn phòng (mọi chức vụ).\n- `SoKH`: số khách hàng có nhân viên phụ trách (`MaNVPhuTrach`) thuộc văn phòng đó. Khách không có nhân viên phụ trách không thuộc văn phòng nào.\n- `DoanhThu`: tổng `SoLuong * DonGia` của các đơn `TrangThai = 'Da giao'` của những khách đó.\n- Văn phòng không có nhân viên/khách/doanh thu thì cột tương ứng là `0`.\n- In ra: `MaVP`, `ThanhPho`, `SoNV`, `SoKH`, `DoanhThu`.\n- Sắp xếp theo `DoanhThu` giảm dần, cùng doanh thu thì theo `MaVP` tăng dần.\n\n### Lưu ý\nNối hết `NhanVien`, `KhachHang`, `DonHang`, `ChiTietDonHang` rồi `COUNT(*)` sẽ đếm lặp. Hãy tính từng cột bằng một truy vấn con riêng, hoặc dùng `COUNT(DISTINCT ...)` đúng chỗ.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaVP\tThanhPho\tSoNV\tSoKH\tDoanhThu\nHCM\tTP Ho Chi Minh\t4\t2\t17300000.00\nHN\tHa Noi\t5\t4\t8320000.00\nSG\tSingapore\t1\t2\t6090000.00\nDN\tDa Nang\t1\t2\t0.00\nTK\tTokyo\t0\t0\t0.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 12,
+ "doKho": 4,
+ "maGoc": "SQL13-12",
+ "soSanh": "bang-thu-tu"
+}

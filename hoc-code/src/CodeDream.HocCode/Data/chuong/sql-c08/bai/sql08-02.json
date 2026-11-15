@@ -1,0 +1,20 @@
+{
+ "id": "sql08-02",
+ "tieuDe": "Mô tả sách kèm tác giả",
+ "moTaNgan": "Trang web thư viện cần một dòng mô tả ngắn cho mỗi cuốn sách theo mẫu TenSach (TacGia), ví dụ De Men phieu …",
+ "nhomTuoi": "",
+ "deBai": "Trang web thư viện cần một dòng mô tả ngắn cho mỗi cuốn sách theo mẫu `TenSach (TacGia)`, ví dụ `De Men phieu luu ky (To Hoai)`.\nCó cuốn sách chưa rõ tác giả (`TacGia` là NULL): khi đó thay tên tác giả bằng chữ `Khuyet danh`, ví dụ `Ca dao tuc ngu (Khuyet danh)`.\n\n### Yêu cầu\nIn ra 2 cột theo thứ tự:\n\n- `MaSach`\n- chuỗi mô tả đúng mẫu `TenSach (TacGia)` (một dấu cách trước dấu mở ngoặc, không có dấu cách bên trong ngoặc)\n\nSắp xếp theo `MaSach` tăng dần (so sánh chuỗi bình thường, như `ORDER BY MaSach`).\n\n### Gợi ý\n`CONCAT` trả về NULL nếu chỉ một đối số là NULL. Hàm `IFNULL(x, giá_trị_thay)` giúp thay NULL bằng giá trị khác.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tMoTa\nS01\tDe Men phieu luu ky (To Hoai)\nS02\tTay Du Ky (Ngo Thua An)\nS03\tVu tru trong vo hat de (Stephen Hawking)\nS04\tLuoc su thoi gian (Stephen Hawking)\nS05\tDoraemon tap 1 (Fujiko F. Fujio)\nS06\tDai Viet su ky (Le Van Huu)\nS07\tHoang tu be (Saint-Exupery)"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 2,
+ "maGoc": "SQL08-02",
+ "soSanh": "bang-thu-tu"
+}

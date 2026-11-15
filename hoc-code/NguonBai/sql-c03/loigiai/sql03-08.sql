@@ -1,0 +1,3 @@
+SELECT MaSP, TenSP, GiaBan
+FROM SanPham
+ORDER BY GiaBan DESC, MaSP ASC;

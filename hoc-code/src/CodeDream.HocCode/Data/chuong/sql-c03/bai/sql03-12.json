@@ -1,0 +1,20 @@
+{
+ "id": "sql03-12",
+ "tieuDe": "Năm cuốn rẻ nhất còn trong kho",
+ "moTaNgan": "Thử thách \"báo cáo thủ thư\": trường muốn tặng sách cho thư viện xã, thủ thư cần danh sách 5 cuốn rẻ nhất nh…",
+ "nhomTuoi": "",
+ "deBai": "Thử thách \"báo cáo thủ thư\": trường muốn tặng sách cho thư viện xã, thủ thư cần danh sách **5 cuốn rẻ nhất nhưng vẫn còn trong kho** (`SoLuong > 0`). Sách **chưa có giá** (`Gia` là NULL) thì không xét.\n\n### Yêu cầu\nViết **một** câu truy vấn in ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `Gia`.\n\nSắp xếp theo `Gia` tăng dần, cùng giá thì theo `MaSach` tăng dần, rồi lấy **5 dòng đầu**.\n\nSách có `SoLuong` là NULL (chưa rõ còn hay hết) cũng **không** xét.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tGia\nS05\tDoraemon tap 1\t18000.00\nS01\tDe Men phieu luu ky\t45000.00\nS07\tHoang tu be\t55000.00\nS06\tDai Viet su ky\t90000.00\nS02\tTay Du Ky\t120000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 12,
+ "doKho": 3,
+ "maGoc": "SQL03-12",
+ "soSanh": "bang-thu-tu"
+}

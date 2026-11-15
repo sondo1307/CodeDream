@@ -53,7 +53,7 @@ public class TroGiangServiceTests
     }
 
     static (TroGiangService svc, ModelGia traLoi, ModelGia kiemTra) Tao(
-        string[] traLoi, string[] kiemTra, Action<TroGiangOptions>? cauHinh = null)
+        string[] traLoi, string[] kiemTra, Action<TroGiangOptions>? cauHinh = null, GoiYSoanSanStore? soanSan = null)
     {
         var opt = new TroGiangOptions
         {
@@ -66,7 +66,7 @@ public class TroGiangServiceTests
         var a = new ModelGia(traLoi);
         var b = new ModelGia(kiemTra);
         var svc = new TroGiangService(new RegistryGia(a, b), Options.Create(opt), new BaiHocStore([Bai]),
-            new GoiYSoanSanStore([GoiYTong]), new PhienStore(Gio), new ThongKeToken(), NullLogger<TroGiangService>.Instance);
+            soanSan ?? new GoiYSoanSanStore([GoiYTong]), new PhienStore(Gio), new ThongKeToken(), NullLogger<TroGiangService>.Instance);
         return (svc, a, b);
     }
 
@@ -143,6 +143,50 @@ public class TroGiangServiceTests
         Assert.True(tl.SoanSan);
         Assert.StartsWith("Gợi ý soạn sẵn", tl.NoiDung);
         Assert.Empty(traLoi.DaNhan);
+    }
+
+    static readonly GoiYSoanSanStore BaBac = new([new("WA", 1, "B1"), new("WA", 2, "B2"), new("WA", 3, "B3"), new("TLE", 1, "T1")]);
+    static YeuCauHoi NutGoiY(string code, string ketQua = "WA test 1") => new("tong", "python", code, ketQua, null, "Cho em xin gợi ý", true, TuNutNhanh: true);
+
+    [Fact]
+    public async Task NutGoiY_ChiSoanSan_LenBacQuaCacLanSuaCode_KhongGoiModel()
+    {
+        var (svc, traLoi, _) = Tao([], [], soanSan: BaBac);
+        Assert.Equal("B1", (await svc.HoiAsync(NutGoiY("a"), "hv-ss", null)).NoiDung);
+        Assert.Equal("B2", (await svc.HoiAsync(NutGoiY("b"), "hv-ss", null)).NoiDung);   // sửa code: lên bậc, không tụt về 1
+        Assert.Equal("B3", (await svc.HoiAsync(NutGoiY("c"), "hv-ss", null)).NoiDung);
+        Assert.Equal("B3", (await svc.HoiAsync(NutGoiY("d"), "hv-ss", null)).NoiDung);   // bài tối đa bậc 3
+        Assert.Equal("T1", (await svc.HoiAsync(NutGoiY("e", "TLE test 2"), "hv-ss", null)).NoiDung); // đổi loại lỗi: về bậc 1
+        Assert.Empty(traLoi.DaNhan);
+    }
+
+    [Fact]
+    public async Task NutGoiY_BamLaiChuaSuaCode_PhaiCho()
+    {
+        var (svc, _, _) = Tao([], [], soanSan: BaBac);
+        Assert.Equal("B1", (await svc.HoiAsync(NutGoiY("x"), "hv-cho-ss", null)).NoiDung);
+        Assert.DoesNotContain("B", (await svc.HoiAsync(NutGoiY("x"), "hv-cho-ss", null)).NoiDung[..1]);
+        Gio.Luc = Gio.Luc.AddSeconds(25);
+        Assert.Equal("B2", (await svc.HoiAsync(NutGoiY("x"), "hv-cho-ss", null)).NoiDung);
+    }
+
+    [Fact]
+    public async Task NutGoiY_KhongCoSoanSan_BaoDungPhanTich_KhongGoiModel()
+    {
+        var (svc, traLoi, _) = Tao([], [], soanSan: BaBac);
+        var tl = await svc.HoiAsync(NutGoiY("x", "RE test 1"), "hv-re", null);
+        Assert.Equal(TroGiangService.LoiChuaCoGoiYSoanSan, tl.NoiDung);
+        Assert.Empty(traLoi.DaNhan);
+    }
+
+    [Fact]
+    public async Task NutPhanTich_GoiModel_Bac2_BoQuaSoanSan()
+    {
+        var (svc, traLoi, _) = Tao(["Dòng 2 đáng nghi?"], [KhongLo], soanSan: BaBac);
+        var tl = await svc.HoiAsync(new("tong", "python", "code", "WA test 1", null, "Phân tích", false, PhanTich: true), "hv-pt", null);
+        Assert.False(tl.SoanSan);
+        Assert.Equal(2, tl.Bac);
+        Assert.Contains("<bac_goi_y>2</bac_goi_y>", traLoi.DaNhan[0].TinNhan[^1].NoiDung);
     }
 
     [Fact]
@@ -581,9 +625,12 @@ public class GoiYSoanSanStoreTests
     {
         foreach (var t in Chuong.DanhSach())
         {
-            var g = Chuong.Lay(t.Id)!.GoiYSoanSan ?? [];
-            Assert.True(g.Count >= 6, $"{t.Id} thiếu gợi ý soạn sẵn");
-            foreach (var loai in new[] { "WA", "TLE" })
+            var b = Chuong.Lay(t.Id)!;
+            var g = b.GoiYSoanSan ?? [];
+            // Bài SQL không có TLE theo bài (quá thời gian dùng gợi ý chung theo thông báo lỗi): chỉ WA bậc 1–3.
+            var laSql = b.CodeMau.ContainsKey("sql");
+            Assert.True(g.Count >= (laSql ? 3 : 6), $"{t.Id} thiếu gợi ý soạn sẵn");
+            foreach (var loai in laSql ? new[] { "WA" } : new[] { "WA", "TLE" })
                 for (int bac = 1; bac <= 3; bac++)
                     Assert.Contains(g, x => x.Loai == loai && x.Bac == bac);
             Assert.All(g, x => Assert.False(KiemTraDapAn.QuaNhieuCode(x.NoiDung, x.Bac), $"{t.Id}: {x.NoiDung}"));

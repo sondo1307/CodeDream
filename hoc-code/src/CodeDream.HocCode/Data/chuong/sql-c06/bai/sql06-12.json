@@ -1,0 +1,20 @@
+{
+ "id": "sql06-12",
+ "tieuDe": "Lớp mà ai cũng đã có điểm",
+ "moTaNgan": "Giáo vụ cần biết những lớp đã nhập điểm đầy đủ cho mọi học sinh, tức là lớp đó có học sinh và không có học …",
+ "nhomTuoi": "",
+ "deBai": "Giáo vụ cần biết những lớp đã **nhập điểm đầy đủ cho mọi học sinh**, tức là lớp đó có học sinh và **không có học sinh nào chưa có điểm** (học sinh có ít nhất một dòng trong bảng `Diem`, bất kỳ môn, bất kỳ học kỳ, là \"đã có điểm\").\n\n### Yêu cầu\n- Lớp phải có **ít nhất một học sinh** (lớp chưa có học sinh nào thì không lấy).\n- Mọi học sinh của lớp đều đã có điểm.\n- In ra: `MaLop`, `Khoi`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\n\"Mọi học sinh đều có điểm\" nghĩa là \"không tồn tại học sinh nào của lớp mà không tồn tại điểm của bạn ấy\" — hai lần `NOT EXISTS` lồng nhau. Hãy kiểm tra xem lớp rỗng có lọt vào kết quả không.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl truonghoc",
+   "mongDoi": "MaLop\tKhoi\n10A1\t10\n11A2\t11\n12A1\t12"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 12,
+ "doKho": 4,
+ "maGoc": "SQL06-12",
+ "soSanh": "bang"
+}

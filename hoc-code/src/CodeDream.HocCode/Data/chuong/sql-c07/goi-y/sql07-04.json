@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới nhân viên **chưa có email** và văn phòng **chưa có nhân viên nào**. Cột đếm người có email có đang đếm luôn người chưa có email không, và văn phòng rỗng có bị in ra không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là cột `SoCoEmail`: nếu nó luôn bằng `SoNhanVien` thì cách đếm của em đang tính cả người chưa có email. Ngoài ra, nếu em bắt đầu từ bảng văn phòng thì văn phòng rỗng có thể lọt vào. Em kiểm tra thêm thứ tự 4 cột và sắp xếp theo `MaVP` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`COUNT(*)` đếm mọi dòng, `COUNT(cot)` chỉ đếm dòng mà cột đó **có giá trị**. Ví dụ đếm số phiếu mượn và số phiếu đã trả sách: `SELECT COUNT(*) AS SoPhieu, COUNT(NgayTra) AS SoDaTra FROM PhieuMuon;`\nPhiếu chưa trả có `NgayTra` NULL nên không được đếm ở cột sau. Cột email của em nên đếm theo kiểu nào?"
+ }
+]

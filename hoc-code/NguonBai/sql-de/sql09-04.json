@@ -1,0 +1,15 @@
+{
+  "id": "sql09-04",
+  "chuong": "sql-c09",
+  "thuTu": 4,
+  "tieuDe": "Ngày thanh toán kiểu Việt Nam",
+  "doKho": 2,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Kế toán cửa hàng cần danh sách các khoản thanh toán trong **năm 2024**, ngày viết theo kiểu Việt Nam `dd/mm/yyyy` (ví dụ `05/03/2024`: luôn đủ 2 chữ số ngày, 2 chữ số tháng, 4 chữ số năm).\n\n### Yêu cầu\n- Lấy các dòng của bảng `ThanhToan` có `NgayThanhToan` trong năm 2024.\n- In ra 4 cột: `MaKH`, `MaThanhToan`, ngày thanh toán dạng chuỗi `dd/mm/yyyy`, `SoTien`.\n- Sắp xếp theo **ngày thanh toán tăng dần theo thời gian** (cũ trước, mới sau); cùng ngày thì theo `MaKH` tăng dần, rồi theo `MaThanhToan` tăng dần.\n\n### Gợi ý\n`DATE_FORMAT(ngày, '%d/%m/%Y')`. Cẩn thận: chuỗi `'15/03/2024'` đứng sau `'10/12/2024'` khi so như chữ, nên đừng sắp xếp theo cột chuỗi vừa định dạng.",
+  "ghiChu": "Giáo án B11 mục 2.4 / luyện tập câu 5 (đổi sang ThanhToan của CSDL cửa hàng). Công khai 4 dòng (có 01/01/2024, 31/12/2024). Lời giải sai đã thử: (a) ORDER BY bí danh chuỗi NgayTT (sắp theo dd trước) — đúng công khai (tình cờ), sai an1/an2/an3; (b) '%e/%c/%Y' (không có số 0 đầu) — sai mọi bản; (c) '%d/%m/%y' (năm 2 chữ số) — sai mọi bản; (d) quên tiêu chí phụ (chỉ ORDER BY NgayThanhToan) — bắt được ở an2 (có ngày trùng). Lưu ý: tiêu chí phụ chỉ an2 bắt."
+}

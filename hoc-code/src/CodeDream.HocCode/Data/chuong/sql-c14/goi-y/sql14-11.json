@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chọn người ở **gốc cây**: `SoNguoi` của em có bằng tổng số nhân viên trừ đi chính người đó chưa? Nếu chỉ ra số cấp dưới **trực tiếp** thì em mới đi được một tầng. Người quản lý có bị đếm luôn chính mình, hay lương của chính họ có lọt vào `TongLuong` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **phần xuất phát của CTE đệ quy**: nó phải là các cặp (sếp, cấp dưới trực tiếp), không phải cặp (mình, mình) — nếu không thì mỗi người tự đếm chính mình. Chỗ thứ hai là phần đệ quy phải giữ nguyên **sếp gốc** khi đi xuống tầng dưới. Em soát lại xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "CTE đệ quy có thể đi xuống **mọi tầng** từ một điểm. Ví dụ đếm mọi thư mục con (mọi cấp) của thư mục 1: `WITH RECURSIVE C AS (SELECT MaTM FROM ThuMuc WHERE MaCha = 1 UNION ALL SELECT t.MaTM FROM ThuMuc t JOIN C ON t.MaCha = C.MaTM) SELECT COUNT(*) FROM C;`\nMuốn làm cùng lúc cho **mọi** người quản lý, mỗi dòng cần mang theo thêm cột nào để biết nó thuộc nhánh của ai?"
+ }
+]

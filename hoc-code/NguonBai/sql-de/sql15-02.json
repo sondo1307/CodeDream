@@ -1,0 +1,15 @@
+{
+  "id": "sql15-02",
+  "chuong": "sql-c15",
+  "thuTu": 2,
+  "tieuDe": "Camera hành lang tầng 3",
+  "doKho": 3,
+  "csdl": "thamtu",
+  "csdlViDu": [
+    "thamtu"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Camera của **'Hanh lang tang 3'** quay thẳng vào cửa Phòng sách quý. Từ hồ sơ vụ án (bài trước), em đã biết sách mất trong khung giờ từ lúc thủ thư kiểm tra lần cuối (`GioKiemTraCuoi`) đến lúc phát hiện mất (`GioPhatHien`) của báo cáo ngày 2025-11-12 tại `'Phong sach quy'`. Giờ hãy xem camera ghi lại ai **ra khỏi** phòng trong khung giờ đó. Giáo viên mở cửa bằng chìa khoá và đã được xác minh vô can, nên chỉ xét **học sinh**.\n\n### Yêu cầu\n- Lấy khung giờ từ báo cáo sự cố bằng truy vấn (không gõ tay giờ).\n- Trong bảng `CameraGhiNhan`, tìm các bản ghi có `ViTri = 'Hanh lang tang 3'`, `HanhDong = 'Ra khoi phong sach quy'`, `DoiTuong = 'Hoc sinh'`, và `ThoiGian` nằm trong khung giờ của **ngày 2025-11-12** (tính cả hai đầu mút).\n- In ra: `ThoiGian`, `DongPhucCLB` (tên câu lạc bộ in trên áo đồng phục của người đó), và `SoPhut`: người đó ra khỏi phòng **bao nhiêu phút sau** lúc thủ thư kiểm tra lần cuối, tính bằng `TIMESTAMPDIFF(MINUTE, <thời điểm kiểm tra cuối>, ThoiGian)` (phần giây lẻ bị bỏ).\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\n`GioKiemTraCuoi` có kiểu `TIME` (chỉ có giờ), còn `ThoiGian` có kiểu `DATETIME`. So sánh trực tiếp hai kiểu này sẽ sai ngày. Hàm `TIMESTAMP(NgayBC, GioKiemTraCuoi)` ghép ngày và giờ thành một `DATETIME` hoàn chỉnh.\n\n### Lưu ý chung cho chuỗi bài thám tử\n- Máy chấm còn chạy bài của em trên các bản CSDL ẩn: câu chuyện giống hệt nhưng giờ giấc, tên người, mã thẻ, câu lạc bộ đều khác. Vì vậy **không được gõ cứng** giá trị em tìm được ở bước trước (giờ, mã thẻ, tên CLB...). Hãy lấy lại chúng **từ dữ liệu** bằng truy vấn con, `WITH` (CTE) hoặc biến.\n- Em được viết **nhiều câu lệnh** nối nhau bằng dấu `;`, ví dụ `SET @T = (SELECT ...);` rồi dùng `@T` ở câu sau. Máy chấm chỉ lấy bảng kết quả của câu `SELECT` **cuối cùng**.\n- Dữ liệu chữ trong CSDL viết **không dấu** (vd. `'Phong sach quy'`).",
+  "ghiChu": "Bước B2. Kết quả (ThoiGian, CLB, SoPhut): thamtu 16:28:01 'Co vua' 49; an1 16:45:35 'Am nhac' 80; an2 16:07:19 'Robotics' 33. Lời giải sai đã thử: quên DoiTuong = 'Hoc sinh' (thêm dòng giáo viên — bắt ở cả 3 bản); so ThoiGian BETWEEN GioKiemTraCuoi AND GioPhatHien trực tiếp (TIME bị gắn ngày hôm nay 2025-11-20 → rỗng, bắt ở cả 3 bản); chỉ so TIME(ThoiGian) mà không lọc ngày + HanhDong LIKE '%phong sach quy%' (4–5 dòng, bắt ở cả 3 bản); HanhDong LIKE '%phong sach quy%' trong khung (thêm lượt 'Vao phong sach quy' — bắt ở cả 3 bản); SoPhut tính bằng ROUND(TIMESTAMPDIFF(SECOND, ...)/60) (81 thay vì 80 — bắt ở an1). Người duyệt đã thêm cột SoPhut: trước đó chép cứng khung giờ công khai ('2025-11-12 15:39'..'2025-11-12 17:15') vẫn ra đúng ở an1, an2 vì khung giờ các bản gần nhau; nay chép cứng mốc 15:39 cho SoPhut sai ở an1 (66) và an2 (28). Lưu ý: chép cứng khung giờ ở WHERE nhưng vẫn lấy GioKiemTraCuoi từ dữ liệu để tính SoPhut thì vẫn lọt (gian lận có chủ đích, không phải lỗi phổ biến)."
+}

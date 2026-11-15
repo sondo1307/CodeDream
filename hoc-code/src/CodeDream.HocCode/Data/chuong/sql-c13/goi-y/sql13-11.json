@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một học sinh có điểm Toán **bằng đúng** trung bình lớp: em có lấy bạn đó không (đề yêu cầu lớn hơn hẳn)? Và trung bình em so là của **lớp bạn ấy** hay của **cả trường**?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **truy vấn con tính trung bình lớp**: nó phải lọc theo lớp của học sinh đang xét, và cũng phải lọc đúng môn Toán **và** học kỳ 1 như truy vấn ngoài. Quên một điều kiện ở bên trong là trung bình đã khác. Còn nữa: em so với giá trị **chưa làm tròn** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Truy vấn con **không thừa hưởng** `WHERE` của truy vấn ngoài: điều kiện nào cần cho phép tính trung bình thì phải viết lại bên trong. Nếu bảng đem tính không có sẵn cột nhóm, truy vấn con có thể tự nối thêm bảng. Ví dụ trung bình tiền đơn năm 2024 của các khách cùng tỉnh với khách `k` đang xét: `(SELECT AVG(d2.TongTien) FROM DonHang d2 JOIN Khach k2 ON k2.MaKH = d2.MaKH WHERE k2.Tinh = k.Tinh AND YEAR(d2.NgayDat) = 2024)`\nEm đối chiếu từng điều kiện bên trong và bên ngoài truy vấn con của em xem?"
+ }
+]

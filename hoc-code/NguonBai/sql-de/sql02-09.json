@@ -1,0 +1,15 @@
+{
+  "id": "sql02-09",
+  "chuong": "sql-c02",
+  "thuTu": 9,
+  "tieuDe": "Tăng giá hàng hiếm",
+  "doKho": 4,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": "SELECT MaSP, MaDong, SoLuongTon, GiaNhap, GiaBan FROM SanPham ORDER BY MaSP",
+  "deBai": "Xe mô hình và máy bay mô hình đang rất đắt hàng. Những mẫu nào trong hai dòng này còn ít hàng trong kho sẽ được tăng giá bán.\n\n### Yêu cầu\nViết lệnh `UPDATE` bảng `SanPham`: với các sản phẩm thuộc dòng **1** hoặc dòng **2** (cột `MaDong`) **và** có `SoLuongTon` **dưới 20** (không tính 20), tăng `GiaBan` thêm **10%**, rồi làm tròn đến **hàng nghìn** đồng bằng `ROUND(..., -3)`.\n\nVí dụ: giá 450 000 thì giá mới là ROUND(495 000, -3) = 495 000; giá 365 000 thì 401 500 làm tròn thành 402 000.\n\nChỉ đổi `GiaBan`; `GiaNhap` và mọi sản phẩm khác giữ nguyên.\n\nMáy chấm sẽ xem `MaSP`, `MaDong`, `SoLuongTon`, `GiaNhap`, `GiaBan` của toàn bộ bảng `SanPham` sau khi chạy lệnh của em.",
+  "ghiChu": "UPDATE theo biểu thức tăng 10% + ROUND(.., -3) + bẫy ưu tiên AND/OR (ROUND đã nêu sẵn trong đề). SoLuongTon = 20 ở dòng 2 có trong cuahang (MB01) và an2. Lời giải sai đã thử: thiếu ngoặc MaDong = 1 OR MaDong = 2 AND ... -> sai cả 4; <= 20 -> sai ở cuahang, an2; không làm tròn -> đúng ở cuahang (giá công khai tròn sẵn) nhưng sai an1/an2/an3; làm tròn trước rồi mới nhân 1.1 -> đúng cuahang, sai 3 bản ẩn; chép cứng MaSP IN ('MB03','XM03','XM04') -> đúng cuahang, sai 3 bản ẩn. Cách đúng khác: MaDong IN (1,2), GiaBan + GiaBan*0.1 -> đúng (IN với danh sách hằng là chương 10 nhưng không bắt buộc). [Duyệt] Bỏ phần Gợi ý vì nó chỉ thẳng bẫy AND/OR (bài 4 sao; hướng dẫn chỉ cho Gợi ý ở bài 1–2 sao). Thêm lời sai đã thử: FLOOR(GiaBan*1.1/1000)*1000 -> đúng cuahang, sai 3 bản ẩn; ROUND(..., 3) -> đúng cuahang, sai 3 bản ẩn; MaDong = 1 AND MaDong = 2 -> sai cả 4. Cách đúng khác: MaDong <= 2 AND SoLuongTon <= 19, GiaBan + GiaBan*10/100 -> đúng."
+}

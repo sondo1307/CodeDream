@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một cuốn sách có `TacGia` **NULL ở mọi dòng**: `SoTacGia` của em ra 0 và kết luận `'Dung'` chưa? Còn một mã sách có tên đúng nhưng **hai tác giả khác nhau** thì có bị đánh `'Vi pham'` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là điều kiện trong **`KetLuan`**: phải là \"nhiều hơn một\" (không phải \"khác 1\", vì 0 tác giả vẫn đúng), và xét **cả** tên sách **hoặc** tác giả. Chỗ thứ hai là `SoTacGia` phải đếm không trùng và không tính NULL. Em kiểm tra lại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hàm gộp bỏ qua NULL, nên `COUNT(DISTINCT cot)` của một nhóm toàn NULL ra 0. Trong CASE có thể ghép nhiều điều kiện trên hàm gộp bằng `OR`/`AND`. Ví dụ bảng `NhanVien(MaNV, MaPB, Luong)`: `SELECT MaPB, CASE WHEN COUNT(*) > 20 OR AVG(Luong) < 8000000 THEN 'Can xem' ELSE 'On' END FROM NhanVien GROUP BY MaPB;`\nEm thử với một mã sách toàn NULL tác giả: điều kiện `KetLuan` của em cho ra gì?"
+ }
+]

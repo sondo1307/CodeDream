@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một độc giả có họ tên bị gõ thừa dấu cách **ở đầu** và cuối, ví dụ `' Le Van Nam '`. Cột họ tên của em có bỏ được cả dấu cách đầu không, và cột `SoKyTu` có đếm luôn mấy dấu cách đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **cột độ dài**: phải đếm trên họ tên **đã làm sạch**, chứ không phải trên `HoTen` gốc; `ORDER BY` cũng phải dựa trên độ dài đã làm sạch. Em cũng soát lại: nhiều độc giả cùng số ký tự thì đã có tiêu chí phụ `MaDG` tăng dần chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hàm có thể lồng nhau: hàm bên trong chạy trước, kết quả của nó là đầu vào của hàm bên ngoài. Ví dụ lấy 2 chữ đầu viết hoa của một chuỗi có dấu cách thừa ở đầu: `SELECT UPPER(LEFT(' an nguyen', 2)); -- ' ' (lấy nhầm dấu cách) SELECT UPPER(LEFT(TRIM(' an nguyen'), 2)); -- 'AN'`\nTrong câu lệnh của em, hàm đếm độ dài đang nhận chuỗi nào làm đầu vào?"
+ }
+]

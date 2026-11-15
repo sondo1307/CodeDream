@@ -1,0 +1,20 @@
+{
+ "id": "sql09-02",
+ "tieuDe": "Hạn phải trả sách",
+ "moTaNgan": "Thư viện cho mượn sách tối đa 14 ngày. Thủ thư muốn in hạn phải trả của từng phiếu để dán lên bìa sách.",
+ "nhomTuoi": "",
+ "deBai": "Thư viện cho mượn sách tối đa **14 ngày**. Thủ thư muốn in hạn phải trả của từng phiếu để dán lên bìa sách.\n\n### Yêu cầu\n- Với **mọi** phiếu mượn, tính hạn trả = `NgayMuon` cộng thêm 14 ngày.\n- In ra 3 cột: `MaPhieu`, `NgayMuon`, hạn trả (kiểu ngày, ví dụ `2025-09-15`).\n- Sắp xếp theo `MaPhieu` tăng dần.\n\n### Gợi ý\nDùng `DATE_ADD(ngày, INTERVAL n DAY)` (hoặc `ADDDATE`). Viết `NgayMuon + 14` sẽ không ra một ngày đúng nghĩa.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaPhieu\tNgayMuon\tHanTra\n101\t2025-09-01\t2025-09-15\n102\t2025-09-03\t2025-09-17\n103\t2025-09-20\t2025-10-04\n104\t2025-09-22\t2025-10-06"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 1,
+ "maGoc": "SQL09-02",
+ "soSanh": "bang-thu-tu"
+}

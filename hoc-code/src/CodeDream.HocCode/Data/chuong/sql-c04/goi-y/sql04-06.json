@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một đơn **giao đúng ngày cần giao**: theo đề đó có phải giao trễ không? Còn khách không có số điện thoại thì vẫn phải hiện ra (cột đó in NULL). Kết quả của em xử lý hai trường hợp này thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là điều kiện trong `WHERE`: \"giao trễ\" phải được xác định bằng các **cột ngày** trong đơn, và biên \"giao đúng ngày cần giao\" là chỗ hay nhầm dấu. Em cũng xem lại `ON`: hai cột em so có cùng là mã khách hàng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Trong `WHERE` có thể so **hai cột của cùng một dòng** với nhau, và cần cân nhắc có tính trường hợp bằng nhau không. Ví dụ bảng `SanPham(MaSP, SoLuongTon, MucToiThieu)`: cần nhập thêm khi tồn kho **không vượt** mức tối thiểu (bằng cũng phải nhập): `SELECT MaSP FROM SanPham WHERE SoLuongTon <= MucToiThieu;`\nĐề bài của em có tính trường hợp bằng nhau không? Em kiểm tra dấu của mình nhé."
+ }
+]

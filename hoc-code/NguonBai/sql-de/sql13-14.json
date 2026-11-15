@@ -1,0 +1,15 @@
+{
+  "id": "sql13-14",
+  "chuong": "sql-c13",
+  "thuTu": 14,
+  "tieuDe": "Nhân viên bán giỏi nhất mỗi văn phòng",
+  "doKho": 5,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cuối năm, mỗi văn phòng bầu \"Nhân viên bán hàng xuất sắc\": người có **doanh số cao nhất văn phòng**. Nếu nhiều người đồng hạng thì cùng được khen.\n\n### Yêu cầu\n- Doanh số của một nhân viên = tổng `SoLuong * DonGia` của các đơn `TrangThai = 'Da giao'` của **những khách hàng do nhân viên đó phụ trách** (`KhachHang.MaNVPhuTrach`).\n- Chỉ xét nhân viên có doanh số (có ít nhất một đơn đã giao). Văn phòng không có nhân viên nào có doanh số thì không xuất hiện.\n- Với mỗi văn phòng, lấy **tất cả** nhân viên có doanh số bằng doanh số cao nhất **của văn phòng đó**.\n- In ra: `MaVP`, `MaNV`, `HoTen`, `DoanhSo`.\n- Sắp xếp theo `MaVP` tăng dần, rồi `MaNV` tăng dần.\n\n### Gợi ý\nChưa dùng CTE hay hàm cửa sổ: hãy tạo bảng dẫn xuất \"doanh số từng nhân viên\" rồi so mỗi dòng với `MAX` của bảng dẫn xuất đó trong cùng văn phòng (truy vấn con tương quan).",
+  "ghiChu": "Kiểu HackerRank Hard: doanh số NV qua chuỗi NhanVien→KhachHang→DonHang→ChiTiet, rồi max theo văn phòng bằng truy vấn con tương quan trên bảng dẫn xuất (lặp lại bảng dẫn xuất vì chưa có CTE). Lời giải sai đã thử: không lọc 'Da giao' (bắt ở cả 4 bản); ORDER BY ... LIMIT 1 toàn công ty (bắt ở cả 4 bản); dùng SanPham.GiaBan (bắt ở cả 4 bản); >= ALL với truy vấn con quên lọc 'Da giao' (bắt ở cả 4 bản). Khách MaNVPhuTrach NULL (vd. KH 9 an2) không thuộc NV nào nên không ảnh hưởng. Không có hoà doanh số trong dữ liệu."
+}

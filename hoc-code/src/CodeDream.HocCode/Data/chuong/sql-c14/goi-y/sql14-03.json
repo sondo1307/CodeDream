@@ -1,0 +1,17 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ tới **hai nhân viên kinh doanh cùng lương cao nhất**: cột `HangRank` của em có ra 1, 1, 3 và `HangDense` ra 1, 1, 2 chưa? Hạng có bị tính lẫn cả những người **không phải** nhân viên kinh doanh không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là **hàm dùng cho từng cột hạng**: `ROW_NUMBER()` không cho đồng hạng, và hai cột `RANK`/`DENSE_RANK` rất dễ bị đặt ngược thứ tự. Chỗ thứ hai là phạm vi xếp hạng: điều kiện `ChucVu` phải loại người khác **trước** khi đánh hạng, và không chia nhóm theo văn phòng. Em soát lại xem?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ba hàm khác nhau khi có giá trị bằng nhau. Với điểm 9, 9, 8, 7 xếp giảm dần: `ROW_NUMBER()` cho 1, 2, 3, 4; `RANK()` cho 1, 1, 3, 4; `DENSE_RANK()` cho 1, 1, 2, 3. Hàm cửa sổ chạy **sau** `WHERE`, nên chỉ những dòng còn lại sau khi lọc mới được xếp hạng. Em thử viết tay hạng mong đợi cho vài người cùng lương rồi so với từng cột của em nhé."
+  }
+]

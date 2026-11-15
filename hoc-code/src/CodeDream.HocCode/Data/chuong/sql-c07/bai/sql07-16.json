@@ -1,0 +1,20 @@
+{
+ "id": "sql07-16",
+ "tieuDe": "Khách hàng còn nợ",
+ "moTaNgan": "Kế toán cần danh sách khách hàng còn nợ tiền cửa hàng. Lưu ý thanh toán (bảng ThanhToan) gắn với khách hàng…",
+ "nhomTuoi": "",
+ "deBai": "Kế toán cần danh sách khách hàng **còn nợ tiền** cửa hàng. Lưu ý thanh toán (bảng `ThanhToan`) gắn với **khách hàng**, không gắn với đơn hàng nào.\n\n### Yêu cầu\nVới mỗi khách hàng:\n- `TongMua`: tổng tiền các đơn có `TrangThai = 'Da giao'` của khách, mỗi dòng chi tiết tính `SoLuong * DonGia`.\n- `DaTra`: tổng `SoTien` khách đã thanh toán (mọi khoản trong `ThanhToan`); khách chưa thanh toán lần nào thì `DaTra` = 0.\n- `ConNo` = `TongMua - DaTra`.\n\nIn ra các khách hàng có `ConNo > 0`, gồm 5 cột theo thứ tự: `MaKH`, `TenKH`, `TongMua`, `DaTra`, `ConNo`. Sắp xếp theo `ConNo` giảm dần, bằng nhau thì theo `MaKH` tăng dần.\n\n### Gợi ý\nNếu nối `DonHang`, `ChiTietDonHang` và `ThanhToan` cùng lúc rồi `SUM`, mỗi khoản thanh toán sẽ bị cộng lặp theo số dòng chi tiết đơn (và ngược lại). Hãy tính tổng thanh toán riêng bằng **truy vấn con** theo từng khách. Hàm `IFNULL(x, 0)` trả về 0 khi `x` là NULL.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaKH\tTenKH\tTongMua\tDaTra\tConNo\n3\tSieu thi Be Ngoan\t13150000.00\t11050000.00\t2100000.00\n8\tMo hinh Hai Phong\t1880000.00\t0.00\t1880000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 16,
+ "doKho": 5,
+ "maGoc": "SQL07-16",
+ "soSanh": "bang-thu-tu"
+}

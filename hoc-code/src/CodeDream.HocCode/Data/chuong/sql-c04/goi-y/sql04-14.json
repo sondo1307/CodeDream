@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Một phiếu **Thiếu nhi** đã trả rồi, hoặc lập trước ngày 20/09, có lọt vào kết quả của em không? Còn phiếu lập **đúng ngày 2025-09-20** thì có mặt chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là `WHERE` có cả `OR` và `AND`: MySQL làm `AND` trước `OR`, nên nếu không có ngoặc thì điều kiện ngày và `NgayTra` chỉ gắn với một thể loại. Ngoài ra đề có **4 tiêu chí sắp xếp**; em đã có đủ `TenSach` rồi `MaSach` sau `MaPhieu` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`AND` được tính trước `OR`. Ví dụ với bảng `Mon(Loai, Gia)`, điều kiện `WHERE Loai = 'Ca phe' OR Loai = 'Tra' AND Gia < 30000`\nđược MySQL hiểu là: mọi món cà phê (giá nào cũng được), **hoặc** trà rẻ hơn 30000. Muốn \"món cà phê hay trà, và rẻ hơn 30000\" thì phần nào cần ngoặc? Em đọc lại `WHERE` của em theo cách MySQL hiểu nhé?"
+ }
+]

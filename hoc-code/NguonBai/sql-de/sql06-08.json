@@ -1,0 +1,15 @@
+{
+  "id": "sql06-08",
+  "chuong": "sql-c06",
+  "thuTu": 8,
+  "tieuDe": "Khách nhận hàng mà chưa trả tiền",
+  "doKho": 3,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Phòng kế toán cần danh sách khách hàng để nhắc thanh toán: đó là những khách **đã có ít nhất một đơn hàng ở trạng thái 'Da giao'** nhưng **chưa có bất kỳ khoản thanh toán nào** trong bảng `ThanhToan`.\n\n### Yêu cầu\n- Chỉ tính đơn có `TrangThai = 'Da giao'` (khách chỉ có đơn huỷ, đơn đang xử lý... thì không lấy).\n- Khách không có dòng nào trong `ThanhToan`.\n- Mỗi khách chỉ xuất hiện **một lần**.\n- In ra: `MaKH`, `TenKH`.\n- Thứ tự dòng không quan trọng.",
+  "ghiChu": "EXISTS + NOT EXISTS trên CSDL cuahang. Công khai 1 dòng (KH 8; KH 5 chỉ có đơn huỷ nên không lấy). Lời giải sai đã thử: quên lọc TrangThai = 'Da giao' (bắt ở cả 4 bản); JOIN DonHang + NOT IN ThanhToan không DISTINCT (lặp khách có nhiều đơn đã giao; bắt ở an1, an2); chỉ xét 'chưa thanh toán' mà không cần có đơn (bắt ở cả 4 bản). Người duyệt thử thêm: TrangThai <> 'Da huy' thay vì = 'Da giao' (bắt ở an1, an2, an3); NOT EXISTS ThanhToan không tương quan (bắt cả 4 bản). Cách đúng khác IN + NOT IN chấm đúng (ThanhToan.MaKH NOT NULL)."
+}

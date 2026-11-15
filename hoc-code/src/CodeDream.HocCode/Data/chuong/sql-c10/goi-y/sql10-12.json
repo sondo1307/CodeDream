@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một khách **chưa thanh toán lần nào**, một khách **đặt cọc** cho đơn chưa giao (trả thừa, số âm), và một khách có **hai dòng chi tiết cùng số tiền**. Kết quả của em có cả ba khách và tính đúng số nợ của họ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **cách gộp các khoản phát sinh**: nối thẳng đơn hàng với thanh toán sẽ nhân bản dòng; gộp bằng `UNION` sẽ xoá các khoản trùng số tiền; nối `INNER JOIN` với thanh toán làm mất khách chưa trả. Soát thêm: chỉ đơn `Da giao`, thanh toán phải **trừ**, và lọc **khác 0** chứ không phải lớn hơn 0."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`UNION` xoá các dòng trùng hoàn toàn, nên hai khoản tiền có cùng mã và cùng số tiền chỉ còn một. Em thử: `SELECT 7 AS Ma, 50000 AS Tien UNION SELECT 7, 50000;`\nKết quả chỉ 1 dòng, dù có thể là hai lần mua khác nhau. Còn JOIN hai bảng nhiều dòng của cùng một khách thì mỗi dòng bị lặp. Em thử chạy riêng bảng gộp các khoản của mình: số dòng có bằng tổng số dòng tiền hàng và số lần thanh toán không?"
+ }
+]

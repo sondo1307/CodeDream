@@ -1,0 +1,20 @@
+{
+ "id": "sql11-09",
+ "tieuDe": "Ký hiệu min..max cho liên kết N–N Phiếu mượn – Sách",
+ "moTaNgan": "Liên kết Phiếu mượn – Sách là N–N qua bảng ChiTietMuon. Để ghi ký hiệu min..max lên sơ đồ ERD, thủ thư cần …",
+ "nhomTuoi": "",
+ "deBai": "Liên kết Phiếu mượn – Sách là **N–N** qua bảng `ChiTietMuon`. Để ghi ký hiệu `min..max` lên sơ đồ ERD, thủ thư cần biết từ dữ liệu thật: một phiếu gồm ít nhất / nhiều nhất bao nhiêu cuốn sách, và một cuốn sách có mặt trong ít nhất / nhiều nhất bao nhiêu phiếu.\n\n### Yêu cầu\nIn ra **đúng 2 dòng**, mỗi dòng 4 cột theo thứ tự `Phia`, `NhoNhat`, `LonNhat`, `KyHieu`:\n\n- Dòng `Phia = 'phieu'`: `NhoNhat`/`LonNhat` là số sách ít nhất/nhiều nhất của **một phiếu mượn** (tính mọi phiếu, phiếu không có sách nào là 0).\n- Dòng `Phia = 'sach'`: `NhoNhat`/`LonNhat` là số phiếu ít nhất/nhiều nhất chứa **một cuốn sách** (tính mọi sách, sách chưa ai mượn là 0).\n- `KyHieu` là chuỗi ghép `NhoNhat..LonNhat`, ví dụ `'0..4'`.\n\nDòng `'phieu'` đứng trước dòng `'sach'`.\n\n### Gợi ý\nMỗi dòng là một truy vấn trên bảng dẫn xuất \"đếm theo từng phiếu\" / \"đếm theo từng sách\" (nhớ `LEFT JOIN` để không mất phiếu rỗng, sách chưa mượn); ghép hai dòng bằng `UNION ALL`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "Phia\tNhoNhat\tLonNhat\tKyHieu\nphieu\t1\t2\t1..2\nsach\t0\t2\t0..2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 9,
+ "doKho": 4,
+ "maGoc": "SQL11-09",
+ "soSanh": "bang-thu-tu"
+}

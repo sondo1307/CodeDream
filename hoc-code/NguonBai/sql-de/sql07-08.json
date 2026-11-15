@@ -1,0 +1,15 @@
+{
+  "id": "sql07-08",
+  "chuong": "sql-c07",
+  "thuTu": 8,
+  "tieuDe": "Tác giả viết đều tay",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Câu lạc bộ đọc sách muốn mời giao lưu những tác giả có nhiều sách **mới** trong thư viện.\n\n### Yêu cầu\nChỉ xét các sách có `NamXuatBan` **từ năm 2010 trở về sau** (tính cả 2010) và có ghi tác giả. Tìm các tác giả có **ít nhất 2** cuốn như vậy. In ra 3 cột theo thứ tự:\n- `TacGia`\n- `SoSach`: số sách (xuất bản từ 2010) của tác giả.\n- `NamMoiNhat`: năm xuất bản mới nhất trong các sách đó.\n\nSắp xếp theo `SoSach` giảm dần, bằng nhau thì theo `TacGia` tăng dần (A→Z).\n\n### Gợi ý\nMột câu lệnh có cả `WHERE` (lọc từng cuốn sách trước khi gom) và `HAVING` (lọc nhóm sau khi gom).",
+  "ghiChu": "WHERE + HAVING trong cùng câu. Công khai chỉ ra 1 dòng (Stephen Hawking 2, 2018). Sai đã thử: NamXuatBan > 2010 → an3 bắt (Nguyen Nhat Anh 5→4, Bao Ninh 5→3, Huy Can 6→5); quên lọc năm → an1/an2/an3 bắt; HAVING COUNT(*) > 2 → mọi bản bắt; quên tiêu chí phụ TacGia khi sắp → an1/an2/an3 bắt. Điều kiện 'có ghi tác giả' không bắt được gì (chỉ 1 sách TacGia NULL nên nhóm NULL không đạt ≥2) — để cho đề rõ nghĩa."
+}

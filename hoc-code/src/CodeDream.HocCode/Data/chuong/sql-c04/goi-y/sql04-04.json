@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới hai cuốn sách Khoa học **cùng giá**: cuốn nào phải đứng trước? Còn nếu cùng giá và cùng cả tên sách thì sao? Dữ liệu chấm có thể có những trường hợp hoà như vậy."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là `ORDER BY`: đề yêu cầu ba tiêu chí theo đúng thứ tự (giá tăng dần, rồi tên sách, rồi mã sách). Thiếu tiêu chí phụ hoặc đảo chiều tăng/giảm là thứ tự dòng sai. Em cũng xem mình lọc theo **tên** thể loại hay đang nhẩm mã?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tiêu chí sau trong `ORDER BY` chỉ được dùng khi các tiêu chí trước **hoà nhau**, và mỗi tiêu chí có chiều riêng. Ví dụ bảng `HocSinh(MaHS, Ten, Diem)`: điểm cao xếp trước, cùng điểm thì theo tên A→Z: `SELECT MaHS, Ten, Diem FROM HocSinh ORDER BY Diem DESC, Ten ASC;`\nEm so `ORDER BY` của mình với đề: có đủ số tiêu chí, đúng thứ tự và đúng chiều chưa?"
+ }
+]

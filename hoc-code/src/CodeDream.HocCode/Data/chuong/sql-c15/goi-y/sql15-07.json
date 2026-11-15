@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: thủ phạm có **nhiều thẻ** không, và em đang lấy lượt quẹt của thẻ **thuộc về thủ phạm** hay của **tấm thẻ bị đánh cắp**? Thủ phạm có quẹt thẻ vào **những ngày khác** 12/11 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là **bước cuối**: em đang lấy lượt quẹt của thẻ nào (thẻ bị đánh cắp hay thẻ của thủ phạm) và lọc theo điều kiện gì? Lọc theo khung giờ vụ án hoặc theo cổng có thể làm mất dòng, quên lọc ngày thì thừa dòng. Dữ liệu chấm có thủ phạm khác nên mọi bước phải lấy từ dữ liệu. Em kiểm tra thứ tự 4 cột chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`WITH` cho phép đặt tên từng bước rồi nối các bước với nhau trong một câu. Ví dụ bảng `NhanVien(MaNV, Luong)`: `WITH top1 AS (SELECT MAX(Luong) AS L FROM NhanVien) SELECT n.MaNV FROM NhanVien n JOIN top1 ON n.Luong = top1.L;`\nEm thử chạy riêng từng CTE (in `SELECT * FROM` từng bước) để biết bước nào sai nhé?"
+ }
+]

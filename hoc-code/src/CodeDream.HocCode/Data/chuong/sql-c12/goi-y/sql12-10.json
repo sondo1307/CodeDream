@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Dữ liệu chấm có thể có một phiếu bị ghi **hai ngày mượn** hoặc hai độc giả, khiến bảng `A` có hai dòng cùng `MaPhieu`. Khi đó kết quả của em có in một cặp (`MaPhieu`, `MaSach`) hai lần không? Em có đang so cặp với bảng gốc theo **đúng cả hai cột** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **điều kiện loại dòng thật**: một cặp là dòng giả khi bảng gốc không có dòng nào khớp **cùng lúc** cả `MaPhieu` lẫn `MaSach` (so riêng `MaSach`, hoặc so theo `MaDG`, đều sai). Kế đến là **mỗi cặp một lần** và thứ tự sắp xếp `MaPhieu` trước, `MaSach` sau, vì bài này xét thứ tự dòng. Em soát lại ba chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tìm cặp có ở tập này mà không có ở tập kia: dùng `NOT EXISTS` so **mọi cột của cặp**. Ví dụ cặp (nhân viên, dự án) được đề xuất nhưng chưa phân công: `SELECT DISTINCT d.MaNV, d.MaDA FROM DeXuat d WHERE NOT EXISTS ( SELECT 1 FROM PhanCong p WHERE p.MaNV = d.MaNV AND p.MaDA = d.MaDA);`\nEm kiểm tra điều kiện trong truy vấn con của mình có đủ hai cột chưa?"
+ }
+]

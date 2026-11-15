@@ -1,0 +1,20 @@
+{
+ "id": "sql03-03",
+ "tieuDe": "Giá trị tồn kho",
+ "moTaNgan": "Cuối năm, thư viện cần kiểm kê: mỗi đầu sách đang có trong kho \"đáng giá\" bao nhiêu tiền? Giá trị tồn kho c…",
+ "nhomTuoi": "",
+ "deBai": "Cuối năm, thư viện cần kiểm kê: mỗi đầu sách đang có trong kho \"đáng giá\" bao nhiêu tiền? Giá trị tồn kho của một đầu sách bằng **giá một cuốn nhân với số lượng**.\n\n### Yêu cầu\nVới mọi cuốn sách, in ra 5 cột theo thứ tự:\n\n- `MaSach`\n- `TenSach`\n- `Gia`\n- `SoLuong`\n- giá trị tồn kho `Gia * SoLuong` (nên đặt bí danh `AS GiaTriTonKho`)\n\nNếu sách chưa có giá hoặc chưa rõ số lượng thì phép nhân cho ra NULL — cứ để nguyên như vậy. Thứ tự dòng không quan trọng.\n\n### Gợi ý\nCó thể viết biểu thức tính toán ngay trong `SELECT`, rồi dùng `AS` để đặt tên hiển thị cho cột mới. `AS` chỉ đổi tên cột trong kết quả, không thay đổi dữ liệu trong bảng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tGia\tSoLuong\tGiaTriTonKho\nS01\tDe Men phieu luu ky\t45000.00\t10\t450000.00\nS02\tTay Du Ky\t120000.00\t5\t600000.00\nS03\tVu tru trong vo hat de\t150000.00\t3\t450000.00\nS04\tLuoc su thoi gian\t135000.00\t4\t540000.00\nS05\tDoraemon tap 1\t18000.00\t20\t360000.00\nS06\tDai Viet su ky\t90000.00\t2\t180000.00\nS07\tHoang tu be\t55000.00\t8\t440000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 1,
+ "maGoc": "SQL03-03",
+ "soSanh": "bang"
+}

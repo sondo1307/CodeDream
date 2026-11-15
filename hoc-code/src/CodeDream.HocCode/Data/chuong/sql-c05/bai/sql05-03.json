@@ -1,0 +1,20 @@
+{
+ "id": "sql05-03",
+ "tieuDe": "Độc giả chưa từng mượn sách",
+ "moTaNgan": "Thư viện muốn gửi lời mời đến những bạn chưa từng mượn sách lần nào để giới thiệu sách mới.",
+ "nhomTuoi": "",
+ "deBai": "Thư viện muốn gửi lời mời đến những bạn **chưa từng mượn sách lần nào** để giới thiệu sách mới.\n\n### Yêu cầu\n- Tìm các độc giả không có phiếu mượn nào trong bảng `PhieuMuon`.\n- In ra 2 cột: `MaDG`, `HoTen`.\n- Sắp xếp theo `MaDG` tăng dần.\n\n### Gợi ý\nMẫu \"điểm danh\": `LEFT JOIN` để giữ mọi độc giả, rồi lọc những dòng mà cột của bảng bên phải bị `NULL`. Nhớ rằng so sánh với NULL phải dùng `IS NULL`, không dùng `= NULL`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaDG\tHoTen\n4\tPham Thu Dung"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "SQL05-03",
+ "soSanh": "bang-thu-tu"
+}

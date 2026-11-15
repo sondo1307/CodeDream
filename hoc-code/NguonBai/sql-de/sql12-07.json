@@ -1,0 +1,15 @@
+{
+  "id": "sql12-07",
+  "chuong": "sql-c12",
+  "thuTu": 7,
+  "tieuDe": "Bao đóng của MaHS trên dữ liệu",
+  "doKho": 4,
+  "csdl": "phang",
+  "csdlViDu": [
+    "phang"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Bảng điểm phẳng `DiemPhang(MaHS, TenHS, MaLop, TenGVCN, MaMon, TenMon, DiemSo)` có khoá (`MaHS`, `MaMon`). Ở Buổi 17 ta tính bao đóng `X⁺` bằng các luật suy diễn. Bài này làm ngược lại bằng **dữ liệu**: tìm xem trên dữ liệu hiện có, `MaHS` xác định được những cột nào.\n\n### Yêu cầu\nXét lần lượt **5 cột**: `TenHS`, `MaLop`, `TenGVCN`, `MaMon`, `TenMon`. Một cột `Y` được chọn nếu phụ thuộc hàm `MaHS → Y` **đúng trên dữ liệu** của bảng `DiemPhang`, tức là không có `MaHS` nào ứng với nhiều hơn một giá trị `Y` khác nhau.\n\nIn ra một cột `TenCot`: tên các cột được chọn, viết đúng như trên (ví dụ `'TenHS'`), mỗi tên một dòng. Thứ tự dòng không quan trọng. Không xét `MaHS` (hiển nhiên) và `DiemSo`.\n\n### Gợi ý\nCâu `SELECT 'TenHS'` (không cần bảng, hoặc `FROM DUAL`) in ra đúng một dòng chứa chuỗi đó; thêm điều kiện phù hợp để dòng chỉ xuất hiện khi phụ thuộc hàm đúng, rồi ghép các câu bằng `UNION ALL`. Nhớ: dữ liệu chỉ bác bỏ được phụ thuộc hàm; một phụ thuộc hàm đúng trên dữ liệu chưa chắc đúng theo ngữ nghĩa.",
+  "ghiChu": "Bám Buổi 17 (bao đóng, phản xạ/bắc cầu: MaHS -> MaLop -> TenGVCN) nhưng làm bằng dữ liệu. Công khai: TenHS, MaLop, TenGVCN (đúng như bao đóng lý thuyết trừ MaMon/TenMon). an1: TenHS, MaLop (HS15 2 GVCN); an2: TenHS (HS10 2 lớp → cả MaLop, TenGVCN sai); an3: MaLop (HS12 2 tên, HS15/HS16 2 GVCN). Lời giải sai đã thử: chỉ suy luận lý thuyết, in cứng TenHS, MaLop, TenGVCN -> đúng phang, sai cả 3 bản ẩn; COUNT(...) > 1 không DISTINCT -> sai cả 4 bản; EXISTS thay NOT EXISTS -> in phần bù, sai cả 4 bản; suy bắc cầu 'MaLop đúng thì TenGVCN đúng' (kiểm tra TenGVCN bằng điều kiện của MaLop) -> sai an1, an3. Cách đúng khác: MAX(COUNT(DISTINCT ...)) = 1 trên bảng dẫn xuất -> đúng. | Người duyệt: rút gợi ý cho bớt lộ lời giải. Lời giải sai thêm đã thử: đảo chiều (Y -> MaHS, GROUP BY Y HAVING COUNT(DISTINCT MaHS) > 1) -> sai cả 4 bản; so COUNT(DISTINCT MaHS, Y) với COUNT(DISTINCT Y) (nhầm mẫu số) -> sai cả 4; kiểm TenGVCN bằng MaLop -> TenGVCN và bỏ MaMon/TenMon -> chỉ an2 bắt. Cách đúng khác: so COUNT(DISTINCT MaHS, Y) = COUNT(DISTINCT MaHS) -> DUNG."
+}

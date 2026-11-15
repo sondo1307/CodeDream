@@ -1,0 +1,15 @@
+{
+  "id": "sql01-01",
+  "chuong": "sql-c01",
+  "thuTu": 1,
+  "tieuDe": "Bảng Thể loại đầu tiên",
+  "doKho": 1,
+  "csdl": "trong",
+  "csdlViDu": [
+    "trong"
+  ],
+  "soSanh": "bang",
+  "kiemTra": "SELECT LOWER(COLUMN_NAME) AS cot, DATA_TYPE AS kieu, IS_NULLABLE AS cho_phep_null, IF(EXISTS (SELECT 1 FROM information_schema.KEY_COLUMN_USAGE k WHERE k.TABLE_SCHEMA = c.TABLE_SCHEMA AND k.TABLE_NAME = c.TABLE_NAME AND k.COLUMN_NAME = c.COLUMN_NAME AND k.CONSTRAINT_NAME = 'PRIMARY'), 'PRI', '') AS khoa_chinh FROM information_schema.COLUMNS c WHERE TABLE_SCHEMA = DATABASE() AND LOWER(TABLE_NAME) = 'theloai' ORDER BY cot",
+  "deBai": "Thư viện trường bắt đầu số hoá. Việc đầu tiên là có một bảng lưu các **thể loại sách** (Văn học, Khoa học, Thiếu nhi...). CSDL hiện đang trống, em hãy tạo bảng này.\n\n### Yêu cầu\nViết câu lệnh `CREATE TABLE` tạo bảng `TheLoai` gồm 2 cột:\n\n| Cột | Kiểu | Ràng buộc |\n|---|---|---|\n| MaTL | INT | khoá chính |\n| TenTL | VARCHAR(50) | không được để trống (NOT NULL) |\n\nMáy chấm sẽ đọc cấu trúc bảng `TheLoai` trong `information_schema` sau khi chạy lệnh của em: tên cột, kiểu dữ liệu, cột nào cho phép NULL, cột nào là khoá chính.\n\n### Gợi ý\nKhoá chính có thể viết ngay sau kiểu dữ liệu của cột: `TenCot INT PRIMARY KEY`. Các cột ngăn cách bằng dấu phẩy, cột cuối cùng không có dấu phẩy.",
+  "ghiChu": "Lời giải đúng khác đã thử và được chấm đúng: INTEGER, VARCHAR(100), khai báo PRIMARY KEY ở cuối, tên bảng viết thường. Lời giải sai đã thử: quên PRIMARY KEY → bị bắt ở: trong, trong_an1 | quên NOT NULL ở TenTL → bị bắt ở: trong, trong_an1 | MaTL kiểu VARCHAR → bị bắt ở: trong, trong_an1. Kết quả câu kiểm tra ở mọi bản ẩn giống hệt bản công khai (bài DDL chỉ đọc cấu trúc; họ `trong` không có dữ liệu). [Duyệt] Khoá chính được xác định qua KEY_COLUMN_USAGE (CONSTRAINT_NAME = 'PRIMARY'), không dùng COLUMN_KEY = 'PRI', vì MySQL hiển thị cột UNIQUE NOT NULL là PRI khi bảng không có khoá chính; trước khi sửa, lời giải dùng UNIQUE NOT NULL thay PRIMARY KEY được chấm đúng."
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một thể loại **chưa có cuốn sách nào**, và một thể loại có **nhiều sách**. Thể loại thứ nhất có bị lọt vào, thể loại thứ hai có bị lặp dòng trong kết quả của em không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **điều kiện tương quan trong câu con `EXISTS`**: câu con phải so `MaTL` của sách với `MaTL` của thể loại ở **câu ngoài** (dùng bí danh của bảng ngoài, không mở thêm bảng `TheLoai` mới trong câu con). Nếu thiếu, `EXISTS` luôn đúng. Em soát lại câu con chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`EXISTS` chỉ hỏi \"câu con có ít nhất một dòng không\", nên mỗi dòng ngoài ra tối đa một lần. Ví dụ `Lop(MaLop)`, `HocSinh(MaHS, MaLop, DiemTB)`: lớp có ít nhất một bạn điểm dưới 5: `SELECT MaLop FROM Lop l WHERE EXISTS (SELECT 1 FROM HocSinh h WHERE h.MaLop = l.MaLop AND h.DiemTB < 5);`\nNếu trong câu con lại mở thêm bảng `Lop` mới rồi so với nó, câu con không còn gắn với dòng `l` bên ngoài. Em kiểm tra bí danh trong câu con nhé?"
+ }
+]

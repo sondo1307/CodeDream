@@ -1,0 +1,3 @@
+SELECT MaDG, HoTen, Lop
+FROM DocGia d
+WHERE NOT EXISTS (SELECT 1 FROM PhieuMuon p WHERE p.MaDG = d.MaDG);

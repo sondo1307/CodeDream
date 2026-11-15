@@ -1,0 +1,15 @@
+{
+  "id": "sql11-05",
+  "chuong": "sql-c11",
+  "thuTu": 5,
+  "tieuDe": "Bản số thực tế của liên kết Độc giả – Phiếu mượn",
+  "doKho": 3,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Liên kết Độc giả – Phiếu mượn là **1–N**, phía Độc giả tham gia **bán phần** (có bạn chưa mượn lần nào). Thủ thư muốn xem dữ liệu thật để ghi ký hiệu `min..max` cho phía Độc giả: một độc giả có **ít nhất** bao nhiêu và **nhiều nhất** bao nhiêu phiếu mượn.\n\n### Yêu cầu\nIn ra **một dòng** gồm 4 cột theo thứ tự:\n\n- `SoDocGia`: tổng số độc giả;\n- `SoDocGiaDaMuon`: số độc giả có ít nhất 1 phiếu mượn;\n- `MinPhieu`: số phiếu ít nhất của một độc giả (độc giả chưa mượn tính là 0 phiếu);\n- `MaxPhieu`: số phiếu nhiều nhất của một độc giả.\n\n### Gợi ý\nTrước hết tính số phiếu của **từng** độc giả (kể cả người 0 phiếu) trong một bảng dẫn xuất, rồi lấy MIN/MAX trên bảng đó.",
+  "ghiChu": "Lời giải đúng khác đã thử và được chấm đúng: truy vấn con vô hướng đếm phiếu cho từng độc giả + COUNT(DISTINCT MaDG) FROM PhieuMuon. Lời giải sai đã thử: INNER JOIN (mất độc giả 0 phiếu, Min = 1) → bị bắt ở: thuvien, thuvien_an1, thuvien_an2, thuvien_an3 | LEFT JOIN nhưng COUNT(*) (độc giả 0 phiếu đếm thành 1) → bị bắt ở: cả 4 bản | GROUP BY HoTen (gộp hai 'Nguyen Van An') → bị bắt ở: thuvien_an1, thuvien_an2, thuvien_an3. MinPhieu = 0 ở mọi bản (luôn có độc giả chưa mượn)."
+}

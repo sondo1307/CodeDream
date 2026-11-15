@@ -1,0 +1,20 @@
+{
+ "id": "sql06-08",
+ "tieuDe": "Khách nhận hàng mà chưa trả tiền",
+ "moTaNgan": "Phòng kế toán cần danh sách khách hàng để nhắc thanh toán: đó là những khách đã có ít nhất một đơn hàng ở t…",
+ "nhomTuoi": "",
+ "deBai": "Phòng kế toán cần danh sách khách hàng để nhắc thanh toán: đó là những khách **đã có ít nhất một đơn hàng ở trạng thái 'Da giao'** nhưng **chưa có bất kỳ khoản thanh toán nào** trong bảng `ThanhToan`.\n\n### Yêu cầu\n- Chỉ tính đơn có `TrangThai = 'Da giao'` (khách chỉ có đơn huỷ, đơn đang xử lý... thì không lấy).\n- Khách không có dòng nào trong `ThanhToan`.\n- Mỗi khách chỉ xuất hiện **một lần**.\n- In ra: `MaKH`, `TenKH`.\n- Thứ tự dòng không quan trọng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaKH\tTenKH\n8\tMo hinh Hai Phong"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 8,
+ "doKho": 3,
+ "maGoc": "SQL06-08",
+ "soSanh": "bang"
+}

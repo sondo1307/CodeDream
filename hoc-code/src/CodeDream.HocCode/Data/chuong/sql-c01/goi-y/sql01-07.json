@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Máy chấm xem các cột của `DatTruoc` và **danh sách khoá ngoại**. Em kiểm tra: có thể chèn một lượt đặt mà không ghi độc giả hay sách không? Nếu được thì bảng của em đang thiếu ràng buộc gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **khoá ngoại và NOT NULL**: thiếu một trong hai khoá ngoại (máy chấm đếm cả hai), hoặc cột khoá ngoại vẫn cho phép NULL. Khoá chính `MaDat` và kiểu của `NgayDat` cũng được chấm. Em đếm xem em có đủ hai khoá ngoại và mỗi cột đã đủ ràng buộc như bảng trong đề chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khoá ngoại chỉ kiểm tra giá trị **có** thì phải tồn tại ở bảng cha; nó không tự cấm NULL. Ví dụ: `CREATE TABLE HocSinh (MaHS INT PRIMARY KEY, MaLop INT, FOREIGN KEY (MaLop) REFERENCES Lop(MaLop));`\nBảng này vẫn nhận học sinh có `MaLop` = NULL. Em đối chiếu: cột khoá ngoại nào của em đề yêu cầu bắt buộc nhập?"
+ }
+]

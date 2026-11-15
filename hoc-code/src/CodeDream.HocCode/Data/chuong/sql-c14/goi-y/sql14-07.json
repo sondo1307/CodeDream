@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một độc giả mượn **hai hoặc ba phiếu trong cùng một ngày**: phiếu kế tiếp có đúng là phiếu có mã lớn hơn kế bên, và `SoNgayCho` ra 0 chưa? Phiếu **cuối cùng** của mỗi độc giả có để NULL (không phải 0) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **cửa sổ của `LEAD`**: phải chia theo từng độc giả và sắp `NgayMuon` tăng dần **kèm** `MaPhieu` làm tiêu chí phụ. Chỗ thứ hai là `DATEDIFF`: thứ tự hai tham số quyết định dấu của kết quả. Em soát lại `OVER (...)` và `DATEDIFF` xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`LAG(cot)` lấy giá trị dòng **ngay trước**, `LEAD(cot)` lấy dòng **ngay sau** trong cùng nhóm; không có thì ra NULL. Ví dụ nhiệt độ hôm trước của từng trạm: `SELECT MaTram, Ngay, Nhiet, LAG(Nhiet) OVER (PARTITION BY MaTram ORDER BY Ngay) AS HomTruoc FROM DoNhiet;`\n`DATEDIFF(a, b)` cho a − b, vd. `DATEDIFF('2025-01-10', '2025-01-03')` = 7. Em thử tính tay một cặp phiếu nhé."
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "id": "sql06-04",
+  "chuong": "sql-c06",
+  "thuTu": 4,
+  "tieuDe": "Độc giả đã từng mượn sách",
+  "doKho": 2,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang",
+  "kiemTra": null,
+  "deBai": "Cuối học kỳ, thư viện muốn gửi lời cảm ơn tới các bạn **đã từng mượn sách** (có ít nhất một phiếu mượn).\n\n### Yêu cầu\n- Lấy các độc giả có mã nằm trong danh sách `MaDG` của bảng `PhieuMuon`.\n- Mỗi độc giả chỉ xuất hiện **một lần**, dù bạn ấy có nhiều phiếu mượn.\n- In ra: `MaDG`, `HoTen`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nDùng `IN` với một truy vấn con lấy danh sách mã độc giả từ bảng `PhieuMuon`. Nếu em dùng JOIN thì nhớ rằng một độc giả nhiều phiếu sẽ bị lặp dòng.",
+  "ghiChu": "Bài luyện tập 3 của giáo án (IN). Lời giải sai đã thử: JOIN PhieuMuon không DISTINCT (lặp dòng; bắt ở cả 4 bản vì MaDG 1 có 2 phiếu ở bản công khai); chép cứng MaDG <= 3 (bắt ở an1, an2, an3). JOIN + DISTINCT là cách đúng khác, đã thử và được chấm đúng. an1/an3 có 2 độc giả trùng tên 'Nguyen Van An' (khác MaDG) nên phải in MaDG; an2 có HoTen có khoảng trắng thừa (MaDG 6), in nguyên. Người duyệt: bỏ câu lệnh hoàn chỉnh khỏi Gợi ý (lộ lời giải). Thử thêm: EXISTS không tương quan (bắt cả 4 bản); IN PhieuMuon WHERE NgayTra IS NOT NULL (bắt ở an1, an2, an3); IN qua PhieuMuon JOIN ChiTietMuon (bỏ sót độc giả chỉ có phiếu rỗng; bắt ở an2, an3)."
+}

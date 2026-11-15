@@ -1,0 +1,15 @@
+{
+  "id": "sql09-11",
+  "chuong": "sql-c09",
+  "thuTu": 11,
+  "tieuDe": "Báo cáo trả trễ theo tháng",
+  "doKho": 4,
+  "csdl": "thuvien",
+  "csdlViDu": [
+    "thuvien"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Thư viện muốn biết tháng nào bạn đọc hay giữ sách quá lâu. Một phiếu bị coi là **trễ** nếu:\n- đã trả và số ngày từ `NgayMuon` đến `NgayTra` **lớn hơn 14**, hoặc\n- chưa trả (`NgayTra` NULL) và số ngày từ `NgayMuon` đến hôm nay **lớn hơn 14**.\n\nLưu ý: \"hôm nay\" của máy chấm luôn là **20/11/2025** (`CURDATE()` trả về `2025-11-20`).\n\n### Yêu cầu\n- Gom các phiếu theo **tháng của từng năm** dựa vào `NgayMuon`.\n- Với mỗi nhóm tính: tổng số phiếu, số phiếu trễ, tỉ lệ phiếu trễ theo phần trăm = 100 × số phiếu trễ / tổng số phiếu, làm tròn 1 chữ số thập phân (`ROUND(x, 1)`).\n- Chỉ in các tháng có **ít nhất 1 phiếu trễ**.\n- In ra 5 cột: năm, tháng, tổng số phiếu, số phiếu trễ, tỉ lệ phần trăm.\n- Sắp xếp theo năm tăng dần, rồi tháng tăng dần.",
+  "ghiChu": "Tổng hợp DATEDIFF + CURDATE + CASE + GROUP BY YEAR, MONTH + HAVING. Công khai 1 dòng (2025-9: 4 phiếu, 1 trễ là 103 chưa trả 61 ngày, 25.0). an1 15, an2 22, an3 20 dòng. Lời giải sai đã thử: (a) chỉ xét phiếu đã trả (DATEDIFF(NgayTra,...) với NULL → không tính) — sai mọi bản (công khai ra rỗng); (b) >= 14 — sai an1/an2/an3; (c) quên HAVING — sai an1/an2/an3; (d) coi mọi phiếu chưa trả là trễ (bỏ qua 14 ngày) — sai an1/an2/an3 (phiếu chưa trả mượn hôm nay, 7, 8, 14 ngày); (e) chia cho COUNT(NgayTra) thay vì COUNT(*) — sai mọi bản."
+}

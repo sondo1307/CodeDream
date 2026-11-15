@@ -1,0 +1,20 @@
+{
+ "id": "sql08-10",
+ "tieuDe": "Đếm sách còn và hết theo thể loại",
+ "moTaNgan": "Thủ thư cần báo cáo kho theo thể loại trong một câu truy vấn: mỗi thể loại có bao nhiêu đầu sách, bao nhiêu…",
+ "nhomTuoi": "",
+ "deBai": "Thủ thư cần báo cáo kho theo thể loại trong **một** câu truy vấn: mỗi thể loại có bao nhiêu đầu sách, bao nhiêu đầu sách còn hàng và bao nhiêu đã hết hàng.\nThể loại chưa có cuốn sách nào vẫn phải có mặt trong báo cáo với các số đếm bằng 0.\n\n### Yêu cầu\nIn ra 5 cột theo thứ tự:\n\n- `MaTL`\n- `TenTL`\n- tổng số đầu sách thuộc thể loại (gợi ý `TongSach`)\n- số đầu sách còn hàng, tức `SoLuong > 0` (gợi ý `ConHang`)\n- số đầu sách hết hàng, tức `SoLuong = 0` (gợi ý `HetHang`)\n\nSách có `SoLuong` là NULL (chưa kiểm kho) vẫn tính vào tổng nhưng **không** tính là còn hàng hay hết hàng. Sách chưa có thể loại (`MaTL` NULL) không thuộc dòng nào.\nSắp xếp theo `MaTL` tăng dần.\n\n### Gợi ý\nĐếm có điều kiện: `SUM(CASE WHEN điều_kiện THEN 1 ELSE 0 END)`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaTL\tTenTL\tTongSach\tConHang\tHetHang\n1\tVan hoc\t3\t3\t0\n2\tKhoa hoc\t2\t2\t0\n3\tThieu nhi\t1\t1\t0\n4\tLich su\t1\t1\t0"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 10,
+ "doKho": 4,
+ "maGoc": "SQL08-10",
+ "soSanh": "bang-thu-tu"
+}

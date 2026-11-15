@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em đọc lại từng câu nghiệp vụ: \"đánh số lần 1, 2, 3 **riêng trong từng đơn**\" nghĩa là khoá chính của `ThanhToan` chỉ có `LanThu` thôi được không? Và \"không có đơn vô chủ\", \"không có phòng chưa rõ loại\" ảnh hưởng tới **NOT NULL** của cột nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ hay sai: **khoá chính** của `ThanhToan` (thực thể yếu) và `ChiTietDat` (N–N); **NOT NULL** ở khoá ngoại tham gia toàn bộ; và `ON DELETE CASCADE` chỉ đặt ở **đúng hai** khoá ngoại trỏ tới `DonDatPhong`, khoá ngoại tới `Phong` thì giữ mặc định. Em đếm lại số khoá ngoại và CASCADE của em chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đọc nghiệp vụ: \"đúng một ..., không có ... vô chủ\" ⇒ khoá ngoại NOT NULL; \"đánh số riêng trong từng X\" ⇒ thực thể yếu, khoá chính gồm khoá của X; \"xoá X thì ... mất theo\" ⇒ CASCADE, chỗ khác để mặc định. Em tự liệt kê khoá ngoại đã tạo: `SELECT k.TABLE_NAME, k.COLUMN_NAME, k.REFERENCED_TABLE_NAME, r.DELETE_RULE FROM information_schema.KEY_COLUMN_USAGE k JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA = k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME = k.CONSTRAINT_NAME WHERE k.TABLE_SCHEMA = DATABASE();`\nCột `DELETE_RULE` có `CASCADE` đúng chỗ chưa?"
+ }
+]

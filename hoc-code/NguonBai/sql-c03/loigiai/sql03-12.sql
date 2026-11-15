@@ -1,0 +1,5 @@
+SELECT MaSach, TenSach, Gia
+FROM Sach
+WHERE SoLuong > 0 AND Gia IS NOT NULL
+ORDER BY Gia ASC, MaSach ASC
+LIMIT 5;

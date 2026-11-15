@@ -1,0 +1,20 @@
+{
+ "id": "sql07-13",
+ "tieuDe": "Sách được mượn nhiều nhất",
+ "moTaNgan": "Thư viện muốn trao danh hiệu \"Cuốn sách được yêu thích nhất\" cho cuốn có nhiều lượt mượn nhất. Mỗi dòng tro…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện muốn trao danh hiệu \"Cuốn sách được yêu thích nhất\" cho cuốn có nhiều lượt mượn nhất. Mỗi dòng trong `ChiTietMuon` là một lượt mượn.\n\n### Yêu cầu\nTìm (các) cuốn sách có số lượt mượn **lớn nhất**. Nếu nhiều cuốn **cùng** đạt số lượt lớn nhất thì in **tất cả**. In ra 3 cột theo thứ tự: `MaSach`, `TenSach`, `SoLuot`. Sắp xếp theo `MaSach` tăng dần.\n\n### Gợi ý\n`ORDER BY SoLuot DESC LIMIT 1` chỉ lấy được một cuốn — sai khi có nhiều cuốn đồng hạng. Hãy dùng `HAVING COUNT(*) = (truy vấn con tính ra số lượt lớn nhất)`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaSach\tTenSach\tSoLuot\nS05\tDoraemon tap 1\t2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 13,
+ "doKho": 4,
+ "maGoc": "SQL07-13",
+ "soSanh": "bang-thu-tu"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "sql13-03",
+ "tieuDe": "Độc giả chăm chỉ tháng khai giảng",
+ "moTaNgan": "Thư viện muốn trao giải \"Độc giả chăm chỉ tháng khai giảng\": người lập nhiều phiếu mượn nhất trong tháng 9 …",
+ "nhomTuoi": "",
+ "deBai": "Thư viện muốn trao giải \"Độc giả chăm chỉ tháng khai giảng\": người lập **nhiều phiếu mượn nhất trong tháng 9 năm 2025**. Nếu nhiều độc giả cùng đạt số phiếu cao nhất thì tất cả đều được giải.\n\n### Yêu cầu\n- Chỉ tính các phiếu mượn có `NgayMuon` trong tháng 9 năm 2025 (từ `2025-09-01` đến hết `2025-09-30`).\n- Đếm số phiếu mượn (bảng `PhieuMuon`) như vậy của từng độc giả.\n- Lấy **tất cả** độc giả có số phiếu bằng số phiếu lớn nhất (cũng chỉ tính trong tháng 9 năm 2025).\n- Lưu ý: hai độc giả khác nhau có thể trùng họ tên, hãy phân biệt độc giả theo `MaDG`.\n- In ra: `MaDG`, `HoTen`, `SoPhieu`.\n- Sắp xếp theo `MaDG` tăng dần.\n\n### Gợi ý\n`ORDER BY ... LIMIT 1` chỉ lấy được một người. Hãy so số phiếu của mỗi độc giả với giá trị lớn nhất, tính bằng một truy vấn con (có thể dùng bảng dẫn xuất trong `FROM`).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaDG\tHoTen\tSoPhieu\n1\tNguyen Van An\t2"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "SQL13-03",
+ "soSanh": "bang-thu-tu"
+}

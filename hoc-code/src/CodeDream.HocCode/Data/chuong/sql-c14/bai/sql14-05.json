@@ -1,0 +1,20 @@
+{
+ "id": "sql14-05",
+ "tieuDe": "Tổng tiền lũy kế của từng khách",
+ "moTaNgan": "Bộ phận chăm sóc khách hàng muốn biết mỗi khi khách đặt thêm một đơn thì tổng số tiền khách đã đặt tính đến…",
+ "nhomTuoi": "",
+ "deBai": "Bộ phận chăm sóc khách hàng muốn biết mỗi khi khách đặt thêm một đơn thì **tổng số tiền khách đã đặt tính đến đơn đó** là bao nhiêu (để xét lên hạng thành viên). Đây là bài **tổng lũy kế** với `SUM(...) OVER (PARTITION BY ... ORDER BY ...)`.\n\n### Yêu cầu\nBỏ qua các đơn có `TrangThai = 'Da huy'`. Tổng tiền một đơn = tổng `SoLuong * DonGia` trong `ChiTietDonHang` (chỉ xét đơn có ít nhất một dòng chi tiết).\n\nVới mỗi đơn, tính `LuyKe` = tổng tiền của **đơn này và mọi đơn trước nó của cùng khách hàng**. Thứ tự các đơn của một khách: theo `NgayDat` tăng dần, cùng ngày thì theo `MaDH` tăng dần (đơn có mã nhỏ hơn được tính là \"trước\").\n\nIn ra 5 cột theo thứ tự: `MaKH`, `MaDH`, `NgayDat`, `TongTien`, `LuyKe`.\n\nSắp xếp theo `MaKH`, rồi `NgayDat`, rồi `MaDH` (đều tăng dần).\n\n### Gợi ý\nTính tổng tiền mỗi đơn trong một CTE trước, rồi mới dùng hàm cửa sổ.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl cuahang",
+   "mongDoi": "MaKH\tMaDH\tNgayDat\tTongTien\tLuyKe\n1\t101\t2023-02-14\t2130000.00\t2130000.00\n1\t105\t2024-02-29\t1160000.00\t3290000.00\n1\t113\t2025-11-18\t170000.00\t3460000.00\n2\t104\t2023-12-30\t3150000.00\t3150000.00\n3\t102\t2023-05-03\t8050000.00\t8050000.00\n3\t110\t2025-07-19\t5100000.00\t13150000.00\n4\t107\t2024-09-02\t4150000.00\t4150000.00\n6\t103\t2023-08-21\t3100000.00\t3100000.00\n6\t112\t2025-11-15\t2620000.00\t5720000.00\n7\t108\t2024-12-15\t2990000.00\t2990000.00\n8\t109\t2025-03-08\t1880000.00\t1880000.00\n11\t111\t2025-10-28\t4200000.00\t4200000.00"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 3,
+ "maGoc": "SQL14-05",
+ "soSanh": "bang-thu-tu"
+}

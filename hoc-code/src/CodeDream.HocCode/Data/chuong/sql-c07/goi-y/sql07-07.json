@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một sản phẩm được **bán giảm giá** (giá trong chi tiết đơn khác giá niêm yết), và một đơn **chưa giao** hoặc **đã huỷ**. Kết quả của em có tính tiền theo giá thực bán và bỏ qua các đơn chưa giao chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là cách tính `DoanhThu`: thành tiền phải tính **từng dòng chi tiết** rồi mới cộng, và dùng giá trong `ChiTietDonHang`, không phải giá ở bảng `SanPham`. Lấy tổng số lượng nhân tổng đơn giá sẽ ra số sai. Em kiểm tra thêm điều kiện `TrangThai` trong `WHERE` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hàm gộp `SUM` có thể cộng một biểu thức tính trên **từng dòng**. Ví dụ bảng `Phong(Tang, Dai, Rong)`: tổng diện tích mỗi tầng là tổng diện tích từng phòng: `SELECT Tang, SUM(Dai * Rong) FROM Phong GROUP BY Tang;`\nCòn `SUM(Dai) * SUM(Rong)` nhân chéo mọi phòng với nhau nên ra số quá lớn. Em soát lại biểu thức bên trong `SUM` và giá em dùng nhé."
+ }
+]

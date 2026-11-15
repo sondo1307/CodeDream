@@ -1,0 +1,15 @@
+{
+  "id": "sql09-09",
+  "chuong": "sql-c09",
+  "thuTu": 9,
+  "tieuDe": "Đơn đặt vào cuối tuần",
+  "doKho": 3,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Cửa hàng muốn biết khách có hay đặt hàng vào **cuối tuần** không để bố trí người trực.\n\n### Yêu cầu\n- Lấy các đơn hàng có `NgayDat` rơi vào **thứ Bảy** hoặc **Chủ nhật**.\n- In ra 3 cột: `MaDH`, `NgayDat`, tên thứ: `'Thu bay'` hoặc `'Chu nhat'` (viết đúng như vậy).\n- Sắp xếp theo `MaDH` tăng dần.\n\n### Gợi ý\n`DAYOFWEEK(ngày)` trả về số thứ tự trong tuần theo kiểu Mỹ: **1 = Chủ nhật**, 2 = thứ Hai, ..., **7 = thứ Bảy**. Đừng nhầm với cách gọi \"thứ 2 … thứ 7\" của mình.",
+  "ghiChu": "'Hàm hữu ích khác' DAYOFWEEK. Công khai 5 dòng (4 thứ Bảy, 1 Chủ nhật). Lời giải sai đã thử: (a) DAYOFWEEK IN (6,7), coi 7 là Chủ nhật — sai mọi bản; (b) lọc đúng (1,7) nhưng đặt nhãn ngược (7 = 'Chu nhat') — sai mọi bản; (c) WEEKDAY IN (6,7) (WEEKDAY: 0 = thứ Hai, 6 = Chủ nhật, nên mất thứ Bảy) — sai mọi bản. Cách đúng khác: WEEKDAY(NgayDat) IN (5,6), DATE_FORMAT(NgayDat,'%w') đều được chấm đúng. Không dùng DAYNAME trong đáp án vì đề yêu cầu nhãn tiếng Việt không dấu."
+}

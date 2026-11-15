@@ -1,0 +1,15 @@
+{
+  "id": "sql02-06",
+  "chuong": "sql-c02",
+  "thuTu": 6,
+  "tieuDe": "Dọn sổ thanh toán cũ",
+  "doKho": 2,
+  "csdl": "cuahang",
+  "csdlViDu": [
+    "cuahang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": "SELECT MaKH, MaThanhToan, NgayThanhToan, SoTien FROM ThanhToan ORDER BY MaKH, MaThanhToan",
+  "deBai": "Kế toán cửa hàng đã chuyển các khoản thanh toán cũ sang sổ lưu trữ giấy và muốn xoá chúng khỏi bảng `ThanhToan` cho gọn.\n\n### Yêu cầu\nViết lệnh `DELETE` xoá mọi khoản thanh toán có `NgayThanhToan` **trước ngày 01/01/2024** (tức là thuộc năm 2023 trở về trước). Các khoản từ ngày 2024-01-01 trở đi phải được giữ lại.\n\nMáy chấm sẽ xem toàn bộ bảng `ThanhToan` (sắp theo `MaKH`, `MaThanhToan`) sau khi chạy lệnh của em.\n\n### Gợi ý\nNgày viết dạng chuỗi `'YYYY-MM-DD'` và so sánh được bằng `<`, `<=`, `>`, `>=`. Cẩn thận chọn đúng dấu so sánh ở mốc 2024-01-01.",
+  "ghiChu": "DELETE có điều kiện trên bảng lá ThanhToan (không vướng khoá ngoại). Thanh toán đúng 2024-01-01 có ở cuahang (KH 2) và an2; 2023-12-31 chỉ có ở an2. Lời giải sai đã thử: <= '2024-01-01' -> sai ở cuahang, an2 (an1, an3 không bắt được vì không có ngày đó); đảo dấu > -> sai cả 4; < '2023-12-31' -> chỉ an2 bắt được. Cách đúng khác: YEAR(NgayThanhToan) < 2024 -> đúng (YEAR thuộc chương 9 nhưng không bắt buộc)."
+}

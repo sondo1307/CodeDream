@@ -1,0 +1,20 @@
+{
+ "id": "sql06-13",
+ "tieuDe": "Fan cứng của Fujiko F. Fujio",
+ "moTaNgan": "Thư viện tặng quà cho \"fan cứng\" của tác giả Fujiko F. Fujio: những độc giả đã mượn tất cả các cuốn sách củ…",
+ "nhomTuoi": "",
+ "deBai": "Thư viện tặng quà cho \"fan cứng\" của tác giả **Fujiko F. Fujio**: những độc giả đã mượn **tất cả** các cuốn sách của tác giả này có trong thư viện (mỗi cuốn ít nhất một lần, có thể ở các phiếu khác nhau). Chỉ mượn một vài cuốn thì chưa đủ.\n\n### Yêu cầu\n- Sách của tác giả là sách có `TacGia = 'Fujiko F. Fujio'`.\n- Lấy các độc giả mà **không có** cuốn nào của tác giả này họ **chưa từng** mượn.\n- In ra: `MaDG`, `HoTen`.\n- Thứ tự dòng không quan trọng.\n\n### Gợi ý\nĐây là bài toán **phép chia**. Đổi câu \"mượn đủ tất cả\" thành câu phủ định: \"không tồn tại cuốn sách nào của Fujiko F. Fujio mà không tồn tại lượt mượn cuốn đó của độc giả này\". Lượt mượn của một độc giả nằm ở `PhieuMuon` nối với `ChiTietMuon`.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "@csdl thuvien",
+   "mongDoi": "MaDG\tHoTen\n1\tNguyen Van An\n3\tLe Hoang Cuong"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 13,
+ "doKho": 4,
+ "maGoc": "SQL06-13",
+ "soSanh": "bang"
+}

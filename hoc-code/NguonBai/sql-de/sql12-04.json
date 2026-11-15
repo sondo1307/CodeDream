@@ -1,0 +1,15 @@
+{
+  "id": "sql12-04",
+  "chuong": "sql-c12",
+  "thuTu": 4,
+  "tieuDe": "Kiểm tra MaSach → TenSach, TacGia",
+  "doKho": 3,
+  "csdl": "phang",
+  "csdlViDu": [
+    "phang"
+  ],
+  "soSanh": "bang-thu-tu",
+  "kiemTra": null,
+  "deBai": "Theo ngữ nghĩa, mỗi mã sách chỉ có một tên sách và một tác giả: `MaSach → TenSach, TacGia`. Nhưng bảng phẳng `PhieuMuonPhang` lưu tên sách, tác giả lặp lại ở mọi lượt mượn, nên có thể bị gõ sai ở vài dòng. Thủ thư cần một **bảng kiểm tra** cho từng cuốn sách.\n\n### Yêu cầu\nVới **mỗi** `MaSach` có trong bảng `PhieuMuonPhang`, in ra:\n\n- `MaSach`\n- `SoTenSach`: số tên sách khác nhau của mã sách đó.\n- `SoTacGia`: số tác giả khác nhau (không tính NULL).\n- `KetLuan`: chuỗi `'Vi pham'` nếu mã sách đó có **nhiều hơn một** tên sách hoặc **nhiều hơn một** tác giả; ngược lại là `'Dung'`.\n\nMột cuốn sách chưa rõ tác giả (`TacGia` NULL ở mọi dòng của nó) có `SoTacGia` = 0 và vẫn kết luận `'Dung'` (NULL không mâu thuẫn với chính nó).\n\nSắp xếp theo `MaSach` tăng dần.",
+  "ghiChu": "Bám mục 2.4 Buổi 16 (FD MaSach -> TenSach, TacGia) + kiểm tra FD bằng COUNT(DISTINCT) > 1; dùng CASE (chương 8). Công khai: 7 sách đều 'Dung'. an2: S16, S20 (2 tác giả), S17 (2 tên) 'Vi pham'; mọi bản ẩn có S05 TacGia NULL -> SoTacGia 0, 'Dung'. Lời giải sai đã thử: KetLuan dùng COUNT(DISTINCT ...) <> 1 -> S05 thành 'Vi pham', sai ở cả 3 bản ẩn; KetLuan chỉ xét TenSach -> chỉ an2 bắt được (S16, S20); SoTacGia = COUNT(TacGia) (không DISTINCT) -> sai cả 4 bản; KetLuan chép cứng toàn 'Dung' -> chỉ an2 bắt được. | Người duyệt thử thêm: SoTacGia = COUNT(DISTINCT IFNULL(TacGia,'')) -> sai cả 3 bản ẩn; KetLuan dùng AND thay OR -> chỉ an2 bắt. Không phân biệt được: COUNT(DISTINCT TenSach, TacGia) > 1 cho KetLuan (chỉ khác khi một mã sách có TacGia NULL lẫn giá trị, dữ liệu không có)."
+}

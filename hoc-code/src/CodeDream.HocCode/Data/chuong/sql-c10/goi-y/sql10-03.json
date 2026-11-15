@@ -1,0 +1,17 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ tới một sản phẩm tên `Bo lap rap Xe cuu hoa`, một con tàu tỉ lệ `1:700`, và một sản phẩm tên viết hoa `XE ...`. Câu lệnh của em có lấy đúng: không, không, có chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **vị trí dấu `%`** trong hai mẫu `LIKE`. `%` đặt ở cả hai đầu nghĩa là \"chứa ở bất kỳ đâu\", nên `Xe` ở giữa tên cũng lọt vào; còn mẫu tỉ lệ nếu để `%` phía sau thì `1:700` cũng khớp. Em đọc lại từng mẫu: chữ cần tìm phải ở đầu hay ở cuối tên?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với bảng `NhanVien(MaNV, HoTen, Email)`, lấy người họ `Tran` hoặc dùng email đuôi `.edu`: `SELECT MaNV, HoTen FROM NhanVien WHERE HoTen LIKE 'Tran%' OR Email LIKE '%.edu';`\n`'Tran%'` không khớp `Le Tran Anh`, `'%.edu'` không khớp `a@b.edu.vn`. Em đặt `%` của mình đúng phía chưa?"
+ }
+]
