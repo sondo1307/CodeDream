@@ -138,6 +138,17 @@ public sealed partial class MaySql(IOptions<SqlOptions> options, IHostEnvironmen
         if (_opt.ThuMucCaiDat != "") ds.Add(Path.Combine(_opt.ThuMucCaiDat, "bin", "mysqld"));
         ds.AddRange(["/usr/local/mysql/bin/mysqld", "/opt/homebrew/opt/mysql/bin/mysqld", "/opt/homebrew/bin/mysqld", "/usr/local/bin/mysqld", "/usr/sbin/mysqld"]);
         ds.AddRange((Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator).Select(d => Path.Combine(d, "mysqld")));
+        if (OperatingSystem.IsWindows())
+        {
+            // Windows: file là mysqld.exe. Tìm theo ThuMucCaiDat, bộ cài MySQL (C:\Program Files\MySQL\MySQL Server 8.x),
+            // Laragon, XAMPP, rồi PATH. Trên Mac/Linux nhánh này không chạy, giữ nguyên cách tìm ở trên.
+            if (_opt.ThuMucCaiDat != "") ds.Add(Path.Combine(_opt.ThuMucCaiDat, "bin", "mysqld.exe"));
+            foreach (var goc in new[] { Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "MySQL"), @"C:\laragon\bin\mysql" })
+                if (Directory.Exists(goc))
+                    ds.AddRange(Directory.GetDirectories(goc, "mysql*").OrderByDescending(d => d).Select(d => Path.Combine(d, "bin", "mysqld.exe")));
+            ds.Add(@"C:\xampp\mysql\bin\mysqld.exe");
+            ds.AddRange((Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator).Where(d => d != "").Select(d => Path.Combine(d, "mysqld.exe")));
+        }
         return ds.FirstOrDefault(File.Exists);
     }
 
@@ -194,7 +205,7 @@ public sealed partial class MaySql(IOptions<SqlOptions> options, IHostEnvironmen
             var cu = await DanhSachAsync(c, $"SELECT TABLE_COMMENT FROM information_schema.TABLES WHERE TABLE_SCHEMA='{db}' AND TABLE_NAME='_phien_ban'");
             if (cu.Count == 1 && cu[0] == bam) return;
             await LenhAsync(c, $"DROP DATABASE IF EXISTS `{db}`; CREATE DATABASE `{db}`; USE `{db}`;");
-            await LenhAsync(c, script, 120);
+            await ChayScriptAsync(c, script);
             await LenhAsync(c, $"CREATE TABLE `_phien_ban` (x INT) COMMENT '{bam}'");
             _cauTruc.TryRemove(ten, out object? _);
         })).Value;
@@ -266,7 +277,7 @@ public sealed partial class MaySql(IOptions<SqlOptions> options, IHostEnvironmen
             {
                 // Bài thay đổi dữ liệu: chép CSDL mẫu ra bản tạm (nạp lại script để giữ nguyên khoá ngoại).
                 await LenhAsync(qt, $"CREATE DATABASE `{db}`; USE `{db}`;");
-                await LenhAsync(qt, await File.ReadAllTextAsync(Path.Combine(_thuMucCsdl, dv.Csdl + ".sql"), ct), 120);
+                await ChayScriptAsync(qt, await File.ReadAllTextAsync(Path.Combine(_thuMucCsdl, dv.Csdl + ".sql"), ct));
             }
             var quyen = dv.BanSao ? "ALL" : "SELECT, SHOW VIEW";
             await LenhAsync(qt, $"CREATE USER '{user}'@'%' IDENTIFIED BY '{mk}' WITH MAX_USER_CONNECTIONS 2; " +
@@ -462,6 +473,14 @@ public sealed partial class MaySql(IOptions<SqlOptions> options, IHostEnvironmen
         await using var cmd = new MySqlCommand(sql, c) { CommandTimeout = giay };
         await cmd.ExecuteNonQueryAsync();
     }
+
+    // Chú thích SQL: "-- ...", "# ..." đến hết dòng, và "/* ... */".
+    [GeneratedRegex(@"--[^\n]*|#[^\n]*|/\*.*?\*/", RegexOptions.Singleline)]
+    private static partial Regex ChuThichSql();
+
+    /// <summary>Script CSDL mẫu chỉ có chú thích (vd. CSDL "trong") thì bỏ qua: MySQL báo lỗi 1065 "Query was empty".</summary>
+    static Task ChayScriptAsync(MySqlConnection c, string script) =>
+        ChuThichSql().Replace(script, "").Trim().Trim(';').Trim() == "" ? Task.CompletedTask : LenhAsync(c, script, 120);
 
     static async Task<List<string>> DanhSachAsync(MySqlConnection c, string sql)
     {
