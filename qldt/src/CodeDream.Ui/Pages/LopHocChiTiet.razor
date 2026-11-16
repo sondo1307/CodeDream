@@ -1,5 +1,6 @@
 @page "/lop-hoc/{Id}"
 @implements IDisposable
+@inject IJSRuntime JS
 
 @if (_loading)
 {
@@ -13,11 +14,18 @@ else
 {
     var lop = _lop;
     <div>
+        <NutQuayLai Href="@(lop.LaHocThu ? "/lop-hoc?tab=hoc-thu" : "/lop-hoc")" Chu="Quay lại danh sách lớp" />
         @* Phụ đề có link và Badge nên viết trực tiếp theo khung của PageHeader. *@
         <div class="page-header d-print-none mt-0 mb-3">
             <div class="row align-items-center g-2">
                 <div class="col">
-                    <h2 class="page-title">@lop.Ten</h2>
+                    <h2 class="page-title d-flex flex-wrap align-items-center gap-2">
+                        @lop.Ten
+                        @if (lop.LaHocThu)
+                        {
+                            <span class="badge bg-orange-lt">Lớp học thử · @_buois.Count(b => b.TrangThai == BuoiStatus.DaDay)/@(lop.SoBuoiHocThu ?? 2) buổi</span>
+                        }
+                    </h2>
                     <div class="text-secondary mt-1">
                         <KhoaTen Khoa="lop.KhoaHoc" />
                         @($" · GV: {Hoac(lop.GiaoVien?.HoTen, "chưa gán")} · Trợ giảng: {Hoac(lop.TroGiang?.HoTen, "chưa gán")} · QL: {Hoac(lop.QuanLy?.HoTen, "chưa gán")} · Cơ sở: {Hoac(lop.CoSo?.Ten, "chưa gán")} · {Format.NhanBasicAdv(lop.LoaiGio)} · ")
@@ -66,6 +74,20 @@ else
                         <div class="btn-list">
                             <Button Variant="secondary" OnClick="() => _moSua = true">Sửa lớp</Button>
                             <Button OnClick="SinhLich">Sinh lịch buổi học</Button>
+                            @if (lop.LaHocThu)
+                            {
+                                <Button Class="btn-success" Disabled="_dangChuyen" OnClick="ChuyenChinhThuc">@(_dangChuyen ? "Đang chuyển..." : "Chuyển sang lớp chính thức")</Button>
+                            }
+                            @if (lop.TrangThai != LopStatus.HoanThanh)
+                            {
+                                @* Đóng lớp bất cứ lúc nào (vd lớp giải tán sớm, chưa học đủ số buổi). *@
+                                <Button Variant="secondary" Class="text-danger" Disabled="_dangChuyen" OnClick="DongLop">Đóng lớp</Button>
+                            }
+                            else
+                            {
+                                @* Đóng nhầm thì mở lại: khôi phục các buổi đã bỏ khi đóng. *@
+                                <Button Variant="secondary" Class="text-success" Disabled="_dangChuyen" OnClick="MoLaiLop">Mở lại lớp</Button>
+                            }
                         </div>
                     </div>
                 }
@@ -94,10 +116,10 @@ else
                     Học viên (@_ghiDanhs.Count)
                 </button>
             </li>
-            @if (Auth.CoQuyen(Modules.LoTrinh, Actions.View) && !ChiDayThay)
+            @if (!ChiDayThay)
             {
                 <li class="nav-item">
-                    <button @onclick="@(() => _tab = "dg")" class="nav-link @(_tab == "dg" ? "active" : "")">Đánh giá</button>
+                    <button @onclick="@(() => _tab = "ck")" class="nav-link @(_tab == "ck" ? "active" : "")">Đánh giá cuối khoá</button>
                 </li>
             }
         </ul>
@@ -146,9 +168,9 @@ else
                 </div>
             }
         }
-        else if (_tab == "dg")
+        else if (_tab == "ck")
         {
-            <LopDanhGiaTab LopId="@Id" GhiDanhs="_ghiDanhs" />
+            <LopDanhGiaCuoiKhoa Lop="lop" GhiDanhs="_ghiDanhs" OnDongLop="DaDongLop" />
         }
         else
         {
@@ -279,7 +301,7 @@ else
         var lop = _lop!;
         <div class="table-responsive">
             <table class="table table-vcenter card-table">
-                <thead><tr><th>Thời gian</th><th>Phòng</th><th>Giáo viên</th><th>Nội dung</th><th>Tình trạng</th><th>Trạng thái</th><th class="cot-thao-tac"></th></tr></thead>
+                <thead><tr><th>Thời gian</th><th>Phòng</th><th>Giáo viên</th><th>Tình trạng</th><th>Trạng thái</th><th class="cot-thao-tac"></th></tr></thead>
                 <tbody>
                     @foreach (var b in x.Ds)
                     {
@@ -302,7 +324,6 @@ else
                                     @Hoac(lop.GiaoVien?.HoTen, "—")
                                 }
                             </td>
-                            <td><div class="text-truncate" style="max-width:20rem">@Hoac(b.NoiDung, "—")</div></td>
                             @{ var tinhTrang = TinhTrangBuoi.Hieu(b); }
                             <td class="@($"text-nowrap {(TinhTrangBuoi.LaNghi(tinhTrang) ? "text-red" : "")}")">@TinhTrangBuoi.Nhan(tinhTrang)</td>
                             <td><Badge Tt="@b.TrangThai" /></td>
@@ -329,9 +350,10 @@ else
                                             </span>
                                         }
                                     }
-                                    @if (DuocDay(b) && (b.TrangThai == BuoiStatus.DaDay || (x.DiemDanh && DaDenGio(b))))
+                                    @* Đánh giá học sinh từng buổi (thay cho tab Đánh giá cũ): có từ khi buổi bắt đầu. *@
+                                    @if (DuocDay(b) && b.TrangThai != BuoiStatus.Huy && (b.TrangThai == BuoiStatus.DaDay || DaDenGio(b)))
                                     {
-                                        <Button Variant="secondary" Class="btn-sm" OnClick="() => _danhGiaBuoi = b">Đánh giá HS</Button>
+                                        <Button Variant="secondary" Class="btn-sm" OnClick="() => _danhGiaBuoi = b">Đánh giá</Button>
                                     }
                                 </div>
                             </td>
@@ -386,6 +408,74 @@ else
         var b = _vuaDiemDanh;
         await Tai();
         if (b is not null) _danhGiaBuoi = _buois.FirstOrDefault(x => x.Id == b.Id) ?? b;
+    }
+
+    private bool _dangChuyen;
+
+    private async Task DongLop()
+    {
+        var lop = _lop!;
+        var daHoc = _buois.Count(b => b.TrangThai == BuoiStatus.DaDay);
+        var conLai = _buois.Count(b => b.TrangThai == BuoiStatus.TheoKeHoach && b.NgayGio > Now);
+        if (!await JS.InvokeAsync<bool>("confirm",
+                $"Đóng {(lop.LaHocThu ? "lớp học thử" : "lớp")} \"{lop.Ten}\"?\n\nĐã học {daHoc} buổi. {conLai} buổi theo kế hoạch chưa học sẽ bị bỏ, lớp chuyển sang \"Đã kết thúc\". Nên lưu đánh giá cuối khoá trước nếu cần."))
+            return;
+        _thongBao = "";
+        _dangChuyen = true;
+        try
+        {
+            var r = await Api.Post<KetQuaThaoTacLop>($"/lop-hoc/{Id}/dong-lop");
+            await Tai();
+            _thongBao = r.Data?.ThongBao ?? "Đã đóng lớp.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _thongBao = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally { _dangChuyen = false; }
+    }
+
+    private async Task MoLaiLop()
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Mở lại lớp \"{_lop!.Ten}\"? Lớp quay về \"Đang học\" và các buổi theo kế hoạch đã bỏ khi đóng được khôi phục.")) return;
+        _thongBao = "";
+        _dangChuyen = true;
+        try
+        {
+            var r = await Api.Post<KetQuaThaoTacLop>($"/lop-hoc/{Id}/mo-lai");
+            await Tai();
+            _thongBao = r.Data?.ThongBao ?? "Đã mở lại lớp.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _thongBao = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally { _dangChuyen = false; }
+    }
+
+    private async Task DaDongLop(string tb)
+    {
+        await Tai();
+        _thongBao = tb;
+    }
+
+    /// <summary>Lớp học thử đạt: chuyển sang lớp chính thức, các buổi đã học tính vào khoá và sinh tiếp phần còn lại.</summary>
+    private async Task ChuyenChinhThuc()
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Chuyển \"{_lop!.Ten}\" sang lớp chính thức? Các buổi đã học được tính vào số buổi của khoá, các buổi còn lại sinh tiếp theo lịch lặp.")) return;
+        _thongBao = "";
+        _dangChuyen = true;
+        try
+        {
+            var r = await Api.Post<KetQuaThaoTacLop>($"/lop-hoc/{Id}/chuyen-chinh-thuc");
+            await Tai();
+            _thongBao = r.Data?.ThongBao ?? "Đã chuyển sang lớp chính thức.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _thongBao = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally { _dangChuyen = false; }
     }
 
     private async Task SinhLich()

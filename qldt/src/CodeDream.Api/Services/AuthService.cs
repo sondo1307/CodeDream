@@ -45,7 +45,7 @@ public class AuthService(AppDb db, AppConfig cfg, TokenService tokens)
         var user = new NguoiDung
         {
             Id = Guid.NewGuid(), HoTen = input.HoTen, SoDienThoai = input.SoDienThoai, Email = input.Email ?? "",
-            MatKhau = DbLoi.BamMatKhau(input.MatKhau, _ => ApiException.ServerError(loi)),
+            MatKhau = DbLoi.BamMatKhau(input.MatKhau, _ => ApiException.ServerError(loi)), MatKhauBanDau = input.MatKhau,
             TrangThai = UserStatus.Active, LuongMoiBuoi = 0m, VaiTros = vaiTros,
         };
         db.NguoiDungs.Add(user);
@@ -60,6 +60,7 @@ public class AuthService(AppDb db, AppConfig cfg, TokenService tokens)
         var user = await db.NguoiDungs.FirstOrDefaultAsync(u => u.Id == userId) ?? throw ApiException.ServerError(loi);
         if (!DbLoi.KiemTraMatKhau(user.MatKhau, input.MatKhauCu)) throw ApiException.BadRequest("mật khẩu cũ không đúng");
         user.MatKhau = DbLoi.BamMatKhau(input.MatKhauMoi, _ => ApiException.ServerError(loi));
+        user.MatKhauBanDau = null; // tự đổi rồi: admin không còn biết mật khẩu
         await db.Luu(_ => ApiException.ServerError(loi));
     }
 
@@ -99,7 +100,7 @@ public class AuthService(AppDb db, AppConfig cfg, TokenService tokens)
         var u = new NguoiDung
         {
             Id = Guid.NewGuid(), HoTen = input.HoTen, SoDienThoai = sdt, Email = input.Email ?? "",
-            MatKhau = DbLoi.BamMatKhau(input.MatKhau, _ => ApiException.ServerError(loi)),
+            MatKhau = DbLoi.BamMatKhau(input.MatKhau, _ => ApiException.ServerError(loi)), MatKhauBanDau = input.MatKhau,
             TrangThai = UserStatus.Active, LuongMoiBuoi = input.LuongMoiBuoi, VaiTros = [vt],
             MaNhanVien = RongLaNull(input.MaNhanVien), PhongBan = RongLaNull(input.PhongBan), ChucVu = RongLaNull(input.ChucVu),
             NgaySinh = input.NgaySinh, NoiCongTac = RongLaNull(input.NoiCongTac), BangCap = RongLaNull(input.BangCap),
@@ -145,9 +146,50 @@ public class AuthService(AppDb db, AppConfig cfg, TokenService tokens)
         if (input.LopMucTieu is not null) u.LopMucTieu = RongLaNull(input.LopMucTieu);
         if (input.TongGioTichLuy is not null) u.TongGioTichLuy = input.TongGioTichLuy;
         if (input.BacGiaoVienId is not null) u.BacGiaoVienId = await BacHopLe(input.BacGiaoVienId);
-        if (hash is not null) u.MatKhau = hash;
+        if (hash is not null)
+        {
+            u.MatKhau = hash;
+            // Chỉ lưu MK ban đầu cho nhân sự (phụ huynh/học sinh không hiện ở đâu để xem/xoá).
+            u.MatKhauBanDau = (await IdsCoNhieuVaiTro(VaiTroNhanSu)).Contains(id) ? input.MatKhauMoi : null;
+        }
         u.UpdatedAt = Vn.Now;
         await db.Luu(_ => ApiException.ServerError(loi));
+    }
+
+    /// <summary>Tài khoản đăng nhập + mật khẩu ban đầu của mọi nhân sự (không gồm phụ huynh/học sinh). Chỉ admin.</summary>
+    public async Task<List<TaiKhoanNhanSu>> TaiKhoanNhanSu()
+    {
+        var nv = (await IdsCoNhieuVaiTro(VaiTroNhanSu)).Distinct().ToList();
+        return (await db.NguoiDungs.AsNoTracking().Where(u => nv.Contains(u.Id))
+                .Select(u => new { u.Id, u.SoDienThoai, u.Email, u.MatKhauBanDau }).ToListAsync())
+            .Select(u => new TaiKhoanNhanSu
+            {
+                Id = u.Id, TaiKhoan = !string.IsNullOrEmpty(u.SoDienThoai) ? u.SoDienThoai : u.Email ?? "", MatKhauBanDau = u.MatKhauBanDau,
+            }).ToList();
+    }
+
+    private static readonly string[] VaiTroNhanSu = [Roles.Admin, Roles.QuanLy, Roles.Sale, Roles.LeTanKeToan, Roles.GiaoVien, Roles.TroGiang];
+
+    private async Task<List<Guid>> IdsCoNhieuVaiTro(string[] mas)
+    {
+        var ds = new List<Guid>();
+        foreach (var ma in mas) ds.AddRange(await IdsCoVaiTro(ma));
+        return ds;
+    }
+
+    /// <summary>Admin cấp lại mật khẩu cho nhân sự: tạo mật khẩu ngẫu nhiên, lưu làm mật khẩu ban đầu và trả về để đưa cho họ.</summary>
+    public async Task<string> CapLaiMatKhau(Guid id)
+    {
+        const string loi = "Không cấp lại được mật khẩu";
+        if (!(await IdsCoNhieuVaiTro(VaiTroNhanSu)).Contains(id)) throw ApiException.NotFound("Không tìm thấy nhân sự");
+        var u = await db.NguoiDungs.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound("Không tìm thấy nhân sự");
+        const string kyTu = "abcdefghjkmnpqrstuvwxyz23456789";
+        var mk = new string(Enumerable.Range(0, 8).Select(_ => kyTu[System.Security.Cryptography.RandomNumberGenerator.GetInt32(kyTu.Length)]).ToArray());
+        u.MatKhau = DbLoi.BamMatKhau(mk, _ => ApiException.ServerError(loi));
+        u.MatKhauBanDau = mk;
+        u.UpdatedAt = Vn.Now;
+        await db.Luu(_ => ApiException.ServerError(loi));
+        return mk;
     }
 
     /// <summary>Xóa mềm tài khoản; handler Go trả 500 cả khi không tìm thấy.</summary>

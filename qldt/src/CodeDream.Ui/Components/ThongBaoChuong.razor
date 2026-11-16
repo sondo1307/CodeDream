@@ -1,6 +1,6 @@
 @implements IDisposable
 
-<button type="button" class="btn btn-ghost-secondary btn-icon position-relative" title="Thông báo" aria-label="Thông báo" @onclick="BatTat">
+<button type="button" class="@(TrongMenu ? "menu-nut-icon" : "btn btn-ghost-secondary btn-icon") position-relative" title="Thông báo" aria-label="Thông báo" @onclick="BatTat">
     <Icon Name="bell" />
     @if (_chuaDoc > 0)
     {
@@ -12,7 +12,7 @@
 {
     @* Lớp phủ trong suốt để bấm ra ngoài thì đóng. Bảng dùng position:fixed nên không tràn trên điện thoại. *@
     <div style="position:fixed;inset:0;z-index:1040" @onclick="() => _mo = false"></div>
-    <div class="card" style="position:fixed;top:3.75rem;right:1rem;width:min(26rem,calc(100vw - 2rem));max-height:calc(100vh - 5rem);z-index:1041">
+    <div class="card thong-bao-bang @(TrongMenu ? "trong-menu" : "")">
         <div class="card-header d-flex align-items-center justify-content-between gap-2">
             <h3 class="card-title mb-0">Thông báo</h3>
             @if (_chuaDoc > 0)
@@ -69,6 +69,9 @@
 }
 
 @code {
+    /// <summary>Chuông nằm ở chân menu trái: bảng thông báo mở lên trên, cạnh menu.</summary>
+    [Parameter] public bool TrongMenu { get; set; }
+
     private const int KichThuoc = 20;
 
     private List<ThongBao> _ds = [];

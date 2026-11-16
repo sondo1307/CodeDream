@@ -56,6 +56,14 @@ public class AuthState(ApiClient api, ITokenStore tokens)
         Changed?.Invoke();
     }
 
+    /// <summary>Sau khi tự sửa hồ sơ: cập nhật tên hiện ở menu mà không phải tải lại.</summary>
+    public void CapNhatTen(string hoTen)
+    {
+        if (User is null) return;
+        User.HoTen = hoTen;
+        Changed?.Invoke();
+    }
+
     public bool CoQuyen(string module, string action) => User.CoQuyen(module, action);
 
     public bool CoVaiTro(params string[] roles) => User is not null && roles.Any(User.CoVaiTro);
@@ -90,6 +98,7 @@ public static class UiServices
         s.AddScoped(_ => new HttpClient { BaseAddress = new Uri(apiUrl.TrimEnd('/') + "/") });
         s.AddScoped<ApiClient>();
         s.AddScoped<AuthState>();
+        s.AddScoped<LichSuApp>();
         return s;
     }
 }

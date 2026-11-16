@@ -1,0 +1,79 @@
+@* Admin tạo tài khoản nhân sự văn phòng (POST /auth/nhan-vien). *@
+
+<Modal OnClose="OnClose" Title="Thêm nhân sự công ty">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang lưu..." : "Tạo tài khoản")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="row g-3">
+            <div class="col-12"><Input Label="Họ và tên *" @bind-Value="_hoTen" /></div>
+            <div class="col-md-6">
+                <Input Label="Số điện thoại *" Type="tel" @bind-Value="_sdt" />
+                <div class="form-hint">Dùng để đăng nhập.</div>
+            </div>
+            <div class="col-md-6"><Input Label="Email" Type="email" @bind-Value="_email" /></div>
+            <div class="col-12"><Input Label="Mật khẩu ban đầu * (ít nhất 6 ký tự)" Type="password" @bind-Value="_matKhau" /></div>
+            <div class="col-12">
+                <span class="form-label">Vai trò *</span>
+                <div class="d-flex flex-wrap gap-3">
+                    @foreach (var (ma, ten) in VaiTros)
+                    {
+                        <label class="form-check mb-0" @key="ma">
+                            <input type="checkbox" class="form-check-input" checked="@_chon.Contains(ma)"
+                                   @onchange="e => Chon(ma, e.Value is true)" />
+                            <span class="form-check-label">@ten</span>
+                        </label>
+                    }
+                </div>
+            </div>
+            @if (_loi != "")
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private static readonly (string Ma, string Ten)[] VaiTros =
+    [
+        (Roles.QuanLy, "Quản lý / Vận hành"), (Roles.LeTanKeToan, "Lễ tân / Kế toán"), (Roles.Sale, "Sale / Tư vấn"), (Roles.Admin, "Admin / Chủ trung tâm"),
+    ];
+
+    private string _hoTen = "", _sdt = "", _email = "", _matKhau = "", _loi = "";
+    private readonly HashSet<string> _chon = [Roles.QuanLy];
+    private bool _luu;
+
+    private void Chon(string ma, bool co)
+    {
+        if (co) _chon.Add(ma); else _chon.Remove(ma);
+    }
+
+    private async Task Submit()
+    {
+        _loi = "";
+        if (_hoTen.Trim() == "") { _loi = "Vui lòng nhập họ tên"; return; }
+        if (_sdt.Trim() == "") { _loi = "Vui lòng nhập số điện thoại"; return; }
+        if (_matKhau.Length < 6) { _loi = "Mật khẩu phải có ít nhất 6 ký tự"; return; }
+        if (_chon.Count == 0) { _loi = "Chọn ít nhất một vai trò"; return; }
+        _luu = true;
+        try
+        {
+            await Api.Post("/auth/nhan-vien", new TaoNhanVienInput
+            {
+                HoTen = _hoTen.Trim(), SoDienThoai = _sdt.Trim(), Email = _email.Trim(), MatKhau = _matKhau, VaiTros = _chon.ToList(),
+            });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally { _luu = false; }
+    }
+}

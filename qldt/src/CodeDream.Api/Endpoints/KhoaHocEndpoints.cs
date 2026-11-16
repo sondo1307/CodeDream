@@ -34,6 +34,17 @@ public static class KhoaHocEndpoints
             return Api.Ok(await svc.CapNhat(id, await c.Body<CapNhatKhoaHocInput>()));
         }).Can(Modules.LopLich, Actions.Update);
 
+        kh.MapGet("/{id}/khung-chuong-trinh", async (HttpContext c, KhoaHocService svc) =>
+            Api.Ok(await svc.LayKhung(c.RouteId())))
+            .Can(Modules.LopLich, Actions.View);
+
+        // Khung chương trình (syllabus): thay thế toàn bộ danh sách module/buổi.
+        kh.MapPut("/{id}/khung-chuong-trinh", async (HttpContext c, KhoaHocService svc) =>
+        {
+            var id = c.RouteId();
+            return Api.Ok(await svc.LuuKhungChuongTrinh(id, (await c.Body<LuuKhungChuongTrinhInput>()).Modules));
+        }).Can(Modules.LopLich, Actions.Update);
+
         kh.MapDelete("/{id}", async (HttpContext c, KhoaHocService svc) =>
         {
             await svc.Xoa(c.RouteId());

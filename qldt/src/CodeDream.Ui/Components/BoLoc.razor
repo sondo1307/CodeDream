@@ -1,43 +1,95 @@
 @typeparam T
 
-<div class="card mb-3">
-    <div class="card-body py-3">
-        <div class="row g-2">
-            @foreach (var c in Cots)
+@*
+    Bộ lọc theo cột dùng chung. Thanh trên: nội dung của trang (ô tìm kiếm / tab nhỏ) bên trái, nút "Bộ lọc" bên phải
+    để xổ ra / thu vào nhóm ô lọc. Ô lọc dùng nhãn nằm trong ô (floating label) cho gọn.
+    CoNut=false: trang tự có nút bật/tắt, chỉ vẽ nhóm ô lọc.
+*@
+
+@if (CoNut)
+{
+    <div class="bo-loc-thanh">
+        <div class="bo-loc-trai">@Truoc</div>
+        <button type="button" class="btn bo-loc-nut @(_mo ? "dang-mo" : "")" aria-expanded="@(_mo ? "true" : "false")" @onclick="() => _mo = !_mo">
+            <Icon Name="loc" />
+            <span>Bộ lọc</span>
+            @if (SoDangLoc > 0)
             {
-                <div class="col-6 col-md-4 col-xl-3" @key="c.Key">
-                    @if (c.Chon)
-                    {
-                        <Select Label="@c.Label" Value="@Lay(c.Key)" ValueChanged="v => Dat(c.Key, v)">
-                            <option value="">Tất cả</option>
-                            @foreach (var v in LuaChon(c))
+                <span class="bo-loc-dem">@SoDangLoc</span>
+            }
+            <Icon Name="chevron" Class="@(_mo ? "bo-loc-xoay" : "")" />
+        </button>
+    </div>
+}
+
+@if (_mo || !CoNut)
+{
+    <div class="card mb-3 bo-loc-nhom">
+        <div class="card-body py-3">
+            <div class="row g-2">
+                @foreach (var c in Cots)
+                {
+                    var id = $"loc-{_ma}-{c.Key}";
+                    <div class="col-6 col-md-4 col-xl-3" @key="c.Key">
+                        <div class="form-floating">
+                            @if (c.Chon)
                             {
-                                <option @key="v" value="@v">@v</option>
+                                <select id="@id" class="form-select" value="@Lay(c.Key)" @onchange="e => Dat(c.Key, e.Value?.ToString() ?? string.Empty)">
+                                    <option value="">Tất cả</option>
+                                    @foreach (var v in LuaChon(c))
+                                    {
+                                        <option @key="v" value="@v">@v</option>
+                                    }
+                                </select>
                             }
-                        </Select>
-                    }
-                    else
-                    {
-                        <Input Label="@c.Label" Placeholder="Nhập để lọc..." Value="@Lay(c.Key)" ValueChanged="v => Dat(c.Key, v)" />
-                    }
-                </div>
-            }
-        </div>
-        <div class="d-flex align-items-center justify-content-between mt-2">
-            <span class="small text-secondary">Hiển thị @LocCot.Ap(Items, Cots, Values).Count / @Items.Count()</span>
-            @if (Values.Values.Any(v => v != ""))
-            {
-                <button type="button" class="btn btn-sm btn-ghost-secondary" @onclick="Xoa">Xóa bộ lọc</button>
-            }
+                            else
+                            {
+                                <input id="@id" class="form-control" placeholder=" " value="@Lay(c.Key)"
+                                       @oninput="e => Dat(c.Key, e.Value?.ToString() ?? string.Empty)" />
+                            }
+                            <label for="@id">@c.Label</label>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="d-flex align-items-center justify-content-between mt-2">
+                <span class="small text-secondary">Hiển thị @LocCot.Ap(Items, Cots, Values).Count / @Items.Count()</span>
+                @if (SoDangLoc > 0)
+                {
+                    <button type="button" class="btn btn-sm btn-ghost-secondary" @onclick="Xoa">Xóa bộ lọc</button>
+                }
+            </div>
         </div>
     </div>
-</div>
+}
+else if (SoDangLoc > 0)
+{
+    <div class="bo-loc-tom-tat small text-secondary mb-2">
+        Đang lọc @SoDangLoc điều kiện · hiển thị @LocCot.Ap(Items, Cots, Values).Count / @Items.Count()
+        <button type="button" class="btn btn-link btn-sm p-0 ms-2" @onclick="Xoa">Xóa bộ lọc</button>
+    </div>
+}
 
 @code {
     [Parameter, EditorRequired] public IEnumerable<T> Items { get; set; } = [];
     [Parameter, EditorRequired] public IReadOnlyList<CotLoc<T>> Cots { get; set; } = [];
     [Parameter, EditorRequired] public Dictionary<string, string> Values { get; set; } = [];
     [Parameter] public EventCallback OnChange { get; set; }
+
+    /// <summary>Nội dung bên trái thanh bộ lọc: ô tìm kiếm, tab nhỏ... của trang.</summary>
+    [Parameter] public RenderFragment? Truoc { get; set; }
+
+    /// <summary>false = trang tự bật/tắt bộ lọc, ở đây chỉ vẽ nhóm ô lọc (luôn mở).</summary>
+    [Parameter] public bool CoNut { get; set; } = true;
+
+    /// <summary>Mã riêng để id của ô lọc không trùng khi một trang có nhiều bộ lọc.</summary>
+    private readonly string _ma = Guid.NewGuid().ToString("N")[..6];
+    private bool _mo;
+
+    private int SoDangLoc => Values.Count(kv => kv.Value != "");
+
+    // Đang có điều kiện lọc (vd quay lại trang) thì mở sẵn để thấy.
+    protected override void OnInitialized() => _mo = SoDangLoc > 0;
 
     private string Lay(string key) => Values.GetValueOrDefault(key, "");
 

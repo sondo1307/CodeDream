@@ -1,4 +1,4 @@
-<Modal Open="Open" OnClose="OnClose" Title="Mở lớp học">
+<Modal Open="Open" OnClose="OnClose" Title="@(_hocThu ? "Mở lớp học thử" : "Mở lớp học")">
     <Footer>
         <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">
             Hủy
@@ -9,6 +9,22 @@
     </Footer>
     <ChildContent>
         <div class="row g-3">
+            <div class="col-12">
+                <div class="d-flex flex-wrap align-items-center gap-3 p-2 rounded border">
+                    <label class="form-check form-switch mb-0">
+                        <input class="form-check-input" type="checkbox" checked="@_hocThu" @onchange="e => _hocThu = e.Value is true" />
+                        <span class="form-check-label fw-medium">Lớp học thử</span>
+                    </label>
+                    @if (_hocThu)
+                    {
+                        <label class="d-flex align-items-center gap-2 mb-0">
+                            <span class="small text-secondary">Số buổi học thử tối đa</span>
+                            <input type="number" min="1" max="20" class="form-control form-control-sm" style="width:5rem" @bind="_soBuoiThu" />
+                        </label>
+                        <span class="small text-secondary">Đạt thì bấm "Chuyển sang lớp chính thức" trong lớp, các buổi đã học được tính luôn.</span>
+                    }
+                </div>
+            </div>
             <div class="col-12">
                 <Select Label="Khóa học *" @bind-Value="_khoaHocId">
                     <option value="">— Chọn khóa —</option>
@@ -140,6 +156,11 @@
     [Parameter] public Guid? GiaoVienGoiY { get; set; }
     [Parameter] public List<KhungLich>? LichGoiY { get; set; }
     [Parameter] public string? NgayGoiY { get; set; }
+    /// <summary>Mở từ tab "Lớp học thử": bật sẵn chế độ lớp học thử.</summary>
+    [Parameter] public bool HocThu { get; set; }
+
+    private bool _hocThu;
+    private int _soBuoiThu = 2;
 
     private List<KhoaHoc> _khoas = [];
     private List<NguoiDung> _gvs = [];
@@ -176,6 +197,7 @@
         var moiMo = Open && !_daMo;
         _daMo = Open;
         if (!moiMo) return;
+        _hocThu = HocThu;
         if (GiaoVienGoiY is { } gv) _giaoVienId = gv.ToString();
         if (LichGoiY is { Count: > 0 })
         {
@@ -276,6 +298,8 @@
                 ngay_bat_dau = Format.TuNgayInputUtc(_ngayBatDau),
                 ngay_ket_thuc = Format.TuNgayInputUtc(_ngayKetThuc),
                 lich = _lich,
+                la_hoc_thu = _hocThu,
+                so_buoi_hoc_thu = _hocThu ? _soBuoiThu : (int?)null,
             });
             await OnClose.InvokeAsync();
             await OnDone.InvokeAsync();

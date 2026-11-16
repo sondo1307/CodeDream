@@ -13,8 +13,17 @@ public static class AuthEndpoints
     {
         var ag = api.MapGroup("/auth");
 
-        ag.MapPost("/login", async (HttpContext c, AuthService svc) =>
-            Api.Ok(await svc.DangNhap(await c.BodyHopLe<DangNhapInput>())));
+        ag.MapPost("/login", async (HttpContext c, AuthService svc, CodeDream.Api.Data.AppDb db) =>
+        {
+            var kq = await svc.DangNhap(await c.BodyHopLe<DangNhapInput>());
+            // Đăng nhập thành công cũng là một mục nhật ký (ai, lúc nào, từ IP nào).
+            if (kq.User is { } u)
+            {
+                db.ThemNhatKy(HanhDongNhatKy.DangNhap, "nguoi_dung", u.Id, u.HoTen, nguoi: u);
+                await db.SaveChangesAsync();
+            }
+            return Api.Ok(kq);
+        });
 
         ag.MapGet("/me", (HttpContext c) =>
         {
@@ -43,6 +52,12 @@ public static class AuthEndpoints
         api.MapGet("/giao-vien", async (HttpContext c, AuthService svc) =>
             Api.Ok(await svc.DanhSachGiaoVienChiTiet(c.NguoiDung().CoVaiTro(Roles.Admin) || c.NguoiDung().CoVaiTro(Roles.QuanLy))))
             .RequireLogin().RequireNhanVien();
+
+        // Tài khoản đăng nhập + mật khẩu ban đầu của nhân sự (giáo viên & văn phòng) — chỉ Admin.
+        var ns = api.MapGroup("/nhan-su").RequireLogin().RequireRole(Roles.Admin);
+        ns.MapGet("/tai-khoan", async (AuthService svc) => Api.Ok(await svc.TaiKhoanNhanSu()));
+        ns.MapPost("/{id}/cap-lai-mat-khau", async (HttpContext c, AuthService svc) =>
+            Api.Ok(new { mat_khau = await svc.CapLaiMatKhau(c.RouteId()) }));
 
         // CRUD giáo viên — tạm thời chỉ Admin.
         var gv = api.MapGroup("/giao-vien").RequireLogin().RequireRole(Roles.Admin);

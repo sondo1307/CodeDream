@@ -28,7 +28,7 @@
                                 @if (!string.IsNullOrEmpty(h.Truong)) { <span> · Trường: @h.Truong</span> }
                             </div>
                             <div class="small @(chon ? "" : "text-secondary")">
-                                SĐT: @Format.Gach(h.SoDienThoai) · Email: @Format.Gach(h.Email) · TK OJ: @Format.Gach(h.TaiKhoanOj)
+                                SĐT: @Format.Gach(h.SoDienThoai) · Email: @Format.Gach(h.Email) · TK học code: @Format.Gach(h.TaiKhoanHocCode)
                             </div>
                             @if (bo is not null || me is not null)
                             {

@@ -27,15 +27,55 @@ public class NhatKyService(AppDb db)
             q = q.Where(x => EF.Functions.ILike(x.TenDoiTuong ?? "", mau) || EF.Functions.ILike(x.TenNguoi ?? "", mau));
         }
 
-        var tong = await q.LongCountAsync();
-        var rows = await q.OrderByDescending(x => x.CreatedAt).ThenBy(x => x.Id).Skip(p.Offset).Take(p.KichThuoc).ToListAsync();
-        var ds = rows.Select(x => new NhatKyDong
+        // Mỗi thao tác (mã thao tác) là một mục; lọc theo dòng bất kỳ trong thao tác, hiện cả thao tác.
+        var tong = await q.Select(x => x.MaThaoTac).Distinct().LongCountAsync();
+        var trang = await q.GroupBy(x => x.MaThaoTac).Select(g => new { Ma = g.Key, Cuoi = g.Max(x => x.Stt) })
+            .OrderByDescending(x => x.Cuoi).Skip(p.Offset).Take(p.KichThuoc).ToListAsync();
+        var mas = trang.Select(x => x.Ma).ToList();
+        var rows = await db.NhatKyThaoTacs.AsNoTracking().Where(x => mas.Contains(x.MaThaoTac)).OrderBy(x => x.Stt).ToListAsync();
+        var dong = rows.Select(x => new NhatKyDong
         {
-            Id = x.Id, CreatedAt = x.CreatedAt, NguoiDungId = x.NguoiDungId, TenNguoi = x.TenNguoi, HanhDong = x.HanhDong,
+            Id = x.Id, Stt = x.Stt, CreatedAt = x.CreatedAt, NguoiDungId = x.NguoiDungId, TenNguoi = x.TenNguoi, HanhDong = x.HanhDong,
             Bang = x.Bang, DoiTuongId = x.DoiTuongId, TenDoiTuong = x.TenDoiTuong, DuongDan = x.DuongDan, Ip = x.Ip,
             ThayDoi = DocThayDoi(x.ThayDoi),
         }).ToList();
-        return new NhatKyTrang { Ds = ds, Tong = tong, TenTheoId = await TenCacId(ds) };
+        var theoMa = rows.Zip(dong).GroupBy(t => t.First.MaThaoTac).ToDictionary(g => g.Key, g => g.ToList());
+
+        var nhom = new List<NhatKyNhom>();
+        foreach (var ma in mas)
+        {
+            if (!theoMa.TryGetValue(ma, out var ds)) continue;
+            var dau = ds[0].First;
+            var chinh = DongChinh(ds.Select(t => t.Second).ToList(), dau.DuongDan);
+            nhom.Add(new NhatKyNhom
+            {
+                MaThaoTac = ma,
+                TenThaoTac = ds.Select(t => t.First.TenThaoTac).FirstOrDefault(t => t is not null) ?? TenThaoTac.TuDuongDan(dau.DuongDan),
+                CreatedAt = dau.CreatedAt, NguoiDungId = dau.NguoiDungId, TenNguoi = dau.TenNguoi, DuongDan = dau.DuongDan, Ip = dau.Ip,
+                Chinh = chinh,
+                KemTheo = ds.Select(t => t.Second).Where(d => d != chinh)
+                    .OrderBy(d => d.Bang).ThenBy(d => d.HanhDong).ThenBy(d => d.TenDoiTuong).ThenBy(d => d.Stt).ToList(),
+            });
+        }
+        return new NhatKyTrang { Nhom = nhom, Tong = tong, TenTheoId = await TenCacId(dong) };
+    }
+
+    /// <summary>
+    /// Dòng chính của một thao tác, chọn ổn định (không phụ thuộc thứ tự ghi trong cùng một lần lưu):
+    /// 1) đối tượng có id trong đường dẫn (vd /lop-hoc/{id}/dong-lop); 2) dòng thuộc bảng của tài nguyên trong đường dẫn
+    /// (/lop-hoc → lop_hoc); 3) theo thứ tự hành động Tạo → Xoá → Sửa → còn lại, rồi theo Stt.
+    /// </summary>
+    private static NhatKyDong DongChinh(List<NhatKyDong> ds, string? duongDan)
+    {
+        if (ds.Count == 1) return ds[0];
+        var path = duongDan ?? "";
+        var theoId = ds.Where(d => d.DoiTuongId != Guid.Empty && path.Contains(d.DoiTuongId.ToString(), StringComparison.OrdinalIgnoreCase))
+            .OrderBy(d => d.Stt).FirstOrDefault();
+        if (theoId is not null) return theoId;
+        var phan = path.Split(' ').LastOrDefault()?.Split('/', StringSplitOptions.RemoveEmptyEntries) ?? [];
+        var taiNguyen = phan.Length > 2 && phan[0] == "api" ? phan[2].Replace('-', '_') : null;
+        int UuTien(NhatKyDong d) => d.HanhDong switch { "tao" => 0, "xoa" => 1, "sua" => 2, _ => 3 };
+        return ds.OrderBy(d => d.Bang == taiNguyen ? 0 : 1).ThenBy(UuTien).ThenBy(d => d.Stt).First();
     }
 
     private static Dictionary<string, JsonElement[]>? DocThayDoi(string? json)

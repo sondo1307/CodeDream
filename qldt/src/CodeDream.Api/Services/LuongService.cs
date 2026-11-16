@@ -121,10 +121,9 @@ public class LuongService(AppDb db)
     public async Task CapNhatDonGia(string giaoVienId, decimal donGia)
     {
         if (!Guid.TryParse(giaoVienId, out var id)) throw ApiException.ServerError("Không cập nhật được đơn giá");
-        var now = Vn.Now;
-        await db.NguoiDungs.Where(x => x.Id == id).ExecuteUpdateAsync(s => s
-            .SetProperty(x => x.LuongMoiBuoi, (decimal?)donGia)
-            .SetProperty(x => x.UpdatedAt, now));
+        if (await db.NguoiDungs.FirstOrDefaultAsync(x => x.Id == id) is not { } u) return;
+        u.LuongMoiBuoi = donGia;
+        await db.SaveChangesAsync();
     }
 
     /// <summary>Lương tháng của giáo viên + sale; vaiTro rỗng = cả hai. Không có ai → null.</summary>
@@ -266,9 +265,8 @@ public class LuongService(AppDb db)
     public async Task DanhDauDaXem(string id)
     {
         if (!Guid.TryParse(id, out var gid)) throw ApiException.ServerError("Không cập nhật được");
-        var now = Vn.Now;
-        await db.XacNhanLuongs.Where(x => x.Id == gid).ExecuteUpdateAsync(s => s
-            .SetProperty(x => x.DaXem, (bool?)true)
-            .SetProperty(x => x.UpdatedAt, now));
+        if (await db.XacNhanLuongs.FirstOrDefaultAsync(x => x.Id == gid) is not { } x) return;
+        x.DaXem = true;
+        await db.SaveChangesAsync();
     }
 }

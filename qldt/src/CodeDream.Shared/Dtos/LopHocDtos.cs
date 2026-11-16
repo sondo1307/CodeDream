@@ -20,6 +20,10 @@ public class TaoKhoaHocInput
     public string? MoTa { get; set; }
     /// <summary>#RRGGBB; "" = bỏ màu.</summary>
     public string? Mau { get; set; }
+    [Range(0, 100)] public int? TuoiMin { get; set; }
+    [Range(0, 100)] public int? TuoiMax { get; set; }
+    [Uuid] public string? KhoaTienQuyetId { get; set; }
+    [Range(0, 100)] public int? DiemTestToiThieu { get; set; }
 }
 
 public class CapNhatKhoaHocInput
@@ -33,6 +37,19 @@ public class CapNhatKhoaHocInput
     /// <summary>#RRGGBB; "" = bỏ màu, null = không đổi.</summary>
     public string? Mau { get; set; }
     public bool? KichHoat { get; set; }
+
+    /// <summary>Các trường tư vấn tuyển sinh: gửi lại đủ cả nhóm khi sửa (null = bỏ giới hạn), vì form sửa luôn có đủ.</summary>
+    public bool CoThongTinTuVan { get; set; }
+    public int? TuoiMin { get; set; }
+    public int? TuoiMax { get; set; }
+    public string? KhoaTienQuyetId { get; set; }
+    public int? DiemTestToiThieu { get; set; }
+}
+
+/// <summary>Lưu khung chương trình của khoá (thay thế toàn bộ).</summary>
+public class LuuKhungChuongTrinhInput
+{
+    public List<ModuleKhung?>? Modules { get; set; }
 }
 
 // --- Lớp học (FR-LH-01..05) ---
@@ -70,6 +87,10 @@ public class TaoLopHocInput
     [JsonConverter(typeof(Rfc3339Converter))]
     public DateTimeOffset? NgayKetThuc { get; set; }
     public List<KhungLich>? Lich { get; set; }
+    /// <summary>Tạo lớp học thử.</summary>
+    public bool LaHocThu { get; set; }
+    /// <summary>Số buổi học thử tối đa (1–20, mặc định 2).</summary>
+    public int? SoBuoiHocThu { get; set; }
 }
 
 public class CapNhatLopHocInput
@@ -95,6 +116,8 @@ public class CapNhatLopHocInput
     public DateTimeOffset? NgayBatDau { get; set; }
     [JsonConverter(typeof(Rfc3339Converter))]
     public DateTimeOffset? NgayKetThuc { get; set; }
+    /// <summary>Số buổi học thử tối đa (chỉ với lớp học thử).</summary>
+    public int? SoBuoiHocThu { get; set; }
     public string? TrangThai { get; set; }
     public List<KhungLich>? Lich { get; set; }
 }

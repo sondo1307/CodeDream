@@ -22,9 +22,6 @@
                 <Input Label="Email" Type="email" @bind-Value="_f.Email" />
             </div>
             <div class="col-12 col-sm-6">
-                <Input Label="TK oj.codedream" @bind-Value="_f.TaiKhoanOj" />
-            </div>
-            <div class="col-12 col-sm-6">
                 <Select Label="Giới tính" @bind-Value="_f.GioiTinh">
                     <option value="">—</option>
                     <option value="nam">Nam</option>
@@ -77,7 +74,7 @@
 
     private static TaoHocVienInput Moi() => new()
     {
-        HoTen = "", Truong = "", SoDienThoai = "", Email = "", TaiKhoanOj = "", GioiTinh = "",
+        HoTen = "", Truong = "", SoDienThoai = "", Email = "", GioiTinh = "",
         BoHoTen = "", BoSdt = "", MeHoTen = "", MeSdt = "",
     };
 

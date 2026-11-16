@@ -25,9 +25,6 @@ public class HocVien : Base
     public string? SoDienThoai { get; set; }
     public string? Email { get; set; }
 
-    /// <summary>Tên tài khoản oj.codedream.</summary>
-    public string? TaiKhoanOj { get; set; }
-
     public string? GhiChu { get; set; }
     public string TrangThai { get; set; } = HocVienStatus.TiemNang;
 

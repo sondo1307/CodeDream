@@ -5,25 +5,33 @@
         <Actions>
             @if (Auth.CoQuyen(Modules.LopLich, Actions.Create))
             {
-                <Button OnClick="() => _mo = true"><Icon Name="plus" /> Mở lớp</Button>
+                <Button OnClick="() => _mo = true"><Icon Name="plus" /> @(_tab == "thu" ? "Mở lớp học thử" : "Mở lớp")</Button>
+                <Button Variant="secondary" OnClick="() => _moNhap = true"><Icon Name="nhap_bang" /> Import Excel</Button>
             }
         </Actions>
     </PageHeader>
 
-    <ul class="nav nav-tabs mb-3">
+    <BoLoc T="LopHoc" Items="DsTab" Cots="Cots" Values="_loc" OnChange="() => { }">
+        <Truoc>
+    <ul class="nav nav-tabs">
         <li class="nav-item">
-            <button type="button" class="nav-link @(_ketThuc ? "" : "active")" @onclick="() => _ketThuc = false">
-                Đang học <span class="badge bg-green-lt ms-2">@_ds.Count(l => !LaKetThuc(l))</span>
+            <button type="button" class="nav-link @(_tab == "dang" ? "active" : "")" @onclick='() => DoiTab("dang")'>
+                Đang học <span class="badge bg-green-lt ms-2">@_ds.Count(l => TrongTab(l, "dang"))</span>
             </button>
         </li>
         <li class="nav-item">
-            <button type="button" class="nav-link @(_ketThuc ? "active" : "")" @onclick="() => _ketThuc = true">
-                Đã kết thúc <span class="badge bg-blue-lt ms-2">@_ds.Count(LaKetThuc)</span>
+            <button type="button" class="nav-link @(_tab == "ket_thuc" ? "active" : "")" @onclick='() => DoiTab("ket_thuc")'>
+                Đã kết thúc <span class="badge bg-blue-lt ms-2">@_ds.Count(l => TrongTab(l, "ket_thuc"))</span>
+            </button>
+        </li>
+        <li class="nav-item">
+            <button type="button" class="nav-link @(_tab == "thu" ? "active" : "")" @onclick='() => DoiTab("thu")'>
+                Lớp học thử <span class="badge bg-orange-lt ms-2">@_ds.Count(l => TrongTab(l, "thu"))</span>
             </button>
         </li>
     </ul>
-
-    <BoLoc T="LopHoc" Items="DsTab" Cots="Cots" Values="_loc" OnChange="() => { }" />
+        </Truoc>
+    </BoLoc>
 
     @if (_loading)
     {
@@ -35,77 +43,94 @@
     }
     else if (Nhom.Count == 0)
     {
-        <EmptyState>@(DangLoc ? "Không có lớp nào khớp bộ lọc." : _ketThuc ? "Chưa có lớp nào kết thúc." : "Chưa có lớp nào đang học.")</EmptyState>
+        <EmptyState>@(DangLoc ? "Không có lớp nào khớp bộ lọc." : _tab == "thu" ? "Chưa có lớp học thử nào." : _tab == "ket_thuc" ? "Chưa có lớp nào kết thúc." : "Chưa có lớp nào đang học.")</EmptyState>
     }
     else
     {
-        <div class="accordion" style="background:var(--tblr-bg-surface)">
-            @foreach (var n in Nhom)
-            {
-                var mo = DangMo(n.Id);
-                <div class="accordion-item" @key="n.Id">
-                    <div class="accordion-header">
-                        <button type="button" class="accordion-button @(mo ? "" : "collapsed")" aria-expanded="@(mo ? "true" : "false")" @onclick="() => DoiMo(n.Id)">
-                            <Icon Name="chevron" Class="@(mo ? "khoa-mo me-2" : "me-2")" />
-                            <KhoaTen Ten="@n.Ten" Mau="@n.Mau" Class="fw-medium" />
-                            <span class="badge bg-secondary-lt ms-2">@n.Lops.Count lớp</span>
+        var chon = KhoaDangChon;
+        var dsLop = chon is null ? Nhom.SelectMany(n => n.Lops).ToList() : chon.Lops;
+        <div class="row g-3 lop-hai-cot">
+            <div class="col-lg-3">
+                <div class="card lop-ds-khoa">
+                    <div class="list-group list-group-flush">
+                        <button type="button" class="list-group-item list-group-item-action d-flex align-items-center gap-2 @(chon is null ? "active" : "")" @onclick="() => _chonKhoa = Guid.Empty">
+                            <span class="flex-fill fw-medium">Tất cả khoá</span>
+                            <span class="badge bg-secondary-lt">@Nhom.Sum(n => n.Lops.Count)</span>
                         </button>
+                        @foreach (var n in Nhom)
+                        {
+                            <button type="button" @key="n.Id" class="list-group-item list-group-item-action d-flex align-items-center gap-2 @(chon?.Id == n.Id ? "active" : "")" @onclick="() => _chonKhoa = n.Id">
+                                <KhoaTen Ten="@n.Ten" Mau="@n.Mau" Class="flex-fill text-truncate" />
+                                <span class="badge bg-secondary-lt">@n.Lops.Count</span>
+                            </button>
+                        }
                     </div>
-                    @if (mo)
-                    {
-                        <div class="accordion-collapse collapse show">
-                            <div class="table-responsive">
-                                <table class="table table-vcenter card-table bang-thang-cot" style="min-width:1100px">
-                                    <colgroup>
-                                        <col style="width:24%" /><col style="width:12%" /><col style="width:12%" /><col style="width:12%" />
-                                        <col style="width:8%" /><col style="width:8%" /><col style="width:14%" /><col style="width:10%" />
-                                    </colgroup>
-                                    <thead>
-                                        <tr>
-                                            <SortTh Label="Tên lớp" Cot="ten" Sort="_sort" OnChange="s => _sort = s" />
-                                            <SortTh Label="Giáo viên dạy" Cot="gv" Sort="_sort" OnChange="s => _sort = s" />
-                                            <SortTh Label="Trợ giảng" Cot="tg" Sort="_sort" OnChange="s => _sort = s" />
-                                            <SortTh Label="Quản lý lớp" Cot="ql" Sort="_sort" OnChange="s => _sort = s" />
-                                            <SortTh Label="Cơ sở" Cot="co_so" Sort="_sort" OnChange="s => _sort = s" />
-                                            <SortTh Label="Phòng" Cot="phong" Sort="_sort" OnChange="s => _sort = s" />
-                                            <SortTh Label="Lịch" Cot="lich" Sort="_sort" OnChange="s => _sort = s" />
-                                            <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="s => _sort = s" />
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach (var l in _sort.Ap(n.Lops, Khoa))
-                                        {
-                                            <Tr @key="l.Id" OnClick="@(() => Nav.NavigateTo($"/lop-hoc/{l.Id}"))">
-                                                <Td Class="fw-medium">@l.Ten</Td>
-                                                <Td>@Hoac(l.GiaoVien?.HoTen)</Td>
-                                                <Td>@Hoac(l.TroGiang?.HoTen)</Td>
-                                                <Td>@Hoac(l.QuanLy?.HoTen)</Td>
-                                                <Td>@Hoac(l.CoSo?.Ten)</Td>
-                                                <Td>
-                                                    @if (l.HinhThuc == "online")
-                                                    {
-                                                        <span class="badge bg-azure-lt">Online</span>
-                                                    }
-                                                    else
-                                                    {
-                                                        @Hoac(l.Phong)
-                                                    }
-                                                </Td>
-                                                <Td Class="small">@Hoac(LichChu(l))</Td>
-                                                <Td><Badge Tt="@l.TrangThai" /></Td>
-                                            </Tr>
-                                        }
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    }
                 </div>
-            }
+            </div>
+            <div class="col-lg-9">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title d-flex align-items-center gap-2">
+                            @if (chon is null) { <span>Tất cả khoá</span> } else { <KhoaTen Ten="@chon.Ten" Mau="@chon.Mau" /> }
+                            <span class="badge bg-secondary-lt">@dsLop.Count lớp</span>
+                        </h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-vcenter card-table">
+                            <thead>
+                                <tr>
+                                    <SortTh Label="Tên lớp" Cot="ten" Sort="_sort" OnChange="s => _sort = s" />
+                                    @if (chon is null)
+                                    {
+                                        <SortTh Label="Khoá" Cot="khoa" Sort="_sort" OnChange="s => _sort = s" />
+                                    }
+                                    <SortTh Label="Giáo viên dạy" Cot="gv" Sort="_sort" OnChange="s => _sort = s" />
+                                    <SortTh Label="Trợ giảng" Cot="tg" Sort="_sort" OnChange="s => _sort = s" />
+                                    <SortTh Label="Quản lý lớp" Cot="ql" Sort="_sort" OnChange="s => _sort = s" />
+                                    <SortTh Label="Cơ sở" Cot="co_so" Sort="_sort" OnChange="s => _sort = s" />
+                                    <SortTh Label="Phòng" Cot="phong" Sort="_sort" OnChange="s => _sort = s" />
+                                    <SortTh Label="Lịch" Cot="lich" Sort="_sort" OnChange="s => _sort = s" />
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var l in _sort.Ap(dsLop, Khoa))
+                                {
+                                    <Tr @key="l.Id" OnClick="@(() => Nav.NavigateTo($"/lop-hoc/{l.Id}"))">
+                                        <Td Class="fw-medium">@l.Ten</Td>
+                                        @if (chon is null)
+                                        {
+                                            <Td Class="text-nowrap">@Hoac(l.KhoaHoc?.Ten)</Td>
+                                        }
+                                        <Td>@Hoac(l.GiaoVien?.HoTen)</Td>
+                                        <Td>@Hoac(l.TroGiang?.HoTen)</Td>
+                                        <Td>@Hoac(l.QuanLy?.HoTen)</Td>
+                                        <Td>@Hoac(l.CoSo?.Ten)</Td>
+                                        <Td>
+                                            @if (l.HinhThuc == "online")
+                                            {
+                                                <span class="badge bg-azure-lt">Online</span>
+                                            }
+                                            else
+                                            {
+                                                @Hoac(l.Phong)
+                                            }
+                                        </Td>
+                                        <Td Class="small">@Hoac(LichChu(l))</Td>
+                                    </Tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
     }
 
-    <TaoLopModal Open="_mo" OnClose="() => _mo = false" OnDone="Tai" />
+    <TaoLopModal Open="_mo" HocThu="@(_tab == "thu")" OnClose="() => _mo = false" OnDone="Tai" />
+    @if (_moNhap)
+    {
+        <NhapExcelModal Loai="lop-hoc" TenLoai="lớp học" OnClose="() => _moNhap = false" OnDone="Tai" />
+    }
 </div>
 
 @code {
@@ -116,19 +141,38 @@
     private SapXep _sort = new("ten");
 
     private List<KhoaHoc> _khoas = [];
-    private readonly HashSet<Guid> _moKhoa = [];
-    private readonly HashSet<Guid> _dongKhiLoc = [];
+    /// <summary>Khoá đang chọn ở cột trái; Guid.Empty = tất cả, null = chưa chọn (lấy khoá đầu tiên).</summary>
+    private Guid? _chonKhoa;
 
     private bool DangLoc => _loc.Values.Any(v => v != "");
 
     private sealed record NhomKhoa(Guid Id, string Ten, string? Mau, List<LopHoc> Lops);
 
-    private bool _ketThuc;
+    [SupplyParameterFromQuery(Name = "tab")] public string? TabQ { get; set; }
+
+    /// <summary>dang | ket_thuc | thu (lớp học thử, tách riêng khỏi hai tab kia).</summary>
+    private string _tab = "dang";
+    private bool _moNhap;
+
+    protected override void OnParametersSet() => _tab = TabQ switch { "hoc-thu" => "thu", "ket-thuc" => "ket_thuc", _ => "dang" };
+
+    private void DoiTab(string tab)
+    {
+        _tab = tab;
+        Nav.NavigateTo(tab switch { "thu" => "/lop-hoc?tab=hoc-thu", "ket_thuc" => "/lop-hoc?tab=ket-thuc", _ => "/lop-hoc" }, replace: true);
+    }
+
+    private static bool TrongTab(LopHoc l, string tab) => tab switch
+    {
+        "thu" => l.LaHocThu,
+        "ket_thuc" => !l.LaHocThu && LaKetThuc(l),
+        _ => !l.LaHocThu && !LaKetThuc(l),
+    };
 
     /// <summary>Lớp đã kết thúc tách sang tab riêng; còn lại (đang học, sắp mở, tạm dừng) ở tab "Đang học".</summary>
     private static bool LaKetThuc(LopHoc l) => l.TrangThai == LopStatus.HoanThanh;
 
-    private IEnumerable<LopHoc> DsTab => _ds.Where(l => LaKetThuc(l) == _ketThuc);
+    private IEnumerable<LopHoc> DsTab => _ds.Where(l => TrongTab(l, _tab));
 
     private List<NhomKhoa> Nhom
     {
@@ -144,13 +188,15 @@
         }
     }
 
-    // Đang lọc thì tự mở các khóa có kết quả; vẫn cho đóng từng khóa.
-    private bool DangMo(Guid id) => DangLoc ? !_dongKhiLoc.Contains(id) : _moKhoa.Contains(id);
-
-    private void DoiMo(Guid id)
+    /// <summary>Nhóm của khoá đang chọn; null = xem tất cả. Khoá đã chọn không còn lớp trong tab/bộ lọc thì về khoá đầu tiên.</summary>
+    private NhomKhoa? KhoaDangChon
     {
-        var tap = DangLoc ? _dongKhiLoc : _moKhoa;
-        if (!tap.Remove(id)) tap.Add(id);
+        get
+        {
+            if (_chonKhoa == Guid.Empty) return null;
+            var ds = Nhom;
+            return ds.FirstOrDefault(n => n.Id == _chonKhoa) ?? ds.FirstOrDefault();
+        }
     }
 
     private static string LichChu(LopHoc l) => string.Join(", ", (l.Lich ?? []).Select(k => $"{Format.TenThu(k.Thu)} {k.GioBatDau}"));
@@ -164,7 +210,6 @@
         new("co_so", "Cơ sở", l => l.CoSo?.Ten, true),
         new("phong", "Phòng", l => l.HinhThuc == "online" ? "Online" : l.Phong, true),
         new("lich", "Lịch", LichChu),
-        new("trang_thai", "Trạng thái", l => Format.Nhan(l.TrangThai), true),
     ];
 
     private static IComparable? Khoa(LopHoc l, string cot) => cot switch
@@ -176,7 +221,7 @@
         "phong" => SapXep.Chu(l.HinhThuc == "online" ? "online" : l.Phong),
         // Theo thứ trong tuần rồi giờ bắt đầu của khung đầu tiên; lớp chưa có lịch xếp cuối.
         "lich" => l.Lich is { Count: > 0 } k ? $"{k[0].Thu}{k[0].GioBatDau}" : "\uffff",
-        "trang_thai" => SapXep.Chu(Format.Nhan(l.TrangThai)),
+        "khoa" => SapXep.Chu(l.KhoaHoc?.Ten),
         _ => SapXep.Chu(l.Ten),
     };
 

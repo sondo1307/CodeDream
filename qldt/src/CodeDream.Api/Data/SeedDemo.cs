@@ -401,7 +401,6 @@ public static class SeedDemo
                     Truong = Truongs[_rng.Intn(Truongs.Length)],
                     SoDienThoai = "", GhiChu = "",
                     Email = $"hocvien{i + 1:D4}@email.com",
-                    TaiKhoanOj = $"cd{10001 + i:D5}",
                     TrangThai = HocVienStatus.TiemNang,
                 };
                 // Học viên lớn (>=13) có thể có sđt riêng.

@@ -1,0 +1,57 @@
+@inject IJSRuntime JS
+@* Ô "Tài khoản" của một nhân sự (chỉ admin): tên đăng nhập, mật khẩu ban đầu và nút cấp lại mật khẩu. *@
+
+@if (Tk is null)
+{
+    <span class="text-secondary">—</span>
+}
+else
+{
+    <div class="text-nowrap" @onclick:stopPropagation="true">
+        <div>@Format.Gach(Tk.TaiKhoan)</div>
+        <div class="small text-secondary d-flex align-items-center gap-1">
+            @if (!string.IsNullOrEmpty(Tk.MatKhauBanDau))
+            {
+                <span>MK: <span class="font-monospace">@Tk.MatKhauBanDau</span></span>
+            }
+            else
+            {
+                <span title="Không có mật khẩu được lưu: tài khoản tạo trước khi có tính năng này, hoặc người dùng đã tự đổi mật khẩu. Bấm Cấp lại để tạo mật khẩu mới.">MK: —</span>
+            }
+            <button type="button" class="btn btn-link btn-sm p-0 ms-1" disabled="@_dang" title="Tạo mật khẩu mới cho tài khoản này" @onclick="CapLai">
+                @(_dang ? "Đang cấp..." : "Cấp lại")
+            </button>
+        </div>
+        @if (_loi != "")
+        {
+            <div class="small text-danger">@_loi</div>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public TaiKhoanNhanSu? Tk { get; set; }
+    [Parameter] public string Ten { get; set; } = "";
+
+    private bool _dang;
+    private string _loi = "";
+
+    private sealed class KetQua { public string MatKhau { get; set; } = ""; }
+
+    private async Task CapLai()
+    {
+        if (Tk is null) return;
+        if (!await JS.InvokeAsync<bool>("confirm", $"Cấp mật khẩu mới cho \"{Ten}\"? Mật khẩu cũ sẽ không dùng được nữa.")) return;
+        _dang = true;
+        _loi = "";
+        try
+        {
+            Tk.MatKhauBanDau = (await Api.Post<KetQua>($"/nhan-su/{Tk.Id}/cap-lai-mat-khau")).Data?.MatKhau;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally { _dang = false; }
+    }
+}

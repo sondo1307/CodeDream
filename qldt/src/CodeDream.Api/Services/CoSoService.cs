@@ -41,9 +41,8 @@ public class CoSoService(AppDb db)
     {
         var cs = await db.CoSos.FirstOrDefaultAsync(c => c.Id == id) ?? throw ApiException.NotFound(KhongThay);
         await using var tx = await db.Database.BeginTransactionAsync();
-        var now = Vn.Now;
-        await db.LopHocs.Where(l => l.CoSoId == id)
-            .ExecuteUpdateAsync(s => s.SetProperty(l => l.CoSoId, (Guid?)null).SetProperty(l => l.UpdatedAt, now));
+        // Cập nhật qua change tracker để từng lớp bị bỏ cơ sở có trong nhật ký (gộp vào thao tác "Xoá cơ sở").
+        foreach (var l in await db.LopHocs.Where(l => l.CoSoId == id).ToListAsync()) l.CoSoId = null;
         db.CoSos.Remove(cs);
         await db.Luu(_ => ApiException.ServerError("Không xóa được"));
         await tx.CommitAsync();

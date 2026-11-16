@@ -101,6 +101,15 @@ public class CapNhatGiaoVienInput
     public string? BacGiaoVienId { get; set; }
 }
 
+/// <summary>Tài khoản đăng nhập của một nhân sự (chỉ admin xem): tên đăng nhập và mật khẩu ban đầu nếu chưa tự đổi.</summary>
+public class TaiKhoanNhanSu
+{
+    public Guid Id { get; set; }
+    /// <summary>Số điện thoại, không có thì email (đăng nhập bằng một trong hai).</summary>
+    public string TaiKhoan { get; set; } = "";
+    public string? MatKhauBanDau { get; set; }
+}
+
 /// <summary>Phản hồi sau khi đăng nhập.</summary>
 public class TokenOutput
 {

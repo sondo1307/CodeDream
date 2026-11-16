@@ -250,6 +250,8 @@ public class DonNghiGvService(AppDb db, ThongBaoService thongBao, ILogger<DonNgh
     {
         var uid = user.Id;
         var now = Vn.Now;
+        // Huỷ và dòng nhật ký cùng một transaction: không có chuyện huỷ xong mà thiếu nhật ký.
+        await using var tx = await db.Database.BeginTransactionAsync();
         var soDong = await db.DonXinNghiGvs.Where(d => d.Id == id && d.NguoiDungId == uid && d.TrangThai == DonNghiGvStatus.ChoDuyet)
             .ExecuteUpdateAsync(s => s.SetProperty(d => d.TrangThai, DonNghiGvStatus.DaHuy).SetProperty(d => d.UpdatedAt, now));
         if (soDong == 0)
@@ -257,6 +259,12 @@ public class DonNghiGvService(AppDb db, ThongBaoService thongBao, ILogger<DonNgh
             if (!await db.DonXinNghiGvs.AnyAsync(d => d.Id == id && d.NguoiDungId == uid)) throw ApiException.NotFound(KhongThay);
             throw ApiException.BadRequest("Chỉ hủy được đơn đang chờ duyệt");
         }
+        db.ThemNhatKy(HanhDongNhatKy.Sua, "don_xin_nghi_gv", id, null, new System.Text.Json.Nodes.JsonObject
+        {
+            ["trang_thai"] = new System.Text.Json.Nodes.JsonArray(DonNghiGvStatus.ChoDuyet, DonNghiGvStatus.DaHuy),
+        });
+        await db.SaveChangesAsync();
+        await tx.CommitAsync();
         return await LayDto(id);
     }
 
@@ -380,6 +388,13 @@ public class DonNghiGvService(AppDb db, ThongBaoService thongBao, ILogger<DonNgh
                 .SetProperty(d => d.GiaoVienThayId, thay)
                 .SetProperty(d => d.UpdatedAt, now));
             if (soDong == 0) throw ApiException.BadRequest("Đơn xin nghỉ đã được xử lý");
+            // Cập nhật có điều kiện không qua change tracker: ghi nhật ký tay.
+            db.ThemNhatKy(HanhDongNhatKy.Sua, "don_xin_nghi_gv", id, null, new System.Text.Json.Nodes.JsonObject
+            {
+                ["trang_thai"] = new System.Text.Json.Nodes.JsonArray(DonNghiGvStatus.ChoDuyet, trangThai),
+                ["ghi_chu_duyet"] = new System.Text.Json.Nodes.JsonArray(null, ghiChu),
+                ["giao_vien_thay_id"] = new System.Text.Json.Nodes.JsonArray(null, thay?.ToString()),
+            });
 
             if (dongY)
             {
@@ -388,8 +403,8 @@ public class DonNghiGvService(AppDb db, ThongBaoService thongBao, ILogger<DonNgh
                 if (don.Loai == LoaiDonNghiGv.NghiLop) await ApNghiLop(don, lop, thay!.Value);
                 else buoiDuocThay = await ApNghiBuoi(don, lop, thay);
                 if (don.NopMuon) await GhiPhatNopMuon(don, lop, uid);
-                await db.SaveChangesAsync();
             }
+            await db.SaveChangesAsync();
             await tx.CommitAsync();
         }
         catch (Exception e) when (DbLoi.LaLoiDb(e))

@@ -4,6 +4,7 @@ public static class ServiceRegistration
 {
     public static IServiceCollection AddAppServices(this IServiceCollection s) => s
         .AddScoped<AuthService>()
+        .AddScoped<HoSoService>()
         .AddScoped<ThongBaoService>()
         .AddScoped<HocVienService>()
         .AddScoped<PhuHuynhService>()
@@ -25,6 +26,9 @@ public static class ServiceRegistration
         .AddScoped<CongPhService>()
         .AddScoped<DonNghiGvService>()
         .AddScoped<DanhGiaBuoiService>()
+        .AddScoped<CuoiKhoaService>()
+        .AddScoped<GopYService>()
+        .AddScoped<NhapDuLieuService>()
         .AddScoped<PhanHoiLuongService>()
         .AddScoped<NhatKyService>()
         .AddScoped<LichTrongService>()

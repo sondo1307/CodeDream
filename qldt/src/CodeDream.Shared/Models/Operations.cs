@@ -390,12 +390,92 @@ public class DanhGiaBuoi : Base
     public Guid? NguoiGhiId { get; set; }
 }
 
+/// <summary>Kết quả học viên ở đánh giá cuối khoá.</summary>
+public static class KetQuaCuoiKhoa
+{
+    public const string XuatSac = "xuat_sac";
+    public const string Dat = "dat";
+    public const string ChuaDat = "chua_dat";
+
+    public static readonly IReadOnlyList<(string Ma, string Ten)> TatCa = [(XuatSac, "Xuất sắc"), (Dat, "Đạt"), (ChuaDat, "Chưa đạt")];
+
+    public static bool HopLe(string? v) => TatCa.Any(t => t.Ma == v);
+}
+
+/// <summary>Đánh giá cuối khoá của một học viên trong một lớp (kết quả, điểm, nhận xét, đề xuất khoá tiếp).</summary>
+public class DanhGiaCuoiKhoa : Base
+{
+    public Guid LopHocId { get; set; }
+    public Guid HocVienId { get; set; }
+
+    /// <summary>Xem <see cref="KetQuaCuoiKhoa"/>.</summary>
+    public string? KetQua { get; set; }
+
+    /// <summary>Thang 10.</summary>
+    public decimal? Diem { get; set; }
+
+    public string? NhanXet { get; set; }
+
+    /// <summary>Đề xuất: khoá học tiếp theo, học lại, cần bổ trợ...</summary>
+    public string? DeXuat { get; set; }
+
+    public Guid? NguoiGhiId { get; set; }
+}
+
+/// <summary>Loại góp ý gửi admin.</summary>
+public static class LoaiGopY
+{
+    public const string Loi = "loi";
+    public const string DeXuat = "de_xuat";
+    public const string Khac = "khac";
+
+    public static readonly IReadOnlyList<(string Ma, string Ten)> TatCa = [(Loi, "Báo lỗi"), (DeXuat, "Đề xuất tính năng"), (Khac, "Góp ý khác")];
+
+    public static bool HopLe(string? v) => TatCa.Any(t => t.Ma == v);
+}
+
+/// <summary>Trạng thái xử lý góp ý.</summary>
+public static class TrangThaiGopY
+{
+    public const string Moi = "moi";
+    public const string DangXuLy = "dang_xu_ly";
+    public const string DaXong = "da_xong";
+    public const string TuChoi = "tu_choi";
+
+    public static readonly IReadOnlyList<(string Ma, string Ten)> TatCa =
+        [(Moi, "Mới"), (DangXuLy, "Đang xử lý"), (DaXong, "Đã xong"), (TuChoi, "Không thực hiện")];
+
+    public static bool HopLe(string? v) => TatCa.Any(t => t.Ma == v);
+}
+
+/// <summary>Góp ý / báo lỗi / đề xuất nhân viên gửi admin khi dùng hệ thống; admin trả lời ngay trên đó.</summary>
+public class GopY : Base
+{
+    public Guid NguoiGuiId { get; set; }
+    public string TenNguoiGui { get; set; } = "";
+    public string Loai { get; set; } = LoaiGopY.Loi;
+    public string TieuDe { get; set; } = "";
+    public string NoiDung { get; set; } = "";
+
+    /// <summary>Trang đang dùng khi gặp vấn đề (vd /lop-hoc/...), để admin tìm lại.</summary>
+    public string? TrangLienQuan { get; set; }
+
+    public string TrangThai { get; set; } = TrangThaiGopY.Moi;
+    public string? PhanHoi { get; set; }
+    public Guid? NguoiXuLyId { get; set; }
+    public string? TenNguoiXuLy { get; set; }
+    public DateTimeOffset? XuLyLuc { get; set; }
+}
+
 /// <summary>Hành động ghi trong nhật ký thao tác.</summary>
 public static class HanhDongNhatKy
 {
     public const string Tao = "tao";
     public const string Sua = "sua";
     public const string Xoa = "xoa";
+    /// <summary>Bản ghi đã xoá mềm được lấy lại (vd mở lại lớp khôi phục buổi học).</summary>
+    public const string KhoiPhuc = "khoi_phuc";
+    public const string DangNhap = "dang_nhap";
 }
 
 /// <summary>
@@ -404,6 +484,18 @@ public static class HanhDongNhatKy
 /// </summary>
 public class NhatKyThaoTac : Base
 {
+    /// <summary>
+    /// Mã thao tác: mọi dòng sinh ra từ cùng một lần thao tác (một request) dùng chung mã, để hiển thị gộp thành
+    /// một mục (vd "Xoá lớp" kèm các buổi học bị xoá theo). Hai thao tác dù cùng thời điểm vẫn khác mã.
+    /// </summary>
+    public Guid MaThaoTac { get; set; }
+
+    /// <summary>Tên nghiệp vụ của thao tác (vd "Đóng lớp"); null = suy ra từ dòng chính.</summary>
+    public string? TenThaoTac { get; set; }
+
+    /// <summary>Số thứ tự tăng dần do CSDL cấp: thứ tự ghi tuyệt đối, kể cả khi trùng thời điểm.</summary>
+    public long Stt { get; set; }
+
     public Guid? NguoiDungId { get; set; }
     public string? TenNguoi { get; set; }
     public string HanhDong { get; set; } = "";

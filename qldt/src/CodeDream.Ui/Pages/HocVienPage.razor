@@ -7,6 +7,7 @@
             @if (Auth.CoQuyen(Modules.HocVien, Actions.Create))
             {
                 <Button OnClick="() => _moTao = true"><Icon Name="plus" /> Thêm học viên</Button>
+                <Button Variant="secondary" OnClick="() => _moNhap = true"><Icon Name="nhap_bang" /> Import Excel</Button>
             }
             @if (Auth.CoQuyen(Modules.HocVien, Actions.Update) && _ds.Any(h => h.TaiKhoanHocCode is null))
             {
@@ -20,12 +21,19 @@
         <div class="alert alert-info mb-3" role="alert">@_tbCapBu</div>
     }
 
-    <form class="mb-3" @onsubmit="TaiDanhSach">
-        <Input Placeholder="Tìm theo tên, SĐT, email, TK OJ, trường, phụ huynh..."
-               Value="@_tuKhoa" ValueChanged="DoiTuKhoa" />
-    </form>
+    <BoLoc T="HocVien" Items="_ds" Cots="Cots" Values="_loc" OnChange="DoiLoc">
+        <Truoc>
+            <form @onsubmit="TaiDanhSach">
+                <Input Placeholder="Tìm theo tên, SĐT, email, TK học code, trường, phụ huynh..."
+                       Value="@_tuKhoa" ValueChanged="DoiTuKhoa" />
+            </form>
+        </Truoc>
+    </BoLoc>
 
-    <BoLoc T="HocVien" Items="_ds" Cots="Cots" Values="_loc" OnChange="DoiLoc" />
+    @if (_loiXoa != "")
+    {
+        <div class="mb-3"><ErrorText Text="@_loiXoa" /></div>
+    }
 
     @if (_loading)
     {
@@ -41,13 +49,15 @@
             <Head>
                 <tr>
                     <SortTh Label="Học viên" Cot="ten" Sort="_sort" OnChange="DoiSort" />
-                    <SortTh Label="SĐT" Cot="sdt" Sort="_sort" OnChange="DoiSort" />
-                    <SortTh Label="TK oj.codedream" Cot="oj" Sort="_sort" OnChange="DoiSort" />
-                    <SortTh Label="TK học code" Cot="hoc_code" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Tài khoản học code" Cot="hoc_code" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="Bố" Cot="bo" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="Mẹ" Cot="me" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="Ngày vào" Cot="ngay_vao" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="DoiSort" />
+                    @if (CoSua || CoXoa)
+                    {
+                        <Th Class="cot-thao-tac"></Th>
+                    }
                 </tr>
             </Head>
             <ChildContent>
@@ -61,10 +71,12 @@
                         title="Nhấp đúp để xem chi tiết">
                         <Td>
                             <div class="fw-medium">@hv.HoTen</div>
+                            @if (!string.IsNullOrEmpty(hv.SoDienThoai))
+                            {
+                                <div class="small">@hv.SoDienThoai</div>
+                            }
                             <div class="small text-secondary">@Format.Gach(hv.Email)</div>
                         </Td>
-                        <Td Class="text-nowrap">@Format.Gach(hv.SoDienThoai)</Td>
-                        <Td>@Format.Gach(hv.TaiKhoanOj)</Td>
                         <Td Class="text-nowrap">
                             <div>@Format.Gach(hv.TaiKhoanHocCode)</div>
                             @if (!string.IsNullOrEmpty(hv.MatKhauHocCode))
@@ -88,6 +100,21 @@
                         </Td>
                         <Td Class="text-nowrap">@Format.Ngay(hv.NgayVao)</Td>
                         <Td><Badge Tt="@hv.TrangThai" /></Td>
+                        @if (CoSua || CoXoa)
+                        {
+                            <Td Class="cot-thao-tac">
+                                <div class="btn-list justify-content-end flex-nowrap" @onclick:stopPropagation="true" @ondblclick:stopPropagation="true">
+                                    @if (CoSua)
+                                    {
+                                        <NutIcon Loai="sua" OnClick="() => _sua = hv" />
+                                    }
+                                    @if (CoXoa)
+                                    {
+                                        <NutIcon Loai="xoa" OnClick="() => Xoa(hv)" />
+                                    }
+                                </div>
+                            </Td>
+                        }
                     </tr>
                 }
             </ChildContent>
@@ -96,6 +123,14 @@
     }
 
     <TaoHocVienModal Open="_moTao" OnClose="() => _moTao = false" OnDone="TaiDanhSach" />
+    @if (_moNhap)
+    {
+        <NhapExcelModal Loai="hoc-vien" TenLoai="học viên" OnClose="() => _moNhap = false" OnDone="TaiDanhSach" />
+    }
+    @if (_sua is { } sua)
+    {
+        <SuaHocVienModal Hv="sua" OnClose="() => _sua = null" OnDone="TaiDanhSach" />
+    }
 
     <Modal Open="@(_chiTietId is not null)" OnClose="() => _chiTietId = null" Title="Chi tiết học viên" Size="xl">
         @if (_chiTietId is { } id)
@@ -114,6 +149,26 @@
     private bool _loading = true;
     private bool _moTao;
     private Guid? _chiTietId;
+    private HocVien? _sua;
+    private bool _moNhap;
+    private string _loiXoa = "";
+    private bool CoSua => Auth.CoQuyen(Modules.HocVien, Actions.Update);
+    private bool CoXoa => Auth.CoQuyen(Modules.HocVien, Actions.Delete);
+
+    private async Task Xoa(HocVien hv)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa học viên \"{hv.HoTen}\"? Tài khoản web học code của học viên cũng sẽ bị khoá.")) return;
+        _loiXoa = "";
+        try
+        {
+            await Api.Del($"/hoc-vien/{hv.Id}");
+            await TaiDanhSach();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiXoa = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+    }
     private bool _dangCapBu;
     private string _tbCapBu = "";
     private int _lanTai; // Chỉ nhận kết quả của lần tải mới nhất (tìm kiếm chạy theo từng phím).
@@ -127,8 +182,7 @@
         new("ten", "Họ tên", h => h.HoTen),
         new("email", "Email", h => h.Email),
         new("sdt", "SĐT", h => h.SoDienThoai),
-        new("oj", "TK oj.codedream", h => h.TaiKhoanOj),
-        new("hoc_code", "TK học code", h => h.TaiKhoanHocCode),
+        new("hoc_code", "Tài khoản học code", h => h.TaiKhoanHocCode),
         new("bo", "Bố", h => TenVaSdt(Format.LayBo(h))),
         new("me", "Mẹ", h => TenVaSdt(Format.LayMe(h))),
         new("ngay_vao", "Ngày vào", h => Format.Ngay(h.NgayVao)),
@@ -140,7 +194,6 @@
     private static IComparable? Khoa(HocVien h, string cot) => cot switch
     {
         "sdt" => SapXep.Chu(h.SoDienThoai),
-        "oj" => SapXep.Chu(h.TaiKhoanOj),
         "hoc_code" => SapXep.Chu(h.TaiKhoanHocCode),
         "bo" => SapXep.Chu(Format.LayBo(h)?.HoTen),
         "me" => SapXep.Chu(Format.LayMe(h)?.HoTen),

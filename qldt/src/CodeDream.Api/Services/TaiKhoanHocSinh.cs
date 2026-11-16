@@ -60,6 +60,47 @@ public static class TaiKhoanHocSinh
         return hv;
     }
 
+    /// <summary>
+    /// Sửa tài khoản web học code từ form sửa học viên: đổi tên đăng nhập và/hoặc đặt mật khẩu mới.
+    /// Chưa có tài khoản thì cấp trước rồi áp tên/mật khẩu được nhập. <paramref name="hv"/> phải đang được theo dõi.
+    /// </summary>
+    public static async Task Sua(AppDb db, HocVien hv, string? taiKhoan, string? matKhau)
+    {
+        taiKhoan = taiKhoan?.Trim().ToLowerInvariant();
+        matKhau = string.IsNullOrWhiteSpace(matKhau) ? null : matKhau.Trim();
+        if (taiKhoan is not null && !TenHopLe(taiKhoan))
+            throw ApiException.BadRequest("Tên đăng nhập học code gồm 3–20 ký tự: chữ thường không dấu, số, dấu chấm hoặc gạch dưới");
+        if (matKhau is not null && matKhau.Length < 6) throw ApiException.BadRequest("Mật khẩu học code phải có ít nhất 6 ký tự");
+
+        var user = hv.UserId is { } uid ? await db.NguoiDungs.FirstOrDefaultAsync(u => u.Id == uid) : null;
+        if (user is null)
+        {
+            hv.UserId = null;
+            await Cap(db, hv);
+            user = await db.NguoiDungs.FirstAsync(u => u.Id == hv.UserId);
+        }
+        var tenCu = string.IsNullOrEmpty(user.SoDienThoai) ? user.Email : user.SoDienThoai;
+        if (taiKhoan is not null && taiKhoan != tenCu)
+        {
+            // Xét cả tài khoản đã xoá mềm vì cột số điện thoại (tên đăng nhập) là unique.
+            if (await db.NguoiDungs.IgnoreQueryFilters().AnyAsync(u => u.Id != user.Id && (u.SoDienThoai == taiKhoan || u.Email == taiKhoan)))
+                throw ApiException.BadRequest($"Tên đăng nhập \"{taiKhoan}\" đã có người dùng");
+            user.SoDienThoai = taiKhoan;
+            hv.TaiKhoanHocCode = taiKhoan;
+        }
+        if (matKhau is not null && matKhau != hv.MatKhauHocCode)
+        {
+            user.MatKhau = DbLoi.BamMatKhau(matKhau, _ => ApiException.ServerError(Loi));
+            hv.MatKhauHocCode = matKhau;
+        }
+        user.HoTen = hv.HoTen;
+        user.UpdatedAt = hv.UpdatedAt = Vn.Now;
+        await db.Luu(_ => ApiException.ServerError("Không lưu được tài khoản học code"));
+    }
+
+    private static bool TenHopLe(string s) =>
+        s.Length is >= 3 and <= DaiToiDa && s.All(c => c is >= 'a' and <= 'z' or >= '0' and <= '9' or '.' or '_');
+
     /// <summary>Cấp cho mọi học viên chưa có tài khoản (học viên nhập trước khi có tính năng này). Trả về số tài khoản mới.</summary>
     public static async Task<int> CapBu(AppDb db)
     {

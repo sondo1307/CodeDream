@@ -45,6 +45,7 @@
                 <div class="col-12">
                     <Textarea Label="Mô tả" Rows="3" @bind-Value="_moTa" />
                 </div>
+                <KhoaHocTuVanFields Model="_tv" BoQuaId="Khoa.Id" />
                 @if (!string.IsNullOrEmpty(_loi))
                 {
                     <div class="col-12"><ErrorText Text="@_loi" /></div>
@@ -64,6 +65,9 @@
                         @Row("Cấp độ", Format.Gach(Khoa.CapDo))
                         @Row("Số buổi", Khoa.SoBuoi.ToString())
                         @Row("Học phí", Format.Tien(Khoa.HocPhi))
+                        @Row("Độ tuổi", DoTuoi())
+                        @Row("Điểm test tối thiểu", Khoa.DiemTestToiThieu is { } d ? $"{d}/100" : "—")
+                        @Row("Khoá tiên quyết", Format.Gach(_tenTienQuyet))
                     </div>
                 </Card>
                 <div>
@@ -91,6 +95,16 @@
     private string _mau = "";
     private string _loi = "";
     private bool _luu;
+    private ThongTinTuVanKhoa _tv = new();
+    private string? _tenTienQuyet;
+
+    private string DoTuoi() => (Khoa.TuoiMin, Khoa.TuoiMax) switch
+    {
+        (null, null) => "—",
+        ({ } a, null) => $"từ {a} tuổi",
+        (null, { } b) => $"đến {b} tuổi",
+        ({ } a, { } b) => $"{a}–{b} tuổi",
+    };
 
     private RenderFragment Row(string k, string v) =>
         @<div class="datagrid-item">
@@ -108,10 +122,23 @@
         _moTa = Khoa.MoTa ?? "";
         _kichHoat = Khoa.KichHoat;
         _mau = Khoa.Mau ?? "";
+        _tv = ThongTinTuVanKhoa.Tu(Khoa);
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Khoa.KhoaTienQuyetId is not { } id) return;
+        try
+        {
+            _tenTienQuyet = (await Api.Get<KhoaHoc>($"/khoa-hoc/{id}")).Data?.Ten;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
     }
 
     private async Task Submit()
     {
+        // Ô số nhập sai thì báo rõ, không lặng lẽ coi là "không giới hạn".
+        if (_tv.Loi() is { } loiSo) { _loi = loiSo; return; }
         _loi = "";
         _luu = true;
         try
@@ -126,6 +153,11 @@
                 MoTa = _moTa,
                 KichHoat = _kichHoat,
                 Mau = _mau,
+                CoThongTinTuVan = true,
+                TuoiMin = ThongTinTuVanKhoa.So(_tv.TuoiMin),
+                TuoiMax = ThongTinTuVanKhoa.So(_tv.TuoiMax),
+                KhoaTienQuyetId = ThongTinTuVanKhoa.Id(_tv.KhoaTienQuyetId),
+                DiemTestToiThieu = ThongTinTuVanKhoa.So(_tv.DiemTestToiThieu),
             });
             _sua = false;
             await OnClose.InvokeAsync();

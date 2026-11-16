@@ -54,10 +54,11 @@ public class TaiChinhService(AppDb db, ThongBaoService thongBao)
         };
         await Luu(tt);
         // Đánh dấu ghi danh bảo lưu.
-        var now = Vn.Now;
-        await db.GhiDanhs.Where(x => x.Id == gdId).ExecuteUpdateAsync(s => s
-            .SetProperty(x => x.TrangThai, GhiDanhStatus.BaoLuu)
-            .SetProperty(x => x.UpdatedAt, now));
+        if (await db.GhiDanhs.FirstOrDefaultAsync(x => x.Id == gdId) is { } gd)
+        {
+            gd.TrangThai = GhiDanhStatus.BaoLuu;
+            await db.SaveChangesAsync();
+        }
         await tx.CommitAsync();
         return tt;
     }

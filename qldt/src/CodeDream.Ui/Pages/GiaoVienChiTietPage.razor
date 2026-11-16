@@ -5,7 +5,7 @@
     <div class="page-header d-print-none mt-0 mb-3">
         <div class="row align-items-center g-2">
             <div class="col">
-                <div class="mb-1"><a href="giao-vien">Danh sách giáo viên</a></div>
+                <NutQuayLai Href="/giao-vien" Chu="Quay lại Nhân sự" />
                 <h2 class="page-title d-flex flex-wrap align-items-center gap-2">
                     @(_gv?.HoTen ?? "Giáo viên")
                     @if (_gv is not null)
@@ -126,6 +126,32 @@
             </div>
         }
 
+        @if (QuanTri && _nganHang is { } nh)
+        {
+            @* Tài khoản nhận lương do giáo viên tự khai ở trang Hồ sơ & Ngân hàng. *@
+            <div class="card card-body mb-3">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <div class="flex-fill">
+                        <div class="subheader">Tài khoản nhận lương</div>
+                        @if (string.IsNullOrEmpty(nh.SoTaiKhoan))
+                        {
+                            <div class="text-secondary">Giáo viên chưa khai tài khoản ngân hàng.</div>
+                        }
+                        else
+                        {
+                            <div class="fw-bold">@Format.Gach(nh.NganHang)</div>
+                            <div class="font-monospace fs-3">@nh.SoTaiKhoan</div>
+                            <div class="text-secondary small">@nh.ChuTaiKhoan</div>
+                        }
+                    </div>
+                    @if (!string.IsNullOrEmpty(nh.AnhQrNganHang))
+                    {
+                        <img src="@nh.AnhQrNganHang" alt="Mã QR chuyển khoản" style="width:120px;height:120px;object-fit:contain;background:#fff;border-radius:8px" />
+                    }
+                </div>
+            </div>
+        }
+
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
             <h3 class="h3 mb-0">Buổi học trong tháng</h3>
             <div style="width:13rem"><Input Type="month" Value="@_thang" ValueChanged="DoiThang" /></div>
@@ -150,7 +176,6 @@
                         <Th>Thời gian</Th>
                         <Th>Lớp</Th>
                         <Th>Phòng</Th>
-                        <Th>Nội dung</Th>
                         <Th>Trạng thái</Th>
                     </tr>
                 </Head>
@@ -167,7 +192,6 @@
                                 }
                             </Td>
                             <Td>@Format.Gach(b.Phong)</Td>
-                            <Td>@Format.Gach(b.NoiDung)</Td>
                             <Td><Badge Tt="@b.TrangThai" /></Td>
                         </Tr>
                     }
@@ -251,6 +275,7 @@
     private List<LopHoc> _lops = [];
     private List<BuoiHoc> _buois = [];
     private LuongNhanVien? _luong;
+    private NganHangNhanVien? _nganHang;
     private string _thang = Format.ThangNay();
     private bool _loading = true;
     private bool _moSua;
@@ -271,7 +296,7 @@
             return;
         }
         _loading = true;
-        await Task.WhenAll(TaiGv(), TaiLop(), TaiThang(), TaiGiamSat());
+        await Task.WhenAll(TaiGv(), TaiLop(), TaiThang(), TaiGiamSat(), TaiNganHang());
         _loading = false;
     }
 
@@ -281,6 +306,14 @@
         {
             _gv = (await Api.Get<List<GiaoVienChiTiet>>("/giao-vien")).Data?.FirstOrDefault(g => g.Id == Id);
         }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+    }
+
+    private async Task TaiNganHang()
+    {
+        _nganHang = null;
+        if (!QuanTri) return;
+        try { _nganHang = (await Api.Get<NganHangNhanVien>($"/giao-vien/{Id}/ngan-hang")).Data; }
         catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
     }
 

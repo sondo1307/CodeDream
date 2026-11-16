@@ -59,6 +59,21 @@ public static class LopHocEndpoints
             return Api.OkMsg("Đã xóa lớp học");
         }).Can(Modules.LopLich, Actions.Delete);
 
+        // Đánh giá cuối khoá: xem như xem lớp; ghi: GV/trợ giảng/QL của lớp hoặc Admin (kiểm tra trong service).
+        lh.MapGet("/{id}/danh-gia-cuoi-khoa", async (HttpContext c, CuoiKhoaService svc) =>
+            Api.Ok(await svc.Lay(c.NguoiDung(), c.RouteId()))).Can(Modules.LopLich, Actions.View);
+        lh.MapPut("/{id}/danh-gia-cuoi-khoa", async (HttpContext c, CuoiKhoaService svc) =>
+            Api.Ok(await svc.Luu(c.NguoiDung(), c.RouteId(), await c.Body<LuuDanhGiaCuoiKhoaInput>())));
+
+        lh.MapPost("/{id}/dong-lop", async (HttpContext c, CuoiKhoaService svc) =>
+            Api.Ok(await svc.DongLop(c.RouteId()))).Can(Modules.LopLich, Actions.Update);
+
+        lh.MapPost("/{id}/mo-lai", async (HttpContext c, CuoiKhoaService svc) =>
+            Api.Ok(await svc.MoLaiLop(c.RouteId()))).Can(Modules.LopLich, Actions.Update);
+
+        lh.MapPost("/{id}/chuyen-chinh-thuc", async (HttpContext c, CuoiKhoaService svc) =>
+            Api.Ok(await svc.ChuyenChinhThuc(c.RouteId()))).Can(Modules.LopLich, Actions.Update);
+
         lh.MapPost("/{id}/sinh-lich", async (HttpContext c, LopHocService svc) =>
         {
             var id = c.RouteId();

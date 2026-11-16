@@ -1,0 +1,301 @@
+@page "/khoa-hoc/{Id:guid}"
+@inject IJSRuntime JS
+@inject LichSuApp LichSu
+@using System.Globalization
+
+@* Lộ trình (khung chương trình) của một khoá: module → buổi, kết quả đạt được, số giờ, loại bài, tài liệu. *@
+
+@if (_kh is null)
+{
+    @if (_loiTai != "") { <ErrorText Text="@_loiTai" /> } else { <Spinner /> }
+}
+else
+{
+    var coSua = Auth.CoQuyen(Modules.LopLich, Actions.Update);
+    var ds = _sua ? _nhap : _khung;
+    var tongGio = ds.Count == 0 ? (decimal?)null : ds.Sum(m => m.Buoi.Where(b => !string.IsNullOrWhiteSpace(b.Ten)).Sum(b => b.SoGio));
+    var soBuoiKhung = ds.Sum(m => m.Buoi.Count(b => !string.IsNullOrWhiteSpace(b.Ten)));
+
+    <div class="kct">
+        <div class="kct-bia card" style="@KhungCt.NenBia(_kh.Mau)">
+            <button type="button" class="kct-quay-lai" @onclick="QuayLai"><Icon Name="quay_lai" /> Quay lại</button>
+            <div class="kct-bia-chu">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                    @if (!string.IsNullOrEmpty(_kh.Mon)) { <span class="kct-ma">@_kh.Mon</span> }
+                    <span>@_kh.SoBuoi buổi học@(tongGio is { } g && g > 0 ? $" · {g:0.#} giờ" : "")</span>
+                    @if (!string.IsNullOrEmpty(_kh.CapDo)) { <span class="opacity-75">• @_kh.CapDo</span> }
+                </div>
+                <h1>@_kh.Ten</h1>
+                @if (!string.IsNullOrEmpty(_kh.MoTa)) { <p>@_kh.MoTa</p> }
+            </div>
+        </div>
+
+        <div class="kct-thong-tin card card-body">
+            <div><span>Học phí</span><b>@Format.Tien(_kh.HocPhi)</b></div>
+            <div><span>Số buổi</span><b>@_kh.SoBuoi buổi</b></div>
+            <div><span>Tổng giờ</span><b>@(tongGio is { } t && t > 0 ? $"{t:0.#} giờ" : "—")</b></div>
+            <div><span>Độ tuổi</span><b>@DoTuoi()</b></div>
+            <div><span>Điểm test tối thiểu</span><b>@(_kh.DiemTestToiThieu is { } d ? $"{d}/100" : "—")</b></div>
+            <div><span>Khoá tiên quyết</span><b>@Format.Gach(_tenTienQuyet)</b></div>
+            <div><span>Trạng thái</span><Badge Tt="@(_kh.KichHoat == true ? "active" : "locked")" /></div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 my-3">
+            <h2 class="h3 mb-0">Khung chương trình</h2>
+            @if (coSua)
+            {
+                <div class="d-flex gap-2">
+                    @if (_sua)
+                    {
+                        <Button Variant="secondary" OnClick="HuySua" Disabled="_luu">Huỷ</Button>
+                        <Button OnClick="Luu" Disabled="_luu"><Icon Name="luu" /> @(_luu ? "Đang lưu..." : "Lưu khung chương trình")</Button>
+                    }
+                    else
+                    {
+                        <Button Variant="secondary" OnClick="() => _moSuaKhoa = true"><Icon Name="sua" /> Sửa thông tin khoá</Button>
+                        <Button OnClick="BatDauSua"><Icon Name="lop_xep" /> @(_khung.Count > 0 ? "Sửa khung chương trình" : "Thiết kế khung chương trình")</Button>
+                    }
+                </div>
+            }
+        </div>
+        @if (_loi != "") { <div class="mb-3"><ErrorText Text="@_loi" /></div> }
+        @if (_tb != "") { <div class="alert alert-success py-2">@_tb</div> }
+        @if (soBuoiKhung > 0 && soBuoiKhung != _kh.SoBuoi)
+        {
+            <div class="alert alert-warning py-2 small">Khung chương trình có <b>@soBuoiKhung buổi</b>, còn thông tin khoá đang ghi <b>@_kh.SoBuoi buổi</b>.</div>
+        }
+
+        @if (!_sua)
+        {
+            @if (_khung.Count == 0)
+            {
+                <EmptyState>Khoá này chưa có khung chương trình.@(coSua ? " Bấm \"Thiết kế khung chương trình\" để soạn lộ trình theo module và từng buổi." : "")</EmptyState>
+            }
+            else
+            {
+                var stt = 0;
+                <div class="kct-bang-khung">
+                    <table class="kct-bang">
+                        <thead>
+                            <tr><th>Nội dung chương trình dạy</th><th>Kết quả đạt được</th><th class="so">Số giờ</th><th>Loại bài học</th><th>Tài liệu</th></tr>
+                        </thead>
+                        <tbody>
+                            @for (var mi = 0; mi < _khung.Count; mi++)
+                            {
+                                var m = _khung[mi];
+                                <tr class="kct-module">
+                                    <td>Module @(mi + 1): @m.Ten</td>
+                                    <td>@m.KetQua</td>
+                                    <td class="so">@KhungCt.GioModule(m).ToString("0.#")</td>
+                                    <td>@string.Join(", ", m.Buoi.Select(b => b.LoaiBai).Where(x => !string.IsNullOrEmpty(x)).Distinct().Take(2))</td>
+                                    <td>@LinkTaiLieu(m.TaiLieu)</td>
+                                </tr>
+                                @foreach (var b in m.Buoi)
+                                {
+                                    stt++;
+                                    <tr>
+                                        <td class="kct-buoi-ten">Buổi @stt: @b.Ten</td>
+                                        <td>@b.KetQua</td>
+                                        <td class="so">@b.SoGio.ToString("0.#")</td>
+                                        <td>@b.LoaiBai</td>
+                                        <td>@LinkTaiLieu(b.TaiLieu)</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+        else
+        {
+            var sttSua = 0;
+            <datalist id="ds-loai-bai">
+                @foreach (var l in LoaiBais) { <option value="@l"></option> }
+            </datalist>
+            @for (var mi = 0; mi < _nhap.Count; mi++)
+            {
+                var m = _nhap[mi];
+                var chiSoM = mi;
+                <div class="kct-sua-module card" @key="m">
+                    <div class="kct-sua-module-dau">
+                        <span class="kct-sua-nhan">Module @(chiSoM + 1)</span>
+                        <input class="form-control fw-semibold" placeholder="Tên module, vd: Nhập môn lập trình Python" @bind="m.Ten" />
+                        <span class="text-nowrap small">@GioModuleSua(m) giờ</span>
+                        <span class="d-flex gap-1">
+                            <button type="button" class="btn btn-sm btn-ghost-light btn-icon" title="Chuyển lên" disabled="@(chiSoM == 0)" @onclick="() => Doi(_nhap, chiSoM, -1)"><Icon Name="len" /></button>
+                            <button type="button" class="btn btn-sm btn-ghost-light btn-icon" title="Chuyển xuống" disabled="@(chiSoM == _nhap.Count - 1)" @onclick="() => Doi(_nhap, chiSoM, 1)"><Icon Name="xuong" /></button>
+                            <button type="button" class="btn btn-sm btn-ghost-light btn-icon" title="Xoá module" @onclick="() => XoaModule(chiSoM)"><Icon Name="xoa" /></button>
+                        </span>
+                    </div>
+                    <div class="row g-2 px-3 pt-2">
+                        <div class="col-md-7"><input class="form-control form-control-sm" placeholder="Kết quả đạt được của module (sản phẩm cuối module)" @bind="m.KetQua" /></div>
+                        <div class="col-md-5"><input class="form-control form-control-sm" placeholder="Link thư mục tài liệu (https://...)" @bind="m.TaiLieu" /></div>
+                    </div>
+                    <div class="kct-sua-ds">
+                        @for (var bi = 0; bi < m.Buoi.Count; bi++)
+                        {
+                            var b = m.Buoi[bi];
+                            var chiSoB = bi;
+                            sttSua++;
+                            <div class="kct-sua-buoi" @key="b">
+                                <span class="kct-sua-stt">Buổi @sttSua</span>
+                                <input class="form-control form-control-sm ten" placeholder="Nội dung buổi học" @bind="b.Ten" />
+                                <input class="form-control form-control-sm" placeholder="Kết quả đạt được" @bind="b.KetQua" />
+                                <input class="form-control form-control-sm gio" type="number" min="0" max="24" step="0.5" title="Số giờ" @bind="b.SoGio" @bind:culture="CultureInfo.InvariantCulture" />
+                                <input class="form-control form-control-sm" list="ds-loai-bai" placeholder="Loại bài học" @bind="b.LoaiBai" />
+                                <input class="form-control form-control-sm" placeholder="Link tài liệu (https://...)" @bind="b.TaiLieu" />
+                                <span class="d-flex">
+                                    <button type="button" class="btn btn-sm btn-ghost-secondary btn-icon" title="Chuyển lên" disabled="@(chiSoB == 0)" @onclick="() => Doi(m.Buoi, chiSoB, -1)"><Icon Name="len" /></button>
+                                    <button type="button" class="btn btn-sm btn-ghost-secondary btn-icon" title="Chuyển xuống" disabled="@(chiSoB == m.Buoi.Count - 1)" @onclick="() => Doi(m.Buoi, chiSoB, 1)"><Icon Name="xuong" /></button>
+                                    <button type="button" class="btn btn-sm btn-ghost-danger btn-icon" title="Xoá buổi" @onclick="() => m.Buoi.RemoveAt(chiSoB)"><Icon Name="xoa" /></button>
+                                </span>
+                            </div>
+                        }
+                        <button type="button" class="btn btn-sm btn-ghost-primary mt-1" @onclick="() => ThemBuoi(m)"><Icon Name="plus" /> Thêm buổi</button>
+                    </div>
+                </div>
+            }
+            <button type="button" class="btn btn-outline-primary w-100 kct-them-module" @onclick="ThemModule"><Icon Name="plus" /> Thêm module</button>
+            <div class="small text-secondary mt-2">Buổi để trống nội dung sẽ bị bỏ khi lưu. Link tài liệu phải bắt đầu bằng http:// hoặc https://.</div>
+        }
+    </div>
+
+    @if (_moSuaKhoa)
+    {
+        <KhoaHocDetailModal Khoa="_kh" OnClose="() => _moSuaKhoa = false" OnDone="Tai" />
+    }
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+
+    private async Task QuayLai()
+    {
+        // Về trang trước (vd. từ lịch hay lớp học); mở thẳng trang này thì về danh sách khoá học.
+        try
+        {
+            if (LichSu.SoLanChuyenTrang > 0) { await JS.InvokeVoidAsync("history.back"); return; }
+        }
+        catch (JSException) { }
+        Nav.NavigateTo("/khoa-hoc");
+    }
+
+    private static readonly string[] LoaiBais = ["Lý thuyết + Thực hành", "Thực hành", "Dự án", "Ôn tập", "Kiểm tra", "Thuyết trình"];
+
+    private KhoaHoc? _kh;
+    private string? _tenTienQuyet;
+    private string _loiTai = "";
+    private string _loi = "";
+    private string _tb = "";
+    private bool _sua;
+    private bool _luu;
+    private bool _moSuaKhoa;
+    private List<ModuleKhung> _nhap = [];
+    private List<ModuleKhung> _khung = [];
+
+    protected override Task OnParametersSetAsync() => Tai();
+
+    private async Task Tai()
+    {
+        try
+        {
+            var khung = Api.Get<List<ModuleKhung>>($"/khoa-hoc/{Id}/khung-chuong-trinh");
+            _kh = (await Api.Get<KhoaHoc>($"/khoa-hoc/{Id}")).Data;
+            _khung = (await khung).Data ?? [];
+            _tenTienQuyet = null;
+            if (_kh?.KhoaTienQuyetId is { } tq)
+            {
+                try { _tenTienQuyet = (await Api.Get<KhoaHoc>($"/khoa-hoc/{tq}")).Data?.Ten; }
+                catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+            }
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiTai = e is ApiError ? e.Message : "Không tải được khoá học";
+        }
+    }
+
+    private string DoTuoi() => (_kh!.TuoiMin, _kh.TuoiMax) switch
+    {
+        (null, null) => "—",
+        ({ } a, null) => $"từ {a} tuổi",
+        (null, { } b) => $"đến {b} tuổi",
+        ({ } a, { } b) => $"{a}–{b} tuổi",
+    };
+
+    private static RenderFragment LinkTaiLieu(string? url) => __builder =>
+    {
+        if (string.IsNullOrEmpty(url) || !(url.StartsWith("https://") || url.StartsWith("http://")))
+        {
+            <span class="text-secondary">—</span>
+        }
+        else
+        {
+            <a href="@url" target="_blank" rel="noopener noreferrer" class="kct-link" title="@url"><Icon Name="lien_ket" /> @KhungCt.LinkGon(url)</a>
+        }
+    };
+
+    private static string GioModuleSua(ModuleKhung m) => m.Buoi.Sum(b => b.SoGio).ToString("0.#");
+
+    private void BatDauSua()
+    {
+        _loi = _tb = "";
+        // Bản sao để sửa; Huỷ thì bỏ, không đụng dữ liệu đang hiển thị.
+        _nhap = _khung.Select(m => new ModuleKhung
+        {
+            Ten = m.Ten, KetQua = m.KetQua, TaiLieu = m.TaiLieu,
+            Buoi = m.Buoi.Select(b => new BuoiKhung { Ten = b.Ten, KetQua = b.KetQua, SoGio = b.SoGio, LoaiBai = b.LoaiBai, TaiLieu = b.TaiLieu }).ToList(),
+        }).ToList();
+        if (_nhap.Count == 0) ThemModule();
+        _sua = true;
+    }
+
+    private void HuySua()
+    {
+        _sua = false;
+        _loi = "";
+    }
+
+    private void ThemModule()
+    {
+        var m = new ModuleKhung { Ten = "" };
+        ThemBuoi(m);
+        _nhap.Add(m);
+    }
+
+    private static void ThemBuoi(ModuleKhung m)
+    {
+        var truoc = m.Buoi.LastOrDefault();
+        m.Buoi.Add(new BuoiKhung { SoGio = truoc?.SoGio ?? 2, LoaiBai = truoc?.LoaiBai ?? "Lý thuyết + Thực hành" });
+    }
+
+    private void XoaModule(int i)
+    {
+        _nhap.RemoveAt(i);
+    }
+
+    private static void Doi<T>(List<T> ds, int i, int huong)
+    {
+        var j = i + huong;
+        if (j < 0 || j >= ds.Count) return;
+        (ds[i], ds[j]) = (ds[j], ds[i]);
+    }
+
+    private async Task Luu()
+    {
+        _loi = _tb = "";
+        _luu = true;
+        try
+        {
+            _khung = (await Api.Put<List<ModuleKhung>>($"/khoa-hoc/{Id}/khung-chuong-trinh", new LuuKhungChuongTrinhInput { Modules = _nhap.Cast<ModuleKhung?>().ToList() })).Data ?? [];
+            _sua = false;
+            _tb = "Đã lưu khung chương trình.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối, chưa lưu được";
+        }
+        finally { _luu = false; }
+    }
+}

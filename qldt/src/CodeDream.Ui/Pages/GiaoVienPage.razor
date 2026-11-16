@@ -2,14 +2,31 @@
 @inject IJSRuntime JS
 
 <div>
-    <PageHeader Title="Thông tin giáo viên" Subtitle="Nhấp vào một giáo viên để xem chi tiết.">
+    <PageHeader Title="Nhân sự" Subtitle="@(_congTy ? "Nhân sự văn phòng: quản trị, quản lý, sale, lễ tân, kế toán." : "Nhấp vào một giáo viên để xem chi tiết.")">
         <Actions>
             @if (QuanTri)
             {
-                <Button OnClick="() => _moTao = true"><Icon Name="plus" /> Thêm giáo viên</Button>
+                @if (_congTy)
+                {
+                    <Button OnClick="() => _moTaoNs = true"><Icon Name="plus" /> Thêm nhân sự</Button>
+                }
+                else
+                {
+                    <Button OnClick="() => _moTao = true"><Icon Name="plus" /> Thêm giáo viên</Button>
+                }
+                <Button Variant="secondary" OnClick="() => _moNhap = true"><Icon Name="nhap_bang" /> Import Excel</Button>
             }
         </Actions>
     </PageHeader>
+
+
+    @if (_congTy)
+    {
+        <NhanSuCongTy Ds="_nhanSu" DangTai="_taiNs" Tabs="Tabs" TaiKhoans="_taiKhoans" />
+    }
+    else
+    {
+    <BoLoc T="GiaoVienChiTiet" Items="_ds" Cots="Cots" Values="_loc" OnChange="() => { }" Truoc="Tabs" />
 
     <div class="row row-cards mb-3">
         <div class="col-6 col-sm-4">
@@ -37,8 +54,6 @@
         <div class="mb-3"><ErrorText Text="@_loi" /></div>
     }
 
-    <BoLoc T="GiaoVienChiTiet" Items="_ds" Cots="Cots" Values="_loc" OnChange="() => { }" />
-
     @if (_loading)
     {
         <Spinner />
@@ -54,8 +69,10 @@
                 <tr>
                     <SortTh Label="Mã NV" Cot="ma_nv" Sort="_sort" OnChange="s => _sort = s" />
                     <SortTh Label="Họ tên" Cot="ten" Sort="_sort" OnChange="s => _sort = s" />
-                    <SortTh Label="Vai trò" Cot="vai_tro" Sort="_sort" OnChange="s => _sort = s" />
-                    <SortTh Label="Phòng ban" Cot="phong_ban" Sort="_sort" OnChange="s => _sort = s" />
+                    @if (QuanTri)
+                    {
+                        <Th>Tài khoản</Th>
+                    }
                     <SortTh Label="Chức vụ" Cot="chuc_vu" Sort="_sort" OnChange="s => _sort = s" />
                     <SortTh Label="Điện thoại" Cot="sdt" Sort="_sort" OnChange="s => _sort = s" />
                     <SortTh Label="Email" Cot="email" Sort="_sort" OnChange="s => _sort = s" />
@@ -79,9 +96,11 @@
                 {
                     <tr @key="g.Id" class="table-row-link" @onclick="@(() => Nav.NavigateTo($"/giao-vien/{g.Id}"))">
                         <Td Class="text-nowrap">@Format.Gach(g.MaNhanVien)</Td>
-                        <Td Class="fw-medium">@g.HoTen</Td>
-                        <Td>@Format.Nhan(g.VaiTro)</Td>
-                        <Td>@Format.Gach(g.PhongBan)</Td>
+                        <Td Class="fw-medium text-nowrap">@g.HoTen</Td>
+                        @if (QuanTri)
+                        {
+                            <Td><TaiKhoanNhanSuO Tk="@TaiKhoanCua(g.Id)" Ten="@g.HoTen" /></Td>
+                        }
                         <Td>@Format.Gach(g.ChucVu)</Td>
                         <Td Class="text-nowrap">@Format.Gach(g.SoDienThoai)</Td>
                         <Td>@Format.Gach(g.Email)</Td>
@@ -119,18 +138,70 @@
         </Table>
     }
 
+    }
+
     @if (_moTao)
     {
-        <TaoGVModal OnClose="() => _moTao = false" OnDone="Tai" />
+        <TaoGVModal OnClose="() => _moTao = false" OnDone="TaiGvVaTaiKhoan" />
+    }
+    @if (_moNhap)
+    {
+        <NhapExcelModal Loai="@(_congTy ? "nhan-su" : "giao-vien")" TenLoai="@(_congTy ? "nhân sự công ty" : "giáo viên")"
+                        OnClose="() => _moNhap = false" OnDone="@(_congTy ? TaiNsVaTaiKhoan : TaiGvVaTaiKhoan)" />
+    }
+    @if (_moTaoNs)
+    {
+        <TaoNhanSuModal OnClose="() => _moTaoNs = false" OnDone="TaiNsVaTaiKhoan" />
     }
     @if (_sua is { } sua)
     {
-        <SuaGVModal Gv="sua" OnClose="() => _sua = null" OnDone="Tai" />
+        <SuaGVModal Gv="sua" OnClose="() => _sua = null" OnDone="TaiGvVaTaiKhoan" />
     }
 </div>
 
 @code {
+    [SupplyParameterFromQuery(Name = "tab")] public string? TabQ { get; set; }
+
+    /// <summary>Hai tab nhỏ, nằm bên trái thanh bộ lọc của từng tab.</summary>
+    private RenderFragment Tabs => __builder =>
+    {
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <button type="button" class="nav-link @(_congTy ? "" : "active")" @onclick="() => DoiTab(false)">
+                Giáo viên <span class="badge bg-green-lt ms-2">@_ds.Count</span>
+            </button>
+        </li>
+        <li class="nav-item">
+            <button type="button" class="nav-link @(_congTy ? "active" : "")" @onclick="() => DoiTab(true)">
+                Nhân sự công ty <span class="badge bg-blue-lt ms-2">@_nhanSu.Count</span>
+            </button>
+        </li>
+    </ul>
+    };
+
     private List<GiaoVienChiTiet> _ds = [];
+    private List<NguoiDung> _nhanSu = [];
+    /// <summary>Tài khoản + MK ban đầu theo id (chỉ admin tải).</summary>
+    private Dictionary<Guid, TaiKhoanNhanSu> _taiKhoans = [];
+
+    private TaiKhoanNhanSu? TaiKhoanCua(string id) => Guid.TryParse(id, out var g) ? _taiKhoans.GetValueOrDefault(g) : null;
+
+    private Task TaiGvVaTaiKhoan() => Task.WhenAll(Tai(), TaiTaiKhoan());
+    private Task TaiNsVaTaiKhoan() => Task.WhenAll(TaiNhanSu(), TaiTaiKhoan());
+
+    private async Task TaiTaiKhoan()
+    {
+        if (!QuanTri) return;
+        try { _taiKhoans = ((await Api.Get<List<TaiKhoanNhanSu>>("/nhan-su/tai-khoan")).Data ?? []).ToDictionary(t => t.Id); }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+    }
+    private bool _congTy;
+    private bool _taiNs = true;
+    private bool _moTaoNs;
+    private bool _moNhap;
+
+    /// <summary>Vai trò văn phòng; người giữ cả vai trò dạy lẫn văn phòng hiện ở cả hai tab.</summary>
+    private static readonly string[] VaiTroCongTy = [Roles.Admin, Roles.QuanLy, Roles.Sale, Roles.LeTanKeToan];
     private bool _loading = true;
     private bool _moTao;
     private GiaoVienChiTiet? _sua;
@@ -146,8 +217,6 @@
         new("noi_cong_tac", "Nơi công tác", g => g.NoiCongTac),
         new("lop_muc_tieu", "Lớp mục tiêu", g => g.LopMucTieu),
         new("ten", "Họ tên", g => g.HoTen),
-        new("vai_tro", "Vai trò", g => Format.Nhan(g.VaiTro), true),
-        new("phong_ban", "Phòng ban", g => g.PhongBan, true),
         new("chuc_vu", "Chức vụ", g => g.ChucVu, true),
         new("sdt", "Điện thoại", g => g.SoDienThoai),
         new("email", "Email", g => g.Email),
@@ -172,7 +241,31 @@
     // Chỉ Admin được xem đơn giá & CRUD giáo viên.
     private bool QuanTri => Auth.CoVaiTro(Roles.Admin);
 
-    protected override Task OnInitializedAsync() => Tai();
+    protected override async Task OnInitializedAsync()
+    {
+        _congTy = TabQ == "cong-ty";
+        await Task.WhenAll(Tai(), TaiNhanSu(), TaiTaiKhoan());
+    }
+
+    private void DoiTab(bool congTy)
+    {
+        _congTy = congTy;
+        Nav.NavigateTo(congTy ? "/giao-vien?tab=cong-ty" : "/giao-vien", replace: true);
+    }
+
+    private async Task TaiNhanSu()
+    {
+        _taiNs = true;
+        try
+        {
+            var ds = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien") ?? [];
+            _nhanSu = ds.Where(u => u.VaiTros?.Any(v => VaiTroCongTy.Contains(v.Ma)) == true).ToList();
+        }
+        finally
+        {
+            _taiNs = false;
+        }
+    }
 
     private async Task Tai()
     {

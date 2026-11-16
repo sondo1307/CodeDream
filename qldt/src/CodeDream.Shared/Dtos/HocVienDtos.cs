@@ -21,7 +21,6 @@ public class TaoHocVienInput
     public string? SoDienThoai { get; set; }
     [EmailAddress]
     public string? Email { get => _email; set => _email = value == "" ? null : value; }
-    public string? TaiKhoanOj { get; set; }
     public string? GhiChu { get; set; }
     public string? TrangThai { get; set; }
     /// <summary>Liên kết phụ huynh sẵn có (FR-HV-02).</summary>
@@ -46,7 +45,6 @@ public class CapNhatHocVienInput
     public string? Truong { get; set; }
     public string? SoDienThoai { get; set; }
     public string? Email { get; set; }
-    public string? TaiKhoanOj { get; set; }
     public string? GhiChu { get; set; }
     public string? TrangThai { get; set; }
     // Có giá trị thì upsert phụ huynh tương ứng.
@@ -54,6 +52,10 @@ public class CapNhatHocVienInput
     public string? BoSdt { get; set; }
     public string? MeHoTen { get; set; }
     public string? MeSdt { get; set; }
+    /// <summary>Tên đăng nhập web học code (null = không đổi). Chưa có tài khoản thì cấp mới với tên này.</summary>
+    public string? TaiKhoanHocCode { get; set; }
+    /// <summary>Mật khẩu web học code mới (null/rỗng hoặc trùng mật khẩu đang lưu = không đổi).</summary>
+    public string? MatKhauHocCode { get; set; }
 }
 
 /// <summary>Tạo phụ huynh (FR-HV-02).</summary>

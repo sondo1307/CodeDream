@@ -20,6 +20,7 @@ public partial class LopHocService(AppDb db)
             HinhThuc = input.HinhThuc == HinhThuc.Online ? HinhThuc.Online : HinhThuc.Offline,
             Phong = input.Phong ?? "", LinkHoc = input.LinkHoc ?? "", SiSoToiDa = input.SiSoToiDa,
             NgayBatDau = input.NgayBatDau, NgayKetThuc = input.NgayKetThuc, TrangThai = LopStatus.SapMo, Lich = input.Lich,
+            LaHocThu = input.LaHocThu, SoBuoiHocThu = input.LaHocThu ? SoBuoiThuHopLe(input.SoBuoiHocThu ?? 2) : null,
         };
         if (!string.IsNullOrEmpty(input.GiaoVienId)) lop.GiaoVienId = Guid.Parse(input.GiaoVienId);
         if (!string.IsNullOrEmpty(input.QuanLyId)) lop.QuanLyId = Guid.Parse(input.QuanLyId);
@@ -128,6 +129,7 @@ public partial class LopHocService(AppDb db)
         if (input.Phong is not null) lop.Phong = input.Phong;
         if (input.LinkHoc is not null) lop.LinkHoc = input.LinkHoc;
         if (input.SiSoToiDa is not null) lop.SiSoToiDa = input.SiSoToiDa;
+        if (input.SoBuoiHocThu is not null && lop.LaHocThu) lop.SoBuoiHocThu = SoBuoiThuHopLe(input.SoBuoiHocThu.Value);
         if (input.NgayBatDau is not null) lop.NgayBatDau = input.NgayBatDau;
         if (input.NgayKetThuc is not null) lop.NgayKetThuc = input.NgayKetThuc;
         if (input.TrangThai is not null) lop.TrangThai = input.TrangThai;
@@ -141,6 +143,9 @@ public partial class LopHocService(AppDb db)
     {
         var lop = await db.LopHocs.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
         db.LopHocs.Remove(lop);
+        // Lớp bị xoá thì bỏ luôn các buổi theo kế hoạch chưa học (buổi đã dạy giữ lại cho lương/báo cáo);
+        // nhật ký gộp các buổi này vào thao tác "Xoá lớp".
+        db.BuoiHocs.RemoveRange(await db.BuoiHocs.Where(b => b.LopHocId == id && b.TrangThai == BuoiStatus.TheoKeHoach).ToListAsync());
         await db.Luu(_ => ApiException.ServerError("Không xóa được"));
     }
 
@@ -154,12 +159,32 @@ public partial class LopHocService(AppDb db)
         if (lop.NgayBatDau is null) throw ApiException.BadRequest("lớp chưa có ngày bắt đầu");
         if (lop.Lich is not { Count: > 0 }) throw ApiException.BadRequest("lớp chưa có lịch lặp theo tuần");
 
-        var soBuoiMuc = lop.KhoaHoc?.SoBuoi ?? 0;
+        // Lớp học thử chỉ sinh số buổi thử; lớp chính thức theo số buổi của khoá.
+        var soBuoiMuc = lop.LaHocThu ? lop.SoBuoiHocThu ?? 2 : lop.KhoaHoc?.SoBuoi ?? 0;
+
+        // Sinh lại khi đã học một phần (vd lớp thử vừa chuyển chính thức): các buổi đã dạy được giữ và tính vào
+        // số buổi; chỉ sinh phần còn lại, bắt đầu từ ngày sau buổi đã dạy gần nhất.
+        DateTimeOffset? batDauTu = null;
+        if (input.XoaBuoiCu)
+        {
+            var daDay = await db.BuoiHocs.AsNoTracking().Where(b => b.LopHocId == lopId && b.TrangThai == BuoiStatus.DaDay)
+                .Select(b => b.NgayGio).ToListAsync();
+            if (daDay.Count > 0)
+            {
+                var cuoi = daDay.Max().ToOffset(Vn.Offset);
+                batDauTu = Vn.Date(cuoi.Year, cuoi.Month, cuoi.Day).AddDays(1);
+                if (soBuoiMuc > 0)
+                {
+                    soBuoiMuc -= daDay.Count;
+                    if (soBuoiMuc <= 0) return new KetQuaSinhLich();
+                }
+            }
+        }
 
         // Giới hạn ngày: dùng ngày kết thúc, hoặc +1 năm làm chặn an toàn.
         var gioiHan = lop.NgayKetThuc ?? CongMotNam(lop.NgayBatDau.Value);
 
-        var candidates = SinhCandidate(lop, soBuoiMuc, gioiHan);
+        var candidates = SinhCandidate(lop, soBuoiMuc, gioiHan, batDauTu);
         if (candidates.Count == 0) return new KetQuaSinhLich();
 
         // Khoảng ngày để truy vấn các buổi hiện có (phục vụ chống trùng).
@@ -183,22 +208,14 @@ public partial class LopHocService(AppDb db)
         await using var tx = await db.Database.BeginTransactionAsync();
         try
         {
+            // Qua change tracker để từng buổi xoá/tạo và đổi trạng thái lớp đều có trong nhật ký,
+            // gộp dưới thao tác "Sinh lịch buổi học".
             if (input.XoaBuoiCu)
-            {
-                // Xóa mềm kiểu GORM: chỉ đặt deleted_at.
-                var now = Vn.Now;
-                await db.BuoiHocs.Where(b => b.LopHocId == lopId && b.TrangThai == BuoiStatus.TheoKeHoach)
-                    .ExecuteUpdateAsync(s => s.SetProperty(b => b.DeletedAt, now));
-            }
-            if (taoDs is not null)
-            {
-                db.BuoiHocs.AddRange(taoDs);
-                await db.SaveChangesAsync();
-            }
-            // Cập nhật trạng thái lớp sang đang học nếu còn "sắp mở".
-            var capNhat = Vn.Now;
-            await db.LopHocs.Where(l => l.Id == lopId && l.TrangThai == LopStatus.SapMo)
-                .ExecuteUpdateAsync(s => s.SetProperty(l => l.TrangThai, LopStatus.DangHoc).SetProperty(l => l.UpdatedAt, capNhat));
+                db.BuoiHocs.RemoveRange(await db.BuoiHocs.Where(b => b.LopHocId == lopId && b.TrangThai == BuoiStatus.TheoKeHoach).ToListAsync());
+            if (taoDs is not null) db.BuoiHocs.AddRange(taoDs);
+            if (await db.LopHocs.FirstOrDefaultAsync(l => l.Id == lopId && l.TrangThai == LopStatus.SapMo) is { } lopMo)
+                lopMo.TrangThai = LopStatus.DangHoc;
+            await db.SaveChangesAsync();
             await tx.CommitAsync();
         }
         catch (Exception e) when (DbLoi.LaLoiDb(e))
@@ -211,16 +228,20 @@ public partial class LopHocService(AppDb db)
         return kq;
     }
 
+    private static int SoBuoiThuHopLe(int n) =>
+        n is >= 1 and <= 20 ? n : throw ApiException.BadRequest("Số buổi học thử từ 1 đến 20");
+
     /// <summary>AddDate(1,0,0) của Go: 29/02 chuẩn hóa thành 01/03 năm sau.</summary>
     private static DateTimeOffset CongMotNam(DateTimeOffset t) =>
         t.Month == 2 && t.Day == 29 ? t.AddYears(1).AddDays(1) : t.AddYears(1);
 
     /// <summary>Duyệt từng ngày từ NgayBatDau, tạo buổi cho mỗi khung lịch khớp thứ.</summary>
-    private static List<BuoiHoc> SinhCandidate(LopHoc lop, int soBuoiMuc, DateTimeOffset gioiHan)
+    private static List<BuoiHoc> SinhCandidate(LopHoc lop, int soBuoiMuc, DateTimeOffset gioiHan, DateTimeOffset? batDauTu = null)
     {
         // Sắp khung theo thứ rồi giờ để sinh có thứ tự.
         var khung = lop.Lich!.OrderBy(k => k.Thu).ThenBy(k => k.GioBatDau, StringComparer.Ordinal).ToList();
         var bd = lop.NgayBatDau!.Value.ToOffset(Vn.Offset);
+        if (batDauTu is { } tu && tu > bd) bd = tu;
         var start = Vn.Date(bd.Year, bd.Month, bd.Day);
 
         var outDs = new List<BuoiHoc>();

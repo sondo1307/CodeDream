@@ -17,9 +17,6 @@
             <div class="col-12 col-sm-6">
                 <Input Label="Email" Type="email" @bind-Value="_f.Email" />
             </div>
-            <div class="col-12 col-sm-6">
-                <Input Label="TK oj.codedream" @bind-Value="_f.TaiKhoanOj" />
-            </div>
             <div class="col-12 col-sm-4">
                 <Select Label="Giới tính" @bind-Value="_f.GioiTinh">
                     <option value="">—</option>
@@ -40,6 +37,23 @@
                     <option value="bao_luu">Bảo lưu</option>
                     <option value="nghi">Nghỉ</option>
                 </Select>
+            </div>
+            <div class="col-12">
+                <Textarea Label="Ghi chú" Rows="2" @bind-Value="_ghiChu" />
+            </div>
+            <div class="col-12">
+                <div class="card card-body">
+                    <div class="subheader mb-3">Tài khoản web học code</div>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <Input Label="Tên đăng nhập" @bind-Value="_taiKhoan" Placeholder="@(string.IsNullOrEmpty(Hv.TaiKhoanHocCode) ? "Để trống = tự cấp" : "")" />
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <Input Label="Mật khẩu" @bind-Value="_matKhau" Placeholder="@(string.IsNullOrEmpty(Hv.MatKhauHocCode) ? "Nhập để đặt mật khẩu mới" : "")" />
+                        </div>
+                    </div>
+                    <div class="form-hint mt-2">Học sinh đăng nhập web học code bằng tên và mật khẩu này. Đổi ở đây thì lần sau học sinh dùng thông tin mới.</div>
+                </div>
             </div>
             <div class="col-12">
                 <div class="card card-body">
@@ -76,6 +90,9 @@
     private CapNhatHocVienInput _f = new();
     private string _ngaySinh = "";
     private string _ngayVao = "";
+    private string _ghiChu = "";
+    private string _taiKhoan = "";
+    private string _matKhau = "";
     private string _loi = "";
     private bool _luu;
 
@@ -89,7 +106,6 @@
             Truong = Hv.Truong ?? "",
             SoDienThoai = Hv.SoDienThoai ?? "",
             Email = Hv.Email ?? "",
-            TaiKhoanOj = Hv.TaiKhoanOj ?? "",
             GioiTinh = Hv.GioiTinh ?? "",
             TrangThai = Hv.TrangThai,
             BoHoTen = bo?.HoTen ?? "",
@@ -99,6 +115,9 @@
         };
         _ngaySinh = Format.NgayInput(Hv.NgaySinh);
         _ngayVao = Format.NgayInput(Hv.NgayVao);
+        _ghiChu = Hv.GhiChu ?? "";
+        _taiKhoan = Hv.TaiKhoanHocCode ?? "";
+        _matKhau = Hv.MatKhauHocCode ?? "";
     }
 
     private async Task Submit()
@@ -109,6 +128,10 @@
         {
             _f.NgaySinh = Format.NgayUtc(_ngaySinh);
             _f.NgayVao = Format.NgayUtc(_ngayVao);
+            _f.GhiChu = _ghiChu;
+            // Chỉ gửi khi đổi để không vô tình cấp tài khoản cho học viên chưa có.
+            _f.TaiKhoanHocCode = _taiKhoan.Trim() == (Hv.TaiKhoanHocCode ?? "") ? null : _taiKhoan.Trim();
+            _f.MatKhauHocCode = _matKhau.Trim() == (Hv.MatKhauHocCode ?? "") ? null : _matKhau.Trim();
             await Api.Put($"/hoc-vien/{Hv.Id}", _f);
             await OnClose.InvokeAsync();
             _ = OnDone.InvokeAsync();

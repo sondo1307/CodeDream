@@ -18,7 +18,7 @@ public class HocVienService(AppDb db)
         {
             Id = Guid.NewGuid(), HoTen = input.HoTen, NgaySinh = input.NgaySinh, NgayVao = input.NgayVao ?? Vn.Now, GioiTinh = input.GioiTinh ?? "",
             Truong = input.Truong ?? "", SoDienThoai = input.SoDienThoai ?? "", Email = input.Email ?? "",
-            TaiKhoanOj = input.TaiKhoanOj ?? "", GhiChu = input.GhiChu ?? "",
+            GhiChu = input.GhiChu ?? "",
             TrangThai = string.IsNullOrEmpty(input.TrangThai) ? HocVienStatus.TiemNang : input.TrangThai,
         };
 
@@ -73,7 +73,7 @@ public class HocVienService(AppDb db)
                 .Where(x => EF.Functions.ILike(x.HoTen, kw) || EF.Functions.ILike(x.SoDienThoai!, kw) || EF.Functions.ILike(x.Email!, kw))
                 .Select(x => x.Id).ToListAsync();
             q = q.Where(x => EF.Functions.ILike(x.HoTen, kw) || EF.Functions.ILike(x.SoDienThoai!, kw) || EF.Functions.ILike(x.Email!, kw)
-                || EF.Functions.ILike(x.TaiKhoanOj!, kw) || EF.Functions.ILike(x.Truong!, kw) || phSub.Contains(x.Id));
+                || EF.Functions.ILike(x.TaiKhoanHocCode!, kw) || EF.Functions.ILike(x.Truong!, kw) || phSub.Contains(x.Id));
         }
         if (trangThai != "") q = q.Where(x => x.TrangThai == trangThai);
         if (scopeGiaoVienId is not null || scopeQuanLyId is not null)
@@ -111,13 +111,14 @@ public class HocVienService(AppDb db)
         if (input.Truong is not null) hv.Truong = input.Truong;
         if (input.SoDienThoai is not null) hv.SoDienThoai = input.SoDienThoai;
         if (input.Email is not null) hv.Email = input.Email;
-        if (input.TaiKhoanOj is not null) hv.TaiKhoanOj = input.TaiKhoanOj;
         if (input.GhiChu is not null) hv.GhiChu = input.GhiChu;
         if (input.TrangThai is not null) hv.TrangThai = input.TrangThai;
         hv.UpdatedAt = Vn.Now;
 
         await using var tx = await db.Database.BeginTransactionAsync();
         await db.Luu(_ => ApiException.ServerError(loi));
+        if (input.TaiKhoanHocCode is not null || !string.IsNullOrEmpty(input.MatKhauHocCode))
+            await TaiKhoanHocSinh.Sua(db, hv, input.TaiKhoanHocCode, input.MatKhauHocCode);
         if (input.BoHoTen is not null || input.BoSdt is not null)
             await UpsertPhuHuynh(hv, "bo", input.BoHoTen ?? "", input.BoSdt ?? "", loi);
         if (input.MeHoTen is not null || input.MeSdt is not null)
@@ -149,11 +150,13 @@ public class HocVienService(AppDb db)
         await db.Luu(_ => ApiException.ServerError(loi));
     }
 
-    /// <summary>Xóa mềm hồ sơ học viên.</summary>
+    /// <summary>Xóa mềm hồ sơ học viên và khoá tài khoản web học code đi kèm (không cho đăng nhập nữa).</summary>
     public async Task Xoa(Guid id)
     {
         var hv = await db.HocViens.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
         db.HocViens.Remove(hv);
+        if (hv.UserId is { } uid && await db.NguoiDungs.FirstOrDefaultAsync(u => u.Id == uid) is { } tk)
+            tk.TrangThai = UserStatus.Locked;
         await db.Luu(_ => ApiException.ServerError("Không xóa được"));
     }
 }

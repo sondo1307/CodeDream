@@ -31,10 +31,18 @@ public class DiemDanhService(AppDb db, ThongBaoService thongBao)
         var ketQua = new List<DiemDanh>();
         var vangDs = new List<Guid>();
 
+        // Trạng thái cũ để ghi nhật ký (upsert bằng SQL thô không đi qua change tracker).
+        var cu = await db.DiemDanhs.IgnoreQueryFilters().AsNoTracking().Where(d => d.BuoiHocId == buoiId)
+            .ToDictionaryAsync(d => d.HocVienId, d => (d.Id, d.TrangThai, d.GhiChu));
+        var idsHv = input.Items!.Select(i => Guid.TryParse(i.HocVienId, out var g) ? g : Guid.Empty).ToList();
+        var tenHv = await db.HocViens.IgnoreQueryFilters().AsNoTracking()
+            .Where(h => idsHv.Contains(h.Id)).ToDictionaryAsync(h => h.Id, h => h.HoTen);
+
         await using var tx = await db.Database.BeginTransactionAsync();
         try
         {
-            foreach (var item in input.Items!)
+            // Một học viên gửi trùng nhiều dòng thì lấy dòng cuối (như upsert lần cuối thắng), nhật ký theo đúng kết quả cuối.
+            foreach (var item in input.Items!.GroupBy(i => i.HocVienId).Select(g => g.Last()))
             {
                 if (!Guid.TryParse(item.HocVienId, out var hvId)) throw Loi($"hoc_vien_id không hợp lệ: {item.HocVienId}");
                 var trangThaiGui = item.TrangThai ?? "";
@@ -60,17 +68,23 @@ public class DiemDanhService(AppDb db, ThongBaoService thongBao)
                     """);
                 ketQua.Add(dd);
                 if (trangThaiGui == DiemDanhStatus.Vang) vangDs.Add(hvId);
+
+                var co = cu.TryGetValue(hvId, out var c0);
+                var tdDd = new System.Text.Json.Nodes.JsonObject();
+                if (!co || c0.TrangThai != dd.TrangThai) tdDd["trang_thai"] = new System.Text.Json.Nodes.JsonArray(co ? c0.TrangThai : null, dd.TrangThai);
+                if ((co ? c0.GhiChu ?? "" : "") != (dd.GhiChu ?? "")) tdDd["ghi_chu"] = new System.Text.Json.Nodes.JsonArray(co ? c0.GhiChu : null, dd.GhiChu);
+                if (tdDd.Count > 0)
+                    db.ThemNhatKy(co ? HanhDongNhatKy.Sua : HanhDongNhatKy.Tao, "diem_danh", co ? c0.Id : dd.Id, tenHv.GetValueOrDefault(hvId), tdDd);
             }
 
-            // Lưu nội dung đã dạy + đánh dấu buổi đã dạy.
+            // Lưu nội dung đã dạy + đánh dấu buổi đã dạy (qua change tracker để có trong nhật ký).
             var noiDung = input.NoiDung ?? "";
-            var capNhat = Vn.Now;
-            await db.BuoiHocs.Where(b => b.Id == buoiId).ExecuteUpdateAsync(s =>
+            if (await db.BuoiHocs.FirstOrDefaultAsync(b => b.Id == buoiId) is { } b)
             {
-                s.SetProperty(b => b.TrangThai, BuoiStatus.DaDay);
-                s.SetProperty(b => b.UpdatedAt, capNhat);
-                if (noiDung != "") s.SetProperty(b => b.NoiDung, noiDung);
-            });
+                b.TrangThai = BuoiStatus.DaDay;
+                if (noiDung != "") b.NoiDung = noiDung;
+            }
+            await db.SaveChangesAsync();
             await tx.CommitAsync();
         }
         catch (Exception e) when (DbLoi.LaLoiDb(e))

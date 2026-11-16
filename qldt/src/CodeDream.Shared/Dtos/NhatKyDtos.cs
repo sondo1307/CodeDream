@@ -6,6 +6,7 @@ namespace CodeDream.Shared.Dtos;
 public class NhatKyDong
 {
     public Guid Id { get; set; }
+    public long Stt { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
     public Guid? NguoiDungId { get; set; }
     public string? TenNguoi { get; set; }
@@ -21,9 +22,26 @@ public class NhatKyDong
     public string? Ip { get; set; }
 }
 
+/// <summary>Một thao tác (một request): dòng chính + mọi thay đổi kéo theo, hiện gộp thành một mục.</summary>
+public class NhatKyNhom
+{
+    public Guid MaThaoTac { get; set; }
+    /// <summary>Tên nghiệp vụ (vd "Đóng lớp"); null = hiện theo dòng chính.</summary>
+    public string? TenThaoTac { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+    public Guid? NguoiDungId { get; set; }
+    public string? TenNguoi { get; set; }
+    public string? DuongDan { get; set; }
+    public string? Ip { get; set; }
+    /// <summary>Dòng chính: đối tượng của thao tác (vd lớp bị đóng); các dòng còn lại là thay đổi kéo theo.</summary>
+    public NhatKyDong Chinh { get; set; } = new();
+    public List<NhatKyDong> KemTheo { get; set; } = [];
+}
+
 public class NhatKyTrang
 {
-    public List<NhatKyDong> Ds { get; set; } = [];
+    public List<NhatKyNhom> Nhom { get; set; } = [];
+    /// <summary>Tổng số thao tác (nhóm) khớp bộ lọc.</summary>
     public long Tong { get; set; }
 
     /// <summary>Tên hiển thị cho các id (người, lớp, khóa, học viên, cơ sở…) xuất hiện trong trang này.</summary>
@@ -35,7 +53,7 @@ public static class NhanNhatKy
 {
     public static readonly Dictionary<string, string> Bang = new()
     {
-        ["vai_tro"] = "Vai trò", ["nguoi_dung"] = "Người dùng", ["hoc_vien"] = "Học viên", ["phu_huynh"] = "Phụ huynh",
+        ["vai_tro"] = "Vai trò", ["hocvien_phuhuynh"] = "Liên kết phụ huynh – học viên", ["nguoidung_vaitro"] = "Vai trò của người dùng", ["anh_qr_ngan_hang"] = "Ảnh QR ngân hàng", ["danh_gia_cuoi_khoa"] = "Đánh giá cuối khoá", ["gop_y"] = "Góp ý", ["don_xin_nghi_gv"] = "Đơn xin nghỉ GV", ["nguoi_dung"] = "Người dùng", ["hoc_vien"] = "Học viên", ["phu_huynh"] = "Phụ huynh",
         ["khoa_hoc"] = "Khóa học", ["lop_hoc"] = "Lớp học", ["buoi_hoc"] = "Buổi học", ["buoi_hoc_giao_vien"] = "GV buổi học",
         ["ghi_danh"] = "Ghi danh", ["diem_danh"] = "Điểm danh", ["thanh_toan"] = "Thanh toán", ["bai_tap_danh_gia"] = "Đánh giá",
         ["lead"] = "Lead", ["don_bao_nghi"] = "Đơn báo nghỉ HS", ["xac_nhan_luong"] = "Xác nhận lương",
@@ -59,5 +77,5 @@ public static class NhanNhatKy
         ["zalo_ma_lien_ket"] = "Mã liên kết Zalo", ["zalo_ma_het_han"] = "Mã Zalo hết hạn", ["phuong_thuc"] = "Phương thức",
     };
 
-    public static readonly Dictionary<string, string> HanhDong = new() { ["tao"] = "Tạo", ["sua"] = "Sửa", ["xoa"] = "Xóa" };
+    public static readonly Dictionary<string, string> HanhDong = new() { ["tao"] = "Tạo", ["sua"] = "Sửa", ["xoa"] = "Xóa", ["khoi_phuc"] = "Khôi phục", ["dang_nhap"] = "Đăng nhập" };
 }

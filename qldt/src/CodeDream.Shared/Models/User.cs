@@ -15,6 +15,16 @@ public static class Roles
     public const string HocSinh = "hoc_sinh";
 }
 
+/// <summary>Giới tính trong hồ sơ người dùng.</summary>
+public static class GioiTinhMa
+{
+    public const string Nam = "nam";
+    public const string Nu = "nu";
+    public const string Khac = "khac";
+
+    public static bool HopLe(string? v) => v is Nam or Nu or Khac;
+}
+
 /// <summary>Trạng thái tài khoản.</summary>
 public static class UserStatus
 {
@@ -35,6 +45,13 @@ public class NguoiDung : Base
     public string MatKhau { get; set; } = "";
 
     public string TrangThai { get; set; } = UserStatus.Active;
+
+    /// <summary>
+    /// Mật khẩu lúc tạo / lần admin cấp lại gần nhất, để admin đưa cho nhân sự (giống MK ban đầu của TK học code).
+    /// Người dùng tự đổi mật khẩu thì xoá (null). Chỉ admin đọc qua /nhan-su/tai-khoan.
+    /// </summary>
+    [JsonIgnore]
+    public string? MatKhauBanDau { get; set; }
 
     public string? MaNhanVien { get; set; }
     public string? PhongBan { get; set; }
@@ -57,10 +74,30 @@ public class NguoiDung : Base
     /// <summary>Bậc quyết định đơn giá lương; chưa có bậc thì dùng LuongMoiBuoi cũ.</summary>
     public Guid? BacGiaoVienId { get; set; }
 
+    // --- Hồ sơ cá nhân & ngân hàng (người dùng tự sửa ở trang Hồ sơ). Không trả ra JSON chung của NguoiDung
+    // (tránh lộ qua danh sách GV, lớp học...); chỉ đọc qua /ho-so (chính mình) và /giao-vien/{id}/ngan-hang (admin).
+    // Ảnh QR nằm ở bảng riêng AnhQrNganHang để không bị nạp kèm mỗi lần đọc NguoiDung. ---
+
+    /// <summary>Xem <see cref="GioiTinhMa"/>.</summary>
+    [JsonIgnore] public string? GioiTinh { get; set; }
+    [JsonIgnore] public string? DiaChi { get; set; }
+    [JsonIgnore] public string? NganHang { get; set; }
+    [JsonIgnore] public string? SoTaiKhoan { get; set; }
+
+    /// <summary>Tên chủ tài khoản, in hoa không dấu như trên thẻ.</summary>
+    [JsonIgnore] public string? ChuTaiKhoan { get; set; }
+
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<VaiTro>? VaiTros { get; set; }
 
     public bool CoVaiTro(string ma) => VaiTros?.Any(vt => vt.Ma == ma) == true;
+}
+
+/// <summary>Ảnh mã QR chuyển khoản của một người dùng (data URL png/jpeg/webp), tách bảng vì có thể nặng ~2 MB.</summary>
+public class AnhQrNganHang : Base
+{
+    public Guid NguoiDungId { get; set; }
+    public string DuLieu { get; set; } = "";
 }
 
 /// <summary>Vai trò &amp; tập quyền dạng "module:action" (SRS mục 6 &amp; 7).</summary>

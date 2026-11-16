@@ -1,6 +1,8 @@
 @inherits LayoutComponentBase
 @implements IDisposable
 @inject IJSRuntime JS
+@* Tạo sớm để đếm chuyển trang ngay từ đầu (nút Quay lại). *@
+@inject LichSuApp LichSu
 
 @if (_dangTai)
 {
@@ -8,93 +10,89 @@
 }
 else if (Auth.User is { } user)
 {
-    <div class="page @(_thuGon ? "sidebar-thu" : "") @(_thuGon && _reChuot ? "sidebar-tam-mo" : "")">
-        <aside class="navbar navbar-vertical navbar-expand-lg"
-               @onmouseenter="() => _reChuot = true" @onmouseleave="() => _reChuot = false">
-            <div class="container-fluid">
-                <button class="navbar-toggler" type="button" aria-label="Mở menu" @onclick="() => _moMenu = !_moMenu">
-                    <span class="navbar-toggler-icon"></span>
+    @* Menu trái kiểu EduCRM: nền tối, nhóm có tiêu đề chữ hoa đóng/mở, nút tròn thu gọn thành dải icon;
+       thông tin người dùng, thông báo, sáng/tối, hồ sơ và đăng xuất nằm ở chân menu (không còn thanh trên). *@
+    <div class="khung-app @(_thuGon ? "thu-gon" : "") @(_thuGon && _reChuot ? "tam-mo" : "") @(_moMenu ? "mo-menu" : "")">
+        <aside class="menu-trai" aria-label="Menu chính" @onmouseenter="() => _reChuot = true" @onmouseleave="() => _reChuot = false">
+            <button type="button" class="menu-nut-thu" aria-label="@(_thuGon ? "Mở rộng menu" : "Thu gọn menu")"
+                    title="@(_thuGon ? "Mở rộng menu" : "Thu gọn menu")" @onclick="DoiThuGon">
+                <Icon Name="chevron" />
+            </button>
+            <div class="menu-dau">
+                <a class="menu-thuong-hieu" href="" title="Code Dream">
+                    <span class="chu-day">Code Dream</span>
+                    <span class="chu-gon">CD</span>
+                </a>
+                <div class="menu-phu-de">Quản lý đào tạo</div>
+                <button type="button" class="menu-nut-icon menu-dong-mobile" aria-label="Đóng menu" @onclick="() => _moMenu = false">
+                    <Icon Name="dong" />
                 </button>
-                <div class="sidebar-dau">
-                    <div class="navbar-brand d-flex align-items-center gap-2 fs-3">
-                        <span class="brand-mark">&lt;/&gt;</span>
-                        <span class="sidebar-chu">Code Dream</span>
-                    </div>
-                    <button type="button" class="btn btn-ghost-secondary btn-icon d-none d-lg-inline-flex sidebar-nut" aria-label="@(_thuGon ? "Mở rộng menu" : "Thu gọn menu")" title="@(_thuGon ? "Mở rộng menu" : "Thu gọn menu")" @onclick="DoiThuGon">
-                        <Icon Name="@(_thuGon ? "mo_rong" : "thu_gon")" />
-                    </button>
-                </div>
-                <div class="navbar-collapse collapse @(_moMenu ? "show" : "")">
-                    <ul class="navbar-nav pt-lg-3">
-                        @foreach (var nhom in Menu)
+            </div>
+
+            <nav class="menu-noi-dung">
+                @foreach (var nhom in Menu)
+                {
+                    var mo = ThuGonHien || !_nhomDong.Contains(nhom.Ten);
+                    <div class="menu-nhom" @key="nhom.Ten">
+                        <button type="button" class="menu-tieu-de" aria-expanded="@(mo ? "true" : "false")" @onclick="() => BamNhom(nhom.Ten)">
+                            <span>@nhom.Ten</span>
+                            <Icon Name="chevron" Class="@(mo ? "xoay-xuong" : "")" />
+                        </button>
+                        @if (mo)
                         {
-                            @if (nhom.Items.Length == 1)
-                            {
-                                var item = nhom.Items[0];
-                                <li class="nav-item @(DangMo(item.Href) ? "active" : "")" @key="item.Href">
-                                    <a class="nav-link" href="@item.Href.TrimStart('/')" title="@(ThuGonHien ? item.Label : null)" @onclick="() => _moMenu = false">
-                                        <span class="nav-link-icon d-md-none d-lg-inline-block"><Icon Name="@item.Icon" /></span>
-                                        <span class="nav-link-title sidebar-chu">@item.Label</span>
-                                    </a>
-                                </li>
-                            }
-                            else
-                            {
-                                var mo = !ThuGonHien && _nhomMo.Contains(nhom.Ten);
-                                var coTrangMo = nhom.Items.Any(i => DangMo(i.Href));
-                                <li class="nav-item @(coTrangMo && !mo ? "active" : "")" @key="nhom.Ten">
-                                    <button type="button" class="nav-link w-100 border-0 bg-transparent menu-nhom" aria-expanded="@(mo ? "true" : "false")" title="@(ThuGonHien ? nhom.Ten : null)" @onclick="() => BamNhom(nhom.Ten)">
-                                        <span class="nav-link-icon d-md-none d-lg-inline-block"><Icon Name="@nhom.Icon" /></span>
-                                        <span class="nav-link-title sidebar-chu">@nhom.Ten</span>
-                                        <Icon Name="chevron" Class="@(mo ? "khoa-mo ms-auto sidebar-chu" : "ms-auto sidebar-chu")" />
-                                    </button>
-                                    @if (mo)
-                                    {
-                                        <ul class="nav flex-column menu-con">
-                                            @foreach (var item in nhom.Items)
-                                            {
-                                                <li class="nav-item @(DangMo(item.Href) ? "active" : "")" @key="item.Href">
-                                                    <a class="nav-link" href="@item.Href.TrimStart('/')" @onclick="() => _moMenu = false">@item.Label</a>
-                                                </li>
-                                            }
-                                        </ul>
-                                    }
-                                </li>
-                            }
+                            <ul class="menu-ds">
+                                @foreach (var item in nhom.Items)
+                                {
+                                    var ngoai = item.Href.StartsWith("http");
+                                    <li @key="item.Href">
+                                        <a class="menu-muc @(DangMo(item.Href) ? "dang-mo" : "")" href="@(ngoai ? item.Href : item.Href.TrimStart('/'))"
+                                           target="@(ngoai ? "_blank" : null)" rel="@(ngoai ? "noopener" : null)"
+                                           title="@(ThuGonHien ? item.Label : null)" @onclick="() => _moMenu = false">
+                                            <Icon Name="@item.Icon" />
+                                            <span class="menu-chu">@item.Label</span>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
                         }
-                    </ul>
+                    </div>
+                }
+            </nav>
+
+            <div class="menu-chan">
+                <div class="menu-nguoi">
+                    <a class="menu-avatar" href="ho-so" title="Hồ sơ của tôi" @onclick="() => _moMenu = false">@VietTat(user.HoTen)</a>
+                    <div class="menu-nguoi-chu">
+                        <a class="menu-ten" href="ho-so" @onclick="() => _moMenu = false">@user.HoTen</a>
+                        <span class="menu-vai-tro">@(user.VaiTros?.FirstOrDefault()?.Ten ?? "Người dùng")</span>
+                    </div>
+                    <ThongBaoChuong TrongMenu="true" />
+                </div>
+                <div class="menu-chan-hang">
+                    <a class="menu-ho-so @(DangMo("/ho-so") ? "dang-mo" : "")" href="ho-so" title="@(_thuGon ? (Auth.LaChiCongPh ? "Hồ sơ" : "Hồ sơ & Ngân hàng") : null)" @onclick="() => _moMenu = false">
+                        <Icon Name="nguoi" />
+                        <span class="menu-chu">@(Auth.LaChiCongPh ? "Hồ sơ" : "Hồ sơ & Ngân hàng")</span>
+                    </a>
+                    <button type="button" class="menu-nut-icon" title="@(_cheDo == "toi" ? "Chế độ sáng" : "Chế độ tối")" aria-label="Đổi sáng/tối" @onclick="DoiCheDo">
+                        <Icon Name="@(_cheDo == "toi" ? "sang" : "toi")" />
+                    </button>
+                    <button type="button" class="menu-nut-icon menu-dang-xuat" title="Đăng xuất" aria-label="Đăng xuất" @onclick="Logout">
+                        <Icon Name="logout" />
+                    </button>
                 </div>
             </div>
         </aside>
+        <div class="menu-nen-mo" @onclick="() => _moMenu = false"></div>
 
-        <div class="page-wrapper">
-            <header class="navbar navbar-expand-md d-print-none">
-                <div class="@KhungNoiDung justify-content-end">
-                    <div class="d-flex align-items-center gap-3">
-                        <button type="button" class="btn btn-ghost-secondary btn-icon" title="@(_cheDo == "toi" ? "Chế độ sáng" : "Chế độ tối")"
-                                aria-label="Đổi sáng/tối" @onclick="DoiCheDo">
-                            <Icon Name="@(_cheDo == "toi" ? "sang" : "toi")" />
-                        </button>
-                        <ThongBaoChuong />
-                        <button type="button" class="btn btn-ghost-secondary d-flex align-items-center gap-2 text-start the-nguoi-dung" title="Đổi mật khẩu" @onclick="() => _moDoiMatKhau = true">
-                            <span class="avatar avatar-sm">@VietTat(user.HoTen)</span>
-                            <span class="lh-sm d-none d-sm-block">
-                                <span class="d-block">@user.HoTen</span>
-                                <span class="d-block small text-secondary">@string.Join(", ", user.VaiTros?.Select(v => v.Ten) ?? [])</span>
-                            </span>
-                        </button>
-                        <button type="button" class="btn btn-ghost-secondary btn-icon" title="Đăng xuất" aria-label="Đăng xuất" @onclick="Logout"><Icon Name="logout" /></button>
-                    </div>
-                </div>
+        <div class="khung-chinh">
+            <header class="thanh-mobile d-print-none">
+                <button type="button" class="menu-nut-icon" aria-label="Mở menu" @onclick="MoMenuDiDong"><Icon Name="menu" /></button>
+                <a class="menu-thuong-hieu" href="">Code Dream</a>
             </header>
             <div class="page-body">
                 <div class="@KhungNoiDung">@Body</div>
             </div>
         </div>
-        @if (_moDoiMatKhau)
-        {
-            <DoiMatKhauModal OnClose="() => _moDoiMatKhau = false" />
-        }
     </div>
 }
 
@@ -126,7 +124,7 @@ else if (Auth.User is { } user)
         ]),
         new("Nhân sự", "nhansu",
         [
-            new("/giao-vien", "Giáo viên", "giaovien", Roles: [Roles.Admin, Roles.QuanLy]),
+            new("/giao-vien", "Nhân sự", "nhansu", Roles: [Roles.Admin, Roles.QuanLy]),
             new("/lich-trong", "Tìm GV trống", "lichtrong", Roles: [Roles.Admin, Roles.QuanLy]),
             new("/phan-bo-quan-ly", "Phân bổ quản lý", "phanbo", Roles: [Roles.Admin, Roles.QuanLy]),
             new("/bac-giao-vien", "Bậc & lương", "luong", Roles: [Roles.Admin]),
@@ -148,22 +146,28 @@ else if (Auth.User is { } user)
             new("/nhat-ky", "Nhật ký thao tác", "nhatky", Roles: [Roles.Admin]),
             new("/luu-tru", "Lưu trữ file", "luutru", Roles: [Roles.Admin]),
             new("/noi-quy", "Nội quy & Quy trình", "noiquy"),
+            new("/gop-y", "Góp ý & đề xuất", "phanhoi"),
         ]),
     ];
 
     private const string KhoaThuGon = "cd_sidebar_thu_gon";
+    private const string KhoaNhomDong = "cd_menu_nhom_dong";
 
     private bool _dangTai = true;
+    /// <summary>Menu trượt ra trên điện thoại/máy tính bảng.</summary>
     private bool _moMenu;
-    private bool _moDoiMatKhau;
+    /// <summary>Thu gọn thành dải icon (máy tính).</summary>
     private bool _thuGon;
-    /// <summary>Đang rê chuột trên menu thu gọn: menu xổ tạm, đè lên nội dung.</summary>
+    /// <summary>Màn hình ≥ 992px. Dưới mức này menu là ngăn trượt, không có chế độ thu gọn dù đã lưu.</summary>
+    private bool _manRong = true;
+    /// <summary>Đang rê chuột trên menu thu gọn: menu xổ tạm, đè lên nội dung (không đẩy trang).</summary>
     private bool _reChuot;
-    private bool ThuGonHien => _thuGon && !_reChuot;
+    private bool ThuGonHien => _thuGon && _manRong && !_reChuot;
 
     /// <summary>Thu gọn menu thì nội dung giãn hết chiều rộng màn hình thay vì giới hạn 1320px.</summary>
     private string KhungNoiDung => _thuGon ? "container-fluid px-lg-4" : "container-xl";
-    private readonly HashSet<string> _nhomMo = [];
+    /// <summary>Các nhóm người dùng đã đóng (mặc định mở hết), lưu trong trình duyệt.</summary>
+    private readonly HashSet<string> _nhomDong = [];
 
     private bool DuocThay(NavItem n) => n.BatTat && !(n.AnVoiNguoiDay && Auth.LaChiNguoiDay) && (
         Auth.LaChiCongPh ? n.Href is "/cong-ph" or "/noi-quy" :
@@ -174,24 +178,33 @@ else if (Auth.User is { } user)
         .Where(g => g.Items.Length > 0)
         .Select(g => g);
 
-    // Tự mở nhóm chứa trang hiện tại; các nhóm người dùng đã mở vẫn giữ nguyên.
+    // Vào trang thuộc nhóm đang đóng (vd. từ một liên kết) thì mở nhóm đó ra để thấy mục đang chọn.
     private void MoNhomHienTai()
     {
-        foreach (var g in Nhom_.Where(g => g.Items.Any(i => DangMo(i.Href)))) _nhomMo.Add(g.Ten);
+        foreach (var g in Nhom_.Where(g => g.Items.Any(i => DangMo(i.Href)))) _nhomDong.Remove(g.Ten);
+    }
+
+    private async Task MoMenuDiDong()
+    {
+        _moMenu = true;
+        try { _manRong = await JS.InvokeAsync<bool>("eval", "matchMedia('(min-width: 992px)').matches"); }
+        catch (JSException) { }
     }
 
     private async Task BamNhom(string ten)
     {
+        try { _manRong = await JS.InvokeAsync<bool>("eval", "matchMedia('(min-width: 992px)').matches"); }
+        catch (JSException) { }
         if (ThuGonHien)
         {
-            // Đang thu gọn (không rê chuột, vd. màn cảm ứng) thì mở rộng menu và xổ nhóm vừa bấm.
-            _nhomMo.Add(ten);
+            // Đang thu gọn thì bấm tiêu đề nhóm (đang ẩn chữ) sẽ mở rộng menu, nhóm đó mở sẵn.
+            _nhomDong.Remove(ten);
             await DoiThuGon();
+            return;
         }
-        else if (!_nhomMo.Remove(ten))
-        {
-            _nhomMo.Add(ten);
-        }
+        if (!_nhomDong.Remove(ten)) _nhomDong.Add(ten);
+        try { await JS.InvokeVoidAsync("localStorage.setItem", KhoaNhomDong, string.Join("|", _nhomDong)); }
+        catch (JSException) { }
     }
 
     // Chế độ màu: "toi" (mặc định) | "sang".
@@ -231,6 +244,10 @@ else if (Auth.User is { } user)
         try
         {
             if (await JS.InvokeAsync<string?>("localStorage.getItem", KhoaThuGon) == "1") _thuGon = true;
+            _manRong = await JS.InvokeAsync<bool>("eval", "matchMedia('(min-width: 992px)').matches");
+            if (await JS.InvokeAsync<string?>("localStorage.getItem", KhoaNhomDong) is { Length: > 0 } dong)
+                foreach (var ten in dong.Split('|')) _nhomDong.Add(ten);
+            MoNhomHienTai();
             _cheDo = await (await JsGiaoDien()).InvokeAsync<string>("doc") == "sang" ? "sang" : "toi";
             StateHasChanged();
         }
@@ -261,6 +278,7 @@ else if (Auth.User is { } user)
 
     private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
     {
+        _moMenu = false;
         MoNhomHienTai();
         InvokeAsync(StateHasChanged);
     }

@@ -16,8 +16,74 @@ public class KhoaHoc : Base
     /// <summary>Màu hiển thị các buổi của khóa trên lịch, dạng #RRGGBB.</summary>
     public string? Mau { get; set; }
 
+    // --- Thông tin cho tư vấn tuyển sinh (web bài test đầu vào gợi ý khoá theo tuổi + điểm test) ---
+
+    /// <summary>Tuổi nhỏ nhất phù hợp; null = không giới hạn.</summary>
+    public int? TuoiMin { get; set; }
+
+    /// <summary>Tuổi lớn nhất phù hợp; null = không giới hạn.</summary>
+    public int? TuoiMax { get; set; }
+
+    /// <summary>Khoá nên học xong trước khoá này.</summary>
+    public Guid? KhoaTienQuyetId { get; set; }
+
+    /// <summary>Điểm bài test đầu vào tối thiểu (thang 100); null = không yêu cầu.</summary>
+    public int? DiemTestToiThieu { get; set; }
+
+    /// <summary>
+    /// Khung chương trình (syllabus): các module, mỗi module gồm các buổi. null = chưa thiết kế.
+    /// Không trả kèm KhoaHoc (nó lồng trong lớp/buổi ở nhiều API, kể cả cổng phụ huynh); đọc riêng qua
+    /// GET /khoa-hoc/{id}/khung-chuong-trinh. Danh sách khoá chỉ kèm tóm tắt SoBuoiKhung/TongGioKhung.
+    /// </summary>
+    [JsonIgnore]
+    public List<ModuleKhung>? KhungChuongTrinh { get; set; }
+
+    /// <summary>Tóm tắt khung chương trình (chỉ API khoá học điền); null = không kèm/chưa thiết kế.</summary>
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? SoBuoiKhung { get; set; }
+
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public decimal? TongGioKhung { get; set; }
+
+    /// <summary>Gắn tóm tắt khung chương trình trước khi trả ra API khoá học.</summary>
+    public KhoaHoc KemTomTatKhung()
+    {
+        // Có module (kể cả chưa có buổi) là đã bắt đầu thiết kế.
+        if (KhungChuongTrinh is { Count: > 0 } ds)
+        {
+            SoBuoiKhung = ds.Sum(m => m.Buoi.Count);
+            TongGioKhung = ds.Sum(m => m.Buoi.Sum(b => b.SoGio));
+        }
+        return this;
+    }
+
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<LopHoc>? LopHocs { get; set; }
+}
+
+/// <summary>Một module (chương) trong khung chương trình của khoá; số giờ = tổng giờ các buổi.</summary>
+public class ModuleKhung
+{
+    public string Ten { get; set; } = "";
+    /// <summary>Kết quả đạt được (outcome), vd sản phẩm cuối module.</summary>
+    public string? KetQua { get; set; }
+    /// <summary>Thư mục tài liệu của module (link).</summary>
+    public string? TaiLieu { get; set; }
+    public List<BuoiKhung> Buoi { get; set; } = [];
+}
+
+/// <summary>Một buổi trong module của khung chương trình.</summary>
+public class BuoiKhung
+{
+    public string Ten { get; set; } = "";
+    public string? KetQua { get; set; }
+    public decimal SoGio { get; set; } = 2;
+    /// <summary>Loại bài học, vd "Lý thuyết + Thực hành", "Dự án", "Kiểm tra".</summary>
+    public string? LoaiBai { get; set; }
+    /// <summary>Link tài liệu/giáo án của buổi.</summary>
+    public string? TaiLieu { get; set; }
 }
 
 /// <summary>Cơ sở (chi nhánh) của trung tâm.</summary>
@@ -160,6 +226,20 @@ public class LopHoc : Base
     public DateTimeOffset? NgayKetThuc { get; set; }
     public string TrangThai { get; set; } = LopStatus.SapMo;
     public List<KhungLich>? Lich { get; set; }
+
+    /// <summary>Lớp học thử: nằm ở tab riêng, sinh tối đa <see cref="SoBuoiHocThu"/> buổi; chuyển sang chính thức thì giữ các buổi đã học.</summary>
+    public bool LaHocThu { get; set; }
+
+    /// <summary>Số buổi học thử tối đa (null = mặc định 2).</summary>
+    public int? SoBuoiHocThu { get; set; }
+
+    /// <summary>Lúc bấm "Đóng lớp" (cũng là mốc xoá mềm các buổi bị bỏ khi đóng), để "Mở lại lớp" khôi phục đúng.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DateTimeOffset? DongLopLuc { get; set; }
+
+    /// <summary>Ngày kết thúc trước khi đóng lớp (đóng lớp ghi đè thành ngày đóng).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DateTimeOffset? NgayKetThucTruocDong { get; set; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<BuoiHoc>? BuoiHocs { get; set; }

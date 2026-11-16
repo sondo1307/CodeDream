@@ -37,9 +37,11 @@ public class GhiDanhService(AppDb db)
         await db.Luu(ApiException.BadRequest);
 
         // Học viên đã ghi danh chính thức → chuyển trạng thái sang đang học.
-        var now = Vn.Now;
-        await db.HocViens.Where(h => h.Id == hvId && h.TrangThai == HocVienStatus.TiemNang)
-            .ExecuteUpdateAsync(s => s.SetProperty(h => h.TrangThai, HocVienStatus.DangHoc).SetProperty(h => h.UpdatedAt, now));
+        if (await db.HocViens.FirstOrDefaultAsync(h => h.Id == hvId && h.TrangThai == HocVienStatus.TiemNang) is { } hv)
+        {
+            hv.TrangThai = HocVienStatus.DangHoc;
+            await db.SaveChangesAsync();
+        }
 
         return await LayTheoId(gd.Id);
     }

@@ -97,6 +97,14 @@ public static class AuthFilters
             return await next(ctx);
         });
 
+    /// <summary>Đặt tên nghiệp vụ cho thao tác (hiện ở Nhật ký thao tác, gộp mọi thay đổi kèm theo dưới tên này).</summary>
+    public static TBuilder ThaoTac<TBuilder>(this TBuilder b, string ten) where TBuilder : IEndpointConventionBuilder =>
+        b.AddEndpointFilter(async (ctx, next) =>
+        {
+            CodeDream.Api.Data.NhatKy.DatTenThaoTac(ctx.HttpContext, ten);
+            return await next(ctx);
+        });
+
     /// <summary>Chặn phụ huynh/học sinh truy cập các endpoint nội bộ.</summary>
     public static TBuilder RequireNhanVien<TBuilder>(this TBuilder b) where TBuilder : IEndpointConventionBuilder =>
         b.AddEndpointFilter(async (ctx, next) =>

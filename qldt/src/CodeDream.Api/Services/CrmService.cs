@@ -104,7 +104,7 @@ public class CrmService(AppDb db)
         var hv = new HocVien
         {
             HoTen = lead.Ten, SoDienThoai = lead.SoDienThoai ?? "", NgaySinh = input.NgaySinh,
-            GioiTinh = "", Truong = input.Truong ?? "", Email = "", TaiKhoanOj = "",
+            GioiTinh = "", Truong = input.Truong ?? "", Email = "",
             GhiChu = input.GhiChu ?? "", TrangThai = HocVienStatus.TiemNang,
         };
         db.HocViens.Add(hv);

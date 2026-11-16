@@ -19,6 +19,7 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
 {
     public DbSet<VaiTro> VaiTros => Set<VaiTro>();
     public DbSet<NguoiDung> NguoiDungs => Set<NguoiDung>();
+    public DbSet<AnhQrNganHang> AnhQrNganHangs => Set<AnhQrNganHang>();
     public DbSet<HocVien> HocViens => Set<HocVien>();
     public DbSet<PhuHuynh> PhuHuynhs => Set<PhuHuynh>();
     public DbSet<KhoaHoc> KhoaHocs => Set<KhoaHoc>();
@@ -39,6 +40,8 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
     public DbSet<LoiGiamSat> LoiGiamSats => Set<LoiGiamSat>();
     public DbSet<DonXinNghiGv> DonXinNghiGvs => Set<DonXinNghiGv>();
     public DbSet<DanhGiaBuoi> DanhGiaBuois => Set<DanhGiaBuoi>();
+    public DbSet<DanhGiaCuoiKhoa> DanhGiaCuoiKhoas => Set<DanhGiaCuoiKhoa>();
+    public DbSet<GopY> GopYs => Set<GopY>();
     public DbSet<CauHinh> CauHinhs => Set<CauHinh>();
     public DbSet<PhanHoiLuongLichSu> PhanHoiLuongLichSus => Set<PhanHoiLuongLichSu>();
     public DbSet<DonXinNghiGvBuoi> DonXinNghiGvBuois => Set<DonXinNghiGvBuoi>();
@@ -72,6 +75,7 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.SoDienThoai).HasMaxLength(20);
             e.Property(x => x.Email).HasMaxLength(150);
             e.Property(x => x.MatKhau).HasMaxLength(255);
+            e.Property(x => x.MatKhauBanDau).HasMaxLength(100);
             e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(UserStatus.Active);
             e.Property(x => x.LuongMoiBuoi).HasColumnType("numeric(12,2)").HasDefaultValue(0m);
             e.Property(x => x.MaNhanVien).HasMaxLength(20);
@@ -79,6 +83,11 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.ChucVu).HasMaxLength(100);
             e.Property(x => x.NoiCongTac).HasMaxLength(255);
             e.Property(x => x.BangCap).HasColumnType("text");
+            e.Property(x => x.GioiTinh).HasMaxLength(10);
+            e.Property(x => x.DiaChi).HasMaxLength(255);
+            e.Property(x => x.NganHang).HasMaxLength(100);
+            e.Property(x => x.SoTaiKhoan).HasMaxLength(30);
+            e.Property(x => x.ChuTaiKhoan).HasMaxLength(100);
             e.Property(x => x.LopMucTieu).HasMaxLength(255);
             e.Property(x => x.TongGioTichLuy).HasColumnType("numeric(10,2)");
             e.HasIndex(x => x.MaNhanVien);
@@ -98,7 +107,6 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.Truong).HasMaxLength(200);
             e.Property(x => x.SoDienThoai).HasMaxLength(20);
             e.Property(x => x.Email).HasMaxLength(150);
-            e.Property(x => x.TaiKhoanOj).HasMaxLength(100);
             e.Property(x => x.TaiKhoanHocCode).HasMaxLength(150);
             e.Property(x => x.MatKhauHocCode).HasMaxLength(20);
             e.Property(x => x.GhiChu).HasColumnType("text");
@@ -140,7 +148,10 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.HocPhi).HasColumnType("numeric(12,2)").HasDefaultValue(0m);
             e.Property(x => x.MoTa).HasColumnType("text");
             e.Property(x => x.KichHoat).HasDefaultValue(true);
+            e.Property(x => x.KhungChuongTrinh).HasColumnType("jsonb")
+                .HasConversion(JsonConverter<List<ModuleKhung>>(), JsonComparer<List<ModuleKhung>>());
             e.HasIndex(x => x.Ten);
+            e.HasOne<KhoaHoc>().WithMany().HasForeignKey(x => x.KhoaTienQuyetId).OnDelete(DeleteBehavior.SetNull);
         });
 
         Entity<LopHoc>(m, "lop_hoc", e =>
@@ -263,6 +274,13 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(LeadStatus.Moi);
             e.Property(x => x.GhiChu).HasColumnType("text");
             e.Property(x => x.QuanTam).HasMaxLength(200);
+            e.Property(x => x.TenPhuHuynh).HasMaxLength(150);
+            e.Property(x => x.DiaChi).HasMaxLength(300);
+            e.Property(x => x.TrinhDo).HasColumnType("text");
+            e.Property(x => x.KetQuaTest).HasColumnType("jsonb");
+            e.Property(x => x.MaPhienTest).HasMaxLength(64);
+            e.HasIndex(x => x.MaPhienTest).IsUnique();
+            e.HasOne<KhoaHoc>().WithMany().HasForeignKey(x => x.KhoaGoiYId).OnDelete(DeleteBehavior.SetNull);
             e.HasIndex(x => x.Ten);
             e.HasIndex(x => x.SoDienThoai);
             e.HasIndex(x => x.Nguon);
@@ -282,6 +300,13 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.HasIndex(x => x.Loai);
             e.HasIndex(x => x.TrangThai);
             e.HasOne(x => x.NguoiNhan).WithMany().HasForeignKey(x => x.NguoiNhanId);
+        });
+
+        Entity<AnhQrNganHang>(m, "anh_qr_ngan_hang", e =>
+        {
+            e.Property(x => x.DuLieu).HasColumnType("text");
+            e.HasIndex(x => x.NguoiDungId).IsUnique();
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiDungId).OnDelete(DeleteBehavior.Cascade);
         });
 
         Entity<ThietBi>(m, "thiet_bi", e =>
@@ -338,6 +363,10 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
         {
             e.Property(x => x.TenNguoi).HasMaxLength(150);
             e.Property(x => x.HanhDong).HasMaxLength(10);
+            e.Property(x => x.TenThaoTac).HasMaxLength(150);
+            e.Property(x => x.Stt).UseIdentityByDefaultColumn();
+            e.HasIndex(x => x.MaThaoTac);
+            e.HasIndex(x => x.Stt);
             e.Property(x => x.Bang).HasMaxLength(60);
             e.Property(x => x.TenDoiTuong).HasMaxLength(255);
             e.Property(x => x.ThayDoi).HasColumnType("jsonb");
@@ -412,6 +441,31 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiDungId);
         });
 
+        Entity<DanhGiaCuoiKhoa>(m, "danh_gia_cuoi_khoa", e =>
+        {
+            e.Property(x => x.KetQua).HasMaxLength(20);
+            e.Property(x => x.Diem).HasColumnType("numeric(4,2)");
+            e.Property(x => x.NhanXet).HasColumnType("text");
+            e.Property(x => x.DeXuat).HasColumnType("text");
+            e.HasIndex(x => new { x.LopHocId, x.HocVienId }).IsUnique();
+            e.HasOne<LopHoc>().WithMany().HasForeignKey(x => x.LopHocId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<HocVien>().WithMany().HasForeignKey(x => x.HocVienId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        Entity<GopY>(m, "gop_y", e =>
+        {
+            e.Property(x => x.TenNguoiGui).HasMaxLength(150);
+            e.Property(x => x.Loai).HasMaxLength(20);
+            e.Property(x => x.TieuDe).HasMaxLength(200);
+            e.Property(x => x.NoiDung).HasColumnType("text");
+            e.Property(x => x.TrangLienQuan).HasMaxLength(300);
+            e.Property(x => x.TrangThai).HasMaxLength(20);
+            e.Property(x => x.PhanHoi).HasColumnType("text");
+            e.Property(x => x.TenNguoiXuLy).HasMaxLength(150);
+            e.HasIndex(x => x.NguoiGuiId);
+            e.HasIndex(x => x.TrangThai);
+        });
+
         Entity<DanhGiaBuoi>(m, "danh_gia_buoi", e =>
         {
             foreach (var p in new[] { "BtvnBuoiTruoc", "DanhGiaBuoiHoc", "NoiDungBuoiHoc", "Btvn", "NoiDungBuoiToi", "GhiChuCskh" })
@@ -480,6 +534,16 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             sb.Append(char.ToLowerInvariant(name[i]));
         }
         return sb.ToString();
+    }
+
+    /// <summary>
+    /// Thêm một dòng nhật ký tự tay (cùng mã thao tác của request) cho thay đổi không đi qua change tracker
+    /// (SQL thô, cập nhật có điều kiện) hoặc sự kiện như đăng nhập. Lưu cùng lần SaveChanges kế tiếp.
+    /// </summary>
+    public void ThemNhatKy(string hanhDong, string bang, Guid doiTuongId, string? tenDoiTuong,
+        System.Text.Json.Nodes.JsonObject? thayDoi = null, NguoiDung? nguoi = null)
+    {
+        if (NhatKy.TaoDong(http?.HttpContext, nguoi, hanhDong, bang, doiTuongId, tenDoiTuong, thayDoi) is { } dong) NhatKyThaoTacs.Add(dong);
     }
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)

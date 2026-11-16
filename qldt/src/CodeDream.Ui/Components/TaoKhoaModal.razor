@@ -26,6 +26,7 @@
             <div class="col-12">
                 <Textarea Label="Mô tả" Rows="3" @bind-Value="_f.MoTa" />
             </div>
+            <KhoaHocTuVanFields Model="_tv" />
             @if (!string.IsNullOrEmpty(_loi))
             {
                 <div class="col-12"><ErrorText Text="@_loi" /></div>
@@ -40,6 +41,7 @@
     [Parameter] public EventCallback OnDone { get; set; }
 
     private TaoKhoaHocInput _f = Moi();
+    private ThongTinTuVanKhoa _tv = new();
     private string _loi = "";
     private bool _luu;
 
@@ -47,12 +49,19 @@
 
     private async Task Submit()
     {
+        // Ô số nhập sai thì báo rõ, không lặng lẽ coi là "không giới hạn".
+        if (_tv.Loi() is { } loiSo) { _loi = loiSo; return; }
         _loi = "";
         _luu = true;
         try
         {
+            _f.TuoiMin = ThongTinTuVanKhoa.So(_tv.TuoiMin);
+            _f.TuoiMax = ThongTinTuVanKhoa.So(_tv.TuoiMax);
+            _f.KhoaTienQuyetId = ThongTinTuVanKhoa.Id(_tv.KhoaTienQuyetId);
+            _f.DiemTestToiThieu = ThongTinTuVanKhoa.So(_tv.DiemTestToiThieu);
             await Api.Post("/khoa-hoc", _f);
             _f = Moi();
+            _tv = new();
             await OnClose.InvokeAsync();
             _ = OnDone.InvokeAsync();
         }

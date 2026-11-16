@@ -27,10 +27,6 @@
                     </div>
                 }
             </div>
-            <label class="d-block mb-3">
-                <span class="form-label">Nội dung đã dạy</span>
-                <textarea class="form-control" rows="2" @bind="_noiDung" @bind:event="oninput"></textarea>
-            </label>
             <p class="small text-secondary mb-0">Học viên vắng sẽ tự động gửi thông báo cho phụ huynh.</p>
         }
         @if (_loi != "")
@@ -49,7 +45,6 @@
     private static readonly string[] Trang = ["co_mat", "tre", "vang", "co_phep"];
 
     private Dictionary<Guid, string> _trangThai = [];
-    private string _noiDung = "";
     private string _loi = "";
     private bool _luu;
 
@@ -60,7 +55,6 @@
 
     protected override async Task OnInitializedAsync()
     {
-        _noiDung = Buoi.NoiDung ?? "";
         var ds = await Api.DsHoacNull<DiemDanh>($"/buoi-hoc/{Buoi.Id}/diem-danh");
         if (ds is null) return;
         var m = new Dictionary<Guid, string>();
@@ -75,7 +69,7 @@
         try
         {
             var items = HocSinhs.Select(g => new { hoc_vien_id = g.HocVienId, trang_thai = TrangThaiCua(g) }).ToList();
-            await Api.Post($"/buoi-hoc/{Buoi.Id}/diem-danh", new { items, noi_dung = _noiDung });
+            await Api.Post($"/buoi-hoc/{Buoi.Id}/diem-danh", new { items });
             await OnClose.InvokeAsync();
             await OnDone.InvokeAsync();
         }

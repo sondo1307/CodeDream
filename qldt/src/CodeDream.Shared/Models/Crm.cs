@@ -19,6 +19,9 @@ public static class NguonLead
     public const string Ads = "ads";
     public const string ThuCong = "thu_cong";
     public const string Referral = "referral";
+
+    /// <summary>Web bài test đầu vào / chatbot tư vấn tuyển sinh.</summary>
+    public const string WebTest = "web_test";
 }
 
 /// <summary>Khách tiềm năng (SRS mục 6, module CRM).</summary>
@@ -45,6 +48,29 @@ public class Lead : Base
     /// <summary>Nếu lead được giới thiệu (referral) bởi phụ huynh/học viên hiện hữu.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Guid? NguoiGioiThieuId { get; set; }
+
+    // --- Từ web tư vấn tuyển sinh (bài test đầu vào) ---
+
+    /// <summary>Tên phụ huynh; Ten là tên học viên.</summary>
+    public string? TenPhuHuynh { get; set; }
+
+    public int? Tuoi { get; set; }
+    public string? DiaChi { get; set; }
+
+    /// <summary>Trình độ tự khai: ngôn ngữ đã biết, đã học ở đâu...</summary>
+    public string? TrinhDo { get; set; }
+
+    /// <summary>Điểm bài test đầu vào (thang 100); null = chưa làm/bỏ qua.</summary>
+    public int? DiemTest { get; set; }
+
+    /// <summary>Chi tiết bài test (jsonb): điểm từng phần, từng câu, code đã nộp.</summary>
+    public string? KetQuaTest { get; set; }
+
+    /// <summary>Khoá web gợi ý theo tuổi + điểm test.</summary>
+    public Guid? KhoaGoiYId { get; set; }
+
+    /// <summary>Mã phiên làm bài bên web tuyển sinh, chống gửi trùng.</summary>
+    public string? MaPhienTest { get; set; }
 }
 
 /// <summary>Loại &amp; trạng thái thông báo (SRS FR-PH-05).</summary>

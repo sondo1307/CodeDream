@@ -42,9 +42,7 @@ public class BacGiaoVienService(AppDb db)
     {
         var b = await db.BacGiaoViens.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
         await using var tx = await db.Database.BeginTransactionAsync();
-        var now = Vn.Now;
-        await db.NguoiDungs.Where(u => u.BacGiaoVienId == id)
-            .ExecuteUpdateAsync(s => s.SetProperty(u => u.BacGiaoVienId, (Guid?)null).SetProperty(u => u.UpdatedAt, now));
+        foreach (var u in await db.NguoiDungs.Where(u => u.BacGiaoVienId == id).ToListAsync()) u.BacGiaoVienId = null;
         db.BacGiaoViens.Remove(b);
         await db.Luu(_ => ApiException.ServerError("Không xóa được"));
         await tx.CommitAsync();
