@@ -22,6 +22,21 @@ public sealed class KhoaQldt
 }
 
 /// <summary>
+/// Khoá bí mật chung với web tư vấn tuyển sinh (CodeDream.TuyenSinh đặt cùng giá trị ở ô HocCode:KhoaTichHop).
+/// Web tuyển sinh gửi code bài test đầu vào sang đây để chấm. Để trống = tắt.
+/// </summary>
+public sealed class KhoaTuyenSinh
+{
+    public string KhoaTichHop { get; set; } = "";
+
+    /// <summary>
+    /// Cho chấm bài test khi máy chưa có hộp cách ly Docker (code chạy thẳng trên máy chủ). CHỈ bật khi thử trên máy cá nhân:
+    /// bài test là trang công khai, người lạ nộp code được.
+    /// </summary>
+    public bool ChoChamKhongCachLy { get; set; }
+}
+
+/// <summary>
 /// File api-keys.json để điền API key và model bằng tay (không commit lên git).
 /// Chỉ điền key cho MỘT bên; bên nào có key thì Robo dùng bên đó, với 3 nấc model của bên đó.
 /// </summary>
@@ -32,6 +47,7 @@ public sealed class ApiKeyFile
     public KeyVaModel Gemini { get; set; } = MacDinh("gemini");
     public KeyVaModel Claude { get; set; } = MacDinh("claude");
     public KhoaQldt Qldt { get; set; } = new();
+    public KhoaTuyenSinh TuyenSinh { get; set; } = new();
 
     /// <summary>Model mặc định theo nấc. Gemini Pro không có trong gói miễn phí: khi đó nấc Mạnh tự lùi về nấc Vừa.</summary>
     public static KeyVaModel MacDinh(string nhaCungCap) => nhaCungCap.ToLowerInvariant() switch
@@ -96,6 +112,12 @@ public sealed class ApiKeyFile
         }
         if (node["Qldt"] is JsonObject q) moi.Qldt.KhoaTichHop = q["KhoaTichHop"]?.GetValue<string>() ?? "";
         else canGhiLai = true; // thêm ô khoá QLĐT để người dùng thấy
+        if (node["TuyenSinh"] is JsonObject ts)
+        {
+            moi.TuyenSinh.KhoaTichHop = ts["KhoaTichHop"]?.GetValue<string>() ?? "";
+            moi.TuyenSinh.ChoChamKhongCachLy = ts["ChoChamKhongCachLy"]?.GetValue<bool>() ?? false;
+        }
+        else canGhiLai = true;
         return canGhiLai ? Ghi(duongDan, moi) : moi;
     }
 

@@ -62,11 +62,12 @@ if (args.FirstOrDefault() == "kiem-thu")
     return await KiemThuRunner.ChayAsync(app.Services, builder.Environment.ContentRootPath, gioiHan, theoLo: args.Contains("--lo"), giayNghi);
 }
 
-// Chỉ cho chính máy chủ và các máy trong mạng riêng Tailscale vào (học sinh ở xa vào qua Tailscale).
+// Chỉ cho chính máy chủ, các máy trong mạng riêng Tailscale (học sinh ở xa) và — nếu bật ChoCungWifi — máy cùng Wi‑Fi vào.
+var choCungWifi = app.Configuration.GetValue("TruyCap:ChoCungWifi", false);
 if (app.Configuration.GetValue("TruyCap:ChiTailscale", true))
     app.Use(async (ctx, next) =>
     {
-        if (!CodeDream.HocCode.LienKet.LocMang.DuocVao(ctx.Connection.RemoteIpAddress))
+        if (!CodeDream.HocCode.LienKet.LocMang.DuocVao(ctx.Connection.RemoteIpAddress, choCungWifi))
         {
             ctx.Response.StatusCode = 403;
             ctx.Response.ContentType = "text/plain; charset=utf-8";
@@ -93,7 +94,8 @@ app.UseAuthentication();
 // Phải đăng nhập (tài khoản QLĐT) mới xem được bài và dùng Robo. Chưa đăng nhập:
 // trang HTML chuyển sang trang đăng nhập, API trả 401. Chỉ để mở trang đăng nhập và file giao diện chung.
 string[] khongCanDangNhap = ["/dang-nhap.html", "/app.css", "/app.js", "/favicon.ico",
-    "/api/dang-nhap", "/api/dang-xuat", "/api/toi", "/api/qldt/kiem-tra"];
+    "/api/dang-nhap", "/api/dang-xuat", "/api/toi", "/api/qldt/kiem-tra",
+    "/api/tich-hop/tuyen-sinh/cham"]; // máy chủ web tuyển sinh gọi, tự kiểm khoá bên trong
 app.Use(async (ctx, next) =>
 {
     var duong = ctx.Request.Path.Value ?? "/";
@@ -234,6 +236,39 @@ api.MapPost("/nop", async (YeuCauNop yc, HttpContext ctx, ChamBai cham, BoChayCo
     catch (InvalidOperationException e) { return Results.Json(new { loi = e.Message }, statusCode: 503); }
 });
 
+// Web tư vấn tuyển sinh (máy chủ gọi máy chủ) gửi code bài test đầu vào kèm bộ test của nó để chấm.
+// Khoá bằng header X-Tich-Hop-Key = ô TuyenSinh.KhoaTichHop trong api-keys.json. Trang test là công khai nên
+// chỉ chấm khi có hộp cách ly Docker, trừ khi bật TuyenSinh.ChoChamKhongCachLy để thử trên máy cá nhân.
+api.MapPost("/tich-hop/tuyen-sinh/cham", async (YeuCauChamTuyenSinh yc, HttpContext ctx, BoChayCode b, ApiKeyFile keys) =>
+{
+    var khoa = keys.TuyenSinh.KhoaTichHop;
+    if (string.IsNullOrWhiteSpace(khoa))
+        return Results.Json(new { loi = "Chưa bật tích hợp web tuyển sinh (TuyenSinh.KhoaTichHop trong api-keys.json)." }, statusCode: 503);
+    var gui = ctx.Request.Headers["X-Tich-Hop-Key"].ToString();
+    if (!System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+            System.Text.Encoding.UTF8.GetBytes(gui), System.Text.Encoding.UTF8.GetBytes(khoa)))
+        return Results.Json(new { loi = "Sai khoá tích hợp." }, statusCode: 401);
+    if (yc.NgonNgu is not ("python" or "cpp")) return Results.BadRequest(new { loi = "Bài test chỉ nhận Python hoặc C++." });
+    if (!b.CoCachLy && !keys.TuyenSinh.ChoChamKhongCachLy)
+        return Results.Json(new { loi = "Máy chấm chưa bật hộp cách ly Docker." }, statusCode: 503);
+    if (yc.Tests is not { Count: > 0 and <= 30 }) return Results.BadRequest(new { loi = "Cần 1–30 test." });
+    try
+    {
+        var kq = await b.ChayAsync(yc.NgonNgu, yc.Code, yc.Tests.Select(t => t.DauVao).ToList(), ctx.RequestAborted,
+            choPhepTrinhDuyet: true, toiDaTest: 30, batBuocCachLy: !keys.TuyenSinh.ChoChamKhongCachLy);
+        var ds = yc.Tests.Select((t, i) =>
+        {
+            var r = i < kq.Count ? kq[i] : kq.Count == 1 && kq[0].LoaiLoi == "CE" ? kq[0] : new KetQuaChay("", "RE", "Không chạy được.", 0);
+            var loai = r.LoaiLoi ?? (ChamBai.Khop(r.DauRa, t.MongDoi, yc.SoSanh ?? "token") ? "AC" : "WA");
+            static string? Cat(string? s) => s is null || s.Length <= 500 ? s : s[..500] + "...";
+            return new { loai, thoiGianMs = r.ThoiGianMs, dauRa = Cat(r.DauRa), loi = Cat(r.ThongBaoLoi) };
+        }).ToList();
+        return Results.Ok(new { tests = ds, soDung = ds.Count(t => t.loai == "AC"), tong = ds.Count });
+    }
+    catch (ArgumentException e) { return Results.BadRequest(new { loi = e.Message }); }
+    catch (InvalidOperationException e) { return Results.Json(new { loi = e.Message }, statusCode: 503); }
+});
+
 app.Run();
 return 0;
 
@@ -241,3 +276,5 @@ public partial class Program;
 
 record YeuCauChay(string NgonNgu, string Code, List<string> DauVao);
 record YeuCauNop(string BaiId, string NgonNgu, string Code);
+record TestTuyenSinh(string DauVao, string MongDoi);
+record YeuCauChamTuyenSinh(string NgonNgu, string Code, List<TestTuyenSinh> Tests, string? SoSanh);

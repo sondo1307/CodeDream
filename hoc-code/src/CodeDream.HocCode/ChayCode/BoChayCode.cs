@@ -72,8 +72,9 @@ public sealed class BoChayCode
     /// <param name="choPhepTrinhDuyet">
     /// Chấm bài có test ẩn: ngôn ngữ thường chạy trên trình duyệt (Python) cũng chạy ở máy chủ nếu có cấu hình <c>Chay</c>.
     /// </param>
+    /// <param name="batBuocCachLy">Chỉ chạy trong Docker: không có hộp cách ly thì từ chối (không chạy thẳng trên máy).</param>
     public async Task<IReadOnlyList<KetQuaChay>> ChayAsync(string ngonNgu, string code, IReadOnlyList<string> dauVao, CancellationToken ct,
-        bool choPhepTrinhDuyet = false, int toiDaTest = 20)
+        bool choPhepTrinhDuyet = false, int toiDaTest = 20, bool batBuocCachLy = false)
     {
         if (!_ngonNgu.TryGetValue(ngonNgu, out var nn)) throw new ArgumentException($"Không hỗ trợ ngôn ngữ '{ngonNgu}'.");
         // SQL chạy trong MySQL với tài khoản tạm chỉ thấy đúng một CSDL (không đụng máy chủ).
@@ -83,7 +84,9 @@ public sealed class BoChayCode
             if (dauVao.Count > toiDaTest) throw new ArgumentException("Quá nhiều test.");
             return _sql is null ? throw new InvalidOperationException("Máy chủ chưa bật SQL.") : await _sql.ChayAsync(code, dauVao, ct, choPhepAn: choPhepTrinhDuyet);
         }
+        // Đọc CoCachLy đúng một lần và kiểm ngay tại đây (tránh Docker vừa dừng giữa lúc nơi gọi kiểm và lúc chạy).
         var docker = CoCachLy;
+        if (batBuocCachLy && !docker) throw new InvalidOperationException("Máy chấm chưa bật hộp cách ly Docker.");
         if (nn.Opt.CheDo == "trinh-duyet")
         {
             if (!choPhepTrinhDuyet || nn.Opt.Chay.Count == 0) throw new ArgumentException($"{nn.Opt.Ten} chạy trên trình duyệt.");

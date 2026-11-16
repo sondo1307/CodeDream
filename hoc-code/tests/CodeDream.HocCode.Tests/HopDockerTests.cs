@@ -151,4 +151,16 @@ public class LocMangTests
     [InlineData("fd7a:115c:a1e1::1", false)]
     public void ChiChoMayChuVaTailscale(string ip, bool duoc) =>
         Assert.Equal(duoc, CodeDream.HocCode.LienKet.LocMang.DuocVao(System.Net.IPAddress.Parse(ip)));
+
+    [Theory]
+    [InlineData("192.168.50.12", true)]       // cùng Wi‑Fi
+    [InlineData("10.0.0.5", true)]
+    [InlineData("172.20.1.1", true)]
+    [InlineData("::ffff:192.168.1.3", true)]
+    [InlineData("100.90.1.1", true)]          // Tailscale vẫn vào được
+    [InlineData("172.32.0.1", false)]         // ngoài dải nội bộ
+    [InlineData("8.8.8.8", false)]
+    [InlineData("14.191.167.116", false)]
+    public void ChoCungWifi(string ip, bool duoc) =>
+        Assert.Equal(duoc, CodeDream.HocCode.LienKet.LocMang.DuocVao(System.Net.IPAddress.Parse(ip), choCungWifi: true));
 }
