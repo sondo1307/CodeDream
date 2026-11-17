@@ -403,10 +403,16 @@ themTin("robo", markdown(laBaiSql ? "Chào em! Em xem **Cơ sở dữ liệu** t
 // "Gợi ý" phải sửa code hoặc chờ GIAY_CHO giây mới lên bậc tiếp (server cũng kiểm tra lại).
 const GIAY_CHO = 20;
 let lanGoiYCuoi = 0, codeLucGoiY = null;
+// Số lần "Phân tích lỗi sai" còn lại ở bài này: {conLai, tong}; tong = 0 là không giới hạn. Máy chủ lưu và tự chặn.
+let luotPhanTich = null;
+layJson(`/api/tro-giang/luot-phan-tich?baiId=${encodeURIComponent(bai.id)}`).then(l => { luotPhanTich = l; capNhatNutHoi(); }).catch(() => { });
 function capNhatNutHoi() {
   const daChay = ketQuaCham !== "chưa chạy";
-  $("nut-phan-tich").disabled = !daChay;
-  $("nut-phan-tich").title = daChay ? "Robo đọc code của em và chỉ ra chỗ sai" : "Em bấm ▶ Chạy hoặc ☁ Nộp bài trước đã nhé";
+  const hetLuot = luotPhanTich?.tong > 0 && luotPhanTich.conLai === 0;
+  $("nut-phan-tich").disabled = !daChay || hetLuot;
+  $("nut-phan-tich").textContent = luotPhanTich?.tong > 0 ? `Phân tích lỗi sai ${luotPhanTich.conLai}/${luotPhanTich.tong}` : "Phân tích lỗi sai";
+  $("nut-phan-tich").title = hetLuot ? "Em đã dùng hết lượt phân tích cho bài này"
+    : daChay ? "Robo đọc code của em và chỉ ra chỗ sai" : "Em bấm ▶ Chạy hoặc ☁ Nộp bài trước đã nhé";
   const conLai = Math.ceil(GIAY_CHO - (Date.now() - lanGoiYCuoi) / 1000);
   const daSua = codeLucGoiY === null || editor.getValue() !== codeLucGoiY;
   const cho = !daSua && conLai > 0;
@@ -418,37 +424,110 @@ setInterval(capNhatNutHoi, 1000);
 capNhatNutHoi();
 
 let dangHoi = false;
+
+// Câu chữ cho từng bước máy chủ báo về trong lúc chờ (chưa có nội dung: phải kiểm tra lộ đáp án xong mới hiện).
+const TEN_BUOC = {
+  "nghi": () => "Robo đang suy nghĩ…",
+  "viet": n => `Robo đang viết… ${n} chữ`,
+  "kiem-tra": () => "Robo đang đọc lại câu trả lời…",
+  "viet-lai": () => "Robo đang viết lại cho dễ hiểu hơn…",
+};
+const giay = ms => (ms / 1000).toLocaleString("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " giây";
+const giayNgan = ms => (ms / 1000).toLocaleString("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "s";
+/** Dòng thời gian ở cuối câu của Robo: tổng, kèm nghĩ / viết / kiểm tra nếu có. */
+function dongThoiGian(tg) {
+  if (!tg) return "";
+  const chiTiet = [];
+  if (tg.nghiMs != null) chiTiet.push(`nghĩ ${giayNgan(tg.nghiMs)}`);
+  if (tg.vietMs != null) chiTiet.push(`viết ${giayNgan(tg.vietMs)}`);
+  if (tg.kiemTraMs != null) chiTiet.push(`kiểm tra ${giayNgan(tg.kiemTraMs)}`);
+  return `<span class="thoi-gian" title="Thời gian từ lúc máy chủ nhận câu hỏi tới khi có câu trả lời">⏱ ${giay(tg.tongMs)}${chiTiet.length ? " · " + chiTiet.join(" · ") : ""}</span>`;
+}
+
+/** Gửi câu hỏi, đọc từng dòng JSON máy chủ trả về; gọi baoBuoc với mỗi bước, trả về câu trả lời cuối. */
+async function hoiTrucTiep(duLieu, signal, baoBuoc) {
+  const res = await fetch("/api/tro-giang/hoi-truc-tiep", {
+    signal, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(duLieu),
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw Object.assign(new Error(body.loi || `Lỗi ${res.status}`), { status: res.status, body });
+  }
+  const doc = res.body.getReader(), giaiMa = new TextDecoder();
+  let dem = "";
+  while (true) {
+    const { value, done } = await doc.read();
+    if (value) dem += giaiMa.decode(value, { stream: true });
+    let i;
+    while ((i = dem.indexOf("\n")) >= 0) {
+      const dong = dem.slice(0, i).trim();
+      dem = dem.slice(i + 1);
+      if (!dong) continue;
+      const m = JSON.parse(dong);
+      if (m.loai === "buoc") baoBuoc(m);
+      else if (m.loai === "xong") return m.traLoi;
+      else if (m.loai === "loi") throw Object.assign(new Error(m.loi), { status: m.ma });
+    }
+    if (done) throw new Error("Mất kết nối với máy chủ, em bấm hỏi lại nhé.");
+  }
+}
+
+/** Vẽ một câu của Robo (câu vừa trả lời, hoặc câu đã lưu khi mở lại bài). */
+function veTraLoi(tl, phanTich, cauHoi) {
+  const nhan = tl.nhaCungCap === "he-thong" ? [] : [phanTich ? "phân tích code" : `gợi ý bậc ${tl.bac}`];
+  if (tl.soanSan && tl.nhaCungCap === "soan-san") nhan.push("gợi ý soạn sẵn");
+  if (tl.tuBoNho) nhan.push("trả lời đã lưu");
+  if (tl.cheDoThu && !tl.soanSan) nhan.push("chế độ thử");
+  const tin = themTin(tl.chuyenGiaoVien ? "he-thong" : "robo",
+    markdown(tl.noiDung) + (nhan.length ? `<span class="nhan">${nhan.join(" · ")}</span>` : "") + dongThoiGian(tl.thoiGian));
+  if (!tl.chuyenGiaoVien) goiYCuaRobo.push(tl.noiDung);
+  else {
+    const nut = Object.assign(document.createElement("button"), { className: "nut nho", textContent: "Gửi câu này cho thầy cô" });
+    nut.onclick = () => moHoiThayCo(cauHoi);
+    tin.append(document.createElement("br"), nut);
+  }
+}
+
+// Mở lại bài: hiện lại các tin với Robo đã lưu trên máy chủ (sau lời chào).
+async function taiLichSuChat() {
+  let ds;
+  try { ds = await layJson(`/api/tro-giang/lich-su?baiId=${encodeURIComponent(bai.id)}`); } catch { return; }
+  let cauTruoc = "";
+  for (const t of ds) {
+    if (t.laHocSinh) { cauTruoc = t.noiDung; themTin("hs", escapeHtml(t.noiDung)); continue; }
+    const h = t.hien ?? {};
+    veTraLoi({ ...h, noiDung: t.noiDung }, h.phanTich, cauTruoc);
+  }
+}
+
 async function hoi(cauHoi, goiYThem = false, tuNutNhanh = false, phanTich = false) {
   if (dangHoi) return;
   dangHoi = true;
   themTin("hs", escapeHtml(cauHoi));
   const cho = themTin("robo dang-nghi", "Robo đang suy nghĩ…");
+  // Trạng thái chờ: bước máy chủ báo + số giây đã chờ (đếm ở trình duyệt).
+  const batDau = Date.now();
+  let chuBuoc = TEN_BUOC.nghi();
+  const veCho = () => { cho.textContent = `${chuBuoc} ${Math.floor((Date.now() - batDau) / 1000)}s`; };
+  veCho();
+  const demGiay = setInterval(veCho, 1000);
   // Máy chủ tự dừng sau 40 giây; đây là chốt chặn phía trình duyệt nếu mạng hoặc máy chủ treo.
   const huy = new AbortController();
   const henHuy = setTimeout(() => huy.abort(), 60_000);
   try {
-    const tl = await layJson("/api/tro-giang/hoi", {
-      signal: huy.signal,
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ baiId: bai.id, ngonNgu, code: editor.getValue(), ketQuaCham, thongBaoLoi, cauHoi, goiYThem, tuNutNhanh, phanTich }),
-    });
+    const tl = await hoiTrucTiep(
+      { baiId: bai.id, ngonNgu, code: editor.getValue(), ketQuaCham, thongBaoLoi, cauHoi, goiYThem, tuNutNhanh, phanTich },
+      huy.signal,
+      b => { chuBuoc = (TEN_BUOC[b.buoc] ?? TEN_BUOC.nghi)(b.soChu); veCho(); });
     cho.remove();
+    if (phanTich && tl.tongPhanTich) { luotPhanTich = { conLai: tl.conLaiPhanTich, tong: tl.tongPhanTich }; capNhatNutHoi(); }
     if (goiYThem && tl.nhaCungCap === "soan-san") { lanGoiYCuoi = Date.now(); codeLucGoiY = editor.getValue(); capNhatNutHoi(); }
-    const nhan = tl.nhaCungCap === "he-thong" ? [] : [phanTich ? "phân tích code" : `gợi ý bậc ${tl.bac}`];
-    if (tl.soanSan && tl.nhaCungCap === "soan-san") nhan.push("gợi ý soạn sẵn");
-    if (tl.tuBoNho) nhan.push("trả lời đã lưu");
-    if (tl.cheDoThu && !tl.soanSan) nhan.push("chế độ thử");
-    const tin = themTin(tl.chuyenGiaoVien ? "he-thong" : "robo", markdown(tl.noiDung) + (nhan.length ? `<span class="nhan">${nhan.join(" · ")}</span>` : ""));
-    if (!tl.chuyenGiaoVien) goiYCuaRobo.push(tl.noiDung);
-    else {
-      const nut = Object.assign(document.createElement("button"), { className: "nut nho", textContent: "Gửi câu này cho thầy cô" });
-      nut.onclick = () => moHoiThayCo(cauHoi);
-      tin.append(document.createElement("br"), nut);
-    }
+    veTraLoi(tl, phanTich, cauHoi);
   } catch (e) {
     cho.remove();
     themTin("he-thong", escapeHtml(e.name === "AbortError" ? "Robo trả lời lâu quá, em bấm hỏi lại nhé." : e.message));
   } finally {
+    clearInterval(demGiay);
     clearTimeout(henHuy);
     dangHoi = false;
   }
@@ -467,6 +546,7 @@ $("form-hoi").onsubmit = e => {
 // ---------- Hỏi thầy cô ----------
 // Câu hỏi gửi thầy cô của lớp em (lấy từ QLĐT), kèm code, kết quả chấm và các gợi ý Robo đã đưa.
 const goiYCuaRobo = [];
+taiLichSuChat();
 const vungTc = $("thay-co");
 const toi = await layToi();
 let cheDoTc = "ds", cauDangXem = null, henGio = null;

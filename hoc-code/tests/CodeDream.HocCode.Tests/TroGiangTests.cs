@@ -37,6 +37,21 @@ sealed class RegistryGia(IModelProvider traLoi, IModelProvider kiemTra) : IProvi
     public bool CoKey(string ten) => true;
 }
 
+/// <summary>Model giả gọi kiểu streaming: chờ <paramref name="msNghi"/> rồi viết câu trả lời theo từng từ.</summary>
+sealed class ModelStreamGia(string traLoi, int msNghi = 30) : IModelProvider, IStreamProvider
+{
+    public string Ten => "gia";
+    public bool LaCheDoThu => false;
+    public Task<KetQuaModel> GoiAsync(YeuCauModel yc, CancellationToken ct = default) =>
+        Task.FromResult(new KetQuaModel(traLoi, 100, 20, 80));
+    public async Task<KetQuaModel> GoiStreamAsync(YeuCauModel yc, Action<string> nhanDoan, CancellationToken ct = default)
+    {
+        await Task.Delay(msNghi, ct);
+        foreach (var tu in traLoi.Split(' ')) { nhanDoan(tu + " "); await Task.Delay(5, ct); }
+        return new KetQuaModel(traLoi, 100, 20, 80);
+    }
+}
+
 public class TroGiangServiceTests
 {
     static readonly BaiHoc Bai = new(
@@ -75,6 +90,141 @@ public class TroGiangServiceTests
 
     const string KhongLo = """{"lo_loi_giai": false, "ly_do": "ok"}""";
     const string Lo = """{"lo_loi_giai": true, "ly_do": "có lời giải"}""";
+
+    [Fact]
+    public async Task Streaming_BaoBuocVaGhiThoiGianNghiVietKiemTra()
+    {
+        var m = new ModelStreamGia("Em thử chạy với n bằng 1 rồi so với kết quả mong đợi xem khác ở đâu nhé?", msNghi: 50);
+        var svc = new TroGiangService(new RegistryGia(m, m), Options.Create(new TroGiangOptions
+            { NhaCungCap = "gia", ModelRe = "re", ModelVua = "m1", ModelManh = "manh", BoQuaKiemTraCauNganKhongCode = false }),
+            new BaiHocStore([Bai]), new GoiYSoanSanStore([]), new PhienStore(Gio), new ThongKeToken(), NullLogger<TroGiangService>.Instance);
+        // Model kiểm tra cũng là model giả này: trả chữ không phải JSON → coi là lộ → viết lại → chuyển giáo viên. Chỉ cần xem các bước.
+        var buoc = new List<BuocTraLoi>();
+        var tl = await svc.HoiAsync(Hoi(), "hv-stream", null, baoBuoc: buoc.Add);
+
+        Assert.Equal("nghi", buoc[0].Buoc);
+        Assert.Contains(buoc, b => b.Buoc == "viet" && b.SoChu > 0);
+        Assert.Contains(buoc, b => b.Buoc == "kiem-tra");
+        Assert.Contains(buoc, b => b.Buoc == "viet-lai");
+        Assert.NotNull(tl.ThoiGian);
+        Assert.True(tl.ThoiGian!.NghiMs >= 2 * 40, $"nghĩ {tl.ThoiGian.NghiMs}ms");  // 2 lượt, mỗi lượt nghĩ ~50ms
+        Assert.True(tl.ThoiGian.VietMs > 0);
+        Assert.NotNull(tl.ThoiGian.KiemTraMs);
+        Assert.True(tl.ThoiGian.TongMs >= tl.ThoiGian.NghiMs + tl.ThoiGian.VietMs);
+    }
+
+    [Fact]
+    public async Task KhongStreaming_ChiCoThoiGianTong()
+    {
+        var (svc, _, _) = Tao(["Em thử với n = 1 xem in ra gì?"], []);
+        var tl = await svc.HoiAsync(Hoi(), "hv-tg", null);
+        Assert.NotNull(tl.ThoiGian);
+        Assert.Null(tl.ThoiGian!.NghiMs);
+        Assert.Null(tl.ThoiGian.VietMs);
+        Assert.Null(tl.ThoiGian.KiemTraMs); // câu ngắn không code: không gọi model kiểm tra
+    }
+
+    static YeuCauHoi PhanTich(string code, string ketQua = "WA test 1: đầu vào 5, mong đợi \"15\", nhận \"10\"") =>
+        new("tong", "python", code, ketQua, null, "Robo phân tích giúp em lỗi sai trong code này với", false, PhanTich: true);
+
+    [Fact]
+    public async Task PhanTich_CungCodeCungKetQua_KhongGoiModelLan2()
+    {
+        var (svc, traLoi, _) = Tao(["Em xem lại vòng lặp dòng 2 nhé?", "KHÔNG ĐƯỢC GỌI"], []);
+        var lan1 = await svc.HoiAsync(PhanTich("n = int(input())\nprint(n)"), "hv-pt1", null);
+        var lan2 = await svc.HoiAsync(PhanTich("n = int(input())\nprint(n)"), "hv-pt1", null);
+        Assert.Single(traLoi.DaNhan);
+        Assert.True(lan2.TuBoNho);
+        Assert.StartsWith(TroGiangService.NhacCodeChuaDoi, lan2.NoiDung);
+        Assert.EndsWith(lan1.NoiDung, lan2.NoiDung);
+    }
+
+    [Fact]
+    public async Task PhanTich_CodeKhacNhungKetQuaY_Het_KhongGoiModel()
+    {
+        var (svc, traLoi, _) = Tao(["Em xem lại vòng lặp dòng 2 nhé?", "KHÔNG ĐƯỢC GỌI"], []);
+        await svc.HoiAsync(PhanTich("n = int(input())\nprint(n)"), "hv-pt2", null);
+        var lan2 = await svc.HoiAsync(PhanTich("n = int(input())\nprint(n)  # sửa thử"), "hv-pt2", null);
+        Assert.Single(traLoi.DaNhan);
+        Assert.StartsWith(TroGiangService.NhacKetQuaChuaDoi, lan2.NoiDung);
+    }
+
+    [Fact]
+    public async Task PhanTich_ToiDa3LanMoiBai_NhacLaiKhongTinh()
+    {
+        var (svc, traLoi, _) = Tao(["P1?", "P2?", "P3?", "KHÔNG ĐƯỢC GỌI"], [], o => o.SoLanPhanTichMoiBai = 3);
+        YeuCauHoi Lan(int nhan) => PhanTich($"print({nhan})", $"WA test 1: đầu vào 5, mong đợi \"15\", nhận \"{nhan}\"");
+        Assert.Equal(2, (await svc.HoiAsync(Lan(1), "hv-gh", null)).ConLaiPhanTich);
+        Assert.Equal(2, (await svc.HoiAsync(Lan(1), "hv-gh", null)).ConLaiPhanTich); // nhắc lại phân tích cũ: không tính
+        Assert.Equal(1, (await svc.HoiAsync(Lan(2), "hv-gh", null)).ConLaiPhanTich);
+        Assert.Equal(0, (await svc.HoiAsync(Lan(3), "hv-gh", null)).ConLaiPhanTich);
+        var het = await svc.HoiAsync(Lan(4), "hv-gh", null);
+        Assert.Equal(3, traLoi.DaNhan.Count);
+        Assert.Contains("hết 3 lần", het.NoiDung);
+        Assert.Equal(0, het.ConLaiPhanTich);
+        Assert.StartsWith(TroGiangService.NhacCodeChuaDoi, (await svc.HoiAsync(Lan(3), "hv-gh", null)).NoiDung); // hết lượt vẫn xem lại được
+        Assert.Equal(2, (await svc.HoiAsync(Lan(1), "hv-khac", null)).ConLaiPhanTich); // học viên khác: lượt riêng
+    }
+
+    [Fact]
+    public async Task Phien_LuuXuongFile_KhoiDongLaiVanCon()
+    {
+        var thuMuc = Path.Combine(Path.GetTempPath(), "phien-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            TroGiangService TaoSvc(ModelGia m) => new(new RegistryGia(m, m),
+                Options.Create(new TroGiangOptions { NhaCungCap = "gia", ModelRe = "re", ModelVua = "m1", ModelManh = "manh", SoCauMoiNgayMoiHocVien = 3, SoLanPhanTichMoiBai = 3 }),
+                new BaiHocStore([Bai]), new GoiYSoanSanStore([]), new PhienStore(Gio, thuMuc), new ThongKeToken(), NullLogger<TroGiangService>.Instance);
+
+            var a = TaoSvc(new ModelGia("Phân tích 1?", "Trả lời 2?"));
+            await a.HoiAsync(PhanTich("print(1)"), "hv-file", null);
+            await a.HoiAsync(Hoi("Em vẫn chưa hiểu", code: "print(1)") with { KetQuaCham = "WA test 1: đầu vào 5, mong đợi \"15\", nhận \"10\"" }, "hv-file", null);
+
+            // "Khởi động lại": store và service mới, cùng thư mục.
+            var m2 = new ModelGia("Trả lời 3?", "KHÔNG ĐƯỢC GỌI");
+            var b = TaoSvc(m2);
+            Assert.Equal((2, 3), b.LuotPhanTich("hv-file", "tong"));
+            var daHien = b.LichSuChat("hv-file", "tong");
+            Assert.Equal(4, daHien.Count);
+            Assert.Equal("Phân tích 1?", daHien[1].NoiDung);
+            Assert.True(daHien[1].Hien!.PhanTich);
+
+            // Phân tích cũ vẫn nhớ: kết quả y hệt thì không gọi model.
+            Assert.StartsWith(TroGiangService.NhacCodeChuaDoi, (await b.HoiAsync(PhanTich("print(1)"), "hv-file", null)).NoiDung);
+            Assert.Empty(m2.DaNhan);
+
+            // Hội thoại cũ được gửi kèm cho model; hạn mức 3 câu/ngày tính cả 2 câu trước khi khởi động lại.
+            await b.HoiAsync(Hoi("Câu nữa", code: "print(1)") with { KetQuaCham = "WA test 1: đầu vào 5, mong đợi \"15\", nhận \"10\"" }, "hv-file", null);
+            Assert.Contains(m2.DaNhan[0].TinNhan, t => t.NoiDung == "Trả lời 2?");
+            await Assert.ThrowsAsync<HetHanMucException>(() =>
+                b.HoiAsync(Hoi("Câu thứ tư", code: "print(1)") with { KetQuaCham = "WA test 1: đầu vào 5, mong đợi \"15\", nhận \"10\"" }, "hv-file", null));
+        }
+        finally { Directory.Delete(thuMuc, true); }
+    }
+
+    [Fact]
+    public void PhienStore_MaHocVienLa_TenFileAnToan()
+    {
+        var thuMuc = Path.Combine(Path.GetTempPath(), "phien-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var s = new PhienStore(Gio, thuMuc);
+            s.ConHanMuc("hv|../la lung", 10);
+            Assert.All(Directory.GetFiles(thuMuc), f => Assert.Equal(thuMuc, Path.GetDirectoryName(f)));
+            Assert.Single(Directory.GetFiles(thuMuc));
+        }
+        finally { Directory.Delete(thuMuc, true); }
+    }
+
+    [Fact]
+    public async Task PhanTich_KetQuaKhac_GoiModelMoi()
+    {
+        var (svc, traLoi, _) = Tao(["Phân tích 1?", "Phân tích 2?"], []);
+        await svc.HoiAsync(PhanTich("n = int(input())\nprint(n)"), "hv-pt3", null);
+        var lan2 = await svc.HoiAsync(PhanTich("n = int(input())\nprint(n + 1)", "WA test 1: đầu vào 5, mong đợi \"15\", nhận \"6\""), "hv-pt3", null);
+        Assert.Equal(2, traLoi.DaNhan.Count);
+        Assert.Equal("Phân tích 2?", lan2.NoiDung);
+    }
 
     [Fact]
     public async Task Bac1_KhongCode_BoQuaLuotKiemTra()

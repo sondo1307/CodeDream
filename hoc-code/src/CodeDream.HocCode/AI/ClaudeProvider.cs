@@ -11,7 +11,7 @@ namespace CodeDream.HocCode.AI;
 /// Claude qua SDK chính thức. Hướng dẫn và đề bài được đánh dấu cache rõ ràng.
 /// Có thêm gửi theo lô (Message Batches, rẻ hơn 50%) cho bộ kiểm thử.
 /// </summary>
-public sealed class ClaudeProvider(string ten, NhaCungCapOptions opt, KeyPool keys) : IModelProvider, IBatchProvider
+public sealed class ClaudeProvider(string ten, NhaCungCapOptions opt, KeyPool keys) : IModelProvider, IBatchProvider, IStreamProvider
 {
     readonly ConcurrentDictionary<string, AnthropicClient> _clients = new();
 
@@ -23,18 +23,50 @@ public sealed class ClaudeProvider(string ten, NhaCungCapOptions opt, KeyPool ke
     public Task<KetQuaModel> GoiAsync(YeuCauModel yc, CancellationToken ct = default) =>
         keys.ThuLanLuotAsync(async key =>
         {
-            var p = new MessageCreateParams
-            {
-                Model = yc.Model,
-                MaxTokens = yc.MaxTokens,
-                System = TaoSystem(yc),
-                Messages = TaoMessages(yc),
-                OutputConfig = TaoOutputConfig(yc),
-                // Tự cache cả phần hội thoại đang dài ra (lượt 2, 3... đọc lại lịch sử từ cache).
-                CacheControl = new CacheControlEphemeral(),
-            };
+            var p = TaoParams(yc);
             return DocKetQua(await GoiCoBatLoi(() => Client(key).Messages.Create(p, ct)));
         }, TimeSpan.FromSeconds(opt.GiayNghiKhiLoi), yc.Model);
+
+    /// <summary>Gọi kiểu streaming: báo từng đoạn chữ (phần suy nghĩ không báo), cuối cùng trả cả câu và số token.</summary>
+    public Task<KetQuaModel> GoiStreamAsync(YeuCauModel yc, Action<string> nhanDoan, CancellationToken ct = default) =>
+        keys.ThuLanLuotAsync(key => GoiCoBatLoi(async () =>
+        {
+            var sb = new System.Text.StringBuilder();
+            long vao = 0, ra = 0, docCache = 0, ghiCache = 0;
+            bool tuChoi = false;
+            await foreach (var ev in Client(key).Messages.CreateStreaming(TaoParams(yc), ct))
+            {
+                if (ev.TryPickStart(out var bd))
+                {
+                    vao = bd.Message.Usage.InputTokens;
+                    docCache = bd.Message.Usage.CacheReadInputTokens ?? 0;
+                    ghiCache = bd.Message.Usage.CacheCreationInputTokens ?? 0;
+                }
+                else if (ev.TryPickContentBlockDelta(out var d) && d.Delta.TryPickText(out var t) && t.Text.Length > 0)
+                {
+                    sb.Append(t.Text);
+                    nhanDoan(t.Text);
+                }
+                else if (ev.TryPickDelta(out var md))
+                {
+                    ra = md.Usage.OutputTokens;
+                    if (md.Delta.StopReason == "refusal") tuChoi = true;
+                }
+            }
+            return new KetQuaModel(sb.ToString().Trim(), (int)(vao + docCache + ghiCache), (int)ra, (int)docCache,
+                BiTuChoi: tuChoi);
+        }), TimeSpan.FromSeconds(opt.GiayNghiKhiLoi), yc.Model);
+
+    static MessageCreateParams TaoParams(YeuCauModel yc) => new()
+    {
+        Model = yc.Model,
+        MaxTokens = yc.MaxTokens,
+        System = TaoSystem(yc),
+        Messages = TaoMessages(yc),
+        OutputConfig = TaoOutputConfig(yc),
+        // Tự cache cả phần hội thoại đang dài ra (lượt 2, 3... đọc lại lịch sử từ cache).
+        CacheControl = new CacheControlEphemeral(),
+    };
 
     public Task<IReadOnlyList<KetQuaModel>> GoiTheoLoAsync(IReadOnlyList<YeuCauModel> ds, Action<string>? baoTienDo, CancellationToken ct = default) =>
         keys.ThuLanLuotAsync<IReadOnlyList<KetQuaModel>>(async key =>

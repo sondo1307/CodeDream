@@ -9,7 +9,7 @@ namespace CodeDream.HocCode.AI;
 /// Gemini API (generateContent). Gemini tự cache phần đầu prompt giống nhau giữa các request
 /// (implicit caching), nên hướng dẫn và đề bài luôn đặt trước, phần thay đổi đặt sau.
 /// </summary>
-public sealed class GeminiProvider(string ten, HttpClient http, NhaCungCapOptions opt, KeyPool keys) : IModelProvider
+public sealed class GeminiProvider(string ten, HttpClient http, NhaCungCapOptions opt, KeyPool keys) : IModelProvider, IStreamProvider
 {
     public string Ten => ten;
     public bool LaCheDoThu => false;
@@ -21,6 +21,9 @@ public sealed class GeminiProvider(string ten, HttpClient http, NhaCungCapOption
 
     public Task<KetQuaModel> GoiAsync(YeuCauModel yc, CancellationToken ct = default) =>
         keys.ThuLanLuotAsync(key => GoiVoiKeyAsync(yc, key, ct), TimeSpan.FromSeconds(opt.GiayNghiKhiLoi), yc.Model);
+
+    public Task<KetQuaModel> GoiStreamAsync(YeuCauModel yc, Action<string> nhanDoan, CancellationToken ct = default) =>
+        keys.ThuLanLuotAsync(key => GoiVoiKeyAsync(yc, key, ct, nhanDoan), TimeSpan.FromSeconds(opt.GiayNghiKhiLoi), yc.Model);
 
     internal static JsonObject TaoBody(YeuCauModel yc, bool guiThinking = true)
     {
@@ -57,17 +60,20 @@ public sealed class GeminiProvider(string ten, HttpClient http, NhaCungCapOption
         };
     }
 
-    async Task<KetQuaModel> GoiVoiKeyAsync(YeuCauModel yc, string key, CancellationToken ct)
+    async Task<KetQuaModel> GoiVoiKeyAsync(YeuCauModel yc, string key, CancellationToken ct, Action<string>? nhanDoan = null)
     {
         var guiThinking = yc.Effort is not null && !_khongNhanThinking.ContainsKey(yc.Model);
-        using var req = new HttpRequestMessage(HttpMethod.Post, $"{BaseUrl}/models/{yc.Model}:generateContent")
+        var url = nhanDoan is null
+            ? $"{BaseUrl}/models/{yc.Model}:generateContent"
+            : $"{BaseUrl}/models/{yc.Model}:streamGenerateContent?alt=sse";
+        using var req = new HttpRequestMessage(HttpMethod.Post, url)
         {
             Content = new StringContent(TaoBody(yc, guiThinking).ToJsonString(), Encoding.UTF8, "application/json"),
         };
         req.Headers.Add("x-goog-api-key", key);
 
         HttpResponseMessage res;
-        try { res = await http.SendAsync(req, ct); }
+        try { res = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct); }
         catch (HttpRequestException e) { throw new ModelException("Không kết nối được Gemini.", false, e, tamThoi: true); }
         catch (TaskCanceledException e) when (!ct.IsCancellationRequested)
         {
@@ -76,15 +82,60 @@ public sealed class GeminiProvider(string ten, HttpClient http, NhaCungCapOption
 
         using (res)
         {
-            var text = await res.Content.ReadAsStringAsync(ct);
-            if (res.StatusCode == HttpStatusCode.BadRequest && guiThinking && text.Contains("thinking", StringComparison.OrdinalIgnoreCase))
+            if (!res.IsSuccessStatusCode || nhanDoan is null)
             {
-                _khongNhanThinking[yc.Model] = true;
-                return await GoiVoiKeyAsync(yc, key, ct);
+                var text = await res.Content.ReadAsStringAsync(ct);
+                if (res.StatusCode == HttpStatusCode.BadRequest && guiThinking && text.Contains("thinking", StringComparison.OrdinalIgnoreCase))
+                {
+                    _khongNhanThinking[yc.Model] = true;
+                    return await GoiVoiKeyAsync(yc, key, ct, nhanDoan);
+                }
+                if (!res.IsSuccessStatusCode) throw LoiTuHttp("Gemini", res.StatusCode, text);
+                return DocKetQua(text);
             }
-            if (!res.IsSuccessStatusCode) throw LoiTuHttp("Gemini", res.StatusCode, text);
-            return DocKetQua(text);
+            try { return await DocStreamAsync(res, nhanDoan, ct); }
+            catch (Exception e) when (e is HttpRequestException or IOException)
+            {
+                throw new ModelException("Gemini: mất kết nối giữa chừng.", false, e, tamThoi: true);
+            }
+            catch (TaskCanceledException e) when (!ct.IsCancellationRequested)
+            {
+                throw new ModelException($"{yc.Model} không trả lời kịp (hết giờ chờ), có thể đang quá tải.", false, e, tamThoi: true, thuLaiDuoc: false);
+            }
         }
+    }
+
+    /// <summary>Đọc luồng SSE của streamGenerateContent: mỗi dòng "data: {...}" là một phần câu trả lời.</summary>
+    static async Task<KetQuaModel> DocStreamAsync(HttpResponseMessage res, Action<string> nhanDoan, CancellationToken ct)
+    {
+        using var doc = new StreamReader(await res.Content.ReadAsStreamAsync(ct), Encoding.UTF8);
+        var sb = new StringBuilder();
+        string? lyDo = null;
+        JsonNode? u = null;
+        bool biChan = false;
+        while (await doc.ReadLineAsync(ct) is { } dong)
+        {
+            if (!dong.StartsWith("data:", StringComparison.Ordinal)) continue;
+            var root = JsonNode.Parse(dong.AsSpan(5).Trim().ToString());
+            if (root is null) continue;
+            if (root["promptFeedback"]?["blockReason"] is not null) biChan = true;
+            var cand = root["candidates"]?[0];
+            lyDo = cand?["finishReason"]?.GetValue<string>() ?? lyDo;
+            foreach (var p in cand?["content"]?["parts"]?.AsArray() ?? [])
+            {
+                if (p?["thought"]?.GetValue<bool>() == true) continue;
+                if (p?["text"]?.GetValue<string>() is { Length: > 0 } t) { sb.Append(t); nhanDoan(t); }
+            }
+            u = root["usageMetadata"] ?? u; // số token cộng dồn, phần cuối là đủ
+        }
+        if (biChan) return new KetQuaModel("", 0, 0, 0, BiTuChoi: true);
+        int Doc(string k) => u?[k]?.GetValue<int>() ?? 0;
+        return new KetQuaModel(
+            sb.ToString().Trim(),
+            TokenVao: Doc("promptTokenCount"),
+            TokenRa: Doc("candidatesTokenCount") + Doc("thoughtsTokenCount"),
+            TokenDocCache: Doc("cachedContentTokenCount"),
+            BiTuChoi: lyDo is "SAFETY" or "PROHIBITED_CONTENT" or "BLOCKLIST");
     }
 
     internal static KetQuaModel DocKetQua(string json)

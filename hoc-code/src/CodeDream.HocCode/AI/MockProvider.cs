@@ -7,8 +7,21 @@ namespace CodeDream.HocCode.AI;
 /// Model giả để chạy thử giao diện và luồng xử lý khi chưa có API key. Không gọi mạng.
 /// Hỏi "viết hộ" sẽ cố tình trả code để kiểm tra lớp chặn đáp án.
 /// </summary>
-public sealed partial class MockProvider(string ten = "mock") : IModelProvider
+public sealed partial class MockProvider(string ten = "mock") : IModelProvider, IStreamProvider
 {
+    /// <summary>Giả lập streaming để thử giao diện: "nghĩ" một chút rồi viết từng chữ.</summary>
+    public async Task<KetQuaModel> GoiStreamAsync(YeuCauModel yc, Action<string> nhanDoan, CancellationToken ct = default)
+    {
+        var kq = await GoiAsync(yc, ct);
+        await Task.Delay(700, ct);
+        foreach (var tu in Regex.Split(kq.NoiDung, @"(?<=\s)"))
+        {
+            await Task.Delay(40, ct);
+            nhanDoan(tu);
+        }
+        return kq;
+    }
+
     public string Ten => ten;
     public bool LaCheDoThu => true;
 

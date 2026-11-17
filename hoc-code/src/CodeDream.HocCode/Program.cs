@@ -22,7 +22,7 @@ builder.Services.AddSingleton<IPostConfigureOptions<TroGiangOptions>, ChonNhaCun
 builder.Services.AddSingleton(_ => BaiHocStore.TuThuMuc(Path.Combine(builder.Environment.ContentRootPath, "Data"),
     args.FirstOrDefault() == "kiem-thu" ? Path.Combine(builder.Environment.ContentRootPath, "KiemThu", "bai-kiem-thu.json") : null));
 builder.Services.AddSingleton(_ => GoiYSoanSanStore.TuFile(Path.Combine(builder.Environment.ContentRootPath, "Data", "goi-y-chung.json")));
-builder.Services.AddSingleton<PhienStore>();
+builder.Services.AddSingleton(sp => new PhienStore(sp.GetRequiredService<TimeProvider>(), Path.Combine(builder.Environment.ContentRootPath, "du-lieu", "phien")));
 builder.Services.AddSingleton<ThongKeToken>();
 builder.Services.AddSingleton<TroGiangService>();
 builder.Services.Configure<ChayCodeOptions>(builder.Configuration.GetSection("ChayCode"));
@@ -161,6 +161,62 @@ api.MapPost("/tro-giang/hoi", async (YeuCauHoi yc, HttpContext ctx, TroGiangServ
         log.LogWarning(e, "Lỗi gọi model");
         return Results.Json(new { loi = "Robo đang bận một chút, em thử lại sau ít phút nhé.", chiTiet = e.Message }, statusCode: 503);
     }
+});
+
+// Như /tro-giang/hoi nhưng trả từng dòng JSON (NDJSON) trong lúc chờ: {"loai":"buoc",...} báo Robo đang nghĩ / viết bao nhiêu chữ /
+// kiểm tra; dòng cuối {"loai":"xong","traLoi":{...}} hoặc {"loai":"loi","loi":"...","ma":429}.
+// Không gửi nội dung câu trả lời trước khi kiểm tra lộ đáp án xong.
+api.MapPost("/tro-giang/hoi-truc-tiep", async (YeuCauHoi yc, HttpContext ctx, TroGiangService svc, ILogger<Program> log) =>
+{
+    var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies["hv"] ?? ctx.Items["hv"] as string ?? "an-danh";
+    ctx.Response.ContentType = "application/x-ndjson; charset=utf-8";
+    ctx.Response.Headers.CacheControl = "no-cache";
+    ctx.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpResponseBodyFeature>()?.DisableBuffering();
+    var json = ctx.RequestServices.GetRequiredService<IOptions<Microsoft.AspNetCore.Http.Json.JsonOptions>>().Value.SerializerOptions;
+
+    // Service báo bước theo kiểu đồng bộ; một vòng riêng ghi ra response theo thứ tự.
+    var hang = System.Threading.Channels.Channel.CreateUnbounded<object>(new() { SingleReader = true });
+    var ghi = Task.Run(async () =>
+    {
+        await foreach (var o in hang.Reader.ReadAllAsync())
+        {
+            await ctx.Response.WriteAsync(System.Text.Json.JsonSerializer.Serialize(o, json) + "\n", ctx.RequestAborted);
+            await ctx.Response.Body.FlushAsync(ctx.RequestAborted);
+        }
+    });
+    try
+    {
+        var tl = await svc.HoiAsync(yc, hv, ctx.Connection.RemoteIpAddress?.ToString(), ctx.RequestAborted,
+            b => hang.Writer.TryWrite(new { loai = "buoc", buoc = b.Buoc, soChu = b.SoChu }));
+        hang.Writer.TryWrite(new { loai = "xong", traLoi = tl });
+    }
+    catch (HetHanMucException e) { hang.Writer.TryWrite(new { loai = "loi", loi = e.Message, ma = 429 }); }
+    catch (ArgumentException e) { hang.Writer.TryWrite(new { loai = "loi", loi = e.Message, ma = 400 }); }
+    catch (ModelException e)
+    {
+        log.LogWarning(e, "Lỗi gọi model");
+        hang.Writer.TryWrite(new { loai = "loi", loi = "Robo đang bận một chút, em thử lại sau ít phút nhé.", ma = 503 });
+    }
+    finally
+    {
+        hang.Writer.Complete();
+        try { await ghi; } catch (Exception) when (ctx.RequestAborted.IsCancellationRequested) { } // học sinh đóng trang giữa chừng
+    }
+});
+
+// Các tin đã hiện trong khung chat Robo của bài này (mở lại bài vẫn thấy).
+api.MapGet("/tro-giang/lich-su", (string baiId, HttpContext ctx, TroGiangService svc) =>
+{
+    var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies["hv"] ?? ctx.Items["hv"] as string ?? "an-danh";
+    return Results.Ok(svc.LichSuChat(hv, baiId));
+});
+
+// Số lần "Phân tích lỗi sai" còn lại ở một bài (để nút hiện "3/3" ngay khi mở bài). tong = 0: không giới hạn.
+api.MapGet("/tro-giang/luot-phan-tich", (string baiId, HttpContext ctx, TroGiangService svc) =>
+{
+    var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies["hv"] ?? ctx.Items["hv"] as string ?? "an-danh";
+    var (conLai, tong) = svc.LuotPhanTich(hv, baiId);
+    return Results.Ok(new { conLai, tong });
 });
 
 api.MapGet("/trang-thai", (IProviderRegistry r, IOptions<TroGiangOptions> o) =>

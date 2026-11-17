@@ -30,6 +30,11 @@ public sealed class TroGiangOptions
     /// <summary>Bấm "Gợi ý thêm" liên tục với cùng một bài nộp: phải chờ bấy nhiêu giây (hoặc sửa code) mới lên bậc.</summary>
     public int GiayChoGoiYThem { get; set; } = 20;
     /// <summary>
+    /// Số lần "Phân tích lỗi sai" tối đa cho một học viên ở một bài (0 = không giới hạn). Chỉ tính lần phân tích mới:
+    /// nhắc lại phân tích cũ khi kết quả chạy y hệt và lần gọi model bị lỗi không tính.
+    /// </summary>
+    public int SoLanPhanTichMoiBai { get; set; } = 2;
+    /// <summary>
     /// Tổng thời gian tối đa cho một câu hỏi (gọi model, thử lại, lùi nấc, kiểm tra lộ lời giải).
     /// Quá hạn thì báo học sinh thử lại thay vì để "Robo đang suy nghĩ…" treo mãi.
     /// </summary>

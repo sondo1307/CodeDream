@@ -73,7 +73,7 @@ public sealed class BaiNopStore
     }
 
     /// <summary>Ghi thêm một dòng. Dòng cuối cũ ghi dở (mất điện) thì xuống dòng trước, để dòng mới không dính vào nó.</summary>
-    static void GhiDong(string duongDan, string dong)
+    internal static void GhiDong(string duongDan, string dong)
     {
         using var fs = new FileStream(duongDan, FileMode.OpenOrCreate, FileAccess.ReadWrite);
         var dauDong = fs.Length == 0;

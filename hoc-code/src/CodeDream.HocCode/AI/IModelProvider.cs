@@ -43,6 +43,15 @@ public interface IModelProvider
     Task<KetQuaModel> GoiAsync(YeuCauModel yeuCau, CancellationToken ct = default);
 }
 
+/// <summary>
+/// Nhà cung cấp gọi được kiểu streaming: <paramref name="nhanDoan"/> nhận từng đoạn chữ model vừa viết
+/// (không tính phần suy nghĩ). Dùng để báo tiến độ và đo thời gian suy nghĩ / viết; kết quả trả về vẫn là cả câu.
+/// </summary>
+public interface IStreamProvider
+{
+    Task<KetQuaModel> GoiStreamAsync(YeuCauModel yeuCau, Action<string> nhanDoan, CancellationToken ct = default);
+}
+
 /// <summary>Nhà cung cấp có API gửi theo lô (rẻ hơn ~50%, trả kết quả sau vài phút đến vài giờ).</summary>
 public interface IBatchProvider
 {
@@ -51,6 +60,10 @@ public interface IBatchProvider
 
 public static class ModelProviderExtensions
 {
+    /// <summary>Gọi kiểu streaming nếu nhà cung cấp hỗ trợ và có người nhận đoạn chữ; không thì gọi thường.</summary>
+    public static Task<KetQuaModel> GoiTheoDoiAsync(this IModelProvider p, YeuCauModel yc, Action<string>? nhanDoan, CancellationToken ct = default) =>
+        nhanDoan is not null && p is IStreamProvider s ? s.GoiStreamAsync(yc, nhanDoan, ct) : p.GoiAsync(yc, ct);
+
     /// <summary>Gửi theo lô nếu nhà cung cấp hỗ trợ, không thì gọi lần lượt.</summary>
     public static async Task<IReadOnlyList<KetQuaModel>> GoiNhieuAsync(this IModelProvider p, IReadOnlyList<YeuCauModel> ds,
         bool theoLo, Action<string>? baoTienDo = null, CancellationToken ct = default)
