@@ -2,6 +2,8 @@
 
 Trang web dạy code cho học sinh, có trợ giảng AI "Robo". Robo gợi ý để học sinh tự sửa bài, không làm hộ. Bản thử nghiệm có 2 bài mẫu, làm được bằng Python, C++, C, Java, JavaScript, C# và Go.
 
+> **Tài liệu dự án** (BRD, URD, SRS, ma trận phân quyền, kiến trúc, API, kiểm thử, vận hành, bảo mật, quy trình phát triển): xem [`docs/`](docs/README.md). README này là hướng dẫn cài đặt nhanh.
+
 ## Chạy
 
 ```bash
