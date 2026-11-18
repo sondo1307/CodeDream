@@ -18,6 +18,12 @@ builder.Services.AddSingleton(ApiKeyFile.DocHoacTao(Path.Combine(builder.Environ
 builder.Services.AddSingleton<IProviderRegistry, ProviderRegistry>();
 builder.Services.Configure<TroGiangOptions>(builder.Configuration.GetSection("TroGiang"));
 builder.Services.AddSingleton<IPostConfigureOptions<TroGiangOptions>, ChonNhaCungCap>();
+// Gemini/Claude chọn trên dropdown ở thanh trên cùng (thầy cô, quản trị); lưu ở du-lieu/nha-cung-cap.json.
+// Bộ kiểm thử (kiem-thu) không đọc lựa chọn trên web: chạy đúng cấu hình truyền vào dòng lệnh.
+builder.Services.AddSingleton(sp => new NhaCungCapHienTai(sp.GetRequiredService<IOptions<TroGiangOptions>>().Value,
+    sp.GetRequiredService<ApiKeyFile>(),
+    args.FirstOrDefault() == "kiem-thu" ? null : Path.Combine(builder.Environment.ContentRootPath, "du-lieu", "nha-cung-cap.json"),
+    sp.GetRequiredService<ILogger<NhaCungCapHienTai>>(), sp.GetRequiredService<IProviderRegistry>().CoKey));
 // Bộ kiểm thử Robo dùng 2 bài riêng (KiemThu/bai-kiem-thu.json), không hiện trên web.
 builder.Services.AddSingleton(_ => BaiHocStore.TuThuMuc(Path.Combine(builder.Environment.ContentRootPath, "Data"),
     args.FirstOrDefault() == "kiem-thu" ? Path.Combine(builder.Environment.ContentRootPath, "KiemThu", "bai-kiem-thu.json") : null));
@@ -54,12 +60,14 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 var app = builder.Build();
 
-// `dotnet run --project src/CodeDream.HocCode -- kiem-thu [--gioi-han N] [--lo] [--nghi GIÂY]`: chạy bộ kiểm thử rồi thoát.
+// `dotnet run --project src/CodeDream.HocCode -- kiem-thu [--gioi-han N] [--lo] [--nghi GIÂY] [--cham nha-cung-cap:model]`: chạy bộ kiểm thử rồi thoát.
+// Thử cấu hình khác mà không sửa file: thêm `--TroGiang:ModelKiemTra=claude:claude-haiku-5-5` (tương tự ModelRe/ModelVua/ModelManh).
 if (args.FirstOrDefault() == "kiem-thu")
 {
     int? gioiHan = args.SkipWhile(a => a != "--gioi-han").Skip(1).FirstOrDefault() is { } s ? int.Parse(s) : null;
     double? giayNghi = args.SkipWhile(a => a != "--nghi").Skip(1).FirstOrDefault() is { } n ? double.Parse(n, System.Globalization.CultureInfo.InvariantCulture) : null;
-    return await KiemThuRunner.ChayAsync(app.Services, builder.Environment.ContentRootPath, gioiHan, theoLo: args.Contains("--lo"), giayNghi);
+    var modelCham = args.SkipWhile(a => a != "--cham").Skip(1).FirstOrDefault();
+    return await KiemThuRunner.ChayAsync(app.Services, builder.Environment.ContentRootPath, gioiHan, theoLo: args.Contains("--lo"), giayNghi, modelCham);
 }
 
 // Chỉ cho chính máy chủ, các máy trong mạng riêng Tailscale (học sinh ở xa) và — nếu bật ChoCungWifi — máy cùng Wi‑Fi vào.
@@ -219,16 +227,33 @@ api.MapGet("/tro-giang/luot-phan-tich", (string baiId, HttpContext ctx, TroGiang
     return Results.Ok(new { conLai, tong });
 });
 
-api.MapGet("/trang-thai", (IProviderRegistry r, IOptions<TroGiangOptions> o) =>
+api.MapGet("/trang-thai", (IProviderRegistry r, NhaCungCapHienTai hienTai, HttpContext ctx) =>
 {
-    var ncc = r.Lay(o.Value.NhaCungCap);
+    var o = hienTai.CauHinh;
+    var ncc = r.Lay(o.NhaCungCap);
     return new
     {
         nhaCungCap = ncc.Ten,
         cheDoThu = ncc.LaCheDoThu,
-        chiaNac = o.Value.ChiaNacModel,
-        model = new { re = o.Value.ModelRe, vua = o.Value.ModelVua, manh = o.Value.ModelManh },
+        chiaNac = o.ChiaNacModel,
+        model = new { re = o.ModelRe, vua = o.ModelVua, manh = o.ModelManh, kiemTra = o.ChonKiemTra() is var k ? $"{k.NhaCungCap}:{k.Model}" : "" },
+        // Chỉ thầy cô, quản trị đổi được nhà cung cấp (đổi cho cả web).
+        duocDoi = NguoiDungHienTai.Tu(ctx.User)?.LaNguoiDay == true,
+        luaChon = hienTai.DanhSach.Select(t => new { ten = t, coKey = r.CoKey(t) }),
     };
+});
+
+api.MapPost("/nha-cung-cap", (YeuCauDoiNhaCungCap yc, NhaCungCapHienTai hienTai, IProviderRegistry r, HttpContext ctx) =>
+{
+    if (NguoiDungHienTai.Tu(ctx.User)?.LaNguoiDay != true)
+        return Results.Json(new { loi = "Chỉ thầy cô hoặc quản trị mới đổi được model của Robo." }, statusCode: 403);
+    var ten = (yc.NhaCungCap ?? "").Trim();
+    if (!hienTai.DanhSach.Contains(ten, StringComparer.OrdinalIgnoreCase))
+        return Results.BadRequest(new { loi = "Nhà cung cấp không hợp lệ." });
+    if (!r.CoKey(ten))
+        return Results.BadRequest(new { loi = $"Chưa có API key của {ten} trong api-keys.json." });
+    hienTai.Doi(ten);
+    return Results.Ok(new { nhaCungCap = hienTai.Ten });
 });
 
 api.MapGet("/thong-ke", (ThongKeToken t) => t.Xem());
@@ -334,3 +359,4 @@ record YeuCauChay(string NgonNgu, string Code, List<string> DauVao);
 record YeuCauNop(string BaiId, string NgonNgu, string Code);
 record TestTuyenSinh(string DauVao, string MongDoi);
 record YeuCauChamTuyenSinh(string NgonNgu, string Code, List<TestTuyenSinh> Tests, string? SoSanh);
+record YeuCauDoiNhaCungCap(string? NhaCungCap);

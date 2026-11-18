@@ -53,7 +53,8 @@ public sealed class TroGiangService(
     GoiYSoanSanStore goiYSoanSan,
     PhienStore phien,
     ThongKeToken thongKe,
-    ILogger<TroGiangService> log)
+    ILogger<TroGiangService> log,
+    NhaCungCapHienTai? hienTai = null)
 {
 
     public const string NhacVietLai = "Câu trả lời trước của bạn đã đưa quá nhiều lời giải. Viết lại, chỉ gợi ý đúng bậc, không viết code.";
@@ -66,7 +67,11 @@ public sealed class TroGiangService(
     public const string NhacKetQuaChuaDoi = "Code đã đổi nhưng kết quả chạy vẫn y hệt lần trước, nên lỗi có lẽ vẫn ở chỗ cũ. Robo nhắc lại phân tích lúc nãy, em xem kỹ lại nhé:";
     const string LoiChoGoiYThem = "Em thử làm theo gợi ý vừa rồi và sửa code trước đã nhé! Sửa xong mà vẫn chưa được thì bấm \"Gợi ý\" lần nữa.";
 
-    readonly TroGiangOptions _opt = options.Value;
+    readonly TroGiangOptions _goc = options.Value;
+    /// <summary>Cấu hình đang dùng: đổi theo nhà cung cấp chọn trên web (dropdown thanh trên cùng).</summary>
+    /// Một câu hỏi dùng trọn một bản cấu hình (chụp lúc bắt đầu), kể cả khi thầy cô đổi nhà cung cấp giữa chừng.
+    TroGiangOptions _opt => _chup.Value ?? hienTai?.CauHinh ?? _goc;
+    readonly AsyncLocal<TroGiangOptions?> _chup = new();
     readonly ConcurrentDictionary<string, string> _boNho = new();
 
     public TroGiangOptions CauHinh => _opt;
@@ -76,6 +81,7 @@ public sealed class TroGiangService(
     /// <param name="baoBuoc">Nhận bước đang làm (để trình duyệt hiện "đang suy nghĩ / đang viết…"). Có thể null.</param>
     public async Task<TraLoi> HoiAsync(YeuCauHoi yc, string hocVienId, string? ip, CancellationToken ct = default, Action<BuocTraLoi>? baoBuoc = null)
     {
+        _chup.Value = hienTai?.CauHinh ?? _goc; // async method: giá trị tự trả lại khi câu hỏi xong
         var dem = new DoThoiGian();
         // Chụp trạng thái phiên trước khi hỏi, để sau đó ghi xuống file đúng phần đã đổi.
         var p = baiHoc.Lay(yc.BaiId) is { } baiHoi ? phien.LayHoacTao(hocVienId, baiHoi.Id) : null;
@@ -332,9 +338,10 @@ public sealed class TroGiangService(
                 var tKiemTra = dem.Dong.ElapsedMilliseconds;
                 try
                 {
-                    var ncc = providers.Lay(_opt.NhaCungCap);
-                    var kqKiemTra = await ncc.GoiAsync(TaoYeuCauKiemTra(bai, bac, kq.NoiDung), han.Token);
-                    thongKe.Ghi("kiểm tra", ncc.Ten, _opt.ModelRe, kqKiemTra);
+                    var chonKiemTra = _opt.ChonKiemTra();
+                    var ncc = providers.Lay(chonKiemTra.NhaCungCap);
+                    var kqKiemTra = await ncc.GoiAsync(TaoYeuCauKiemTra(bai, bac, kq.NoiDung, yc.KetQuaCham), han.Token);
+                    thongKe.Ghi("kiểm tra", ncc.Ten, chonKiemTra.Model, kqKiemTra);
                     lo = DocKiemTra(kqKiemTra);
                 }
                 catch (Exception e) when (e is ModelException || (e is OperationCanceledException && QuaHan()))
@@ -390,11 +397,13 @@ public sealed class TroGiangService(
     /// <summary>Nấc ngay dưới (Mạnh → Vừa → Rẻ) khi model đang dùng quá tải; null nếu đã ở nấc thấp nhất.</summary>
     public ChonModel? ModelDuPhong(ChonModel dangDung)
     {
-        string[] thuTu = [_opt.ModelManh, _opt.ModelVua, _opt.ModelRe];
-        var i = Array.IndexOf(thuTu, dangDung.Model);
+        // Mỗi nấc có thể thuộc nhà cung cấp khác: lùi sang nấc dưới là lùi cả nhà cung cấp của nấc đó.
+        static bool Giong(ChonModel a, ChonModel b) =>
+            a.Model == b.Model && string.Equals(a.NhaCungCap, b.NhaCungCap, StringComparison.OrdinalIgnoreCase);
+        var thuTu = new[] { NacModel.Manh, NacModel.Vua, NacModel.Re }.Select(_opt.Chon).ToList();
+        var i = thuTu.FindIndex(c => Giong(c, dangDung));
         if (i < 0) return null;
-        var duoi = thuTu.Skip(i + 1).FirstOrDefault(m => !string.IsNullOrWhiteSpace(m) && m != dangDung.Model);
-        return duoi is null ? null : new ChonModel { NhaCungCap = dangDung.NhaCungCap, Model = duoi };
+        return thuTu.Skip(i + 1).FirstOrDefault(c => !string.IsNullOrWhiteSpace(c.Model) && !Giong(c, dangDung));
     }
 
     /// <summary>
@@ -427,11 +436,11 @@ public sealed class TroGiangService(
           && traLoi.Split((char[])[' ', '\n', '\t'], StringSplitOptions.RemoveEmptyEntries).Length <= _opt.SoChuCauNgan);
 
     /// <summary>Lớp chặn 2: model rẻ đọc lại câu trả lời, trả JSON.</summary>
-    public YeuCauModel TaoYeuCauKiemTra(BaiHoc bai, int bac, string traLoi) => new(
-        _opt.ModelRe,
+    public YeuCauModel TaoYeuCauKiemTra(BaiHoc bai, int bac, string traLoi, string ketQuaCham = "") => new(
+        _opt.ChonKiemTra().Model,
         PromptBuilder.HuongDanKiemTraTheo(_opt.NgonNguHuongDan),
         PromptBuilder.NguCanhBai(bai),
-        [new(true, $"<bac_goi_y>{bac}</bac_goi_y>\n<tra_loi>\n{traLoi}\n</tra_loi>")],
+        [new(true, $"<ket_qua_cham>{ketQuaCham}</ket_qua_cham>\n<bac_goi_y>{bac}</bac_goi_y>\n<tra_loi>\n{traLoi}\n</tra_loi>")],
         _opt.MaxTokensKiemTra,
         [new("lo_loi_giai", "boolean")],  // chỉ một trường true/false: ít token ra nhất
         Effort: "minimal");               // Gemini: 0 token suy nghĩ (đo được 118 → 0 so với "low")

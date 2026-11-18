@@ -7,14 +7,19 @@ public enum NacModel { Re, Vua, Manh }
 /// <summary>Cấu hình "TroGiang" trong appsettings.</summary>
 public sealed class TroGiangOptions
 {
-    /// <summary>Nhà cung cấp cho cả 3 nấc. "tu-dong": bên đã điền key trong api-keys.json.</summary>
+    /// <summary>
+    /// Nhà cung cấp mặc định cho các nấc. "tu-dong": bên đã điền key trong api-keys.json.
+    /// Mỗi ô model có thể ghi kèm nhà cung cấp riêng dạng "claude:claude-haiku-5-5" để ghép nhiều bên.
+    /// </summary>
     public string NhaCungCap { get; set; } = "gemini";
-    /// <summary>Nấc Rẻ: lỗi cú pháp, gợi ý bậc 1, kiểm tra lộ đáp án. Để trống = lấy từ api-keys.json hoặc mặc định.</summary>
+    /// <summary>Nấc Rẻ: lỗi cú pháp, gợi ý bậc 1. Để trống = lấy từ api-keys.json hoặc mặc định.</summary>
     public string ModelRe { get; set; } = "";
     /// <summary>Nấc Vừa: gợi ý bậc 2–3, chấm điểm trong bộ kiểm thử.</summary>
     public string ModelVua { get; set; } = "";
     /// <summary>Nấc Mạnh: gợi ý bậc 4 (giả mã) và lỗi quá thời gian (cần nghĩ về độ phức tạp).</summary>
     public string ModelManh { get; set; } = "";
+    /// <summary>Lượt kiểm tra lộ lời giải. Để trống = dùng nấc Rẻ.</summary>
+    public string ModelKiemTra { get; set; } = "";
     /// <summary>false: mọi câu trả lời dùng nấc Vừa (chỉ còn mức suy nghĩ thay đổi theo loại câu).</summary>
     public bool ChiaNacModel { get; set; } = true;
     /// <summary>Đặt mức suy nghĩ theo loại câu: CE/gợi ý đầu = low, gợi ý sâu = medium, TLE = high.</summary>
@@ -40,11 +45,11 @@ public sealed class TroGiangOptions
     /// </summary>
     public int GiayToiDaMotCau { get; set; } = 40;
 
-    public int MaxTokensTraLoi { get; set; } = 1500;
+    public int MaxTokensTraLoi { get; set; } = 3000;
     /// <summary>Lượt kiểm tra chỉ trả về {"lo_loi_giai": true/false}; phần dư là chỗ cho model suy nghĩ ngắn.</summary>
     public int MaxTokensKiemTra { get; set; } = 200;
     /// <summary>Lượt chấm điểm của bộ kiểm thử (có thêm nhận xét).</summary>
-    public int MaxTokensChamDiem { get; set; } = 400;
+    public int MaxTokensChamDiem { get; set; } = 800;
 
     /// <summary>Số tin nhắn gần nhất gửi kèm. Lịch sử dài là chỗ tốn token nhất của chat.</summary>
     public int SoTinNhanLichSu { get; set; } = 12;
@@ -62,5 +67,23 @@ public sealed class TroGiangOptions
     public int SoCauTraLoiLuuSan { get; set; } = 2000;
 
     public string ModelCua(NacModel nac) => nac switch { NacModel.Re => ModelRe, NacModel.Manh => ModelManh, _ => ModelVua };
-    public ChonModel Chon(NacModel nac) => new() { NhaCungCap = NhaCungCap, Model = ModelCua(nac) };
+    public ChonModel Chon(NacModel nac) => Tach(ModelCua(nac));
+    public ChonModel ChonKiemTra() => Tach(string.IsNullOrWhiteSpace(ModelKiemTra) ? ModelRe : ModelKiemTra);
+
+    /// <summary>
+    /// "claude:claude-haiku-5-5" → nhà cung cấp "claude", model "claude-haiku-5-5"; không có tiền tố thì dùng <see cref="NhaCungCap"/>.
+    /// Dấu ":" sau dấu "/" thuộc tên model (OpenRouter: "qwen/qwen3-coder:free"), không phải tiền tố.
+    /// </summary>
+    public ChonModel Tach(string model)
+    {
+        var i = model.IndexOf(':');
+        return CoTienTo(model)
+            ? new() { NhaCungCap = model[..i].Trim(), Model = model[(i + 1)..].Trim() }
+            : new() { NhaCungCap = NhaCungCap, Model = model.Trim() };
+    }
+
+    /// <summary>Ô model có ghi kèm nhà cung cấp ("claude:claude-haiku-5-5") không.</summary>
+    public bool CoTienTo(string model) => model.IndexOf(':') is var i && i > 0 && !model.AsSpan(0, i).Contains('/');
+
+    public TroGiangOptions Sao() => (TroGiangOptions)MemberwiseClone();
 }

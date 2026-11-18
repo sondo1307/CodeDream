@@ -98,6 +98,16 @@ code, pre, textarea.code { font-family: "JetBrains Mono", ui-monospace, SFMono-R
   background: var(--tim-nhat); color: var(--tim); white-space: nowrap;
 }
 .huy-hieu.thu { background: var(--vang-nhat); color: var(--vang); }
+.huy-hieu.chon-ncc { padding: 0; }
+.huy-hieu.chon-ncc select {
+  appearance: none; -webkit-appearance: none; border: 0; outline: 0; cursor: pointer;
+  font: inherit; color: inherit; background: transparent; border-radius: inherit;
+  padding: 3px 26px 3px 10px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 13px center, right 9px center; background-size: 4px 4px; background-repeat: no-repeat;
+}
+.huy-hieu.chon-ncc select:focus-visible { box-shadow: 0 0 0 2px var(--tim); }
+.huy-hieu.chon-ncc option { color: var(--chu); background: var(--the); }
 
 .nut {
   border: 1px solid transparent; border-radius: 8px; padding: 7px 14px; cursor: pointer; font-weight: 600; font-size: 14px;

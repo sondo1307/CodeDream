@@ -49,11 +49,14 @@ public sealed class ApiKeyFile
     public KhoaQldt Qldt { get; set; } = new();
     public KhoaTuyenSinh TuyenSinh { get; set; } = new();
 
-    /// <summary>Model mặc định theo nấc. Gemini Pro không có trong gói miễn phí: khi đó nấc Mạnh tự lùi về nấc Vừa.</summary>
+    /// <summary>
+    /// Model mặc định theo nấc, chọn cho ít tiền nhất mà không kém chất lượng (bộ kiểm thử 18/11/2026: Gemini Pro, Claude Opus
+    /// đắt gấp 2–3 lần nhưng không đạt cao hơn). Gemini: Vừa và Mạnh cùng 3.8 Flash, TLE vẫn được nghĩ nhiều hơn (effort high).
+    /// </summary>
     public static KeyVaModel MacDinh(string nhaCungCap) => nhaCungCap.ToLowerInvariant() switch
     {
-        "claude" => new() { ModelRe = "claude-haiku-5-5", ModelVua = "claude-sonnet-5-5", ModelManh = "claude-opus-5-5" },
-        _ => new() { ModelRe = "gemini-3.1-flash-lite", ModelVua = "gemini-3.8-flash", ModelManh = "gemini-3.1-pro-preview" },
+        "claude" => new() { ModelRe = "claude-haiku-5-5", ModelVua = "claude-haiku-5-5", ModelManh = "claude-sonnet-5-5" },
+        _ => new() { ModelRe = "gemini-3.1-flash-lite", ModelVua = "gemini-3.8-flash", ModelManh = "gemini-3.8-flash" },
     };
 
     // Model mặc định của định dạng 2 model trước đây.

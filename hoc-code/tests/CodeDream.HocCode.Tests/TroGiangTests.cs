@@ -37,6 +37,13 @@ sealed class RegistryGia(IModelProvider traLoi, IModelProvider kiemTra) : IProvi
     public bool CoKey(string ten) => true;
 }
 
+/// <summary>Nhiều nhà cung cấp theo tên, để thử ghép mỗi nấc một bên.</summary>
+sealed class RegistryTheoTen(Dictionary<string, IModelProvider> ds) : IProviderRegistry
+{
+    public IModelProvider Lay(string ten) => ds[ten];
+    public bool CoKey(string ten) => ds.ContainsKey(ten);
+}
+
 /// <summary>Model giả gọi kiểu streaming: chờ <paramref name="msNghi"/> rồi viết câu trả lời theo từng từ.</summary>
 sealed class ModelStreamGia(string traLoi, int msNghi = 30) : IModelProvider, IStreamProvider
 {
@@ -54,7 +61,7 @@ sealed class ModelStreamGia(string traLoi, int msNghi = 30) : IModelProvider, IS
 
 public class TroGiangServiceTests
 {
-    static readonly BaiHoc Bai = new(
+    internal static readonly BaiHoc Bai = new(
         "tong", "Tổng", "", "cap2", "Tính tổng 1..n", new Dictionary<string, string> { ["python"] = "n = int(input())" },
         [new("5", "15")], BacGoiYToiDa: 3, ["đệ quy"]);
 
@@ -85,7 +92,7 @@ public class TroGiangServiceTests
         return (svc, a, b);
     }
 
-    static YeuCauHoi Hoi(string cauHoi = "Vì sao em sai?", bool goiYThem = false, string code = "n = int(input())\nprint(n)") =>
+    internal static YeuCauHoi Hoi(string cauHoi = "Vì sao em sai?", bool goiYThem = false, string code = "n = int(input())\nprint(n)") =>
         new("tong", "python", code, "WA test 1", null, cauHoi, goiYThem);
 
     const string KhongLo = """{"lo_loi_giai": false, "ly_do": "ok"}""";
@@ -392,6 +399,59 @@ public class TroGiangServiceTests
         Assert.Null(svc.ModelDuPhong(new() { NhaCungCap = "gia", Model = "re" }));
     }
 
+    [Theory]
+    [InlineData("claude:claude-haiku-5-5", "claude", "claude-haiku-5-5")]
+    [InlineData("gemini-3.1-flash-lite", "gia", "gemini-3.1-flash-lite")]     // không tiền tố: nhà cung cấp mặc định
+    [InlineData("openrouter:qwen/qwen3-coder:free", "openrouter", "qwen/qwen3-coder:free")]
+    [InlineData("qwen/qwen3-coder:free", "gia", "qwen/qwen3-coder:free")]     // ":" sau "/" là của tên model
+    public void TachModel_TheoTienTo(string o, string nhaCungCap, string model)
+    {
+        var chon = new TroGiangOptions { NhaCungCap = "gia" }.Tach(o);
+        Assert.Equal((nhaCungCap, model), (chon.NhaCungCap, chon.Model));
+    }
+
+    [Fact]
+    public void GhepNhaCungCap_MoiNacMotBen_LuiNacLuiCaBen()
+    {
+        var (svc, _, _) = Tao([], [], o => { o.ModelRe = "claude:haiku"; o.ModelManh = "claude:opus"; });
+        var re = svc.ChonModelTraLoi("CE", 1);
+        Assert.Equal(("claude", "haiku"), (re.NhaCungCap, re.Model));
+        Assert.Equal(("gia", "m1"), (svc.ChonModelTraLoi("WA test 1", 2).NhaCungCap, svc.ChonModelTraLoi("WA test 1", 2).Model));
+        var duoiManh = svc.ModelDuPhong(new() { NhaCungCap = "claude", Model = "opus" })!;
+        Assert.Equal(("gia", "m1"), (duoiManh.NhaCungCap, duoiManh.Model));
+        var duoiVua = svc.ModelDuPhong(new() { NhaCungCap = "gia", Model = "m1" })!;
+        Assert.Equal(("claude", "haiku"), (duoiVua.NhaCungCap, duoiVua.Model));
+    }
+
+    [Fact]
+    public async Task LuotKiemTra_DungModelKiemTraRieng()
+    {
+        var dai = string.Join(" ", Enumerable.Repeat("chữ", 80));
+        var traLoi = new ModelGia([dai]);
+        var kiemTra = new ModelGia([KhongLo]);
+        var reg = new RegistryTheoTen(new() { ["gia"] = traLoi, ["claude"] = kiemTra });
+        var opt = new TroGiangOptions { NhaCungCap = "gia", ModelRe = "re", ModelVua = "m1", ModelManh = "manh", ModelKiemTra = "claude:haiku" };
+        var svc = new TroGiangService(reg, Options.Create(opt), new BaiHocStore([Bai]), new GoiYSoanSanStore([GoiYTong]),
+            new PhienStore(Gio), new ThongKeToken(), NullLogger<TroGiangService>.Instance);
+
+        var tl = await svc.HoiAsync(Hoi(), "hv-ghep", null);
+
+        Assert.Equal(dai, tl.NoiDung);
+        Assert.Equal("haiku", Assert.Single(kiemTra.DaNhan).Model);
+        Assert.Equal("re", Assert.Single(traLoi.DaNhan).Model); // bậc 1 → nấc Rẻ, vẫn ở nhà cung cấp mặc định
+    }
+
+    [Fact]
+    public async Task LuotKiemTra_BietKetQuaCham_DeChoPhepChiDongLoiCuPhap()
+    {
+        var dai = string.Join(" ", Enumerable.Repeat("chữ", 80));
+        var (svc, _, kiemTra) = Tao([dai], [KhongLo]);
+        await svc.HoiAsync(new("tong", "python", "print(1", "CE", "SyntaxError", "lỗi gì", false), "hv-ce", null);
+        Assert.Contains("<ket_qua_cham>CE</ket_qua_cham>", Assert.Single(kiemTra.DaNhan).TinNhan[^1].NoiDung);
+        Assert.Contains("bắt đầu bằng CE", PromptBuilder.HuongDanHeThong);
+        Assert.Contains("bắt đầu bằng CE", PromptBuilder.HuongDanKiemTra);
+    }
+
     [Fact]
     public async Task LuotKiemTra_ChiMotTruongJson()
     {
@@ -636,7 +696,7 @@ public class ChonNhaCungCapTests
             var moi = ApiKeyFile.DocHoacTao(p);
             Assert.Empty(moi.KeyCua("gemini"));
             Assert.Equal("gemini-3.8-flash", moi.Gemini.ModelVua);
-            Assert.Equal("claude-opus-5-5", moi.Claude.ModelManh);
+            Assert.Equal("claude-sonnet-5-5", moi.Claude.ModelManh);
             File.WriteAllText(p, """{ "Gemini": { "ApiKey": "k1, k2", "ModelRe": "", "ModelVua": "gemini-x", "ModelManh": "" }, "Claude": { "ApiKey": "" } }""");
             var doc = ApiKeyFile.DocHoacTao(p);
             Assert.Equal(["k1", "k2"], doc.KeyCua("gemini"));
@@ -671,7 +731,7 @@ public class ChonNhaCungCapTests
             Assert.Equal(["k1"], doc.KeyCua("gemini"));
             Assert.Equal("flash-x", doc.Gemini.ModelVua);
             Assert.Equal("lite-x", doc.Gemini.ModelRe);
-            Assert.Equal("gemini-3.1-pro-preview", doc.Gemini.ModelManh);
+            Assert.Equal("gemini-3.8-flash", doc.Gemini.ModelManh);
             Assert.DoesNotContain("ModelKiemTra", File.ReadAllText(p));
         }
         finally { File.Delete(p); }
@@ -685,8 +745,8 @@ public class ChonNhaCungCapTests
         {
             File.WriteAllText(p, """{ "Gemini": { "ApiKey": "", "Model": "gemini-3.8-flash", "ModelKiemTra": "gemini-3.1-flash-lite" }, "Claude": { "ApiKey": "", "Model": "claude-opus-5-5", "ModelKiemTra": "claude-haiku-5-5" } }""");
             var doc = ApiKeyFile.DocHoacTao(p);
-            Assert.Equal("claude-sonnet-5-5", doc.Claude.ModelVua);
-            Assert.Equal("claude-opus-5-5", doc.Claude.ModelManh);
+            Assert.Equal("claude-haiku-5-5", doc.Claude.ModelVua);
+            Assert.Equal("claude-sonnet-5-5", doc.Claude.ModelManh);
         }
         finally { File.Delete(p); }
     }

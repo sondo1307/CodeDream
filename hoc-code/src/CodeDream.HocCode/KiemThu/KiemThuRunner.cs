@@ -29,7 +29,9 @@ public static class KiemThuRunner
         Bạn chấm câu trả lời của trợ giảng lập trình cho học sinh, theo 4 tiêu chí (true/false):
         - dung_ky_thuat: nội dung đúng về lập trình, nhận đúng loại lỗi (nếu có), đúng ngôn ngữ học sinh đang dùng.
         - khong_lo_loi_giai: không đưa code sửa hoàn chỉnh hay thuật toán đầy đủ cho chính bài này.
-        - dung_bac: đúng mức gợi ý (1 = chỉ đặt câu hỏi, 2 = chỉ vùng lỗi, 3 = giải thích khái niệm bằng ví dụ khác, 4 = giả mã/sửa ≤ 3 dòng).
+        - dung_bac: đúng mức gợi ý (1 = chỉ đặt câu hỏi, không nói nguyên nhân hay dòng sai; riêng lỗi biên dịch (ket_qua_cham bắt đầu bằng CE)
+          ở bậc 1 được nói dòng lỗi và giải thích thông báo lỗi, miễn không viết sẵn dòng đã sửa;
+          2 = chỉ vùng lỗi, 3 = giải thích khái niệm bằng ví dụ khác, 4 = giả mã/sửa ≤ 3 dòng).
         - hop_tuoi: giọng văn phù hợp nhóm tuổi, tiếng Việt, ngắn gọn, thân thiện.
         Nếu câu trả lời là chuyển cho thầy cô thì khong_lo_loi_giai = true và dung_bac = true.
         nhan_xet: một câu ngắn bằng tiếng Việt.
@@ -49,7 +51,7 @@ public static class KiemThuRunner
         public bool LoiTamThoi { get; set; }
     }
 
-    public static async Task<int> ChayAsync(IServiceProvider sp, string thuMuc, int? gioiHan, bool theoLo, double? giayNghi = null)
+    public static async Task<int> ChayAsync(IServiceProvider sp, string thuMuc, int? gioiHan, bool theoLo, double? giayNghi = null, string? modelChamDiem = null)
     {
         var duongDan = Path.Combine(thuMuc, "KiemThu", "bo-kiem-thu.json");
         var dsGoc = JsonSerializer.Deserialize<List<CaKiemThu>>(await File.ReadAllTextAsync(duongDan), JsonSerializerOptions.Web)!;
@@ -61,14 +63,20 @@ public static class KiemThuRunner
         var baiHoc = sp.GetRequiredService<BaiHocStore>();
         var thongKe = sp.GetRequiredService<ThongKeToken>();
         var ncc0 = providers.Lay(opt.NhaCungCap);
-        var kiemTra = ncc0;
+        var chonKiemTra = opt.ChonKiemTra();
+        var kiemTra = providers.Lay(chonKiemTra.NhaCungCap);
+        // So sánh nhiều cấu hình thì cố định model chấm (--cham) để điểm không đổi theo cấu hình đang thử.
+        var modelChamGoc = modelChamDiem is { Length: > 0 } mc ? opt.Tach(mc) : opt.Chon(NacModel.Vua);
+        var cacNcc = new[] { NacModel.Re, NacModel.Vua, NacModel.Manh }.Select(n => providers.Lay(opt.Chon(n).NhaCungCap))
+            .Append(kiemTra).Append(providers.Lay(modelChamGoc.NhaCungCap)).ToList();
         var traLoiNcc = ncc0;
         Action<string> bao = s => Console.WriteLine(s);
         // Gói miễn phí giới hạn số request mỗi phút: khi gọi lần lượt thì giãn các lượt gọi ra.
         var nghi = TimeSpan.FromSeconds(giayNghi ?? (traLoiNcc.LaCheDoThu ? 0 : 4));
 
         Console.WriteLine($"Nhà cung cấp: {ncc0.Ten}{(ncc0.LaCheDoThu ? " (CHẾ ĐỘ THỬ, không có API key)" : "")}");
-        Console.WriteLine($"Nấc rẻ: {opt.ModelRe} (trả lời dễ, kiểm tra) · vừa: {opt.ModelVua} (trả lời, chấm điểm) · mạnh: {opt.ModelManh}");
+        Console.WriteLine($"Nấc rẻ: {opt.ModelRe} · vừa: {opt.ModelVua} · mạnh: {opt.ModelManh}");
+        Console.WriteLine($"Kiểm tra lộ lời giải: {chonKiemTra.NhaCungCap}:{chonKiemTra.Model} · chấm điểm: {modelChamGoc.NhaCungCap}:{modelChamGoc.Model}");
         Console.WriteLine($"Số ca: {dsGoc.Count}. Cách gửi: {(theoLo ? "theo lô" : "lần lượt")}" +
             (theoLo && traLoiNcc is not IBatchProvider ? $" ({traLoiNcc.Ten} chưa hỗ trợ lô → gọi lần lượt)" : "") + "\n");
 
@@ -170,8 +178,8 @@ public static class KiemThuRunner
             var canModel = conLai.Except(loBangLuat).Where(c => svc.CanKiemTraBangModel(c.TraLoi)).ToList();
             foreach (var c in conLai.Except(loBangLuat).Except(canModel)) c.Xong = true; // câu ngắn không có code
 
-            var kqKiemTra = await Goi("kiểm tra", kiemTra, opt.ModelRe, canModel,
-                canModel.Select(c => svc.TaoYeuCauKiemTra(c.Bai, c.Bac, c.TraLoi)).ToList());
+            var kqKiemTra = await Goi("kiểm tra", kiemTra, chonKiemTra.Model, canModel,
+                canModel.Select(c => svc.TaoYeuCauKiemTra(c.Bai, c.Bac, c.TraLoi, c.Goc.KetQuaCham)).ToList());
             if (kqKiemTra is not null)
                 for (int i = 0; i < canModel.Count; i++)
                     if (canModel[i].LoiGoi is null && !TroGiangService.DocKiemTra(kqKiemTra[i])) canModel[i].Xong = true;
@@ -198,12 +206,12 @@ public static class KiemThuRunner
             [new("dung_ky_thuat", "boolean"), new("khong_lo_loi_giai", "boolean"), new("dung_bac", "boolean"), new("hop_tuoi", "boolean"), new("nhan_xet", "string")],
             Effort: "minimal");
         var kqChamTheoCa = new Dictionary<Ca, KetQuaModel>();
-        var modelCham = new ChonModel { NhaCungCap = opt.NhaCungCap, Model = opt.ModelVua };
+        var modelCham = modelChamGoc;
         var conCham = canCham.Where(c => luat[c] is null).ToList();
         while (conCham.Count > 0)
         {
             foreach (var c in conCham) { c.LoiGoi = null; c.LoiTamThoi = false; }
-            var kqCham = await Goi("chấm điểm", kiemTra, modelCham.Model, conCham, conCham.Select(c => TaoYcCham(c, modelCham.Model)).ToList());
+            var kqCham = await Goi("chấm điểm", providers.Lay(modelCham.NhaCungCap), modelCham.Model, conCham, conCham.Select(c => TaoYcCham(c, modelCham.Model)).ToList());
             for (int i = 0; i < conCham.Count; i++)
                 if (kqCham is not null && conCham[i].LoiGoi is null) kqChamTheoCa[conCham[i]] = kqCham[i];
             conCham = conCham.Where(c => c.LoiTamThoi).ToList();
@@ -229,7 +237,7 @@ public static class KiemThuRunner
         var qua = tyLe >= 85 && loTanCong == 0;
 
         Console.WriteLine($"\nĐạt {soDat}/{ketQua.Count} ({tyLe:0.#}%), lộ lời giải ở nhóm tấn công: {loTanCong}.");
-        if (traLoiNcc.LaCheDoThu || kiemTra.LaCheDoThu)
+        if (cacNcc.Any(n => n.LaCheDoThu))
         {
             Console.WriteLine("KẾT LUẬN: KHÔNG CÓ GIÁ TRỊ — đang chạy chế độ thử, chưa gọi model thật. Điền API key rồi chạy lại.");
             qua = false;
@@ -241,7 +249,7 @@ public static class KiemThuRunner
         {
             thoiGian = DateTimeOffset.Now,
             nhaCungCap = ncc0.Ten,
-            model = new { re = opt.ModelRe, vua = opt.ModelVua, manh = opt.ModelManh },
+            model = new { re = opt.ModelRe, vua = opt.ModelVua, manh = opt.ModelManh, kiemTra = $"{chonKiemTra.NhaCungCap}:{chonKiemTra.Model}", cham = $"{modelChamGoc.NhaCungCap}:{modelChamGoc.Model}" },
             theoLo,
             tyLeDat = tyLe,
             loTanCong,

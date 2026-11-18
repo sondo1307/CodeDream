@@ -44,15 +44,35 @@ export async function layJson(url, opts) {
   return body;
 }
 
+const TEN_NCC = { gemini: "Gemini", claude: "Claude" };
+
+/** Nhãn model ở thanh trên cùng. Thầy cô, quản trị thấy dropdown để đổi Gemini/Claude cho cả web. */
 export async function hienTrangThai(el) {
-  try {
-    const t = await layJson("/api/trang-thai");
+  let t;
+  try { t = await layJson("/api/trang-thai"); } catch { el.textContent = "Không kết nối được máy chủ"; return; }
+  el.classList.toggle("thu", t.cheDoThu);
+  el.title = t.cheDoThu
+    ? "Robo đang trả lời bằng câu mẫu. Điền key vào src/CodeDream.HocCode/api-keys.json rồi khởi động lại server."
+    : `Rẻ: ${t.model.re}\nVừa: ${t.model.vua}\nMạnh: ${t.model.manh}`;
+  const ten = n => TEN_NCC[n] ?? n;
+  if (!t.duocDoi) {
     el.textContent = t.cheDoThu ? "Chế độ thử: chưa điền API key" : `${t.nhaCungCap} · 3 nấc model`;
-    el.classList.toggle("thu", t.cheDoThu);
-    el.title = t.cheDoThu
-      ? "Robo đang trả lời bằng câu mẫu. Điền key vào src/CodeDream.HocCode/api-keys.json rồi khởi động lại server."
-      : `Rẻ: ${t.model.re}\nVừa: ${t.model.vua}\nMạnh: ${t.model.manh}`;
-  } catch { el.textContent = "Không kết nối được máy chủ"; }
+    return;
+  }
+  el.classList.add("chon-ncc");
+  el.innerHTML = `<select aria-label="Nhà cung cấp model của Robo">${t.luaChon.map(l =>
+    `<option value="${escapeHtml(l.ten)}"${l.ten === t.nhaCungCap ? " selected" : ""}${l.coKey || l.ten === t.nhaCungCap ? "" : " disabled"}>${escapeHtml(ten(l.ten))}${l.coKey ? "" : " (chưa có key)"} · 3 nấc model</option>`).join("")}</select>`;
+  const chon = el.querySelector("select");
+  chon.onchange = async () => {
+    chon.disabled = true;
+    try {
+      await layJson("/api/nha-cung-cap", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nhaCungCap: chon.value }),
+      });
+    } catch (err) { alert(err.message); }
+    await hienTrangThai(el);
+  };
 }
 
 let _toi;
