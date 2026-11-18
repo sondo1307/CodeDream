@@ -153,9 +153,10 @@ public sealed class TroGiangService(
     /// <summary>Số lần "Phân tích lỗi sai" còn lại và tối đa ở một bài; tong = 0 nghĩa là không giới hạn.</summary>
     public (int ConLai, int Tong) LuotPhanTich(string hocVienId, string baiId)
     {
-        var tong = _opt.SoLanPhanTichMoiBai;
+        var bai = baiHoc.Lay(baiId);
+        var tong = _opt.SoLanPhanTich(bai?.DoKho ?? 0);
         if (tong <= 0) return (0, 0);
-        var id = baiHoc.Lay(baiId)?.Id ?? baiId;
+        var id = bai?.Id ?? baiId;
         var daDung = phien.Lay(hocVienId, id) is { } p ? p.SoLuotPhanTich : 0;
         return (Math.Max(0, tong - daDung), tong);
     }
@@ -240,13 +241,14 @@ public sealed class TroGiangService(
             }
         }
 
-        // Mỗi bài chỉ được SoLanPhanTichMoiBai lần phân tích mới (nhắc lại phân tích cũ ở trên không tính).
-        if (maKetQua is not null && _opt.SoLanPhanTichMoiBai > 0)
+        // Mỗi bài chỉ được max(1, số sao − 1) lần phân tích mới (nhắc lại phân tích cũ ở trên không tính).
+        var toiDaPhanTich = _opt.SoLanPhanTich(bai.DoKho);
+        if (maKetQua is not null && toiDaPhanTich > 0)
         {
             int daDung;
             lock (p.Khoa) daDung = p.SoLuotPhanTich;
-            if (daDung >= _opt.SoLanPhanTichMoiBai)
-                return new TraLoi(string.Format(HetLuotPhanTich, _opt.SoLanPhanTichMoiBai), bac, false, false, "he-thong", "", false, SoanSan: true);
+            if (daDung >= toiDaPhanTich)
+                return new TraLoi(string.Format(HetLuotPhanTich, toiDaPhanTich), bac, false, false, "he-thong", "", false, SoanSan: true);
         }
 
         // Cùng bài, cùng code, cùng câu hỏi, cùng bậc, chưa có lịch sử → trả câu đã lưu.

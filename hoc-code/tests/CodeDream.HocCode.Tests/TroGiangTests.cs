@@ -83,6 +83,7 @@ public class TroGiangServiceTests
             ModelRe = "re",
             ModelVua = "m1",
             ModelManh = "manh",
+            GioiHanPhanTichTheoSao = false, // các ca dưới đặt số lần cố định; ca theo số sao có test riêng
         };
         cauHinh?.Invoke(opt);
         var a = new ModelGia(traLoi);
@@ -156,6 +157,34 @@ public class TroGiangServiceTests
         Assert.StartsWith(TroGiangService.NhacKetQuaChuaDoi, lan2.NoiDung);
     }
 
+    [Theory]
+    [InlineData(0, 1)]
+    [InlineData(1, 1)]
+    [InlineData(2, 1)]
+    [InlineData(3, 2)]
+    [InlineData(5, 4)]
+    public void SoLanPhanTich_TheoSao_ToiThieu1(int soSao, int toiDa)
+    {
+        Assert.Equal(toiDa, new TroGiangOptions().SoLanPhanTich(soSao));
+        Assert.Equal(2, new TroGiangOptions { GioiHanPhanTichTheoSao = false }.SoLanPhanTich(soSao));
+        Assert.Equal(0, new TroGiangOptions { SoLanPhanTichMoiBai = 0 }.SoLanPhanTich(soSao)); // 0 = tắt giới hạn
+    }
+
+    [Fact]
+    public async Task PhanTich_Bai4Sao_Duoc3Lan()
+    {
+        var bai4Sao = Bai with { Id = "kho", DoKho = 4 };
+        var opt = new TroGiangOptions { NhaCungCap = "gia", ModelRe = "re", ModelVua = "m1", ModelManh = "manh" };
+        var a = new ModelGia(["P1?", "P2?", "P3?", "KHÔNG ĐƯỢC GỌI"]);
+        var svc = new TroGiangService(new RegistryGia(a, new ModelGia([])), Options.Create(opt), new BaiHocStore([bai4Sao]),
+            new GoiYSoanSanStore([]), new PhienStore(Gio), new ThongKeToken(), NullLogger<TroGiangService>.Instance);
+        Assert.Equal((3, 3), svc.LuotPhanTich("hv-sao", "kho"));
+        for (var i = 1; i <= 4; i++)
+            await svc.HoiAsync(Hoi() with { BaiId = "kho", PhanTich = true, KetQuaCham = "WA", ThongBaoLoi = $"lần {i}" }, "hv-sao", null);
+        Assert.Equal(3, a.DaNhan.Count);
+        Assert.Equal((0, 3), svc.LuotPhanTich("hv-sao", "kho"));
+    }
+
     [Fact]
     public async Task PhanTich_ToiDa3LanMoiBai_NhacLaiKhongTinh()
     {
@@ -180,7 +209,7 @@ public class TroGiangServiceTests
         try
         {
             TroGiangService TaoSvc(ModelGia m) => new(new RegistryGia(m, m),
-                Options.Create(new TroGiangOptions { NhaCungCap = "gia", ModelRe = "re", ModelVua = "m1", ModelManh = "manh", SoCauMoiNgayMoiHocVien = 3, SoLanPhanTichMoiBai = 3 }),
+                Options.Create(new TroGiangOptions { NhaCungCap = "gia", ModelRe = "re", ModelVua = "m1", ModelManh = "manh", SoCauMoiNgayMoiHocVien = 3, SoLanPhanTichMoiBai = 3, GioiHanPhanTichTheoSao = false }),
                 new BaiHocStore([Bai]), new GoiYSoanSanStore([]), new PhienStore(Gio, thuMuc), new ThongKeToken(), NullLogger<TroGiangService>.Instance);
 
             var a = TaoSvc(new ModelGia("Phân tích 1?", "Trả lời 2?"));

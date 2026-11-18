@@ -17,6 +17,10 @@
     .hop-dang-nhap label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
     .hop-dang-nhap input { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--vien); background: var(--the); color: var(--chu); font: inherit; }
     .loi { color: var(--do); background: var(--do-nhat); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+    .hop-dang-nhap [hidden] { display: none !important; }
+    .the-chon { display: flex; gap: 4px; padding: 4px; margin: 0 0 18px; border-radius: 10px; background: var(--nen, rgba(127,127,127,.12)); border: 1px solid var(--vien); }
+    .the-chon button { flex: 1; border: 0; border-radius: 7px; padding: 8px 10px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: transparent; color: var(--chu-phu); }
+    .the-chon button[aria-selected="true"] { background: var(--tim-dam); color: #fff; }
   </style>
 </head>
 <body>
@@ -25,20 +29,21 @@
   </header>
   <main class="trang">
     <div class="khung hop-dang-nhap">
-      <h1 style="font-size:22px">Đăng nhập</h1>
-      <p class="phu" style="margin-bottom:8px">Dùng tài khoản hệ thống quản lý đào tạo CodeDream.</p>
-      <ul class="phu" style="margin:0 0 16px; padding-left:18px; font-size:14px">
-        <li><b>Học sinh:</b> vào trung tâm là có tài khoản ngay, em hỏi thầy cô tên đăng nhập và mật khẩu nhé.</li>
-        <li><b>Thầy cô, trợ giảng, quản lý:</b> đăng nhập bằng đúng số điện thoại (hoặc email) và mật khẩu QLĐT. Đổi mật khẩu bên QLĐT thì ở đây đổi theo.</li>
-        <li><b>Quên tài khoản / mật khẩu:</b> học sinh tự tìm lại tên đăng nhập và đặt lại mật khẩu bằng số điện thoại bố hoặc mẹ; thầy cô dùng "Quên mật khẩu" bên QLĐT.</li>
-      </ul>
+      <h1 style="font-size:22px; margin-bottom:14px">Đăng nhập</h1>
+      <div class="the-chon" role="tablist" aria-label="Loại tài khoản">
+        <button type="button" role="tab" id="the-hoc-vien" data-the="hoc-vien" aria-selected="true">Học viên</button>
+        <button type="button" role="tab" id="the-giao-vien" data-the="giao-vien" aria-selected="false">Giáo viên</button>
+      </div>
       <form id="form">
-        <label>Tài khoản <input id="tai-khoan" autocomplete="username" placeholder="Tên đăng nhập, số điện thoại hoặc email" required></label>
+        <label><span id="nhan-tai-khoan">Tên đăng nhập</span> <input id="tai-khoan" autocomplete="username" required></label>
         <label>Mật khẩu <input id="mat-khau" type="password" autocomplete="current-password" required></label>
         <div class="loi" id="loi" hidden></div>
         <button class="nut" type="submit">Đăng nhập</button>
       </form>
-      <p style="margin:14px 0 0; text-align:center; font-size:14px"><a href="/quen-tai-khoan.html">Quên tài khoản?</a> · <a id="quen" href="/quen-mat-khau.html">Quên mật khẩu?</a></p>
+      <p style="margin:14px 0 0; text-align:center; font-size:14px">
+        <span id="quen-hoc-vien"><a href="/quen-tai-khoan.html">Quên tài khoản?</a> · <a id="quen" href="/quen-mat-khau.html">Quên mật khẩu?</a></span>
+        <span id="quen-giao-vien" hidden><a id="quen-qldt" href="#">Quên mật khẩu?</a></span>
+      </p>
     </div>
   </main>
   <script type="module">
@@ -56,7 +61,24 @@
       if (!s || !s.startsWith("/") || /[\\\u0000-\u001f]/.test(s)) return null;
       try { const u = new URL(s, location.origin); return u.origin === location.origin ? u.pathname + u.search + u.hash : null; } catch { return null; }
     };
+    // Hai tab chỉ đổi nhãn ô tài khoản và link quên mật khẩu; cùng một cách đăng nhập (tài khoản QLĐT).
+    const $ = id => document.getElementById(id);
+    const chonThe = the => {
+      const gv = the === "giao-vien";
+      $("the-hoc-vien").setAttribute("aria-selected", String(!gv));
+      $("the-giao-vien").setAttribute("aria-selected", String(gv));
+      $("nhan-tai-khoan").textContent = gv ? "Số điện thoại hoặc email" : "Tên đăng nhập";
+      $("quen-hoc-vien").hidden = gv;
+      $("quen-giao-vien").hidden = !gv;
+      try { localStorage.setItem("the-dang-nhap", the); } catch { }
+    };
+    document.querySelectorAll(".the-chon button").forEach(b => b.onclick = () => { chonThe(b.dataset.the); $("tai-khoan").focus(); });
+    let theDaChon = null;
+    try { theDaChon = localStorage.getItem("the-dang-nhap"); } catch { }
+    chonThe(thamSo.get("tk") ? "hoc-vien" : theDaChon === "giao-vien" ? "giao-vien" : "hoc-vien");
+
     const daCo = await layJson("/api/toi").catch(() => ({}));
+    $("quen-qldt").href = (daCo.diaChiQldt || "") + "/login";
     if (daCo.dangNhap) location.replace(an(tiep) ?? (daCo.vaiTro === "hoc-sinh" ? "/" : "/thay-co/"));
     document.getElementById("form").onsubmit = async e => {
       e.preventDefault();

@@ -84,7 +84,7 @@
     const dong = b => `
       <tr class="dong-bai" data-tt="${tt(b.id)}" data-tim="${escapeHtml(`${b.tieuDe} ${b.maGoc ?? ""}`.toLowerCase())}" onclick="location.href=this.querySelector('a').href">
         <td class="cot-tt">${oTT(b)}</td>
-        <td><a href="bai.html?id=${encodeURIComponent(b.id)}">${b.thuTu ? b.thuTu + ". " : ""}${escapeHtml(b.tieuDe)}</a>
+        <td><a href="bai.html?id=${encodeURIComponent(b.id)}">${(b.soHienThi || b.thuTu) ? (b.soHienThi || b.thuTu) + ". " : ""}${escapeHtml(b.tieuDe)}</a>
           ${b.maGoc ? `<span class="ma-bai">${escapeHtml(b.maGoc)}</span>` : ""}</td>
         <td class="cot-kho">${sao(b.doKho)}</td>
       </tr>`;

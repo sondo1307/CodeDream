@@ -30,7 +30,11 @@ public sealed record LopQldt(Guid Id, string Ten, string? MaLop, string TrangTha
     /// <summary>Những người được xem và trả lời câu hỏi của lớp này.</summary>
     public IEnumerable<Guid> NguoiDay => new[] { GiaoVien, TroGiang, QuanLy }.OfType<NguoiQldt>().Select(n => n.Id);
 }
-public sealed record HocSinhQldt(Guid HocVienId, string HoTen, List<LopQldt> Lop);
+/// <summary>
+/// <paramref name="MucHocCode"/>: id các chương học sinh được học (QLĐT tổng hợp theo khoá học của các lớp đang học).
+/// null = không giới hạn (mọi chương); danh sách rỗng = chưa mở chương nào.
+/// </summary>
+public sealed record HocSinhQldt(Guid HocVienId, string HoTen, List<LopQldt> Lop, List<string>? MucHocCode = null);
 public sealed record DangNhapQldt(Guid UserId, string HoTen, IReadOnlyList<string> VaiTro);
 
 public interface IQldtClient
@@ -42,6 +46,8 @@ public interface IQldtClient
     Task GuiThongBaoAsync(Guid nguoiNhanId, string tieuDe, string noiDung, string? link, CancellationToken ct = default);
     /// <summary>Học sinh quên mật khẩu: QLĐT kiểm tên đăng nhập + SĐT bố/mẹ rồi đặt mật khẩu mới. Sai thì ném QldtException(400/429).</summary>
     Task DatLaiMatKhauHocSinhAsync(string taiKhoan, string sdtPhuHuynh, string matKhauMoi, CancellationToken ct = default);
+    /// <summary>Học sinh đang đăng nhập tự đổi mật khẩu. Sai mật khẩu hiện tại thì ném QldtException(400).</summary>
+    Task DoiMatKhauHocSinhAsync(Guid userId, string matKhauCu, string matKhauMoi, CancellationToken ct = default);
     /// <summary>Học sinh quên tên đăng nhập: QLĐT kiểm họ tên + SĐT bố/mẹ, trả về tên đăng nhập. Sai thì ném QldtException(400/429).</summary>
     Task<string> TimTaiKhoanHocSinhAsync(string hoTen, string sdtPhuHuynh, CancellationToken ct = default);
 }
@@ -72,8 +78,15 @@ public sealed class QldtClient(HttpClient http, LienKetQldtOptions opt, ApiKeyFi
         var d = await Gui(HttpMethod.Get, $"/tich-hop/hoc-code/hoc-sinh/{userId}", null, tichHop: true, ct);
         var hv = d.GetProperty("hoc_vien");
         return new HocSinhQldt(hv.GetProperty("id").GetGuid(), hv.GetProperty("ho_ten").GetString() ?? "",
-            d.GetProperty("lop").Deserialize<List<LopQldt>>(Json) ?? []);
+            d.GetProperty("lop").Deserialize<List<LopQldt>>(Json) ?? [], DocMucHocCode(d));
     }
+
+    /// <summary>"muc_hoc_code": thiếu hoặc null → null (không giới hạn); mảng → các id chương (bỏ ô trống, trùng).</summary>
+    static List<string>? DocMucHocCode(JsonElement d) =>
+        d.TryGetProperty("muc_hoc_code", out var m) && m.ValueKind == JsonValueKind.Array
+            ? m.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.String).Select(x => x.GetString()!.Trim())
+                .Where(x => x.Length > 0).Distinct().ToList()
+            : null;
 
     public async Task<List<LopQldt>> LopCuaNguoiDayAsync(Guid userId, bool boQuaBoNho = false, CancellationToken ct = default)
     {
@@ -91,6 +104,10 @@ public sealed class QldtClient(HttpClient http, LienKetQldtOptions opt, ApiKeyFi
     public Task DatLaiMatKhauHocSinhAsync(string taiKhoan, string sdtPhuHuynh, string matKhauMoi, CancellationToken ct = default) =>
         Gui(HttpMethod.Post, "/tich-hop/hoc-code/hoc-sinh/dat-lai-mat-khau",
             new { tai_khoan = taiKhoan, sdt_phu_huynh = sdtPhuHuynh, mat_khau_moi = matKhauMoi }, tichHop: true, ct);
+
+    public Task DoiMatKhauHocSinhAsync(Guid userId, string matKhauCu, string matKhauMoi, CancellationToken ct = default) =>
+        Gui(HttpMethod.Post, "/tich-hop/hoc-code/hoc-sinh/doi-mat-khau",
+            new { user_id = userId, mat_khau_cu = matKhauCu, mat_khau_moi = matKhauMoi }, tichHop: true, ct);
 
     public async Task<string> TimTaiKhoanHocSinhAsync(string hoTen, string sdtPhuHuynh, CancellationToken ct = default)
     {

@@ -16,8 +16,13 @@ sealed class QldtGia : IQldtClient
     public List<(Guid NguoiNhan, string TieuDe, string? Link)> ThongBao { get; } = [];
 
     public Task<DangNhapQldt> DangNhapAsync(string taiKhoan, string matKhau, CancellationToken ct = default) => throw new NotSupportedException();
-    public Task<HocSinhQldt> HocSinhAsync(Guid userId, CancellationToken ct = default) =>
-        HocSinh.TryGetValue(userId, out var h) ? Task.FromResult(h) : throw new QldtException("không có", 404);
+    /// <summary>Số lần gọi HocSinhAsync (kiểm tra bộ nhớ đệm quyền học).</summary>
+    public int SoLanHoiHocSinh { get; private set; }
+    public Task<HocSinhQldt> HocSinhAsync(Guid userId, CancellationToken ct = default)
+    {
+        SoLanHoiHocSinh++;
+        return HocSinh.TryGetValue(userId, out var h) ? Task.FromResult(h) : throw new QldtException("không có", 404);
+    }
     public Task<List<LopQldt>> LopCuaNguoiDayAsync(Guid userId, bool boQuaBoNho = false, CancellationToken ct = default) =>
         Task.FromResult(LopNguoiDay.GetValueOrDefault(userId) ?? []);
     public Task GuiThongBaoAsync(Guid nguoiNhanId, string tieuDe, string noiDung, string? link, CancellationToken ct = default)
@@ -25,6 +30,8 @@ sealed class QldtGia : IQldtClient
         ThongBao.Add((nguoiNhanId, tieuDe, link));
         return Task.CompletedTask;
     }
+    public Task DoiMatKhauHocSinhAsync(Guid userId, string matKhauCu, string matKhauMoi, CancellationToken ct = default) =>
+        throw new NotSupportedException();
     public Task DatLaiMatKhauHocSinhAsync(string taiKhoan, string sdtPhuHuynh, string matKhauMoi, CancellationToken ct = default) =>
         throw new NotSupportedException();
     public Task<string> TimTaiKhoanHocSinhAsync(string hoTen, string sdtPhuHuynh, CancellationToken ct = default) =>
@@ -256,6 +263,34 @@ public class QldtClientTests
         Assert.False(may.DaNhan[0].Headers.Contains("X-Tich-Hop-Key")); // không gửi khoá cho API công khai
     }
 
+    const string HocSinhJson = """{"success":true,"data":{"hoc_vien":{"id":"HV","ho_ten":"Nguyễn An"},"lop":[]MUC}}""";
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(""","muc_hoc_code":null""")]
+    public async Task HocSinh_ThieuHoacNullMucHocCode_LaKhongGioiHan(string muc)
+    {
+        var (c, _) = Tao(_ => (HttpStatusCode.OK, HocSinhJson.Replace("HV", Guid.NewGuid().ToString()).Replace("MUC", muc)));
+        Assert.Null((await c.HocSinhAsync(Guid.NewGuid())).MucHocCode);
+    }
+
+    [Fact]
+    public async Task HocSinh_DocMucHocCode()
+    {
+        var (c, may) = Tao(_ => (HttpStatusCode.OK, HocSinhJson.Replace("HV", Guid.NewGuid().ToString())
+            .Replace("MUC", ""","muc_hoc_code":["newbie-c1"," sql-c01 ","newbie-c1",""]""")));
+        var hs = await c.HocSinhAsync(Guid.NewGuid());
+        Assert.Equal(["newbie-c1", "sql-c01"], hs.MucHocCode);
+        Assert.True(may.DaNhan[0].Headers.Contains("X-Tich-Hop-Key"));
+    }
+
+    [Fact]
+    public async Task HocSinh_MucHocCodeRong_LaChuaMoChuongNao()
+    {
+        var (c, _) = Tao(_ => (HttpStatusCode.OK, HocSinhJson.Replace("HV", Guid.NewGuid().ToString()).Replace("MUC", ""","muc_hoc_code":[]""")));
+        Assert.Equal([], (await c.HocSinhAsync(Guid.NewGuid())).MucHocCode!);
+    }
+
     [Fact]
     public async Task DangNhapSai_Nem401()
     {
@@ -304,6 +339,24 @@ public class QldtClientTests
         var e = await Assert.ThrowsAsync<QldtException>(() => c.DatLaiMatKhauHocSinhAsync("a", "0912345678", "123456"));
         Assert.Equal(status, e.Status);
         Assert.Contains("bố/mẹ", e.Message);
+    }
+
+    [Fact]
+    public async Task DoiMatKhauHocSinh_GuiDungDuongDanBodyVaKhoa_GiuLoi()
+    {
+        var hs = Guid.NewGuid();
+        var (c, may) = Tao(_ => (HttpStatusCode.OK, """{"success":true,"message":"Đã đổi mật khẩu"}"""));
+        await c.DoiMatKhauHocSinhAsync(hs, "cu123456", "moi12345");
+        Assert.EndsWith("/tich-hop/hoc-code/hoc-sinh/doi-mat-khau", may.DaNhan[0].RequestUri!.ToString());
+        Assert.Equal("bi-mat", may.DaNhan[0].Headers.GetValues("X-Tich-Hop-Key").Single());
+        Assert.Contains($"\"user_id\":\"{hs}\"", may.NoiDung[0]);
+        Assert.Contains("\"mat_khau_cu\":\"cu123456\"", may.NoiDung[0]);
+        Assert.Contains("\"mat_khau_moi\":\"moi12345\"", may.NoiDung[0]);
+
+        var (c2, _) = Tao(_ => (HttpStatusCode.BadRequest, """{"success":false,"message":"Mật khẩu hiện tại không đúng"}"""));
+        var e = await Assert.ThrowsAsync<QldtException>(() => c2.DoiMatKhauHocSinhAsync(hs, "sai", "moi12345"));
+        Assert.Equal(400, e.Status);
+        Assert.Contains("không đúng", e.Message);
     }
 
     [Fact]

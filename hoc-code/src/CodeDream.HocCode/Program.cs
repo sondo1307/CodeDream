@@ -47,6 +47,8 @@ builder.Services.AddSingleton(_ => new CodeDream.HocCode.TienDo.BaiNopStore(Path
 builder.Services.AddSingleton(_ => new HoiDapStore(Path.Combine(builder.Environment.ContentRootPath, "du-lieu", "hoi-dap.json")));
 builder.Services.AddSingleton<HoiDapService>();
 builder.Services.AddSingleton<CodeDream.HocCode.TienDo.TienDoLopService>();
+// Chương nào học sinh được học (QLĐT đặt theo khoá học).
+builder.Services.AddSingleton<QuyenMuc>();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(o =>
 {
     o.Cookie.Name = "hoc_code_dang_nhap";
@@ -103,7 +105,8 @@ app.UseAuthentication();
 // trang HTML chuyển sang trang đăng nhập, API trả 401. Chỉ để mở trang đăng nhập và file giao diện chung.
 string[] khongCanDangNhap = ["/dang-nhap.html", "/quen-mat-khau.html", "/quen-tai-khoan.html", "/app.css", "/app.js", "/favicon.ico",
     "/api/dang-nhap", "/api/quen-mat-khau", "/api/quen-tai-khoan", "/api/dang-xuat", "/api/toi", "/api/qldt/kiem-tra",
-    "/api/tich-hop/tuyen-sinh/cham"]; // máy chủ web tuyển sinh gọi, tự kiểm khoá bên trong
+    "/api/tich-hop/tuyen-sinh/cham", // máy chủ web tuyển sinh gọi, tự kiểm khoá bên trong
+    "/api/tich-hop/qldt/chuong"];    // máy chủ QLĐT gọi, tự kiểm khoá bên trong
 app.Use(async (ctx, next) =>
 {
     var duong = ctx.Request.Path.Value ?? "/";
@@ -141,12 +144,23 @@ app.UseStaticFiles(new StaticFileOptions
 
 var api = app.MapGroup("/api");
 
-api.MapGet("/bai-hoc", (BaiHocStore s) => s.DanhSach());
-api.MapGet("/chuong", (BaiHocStore s) => s.DanhSachChuong());
+// Học sinh chỉ thấy các chương khoá học của em được mở (bài không thuộc chương nào luôn hiện).
+api.MapGet("/bai-hoc", async (BaiHocStore s, QuyenMuc q, HttpContext ctx) =>
+{
+    var muc = await q.MucDuocHocAsync(NguoiDungHienTai.Tu(ctx.User), ctx.RequestAborted);
+    return s.DanhSach().Where(b => QuyenMuc.DuocHoc(muc, b.Chuong)).ToList();
+});
+api.MapGet("/chuong", async (BaiHocStore s, QuyenMuc q, HttpContext ctx) =>
+{
+    var muc = await q.MucDuocHocAsync(NguoiDungHienTai.Tu(ctx.User), ctx.RequestAborted);
+    return s.DanhSachChuong().Where(c => QuyenMuc.DuocHoc(muc, c.Id)).ToList();
+});
 // Chỉ gửi ví dụ công khai; test ẩn ở lại máy chủ, chỉ báo số lượng.
-api.MapGet("/bai-hoc/{id}", (string id, BaiHocStore s) =>
+api.MapGet("/bai-hoc/{id}", async (string id, BaiHocStore s, QuyenMuc q, HttpContext ctx) =>
 {
     if (s.Lay(id) is not { } b) return Results.NotFound();
+    if (!QuyenMuc.DuocHoc(await q.MucDuocHocAsync(NguoiDungHienTai.Tu(ctx.User), ctx.RequestAborted), b.Chuong))
+        return Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403);
     var json = System.Text.Json.JsonSerializer.SerializeToNode(b, System.Text.Json.JsonSerializerOptions.Web)!.AsObject();
     json["soTestAn"] = s.SoTestAn(id);
     json["coKiemTra"] = s.ChuongTrinhKiemTra(id) is not null;
@@ -154,8 +168,10 @@ api.MapGet("/bai-hoc/{id}", (string id, BaiHocStore s) =>
     return Results.Ok(json);
 });
 
-api.MapPost("/tro-giang/hoi", async (YeuCauHoi yc, HttpContext ctx, TroGiangService svc, ILogger<Program> log) =>
+api.MapPost("/tro-giang/hoi", async (YeuCauHoi yc, HttpContext ctx, TroGiangService svc, QuyenMuc q, BaiHocStore s, ILogger<Program> log) =>
 {
+    if (!await q.DuocHocBaiAsync(NguoiDungHienTai.Tu(ctx.User), s, yc.BaiId, ctx.RequestAborted))
+        return Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403);
     // Đã đăng nhập thì phiên chat và hạn mức tính theo tài khoản, không theo trình duyệt.
     var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies["hv"] ?? ctx.Items["hv"] as string ?? "an-danh";
     try
@@ -174,8 +190,14 @@ api.MapPost("/tro-giang/hoi", async (YeuCauHoi yc, HttpContext ctx, TroGiangServ
 // Như /tro-giang/hoi nhưng trả từng dòng JSON (NDJSON) trong lúc chờ: {"loai":"buoc",...} báo Robo đang nghĩ / viết bao nhiêu chữ /
 // kiểm tra; dòng cuối {"loai":"xong","traLoi":{...}} hoặc {"loai":"loi","loi":"...","ma":429}.
 // Không gửi nội dung câu trả lời trước khi kiểm tra lộ đáp án xong.
-api.MapPost("/tro-giang/hoi-truc-tiep", async (YeuCauHoi yc, HttpContext ctx, TroGiangService svc, ILogger<Program> log) =>
+api.MapPost("/tro-giang/hoi-truc-tiep", async (YeuCauHoi yc, HttpContext ctx, TroGiangService svc, QuyenMuc q, BaiHocStore s, ILogger<Program> log) =>
 {
+    // Chặn trước khi mở luồng NDJSON: trả 403 JSON thường như các API khác.
+    if (!await q.DuocHocBaiAsync(NguoiDungHienTai.Tu(ctx.User), s, yc.BaiId, ctx.RequestAborted))
+    {
+        await Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403).ExecuteAsync(ctx);
+        return;
+    }
     var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies["hv"] ?? ctx.Items["hv"] as string ?? "an-danh";
     ctx.Response.ContentType = "application/x-ndjson; charset=utf-8";
     ctx.Response.Headers.CacheControl = "no-cache";
@@ -213,15 +235,19 @@ api.MapPost("/tro-giang/hoi-truc-tiep", async (YeuCauHoi yc, HttpContext ctx, Tr
 });
 
 // Các tin đã hiện trong khung chat Robo của bài này (mở lại bài vẫn thấy).
-api.MapGet("/tro-giang/lich-su", (string baiId, HttpContext ctx, TroGiangService svc) =>
+api.MapGet("/tro-giang/lich-su", async (string baiId, HttpContext ctx, TroGiangService svc, QuyenMuc q, BaiHocStore s) =>
 {
+    if (!await q.DuocHocBaiAsync(NguoiDungHienTai.Tu(ctx.User), s, baiId, ctx.RequestAborted))
+        return Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403);
     var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies["hv"] ?? ctx.Items["hv"] as string ?? "an-danh";
     return Results.Ok(svc.LichSuChat(hv, baiId));
 });
 
 // Số lần "Phân tích lỗi sai" còn lại ở một bài (để nút hiện "3/3" ngay khi mở bài). tong = 0: không giới hạn.
-api.MapGet("/tro-giang/luot-phan-tich", (string baiId, HttpContext ctx, TroGiangService svc) =>
+api.MapGet("/tro-giang/luot-phan-tich", async (string baiId, HttpContext ctx, TroGiangService svc, QuyenMuc q, BaiHocStore s) =>
 {
+    if (!await q.DuocHocBaiAsync(NguoiDungHienTai.Tu(ctx.User), s, baiId, ctx.RequestAborted))
+        return Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403);
     var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies["hv"] ?? ctx.Items["hv"] as string ?? "an-danh";
     var (conLai, tong) = svc.LuotPhanTich(hv, baiId);
     return Results.Ok(new { conLai, tong });
@@ -300,8 +326,11 @@ api.MapGet("/bai-nop/{baiId}", (string baiId, HttpContext ctx, CodeDream.HocCode
         ? Results.Ok(nop.LichSu(toi.UserId, baiId))
         : Results.Ok(Array.Empty<CodeDream.HocCode.TienDo.BaiNop>()));
 
-api.MapPost("/nop", async (YeuCauNop yc, HttpContext ctx, ChamBai cham, BoChayCode b, CodeDream.HocCode.TienDo.BaiNopStore nop) =>
+api.MapPost("/nop", async (YeuCauNop yc, HttpContext ctx, ChamBai cham, BoChayCode b, CodeDream.HocCode.TienDo.BaiNopStore nop,
+    QuyenMuc q, BaiHocStore s) =>
 {
+    if (!await q.DuocHocBaiAsync(NguoiDungHienTai.Tu(ctx.User), s, yc.BaiId, ctx.RequestAborted))
+        return Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403);
     if (!DuocChayCode(ctx, b, yc.NgonNgu))
         return Results.Json(new { loi = "Chỉ chấm bài được khi mở web trên chính máy chủ (máy chủ chưa bật hộp cách ly)." }, statusCode: 403);
     try
@@ -348,6 +377,20 @@ api.MapPost("/tich-hop/tuyen-sinh/cham", async (YeuCauChamTuyenSinh yc, HttpCont
     }
     catch (ArgumentException e) { return Results.BadRequest(new { loi = e.Message }); }
     catch (InvalidOperationException e) { return Results.Json(new { loi = e.Message }, statusCode: 503); }
+});
+
+// QLĐT (máy chủ gọi máy chủ) lấy danh sách chương để dựng ma trận khoá học × chương ở trang Khoá học.
+// Khoá bằng header X-Tich-Hop-Key = ô Qldt.KhoaTichHop trong api-keys.json (QLĐT: TICH_HOP_HOC_CODE_KEY).
+api.MapGet("/tich-hop/qldt/chuong", (HttpContext ctx, BaiHocStore s, ApiKeyFile keys) =>
+{
+    var khoa = keys.Qldt.KhoaTichHop;
+    if (string.IsNullOrWhiteSpace(khoa))
+        return Results.Json(new { loi = "Chưa bật tích hợp QLĐT (Qldt.KhoaTichHop trong api-keys.json)." }, statusCode: 503);
+    var gui = ctx.Request.Headers["X-Tich-Hop-Key"].ToString();
+    if (!System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+            System.Text.Encoding.UTF8.GetBytes(gui), System.Text.Encoding.UTF8.GetBytes(khoa)))
+        return Results.Json(new { loi = "Sai khoá tích hợp." }, statusCode: 401);
+    return Results.Ok(ChuongTichHop.DanhSach(s));
 });
 
 app.Run();

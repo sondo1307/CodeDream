@@ -35,10 +35,17 @@ public sealed class TroGiangOptions
     /// <summary>Bấm "Gợi ý thêm" liên tục với cùng một bài nộp: phải chờ bấy nhiêu giây (hoặc sửa code) mới lên bậc.</summary>
     public int GiayChoGoiYThem { get; set; } = 20;
     /// <summary>
-    /// Số lần "Phân tích lỗi sai" tối đa cho một học viên ở một bài (0 = không giới hạn). Chỉ tính lần phân tích mới:
+    /// Bật giới hạn "Phân tích lỗi sai" cho mỗi học viên ở mỗi bài (0 = không giới hạn). Chỉ tính lần phân tích mới:
     /// nhắc lại phân tích cũ khi kết quả chạy y hệt và lần gọi model bị lỗi không tính.
+    /// Khi <see cref="GioiHanPhanTichTheoSao"/> bật thì số lần theo độ khó của bài, con số ở đây chỉ dùng khi tắt.
     /// </summary>
     public int SoLanPhanTichMoiBai { get; set; } = 2;
+    /// <summary>Số lần phân tích mỗi bài = max(1, số sao − 1): bài 1–2 sao 1 lần, 3 sao 2 lần, 5 sao 4 lần.</summary>
+    public bool GioiHanPhanTichTheoSao { get; set; } = true;
+
+    /// <summary>Số lần "Phân tích lỗi sai" tối đa ở bài này; 0 = không giới hạn.</summary>
+    public int SoLanPhanTich(int doKho) =>
+        SoLanPhanTichMoiBai <= 0 ? 0 : GioiHanPhanTichTheoSao ? Math.Max(1, doKho - 1) : SoLanPhanTichMoiBai;
     /// <summary>
     /// Tổng thời gian tối đa cho một câu hỏi (gọi model, thử lại, lùi nấc, kiểm tra lộ lời giải).
     /// Quá hạn thì báo học sinh thử lại thay vì để "Robo đang suy nghĩ…" treo mãi.

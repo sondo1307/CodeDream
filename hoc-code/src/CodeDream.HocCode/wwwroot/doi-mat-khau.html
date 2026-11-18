@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đổi mật khẩu · CodeDream</title>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .hop-dang-nhap { max-width: 440px; margin: 48px auto; padding: 28px 32px 32px; }
+    .hop-dang-nhap h1 { margin: 0 0 16px; }
+    @media (max-width: 480px) { .hop-dang-nhap { margin: 24px 16px; padding: 22px 20px 24px; } }
+    .hop-dang-nhap form { display: flex; flex-direction: column; gap: 12px; }
+    .hop-dang-nhap [hidden] { display: none !important; }
+    .hop-dang-nhap label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+    .hop-dang-nhap label small { font-weight: 400; opacity: .8; }
+    .hop-dang-nhap input { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--vien); background: var(--the); color: var(--chu); font: inherit; }
+    .loi { color: var(--do); background: var(--do-nhat); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+    .xong { border-radius: 8px; padding: 10px 12px; font-size: 14px; background: color-mix(in srgb, #22c55e 15%, transparent); }
+    .quay-lai { display: inline-block; margin-top: 16px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="/"><span class="logo-o" data-icon="bot"></span><span class="chu-logo">CodeDream · Học code cùng Robo</span></a>
+  </header>
+  <main class="trang">
+    <div class="khung hop-dang-nhap">
+      <h1 style="font-size:22px">Đổi mật khẩu</h1>
+      <form id="form">
+        <label>Mật khẩu hiện tại <input id="mat-khau-cu" type="password" autocomplete="current-password" required></label>
+        <label>Mật khẩu mới <small>ít nhất 6 ký tự</small><input id="mat-khau" type="password" autocomplete="new-password" minlength="6" required></label>
+        <label>Nhập lại mật khẩu mới <input id="mat-khau-2" type="password" autocomplete="new-password" minlength="6" required></label>
+        <button class="nut" type="submit">Đổi mật khẩu</button>
+      </form>
+      <div class="loi" id="loi" hidden style="margin-top:12px"></div>
+      <div class="xong" id="xong" hidden>Đã đổi mật khẩu. Lần sau em đăng nhập bằng mật khẩu mới nhé.</div>
+      <a class="quay-lai" href="/">← Về trang bài tập</a>
+    </div>
+  </main>
+  <script type="module">
+    import { layJson, layToi } from "./app.js";
+    const $ = id => document.getElementById(id);
+    const toi = await layToi();
+    if (!toi.dangNhap) location.replace("/dang-nhap.html?tiep=%2Fdoi-mat-khau.html");
+    else if (toi.vaiTro !== "hoc-sinh") {
+      $("form").hidden = true;
+      $("loi").textContent = "Thầy cô đổi mật khẩu ở trang Hồ sơ bên QLĐT.";
+      $("loi").hidden = false;
+    }
+    $("form").onsubmit = async e => {
+      e.preventDefault();
+      const loi = $("loi");
+      loi.hidden = true;
+      if ($("mat-khau").value !== $("mat-khau-2").value) {
+        loi.textContent = "Hai lần nhập mật khẩu mới chưa giống nhau.";
+        loi.hidden = false;
+        return;
+      }
+      e.submitter.disabled = true;
+      try {
+        await layJson("/api/doi-mat-khau", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ matKhauCu: $("mat-khau-cu").value, matKhauMoi: $("mat-khau").value }),
+        });
+        $("form").hidden = true;
+        $("xong").hidden = false;
+      } catch (err) {
+        loi.textContent = err.message;
+        loi.hidden = false;
+        e.submitter.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

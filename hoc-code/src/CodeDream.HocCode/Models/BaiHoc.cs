@@ -18,7 +18,8 @@ public sealed record BaiHoc(
     int ThuTu = 0,                // thứ tự trong chương
     int DoKho = 0,                // số sao 1–5
     string? MaGoc = null,         // mã bài trên oj.codedream (vd: PNIO1)
-    string SoSanh = "token");     // token: so từng từ; so-thuc: số thực lệch ≤ 1e-6 vẫn đúng; dong: so từng dòng (bài vẽ hình)
+    string SoSanh = "token",      // token: so từng từ; so-thuc: số thực lệch ≤ 1e-6 vẫn đúng; dong: so từng dòng (bài vẽ hình)
+    int SoHienThi = 0);           // số hiện trước tên bài: theo sách nếu chương có SoBaiDau, không thì = ThuTu (tự điền khi đọc)
 
 /// <summary>
 /// Một gợi ý giáo viên soạn sẵn cho lỗi hay gặp. Khớp được thì trả luôn, không gọi model (0 token).
@@ -35,7 +36,7 @@ public sealed record GoiYSoanSan(
 
 
 public sealed record BaiHocTomTat(string Id, string TieuDe, string MoTaNgan, string NhomTuoi,
-    string? Chuong = null, int ThuTu = 0, int DoKho = 0, string? MaGoc = null);
+    string? Chuong = null, int ThuTu = 0, int DoKho = 0, string? MaGoc = null, int SoHienThi = 0);
 
 /// <summary>Một chương (thư mục trong Data/chuong). Code mẫu và khái niệm chưa dạy dùng chung cho mọi bài trong chương.</summary>
 public sealed record ChuongHoc(
@@ -46,6 +47,7 @@ public sealed record ChuongHoc(
     IReadOnlyDictionary<string, string> CodeMau,
     IReadOnlyList<string> KhaiNiemChuaDay,
     int BacGoiYToiDa = 3,
-    string? GioiThieu = null);    // "Kiến thức cần nhớ" của chương (markdown), hiện ở danh sách bài và trong trang làm bài
+    string? GioiThieu = null,     // "Kiến thức cần nhớ" của chương (markdown), hiện ở danh sách bài và trong trang làm bài
+    int? SoBaiDau = null);        // số bài liên tục qua các chương của nhóm, như sách (vd Toán và Python: Coding 1–254): số của bài thứ nhất
 
 public sealed record ChuongTomTat(string Id, string Ten, int ThuTu, int SoBai, string? GioiThieu = null);

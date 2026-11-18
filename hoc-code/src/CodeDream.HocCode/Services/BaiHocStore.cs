@@ -70,6 +70,7 @@ public sealed class BaiHocStore
                         KhaiNiemChuaDay = b.KhaiNiemChuaDay is { Count: > 0 } ? b.KhaiNiemChuaDay : ch.KhaiNiemChuaDay,
                         BacGoiYToiDa = b.BacGoiYToiDa > 0 ? b.BacGoiYToiDa : ch.BacGoiYToiDa,
                         Tests = b.Tests ?? [],
+                        SoHienThi = ch.SoBaiDau is int dau && b.ThuTu > 0 ? dau + b.ThuTu - 1 : b.ThuTu,
                     };
                     var fileGoiY = Path.Combine(dir, "goi-y", Path.GetFileName(f));
                     if (File.Exists(fileGoiY))
@@ -92,7 +93,8 @@ public sealed class BaiHocStore
 
     public IReadOnlyList<BaiHocTomTat> DanhSach() =>
         _bai.Values.OrderBy(b => b.Chuong is null ? 0 : 1).ThenBy(b => b.Chuong).ThenBy(b => b.ThuTu)
-            .Select(b => new BaiHocTomTat(b.Id, b.TieuDe, b.MoTaNgan, b.NhomTuoi, b.Chuong, b.ThuTu, b.DoKho, b.MaGoc)).ToList();
+            .Select(b => new BaiHocTomTat(b.Id, b.TieuDe, b.MoTaNgan, b.NhomTuoi, b.Chuong, b.ThuTu, b.DoKho, b.MaGoc,
+                b.SoHienThi > 0 ? b.SoHienThi : b.ThuTu)).ToList();
 
     public IReadOnlyList<ChuongTomTat> DanhSachChuong() =>
         _chuong.Select(c => new ChuongTomTat(c.Id, c.Ten, c.ThuTu, _bai.Values.Count(b => b.Chuong == c.Id), c.GioiThieu)).ToList();

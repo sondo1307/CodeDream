@@ -106,6 +106,7 @@ export async function hienNguoiDung(el) {
   el.innerHTML = `${nutChuyen}
     <span class="o-nguoi"><span class="avatar">${escapeHtml(chuDau)}</span>
       <span class="ten-nguoi"><b>${escapeHtml(toi.hoTen)}</b><small>${vaiTro}</small></span></span>
+    ${laThayCo ? "" : `<a class="nut-icon" href="/doi-mat-khau.html" title="Đổi mật khẩu" aria-label="Đổi mật khẩu">${icon("key")}</a>`}
     <button class="nut-icon" id="nut-dang-xuat" title="Đăng xuất" aria-label="Đăng xuất">${icon("log-out")}</button>`;
   el.querySelector("#nut-dang-xuat").onclick = dangXuat;
   const veBai = el.querySelector("#nut-ve-bai-tap");
@@ -129,6 +130,7 @@ const DUONG_ICON = {
   "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
   "moon": '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   "panel-left": '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>',
+  "key": '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
   "log-out": '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
   "book-open": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
   "grid": '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',

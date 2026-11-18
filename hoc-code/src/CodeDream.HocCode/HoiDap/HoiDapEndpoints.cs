@@ -7,6 +7,7 @@ namespace CodeDream.HocCode.HoiDap;
 
 public sealed record YeuCauDangNhap(string TaiKhoan, string MatKhau);
 public sealed record YeuCauTrangThai(string TrangThai);
+public sealed record YeuCauDoiMatKhau(string? MatKhauCu, string? MatKhauMoi);
 public sealed record YeuCauQuenTaiKhoan(string? HoTen, string? SdtPhuHuynh);
 public sealed record YeuCauQuenMatKhau(string? TaiKhoan, string? SdtPhuHuynh, string? MatKhauMoi);
 
@@ -71,6 +72,22 @@ public static class HoiDapEndpoints
             try { await qldt.DatLaiMatKhauHocSinhAsync(tk, yc.SdtPhuHuynh!.Trim(), mk, ctx.RequestAborted); }
             catch (QldtException e) { return Loi(e.Message, e.Status); }
             return Results.Ok(new { taiKhoan = tk });
+        });
+
+        // Học sinh đang đăng nhập tự đổi mật khẩu (mật khẩu lưu ở QLĐT; QLĐT kiểm mật khẩu hiện tại và chặn thử sai nhiều lần).
+        // Thầy cô đổi mật khẩu bên QLĐT.
+        api.MapPost("/doi-mat-khau", async (YeuCauDoiMatKhau yc, HttpContext ctx, IQldtClient qldt) =>
+        {
+            if (NguoiDungHienTai.Tu(ctx.User) is not { } nd) return Loi("Em cần đăng nhập trước.", 401);
+            if (!nd.LaHocSinh) return Loi("Thầy cô đổi mật khẩu ở trang Hồ sơ bên QLĐT.", 403);
+            var cu = yc.MatKhauCu ?? "";
+            var mk = yc.MatKhauMoi ?? "";
+            if (cu == "") return Loi("Em nhập mật khẩu hiện tại nhé.", 400);
+            if (mk.Length < 6) return Loi("Mật khẩu mới cần ít nhất 6 ký tự.", 400);
+            if (mk.Length > 100 || cu.Length > 100) return Loi("Mật khẩu dài quá 100 ký tự.", 400);
+            try { await qldt.DoiMatKhauHocSinhAsync(nd.UserId, cu, mk, ctx.RequestAborted); }
+            catch (QldtException e) { return Loi(e.Message, e.Status); }
+            return Results.Ok(new { });
         });
 
         // Học sinh quên tên đăng nhập: đúng họ tên + SĐT bố hoặc mẹ (QLĐT kiểm) thì hiện tên đăng nhập.

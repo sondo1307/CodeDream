@@ -19,13 +19,17 @@ const [bai, dsBai, dsNgonNgu, dsChuong, tienDo] = await Promise.all([
   layJson("/api/ngon-ngu"),
   layJson("/api/chuong"),
   layJson("/api/tien-do").catch(() => ({})),
-]);
+]).catch(e => {
+  // Không mở được bài (vd. 403: chương chưa mở cho khoá học của em): báo lý do thay cho trang trống, dừng tại đây.
+  $("ba-cot").innerHTML = `<section class="bang"><div class="de-bai"><p>${escapeHtml(e.message)}</p><p><a href="/">← Về danh sách bài</a></p></div></section>`;
+  return new Promise(() => { });
+});
 document.title = `${bai.tieuDe} · CodeDream`;
 
 // ---------- Chọn bài (bài đã hoàn thành có ✅, làm sai có ❌) ----------
 // Menu chọn của hệ điều hành không cho tô màu chữ trong <option>, nên dùng emoji có sẵn màu xanh/đỏ.
 const dauTT = id => ({ dung: "✅ ", sai: "❌ " })[tienDo[id]?.trangThai] ?? "";
-const tenChon = b => `${dauTT(b.id)}${b.thuTu ? b.thuTu + ". " : ""}${b.tieuDe}`;
+const tenChon = b => `${dauTT(b.id)}${(b.soHienThi || b.thuTu) ? (b.soHienThi || b.thuTu) + ". " : ""}${b.tieuDe}`;
 const tuyChon = b => `<option value="${escapeHtml(b.id)}" ${b.id === bai.id ? "selected" : ""}>${escapeHtml(tenChon(b))}</option>`;
 $("chon-bai").innerHTML = dsBai.filter(b => !b.chuong).map(tuyChon).join("") +
   dsChuong.map(c => `<optgroup label="${escapeHtml(c.ten)}">${dsBai.filter(b => b.chuong === c.id).map(tuyChon).join("")}</optgroup>`).join("");
@@ -46,7 +50,7 @@ $("chon-bai").onchange = e => { location.href = `bai.html?id=${encodeURIComponen
 // Bài SQL: chương chỉ có code mẫu SQL. Ví dụ hiện CSDL dùng để chạy và bảng kết quả mong đợi thay cho đầu vào/đầu ra chữ.
 const laBaiSql = !!bai.codeMau.sql;
 const viDu = bai.soTestAn > 0 ? bai.tests : bai.tests.slice(0, 2);
-$("de-bai").innerHTML = `<h1>${bai.thuTu ? bai.thuTu + ". " : ""}${escapeHtml(bai.tieuDe)}<span id="dau-tich" class="dau-tich" title="Đã hoàn thành" hidden>✓</span></h1>` +
+$("de-bai").innerHTML = `<h1>${(bai.soHienThi || bai.thuTu) ? (bai.soHienThi || bai.thuTu) + ". " : ""}${escapeHtml(bai.tieuDe)}<span id="dau-tich" class="dau-tich" title="Đã hoàn thành" hidden>✓</span></h1>` +
   (bai.maGoc ? `<p class="phu">Mã bài ${escapeHtml(bai.maGoc)}${bai.doKho ? ` · <span class="sao">${"★".repeat(bai.doKho)}</span>` : ""}` +
     `${bai.soTestAn ? ` · nộp bài chấm thêm ${bai.soTestAn} test ẩn${laBaiSql ? " (CSDL khác, cùng cấu trúc)" : ""}` : ""}${bai.coKiemTra ? " · nhiều đáp án đúng" : ""}</p>` : "") +
   markdown(bai.deBai) +
