@@ -27,6 +27,8 @@ public class QuenMatKhauService(AppDb db, IServiceScopeFactory scopes, ILogger<Q
     // Quên tài khoản: chặn cả dò theo một SĐT (thử nhiều tên) lẫn theo một tên (thử nhiều SĐT).
     private static readonly GioiHanLan TimTheoSdt = new(5, TimeSpan.FromMinutes(30));
     private static readonly GioiHanLan TimTheoTen = new(5, TimeSpan.FromMinutes(30));
+    // Đổi mật khẩu khi đã đăng nhập: chặn dò mật khẩu cũ bằng phiên đăng nhập bị bỏ quên.
+    private static readonly GioiHanLan DoiSaiTheoUser = new(5, TimeSpan.FromMinutes(30));
     private const string KhongThayTaiKhoan = "Không tìm thấy tài khoản khớp họ tên và số điện thoại bố/mẹ này.";
 
     /// <summary>Nhân sự quên mật khẩu: báo cho mọi admin (mỗi tài khoản tối đa 1 lần / 30 phút).</summary>
@@ -115,6 +117,42 @@ public class QuenMatKhauService(AppDb db, IServiceScopeFactory scopes, ILogger<Q
         hv.UpdatedAt = Vn.Now;
         await db.Luu(_ => ApiException.ServerError("Không đặt được mật khẩu mới"));
         SaiTheoTaiKhoan.Xoa(khoa);
+    }
+
+    /// <summary>
+    /// Học sinh đang đăng nhập web học code tự đổi mật khẩu: phải nhập đúng mật khẩu hiện tại.
+    /// Đổi xong thầy cô không còn thấy mật khẩu (như nhân sự tự đổi).
+    /// </summary>
+    public async Task DoiMatKhauHocSinh(Guid userId, string? matKhauCu, string? matKhauMoi)
+    {
+        var cu = matKhauCu ?? "";
+        var mk = matKhauMoi ?? "";
+        if (cu == "") throw ApiException.BadRequest("Nhập mật khẩu hiện tại");
+        if (mk.Length < 6) throw ApiException.BadRequest("Mật khẩu mới phải có ít nhất 6 ký tự");
+        if (mk.Length > 100 || cu.Length > 100) throw ApiException.BadRequest("Mật khẩu dài quá 100 ký tự");
+        if (mk == cu) throw ApiException.BadRequest("Mật khẩu mới phải khác mật khẩu hiện tại");
+        // bcrypt chỉ nhận tối đa 72 byte (chữ có dấu tốn 2-3 byte): báo rõ, không tính là một lần thử sai.
+        if (System.Text.Encoding.UTF8.GetByteCount(mk) > 72) throw ApiException.BadRequest("Mật khẩu mới dài quá, em đặt ngắn hơn (khoảng 30 ký tự) nhé");
+
+        var khoa = userId.ToString();
+        if (!DoiSaiTheoUser.ThuTang(khoa))
+            throw new ApiException(StatusCodes.Status429TooManyRequests, "Nhập sai nhiều lần quá, đợi 30 phút rồi thử lại hoặc nhờ thầy cô cấp lại mật khẩu.");
+
+        var user = await db.NguoiDungs.Include(u => u.VaiTros).FirstOrDefaultAsync(u => u.Id == userId);
+        if (user is not { TrangThai: UserStatus.Active } || user.VaiTros?.Any(v => v.Ma == Roles.HocSinh) != true)
+            throw ApiException.NotFound("Không tìm thấy tài khoản học sinh");
+        if (!DbLoi.KiemTraMatKhau(user.MatKhau, cu)) throw ApiException.BadRequest("Mật khẩu hiện tại không đúng");
+
+        user.MatKhau = DbLoi.BamMatKhau(mk, _ => ApiException.ServerError("Không đổi được mật khẩu"));
+        user.MatKhauBanDau = null;
+        user.UpdatedAt = Vn.Now;
+        if (await db.HocViens.FirstOrDefaultAsync(h => h.UserId == userId) is { } hv)
+        {
+            hv.MatKhauHocCode = null;
+            hv.UpdatedAt = Vn.Now;
+        }
+        await db.Luu(_ => ApiException.ServerError("Không đổi được mật khẩu"));
+        DoiSaiTheoUser.Xoa(khoa);
     }
 
     /// <summary>

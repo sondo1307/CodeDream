@@ -11,6 +11,21 @@
         </Actions>
     </PageHeader>
 
+    <ul class="nav nav-tabs mb-3">
+        <li class="nav-item">
+            <button type="button" class="nav-link @(_tabHocCode ? "" : "active")" @onclick="() => DoiTab(false)">Khoá học</button>
+        </li>
+        <li class="nav-item">
+            <button type="button" class="nav-link @(_tabHocCode ? "active" : "")" @onclick="() => DoiTab(true)">Quyền học code</button>
+        </li>
+    </ul>
+
+    @if (_tabHocCode)
+    {
+        <MucHocCodeTab />
+    }
+    else
+    {
     <div class="card card-body mb-3 kh-loc">
         <label class="kh-tim">
             <Icon Name="search" />
@@ -107,6 +122,7 @@
             </ChildContent>
         </Table>
     }
+    }
 
     <TaoKhoaModal Open="_mo" OnClose="() => _mo = false" OnDone="Tai" />
     @if (_chiTiet is { } chiTiet)
@@ -126,6 +142,17 @@
     private string _tim = "";
     private string _locTt = "";
     private SapXep _sort = new("ten");
+
+    [SupplyParameterFromQuery(Name = "tab")] public string? TabQ { get; set; }
+    private bool _tabHocCode;
+
+    protected override void OnParametersSet() => _tabHocCode = TabQ == "hoc-code";
+
+    private void DoiTab(bool hocCode)
+    {
+        _tabHocCode = hocCode;
+        Nav.NavigateTo(hocCode ? "/khoa-hoc?tab=hoc-code" : "/khoa-hoc", replace: true);
+    }
 
     private static readonly (string Ma, string Ten)[] Locs =
         [("", "Tất cả"), ("dang-mo", "Đang mở"), ("co-khung", "Đã có khung CT"), ("chua-khung", "Chưa thiết kế"), ("ngung", "Ngừng")];

@@ -111,6 +111,8 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.MatKhauHocCode).HasMaxLength(20);
             e.Property(x => x.GhiChu).HasColumnType("text");
             e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(HocVienStatus.DangHoc);
+            e.Property(x => x.MucHocCodeThem).HasColumnType("jsonb").HasConversion(JsonConverter<List<string>>(), JsonComparer<List<string>>());
+            e.Property(x => x.GhiChuMucHocCodeThem).HasMaxLength(500);
             e.HasIndex(x => x.HoTen);
             e.HasIndex(x => x.SoDienThoai);
             e.HasIndex(x => x.Email);
@@ -150,6 +152,7 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.KichHoat).HasDefaultValue(true);
             e.Property(x => x.KhungChuongTrinh).HasColumnType("jsonb")
                 .HasConversion(JsonConverter<List<ModuleKhung>>(), JsonComparer<List<ModuleKhung>>());
+            e.Property(x => x.MucHocCode).HasColumnType("jsonb").HasConversion(JsonConverter<List<string>>(), JsonComparer<List<string>>());
             e.HasIndex(x => x.Ten);
             e.HasOne<KhoaHoc>().WithMany().HasForeignKey(x => x.KhoaTienQuyetId).OnDelete(DeleteBehavior.SetNull);
         });

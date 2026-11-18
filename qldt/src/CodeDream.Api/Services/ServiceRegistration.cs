@@ -9,6 +9,7 @@ public static class ServiceRegistration
         .AddScoped<HocVienService>()
         .AddScoped<PhuHuynhService>()
         .AddScoped<KhoaHocService>()
+        .AddScoped<MucHocCodeService>()
         .AddScoped<LopHocService>()
         .AddScoped<PhanBoQuanLyService>()
         .AddScoped<BuoiHocService>()

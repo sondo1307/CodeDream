@@ -24,6 +24,26 @@ public static class KhoaHocEndpoints
             Api.Created(await svc.Tao(await c.BodyHopLe<TaoKhoaHocInput>())))
             .Can(Modules.LopLich, Actions.Create);
 
+        // Ma trận "Quyền học code": chương web học code (cổng 3100) × khoá học.
+        kh.MapGet("/muc-hoc-code", async (HttpContext c, MucHocCodeService svc) =>
+            Api.Ok(await svc.Lay(c.RequestAborted)))
+            .Can(Modules.LopLich, Actions.View);
+
+        kh.MapPut("/muc-hoc-code", async (HttpContext c, MucHocCodeService svc) =>
+        {
+            await svc.Luu(await c.Body<LuuMucHocCodeInput>());
+            return Api.OkMsg("Đã lưu quyền học code");
+        }).Can(Modules.LopLich, Actions.Update);
+
+        // Nhóm bài web học code mở thêm riêng cho một học viên (cộng vào quyền theo khoá).
+        kh.MapGet("/muc-hoc-code/hoc-vien/{id}", async (HttpContext c, MucHocCodeService svc) =>
+            Api.Ok(await svc.LayHocVien(c.RouteId(), c.RequestAborted)))
+            .Can(Modules.LopLich, Actions.View);
+
+        kh.MapPut("/muc-hoc-code/hoc-vien/{id}", async (HttpContext c, MucHocCodeService svc) =>
+            Api.Ok(await svc.LuuHocVien(c.RouteId(), await c.Body<LuuMucHocCodeHocVienInput>())))
+            .Can(Modules.LopLich, Actions.Update);
+
         kh.MapGet("/{id}", async (HttpContext c, KhoaHocService svc) =>
             Api.Ok(await svc.LayTheoId(c.RouteId())))
             .Can(Modules.LopLich, Actions.View);

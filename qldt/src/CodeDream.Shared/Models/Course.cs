@@ -38,6 +38,13 @@ public class KhoaHoc : Base
     [JsonIgnore]
     public List<ModuleKhung>? KhungChuongTrinh { get; set; }
 
+    /// <summary>
+    /// Các chương trên web học code (cổng 3100) học sinh của khoá này được học (id chương bên HocCode).
+    /// null = không giới hạn (mọi chương, kể cả chương thêm sau); danh sách rỗng = chưa mở chương nào.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? MucHocCode { get; set; }
+
     /// <summary>Tóm tắt khung chương trình (chỉ API khoá học điền); null = không kèm/chưa thiết kế.</summary>
     [System.ComponentModel.DataAnnotations.Schema.NotMapped]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

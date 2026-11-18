@@ -53,6 +53,14 @@
                         </div>
                     </div>
                     <div class="form-hint mt-2">Học sinh đăng nhập web học code bằng tên và mật khẩu này. Đổi ở đây thì lần sau học sinh dùng thông tin mới.</div>
+                    @if (_moThem is { MucHocCodeThem.Count: > 0 } mt)
+                    {
+                        <div class="small mt-2">
+                            Học code: mở thêm @string.Join(", ", mt.MucHocCodeThem)@(mt.Han is { } han ? $" (đến {han.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)})" : "")
+                            @if (mt.HetHan) { <span class="badge bg-red-lt ms-1">Hết hạn</span> }
+                            <a href="/khoa-hoc?tab=hoc-code" class="ms-1">Sửa</a>
+                        </div>
+                    }
                 </div>
             </div>
             <div class="col-12">
@@ -95,6 +103,21 @@
     private string _matKhau = "";
     private string _loi = "";
     private bool _luu;
+    /// <summary>Nhóm web học code mở thêm riêng cho học viên (chỉ để nhắc; sửa ở tab Quyền học code).</summary>
+    private HocVienMucHocCodeThem? _moThem;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Auth.CoQuyen(Modules.LopLich, Actions.View)) return;
+        try
+        {
+            _moThem = (await Api.Get<HocVienMucHocCodeThem>($"/khoa-hoc/muc-hoc-code/hoc-vien/{Hv.Id}")).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _moThem = null; // không lấy được thì không hiện gì
+        }
+    }
 
     protected override void OnInitialized()
     {

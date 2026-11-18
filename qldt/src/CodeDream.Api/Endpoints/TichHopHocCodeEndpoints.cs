@@ -32,6 +32,13 @@ public static class TichHopHocCodeEndpoints
         public string? MatKhauMoi { get; set; }
     }
 
+    public sealed class DoiMatKhauHocSinhInput
+    {
+        public Guid UserId { get; set; }
+        public string? MatKhauCu { get; set; }
+        public string? MatKhauMoi { get; set; }
+    }
+
     public sealed class TimTaiKhoanHocSinhInput
     {
         public string? HoTen { get; set; }
@@ -51,7 +58,9 @@ public static class TichHopHocCodeEndpoints
             return await next(ctx);
         });
 
-        // Học sinh (tài khoản vai trò hoc_sinh) đang học những lớp nào, ai dạy.
+        // Học sinh (tài khoản vai trò hoc_sinh) đang học những lớp nào, ai dạy, được học chương nào trên web học code
+        // (muc_hoc_code: null = không giới hạn, danh sách = hợp các nhóm khoá của lớp đang học mở cho
+        // cộng nhóm mở thêm riêng cho học viên khi còn hạn).
         th.MapGet("/hoc-sinh/{id}", async (HttpContext c, AppDb db) =>
         {
             var userId = c.RouteId();
@@ -60,7 +69,12 @@ public static class TichHopHocCodeEndpoints
             var lopIds = await db.GhiDanhs.AsNoTracking()
                 .Where(g => g.HocVienId == hv.Id && g.TrangThai == GhiDanhStatus.DangHoc)
                 .Select(g => g.LopHocId).ToListAsync();
-            return Api.Ok(new { hoc_vien = new { hv.Id, hv.HoTen, hv.Truong }, lop = await TomTatLop(db, lopIds) });
+            return Api.Ok(new
+            {
+                hoc_vien = new { hv.Id, hv.HoTen, hv.Truong },
+                lop = await TomTatLop(db, lopIds),
+                muc_hoc_code = await MucHocCodeService.CuaHocSinh(db, hv, lopIds),
+            });
         });
 
         // Lớp người dạy phụ trách (giáo viên, trợ giảng, quản lý) kèm danh sách học viên. Admin thấy mọi lớp đang mở.
@@ -97,6 +111,14 @@ public static class TichHopHocCodeEndpoints
             var input = await c.Body<DatLaiMatKhauHocSinhInput>();
             await svc.DatLaiHocSinh(input.TaiKhoan, input.SdtPhuHuynh, input.MatKhauMoi);
             return Api.OkMsg("Đã đặt mật khẩu mới");
+        });
+
+        // Học sinh đang đăng nhập web học code tự đổi mật khẩu (web học code đã xác thực phiên, gửi kèm user_id).
+        th.MapPost("/hoc-sinh/doi-mat-khau", async (HttpContext c, QuenMatKhauService svc) =>
+        {
+            var input = await c.Body<DoiMatKhauHocSinhInput>();
+            await svc.DoiMatKhauHocSinh(input.UserId, input.MatKhauCu, input.MatKhauMoi);
+            return Api.OkMsg("Đã đổi mật khẩu");
         });
 
         // Học sinh quên tên đăng nhập: đúng họ tên + SĐT bố hoặc mẹ thì trả về tên đăng nhập.

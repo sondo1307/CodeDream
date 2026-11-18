@@ -1027,10 +1027,19 @@ namespace CodeDream.Api.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
+                    b.Property<string>("GhiChuMucHocCodeThem")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("ghi_chu_muc_hoc_code_them");
+
                     b.Property<string>("GioiTinh")
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)")
                         .HasColumnName("gioi_tinh");
+
+                    b.Property<DateOnly?>("HanMucHocCodeThem")
+                        .HasColumnType("date")
+                        .HasColumnName("han_muc_hoc_code_them");
 
                     b.Property<string>("HoTen")
                         .IsRequired()
@@ -1042,6 +1051,10 @@ namespace CodeDream.Api.Data.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasColumnName("mat_khau_hoc_code");
+
+                    b.Property<string>("MucHocCodeThem")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("muc_hoc_code_them");
 
                     b.Property<DateTimeOffset?>("NgaySinh")
                         .HasColumnType("timestamp with time zone")
@@ -1161,6 +1174,10 @@ namespace CodeDream.Api.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("mon");
+
+                    b.Property<string>("MucHocCode")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("muc_hoc_code");
 
                     b.Property<int>("SoBuoi")
                         .ValueGeneratedOnAdd()

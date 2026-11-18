@@ -42,6 +42,21 @@ public class HocVien : Base
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? MatKhauHocCode { get; set; }
 
+    /// <summary>
+    /// Nhóm bài web học code mở thêm riêng cho học viên này (cộng thêm vào quyền theo khoá, không bớt).
+    /// null = không mở thêm. Chỉ đọc/ghi qua API /khoa-hoc/muc-hoc-code/hoc-vien/{id}, không trả ra API khác.
+    /// </summary>
+    [JsonIgnore]
+    public List<string>? MucHocCodeThem { get; set; }
+
+    /// <summary>Ngày cuối (tính cả ngày đó, giờ Việt Nam) còn được mở thêm; null = không hết hạn.</summary>
+    [JsonIgnore]
+    public DateOnly? HanMucHocCodeThem { get; set; }
+
+    /// <summary>Lý do mở thêm (vd "Học vượt, thi HSG").</summary>
+    [JsonIgnore]
+    public string? GhiChuMucHocCodeThem { get; set; }
+
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NguoiDung? User { get; set; }
 

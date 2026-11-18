@@ -1,0 +1,545 @@
+@* Tab "Quyền học code" ở trang Khoá học: ma trận khoá học (hàng) × nhóm bài của web học code (cột, vd Newbie, Toán và Python).
+   Lưu tên nhóm: web học code mở mọi chương của nhóm, kể cả chương thêm sau. Khoá lưu null = không giới hạn; tick đủ mọi nhóm thì lưu null.
+   Bên dưới: mở thêm nhóm cho từng học viên (cộng vào quyền theo khoá, có hạn dùng). *@
+
+@if (_tb != "")
+{
+    <div class="alert alert-success mb-3" role="alert">@_tb</div>
+}
+@if (_loi != "")
+{
+    <div class="mb-3"><ErrorText Text="@_loi" /></div>
+}
+
+@if (_dl is null)
+{
+    @if (_loi == "") { <Spinner /> }
+}
+else if (_dl.Chuong is null)
+{
+    <div class="alert alert-warning mb-3" role="alert">
+        <div class="fw-bold mb-1">Chưa lấy được danh sách chương từ web học code</div>
+        <div>@_dl.LoiHocCode</div>
+        <div class="mt-1 text-secondary">Ma trận cần web học code (cổng 3100) đang chạy và hai bên đặt cùng khoá tích hợp. Các quyền đã lưu vẫn giữ nguyên.</div>
+        <Button Variant="secondary" Class="btn-sm mt-2" OnClick="Tai">Tải lại</Button>
+    </div>
+}
+else if (_khoa.Count == 0)
+{
+    <EmptyState>Chưa có khoá học nào đang mở.</EmptyState>
+}
+else if (_dl.Chuong.Count == 0)
+{
+    <EmptyState>Web học code chưa có chương nào.</EmptyState>
+}
+else
+{
+    var soDoi = KhoaDoi().Count;
+    var soHvDoi = HvDoi().Count;
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <div class="text-secondary small me-auto">
+            Tick nhóm bài mà học sinh của khoá được học trên web học code. Tick đủ mọi nhóm là không giới hạn.
+            @if (!_sua) { <span class="ms-1">Bạn chỉ có quyền xem.</span> }
+        </div>
+        @if (_sua)
+        {
+            @if (soDoi + soHvDoi > 0) { <span class="text-warning small">@MoTaChuaLuu(soDoi, soHvDoi) chưa lưu</span> }
+            <Button Variant="secondary" Class="btn-sm" Disabled="@(_luu || soDoi + soHvDoi == 0)" OnClick="HoanTacTatCa">Hoàn tác</Button>
+            <Button Class="btn-sm" Disabled="@(_luu || soDoi + soHvDoi == 0)" OnClick="Luu">@(_luu ? "Đang lưu..." : "Lưu thay đổi")</Button>
+        }
+    </div>
+
+    <div class="card">
+        <div class="mq-khung">
+            <table class="table table-sm table-bordered mq-bang mb-0">
+                <thead>
+                    <tr>
+                        <th class="mq-cot-dau">Khoá học</th>
+                        @foreach (var n in _nhom)
+                        {
+                            <th class="mq-cot-khoa" title="@string.Join("\n", n.Chuong.Select(c => c.TenDayDu))">
+                                <div class="mq-ten-khoa">@n.Ten</div>
+                                <div class="mq-tom-tat">@n.Chuong.Count chương · @n.Chuong.Sum(c => c.SoBai) bài</div>
+                                @if (_sua)
+                                {
+                                    var ten = n.Ten;
+                                    <div class="mq-nut">
+                                        <button type="button" class="btn btn-link btn-sm p-0" disabled="@_luu" @onclick="() => DatCot(ten, true)">Tích hết</button>
+                                        <button type="button" class="btn btn-link btn-sm p-0" disabled="@_luu" @onclick="() => DatCot(ten, false)">Bỏ hết</button>
+                                    </div>
+                                }
+                            </th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var k in _khoa)
+                    {
+                        var chon = _chon[k.Id];
+                        <tr @key="k.Id">
+                            <th class="mq-cot-dau @(Doi(k) ? "mq-doi" : "")">
+                                @k.Ten
+                                <span class="mq-tom-tat ms-1">@(chon.Count >= _nhom.Count ? "· tất cả" : $"· {chon.Count}/{_nhom.Count} nhóm")</span>
+                            </th>
+                            @foreach (var n in _nhom)
+                            {
+                                var co = chon.Contains(n.Ten);
+                                <td class="text-center">
+                                    <input type="checkbox" class="form-check-input m-0" checked="@co" disabled="@(!_sua || _luu)"
+                                           aria-label="@($"{k.Ten} – {n.Ten}")"
+                                           @onchange="() => DatO(k.Id, n.Ten, !co)" />
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-header d-flex flex-wrap align-items-center gap-2 py-2">
+            <div class="me-auto">
+                <div class="fw-bold">Mở thêm cho từng học viên</div>
+                <div class="text-secondary small">Mở thêm nhóm bài cho học viên đặc biệt mà không đổi cả khoá; chỉ cộng thêm, hết hạn thì tự tắt.</div>
+            </div>
+            @if (_sua && !_moTim)
+            {
+                <Button Variant="secondary" Class="btn-sm" Disabled="@_luu" OnClick="MoTim">+ Thêm học viên</Button>
+            }
+        </div>
+        @if (_sua && _moTim)
+        {
+            <div class="card-body py-2 border-bottom">
+                <div class="mq-tim">
+                    <div class="d-flex gap-2">
+                        <input type="search" class="form-control form-control-sm" placeholder="Gõ tên học viên để tìm..." autofocus
+                               value="@_tuKhoa" @oninput="e => Tim(e.Value?.ToString() ?? string.Empty)" />
+                        <Button Variant="secondary" Class="btn-sm" OnClick="DongTim">Đóng</Button>
+                    </div>
+                    @if (_loiTim != "") { <div class="mt-1"><ErrorText Text="@_loiTim" /></div> }
+                    @if (_ketQua.Count > 0)
+                    {
+                        <div class="list-group list-group-flush mq-tim-ds">
+                            @foreach (var h in _ketQua)
+                            {
+                                var hv = h;
+                                var daCo = _hv.Any(r => r.Dl.Id == hv.Id && !r.Xoa);
+                                <button type="button" class="list-group-item list-group-item-action py-1 px-2 small" disabled="@(daCo || _dangThem)"
+                                        @onclick="() => ThemHocVien(hv.Id)">
+                                    @hv.HoTen
+                                    @if (!string.IsNullOrEmpty(hv.Truong)) { <span class="mq-tom-tat ms-1">· @hv.Truong</span> }
+                                    @if (daCo) { <span class="mq-tom-tat ms-1">· đã có trong bảng</span> }
+                                </button>
+                            }
+                        </div>
+                    }
+                    else if (_tuKhoa.Trim().Length >= 2 && !_dangTim)
+                    {
+                        <div class="text-secondary small mt-1">Không thấy học viên nào.</div>
+                    }
+                </div>
+            </div>
+        }
+        @{ var dsHv = _hv.Where(r => !(r.Moi && r.Xoa)).ToList(); }
+        @if (dsHv.Count == 0)
+        {
+            <div class="card-body text-secondary small">Chưa có học viên nào được mở thêm.</div>
+        }
+        else
+        {
+            <div class="mq-khung mq-khung-hv">
+                <table class="table table-sm table-bordered mq-bang mb-0">
+                    <thead>
+                        <tr>
+                            <th class="mq-cot-dau">Học viên</th>
+                            @foreach (var n in _nhom)
+                            {
+                                <th class="mq-cot-khoa"><div class="mq-ten-khoa">@n.Ten</div></th>
+                            }
+                            <th class="mq-cot-han">Hạn dùng</th>
+                            <th class="mq-cot-ghi-chu">Ghi chú</th>
+                            @if (_sua) { <th class="mq-cot-xoa"></th> }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in dsHv)
+                        {
+                            var dong = r;
+                            var tenKhoa = r.Dl.Khoa.Count == 0 ? "chưa học lớp nào" : string.Join(", ", r.Dl.Khoa.Select(k => k.Ten));
+                            <tr @key="r.Dl.Id" class="@(r.Xoa ? "mq-xoa" : "")">
+                                <th class="mq-cot-dau @(HvDoi(r) ? "mq-doi" : "")">
+                                    <div>
+                                        @r.Dl.HoTen
+                                        @if (HetHan(r) && !r.Xoa) { <span class="badge bg-red-lt ms-1">Hết hạn</span> }
+                                        @if (r.Xoa) { <span class="badge bg-secondary-lt ms-1">Sẽ bỏ</span> }
+                                    </div>
+                                    <div class="mq-tom-tat mq-hv-khoa" title="@tenKhoa">Khoá: @tenKhoa</div>
+                                </th>
+                                @foreach (var n in _nhom)
+                                {
+                                    var ten = n.Ten;
+                                    <td class="text-center">
+                                        @* Đã mở theo khoá thì khoá ô; riêng khi học viên còn lưu mở thêm nhóm này thì vẫn cho thấy và bỏ được. *@
+                                        @if (MoTheoKhoa(r, n) && !r.Chon.Contains(ten))
+                                        {
+                                            <input type="checkbox" class="form-check-input m-0 mq-theo-khoa" checked disabled
+                                                   title="@(r.Dl.Khoa.Count == 0 ? "Chưa học lớp nào nên không giới hạn" : "Đã mở theo khoá")"
+                                                   aria-label="@($"{r.Dl.HoTen} – {ten}: đã mở theo khoá")" />
+                                        }
+                                        else
+                                        {
+                                            var co = r.Chon.Contains(ten);
+                                            <input type="checkbox" class="form-check-input m-0" checked="@co" disabled="@(!_sua || _luu || r.Xoa)"
+                                                   aria-label="@($"{r.Dl.HoTen} – {ten}")"
+                                                   @onchange="() => DatOHv(dong, ten, !co)" />
+                                        }
+                                    </td>
+                                }
+                                <td class="mq-cot-han">
+                                    @if (_sua)
+                                    {
+                                        <input type="date" class="form-control form-control-sm" disabled="@(_luu || r.Xoa)"
+                                               value="@r.Han" @onchange="e => { dong.Han = e.Value?.ToString() ?? string.Empty; _tb = string.Empty; }" />
+                                    }
+                                    else
+                                    {
+                                        @(NgayHienThi(r.Han) is { Length: > 0 } nh ? nh : "Không hạn")
+                                    }
+                                </td>
+                                <td class="mq-cot-ghi-chu">
+                                    @if (_sua)
+                                    {
+                                        <input type="text" class="form-control form-control-sm" maxlength="500" disabled="@(_luu || r.Xoa)"
+                                               value="@r.GhiChu" placeholder="Lý do mở thêm"
+                                               @oninput="e => { dong.GhiChu = e.Value?.ToString() ?? string.Empty; _tb = string.Empty; }" />
+                                    }
+                                    else
+                                    {
+                                        @r.GhiChu
+                                    }
+                                </td>
+                                @if (_sua)
+                                {
+                                    <td class="text-center mq-cot-xoa">
+                                        <button type="button" class="btn btn-link btn-sm p-0" disabled="@_luu"
+                                                title="@(r.Xoa ? "Giữ lại" : "Bỏ mở thêm cho học viên này")"
+                                                @onclick="() => BamXoa(dong)">@(r.Xoa ? "↺" : "×")</button>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private MucHocCodeDto? _dl;
+    private List<KhoaMucHocCode> _khoa = [];
+    private List<(string Ten, List<ChuongHocCode> Chuong)> _nhom = [];
+    /// <summary>Nhóm đang tick của từng khoá.</summary>
+    private Dictionary<Guid, HashSet<string>> _chon = [];
+    /// <summary>Giá trị đã lưu quy về dạng nhóm, để biết khoá nào đã đổi.</summary>
+    private Dictionary<Guid, List<string>?> _goc = [];
+    private bool _sua;
+    private bool _luu;
+    private string _tb = "";
+    private string _loi = "";
+
+    /// <summary>Một dòng học viên mở thêm: giá trị đang sửa và giá trị đã lưu để biết đã đổi chưa.</summary>
+    private sealed class DongHv
+    {
+        public HocVienMucHocCodeThem Dl = new();
+        public HashSet<string> Chon = [];
+        public string Han = "";
+        public string GhiChu = "";
+        /// <summary>Đánh dấu bỏ mở thêm (lưu thành danh sách rỗng).</summary>
+        public bool Xoa;
+        /// <summary>Mới thêm từ ô tìm kiếm, chưa lưu lần nào.</summary>
+        public bool Moi;
+    }
+
+    private List<DongHv> _hv = [];
+    private bool _moTim;
+    private string _tuKhoa = "";
+    private List<HocVien> _ketQua = [];
+    private bool _dangTim;
+    private bool _dangThem;
+    private string _loiTim = "";
+    private int _lanTim;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _sua = Auth.CoQuyen(Modules.LopLich, Actions.Update);
+        await Tai();
+    }
+
+    private async Task Tai()
+    {
+        _loi = "";
+        try
+        {
+            var dl = (await Api.Get<MucHocCodeDto>("/khoa-hoc/muc-hoc-code")).Data ?? new MucHocCodeDto();
+            _khoa = dl.Khoa.Where(k => k.KichHoat != false).ToList();
+            _nhom = (dl.Chuong ?? []).OrderBy(c => c.ThuTu)
+                .GroupBy(c => c.Nhom).Select(g => (g.Key, g.ToList())).ToList(); // nhóm theo thứ tự chương đầu tiên
+            _dl = dl;
+            HoanTac();
+            _goc = _chon.ToDictionary(x => x.Key, x => GiaTri(x.Value));
+            _hv = dl.HocVienThem.Select(TaoDong).ToList();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e.Message;
+        }
+    }
+
+    private IEnumerable<string> TenNhom => _nhom.Select(n => n.Ten);
+
+    /// <summary>Đưa ô tick về như đã lưu: null = tick hết. Dữ liệu cũ lưu theo id chương: nhóm có đủ chương thì coi là đã tick.</summary>
+    private void HoanTac()
+    {
+        _chon = _khoa.ToDictionary(k => k.Id, k => k.MucHocCode is null ? TenNhom.ToHashSet()
+            : _nhom.Where(n => k.MucHocCode.Contains(n.Ten) || n.Chuong.All(c => k.MucHocCode.Contains(c.Id))).Select(n => n.Ten).ToHashSet());
+    }
+
+    /// <summary>Giá trị sẽ lưu: tick đủ mọi nhóm = null (không giới hạn), còn lại là tên các nhóm theo thứ tự.</summary>
+    private List<string>? GiaTri(HashSet<string> chon)
+    {
+        var ds = TenNhom.Where(chon.Contains).ToList();
+        return ds.Count == _nhom.Count ? null : ds;
+    }
+
+    private bool Doi(KhoaMucHocCode k)
+    {
+        var moi = GiaTri(_chon[k.Id]);
+        var cu = _goc[k.Id];
+        return moi is null || cu is null ? moi is not null || cu is not null : !moi.SequenceEqual(cu);
+    }
+
+    private List<KhoaMucHocCode> KhoaDoi() => _khoa.Where(Doi).ToList();
+
+    private void DatO(Guid khoaId, string nhom, bool co)
+    {
+        _tb = "";
+        if (co) _chon[khoaId].Add(nhom); else _chon[khoaId].Remove(nhom);
+    }
+
+    /// <summary>Tích hết / bỏ hết một nhóm cho mọi khoá trong bảng.</summary>
+    private void DatCot(string nhom, bool co)
+    {
+        foreach (var k in _khoa) DatO(k.Id, nhom, co);
+    }
+
+    // ===== Mở thêm cho từng học viên =====
+
+    private static DongHv TaoDong(HocVienMucHocCodeThem dl) => new()
+    {
+        Dl = dl,
+        Chon = dl.MucHocCodeThem.ToHashSet(),
+        Han = dl.Han?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) ?? "",
+        GhiChu = dl.GhiChu ?? "",
+    };
+
+    private static DateOnly? DocNgay(string s) =>
+        DateOnly.TryParseExact(s, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d) ? d : null;
+
+    private static string NgayHienThi(string s) =>
+        DocNgay(s)?.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture) ?? "";
+
+    /// <summary>Hạn tính cả ngày cuối: hết hạn khi hôm nay đã qua ngày đó.</summary>
+    private static bool HetHan(DongHv r) => r.Chon.Count > 0 && DocNgay(r.Han) is { } han && han < HomNayVn();
+
+    /// <summary>Ngày hôm nay theo giờ Việt Nam (UTC+7), như máy chủ tính hạn; không theo múi giờ trình duyệt.</summary>
+    private static DateOnly HomNayVn() => DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7));
+
+    /// <summary>
+    /// Nhóm đã mở theo khoá của các lớp học viên đang học (theo ô đang tick ở ma trận khoá, kể cả chưa lưu): chưa học lớp nào,
+    /// có khoá không giới hạn (hay khoá không còn) hoặc khoá có nhóm đó (dữ liệu cũ theo id chương: đủ mọi chương).
+    /// </summary>
+    private bool MoTheoKhoa(DongHv r, (string Ten, List<ChuongHocCode> Chuong) n)
+    {
+        if (r.Dl.Khoa.Count == 0) return true;
+        foreach (var kr in r.Dl.Khoa)
+        {
+            // Khoá đang hiện trên ma trận: theo ô đang tick (lưu cùng lúc với học viên nên phải khớp trạng thái sắp lưu).
+            if (_chon.TryGetValue(kr.Id, out var dangTick))
+            {
+                if (dangTick.Contains(n.Ten)) return true;
+                continue;
+            }
+            var k = _dl?.Khoa.FirstOrDefault(x => x.Id == kr.Id);
+            if (k?.MucHocCode is null) return true;
+            if (k.MucHocCode.Contains(n.Ten) || n.Chuong.All(c => k.MucHocCode.Contains(c.Id))) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Giá trị sẽ lưu: nhóm theo thứ tự cột, nhóm lạ (không còn trên web học code) giữ ở cuối.</summary>
+    private List<string> GiaTriHv(DongHv r) =>
+        r.Xoa ? [] : TenNhom.Where(r.Chon.Contains).Concat(r.Chon.Where(c => !TenNhom.Contains(c)).Order()).ToList();
+
+    private static string ChuanGhiChu(string s) => s.Trim();
+
+    private bool HvDoi(DongHv r)
+    {
+        if (r.Moi) return !r.Xoa && r.Chon.Count > 0;
+        if (r.Xoa) return r.Dl.MucHocCodeThem.Count > 0;
+        return !r.Chon.SetEquals(r.Dl.MucHocCodeThem)
+            || DocNgay(r.Han) != r.Dl.Han
+            || ChuanGhiChu(r.GhiChu) != (r.Dl.GhiChu ?? "");
+    }
+
+    private List<DongHv> HvDoi() => _hv.Where(HvDoi).ToList();
+
+    private static string MoTaChuaLuu(int khoa, int hv) =>
+        string.Join(", ", new[] { khoa > 0 ? $"{khoa} khoá" : "", hv > 0 ? $"{hv} học viên" : "" }.Where(x => x != ""));
+
+    private void DatOHv(DongHv r, string nhom, bool co)
+    {
+        _tb = "";
+        if (co) r.Chon.Add(nhom); else r.Chon.Remove(nhom);
+    }
+
+    /// <summary>Dòng mới chưa lưu thì bỏ khỏi bảng; dòng đã lưu thì đánh dấu bỏ (bấm lần nữa để giữ lại).</summary>
+    private void BamXoa(DongHv r)
+    {
+        _tb = "";
+        if (r.Moi) _hv.Remove(r); else r.Xoa = !r.Xoa;
+    }
+
+    private void HoanTacTatCa()
+    {
+        _tb = "";
+        HoanTac();
+        _hv = _hv.Where(r => !r.Moi).Select(r => TaoDong(r.Dl)).ToList();
+    }
+
+    private void MoTim()
+    {
+        _moTim = true;
+        _tuKhoa = "";
+        _ketQua = [];
+        _loiTim = "";
+    }
+
+    private void DongTim()
+    {
+        _moTim = false;
+        _lanTim++;
+        _ketQua = [];
+    }
+
+    /// <summary>Tìm theo danh sách học viên (cùng API trang Học viên); bỏ kết quả của lần gõ cũ.</summary>
+    private async Task Tim(string tuKhoa)
+    {
+        _tuKhoa = tuKhoa;
+        _loiTim = "";
+        var lan = ++_lanTim;
+        if (tuKhoa.Trim().Length < 2)
+        {
+            _ketQua = [];
+            return;
+        }
+        _dangTim = true;
+        try
+        {
+            await Task.Delay(250);
+            if (lan != _lanTim) return;
+            var r = await Api.Get<List<HocVien>>("/hoc-vien" + ApiClient.Qs(("tu_khoa", tuKhoa.Trim()), ("trang", 1), ("kich_thuoc", 8)));
+            if (lan != _lanTim) return;
+            _ketQua = (r.Data ?? []).Take(8).ToList();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            if (lan == _lanTim) { _ketQua = []; _loiTim = e.Message; }
+        }
+        finally
+        {
+            if (lan == _lanTim) _dangTim = false;
+        }
+    }
+
+    private async Task ThemHocVien(Guid id)
+    {
+        var cu = _hv.FirstOrDefault(r => r.Dl.Id == id);
+        if (cu is not null)
+        {
+            cu.Xoa = false; // đang đánh dấu bỏ thì giữ lại
+            DongTim();
+            return;
+        }
+        _dangThem = true;
+        _loiTim = "";
+        try
+        {
+            var dl = (await Api.Get<HocVienMucHocCodeThem>($"/khoa-hoc/muc-hoc-code/hoc-vien/{id}")).Data;
+            if (dl is null) return;
+            if (_hv.All(r => r.Dl.Id != id))
+            {
+                var dong = TaoDong(dl);
+                dong.Moi = dl.MucHocCodeThem.Count == 0;
+                _hv.Add(dong);
+            }
+            DongTim();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiTim = e.Message;
+        }
+        finally
+        {
+            _dangThem = false;
+        }
+    }
+
+    private async Task Luu()
+    {
+        var doi = KhoaDoi();
+        var hvDoi = HvDoi();
+        if (doi.Count == 0 && hvDoi.Count == 0) return;
+        _luu = true;
+        _tb = "";
+        _loi = "";
+        var daLuuHv = 0;
+        try
+        {
+            if (doi.Count > 0)
+            {
+                await Api.Put("/khoa-hoc/muc-hoc-code", new LuuMucHocCodeInput
+                {
+                    Khoa = doi.Select(k => new KhoaMucHocCodeInput { Id = k.Id, MucHocCode = GiaTri(_chon[k.Id]) }).ToList(),
+                });
+                foreach (var k in doi) _goc[k.Id] = k.MucHocCode = GiaTri(_chon[k.Id]);
+            }
+            foreach (var r in hvDoi)
+            {
+                var gt = GiaTriHv(r);
+                var ghiChu = ChuanGhiChu(r.GhiChu);
+                var moi = (await Api.Put<HocVienMucHocCodeThem>($"/khoa-hoc/muc-hoc-code/hoc-vien/{r.Dl.Id}", new LuuMucHocCodeHocVienInput
+                {
+                    MucHocCodeThem = gt,
+                    Han = gt.Count == 0 ? null : DocNgay(r.Han),
+                    GhiChu = gt.Count == 0 || ghiChu == "" ? null : ghiChu,
+                })).Data;
+                var vt = _hv.IndexOf(r);
+                if (moi is null || moi.MucHocCodeThem.Count == 0) _hv.RemoveAt(vt);
+                else _hv[vt] = TaoDong(moi);
+                daLuuHv++;
+            }
+            var phan = MoTaChuaLuu(doi.Count, daLuuHv);
+            _tb = $"Đã lưu quyền học code cho {phan}.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e.Message;
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}
