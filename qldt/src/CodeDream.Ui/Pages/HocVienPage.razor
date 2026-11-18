@@ -34,11 +34,13 @@
                     </li>
                 }
             </ul>
+        </Truoc>
+        <Tim>
             <form @onsubmit="TaiDanhSach">
                 <Input Placeholder="Tìm theo tên, SĐT, email, TK học code, trường, phụ huynh..."
                        Value="@_tuKhoa" ValueChanged="DoiTuKhoa" />
             </form>
-        </Truoc>
+        </Tim>
     </BoLoc>
 
     @if (_loiXoa != "")

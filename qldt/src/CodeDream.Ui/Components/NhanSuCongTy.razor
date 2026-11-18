@@ -1,6 +1,7 @@
 @* Tab "Nhân sự công ty": tài khoản văn phòng (quản trị, quản lý, sale, lễ tân/kế toán) đang hoạt động. *@
 
-<BoLoc T="NguoiDung" Items="Ds" Cots="Cots" Values="_loc" OnChange="() => { }" Truoc="Tabs" />
+<BoLoc T="NguoiDung" Items="Ds" Cots="Cots" Values="_loc" OnChange="() => { }" Truoc="Tabs" Phai="SoLieu"
+       TimChung="true" GoiYTim="Tìm mã NV, tên, SĐT, email, vai trò..." />
 
 @if (DangTai)
 {
@@ -12,18 +13,6 @@ else if (Ds.Count == 0)
 }
 else
 {
-    <div class="row row-cards mb-3">
-        @foreach (var (ma, ten) in Nhom)
-        {
-            <div class="col-6 col-md-3" @key="ma">
-                <Card Class="h-100">
-                    <div class="subheader">@ten</div>
-                    <div class="h1 mt-2 mb-0">@Ds.Count(u => u.CoVaiTro(ma))</div>
-                </Card>
-            </div>
-        }
-    </div>
-
     <Table>
         <Head>
             <tr>
@@ -73,12 +62,23 @@ else
 @code {
     [Parameter, EditorRequired] public List<NguoiDung> Ds { get; set; } = [];
     [Parameter] public bool DangTai { get; set; }
-    /// <summary>Thanh tab của trang Nhân sự, đặt bên trái nút Bộ lọc.</summary>
+    /// <summary>Thanh tab của trang Nhân sự, đặt bên trái thanh bộ lọc.</summary>
     [Parameter] public RenderFragment? Tabs { get; set; }
     /// <summary>Tài khoản + MK ban đầu theo id (rỗng nếu không phải admin).</summary>
     [Parameter] public Dictionary<Guid, TaiKhoanNhanSu> TaiKhoans { get; set; } = [];
 
     private bool QuanTri => Auth.CoVaiTro(Roles.Admin);
+
+    /// <summary>Số nhân sự theo nhóm, ở góc phải thanh bộ lọc (trước nút Bộ lọc).</summary>
+    private RenderFragment SoLieu => __builder =>
+    {
+        <div class="so-lieu-gon">
+            @foreach (var (ma, ten) in Nhom)
+            {
+                <div class="so-lieu-o" @key="ma"><span class="subheader">@ten</span><b>@(DangTai ? "…" : Ds.Count(u => u.CoVaiTro(ma)).ToString())</b></div>
+            }
+        </div>
+    };
 
     private readonly Dictionary<string, string> _loc = [];
     private SapXep _sort = new("ten");

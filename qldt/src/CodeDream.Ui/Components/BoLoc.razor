@@ -1,24 +1,41 @@
 @typeparam T
 
 @*
-    Bộ lọc theo cột dùng chung. Thanh trên: nội dung của trang (ô tìm kiếm / tab nhỏ) bên trái, nút "Bộ lọc" bên phải
-    để xổ ra / thu vào nhóm ô lọc. Ô lọc dùng nhãn nằm trong ô (floating label) cho gọn.
+    Bộ lọc theo cột dùng chung. Thanh trên: tab của trang (Truoc) bên trái, rồi nút lọc nhỏ chỉ có biểu tượng nằm sát
+    bên trái ô tìm kiếm (ô tìm chung TimChung, hoặc ô tìm riêng của trang qua Tim), nội dung Phai ở góc phải.
+    Bấm nút lọc để xổ ra / thu vào nhóm ô lọc. Ô lọc dùng nhãn nằm trong ô (floating label) cho gọn.
     CoNut=false: trang tự có nút bật/tắt, chỉ vẽ nhóm ô lọc.
 *@
 
 @if (CoNut)
 {
     <div class="bo-loc-thanh">
-        <div class="bo-loc-trai">@Truoc</div>
-        <button type="button" class="btn bo-loc-nut @(_mo ? "dang-mo" : "")" aria-expanded="@(_mo ? "true" : "false")" @onclick="() => _mo = !_mo">
-            <Icon Name="loc" />
-            <span>Bộ lọc</span>
-            @if (SoDangLoc > 0)
+        <div class="bo-loc-trai">
+            @Truoc
+            @if (CotHienTrongNhom.Count > 0 || TimChung || Tim is not null)
             {
-                <span class="bo-loc-dem">@SoDangLoc</span>
+                <div class="bo-loc-tim-nhom @(TimChung || Tim is not null ? "co-tim" : "")">
+                    @if (CotHienTrongNhom.Count > 0)
+                    {
+                        <button type="button" class="btn btn-icon bo-loc-nut @(_mo ? "dang-mo" : "")" title="Bộ lọc" aria-label="Bộ lọc"
+                                aria-expanded="@(_mo ? "true" : "false")" @onclick="() => _mo = !_mo">
+                            <Icon Name="loc" />
+                            @if (SoDangLocTrongNhom > 0)
+                            {
+                                <span class="bo-loc-dem">@SoDangLocTrongNhom</span>
+                            }
+                        </button>
+                    }
+                    @if (TimChung)
+                    {
+                        <input type="search" class="form-control bo-loc-tim" placeholder="@GoiYTim" value="@Lay(LocCot.KhoaTim)"
+                               @oninput="e => Dat(LocCot.KhoaTim, e.Value?.ToString() ?? string.Empty)" />
+                    }
+                    @Tim
+                </div>
             }
-            <Icon Name="chevron" Class="@(_mo ? "bo-loc-xoay" : "")" />
-        </button>
+        </div>
+        @if (Phai is not null) { <div class="bo-loc-phai">@Phai</div> }
     </div>
 }
 
@@ -27,7 +44,7 @@
     <div class="card mb-3 bo-loc-nhom">
         <div class="card-body py-3">
             <div class="row g-2">
-                @foreach (var c in Cots)
+                @foreach (var c in CotHienTrongNhom)
                 {
                     var id = $"loc-{_ma}-{c.Key}";
                     <div class="col-6 col-md-4 col-xl-3" @key="c.Key">
@@ -62,10 +79,11 @@
         </div>
     </div>
 }
-else if (SoDangLoc > 0)
+else if (SoDangLocTrongNhom > 0)
 {
+    @* Chỉ gõ ô tìm chung thì không cần dòng tóm tắt (ô tìm đang hiện ngay trên thanh). *@
     <div class="bo-loc-tom-tat small text-secondary mb-2">
-        Đang lọc @SoDangLoc điều kiện · hiển thị @LocCot.Ap(Items, Cots, Values).Count / @Items.Count()
+        Đang lọc @SoDangLocTrongNhom điều kiện · hiển thị @LocCot.Ap(Items, Cots, Values).Count / @Items.Count()
         <button type="button" class="btn btn-link btn-sm p-0 ms-2" @onclick="Xoa">Xóa bộ lọc</button>
     </div>
 }
@@ -79,6 +97,21 @@ else if (SoDangLoc > 0)
     /// <summary>Nội dung bên trái thanh bộ lọc: ô tìm kiếm, tab nhỏ... của trang.</summary>
     [Parameter] public RenderFragment? Truoc { get; set; }
 
+    /// <summary>Ô tìm kiếm riêng của trang (vd. tìm phía máy chủ), đặt ngay sau nút lọc nhỏ.</summary>
+    [Parameter] public RenderFragment? Tim { get; set; }
+
+    /// <summary>Nội dung ở góc phải thanh (vd. ô số liệu nhanh).</summary>
+    [Parameter] public RenderFragment? Phai { get; set; }
+
+    /// <summary>
+    /// true: một ô tìm chung trên thanh (tìm không dấu trong mọi cột), nhóm ô lọc chỉ còn các cột chọn từ danh sách.
+    /// </summary>
+    [Parameter] public bool TimChung { get; set; }
+    [Parameter] public string GoiYTim { get; set; } = "Tìm theo mọi thông tin...";
+
+    /// <summary>Cột có ô riêng trong nhóm lọc: có ô tìm chung thì bỏ các ô gõ chữ (ô tìm chung đã tìm cả chúng).</summary>
+    private List<CotLoc<T>> CotHienTrongNhom => (TimChung ? Cots.Where(c => c.Chon) : Cots).ToList();
+
     /// <summary>false = trang tự bật/tắt bộ lọc, ở đây chỉ vẽ nhóm ô lọc (luôn mở).</summary>
     [Parameter] public bool CoNut { get; set; } = true;
 
@@ -87,9 +120,10 @@ else if (SoDangLoc > 0)
     private bool _mo;
 
     private int SoDangLoc => Values.Count(kv => kv.Value != "");
+    private int SoDangLocTrongNhom => Values.Count(kv => kv.Value != "" && kv.Key != LocCot.KhoaTim);
 
     // Đang có điều kiện lọc (vd quay lại trang) thì mở sẵn để thấy.
-    protected override void OnInitialized() => _mo = SoDangLoc > 0;
+    protected override void OnInitialized() => _mo = SoDangLocTrongNhom > 0;
 
     private string Lay(string key) => Values.GetValueOrDefault(key, "");
 

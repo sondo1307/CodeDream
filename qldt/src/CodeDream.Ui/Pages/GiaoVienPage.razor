@@ -26,28 +26,8 @@
     }
     else
     {
-    <BoLoc T="GiaoVienChiTiet" Items="_ds" Cots="Cots" Values="_loc" OnChange="() => { }" Truoc="Tabs" />
-
-    <div class="row row-cards mb-3">
-        <div class="col-6 col-sm-4">
-            <Card Class="h-100">
-                <div class="subheader">Tổng giáo viên</div>
-                <div class="h1 mt-2 mb-0 text-nowrap">@_ds.Count(g => g.VaiTro == Roles.GiaoVien)</div>
-            </Card>
-        </div>
-        <div class="col-6 col-sm-4">
-            <Card Class="h-100">
-                <div class="subheader">Tổng trợ giảng</div>
-                <div class="h1 mt-2 mb-0 text-nowrap">@_ds.Count(g => g.VaiTro == Roles.TroGiang)</div>
-            </Card>
-        </div>
-        <div class="col-6 col-sm-4">
-            <Card Class="h-100">
-                <div class="subheader">Đang phụ trách lớp</div>
-                <div class="h1 mt-2 mb-0 text-nowrap">@_ds.Count(g => g.SoLopDangDay > 0)</div>
-            </Card>
-        </div>
-    </div>
+    <BoLoc T="GiaoVienChiTiet" Items="_ds" Cots="Cots" Values="_loc" OnChange="() => { }" Truoc="Tabs" Phai="SoLieuGv"
+           TimChung="true" GoiYTim="Tìm mã NV, tên, SĐT, email, chức vụ..." />
 
     @if (!string.IsNullOrEmpty(_loi))
     {
@@ -162,10 +142,20 @@
 @code {
     [SupplyParameterFromQuery(Name = "tab")] public string? TabQ { get; set; }
 
+    /// <summary>Số liệu nhanh của tab Giáo viên, nằm ở góc phải thanh bộ lọc, trước nút Bộ lọc (tab ở bên trái cùng hàng).</summary>
+    private RenderFragment SoLieuGv => __builder =>
+    {
+    <div class="so-lieu-gon">
+        <div class="so-lieu-o"><span class="subheader">Tổng giáo viên</span><b>@_ds.Count(g => g.VaiTro == Roles.GiaoVien)</b></div>
+        <div class="so-lieu-o"><span class="subheader">Tổng trợ giảng</span><b>@_ds.Count(g => g.VaiTro == Roles.TroGiang)</b></div>
+        <div class="so-lieu-o"><span class="subheader">Đang phụ trách lớp</span><b>@_ds.Count(g => g.SoLopDangDay > 0)</b></div>
+    </div>
+    };
+
     /// <summary>Hai tab nhỏ, nằm bên trái thanh bộ lọc của từng tab.</summary>
     private RenderFragment Tabs => __builder =>
     {
-    <ul class="nav nav-tabs">
+    <ul class="nav nav-tabs nav-tabs-gon">
         <li class="nav-item">
             <button type="button" class="nav-link @(_congTy ? "" : "active")" @onclick="() => DoiTab(false)">
                 Giáo viên <span class="badge bg-green-lt ms-2">@_ds.Count</span>

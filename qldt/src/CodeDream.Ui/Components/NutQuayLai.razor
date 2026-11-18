@@ -2,9 +2,12 @@
 @inject LichSuApp LichSu
 @* Nút quay lại trang trước (lịch sử trình duyệt); mở thẳng trang này (không có trang trước) thì về Href. *@
 
-<button type="button" class="btn btn-ghost-secondary btn-sm nut-quay-lai mb-2" @onclick="QuayLai">
-    <Icon Name="quay_lai" /> @Chu
-</button>
+@* Ghim ở đầu trang: cuộn nội dung dài vẫn thấy nút quay lại. *@
+<div class="thanh-quay-lai">
+    <button type="button" class="btn btn-ghost-secondary btn-sm nut-quay-lai" @onclick="QuayLai">
+        <Icon Name="quay_lai" /> @Chu
+    </button>
+</div>
 
 @code {
     [Parameter] public string Href { get; set; } = "/";

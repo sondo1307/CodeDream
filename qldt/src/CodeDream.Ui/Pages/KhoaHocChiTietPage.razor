@@ -1,6 +1,4 @@
 @page "/khoa-hoc/{Id:guid}"
-@inject IJSRuntime JS
-@inject LichSuApp LichSu
 @using System.Globalization
 
 @* Lộ trình (khung chương trình) của một khoá: module → buổi, kết quả đạt được, số giờ, loại bài, tài liệu. *@
@@ -16,9 +14,9 @@ else
     var tongGio = ds.Count == 0 ? (decimal?)null : ds.Sum(m => m.Buoi.Where(b => !string.IsNullOrWhiteSpace(b.Ten)).Sum(b => b.SoGio));
     var soBuoiKhung = ds.Sum(m => m.Buoi.Count(b => !string.IsNullOrWhiteSpace(b.Ten)));
 
+    <NutQuayLai Href="/khoa-hoc" Chu="Quay lại danh sách khoá học" />
     <div class="kct">
         <div class="kct-bia card" style="@KhungCt.NenBia(_kh.Mau)">
-            <button type="button" class="kct-quay-lai" @onclick="QuayLai"><Icon Name="quay_lai" /> Quay lại</button>
             <div class="kct-bia-chu">
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                     @if (!string.IsNullOrEmpty(_kh.Mon)) { <span class="kct-ma">@_kh.Mon</span> }
@@ -169,17 +167,6 @@ else
 
 @code {
     [Parameter] public Guid Id { get; set; }
-
-    private async Task QuayLai()
-    {
-        // Về trang trước (vd. từ lịch hay lớp học); mở thẳng trang này thì về danh sách khoá học.
-        try
-        {
-            if (LichSu.SoLanChuyenTrang > 0) { await JS.InvokeVoidAsync("history.back"); return; }
-        }
-        catch (JSException) { }
-        Nav.NavigateTo("/khoa-hoc");
-    }
 
     private static readonly string[] LoaiBais = ["Lý thuyết + Thực hành", "Thực hành", "Dự án", "Ôn tập", "Kiểm tra", "Thuyết trình"];
 

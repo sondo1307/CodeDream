@@ -11,25 +11,21 @@
         </Actions>
     </PageHeader>
 
-    <ul class="nav nav-tabs mb-3">
-        <li class="nav-item">
-            <button type="button" class="nav-link @(_tabHocCode ? "" : "active")" @onclick="() => DoiTab(false)">Khoá học</button>
-        </li>
-        <li class="nav-item">
-            <button type="button" class="nav-link @(_tabHocCode ? "active" : "")" @onclick="() => DoiTab(true)">Quyền học code</button>
-        </li>
-    </ul>
-
-    @if (_tabHocCode)
-    {
-        <MucHocCodeTab />
-    }
-    else
-    {
-    <div class="card card-body mb-3 kh-loc">
+    @* Tab nằm cùng dòng với ô tìm kiếm và các nút lọc (tab Quyền học code: chỉ có tab). *@
+    <div class="kh-loc mb-3">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <button type="button" class="nav-link @(_tabHocCode ? "" : "active")" @onclick="() => DoiTab(false)">Khoá học</button>
+            </li>
+            <li class="nav-item">
+                <button type="button" class="nav-link @(_tabHocCode ? "active" : "")" @onclick="() => DoiTab(true)">Quyền học code</button>
+            </li>
+        </ul>
+        @if (!_tabHocCode)
+        {
         <label class="kh-tim">
             <Icon Name="search" />
-            <input class="form-control" placeholder="Tìm theo tên hoặc mã khoá học..." value="@_tim" @oninput="e => _tim = e.Value?.ToString() ?? string.Empty" />
+            <input class="form-control" placeholder="Tìm tên, mã khoá..." value="@_tim" @oninput="e => _tim = e.Value?.ToString() ?? string.Empty" />
         </label>
         <div class="kh-chip">
             @foreach (var (ma, ten) in Locs)
@@ -41,8 +37,15 @@
             <button type="button" class="btn @(_bang ? "" : "btn-primary")" @onclick="() => DoiKieu(false)">Thẻ</button>
             <button type="button" class="btn @(_bang ? "btn-primary" : "")" @onclick="() => DoiKieu(true)">Bảng</button>
         </div>
+        }
     </div>
 
+    @if (_tabHocCode)
+    {
+        <MucHocCodeTab />
+    }
+    else
+    {
     @if (_loading)
     {
         <Spinner />

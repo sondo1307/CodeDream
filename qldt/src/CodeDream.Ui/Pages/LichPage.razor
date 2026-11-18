@@ -18,8 +18,8 @@
             }
         </div>
         <button type="button" class="btn @(_dangDs ? "btn-primary" : "btn-outline-secondary")" @onclick="DoiDanhSach">Danh sách</button>
-        <button type="button" class="btn @(_moLoc || DangLoc ? "btn-primary" : "btn-outline-secondary")" @onclick="() => _moLoc = !_moLoc">
-            <Icon Name="search" Class="me-1" /> Bộ lọc
+        <button type="button" class="btn btn-icon @(_moLoc || DangLoc ? "btn-primary" : "btn-outline-secondary")" title="Bộ lọc" aria-label="Bộ lọc" @onclick="() => _moLoc = !_moLoc">
+            <Icon Name="loc" />
         </button>
         <div class="btn-group">
             <button type="button" class="btn btn-outline-secondary" aria-label="Trước" @onclick="() => Di(-1)">‹</button>

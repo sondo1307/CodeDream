@@ -2,10 +2,11 @@
 @inject IJSRuntime JS
 
 <div>
+    @* Nút quay lại để ngoài phần tiêu đề: thanh ghim chỉ bám được trong khối chứa nó (cả trang). *@
+    <NutQuayLai Href="/giao-vien" Chu="Quay lại Nhân sự" />
     <div class="page-header d-print-none mt-0 mb-3">
         <div class="row align-items-center g-2">
             <div class="col">
-                <NutQuayLai Href="/giao-vien" Chu="Quay lại Nhân sự" />
                 <h2 class="page-title d-flex flex-wrap align-items-center gap-2">
                     @(_gv?.HoTen ?? "Giáo viên")
                     @if (_gv is not null)
