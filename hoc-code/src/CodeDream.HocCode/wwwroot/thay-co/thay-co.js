@@ -329,7 +329,7 @@ function veMotHv(lop) {
   }
   const chuong = [...theoChuong.keys()].sort((a, b) =>
     (baiHoc.chuong.find(c => c.id === a)?.thuTu ?? 1e9) - (baiHoc.chuong.find(c => c.id === b)?.thuTu ?? 1e9));
-  return `<p><button class="nut phu nho" data-td-xem="hv">← Cả lớp</button></p>
+  return `<p class="thanh-quay-lai"><button class="nut phu nho" data-td-xem="hv">← Cả lớp</button></p>
     <h3 class="ten-td">${escapeHtml(h.hoTen)}</h3>
     <p class="trong">Đúng ${h.soDung} bài · chưa đúng ${h.soSai} bài · ${h.soLanNop} lần nộp · nộp gần nhất: ${hoatDong(h.lanCuoi)}</p>
     ${chuong.length ? chuong.map(c => {
@@ -348,7 +348,7 @@ function veMotBai(lop) {
   const id = td.bai;
   const ds = lop.hocVien.map(h => ({ h, b: h.bai?.[id] }))
     .sort((x, y) => (x.b ? 0 : 1) - (y.b ? 0 : 1) || (x.b?.trangThai === "sai" ? 0 : 1) - (y.b?.trangThai === "sai" ? 0 : 1));
-  return `<p><button class="nut phu nho" data-td-xem="bai">← Mọi bài</button></p>
+  return `<p class="thanh-quay-lai"><button class="nut phu nho" data-td-xem="bai">← Mọi bài</button></p>
     <h3 class="ten-td"><a href="/bai.html?id=${encodeURIComponent(id)}" target="_blank">${escapeHtml(tenBai(id))}</a></h3>
     <p class="trong">${escapeHtml(tenChuong(baiHoc.bai.get(id)?.chuong))}. Em chưa đúng xếp trên cùng; bấm vào để xem các lần nộp.</p>
     <table class="ds-nop bang-td"><thead><tr><th>Học sinh</th><th>Kết quả</th><th>Lần nộp</th><th>Nộp gần nhất</th></tr></thead>
@@ -371,7 +371,7 @@ function veCacLanNop() {
   const h = lop.hocVien.find(x => x.userId === hv);
   const chon = dsNop[td.nopChon] ?? dsNop[0];
   const quayVe = td.truoc === "mot-bai" ? `data-td-bai="${escapeHtml(bai)}">← ${escapeHtml(tenBai(bai))}` : `data-td-hv="${hv}">← ${escapeHtml(h?.hoTen ?? "Học viên")}`;
-  $("td-than").innerHTML = `<p><button class="nut phu nho" ${quayVe}</button></p>
+  $("td-than").innerHTML = `<p class="thanh-quay-lai"><button class="nut phu nho" ${quayVe}</button></p>
     <h3 class="ten-td">${escapeHtml(h?.hoTen ?? "")} · <a href="/bai.html?id=${encodeURIComponent(bai)}" target="_blank">${escapeHtml(tenBai(bai))}</a></h3>
     ${dsNop.length ? `<p class="trong">${dsNop.length} lần nộp, mới nhất ở đầu. Bấm để xem code của lần đó.</p>
       <div class="lan-nop">${dsNop.map((n, i) => `<button class="the-lan ${n === chon ? "chon" : ""} ${n.loai === "AC" ? "dung" : "sai"}" data-td-lan="${i}">

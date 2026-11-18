@@ -61,3 +61,10 @@ details.goi-y-robo summary { cursor: pointer; font-weight: 600; }
 .the-lan.dung b { color: var(--xanh); }
 .the-lan.sai b { color: var(--do); }
 .the-lan.chon { border-color: var(--tim); box-shadow: 0 0 0 2px var(--tim-nhat); }
+
+/* Màn hẹp: cả trang cuộn (khung cao theo nội dung). overflow: clip (không tạo vùng cuộn) để nút quay lại
+   vẫn ghim được ở mép trên màn hình. */
+@media (max-width: 1100px) {
+  .ba-cot > .bang:has(#chi-tiet), #chi-tiet { overflow: clip; }
+  #chi-tiet .thanh-quay-lai { top: 0; margin-top: 0; padding-top: 8px; }
+}

@@ -605,7 +605,7 @@ async function veDanhSach() {
 function veFormMoi(cauGoiY) {
   const lop = toi.lop ?? [];
   vungTc.innerHTML = `
-    <div class="hang-dau"><button class="nut phu nho" id="tc-quay">← Câu hỏi của em</button></div>
+    <div class="hang-dau thanh-quay-lai"><button class="nut phu nho" id="tc-quay">← Câu hỏi của em</button></div>
     <form id="tc-form" class="form-tc">
       ${lop.length > 1 ? `<label>Gửi cho lớp <select class="chon-ngon-ngu" id="tc-lop">${lop.map(l => `<option value="${l.id}">${escapeHtml(l.ten)}</option>`).join("")}</select></label>`
         : lop.length === 1 ? `<p class="trong">Gửi cho thầy cô của 🏫 <b>${escapeHtml(lop[0].ten)}</b>${lop[0].giaoVien ? ` (${escapeHtml(lop[0].giaoVien.hoTen)})` : ""}</p>` : ""}
@@ -638,7 +638,7 @@ async function veCuocTroChuyen(id) {
   const oCuoi = cuoi ? cuoi.scrollHeight - cuoi.scrollTop - cuoi.clientHeight < 40 : true;
   const nhap = $("tc-tra-loi")?.value ?? "";
   vungTc.innerHTML = `
-    <div class="hang-dau"><button class="nut phu nho" id="tc-quay">← Câu hỏi của em</button>
+    <div class="hang-dau thanh-quay-lai"><button class="nut phu nho" id="tc-quay">← Câu hỏi của em</button>
       <span class="tt tt-${c.trangThai}">${TEN_TRANG_THAI[c.trangThai]}</span></div>
     <p class="trong">🏫 ${escapeHtml(c.lopTen)} · ${escapeHtml(c.baiTen)}</p>
     <div class="dong-tin">${c.tinNhan.map(t => `
