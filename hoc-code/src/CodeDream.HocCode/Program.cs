@@ -81,7 +81,7 @@ if (app.Configuration.GetValue("TruyCap:ChiTailscale", true))
         {
             ctx.Response.StatusCode = 403;
             ctx.Response.ContentType = "text/plain; charset=utf-8";
-            await ctx.Response.WriteAsync("Web học code chỉ mở cho máy trong mạng Tailscale của CodeDream. Em hỏi thầy cô cách vào nhé.");
+            await ctx.Response.WriteAsync("Web học code chỉ mở cho máy trong mạng Tailscale của DCCD. Em hỏi thầy cô cách vào nhé.");
             return;
         }
         await next();

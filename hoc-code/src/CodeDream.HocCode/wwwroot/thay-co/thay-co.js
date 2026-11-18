@@ -15,7 +15,7 @@ $("link-qldt").onclick = async e => {
   const tab = window.open("about:blank", "_blank");
   const kt = await layJson("/api/qldt/kiem-tra").catch(() => ({ chay: false, diaChi: toi.diaChiQldt }));
   if (kt.chay) { if (tab) { tab.opener = null; tab.location.href = kt.diaChi; } else window.open(kt.diaChi, "_blank", "noopener"); }
-  else { tab?.close(); alert(`Web QLĐT chưa chạy ở ${kt.diaChi}.\nHãy bật web QLĐT (dự án CodeDream.Web) rồi bấm lại.\nĐịa chỉ này đổi được ở mục LienKetQldt.DiaChiWeb trong appsettings.json.`); }
+  else { tab?.close(); alert(`Web QLĐT chưa chạy ở ${kt.diaChi}.\nHãy bật web QLĐT rồi bấm lại.\nĐịa chỉ này đổi được ở mục LienKetQldt.DiaChiWeb trong appsettings.json.`); }
 };
 if (toi.dangNhap && toi.vaiTro === "hoc-sinh") {
   document.querySelector("main").innerHTML = `<div class="trang"><p class="trong-giua">Trang này dành cho thầy cô. <a href="/">Về trang học bài</a></p></div>`;
