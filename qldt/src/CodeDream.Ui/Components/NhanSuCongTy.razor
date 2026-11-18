@@ -36,8 +36,6 @@ else
                 <SortTh Label="Vai trò" Cot="vai_tro" Sort="_sort" OnChange="s => _sort = s" />
                 <SortTh Label="Phòng ban" Cot="phong_ban" Sort="_sort" OnChange="s => _sort = s" />
                 <SortTh Label="Chức vụ" Cot="chuc_vu" Sort="_sort" OnChange="s => _sort = s" />
-                <SortTh Label="Điện thoại" Cot="sdt" Sort="_sort" OnChange="s => _sort = s" />
-                <SortTh Label="Email" Cot="email" Sort="_sort" OnChange="s => _sort = s" />
                 <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="s => _sort = s" />
             </tr>
         </Head>
@@ -46,7 +44,11 @@ else
             {
                 <tr @key="u.Id">
                     <Td Class="text-nowrap">@Format.Gach(u.MaNhanVien)</Td>
-                    <Td Class="fw-medium text-nowrap">@u.HoTen</Td>
+                    <Td>
+                            <div class="fw-medium text-nowrap">@u.HoTen</div>
+                            @if (!string.IsNullOrEmpty(u.SoDienThoai)) { <div class="small text-nowrap">@u.SoDienThoai</div> }
+                            @if (!string.IsNullOrEmpty(u.Email)) { <div class="small text-secondary">@u.Email</div> }
+                        </Td>
                     @if (QuanTri)
                     {
                         <Td><TaiKhoanNhanSuO Tk="@TaiKhoans.GetValueOrDefault(u.Id)" Ten="@u.HoTen" /></Td>
@@ -61,8 +63,6 @@ else
                     </Td>
                     <Td>@Format.Gach(u.PhongBan)</Td>
                     <Td>@Format.Gach(u.ChucVu)</Td>
-                    <Td Class="text-nowrap">@Format.Gach(u.SoDienThoai)</Td>
-                    <Td>@Format.Gach(u.Email)</Td>
                     <Td><Badge Tt="@u.TrangThai" /></Td>
                 </tr>
             }

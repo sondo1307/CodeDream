@@ -1066,7 +1066,7 @@ namespace CodeDream.Api.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
-                        .HasDefaultValue("tiem_nang")
+                        .HasDefaultValue("dang_hoc")
                         .HasColumnName("trang_thai");
 
                     b.Property<string>("Truong")

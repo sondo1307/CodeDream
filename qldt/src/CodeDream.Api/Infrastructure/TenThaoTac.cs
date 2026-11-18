@@ -12,6 +12,7 @@ public static class TenThaoTac
     {
         ["POST /api/v1/auth/login"] = "Đăng nhập",
         ["POST /api/v1/auth/doi-mat-khau"] = "Đổi mật khẩu",
+        ["POST /api/v1/tich-hop/hoc-code/hoc-sinh/dat-lai-mat-khau"] = "Học sinh tự đặt lại mật khẩu (quên mật khẩu)",
         ["POST /api/v1/auth/nhan-vien"] = "Tạo tài khoản nhân sự",
         ["POST /api/v1/nhan-su/{id}/cap-lai-mat-khau"] = "Cấp lại mật khẩu nhân sự",
         ["POST /api/v1/giao-vien"] = "Thêm giáo viên",

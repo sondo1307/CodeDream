@@ -1,5 +1,3 @@
-using System.Globalization;
-using System.Security.Cryptography;
 using System.Text;
 using CodeDream.Api.Data;
 using CodeDream.Api.Infrastructure;
@@ -11,7 +9,7 @@ namespace CodeDream.Api.Services;
 /// <summary>
 /// Tài khoản đăng nhập (vai trò hoc_sinh) cho học viên, dùng cho web học code.
 /// Học viên vào trung tâm là có tài khoản ngay: tên đăng nhập là họ tên viết liền không dấu
-/// (trùng thì thêm số), mật khẩu ban đầu 6 chữ số lưu trong hồ sơ để thầy cô đưa cho học sinh.
+/// (trùng thì thêm số), mật khẩu mặc định 123456 lưu trong hồ sơ để thầy cô đưa cho học sinh.
 /// </summary>
 public static class TaiKhoanHocSinh
 {
@@ -24,7 +22,7 @@ public static class TaiKhoanHocSinh
         if (hv.UserId is not null) return;
         var vt = await db.VaiTros.FirstOrDefaultAsync(v => v.Ma == Roles.HocSinh) ?? throw ApiException.ServerError(Loi);
         var taiKhoan = await TenChuaDung(db, hv.HoTen);
-        var matKhau = MatKhauMoi();
+        var matKhau = MatKhauMacDinh;
         var user = new NguoiDung
         {
             Id = Guid.NewGuid(), HoTen = hv.HoTen, SoDienThoai = taiKhoan, Email = "",
@@ -39,7 +37,7 @@ public static class TaiKhoanHocSinh
         await db.Luu(_ => ApiException.ServerError(Loi));
     }
 
-    /// <summary>Cấp mật khẩu mới (học sinh quên mật khẩu). Chưa có tài khoản thì cấp luôn.</summary>
+    /// <summary>Đưa mật khẩu về mặc định 123456 (học sinh quên mật khẩu). Chưa có tài khoản thì cấp luôn.</summary>
     public static async Task<HocVien> DatLaiMatKhau(AppDb db, Guid hocVienId)
     {
         var hv = await db.HocViens.FirstOrDefaultAsync(h => h.Id == hocVienId) ?? throw ApiException.NotFound("Không tìm thấy học viên");
@@ -50,7 +48,7 @@ public static class TaiKhoanHocSinh
             await Cap(db, hv);
             return hv;
         }
-        var matKhau = MatKhauMoi();
+        var matKhau = MatKhauMacDinh;
         user.MatKhau = DbLoi.BamMatKhau(matKhau, _ => ApiException.ServerError(Loi));
         user.UpdatedAt = Vn.Now;
         hv.TaiKhoanHocCode ??= string.IsNullOrEmpty(user.SoDienThoai) ? user.Email : user.SoDienThoai;
@@ -138,7 +136,8 @@ public static class TaiKhoanHocSinh
             if (!daDung.Contains(goc + i)) return goc + i;
     }
 
-    private static string MatKhauMoi() => RandomNumberGenerator.GetInt32(100000, 1000000).ToString(CultureInfo.InvariantCulture);
+    /// <summary>Mật khẩu mặc định của mọi tài khoản học sinh mới cấp / cấp lại.</summary>
+    public const string MatKhauMacDinh = "123456";
 
     /// <summary>"Nguyễn Văn Đạt" → "nguyenvandat".</summary>
     public static string KhongDau(string s)

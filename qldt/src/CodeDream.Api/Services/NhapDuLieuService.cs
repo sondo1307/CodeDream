@@ -125,9 +125,9 @@ public partial class NhapDuLieuService(AppDb db, HocVienService hocVienSvc, Auth
             };
             input.TrangThai = BoDau(O(d, "trang thai")) switch
             {
-                "" or "dang hoc" => HocVienStatus.DangHoc, "tiem nang" => HocVienStatus.TiemNang,
-                "bao luu" => HocVienStatus.BaoLuu, "nghi" => HocVienStatus.Nghi,
-                _ => Loi(dong, $"Trạng thái \"{O(d, "trang thai")}\" không hợp lệ (Tiềm năng / Đang học / Bảo lưu / Nghỉ)"),
+                "" or "dang hoc" => HocVienStatus.DangHoc,
+                "bao luu" => HocVienStatus.BaoLuu, "nghi" or "nghi han" or "nghi hoc" => HocVienStatus.Nghi,
+                _ => Loi(dong, $"Trạng thái \"{O(d, "trang thai")}\" không hợp lệ (Đang học / Bảo lưu / Nghỉ hẳn)"),
             };
             input.SoDienThoai = SdtHopLe(dong, O(d, "sdt hoc vien"), "SĐT học viên");
             input.Email = EmailHopLe(dong, O(d, "email"));

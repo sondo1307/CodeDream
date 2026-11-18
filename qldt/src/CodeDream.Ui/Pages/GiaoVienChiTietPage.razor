@@ -39,7 +39,10 @@
                 <div class="datagrid">
                     <div class="datagrid-item">
                         <div class="datagrid-title">Ngày sinh</div>
-                        <div class="datagrid-content">@Format.Ngay(_gv.NgaySinh)</div>
+                        <div class="datagrid-content">
+                            @Format.Ngay(_gv.NgaySinh)
+                            @if (Format.NhanTuoi(_gv.NgaySinh) is { Length: > 0 } tuoi) { <div class="small text-secondary">@tuoi</div> }
+                        </div>
                     </div>
                     <div class="datagrid-item">
                         <div class="datagrid-title">Nơi công tác</div>

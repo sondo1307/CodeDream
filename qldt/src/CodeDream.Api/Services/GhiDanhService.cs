@@ -36,8 +36,8 @@ public class GhiDanhService(AppDb db)
         db.GhiDanhs.Add(gd);
         await db.Luu(ApiException.BadRequest);
 
-        // Học viên đã ghi danh chính thức → chuyển trạng thái sang đang học.
-        if (await db.HocViens.FirstOrDefaultAsync(h => h.Id == hvId && h.TrangThai == HocVienStatus.TiemNang) is { } hv)
+        // Ghi danh vào lớp nghĩa là học viên (kể cả đang bảo lưu / đã nghỉ hẳn) quay lại học → đang học.
+        if (await db.HocViens.FirstOrDefaultAsync(h => h.Id == hvId && h.TrangThai != HocVienStatus.DangHoc) is { } hv)
         {
             hv.TrangThai = HocVienStatus.DangHoc;
             await db.SaveChangesAsync();

@@ -4,14 +4,14 @@
 
 <div>
     <PageHeader Title="@(ThungRac ? "Thùng rác" : "Lưu trữ file")"
-                Subtitle="@(ThungRac ? "Mục đã xóa vẫn khôi phục được cho tới khi xóa vĩnh viễn." : "Kho tài liệu chung của trung tâm: tạo thư mục, tải file lên, tải xuống.")">
+                Subtitle="@(ThungRac ? "Mục đã xóa vẫn khôi phục được cho tới khi xóa vĩnh viễn." : _laAdmin ? "Kho tài liệu chung của trung tâm: tạo thư mục, tải file lên, tải xuống." : "Kho tài liệu chung của trung tâm: xem và tải xuống. Cần thêm/sửa file thì nhờ admin.")">
         <Actions>
             <div class="btn-list">
                 @if (ThungRac)
                 {
                     <Button Variant="secondary" OnClick="() => Den(null)"><Icon Name="luutru" /> Về kho lưu trữ</Button>
                 }
-                else
+                else if (_laAdmin)
                 {
                     <Button Variant="secondary" OnClick="MoThungRac"><Icon Name="xoa" /> Thùng rác</Button>
                     <Button Variant="secondary" OnClick="MoTaoThuMuc"><Icon Name="thu_muc_moi" /> Thư mục mới</Button>
@@ -78,6 +78,8 @@
             </div>
         </div>
 
+        @if (_laAdmin)
+        {
         <div class="vung-tha mb-3 @(_dangKeo ? "dang-keo" : "")" @ondragenter="() => _dangKeo = true" @ondragleave="() => _dangKeo = false" @ondrop="() => _dangKeo = false"
              @ondragover:preventDefault="_dangTaiLen" @ondrop:preventDefault="_dangTaiLen">
             <InputFile id="luu-tru-chon-file" multiple OnChange="ChonFile" disabled="@_dangTaiLen" title="Chọn hoặc kéo thả file vào đây" />
@@ -94,6 +96,7 @@
                 <span class="ms-1">Kéo thả file vào đây hoặc bấm để chọn (nhiều file một lúc, tối đa @KichThuocDep(_toiDa) mỗi file)@(DangTim ? "; file sẽ vào Kho lưu trữ gốc" : "")</span>
             }
         </div>
+        }
     }
 
     @if (_loading)
@@ -140,7 +143,7 @@
     }
     else if (_muc.Count == 0)
     {
-        <EmptyState>@(DangTim ? "Không có file hay thư mục nào khớp." : "Thư mục trống. Tải file lên hoặc tạo thư mục mới.")</EmptyState>
+        <EmptyState>@(DangTim ? "Không có file hay thư mục nào khớp." : _laAdmin ? "Thư mục trống. Tải file lên hoặc tạo thư mục mới." : "Thư mục trống.")</EmptyState>
     }
     else
     {
@@ -187,9 +190,12 @@
                                     }
                                     <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary" title="Tải xuống" aria-label="Tải xuống" @onclick="() => TaiXuong(m)"><Icon Name="tai_xuong" /></button>
                                 }
-                                <NutIcon Loai="sua" Title="Đổi tên" OnClick="() => MoDoiTen(m)" />
-                                <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary" title="Chuyển tới thư mục khác" aria-label="Chuyển tới thư mục khác" @onclick="() => MoDiChuyen(m)"><Icon Name="di_chuyen" /></button>
-                                <NutIcon Loai="xoa" Title="Chuyển vào thùng rác" OnClick="() => Xoa(m)" />
+                                @if (_laAdmin)
+                                {
+                                    <NutIcon Loai="sua" Title="Đổi tên" OnClick="() => MoDoiTen(m)" />
+                                    <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary" title="Chuyển tới thư mục khác" aria-label="Chuyển tới thư mục khác" @onclick="() => MoDiChuyen(m)"><Icon Name="di_chuyen" /></button>
+                                    <NutIcon Loai="xoa" Title="Chuyển vào thùng rác" OnClick="() => Xoa(m)" />
+                                }
                             </div>
                         </Td>
                     </tr>
@@ -275,7 +281,7 @@
     [SupplyParameterFromQuery(Name = "thu_muc")] public string? ThuMuc { get; set; }
     [SupplyParameterFromQuery(Name = "thung_rac")] public string? ThungRacQ { get; set; }
 
-    private bool ThungRac => ThungRacQ == "1";
+    private bool ThungRac => ThungRacQ == "1" && _laAdmin; // thùng rác chỉ admin
     private bool DangTim => _tim.Trim() != "";
 
     private bool _duocDung;
@@ -324,11 +330,14 @@
     private string? _urlXem;
     private IJSObjectReference? _js;
 
+    private bool _laAdmin;
     private Guid? ThuMucHienTai => Guid.TryParse(ThuMuc, out var g) ? g : null;
 
     protected override void OnInitialized()
     {
-        _duocDung = Auth.CoVaiTro(Roles.Admin);
+        // Mọi nhân sự được xem/tải; chỉ admin được thêm, sửa, xóa và vào thùng rác.
+        _laAdmin = Auth.CoVaiTro(Roles.Admin);
+        _duocDung = Auth.User?.VaiTros?.Any(v => v.Ma is not (Roles.PhuHuynh or Roles.HocSinh)) == true; // như bộ lọc API
         if (!_duocDung) Nav.NavigateTo(Auth.TrangChinh(), replace: true);
     }
 

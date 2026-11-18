@@ -473,3 +473,9 @@ body {
   opacity: 0;
   cursor: pointer;
 }
+
+/* Bảng gọn: ô thấp hơn, dòng phụ (SĐT, email, MK...) sát dòng chính. */
+.table > :not(caption) > * > * { padding: 0.5rem 0.75rem; }
+.table.table-sm > :not(caption) > * > * { padding: 0.3rem 0.5rem; }
+.table td .small { line-height: 1.3; }
+.table td .small + .small { margin-top: 1px; }

@@ -105,7 +105,7 @@ public class CrmService(AppDb db)
         {
             HoTen = lead.Ten, SoDienThoai = lead.SoDienThoai ?? "", NgaySinh = input.NgaySinh,
             GioiTinh = "", Truong = input.Truong ?? "", Email = "",
-            GhiChu = input.GhiChu ?? "", TrangThai = HocVienStatus.TiemNang,
+            GhiChu = input.GhiChu ?? "", TrangThai = HocVienStatus.DangHoc,
         };
         db.HocViens.Add(hv);
         lead.TrangThai = LeadStatus.Chot;

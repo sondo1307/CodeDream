@@ -144,7 +144,7 @@ else if (Auth.User is { } user)
             new("/co-so", "Cơ sở", "coso", Roles: [Roles.Admin]),
             new("/zalo-oa", "Zalo OA", "zalo", Roles: [Roles.Admin]),
             new("/nhat-ky", "Nhật ký thao tác", "nhatky", Roles: [Roles.Admin]),
-            new("/luu-tru", "Lưu trữ file", "luutru", Roles: [Roles.Admin]),
+            new("/luu-tru", "Lưu trữ file", "luutru", Roles: [Roles.Admin, Roles.QuanLy, Roles.Sale, Roles.LeTanKeToan, Roles.GiaoVien, Roles.TroGiang]),
             new("/noi-quy", "Nội quy & Quy trình", "noiquy"),
             new("/gop-y", "Góp ý & đề xuất", "phanhoi"),
         ]),

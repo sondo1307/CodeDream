@@ -25,6 +25,7 @@
             </div>
             <div class="col-12 col-sm-4">
                 <Input Label="Ngày sinh" Type="date" Value="@Format.NgayInput(_ngaySinh)" ValueChanged="v => _ngaySinh = Format.TuNgayInput(v)" />
+                @if (Format.NhanTuoi(_ngaySinh) is { Length: > 0 } tuoiNhap) { <div class="form-hint">@tuoiNhap</div> }
             </div>
             <div class="col-12 col-sm-4">
                 <Input Label="Nơi công tác" @bind-Value="_noiCongTac" />

@@ -2,13 +2,16 @@ using System.Text.Json.Serialization;
 
 namespace CodeDream.Shared.Models;
 
-/// <summary>Trạng thái học viên (SRS FR-HV-05).</summary>
+/// <summary>Trạng thái học viên: chỉ 3 trạng thái (bỏ "tiềm năng" — học viên vào trung tâm là đang học).</summary>
 public static class HocVienStatus
 {
     public const string DangHoc = "dang_hoc";
     public const string BaoLuu = "bao_luu";
+    /// <summary>Nghỉ hẳn.</summary>
     public const string Nghi = "nghi";
-    public const string TiemNang = "tiem_nang"; // chưa ghi danh chính thức
+
+    public static readonly string[] TatCa = [DangHoc, BaoLuu, Nghi];
+    public static bool HopLe(string? s) => s is DangHoc or BaoLuu or Nghi;
 }
 
 /// <summary>Hồ sơ học viên (SRS mục 6). Học sinh có sđt sẽ được cấp tài khoản riêng (Phụ lục B).</summary>
@@ -26,7 +29,7 @@ public class HocVien : Base
     public string? Email { get; set; }
 
     public string? GhiChu { get; set; }
-    public string TrangThai { get; set; } = HocVienStatus.TiemNang;
+    public string TrangThai { get; set; } = HocVienStatus.DangHoc;
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Guid? UserId { get; set; }

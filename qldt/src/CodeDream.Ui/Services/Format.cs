@@ -14,6 +14,35 @@ public static class Format
 
     public static string Ngay(DateTimeOffset? d) => d?.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture) ?? "—";
 
+    /// <summary>Tuổi tròn theo ngày hôm nay (giờ Việt Nam); null nếu chưa có ngày sinh hoặc ngày sinh ở tương lai.</summary>
+    public static int? Tuoi(DateTimeOffset? ngaySinh)
+    {
+        if (ngaySinh is not { } ns) return null;
+        var vn = TimeSpan.FromHours(7);
+        var homNay = DateTimeOffset.UtcNow.ToOffset(vn).Date;
+        var sinh = ns.ToOffset(vn).Date;
+        var tuoi = homNay.Year - sinh.Year;
+        if (homNay < sinh.AddYears(tuoi)) tuoi--;
+        return tuoi >= 0 ? tuoi : null;
+    }
+
+    /// <summary>"12 tuổi" (dưới 1 tuổi thì tính theo tháng); rỗng nếu không tính được.</summary>
+    public static string NhanTuoi(DateTimeOffset? ngaySinh)
+    {
+        if (Tuoi(ngaySinh) is not { } t) return "";
+        if (t > 0) return $"{t} tuổi";
+        var vn = TimeSpan.FromHours(7);
+        var homNay = DateTimeOffset.UtcNow.ToOffset(vn).Date;
+        var sinh = ngaySinh!.Value.ToOffset(vn).Date;
+        var thang = (homNay.Year - sinh.Year) * 12 + homNay.Month - sinh.Month - (homNay.Day < sinh.Day ? 1 : 0);
+        return $"{Math.Max(thang, 0)} tháng tuổi";
+    }
+
+    /// <summary>Tuổi từ giá trị ô nhập ngày (yyyy-MM-dd).</summary>
+    public static string NhanTuoi(string? ngayInput) =>
+        DateTime.TryParseExact(ngayInput, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+            ? NhanTuoi(new DateTimeOffset(d, TimeSpan.FromHours(7))) : "";
+
     public static string NgayGio(DateTimeOffset? d) => d?.ToString("HH:mm dd/MM/yyyy", CultureInfo.InvariantCulture) ?? "—";
 
     public static string Gio(DateTimeOffset? d) => d?.ToString("HH:mm", CultureInfo.InvariantCulture) ?? "—";

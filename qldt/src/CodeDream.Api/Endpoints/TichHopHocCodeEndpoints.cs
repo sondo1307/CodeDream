@@ -25,6 +25,19 @@ public static class TichHopHocCodeEndpoints
         public string? Link { get; set; }
     }
 
+    public sealed class DatLaiMatKhauHocSinhInput
+    {
+        public string? TaiKhoan { get; set; }
+        public string? SdtPhuHuynh { get; set; }
+        public string? MatKhauMoi { get; set; }
+    }
+
+    public sealed class TimTaiKhoanHocSinhInput
+    {
+        public string? HoTen { get; set; }
+        public string? SdtPhuHuynh { get; set; }
+    }
+
     public static void MapTichHopHocCode(this RouteGroupBuilder api)
     {
         var th = api.MapGroup("/tich-hop/hoc-code").AddEndpointFilter(async (ctx, next) =>
@@ -76,6 +89,21 @@ public static class TichHopHocCodeEndpoints
                 hoc_vien = ghiDanh.Where(g => g.LopHocId == l.Id && hocVien.ContainsKey(g.HocVienId))
                     .Select(g => hocVien[g.HocVienId]).OrderBy(h => h.HoTen).ToList(),
             }));
+        });
+
+        // Học sinh quên mật khẩu: đúng tên đăng nhập + SĐT bố hoặc mẹ trong hồ sơ thì đặt mật khẩu mới.
+        th.MapPost("/hoc-sinh/dat-lai-mat-khau", async (HttpContext c, QuenMatKhauService svc) =>
+        {
+            var input = await c.Body<DatLaiMatKhauHocSinhInput>();
+            await svc.DatLaiHocSinh(input.TaiKhoan, input.SdtPhuHuynh, input.MatKhauMoi);
+            return Api.OkMsg("Đã đặt mật khẩu mới");
+        });
+
+        // Học sinh quên tên đăng nhập: đúng họ tên + SĐT bố hoặc mẹ thì trả về tên đăng nhập.
+        th.MapPost("/hoc-sinh/tim-tai-khoan", async (HttpContext c, QuenMatKhauService svc) =>
+        {
+            var input = await c.Body<TimTaiKhoanHocSinhInput>();
+            return Api.Ok(new { tai_khoan = await svc.TimTaiKhoanHocSinh(input.HoTen, input.SdtPhuHuynh) });
         });
 
         // Thông báo trong QLĐT (chuông thông báo) khi có câu hỏi mới cho thầy cô.

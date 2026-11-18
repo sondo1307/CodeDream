@@ -9,6 +9,8 @@ using Api = CodeDream.Api.Infrastructure.Api;
 
 public static class AuthEndpoints
 {
+    public sealed class QuenMatKhauInput { public string? TaiKhoan { get; set; } }
+
     public static void MapAuth(this RouteGroupBuilder api)
     {
         var ag = api.MapGroup("/auth");
@@ -23,6 +25,14 @@ public static class AuthEndpoints
                 await db.SaveChangesAsync();
             }
             return Api.Ok(kq);
+        });
+
+        // Quên mật khẩu (nhân sự): chỉ báo cho admin cấp lại; trả lời giống nhau dù có tài khoản hay không.
+        ag.MapPost("/quen-mat-khau", async (HttpContext c, QuenMatKhauService svc) =>
+        {
+            var input = await c.Body<QuenMatKhauInput>();
+            await svc.YeuCauNhanSu(input.TaiKhoan, c.Connection.RemoteIpAddress?.ToString() ?? "?");
+            return Api.OkMsg(QuenMatKhauService.TraLoiNhanSu);
         });
 
         ag.MapGet("/me", (HttpContext c) =>

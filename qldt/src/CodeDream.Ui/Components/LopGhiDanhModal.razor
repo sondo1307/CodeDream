@@ -24,7 +24,7 @@
                         <div>
                             <div class="fw-medium">@h.HoTen</div>
                             <div class="small @(chon ? "" : "text-secondary")">
-                                Ngày sinh: @Format.Ngay(h.NgaySinh) · Ngày vào: @Format.Ngay(h.NgayVao)
+                                Ngày sinh: @Format.Ngay(h.NgaySinh)@(Format.NhanTuoi(h.NgaySinh) is { Length: > 0 } t ? $" ({t})" : "") · Ngày vào: @Format.Ngay(h.NgayVao)
                                 @if (!string.IsNullOrEmpty(h.Truong)) { <span> · Trường: @h.Truong</span> }
                             </div>
                             <div class="small @(chon ? "" : "text-secondary")">

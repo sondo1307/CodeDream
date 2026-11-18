@@ -121,10 +121,13 @@ public class LuuTruService(AppDb db, AppConfig cfg, ILogger<LuuTruService> log)
         return (await SangDto([muc], [], false))[0];
     }
 
-    /// <summary>Mở nội dung file để tải xuống (cả file đang trong thùng rác, để xem lại trước khi khôi phục).</summary>
-    public async Task<(Stream Noi, TepLuuTru Muc)> MoFile(Guid id)
+    /// <summary>
+    /// Mở nội dung file để tải xuống. File trong thùng rác chỉ Admin mở được (<paramref name="choThungRac"/>),
+    /// để xem lại trước khi khôi phục; nhân sự khác không tải được file admin đã gỡ.
+    /// </summary>
+    public async Task<(Stream Noi, TepLuuTru Muc)> MoFile(Guid id, bool choThungRac)
     {
-        var muc = await db.TepLuuTrus.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id && !x.LaThuMuc)
+        var muc = await db.TepLuuTrus.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id && !x.LaThuMuc && (choThungRac || x.VaoThungRacLuc == null))
             ?? throw ApiException.NotFound("Không tìm thấy file");
         var duong = DuongDanTrenDia(muc.KhoaLuu ?? "");
         if (!File.Exists(duong)) throw ApiException.NotFound("Nội dung file không còn trên máy chủ");

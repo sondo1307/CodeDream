@@ -1,5 +1,6 @@
 @page "/hoc-vien"
 @inject IJSRuntime JS
+@inject NavigationManager Nav
 
 <div>
     <PageHeader Title="Học viên" Subtitle="Nhấp đúp vào một dòng để xem chi tiết.">
@@ -21,8 +22,18 @@
         <div class="alert alert-info mb-3" role="alert">@_tbCapBu</div>
     }
 
-    <BoLoc T="HocVien" Items="_ds" Cots="Cots" Values="_loc" OnChange="DoiLoc">
+    <BoLoc T="HocVien" Items="DsTab" Cots="Cots" Values="_loc" OnChange="DoiLoc">
         <Truoc>
+            <ul class="nav nav-tabs">
+                @foreach (var (ma, ten, mau) in Tabs)
+                {
+                    <li class="nav-item">
+                        <button type="button" class="nav-link @(_tab == ma ? "active" : "")" @onclick="() => DoiTab(ma)">
+                            @ten <span class="badge @mau ms-2">@_ds.Count(h => h.TrangThai == ma)</span>
+                        </button>
+                    </li>
+                }
+            </ul>
             <form @onsubmit="TaiDanhSach">
                 <Input Placeholder="Tìm theo tên, SĐT, email, TK học code, trường, phụ huynh..."
                        Value="@_tuKhoa" ValueChanged="DoiTuKhoa" />
@@ -41,7 +52,7 @@
     }
     else if (DsLoc.Count == 0)
     {
-        <EmptyState>Không tìm thấy học viên phù hợp.</EmptyState>
+        <EmptyState>@(_tuKhoa != "" || _loc.Values.Any(v => !string.IsNullOrEmpty(v)) ? "Không tìm thấy học viên phù hợp." : $"Chưa có học viên nào {TenTab.ToLower()}.")</EmptyState>
     }
     else
     {
@@ -49,11 +60,11 @@
             <Head>
                 <tr>
                     <SortTh Label="Học viên" Cot="ten" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Năm sinh" Cot="ngay_sinh" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Trường" Cot="truong" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="Tài khoản học code" Cot="hoc_code" Sort="_sort" OnChange="DoiSort" />
-                    <SortTh Label="Bố" Cot="bo" Sort="_sort" OnChange="DoiSort" />
-                    <SortTh Label="Mẹ" Cot="me" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Phụ huynh" Cot="phu_huynh" Sort="_sort" OnChange="DoiSort" />
                     <SortTh Label="Ngày vào" Cot="ngay_vao" Sort="_sort" OnChange="DoiSort" />
-                    <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="DoiSort" />
                     @if (CoSua || CoXoa)
                     {
                         <Th Class="cot-thao-tac"></Th>
@@ -63,8 +74,7 @@
             <ChildContent>
                 @foreach (var hv in _sort.Ap(DsLoc, Khoa).Skip((_trang - 1) * _kichThuoc).Take(_kichThuoc))
                 {
-                    var bo = Format.LayBo(hv);
-                    var me = Format.LayMe(hv);
+                    var phs = PhuHuynhs(hv);
                     <tr @key="hv.Id"
                         @ondblclick="() => _chiTietId = hv.Id"
                         class="table-row-link"
@@ -78,6 +88,14 @@
                             <div class="small text-secondary">@Format.Gach(hv.Email)</div>
                         </Td>
                         <Td Class="text-nowrap">
+                            <div>@Format.Ngay(hv.NgaySinh)</div>
+                            @if (Format.NhanTuoi(hv.NgaySinh) is { Length: > 0 } tuoi)
+                            {
+                                <div class="small text-secondary">@tuoi</div>
+                            }
+                        </Td>
+                        <Td>@Format.Gach(hv.Truong)</Td>
+                        <Td Class="text-nowrap">
                             <div>@Format.Gach(hv.TaiKhoanHocCode)</div>
                             @if (!string.IsNullOrEmpty(hv.MatKhauHocCode))
                             {
@@ -85,21 +103,22 @@
                             }
                         </Td>
                         <Td>
-                            <div>@Format.Gach(bo?.HoTen)</div>
-                            @if (bo is not null)
+                            @if (phs.Count == 0)
                             {
-                                <div class="small text-secondary">@Format.Gach(bo.SoDienThoai)</div>
+                                <span>—</span>
                             }
-                        </Td>
-                        <Td>
-                            <div>@Format.Gach(me?.HoTen)</div>
-                            @if (me is not null)
+                            @foreach (var (nhan, ph) in phs)
                             {
-                                <div class="small text-secondary">@Format.Gach(me.SoDienThoai)</div>
+                                <div class="ph-dong">
+                                    <div><span class="text-secondary">@nhan:</span> @ph.HoTen</div>
+                                    @if (!string.IsNullOrEmpty(ph.SoDienThoai))
+                                    {
+                                        <div class="small text-secondary">@ph.SoDienThoai</div>
+                                    }
+                                </div>
                             }
                         </Td>
                         <Td Class="text-nowrap">@Format.Ngay(hv.NgayVao)</Td>
-                        <Td><Badge Tt="@hv.TrangThai" /></Td>
                         @if (CoSua || CoXoa)
                         {
                             <Td Class="cot-thao-tac">
@@ -175,30 +194,62 @@
     private readonly Dictionary<string, string> _loc = [];
     private SapXep _sort = new("ten");
 
-    private List<HocVien> DsLoc => LocCot.Ap(_ds, Cots, _loc);
+    [SupplyParameterFromQuery(Name = "tab")] public string? TabQ { get; set; }
+    private string _tab = HocVienStatus.DangHoc;
+
+    private static readonly (string Ma, string Ten, string Mau)[] Tabs =
+    [
+        (HocVienStatus.DangHoc, "Đang học", "bg-green-lt"),
+        (HocVienStatus.BaoLuu, "Bảo lưu", "bg-orange-lt"),
+        (HocVienStatus.Nghi, "Nghỉ hẳn", "bg-red-lt"),
+    ];
+
+    private string TenTab => Tabs.First(t => t.Ma == _tab).Ten;
+
+    protected override void OnParametersSet()
+    {
+        var tab = TabQ switch { "bao-luu" => HocVienStatus.BaoLuu, "nghi-han" => HocVienStatus.Nghi, _ => HocVienStatus.DangHoc };
+        if (tab != _tab) _trang = 1; // vd bấm "Học viên" ở menu khi đang ở trang 3 của tab khác
+        _tab = tab;
+    }
+
+    private void DoiTab(string tab)
+    {
+        _tab = tab;
+        _trang = 1;
+        Nav.NavigateTo(tab switch { HocVienStatus.BaoLuu => "/hoc-vien?tab=bao-luu", HocVienStatus.Nghi => "/hoc-vien?tab=nghi-han", _ => "/hoc-vien" }, replace: true);
+    }
+
+    private IEnumerable<HocVien> DsTab => _ds.Where(h => h.TrangThai == _tab);
+    private List<HocVien> DsLoc => LocCot.Ap(DsTab, Cots, _loc);
+
+    /// <summary>Bố, mẹ rồi người giám hộ khác — gộp chung một cột.</summary>
+    private static List<(string Nhan, PhuHuynh Ph)> PhuHuynhs(HocVien h) =>
+        (h.PhuHuynhs ?? [])
+            .OrderBy(p => p.QuanHe switch { "bo" => 0, "me" => 1, _ => 2 })
+            .Select(p => (p.QuanHe switch { "bo" => "Bố", "me" => "Mẹ", null or "" => "PH", var q => char.ToUpper(q[0]) + q[1..] }, p))
+            .ToList();
 
     private static readonly CotLoc<HocVien>[] Cots =
     [
         new("ten", "Họ tên", h => h.HoTen),
         new("email", "Email", h => h.Email),
         new("sdt", "SĐT", h => h.SoDienThoai),
+        new("nam_sinh", "Năm sinh", h => h.NgaySinh?.ToOffset(TimeSpan.FromHours(7)).Year.ToString(), true),
+        new("truong", "Trường", h => h.Truong, true),
         new("hoc_code", "Tài khoản học code", h => h.TaiKhoanHocCode),
-        new("bo", "Bố", h => TenVaSdt(Format.LayBo(h))),
-        new("me", "Mẹ", h => TenVaSdt(Format.LayMe(h))),
+        new("phu_huynh", "Phụ huynh", h => string.Join(" ", (h.PhuHuynhs ?? []).Select(p => $"{p.HoTen} {p.SoDienThoai}"))),
         new("ngay_vao", "Ngày vào", h => Format.Ngay(h.NgayVao)),
-        new("trang_thai", "Trạng thái", h => Format.Nhan(h.TrangThai), true),
     ];
-
-    private static string TenVaSdt(PhuHuynh? p) => p is null ? "" : $"{p.HoTen} {p.SoDienThoai}";
 
     private static IComparable? Khoa(HocVien h, string cot) => cot switch
     {
         "sdt" => SapXep.Chu(h.SoDienThoai),
         "hoc_code" => SapXep.Chu(h.TaiKhoanHocCode),
-        "bo" => SapXep.Chu(Format.LayBo(h)?.HoTen),
-        "me" => SapXep.Chu(Format.LayMe(h)?.HoTen),
+        "ngay_sinh" => h.NgaySinh ?? DateTimeOffset.MinValue,
+        "truong" => SapXep.Chu(h.Truong),
+        "phu_huynh" => SapXep.Chu(PhuHuynhs(h).Select(x => x.Ph.HoTen).FirstOrDefault()),
         "ngay_vao" => h.NgayVao ?? DateTimeOffset.MinValue,
-        "trang_thai" => SapXep.Chu(Format.Nhan(h.TrangThai)),
         _ => SapXep.Chu(h.HoTen),
     };
 

@@ -401,7 +401,7 @@ public static class SeedDemo
                     Truong = Truongs[_rng.Intn(Truongs.Length)],
                     SoDienThoai = "", GhiChu = "",
                     Email = $"hocvien{i + 1:D4}@email.com",
-                    TrangThai = HocVienStatus.TiemNang,
+                    TrangThai = HocVienStatus.DangHoc,
                 };
                 // Học viên lớn (>=13) có thể có sđt riêng.
                 if (tuoi >= 13 && _rng.Intn(2) == 0)

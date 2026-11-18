@@ -30,6 +30,7 @@
             </div>
             <div class="col-12 col-sm-6">
                 <Input Label="Ngày sinh" Type="date" @bind-Value="_ngaySinh" />
+                @if (Format.NhanTuoi(_ngaySinh) is { Length: > 0 } tuoiNhap) { <div class="form-hint">@tuoiNhap</div> }
             </div>
             <div class="col-12 col-sm-6">
                 <Input Label="Ngày vào" Type="date" @bind-Value="_ngayVao" />

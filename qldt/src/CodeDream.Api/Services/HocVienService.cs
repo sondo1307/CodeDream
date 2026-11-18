@@ -10,16 +10,24 @@ public class HocVienService(AppDb db)
 {
     private const string KhongThay = "Không tìm thấy học viên";
 
+    /// <summary>Trống = giữ mặc định / không đổi; còn lại phải là Đang học / Bảo lưu / Nghỉ hẳn.</summary>
+    private static void KiemTraTrangThai(string? s)
+    {
+        if (!string.IsNullOrEmpty(s) && !HocVienStatus.HopLe(s))
+            throw ApiException.BadRequest("Trạng thái học viên chỉ được là Đang học, Bảo lưu hoặc Nghỉ hẳn");
+    }
+
     /// <summary>Tạo hồ sơ học viên, liên kết phụ huynh nếu có (FR-HV-01/02).</summary>
     public async Task<HocVien> Tao(TaoHocVienInput input)
     {
         const string loi = "Không tạo được hồ sơ học viên";
+        KiemTraTrangThai(input.TrangThai);
         var hv = new HocVien
         {
             Id = Guid.NewGuid(), HoTen = input.HoTen, NgaySinh = input.NgaySinh, NgayVao = input.NgayVao ?? Vn.Now, GioiTinh = input.GioiTinh ?? "",
             Truong = input.Truong ?? "", SoDienThoai = input.SoDienThoai ?? "", Email = input.Email ?? "",
             GhiChu = input.GhiChu ?? "",
-            TrangThai = string.IsNullOrEmpty(input.TrangThai) ? HocVienStatus.TiemNang : input.TrangThai,
+            TrangThai = string.IsNullOrEmpty(input.TrangThai) ? HocVienStatus.DangHoc : input.TrangThai,
         };
 
         await using var tx = await db.Database.BeginTransactionAsync();
@@ -102,6 +110,7 @@ public class HocVienService(AppDb db)
     public async Task<HocVien> CapNhat(Guid id, CapNhatHocVienInput input)
     {
         const string loi = "Không cập nhật được";
+        KiemTraTrangThai(input.TrangThai);
         var hv = await db.HocViens.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
 
         if (input.HoTen is not null) hv.HoTen = input.HoTen;
@@ -112,7 +121,7 @@ public class HocVienService(AppDb db)
         if (input.SoDienThoai is not null) hv.SoDienThoai = input.SoDienThoai;
         if (input.Email is not null) hv.Email = input.Email;
         if (input.GhiChu is not null) hv.GhiChu = input.GhiChu;
-        if (input.TrangThai is not null) hv.TrangThai = input.TrangThai;
+        if (!string.IsNullOrEmpty(input.TrangThai)) hv.TrangThai = input.TrangThai;
         hv.UpdatedAt = Vn.Now;
 
         await using var tx = await db.Database.BeginTransactionAsync();

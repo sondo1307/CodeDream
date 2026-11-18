@@ -9,15 +9,43 @@
         </div>
         <div class="card card-md">
             <div class="card-body">
-                <h2 class="h2 text-center mb-4">Đăng nhập hệ thống quản lý đào tạo</h2>
-                <form @onsubmit="OnSubmit">
-                    <div class="mb-3"><Input Label="Số điện thoại / Email / Tài khoản" @bind-Value="_taiKhoan" Placeholder="admin" AutoFocus Required /></div>
-                    <div class="mb-3"><Input Label="Mật khẩu" Type="password" @bind-Value="_matKhau" Placeholder="••••••" Required /></div>
-                    <ErrorText Text="@_loi" />
-                    <div class="form-footer mt-3">
-                        <Button Type="submit" Disabled="_dangXuLy" Class="w-100">@(_dangXuLy ? "Đang đăng nhập..." : "Đăng nhập")</Button>
+                @if (_quen)
+                {
+                    <h2 class="h2 text-center mb-2">Quên mật khẩu</h2>
+                    <p class="text-secondary text-center mb-4">Nhập số điện thoại hoặc email bạn dùng để đăng nhập. Quản trị viên sẽ nhận yêu cầu, cấp mật khẩu mới và báo lại cho bạn.</p>
+                    @if (_daGui != "")
+                    {
+                        <div class="alert alert-success">@_daGui</div>
+                    }
+                    else
+                    {
+                        <form @onsubmit="GuiQuen">
+                            <div class="mb-3"><Input Label="Số điện thoại / Email" @bind-Value="_taiKhoanQuen" AutoFocus Required /></div>
+                            <ErrorText Text="@_loiQuen" />
+                            <div class="form-footer mt-3">
+                                <Button Type="submit" Disabled="_dangGui" Class="w-100">@(_dangGui ? "Đang gửi..." : "Gửi yêu cầu")</Button>
+                            </div>
+                        </form>
+                    }
+                    <div class="text-center mt-3">
+                        <a href="" @onclick="() => DoiCheDo(false)" @onclick:preventDefault>← Quay lại đăng nhập</a>
                     </div>
-                </form>
+                }
+                else
+                {
+                    <h2 class="h2 text-center mb-4">Đăng nhập hệ thống quản lý đào tạo</h2>
+                    <form @onsubmit="OnSubmit">
+                        <div class="mb-3"><Input Label="Số điện thoại / Email / Tài khoản" @bind-Value="_taiKhoan" Placeholder="admin" AutoFocus Required /></div>
+                        <div class="mb-2"><Input Label="Mật khẩu" Type="password" @bind-Value="_matKhau" Placeholder="••••••" Required /></div>
+                        <div class="text-end mb-3">
+                            <a href="" class="small" @onclick="() => DoiCheDo(true)" @onclick:preventDefault>Quên mật khẩu?</a>
+                        </div>
+                        <ErrorText Text="@_loi" />
+                        <div class="form-footer mt-3">
+                            <Button Type="submit" Disabled="_dangXuLy" Class="w-100">@(_dangXuLy ? "Đang đăng nhập..." : "Đăng nhập")</Button>
+                        </div>
+                    </form>
+                }
             </div>
             <div class="hr-text mt-0 mb-3">Đăng nhập nhanh (test)</div>
             <div class="card-body pt-0">
@@ -53,6 +81,39 @@
     private string _loi = "";
     private bool _dangXuLy;
     private string _dangTest = "";
+
+    // Quên mật khẩu: gửi yêu cầu cho admin cấp lại (chưa có kênh gửi mã xác minh qua SMS/email).
+    private bool _quen;
+    private string _taiKhoanQuen = "";
+    private string _loiQuen = "";
+    private string _daGui = "";
+    private bool _dangGui;
+
+    private void DoiCheDo(bool quen)
+    {
+        _quen = quen;
+        _loiQuen = "";
+        _daGui = "";
+        if (quen && _taiKhoanQuen == "") _taiKhoanQuen = _taiKhoan;
+    }
+
+    private sealed class QuenMatKhauBody { public string TaiKhoan { get; set; } = ""; }
+
+    private async Task GuiQuen()
+    {
+        _dangGui = true;
+        _loiQuen = "";
+        try
+        {
+            await Api.Post("/auth/quen-mat-khau", new QuenMatKhauBody { TaiKhoan = _taiKhoanQuen });
+            _daGui = "Đã gửi yêu cầu. Nếu số điện thoại/email có tài khoản trong hệ thống, quản trị viên sẽ cấp mật khẩu mới và báo lại cho bạn. Học sinh thì đặt lại mật khẩu ở web học code (nút \"Quên mật khẩu\").";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiQuen = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally { _dangGui = false; }
+    }
 
     private async Task DangNhap(string tk, string mk)
     {

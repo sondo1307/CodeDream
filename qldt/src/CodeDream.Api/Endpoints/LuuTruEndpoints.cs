@@ -14,18 +14,28 @@ public static class LuuTruEndpoints
 {
     /// <summary>Mã tải xuống tạm thời: Admin xin mã (có đăng nhập), trình duyệt mở link chứa mã để tự tải file
     /// (file lớn không phải đi qua bộ nhớ của trang). Mã ngẫu nhiên 128 bit, hết hạn sau ThoiHanMa.</summary>
-    private static readonly ConcurrentDictionary<string, (Guid Id, DateTimeOffset HetHan)> MaTaiXuong = new();
+    private static readonly ConcurrentDictionary<string, (Guid Id, DateTimeOffset HetHan, bool Admin)> MaTaiXuong = new();
     private static readonly TimeSpan ThoiHanMa = TimeSpan.FromMinutes(10);
 
-    /// <summary>Kho lưu trữ file (nhóm "Hệ thống"): chỉ Admin, như các trang Cơ sở, Zalo OA, Nhật ký.</summary>
+    /// <summary>
+    /// Kho lưu trữ file của trung tâm. Mọi nhân sự (văn phòng, giáo viên, trợ giảng) được xem và tải xuống;
+    /// tạo thư mục, tải lên, đổi tên, chuyển, xóa và thùng rác chỉ Admin.
+    /// </summary>
     public static void MapLuuTru(this RouteGroupBuilder api)
     {
+        // Xem / tải: mọi tài khoản có vai trò nhân sự (không phải chỉ phụ huynh/học sinh).
+        var xem = api.MapGroup("/luu-tru").RequireLogin().AddEndpointFilter(async (ctx, next) =>
+        {
+            if (ctx.HttpContext.NguoiDung().VaiTros?.Any(v => v.Ma is not (Roles.PhuHuynh or Roles.HocSinh)) != true)
+                throw ApiException.Forbidden("Chỉ nhân sự trung tâm mới xem được kho lưu trữ");
+            return await next(ctx);
+        });
         var lt = api.MapGroup("/luu-tru").RequireLogin().RequireRole(Roles.Admin);
 
-        lt.MapGet("", async (HttpContext c, LuuTruService svc) =>
+        xem.MapGet("", async (HttpContext c, LuuTruService svc) =>
             Api.Ok(await svc.DanhSach(IdTuyChon(c.Q("thu_muc_id")), c.Q("tim").Trim())));
 
-        lt.MapGet("/thu-muc", async (LuuTruService svc) => Api.Ok(await svc.DanhSachThuMuc()));
+        xem.MapGet("/thu-muc", async (LuuTruService svc) => Api.Ok(await svc.DanhSachThuMuc()));
 
         lt.MapPost("/thu-muc", async (HttpContext c, LuuTruService svc) =>
             Api.Created(await svc.TaoThuMuc(await c.BodyHopLe<TaoThuMucInput>(), c.UserId())));
@@ -56,32 +66,33 @@ public static class LuuTruEndpoints
             return Api.Created(ds);
         });
 
-        lt.MapGet("/{id}/tai-xuong", async (HttpContext c, LuuTruService svc) =>
+        xem.MapGet("/{id}/tai-xuong", async (HttpContext c, LuuTruService svc) =>
         {
-            var (noi, muc) = await svc.MoFile(c.RouteId());
+            var (noi, muc) = await svc.MoFile(c.RouteId(), LaAdmin(c));
             c.Response.Headers.XContentTypeOptions = "nosniff";
             // Results.File tự mã hóa tên tải xuống (filename ASCII + filename* UTF-8); tên đã được lọc ký tự nguy hiểm khi lưu.
             return Results.File(noi, muc.LoaiNoiDung ?? "application/octet-stream", muc.Ten, enableRangeProcessing: true);
         });
 
-        lt.MapPost("/{id}/ma-tai-xuong", async (HttpContext c, LuuTruService svc) =>
+        xem.MapPost("/{id}/ma-tai-xuong", async (HttpContext c, LuuTruService svc) =>
         {
             var id = c.RouteId();
-            var (noi, _) = await svc.MoFile(id);   // báo lỗi ngay nếu không phải file hoặc đã xóa
+            var admin = LaAdmin(c);
+            var (noi, _) = await svc.MoFile(id, admin);   // báo lỗi ngay nếu không phải file, hoặc đã vào thùng rác (trừ admin)
             await noi.DisposeAsync();
             var bayGio = DateTimeOffset.UtcNow;
             foreach (var (k, v) in MaTaiXuong) if (v.HetHan < bayGio) MaTaiXuong.TryRemove(k, out _);
             var ma = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
-            MaTaiXuong[ma] = (id, bayGio + ThoiHanMa);
+            MaTaiXuong[ma] = (id, bayGio + ThoiHanMa, admin);
             return Api.Ok(new { ma });
         });
 
-        // Không cần đăng nhập: chỉ ai có mã (vừa được Admin xin) mới tải được, và chỉ trong ThoiHanMa.
+        // Không cần đăng nhập: chỉ ai có mã (vừa được nhân sự xin) mới tải được, và chỉ trong ThoiHanMa.
         api.MapGet("/luu-tru/tai/{ma}", async (string ma, HttpContext c, LuuTruService svc) =>
         {
             if (!MaTaiXuong.TryGetValue(ma, out var m) || m.HetHan < DateTimeOffset.UtcNow)
                 return Results.Text("Link tải xuống đã hết hạn, hãy bấm tải lại trong trang Lưu trữ file.", "text/plain; charset=utf-8", statusCode: 410);
-            var (noi, muc) = await svc.MoFile(m.Id);
+            var (noi, muc) = await svc.MoFile(m.Id, m.Admin);
             c.Response.Headers.XContentTypeOptions = "nosniff";
             c.Response.Headers.CacheControl = "no-store";
             return Results.File(noi, muc.LoaiNoiDung ?? "application/octet-stream", muc.Ten, enableRangeProcessing: true);
@@ -116,6 +127,8 @@ public static class LuuTruEndpoints
             return Api.OkMsg("Đã xóa vĩnh viễn");
         });
     }
+
+    private static bool LaAdmin(HttpContext c) => c.NguoiDung().VaiTros?.Any(v => v.Ma == Roles.Admin) == true;
 
     private static Guid? IdTuyChon(string s) =>
         s == "" ? null : Guid.TryParse(s, out var g) ? g : throw ApiException.BadRequest("Thư mục không hợp lệ");
