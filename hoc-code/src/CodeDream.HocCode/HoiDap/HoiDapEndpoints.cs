@@ -7,11 +7,15 @@ namespace CodeDream.HocCode.HoiDap;
 
 public sealed record YeuCauDangNhap(string TaiKhoan, string MatKhau);
 public sealed record YeuCauTrangThai(string TrangThai);
+public sealed record YeuCauQuenTaiKhoan(string? HoTen, string? SdtPhuHuynh);
+public sealed record YeuCauQuenMatKhau(string? TaiKhoan, string? SdtPhuHuynh, string? MatKhauMoi);
 
 public static class HoiDapEndpoints
 {
     // Chặn dò mật khẩu: tối đa 10 lần đăng nhập sai mỗi 10 phút cho một địa chỉ IP.
     static readonly ConcurrentDictionary<string, (DateTimeOffset Tu, int Lan)> DangNhapSai = new();
+    // Quên mật khẩu: tối đa 10 lần thử mỗi 10 phút cho một IP (QLĐT còn chặn thêm 5 lần sai / 30 phút cho mỗi tài khoản).
+    static readonly ConcurrentDictionary<string, (DateTimeOffset Tu, int Lan)> QuenMatKhauThu = new();
 
     public static void MapHoiDap(this RouteGroupBuilder api)
     {
@@ -46,6 +50,44 @@ public static class HoiDapEndpoints
             await ctx.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, nd.ThanhPrincipal(),
                 new AuthenticationProperties { IsPersistent = true, ExpiresUtc = now.AddDays(7) });
             return Results.Ok(new { hoTen = nd.HoTen, vaiTro = nd.VaiTro });
+        });
+
+        // Học sinh quên mật khẩu: đúng tên đăng nhập + SĐT bố hoặc mẹ (QLĐT kiểm) thì đặt mật khẩu mới ngay.
+        api.MapPost("/quen-mat-khau", async (YeuCauQuenMatKhau yc, HttpContext ctx, IQldtClient qldt, TimeProvider clock) =>
+        {
+            var ip = ctx.Connection.RemoteIpAddress?.ToString() ?? "?";
+            var now = clock.GetUtcNow();
+            // Tăng rồi mới xét (nguyên tử): gửi song song cũng không lách được giới hạn.
+            if (QuenMatKhauThu.Count > 5000)
+                foreach (var (k, v) in QuenMatKhauThu) if (now - v.Tu >= TimeSpan.FromMinutes(10)) QuenMatKhauThu.TryRemove(k, out _);
+            var dem = QuenMatKhauThu.AddOrUpdate(ip, _ => (now, 1), (_, c) => now - c.Tu < TimeSpan.FromMinutes(10) ? (c.Tu, c.Lan + 1) : (now, 1));
+            if (dem.Lan > 10) return Loi("Em thử nhiều lần quá, đợi 10 phút rồi thử lại nhé.", 429);
+
+            var tk = (yc.TaiKhoan ?? "").Trim();
+            var mk = yc.MatKhauMoi ?? "";
+            if (tk.Length > 50 || (yc.SdtPhuHuynh?.Length ?? 0) > 30) return Loi("Tên đăng nhập hoặc số điện thoại bố/mẹ không đúng.", 400);
+            if (tk == "" || string.IsNullOrWhiteSpace(yc.SdtPhuHuynh)) return Loi("Em nhập tên đăng nhập và số điện thoại của bố hoặc mẹ nhé.", 400);
+            if (mk.Length < 6) return Loi("Mật khẩu mới cần ít nhất 6 ký tự.", 400);
+            try { await qldt.DatLaiMatKhauHocSinhAsync(tk, yc.SdtPhuHuynh!.Trim(), mk, ctx.RequestAborted); }
+            catch (QldtException e) { return Loi(e.Message, e.Status); }
+            return Results.Ok(new { taiKhoan = tk });
+        });
+
+        // Học sinh quên tên đăng nhập: đúng họ tên + SĐT bố hoặc mẹ (QLĐT kiểm) thì hiện tên đăng nhập.
+        // Dùng chung bộ đếm theo IP với quên mật khẩu.
+        api.MapPost("/quen-tai-khoan", async (YeuCauQuenTaiKhoan yc, HttpContext ctx, IQldtClient qldt, TimeProvider clock) =>
+        {
+            var ip = ctx.Connection.RemoteIpAddress?.ToString() ?? "?";
+            var now = clock.GetUtcNow();
+            var dem = QuenMatKhauThu.AddOrUpdate(ip, _ => (now, 1), (_, c) => now - c.Tu < TimeSpan.FromMinutes(10) ? (c.Tu, c.Lan + 1) : (now, 1));
+            if (dem.Lan > 10) return Loi("Em thử nhiều lần quá, đợi 10 phút rồi thử lại nhé.", 429);
+
+            var ten = (yc.HoTen ?? "").Trim();
+            var sdt = (yc.SdtPhuHuynh ?? "").Trim();
+            if (ten == "" || sdt == "") return Loi("Em nhập họ tên và số điện thoại của bố hoặc mẹ nhé.", 400);
+            if (ten.Length > 80 || sdt.Length > 30) return Loi("Không tìm thấy tài khoản khớp họ tên và số điện thoại bố/mẹ này.", 400);
+            try { return Results.Ok(new { taiKhoan = await qldt.TimTaiKhoanHocSinhAsync(ten, sdt, ctx.RequestAborted) }); }
+            catch (QldtException e) { return Loi(e.Message, e.Status); }
         });
 
         api.MapPost("/dang-xuat", async (HttpContext ctx) =>

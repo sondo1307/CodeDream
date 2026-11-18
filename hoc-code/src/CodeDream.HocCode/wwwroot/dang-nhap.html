@@ -10,7 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="app.css">
   <style>
-    .hop-dang-nhap { max-width: 380px; margin: 48px auto; }
+    .hop-dang-nhap { max-width: 440px; margin: 48px auto; padding: 28px 32px 32px; }
+    .hop-dang-nhap h1 { margin: 0 0 6px; }
+    @media (max-width: 480px) { .hop-dang-nhap { margin: 24px 16px; padding: 22px 20px 24px; } }
     .hop-dang-nhap form { display: flex; flex-direction: column; gap: 12px; }
     .hop-dang-nhap label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
     .hop-dang-nhap input { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--vien); background: var(--the); color: var(--chu); font: inherit; }
@@ -28,6 +30,7 @@
       <ul class="phu" style="margin:0 0 16px; padding-left:18px; font-size:14px">
         <li><b>Học sinh:</b> vào trung tâm là có tài khoản ngay, em hỏi thầy cô tên đăng nhập và mật khẩu nhé.</li>
         <li><b>Thầy cô, trợ giảng, quản lý:</b> đăng nhập bằng đúng số điện thoại (hoặc email) và mật khẩu QLĐT. Đổi mật khẩu bên QLĐT thì ở đây đổi theo.</li>
+        <li><b>Quên tài khoản / mật khẩu:</b> học sinh tự tìm lại tên đăng nhập và đặt lại mật khẩu bằng số điện thoại bố hoặc mẹ; thầy cô dùng "Quên mật khẩu" bên QLĐT.</li>
       </ul>
       <form id="form">
         <label>Tài khoản <input id="tai-khoan" autocomplete="username" placeholder="Tên đăng nhập, số điện thoại hoặc email" required></label>
@@ -35,12 +38,24 @@
         <div class="loi" id="loi" hidden></div>
         <button class="nut" type="submit">Đăng nhập</button>
       </form>
+      <p style="margin:14px 0 0; text-align:center; font-size:14px"><a href="/quen-tai-khoan.html">Quên tài khoản?</a> · <a id="quen" href="/quen-mat-khau.html">Quên mật khẩu?</a></p>
     </div>
   </main>
   <script type="module">
     import { layJson } from "./app.js";
-    const tiep = new URLSearchParams(location.search).get("tiep");
-    const an = s => s && s.startsWith("/") && !s.startsWith("//") ? s : null; // chỉ quay về trang trong web này
+    const thamSo = new URLSearchParams(location.search);
+    const tiep = thamSo.get("tiep");
+    if (thamSo.get("tk")) { document.getElementById("tai-khoan").value = thamSo.get("tk"); document.getElementById("mat-khau").focus(); }
+    // Mang sẵn tên đăng nhập đã gõ sang trang quên mật khẩu.
+    document.getElementById("quen").onclick = e => {
+      const tk = document.getElementById("tai-khoan").value.trim();
+      if (tk) { e.preventDefault(); location.href = "/quen-mat-khau.html?tk=" + encodeURIComponent(tk); }
+    };
+    // Chỉ quay về trang trong web này (chặn cả "//x", "/\\x" và ký tự điều khiển).
+    const an = s => {
+      if (!s || !s.startsWith("/") || /[\\\u0000-\u001f]/.test(s)) return null;
+      try { const u = new URL(s, location.origin); return u.origin === location.origin ? u.pathname + u.search + u.hash : null; } catch { return null; }
+    };
     const daCo = await layJson("/api/toi").catch(() => ({}));
     if (daCo.dangNhap) location.replace(an(tiep) ?? (daCo.vaiTro === "hoc-sinh" ? "/" : "/thay-co/"));
     document.getElementById("form").onsubmit = async e => {

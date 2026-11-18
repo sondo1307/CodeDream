@@ -25,6 +25,10 @@ sealed class QldtGia : IQldtClient
         ThongBao.Add((nguoiNhanId, tieuDe, link));
         return Task.CompletedTask;
     }
+    public Task DatLaiMatKhauHocSinhAsync(string taiKhoan, string sdtPhuHuynh, string matKhauMoi, CancellationToken ct = default) =>
+        throw new NotSupportedException();
+    public Task<string> TimTaiKhoanHocSinhAsync(string hoTen, string sdtPhuHuynh, CancellationToken ct = default) =>
+        throw new NotSupportedException();
 }
 
 public class HoiDapServiceTests
@@ -277,6 +281,48 @@ public class QldtClientTests
         Assert.Equal([gv], l.NguoiDay);
         Assert.Equal("bi-mat", may.DaNhan[0].Headers.GetValues("X-Tich-Hop-Key").Single());
         Assert.EndsWith($"/tich-hop/hoc-code/nguoi-day/{gv}/lop", may.DaNhan[0].RequestUri!.ToString());
+    }
+
+    [Fact]
+    public async Task DatLaiMatKhauHocSinh_GuiDungDuongDanBodyVaKhoa()
+    {
+        var (c, may) = Tao(_ => (HttpStatusCode.OK, """{"success":true,"message":"Đã đặt mật khẩu mới"}"""));
+        await c.DatLaiMatKhauHocSinhAsync("nguyenan", "0912345678", "matkhau1");
+        Assert.EndsWith("/tich-hop/hoc-code/hoc-sinh/dat-lai-mat-khau", may.DaNhan[0].RequestUri!.ToString());
+        Assert.Equal("bi-mat", may.DaNhan[0].Headers.GetValues("X-Tich-Hop-Key").Single());
+        Assert.Contains("\"tai_khoan\":\"nguyenan\"", may.NoiDung[0]);
+        Assert.Contains("\"sdt_phu_huynh\":\"0912345678\"", may.NoiDung[0]);
+        Assert.Contains("\"mat_khau_moi\":\"matkhau1\"", may.NoiDung[0]);
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.BadRequest, 400)]
+    [InlineData(HttpStatusCode.TooManyRequests, 429)]
+    public async Task DatLaiMatKhauHocSinh_LoiQldt_GiuMaVaThongBao(HttpStatusCode ma, int status)
+    {
+        var (c, _) = Tao(_ => (ma, """{"success":false,"message":"Tên đăng nhập hoặc số điện thoại bố/mẹ không đúng."}"""));
+        var e = await Assert.ThrowsAsync<QldtException>(() => c.DatLaiMatKhauHocSinhAsync("a", "0912345678", "123456"));
+        Assert.Equal(status, e.Status);
+        Assert.Contains("bố/mẹ", e.Message);
+    }
+
+    [Fact]
+    public async Task TimTaiKhoanHocSinh_GuiDungVaDocTenDangNhap()
+    {
+        var (c, may) = Tao(_ => (HttpStatusCode.OK, """{"success":true,"data":{"tai_khoan":"nguyenan2"}}"""));
+        Assert.Equal("nguyenan2", await c.TimTaiKhoanHocSinhAsync("Nguyễn An", "0912 345 678"));
+        Assert.EndsWith("/tich-hop/hoc-code/hoc-sinh/tim-tai-khoan", may.DaNhan[0].RequestUri!.ToString());
+        Assert.Equal("bi-mat", may.DaNhan[0].Headers.GetValues("X-Tich-Hop-Key").Single());
+        Assert.Contains("\"ho_ten\":\"Nguy", may.NoiDung[0]);
+        Assert.Contains("\"sdt_phu_huynh\":\"0912 345 678\"", may.NoiDung[0]);
+    }
+
+    [Fact]
+    public async Task TimTaiKhoanHocSinh_KhongThay_Nem400()
+    {
+        var (c, _) = Tao(_ => (HttpStatusCode.BadRequest, """{"success":false,"message":"Không tìm thấy tài khoản"}"""));
+        var e = await Assert.ThrowsAsync<QldtException>(() => c.TimTaiKhoanHocSinhAsync("A", "0912345678"));
+        Assert.Equal(400, e.Status);
     }
 
     [Fact]

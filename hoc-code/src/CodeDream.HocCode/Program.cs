@@ -93,8 +93,8 @@ app.UseAuthentication();
 
 // Phải đăng nhập (tài khoản QLĐT) mới xem được bài và dùng Robo. Chưa đăng nhập:
 // trang HTML chuyển sang trang đăng nhập, API trả 401. Chỉ để mở trang đăng nhập và file giao diện chung.
-string[] khongCanDangNhap = ["/dang-nhap.html", "/app.css", "/app.js", "/favicon.ico",
-    "/api/dang-nhap", "/api/dang-xuat", "/api/toi", "/api/qldt/kiem-tra",
+string[] khongCanDangNhap = ["/dang-nhap.html", "/quen-mat-khau.html", "/quen-tai-khoan.html", "/app.css", "/app.js", "/favicon.ico",
+    "/api/dang-nhap", "/api/quen-mat-khau", "/api/quen-tai-khoan", "/api/dang-xuat", "/api/toi", "/api/qldt/kiem-tra",
     "/api/tich-hop/tuyen-sinh/cham"]; // máy chủ web tuyển sinh gọi, tự kiểm khoá bên trong
 app.Use(async (ctx, next) =>
 {

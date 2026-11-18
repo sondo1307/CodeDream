@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quên tài khoản · CodeDream</title>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .hop-dang-nhap { max-width: 440px; margin: 48px auto; padding: 28px 32px 32px; }
+    .hop-dang-nhap h1 { margin: 0 0 6px; }
+    @media (max-width: 480px) { .hop-dang-nhap { margin: 24px 16px; padding: 22px 20px 24px; } }
+    .hop-dang-nhap form { display: flex; flex-direction: column; gap: 12px; }
+    .hop-dang-nhap [hidden] { display: none !important; }
+    .hop-dang-nhap label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+    .hop-dang-nhap input { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--vien); background: var(--the); color: var(--chu); font: inherit; }
+    .loi { color: var(--do); background: var(--do-nhat); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+    .xong { border-radius: 8px; padding: 12px; font-size: 14px; background: color-mix(in srgb, #22c55e 15%, transparent); }
+    .xong .ten { display: block; margin-top: 6px; font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; letter-spacing: .02em; }
+    .nut-phu { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .nut-phu a { flex: 1; text-align: center; text-decoration: none; }
+    .quay-lai { display: inline-block; margin-top: 16px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="/"><span class="logo-o" data-icon="bot"></span><span class="chu-logo">CodeDream · Học code cùng Robo</span></a>
+  </header>
+  <main class="trang">
+    <div class="khung hop-dang-nhap">
+      <h1 style="font-size:22px">Quên tài khoản</h1>
+      <p class="phu" style="margin-bottom:16px">Dành cho <b>học sinh</b>: nhập đúng họ tên của em và số điện thoại của <b>bố hoặc mẹ</b> đã đăng ký ở trung tâm để xem lại tên đăng nhập.</p>
+      <form id="form">
+        <label>Họ và tên học sinh <input id="ho-ten" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An" required></label>
+        <label>Số điện thoại bố hoặc mẹ <input id="sdt" type="tel" inputmode="tel" autocomplete="off" required></label>
+        <div class="loi" id="loi" hidden></div>
+        <button class="nut" type="submit">Tìm tên đăng nhập</button>
+      </form>
+      <div id="xong" hidden>
+        <div class="xong">Tên đăng nhập của em là:<span class="ten" id="ten-dn"></span></div>
+        <div class="nut-phu">
+          <a class="nut" id="di-dang-nhap" href="/dang-nhap.html">Đăng nhập</a>
+          <a class="nut" id="di-quen-mk" href="/quen-mat-khau.html">Quên cả mật khẩu?</a>
+        </div>
+      </div>
+      <p class="phu" style="margin-top:16px; font-size:14px">
+        Trung tâm chưa có số điện thoại bố/mẹ, hoặc vẫn không tìm được? Em hỏi thầy cô tên đăng nhập nhé.
+      </p>
+      <a class="quay-lai" href="/dang-nhap.html">← Quay lại đăng nhập</a>
+    </div>
+  </main>
+  <script type="module">
+    import { layJson } from "./app.js";
+    const $ = id => document.getElementById(id);
+    $("form").onsubmit = async e => {
+      e.preventDefault();
+      const loi = $("loi");
+      loi.hidden = true;
+      e.submitter.disabled = true;
+      try {
+        const kq = await layJson("/api/quen-tai-khoan", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ hoTen: $("ho-ten").value, sdtPhuHuynh: $("sdt").value }),
+        });
+        const tk = encodeURIComponent(kq.taiKhoan);
+        $("ten-dn").textContent = kq.taiKhoan;
+        $("di-dang-nhap").href = "/dang-nhap.html?tk=" + tk;
+        $("di-quen-mk").href = "/quen-mat-khau.html?tk=" + tk;
+        $("form").hidden = true;
+        $("xong").hidden = false;
+      } catch (err) {
+        loi.textContent = err.message;
+        loi.hidden = false;
+        e.submitter.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

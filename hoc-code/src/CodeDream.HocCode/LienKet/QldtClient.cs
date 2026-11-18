@@ -40,6 +40,10 @@ public interface IQldtClient
     Task<HocSinhQldt> HocSinhAsync(Guid userId, CancellationToken ct = default);
     Task<List<LopQldt>> LopCuaNguoiDayAsync(Guid userId, bool boQuaBoNho = false, CancellationToken ct = default);
     Task GuiThongBaoAsync(Guid nguoiNhanId, string tieuDe, string noiDung, string? link, CancellationToken ct = default);
+    /// <summary>Học sinh quên mật khẩu: QLĐT kiểm tên đăng nhập + SĐT bố/mẹ rồi đặt mật khẩu mới. Sai thì ném QldtException(400/429).</summary>
+    Task DatLaiMatKhauHocSinhAsync(string taiKhoan, string sdtPhuHuynh, string matKhauMoi, CancellationToken ct = default);
+    /// <summary>Học sinh quên tên đăng nhập: QLĐT kiểm họ tên + SĐT bố/mẹ, trả về tên đăng nhập. Sai thì ném QldtException(400/429).</summary>
+    Task<string> TimTaiKhoanHocSinhAsync(string hoTen, string sdtPhuHuynh, CancellationToken ct = default);
 }
 
 /// <summary>
@@ -84,6 +88,17 @@ public sealed class QldtClient(HttpClient http, LienKetQldtOptions opt, ApiKeyFi
     public Task GuiThongBaoAsync(Guid nguoiNhanId, string tieuDe, string noiDung, string? link, CancellationToken ct = default) =>
         Gui(HttpMethod.Post, "/tich-hop/hoc-code/thong-bao", new { nguoi_nhan_id = nguoiNhanId, tieu_de = tieuDe, noi_dung = noiDung, link }, tichHop: true, ct);
 
+    public Task DatLaiMatKhauHocSinhAsync(string taiKhoan, string sdtPhuHuynh, string matKhauMoi, CancellationToken ct = default) =>
+        Gui(HttpMethod.Post, "/tich-hop/hoc-code/hoc-sinh/dat-lai-mat-khau",
+            new { tai_khoan = taiKhoan, sdt_phu_huynh = sdtPhuHuynh, mat_khau_moi = matKhauMoi }, tichHop: true, ct);
+
+    public async Task<string> TimTaiKhoanHocSinhAsync(string hoTen, string sdtPhuHuynh, CancellationToken ct = default)
+    {
+        var d = await Gui(HttpMethod.Post, "/tich-hop/hoc-code/hoc-sinh/tim-tai-khoan", new { ho_ten = hoTen, sdt_phu_huynh = sdtPhuHuynh }, tichHop: true, ct);
+        return d.ValueKind == JsonValueKind.Object && d.TryGetProperty("tai_khoan", out var tk) && tk.GetString() is { Length: > 0 } s
+            ? s : throw new QldtException("QLĐT trả dữ liệu lạ.", 502);
+    }
+
     async Task<JsonElement> Gui(HttpMethod method, string duong, object? body, bool tichHop, CancellationToken ct)
     {
         using var req = new HttpRequestMessage(method, Url(duong));
@@ -110,7 +125,7 @@ public sealed class QldtClient(HttpClient http, LienKetQldtOptions opt, ApiKeyFi
             if (!res.IsSuccessStatusCode)
             {
                 var msg = root.TryGetProperty("message", out var m) ? m.GetString() : null;
-                var status = res.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.NotFound or HttpStatusCode.Conflict or HttpStatusCode.BadRequest
+                var status = res.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.NotFound or HttpStatusCode.Conflict or HttpStatusCode.BadRequest or HttpStatusCode.TooManyRequests
                     ? (int)res.StatusCode : 502;
                 throw new QldtException(msg ?? $"QLĐT báo lỗi {(int)res.StatusCode}.", status);
             }
