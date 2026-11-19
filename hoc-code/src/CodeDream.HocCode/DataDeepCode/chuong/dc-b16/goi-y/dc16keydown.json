@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chuỗi **1** (chỉ một frame): kết quả đúng là Moi frame: 1 và KEYDOWN: 1, vì trước frame đầu phím không được nhấn. Thử thêm 11: phải ra 2 và 1. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **frame đầu tiên**: nếu chuỗi bắt đầu bằng 1 thì đó cũng là một lần KEYDOWN, vì đề nói trước frame đầu phím không nhấn. Cách chỉ tìm chỗ \"0 rồi 1\" trong chuỗi sẽ bỏ sót lần nhấn này. Dữ liệu chấm có nhiều chuỗi bắt đầu bằng 1. Ngoài ra dòng in phải đúng chữ Moi frame: và KEYDOWN: như đề. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đếm số lần cửa hàng **mở cửa** trong tuần: chỉ tính khi hôm trước đóng mà hôm nay mở; nếu nhớ \"hôm trước\" ban đầu là đóng thì ngày đầu mở cũng được tính. Ví dụ ghi nhớ trạng thái trước:\n```python\ntruoc = \"dong\"   # trạng thái trước ngày đầu tiên\n```\nEm kiểm tra chương trình có ghi nhớ trạng thái frame trước, với giá trị ban đầu đúng như đề chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào chỉ có **một dòng** là chuỗi 0 và 1. Nếu gọi `input()` cho từng frame thì máy sẽ đứng chờ dòng không có. Em đếm xem chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từng ký tự bằng `input()` trong vòng lặp, hoặc dùng `while` duyệt chuỗi mà quên tăng biến vị trí nên vòng lặp không bao giờ dừng. Em xem mỗi lần lặp biến vị trí có tiến lên không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống đọc một cuộn phim: em kéo từ đầu đến cuối, mỗi khung hình đi qua đúng một lần, không đứng mãi ở một khung. Em thử chạy với 0111001101 xem có in ngay 6 và 3 không?"
+ }
+]

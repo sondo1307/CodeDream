@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập `bo`, `ga`, `vit`: kết quả đúng là `vit ga bo`. Chương trình của em có in từ nhập **sau cùng** ra **đầu tiên** không? Nếu 3 từ giống nhau thì in sai thứ tự cũng không nhận ra, em đã thử với 3 từ khác nhau chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ tự in**: từ ở dòng 3 phải đứng đầu, từ ở dòng 1 đứng cuối. Thứ hai là **dấu cách giữa các từ**: nếu ghép bằng `+` mà không thêm dấu cách thì các từ dính liền thành `vitgabo`. Lời nhắc trong `input()` cũng bị in ra, em đã bỏ hết lời nhắc chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: chồng sách trên bàn, cuốn đặt lên **sau cùng** lại được lấy ra **đầu tiên**. Mỗi biến giống một chiếc hộp có tên, em in hộp nào trước là tùy em:\n```python\nprint(\"sang\", \"toi\")   # sang toi\nprint(\"toi\", \"sang\")   # toi sang\n```\nEm thử viết ra giấy: từ nằm ở biến nào được in đầu tiên, rồi kiểm tra lại chương trình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho đúng **3 dòng**, mỗi dòng một từ. Nếu gọi `input()` nhiều hơn 3 lần, máy sẽ đứng chờ dòng không có. Em đếm xem chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **gọi `input()` thừa**: ví dụ đã đọc 3 từ vào 3 biến rồi, nhưng trong `print` lại gọi thêm `input()` để lấy từ cần in. Mỗi lần gọi `input()` máy đọc một dòng mới. Em xem lại có đúng 3 chữ `input` chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ đời thường: em nhận 3 lá thư từ bác đưa thư; muốn đọc lá cuối trước thì chỉ cần lấy lá đó ra đọc, không phải chờ bác đưa thêm thư. Em thử đếm số chữ `input(` trong chương trình, chắc chắn chỉ có đúng **3** lần nhé?"
+ }
+]

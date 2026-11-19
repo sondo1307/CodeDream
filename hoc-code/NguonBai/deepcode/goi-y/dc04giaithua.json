@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `n` = 1: kết quả đúng là `1`. Thử thêm `n` = 3, kết quả đúng là `6`. Nếu chương trình in ra `0`, hoặc in ra nhiều dòng, em nghĩ lỗi nằm ở đâu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ hay sai: **giá trị ban đầu** của biến tích (bắt đầu từ 0 thì nhân gì cũng ra 0), **hai đầu của `range`** (bắt đầu từ 0 hoặc thiếu số `n`), và lệnh `print` đặt **bên trong** vòng lặp nên in ra nhiều dòng. Đề chỉ cần đúng một số. Em kiểm tra lần lượt ba chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi **cộng dồn** ta bắt đầu từ 0, vì cộng 0 không làm thay đổi gì. Khi **nhân dồn** phải bắt đầu từ số mà nhân vào cũng không đổi. Ví dụ một tờ giấy gấp đôi 3 lần thì dày gấp mấy lần?\n```python\nday = 1\nfor lan in range(3): day = day * 2\n```\nVì sao `day` bắt đầu bằng 1? Em áp dụng cho biến tích của mình nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** chứa `n`. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn một lần, máy sẽ đứng chờ dữ liệu không bao giờ tới."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là có `input()` nằm **trong vòng lặp `for`**, ví dụ em đọc từng số để nhân. Thật ra các số 1, 2, ..., `n` do vòng lặp tự tạo ra, không cần đọc thêm. Em xem trong thân vòng lặp còn `input()` nào không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như đếm số bậc cầu thang: em tự bước lên từng bậc mà đếm, không cần chờ ai đọc số bậc cho mình. Em thử chạy chương trình, gõ `4` rồi Enter: nếu không thấy `24` hiện ra ngay mà chương trình vẫn đứng chờ, hãy tìm lệnh `input()` thừa nhé."
+ }
+]

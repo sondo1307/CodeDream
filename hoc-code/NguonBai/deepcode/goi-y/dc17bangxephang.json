@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dữ liệu `2`, `An 9`, `Binh 10`: kết quả đúng là `1. Binh - 10` rồi `2. An - 9`. Thử thêm `3`, `Binh 6`, `An 6`, `Chi 6`: phải ra An, Binh, Chi theo thứ tự đó. Chương trình của em có ra đúng cả hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ dễ sai. Một là sắp điểm khi điểm **vẫn là chuỗi**, khi đó \"9\" đứng trên \"10\". Hai là khi **bằng điểm** phải xếp tên theo bảng chữ cái **tăng dần**, trong khi điểm xếp **giảm dần**: hai chiều ngược nhau. Ba là chỉ in tối đa 5 dòng. Em soát cả định dạng `1. Chi - 150`: dấu chấm, dấu cách, dấu gạch có một dấu cách mỗi bên. Em mắc chỗ nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: xếp hàng chụp ảnh lớp, ai cao hơn đứng trước; chỉ khi hai bạn **cao bằng nhau** mới xét tới tên A, B, C. Nghĩa là có **hai tiêu chí**, tiêu chí phụ chỉ dùng để phân xử khi tiêu chí chính hoà, và hai tiêu chí còn có thể đi **ngược chiều nhau** (cao giảm dần, tên tăng dần). Em xem chương trình của em có thật sự xét tên khi bằng điểm, và xét đúng chiều chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có **n + 1 dòng**: dòng n, rồi n dòng mỗi dòng một tên và một điểm. Em đếm xem chương trình của em gọi `input()` đúng n lần cho các bạn chưa? Nếu đọc tên và điểm bằng hai `input()` riêng thì sẽ đọc gấp đôi và đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **đọc tên và điểm**: chúng nằm chung trên một dòng, nên phải đọc một lần rồi tách ra, không gọi `input()` hai lần. Nếu em dùng `while` để đọc hoặc để in top 5, em kiểm tra biến đếm có tăng ở mỗi vòng và vòng lặp dừng khi đủ 5 dòng hoặc hết bạn chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trên thẻ dự thi ghi cả \"Minh 90\" trên **một dòng**. Em đọc thẻ một lần rồi tách ra tên và điểm, chứ không chờ thêm một thẻ khác ghi điểm. Em thử đọc mỗi dòng bằng một `input()` rồi tách theo dấu cách, sau đó chạy lại ví dụ trong đề xem sao?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với số `280`: tổng đúng là `2 + 8 + 0 = 10`. Thử tiếp `707`: tổng phải là `14`. Chương trình của em có ra đúng hai kết quả này không, nhất là khi có **chữ số 0** ở giữa hoặc ở cuối?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là lấy **chữ số hàng chục** (chữ số ở giữa). Nhiều bạn chỉ chia cho 10 hoặc chỉ lấy dư cho 100, nên được một số có hai chữ số (như `47` hay `72` với số 472) thay vì chỉ một chữ số `7`. Em in riêng từng chữ số em tách được ra xem, mỗi cái có đúng là **một chữ số** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn lấy một chữ số ở giữa của một số, ta có thể **cắt bớt bên phải** rồi **lấy chữ số cuối**. Ví dụ với số 7385, chữ số hàng trăm là 3:\n```python\nprint(7385 // 100 % 10)   # 3\n```\n`// 100` bỏ hai chữ số cuối thành 73, rồi `% 10` lấy chữ số cuối của 73. Em thử áp dụng ý \"bỏ bớt bên phải rồi lấy chữ số cuối\" cho số có 3 chữ số xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc một số và tính vài phép, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu. Đề chỉ cho 1 dòng; em đếm xem code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề cho **cả số `n`** trên một dòng, không cho từng chữ số riêng. Chỗ đáng nghi nhất là code gọi `input()` ba lần để đọc ba chữ số, nên sau lần đầu chương trình đứng chờ dòng thứ hai không bao giờ tới. Em xem code chỉ đọc đúng một lần, rồi tự tách các chữ số bằng phép toán chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 quyển truyện, nhưng em lại đứng đợi quyển thứ 3 — em sẽ đợi mãi! Mỗi lần gọi `input()`, máy tính đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu ví dụ của đề, xem chương trình có in kết quả và kết thúc ngay không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử đầu vào chỉ có một dòng **0**: kết quả đúng là **0.00**, không phải 0 hay 0.0. Thử thêm n = 2 với hai số 5 6: kết quả đúng là **5.50**, không phải 5.5. Chương trình của em in đúng cả hai chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **định dạng 2 chữ số thập phân**: hàm `round()` làm tròn nhưng không thêm số 0 ở cuối, nên 8.5 vẫn in ra 8.5 chứ không phải 8.50. Trường hợp n = 0 cũng hay bị in thành 0 vì giá trị trả về là số nguyên. Dữ liệu chấm có nhiều trung bình ra số tròn hoặc chỉ một chữ số lẻ. Em kiểm tra cách em in kết quả nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bảng giá trong siêu thị luôn ghi 15.00 nghìn chứ không ghi 15, để cột số thẳng hàng. Trong Python:\n```python\nprint(round(2.0, 2))   # in 2.0\nprint(f\"{2.0:.2f}\")    # in 2.00\n```\nEm thử áp dụng cách in giữ đủ 2 chữ số cho cả trường hợp không có số nào xem sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **một hoặc hai dòng**: dòng n, rồi dòng các số chỉ khi n > 0. Em đếm xem chương trình gọi `input()` mấy lần, và nếu em có vòng lặp để cộng các số thì vòng lặp đó có chắc chắn dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng `while` dùng để cộng hoặc đếm các số mà quên tăng biến chỉ số, hoặc điều kiện dừng không bao giờ đúng. Một chỗ nữa là đọc từng số bằng nhiều `input()` trong khi n số nằm chung **một dòng**. Em xem lại vòng lặp và chỗ đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống cô điểm danh: cô gọi tên từng bạn và mỗi lần gọi xong thì chuyển sang bạn tiếp theo; nếu cô cứ gọi mãi một bạn thì buổi điểm danh không bao giờ xong. Em thử chạy với 4 rồi 8 9 7 10 xem chương trình có in ngay 8.50 không?"
+ }
+]

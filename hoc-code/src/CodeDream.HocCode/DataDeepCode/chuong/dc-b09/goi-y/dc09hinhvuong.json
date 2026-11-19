@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập `a` = 1: kết quả đúng là hai dòng `Chu vi: 4` và `Dien tich: 1`. Chương trình của em có in đúng như vậy không, hay đang in đổi chỗ chu vi với diện tích?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **dòng chữ in ra**: phải đúng từng ký tự `Chu vi:` và `Dien tich:` (không dấu, có dấu hai chấm, có **dấu cách** trước con số). Chỗ thứ hai là hàm có **trả về** kết quả bằng `return` chưa; nếu hàm chỉ `print` bên trong thì khi in giá trị của hàm sẽ hiện chữ `None`. Em kiểm tra hai chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hàm giống một chiếc máy ép nước cam: em đưa cam vào, máy phải **đưa cốc nước ra** cho em cầm, chứ không chỉ cho em nhìn. Ví dụ hàm tính tiền 3 cái bánh:\n```python\ndef tien_banh(gia):\n    return 3 * gia\n```\nHàm của em có đưa kết quả ra bằng `return` để dùng khi `print` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** chứa `a`. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn một lần, máy sẽ đứng chờ dòng không bao giờ tới."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là có `input()` nằm **bên trong hàm** `chu_vi_vuong` hoặc `dien_tich_vuong`. Mỗi lần gọi hàm lại đòi nhập thêm một số, trong khi đề chỉ cho một số. Em xem `input()` đang nằm ở đâu, và được gọi bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô giáo chỉ phát cho em **một tờ giấy**, nhưng mỗi bài tập em lại xin thêm một tờ: em sẽ ngồi chờ mãi vì cô không phát nữa. Em thử chạy chương trình, gõ `5` rồi Enter một lần duy nhất: kết quả có hiện ra ngay không?"
+ }
+]

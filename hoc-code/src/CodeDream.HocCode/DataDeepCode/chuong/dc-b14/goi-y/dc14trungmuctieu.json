@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử điểm nằm **đúng trên đường tròn** nhé: mục tiêu `100 100 5`, hai cú ném `103 104` và `104 104`. Kết quả đúng là `Trung`, `Truot` rồi `Tong so cu trung: 1`, vì 3² + 4² = 25 đúng bằng 5². Chương trình của em có in đúng như vậy không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **so sánh với bình phương bán kính**: phải so với `r` nhân `r`, không phải với `r`, và phải dùng `<=` vì điểm nằm trên đường tròn vẫn tính là trúng. Lưu ý thêm: trong Python, lũy thừa viết là `**`, còn `^` là phép khác hẳn. Dòng cuối phải in đúng từng chữ `Tong so cu trung:`. Em xem lại các chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ đến chiếc vòng tròn phát sóng wifi bán kính 3 m: một chiếc điện thoại cách 3 m ngang và 0 m dọc vẫn bắt được sóng, vì nằm ngay trên mép vòng. Ví dụ `print(3 ** 2 + 0 ** 2 <= 3 ** 2)` cho `True`, còn `print(3 ^ 2)` lại ra `1`. Em kiểm tra xem điều kiện của em có nhận cả trường hợp **nằm trên mép** không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có 2 dòng đầu, rồi **đúng `n` dòng** tọa độ. Em đếm xem tổng số lần gọi `input()` có bằng `n + 2` không? Nếu vòng lặp đọc nhiều hơn `n` lần, máy sẽ đứng chờ dòng không có. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng lặp đọc các cú ném. Nếu em dùng `range(n + 1)`, hoặc đọc thêm một `input()` riêng cho `x` và một cho `y` dù chúng nằm trên **cùng một dòng**, thì số lần đọc sẽ vượt số dòng có thật. Nếu dùng `while`, em có tăng biến đếm sau mỗi cú ném không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như trọng tài ghi kết quả đúng `n` lượt ném: hết lượt thứ `n` là dừng, không đứng chờ lượt tiếp theo. Em thử với `n = 1` và chỉ một dòng tọa độ, xem chương trình có in xong ngay và dừng không nhé?"
+ }
+]

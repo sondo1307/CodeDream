@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `456000`: kết quả đúng là `456.000 dong` (không có dấu chấm ở đầu). Thử thêm `0` phải ra `0 dong` và `1234567` phải ra `1.234.567 dong`. Chương trình của em có ra đúng cả ba không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **chia nhóm 3 chữ số tính từ bên phải** và **trường hợp số chữ số chia hết cho 3**: dễ bị thừa dấu chấm ở đầu (`.456.000`) hoặc chia từ trái sang thành `123.456.7`. Ngoài ra cuối phải có đúng một dấu cách rồi chữ `dong`. Em đã thử số có 3, 6 và 7 chữ số chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ý then chốt là **đếm từ phải sang**. Ví dụ đời thường: xếp 7 quả trứng vào khay 3 ô, bắt đầu từ cuối hàng thì được nhóm 1, 3, 3 chứ không phải 3, 3, 1. Với chuỗi, chỉ số âm giúp lấy từ cuối: với số điện thoại, `\"0912345678\"[-4:]` cho `\"5678\"`, còn `\"0912345678\"[:-4]` cho `\"091234\"`. Em thử in hai cách cắt đó xem nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **một dòng** chứa `n`. Em đếm số lần gọi `input()`, và nếu có vòng `while`, em kiểm tra xem nó có chắc chắn dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng `while` dùng để cắt dần từng nhóm 3 chữ số: nếu trong vòng lặp em **quên cắt bớt** chuỗi (hoặc quên chia `n` cho 1000), điều kiện lặp luôn đúng và chương trình chạy mãi. Mỗi lần lặp, phần số còn lại của em có ngắn đi thật không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống ăn một gói bánh: mỗi lần lấy ra 3 cái thì gói vơi dần và cuối cùng hết. Nếu lấy ra mà lại bỏ vào thì không bao giờ hết. Em thử thêm `print` phần còn lại trong mỗi vòng lặp rồi chạy với `1250000` để xem nó có ngắn dần không nhé?"
+ }
+]

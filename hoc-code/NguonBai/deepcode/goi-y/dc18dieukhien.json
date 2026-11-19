@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `100 100 10 10`, vị trí `0 0`, tốc độ `5`, phím `LLLRRR`. Kết quả đúng là `15 0`, vì mỗi bước bị kéo về ngay nên ba lần L đều dừng ở 0. Thử thêm vị trí `85 0` với phím `RRRR`: phải ra `90 0`. Chương trình của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thời điểm kéo về**: phải giới hạn **sau từng bước**, không phải chỉ một lần ở cuối. Chỗ thứ hai là hướng trục y: trong game, `U` làm y **giảm**, `D` làm y tăng. Thứ ba là giới hạn phải `W - w` và dưới `H - h`, không phải `W` hay `H`. Em soát lại ba chỗ này xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Giống như đi trong hành lang có tường: mỗi bước đụng tường là em đứng lại ngay, bước lùi sau đó tính từ chỗ tường chứ không tính từ chỗ \"lẽ ra\" em đã đi tới. Ví dụ mỗi bước bị chặn trong đoạn 0 đến 10:\n```python\nvi_tri = max(0, min(vi_tri + buoc, 10))\n```\nEm xem lệnh giới hạn của em có nằm **bên trong** vòng lặp đọc từng phím không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi phím dài tối đa 1000 ký tự, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **đứng chờ nhập** hoặc **lặp không dừng**. Đề có đúng 3 dòng; em đếm xem code gọi `input()` mấy lần, và vòng lặp của em có chắc dừng sau khi đi hết chuỗi phím không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc mỗi phím bằng một `input()`: cả chuỗi phím nằm **trên một dòng**, nên chỉ cần đọc một lần rồi đi qua từng ký tự. Nếu em dùng `while` với biến đếm vị trí, hãy chắc biến đó **tăng ở mọi trường hợp**, kể cả khi phi thuyền bị chặn ở mép. Em kiểm tra lại xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như đọc một câu trong sách: em đọc cả dòng rồi lướt từng chữ, chứ không đợi ai đọc cho từng chữ một. Và nếu ngón tay em quên dịch sang chữ tiếp theo thì em sẽ đọc mãi một chữ. Em thử chạy code với ví dụ `LLLUU` của đề, xem có ra `355 490` và dừng ngay không?"
+ }
+]

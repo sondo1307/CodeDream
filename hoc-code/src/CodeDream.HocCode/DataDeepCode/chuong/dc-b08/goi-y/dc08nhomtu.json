@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 5 từ **bat ba b bag bad**: kết quả đúng là b: b ba bad bag bat. Thử thêm 3 từ sun sun sun: kết quả đúng là s: sun (không lặp lại). Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ dễ sai: các từ lặp lại phải **bỏ bớt** chỉ giữ một lần; phải sắp xếp **cả** các nhóm theo chữ cái lẫn các từ trong mỗi nhóm; và định dạng phải đúng dạng a: ant apple, dấu : dính liền chữ cái rồi mới tới một dấu cách. Viết a:ant hay a ant là sai. Em kiểm tra từng điểm nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Xếp thư vào tủ theo chữ cái đầu tên người nhận: mỗi ngăn (khoá) chứa một chồng thư (danh sách). Giá trị trong từ điển có thể là danh sách, ví dụ `d = {\"t\": [\"tea\"]}` rồi `d[\"t\"].append(\"te\")`. Nhưng từ điển và danh sách **không tự sắp xếp**, cũng **không tự bỏ phần tử trùng**. Em xem chương trình đã tự lo cả hai việc đó chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào chỉ có **hai dòng**: dòng n và một dòng chứa cả n từ. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 2 thì máy sẽ đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là dùng vòng lặp n lần, mỗi lần một `input()` để đọc một từ, trong khi n từ nằm **trên cùng một dòng**, cách nhau bởi dấu cách. Với n = 7, chương trình sẽ chờ thêm 6 dòng không có. Em xem đã đọc dòng thứ hai một lần rồi tách ra chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống nhận một tờ danh sách ghi cả hàng tên: em đọc cả tờ một lần rồi xem từng tên, không đứng chờ người ta đưa từng tờ cho mỗi tên. Em thử đọc dòng thứ hai bằng một `input()`, tách thành danh sách rồi in độ dài của nó, chạy với ví dụ đầu của đề xem có ra 7 không?"
+ }
+]

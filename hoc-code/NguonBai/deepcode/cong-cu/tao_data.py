@@ -3,7 +3,8 @@
     python3 NguonBai/deepcode/cong-cu/tao_data.py
 
 Kho gồm 24 chương "DeepCode · Buổi NN. …" (id dc-b01 … dc-b24), mỗi chương:
-  1. 6 bài Coding của sách "Python cùng DeepCode" (đề + ví dụ từ de-sach.json, test ẩn = sinh/ + loigiai/),
+  1. 6 bài Coding của sách "Python cùng DeepCode" (đề + ví dụ từ de-sach.json, test ẩn = sinh/ + loigiai/,
+     gợi ý soạn sẵn = goi-y/, cách soạn: cong-cu/HUONG_DAN_GOI_Y.md),
   2. các bài luyện thêm lấy từ kho bài DCCD (giữ đề, test ẩn, gợi ý soạn sẵn, chương trình kiểm tra).
 Số thứ tự bài đánh liên tục 1..N theo danh sách mới (soBaiDau của chương + thuTu trong chương);
 không dùng số thứ tự hay mã bài cũ của DCCD.
@@ -155,6 +156,9 @@ def main():
             with gzip.open(os.path.join(thu, 'test-an', d['id'] + '.json.gz'), 'wt', encoding='utf-8') as g:
                 json.dump(an, g, ensure_ascii=False)
             so_luong[d['id']] = len(an)
+            if os.path.exists(os.path.join(NB, 'goi-y', d['id'] + '.json')):
+                os.makedirs(os.path.join(thu, 'goi-y'), exist_ok=True)
+                shutil.copy(os.path.join(NB, 'goi-y', d['id'] + '.json'), os.path.join(thu, 'goi-y', d['id'] + '.json'))
             if os.path.exists(os.path.join(NB, 'kiem-tra', d['id'] + '.py')):
                 os.makedirs(os.path.join(thu, 'kiem-tra'), exist_ok=True)
                 shutil.copy(os.path.join(NB, 'kiem-tra', d['id'] + '.py'), os.path.join(thu, 'kiem-tra', d['id'] + '.py'))

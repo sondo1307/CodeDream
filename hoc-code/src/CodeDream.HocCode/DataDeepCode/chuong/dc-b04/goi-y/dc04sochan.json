@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `n` = 10: kết quả đúng là `2 4 6 8 10`. Chương trình của em có in số `10` không? Còn `n` = 2 thì phải in đúng một số `2`."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **số kết thúc của `range`**: `range` không lấy số kết thúc, nên khi `n` chẵn rất dễ bị thiếu chính số `n`. Em cũng kiểm tra số bắt đầu: đề bắt đầu từ 2, không phải 0 hay 1, và **bước nhảy** phải giúp em chỉ gặp số chẵn. Em đã thử với cả `n` chẵn và `n` lẻ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "`range` có thể nhảy cóc theo bước. Ví dụ phát kẹo cho các bạn ngồi bàn số 3, 6, 9, ... đến bàn 12:\n```python\nfor ban in range(3, 13, 3):\n    print(ban, end=\" \")\n```\nEm để ý vì sao số kết thúc là 13 chứ không phải 12. Bài của em cần số bắt đầu, kết thúc và bước nhảy là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** chứa `n`. Em đếm xem chương trình có gọi `input()` nhiều hơn một lần không? Gọi thừa thì máy sẽ đứng chờ mãi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là có `input()` nằm **trong vòng lặp `for`**, hoặc vòng lặp của em không dùng `range` mà tự đếm và quên tăng biến đếm. Với `n` tối đa 1000, một vòng `for` theo `range` chạy rất nhanh. Em xem lại thân vòng lặp có `input()` nào không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như đi phát giấy kiểm tra: em cầm sẵn tập giấy rồi đi một lượt từ đầu tới cuối lớp, không quay lại hỏi \"còn giấy không?\" ở mỗi bàn. Em thử chạy chương trình, gõ `11` rồi Enter: nếu in xong `2 4 6 8 10` mà chương trình vẫn chưa kết thúc, hãy tìm lệnh `input()` thừa nhé."
+ }
+]

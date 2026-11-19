@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử **10 5 1**, táo ở cột 7 rơi ở khung 1, phím **R**: giỏ sang phải trước nên tâm ở 6, hứng được, kết quả đúng là Hung duoc: 1 và Roi mat: 0. Thử thêm táo ở cột 6 rơi ở khung 3 với phím SS (chỉ có 2 khung hình): đúng là 0 và 0. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ tự trong một khung hình**: phải xử lý phím trước rồi mới xét táo rơi. Các chỗ đáng nghi khác: khung hình đánh số từ 1 chứ không phải 0, tâm giỏ bị chặn trong đoạn 2 đến W − 1, táo có t_i > T không được tính, và nhiều quả có thể rơi cùng một khung. Dữ liệu chấm có đủ các trường hợp này. Em kiểm tra từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bắt xe buýt: em bước tới bến trước rồi xe mới đến, thì em kịp lên; nếu xe đến lúc em còn đang đi thì lỡ. Thứ tự hai việc trong cùng một phút quyết định kết quả. Ví dụ:\n```python\nfor phut in range(1, 4):   # phút 1, 2, 3, không có phút 0\n    print(\"Phut\", phut)\n```\nEm thử kiểm tra trong mỗi khung hình, chương trình em làm việc nào trước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **n + 2 dòng**: dòng đầu, n dòng táo, rồi dòng chuỗi phím. Khi n = 0 thì chỉ có hai dòng. Em đếm xem chương trình gọi `input()` bao nhiêu lần? Đọc thừa một dòng là máy đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng đọc táo chạy sai số lần, hoặc đọc x_i và t_i bằng hai `input()` trong khi chúng nằm **chung một dòng**. Nếu em dùng `while` cho khung hình hay cho táo, kiểm tra biến đếm có tăng sau mỗi lần không. Em xem lại chỗ đọc dữ liệu và vòng lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống trọng tài nhận tờ lịch thi đấu: dòng đầu báo có mấy trận, đọc đúng chừng ấy trận rồi đến dòng cuối, không ngồi chờ thêm. Em thử chạy với 5 3 0 và phím LR (không có quả táo nào) xem có in ngay Hung duoc: 0 và Roi mat: 0 không?"
+ }
+]

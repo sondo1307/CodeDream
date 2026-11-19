@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dữ liệu `2`, rồi `VAN DE:    ` (chỉ có dấu cách sau dấu `:`) và `GHI CHU: abc`. Kết quả đúng là `Thieu 6 muc:` rồi đủ 6 dòng từ `- TEN` đến `- KIEM THU`, vì VAN DE rỗng và GHI CHU không phải mục bắt buộc. Thử thêm n = `0` cũng phải ra như vậy. Bài của em có đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Mấy chỗ dễ sai: tên mục có thể **có dấu cách** (`VAN DE`, `NGUOI DUNG`), nên nếu tách dòng theo dấu cách thì tên mục bị vỡ đôi; nội dung chỉ có dấu cách vẫn tính là **rỗng**; mục lạ không bắt buộc thì không tính; và các mục thiếu phải in theo **thứ tự danh sách bắt buộc**, không theo thứ tự nhập. Em xem bài mình có rơi vào chỗ nào không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: điểm danh theo danh sách lớp. Cô đọc lần lượt **danh sách lớp** và hỏi \"bạn này có mặt chưa?\", chứ không đọc theo thứ tự các bạn bước vào. Bạn khách đến chơi không có trong danh sách thì không tính. Còn chuỗi toàn dấu cách, sau khi bỏ dấu cách thì rỗng:\n```python\nprint(\"   \".strip() == \"\")\n```\nEm thử áp dụng ý này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho dòng đầu là n, sau đó **đúng n dòng**, và n có thể bằng 0. Em đếm xem chương trình gọi `input()` mấy lần? Nếu luôn đọc 6 dòng hoặc đọc nhiều hơn n + 1 dòng, máy sẽ đứng chờ. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em đọc số dòng theo **6 mục bắt buộc** thay vì theo n, hoặc dùng `while` chờ đến khi đủ 6 mục, trong khi Lan có thể viết ít hơn 6 dòng (kể cả 0 dòng). Em đã cho vòng lặp đọc đúng n dòng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như Lan nộp cho em một tập giấy, trang đầu ghi \"có n trang\". Nếu n = 2 mà em cứ chờ đủ 6 trang thì sẽ chờ mãi. Em thử chạy với dữ liệu chỉ có một dòng `0`: chương trình phải in kết quả ngay. Bài của em có làm được không?"
+ }
+]

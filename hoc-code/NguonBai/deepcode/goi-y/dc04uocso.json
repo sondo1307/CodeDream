@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `n` = 1: dòng 1 phải là `1`, dòng 2 là `1`. Thử `n` = 16: kết quả đúng là `1 2 4 8 16` và `5`. Chương trình của em có in số `16` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **số kết thúc của `range`**: chính `n` cũng là một ước của `n`, nên rất dễ bị thiếu. Em cũng kiểm tra số đếm: phải in **một lần sau khi** xét xong, không in bên trong vòng lặp, và biến đếm phải bắt đầu từ 0. Em đã thử với `n` = 1 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một số `d` là ước của `n` khi `n` chia cho `d` **không dư**. Ví dụ xếp 12 cái ghế thành các hàng đều nhau, hàng 5 ghế thì dư 2 nên không được:\n```python\nprint(12 % 5)\nprint(12 % 4)\n```\nDòng nào in ra 0? Em kiểm tra điều kiện chia hết của mình và xem có xét đủ từ 1 đến chính `n` không nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** chứa `n`. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn một lần, máy sẽ đứng chờ mãi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là có `input()` nằm **trong vòng lặp `for`**. Với `n` tối đa 10000, một vòng `for` thử lần lượt từ 1 đến `n` vẫn chạy rất nhanh, nên nếu quá thời gian thì gần như chắc chắn chương trình đang đứng chờ dữ liệu. Em xem thân vòng lặp còn `input()` nào không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như kiểm tra xem 12 cái kẹo chia đều được cho mấy bạn: em tự thử 1 bạn, 2 bạn, 3 bạn... mà không cần hỏi thêm ai. Em thử chạy chương trình, gõ `18` rồi Enter: nếu in xong hai dòng mà chương trình chưa kết thúc, hãy tìm lệnh `input()` thừa nhé."
+ }
+]

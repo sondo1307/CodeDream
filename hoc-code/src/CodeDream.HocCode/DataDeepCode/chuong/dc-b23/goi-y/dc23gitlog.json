@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 2 commit: dòng đầu hash bắt đầu `aaaaaaa...` với thông điệp `Them tim kiem theo ten`, dòng sau hash `bbbbbbb...` với thông điệp `Sua loi`. Kết quả đúng là `bbbbbbb Sua loi` rồi mới tới `aaaaaaa Them tim kiem theo ten`. Chương trình của em có in đủ cả thông điệp nhiều chữ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **tách dòng**: thông điệp có nhiều chữ, nếu tách theo mọi dấu cách rồi chỉ lấy phần thứ hai thì mất các chữ sau. Chỗ thứ hai là **thứ tự in**: commit mới nhất (dòng cuối đầu vào) phải in trước. Thêm nữa, lấy đúng 7 ký tự đầu, không phải 6 hay 8. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Xếp sách vào chồng: cuốn đặt sau cùng nằm trên cùng, nên lấy ra sẽ theo thứ tự ngược. Còn muốn cắt chuỗi chỉ ở dấu cách đầu tiên, Python cho phép giới hạn số lần cắt:\n```python\nprint(\"Nguyen Van An\".split(\" \", 1))   # in ['Nguyen', 'Van An']\n```\nEm thử áp dụng ý này cho phần thông điệp của em?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **1 dòng n** rồi đúng **n dòng** commit. Em đếm xem tổng số lần gọi `input()` có đúng bằng n + 1 không? Đọc thừa một dòng là máy đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng lặp in ngược: nếu em dùng `while` với chỉ số giảm dần, kiểm tra xem có giảm chỉ số sau mỗi lần in không, và điều kiện dừng có đúng khi chỉ số về dưới 0 không. Ngoài ra vòng đọc dữ liệu chỉ nên chạy đúng n lần. Em xem lại hai vòng lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống đếm ngược 3, 2, 1 trước khi phóng tên lửa: nếu quên bớt một mỗi lần, em sẽ đọc \"3, 3, 3...\" mãi. Em thử chạy với n = 1 và một commit, xem chương trình có in đúng một dòng rồi dừng ngay không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bốn năm này nhé: `2024` là `Nam nhuan`, `1900` là `Khong nhuan`, `2000` là `Nam nhuan`, `2200` là `Khong nhuan`. Chương trình của em có cho đúng cả bốn năm không, nhất là `1900` và `2200`?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **kết hợp các điều kiện chia hết**. Nếu chỉ xét chia hết cho 4 thì năm 1900 bị coi là nhuận; nếu loại hết năm chia hết cho 100 thì năm 2000 bị coi là không nhuận. Thứ tự các nhánh và cách dùng `and`, `or` (có ngoặc hay không) quyết định kết quả. Em soát lại xem đề nói \"hoặc\" và \"nhưng không\" ở chỗ nào nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một điều kiện ghép giống như luật khen thưởng: \"được khen nếu điểm từ 9 trở lên, **hoặc** điểm từ 8 trở lên **nhưng không** nghỉ buổi nào\". Viết thành `diem >= 9 or (diem >= 8 and so_buoi_nghi == 0)`. Dấu ngoặc giúp ta biết phần nào đi cùng nhau. Em thử đọc to điều kiện trong bài của em và so với câu trong đề xem có khớp từng chữ không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **một dòng** chứa năm `y`. Em đếm xem chương trình của em gọi `input()` mấy lần? Nếu nhiều hơn một lần, máy sẽ đứng chờ mãi một dòng không có. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em gọi `input()` lại trong một nhánh `if`/`elif`, ví dụ đọc năm một lần để xét chia hết cho 4 rồi đọc lại để xét chia hết cho 100. Dữ liệu chỉ có một năm. Em đã đọc `y` **một lần ở đầu** rồi dùng lại biến đó cho mọi phép kiểm tra chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em hỏi bạn \"Bạn sinh năm nào?\" một lần là đủ; nếu cứ chờ bạn trả lời lần hai thì sẽ chờ mãi vì bạn đã trả lời rồi. Chương trình cũng vậy. Em đếm số lần gọi `input()` trong bài, chỉ giữ lại đúng một lần nhé?"
+ }
+]

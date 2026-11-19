@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập ba dòng `a`, `b`, `c`. Kết quả đúng phải là `La mot a, em muon b de c.` (có dấu phẩy ngay sau `a` và dấu chấm ở cuối). Chương trình của em in ra có khớp **từng ký tự** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **dấu câu và dấu cách**: dấu phẩy phải dính liền ngay sau người dùng, không có dấu cách trước nó, và câu phải kết thúc bằng dấu chấm. Nếu em in nhiều phần bằng dấu phẩy trong `print`, Python sẽ tự chèn dấu cách giữa các phần. Em xem dòng in của em có bị dư dấu cách trước dấu phẩy hay dấu chấm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: muốn in `Xin chao, Lan!` từ biến `ten`, nếu viết `print(\"Xin chao,\", ten, \"!\")` sẽ ra `Xin chao, Lan !` vì có dấu cách thừa trước `!`. Dùng f-string thì em đặt chữ đúng chỗ mình muốn:\n```python\nprint(f\"Xin chao, {ten}!\")\n```\nEm thử viết lại dòng in theo cách này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho đúng **ba dòng**. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 3 lần, máy sẽ đứng chờ một dòng không có. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em gọi `input()` thêm một lần nữa, ví dụ để đọc lại một phần hoặc gọi `input()` ngay trong `print`, trong khi đã đọc đủ ba dòng trước đó. Em đã lưu mỗi dòng vào một biến và chỉ đọc đúng 3 lần chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô phát cho em đúng ba tờ giấy: người dùng, chức năng, lợi ích. Nếu em cứ ngồi chờ tờ thứ tư thì sẽ chờ mãi. Mỗi `input()` là một tờ. Em đếm lại số lần gọi `input()` trong cả bài và sửa cho bằng đúng 3 nhé?"
+ }
+]

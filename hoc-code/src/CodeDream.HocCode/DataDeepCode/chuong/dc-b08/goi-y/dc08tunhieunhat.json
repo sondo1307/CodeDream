@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử **g f e**: có 3 từ khác nhau, mỗi từ 1 lần, từ xuất hiện sớm nhất là g, nên kết quả đúng là 3 rồi g 1. Thử thêm To an AN to: kết quả đúng là 2 rồi to 2. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **khi hoà số lần**: đề chọn từ xuất hiện **sớm hơn trong văn bản**, không phải từ đứng trước theo bảng chữ cái, cũng không phải từ đến sau cùng. Ngoài ra phải đổi cả câu về chữ thường trước khi đếm, nếu không Meo và meo bị tính là hai từ, làm sai cả dòng 1. Từ in ra cũng phải là chữ thường. Em kiểm tra từng điểm nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Xếp hàng ở quầy: ai đến trước đứng trước. Từ điển Python cũng nhớ thứ tự em thêm khoá: thêm `d[\"tao\"] = 1` rồi `d[\"cam\"] = 1` thì duyệt d sẽ gặp tao trước cam. Khi hai từ bằng số lần, từ nào được giữ làm \"nhiều nhất\" còn tuỳ em xét theo thứ tự nào và so bằng dấu `>` hay `>=`. Em thử với To an AN to xem chương trình in to 2 hay an 2?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào chỉ có **một dòng** chứa tất cả các từ. Em đếm xem chương trình gọi `input()` mấy lần? Nếu gọi nhiều lần thì máy sẽ đứng chờ dòng không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từng từ bằng `input()` trong vòng lặp, trong khi các từ nằm chung một dòng, cách nhau bởi dấu cách. Đề cũng không cho trước số từ. Em xem đã đọc cả dòng một lần rồi tách thành các từ chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống thầy phát cho em một tờ giấy có cả câu văn: em đọc cả tờ một lần rồi đếm từng chữ, không đứng chờ thầy đọc từng chữ một. Em thử chỉ dùng một `input()` rồi tách dòng đó thành danh sách các từ, chạy với mot hai ba hai mot xem có in ngay 3 và mot 2 không?"
+ }
+]

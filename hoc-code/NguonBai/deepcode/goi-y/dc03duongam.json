@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chạy chương trình với ba số: `15`, `-7` và `0`. Kết quả đúng lần lượt là `So duong`, `So am`, `So 0`, mỗi lần **chỉ in đúng một dòng**. Chương trình của em có in đúng cả ba trường hợp, và không in thừa dòng nào không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **chữ in ra** và **cách nối các nhánh**. Đề yêu cầu đúng từng ký tự: `So duong`, `So am`, `So 0` (không dấu, chữ S hoa, số 0 chứ không phải chữ \"khong\"). Ngoài ra, nếu em viết hai lệnh `if` riêng rồi mới tới `else`, số dương có thể bị in thêm một dòng nữa. Em soát lại hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi chỉ một trong nhiều khả năng xảy ra, ta nối chúng thành một chuỗi `if` → `elif` → `else`: máy dừng ở nhánh đúng đầu tiên. Ví dụ bài khác về nhiệt độ: trên 30 độ là \"Nong\", dưới 15 độ là \"Lanh\", còn lại là \"Mat\" — chỉ được in một từ. Em xem các nhánh của em đã nối với nhau bằng `elif` như vậy chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào của bài này chỉ có **một dòng** chứa số `n`. Em đếm xem chương trình của em gọi `input()` mấy lần? Nếu nhiều hơn một lần thì máy sẽ đứng chờ dòng thứ hai mãi đấy. Em kiểm tra thử nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em gọi `input()` lại bên trong một nhánh `if` hoặc `elif`, ví dụ để so sánh thì đọc số thêm lần nữa. Mỗi lần gọi `input()` là máy đợi thêm một dòng mới, mà đề chỉ cho một dòng. Em xem đã đọc `n` **một lần ở đầu** rồi dùng lại biến đó chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô giáo chỉ đọc một số rồi im lặng, nếu em cứ ngồi chờ cô đọc số thứ hai thì sẽ chờ mãi. Chương trình cũng vậy: đề cho bao nhiêu dòng thì chỉ gọi `input()` bấy nhiêu lần. Em đếm lại số lần gọi `input()` trong bài và bớt đi lần thừa nhé?"
+ }
+]

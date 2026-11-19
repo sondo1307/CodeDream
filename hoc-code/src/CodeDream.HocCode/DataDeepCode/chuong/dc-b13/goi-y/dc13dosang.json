@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử màu `100 148 100`: kết quả đúng là `Do sang: 128` và `Nen sang - dung chu den`. Thử `100 147 100`: phải ra `Do sang: 127` và `Nen toi - dung chu trang`. Chương trình của em có ra đúng cả hai, đúng từng chữ và dấu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ dễ sai. Một là **ngưỡng**: \"từ 128 trở lên\" là nền sáng, nên 128 phải ra chữ đen; dùng `>` thay `>=` sẽ sai đúng lúc này. Hai là **phép chia**: đề dùng `//`, nên với màu `100 148 100` độ sáng là `128`, không phải `128.176`. Ba là dòng in: `Do sang: ` có dấu hai chấm và một dấu cách. Em soát lại cả ba chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cụm \"từ ... trở lên\" nghĩa là **có tính cả chính số đó**. Ví dụ vé xem phim miễn phí cho người từ 60 tuổi trở lên:\n```python\ntuoi = 60\nprint(tuoi >= 60)   # True\n```\nNếu viết `tuoi > 60` thì cụ 60 tuổi bị bỏ sót. Em đọc lại đề và xem điều kiện của em có tính cả 128 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc một dòng ba số và tính một công thức. Nếu bị quá thời gian, có thể chương trình đang **đứng chờ nhập**. Đề chỉ có **1 dòng** đầu vào; em đếm xem code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc R, G, B bằng ba lệnh `input()` riêng, trong khi cả ba số nằm **trên cùng một dòng**. Khi đó lệnh `input()` thứ hai đứng chờ một dòng không bao giờ tới. Em kiểm tra xem em đã đọc một dòng rồi tách thành ba số chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như bạn đưa em một tờ giấy ghi sẵn ba con số, nhưng em lại chờ bạn đưa thêm tờ thứ hai, thứ ba — bạn không còn tờ nào cả! Một `input()` lấy **cả một dòng**. Em thử chạy code với đúng dữ liệu ví dụ `30 30 60`, xem chương trình có in hai dòng rồi kết thúc ngay không?"
+ }
+]

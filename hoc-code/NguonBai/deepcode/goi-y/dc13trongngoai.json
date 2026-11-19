@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử W H = `800 600` với điểm `0 600`: kết quả đúng là `NGOAI`. Thử điểm `-1 5` cũng phải là `NGOAI`, còn với W H = `5 5` và điểm `4 4` thì là `TRONG`. Chương trình của em có ra đúng cả ba không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **điều kiện biên**: x hợp lệ từ 0 đến W − 1, nên x = W đã là ngoài; dùng `<=` với W là sai. Chỗ thứ hai là quên kiểm tra phía **số âm** (x hoặc y nhỏ hơn 0), và phải xét **cả x lẫn y**. Ngoài ra nhớ đổi sang `int`: so sánh hai chuỗi thì `\"1000\" < \"800\"` lại là đúng. Em xem lại từng vế của điều kiện nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một số nằm trong đoạn từ a đến b khi nó **vừa** lớn hơn hoặc bằng a **vừa** nhỏ hơn hoặc bằng b. Ví dụ một lớp có 30 bạn, số thứ tự hợp lệ từ 0 đến 29:\n```python\nstt = 30\nprint(0 <= stt < 30)   # False\n```\nSố 30 đã vượt ra ngoài dù trông rất gần. Em viết thử điều kiện cho cả hai chiều x và y xem đã chặn đủ 4 phía chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc hai dòng và so sánh, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **đứng chờ nhập**. Đề cho đúng 2 dòng, mỗi dòng **hai số**; em đếm xem code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từng số bằng một `input()` riêng: W và H nằm **chung một dòng**, x và y cũng chung một dòng. Nếu em gọi 4 lần `input()`, chương trình sẽ chờ dòng thứ 3 và thứ 4 không có (và các số cũng bị đọc lẫn). Em kiểm tra xem mỗi dòng được đọc bằng một `input()` rồi tách ra chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô giáo đọc một lần cả hai số \"800 600\", nhưng em lại ngồi chờ cô đọc riêng từng số — lượt sau cô đã đọc sang số khác rồi! Một `input()` lấy **cả một dòng**, dù dòng đó có mấy số. Em thử chạy code với dữ liệu ví dụ `800 600` và `799 0`, xem có in `TRONG` rồi dừng ngay không?"
+ }
+]

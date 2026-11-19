@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dòng `  em   la  Lan  ` (nhiều dấu cách liền nhau và ở hai đầu). Kết quả đúng là `3` rồi `Chua dat`. Còn `Lan hoc lop sau A` phải ra `5` và `Dat`. Chương trình của em in đúng cả hai trường hợp chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai nhất: thứ nhất là đếm **dấu cách** rồi cộng 1, cách này sai ngay khi có nhiều dấu cách liền nhau hoặc dấu cách thừa ở hai đầu; thứ hai là điều kiện \"từ 5 từ trở lên\", tức là đúng 5 từ cũng phải in `Dat`. Em cũng soát lại chữ in ra: `Dat` và `Chua dat` phải đúng hoa thường từng ký tự. Em đang dùng `>` hay `>=`?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trên dây phơi có mấy cái áo, khoảng trống giữa các áo rộng hẹp khác nhau, hai đầu dây cũng có chỗ trống. Đếm khoảng trống không cho biết chắc số áo. Cách chắc chắn là đếm số lần em **bắt đầu gặp một cái áo mới**, dù khoảng trống trước nó dài bao nhiêu. Em áp dụng ý \"đếm chỗ bắt đầu\" này cho từ trong câu thử xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **1 dòng** là câu cần đếm. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 1, chương trình sẽ đứng chờ mãi. Em thử chạy với câu ngắn `a b` xem có in kết quả ngay không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em duyệt từng ký tự bằng vòng lặp `while` với một biến vị trí, chỗ đáng nghi nhất là quên tăng biến vị trí ở một nhánh nào đó (ví dụ khi gặp dấu cách), khiến vòng lặp đứng mãi ở cùng một ký tự. Em kiểm tra xem ở **mọi nhánh**, biến vị trí có được tăng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em đếm bậc thang: lặp \"khi còn bậc\" nhưng có lúc quên bước lên, thế là em đứng mãi ở một bậc. Em thử thêm lệnh `print` in ra biến vị trí trong vòng lặp, rồi chạy với câu `a  b` xem biến đó có tăng đều đến cuối câu không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 3 test: `a;Kha;kha`, `b; 7 ;7`, `c;Hai ba;Hai  ba`. Kết quả đúng là `a: LOI`, `b: DAT`, `c: LOI`, rồi `Can sua: a, c`. Chương trình của em có ra đúng như vậy không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **so sánh chuỗi**: chỉ bỏ khoảng trắng **hai đầu**, còn hoa thường và dấu cách ở giữa vẫn phải giống hệt. Chỗ thứ hai là **dòng cuối**: `San sang push!` có dấu chấm than, còn `Can sua: ` theo sau là các tên cách nhau dấu phẩy và một dấu cách, không có dấu phẩy thừa ở cuối. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cô giáo chấm chính tả: viết thừa dấu cách ở đầu dòng thì bỏ qua, nhưng viết \"ha noi\" thay cho \"Ha Noi\" thì vẫn sai. Ghép danh sách tên có dấu nối ở giữa mà không thừa ở cuối:\n```python\nprint(\", \".join([\"Lan\", \"Mai\", \"Hoa\"]))   # in Lan, Mai, Hoa\n```\nEm xem cách em ghép tên test lỗi có thừa dấu phẩy cuối không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **1 dòng n** rồi đúng **n dòng** test. Em đếm xem tổng số lần gọi `input()` có đúng bằng n + 1 không? Đọc thừa một dòng là máy đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng lặp đọc test: nếu dùng `while` thì kiểm tra biến đếm có tăng sau mỗi test không, và vòng có dừng sau đúng n lần không. Đừng gọi thêm `input()` để đọc riêng từng phần mong đợi, thực tế, vì cả ba phần nằm chung một dòng. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống thầy phát đúng 4 phiếu: em chấm xong phiếu thứ 4 là nộp, không ngồi chờ phiếu thứ 5. Em thử chạy với `2`, `x;5;5`, `y;OK;OK` xem chương trình có in ngay `San sang push!` rồi dừng không?"
+ }
+]

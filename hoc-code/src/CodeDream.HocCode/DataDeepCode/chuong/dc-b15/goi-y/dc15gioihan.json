@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `10 3 0 1` với chuỗi phím `LR`. Lần nhấn L đầu tiên đẩy phi thuyền về -1 nên phải giữ lại ở 0, rồi R đưa nó lên 1. Kết quả đúng là `1`. Thử thêm `100 10 50 100` với `R`: kết quả đúng là `90`. Chương trình của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: em phải giữ phi thuyền trong màn hình **sau mỗi lần di chuyển**, chứ không phải chỉ sửa một lần ở cuối. Thứ hai, giới hạn bên phải là **cạnh phải** x + w không vượt W, nên cạnh trái lớn nhất là W - w chứ không phải W. Em kiểm tra xem bài của em có mắc chỗ nào không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em đứng cách tường 2 bước trong hành lang. Lùi 3 bước thì tường chặn lại, em đứng sát tường (cách 0 bước). Tiến 1 bước, em cách tường 1 bước. Nếu em cộng trừ hết rồi mới xét tường (2 − 3 + 1 = 0) thì lại ra 0, sai rồi! Tường chặn em **ngay lúc** em chạm vào. Em thử vẽ trục số và đi từng phím của ví dụ `LLLLR` xem mỗi bước phi thuyền ở đâu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **hai dòng**: dòng 1 có bốn số, dòng 2 là chuỗi phím. Em đếm xem chương trình gọi `input()` mấy lần? Vòng lặp duyệt chuỗi phím của em có chắc dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em gọi `input()` **bên trong vòng lặp** để đọc từng phím, trong khi cả chuỗi phím nằm trên **một dòng**. Nếu em dùng `while` với biến đếm vị trí, em xem có quên tăng biến đó sau mỗi lần không. Em đã đọc cả chuỗi phím một lần rồi duyệt từng ký tự chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô đưa em một tờ giấy ghi sẵn cả dãy phím `LLRR`, em chỉ cần đọc lần lượt từng chữ trên tờ đó, không cần xin thêm tờ mới cho mỗi chữ. Em thử in ra số lần vòng lặp chạy với ví dụ `LLLLR` xem có đúng 5 lần không nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử lớp có **Son 0** và **Son2 9**, tra Son, Son3, Son2: kết quả đúng là Son: 0, Son3: khong tim thay, Son2: 9. Chương trình của em có in đúng điểm 0 và không nhầm Son với Son2, Son3 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **định dạng in**: dấu hai chấm dính liền sau tên, rồi một dấu cách, ví dụ Chi: 10. Nếu `print` tên và dấu hai chấm như hai giá trị riêng thì sẽ ra Chi : 10, sai một dấu cách. Chỗ thứ hai là điểm có thể bằng **0**, vẫn phải in ra như bình thường. Em kiểm tra cả hai chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Giống tra danh bạ: tìm tên có trong sổ thì đọc số, không có thì báo không thấy. Với từ điển `d = {\"meo\": 3}`, viết `d[\"cho\"]` sẽ báo **KeyError**; đặt câu tra trong `try` và báo không thấy trong `except KeyError:`. Em xem câu tra điểm của em đã nằm trong `try` và bắt đúng `KeyError` chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào gồm 1 dòng n, n dòng tên và điểm, 1 dòng q, rồi q dòng tên. Em đếm xem chương trình gọi `input()` tổng cộng mấy lần, có đúng n + q + 2 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc tên và điểm bằng **hai** `input()` riêng, trong khi chúng nằm trên **cùng một dòng**, cách nhau bởi dấu cách. Như vậy chương trình đọc lệch và cuối cùng đứng chờ dòng không có. Em xem mỗi học sinh em đã đọc một dòng rồi tách ra chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống điền phiếu: mỗi dòng trên phiếu ghi cả tên lẫn điểm, em đọc một dòng là đủ thông tin một bạn, không chờ dòng khác. Em thử đọc mỗi học sinh bằng một `input()` rồi tách thành hai phần, chạy ví dụ của đề xem có in ngay 3 dòng không?"
+ }
+]

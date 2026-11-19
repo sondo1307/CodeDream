@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập `n` = 1: chương trình phải in đúng một dòng là `1`. Còn với `n` = 5, dòng đầu tiên em in ra là `1` hay `0`, và dòng cuối có đúng là `5` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **hai đầu của `range`**: số bắt đầu được lấy, còn số kết thúc thì **không** được lấy. Viết thiếu số đầu sẽ bắt đầu từ 0, viết kết thúc là `n` sẽ thiếu mất số `n`. Em cũng xem `input()` có kèm câu nhắc như \"Nhập n:\" không, vì câu đó sẽ bị in lẫn vào kết quả. Em đếm lại xem mình in ra bao nhiêu số?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ `range` như hàng rào: em đứng từ cột bắt đầu và dừng **trước** cột kết thúc. Ví dụ muốn đi qua các tầng 3, 4, 5, 6 của toà nhà thì dùng `range(3, 7)`, vì số 7 không được lấy. Vậy muốn có các số từ 1 đến `n` thì số bắt đầu và số kết thúc phải là gì? Em thử viết ra giấy với `n` = 5 nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **một dòng** chứa `n`. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn một lần, máy sẽ đứng chờ dòng thứ hai không bao giờ tới."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là có lệnh `input()` nằm **bên trong vòng lặp `for`**, hoặc đọc `n` thêm một lần nữa sau vòng lặp. Bài này chỉ cần đọc `n` một lần ở đầu, vòng lặp chỉ việc in. Em xem lại trong thân vòng lặp có `input()` nào không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô giáo chỉ đọc đề một lần rồi cả lớp làm bài; nếu cô cứ đứng chờ ai đó đọc đề lần nữa thì giờ học trôi qua mà không làm được gì. Em thử chạy chương trình, gõ `5` rồi Enter: nếu chương trình in xong mà vẫn chưa kết thúc, hãy tìm lệnh `input()` thừa nhé."
+ }
+]

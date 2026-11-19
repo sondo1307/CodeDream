@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 3 dòng: `a = mat_khau`, `Mat_Khau==b`, `x = api_key; y = 1`. Kết quả đúng là `Dong 2: CANH BAO`, `Dong 3: CANH BAO`, `Tong: 2 dong nguy hiem`. Dòng 1 an toàn vì dấu = đứng **trước** từ khóa. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **vị trí dấu =**: phải tìm dấu = ở phần sau chỗ từ khóa xuất hiện, không phải bất kỳ đâu trong dòng. Cũng đáng nghi: quên đổi về chữ thường nên bỏ sót `API_KEY`, một dòng có hai từ khóa bị đếm hai lần, đánh số dòng từ 0, hoặc vẫn in dòng `Tong` khi phải in `AN TOAN`. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tìm câu \"đặt cọc\" trong hợp đồng rồi xem số tiền có ghi **sau** câu đó không: số tiền nằm ở đoạn trước thì không tính. Python giúp tìm vị trí rồi cắt phần phía sau:\n```python\ns = \"gia 5 - coc = 2\"; p = s.find(\"coc\")\nprint(\"=\" in s[p:], p)   # in True 8\n```\nEm thử áp dụng ý này cho từng từ khóa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **1 dòng n** rồi đúng **n dòng** mã nguồn. Em đếm xem tổng số lần gọi `input()` có đúng bằng n + 1 không? Nếu em gọi `input()` bên trong vòng duyệt từ khóa, mỗi dòng sẽ bị đọc nhiều lần và máy đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đặt `input()` sai chỗ: nó phải nằm ở vòng lặp theo dòng, không nằm trong vòng lặp theo 4 từ khóa. Nếu em dùng `while` để tìm từ khóa nhiều lần trong một dòng, kiểm tra vị trí tìm kiếm có tiến lên sau mỗi lần không. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống kiểm tra một trang giấy với 4 từ cấm: em đọc trang một lần rồi dò cả 4 từ, không lật sang trang mới cho mỗi từ. Em thử chạy với `1` và `so = 7` xem chương trình có in ngay `AN TOAN` rồi dừng không?"
+ }
+]

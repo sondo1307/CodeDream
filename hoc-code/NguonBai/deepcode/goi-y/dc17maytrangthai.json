@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dữ liệu `2`, `MENU`, `START`: sự kiện MENU không có trong bảng luật của MENU, nên phải in `Bo qua: MENU` rồi `PLAYING`. Thử thêm `2`, `BOARD`, `START`: kết quả đúng là `LEADERBOARD` rồi `Bo qua: START`. Chương trình của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là chỉ xem **sự kiện có tồn tại** mà quên xét **trạng thái hiện tại**: cùng sự kiện MENU, ở PAUSED thì hợp lệ nhưng ở MENU thì bị bỏ qua. Dữ liệu chấm cũng có thể có sự kiện lạ không có trong bảng. Em soát cả dòng in `Bo qua: PAUSE`: chữ hoa/thường, dấu hai chấm và **một dấu cách** sau nó phải đúng từng ký tự. Em kiểm tra lại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một cái đèn giao thông chỉ được chuyển \"xanh → vàng\" khi đang xanh; nếu đang đỏ mà nhận lệnh \"chuyển vàng\" thì đèn giữ nguyên. Muốn biết lệnh có hợp lệ, phải tra **bảng luật của đúng màu đang sáng**, ví dụ `luat[\"XANH\"]` chỉ chứa các lệnh dùng được khi đang xanh. Em xem chương trình của em tra luật theo trạng thái hiện tại chưa, và có cập nhật trạng thái sau mỗi lần chuyển không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có **n + 1 dòng**: một dòng n, rồi n dòng sự kiện. Em đếm xem chương trình của em gọi `input()` đúng n lần cho các sự kiện chưa, hay nhiều hơn? Đọc thừa một dòng là máy đứng chờ mãi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **vòng lặp đọc sự kiện**: nếu em dùng `while` thì biến đếm có được tăng ở **mọi nhánh** không, kể cả nhánh in `Bo qua`? Nếu em đọc n bằng `input()` rồi lại đọc thêm một lần nữa ở đầu vòng, số lần đọc sẽ lệch. Em xem lại vòng lặp có chắc dừng sau đúng n sự kiện chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em phát 5 phiếu cho 5 bạn, mỗi lần phát em đánh dấu một vạch, kể cả khi bạn đó từ chối nhận. Nếu chỉ đánh dấu khi bạn nhận thì em sẽ đứng phát mãi. Em thử đặt lệnh tăng biến đếm ở chỗ **luôn được chạy** trong mỗi vòng, rồi chạy lại ví dụ trong đề xem sao?"
+ }
+]

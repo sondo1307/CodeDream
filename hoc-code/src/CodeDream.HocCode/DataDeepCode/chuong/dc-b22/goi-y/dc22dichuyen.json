@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử **100 40 30 100** với phím **RL**: nhấn R thì giỏ bị chặn ở 60, nhấn L thì về 0, kết quả đúng là **0**. Thử thêm 500 50 445 10 với phím R: kết quả đúng là **450**. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **giới hạn bên phải**: x là mép trái của giỏ nên giá trị lớn nhất là W − P chứ không phải W. Chỗ thứ hai là phải chặn giỏ **ngay sau mỗi lần nhấn phím**, không đợi đến cuối mới chặn, vì đi quá rồi quay lại sẽ cho kết quả khác. Dữ liệu chấm có nhiều chuỗi phím chạm mép rồi đi tiếp. Em kiểm tra hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Thang máy tòa nhà 10 tầng: bấm lên mãi thì vẫn dừng ở tầng 10, rồi bấm xuống 1 tầng là xuống tầng 9, chứ không phải \"lên 15 rồi xuống còn 14\". Ví dụ khác với tầng:\n```python\ntang = min(tang + 5, 10)   # không vượt tầng 10\n```\nEm thử nghĩ xem với chiếc giỏ, mỗi bước phải chặn ở đâu và chặn khi nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào chỉ có **hai dòng**: dòng số và dòng chuỗi phím. Em đếm xem chương trình gọi `input()` mấy lần? Nếu gọi `input()` cho từng phím thì máy sẽ đứng chờ những dòng không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từng phím bằng `input()` bên trong vòng lặp, trong khi cả chuỗi phím nằm trên **một dòng**. Nếu em dùng `while` để duyệt chuỗi, hãy kiểm tra biến chỉ số có được tăng sau mỗi lần lặp không, kể cả khi gặp phím S. Em xem lại vòng lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống người lái xe đọc cả tờ chỉ đường \"trái, trái, phải\" một lần rồi làm lần lượt từng bước, chứ không dừng xe chờ ai đọc tiếp. Em thử chạy với 800 100 350 10 và chuỗi LLLRS xem có in ngay 330 không?"
+ }
+]

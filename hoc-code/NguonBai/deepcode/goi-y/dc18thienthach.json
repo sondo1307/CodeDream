@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử thiên thạch **vừa chạm đúng mép dưới**: `1 1`, `1`, rồi `0 1`. Sau 1 frame mép trên bằng đúng H, nên kết quả đúng là `Con lai: 0` và `Roi khoi: 1`. Em thử thêm `t = 0` xem mọi thiên thạch có còn lại hết không. Chương trình của em ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là điều kiện rơi khỏi: đề nói **lớn hơn hoặc bằng** H, nên y bằng đúng H là đã rơi; dùng `>` sẽ sai ở biên. Chỗ thứ hai là định dạng in: đúng `Con lai: ` và `Roi khoi: ` với dấu hai chấm và một dấu cách. Thứ ba: y có thể **âm** (thiên thạch còn ở trên màn hình), không được bỏ qua. Em soát lại xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một vật đi đều thì vị trí sau t bước bằng **vị trí đầu cộng vận tốc nhân t**. Ví dụ em đang ở bậc thang số 3, mỗi giây leo 2 bậc, sau 5 giây:\n```python\nprint(3 + 2 * 5)   # 13\n```\nDù em tính kiểu này hay cộng dần từng frame, vị trí cuối phải như nhau. Em thử `100 10`, hai thiên thạch `0 10` và `0 9` xem có ra `Con lai: 1` và `Roi khoi: 1` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Nếu bị quá thời gian, có thể chương trình đang **đứng chờ nhập** hoặc **lặp quá nhiều**. Đề có 2 dòng đầu rồi đúng n dòng thiên thạch; em đếm xem code gọi `input()` bao nhiêu lần, và vòng lặp của em chạy bao nhiêu vòng khi t và n đều lớn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc **thừa dòng**, ví dụ đọc H và t bằng hai `input()` trong khi chúng nằm trên cùng một dòng. Chỗ thứ hai là mô phỏng từng frame cho từng thiên thạch: t tới 10000 nhân n tới 1000 là rất nhiều vòng. Mỗi thiên thạch rơi đều, em có cần lặp từng frame không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Muốn biết sau 10000 giây chiếc xe chạy 5 mét mỗi giây đi được bao xa, em không cần đếm từng giây, chỉ cần một phép nhân. Em thử chạy code với dữ liệu tự tạo `2000 10000` và vài thiên thạch, xem chương trình có in kết quả ngay không?"
+ }
+]

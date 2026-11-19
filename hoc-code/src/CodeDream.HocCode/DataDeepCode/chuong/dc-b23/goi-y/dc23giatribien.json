@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử **-3 -1**: kết quả đúng là `-4 -3 -2 -2 -1 0` (có số -2 lặp lại hai lần, vẫn phải in đủ 6 số). Thử thêm **-999 -997** xem có ra `-1000 -999 -998 -998 -997 -996` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ tự và số lượng**: phải in đúng 6 số theo thứ tự a - 1, a, a + 1, b - 1, b, b + 1, cách nhau một dấu cách, không thêm dấu phẩy, không bỏ số trùng. Chỗ thứ hai là quên đổi chuỗi sang **số nguyên** trước khi cộng trừ. Dữ liệu chấm có nhiều số âm và đoạn rất hẹp. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Thử thang máy cho phép từ tầng 1 đến tầng 5, người kiểm thử sẽ bấm tầng 0, 1, 2 và 4, 5, 6: ngay sát hai đầu là nơi lỗi hay ẩn nấp. Với Python, chuỗi cộng chuỗi khác với số cộng số:\n```python\nprint(\"5\" + \"1\", 5 + 1)   # in 51 6\n```\nEm kiểm tra xem a và b của em đang là chuỗi hay số nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào chỉ có **một dòng** chứa cả a và b. Em đếm xem chương trình gọi `input()` mấy lần? Nếu gọi hai lần, máy sẽ đứng chờ dòng thứ hai không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc a và b bằng hai lệnh `input()` riêng, trong khi hai số nằm chung một dòng, cách nhau dấu cách. Bài này không cần vòng lặp; nếu em có dùng `while` thì kiểm tra biến có thay đổi để vòng lặp dừng không. Em xem lại phần đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống cô giáo ghi hai số lên cùng một dòng bảng: em chép cả dòng một lần rồi tách ra, không đứng chờ cô viết dòng thứ hai. Em thử dùng một `input()`, tách dòng thành hai phần, rồi chạy với `0 10` xem có in ngay `-1 0 1 9 10 11` không?"
+ }
+]

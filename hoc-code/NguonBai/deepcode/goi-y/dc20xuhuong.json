@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy `10 20 15 10` (n = 4): dòng 1 là `10 -5 -5`, dòng 2 là `ON DINH` vì tháng cuối bằng tháng đầu. Còn dãy `100 100 101` thì in `0 1` và `TANG`, không phải `TANG LIEN TUC`. Chương trình của em ra đúng hai trường hợp này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ tự và điều kiện** của các kết luận: phải xét `TANG LIEN TUC` và `GIAM LIEN TUC` trước, và mức thay đổi bằng 0 thì **không** tính là dương hay âm (cẩn thận `>` với `>=`). Sau đó mới so tháng cuối với tháng đầu, và còn trường hợp `ON DINH`. Dữ liệu chấm có cả n = 2 với hai số bằng nhau. Em kiểm tra lại từng nhánh chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một bạn \"đi học đúng giờ liên tục\" chỉ khi **mọi** ngày đều đúng giờ, chỉ một ngày trễ là không còn \"liên tục\". Python có thể kiểm tra \"mọi phần tử\" bằng `all(x > 0 for x in ds)`, ví dụ `all(x > 0 for x in [3, 0, 2])` là `False`. Em thử xem điều kiện \"đều dương\" của em có loại được số 0 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có đúng 2 dòng: dòng n và dòng chứa n số. Em đếm xem chương trình gọi `input()` mấy lần? Nếu hơn 2 lần thì máy sẽ đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từng lượt xem bằng một `input()` riêng trong vòng lặp, trong khi cả n số nằm chung trên dòng thứ hai. Nếu em dùng `while` để tính các mức thay đổi, hãy chắc chỉ số có tăng sau mỗi vòng. Em kiểm tra lại chỗ đọc dữ liệu và vòng lặp chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như đọc một bảng thống kê in trên một dòng: em nhìn cả dòng một lần rồi lấy từng số, không đợi ai đọc to từng số. Em thử chạy, gõ `4` Enter rồi `95 91 88 86` Enter: nếu chương trình vẫn đứng chờ thì đang đọc thừa dòng."
+ }
+]

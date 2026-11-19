@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với 3 bạn: `Binh 100`, `An 95`, `Chi 95`. Kết quả đúng là `1. Binh 100`, `2. An 95`, `3. Chi 95`. Bạn 100 điểm có đứng đầu không, và hai bạn bằng điểm có xếp theo tên A trước C không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: điểm phải được so như **số** (nếu so như chữ thì `\"95\"` lại lớn hơn `\"100\"`), và khi bằng điểm thì tên xếp **tăng dần** trong khi điểm xếp **giảm dần**, nên không thể đảo ngược cả hai cùng lúc. Dữ liệu chấm có nhiều bạn bằng điểm và có điểm 100. Em kiểm tra xem em đã đổi điểm sang số và xử lý hai chiều sắp xếp khác nhau chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: xếp hàng ăn trưa theo khối lớn trước, cùng khối thì theo tên A đến Z. Một mẹo là sắp theo cặp (số đối của khối, tên): `ds = [(-12, \"Lan\"), (-10, \"An\"), (-12, \"Hoa\")]` rồi `ds.sort()` cho ra `(-12, \"Hoa\"), (-12, \"Lan\"), (-10, \"An\")`. Em thử chạy hai dòng này và xem vì sao lấy số đối lại làm khối lớn đứng trước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có 1 dòng n và đúng n dòng tiếp theo. Em đếm xem chương trình gọi `input()` tổng cộng bao nhiêu lần? Nếu nhiều hơn n + 1 lần thì máy sẽ đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng lặp đọc dữ liệu: lặp nhiều hơn n lần, hoặc trong mỗi lần lặp lại gọi `input()` hai lần (một lần lấy tên, một lần lấy điểm) trong khi tên và điểm nằm chung một dòng. Em kiểm tra lại mỗi vòng em chỉ đọc một dòng rồi tách ra tên và điểm chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như điểm danh: mỗi bạn đứng lên nói một câu gồm cả tên và điểm, nếu cô hỏi tên rồi chờ bạn nói điểm ở câu khác thì sẽ chờ mãi. Em thử chạy với `2`, `An 5`, `Binh 7` (mỗi cái một dòng): nếu sau dòng thứ ba chương trình vẫn chưa in gì thì đang đọc thừa."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử m = 1, k = 2 với dòng `To1 1000 0`: dự đoán là 0 + (-1000) nên phải in `To1: du doan -1000.0`. Còn `To1 0 10 1` (k = 3) thì ra `To1: du doan 1.5`. Chương trình của em có ra đúng, kể cả số âm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **mức thay đổi trung bình**: k tuần chỉ có **k − 1** mức thay đổi, nên chia cho k là lệch. Ngoài ra số phải in đúng **1 chữ số thập phân**, và khi nhiều tổ cùng dự đoán cao nhất thì chọn tổ **nhập trước**, nên cách so `>` hay `>=` khi tìm tổ dẫn đầu rất quan trọng. Em kiểm tra lại phép chia và phép so chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em cao 140, 143, 147 cm qua ba năm, tức chỉ có 2 lần tăng (3 và 4), trung bình mỗi năm tăng `(3 + 4) / 2 = 3.5`, chứ không chia 3. Nếu hai bạn cùng chiều cao dự đoán mà muốn chọn bạn đăng ký trước, khi gặp bạn sau **bằng** chiều cao thì có nên đổi không? Em thử đếm lại số mức thay đổi trong bài của em?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có 1 dòng chứa m và k, rồi đúng m dòng, mỗi dòng gồm tên và k điểm. Em đếm xem chương trình gọi `input()` bao nhiêu lần? Nếu nhiều hơn m + 1 lần thì máy sẽ đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từng điểm tuần bằng một `input()` riêng (lặp k lần), hoặc đọc m và k trên hai dòng khác nhau, trong khi chúng nằm chung một dòng. Nếu em dùng `while` để tìm tổ dẫn đầu, hãy chắc biến đếm có tăng. Em kiểm tra lại mỗi tổ em chỉ đọc đúng một dòng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như đọc bảng điểm thi đua: mỗi tổ là một hàng ghi đủ tên và các tuần, đọc hết một hàng thì sang hàng sau. Em thử chạy với `1 2` Enter rồi `To1 5 9` Enter: nếu chương trình vẫn chưa in `To1: du doan 13.0` thì đang có một `input()` thừa."
+ }
+]

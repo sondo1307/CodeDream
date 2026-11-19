@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy **4 6 6 7 9** (n = 5): hai số bằng nhau không tính là tăng, kết quả đúng là `3 3 5`. Thử **8 2 4 6** (n = 4): đoạn dài nhất nằm ở cuối, đúng là `3 2 4`. Thử **3 5 3 5 3 5** (n = 6): có nhiều đoạn dài 2, chọn đoạn sớm nhất, đúng là `2 1 2`. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **so sánh khi cập nhật đoạn dài nhất**: dùng `>=` sẽ lấy đoạn xuất hiện sau khi hoà, trong khi đề cần đoạn sớm nhất. Chỗ thứ hai là chỉ cập nhật lúc đoạn tăng bị đứt, nên quên đoạn chạy tới ngày cuối. Thêm nữa: \"lớn hơn\" chứ không phải \"lớn hơn hoặc bằng\", ngày đánh số từ 1, và n = 1 phải in `1 1 1`. Em kiểm tra từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đếm chuỗi ngày đi học đúng giờ liên tiếp: đúng giờ thì chuỗi cộng 1, đi muộn thì chuỗi đứt và đếm lại từ đầu. Kỷ lục chỉ thay khi chuỗi **vượt hẳn** kỷ lục cũ.\n```python\nif chuoi > ky_luc:\n    ky_luc = chuoi\n```\nEm thử nghĩ xem chương trình của em so với kỷ lục lúc nào: chỉ khi chuỗi đứt hay sau mỗi ngày? Nếu chỉ khi đứt thì chuỗi kéo tới ngày cuối có bị bỏ sót không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **hai dòng**: dòng 1 là n, dòng 2 chứa cả n số. Em đếm xem chương trình gọi `input()` mấy lần? Nếu gọi `input()` cho từng số thì máy sẽ đứng chờ dòng không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từng số bằng `input()` trong vòng lặp, trong khi n số nằm chung một dòng. Chỗ thứ hai là vòng `while` dùng để kéo dài đoạn tăng: nếu biến chỉ số không tăng khi gặp số bằng hoặc nhỏ hơn, vòng lặp sẽ đứng yên mãi tại đó. Em kiểm tra biến chỉ số luôn tăng sau mỗi lần lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống em đi dọc một hàng ghế để đếm: mỗi bước phải tiến lên một ghế, nếu gặp ghế trống mà đứng lại suy nghĩ mãi thì không bao giờ tới cuối hàng. Em thử chạy với n = 4 và dãy 7 7 7 7 xem chương trình có in ngay `1 1 1` không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập **nuoc cam** (có dấu cách ở giữa) xem chương trình có in đúng 10000 không? Rồi thử **xoi ga**: món này không có trong bảng nên phải in Khong co mon nay. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **tên món trong từ điển** và **câu thông báo**. Tên món phải gõ đúng từng ký tự như đề: banh mi, xoi, sua, nuoc cam (chữ thường, có dấu cách). Câu Khong co mon nay phải đúng chữ hoa/thường. Ngoài ra, nếu em kiểm tra kiểu \"tên món có nằm trong chuỗi nhập không\" thì xoi ga hay banh mi trung sẽ bị nhận nhầm. Em soát lại từng chữ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tra từ điển giống tra số điện thoại trong danh bạ: phải gõ **đúng y** tên người mới ra số, gõ \"Lan\" không ra số của \"Lan Anh\". Với từ điển, `k in d` chỉ đúng khi k trùng khớp hoàn toàn một khoá. Ví dụ `d = {\"lan anh\": 123}` thì `\"lan\" in d` là False. Em kiểm tra xem chương trình có đang so trùng khớp cả tên món không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** đầu vào. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 1 thì máy sẽ đứng chờ mãi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là gọi `input()` lần thứ hai, ví dụ trong cả nhánh if lẫn nhánh else, hoặc dùng vòng lặp `while` để hỏi lại khi gõ sai món. Bài này chỉ cần đọc tên món **một lần** rồi in kết quả. Em xem có `input()` nào thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống người bán hàng hỏi \"Em mua gì?\" một lần rồi báo giá; nếu cứ đứng chờ khách nói thêm thì hàng sẽ ùn tắc. Em thử đặt đúng một lệnh `input()` ở đầu chương trình, xoá các `input()` khác và chạy lại với **pho** xem có in ngay Khong co mon nay không?"
+ }
+]

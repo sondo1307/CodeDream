@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = **10**: kết quả đúng là `1`, không phải `01`. Thử thêm n = **905000** phải ra `509`, và n = **1000000000** phải ra `1`. Chương trình của em có còn in các chữ số 0 ở đầu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **các chữ số 0 ở cuối n**: khi đảo lại chúng thành số 0 ở đầu và phải bị bỏ đi. Nếu em in từng chữ số ra thì số 0 vẫn còn; nếu em dùng phép chia `/` thì kết quả là số thực, có thể bị sai hoặc in dạng `21.0`. Em kiểm tra cách em ghép các chữ số và kiểu của kết quả nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: khi em bấm từng phím số trên máy tính bỏ túi, số cũ dịch sang trái một hàng và chữ số mới vào hàng đơn vị:\n```python\nso = so * 10 + 7   # 12 thành 127\n```\nVì làm với **số** chứ không phải chữ, bấm 0 đầu tiên thì vẫn chỉ là 0, không có số 0 thừa ở đầu. Em thử tính theo cách này khi bấm lần lượt 0, 3, 5 xem ra bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** chứa n. Em đếm số lần gọi `input()`, có lần nào nằm trong vòng lặp không? Vòng `while` của em có chắc chắn dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng `while`: nếu em quên **bỏ chữ số cuối** khỏi n sau mỗi lần lặp, hoặc điều kiện dừng dựa vào một biến không hề thay đổi, thì vòng lặp chạy mãi. Em xem biến nào trong điều kiện lặp, và trong thân vòng lặp nó có được thay đổi để tiến về 0 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như rút từng lá bài từ đáy bộ bài: mỗi lần rút thì bộ bài ít đi một lá, hết bài thì dừng. Nếu chỉ nhìn lá dưới cùng mà không rút ra thì không bao giờ xong. Em thử thêm `print(n)` tạm trong vòng lặp, chạy với n = 1234, xem n có thành 123, 12, 1, 0 không?"
+ }
+]

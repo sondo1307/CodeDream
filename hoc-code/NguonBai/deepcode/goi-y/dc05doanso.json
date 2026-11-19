@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với s = **1**, lần đoán `0` rồi `1`: kết quả đúng là `Khong hop le` rồi `Chinh xac sau 1 lan!`. Thử s = **50**, đoán `1`, `100`, `50`: phải ra `CAO HON`, `THAP HON`, `Chinh xac sau 3 lan!`. Chương trình của em có ra đúng như vậy không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ tự xét**: phải kiểm tra lần đoán có hợp lệ (từ 1 tới 100) **trước**, nếu không số 0 sẽ bị báo `CAO HON`. Lần không hợp lệ **không được đếm**. Số 1 và 100 vẫn hợp lệ, nên để ý `<` hay `<=`. Câu cuối phải đúng từng ký tự: `Chinh xac sau 3 lan!`, có dấu cách quanh số và dấu chấm than. Em kiểm tra nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: bảo vệ soát vé vào rạp, trước hết xem vé có phải vé thật không; vé giả thì mời ra, **không ghi vào sổ** và quay lại người tiếp theo. Chỉ vé thật mới được đếm và xét ghế:\n```python\nif ve_gia:\n    continue\n```\nEm xem trong vòng lặp của em, lần đoán không hợp lệ có bị đếm hoặc bị so với s không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mỗi lần đoán nằm trên một dòng, và sau lần đoán đúng thì **không còn dòng nào nữa**. Em đếm xem: chương trình có đọc thừa dòng nào, hay vẫn chờ đọc tiếp sau khi đã đoán trúng không? Vòng lặp có chắc dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng lặp: nếu `input()` lần đoán nằm **ngoài** vòng lặp thì g không bao giờ đổi và chương trình in mãi; nếu đoán trúng mà quên `break` (hoặc điều kiện dừng sai) thì chương trình chờ thêm dòng không có. Nếu dùng `continue`, em kiểm tra lần lặp sau vẫn đọc được số mới nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như chơi đoán đồ vật với bạn: mỗi lượt em phải hỏi bạn một câu **mới**, đoán trúng thì dừng chơi ngay, không hỏi tiếp. Em thử thêm `print(g)` tạm ngay sau dòng đọc g, chạy với ví dụ thứ nhất của đề, xem g có lần lượt là 50, 25, 0, 37 rồi dừng không?"
+ }
+]

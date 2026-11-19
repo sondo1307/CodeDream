@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử **+ + + + + + + +** (8 lần cộng): âm lượng chạm 1.0 rồi đứng yên, kết quả đúng là 1.0. Thử thêm - - - - - - - (7 lần trừ): kết quả đúng là 0.0, không phải -0.1. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **cộng trừ 0.1 trực tiếp trên số thực**: máy tính lưu 0.1 không chính xác, nên sau vài lần cộng có thể ra 0.9999999 thay vì 1.0. Khi đó điều kiện kiểu \"còn nhỏ hơn 1.0 thì được cộng\" vẫn đúng và âm lượng vượt lên 1.1, hoặc tụt xuống -0.1 ở biên dưới. Dữ liệu chấm có nhiều chuỗi chạm biên rồi nhấn tiếp. Em kiểm tra cách em giữ âm lượng trong khoảng nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ngân hàng không lưu 1.5 nghìn đồng mà lưu 1500 đồng, để cộng trừ luôn chính xác. Thử trong Python:\n```python\nprint(0.1 + 0.1 + 0.1)   # in 0.30000000000000004\nprint((1 + 1 + 1) / 10)  # in 0.3\n```\nEm thử nghĩ xem có thể đếm âm lượng theo **số nấc** nguyên (mỗi nấc 0.1) rồi chỉ đổi ra số thực lúc in không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào chỉ có **một dòng** chứa tất cả các ký tự + và -. Nếu gọi `input()` cho từng ký tự thì máy sẽ đứng chờ dòng không có. Em đếm xem chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từng nút bấm bằng `input()` trong vòng lặp, trong khi các ký tự nằm chung một dòng, cách nhau bởi dấu cách. Nếu em dùng `while` thì kiểm tra biến chỉ số có tăng sau mỗi lần lặp không. Em xem lại chỗ đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống thầy đưa em một tờ giấy ghi cả dãy nút đã bấm: em đọc cả tờ một lần rồi xét từng ký hiệu, không chờ thầy đọc từng nút. Em thử chỉ dùng một `input()`, tách dòng thành các ký tự, rồi chạy với + + + + + + - xem có in ngay 0.9 không?"
+ }
+]

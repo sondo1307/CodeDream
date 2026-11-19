@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n = 7322`: kết quả đúng là `2 gio 2 phut 2 giay`. Thử `n = 86000`: phải in `23 gio 53 phut 20 giay`. Số phút của em có bao giờ **vượt quá 59** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **số phút**: nếu lấy cả tổng số giây chia 60 thì phút đã tính cả phần giờ (với 3725 sẽ ra 62 phút thay vì 2). Phải bỏ phần đã đổi thành giờ trước. Chỗ thứ hai là **định dạng**: đúng từng chữ `gio`, `phut`, `giay`, cách nhau một dấu cách. Em kiểm tra số phút đã bỏ phần giờ chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đổi một số ra nhiều đơn vị giống như đóng gói: đóng thùng lớn trước, **phần dư** mới đem đóng hộp nhỏ. Ví dụ 250 viên kẹo, thùng chứa 100 viên, hộp chứa 10 viên:\n```python\nprint(250 // 100, 250 % 100 // 10)   # 2 5\n```\nĐược 2 thùng, phần dư 50 viên đóng được 5 hộp. Em thử áp dụng ý \"lấy phần dư rồi mới chia tiếp\" cho giờ, phút, giây xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc một số và tính vài phép, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu. Đề chỉ cho 1 dòng; em đếm xem code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề chỉ cho **một số `n`** trên một dòng. Chỗ đáng nghi nhất là có lệnh `input()` thừa, ví dụ gọi lại `input()` mỗi khi tính giờ, phút, giây thay vì dùng biến đã đọc, khiến chương trình đứng chờ một dòng không có. Em xem code chỉ có đúng một lệnh `input()` chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 quyển truyện, nhưng em lại đứng đợi quyển thứ 3 — em sẽ đợi mãi! Mỗi lần gọi `input()`, máy tính đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu ví dụ của đề, xem chương trình có in kết quả và kết thúc ngay không?"
+ }
+]

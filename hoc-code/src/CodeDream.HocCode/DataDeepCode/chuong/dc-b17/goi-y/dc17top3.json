@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dữ liệu `3` rồi `9 10 100`: kết quả đúng là `1. 100`, `2. 10`, `3. 9`. Thử thêm `2` rồi `8 8`: phải in `1. 8` và `2. 8`. Chương trình của em có ra đúng cả hai trường hợp này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ hay sai ở bài này. Một là sắp xếp khi các điểm **vẫn còn là chuỗi**, khi đó \"9\" sẽ đứng trước \"100\". Hai là **bỏ mất điểm trùng nhau**: hai lượt cùng 8 điểm vẫn chiếm hai dòng. Ba là khi n nhỏ hơn 3 chỉ in ít dòng hơn. Em cũng soát định dạng `1. 150`: số hạng, dấu chấm, **một dấu cách**, rồi điểm. Em xem chương trình của em mắc chỗ nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: nếu so tên file như chữ thì \"anh10\" đứng trước \"anh9\", vì máy so từng ký tự từ trái sang và \"1\" nhỏ hơn \"9\". Muốn so theo giá trị thật thì phải đổi sang số trước: `sorted([\"9\", \"100\"])` cho `['100', '9']`, còn `sorted([9, 100])` cho `[9, 100]`. Em kiểm tra danh sách điểm của em đã là số trước khi sắp xếp chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có **đúng 2 dòng**: dòng 1 là n, dòng 2 chứa cả n điểm. Em đếm xem chương trình của em gọi `input()` bao nhiêu lần? Nếu em gọi `input()` n lần để lấy từng điểm thì máy sẽ đứng chờ những dòng không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **vòng lặp đọc điểm**: các điểm nằm chung trên một dòng, nên một vòng lặp gọi `input()` cho mỗi điểm sẽ hết dữ liệu ngay sau lần đầu. Ngoài ra, nếu em dùng `while` để in top 3, em kiểm tra xem biến đếm có tăng và vòng lặp có dừng khi đủ 3 dòng (hoặc hết điểm) chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: thầy đọc một dãy điểm \"60 120 90\" trên **một dòng**. Em chỉ nghe một lần rồi tách ra từng số, thay vì đứng chờ thầy đọc thêm dòng mới. Em thử đọc dòng điểm bằng một `input()` duy nhất rồi tách theo dấu cách, sau đó chạy lại ví dụ trong đề xem sao?"
+ }
+]

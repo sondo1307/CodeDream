@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dữ liệu lẻ nhé: cửa sổ `11 9`, nút `4 2` thì kết quả đúng là dòng 1 `3 3`, dòng 2 `7 5`. Em cũng thử nút to bằng cửa sổ `10 10` và `10 10`, kết quả phải là `0 0` rồi `10 10`. Chương trình của em có in đúng cả hai trường hợp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất có hai ý. Thứ nhất là **phép chia**: phải lấy phần nguyên, kết quả không được có `.5` hay `.0`. Thứ hai là **góc dưới bên phải**: đề yêu cầu cộng thêm chiều rộng, chiều cao của **nút** vào góc trên bên trái, không phải của cửa sổ. Em xem lại dòng thứ hai mình in đã dùng đúng `w`, `h` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ đến việc treo một bức tranh rộng 4 m lên bức tường rộng 10 m cho cân giữa: phần tường thừa là 6 m, chia đều hai bên mỗi bên 3 m, nên mép trái tranh ở vị trí 3 và mép phải ở 3 + 4 = 7. Ví dụ `le = (10 - 4) // 2` rồi `phai = le + 4`. Em áp dụng cách nghĩ đó cho cả chiều ngang và chiều dọc chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **hai dòng**, mỗi dòng có **hai số**. Em đếm xem chương trình gọi `input()` mấy lần? Nếu em gọi `input()` cho từng số một (4 lần) thì máy sẽ đứng chờ vì chỉ có 2 dòng. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là cách đọc **hai số trên cùng một dòng**. Nếu em viết một `input()` cho `W` và một `input()` khác cho `H`, thì lần đọc thứ hai đã lấy mất dòng của nút, và đến lúc đọc `w`, `h` máy không còn dòng nào nên đứng chờ. Em đã đọc mỗi dòng **một lần** rồi tách ra hai số chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như nhận một tờ giấy ghi sẵn \"800 600\": em chỉ cần nhận tờ giấy **một lần** rồi đọc cả hai số trên đó, chứ không phải đi xin thêm tờ thứ hai. Em sửa sao cho mỗi dòng đầu vào chỉ có đúng một lần gọi `input()`, rồi dùng `split()` để tách hai số nhé?"
+ }
+]

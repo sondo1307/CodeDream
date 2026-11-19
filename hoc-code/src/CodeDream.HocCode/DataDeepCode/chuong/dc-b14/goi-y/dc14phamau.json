@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử hai màu giống nhau `128 127 127` và `128 127 127` nhé: kết quả đúng là `(128, 127, 127)` và `Mau toi`, vì tổng đúng bằng 382. Còn `128 128 127` hai lần thì phải ra `Mau sang`. Chương trình của em có in đúng cả hai trường hợp sát mốc này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **định dạng dòng đầu**: phải có dấu ngoặc tròn, dấu phẩy và một dấu cách sau mỗi dấu phẩy, như `(127, 0, 127)`, chứ không phải `127 0 127`. Thứ hai là **điều kiện sáng/tối**: lớn hơn 382 mới là sáng, đúng bằng 382 vẫn là tối, và phải tính trên **màu mới** chứ không phải màu cũ. Em kiểm tra lại hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Trung bình cộng phần nguyên giống như chia đều số bi của hai bạn: An có 5 viên, Bình có 2 viên, gộp lại 7 rồi chia đôi được 3 viên mỗi người (bỏ viên lẻ). Ví dụ `tb = (5 + 2) // 2` cho ra `3`. Em đã làm như vậy **riêng cho từng thành phần** r, g, b của hai màu chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **hai dòng**, mỗi dòng có **ba số**. Em đếm xem chương trình gọi `input()` mấy lần? Nếu em gọi `input()` cho từng số một (6 lần) thì máy sẽ đứng chờ vì chỉ có 2 dòng. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc ba thành phần `r1`, `g1`, `b1` bằng **ba lần `input()`** trong khi chúng nằm trên cùng một dòng. Như vậy lần thứ hai đã lấy mất dòng của màu thứ hai, và các lần sau máy không còn dòng nào để đọc nên đứng chờ. Em đã đọc mỗi màu bằng **một** `input()` rồi tách ra ba số chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô giáo đọc một lần cả mã màu \"255 0 0\": em ghi cả dòng rồi mới tách ra ba con số, chứ không đợi cô đọc ba lần. Em sửa để chương trình chỉ có đúng 2 lần gọi `input()`, mỗi lần dùng `split()` để lấy ba số, rồi chạy lại ví dụ của đề nhé?"
+ }
+]

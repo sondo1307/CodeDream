@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với hàng chỉ có **một bạn**, dữ liệu `7`: kết quả phải là `7` ở dòng 1 và `7` ở dòng 2. Em thử thêm `105 3 47`: kết quả phải là `105` rồi `47`. Chương trình của em có in đúng cả hai trường hợp này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **cách tách dòng nhập thành danh sách**: nếu danh sách chứa từng **ký tự** thay vì từng **số**, thì với `105 3 47` phần tử đầu sẽ là `1` chứ không phải `105`. Ngoài ra, đề cần số **đứng đầu, đứng cuối**, không phải số lớn nhất hay nhỏ nhất, và mỗi số in trên **một dòng riêng**. Em kiểm tra lại từng ý này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: hàng chờ ở căng tin `ds = [\"Lan\", \"Mai\", \"Hoa\"]`, bạn đầu hàng là `ds[0]` (Lan), bạn cuối hàng là `ds[-1]` (Hoa), dù hàng dài hay ngắn. Còn `list(\"105 3\")` sẽ chặt thành từng ký tự `'1'`, `'0'`, `'5'`, `' '`, `'3'`, khác hẳn `\"105 3\".split()` cho ra `['105', '3']`. Em xem danh sách của em đang chứa gì nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** đầu vào chứa tất cả các số. Em đếm thử: chương trình của em gọi `input()` mấy lần? Nếu nhiều hơn 1 lần, chương trình sẽ đứng chờ dòng không có. Em sửa lại cho chỉ đọc đúng một dòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc **từng số bằng một `input()` riêng**, hoặc dùng vòng lặp gọi `input()` nhiều lần, trong khi tất cả các số nằm chung trên **một dòng**, cách nhau bởi dấu cách. Nếu em dùng `while`, biến điều khiển có thay đổi để vòng lặp dừng không? Em kiểm tra lại chỗ nhập dữ liệu chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ đời thường: cô giáo đưa em **một tờ giấy** ghi cả dãy số báo danh, em chỉ cần đọc tờ giấy đó một lần rồi chia ra từng số; nếu em cứ đứng chờ cô đưa thêm tờ thứ hai thì sẽ chờ mãi. Em thử đọc cả dòng bằng một lần `input()` rồi mới tách ra nhé?"
+ }
+]

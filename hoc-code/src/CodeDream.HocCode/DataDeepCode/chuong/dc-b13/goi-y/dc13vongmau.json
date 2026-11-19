@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với màu `Do Cam Vang`, K = `500`: tại T = `1499` đáp án là `Vang`, tại T = `1500` là `Do` (đã quay lại màu đầu), còn tại T = `500` là `Cam`. Chương trình của em có ra đúng cả ba không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thời điểm chuyển màu**: đúng tại T = K đã sang màu thứ hai, nên dễ lệch một vị trí. Chỗ thứ hai là **quay vòng**: T có thể rất lớn (tới 10^9), vượt xa số màu, nên vị trí màu phải được đưa về trong phạm vi danh sách. Em xem cách tính vị trí của em có ổn ở cả hai chỗ này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép `//` cho biết đã qua **bao nhiêu chặng trọn vẹn**, còn `%` giúp **quay vòng** về đầu. Ví dụ 7 ngày trong tuần: hôm nay là thứ 2 (vị trí 0), hỏi 10 ngày nữa là ngày thứ mấy trong vòng:\n```python\nprint(10 % 7)   # 3 -> qua trọn 1 tuần, thêm 3 ngày\n```\nTrong bài màu nền, em thử nghĩ xem \"một chặng\" là gì và \"một vòng\" gồm bao nhiêu chặng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này đọc 3 dòng và chỉ cần vài phép tính. Nếu bị quá thời gian, hãy kiểm tra hai điều: code có gọi `input()` **đúng 3 lần** không, và em có dùng vòng lặp **đếm từng mili giây** (hoặc từng lượt đổi màu) tới T không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **mô phỏng bằng vòng lặp**: T có thể tới 10^9, nên lặp từng mili giây (hay cộng dần K cho tới T) sẽ chạy hàng triệu, hàng tỉ lần và không kịp giờ. Ngoài ra, nếu dùng `while` mà quên tăng biến thời gian thì vòng lặp không bao giờ dừng. Em có thể tính thẳng vị trí màu bằng phép chia được không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như hỏi \"1 tỉ giây nữa là mấy giờ\": không ai ngồi đếm từng giây, ta chia ra số phút, số giờ trọn vẹn rồi lấy phần dư. Máy tính cũng vậy, vài phép chia chạy tức thì. Em thử chạy code với T = `1000000000`, K = `1` và ba màu `Do Xanh Vang` (đúng là `Xanh`), xem có ra ngay không?"
+ }
+]

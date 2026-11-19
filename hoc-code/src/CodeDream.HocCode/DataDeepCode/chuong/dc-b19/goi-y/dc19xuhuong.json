@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dòng `5 5`. Kết quả đúng là `1->2: khong doi` rồi `Tang: 0, Giam: 0`. Thử thêm `2 1`, đúng là `1->2: giam` rồi `Tang: 0, Giam: 1`. Bài của em có ra đúng từng ký tự không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **định dạng dòng**: `1->2: tang` không có dấu cách quanh `->`, có một dấu cách sau dấu hai chấm, và chữ `khong doi` có dấu cách ở giữa. Chỗ thứ hai là **đánh số ngày từ 1** và chỉ có n − 1 cặp, dễ bị lệch một. Thứ ba: lần **không đổi** không được cộng vào số lần tăng hay giảm. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em ghi cân nặng 4 tuần là `40 41 41 39`. Tuần 1 sang 2 là tăng, tuần 2 sang 3 là không đổi, tuần 3 sang 4 là giảm: 4 tuần chỉ có 3 cặp liền nhau, và cặp không đổi không được đếm vào tăng hay giảm. Với `a = [40, 41, 41, 39]` thì `a[3] < a[2]` cho `True`. Em thử chạy bài với `40 41 41 39` xem có ra `Tang: 1, Giam: 1` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** số, **không có dòng ghi n**. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 1 lần, máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em quen tay đọc n ở dòng đầu như các bài khác, nhưng bài này số lượng ngày phải tự đếm từ chính dòng dữ liệu. Nếu em dùng `while` để duyệt các cặp ngày, hãy kiểm tra biến chỉ số có được tăng mỗi lượt và có dừng ở ngày cuối không. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em được đưa một tờ giấy ghi sẵn dãy số, không ai nói trước có bao nhiêu số: em tự đếm sau khi đọc. Đọc một dòng, tách ra rồi dùng `len` để biết có mấy ngày. Em thử chạy với `3 5 5 4 6` xem có in đủ 5 dòng ngay không?"
+ }
+]

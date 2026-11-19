@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử mong đợi **5**, thực tế **8**: kết quả đúng là `CHUA DAT (lech 3)`. Thử thêm **-4** và **4**: kết quả đúng là `CHUA DAT (lech 8)`. Chương trình của em có in đúng từng ký tự, kể cả dấu ngoặc và dấu cách không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **độ lệch**: khi kết quả thực tế lớn hơn mong đợi, phép trừ ra số âm, mà đề yêu cầu **trị tuyệt đối**. Chỗ thứ hai là định dạng: chữ `CHUA DAT`, một dấu cách, rồi `(lech d)` viết thường, ngoặc sát chữ. Dữ liệu chấm có cả số âm và số rất lớn. Em kiểm tra lại hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai bạn đứng ở tầng 3 và tầng 8: dù ai đứng trên, khoảng cách vẫn là 5 tầng, không ai cách nhau -5 tầng. Python có sẵn hàm cho việc này:\n```python\nprint(abs(3 - 8))   # in 5\n```\nEm thử áp dụng ý \"khoảng cách luôn không âm\" vào độ lệch của em xem sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có đúng **hai dòng**, mỗi dòng một số. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 2 lần, máy sẽ đứng chờ dòng không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc thừa dữ liệu: bài này chỉ cần đọc hai số rồi so sánh một lần, không cần vòng lặp. Nếu em có viết `while` để thử lại hoặc đọc tiếp, hãy kiểm tra xem điều kiện dừng có bao giờ đúng không. Em xem lại phần đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống người bán hàng chờ khách thứ ba trong khi hôm nay chỉ có hai khách: cửa hàng mãi không đóng. Em thử chạy chương trình với đúng hai dòng 5 và 8, xem nó có in ngay `CHUA DAT (lech 3)` rồi kết thúc không?"
+ }
+]

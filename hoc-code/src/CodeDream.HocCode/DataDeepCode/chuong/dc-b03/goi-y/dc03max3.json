@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với trường hợp **có hai số bằng nhau** nhé: `5`, `5`, `3` thì kết quả đúng là `5`; `8`, `8`, `2` thì là `8`; còn `3`, `7`, `7` thì là `7`. Chương trình của em có in đúng các trường hợp hoà điểm này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **dấu so sánh khi có điểm bằng nhau**. Nếu em chỉ chọn một bạn khi bạn đó lớn hơn hẳn cả hai bạn còn lại (dùng `>`), thì khi hai bạn cùng cao nhất sẽ không nhánh nào đúng và chương trình có thể in nhầm số nhỏ. Em xem lại các điều kiện của mình với bộ `5`, `5`, `3` nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Dấu `>` và `>=` chỉ khác nhau đúng ở trường hợp **bằng nhau**. Ví dụ bài khác: trẻ em cao **không quá** 120 cm được miễn vé; bạn cao đúng 120 cm vẫn được miễn, nên phải viết `if cao <= 120:` chứ không phải `if cao < 120:`. Em thử thay bộ `5`, `5`, `3` vào từng điều kiện của em, xem có nhánh nào đúng và nhánh đó in ra số mấy?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **ba dòng**, mỗi dòng một số. Em đếm xem chương trình gọi `input()` mấy lần? Nhiều hơn 3 lần thì máy sẽ đứng chờ dòng thứ tư mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em gọi `input()` thêm trong các nhánh `if`, ví dụ đọc lại điểm của bạn để so sánh, thay vì dùng lại biến đã đọc. Mỗi `input()` thừa là một lần máy đợi dòng không có. Em đã đọc đủ `a`, `b`, `c` **một lần ở đầu** rồi chỉ dùng lại các biến đó chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như trọng tài chỉ được báo ba điểm số; nếu trọng tài cứ đợi điểm của bạn thứ tư thì trận đấu không bao giờ kết thúc. Quy tắc: **số lần gọi `input()` bằng số dòng đề cho**. Em đếm lại và đảm bảo chương trình chỉ có đúng 3 lần gọi `input()` nhé?"
+ }
+]

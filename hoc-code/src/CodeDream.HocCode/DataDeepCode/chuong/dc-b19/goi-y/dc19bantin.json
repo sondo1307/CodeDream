@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `3`, `P`, `20 25 30`, `Q`, `22 25 28`. Đúng là bốn dòng `P: max=30, min=20, tb=25.0`, `Q: max=28, min=22, tb=25.0`, `Nong hon trung binh: bang nhau`, `So thang P nong hon Q: 1`. Bài của em có ra đúng từng ký tự không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ dễ sai. Thứ nhất là **định dạng**: `max=` và `min=` không có dấu cách quanh dấu bằng, `tb` có đúng 1 chữ số thập phân. Thứ hai là **trường hợp trung bình bằng nhau** phải in `bang nhau`. Thứ ba: chỉ đếm tháng thành phố thứ nhất **nóng hơn hẳn**, tháng bằng nhau không tính. Em kiểm tra lại cả ba nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: hai đội bóng đá cùng 5 trận, đội A ghi 12 bàn, đội B ghi 12 bàn thì không đội nào ghi nhiều hơn, phải nói là \"bằng nhau\". Khi đếm số trận A ghi nhiều hơn B, trận hoà 2–2 không được tính. Trong Python, `2 > 2` cho `False`, còn `2 >= 2` cho `True`. Em đã dùng đúng phép so sánh khi đếm chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có đúng **năm dòng**: n, tên thứ nhất, nhiệt độ thứ nhất, tên thứ hai, nhiệt độ thứ hai. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 5 lần, máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em gọi `input()` trong vòng lặp để đọc từng nhiệt độ, trong khi n số của mỗi thành phố nằm chung **một dòng**. Nếu dùng `while` để đếm số tháng nóng hơn, em kiểm tra xem biến chỉ số có được tăng mỗi lượt không. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như bản tin đọc tên thành phố rồi đọc luôn cả dãy nhiệt độ trên một dòng, em cũng chỉ cần một lần đọc cho mỗi dòng. Em thử chạy với ví dụ `6`, `HaNoi`, `17 19 22 26 30 31`, `HCM`, `27 28 29 30 29 28` xem có in đủ 4 dòng ngay không?"
+ }
+]

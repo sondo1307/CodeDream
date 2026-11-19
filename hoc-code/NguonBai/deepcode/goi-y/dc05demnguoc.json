@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chạy với n = **1**: kết quả đúng chỉ có hai dòng `1` rồi `Phong!`. Với n = **3** phải ra `3`, `2`, `1`, `Phong!`, mỗi thứ một dòng. Chương trình của em có in thừa số `0`, thiếu số `n` ở đầu hay in `Phong!` nhiều lần không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **điểm bắt đầu và điểm dừng** của vòng lặp: bắt đầu đúng từ n, dừng sau khi in 1, không in 0. Thêm nữa, `Phong!` phải in **một lần, sau khi** vòng lặp kết thúc, đúng từng chữ: chữ P hoa, không dấu, có dấu chấm than. Em kiểm tra lại điều kiện lặp và vị trí lệnh in `Phong!` nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: lớp trưởng điểm danh từ 1 đến 5. Nếu điều kiện là `i < 5` thì bạn số 5 bị bỏ sót, còn `i <= 5` thì đủ cả 5 bạn:\n```python\nwhile i <= 5:\n    i += 1\n```\nĐiều kiện được kiểm tra **trước** mỗi lần lặp. Em tự hỏi: với điều kiện của em, số cuối cùng được in ra là số mấy, có lỡ in cả số 0 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** chứa n. Em đếm xem chương trình gọi `input()` mấy lần, có lỡ đặt `input()` bên trong vòng lặp không? Vòng `while` của em có chắc chắn dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng `while`: nếu bên trong quên **giảm** biến đếm (hoặc lỡ tăng lên), điều kiện lặp mãi đúng và chương trình chạy không dừng. Em xem trong thân vòng lặp có dòng nào làm biến đếm nhỏ dần về 1 chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như đếm bậc cầu thang đi xuống: nếu em đứng yên một bậc mà cứ đếm thì không bao giờ tới đất. Mỗi vòng lặp phải bước xuống một bậc. Em thử thêm `print` tạm để xem biến đếm sau mỗi vòng, chạy với n = 3, nó có giảm dần không?"
+ }
+]

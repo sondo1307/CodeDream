@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với Toán `6`, Văn `4`, Anh `6`: kết quả đúng là `5.50`. Thử Toán `8`, Văn `7`, Anh `9`: phải ra `8.00`. Chương trình của em có ra đúng cả hai, và có in **đúng 2 chữ số** sau dấu chấm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ tự phép tính**: phép chia làm trước phép cộng, nên nếu không có dấu ngoặc thì chỉ điểm Anh bị chia 4 (ví dụ 8, 7, 9 sẽ ra `25.25`). Chỗ thứ hai là cách in: phải có đúng 2 chữ số thập phân, như `8.00` chứ không phải `8.0` hay `8`. Em kiểm tra lại dấu ngoặc và cách in xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Trong toán cũng như Python, **nhân chia làm trước, cộng trừ làm sau**; muốn cộng trước thì phải đặt ngoặc. Ví dụ chia đều tiền mua 2 món giá 10 và 20 cho 3 bạn, rồi in 2 chữ số thập phân:\n```python\nprint(f\"{(10 + 20) / 3:.2f}\")   # 10.00\n```\nNếu bỏ ngoặc thì chỉ 20 bị chia 3. Em xem công thức của em đã ngoặc đúng phần tổng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc ba số và tính một công thức, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu. Đề cho đúng 3 dòng; em đếm xem code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề cho **3 dòng**, mỗi dòng một điểm, theo thứ tự Toán, Văn, Anh. Chỗ đáng nghi nhất là gọi `input()` thừa, ví dụ đọc điểm Toán hai lần vì nó có hệ số 2, hoặc đọc thêm số môn. Khi đó chương trình đứng chờ dòng thứ 4 không có. Em xem code có đúng 3 lệnh `input()` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 quyển truyện, nhưng em lại đứng đợi quyển thứ 3 — em sẽ đợi mãi! Mỗi lần gọi `input()`, máy tính đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu ví dụ của đề, xem chương trình có in kết quả và kết thúc ngay không?"
+ }
+]

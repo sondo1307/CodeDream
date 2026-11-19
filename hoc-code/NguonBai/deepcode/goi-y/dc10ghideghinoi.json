@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chạy cả hai chế độ với dòng chữ `Mua sua`. Với `a` kết quả đúng là hai dòng `Dong cu` rồi `Mua sua`; với `w` kết quả chỉ có một dòng `Mua sua`. Chương trình của em có ra đúng cả hai trường hợp này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **bước tạo tệp ban đầu và dấu xuống dòng**. Chương trình phải tự ghi `Dong cu` kèm xuống dòng vào `memo.txt` trước; nếu quên xuống dòng thì khi ghi nối sẽ thành `Dong cuDong moi`. Ngoài ra em có in **toàn bộ nội dung tệp** sau khi ghi, chứ không chỉ in dòng mới không? Em xem lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy hình dung chế độ `w` như **lau sạch bảng** rồi mới viết, còn chế độ `a` như **viết tiếp xuống cuối trang vở**. Bài khác, ghi danh sách đi chợ: `open(\"cho.txt\", \"a\")` sẽ thêm món mới mà vẫn giữ các món cũ. Em thử nghĩ xem chế độ mở tệp trong chương trình của em đang lấy từ đâu, và sau khi ghi em có đọc lại cả tệp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào chỉ có **2 dòng**: chế độ và dòng chữ mới. Em đếm xem chương trình gọi `input()` mấy lần? Nhiều hơn 2 lần thì máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc lại tệp**: nếu em dùng `while` để đọc từng dòng mà điều kiện dừng không bao giờ đúng (ví dụ quên dừng khi đã hết tệp), chương trình sẽ lặp mãi. Bài này cũng không cần vòng lặp nào để nhập. Em xem lại xem có vòng lặp nào có thể không dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như đọc một tờ giấy ghi chú chỉ có hai dòng: đọc hết là xong, không cần đợi thêm. Em thử chạy với `w` và dòng `Mua sua`, xem chương trình có in `Mua sua` rồi kết thúc ngay không?"
+ }
+]

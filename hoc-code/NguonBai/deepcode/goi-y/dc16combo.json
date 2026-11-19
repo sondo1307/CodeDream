@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chuỗi **MHHH**: các phát trúng được 10, 20, 30 nên kết quả đúng là DIEM: 60 và COMBO CAO NHAT: 3. Thử thêm M: phải ra 0 và 0. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **chuỗi combo nằm ở cuối**: nếu em chỉ cập nhật combo cao nhất khi gặp M thì chuỗi trúng cuối cùng (không có M theo sau) bị bỏ sót, như HHMHHH. Chỗ thứ hai là phát trúng thứ k được 10 × k, chứ không phải mỗi phát 10 điểm; và gặp M phải đưa combo về 0. Em kiểm tra cả ba điểm nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đo nhiệt độ cao nhất trong tháng: nếu chỉ so với kỷ lục vào ngày mưa thì đợt nắng nóng cuối tháng (không có ngày mưa theo sau) sẽ bị bỏ sót. Cách an toàn là so ngay mỗi khi có số mới:\n```python\nif nhiet_do > cao_nhat:\n    cao_nhat = nhiet_do\n```\nEm xem chương trình của em so combo với kỷ lục vào lúc nào, rồi thử HHMHHH xem có ra COMBO CAO NHAT: 3 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào chỉ có **một dòng** là chuỗi H và M. Gọi `input()` cho từng phát bắn thì máy sẽ đứng chờ dòng không có. Em đếm xem chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từng phát bắn bằng `input()` trong vòng lặp, trong khi cả chuỗi H và M nằm trên một dòng; hoặc dùng `while` duyệt chuỗi mà quên tăng biến vị trí nên vòng lặp không bao giờ dừng. Em xem mỗi lần lặp có tiến sang ký tự tiếp theo không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống người ghi điểm cầm bảng kết quả: đọc từ trái sang phải một lượt, vừa đọc vừa cộng điểm. Em thử chạy với HHMHHHM xem có in ngay DIEM: 90 và COMBO CAO NHAT: 3 không?"
+ }
+]

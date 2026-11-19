@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **2 dòng** `An com` và `Di hoc` nhé. Kết quả đúng là `1. An com` rồi `2. Di hoc`. Chương trình của em có bắt đầu đếm từ **1** và có đúng dấu chấm ngay sau số, rồi một dấu cách trước nội dung không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **định dạng từng dòng in ra**: số thứ tự, dấu `.` dính liền ngay sau số, rồi một dấu cách. Nếu em in số và dấu chấm thành hai phần riêng của `print` thì sẽ ra `1 . An com`, máy chấm coi là sai. Số thứ tự bắt đầu từ `0` cũng là lỗi hay gặp. Em xem lại dòng `print` của mình nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới việc đánh số trang vở: trước khi viết, ta chưa có trang nào; mỗi lần sang trang mới thì số trang **tăng thêm 1**, nên trang đầu tiên là trang 1 chứ không phải trang 0. Biến đếm cũng vậy: nó phải được tăng đúng một lần cho mỗi dòng. Em thử tự đọc to kết quả chương trình của em với 2 dòng nhật ký xem số thứ tự có ra 1 rồi 2 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **1 dòng số n** và đúng **n dòng nhật ký**. Em đếm xem chương trình gọi `input()` tổng cộng bao nhiêu lần? Nếu nhiều hơn n + 1 lần thì máy sẽ đứng chờ dòng không có. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là gọi `input()` ở **phần đọc lại tệp**, hoặc vòng `for` nhập nhật ký chạy nhiều hơn n lần. Phần đọc lại chỉ được lấy dữ liệu từ tệp `nhatky.txt`, không đọc thêm từ bàn phím. Nếu em dùng `while` thì biến đếm có được tăng lên mỗi vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô giáo dặn chép đúng 3 câu vào vở rồi đọc lại: nếu em cứ ngồi chờ cô đọc câu thứ tư thì không bao giờ xong bài. Em thử chạy với n = 1 và một dòng `Choi co vua`, xem chương trình có in `1. Choi co vua` rồi kết thúc ngay không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `4 8 8 8 2`: kết quả đúng là `8 8 8`, vì các điểm có thể trùng nhau. Em thử thêm `9 10 2`: phải in `10 9 2`. Chương trình của em có ra đúng cả hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất có ba chỗ: **bỏ mất điểm trùng** (đề cho phép in `30 30 22`), **so sánh chuỗi thay vì số** (khi đó `9` bị coi là lớn hơn `10`), và **định dạng in** (phải là 3 số cách nhau một dấu cách, không có ngoặc vuông hay dấu phẩy). Em kiểm tra lại các điểm đã đổi sang số nguyên và thứ tự sắp xếp là **giảm dần** chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: xếp các thẻ ghi chiều cao, nếu coi là chữ thì `sorted([\"9\", \"10\", \"2\"])` cho `['10', '2', '9']` vì máy so từng ký tự từ trái sang; còn coi là số thì `sorted([9, 10, 2])` cho `[2, 9, 10]` đúng thứ tự lớn nhỏ. Em xem danh sách điểm của em đang chứa chữ hay số, và em lấy 3 điểm ở đầu nào của danh sách nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** đầu vào chứa toàn bộ điểm. Em đếm thử: chương trình của em gọi `input()` mấy lần? Gọi nhiều hơn 1 lần thì chương trình sẽ đứng chờ mãi. Em sửa lại cho chỉ đọc một dòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **vòng lặp tìm 3 điểm cao nhất**: nếu em dùng `while` để lấy lần lượt từng điểm lớn nhất, em có chắc mỗi vòng đều **bớt đi một phần tử** hoặc **tăng biến đếm** không? Nếu không, điều kiện dừng sẽ không bao giờ đúng. Ngoài ra, em có lỡ đọc từng điểm bằng nhiều `input()` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ đời thường: chọn 3 quả táo to nhất trong rổ, mỗi lần em **nhấc quả to nhất ra khỏi rổ** và đếm thêm một; nếu chỉ nhìn mà không nhấc ra, lần nào em cũng thấy cùng một quả và không bao giờ đếm đủ 3. Em thử in giá trị biến đếm trong vòng lặp để xem nó có tăng không nhé?"
+ }
+]

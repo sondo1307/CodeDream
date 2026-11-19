@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với 3 lượt `Hoa,9999`, `Hoa,10000`, `An,5`. Kết quả đúng là `An: ky luc 5, 1 luot` rồi `Hoa: ky luc 10000, 2 luot`. Chương trình của em có lấy đúng **điểm cao nhất** của Hoa và in tên theo thứ tự tăng dần không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **cập nhật kỷ lục**: nhiều bạn chỉ lưu điểm của lượt **cuối cùng**, hoặc so điểm khi vẫn còn là chuỗi, khiến `\"9999\"` bị coi là lớn hơn `\"10000\"`. Ngoài ra số lượt phải cộng dồn cho mỗi lần tên xuất hiện, và tên phải in theo thứ tự tăng dần, ví dụ `An` đứng trước `Anh`. Em kiểm tra lại các chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới sổ theo dõi chiều cao cả nhà: lần đầu đo ai thì ghi ngay số của người đó; những lần sau chỉ **sửa lại** khi lần này cao hơn số đã ghi, thấp hơn thì giữ nguyên. Còn số lần đo thì lần nào cũng phải cộng thêm 1, dù có sửa số hay không. Em thử dò bằng tay với `Hoa,9999`, `Hoa,10000`, `Hoa,0` xem chương trình của em có giữ được 10000 và đếm đủ 3 lượt không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **1 dòng n** và **n dòng** lượt chơi. Em đếm xem chương trình gọi `input()` bao nhiêu lần? Nhiều hơn n + 1 lần thì máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là gọi `input()` khi đang **đọc lại tệp `luot_choi.txt`**, hoặc vòng `while` nhập lượt chơi quên tăng biến đếm nên không bao giờ dừng. Dữ liệu chấm có tới 1000 lượt, nên vòng lặp cần dừng đúng lúc. Em xem lại các vòng lặp của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như trọng tài ghi đúng 1000 lượt chơi vào sổ rồi mới tổng kết: nếu cứ đợi lượt thứ 1001 thì không bao giờ công bố kết quả. Em thử chạy với n = 1 và dòng `Mai,7`, xem chương trình có in `Mai: ky luc 7, 1 luot` rồi kết thúc ngay không?"
+ }
+]

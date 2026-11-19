@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với 2 dòng `Hung mua vat pham`, `Thanh len cap 7` và từ khóa `an`. Kết quả đúng là `Dong 2: Thanh len cap 7` rồi `Tim thay 1 dong`, vì `an` nằm bên trong `Thanh`. Còn khi không có dòng nào khớp thì chỉ in `Khong tim thay`. Chương trình của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **không phân biệt hoa thường**: phải đổi cả dòng nhật ký **lẫn** từ khóa về cùng một kiểu trước khi so, nhưng khi in vẫn giữ nguyên nội dung gốc của dòng. Số thứ tự là **vị trí dòng trong tệp**, không phải số dòng đã tìm thấy. Từ khóa có thể gồm nhiều từ như `mua do`, nên không được tách thành từng từ. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới việc tìm tên bạn trong danh sách lớp viết lộn xộn chữ hoa chữ thường: ta đọc tất cả như chữ thường để so, nhưng vẫn chép lại đúng như bản gốc. Bài khác: `if \"meo\" in cau.lower():` rồi `print(cau)`. Em thử chạy với từ khóa `BINH` và dòng `binh thoat game`, xem chương trình có tìm thấy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **1 dòng n**, **n dòng nhật ký**, rồi **1 dòng từ khóa**. Em đếm xem chương trình gọi `input()` tổng cộng bao nhiêu lần? Phải đúng n + 2 lần; nhiều hơn thì máy sẽ đứng chờ. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từ khóa **bên trong vòng lặp** (mỗi dòng nhật ký lại gọi `input()` thêm một lần), hoặc vòng `while` nhập nhật ký quên tăng biến đếm. Từ khóa chỉ cần đọc **một lần**, sau khi đã nhập xong n dòng. Em xem lại vị trí lệnh đọc từ khóa nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em hỏi thủ thư tìm một cuốn sách: em chỉ nói tên sách một lần, thủ thư dò hết các kệ rồi trả lời. Nếu thủ thư hỏi lại tên sách ở mỗi kệ thì chẳng bao giờ xong. Em thử chạy với n = 1, dòng `Mai thang tran` và từ khóa `mai`, xem chương trình có in kết quả rồi kết thúc ngay không?"
+ }
+]

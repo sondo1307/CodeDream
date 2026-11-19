@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử k = 1, d = 5 với 4 lần gọi ở frame 0, 3, 4, 5: kết quả đúng là Phat: 2 và Bi bo: 2, vì frame 5 kênh đã rảnh lại. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thời điểm kênh rảnh**: hiệu ứng bắt đầu ở frame t thì kênh rảnh **đúng từ frame t + d**, nên so sánh `<` hay `<=` rất đáng nghi. Chỗ thứ hai: hiệu ứng bị bỏ qua **không chiếm kênh**. Dữ liệu chấm còn có nhiều lần gọi cùng một frame và trường hợp d = 1. Em kiểm tra từng điểm nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phòng máy có 3 máy, mỗi bạn dùng đúng 2 tiết. Bạn bắt đầu ở tiết 2 thì máy đó rảnh lại **từ tiết 4**: bạn khác đến đúng tiết 4 là có máy. Bạn đến mà hết máy thì ra về, không giữ chỗ máy nào. Em kiểm tra xem chương trình có nhớ riêng mỗi kênh \"rảnh từ frame nào\" không, và hiệu ứng bị bỏ qua có làm thay đổi kênh nào không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có dòng k d, dòng n, rồi **n dòng**, mỗi dòng một frame. Hai số k và d nằm chung một dòng, nên đọc chúng bằng hai `input()` riêng là sai. Em đếm xem chương trình của em gọi `input()` đúng 2 + n lần chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là k và d nằm **chung một dòng** mà em lại đọc bằng hai `input()`, hoặc vòng lặp đọc frame chạy nhiều hơn n lần. Nếu dùng `while` tìm kênh rảnh, kiểm tra chỉ số kênh có tăng và vòng có dừng sau k kênh không. Mô phỏng **từng frame** đến 10^6 cũng có thể quá chậm. Em xem lại các chỗ đó nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống bảo vệ trông bãi xe: không cần nhìn bãi từng giây, chỉ cần xem xét lúc có xe đến, so giờ đến với giờ các chỗ trống trở lại. Em thử chạy với ví dụ trong đề (2 3, sáu lần gọi) xem có in ngay Phat: 4 và Bi bo: 2 không?"
+ }
+]

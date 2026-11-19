@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dữ liệu `600 100 0 6` với nhật ký `---` nhé: thanh trượt đứng yên ở mép trên suốt 3 khung, nên kết quả đúng là `Vi tri cuoi: 0` và `So khung cham bien: 3`. Chương trình của em có đếm cả những khung **không giữ phím** mà vẫn đang chạm mép không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thời điểm giới hạn và đếm**. Phải kẹp vị trí vào khoảng từ `0` đến `H - h` **ngay sau mỗi khung**, rồi kiểm tra chạm mép trong cùng khung đó, kể cả khung có ký tự `-`. Nếu chỉ kẹp một lần ở cuối, ví dụ thứ hai của đề sẽ ra 10 thay vì `18`. Em xem lại thứ tự các bước trong mỗi khung chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ đến chiếc thang máy tòa nhà 10 tầng: bấm lên quá tầng 10 thì nó dừng ở tầng 10, và mỗi lần xem thử thang đang ở tầng nào em phải kiểm tra **ngay lúc đó**. Ví dụ `tang = min(10, tang + 3)` rồi `if tang == 10: dem += 1`. Em đã làm việc giới hạn và đếm mỗi khung một lần, cho cả hai mép, chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **hai dòng**: dòng số và dòng nhật ký. Em đếm xem chương trình gọi `input()` mấy lần, và có `input()` nào nằm **bên trong vòng lặp** không? Vòng lặp của em có chắc dừng sau khi đi hết nhật ký không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từng phím bằng `input()` trong vòng lặp, trong khi cả nhật ký nằm trên **một dòng** duy nhất; khi đó máy đứng chờ dòng thứ ba. Nếu em dùng `while` với biến đếm vị trí ký tự, hãy chắc rằng biến đó **được tăng ở mọi nhánh**, kể cả khi gặp `-`. Em kiểm tra lại hai chỗ này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như đọc một câu viết sẵn trên bảng: em đọc lần lượt từng chữ trên câu đó, chứ không đợi ai viết thêm dòng mới. Em hãy đọc nhật ký **một lần** vào một biến, rồi duyệt từng ký tự của biến đó bằng `for`, sau đó thử lại với nhật ký `WWWSSS` nhé?"
+ }
+]

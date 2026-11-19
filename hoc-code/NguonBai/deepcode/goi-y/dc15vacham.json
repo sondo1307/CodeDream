@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử hai khung xếp hình chữ thập: A là `0 0 100 10`, B là `40 -50 10 200`. Không góc nào của khung này nằm trong khung kia, nhưng chúng vẫn chồng lên nhau nên kết quả đúng là `VA CHAM`. Còn `0 0 10 10` và `0 10 10 10` chỉ chạm mép nên là `KHONG VA CHAM`. Bài của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: **chạm mép không tính** là va chạm, nên phép so sánh ở mép phải dùng dấu chặt (`<` chứ không phải `<=`). Thứ hai, cách kiểm tra \"có góc nào của B nằm trong A không\" sẽ **bỏ sót** trường hợp chữ thập và trường hợp khung này nằm gọn trong khung kia. Em nghĩ xem điều kiện của em có bị một trong hai lỗi đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: hai bạn đặt lịch dùng phòng, bạn An từ 8 đến 10 giờ, bạn Bình từ 9 đến 11 giờ. Hai lịch **trùng nhau** khi mỗi lịch bắt đầu trước lúc lịch kia kết thúc: 8 < 11 và 9 < 10. Nếu An dùng 8–10 và Bình dùng 10–12 thì chỉ nối tiếp, không trùng. Hai khung chữ nhật va chạm khi chúng \"trùng lịch\" theo **cả trục ngang lẫn trục dọc**. Em thử áp dụng ý này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **hai dòng**, mỗi dòng bốn số. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 2 lần, máy sẽ đứng chờ dòng không có. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em đọc từng số bằng một `input()` riêng (8 lần), trong khi bốn số của mỗi khung nằm chung **một dòng**. Nếu em viết hàm kiểm tra va chạm, cũng xem trong hàm có lỡ gọi `input()` thêm không. Em đã đọc mỗi khung bằng **một** `input()` rồi tách ra chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em nhận đúng hai phiếu, mỗi phiếu ghi bốn số. Nếu em cứ chờ phiếu thứ ba thì sẽ chờ mãi. Mỗi `input()` là một dòng. Em đếm lại số lần gọi `input()` trong cả bài, kể cả trong hàm, và sửa cho bằng đúng 2 nhé?"
+ }
+]

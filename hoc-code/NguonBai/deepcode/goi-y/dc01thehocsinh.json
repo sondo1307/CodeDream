@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập `Ha`, `8B`, `Sinh hoc` rồi so từng dòng với mẫu: dòng đầu và dòng cuối có **đúng 20** dấu `=` chưa, hay 19, hay 21? Các dòng `Ten: Ha`, `Lop: 8B`, `Mon yeu thich: Sinh hoc` có dấu cách sau dấu `:` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là các phần em tự gõ: **số dấu `=`** phải đúng 20; nhãn `THE HOC SINH`, `Ten:`, `Lop:`, `Mon yeu thich:` phải **không dấu**, đúng chữ hoa/thường; sau dấu `:` có một dấu cách rồi mới đến thông tin. Môn học có thể gồm nhiều chữ như `Tin hoc va Toan`. Em so lại từng ký tự với mẫu nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: in một đường kẻ 10 dấu gạch cho hoá đơn. Gõ liền một dãy dài rất dễ thừa thiếu, nên em đếm theo **nhóm 5**:\n```python\nprint(\"----------\")  # 10 dấu gạch = 2 nhóm 5\n```\nChuỗi trong ngoặc kép được in ra nguyên văn từng ký tự. Em thử đếm lại dòng dấu `=` của em theo nhóm 5 xem có đủ 4 nhóm không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho đúng **3 dòng**: tên, lớp, môn học. Nếu gọi `input()` nhiều hơn 3 lần, máy sẽ đứng chờ dòng không có. Em đếm xem chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **đọc thừa dòng**: các dòng `====================` và `THE HOC SINH` là em tự in ra, không có trong đầu vào, nên không cần `input()` cho chúng. Gọi thêm `input()` bên trong `print` cũng làm máy đứng chờ. Em xem lại có đúng 3 chữ `input` chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ đời thường: làm thẻ thư viện, thủ thư chỉ hỏi em 3 điều: tên, lớp, môn thích; tiêu đề và đường viền trên thẻ là in sẵn. Nếu thủ thư chờ em đọc cả tiêu đề thì sẽ chờ mãi. Em thử đếm số chữ `input(` trong chương trình, chắc chắn chỉ có đúng **3** lần nhé?"
+ }
+]
