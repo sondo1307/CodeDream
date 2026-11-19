@@ -102,8 +102,8 @@ else if (Auth.User is { } user)
 
     private sealed record NhomMenu(string Ten, string Icon, NavItem[] Items);
 
-    // Web học code (repo CodeDream-HocCode): thầy cô nhận và trả lời câu hỏi của học sinh. Đổi khi triển khai thật.
-    private const string LinkHocCode = "http://localhost:3100/thay-co/";
+    // Web học code DeepCode (nhánh deepcode của repo CodeDream-HocCode, cổng 4100): thầy cô nhận và trả lời câu hỏi của học sinh.
+    private const string LinkHocCode = "http://localhost:4100/thay-co/";
 
     // Nhóm chỉ còn một mục theo quyền sẽ hiện thẳng mục đó, không cần xổ.
     private static readonly NhomMenu[] Nhom_ =
