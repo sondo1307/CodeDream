@@ -8,6 +8,14 @@
             <div class="col-12">
                 <Input Label="Tên lớp *" @bind-Value="_ten" />
             </div>
+            <div class="col-12">
+                <Select Label="Khóa học *" @bind-Value="_khoaHocId">
+                    @foreach (var k in KhoaChon)
+                    {
+                        <option @key="k.Id" value="@k.Id">@k.Ten (@k.SoBuoi buổi)@(k.KichHoat == false ? " — đã ngừng" : "")</option>
+                    }
+                </Select>
+            </div>
             <div class="col-12 col-sm-6">
                 <Select Label="Giáo viên dạy" @bind-Value="_giaoVienId">
                     <option value="">— Chưa gán —</option>
@@ -132,7 +140,13 @@
     private List<CoSo> _coSos = [];
     // Giữ cơ sở hiện tại trong danh sách dù đã ngừng hoạt động.
     private IEnumerable<CoSo> CoSoChon => _coSos.Where(c => c.KichHoat == true || c.Id == Lop.CoSoId);
+    private List<KhoaHoc> _khoas = [];
+    // Khoá đang kích hoạt, cộng khoá hiện tại của lớp (kể cả đã ngừng / chưa tải được) để không mất lựa chọn.
+    private IEnumerable<KhoaHoc> KhoaChon => _khoas.Where(k => k.KichHoat != false || k.Id == Lop.KhoaHocId)
+        .Concat(_khoas.Any(k => k.Id == Lop.KhoaHocId) ? [] : [Lop.KhoaHoc ?? new KhoaHoc { Id = Lop.KhoaHocId, Ten = "Khoá hiện tại" }])
+        .OrderBy(k => SapXep.Chu(k.Ten));
     private string _ten = "";
+    private string _khoaHocId = "";
     private string _giaoVienId = "";
     private string _quanLyId = "";
     private string _troGiangId = "";
@@ -157,6 +171,7 @@
     protected override async Task OnInitializedAsync()
     {
         _ten = Lop.Ten;
+        _khoaHocId = Lop.KhoaHocId.ToString();
         _giaoVienId = Lop.GiaoVienId?.ToString() ?? "";
         _quanLyId = Lop.QuanLyId?.ToString() ?? "";
         _troGiangId = Lop.TroGiangId?.ToString() ?? "";
@@ -178,9 +193,10 @@
         _lich = Lop.Lich is { Count: > 0 }
             ? Lop.Lich.Select(k => new KhungLich { Thu = k.Thu, GioBatDau = k.GioBatDau, GioKetThuc = k.GioKetThuc }).ToList()
             : [new KhungLich { Thu = 1, GioBatDau = "18:00", GioKetThuc = "19:30" }];
-        await Task.WhenAll(TaiGv(), TaiQl(), TaiTg(), TaiCoSo());
+        await Task.WhenAll(TaiKhoa(), TaiGv(), TaiQl(), TaiTg(), TaiCoSo());
     }
 
+    private async Task TaiKhoa() => _khoas = await Api.DsHoacNull<KhoaHoc>("/khoa-hoc?kich_thuoc=200") ?? _khoas;
     private async Task TaiGv() => _gvs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=giao_vien") ?? _gvs;
     private async Task TaiQl() => _qls = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=quan_ly") ?? _qls;
 
@@ -197,6 +213,7 @@
             await Api.Put($"/lop-hoc/{Lop.Id}", new
             {
                 ten = _ten,
+                khoa_hoc_id = _khoaHocId,
                 giao_vien_id = _giaoVienId,
                 quan_ly_id = _quanLyId,
                 tro_giang_id = _troGiangId,

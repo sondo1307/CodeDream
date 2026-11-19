@@ -96,6 +96,8 @@ public class TaoLopHocInput
 public class CapNhatLopHocInput
 {
     public string? Ten { get; set; }
+    /// <summary>Đổi khoá của lớp; null = không đổi. Lớp luôn phải thuộc một khoá nên không nhận "".</summary>
+    public string? KhoaHocId { get; set; }
     public string? GiaoVienId { get; set; }
     public string? QuanLyId { get; set; }
     /// <summary>"" = bỏ gán; tương tự với CoSoId, LoaiGio.</summary>

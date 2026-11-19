@@ -13,7 +13,10 @@ public static class LocCot
     {
         var dsCot = cots.ToList();
         var dangLoc = dsCot.Where(c => !string.IsNullOrEmpty(loc.GetValueOrDefault(c.Key))).ToList();
-        var tim = SapXep.Chu(loc.GetValueOrDefault(KhoaTim) ?? "").Trim();
+        // Không gọi SapXep.Chu với chuỗi rỗng: nó trả "￿" (để ô trống xếp cuối), khiến ô tìm trống
+        // thành "tìm ￿" và chỉ giữ lại dòng có một cột trống.
+        var timGo = (loc.GetValueOrDefault(KhoaTim) ?? "").Trim();
+        var tim = timGo == "" ? "" : SapXep.Chu(timGo);
         return ds.Where(x => (tim == "" || dsCot.Any(c => SapXep.Chu(c.GiaTri(x) ?? "").Contains(tim))) && dangLoc.All(c =>
         {
             var v = loc[c.Key];
