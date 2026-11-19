@@ -59,8 +59,8 @@ public static class TichHopHocCodeEndpoints
         });
 
         // Học sinh (tài khoản vai trò hoc_sinh) đang học những lớp nào, ai dạy, được học chương nào trên web học code
-        // (muc_hoc_code: null = không giới hạn, danh sách = hợp các nhóm khoá của lớp đang học mở cho
-        // cộng nhóm mở thêm riêng cho học viên khi còn hạn).
+        // (muc_hoc_code: danh sách = hợp các nhóm khoá của lớp đang học mở cho, cộng nhóm mở thêm riêng còn hạn;
+        // chưa vào lớp nào = chỉ phần mở thêm (thường rỗng); null = không giới hạn khi có khoá tick đủ mọi nhóm).
         th.MapGet("/hoc-sinh/{id}", async (HttpContext c, AppDb db) =>
         {
             var userId = c.RouteId();

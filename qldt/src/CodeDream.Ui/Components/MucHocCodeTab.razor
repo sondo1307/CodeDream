@@ -38,7 +38,7 @@ else
     var soHvDoi = HvDoi().Count;
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
         <div class="text-secondary small me-auto">
-            Tick nhóm bài mà học sinh của khoá được học trên web học code. Tick đủ mọi nhóm là không giới hạn.
+            Tick nhóm bài mà học sinh của khoá được học trên web học code. Tick đủ mọi nhóm là không giới hạn. Học viên chưa vào lớp nào thì web học code trống (trừ phần mở thêm bên dưới).
             @if (!_sua) { <span class="ms-1">Bạn chỉ có quyền xem.</span> }
         </div>
         @if (_sua)
@@ -184,7 +184,7 @@ else
                                         @if (MoTheoKhoa(r, n) && !r.Chon.Contains(ten))
                                         {
                                             <input type="checkbox" class="form-check-input m-0 mq-theo-khoa" checked disabled
-                                                   title="@(r.Dl.Khoa.Count == 0 ? "Chưa học lớp nào nên không giới hạn" : "Đã mở theo khoá")"
+                                                   title="Đã mở theo khoá"
                                                    aria-label="@($"{r.Dl.HoTen} – {ten}: đã mở theo khoá")" />
                                         }
                                         else
@@ -357,12 +357,12 @@ else
     private static DateOnly HomNayVn() => DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7));
 
     /// <summary>
-    /// Nhóm đã mở theo khoá của các lớp học viên đang học (theo ô đang tick ở ma trận khoá, kể cả chưa lưu): chưa học lớp nào,
-    /// có khoá không giới hạn (hay khoá không còn) hoặc khoá có nhóm đó (dữ liệu cũ theo id chương: đủ mọi chương).
+    /// Nhóm đã mở theo khoá của các lớp học viên đang học (theo ô đang tick ở ma trận khoá, kể cả chưa lưu):
+    /// có khoá không giới hạn hoặc khoá có nhóm đó (dữ liệu cũ theo id chương: đủ mọi chương). Chưa học lớp nào thì không nhóm nào.
     /// </summary>
     private bool MoTheoKhoa(DongHv r, (string Ten, List<ChuongHocCode> Chuong) n)
     {
-        if (r.Dl.Khoa.Count == 0) return true;
+        // Chưa học lớp nào: không có nhóm nào mở theo khoá (web học code trống, chỉ có phần mở thêm).
         foreach (var kr in r.Dl.Khoa)
         {
             // Khoá đang hiện trên ma trận: theo ô đang tick (lưu cùng lúc với học viên nên phải khớp trạng thái sắp lưu).
@@ -372,7 +372,8 @@ else
                 continue;
             }
             var k = _dl?.Khoa.FirstOrDefault(x => x.Id == kr.Id);
-            if (k?.MucHocCode is null) return true;
+            if (k is null) continue; // khoá đã xoá: không mở gì
+            if (k.MucHocCode is null) return true;
             if (k.MucHocCode.Contains(n.Ten) || n.Chuong.All(c => k.MucHocCode.Contains(c.Id))) return true;
         }
         return false;
