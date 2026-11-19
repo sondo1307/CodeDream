@@ -74,18 +74,40 @@ public class QuyenMucTests
     {
         var (q, qldt, gio) = Tao(["newbie-c1"]);
         await q.MucDuocHocAsync(An);
-        qldt.HocSinh.Remove(HsAn); // QldtGia ném QldtException
+        qldt.LoiTam = 502; // QLĐT lỗi tạm thời
         gio.Them(TimeSpan.FromMinutes(5));
         var muc = await q.MucDuocHocAsync(An);
         Assert.True(muc!.SetEquals(["newbie-c1"]));
     }
 
     [Fact]
-    public async Task QldtLoi_ChuaCoKetQuaCu_ChoHocHet()
+    public async Task TaiKhoanChuaGanHocVien_404_KhongMoBaiNao()
     {
         var (q, qldt, _) = Tao(["newbie-c1"]);
-        qldt.HocSinh.Remove(HsAn);
-        Assert.Null(await q.MucDuocHocAsync(An));
+        qldt.HocSinh.Remove(HsAn); // QLĐT trả 404: tài khoản chưa gắn hồ sơ học viên
+        var muc = await q.MucDuocHocAsync(An);
+        Assert.NotNull(muc);
+        Assert.Empty(muc!);
+        Assert.False(QuyenMuc.DuocHoc(muc, "newbie-c1"));
+    }
+
+    [Fact]
+    public async Task QldtLoiTam_ChuaCoKetQuaCu_BaoChuaTaiDuoc_KhongGhiNho()
+    {
+        var (q, qldt, _) = Tao(["newbie-c1"]);
+        qldt.LoiTam = 502;
+        await Assert.ThrowsAsync<ChuaTaiDuocQuyenException>(() => q.MucDuocHocAsync(An));
+        qldt.LoiTam = null; // QLĐT chạy lại: hỏi lại ngay, không bị khoá 60 giây
+        Assert.True((await q.MucDuocHocAsync(An))!.SetEquals(["newbie-c1"]));
+    }
+
+    [Fact]
+    public async Task HocVienChuaVaoLop_DanhSachRong_KhongThayChuongNao()
+    {
+        var (q, _, _) = Tao([]); // QLĐT trả muc_hoc_code = [] cho học viên chưa vào lớp nào
+        var muc = await q.MucDuocHocAsync(An);
+        Assert.False(QuyenMuc.DuocHoc(muc, "newbie-c1"));
+        Assert.True(QuyenMuc.DuocHoc(muc, null)); // bài làm quen (không thuộc chương) vẫn mở
     }
 
     [Fact]

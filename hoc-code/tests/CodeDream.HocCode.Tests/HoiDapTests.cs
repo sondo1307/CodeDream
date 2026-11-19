@@ -18,9 +18,12 @@ sealed class QldtGia : IQldtClient
     public Task<DangNhapQldt> DangNhapAsync(string taiKhoan, string matKhau, CancellationToken ct = default) => throw new NotSupportedException();
     /// <summary>Số lần gọi HocSinhAsync (kiểm tra bộ nhớ đệm quyền học).</summary>
     public int SoLanHoiHocSinh { get; private set; }
+    /// <summary>Đặt mã lỗi (vd 502) để giả QLĐT đang lỗi tạm thời.</summary>
+    public int? LoiTam { get; set; }
     public Task<HocSinhQldt> HocSinhAsync(Guid userId, CancellationToken ct = default)
     {
         SoLanHoiHocSinh++;
+        if (LoiTam is { } ma) throw new QldtException("QLĐT lỗi", ma);
         return HocSinh.TryGetValue(userId, out var h) ? Task.FromResult(h) : throw new QldtException("không có", 404);
     }
     public Task<List<LopQldt>> LopCuaNguoiDayAsync(Guid userId, bool boQuaBoNho = false, CancellationToken ct = default) =>
