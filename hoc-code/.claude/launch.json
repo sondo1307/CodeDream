@@ -59,6 +59,38 @@
         "cd '/Users/codedream/Documents/Kinhd Doanh CodeDream - AI tư vấn tuyển sinh/src/CodeDream.TuyenSinh' && exec dotnet run"
       ],
       "port": 3200
+    },
+    {
+      "name": "hoc-code-deepcode",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "/Users/codedream/Documents/DeepCode-HocCode/src/CodeDream.HocCode",
+        "--no-launch-profile",
+        "--",
+        "--environment",
+        "DeepCode"
+      ],
+      "port": 4100
+    },
+    {
+      "name": "qldt-api-deepcode",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd '/Users/codedream/Documents/DeepCode-QLDT' && exec dotnet run --project src/CodeDream.Api --no-launch-profile"
+      ],
+      "port": 4080
+    },
+    {
+      "name": "qldt-web-deepcode",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd '/Users/codedream/Documents/DeepCode-QLDT' && exec dotnet run --project src/CodeDream.Web"
+      ],
+      "port": 4000
     }
   ]
 }
