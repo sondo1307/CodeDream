@@ -1,0 +1,20 @@
+{
+ "id": "dc18vacham",
+ "tieuDe": "Va chạm hai hình chữ nhật",
+ "moTaNgan": "Trong game, mỗi nhân vật được bao bởi một hình chữ nhật.",
+ "nhomTuoi": "",
+ "deBai": "Trong game, mỗi nhân vật được bao bởi một hình chữ nhật. Hình chữ nhật có góc trên-trái (x, y), chiều rộng w và chiều cao h. Hai hình chữ nhật va chạm khi chúng chồng lên nhau một phần diện tích, tức là đồng thời: x1 < x2 + w2, x2 < x1 + w1, y1 < y2 + h2 và y2 < y1 + h1 (chỉ chạm sát mép thì không tính là va chạm, giống colliderect()). Hãy kiểm tra hai hình có va chạm không.\n\n### Đầu vào\nDòng 1: bốn số nguyên x1 y1 w1 h1 của hình thứ nhất.\n\nDòng 2: bốn số nguyên x2 y2 w2 h2 của hình thứ hai. (−1000 ≤ x, y ≤ 1000; 1 ≤ w, h ≤ 1000)\n\n### Đầu ra\nIn ra VA CHAM nếu hai hình va chạm, ngược lại in KHONG VA CHAM.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "0 0 50 50\n40 40 20 20\n",
+   "mongDoi": "VA CHAM\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 1,
+ "doKho": 1,
+ "maGoc": "DC18VACHAM",
+ "soSanh": "token"
+}

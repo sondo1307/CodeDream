@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chạy chương trình với **n = 1** xem: 1! bằng bao nhiêu? Rồi thử **n = 5**, tính tay 1 * 2 * 3 * 4 * 5 để so. Kết quả của em có đúng cả hai lần không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là **giá trị ban đầu** của biến tích: nếu bắt đầu bằng 0 thì nhân gì cũng ra 0. Em cũng kiểm tra vòng lặp có nhân **đến đúng n** chưa (không thiếu số n), và hàm có **trả về** (`return`) kết quả thay vì chỉ in ra bên trong không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tính tổng tiền tiết kiệm 5 ngày, mỗi ngày bỏ thêm tiền vào heo. Lúc đầu heo có **0 đồng** vì đang cộng. Còn khi nhân liên tiếp, giá trị ban đầu phải là số mà nhân vào không làm thay đổi gì. Đó là số nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với **n = 30**, vòng lặp của em chạy khoảng bao nhiêu lần? Chỉ khoảng 30 lần thì rất nhanh. Vậy chương trình chậm có phải vì đang **chờ nhập thêm**, hoặc có vòng lặp **không dừng** không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem bên trong hàm, nếu dùng `while`, biến đếm có **được tăng hoặc giảm** mỗi vòng chưa? Nếu em viết hàm tự gọi lại chính nó, em có trường hợp **dừng lại** (ví dụ khi n nhỏ) chưa? Em cũng xem có gọi `input()` thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ: đếm ngược từ 10 về 0 để phóng tên lửa. Mỗi lần em phải **giảm số đi 1**, và phải có lúc nói \"đến 0 thì dừng\". Thiếu một trong hai, việc đếm kéo dài mãi. Vòng lặp hoặc hàm của em có đủ cả hai điều này chưa?"
+ }
+]

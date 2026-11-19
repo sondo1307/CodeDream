@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 (chỉ một dấu sao) và n = 3, 5. Hình em in ra có đối xứng không? Số dấu cách ở đầu mỗi dòng và số dấu cách giữa hai dấu sao ở mỗi dòng có đúng không? Cuối dòng em có in thừa dấu cách không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là các dòng đặc biệt: dòng đầu, dòng cuối và dòng giữa của hình. Dòng đầu và dòng cuối chỉ có một dấu sao, còn các dòng khác có hai dấu sao với số dấu cách ở giữa tăng rồi giảm. Ngoài ra, n = 1 chỉ có một dòng. Em kiểm tra phần dấu cách đầu dòng, giữa dòng nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hình đối xứng có thể vẽ nửa trên rồi nửa dưới là bản phản chiếu. Ví dụ tam giác rỗng: dòng thứ i có (n - i) dấu cách đầu dòng, rồi dấu sao, rồi i dấu cách giữa. Khi vẽ hình thoi, hãy xem dòng i đối xứng với dòng nào ở nửa dưới. Em thử đếm tay số dấu cách mỗi dòng của n = 5 rồi tìm quy luật nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tối đa 100 nên hình chỉ có 100 dòng. Nếu chương trình chạy mãi, em kiểm tra các vòng lặp xem biến đếm có tăng không, hoặc điều kiện dừng có đúng không, hoặc có đọc thừa dữ liệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n nhỏ, chương trình rất nhanh, nên quá thời gian thường do vòng lặp lồng nhau không bao giờ dừng (quên tăng biến đếm, điều kiện sai). Em soát lại từng vòng lặp trong và ngoài xem biến nào thay đổi sau mỗi vòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với hai vòng lặp lồng nhau, vòng trong chạy hết trước khi vòng ngoài tăng. Ví dụ in bảng 3 x 4 dấu sao: vòng ngoài chạy 3 lần, mỗi lần vòng trong chạy 4 lần, nhưng nếu quên tăng biến của vòng trong thì mãi mãi không thoát. Em kiểm tra từng biến đếm trong chương trình của mình nhé?"
+ }
+]

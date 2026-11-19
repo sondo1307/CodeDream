@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tay với chuỗi `CoDe`: tạo được mấy từ CODE? Thử thêm `dream code` (có dấu cách): tạo được mấy CODE, mấy DREAM khi chữ `d` và `e` bị dùng chung?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là **chữ hoa/chữ thường** (phải coi như nhau) và **chữ dùng chung**: `d` và `e` có trong cả CODE và DREAM, nên sau khi tạo CODE phải bớt số chữ đã dùng. Em kiểm tra có đọc cả dòng (kể cả dấu cách) và trừ đúng số chữ chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ đếm chữ: chuỗi `Mississippi` sau khi đổi hết sang chữ thường có 4 chữ `s`, 4 chữ `i`, 2 chữ `p` và 1 chữ `m`. Chữ `M` hoa và `m` thường phải được đếm chung. Khi đã biết số lượng từng chữ, em chỉ cần làm việc trên những con số đó. Em thử đếm tay số chữ c, o, d, e, r, a, m trong ví dụ của đề, rồi so với số chương trình của em đếm được xem?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Nếu em tạo từng từ một rồi bỏ các chữ đã dùng, sau mỗi lần tạo, số chữ còn lại có **thật sự giảm** không? Nếu không giảm, chương trình sẽ tạo mãi không dừng. Em thử in số chữ còn lại sau mỗi lần tạo xem?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng ngờ là **vòng lặp tạo từ**: nếu điều kiện \"còn đủ chữ để tạo\" không bao giờ sai (ví dụ chỉ kiểm tra mà quên bớt chữ, hoặc bớt nhầm vào một biến khác), vòng lặp sẽ chạy mãi. Với chuỗi dài, đếm lại cả chuỗi sau mỗi lần tạo cũng khá tốn. Em kiểm tra phần này chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ kiểm kho: thay vì lấy từng món ra rồi đếm lại cả kho, người ta đếm mỗi loại **một lần**, ghi vào sổ, rồi chỉ cộng trừ trên sổ. Em thử đếm số lần xuất hiện của mỗi chữ một lần duy nhất, rồi tính trên các con số đó xem?"
+  }
+]

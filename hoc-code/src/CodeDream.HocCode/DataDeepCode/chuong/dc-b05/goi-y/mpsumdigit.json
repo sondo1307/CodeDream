@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự tính bằng tay với `n = 1000000000000000000` (số 1 và 18 số 0): tổng chữ số là bao nhiêu? Còn với `n = 7` chỉ có một chữ số thì sao? Chương trình của em có ra đúng hai kết quả đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **cách lấy từng chữ số**. Nếu em đổi sang số thực hoặc dùng phép chia `/` thay cho chia lấy nguyên `//`, số rất lớn có thể bị làm tròn sai. Còn nếu xử lý dạng chuỗi, em có cộng nhầm ký tự (chuỗi) thay vì **đổi từng ký tự sang số** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm tổng số kẹo trong 3 hộp ghi trên nhãn \"4\", \"2\", \"6\". Nhãn là chữ viết, phải đọc thành số 4, 2, 6 rồi mới cộng được 12; nếu ghép chữ lại thì thành \"426\", sai hoàn toàn. Em kiểm tra xem mỗi chữ số đã được đổi thành số trước khi cộng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số `n` có tới 19 chữ số nhưng chương trình chỉ cần làm vài chục bước. Nếu bị chạy quá thời gian, em kiểm tra xem: vòng lặp của em có chắc chắn **dừng lại** không? Hay chương trình đang gọi `input()` lần thứ hai để chờ một số không có?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là **điều kiện dừng của vòng lặp**. Nếu em tách chữ số bằng cách chia `n` cho 10 nhưng quên **gán lại** giá trị mới cho `n`, thì `n` không bao giờ nhỏ đi và vòng lặp chạy mãi. Em xem biến trong điều kiện có thật sự thay đổi sau mỗi vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Một vòng lặp `while` chỉ dừng khi điều kiện trở thành sai. Ví dụ đếm ngược pháo hoa từ 5: mỗi lần phải **giảm** số đi 1 rồi cất lại vào biến. Nếu chỉ tính 5 − 1 mà không lưu lại thì số vẫn là 5 và đếm mãi không xong. Em kiểm tra xem trong vòng lặp của em, biến dùng ở điều kiện có được cập nhật không?"
+ }
+]

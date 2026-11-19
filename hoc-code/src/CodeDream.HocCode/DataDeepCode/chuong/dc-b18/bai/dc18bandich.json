@@ -1,0 +1,20 @@
+{
+ "id": "dc18bandich",
+ "tieuDe": "Space Invader mini",
+ "moTaNgan": "Trên màn hình có n quái vật, quái thứ i (đánh số từ 1) là hình chữ nhật có góc trên-trái (x, y), rộng w, cao h.",
+ "nhomTuoi": "",
+ "deBai": "Trên màn hình có n quái vật, quái thứ i (đánh số từ 1) là hình chữ nhật có góc trên-trái (x, y), rộng w, cao h. Phi thuyền lần lượt bắn m viên đạn từ đáy màn hình, viên thứ j bay thẳng lên theo cột c_j. Viên đạn trúng quái vật còn sống đầu tiên trên đường bay, tức là quái thỏa x ≤ c_j < x + w và có mép dưới y + h lớn nhất (gần đáy nhất); nếu nhiều quái có cùng mép dưới, viên đạn trúng quái có số thứ tự nhỏ hơn. Quái bị trúng biến mất và người chơi được 10 điểm. Nếu không trúng quái nào, viên đạn bay mất.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo: mỗi dòng bốn số nguyên x y w h (0 ≤ x, y ≤ 1000; 1 ≤ w, h ≤ 200).\n\nDòng tiếp theo: số nguyên m (1 ≤ m ≤ 100). Dòng cuối: m số nguyên c_1 … c_m (0 ≤ c_j ≤ 1200).\n\n### Đầu ra\nVới mỗi viên đạn in một dòng: Trung quai i hoặc Truot. Dòng cuối in Diem: S.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "3\n100 50 40 40\n100 200 40 40\n300 100 50 30\n4\n120 120 320 10\n",
+   "mongDoi": "Trung quai 2\nTrung quai 1\nTrung quai 3\nTruot\nDiem: 30\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC18BANDICH",
+ "soSanh": "token"
+}

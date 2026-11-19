@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với bảng **1 × 1** (một ô duy nhất) và bảng có **các ô bằng nhau** như toàn số 5. Em đếm tay có bao nhiêu ô cực đại, kết quả chương trình có khớp? Ô \"lớn hơn hoặc bằng\" các ô xung quanh thì tính là cực đại, kể cả khi bằng."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ô ở **góc và biên** có ít ô lân cận hơn, nên khi so sánh em phải tránh đọc ra ngoài bảng. Em kiểm tra xem code có so với đủ **8 ô** chung cạnh hoặc chung đỉnh (không chỉ 4 ô), và dùng điều kiện lớn hơn hoặc **bằng** chưa? Ngoài ra giá trị có thể âm tới −10^9, đừng khởi tạo mốc so sánh quá nhỏ hay quá lớn."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: trò dò mìn, mỗi ô cần đếm số mìn ở **8 ô xung quanh**. Ô ở góc chỉ có 3 hàng xóm, ô ở biên có 5, ô bên trong có 8. Nếu không cẩn thận, chương trình sẽ đọc ra ngoài bảng và lấy phải giá trị rác. Hai cách thường dùng: bỏ qua hàng xóm nằm ngoài bảng, hoặc bao quanh bảng một viền giá trị 'không ảnh hưởng'. Em kiểm tra cách xử lý biên trong code của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "m, n tới 1000, tức 10^6 ô, mỗi ô so sánh với 8 ô xung quanh. Tổng khoảng bao nhiêu phép so sánh? Nếu với mỗi ô em còn duyệt thêm cả hàng và cột của nó, thì sao?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là với mỗi ô lại duyệt cả hàng, cả cột hoặc cả bảng để tìm ô lớn hơn, thành 10^6 × (m + n) hoặc 10^12 phép tính. Chỉ cần xét đúng 8 ô lân cận. Em kiểm tra xem vòng lặp trong của mình có chỉ chạy qua các hướng lân cận không? Việc đọc dữ liệu nhanh cũng quan trọng vì có 10^6 số."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: làm mờ một bức ảnh 1000 × 1000 điểm, mỗi điểm mới là trung bình của nó với 8 điểm kề. Mỗi điểm chỉ tốn một số phép tính cố định, nên tổng chỉ cỡ 9 × 10^6 phép, rất nhanh. Ngoài ra đọc 10^6 số bằng cách đọc cả đầu vào một lần sẽ nhanh hơn đọc từng số. Em kiểm tra code của em có làm việc gì ngoài vài phép tính cố định cho mỗi ô không?"
+ }
+]

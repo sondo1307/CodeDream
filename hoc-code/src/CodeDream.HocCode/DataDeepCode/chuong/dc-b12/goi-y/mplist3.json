@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `n = 3` và các số `-3`, `0`, `-4`: có bao nhiêu số chẵn, tổng số lẻ là bao nhiêu? Số `0` là chẵn hay lẻ? Còn nếu không có số lẻ nào thì em in tổng bằng mấy? Chương trình của em có ra giống không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ đáng ngờ là **cách kiểm tra chẵn lẻ với số âm và số 0**. Em kiểm tra \"lẻ\" bằng cách so số dư với 1 hay so với 0? Ở một số ngôn ngữ, số dư của số âm có thể là −1. Ngoài ra, em in đúng **thứ tự**: số lượng chẵn trước, tổng lẻ sau, cách nhau dấu cách chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: chia lớp 5 bạn thành nhóm \"đi xe buýt\" và \"đi bộ\". Mỗi bạn chỉ thuộc **một trong hai nhóm**, nên chỉ cần hỏi \"có đi xe buýt không?\", không có thì chắc chắn đi bộ. Với số nguyên cũng vậy: hỏi \"chia hết cho 2 không?\" là đủ. Em xem điều kiện của mình có bỏ sót số nào không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ xem: với `n` lớn nhất là 1000, chương trình của em làm bao nhiêu phép tính? Con số đó rất nhỏ với máy tính, vậy nếu bị chạy quá thời gian thì có thể chương trình đang **chờ nhập** thêm thứ gì đó không có. Em đếm thử: em gọi `input()` tổng cộng bao nhiêu lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Phần đáng ngờ nhất là **chỗ nhập dữ liệu và vòng lặp**: đề cho `n` ở dòng đầu, rồi **mỗi số nằm trên một dòng riêng**. Nếu vòng nhập chạy nhiều hơn `n` lần, chương trình sẽ đi tìm số không có. Nếu em dùng vòng `while`, biến đếm có tăng sau mỗi lần không, hay vòng lặp chạy mãi? Em xem lại số lần lặp đã đúng bằng `n` chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Mẹo hay: nhập đúng **bao nhiêu lần như đề nói**. Ví dụ bài điểm danh 3 bạn, mỗi dòng một tên: chương trình chỉ cần đọc đúng 3 dòng tên, không hơn không kém; nếu đòi đọc dòng thứ 4 thì máy sẽ đứng chờ mãi. Em thử đếm lại số `input()` của mình nhé?"
+  }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay dãy có hai giá trị cùng xuất hiện nhiều nhất, ví dụ 5 3 5 3 9. Em in ra giá trị nào, và đề yêu cầu in giá trị nào? Thử thêm n = 1 nữa nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **khi có nhiều giá trị cùng số lần xuất hiện nhiều nhất**: đề bắt in giá trị nhỏ nhất. Và đề hỏi giá trị đó, không phải số lần xuất hiện. Em kiểm tra phép so sánh khi cập nhật đáp án xem có chọn đúng giá trị khi bằng nhau chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: chọn bạn cao nhất lớp, nếu nhiều bạn cùng chiều cao thì chọn bạn có số thứ tự nhỏ nhất. Khi duyệt từ đầu danh sách, nếu cập nhật khi gặp chiều cao **lớn hơn hoặc bằng** thì ta giữ bạn cuối cùng; nếu chỉ cập nhật khi **lớn hơn hẳn** thì giữ bạn đầu tiên. Trong bài của em, em duyệt các giá trị theo thứ tự nào, và dùng dấu so sánh nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 2×10^5, nếu với mỗi phần tử em đếm lại bằng cách duyệt cả dãy thì tổng cộng khoảng bao nhiêu phép? Máy chạy được cỡ 10^8 phép mỗi giây."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Cách đếm \"mỗi phần tử duyệt lại cả dãy\" (hai vòng lặp lồng nhau) cho khoảng n² = 4×10^10 phép, quá chậm. Hoặc em đọc dữ liệu bằng cách chậm (từng dòng/từng số với hàm đọc thường). Em xem phần nào có thể là thủ phạm?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì đếm lại nhiều lần, ta chỉ cần **một lượt duyệt** và ghi vào bảng đếm theo giá trị. Ví dụ đếm số ngày mưa theo từng tháng: đọc từng ngày, cộng 1 vào ô của tháng đó, không bao giờ quay lại đọc lại từ đầu. Em có thể làm tương tự với giá trị trong khoảng 0 đến 10^6 không?"
+ }
+]

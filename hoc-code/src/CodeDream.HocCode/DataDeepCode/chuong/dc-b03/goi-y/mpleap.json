@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự kiểm tra năm 1900 và năm 2024: năm nào nhuận? Còn năm 2400 thì sao? Chương trình của em in 1 hay 0 cho mỗi năm?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là quy tắc năm nhuận có **ngoại lệ** với các năm tròn trăm (1700, 1800, 1900, 2000...): không phải năm tròn trăm nào cũng nhuận, cũng không phải năm nào cũng không nhuận. Nhiều bạn chỉ kiểm tra chia hết cho 4, hoặc ghép `and` / `or` sai chỗ. Em xem lại hai ví dụ 2000 và 1800 trong đề: điều kiện của em có phân biệt được chúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Quy tắc có \"ngoại lệ của ngoại lệ\" cần ghép điều kiện cẩn thận. Ví dụ: được đi chơi nếu là ngày nghỉ, nhưng không đi nếu trời mưa, trừ khi có ô. Nếu viết sai thứ tự `and`, `or` thì kết quả lẫn lộn; dùng dấu ngoặc giúp rõ ràng. Em thử thêm ngoặc vào điều kiện của em và kiểm tra lại?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** mà không có dữ liệu. Em đếm thử: đề cho đúng **1** số, còn code của em gọi `input()` mấy lần? Em có đọc nhiều hơn 1 số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho đúng 1 dòng chứa năm n. Nếu em gọi `input()` nhiều hơn số dòng có thật, hoặc đọc thêm một dòng \"cho chắc\", máy sẽ đứng chờ mãi đến khi hết giờ. Em xem lại từng lệnh `input()` khớp với dòng nào trong đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát cho em 2 tờ giấy, nhưng em cứ ngồi đợi tờ thứ 3 thì sẽ không bao giờ làm xong bài! Máy tính cũng vậy: mỗi `input()` là một lần **đợi một dòng mới**. Số lần đọc phải đúng bằng số dòng đề cho. Em thử chạy code với đúng dữ liệu mẫu, xem máy có in kết quả ngay không?"
+ }
+]

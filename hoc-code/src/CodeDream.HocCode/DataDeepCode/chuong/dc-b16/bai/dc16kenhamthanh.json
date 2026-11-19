@@ -1,0 +1,20 @@
+{
+ "id": "dc16kenhamthanh",
+ "tieuDe": "Bộ trộn âm có hạn",
+ "moTaNgan": "Mixer của Pygame chỉ có một số kênh nhất định để phát hiệu ứng cùng lúc.",
+ "nhomTuoi": "",
+ "deBai": "Mixer của Pygame chỉ có một số kênh nhất định để phát hiệu ứng cùng lúc. Giả sử mixer có k kênh và mỗi hiệu ứng kéo dài đúng d frame: hiệu ứng bắt đầu ở frame t sẽ chiếm kênh trong các frame t, t+1, …, t+d−1 và kênh rảnh trở lại từ frame t+d. Khi play() được gọi ở frame f, nếu còn ít nhất một kênh rảnh thì hiệu ứng được phát trên một kênh rảnh; nếu tất cả các kênh đều bận thì hiệu ứng bị bỏ qua. Cho thời điểm của các lần gọi play(), hãy đếm số hiệu ứng được phát và bị bỏ qua.\n\n### Đầu vào\nDòng 1: hai số nguyên k d (1 ≤ k ≤ 16, 1 ≤ d ≤ 1000).\n\nDòng 2: số nguyên n – số lần gọi play() (1 ≤ n ≤ 1000).\n\nn dòng tiếp theo: mỗi dòng một số nguyên f (0 ≤ f ≤ 10^6) là frame gọi play(), các số không giảm.\n\n### Đầu ra\nDòng 1: Phat: a. Dòng 2: Bi bo: b.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "2 3\n6\n0\n1\n2\n3\n4\n4\n",
+   "mongDoi": "Phat: 4\nBi bo: 2\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC16KENHAMTHANH",
+ "soSanh": "token"
+}

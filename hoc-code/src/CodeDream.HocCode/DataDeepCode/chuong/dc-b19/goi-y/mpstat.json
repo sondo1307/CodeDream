@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với danh sách chỉ có **một số** -4: tổng, trung bình, nhỏ nhất, lớn nhất là gì? Với danh sách 1 2 thì trung bình in ra thế nào? Chương trình của em có in đủ 4 giá trị trên **một dòng** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **trung bình cộng**: phải in đúng **2 chữ số sau dấu phẩy** (ví dụ 1.50 chứ không phải 1.5). Em cũng xem lại **thứ tự in** (tổng, trung bình, nhỏ nhất, lớn nhất) và giá trị ban đầu của biến nhỏ nhất/lớn nhất khi có số âm."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: 3 quả cam nặng 2, 3, 3 lạng, trung bình là 8 : 3 = 2.666..., làm tròn **2 chữ số** thành 2.67. Nếu em đặt \"lớn nhất ban đầu = 0\" mà cả dãy toàn số âm như -5 -2 thì kết quả sẽ sai. Em kiểm tra hai chỗ này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này danh sách chỉ nằm trên **một dòng**. Em thử nghĩ: nếu chương trình gọi `input()` nhiều lần trong khi dữ liệu chỉ có một hoặc hai dòng thì máy sẽ làm gì? Em đếm xem chương trình của em đọc bao nhiêu dòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**: nếu em đọc từng số bằng một `input()` riêng, hoặc dùng vòng lặp `while` chờ đến khi hết số, chương trình có thể đứng chờ mãi một dòng không bao giờ tới. Em xem lại vòng lặp đọc dữ liệu có điểm dừng rõ ràng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: cô giáo đọc một dãy điểm \"7 8 9\" trên **một dòng**. Em chỉ cần nghe một lần rồi tách ra từng số, thay vì đứng chờ cô đọc thêm dòng thứ hai, thứ ba. Trong Python, một dòng có thể đọc một lần rồi **tách theo dấu cách** để ra nhiều số. Em thử đọc cả dòng một lần xem sao?"
+ }
+]

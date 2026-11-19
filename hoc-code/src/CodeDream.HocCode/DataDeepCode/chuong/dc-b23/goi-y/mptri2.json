@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với 5, 7, 5: có hai cạnh bằng nhau không? Chương trình của em có nhận ra là tam giác cân không? Còn 6, 6, 6 thì em in ra 1 hay 2?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là kiểm tra **cân**: có ba cặp cạnh có thể bằng nhau (a với b, b với c, a với c). Nhiều bạn quên cặp a và c. Thứ hai là **thứ tự kiểm tra**: tam giác đều cũng có hai cạnh bằng nhau, nếu xét cân trước thì đều sẽ bị in nhầm thành 2. Em xem lại nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Khi một nhóm nằm trong nhóm khác, phải kiểm tra **nhóm hẹp hơn trước**. Ví dụ phân loại học sinh: \"được 10 điểm\" và \"được trên 8 điểm\". Bạn được 10 cũng trên 8! Nếu xét \"trên 8\" trước thì bạn được 10 bị xếp nhầm. Em thử nghĩ: trong bài này, loại nào hẹp hơn?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** mà không có dữ liệu. Em đếm thử: đề cho đúng **3** số, còn code của em gọi `input()` mấy lần? Em có đọc nhiều hơn 3 số không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho 3 dòng, mỗi dòng một cạnh. Nếu em gọi `input()` nhiều hơn số dòng có thật, hoặc đọc thêm một dòng \"cho chắc\", máy sẽ đứng chờ mãi đến khi hết giờ. Em xem lại từng lệnh `input()` khớp với dòng nào trong đề nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng cô giáo phát cho em 3 tờ giấy, nhưng em cứ ngồi đợi tờ thứ 4 thì sẽ không bao giờ làm xong bài! Máy tính cũng vậy: mỗi `input()` là một lần **đợi một dòng mới**. Số lần đọc phải đúng bằng số dòng đề cho. Em thử chạy code với đúng dữ liệu mẫu, xem máy có in kết quả ngay không?"
+  }
+]

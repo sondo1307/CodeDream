@@ -1,0 +1,20 @@
+{
+ "id": "dc13sukien",
+ "tieuDe": "Hàng đợi sự kiện",
+ "moTaNgan": "Hãy mô phỏng Game Loop của Pygame.",
+ "nhomTuoi": "",
+ "deBai": "Hãy mô phỏng Game Loop của Pygame. Game chạy qua N khung hình; mỗi khung hình có một dòng liệt kê các sự kiện trong hàng đợi (hoặc chữ NONE nếu không có sự kiện nào). Ở mỗi khung hình, chương trình xử lý hết các sự kiện của dòng đó theo thứ tự. Nếu gặp sự kiện QUIT hoặc ESC thì đặt running = False, nhưng vẫn xử lý nốt các sự kiện còn lại của khung hình đó (giống vòng for event thật). Hết khung hình, nếu running là False thì game dừng, không chạy các khung hình sau nữa.\n\n### Đầu vào\nDòng 1: số nguyên N (1 ≤ N ≤ 1000).\n\nN dòng tiếp theo: mỗi dòng là chữ NONE, hoặc một số tên sự kiện (viết HOA, như KEYDOWN, KEYUP, MOUSEMOTION, QUIT, ESC) cách nhau một dấu cách.\n\n### Đầu ra\nDòng 1: \"So khung hinh da chay: \" và số khung hình game đã chạy.\n\nDòng 2: \"So su kien da xu ly: \" và tổng số sự kiện đã xử lý (NONE không tính là sự kiện).\n\nDòng 3: \"Game da dong\" nếu game dừng vì QUIT/ESC, ngược lại \"Game van dang chay\".",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "5\nNONE\nKEYDOWN MOUSEMOTION\nMOUSEMOTION\nQUIT KEYDOWN\nNONE\n",
+   "mongDoi": "So khung hinh da chay: 4\nSo su kien da xu ly: 5\nGame da dong\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC13SUKIEN",
+ "soSanh": "token"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "dc11maytinhmini",
+ "tieuDe": "Máy tính mini",
+ "moTaNgan": "Hãy viết \"bộ não\" cho một máy tính mini.",
+ "nhomTuoi": "",
+ "deBai": "Hãy viết \"bộ não\" cho một máy tính mini. Mỗi dòng lệnh có dạng a op b (ba phần cách nhau bởi dấu cách), trong đó op là một trong + - * / // %. Máy tính phải xử lý mọi tình huống lỗi mà không bị dừng.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng là một lệnh.\n\n### Đầu ra\nVới mỗi lệnh, in một dòng theo thứ tự ưu tiên kiểm tra:\n\n- Không đúng 3 phần: \"Loi: sai dinh dang\".\n- a hoặc b không phải số nguyên: \"Loi: so khong hop le\".\n- op không thuộc danh sách: \"Loi: phep tinh khong ho tro\".\n- Chia cho 0 (với /, //, %): \"Loi: chia cho 0\".\n- Ngược lại in kết quả: phép / in đúng 2 chữ số thập phân; các phép còn lại in số nguyên.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "7\n12 + 30\n7 / 2\n9 // 0\nabc * 3\n5 ^ 2\n1 +\n-7 % 3\n",
+   "mongDoi": "42\n3.50\nLoi: chia cho 0\nLoi: so khong hop le\nLoi: phep tinh khong ho tro\nLoi: sai dinh dang\n2\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC11MAYTINHMINI",
+ "soSanh": "token"
+}

@@ -1,0 +1,24 @@
+{
+ "id": "dc22gameloop",
+ "tieuDe": "Mô phỏng vòng lặp game",
+ "moTaNgan": "Màn hình game có W cột, đánh số từ 1 đến W.",
+ "nhomTuoi": "",
+ "deBai": "Màn hình game có W cột, đánh số từ 1 đến W. Chiếc giỏ rộng 3 cột, tâm giỏ ở cột b (giỏ phủ các cột b − 1, b, b + 1); tâm giỏ luôn nằm trong đoạn từ 2 đến W − 1. Có n quả táo, quả thứ i rơi ở cột x_i và chạm đất ở khung hình t_i.\n\nGame chạy T khung hình, đánh số từ 1 đến T. Ở khung hình thứ k, chương trình làm đúng thứ tự của game loop:\n\n- Xử lý sự kiện: đọc phím thứ k: L thì tâm giỏ sang trái 1 cột, R sang phải 1 cột, S đứng yên (không vượt ra ngoài đoạn 2..W − 1).\n- Cập nhật: mọi quả táo có t_i = k chạm đất: nếu cột x_i nằm trong phạm vi giỏ thì hứng được, ngược lại là rơi mất.\n\nQuả táo có t_i > T thì chưa rơi xuống, không tính.\n\n### Đầu vào\nDòng 1: ba số nguyên W, b, n (3 ≤ W ≤ 100; 2 ≤ b ≤ W − 1; 0 ≤ n ≤ 100).\n\nn dòng tiếp theo: mỗi dòng hai số nguyên x_i, t_i (1 ≤ x_i ≤ W; 1 ≤ t_i ≤ 1000).\n\nDòng cuối: chuỗi phím độ dài T (1 ≤ T ≤ 1000), chỉ gồm L, R, S.\n\n### Đầu ra\nHai dòng: Hung duoc: a và Roi mat: m.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "10 5 4\n2 2\n8 4\n5 4\n9 9\nLLSRR\n",
+   "mongDoi": "Hung duoc: 2\nRoi mat: 1\n"
+  },
+  {
+   "dauVao": "5 3 3\n1 1\n5 3\n3 4\nLRRL\n",
+   "mongDoi": "Hung duoc: 3\nRoi mat: 0\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC22GAMELOOP",
+ "soSanh": "token"
+}

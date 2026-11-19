@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay với `a = 7`, `b = 2`, phép `/` nhé. Kết quả phải là bao nhiêu khi in 2 chữ số sau dấu phẩy? Còn `a = 2.5`, `b = -4`, phép `*` thì sao? Chương trình của em có in đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Mấy chỗ đáng nghi: em có **đổi chuỗi sang số thực** (không phải số nguyên) chưa? Phép chia có phải **chia thường** chứ không phải chia lấy nguyên `//` không? Và kết quả có **luôn in đủ 2 chữ số sau dấu chấm** không, kể cả khi ra số tròn như 5? Em kiểm tra từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "\"Lấy đến 2 chữ số thập phân\" nghĩa là luôn in đủ 2 chữ số, kể cả số 0 ở cuối. Ví dụ bài khác: giá táo 3 nghìn rưỡi phải in `3.50`, không phải `3.5`; giá tròn 8 nghìn phải in `8.00`. Trong Python có cách định dạng số để làm tròn 2 chữ số. Em thử xem cách in của em có giữ được số 0 ở cuối không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào của bài này chỉ có **ba dòng**: số `a`, số `b` và dấu phép tính. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần? Nếu số lần gọi nhiều hơn số dòng đề cho thì chương trình sẽ làm gì nhỉ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**. Bài này chỉ làm một phép tính nên không thể chạy lâu. Nếu quá giờ, có thể chương trình gọi `input()` nhiều hơn 3 lần, hoặc đọc lại dữ liệu trong từng nhánh `if`, nên máy đứng chờ mãi. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ một bài khác: đề cho 1 dòng ghi tên con vật, nhưng chương trình lại hỏi thêm `input()` để lấy tuổi con vật. Dòng thứ hai không có, nên máy đứng đợi mãi như người chờ xe buýt ở bến đã ngừng chạy. Quy tắc nhỏ: **số lần gọi `input()` phải bằng số dòng đề cho**. Em kiểm tra lại chương trình mình theo quy tắc này nhé?"
+ }
+]

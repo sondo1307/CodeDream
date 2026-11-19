@@ -1,0 +1,24 @@
+{
+ "id": "dc05doanso",
+ "tieuDe": "Đoán số có trọng tài",
+ "moTaNgan": "Hai bạn chơi đoán số: bạn trọng tài nghĩ một số bí mật s từ 1 đến 100, bạn kia đoán liên tục cho đến khi trúng.",
+ "nhomTuoi": "",
+ "deBai": "Hai bạn chơi đoán số: bạn trọng tài nghĩ một số bí mật s từ 1 đến 100, bạn kia đoán liên tục cho đến khi trúng. Với mỗi lần đoán g:\n\n- Nếu g nhỏ hơn 1 hoặc lớn hơn 100: in \"Khong hop le\" và lần này không được tính.\n- Nếu g nhỏ hơn s: in \"CAO HON\". Nếu g lớn hơn s: in \"THAP HON\".\n- Nếu g bằng s: in \"Chinh xac sau k lan!\" với k là số lần đoán hợp lệ (tính cả lần đúng), rồi kết thúc.\n\n### Đầu vào\nDòng 1: số bí mật s (1 ≤ s ≤ 100). Các dòng tiếp theo: mỗi dòng một số nguyên g (−1000 ≤ g ≤ 1000). Đảm bảo cuối cùng có một lần đoán đúng.\n\n### Đầu ra\nCác thông báo tương ứng với mỗi lần đoán, mỗi thông báo một dòng.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "37\n50\n25\n0\n37\n",
+   "mongDoi": "THAP HON\nCAO HON\nKhong hop le\nChinh xac sau 3 lan!\n"
+  },
+  {
+   "dauVao": "100\n100\n",
+   "mongDoi": "Chinh xac sau 1 lan!\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC05DOANSO",
+ "soSanh": "token"
+}

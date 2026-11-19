@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử các điểm sát mốc: 47, 48, 52, 53, 97, 100. Em tự tính theo luật, kết quả mong đợi là gì? Chương trình của em in ra gì cho từng giá trị đó?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là điều kiện 'trượt' (nhỏ hơn 48 thì giữ nguyên) và điều kiện 'khoảng cách tới mốc tiếp theo nhỏ hơn 3'. Hai điều kiện này phải xét đúng thứ tự, và 'nhỏ hơn 3' khác với 'nhỏ hơn hoặc bằng 3'. Em kiểm tra xem em xét điểm 48 và các điểm cách mốc đúng 3 như thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cách tìm mốc 5 tiếp theo: lấy số đó chia cho 5 lấy dư, rồi suy ra còn thiếu bao nhiêu để đến bội của 5. Ví dụ: số 38 chia 5 dư 3, vậy còn thiếu 2 để tới 40. Em thử với số 61 và 64 trong bài khác để thấy mốc nào gần. Nhớ thứ tự điều kiện: kiểm tra có trượt không trước khi làm tròn."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài chỉ cho một số điểm. Nếu chương trình chạy quá thời gian mà không in gì, em đếm xem code có bao nhiêu lệnh đọc dữ liệu? Có lệnh nào đang chờ một số mà đề không cho không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Khi chương trình \"đứng yên\" không in gì, thường là nó đang chờ nhập thêm dữ liệu. Em kiểm tra xem code chỉ đọc đúng một số n chưa, có lệnh đọc nào nằm thêm trong một nhánh if không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Máy chỉ chạy tiếp khi nhận đủ dữ liệu. Ví dụ bài khác: đề chỉ cho tuổi của một bạn, nhưng code gọi lệnh đọc hai lần thì lệnh thứ hai sẽ chờ mãi vì không còn dữ liệu. Bài này chỉ cần đọc một số rồi vài phép so sánh, tính toán. Em đếm số lệnh đọc trong code và so với đề nhé?"
+ }
+]

@@ -1,0 +1,24 @@
+{
+ "id": "cdkhbdtoanvapython_ktckb5",
+ "tieuDe": "Cuối khoá 2 (đề 1): Tìm kho báu",
+ "moTaNgan": "Cho một ma trận kích thước n × n gồm các số 0 và 1:",
+ "nhomTuoi": "",
+ "deBai": "Cho một ma trận kích thước n × n gồm các số 0 và 1:\n\n- Giá trị 1: ô có kho báu.\n- Giá trị 0: ô không có kho báu.\n\nNhập vào hai số x, y là chỉ số hàng và cột của một ô bất kì (hàng và cột được đánh số từ 1).\n\nHãy in ra:\n- Số lượng kho báu nằm trong lân cận của ô (x, y), tức là trong vùng 3 × 3 có tâm là ô (x, y): 8 ô xung quanh (kề cạnh hoặc kề góc) và cả chính ô (x, y).\n- Vị trí kho báu gần ô (x, y) nhất (nếu chính ô (x, y) có kho báu thì đó là vị trí gần nhất, khoảng cách 0). Khoảng cách giữa ô (x, y) và ô (i, j) được tính theo đường thẳng (khoảng cách Euclid): √((i − x)² + (j − y)²). Nếu có nhiều vị trí cùng gần nhất, in ra vị trí có chỉ số hàng nhỏ nhất, nếu vẫn bằng nhau thì chọn chỉ số cột nhỏ nhất.\n\nVí dụ: từ ô (1, 3), kho báu ở ô (2, 2) có khoảng cách √2, gần hơn kho báu ở ô (1, 1) có khoảng cách 2.\n\n### Đầu vào\n- Dòng đầu: số nguyên n.\n- n dòng tiếp theo: mỗi dòng gồm n số 0 hoặc 1, cách nhau bởi dấu cách.\n- Dòng cuối: hai số nguyên x và y (1 ≤ x, y ≤ n).\n\n### Đầu ra\n- Dòng 1: số lượng kho báu trong lân cận ô (x, y).\n- Dòng 2: hai số là hàng và cột của kho báu gần nhất, cách nhau bởi dấu cách.\n\n### Lưu ý\n- Ô (x, y) có thể có kho báu; khi đó nó cũng được tính vào số lượng kho báu lân cận và là kho báu gần nhất.\n- Dữ liệu đảm bảo ma trận có ít nhất một kho báu.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "6\n0  0  0  0  0  1 \n1  0  0  0  0  0\n0  0  0  0  0  0\n1  0  1  0  0  0\n0  0  0  1  0  0\n1  0  1  0  0  0\n5  2\n",
+   "mongDoi": "4\n4 1\n"
+  },
+  {
+   "dauVao": "6\n0  0  0  0  0  1 \n1  0  0  0  0  0\n0  0  0  0  0  0\n1  0  1  0  0  0\n0  0  0  1  0  0\n1  0  1  0  0  0\n2  3\n",
+   "mongDoi": "0\n2 1\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 11,
+ "doKho": 1,
+ "maGoc": "DC22LT5",
+ "soSanh": "token"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tự kiểm tra: chuỗi một ký tự `x` có đối xứng không? Chuỗi `abba` (độ dài chẵn) thì sao? Còn `Aa` — chữ hoa và chữ thường có được coi là giống nhau không? Chương trình của em trả lời gì cho từng chuỗi?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là **cách đọc chuỗi**: nếu em lỡ xóa hoặc giữ thừa dấu cách, ký tự xuống dòng, hay đổi chữ hoa/thường, chuỗi đem so sánh đã khác chuỗi gốc. Ngoài ra, nếu em so sánh từng cặp ký tự, em có so đúng ký tự đầu với **ký tự cuối** và dừng ở giữa chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Trong chuỗi, vị trí được đánh số **từ 0**. Ví dụ khác: từ `meo` có 3 ký tự, chữ cuối `o` nằm ở vị trí 2 chứ không phải 3, chữ thứ hai tính từ cuối ở vị trí 1. Ngoài ra, theo **bảng ASCII**, `A` (65) và `a` (97) là hai ký tự khác nhau. Em thử in ra các ký tự mà code em đang đem so với chuỗi `abcd` xem có bị lệch một vị trí không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Chuỗi có thể dài tới **1000** ký tự. Em thử ước lượng xem chương trình của em làm bao nhiêu phép tính với chuỗi dài nhất? Ngoài ra, em có gọi `input()` nhiều hơn một lần trong khi đề chỉ cho **một dòng** không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Phần đáng ngờ là **cách đọc dữ liệu**: đề chỉ có **một dòng**, nếu em gọi `input()` thêm lần nữa thì chương trình đứng chờ mãi. Ngoài ra, vòng lặp so sánh có biến đếm tăng lên sau mỗi lần không? Nếu quên tăng, vòng lặp sẽ không bao giờ dừng."
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Chuỗi chỉ dài tối đa 1000 ký tự nên dù so sánh hơi vụng máy vẫn chạy kịp; quá thời gian thường do vòng lặp **không dừng**. Ví dụ khác: em lên cầu thang 10 bậc với luật \"còn chưa tới bậc 10 thì bước tiếp\". Nếu quên **bước lên** thật, em đứng mãi ở bậc đầu. Em thử in ra giá trị các biến trong điều kiện vòng lặp ở mỗi vòng xem chúng có thay đổi không?"
+  }
+]

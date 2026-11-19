@@ -1,0 +1,5 @@
+hang = input().split()
+k = int(input())
+ten = input()
+hang.insert(k - 1, ten)
+print(*hang)

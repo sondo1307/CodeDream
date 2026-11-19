@@ -1,0 +1,5 @@
+colors = input().split()
+k = int(input())
+t = int(input())
+index = (t // k) % len(colors)
+print(colors[index])

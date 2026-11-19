@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử hai dòng MIAMI MI và MIAMI MI (thành phố có hai chữ đầu trùng mã tiểu bang của chính nó). Em nghĩ có bao nhiêu cặp đặc biệt? Chương trình in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ đáng ngờ: thành phố có hai chữ đầu trùng mã tiểu bang của chính nó thì phải bỏ; mỗi cặp (A, B) dễ bị đếm hai lần nếu xét cả A-B và B-A; và với n = 200000 số cặp có thể tới khoảng 10^10, vượt kiểu 32 bit. Em kiểm tra từng điểm nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi ghép các cặp đối ứng, đếm theo loại rồi nhân lên. Ví dụ có 3 bạn áo đỏ-nón xanh và 4 bạn áo xanh-nón đỏ thì ghép được 3 x 4 = 12 cặp, không cần xét từng đôi. Cẩn thận: khi đi qua cả hai loại, mỗi cặp loại sẽ bị tính hai lần. Em nghĩ cách tránh đó thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 200000, nếu em so sánh mọi cặp thành phố thì có khoảng bao nhiêu lần so sánh? Máy tính làm được khoảng bao nhiêu phép trong một giây?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau xét mọi cặp (i, j) cho khoảng 2x10^10 phép, quá chậm. Em xem code có đang làm vậy, hoặc mỗi lần lại tìm trong cả danh sách không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thay vì so từng cặp, hãy đếm số lần xuất hiện bằng bảng tra cứu (map, dictionary). Ví dụ bài khác: đếm số cặp bạn trùng ngày sinh trong trường: ghi \"12/5: 3 bạn\", \"7/9: 2 bạn\"... rồi tính số cặp trong từng nhóm, không cần so từng đôi. Mỗi lần tra bảng gần như tức thì. Em xem bài của mình có thể gom các thành phố thành nhóm để tra như vậy không?"
+ }
+]

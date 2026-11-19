@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy -5, 3, 3, -1 (có số âm và số trùng nhau). Dãy sắp xếp tăng dần là gì? Chương trình của em có in đủ cả hai số 3 và số âm đúng vị trí không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra: sắp xếp theo **giá trị số** chứ không phải theo ký tự (nếu coi số như chuỗi thì \"10\" đứng trước \"9\"), số âm phải đứng trước, và các số trùng nhau vẫn phải in đủ. Giá trị tới 10^9 vừa 32 bit nhưng em cũng cần đảm bảo in cách nhau một dấu cách và không dấu cách thừa."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "So sánh số khác với so sánh chuỗi. Ví dụ: với \"10\" và \"9\", số 10 lớn hơn 9 nhưng khi so sánh từng ký tự thì \"1\" nhỏ hơn \"9\" nên \"10\" đứng trước. Em kiểm tra xem dữ liệu của mình đã được chuyển thành số trước khi sắp xếp chưa. Ngôn ngữ nào cũng có hàm sắp xếp có sẵn."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em sắp xếp bằng cách so sánh từng cặp phần tử với hai vòng lặp lồng nhau (như sắp xếp nổi bọt, chọn, chèn) thì cần khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Các thuật toán sắp xếp đơn giản hai vòng lặp cần khoảng n² = 10^10 phép với n = 10^5, quá chậm. Em kiểm tra chương trình có đang tự cài đặt cách sắp xếp chậm không, và việc in từng số bằng một lệnh in riêng cũng có thể chậm."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Các ngôn ngữ đều có hàm sắp xếp có sẵn chạy trong khoảng n log n phép (như sort trong C++, sorted trong Python). Ví dụ: sắp xếp 10^5 số mất chưa tới 0,1 giây. Em thử dùng hàm có sẵn, rồi ghép kết quả thành một chuỗi in một lần cho nhanh."
+ }
+]

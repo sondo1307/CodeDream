@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với danh sách chỉ có **một số**, ví dụ 7: số đầu tiên và số cuối cùng là gì? Còn danh sách -3 10 -8 thì sao? Chương trình của em in đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **vị trí của phần tử cuối**: trong Python các vị trí bắt đầu từ 0, nên phần tử cuối không nằm ở vị trí bằng độ dài danh sách. Em cũng xem em đã **tách dòng thành các số** chưa, hay đang lấy từng kí tự?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một hàng có 4 bạn, đánh số từ 0 là 0, 1, 2, 3. Bạn cuối đứng ở số 3, không phải số 4. Python còn cho đếm ngược từ cuối bằng vị trí âm. Nếu em lấy kí tự thay vì số, \"12\" sẽ bị tách thành \"1\" và \"2\". Em kiểm tra lại xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này danh sách chỉ nằm trên **một dòng**. Em thử nghĩ: nếu chương trình gọi `input()` nhiều lần trong khi dữ liệu chỉ có một hoặc hai dòng thì máy sẽ làm gì? Em đếm xem chương trình của em đọc bao nhiêu dòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**: nếu em đọc từng số bằng một `input()` riêng, hoặc dùng vòng lặp `while` chờ đến khi hết số, chương trình có thể đứng chờ mãi một dòng không bao giờ tới. Em xem lại vòng lặp đọc dữ liệu có điểm dừng rõ ràng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: cô giáo đọc một dãy điểm \"7 8 9\" trên **một dòng**. Em chỉ cần nghe một lần rồi tách ra từng số, thay vì đứng chờ cô đọc thêm dòng thứ hai, thứ ba. Trong Python, một dòng có thể đọc một lần rồi **tách theo dấu cách** để ra nhiều số. Em thử đọc cả dòng một lần xem sao?"
+ }
+]

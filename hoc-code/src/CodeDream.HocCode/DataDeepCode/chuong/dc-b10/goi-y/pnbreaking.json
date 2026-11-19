@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dãy **mọi trận điểm bằng x** (không phá kỷ lục nào) và dãy **tăng dần liên tục**. Em đếm tay: kỷ lục thấp và cao được phá bao nhiêu lần? Một điểm bằng kỷ lục hiện tại có tính là phá không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy chú ý các điểm: (1) trận đầu là x (không nằm trong dãy), nó là mức cao nhất và thấp nhất ban đầu, (2) chỉ tính phá kỷ lục khi **vượt hẳn** (nhỏ hơn hẳn / lớn hơn hẳn), điểm bằng không tính, (3) kỷ lục phải được cập nhật sau mỗi lần phá. Em kiểm tra xem x được đọc ở **dòng cuối** và đã dùng làm mốc ban đầu chưa, và thứ tự in là thấp trước, cao sau?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ bài khác: theo dõi chiều cao của một cây qua các tháng, đếm số lần cây cao vượt hẳn mọi tháng trước. Mốc ban đầu là chiều cao lúc trồng; mỗi lần vượt hẳn thì mốc phải được **đổi thành giá trị mới**, nếu không những tháng sau sẽ bị so với mốc cũ và đếm thừa. Em kiểm tra code có đổi mốc đúng lúc và dùng đúng x làm mốc đầu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Với mỗi trận, em làm bao nhiêu phép tính? Nếu mỗi trận em duyệt lại tất cả các trận trước để tìm max và min, tổng khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm là, với mỗi trận, em lại duyệt lại tất cả các trận trước để tìm điểm cao nhất và thấp nhất: hai vòng lặp lồng nhau, cỡ n² = 10^10 phép. Em xem code có vòng lặp nào đang làm lại việc đã làm ở bước trước không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: theo dõi nhiệt độ cao nhất trong cả tuần: em không cần tìm lại mọi ngày trước, chỉ cần giữ giá trị lớn nhất đến hiện tại và so với nhiệt độ mới mỗi ngày. Chỉ một lượt duyệt, tổng n phép so sánh. Em áp dụng cách giữ hai giá trị này cho bài này nhé?"
+ }
+]

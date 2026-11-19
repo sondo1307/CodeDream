@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với danh sách chỉ có **một số** 42, hoặc danh sách 10 -3 250: đảo ngược ra gì? Chương trình của em có giữ nguyên từng số (không đảo cả chữ số như 250 thành 052) không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là đảo ngược **cả dòng chữ** thay vì đảo **thứ tự các số**: khi đó số -3 thành 3- và 250 thành 052. Em cũng xem lại **cách in**: các số cách nhau bởi dấu cách, không có dấu ngoặc vuông hay dấu phẩy."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: dòng chữ \"12 7\" có 4 kí tự nhưng chỉ có 2 số. Nếu làm việc với từng kí tự, số 12 sẽ bị coi là hai thứ \"1\" và \"2\". Chỉ khi **tách theo dấu cách**, em mới có đúng từng số trọn vẹn. Em thử in ra danh sách sau khi tách xem mỗi phần tử là cả một số hay chỉ một kí tự?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này danh sách chỉ nằm trên **một dòng**. Em thử nghĩ: nếu chương trình gọi `input()` nhiều lần trong khi dữ liệu chỉ có một hoặc hai dòng thì máy sẽ làm gì? Em đếm xem chương trình của em đọc bao nhiêu dòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**: nếu em đọc từng số bằng một `input()` riêng, hoặc dùng vòng lặp `while` chờ đến khi hết số, chương trình có thể đứng chờ mãi một dòng không bao giờ tới. Em xem lại vòng lặp đọc dữ liệu có điểm dừng rõ ràng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: cô giáo đọc một dãy điểm \"7 8 9\" trên **một dòng**. Em chỉ cần nghe một lần rồi tách ra từng số, thay vì đứng chờ cô đọc thêm dòng thứ hai, thứ ba. Trong Python, một dòng có thể đọc một lần rồi **tách theo dấu cách** để ra nhiều số. Em thử đọc cả dòng một lần xem sao?"
+ }
+]

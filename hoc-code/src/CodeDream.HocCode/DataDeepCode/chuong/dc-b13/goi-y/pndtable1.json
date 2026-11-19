@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **m = 1, n = 1** và **m = 1, n = 5**. Chương trình in ra mấy dòng, mỗi dòng mấy ký tự? Trong dòng đầu vào, ký tự ch và hai số được đọc đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy kiểm tra: mỗi dòng phải có đúng n ký tự **viết liền nhau** (không cách), và có đúng m dòng. Em xem code có in thêm dấu cách giữa các ký tự không, có in thừa hoặc thiếu một dòng, và có nhầm m với n không? Khi đọc dữ liệu, ký tự ch đọc như số hay như ký tự?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Việc **xuống dòng** đặt ở đâu quyết định hình dạng kết quả. Ví dụ khác: in các số 1 đến 5 trên cùng một dòng thì giữa các số không xuống dòng, chỉ xuống dòng một lần ở cuối; còn in mỗi số một dòng thì xuống dòng sau từng số. Ở bài của em, khi nào thì cần xuống dòng, và khi nào thì không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với m, n ≤ 100, chương trình chỉ làm khoảng 10^4 thao tác. Nếu quá thời gian, em kiểm tra xem hai vòng lặp lồng nhau dừng đúng khi biến đạt n và m chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chậm ở bài nhỏ này thường do vòng lặp quên tăng biến đếm hàng hoặc cột, hoặc dùng chung một biến cho hai vòng lặp lồng nhau nên bị đặt lại mãi. Em kiểm tra từng vòng lặp có biến riêng và có tăng không nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp không dừng khi biến đếm không bao giờ đạt điều kiện dừng. Ví dụ khác: đếm các ô của bàn cờ 8 × 8 bằng hai vòng lặp lồng nhau mà cả hai cùng dùng biến `i`: vòng trong chạy xong làm `i` đổi giá trị, vòng ngoài có thể quay lại mãi. Em kiểm tra mỗi vòng lặp của mình có biến riêng và biến đó có tăng tới điều kiện dừng không?"
+ }
+]

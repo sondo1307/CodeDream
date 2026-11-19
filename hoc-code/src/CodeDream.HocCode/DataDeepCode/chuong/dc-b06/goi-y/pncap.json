@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với chuỗi **abc XYZ 12!** và chuỗi có **dấu cách ở đầu/cuối**. Đề yêu cầu in số ký tự đã được biến đổi: ký tự nào thực sự bị đổi? Chương trình của em in ra gì ở dòng đầu tiên?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra hai điều: dòng đầu là **số ký tự đã được biến đổi** (chỉ các chữ thường mới bị đổi thành hoa; chữ hoa sẵn, số, dấu cách không tính) chứ không phải độ dài chuỗi. Và chuỗi có **dấu cách**, nếu em đọc bằng cách tách theo khoảng trắng thì mất phần sau. Em đã đọc cả dòng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một ký tự thuộc chữ thường nếu mã của nó nằm giữa 'a' và 'z'. Ví dụ: ở 'q' mã nằm trong đoạn đó nên đổi được, còn '7' hay ' ' thì không. Muốn đếm số ký tự thay đổi, em cần đếm các ký tự thỏa điều kiện này. Em nghĩ cách đọc cả dòng có khoảng trắng trong ngôn ngữ của em là gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với chuỗi dài tới 10^5, em thử đếm: chương trình xử lý mỗi ký tự bao nhiêu lần? Nếu mỗi lần đổi một ký tự em lại dựng lại cả chuỗi thì tổng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là việc **nối chuỗi từng ký tự** (nhiều ngôn ngữ mỗi lần nối lại sao chép cả chuỗi, tốn n^2 = 10^10) hoặc đọc từng ký tự chậm. Em kiểm tra xem code có đang nối chuỗi trong vòng lặp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi tạo chuỗi dài, thay vì nối từng ký tự vào chuỗi thì dùng cấu trúc xây dựng chuỗi chuyên dụng (như StringBuilder), hoặc dùng hàm có sẵn đổi cả chuỗi một lần. Ví dụ: đổi 'hello' thành hoa chỉ cần một lệnh làm cả chuỗi, mỗi ký tự được xử lý đúng một lần. Em tìm lệnh như vậy trong ngôn ngữ của em nhé."
+ }
+]

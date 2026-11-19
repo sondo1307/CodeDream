@@ -24,7 +24,7 @@ const [bai, dsBai, dsNgonNgu, dsChuong, tienDo] = await Promise.all([
   $("ba-cot").innerHTML = `<section class="bang"><div class="de-bai"><p>${escapeHtml(e.message)}</p><p><a href="/">← Về danh sách bài</a></p></div></section>`;
   return new Promise(() => { });
 });
-document.title = `${bai.tieuDe} · DCCD`;
+document.title = `${bai.tieuDe} · ${window.THUONG_HIEU?.ten ?? "DCCD"}`;
 
 // ---------- Chọn bài (bài đã hoàn thành có ✅, làm sai có ❌) ----------
 // Menu chọn của hệ điều hành không cho tô màu chữ trong <option>, nên dùng emoji có sẵn màu xanh/đỏ.

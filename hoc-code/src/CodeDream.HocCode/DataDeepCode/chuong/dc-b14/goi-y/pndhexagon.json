@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với n = 1 và n = 3: hình lục giác trông thế nào, mỗi dòng gồm bao nhiêu dấu cách rồi bao nhiêu dấu sao? Em đếm số dấu cách ở đầu dòng đầu tiên và giữa hai dấu sao của dòng giữa rồi so với in của code."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: số dấu cách ở đầu mỗi dòng, khoảng trống giữa hai dấu sao ở dòng thứ hai trở đi (tăng dần đến dòng giữa rồi giảm), dòng đầu và dòng cuối đủ n dấu sao liền, trường hợp n = 1. Em đếm kỹ từng dòng so với mẫu nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi in hình theo từng dòng, hãy tìm quy luật số dấu cách và số dấu sao theo số thứ tự dòng. Ví dụ tam giác cân rỗng cao 4 dòng: dòng i có 4 - i dấu cách, rồi dấu sao, khoảng trống tăng dần, rồi dấu sao. Em thử viết quy luật cho dòng i của lục giác này."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n ≤ 100, chương trình in hình rất nhanh. Nếu chạy mãi thì có thể vòng lặp in dòng hoặc cột không bao giờ dừng. Em kiểm tra biến chạy của các vòng lặp có được tăng, và điều kiện dừng có khớp n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Hai vòng lặp lồng nhau (dòng và cột) rất dễ sai: quên tăng biến chạy, dùng nhầm biến của vòng ngoài trong vòng trong, hoặc điều kiện dừng không bao giờ đạt. Em xem mỗi vòng lặp có biến riêng và có tiến tới điều kiện dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ in hình vuông n × n: vòng ngoài chạy theo dòng i, vòng trong chạy theo cột j, mỗi vòng có biến riêng, sau mỗi dòng xuống dòng. Nếu dùng chung biến i cho cả hai vòng thì có thể lặp mãi. Em thử viết ra giấy hai vòng lặp cho n = 3."
+ }
+]

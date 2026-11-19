@@ -1,0 +1,20 @@
+{
+ "id": "dc23bimat",
+ "tieuDe": "Quét thông tin bí mật",
+ "moTaNgan": "Trước khi push, nhóm muốn tự động quét mã nguồn để tìm những dòng có thể chứa thông tin bí mật.",
+ "nhomTuoi": "",
+ "deBai": "Trước khi push, nhóm muốn tự động quét mã nguồn để tìm những dòng có thể chứa thông tin bí mật. Một dòng bị coi là nguy hiểm nếu (không phân biệt hoa thường) nó chứa một trong các từ khóa password, token, api_key, mat_khau và có dấu = đứng sau vị trí xuất hiện đầu tiên của từ khóa đó.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100) – số dòng của tệp.\n\nn dòng tiếp theo: nội dung từng dòng của tệp (mỗi dòng có ít nhất một ký tự).\n\n### Đầu ra\nVới mỗi dòng nguy hiểm, in Dong k: CANH BAO (k đánh số từ 1), theo thứ tự tăng dần. Cuối cùng in Tong: c dong nguy hiem. Nếu không có dòng nào nguy hiểm, chỉ in AN TOAN.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "5\nimport os\nAPI_KEY = \"abc123\"\n# nho doi password truoc khi nop\ndiem = 10\nmat_khau=\"12345\"\n",
+   "mongDoi": "Dong 2: CANH BAO\nDong 5: CANH BAO\nTong: 2 dong nguy hiem\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC23BIMAT",
+ "soSanh": "token"
+}

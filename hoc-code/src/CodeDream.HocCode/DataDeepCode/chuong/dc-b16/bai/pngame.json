@@ -1,0 +1,24 @@
+{
+ "id": "pngame",
+ "tieuDe": "Game",
+ "moTaNgan": "Blue và Green cùng chơi một trò chơi có n màn chơi, các màn chơi được đánh số từ 1 tới n. Blue vì chơi game…",
+ "nhomTuoi": "",
+ "deBai": "Blue và Green cùng chơi một trò chơi có n màn chơi, các màn chơi được đánh số từ 1 tới n. Blue vì chơi game quá nhiều nên đã có thể thông thạo được p màn của trò chơi. Green cũng không kém cạnh khi thông thạo được q màn trong đó. Blue và Green sẽ hợp tác với nhau để phá đảo trò chơi này, một màn chơi chỉ có thể vượt qua nếu một trong hai người thông thạo nó. Bạn hãy kiểm tra xem liệu 2 đứa nghiện game này có phá đảo được trò chơi hay không.\n\n### Đầu vào\n\n- Dòng đầu chứa số nguyên dương n (1 ≤ n ≤ 10^6) là số lượng màn chơi;\n- Dòng thứ hai chứa số nguyên dương p (1 ≤ p ≤ n) là số lượng màn chơi mà Blue đã thông thạo, ngay sau đó là p số nguyên mô tả số hiệu của các màn chơi mà Blue đã thông thạo, mỗi số cách nhau bởi một dấu cách;\n- Dòng thứ ba chứa số nguyên dương q (1 ≤ q ≤ n) là số lượng màn chơi mà Green đã thông thạo, ngay sau đó là q số nguyên mô tả số hiệu của các màn chơi mà Green đã thông thạo, mỗi số cách nhau bởi một dấu cách.\n\n### Đầu ra\n\nIn ra **\"WIN\"** nếu Blue và Green thắng, ngược lại in **\"LOSE\"**.\n\n### Ghi chú\n\nỞ ví dụ 1: có tổng cộng 4 màn chơi, Blue thông thạo màn chơi 1, 2, 3. Green thông thạo màn chơi 2, 4. Vậy cả 4 màn chơi đều sẽ có người thông thạo.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "4\n3 1 2 3\n2 2 4\n",
+   "mongDoi": "WIN\n"
+  },
+  {
+   "dauVao": "4\n3 1 2 3\n2 1 3\n",
+   "mongDoi": "LOSE\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 10,
+ "doKho": 3,
+ "maGoc": "DC16LT4",
+ "soSanh": "token"
+}

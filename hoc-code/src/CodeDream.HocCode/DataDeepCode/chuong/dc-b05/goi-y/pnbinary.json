@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1, n = 8 và n lớn nhất 10^9 (kết quả nhị phân có tới 30 chữ số 0/1). Các chữ số có đúng thứ tự từ lớn đến nhỏ không? Với n lớn, nếu em ghép kết quả thành một số nguyên thập phân thì nó có vừa kiểu dữ liệu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Khi lấy các chữ số nhị phân bằng cách chia liên tiếp cho 2 thì chữ số được tìm ra đầu tiên lại là chữ số hàng đơn vị, tức là chữ số cuối cùng của kết quả. Nhiều bạn in ngay theo thứ tự tìm được nên bị ngược. Ngoài ra n = 1 phải ra '1'. Em kiểm tra thứ tự in ra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: xếp đĩa vào một chồng, đĩa đặt vào đầu tiên nằm dưới cùng và lấy ra sau cùng. Có những cách làm cho ra kết quả \"ngược thứ tự\" như vậy, nên em cần nghĩ: phần tìm ra trước phải đứng ở đâu khi in? Thêm một lưu ý: một số có 30 chữ số (dù chỉ gồm 0 và 1) vượt xa kiểu số nguyên 64 bit (khoảng 19 chữ số). Em kiểm tra cả hai điều nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n = 10^9 em cần khoảng bao nhiêu lần chia cho 2 để về 0? Nếu vòng lặp của em chạy quá nhiều lần hoặc không bao giờ dừng, em xem điều kiện dừng và biến n có được cập nhật sau mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ hay gây chạy mãi là vòng lặp có điều kiện luôn đúng (ví dụ điều kiện n lớn hơn hoặc bằng 0) hoặc quên cập nhật n sau mỗi lần chia. Em kiểm tra xem n có giảm dần về 0 và vòng lặp có dừng khi n bằng 0 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Vòng lặp cần điều kiện dừng gắn với biến thay đổi. Ví dụ: đếm số chữ số của 12345 bằng cách chia cho 10 cho đến khi bằng 0: 12345 → 1234 → 123 → 12 → 1 → 0, mỗi lần chia đếm một lần, dừng khi số bằng 0. Nếu quên gán lại số sau khi chia, vòng lặp sẽ chạy mãi. Em đối chiếu với bài của em nhé?"
+ }
+]

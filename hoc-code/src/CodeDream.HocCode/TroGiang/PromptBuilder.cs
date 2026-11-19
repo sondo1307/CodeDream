@@ -89,7 +89,32 @@ public static partial class PromptBuilder
         error message means does NOT leak the solution; only writing the corrected line does.
         """;
 
-    public static string HuongDan(string ngonNgu) => ngonNgu == "vi" ? HuongDanHeThong : HuongDanHeThongEn;
+    /// <summary>
+    /// Tên trung tâm trong hướng dẫn hệ thống. Đặt một lần lúc khởi động (ThuongHieu:Ten) và không đổi trong suốt tiến trình,
+    /// để hướng dẫn vẫn giống hệt nhau giữa các lượt gọi và được cache.
+    /// </summary>
+    public static string TenTrungTam
+    {
+        get => _ten;
+        set
+        {
+            _ten = string.IsNullOrWhiteSpace(value) ? "DCCD" : value;
+            _vi = HuongDanTheoTen(_ten, "vi");
+            _en = HuongDanTheoTen(_ten, "en");
+        }
+    }
+
+    /// <summary>Hướng dẫn hệ thống cho một tên trung tâm; "DCCD" trả đúng hằng số gốc.</summary>
+    internal static string HuongDanTheoTen(string ten, string ngonNgu) => (ten, ngonNgu) switch
+    {
+        ("DCCD", "vi") => HuongDanHeThong,
+        ("DCCD", _) => HuongDanHeThongEn,
+        (_, "vi") => HuongDanHeThong.Replace("trung tâm DCCD", "trung tâm " + ten),
+        _ => HuongDanHeThongEn.Replace("at DCCD,", "at " + ten + ","),
+    };
+    static string _ten = "DCCD", _vi = HuongDanHeThong, _en = HuongDanHeThongEn;
+
+    public static string HuongDan(string ngonNgu) => ngonNgu == "vi" ? _vi : _en;
     public static string HuongDanKiemTraTheo(string ngonNgu) => ngonNgu == "vi" ? HuongDanKiemTra : HuongDanKiemTraEn;
 
     /// <summary>Phần cố định theo bài: đặt ngay sau hướng dẫn để được cache cùng.</summary>

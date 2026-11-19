@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy không có số nào chia hết cho k (ví dụ k = 7 và dãy 1 2 3), rồi dãy có số âm chia hết cho k như -4 với k = 2. Chương trình in gì, đúng yêu cầu chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ là trường hợp không có số nào chia hết cho k: lúc đó không được chia cho 0 mà phải in -1. Ngoài ra số âm và số 0 chia hết cho k cũng được tính, tổng có thể tới 10^14 nên vượt kiểu 32 bit, và kết quả phải in đúng 2 chữ số sau dấu chấm. Em kiểm tra các chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Trung bình cộng bằng tổng chia cho số lượng, và số lượng có thể bằng 0 thì không chia được. Ví dụ: tính điểm trung bình các bài kiểm tra trên 5 điểm, nếu không có bài nào thì ta báo riêng chứ không chia. Cũng chú ý chia hai số nguyên có thể mất phần lẻ, em cần dùng số thực. Em thử áp dụng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, vòng lặp của em chạy bao nhiêu lần? Em có đọc dữ liệu nhiều lần hay lặp lại việc cộng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n tới 10^5, chỉ một vòng lặp qua dãy là chạy rất nhanh. Nếu bị quá thời gian, em xem: chương trình có đọc nhiều số hơn n nên đứng chờ dữ liệu không có, vòng lặp có quên tăng biến đếm, hay có thêm một vòng lặp lồng bên trong không cần thiết?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ta có thể vừa đọc vừa xử lý trong một lần duyệt. Ví dụ tính tổng tiền 5 món hàng được nhập lần lượt: đọc đến món nào thì cộng ngay giá món đó vào tổng, không phải quay lại. Em kiểm tra xem vòng lặp của em đọc đúng n số và mỗi lần lặp chỉ làm vài việc nhỏ chưa?"
+ }
+]

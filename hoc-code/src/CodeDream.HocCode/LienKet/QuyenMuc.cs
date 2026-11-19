@@ -10,7 +10,8 @@ namespace CodeDream.HocCode.LienKet;
 /// Mỗi mục là tên nhóm ("Newbie", "Toán và Python"…: mở mọi chương của nhóm, kể cả chương thêm sau) hoặc id một chương.
 /// Thầy cô, quản trị và người chưa đăng nhập không bị giới hạn.
 /// </summary>
-public sealed class QuyenMuc(IQldtClient qldt, TimeProvider clock, ILogger<QuyenMuc> log, BaiHocStore? baiHoc = null)
+/// <param name="boQuaMucHocCode">Web thương hiệu khác (ThuongHieu:BoQuaMucHocCode): học sinh học mọi chương, không hỏi QLĐT.</param>
+public sealed class QuyenMuc(IQldtClient qldt, TimeProvider clock, ILogger<QuyenMuc> log, BaiHocStore? baiHoc = null, bool boQuaMucHocCode = false)
 {
     public const string LoiChuaMo = "Bài này chưa mở cho khoá học của em. Em hỏi thầy cô nhé.";
     /// <summary>Mỗi trang gọi vài API cùng lúc: giữ kết quả 60 giây để không phải hỏi QLĐT mỗi lần.</summary>
@@ -21,7 +22,7 @@ public sealed class QuyenMuc(IQldtClient qldt, TimeProvider clock, ILogger<Quyen
     /// <summary>Id các chương được học; null = được học mọi chương.</summary>
     public async Task<HashSet<string>?> MucDuocHocAsync(NguoiDungHienTai? nd, CancellationToken ct = default)
     {
-        if (nd is null || !nd.LaHocSinh) return null;
+        if (boQuaMucHocCode || nd is null || !nd.LaHocSinh) return null;
         var bayGio = clock.GetUtcNow();
         var coNho = _nho.TryGetValue(nd.UserId, out var cu);
         if (coNho && bayGio - cu.Luc < GiuTrongBoNho) return cu.Muc;
@@ -67,7 +68,7 @@ public sealed record ChuongChoQldt(string Id, string Ten, string TenDayDu, strin
 
 public static class ChuongTichHop
 {
-    static readonly System.Text.RegularExpressions.Regex TienTo = new(@"^(Toán và Python|Newbie|Basic|SQL) · ");
+    static readonly System.Text.RegularExpressions.Regex TienTo = new(@"^(Toán và Python|Newbie|Basic|SQL|DeepCode) · ");
 
     /// <summary>Nhóm chương, giống hàm nhomCua trong wwwroot/index.html.</summary>
     public static string NhomCua(string ten) =>
@@ -75,6 +76,7 @@ public static class ChuongTichHop
         : ten.StartsWith("SQL", StringComparison.Ordinal) ? "SQL · Cơ sở dữ liệu"
         : ten.StartsWith("Newbie", StringComparison.Ordinal) ? "Newbie"
         : ten.StartsWith("Basic", StringComparison.Ordinal) ? "Basic"
+        : ten.StartsWith("DeepCode", StringComparison.Ordinal) ? "Python cùng DeepCode"
         : "Đề thi";
 
     /// <summary>Tên chương bỏ tiền tố nhóm, giống danh sách bài ở index.html.</summary>

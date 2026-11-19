@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử lấy ba que dài 2, 3, 5: em ghép được thành một tam giác không? Còn ba que 10, 2, 3 thì sao? Chương trình của em in gì với hai bộ số này, có giống em nghĩ không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Có hai chỗ hay sai. Một là chỉ kiểm tra **một cặp** cạnh, trong khi cạnh dài nhất có thể là a, b hoặc c. Hai là trường hợp **tổng hai cạnh bằng đúng cạnh còn lại** (như 2, 3, 5): ba que lúc đó nằm sát thành một đường thẳng. Dấu so sánh của em xử lý trường hợp bằng nhau ra sao? Em kiểm tra lại cả hai chỗ nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Khi một điều kiện phải đúng ở **mọi** trường hợp, chỉ cần một trường hợp sai là cả kết quả sai. Ví dụ: Blue được vào đội bóng nếu chạy nhanh **và** sút giỏi **và** đi tập đủ buổi; thiếu một thứ là không được. Lúc đó ta nối các điều kiện bằng `and`. Em thử nghĩ: trong bài tam giác, có bao nhiêu điều cần đúng cùng lúc, và em đã kiểm tra hết chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** mà không có dữ liệu. Em đếm thử: đề cho đúng **3** số, còn code của em gọi `input()` mấy lần? Em có đọc nhiều hơn 3 số không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho 3 dòng, mỗi dòng một cạnh. Nếu em gọi `input()` nhiều hơn số dòng có thật, hoặc đọc thêm một dòng \"cho chắc\", máy sẽ đứng chờ mãi đến khi hết giờ. Em xem lại từng lệnh `input()` khớp với dòng nào trong đề nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy tưởng tượng cô giáo phát cho em 3 tờ giấy, nhưng em cứ ngồi đợi tờ thứ 4 thì sẽ không bao giờ làm xong bài! Máy tính cũng vậy: mỗi `input()` là một lần **đợi một dòng mới**. Số lần đọc phải đúng bằng số dòng đề cho. Em thử chạy code với đúng dữ liệu mẫu, xem máy có in kết quả ngay không?"
+  }
+]

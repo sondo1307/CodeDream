@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay với `n = 0` và `n = 3605` giây. Kết quả phải là `00:00:00` và `01:00:05` — code của em có in đúng **hai chữ số** cho mỗi phần, kể cả số 0 ở đầu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ hay sai: một là **số phút** — nhiều bạn lấy tổng số giây chia 60 luôn, nên phút vượt quá 59; hai là **định dạng**, quên thêm số 0 ở đầu hoặc in có dấu cách quanh dấu `:`. Em kiểm tra xem phút của em đã bỏ phần giờ đi chưa, và mỗi phần đã đủ 2 chữ số chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép **chia lấy nguyên** `//` và **chia lấy dư** `%` giúp tách một số thành nhiều đơn vị. Ví dụ có 250 viên kẹo, mỗi hộp 100 viên, mỗi túi 10 viên: số hộp là 250 // 100 = 2, còn dư 50 viên, chia tiếp thành 5 túi. Để in số có 2 chữ số, Python có cách định dạng như `:02d`. Em thử áp dụng ý \"chia lấy phần còn dư rồi chia tiếp\" xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần đọc vào và tính vài phép là xong, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Em đếm xem đề cho mấy số, còn code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề chỉ cho **số `n`** trên một dòng. Chỗ đáng nghi nhất là có thêm một lệnh `input()` thừa (ví dụ để \"dừng màn hình\" hoặc đọc thử), khiến chương trình đứng chờ một dòng không bao giờ tới. Em xem lại từng lệnh `input()` trong code đã đúng một lần chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 cái bánh, nhưng em lại đứng đợi cái bánh thứ 3 — em sẽ đợi mãi! Máy tính cũng vậy: mỗi lần gọi `input()` là nó đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu của đề, xem chương trình có kết thúc ngay không?"
+ }
+]

@@ -1,0 +1,2438 @@
+[
+ {
+  "id": "dc01loichao",
+  "soSach": 1,
+  "buoi": 1,
+  "tieuDe": "LỜI CHÀO",
+  "doKho": 1,
+  "maGoc": "DC01LOICHAO",
+  "deBai": "Nhập tên của một bạn, in ra lời chào bạn đó.\n\n### Đầu vào\nMột dòng chứa tên (không quá 20 ký tự, không dấu).\n\n### Đầu ra\nIn ra \"Xin chao \" theo sau là tên và dấu \"!\".",
+  "tests": [
+   {
+    "dauVao": "Minh\n",
+    "mongDoi": "Xin chao Minh!\n"
+   }
+  ]
+ },
+ {
+  "id": "dc01hoten",
+  "soSach": 2,
+  "buoi": 1,
+  "tieuDe": "HỌ VÀ TÊN",
+  "doKho": 1,
+  "maGoc": "DC01HOTEN",
+  "deBai": "Cô giáo cần in danh sách lớp. Cho họ và tên của một học sinh trên hai dòng riêng biệt, hãy in ra họ tên đầy đủ.\n\n### Đầu vào\nDòng 1 chứa họ, dòng 2 chứa tên (mỗi dòng không quá 20 ký tự, không dấu).\n\n### Đầu ra\nIn ra \"Ho va ten: \" theo sau là họ, một dấu cách, rồi đến tên.",
+  "tests": [
+   {
+    "dauVao": "Nguyen\nAn\n",
+    "mongDoi": "Ho va ten: Nguyen An\n"
+   }
+  ]
+ },
+ {
+  "id": "dc01ngaysinh",
+  "soSach": 3,
+  "buoi": 1,
+  "tieuDe": "NGÀY SINH NHẬT",
+  "doKho": 2,
+  "maGoc": "DC01NGAYSINH",
+  "deBai": "Bạn Lan muốn làm thiệp mời sinh nhật. Cho ngày, tháng, năm sinh, hãy in ra ngày sinh theo định dạng ngay/thang/nam.\n\n### Đầu vào\nGồm 3 dòng lần lượt là ngày, tháng, năm (đã viết đúng dạng, ví dụ 05, 11, 2014).\n\n### Đầu ra\nDòng 1 in ngày sinh theo định dạng ngay/thang/nam. Dòng 2 in \"Moi ban den du sinh nhat!\".",
+  "tests": [
+   {
+    "dauVao": "05\n11\n2014\n",
+    "mongDoi": "05/11/2014\nMoi ban den du sinh nhat!\n"
+   }
+  ]
+ },
+ {
+  "id": "dc01email",
+  "soSach": 4,
+  "buoi": 1,
+  "tieuDe": "ĐỊA CHỈ EMAIL",
+  "doKho": 2,
+  "maGoc": "DC01EMAIL",
+  "deBai": "Mỗi địa chỉ email gồm hai phần: tên người dùng và tên miền, nối với nhau bằng ký tự@. Cho hai phần này, hãy in ra địa chỉ email hoàn chỉnh.\n\n### Đầu vào\nDòng 1 chứa tên người dùng, dòng 2 chứa tên miền (không chứa dấu cách).\n\n### Đầu ra\nIn ra địa chỉ email: tên người dùng, ký tự @, tên miền viết liền nhau.",
+  "tests": [
+   {
+    "dauVao": "minhcoder\ndeepcode.vn\n",
+    "mongDoi": "minhcoder@deepcode.vn\n"
+   }
+  ]
+ },
+ {
+  "id": "dc01daothutu",
+  "soSach": 5,
+  "buoi": 1,
+  "tieuDe": "ĐẢO THỨ TỰ",
+  "doKho": 2,
+  "maGoc": "DC01DAOTHUTU",
+  "deBai": "Robot của An bị lỗi: nó đọc 3 từ theo thứ tự ngược lại! Cho 3 từ trên 3 dòng, hãy in chúng ra trên cùng một dòng theo thứ tự ngược lại, các từ cách nhau bởi một dấu cách.\n\n### Đầu vào\nGồm 3 dòng, mỗi dòng một từ (không chứa dấu cách).\n\n### Đầu ra\nMột dòng gồm 3 từ theo thứ tự ngược lại.",
+  "tests": [
+   {
+    "dauVao": "mot\nhai\nba\n",
+    "mongDoi": "ba hai mot\n"
+   }
+  ]
+ },
+ {
+  "id": "dc01thehocsinh",
+  "soSach": 6,
+  "buoi": 1,
+  "tieuDe": "THẺ HỌC SINH",
+  "doKho": 3,
+  "maGoc": "DC01THEHOCSINH",
+  "deBai": "Trường của Lan làm thẻ học sinh cho các bạn mới. Cho tên, lớp và môn học yêu thích của một học sinh, hãy in thẻ học sinh theo đúng mẫu ở ví dụ: dòng đầu và dòng cuối là 20 dấu =, dòng thứ hai là tiêu đề THE HOC SINH, các dòng còn lại mỗi dòng một thông tin.\n\n### Đầu vào\nGồm 3 dòng lần lượt là tên, lớp, môn học yêu thích.\n\n### Đầu ra\nIn ra thẻ học sinh gồm 6 dòng theo mẫu.",
+  "tests": [
+   {
+    "dauVao": "Lan\n6A1\nTin hoc\n",
+    "mongDoi": "====================\nTHE HOC SINH\nTen: Lan\nLop: 6A1\nMon yeu thich: Tin hoc\n====================\n"
+   }
+  ]
+ },
+ {
+  "id": "dc02muabut",
+  "soSach": 7,
+  "buoi": 2,
+  "tieuDe": "MUA BÚT",
+  "doKho": 1,
+  "maGoc": "DC02MUABUT",
+  "deBai": "Năm học mới, An ra nhà sách mua n cây bút, mỗi cây có giá p đồng. Hãy giúp An tính tổng số tiền cần trả.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100) – số cây bút.\n\nDòng 2: số nguyên p (1000 ≤ p ≤ 50000) – giá một cây bút.\n\n### Đầu ra\nMột số nguyên là tổng số tiền cần trả.",
+  "tests": [
+   {
+    "dauVao": "3\n5000\n",
+    "mongDoi": "15000\n"
+   }
+  ]
+ },
+ {
+  "id": "dc02doiphut",
+  "soSach": 8,
+  "buoi": 2,
+  "tieuDe": "ĐỔI PHÚT RA GIỜ",
+  "doKho": 1,
+  "maGoc": "DC02DOIPHUT",
+  "deBai": "Bình xem bộ phim hoạt hình dài n phút. Bình muốn biết bộ phim dài bao nhiêu giờ và bao nhiêu phút.\n\n### Đầu vào\nMột số nguyên n (0 ≤ n ≤ 10000) – số phút.\n\n### Đầu ra\nIn ra theo dạng \"h gio m phut\", trong đó h là số giờ, m là số phút còn lại (0 ≤ m < 60).",
+  "tests": [
+   {
+    "dauVao": "135\n",
+    "mongDoi": "2 gio 15 phut\n"
+   }
+  ]
+ },
+ {
+  "id": "dc02tongchuso",
+  "soSach": 9,
+  "buoi": 2,
+  "tieuDe": "TỔNG CÁC CHỮ SỐ",
+  "doKho": 2,
+  "maGoc": "DC02TONGCHUSO",
+  "deBai": "Cho một số nguyên dương có đúng 3 chữ số. Hãy tính tổng các chữ số của nó. Ví dụ số 472 có tổng các chữ số là 4 + 7 + 2 = 13.\n\n### Đầu vào\nMột số nguyên n (100 ≤ n ≤ 999).\n\n### Đầu ra\nTổng các chữ số của n.",
+  "tests": [
+   {
+    "dauVao": "472\n",
+    "mongDoi": "13\n"
+   }
+  ]
+ },
+ {
+  "id": "dc02diemtb",
+  "soSach": 10,
+  "buoi": 2,
+  "tieuDe": "ĐIỂM TRUNG BÌNH",
+  "doKho": 2,
+  "maGoc": "DC02DIEMTB",
+  "deBai": "Ở trường của Lan, điểm trung bình của ba môn Toán, Văn, Anh được tính theo công thức: điểm Toán nhân hệ số 2, cộng điểm Văn và điểm Anh, rồi chia cho 4. Hãy giúp Lan tính điểm trung bình.\n\n### Đầu vào\nBa dòng, lần lượt là điểm Toán, Văn, Anh – các số thực từ 0 đến 10.\n\n### Đầu ra\nĐiểm trung bình, hiển thị đúng 2 chữ số sau dấu chấm thập phân (dùng f-string với :.2f).",
+  "tests": [
+   {
+    "dauVao": "8\n7\n9\n",
+    "mongDoi": "8.00\n"
+   }
+  ]
+ },
+ {
+  "id": "dc02doigiay",
+  "soSach": 11,
+  "buoi": 2,
+  "tieuDe": "ĐỔI GIÂY",
+  "doKho": 2,
+  "maGoc": "DC02DOIGIAY",
+  "deBai": "Đồng hồ bấm giờ của Minh chỉ hiển thị tổng số giây n. Hãy đổi n giây ra giờ, phút và giây.\n\n### Đầu vào\nMột số nguyên n (0 ≤ n < 86400).\n\n### Đầu ra\nIn ra theo dạng \"h gio m phut s giay\" với 0 ≤ m < 60 và 0 ≤ s < 60.",
+  "tests": [
+   {
+    "dauVao": "3725\n",
+    "mongDoi": "1 gio 2 phut 5 giay\n"
+   }
+  ]
+ },
+ {
+  "id": "dc02xebuyt",
+  "soSach": 12,
+  "buoi": 2,
+  "tieuDe": "XE ĐƯA ĐÓN",
+  "doKho": 3,
+  "maGoc": "DC02XEBUYT",
+  "deBai": "Trường tổ chức cho n học sinh đi dã ngoại. Mỗi xe buýt chở được tối đa k học sinh. Hỏi cần ít nhất bao nhiêu xe, và khi đó tổng cộng còn thừa bao nhiêu chỗ trống?\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 10000) – số học sinh.\n\nDòng 2: số nguyên k (1 ≤ k ≤ 100) – số chỗ của mỗi xe.\n\n### Đầu ra\nDòng 1: số xe ít nhất cần dùng.\n\nDòng 2: số chỗ trống còn thừa.",
+  "tests": [
+   {
+    "dauVao": "45\n16\n",
+    "mongDoi": "3\n3\n"
+   }
+  ]
+ },
+ {
+  "id": "dc03duongam",
+  "soSach": 13,
+  "buoi": 3,
+  "tieuDe": "SỐ DƯƠNG, SỐ ÂM HAY SỐ 0",
+  "doKho": 1,
+  "maGoc": "DC03DUONGAM",
+  "deBai": "Cô giáo đọc một số nguyên, các bạn phải nói nhanh số đó là số dương, số âm hay bằng 0. Hãy viết chương trình giúp các bạn trả lời thật chính xác.\n\n### Đầu vào\nMột dòng chứa số nguyên n (-10^9 ≤ n ≤ 10^9).\n\n### Đầu ra\nIn ra \"So duong\" nếu n > 0, \"So am\" nếu n < 0, \"So 0\" nếu n = 0.",
+  "tests": [
+   {
+    "dauVao": "15\n",
+    "mongDoi": "So duong\n"
+   },
+   {
+    "dauVao": "0\n",
+    "mongDoi": "So 0\n"
+   }
+  ]
+ },
+ {
+  "id": "dc03chanle",
+  "soSach": 14,
+  "buoi": 3,
+  "tieuDe": "CHẴN HAY LẺ",
+  "doKho": 1,
+  "maGoc": "DC03CHANLE",
+  "deBai": "Trong trò chơi \"Chẵn – Lẻ\", Minh cần một chương trình để kiểm tra nhanh một số là chẵn hay lẻ.\n\n### Đầu vào\nMột dòng chứa số nguyên n (0 ≤ n ≤ 10^9).\n\n### Đầu ra\nIn ra \"Chan\" nếu n là số chẵn, ngược lại in ra \"Le\".",
+  "tests": [
+   {
+    "dauVao": "24\n",
+    "mongDoi": "Chan\n"
+   },
+   {
+    "dauVao": "7\n",
+    "mongDoi": "Le\n"
+   }
+  ]
+ },
+ {
+  "id": "dc03namnhuan",
+  "soSach": 15,
+  "buoi": 3,
+  "tieuDe": "NĂM NHUẬN",
+  "doKho": 2,
+  "maGoc": "DC03NAMNHUAN",
+  "deBai": "Năm nhuận có 366 ngày, tháng 2 có 29 ngày. Một năm là năm nhuận nếu nó chia hết cho 400, hoặc chia hết cho 4 nhưng không chia hết cho 100. Hãy kiểm tra một năm có phải năm nhuận không.\n\n### Đầu vào\nMột dòng chứa số nguyên y (1 ≤ y ≤ 10000).\n\n### Đầu ra\nIn ra \"Nam nhuan\" hoặc \"Khong nhuan\".",
+  "tests": [
+   {
+    "dauVao": "2024\n",
+    "mongDoi": "Nam nhuan\n"
+   },
+   {
+    "dauVao": "1900\n",
+    "mongDoi": "Khong nhuan\n"
+   },
+   {
+    "dauVao": "2000\n",
+    "mongDoi": "Nam nhuan\n"
+   }
+  ]
+ },
+ {
+  "id": "dc03max3",
+  "soSach": 16,
+  "buoi": 3,
+  "tieuDe": "SỐ LỚN NHẤT TRONG BA SỐ",
+  "doKho": 2,
+  "maGoc": "DC03MAX3",
+  "deBai": "Ba bạn An, Bình, Chi cùng chơi ném phi tiêu và ghi được a, b, c điểm. Hãy in ra số điểm cao nhất. Không được dùng hàm max().\n\n### Đầu vào\nBa dòng, mỗi dòng một số nguyên a, b, c (0 ≤ a, b, c ≤ 1000).\n\n### Đầu ra\nIn ra số lớn nhất trong ba số.",
+  "tests": [
+   {
+    "dauVao": "7\n15\n9\n",
+    "mongDoi": "15\n"
+   },
+   {
+    "dauVao": "20\n20\n3\n",
+    "mongDoi": "20\n"
+   }
+  ]
+ },
+ {
+  "id": "dc03maytinh",
+  "soSach": 17,
+  "buoi": 3,
+  "tieuDe": "MÁY TÍNH MINI",
+  "doKho": 2,
+  "maGoc": "DC03MAYTINH",
+  "deBai": "Hãy viết một máy tính bỏ túi nhỏ: nhập hai số nguyên và một phép toán, in ra kết quả. Máy tính phải \"thông minh\" khi gặp phép chia cho 0 hoặc phép toán lạ.\n\n### Đầu vào\nDòng 1: số nguyên a (-10^6 ≤ a ≤ 10^6).\n\nDòng 2: một ký tự phép toán, là một trong +, -, *, / hoặc ký tự khác.\n\nDòng 3: số nguyên b (-10^6 ≤ b ≤ 10^6).\n\n### Đầu ra\nIn ra kết quả của phép tính. Phép / in đúng kết quả chia thường của Python, luôn là số thực (ví dụ 6 / 2 in ra 3.0, 7 / 2 in ra 3.5). Nếu chia cho 0, in \"Khong the chia cho 0\". Nếu phép toán không thuộc 4 phép trên, in \"Phep toan khong hop le\".",
+  "tests": [
+   {
+    "dauVao": "7\n/\n2\n",
+    "mongDoi": "3.5\n"
+   },
+   {
+    "dauVao": "5\n/\n0\n",
+    "mongDoi": "Khong the chia cho 0\n"
+   }
+  ]
+ },
+ {
+  "id": "dc03tamgiac",
+  "soSach": 18,
+  "buoi": 3,
+  "tieuDe": "PHÂN LOẠI TAM GIÁC",
+  "doKho": 3,
+  "maGoc": "DC03TAMGIAC",
+  "deBai": "Trong giờ Toán, cô giáo cho ba độ dài a, b, c và hỏi: đây có phải ba cạnh của một tam giác không? Nếu có thì là tam giác gì? Ba số dương là ba cạnh tam giác khi tổng hai cạnh bất kỳ luôn lớn hơn cạnh còn lại.\n\n### Đầu vào\nBa dòng, mỗi dòng một số nguyên a, b, c (-1000 ≤ a, b, c ≤ 1000).\n\n### Đầu ra\nIn ra một trong các dòng sau, xét theo đúng thứ tự ưu tiên:\n\n- \"Khong phai tam giac\" nếu có cạnh không dương hoặc không thỏa điều kiện tam giác.\n- \"Tam giac deu\" nếu ba cạnh bằng nhau.\n- \"Tam giac can\" nếu có đúng hai cạnh bằng nhau.\n- \"Tam giac vuong\" nếu bình phương một cạnh bằng tổng bình phương hai cạnh còn lại.\n- \"Tam giac thuong\" trong các trường hợp còn lại.",
+  "tests": [
+   {
+    "dauVao": "3\n4\n5\n",
+    "mongDoi": "Tam giac vuong\n"
+   },
+   {
+    "dauVao": "5\n5\n8\n",
+    "mongDoi": "Tam giac can\n"
+   },
+   {
+    "dauVao": "1\n2\n3\n",
+    "mongDoi": "Khong phai tam giac\n"
+   }
+  ]
+ },
+ {
+  "id": "dc04demso",
+  "soSach": 19,
+  "buoi": 4,
+  "tieuDe": "ĐẾM ĐẾN N",
+  "doKho": 1,
+  "maGoc": "DC04DEMSO",
+  "deBai": "Bé Na đang tập đếm. Hãy giúp Na in ra các số từ 1 đến n, mỗi số trên một dòng.\n\n### Đầu vào\nMột số nguyên n (1 ≤ n ≤ 100).\n\n### Đầu ra\nGồm n dòng, dòng thứ i chứa số i.",
+  "tests": [
+   {
+    "dauVao": "5\n",
+    "mongDoi": "1\n2\n3\n4\n5\n"
+   }
+  ]
+ },
+ {
+  "id": "dc04sochan",
+  "soSach": 20,
+  "buoi": 4,
+  "tieuDe": "SỐ CHẴN",
+  "doKho": 1,
+  "maGoc": "DC04SOCHAN",
+  "deBai": "Cho số nguyên dương n. In ra tất cả các số chẵn từ 2 đến n (nếu n chẵn thì in cả n).\n\n### Đầu vào\nMột số nguyên n (2 ≤ n ≤ 1000).\n\n### Đầu ra\nMột dòng gồm các số chẵn từ 2 đến n, mỗi số cách nhau một dấu cách.",
+  "tests": [
+   {
+    "dauVao": "11\n",
+    "mongDoi": "2 4 6 8 10\n"
+   },
+   {
+    "dauVao": "6\n",
+    "mongDoi": "2 4 6\n"
+   }
+  ]
+ },
+ {
+  "id": "dc04giaithua",
+  "soSach": 21,
+  "buoi": 4,
+  "tieuDe": "GIAI THỪA",
+  "doKho": 2,
+  "maGoc": "DC04GIAITHUA",
+  "deBai": "Có n bạn xếp hàng mua kem. Số cách sắp xếp n bạn thành một hàng chính là n giai thừa: n! = 1 × 2 × … × n. Hãy tính n!.\n\n### Đầu vào\nMột số nguyên n (1 ≤ n ≤ 20).\n\n### Đầu ra\nMột số nguyên là giá trị của n!.",
+  "tests": [
+   {
+    "dauVao": "4\n",
+    "mongDoi": "24\n"
+   },
+   {
+    "dauVao": "10\n",
+    "mongDoi": "3628800\n"
+   }
+  ]
+ },
+ {
+  "id": "dc04maxmin",
+  "soSach": 22,
+  "buoi": 4,
+  "tieuDe": "ĐIỂM CAO NHẤT, THẤP NHẤT",
+  "doKho": 2,
+  "maGoc": "DC04MAXMIN",
+  "deBai": "Cô giáo có điểm thi của n bạn trong lớp. Hãy giúp cô tìm điểm cao nhất và điểm thấp nhất.\n\n### Đầu vào\nDòng đầu chứa số nguyên n (1 ≤ n ≤ 50). n dòng tiếp theo, mỗi dòng chứa một số nguyên là điểm của một bạn (0 ≤ điểm ≤ 100).\n\n### Đầu ra\nDòng 1 in điểm cao nhất, dòng 2 in điểm thấp nhất.",
+  "tests": [
+   {
+    "dauVao": "5\n78\n92\n65\n88\n70\n",
+    "mongDoi": "92\n65\n"
+   }
+  ]
+ },
+ {
+  "id": "dc04uocso",
+  "soSach": 23,
+  "buoi": 4,
+  "tieuDe": "ƯỚC SỐ",
+  "doKho": 2,
+  "maGoc": "DC04UOCSO",
+  "deBai": "Cô giáo muốn chia đều n chiếc kẹo cho một nhóm bạn sao cho không thừa chiếc nào. Số bạn trong nhóm phải là một ước của n. Hãy liệt kê tất cả các ước của n và cho biết có bao nhiêu ước.\n\n### Đầu vào\nMột số nguyên n (1 ≤ n ≤ 10000).\n\n### Đầu ra\nDòng 1: các ước của n theo thứ tự tăng dần, cách nhau một dấu cách. Dòng 2: số lượng ước.",
+  "tests": [
+   {
+    "dauVao": "18\n",
+    "mongDoi": "1 2 3 6 9 18\n6\n"
+   },
+   {
+    "dauVao": "7\n",
+    "mongDoi": "1 7\n2\n"
+   }
+  ]
+ },
+ {
+  "id": "dc04nguyento",
+  "soSach": 24,
+  "buoi": 4,
+  "tieuDe": "SỐ NGUYÊN TỐ",
+  "doKho": 3,
+  "maGoc": "DC04NGUYENTO",
+  "deBai": "Cho số nguyên n. Hãy kiểm tra n có phải là số nguyên tố hay không. Nhớ rằng số nguyên tố là số lớn hơn 1 và chỉ có đúng hai ước là 1 và chính nó.\n\n### Đầu vào\nMột số nguyên n (1 ≤ n ≤ 100000).\n\n### Đầu ra\nIn ra YES nếu n là số nguyên tố, ngược lại in ra NO.",
+  "tests": [
+   {
+    "dauVao": "17\n",
+    "mongDoi": "YES\n"
+   },
+   {
+    "dauVao": "1\n",
+    "mongDoi": "NO\n"
+   },
+   {
+    "dauVao": "91\n",
+    "mongDoi": "NO\n"
+   }
+  ]
+ },
+ {
+  "id": "dc05demnguoc",
+  "soSach": 25,
+  "buoi": 5,
+  "tieuDe": "ĐẾM NGƯỢC PHÓNG TÊN LỬA",
+  "doKho": 1,
+  "maGoc": "DC05DEMNGUOC",
+  "deBai": "Tên lửa của câu lạc bộ khoa học sắp được phóng! Hãy giúp đội kỹ thuật đếm ngược từ n về 1, sau đó hô \"Phong!\".\n\n### Đầu vào\nMột số nguyên n (1 ≤ n ≤ 100).\n\n### Đầu ra\nIn các số từ n giảm dần về 1, mỗi số một dòng. Dòng cuối cùng in \"Phong!\".",
+  "tests": [
+   {
+    "dauVao": "5\n",
+    "mongDoi": "5\n4\n3\n2\n1\nPhong!\n"
+   },
+   {
+    "dauVao": "1\n",
+    "mongDoi": "1\nPhong!\n"
+   }
+  ]
+ },
+ {
+  "id": "dc05tongchuso",
+  "soSach": 26,
+  "buoi": 5,
+  "tieuDe": "TỔNG CÁC CHỮ SỐ",
+  "doKho": 1,
+  "maGoc": "DC05TONGCHUSO",
+  "deBai": "Năm 2025 có tổng các chữ số là 2 + 0 + 2 + 5 = 9. Cho số nguyên không âm n, hãy tính tổng các chữ số của n.\n\n### Đầu vào\nMột số nguyên n (0 ≤ n ≤ 10^18).\n\n### Đầu ra\nTổng các chữ số của n.",
+  "tests": [
+   {
+    "dauVao": "2025\n",
+    "mongDoi": "9\n"
+   },
+   {
+    "dauVao": "99999\n",
+    "mongDoi": "45\n"
+   }
+  ]
+ },
+ {
+  "id": "dc05sodao",
+  "soSach": 27,
+  "buoi": 5,
+  "tieuDe": "SỐ ĐẢO NGƯỢC",
+  "doKho": 2,
+  "maGoc": "DC05SODAO",
+  "deBai": "Minh thích viết số theo chiều ngược lại: 1234 thành 4321. Khi đảo ngược, các chữ số 0 ở đầu bị bỏ đi, ví dụ 1200 thành 21. Hãy viết chương trình đảo ngược số giúp Minh.\n\n### Đầu vào\nMột số nguyên dương n (1 ≤ n ≤ 10^9).\n\n### Đầu ra\nSố nhận được khi viết các chữ số của n theo thứ tự ngược lại.",
+  "tests": [
+   {
+    "dauVao": "1234\n",
+    "mongDoi": "4321\n"
+   },
+   {
+    "dauVao": "1200\n",
+    "mongDoi": "21\n"
+   }
+  ]
+ },
+ {
+  "id": "dc05uclnbcnn",
+  "soSach": 28,
+  "buoi": 5,
+  "tieuDe": "UCLN VÀ BCNN",
+  "doKho": 2,
+  "maGoc": "DC05UCLNBCNN",
+  "deBai": "Cho hai số nguyên dương a và b. Hãy tìm ước chung lớn nhất và bội chung nhỏ nhất của chúng bằng thuật toán Euclid.\n\n### Đầu vào\nDòng 1: số nguyên a. Dòng 2: số nguyên b (1 ≤ a, b ≤ 10^9).\n\n### Đầu ra\nDòng 1 in \"UCLN = \" theo sau là ước chung lớn nhất. Dòng 2 in \"BCNN = \" theo sau là bội chung nhỏ nhất.",
+  "tests": [
+   {
+    "dauVao": "12\n18\n",
+    "mongDoi": "UCLN = 6\nBCNN = 36\n"
+   },
+   {
+    "dauVao": "7\n5\n",
+    "mongDoi": "UCLN = 1\nBCNN = 35\n"
+   }
+  ]
+ },
+ {
+  "id": "dc05gapso0",
+  "soSach": 29,
+  "buoi": 5,
+  "tieuDe": "TỔNG ĐẾN KHI GẶP SỐ 0",
+  "doKho": 2,
+  "maGoc": "DC05GAPSO0",
+  "deBai": "Thủ quỹ lớp ghi lại các khoản tiền thu (số dương) và chi (số âm) trong tuần. Cuối tuần, bạn ấy ghi số 0 để báo kết thúc. Hãy cho biết có bao nhiêu khoản đã ghi và tổng số tiền là bao nhiêu.\n\n### Đầu vào\nNhiều dòng, mỗi dòng một số nguyên x (−10^6 ≤ x ≤ 10^6). Dòng cuối cùng là số 0 (không tính là một khoản). Có không quá 1000 dòng.\n\n### Đầu ra\nDòng 1 in \"So khoan: \" theo sau là số khoản. Dòng 2 in \"Tong: \" theo sau là tổng các khoản.",
+  "tests": [
+   {
+    "dauVao": "5\n-2\n8\n0\n",
+    "mongDoi": "So khoan: 3\nTong: 11\n"
+   },
+   {
+    "dauVao": "0\n",
+    "mongDoi": "So khoan: 0\nTong: 0\n"
+   }
+  ]
+ },
+ {
+  "id": "dc05doanso",
+  "soSach": 30,
+  "buoi": 5,
+  "tieuDe": "ĐOÁN SỐ CÓ TRỌNG TÀI",
+  "doKho": 3,
+  "maGoc": "DC05DOANSO",
+  "deBai": "Hai bạn chơi đoán số: bạn trọng tài nghĩ một số bí mật s từ 1 đến 100, bạn kia đoán liên tục cho đến khi trúng. Với mỗi lần đoán g:\n\n- Nếu g nhỏ hơn 1 hoặc lớn hơn 100: in \"Khong hop le\" và lần này không được tính.\n- Nếu g nhỏ hơn s: in \"CAO HON\". Nếu g lớn hơn s: in \"THAP HON\".\n- Nếu g bằng s: in \"Chinh xac sau k lan!\" với k là số lần đoán hợp lệ (tính cả lần đúng), rồi kết thúc.\n\n### Đầu vào\nDòng 1: số bí mật s (1 ≤ s ≤ 100). Các dòng tiếp theo: mỗi dòng một số nguyên g (−1000 ≤ g ≤ 1000). Đảm bảo cuối cùng có một lần đoán đúng.\n\n### Đầu ra\nCác thông báo tương ứng với mỗi lần đoán, mỗi thông báo một dòng.",
+  "tests": [
+   {
+    "dauVao": "37\n50\n25\n0\n37\n",
+    "mongDoi": "THAP HON\nCAO HON\nKhong hop le\nChinh xac sau 3 lan!\n"
+   },
+   {
+    "dauVao": "100\n100\n",
+    "mongDoi": "Chinh xac sau 1 lan!\n"
+   }
+  ]
+ },
+ {
+  "id": "dc06chuanhoa",
+  "soSach": 31,
+  "buoi": 6,
+  "tieuDe": "CHUẨN HÓA CÂU NHẬP",
+  "doKho": 1,
+  "maGoc": "DC06CHUANHOA",
+  "deBai": "Chatbot của Nam hay hiểu nhầm vì người dùng gõ lộn xộn chữ hoa, chữ thường và thừa dấu cách. Hãy giúp Nam viết đoạn chương trình chuẩn hóa câu nhập: cắt khoảng trắng ở hai đầu và đổi toàn bộ thành chữ thường.\n\n### Đầu vào\nMột dòng chứa câu cần chuẩn hóa (độ dài không quá 100 ký tự, không dấu).\n\n### Đầu ra\nIn ra câu sau khi chuẩn hóa.",
+  "tests": [
+   {
+    "dauVao": "   Xin CHAO Bot\n",
+    "mongDoi": "xin chao bot\n"
+   }
+  ]
+ },
+ {
+  "id": "dc06demtu",
+  "soSach": 32,
+  "buoi": 6,
+  "tieuDe": "ĐẾM SỐ TỪ",
+  "doKho": 1,
+  "maGoc": "DC06DEMTU",
+  "deBai": "Cô giáo yêu cầu mỗi bạn viết một câu giới thiệu bản thân có ít nhất 5 từ. Hãy viết chương trình đếm số từ trong câu. Các từ cách nhau bởi một hoặc nhiều dấu cách.\n\n### Đầu vào\nMột dòng chứa câu (không quá 200 ký tự).\n\n### Đầu ra\nDòng 1: số từ trong câu. Dòng 2: in \"Dat\" nếu câu có từ 5 từ trở lên, ngược lại in \"Chua dat\".",
+  "tests": [
+   {
+    "dauVao": "Toi ten la     Minh      toi hoc lop 6\n",
+    "mongDoi": "8\nDat\n"
+   }
+  ]
+ },
+ {
+  "id": "dc06phanloai",
+  "soSach": 33,
+  "buoi": 6,
+  "tieuDe": "PHÂN LOẠI CÂU HỎI",
+  "doKho": 2,
+  "maGoc": "DC06PHANLOAI",
+  "deBai": "Chatbot của lớp 6A phân loại câu hỏi theo các quy tắc sau, xét theo đúng thứ tự từ trên xuống (sau khi đổi câu thành chữ thường). \"Có\" nghĩa là chuỗi đó xuất hiện ở bất kỳ đâu trong câu, giống phép in:\n\n- Có \"xin chao\" hoặc \"hello\": in \"Chao hoi\".\n- Có \"game\" và \"python\": in \"Lam game\".\n- Có \"game\": in \"Giai tri\".\n- Có \"python\" hoặc \"lap trinh\": in \"Lap trinh\".\n- Có \"bai tap\" hoặc \"hoc\": in \"Hoc tap\".\n- Không thỏa quy tắc nào: in \"Khong ro\".\n\n### Đầu vào\nMột dòng chứa câu hỏi (không dấu).\n\n### Đầu ra\nIn nhóm của câu hỏi.",
+  "tests": [
+   {
+    "dauVao": "Viet GAME bang Python the nao\n",
+    "mongDoi": "Lam game\n"
+   },
+   {
+    "dauVao": "Toi thich an kem\n",
+    "mongDoi": "Khong ro\n"
+   }
+  ]
+ },
+ {
+  "id": "dc06demluot",
+  "soSach": 34,
+  "buoi": 6,
+  "tieuDe": "ĐẾM LƯỢT TRÒ CHUYỆN",
+  "doKho": 2,
+  "maGoc": "DC06DEMLUOT",
+  "deBai": "Sau mỗi phiên trò chuyện, chatbot muốn thống kê: người dùng đã gửi bao nhiêu câu, và trong đó có bao nhiêu câu là câu hỏi (kết thúc bằng dấu \"?\"). Phiên trò chuyện kết thúc khi người dùng nhập \"bye\" (không phân biệt hoa thường); câu \"bye\" không được đếm.\n\n### Đầu vào\nNhiều dòng, mỗi dòng là một câu người dùng gửi (không có dòng trống). Dòng cuối cùng là \"bye\". Có không quá 100 dòng.\n\n### Đầu ra\nDòng 1: \"So cau: \" và số câu đã gửi. Dòng 2: \"So cau hoi: \" và số câu hỏi.",
+  "tests": [
+   {
+    "dauVao": "Xin chao\nBan ten gi?\nBan bao nhieu tuoi?\nToi 11 tuoi\nBYE\n",
+    "mongDoi": "So cau: 4\nSo cau hoi: 2\n"
+   },
+   {
+    "dauVao": "bye\n",
+    "mongDoi": "So cau: 0\nSo cau hoi: 0\n"
+   }
+  ]
+ },
+ {
+  "id": "dc06teencode",
+  "soSach": 35,
+  "buoi": 6,
+  "tieuDe": "DỊCH TEEN CODE",
+  "doKho": 2,
+  "maGoc": "DC06TEENCODE",
+  "deBai": "Người dùng hay viết tắt khi nhắn tin. Trước khi xử lý, chatbot cần \"dịch\" các từ viết tắt sau thành từ đầy đủ: ko → khong, dc → duoc, j → gi, bn → ban. Chỉ thay khi cả một từ đúng bằng chữ viết tắt (ví dụ từ \"kokoro\" giữ nguyên). Câu được đổi về chữ thường trước khi dịch.\n\n### Đầu vào\nMột dòng chứa câu có ít nhất một từ, các từ cách nhau bởi một hoặc nhiều dấu cách.\n\n### Đầu ra\nIn câu sau khi dịch, các từ cách nhau đúng một dấu cách.",
+  "tests": [
+   {
+    "dauVao": "Bn lam J do\n",
+    "mongDoi": "ban lam gi do\n"
+   },
+   {
+    "dauVao": "toi ko doc dc truyen kokoro\n",
+    "mongDoi": "toi khong doc duoc truyen kokoro\n"
+   }
+  ]
+ },
+ {
+  "id": "dc06tietkiem",
+  "soSach": 36,
+  "buoi": 6,
+  "tieuDe": "TRỢ LÝ TIẾT KIỆM",
+  "doKho": 3,
+  "maGoc": "DC06TIETKIEM",
+  "deBai": "Minh muốn có một trợ lý ảo giúp quản lý ống heo tiết kiệm. Ban đầu ống heo có 0 đồng. Trợ lý nhận lần lượt các lệnh:\n\nnap x: bỏ thêm x đồng vào ống heo, in \"Da nap x. So du: S\". •\n\nrut x: lấy ra x đồng. Nếu x lớn hơn số dư, in \"Khong du tien!\", ngược lại in \"Da •\n\nrut x. So du: S\".\n\nxem: in \"So du: S\". •\n\nthoat: kết thúc, in \"Tam biet! So du cuoi: S\". •\n\n- Lệnh khác: in \"Lenh khong hop le\".\n\nTrong đó S là số dư hiện tại sau khi thực hiện lệnh.\n\n### Đầu vào\nMỗi dòng một lệnh; dòng cuối là thoat. 0 < x ≤ 1 000 000, có không quá 100 lệnh.\n\n### Đầu ra\nMỗi lệnh in ra một dòng phản hồi như mô tả.",
+  "tests": [
+   {
+    "dauVao": "nap 50000\nnap 20000\nrut 100000\nrut 30000\nxem\nan kem\nthoat\n",
+    "mongDoi": "Da nap 50000. So du: 50000\nDa nap 20000. So du: 70000\nKhong du tien!\nDa rut 30000. So du: 40000\nSo du: 40000\nLenh khong hop le\nTam biet! So du cuoi: 40000\n"
+   }
+  ]
+ },
+ {
+  "id": "dc07daucuoi",
+  "soSach": 37,
+  "buoi": 7,
+  "tieuDe": "ĐẦU VÀ CUỐI",
+  "doKho": 1,
+  "maGoc": "DC07DAUCUOI",
+  "deBai": "Cô giáo xếp các bạn thành một hàng và ghi số báo danh của từng bạn. Hãy cho biết số báo danh của bạn đứng đầu hàng và bạn đứng cuối hàng.\n\n### Đầu vào\nMột dòng gồm các số nguyên dương cách nhau bởi dấu cách (ít nhất 1 số, không quá 100 số).\n\n### Đầu ra\nDòng 1 in số đứng đầu, dòng 2 in số đứng cuối.",
+  "tests": [
+   {
+    "dauVao": "12 5 33 8\n",
+    "mongDoi": "12\n8\n"
+   }
+  ]
+ },
+ {
+  "id": "dc07bangdiem",
+  "soSach": 38,
+  "buoi": 7,
+  "tieuDe": "BẢNG ĐIỂM",
+  "doKho": 1,
+  "maGoc": "DC07BANGDIEM",
+  "deBai": "Minh có điểm các bài kiểm tra trong học kỳ. Hãy giúp Minh tính tổng điểm và điểm trung bình.\n\n### Đầu vào\nMột dòng gồm n số nguyên (1 ≤ n ≤ 50, mỗi số từ 0 đến 10) cách nhau bởi dấu cách.\n\n### Đầu ra\nDòng 1 in tổng điểm. Dòng 2 in điểm trung bình, làm tròn đến 1 chữ số thập phân: in đúng giá trị mà round(trung_binh, 1) trả về (ví dụ trung bình bằng 10 thì in 10.0).",
+  "tests": [
+   {
+    "dauVao": "8 7 9 10\n",
+    "mongDoi": "34\n8.5\n"
+   }
+  ]
+ },
+ {
+  "id": "dc07top3",
+  "soSach": 39,
+  "buoi": 7,
+  "tieuDe": "TOP 3 ĐIỂM CAO",
+  "doKho": 2,
+  "maGoc": "DC07TOP3",
+  "deBai": "Cuộc thi \"Rung chuông vàng\" của trường vừa kết thúc. Ban tổ chức cần biết 3 mức điểm cao nhất để trao giải.\n\n### Đầu vào\nMột dòng gồm n số nguyên (3 ≤ n ≤ 100) là điểm của các thí sinh, cách nhau bởi dấu cách.\n\n### Đầu ra\nIn 3 điểm cao nhất theo thứ tự giảm dần, cách nhau bởi một dấu cách (các điểm có thể trùng nhau).",
+  "tests": [
+   {
+    "dauVao": "15 30 22 8 30 19\n",
+    "mongDoi": "30 30 22\n"
+   }
+  ]
+ },
+ {
+  "id": "dc07chenhang",
+  "soSach": 40,
+  "buoi": 7,
+  "tieuDe": "CHÈN VÀO HÀNG",
+  "doKho": 2,
+  "maGoc": "DC07CHENHANG",
+  "deBai": "Bạn Tí đến muộn, cô giáo cho Tí đứng vào vị trí thứ k trong hàng (đếm từ 1). Hãy in ra hàng mới.\n\n### Đầu vào\nDòng 1: tên các bạn trong hàng, cách nhau bởi dấu cách (không quá 50 tên).\n\nDòng 2: số nguyên k (1 ≤ k ≤ số bạn trong hàng + 1).\n\nDòng 3: tên bạn đến muộn.\n\n### Đầu ra\nIn hàng mới, các tên cách nhau bởi một dấu cách.",
+  "tests": [
+   {
+    "dauVao": "An Binh Chi\n2\nTi\n",
+    "mongDoi": "An Ti Binh Chi\n"
+   }
+  ]
+ },
+ {
+  "id": "dc07donrac",
+  "soSach": 41,
+  "buoi": 7,
+  "tieuDe": "DỌN SẠCH RÁC",
+  "doKho": 2,
+  "maGoc": "DC07DONRAC",
+  "deBai": "Robot dọn dẹp nhận được một danh sách đồ vật trên bàn. Nhiệm vụ của robot là bỏ đi tất cả những đồ vật có tên x. Hãy in ra danh sách còn lại.\n\n### Đầu vào\nDòng 1: tên các đồ vật (không dấu, không chứa dấu cách) cách nhau bởi dấu cách, không quá 100 tên.\n\nDòng 2: tên đồ vật x cần bỏ đi.\n\n### Đầu ra\nIn các đồ vật còn lại theo thứ tự ban đầu, cách nhau bởi một dấu cách. Nếu không còn đồ vật nào, in \"Rong\".",
+  "tests": [
+   {
+    "dauVao": "but giay rac thuoc rac rac\nrac\n",
+    "mongDoi": "but giay thuoc\n"
+   }
+  ]
+ },
+ {
+  "id": "dc07aquan",
+  "soSach": 42,
+  "buoi": 7,
+  "tieuDe": "Á QUÂN",
+  "doKho": 3,
+  "maGoc": "DC07AQUAN",
+  "deBai": "Hội thi \"Tiếng hát học đường\" đã chấm điểm xong cho các đội, đội có điểm cao nhất là quán quân (có thể có nhiều đội cùng đạt điểm cao nhất). Hãy tìm điểm của á quân – tức là mức điểm lớn nhất nhưng nhỏ hơn hẳn điểm quán quân. Nếu tất cả các đội bằng điểm nhau thì không có á quân.\n\n### Đầu vào\nMột dòng gồm n số nguyên (1 ≤ n ≤ 100) là điểm các đội, cách nhau bởi dấu cách.\n\n### Đầu ra\nIn điểm của á quân. Nếu không có á quân, in \"Khong co\".",
+  "tests": [
+   {
+    "dauVao": "7 10 8 10 9\n",
+    "mongDoi": "9\n"
+   }
+  ]
+ },
+ {
+  "id": "dc08cangtin",
+  "soSach": 43,
+  "buoi": 8,
+  "tieuDe": "BẢNG GIÁ CĂNG TIN",
+  "doKho": 1,
+  "maGoc": "DC08CANGTIN",
+  "deBai": "Căng tin trường bán 4 món với giá cố định: banh mi 15000, xoi 12000, sua 8000, nuoc cam 10000. Hãy viết chương trình nhận tên một món và in ra giá của món đó.\n\n### Đầu vào\nMột dòng chứa tên món (chữ thường, không dấu).\n\n### Đầu ra\nIn ra giá tiền nếu món có trong bảng giá, ngược lại in ra Khong co mon nay.",
+  "tests": [
+   {
+    "dauVao": "xoi\n",
+    "mongDoi": "12000\n"
+   },
+   {
+    "dauVao": "pho\n",
+    "mongDoi": "Khong co mon nay\n"
+   }
+  ]
+ },
+ {
+  "id": "dc08thutrongtuan",
+  "soSach": 44,
+  "buoi": 8,
+  "tieuDe": "THỨ TRONG TUẦN",
+  "doKho": 1,
+  "maGoc": "DC08THUTRONGTUAN",
+  "deBai": "Bạn Nam đang học tiếng Anh và hay quên tên các ngày trong tuần. Cho tên viết tắt tiếng Anh của một ngày (Mon, Tue, Wed, Thu, Fri, Sat, Sun), hãy in ra tên tiếng Việt tương ứng: Thu hai, Thu ba, Thu tu, Thu nam, Thu sau, Thu bay, Chu nhat. Chương trình phải chấp nhận cả chữ hoa lẫn chữ thường và dấu cách thừa.\n\n### Đầu vào\nMột dòng chứa tên viết tắt (có thể viết hoa/thường tùy ý, có thể có dấu cách hai đầu).\n\n### Đầu ra\nTên tiếng Việt của ngày đó; nếu không hợp lệ in Khong hop le.",
+  "tests": [
+   {
+    "dauVao": "  SAT\n",
+    "mongDoi": "Thu bay\n"
+   },
+   {
+    "dauVao": "mon\n",
+    "mongDoi": "Thu hai\n"
+   }
+  ]
+ },
+ {
+  "id": "dc08bauloptruong",
+  "soSach": 45,
+  "buoi": 8,
+  "tieuDe": "BẦU LỚP TRƯỞNG",
+  "doKho": 2,
+  "maGoc": "DC08BAULOPTRUONG",
+  "deBai": "Lớp 6A bầu lớp trưởng. Mỗi bạn viết tên một ứng cử viên vào phiếu. Hãy tìm người được nhiều phiếu nhất. Nếu có nhiều người bằng phiếu nhau, chọn người có tên đứng trước theo thứ tự bảng chữ cái.\n\n### Đầu vào\nDòng đầu là số phiếu n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng là tên ghi trên một phiếu (không có dấu cách).\n\n### Đầu ra\nIn tên người thắng cử và số phiếu, cách nhau bởi dấu cách.",
+  "tests": [
+   {
+    "dauVao": "4\nTuan\nTuan\nAn\nTuan\n",
+    "mongDoi": "Tuan 3\n"
+   },
+   {
+    "dauVao": "5\nMinh\nLan\nMinh\nHoa\nLan\n",
+    "mongDoi": "Lan 2\n"
+   }
+  ]
+ },
+ {
+  "id": "dc08tudienmini",
+  "soSach": 46,
+  "buoi": 8,
+  "tieuDe": "TỪ ĐIỂN MINI",
+  "doKho": 2,
+  "maGoc": "DC08TUDIENMINI",
+  "deBai": "Hãy xây dựng một từ điển Anh – Việt nhỏ. Đầu tiên chương trình nhận n cặp từ – nghĩa, sau đó trả lời m câu hỏi tra cứu. Việc tra cứu không phân biệt chữ hoa – chữ thường. Nếu một từ được nhập nhiều lần, nghĩa nhập sau cùng là nghĩa đúng.\n\n### Đầu vào\nDòng đầu là n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng có dạng tu=nghia: từ tiếng Anh viết thường, không có dấu cách; nghĩa không dấu, có thể có dấu cách nhưng không chứa dấu =; hai bên dấu = không có dấu cách. Dòng tiếp theo là m (1 ≤ m ≤ 100). m dòng cuối, mỗi dòng là một từ cần tra.\n\n### Đầu ra\nVới mỗi câu hỏi, in ra nghĩa của từ; nếu không có in Khong tim thay.",
+  "tests": [
+   {
+    "dauVao": "3\ncat=con meo\ndog=con cho\ncat=meo con\n3\nCAT\nbird\nDog\n",
+    "mongDoi": "meo con\nKhong tim thay\ncon cho\n"
+   }
+  ]
+ },
+ {
+  "id": "dc08tunhieunhat",
+  "soSach": 47,
+  "buoi": 8,
+  "tieuDe": "TỪ XUẤT HIỆN NHIỀU NHẤT",
+  "doKho": 2,
+  "maGoc": "DC08TUNHIEUNHAT",
+  "deBai": "Cho một đoạn văn bản trên một dòng. Hãy đếm số lần xuất hiện của mỗi từ (không phân biệt chữ hoa, chữ thường) và in ra từ xuất hiện nhiều nhất. Nếu có nhiều từ cùng số lần, in từ xuất hiện lần đầu sớm hơn trong văn bản.\n\n### Đầu vào\nMột dòng gồm các từ cách nhau bởi dấu cách (không có dấu câu, có từ 1 đến 1000 từ).\n\n### Đầu ra\nDòng 1: số từ khác nhau. Dòng 2: từ xuất hiện nhiều nhất (chữ thường) và số lần, cách nhau bởi dấu cách.",
+  "tests": [
+   {
+    "dauVao": "Toi yeu Python Python rat vui toi hoc Python moi ngay\n",
+    "mongDoi": "8\npython 3\n"
+   },
+   {
+    "dauVao": "mot hai ba hai mot\n",
+    "mongDoi": "3\nmot 2\n"
+   }
+  ]
+ },
+ {
+  "id": "dc08nhomtu",
+  "soSach": 48,
+  "buoi": 8,
+  "tieuDe": "NHÓM TỪ THEO CHỮ CÁI ĐẦU",
+  "doKho": 3,
+  "maGoc": "DC08NHOMTU",
+  "deBai": "Để làm sổ tay từ vựng, bạn Linh muốn xếp các từ tiếng Anh vào từng trang theo chữ cái đầu. Cho n từ, hãy gom các từ có cùng chữ cái đầu vào một nhóm. In các nhóm theo thứ tự chữ cái đầu tăng dần; trong mỗi nhóm, các từ được sắp xếp tăng dần và không lặp lại.\n\n### Đầu vào\nDòng đầu là n (1 ≤ n ≤ 200). Dòng thứ hai gồm n từ viết thường, cách nhau bởi dấu cách.\n\n### Đầu ra\nMỗi nhóm in trên một dòng dạng chu_cai: tu_1 tu_2 ... (sau dấu : là một dấu cách, các từ cách nhau một dấu cách).",
+  "tests": [
+   {
+    "dauVao": "7\ncat apple dog ant cow apple bee\n",
+    "mongDoi": "a: ant apple\nb: bee\nc: cat cow\nd: dog\n"
+   },
+   {
+    "dauVao": "3\nzoo zebra zoo\n",
+    "mongDoi": "z: zebra zoo\n"
+   }
+  ]
+ },
+ {
+  "id": "dc09hinhvuong",
+  "soSach": 49,
+  "buoi": 9,
+  "tieuDe": "HÌNH VUÔNG CỦA BẠN NHỎ",
+  "doKho": 1,
+  "maGoc": "DC09HINHVUONG",
+  "deBai": "Bạn Na có một tấm bìa hình vuông cạnh a cm. Hãy viết hàm chu_vi_vuong(a) và hàm dien_tich_vuong(a), sau đó dùng hai hàm này để in ra chu vi và diện tích tấm bìa.\n\n### Đầu vào\nMột dòng chứa số nguyên a (1 ≤ a ≤ 1000).\n\n### Đầu ra\nDòng 1: Chu vi: theo sau là chu vi. Dòng 2: Dien tich: theo sau là diện tích.",
+  "tests": [
+   {
+    "dauVao": "5\n",
+    "mongDoi": "Chu vi: 20\nDien tich: 25\n"
+   },
+   {
+    "dauVao": "12\n",
+    "mongDoi": "Chu vi: 48\nDien tich: 144\n"
+   }
+  ]
+ },
+ {
+  "id": "dc09nhietke",
+  "soSach": 50,
+  "buoi": 9,
+  "tieuDe": "NHIỆT KẾ DU LỊCH",
+  "doKho": 1,
+  "maGoc": "DC09NHIETKE",
+  "deBai": "Gia đình Tú đi du lịch nước ngoài, nơi người ta đo nhiệt độ bằng độ F. Hãy viết hàm c_sang_f(c) trả về nhiệt độ F tương ứng với c độ C theo công thức F = C × 9 / 5 + 32, rồi in kết quả làm tròn 1 chữ số thập phân bằng round().\n\n### Đầu vào\nMột dòng chứa số nguyên c (-50 ≤ c ≤ 100).\n\n### Đầu ra\nNhiệt độ F, làm tròn 1 chữ số thập phân.",
+  "tests": [
+   {
+    "dauVao": "25\n",
+    "mongDoi": "77.0\n"
+   },
+   {
+    "dauVao": "37\n",
+    "mongDoi": "98.6\n"
+   },
+   {
+    "dauVao": "-40\n",
+    "mongDoi": "-40.0\n"
+   }
+  ]
+ },
+ {
+  "id": "dc09xeploai",
+  "soSach": 51,
+  "buoi": 9,
+  "tieuDe": "SỔ XẾP LOẠI",
+  "doKho": 2,
+  "maGoc": "DC09XEPLOAI",
+  "deBai": "Thầy chủ nhiệm cần xếp loại học lực cho cả lớp. Hãy viết hàm xep_loai(diem) trả về: Gioi nếu điểm ≥ 8; Kha nếu 6.5 ≤ điểm < 8; Trung binh nếu 5 ≤ điểm < 6.5; Yeu nếu điểm < 5. Dùng hàm để in kết quả cho từng học sinh.\n\n### Đầu vào\nDòng đầu là số học sinh n (1 ≤ n ≤ 50). n dòng tiếp theo, mỗi dòng gồm tên (một từ, không dấu) và điểm (số thực từ 0 đến 10) cách nhau bởi dấu cách.\n\n### Đầu ra\nn dòng, mỗi dòng có dạng ten: xep_loai.",
+  "tests": [
+   {
+    "dauVao": "4\nAn 9.5\nBinh 6.5\nChi 4.75\nDung 5\n",
+    "mongDoi": "An: Gioi\nBinh: Kha\nChi: Yeu\nDung: Trung binh\n"
+   }
+  ]
+ },
+ {
+  "id": "dc09nguyento",
+  "soSach": 52,
+  "buoi": 9,
+  "tieuDe": "SĂN SỐ NGUYÊN TỐ",
+  "doKho": 2,
+  "maGoc": "DC09NGUYENTO",
+  "deBai": "Viết hàm la_nguyen_to(n) trả vềTrue nếu n là số nguyên tố. Dùng hàm này để in ra tất cả các số nguyên tố trong đoạn từa đến b.\n\n### Đầu vào\nHai dòng, lần lượt là hai số nguyên a và b (1 ≤ a ≤ b ≤ 2000).\n\n### Đầu ra\nCác số nguyên tố trong đoạn [a, b], cách nhau bởi một dấu cách, theo thứ tự tăng dần. Nếu không có số nào, in Khong co.",
+  "tests": [
+   {
+    "dauVao": "10\n30\n",
+    "mongDoi": "11 13 17 19 23 29\n"
+   },
+   {
+    "dauVao": "24\n28\n",
+    "mongDoi": "Khong co\n"
+   }
+  ]
+ },
+ {
+  "id": "dc09thongke",
+  "soSach": 53,
+  "buoi": 9,
+  "tieuDe": "THỐNG KÊ ĐIỂM",
+  "doKho": 2,
+  "maGoc": "DC09THONGKE",
+  "deBai": "Viết hàm thong_ke(ds) nhận vào một List số nguyên và trả về ba giá trị: số lớn nhất, số nhỏ nhất và trung bình cộng (làm tròn 2 chữ số thập phân). In ba giá trị đó ra màn hình.\n\n### Đầu vào\nMột dòng chứa các số nguyên cách nhau bởi dấu cách (ít nhất 1 số, không quá 100 số).\n\n### Đầu ra\nBa dòng lần lượt có dạng Max: ..., Min: ..., TB: ....",
+  "tests": [
+   {
+    "dauVao": "8 9 6 10 7\n",
+    "mongDoi": "Max: 10\nMin: 6\nTB: 8.0\n"
+   },
+   {
+    "dauVao": "5 7 8\n",
+    "mongDoi": "Max: 8\nMin: 5\nTB: 6.67\n"
+   }
+  ]
+ },
+ {
+  "id": "dc09hoanhao",
+  "soSach": 54,
+  "buoi": 9,
+  "tieuDe": "SỐ HOÀN HẢO",
+  "doKho": 3,
+  "maGoc": "DC09HOANHAO",
+  "deBai": "Một số nguyên dương được gọi là số hoàn hảo nếu nó bằng tổng các ước số dương của nó (không kể chính nó). Ví dụ: 6 = 1 + 2 + 3, 28 = 1 + 2 + 4 + 7 + 14. Hãy viết hàm tong_uoc(n) trả về tổng các ước của n (không kể n) và hàm la_hoan_hao(n) gọi hàm tong_uoc() để kiểm tra. Sau đó in ra tất cả số hoàn hảo không vượt quá n.\n\n### Đầu vào\nMột dòng chứa số nguyên n (1 ≤ n ≤ 1000).\n\n### Đầu ra\nCác số hoàn hảo từ 1 đến n, cách nhau bởi một dấu cách. Nếu không có, in Khong co.",
+  "tests": [
+   {
+    "dauVao": "30\n",
+    "mongDoi": "6 28\n"
+   },
+   {
+    "dauVao": "5\n",
+    "mongDoi": "Khong co\n"
+   },
+   {
+    "dauVao": "1000\n",
+    "mongDoi": "6 28 496\n"
+   }
+  ]
+ },
+ {
+  "id": "dc10nhatky",
+  "soSach": 55,
+  "buoi": 10,
+  "tieuDe": "NHẬT KÝ ĐÁNH SỐ",
+  "doKho": 1,
+  "maGoc": "DC10NHATKY",
+  "deBai": "Bạn Lan muốn viết nhật ký học tập mỗi ngày. Hãy nhập n dòng nhật ký, ghi tất cả vào tệp nhatky.txt (mỗi dòng một bản ghi), sau đó đọc lại tệp và in ra từng dòng kèm số thứ tự.\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng là một câu nhật ký (không dấu, không rỗng).\n\n### Đầu ra\nn dòng, dòng thứi có dạng i. <nội dung dòng i>.",
+  "tests": [
+   {
+    "dauVao": "3\nHoc Python\nLam bai tap Toan\nDoc truyen tranh\n",
+    "mongDoi": "1. Hoc Python\n2. Lam bai tap Toan\n3. Doc truyen tranh\n"
+   }
+  ]
+ },
+ {
+  "id": "dc10ghideghinoi",
+  "soSach": 56,
+  "buoi": 10,
+  "tieuDe": "GHI ĐÈ HAY GHI NỐI",
+  "doKho": 1,
+  "maGoc": "DC10GHIDEGHINOI",
+  "deBai": "Tệp memo.txt ban đầu có đúng một dòng Dong cu. Cho một chế độ mở tệp (w hoặc a) và một dòng chữ mới, hãy mở memo.txt bằng chế độ đó, ghi dòng chữ mới (kèm xuống dòng), rồi in ra toàn bộ nội dung tệp sau khi ghi. Chương trình phải tự tạo memo.txt với nội dung ban đầu trước.\n\n### Đầu vào\nDòng 1: chế độw hoặc a. Dòng 2: dòng chữ mới (không rỗng).\n\n### Đầu ra\nNội dung tệp memo.txt sau khi ghi, mỗi dòng của tệp là một dòng output.",
+  "tests": [
+   {
+    "dauVao": "a\nDong moi\n",
+    "mongDoi": "Dong cu\nDong moi\n"
+   },
+   {
+    "dauVao": "w\nDong moi\n",
+    "mongDoi": "Dong moi\n"
+   }
+  ]
+ },
+ {
+  "id": "dc10bangdiem",
+  "soSach": 57,
+  "buoi": 10,
+  "tieuDe": "BẢNG ĐIỂM TỪ TỆP",
+  "doKho": 2,
+  "maGoc": "DC10BANGDIEM",
+  "deBai": "Lớp 6A vừa thi chạy tiếp sức điện tử. Hãy nhập n bản ghi ten,diem, lưu tất cả vào tệp scores.txt, rồi đọc lại tệp để tính điểm trung bình (làm tròn 2 chữ số thập phân bằng round()) và tìm người có điểm cao nhất (nếu nhiều người bằng điểm, lấy người xuất hiện trước).\n\n### Đầu vào\nDòng đầu là n (1 ≤ n ≤ 100). n dòng tiếp theo dạng ten,diem với điểm là số nguyên 0 ≤ diem ≤ 100.\n\n### Đầu ra\nDòng 1: Trung binh: <điểm trung bình>. Dòng 2: Cao nhat: <ten> <diem>.",
+  "tests": [
+   {
+    "dauVao": "4\nAn,85\nBinh,92\nChi,78\nDung,92\n",
+    "mongDoi": "Trung binh: 86.75\nCao nhat: Binh 92\n"
+   }
+  ]
+ },
+ {
+  "id": "dc10kyluc",
+  "soSach": 58,
+  "buoi": 10,
+  "tieuDe": "KỶ LỤC CỦA TỪNG NGƯỜI CHƠI",
+  "doKho": 2,
+  "maGoc": "DC10KYLUC",
+  "deBai": "Tệp nhật ký game lưu rất nhiều lượt chơi, mỗi lượt một dòng ten,diem; một người có thể chơi nhiều lượt. Hãy nhập n lượt chơi, ghi ra tệp luot_choi.txt, rồi đọc tệp để tìm điểm cao nhất (kỷ lục) và số lượt chơi của từng người. In kết quả theo thứ tự tên tăng dần.\n\n### Đầu vào\nDòng đầu là n (1 ≤ n ≤ 1000). n dòng tiếp theo dạng ten,diem: tên chỉ gồm chữ cái không dấu, viết hoa chữ cái đầu (cùng một người luôn viết tên giống hệt nhau); điểm là số nguyên 0 ≤ diem ≤ 10000.\n\n### Đầu ra\nMỗi người một dòng: <ten>: ky luc <diem cao nhat>, <so luot> luot.",
+  "tests": [
+   {
+    "dauVao": "5\nBinh,30\nAn,50\nBinh,80\nAn,20\nChi,60\n",
+    "mongDoi": "An: ky luc 50, 2 luot\nBinh: ky luc 80, 2 luot\nChi: ky luc 60, 1 luot\n"
+   }
+  ]
+ },
+ {
+  "id": "dc10timkiem",
+  "soSach": 59,
+  "buoi": 10,
+  "tieuDe": "TÌM KIẾM TRONG NHẬT KÝ",
+  "doKho": 2,
+  "maGoc": "DC10TIMKIEM",
+  "deBai": "Nhật ký máy chủ game rất dài, quản trị viên muốn tìm nhanh những dòng có chứa một từ khóa. Hãy nhập n dòng nhật ký, ghi vào tệp server_log.txt, sau đó nhập từ khóa và in ra các dòng chứa từ khóa đó (không phân biệt chữ hoa, chữ thường), kèm số thứ tự dòng trong tệp. Một dòng được tính là \"chứa từ khóa\" nếu từ khóa xuất hiện ở bất kỳ vị trí nào trong dòng (giống toán tửin với chuỗi, kể cả khi nó nằm bên trong một từ dài hơn). Nếu không có dòng nào, in Khong tim thay.\n\n### Đầu vào\nDòng đầu là n (1 ≤ n ≤ 100). n dòng nhật ký tiếp theo. Dòng cuối cùng là từ khóa cần tìm.\n\n### Đầu ra\nMỗi dòng tìm thấy in dạng Dong <số thứ tự>: <nội dung dòng>; cuối cùng in Tim thay <k> dong. Nếu k = 0 chỉ in Khong tim thay.",
+  "tests": [
+   {
+    "dauVao": "4\nAn dang nhap\nBinh dat 50 diem\nbinh thoat game\nChi dang nhap\nBINH\n",
+    "mongDoi": "Dong 2: Binh dat 50 diem\nDong 3: binh thoat game\nTim thay 2 dong\n"
+   }
+  ]
+ },
+ {
+  "id": "dc10top3",
+  "soSach": 60,
+  "buoi": 10,
+  "tieuDe": "BẢNG XẾP HẠNG TOP 3",
+  "doKho": 3,
+  "maGoc": "DC10TOP3",
+  "deBai": "Cuối mùa giải, ban tổ chức cần in bảng vàng Top 3. Hãy nhập n bản ghi ten,diem, lưu vào tệp scores.txt. Sau đó đọc tệp, sắp xếp theo điểm giảm dần; nếu bằng điểm thì xếp theo tên tăng dần (thứ tự từ điển). Ghi Top 3 (hoặc ít hơn nếu n < 3) vào tệp top3.txt bằng chế độ \"w\", mỗi dòng dạng <hạng>. <ten> - <diem>, rồi đọc lại tệp top3.txt và in nội dung ra màn hình.\n\n### Đầu vào\nDòng đầu là n (1 ≤ n ≤ 100). n dòng tiếp theo dạng ten,diem (tên khác nhau, điểm nguyên 0 ≤ diem ≤ 1000).\n\n### Đầu ra\nTối đa 3 dòng dạng <hạng>. <ten> - <diem>.",
+  "tests": [
+   {
+    "dauVao": "5\nChi,70\nAn,90\nDung,95\nBinh,90\nEm,60\n",
+    "mongDoi": "1. Dung - 95\n2. An - 90\n3. Binh - 90\n"
+   }
+  ]
+ },
+ {
+  "id": "dc11tuoinamsau",
+  "soSach": 61,
+  "buoi": 11,
+  "tieuDe": "TUỔI NĂM SAU",
+  "doKho": 1,
+  "maGoc": "DC11TUOINAMSAU",
+  "deBai": "Bạn Na viết chương trình hỏi tuổi, nhưng em trai Na rất nghịch, toàn gõ linh tinh. Hãy giúp Na viết chương trình không bị \"sập\": nếu nhập đúng số nguyên thì in tuổi năm sau, nếu không thì báo dữ liệu không hợp lệ.\n\n### Đầu vào\nMột dòng chứa một chuỗi bất kỳ (không quá 20 ký tự).\n\n### Đầu ra\nNếu chuỗi là số nguyên t, in ra \"Nam sau ban t+1 tuoi\" (thay t+1 bằng giá trị). Ngược lại in \"Du lieu khong hop le\".",
+  "tests": [
+   {
+    "dauVao": "12\n",
+    "mongDoi": "Nam sau ban 13 tuoi\n"
+   },
+   {
+    "dauVao": "muoi\n",
+    "mongDoi": "Du lieu khong hop le\n"
+   }
+  ]
+ },
+ {
+  "id": "dc11chiaantoan",
+  "soSach": 62,
+  "buoi": 11,
+  "tieuDe": "PHÉP CHIA AN TOÀN",
+  "doKho": 1,
+  "maGoc": "DC11CHIAANTOAN",
+  "deBai": "Nhập hai số nguyên a và b. Hãy in ra thương a / b làm tròn đến 2 chữ số thập phân. Nếu b bằng 0, in thông báo thay vì để chương trình dừng.\n\n### Đầu vào\nDòng 1: số nguyên a. Dòng 2: số nguyên b (0 ≤ a, b ≤ 10^9).\n\n### Đầu ra\nThương a / b viết với đúng 2 chữ số thập phân, hoặc \"Khong the chia cho 0\" nếu b = 0.",
+  "tests": [
+   {
+    "dauVao": "7\n2\n",
+    "mongDoi": "3.50\n"
+   },
+   {
+    "dauVao": "15\n0\n",
+    "mongDoi": "Khong the chia cho 0\n"
+   }
+  ]
+ },
+ {
+  "id": "dc11nhaplai",
+  "soSach": 63,
+  "buoi": 11,
+  "tieuDe": "NHẬP LẠI ĐẾN KHI ĐÚNG",
+  "doKho": 2,
+  "maGoc": "DC11NHAPLAI",
+  "deBai": "Trò chơi yêu cầu người chơi chọn một màn chơi từ 1 đến 10. Người chơi có thể nhập nhiều lần; chương trình đọc từng dòng cho đến khi gặp một lựa chọn hợp lệ. Với mỗi lần nhập sai, in thông báo phù hợp.\n\n### Đầu vào\nNhiều dòng, mỗi dòng một chuỗi. Đảm bảo có ít nhất một dòng là số nguyên từ 1 đến 10.\n\n### Đầu ra\nVới mỗi dòng không phải số nguyên, in \"Khong phai so\". Với mỗi dòng là số nguyên nhưng ngoài khoảng 1–10, in \"Ngoai pham vi\". Khi gặp lựa chọn hợp lệ x, in \"Ban chon man x\" và kết thúc (không đọc thêm).",
+  "tests": [
+   {
+    "dauVao": "mot\n15\n3.5\n4\n",
+    "mongDoi": "Khong phai so\nNgoai pham vi\nKhong phai so\nBan chon man 4\n"
+   },
+   {
+    "dauVao": "7\n",
+    "mongDoi": "Ban chon man 7\n"
+   }
+  ]
+ },
+ {
+  "id": "dc11xephang",
+  "soSach": 64,
+  "buoi": 11,
+  "tieuDe": "XEM BẢNG XẾP HẠNG",
+  "doKho": 2,
+  "maGoc": "DC11XEPHANG",
+  "deBai": "Bảng xếp hạng của giải cờ vua có tên các bạn theo thứ tự từ hạng 1. Các bạn khác lần lượt hỏi \"hạng số mấy là ai?\". Câu hỏi có thể gõ sai (không phải số) hoặc hỏi hạng không tồn tại.\n\n### Đầu vào\nDòng 1: tên các bạn, cách nhau bởi dấu cách (1 đến 50 tên). Dòng 2: số nguyên q (1 ≤ q ≤ 50). q dòng tiếp theo, mỗi dòng là một câu hỏi.\n\n### Đầu ra\nVới mỗi câu hỏi: nếu là số nguyên h với 1 ≤ h ≤ số người, in tên người hạng h. Nếu là số nguyên nhưng ngoài khoảng, in \"Khong co hang nay\". Nếu không phải số nguyên, in \"Hang phai la so\".",
+  "tests": [
+   {
+    "dauVao": "Minh Lan Huy Chi\n4\n2\n5\nba\n0\n",
+    "mongDoi": "Lan\nKhong co hang nay\nHang phai la so\nKhong co hang nay\n"
+   }
+  ]
+ },
+ {
+  "id": "dc11tradiem",
+  "soSach": 65,
+  "buoi": 11,
+  "tieuDe": "TRA ĐIỂM THEO TÊN",
+  "doKho": 2,
+  "maGoc": "DC11TRADIEM",
+  "deBai": "Thầy giáo lưu điểm của lớp trong một Dictionary. Hãy viết chương trình trả lời các câu hỏi tra điểm. Lời giải hãy dùng try – except KeyError thay vì get().\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng gồm tên (không dấu cách) và điểm (số nguyên), cách nhau bởi dấu cách. Dòng tiếp theo: số nguyên q. q dòng tiếp theo, mỗi dòng một tên cần tra.\n\n### Đầu ra\nVới mỗi tên: in \"ten: diem\" nếu có trong danh sách, ngược lại in \"ten: khong tim thay\".",
+  "tests": [
+   {
+    "dauVao": "3\nAn 9\nBinh 7\nChi 10\n3\nChi\nDung\nAn\n",
+    "mongDoi": "Chi: 10\nDung: khong tim thay\nAn: 9\n"
+   }
+  ]
+ },
+ {
+  "id": "dc11maytinhmini",
+  "soSach": 66,
+  "buoi": 11,
+  "tieuDe": "MÁY TÍNH MINI",
+  "doKho": 3,
+  "maGoc": "DC11MAYTINHMINI",
+  "deBai": "Hãy viết \"bộ não\" cho một máy tính mini. Mỗi dòng lệnh có dạng a op b (ba phần cách nhau bởi dấu cách), trong đó op là một trong + - * / // %. Máy tính phải xử lý mọi tình huống lỗi mà không bị dừng.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng là một lệnh.\n\n### Đầu ra\nVới mỗi lệnh, in một dòng theo thứ tự ưu tiên kiểm tra:\n\n- Không đúng 3 phần: \"Loi: sai dinh dang\".\n- a hoặc b không phải số nguyên: \"Loi: so khong hop le\".\n- op không thuộc danh sách: \"Loi: phep tinh khong ho tro\".\n- Chia cho 0 (với /, //, %): \"Loi: chia cho 0\".\n- Ngược lại in kết quả: phép / in đúng 2 chữ số thập phân; các phép còn lại in số nguyên.",
+  "tests": [
+   {
+    "dauVao": "7\n12 + 30\n7 / 2\n9 // 0\nabc * 3\n5 ^ 2\n1 +\n-7 % 3\n",
+    "mongDoi": "42\n3.50\nLoi: chia cho 0\nLoi: so khong hop le\nLoi: phep tinh khong ho tro\nLoi: sai dinh dang\n2\n"
+   }
+  ]
+ },
+ {
+  "id": "dc12tongthuchi",
+  "soSach": 67,
+  "buoi": 12,
+  "tieuDe": "TỔNG THU – TỔNG CHI",
+  "doKho": 1,
+  "maGoc": "DC12TONGTHUCHI",
+  "deBai": "Thủ quỹ lớp 6A ghi lại các giao dịch trong tuần. Mỗi giao dịch gồm loại (THU hoặc CHI) và số tiền. Hãy tính tổng thu, tổng chi và số dư của quỹ.\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 100) – số giao dịch. n dòng tiếp theo, mỗi dòng gồm loại giao dịch (THU hoặc CHI) và số tiền (số nguyên dương không quá 10^9), cách nhau bởi một dấu cách.\n\n### Đầu ra\nIn ra 3 dòng: Tong thu: X, Tong chi: Y, So du: Z.",
+  "tests": [
+   {
+    "dauVao": "3\nTHU 500000\nCHI 120000\nCHI 80000\n",
+    "mongDoi": "Tong thu: 500000\nTong chi: 200000\nSo du: 300000\n"
+   },
+   {
+    "dauVao": "2\nCHI 50000\nTHU 20000\n",
+    "mongDoi": "Tong thu: 20000\nTong chi: 50000\nSo du: -30000\n"
+   }
+  ]
+ },
+ {
+  "id": "dc12sotien",
+  "soSach": 68,
+  "buoi": 12,
+  "tieuDe": "KIỂM TRA SỐ TIỀN",
+  "doKho": 1,
+  "maGoc": "DC12SOTIEN",
+  "deBai": "Phần mềm chỉ chấp nhận số tiền là số nguyên lớn hơn 0. Cho một chuỗi người dùng đã gõ, hãy kiểm tra chuỗi đó có phải số tiền hợp lệ không.\n\n### Đầu vào\nMột dòng chứa chuỗi người dùng nhập (không quá 20 ký tự, có thể có dấu cách ở hai đầu).\n\n### Đầu ra\nIn Hop le nếu là số nguyên lớn hơn 0; in Khong phai so nếu không đổi được sang số nguyên; in Phai lon hon 0 nếu là số nguyên nhưng không lớn hơn 0.",
+  "tests": [
+   {
+    "dauVao": "50000\n",
+    "mongDoi": "Hop le\n"
+   },
+   {
+    "dauVao": "abc\n",
+    "mongDoi": "Khong phai so\n"
+   },
+   {
+    "dauVao": "-200\n",
+    "mongDoi": "Phai lon hon 0\n"
+   }
+  ]
+ },
+ {
+  "id": "dc12dinhdang",
+  "soSach": 69,
+  "buoi": 12,
+  "tieuDe": "ĐỊNH DẠNG SỐ TIỀN",
+  "doKho": 2,
+  "maGoc": "DC12DINHDANG",
+  "deBai": "Màn hình hiện 1250000 rất khó đọc. Hãy định dạng số tiền theo thói quen Việt\n\ndong ở Nam: dùng dấu chấm phân cách mỗi 3 chữ số tính từ phải sang và thêm chữ cuối.\n\n### Đầu vào\nMột số nguyên n (0 ≤ n ≤ 10^12).\n\n### Đầu ra\ndong. Số n sau khi định dạng, theo sau là",
+  "tests": [
+   {
+    "dauVao": "1250000\n",
+    "mongDoi": "1.250.000 dong\n"
+   },
+   {
+    "dauVao": "999\n",
+    "mongDoi": "999 dong\n"
+   }
+  ]
+ },
+ {
+  "id": "dc12chilonnhat",
+  "soSach": 70,
+  "buoi": 12,
+  "tieuDe": "KHOẢN CHI LỚN NHẤT",
+  "doKho": 2,
+  "maGoc": "DC12CHILONNHAT",
+  "deBai": "Cô giáo chủ nhiệm muốn biết khoản chi nào tốn nhiều tiền nhất trong tháng. Cho danh sách giao dịch theo định dạng tệp, hãy tìm khoản CHI có số tiền lớn nhất. Nếu có nhiều khoản bằng nhau, chọn khoản xuất hiện trước.\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng một giao dịch dạng ma|loai|noi dung|so tien.\n\n### Đầu ra\nIn Chi lon nhat: <noi dung> - <so tien>. Nếu không có khoản chi nào, in Khong co khoan chi.",
+  "tests": [
+   {
+    "dauVao": "4\n1|THU|Thu quy lop|500000\n2|CHI|Mua but va vo|120000\n3|CHI|Thue xe da ngoai|300000\n4|CHI|Mua hoa|80000\n",
+    "mongDoi": "Chi lon nhat: Thue xe da ngoai -\n300000\n"
+   },
+   {
+    "dauVao": "2\n1|THU|Thu quy lop|500000\n2|THU|Nha truong ho tro|200000\n",
+    "mongDoi": "Khong co khoan chi\n"
+   }
+  ]
+ },
+ {
+  "id": "dc12nhomchi",
+  "soSach": 71,
+  "buoi": 12,
+  "tieuDe": "TỔNG CHI THEO NỘI DUNG",
+  "doKho": 2,
+  "maGoc": "DC12NHOMCHI",
+  "deBai": "Trong tháng, lớp mua bút nhiều lần, mua nước nhiều lần… Hãy cộng gộp số tiền chi theo từng nội dung để biết mỗi loại đã tốn bao nhiêu.\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng dạng noi dung|so tien.\n\n### Đầu ra\nVới mỗi nội dung khác nhau (theo thứ tự xuất hiện lần đầu), in một dòng <noi dung>: <tong tien>.",
+  "tests": [
+   {
+    "dauVao": "5\nMua but|20000\nMua nuoc|30000\nMua but|15000\nIn anh|60000\nMua nuoc|10000\n",
+    "mongDoi": "Mua but: 35000\nMua nuoc: 40000\nIn anh: 60000\n"
+   },
+   {
+    "dauVao": "1\nMua hoa|80000\n",
+    "mongDoi": "Mua hoa: 80000\n"
+   }
+  ]
+ },
+ {
+  "id": "dc12naptep",
+  "soSach": 72,
+  "buoi": 12,
+  "tieuDe": "NẠP TỆP AN TOÀN",
+  "doKho": 3,
+  "maGoc": "DC12NAPTEP",
+  "deBai": "Tệp transactions.txt của bạn Nam bị một người khác sửa linh tinh, có nhiều dòng hỏng. Hãy viết phần nạp dữ liệu an toàn: chỉ nhận các dòng hợp lệ, bỏ qua dòng hỏng, rồi thống kê. Một dòng hợp lệ khi thỏa mãn tất cả:\n\n- Tách theo | được đúng 4 phần.\n- Phần 1 (mã) là số nguyên.\n- Phần 2 (loại) là THU hoặc CHI.\n- Phần 4 (số tiền) là số nguyên lớn hơn 0.\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo là nội dung các dòng trong tệp.\n\n### Đầu ra\n4 dòng: Hop le: <so dong hop le>, Bo qua: <so dong hong>, Tong thu: <X>, Tong chi: <Y> (chỉ tính trên các dòng hợp lệ).",
+  "tests": [
+   {
+    "dauVao": "6\n1|THU|Thu quy lop|500000\n2|CHI|Mua but|20000\nabc\n3|CHI|Mua hoa|tam muoi\n4|THUE|Thue xe|300000\n5|CHI|In anh|-60000\n",
+    "mongDoi": "Hop le: 2\nBo qua: 4\nTong thu: 500000\nTong chi: 20000\n"
+   }
+  ]
+ },
+ {
+  "id": "dc13tamcuaso",
+  "soSach": 73,
+  "buoi": 13,
+  "tieuDe": "TÂM CỬA SỔ",
+  "doKho": 1,
+  "maGoc": "DC13TAMCUASO",
+  "deBai": "Bạn Minh vừa tạo một cửa sổ game và muốn đặt nhân vật chính đứng ngay giữa màn hình. Hãy giúp Minh tính tọa độ tâm của cửa sổ.\n\n### Đầu vào\nDòng 1: số nguyên W – chiều rộng cửa sổ (1 ≤ W ≤ 4000).\n\nDòng 2: số nguyên H – chiều cao cửa sổ (1 ≤ H ≤ 4000).\n\n### Đầu ra\nIn ra hai số nguyên x và y của tâm cửa sổ, cách nhau một dấu cách, với x = W // 2 và y = H // 2.",
+  "tests": [
+   {
+    "dauVao": "800\n600\n",
+    "mongDoi": "400 300\n"
+   }
+  ]
+ },
+ {
+  "id": "dc13trongngoai",
+  "soSach": 74,
+  "buoi": 13,
+  "tieuDe": "TRONG HAY NGOÀI",
+  "doKho": 1,
+  "maGoc": "DC13TRONGNGOAI",
+  "deBai": "Một quả bóng đang bay. Hãy kiểm tra quả bóng (xem như một điểm) có còn nằm trong cửa sổ game hay đã bay ra ngoài. Nhớ rằng cửa sổ rộng W thì x hợp lệ từ 0 đến W − 1, cao H thì y hợp lệ từ 0 đến H − 1.\n\n### Đầu vào\nDòng 1: hai số nguyên W và H cách nhau một dấu cách (1 ≤ W, H ≤ 4000).\n\nDòng 2: hai số nguyên x và y cách nhau một dấu cách (−10000 ≤ x, y ≤ 10000).\n\n### Đầu ra\nIn \"TRONG\" nếu điểm nằm trong cửa sổ, ngược lại in \"NGOAI\".",
+  "tests": [
+   {
+    "dauVao": "800 600\n799 0\n",
+    "mongDoi": "TRONG\n"
+   },
+   {
+    "dauVao": "800 600\n800 300\n",
+    "mongDoi": "NGOAI\n"
+   }
+  ]
+ },
+ {
+  "id": "dc13dosang",
+  "soSach": 75,
+  "buoi": 13,
+  "tieuDe": "CHỌN MÀU CHỮ",
+  "doKho": 2,
+  "maGoc": "DC13DOSANG",
+  "deBai": "Chữ đen trên nền tối hay chữ trắng trên nền sáng đều rất khó đọc. Để tự động chọn màu chữ, ta tính độ sáng của màu nền theo công thức: do_sang = (299 × R + 587 × G + 114 × B) // 1000. Nếu độ sáng từ 128 trở lên thì nền sáng, nên dùng chữ đen; ngược lại nền tối, nên dùng chữ trắng.\n\n### Đầu vào\nMột dòng gồm ba số nguyên R, G, B cách nhau một dấu cách (0 ≤ R, G, B ≤ 255).\n\n### Đầu ra\nDòng 1: \"Do sang: \" và độ sáng.\n\nDòng 2: \"Nen sang - dung chu den\" hoặc \"Nen toi - dung chu trang\".",
+  "tests": [
+   {
+    "dauVao": "30 30 60\n",
+    "mongDoi": "Do sang: 33\nNen toi - dung chu trang\n"
+   },
+   {
+    "dauVao": "255 255 0\n",
+    "mongDoi": "Do sang: 225\nNen sang - dung chu den\n"
+   }
+  ]
+ },
+ {
+  "id": "dc13lattoado",
+  "soSach": 76,
+  "buoi": 13,
+  "tieuDe": "TỪ TOÁN HỌC SANG MÀN HÌNH",
+  "doKho": 2,
+  "maGoc": "DC13LATTOADO",
+  "deBai": "Trong môn Toán, gốc tọa độ ở giữa và trục y hướng lên. Trên màn hình, gốc ở góc trên trái và trục y hướng xuống. Cho cửa sổ W × H, hãy đổi điểm (x, y) trong hệ tọa độ Toán (gốc đặt tại tâm cửa sổ) sang tọa độ màn hình theo công thức: sx = W // 2 + x, sy = H // 2 − y.\n\n### Đầu vào\nDòng 1: hai số nguyên W, H (2 ≤ W, H ≤ 4000).\n\nDòng 2: hai số nguyên x, y (−2000 ≤ x, y ≤ 2000).\n\n### Đầu ra\nIn hai số nguyên sx và sy cách nhau một dấu cách.",
+  "tests": [
+   {
+    "dauVao": "800 600\n100 50\n",
+    "mongDoi": "500 250\n"
+   },
+   {
+    "dauVao": "800 600\n-200 -100\n",
+    "mongDoi": "200 400\n"
+   }
+  ]
+ },
+ {
+  "id": "dc13vongmau",
+  "soSach": 77,
+  "buoi": 13,
+  "tieuDe": "VÒNG MÀU NỀN",
+  "doKho": 2,
+  "maGoc": "DC13VONGMAU",
+  "deBai": "Nền game đổi lần lượt qua một danh sách màu, mỗi màu hiển thị đúng K mili giây, hết màu cuối thì quay lại màu đầu. Tại thời điểm 0 ms đang hiển thị màu đầu tiên. Hỏi tại thời điểm T mili giây, nền đang có màu gì?\n\n### Đầu vào\nDòng 1: tên các màu (viết liền, không dấu) cách nhau một dấu cách, có từ 1 đến 20 màu.\n\nDòng 2: số nguyên K (1 ≤ K ≤ 10000).\n\nDòng 3: số nguyên T (0 ≤ T ≤ 10^9).\n\n### Đầu ra\nIn tên màu đang hiển thị tại thời điểm T.",
+  "tests": [
+   {
+    "dauVao": "Do Cam Vang Xanh\n1000\n3500\n",
+    "mongDoi": "Xanh\n"
+   }
+  ]
+ },
+ {
+  "id": "dc13sukien",
+  "soSach": 78,
+  "buoi": 13,
+  "tieuDe": "HÀNG ĐỢI SỰ KIỆN",
+  "doKho": 3,
+  "maGoc": "DC13SUKIEN",
+  "deBai": "Hãy mô phỏng Game Loop của Pygame. Game chạy qua N khung hình; mỗi khung hình có một dòng liệt kê các sự kiện trong hàng đợi (hoặc chữ NONE nếu không có sự kiện nào). Ở mỗi khung hình, chương trình xử lý hết các sự kiện của dòng đó theo thứ tự. Nếu gặp sự kiện QUIT hoặc ESC thì đặt running = False, nhưng vẫn xử lý nốt các sự kiện còn lại của khung hình đó (giống vòng for event thật). Hết khung hình, nếu running là False thì game dừng, không chạy các khung hình sau nữa.\n\n### Đầu vào\nDòng 1: số nguyên N (1 ≤ N ≤ 1000).\n\nN dòng tiếp theo: mỗi dòng là chữ NONE, hoặc một số tên sự kiện (viết HOA, như KEYDOWN, KEYUP, MOUSEMOTION, QUIT, ESC) cách nhau một dấu cách.\n\n### Đầu ra\nDòng 1: \"So khung hinh da chay: \" và số khung hình game đã chạy.\n\nDòng 2: \"So su kien da xu ly: \" và tổng số sự kiện đã xử lý (NONE không tính là sự kiện).\n\nDòng 3: \"Game da dong\" nếu game dừng vì QUIT/ESC, ngược lại \"Game van dang chay\".",
+  "tests": [
+   {
+    "dauVao": "5\nNONE\nKEYDOWN MOUSEMOTION\nMOUSEMOTION\nQUIT KEYDOWN\nNONE\n",
+    "mongDoi": "So khung hinh da chay: 4\nSo su kien da xu ly: 5\nGame da dong\n"
+   }
+  ]
+ },
+ {
+  "id": "dc14tamcuaso",
+  "soSach": 79,
+  "buoi": 14,
+  "tieuDe": "TÂM CỬA SỔ",
+  "doKho": 1,
+  "maGoc": "DC14TAMCUASO",
+  "deBai": "Bạn Minh muốn đặt quả bóng Pong vào chính giữa cửa sổ game. Hãy giúp Minh tính tọa độ tâm của cửa sổ khi biết chiều rộng và chiều cao.\n\n### Đầu vào\nDòng 1: số nguyên W – chiều rộng cửa sổ (1 ≤ W ≤ 4000).\n\nDòng 2: số nguyên H – chiều cao cửa sổ (1 ≤ H ≤ 4000).\n\n### Đầu ra\nHai số nguyên x và y của tâm cửa sổ (lấy phần nguyên của phép chia đôi), cách nhau một dấu cách.",
+  "tests": [
+   {
+    "dauVao": "800\n600\n",
+    "mongDoi": "400 300\n"
+   }
+  ]
+ },
+ {
+  "id": "dc14cangiua",
+  "soSach": 80,
+  "buoi": 14,
+  "tieuDe": "CĂN GIỮA HÌNH CHỮ NHẬT",
+  "doKho": 1,
+  "maGoc": "DC14CANGIUA",
+  "deBai": "Nút \"Bắt đầu\" của game là một hình chữ nhật rộng w, cao h. Hãy tìm tọa độ góc trên bên trái (x, y) để nút nằm chính giữa cửa sổ rộng W, cao H, và tọa độ góc dưới bên phải của nút.\n\n### Đầu vào\nDòng 1: hai số nguyên W H (1 ≤ W, H ≤ 4000).\n\nDòng 2: hai số nguyên w h (1 ≤ w ≤ W, 1 ≤ h ≤ H).\n\n### Đầu ra\nDòng 1: x y – góc trên bên trái, với x = (W - w) // 2, y = (H - h) // 2.\n\nDòng 2: tọa độ góc dưới bên phải x + w và y + h.",
+  "tests": [
+   {
+    "dauVao": "800 600\n200 100\n",
+    "mongDoi": "300 250\n500 350\n"
+   }
+  ]
+ },
+ {
+  "id": "dc14phamau",
+  "soSach": 81,
+  "buoi": 14,
+  "tieuDe": "PHA MÀU RGB",
+  "doKho": 2,
+  "maGoc": "DC14PHAMAU",
+  "deBai": "Họa sĩ nhí An muốn pha hai màu RGB bằng cách lấy trung bình cộng (phần nguyên) của từng thành phần. Sau đó An muốn biết màu mới là màu sáng hay màu tối: nếu tổng ba thành phần lớn hơn 382 thì là màu sáng, ngược lại là màu tối.\n\n### Đầu vào\nDòng 1: ba số nguyên r1 g1 b1 (0 ≤ r1, g1, b1 ≤ 255) – màu thứ nhất.\n\nDòng 2: ba số nguyên r2 g2 b2 (0 ≤ r2, g2, b2 ≤ 255) – màu thứ hai.\n\n### Đầu ra\nDòng 1: màu mới dưới dạng (r, g, b).\n\nDòng 2: Mau sang hoặc Mau toi.",
+  "tests": [
+   {
+    "dauVao": "255 0 0\n0 0 255\n",
+    "mongDoi": "(127, 0, 127)\nMau toi\n"
+   }
+  ]
+ },
+ {
+  "id": "dc14thanhtruot",
+  "soSach": 82,
+  "buoi": 14,
+  "tieuDe": "THANH TRƯỢT VÀ BIÊN",
+  "doKho": 2,
+  "maGoc": "DC14THANHTRUOT",
+  "deBai": "Cửa sổ game cao H pixel, thanh trượt cao h pixel, đang ở vị trí y (cạnh trên của thanh trượt), mỗi khung hình đi được speed pixel. Nhật ký điều khiển là một chuỗi ký tự, mỗi ký tự là phím được giữ trong một khung hình: W – đi lên, S – đi xuống, - – không giữ phím. Sau mỗi bước di chuyển, thanh trượt luôn được giới hạn trong khoảng từ 0 đến H − h. Hãy cho biết vị trí cuối cùng và số khung hình mà thanh trượt đang chạm mép (y = 0 hoặc y = H − h) sau khi cập nhật.\n\n### Đầu vào\nDòng 1: bốn số nguyên H h y speed (1 ≤ h < H ≤ 2000, 0 ≤ y ≤ H − h, 1 ≤ speed ≤ 50).\n\nDòng 2: chuỗi nhật ký điều khiển gồm các ký tựW, S, - (độ dài từ 1 đến 1000).\n\n### Đầu ra\nDòng 1: Vi tri cuoi: và vị trí cuối cùng.\n\nDòng 2: So khung cham bien: và số khung hình chạm mép.",
+  "tests": [
+   {
+    "dauVao": "600 110 245 6\nWWWWSS-\n",
+    "mongDoi": "Vi tri cuoi: 233\nSo khung cham bien: 0\n"
+   },
+   {
+    "dauVao": "600 100 10 6\nWWWSSS\n",
+    "mongDoi": "Vi tri cuoi: 18\nSo khung cham bien: 2\n"
+   }
+  ]
+ },
+ {
+  "id": "dc14trungmuctieu",
+  "soSach": 83,
+  "buoi": 14,
+  "tieuDe": "BÓNG CÓ TRÚNG MỤC TIÊU?",
+  "doKho": 2,
+  "maGoc": "DC14TRUNGMUCTIEU",
+  "deBai": "Trong trò chơi ném bóng, mục tiêu là một hình tròn tâm (cx, cy), bán kính r. Một cú ném trúng mục tiêu nếu điểm rơi (x, y) nằm trong hoặc trên đường tròn, tức là (x − cx)² + (y − cy)² ≤ r². Cho n cú ném, hãy cho biết từng cú trúng hay trượt và đếm tổng số cú trúng.\n\n### Đầu vào\nDòng 1: ba số nguyên cx cy r (0 ≤ cx, cy ≤ 2000, 1 ≤ r ≤ 1000).\n\nDòng 2: số nguyên n (1 ≤ n ≤ 100).\n\nn dòng tiếp theo: mỗi dòng hai số nguyên x y (0 ≤ x, y ≤ 2000).\n\n### Đầu ra\nn dòng, mỗi dòng Trung hoặc Truot. Dòng cuối: Tong so cu trung: và số cú trúng.",
+  "tests": [
+   {
+    "dauVao": "400 300 12\n3\n400 300\n412 300\n410 310\n",
+    "mongDoi": "Trung\nTrung\nTruot\nTong so cu trung: 2\n"
+   }
+  ]
+ },
+ {
+  "id": "dc14bongnay",
+  "soSach": 84,
+  "buoi": 14,
+  "tieuDe": "BÓNG NẢY TRONG KHUNG",
+  "doKho": 3,
+  "maGoc": "DC14BONGNAY",
+  "deBai": "Quả bóng bán kính r chuyển động trong khung rộng W, cao H. Ban đầu tâm bóng ở (x, y), mỗi khung hình bóng dịch chuyển dx theo trục x và dy theo trục y. Sau khi dịch chuyển trong mỗi khung hình:\n\n- Nếu x − r < 0 thì đặt x = r và đổi dấu dx; nếu x + r > W thì đặt x = W − r và đổi dấu dx.\n- Nếu y − r < 0 thì đặt y = r và đổi dấu dy; nếu y + r > H thì đặt y = H − r và đổi dấu dy.\n\nMỗi lần đổi dấu dx hoặc dy được tính là một lần nảy. Hãy cho biết vị trí tâm bóng sau n khung hình và tổng số lần nảy.\n\n### Đầu vào\nDòng 1: ba số nguyên W H r (10 ≤ W, H ≤ 2000, 1 ≤ r, 2r < W, 2r < H).\n\nDòng 2: bốn số nguyên x y dx dy (r ≤ x ≤ W − r, r ≤ y ≤ H − r, −20 ≤ dx, dy ≤ 20).\n\nDòng 3: số nguyên n (1 ≤ n ≤ 10000).\n\n### Đầu ra\nDòng 1: x y – vị trí tâm bóng sau n khung hình.\n\nDòng 2: So lan nay: và tổng số lần nảy.",
+  "tests": [
+   {
+    "dauVao": "100 80 5\n50 40 10 7\n6\n",
+    "mongDoi": "85 75\nSo lan nay: 2\n"
+   }
+  ]
+ },
+ {
+  "id": "dc15canhrect",
+  "soSach": 85,
+  "buoi": 15,
+  "tieuDe": "CÁC CẠNH CỦA KHUNG",
+  "doKho": 1,
+  "maGoc": "DC15CANHRECT",
+  "deBai": "Trong Pygame, mỗi sprite được bao bởi một khung chữ nhật Rect. Cho tọa độ góc trên-trái (x, y), chiều rộng w và chiều cao h của khung, hãy tính các cạnh và tâm của khung giống như Pygame: right = x + w, bottom = y + h, tâm là (x + w // 2, y + h // 2).\n\n### Đầu vào\nBốn dòng lần lượt chứa x, y, w, h (−1000 ≤ x, y ≤ 1000; 1 ≤ w, h ≤ 1000).\n\n### Đầu ra\nDòng 1: \"left = \" và giá trị cạnh trái, một dấu cách, rồi \"right = \" và giá trị cạnh phải.\n\nDòng 2: \"top = \" và giá trị cạnh trên, một dấu cách, rồi \"bottom = \" và giá trị cạnh dưới.\n\nDòng 3: \"center = \" và hai số tọa độ tâm cách nhau bởi một dấu cách (xem ví dụ).",
+  "tests": [
+   {
+    "dauVao": "10\n20\n30\n40\n",
+    "mongDoi": "left = 10 right = 40\ntop = 20 bottom = 60\ncenter = 25 40\n"
+   }
+  ]
+ },
+ {
+  "id": "dc15diemtrong",
+  "soSach": 86,
+  "buoi": 15,
+  "tieuDe": "NÚT BẤM CÓ TRÚNG KHÔNG?",
+  "doKho": 1,
+  "maGoc": "DC15DIEMTRONG",
+  "deBai": "Màn hình menu có một nút bấm hình chữ nhật với góc trên-trái (x, y), rộng w, cao h. Người chơi bấm chuột tại điểm (px, py). Giống collidepoint() của Pygame, điểm nằm trong nút khi x <= px < x + w và y <= py < y + h. Hãy cho biết người chơi có bấm trúng nút không.\n\n### Đầu vào\nDòng 1: bốn số nguyên x, y, w, h (0 ≤ x, y ≤ 2000; 1 ≤ w, h ≤ 500).\n\nDòng 2: hai số nguyên px, py (0 ≤ px, py ≤ 3000).\n\n### Đầu ra\nIn ra \"TRUNG\" nếu bấm trúng nút, ngược lại in \"TRUOT\".",
+  "tests": [
+   {
+    "dauVao": "300 250 200 60\n350 280\n",
+    "mongDoi": "TRUNG\n"
+   },
+   {
+    "dauVao": "300 250 200 60\n500 280\n",
+    "mongDoi": "TRUOT\n"
+   }
+  ]
+ },
+ {
+  "id": "dc15vacham",
+  "soSach": 87,
+  "buoi": 15,
+  "tieuDe": "VA CHẠM HAI KHUNG",
+  "doKho": 2,
+  "maGoc": "DC15VACHAM",
+  "deBai": "Hãy tự viết lại phương thức colliderect() của Pygame! Cho hai khung chữ nhật A và B, mỗi khung gồm x, y, w, h. Hai khung va chạm khi chúng có phần diện tích chung (chỉ chạm mép thì không tính là va chạm).\n\n### Đầu vào\nDòng 1: bốn số nguyên mô tả khung A.\n\nDòng 2: bốn số nguyên mô tả khung B.\n\n(−10000 ≤ x, y ≤ 10000; 1 ≤ w, h ≤ 10000)\n\n### Đầu ra\nIn ra \"VA CHAM\" hoặc \"KHONG VA CHAM\".",
+  "tests": [
+   {
+    "dauVao": "0 0 10 10\n5 5 10 10\n",
+    "mongDoi": "VA CHAM\n"
+   },
+   {
+    "dauVao": "0 0 10 10\n10 0 10 10\n",
+    "mongDoi": "KHONG VA CHAM\n"
+   }
+  ]
+ },
+ {
+  "id": "dc15gioihan",
+  "soSach": 88,
+  "buoi": 15,
+  "tieuDe": "PHI THUYỀN KHÔNG RA KHỎI MÀN HÌNH",
+  "doKho": 2,
+  "maGoc": "DC15GIOIHAN",
+  "deBai": "Màn hình rộng W điểm ảnh. Phi thuyền rộng w, cạnh trái ban đầu ở vị trí x, mỗi lần nhấn phím di chuyển s điểm ảnh. Cho chuỗi các phím đã nhấn: \"L\" là sang trái, \"R\" là sang phải. Sau mỗi lần di chuyển, chương trình giữ phi thuyền trong màn hình: cạnh trái không nhỏ hơn 0 và cạnh phải không lớn hơn W. Hãy in vị trí cạnh trái cuối cùng của phi thuyền.\n\n### Đầu vào\nDòng 1: bốn số nguyên W, w, x, s (1 ≤ w ≤ W ≤ 2000; 0 ≤ x ≤ W − w; 1 ≤ s ≤ 100).\n\nDòng 2: chuỗi chỉ gồm các ký tự L và R (độ dài từ 1 đến 1000).\n\n### Đầu ra\nIn ra một số nguyên là cạnh trái cuối cùng của phi thuyền.",
+  "tests": [
+   {
+    "dauVao": "800 64 368 100\nLLLLR\n",
+    "mongDoi": "100\n"
+   },
+   {
+    "dauVao": "800 64 700 10\nRRRRRRRRRR\n",
+    "mongDoi": "736\n"
+   }
+  ]
+ },
+ {
+  "id": "dc15khunghinh",
+  "soSach": 89,
+  "buoi": 15,
+  "tieuDe": "HOẠT ẢNH NHẤP NHÁY",
+  "doKho": 2,
+  "maGoc": "DC15KHUNGHINH",
+  "deBai": "Một hoạt ảnh có n khung hình được đánh số 0, 1, …, n − 1. Mỗi khung được giữ trong k lần lặp rồi mới chuyển sang khung kế tiếp; hết khung cuối thì quay lại khung 0. Hãy in ra chỉ số khung hình được hiển thị ở T lần lặp đầu tiên (lần lặp đánh số từ 0).\n\n### Đầu vào\nMột dòng chứa ba số nguyên n, k, T (1 ≤ n ≤ 20; 1 ≤ k ≤ 60; 1 ≤ T ≤ 200).\n\n### Đầu ra\nIn ra T số trên một dòng, cách nhau bởi một dấu cách.",
+  "tests": [
+   {
+    "dauVao": "3 2 10\n",
+    "mongDoi": "0 0 1 1 2 2 0 0 1 1\n"
+   },
+   {
+    "dauVao": "4 1 6\n",
+    "mongDoi": "0 1 2 3 0 1\n"
+   }
+  ]
+ },
+ {
+  "id": "dc15vunggiao",
+  "soSach": 90,
+  "buoi": 15,
+  "tieuDe": "DIỆN TÍCH VÙNG GIAO NHAU",
+  "doKho": 3,
+  "maGoc": "DC15VUNGGIAO",
+  "deBai": "Để làm hiệu ứng \"tia lửa\" khi va chạm, bạn Hà cần biết phần giao nhau của hai khung chữ nhật A và B lớn cỡ nào. Hãy tính diện tích phần chung của hai khung (tính bằng số điểm ảnh). Nếu hai khung không giao nhau thì diện tích là 0.\n\n### Đầu vào\nDòng 1: bốn số nguyên x, y, w, h của khung A.\n\nDòng 2: bốn số nguyên x, y, w, h của khung B.\n\n(−10000 ≤ x, y ≤ 10000; 1 ≤ w, h ≤ 10000)\n\n### Đầu ra\nIn ra diện tích phần giao nhau.",
+  "tests": [
+   {
+    "dauVao": "0 0 10 10\n5 5 10 10\n",
+    "mongDoi": "25\n"
+   },
+   {
+    "dauVao": "0 0 10 10\n20 0 5 5\n",
+    "mongDoi": "0\n"
+   }
+  ]
+ },
+ {
+  "id": "dc16diemhud",
+  "soSach": 91,
+  "buoi": 16,
+  "tieuDe": "BẢNG ĐIỂM ARCADE",
+  "doKho": 1,
+  "maGoc": "DC16DIEMHUD",
+  "deBai": "Trong các trò chơi thùng ngày xưa, bảng điểm luôn hiển thị đủ 5 chữ số để không bị \"nhảy\" khi điểm tăng. Hãy giúp Minh viết đoạn chương trình tạo dòng HUD gồm điểm số và số mạng còn lại.\n\n### Đầu vào\nDòng 1: số nguyên score – điểm số (0 ≤ score ≤ 99999).\n\nDòng 2: số nguyên lives – số mạng còn lại (0 ≤ lives ≤ 9).\n\n### Đầu ra\nIn ra một dòng dạng DIEM: xxxxx | MANG: y, trong đó điểm số luôn có đủ 5 chữ số (thêm số 0 bên trái nếu thiếu).",
+  "tests": [
+   {
+    "dauVao": "120\n3\n",
+    "mongDoi": "DIEM: 00120 | MANG: 3\n"
+   }
+  ]
+ },
+ {
+  "id": "dc16amluong",
+  "soSach": 92,
+  "buoi": 16,
+  "tieuDe": "ÂM LƯỢNG AN TOÀN",
+  "doKho": 1,
+  "maGoc": "DC16AMLUONG",
+  "deBai": "Trong phần cài đặt của game, người chơi nhập âm lượng theo phần trăm. Có bạn nghịch ngợm nhập cả số âm hoặc số lớn hơn 100! Hãy tính giá trị đưa vào set_volume(): nhỏ hơn 0 thì coi là 0, lớn hơn 100 thì coi là 100, sau đó chia cho 100.\n\n### Đầu vào\nMột số nguyên p (−1000 ≤ p ≤ 1000) – phần trăm âm lượng người chơi nhập.\n\n### Đầu ra\nIn ra giá trị âm lượng từ 0.00 đến 1.00, làm tròn 2 chữ số sau dấu phẩy.",
+  "tests": [
+   {
+    "dauVao": "35\n",
+    "mongDoi": "0.35\n"
+   },
+   {
+    "dauVao": "150\n",
+    "mongDoi": "1.00\n"
+   }
+  ]
+ },
+ {
+  "id": "dc16nutamluong",
+  "soSach": 93,
+  "buoi": 16,
+  "tieuDe": "NÚT CHỈNH ÂM LƯỢNG",
+  "doKho": 2,
+  "maGoc": "DC16NUTAMLUONG",
+  "deBai": "Nhạc nền bắt đầu ở âm lượng 0.5. Mỗi lần người chơi nhấn + âm lượng tăng 0.1, nhấn - âm lượng giảm 0.1, nhưng âm lượng luôn nằm trong khoảng từ 0.0 đến 1.0 (đã chạm biên thì nhấn tiếp cũng không đổi). Hãy cho biết âm lượng cuối cùng.\n\n### Đầu vào\nMột dòng gồm các ký tự+ hoặc - cách nhau bởi dấu cách (từ 1 đến 100 ký tự).\n\n### Đầu ra\nIn ra âm lượng cuối cùng với 1 chữ số sau dấu phẩy.",
+  "tests": [
+   {
+    "dauVao": "+ + + + + + -\n",
+    "mongDoi": "0.9\n"
+   }
+  ]
+ },
+ {
+  "id": "dc16keydown",
+  "soSach": 94,
+  "buoi": 16,
+  "tieuDe": "KEYDOWN HAY GIỮ PHÍM?",
+  "doKho": 2,
+  "maGoc": "DC16KEYDOWN",
+  "deBai": "An ghi lại trạng thái phím Space trong từng frame của game thành một chuỗi: 1 là đang giữ phím, 0 là không giữ. Nếu phát âm thanh ở mọi frame đang giữ phím, số lần phát bằng số ký tự 1. Nếu chỉ phát khi có sự kiện KEYDOWN (phím vừa chuyển từ không nhấn sang nhấn), số lần phát bằng số lần nhấn thật. Biết trước frame đầu tiên phím không được nhấn. Hãy tính cả hai con số.\n\n### Đầu vào\nMột chuỗi chỉ gồm ký tự0 và 1 (độ dài từ 1 đến 1000).\n\n### Đầu ra\nDòng 1: Moi frame: a – số lần phát nếu phát ở mọi frame giữ phím.\n\nDòng 2: KEYDOWN: b – số lần phát nếu chỉ phát khi có sự kiện KEYDOWN.",
+  "tests": [
+   {
+    "dauVao": "0111001101\n",
+    "mongDoi": "Moi frame: 6\nKEYDOWN: 3\n"
+   }
+  ]
+ },
+ {
+  "id": "dc16combo",
+  "soSach": 95,
+  "buoi": 16,
+  "tieuDe": "CHUỖI COMBO",
+  "doKho": 2,
+  "maGoc": "DC16COMBO",
+  "deBai": "Để game hấp dẫn hơn, Bình thêm luật combo: mỗi phát bắn trúng liên tiếp được thưởng nhiều hơn phát trước. Phát trúng thứ k trong một chuỗi trúng liên tiếp được 10 × k điểm. Chỉ cần bắn trượt một lần, chuỗi combo trở về 0. Cho kết quả các phát bắn, hãy tính tổng điểm và chuỗi combo dài nhất.\n\n### Đầu vào\nMột chuỗi gồm các ký tựH (trúng) và M (trượt), độ dài từ 1 đến 1000.\n\n### Đầu ra\nDòng 1: DIEM: s. Dòng 2: COMBO CAO NHAT: c.",
+  "tests": [
+   {
+    "dauVao": "HHMHHHM\n",
+    "mongDoi": "DIEM: 90\nCOMBO CAO NHAT: 3\n"
+   }
+  ]
+ },
+ {
+  "id": "dc16kenhamthanh",
+  "soSach": 96,
+  "buoi": 16,
+  "tieuDe": "BỘ TRỘN ÂM CÓ HẠN",
+  "doKho": 3,
+  "maGoc": "DC16KENHAMTHANH",
+  "deBai": "Mixer của Pygame chỉ có một số kênh nhất định để phát hiệu ứng cùng lúc. Giả sử mixer có k kênh và mỗi hiệu ứng kéo dài đúng d frame: hiệu ứng bắt đầu ở frame t sẽ chiếm kênh trong các frame t, t+1, …, t+d−1 và kênh rảnh trở lại từ frame t+d. Khi play() được gọi ở frame f, nếu còn ít nhất một kênh rảnh thì hiệu ứng được phát trên một kênh rảnh; nếu tất cả các kênh đều bận thì hiệu ứng bị bỏ qua. Cho thời điểm của các lần gọi play(), hãy đếm số hiệu ứng được phát và bị bỏ qua.\n\n### Đầu vào\nDòng 1: hai số nguyên k d (1 ≤ k ≤ 16, 1 ≤ d ≤ 1000).\n\nDòng 2: số nguyên n – số lần gọi play() (1 ≤ n ≤ 1000).\n\nn dòng tiếp theo: mỗi dòng một số nguyên f (0 ≤ f ≤ 10^6) là frame gọi play(), các số không giảm.\n\n### Đầu ra\nDòng 1: Phat: a. Dòng 2: Bi bo: b.",
+  "tests": [
+   {
+    "dauVao": "2 3\n6\n0\n1\n2\n3\n4\n4\n",
+    "mongDoi": "Phat: 4\nBi bo: 2\n"
+   }
+  ]
+ },
+ {
+  "id": "dc17trungnut",
+  "soSach": 97,
+  "buoi": 17,
+  "tieuDe": "NÚT BẤM TRÚNG HAY TRƯỢT",
+  "doKho": 1,
+  "maGoc": "DC17TRUNGNUT",
+  "deBai": "Bạn Nam đang thiết kế nút START cho game. Hãy giúp Nam kiểm tra xem cú nhấn chuột của người chơi có trúng nút hay không.\n\n### Đầu vào\nDòng 1: bốn số nguyên x y w h – góc trên trái, chiều rộng, chiều cao của nút (0 ≤ x, y ≤ 1000; 1 ≤ w, h ≤ 500).\n\nDòng 2: hai số nguyên px py – tọa độ cú nhấn chuột (0 ≤ px, py ≤ 2000).\n\n### Đầu ra\nIn TRUNG nếu điểm nằm trong nút, ngược lại in TRUOT.",
+  "tests": [
+   {
+    "dauVao": "300 260 200 58\n350 300\n",
+    "mongDoi": "TRUNG\n"
+   }
+  ]
+ },
+ {
+  "id": "dc17top3",
+  "soSach": 98,
+  "buoi": 17,
+  "tieuDe": "TOP 3 ĐIỂM CAO",
+  "doKho": 1,
+  "maGoc": "DC17TOP3",
+  "deBai": "Sau một buổi chiều chơi game, cả nhóm bạn ghi lại điểm của n lượt chơi. Hãy in ra tối đa 3 điểm cao nhất theo thứ tự giảm dần.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100).\n\nDòng 2: n số nguyên không âm (≤ 10^6), cách nhau bởi dấu cách.\n\n### Đầu ra\nTối đa 3 dòng (ít hơn nếu n < 3), mỗi dòng dạng hạng. điểm.",
+  "tests": [
+   {
+    "dauVao": "6\n60 120 90 30 150 90\n",
+    "mongDoi": "1. 150\n2. 120\n3. 90\n"
+   }
+  ]
+ },
+ {
+  "id": "dc17maytrangthai",
+  "soSach": 99,
+  "buoi": 17,
+  "tieuDe": "MÁY TRẠNG THÁI GAME",
+  "doKho": 2,
+  "maGoc": "DC17MAYTRANGTHAI",
+  "deBai": "Game Space Shooter có 5 trạng thái và các luật chuyển như bảng dưới. Game bắt đầu ởMENU. Cho n sự kiện, với mỗi sự kiện: nếu hợp lệ ở trạng thái hiện tại thì chuyển trạng thái và in trạng thái mới; nếu không hợp lệ thì in Bo qua: <sự kiện> và giữ nguyên trạng thái. Trạng thái Sự kiện → Trạng thái mới MENU START → PLAYING; BOARD → LEADERBOARD PLAYING PAUSE → PAUSED; DIE → GAME_OVER PAUSED RESUME → PLAYING; MENU → MENU GAME_OVER AGAIN → PLAYING; MENU → MENU LEADERBOARD BACK → MENU\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng một sự kiện viết hoa.\n\n### Đầu ra\nn dòng kết quả như mô tả.",
+  "tests": [
+   {
+    "dauVao": "6\nPAUSE\nSTART\nPAUSE\nRESUME\nDIE\nAGAIN\n",
+    "mongDoi": "Bo qua: PAUSE\nPLAYING\nPAUSED\nPLAYING\nGAME_OVER\nPLAYING\n"
+   }
+  ]
+ },
+ {
+  "id": "dc17thuhang",
+  "soSach": 100,
+  "buoi": 17,
+  "tieuDe": "THỨ HẠNG LƯỢT CHƠI MỚI",
+  "doKho": 2,
+  "maGoc": "DC17THUHANG",
+  "deBai": "Bảng xếp hạng đang có n điểm. Bạn Hà vừa chơi xong một lượt và đạt s điểm. Hạng của Hà bằng 1 cộng số điểm trong bảng lớn hơn hẳn s. Hãy cho biết hạng của Hà và Hà có lọt vào Top 5 hay không.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 1000).\n\nDòng 2: n số nguyên không âm – các điểm trong bảng.\n\nDòng 3: số nguyên s – điểm của Hà.\n\n### Đầu ra\nDòng 1: Hang: r.\n\nDòng 2: Vao TOP 5! nếu r ≤ 5, ngược lại Chua vao TOP 5.",
+  "tests": [
+   {
+    "dauVao": "5\n120 90 60 150 30\n100\n",
+    "mongDoi": "Hang: 3\nVao TOP 5!\n"
+   },
+   {
+    "dauVao": "6\n50 60 70 80 90 100\n10\n",
+    "mongDoi": "Hang: 7\nChua vao TOP 5\n"
+   }
+  ]
+ },
+ {
+  "id": "dc17nutnao",
+  "soSach": 101,
+  "buoi": 17,
+  "tieuDe": "NÚT NÀO ĐƯỢC NHẤN?",
+  "doKho": 2,
+  "maGoc": "DC17NUTNAO",
+  "deBai": "Menu game có k nút, mỗi nút có tên và vùng hình chữ nhật (các nút không chồng lên nhau). Người chơi nhấn chuột m lần. Với mỗi cú nhấn, hãy in tên nút được nhấn, hoặc KHONG CO nếu nhấn ra ngoài tất cả các nút.\n\n### Đầu vào\nDòng 1: số nguyên k (1 ≤ k ≤ 10).\n\nk dòng tiếp theo, mỗi dòng: TEN x y w h (tên viết hoa, không có dấu cách).\n\nDòng tiếp: số nguyên m (1 ≤ m ≤ 100).\n\nm dòng tiếp theo, mỗi dòng hai số nguyên px py.\n\n### Đầu ra\nm dòng, mỗi dòng là tên nút hoặc KHONG CO.",
+  "tests": [
+   {
+    "dauVao": "3\nSTART 300 260 200 58\nBOARD 300 335 200 55\nQUIT 300 410 200 55\n4\n400 280\n400 330\n310 450\n799 599\n",
+    "mongDoi": "START\nKHONG CO\nQUIT\nKHONG CO\n"
+   }
+  ]
+ },
+ {
+  "id": "dc17bangxephang",
+  "soSach": 102,
+  "buoi": 17,
+  "tieuDe": "BẢNG XẾP HẠNG CÓ TÊN",
+  "doKho": 3,
+  "maGoc": "DC17BANGXEPHANG",
+  "deBai": "Cuối tuần, câu lạc bộ DeepCode tổ chức thi đấu Space Shooter. Mỗi bạn có một kết quả. Hãy in bảng xếp hạng Top 5: điểm cao xếp trước; nếu bằng điểm thì bạn có tên đứng trước theo thứ tự bảng chữ cái xếp trên.\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng: ten diem (tên không dấu, không có dấu cách, viết hoa chữ cái đầu và viết thường các chữ còn lại, các tên khác nhau; điểm là số nguyên không âm).\n\n### Đầu ra\nTối đa 5 dòng dạng hạng. tên - điểm.",
+  "tests": [
+   {
+    "dauVao": "6\nMinh 90\nAn 120\nBinh 90\nChi 150\nDung 60\nHoa 40\n",
+    "mongDoi": "1. Chi - 150\n2. An - 120\n3. Binh - 90\n4. Minh - 90\n5. Dung - 60\n"
+   },
+   {
+    "dauVao": "2\nTuan 10\nLan 10\n",
+    "mongDoi": "1. Lan - 10\n2. Tuan - 10\n"
+   }
+  ]
+ },
+ {
+  "id": "dc18vacham",
+  "soSach": 103,
+  "buoi": 18,
+  "tieuDe": "VA CHẠM HAI HÌNH CHỮ NHẬT",
+  "doKho": 1,
+  "maGoc": "DC18VACHAM",
+  "deBai": "Trong game, mỗi nhân vật được bao bởi một hình chữ nhật. Hình chữ nhật có góc trên-trái (x, y), chiều rộng w và chiều cao h. Hai hình chữ nhật va chạm khi chúng chồng lên nhau một phần diện tích, tức là đồng thời: x1 < x2 + w2, x2 < x1 + w1, y1 < y2 + h2 và y2 < y1 + h1 (chỉ chạm sát mép thì không tính là va chạm, giống colliderect()). Hãy kiểm tra hai hình có va chạm không.\n\n### Đầu vào\nDòng 1: bốn số nguyên x1 y1 w1 h1 của hình thứ nhất.\n\nDòng 2: bốn số nguyên x2 y2 w2 h2 của hình thứ hai. (−1000 ≤ x, y ≤ 1000; 1 ≤ w, h ≤ 1000)\n\n### Đầu ra\nIn ra VA CHAM nếu hai hình va chạm, ngược lại in KHONG VA CHAM.",
+  "tests": [
+   {
+    "dauVao": "0 0 50 50\n40 40 20 20\n",
+    "mongDoi": "VA CHAM\n"
+   }
+  ]
+ },
+ {
+  "id": "dc18gioihan",
+  "soSach": 104,
+  "buoi": 18,
+  "tieuDe": "GIỮ NHÂN VẬT TRONG MÀN HÌNH",
+  "doKho": 1,
+  "maGoc": "DC18GIOIHAN",
+  "deBai": "Màn hình game rộng W pixel, nhân vật rộng w pixel. Tọa độx (mép trái) của nhân vật chỉ được nằm trong đoạn từ 0 đến W − w. Cho vị trí x mà nhân vật \"muốn\" đến, hãy in ra vị trí thật sau khi bị giới hạn trong màn hình.\n\n### Đầu vào\nMột dòng gồm ba số nguyên W w x (1 ≤ w ≤ W ≤ 2000; −5000 ≤ x ≤ 5000).\n\n### Đầu ra\nIn ra vị trí x sau khi giới hạn.",
+  "tests": [
+   {
+    "dauVao": "800 50 780\n",
+    "mongDoi": "750\n"
+   },
+   {
+    "dauVao": "800 50 -12\n",
+    "mongDoi": "0\n"
+   }
+  ]
+ },
+ {
+  "id": "dc18dieukhien",
+  "soSach": 105,
+  "buoi": 18,
+  "tieuDe": "ĐIỀU KHIỂN PHI THUYỀN",
+  "doKho": 2,
+  "maGoc": "DC18DIEUKHIEN",
+  "deBai": "Màn hình rộng W, cao H; phi thuyền là hình chữ nhật rộng w, cao h, góc trên-trái ở (x, y), mỗi bước đi được speed pixel. Người chơi nhấn một chuỗi phím: L (trái), R (phải), U (lên), D (xuống). Sau mỗi bước, phi thuyền bị kéo về trong màn hình: 0 ≤ x ≤ W − w và 0 ≤ y ≤ H − h. Hãy in vị trí cuối cùng.\n\n### Đầu vào\nDòng 1: bốn số nguyên W H w h (1 ≤ w ≤ W ≤ 2000; 1 ≤ h ≤ H ≤ 2000).\n\nDòng 2: ba số nguyên x y speed (vị trí ban đầu nằm trong màn hình; 1 ≤ speed ≤ 100).\n\nDòng 3: chuỗi phím chỉ gồm L, R, U, D (độ dài 1 đến 1000).\n\n### Đầu ra\nIn ra hai sốx y là vị trí cuối cùng.",
+  "tests": [
+   {
+    "dauVao": "800 600 50 35\n370 500 5\nLLLUU\n",
+    "mongDoi": "355 490\n"
+   }
+  ]
+ },
+ {
+  "id": "dc18thienthach",
+  "soSach": 106,
+  "buoi": 18,
+  "tieuDe": "MƯA THIÊN THẠCH",
+  "doKho": 2,
+  "maGoc": "DC18THIENTHACH",
+  "deBai": "Màn hình cao H pixel. Có n thiên thạch, thiên thạch thứ i đang ở độ cao y (mép trên) và rơi v pixel mỗi frame. Một thiên thạch được coi là đã rơi khỏi màn hình khi mép trên của nó lớn hơn hoặc bằng H. Hỏi sau t frame còn bao nhiêu thiên thạch trên màn hình và bao nhiêu đã rơi khỏi?\n\n### Đầu vào\nDòng 1: hai số nguyên H t (1 ≤ H ≤ 2000; 0 ≤ t ≤ 10000).\n\nDòng 2: số nguyên n (1 ≤ n ≤ 1000).\n\nn dòng tiếp theo: mỗi dòng hai số nguyên y v (−1000 ≤ y < H; 1 ≤ v ≤ 50).\n\n### Đầu ra\nDòng 1: Con lai: a. Dòng 2: Roi khoi: b.",
+  "tests": [
+   {
+    "dauVao": "600 10\n3\n0 5\n550 6\n-40 70\n",
+    "mongDoi": "Con lai: 1\nRoi khoi: 2\n"
+   }
+  ]
+ },
+ {
+  "id": "dc18top3",
+  "soSach": 107,
+  "buoi": 18,
+  "tieuDe": "BẢNG XẾP HẠNG TOP 3",
+  "doKho": 2,
+  "maGoc": "DC18TOP3",
+  "deBai": "Cuối buổi, cả lớp thi chơi game đồ án. Hãy in ra 3 bạn có điểm cao nhất. Nếu hai bạn bằng điểm, bạn có tên đứng trước theo thứ tự bảng chữ cái được xếp trên. Nếu lớp có ít hơn 3 bạn thì in tất cả.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100).\n\nn dòng tiếp theo: mỗi dòng gồm tên (một từ, không dấu, viết hoa chữ cái đầu) và điểm (số nguyên từ 0 đến 100000), cách nhau một dấu cách.\n\n### Đầu ra\nMỗi dòng theo mẫu hạng. Tên - điểm.",
+  "tests": [
+   {
+    "dauVao": "5\nAn 120\nBinh 300\nChi 120\nDung 90\nEm 300\n",
+    "mongDoi": "1. Binh - 300\n2. Em - 300\n3. An - 120\n"
+   }
+  ]
+ },
+ {
+  "id": "dc18bandich",
+  "soSach": 108,
+  "buoi": 18,
+  "tieuDe": "SPACE INVADER MINI",
+  "doKho": 3,
+  "maGoc": "DC18BANDICH",
+  "deBai": "Trên màn hình có n quái vật, quái thứ i (đánh số từ 1) là hình chữ nhật có góc trên-trái (x, y), rộng w, cao h. Phi thuyền lần lượt bắn m viên đạn từ đáy màn hình, viên thứ j bay thẳng lên theo cột c_j. Viên đạn trúng quái vật còn sống đầu tiên trên đường bay, tức là quái thỏa x ≤ c_j < x + w và có mép dưới y + h lớn nhất (gần đáy nhất); nếu nhiều quái có cùng mép dưới, viên đạn trúng quái có số thứ tự nhỏ hơn. Quái bị trúng biến mất và người chơi được 10 điểm. Nếu không trúng quái nào, viên đạn bay mất.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo: mỗi dòng bốn số nguyên x y w h (0 ≤ x, y ≤ 1000; 1 ≤ w, h ≤ 200).\n\nDòng tiếp theo: số nguyên m (1 ≤ m ≤ 100). Dòng cuối: m số nguyên c_1 … c_m (0 ≤ c_j ≤ 1200).\n\n### Đầu ra\nVới mỗi viên đạn in một dòng: Trung quai i hoặc Truot. Dòng cuối in Diem: S.",
+  "tests": [
+   {
+    "dauVao": "3\n100 50 40 40\n100 200 40 40\n300 100 50 30\n4\n120 120 320 10\n",
+    "mongDoi": "Trung quai 2\nTrung quai 1\nTrung quai 3\nTruot\nDiem: 30\n"
+   }
+  ]
+ },
+ {
+  "id": "dc19trungbinh",
+  "soSach": 109,
+  "buoi": 19,
+  "tieuDe": "NHIỆT ĐỘ TRUNG BÌNH",
+  "doKho": 1,
+  "maGoc": "DC19TRUNGBINH",
+  "deBai": "Bạn Minh ghi lại nhiệt độ trong n ngày liên tiếp. Hãy giúp Minh tính nhiệt độ trung bình của những ngày đó.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100).\n\nDòng 2: n số nguyên là nhiệt độ của từng ngày, cách nhau bởi dấu cách (0 ≤ mỗi số ≤ 45).\n\n### Đầu ra\nIn ra nhiệt độ trung bình, làm tròn và hiển thị đúng 1 chữ số thập phân.",
+  "tests": [
+   {
+    "dauVao": "5\n30 31 29 33 32\n",
+    "mongDoi": "31.0\n"
+   }
+  ]
+ },
+ {
+  "id": "dc19thangnong",
+  "soSach": 110,
+  "buoi": 19,
+  "tieuDe": "THÁNG NÓNG NHẤT",
+  "doKho": 1,
+  "maGoc": "DC19THANGNONG",
+  "deBai": "Cho nhiệt độ trung bình (dữ liệu mẫu) của 6 tháng đầu năm, lần lượt là tháng Jan, Feb, Mar, Apr, May, Jun. Hãy cho biết tháng nóng nhất và nhiệt độ của tháng đó. Nếu có nhiều tháng cùng nóng nhất, in tháng xuất hiện đầu tiên.\n\n### Đầu vào\nMột dòng gồm 6 số nguyên cách nhau bởi dấu cách.\n\n### Đầu ra\nIn ra tên tháng (viết tắt tiếng Anh như trên), một dấu cách, rồi đến nhiệt độ.",
+  "tests": [
+   {
+    "dauVao": "17 19 22 26 30 31\n",
+    "mongDoi": "Jun 31\n"
+   }
+  ]
+ },
+ {
+  "id": "dc19chenhlech",
+  "soSach": 111,
+  "buoi": 19,
+  "tieuDe": "CHÊNH LỆCH LỚN NHẤT",
+  "doKho": 2,
+  "maGoc": "DC19CHENHLECH",
+  "deBai": "Cho nhiệt độ của hai thành phố A và B trong n tháng. Hãy tìm tháng có khoảng cách nhiệt độ giữa hai thành phố lớn nhất (khoảng cách luôn tính là số không âm). Nếu có nhiều tháng cùng khoảng cách lớn nhất, chọn tháng có số thứ tự nhỏ nhất.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 12).\n\nDòng 2: n số nguyên – nhiệt độ thành phố A.\n\nDòng 3: n số nguyên – nhiệt độ thành phố B.\n\n### Đầu ra\nIn ra Thang k: d với k là số thứ tự tháng (đánh số từ 1) và d là khoảng cách lớn nhất.",
+  "tests": [
+   {
+    "dauVao": "6\n17 19 22 26 30 31\n27 28 29 30 29 28\n",
+    "mongDoi": "Thang 1: 10\n"
+   }
+  ]
+ },
+ {
+  "id": "dc19phantram",
+  "soSach": 112,
+  "buoi": 19,
+  "tieuDe": "TỶ LỆ PHẦN TRĂM",
+  "doKho": 2,
+  "maGoc": "DC19PHANTRAM",
+  "deBai": "Trước khi vẽ biểu đồ tròn, Hoa muốn tự tính xem mỗi khoản chi tiêu chiếm bao nhiêu phần trăm tổng số tiền – giống như autopct=\"%1.1f%%\" của Matplotlib.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 10) – số khoản chi.\n\nn dòng tiếp theo: mỗi dòng gồm tên khoản chi (không dấu cách) và số tiền (số nguyên dương), cách nhau bởi dấu cách.\n\n### Đầu ra\nGồm n dòng theo thứ tự nhập, mỗi dòng có dạng ten: x% với x hiển thị đúng 1 chữ số thập phân.",
+  "tests": [
+   {
+    "dauVao": "4\nStudy 8\nPlay 6\nExercise 2\nOther 8\n",
+    "mongDoi": "Study: 33.3%\nPlay: 25.0%\nExercise: 8.3%\nOther: 33.3%\n"
+   }
+  ]
+ },
+ {
+  "id": "dc19xuhuong",
+  "soSach": 113,
+  "buoi": 19,
+  "tieuDe": "ĐỌC XU HƯỚNG",
+  "doKho": 2,
+  "maGoc": "DC19XUHUONG",
+  "deBai": "Khi nhìn biểu đồ đường, ta hay nói \"đoạn này đi lên, đoạn kia đi xuống\". Hãy viết chương trình \"đọc\" biểu đồ thay cho mắt: với mỗi cặp ngày liên tiếp, cho biết số liệu tang, giam hay khong doi; cuối cùng in số lần tăng và số lần giảm.\n\n### Đầu vào\nMột dòng gồm n số nguyên cách nhau bởi dấu cách (2 ≤ n ≤ 30).\n\n### Đầu ra\nGồm n − 1 dòng: dòng thứ i có dạng i->i+1: tang (hoặc giam, khong doi), với các ngày đánh số từ 1.\n\nDòng cuối: Tang: a, Giam: b.",
+  "tests": [
+   {
+    "dauVao": "3 5 5 4 6\n",
+    "mongDoi": "1->2: tang\n2->3: khong doi\n3->4: giam\n4->5: tang\nTang: 2, Giam: 1\n"
+   }
+  ]
+ },
+ {
+  "id": "dc19bantin",
+  "soSach": 114,
+  "buoi": 19,
+  "tieuDe": "BẢN TIN HAI THÀNH PHỐ",
+  "doKho": 3,
+  "maGoc": "DC19BANTIN",
+  "deBai": "Hãy viết phần \"nhận xét có căn cứ\" cho bản tin thời tiết. Cho tên và nhiệt độ của hai thành phố trong n tháng, in ra cho từng thành phố: nhiệt độ cao nhất, thấp nhất, trung bình; sau đó cho biết thành phố nào có trung bình cao hơn và có bao nhiêu tháng thành phố thứ nhất nóng hơn thành phố thứ hai.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 12).\n\nDòng 2: tên thành phố thứ nhất (không dấu cách).\n\nDòng 3: n số nguyên – nhiệt độ thành phố thứ nhất.\n\nDòng 4: tên thành phố thứ hai (không dấu cách).\n\nDòng 5: n số nguyên – nhiệt độ thành phố thứ hai.\n\n### Đầu ra\nHai dòng đầu, mỗi dòng cho một thành phố theo thứ tự nhập: ten: max=a, min=b, tb=c với c hiển thị đúng 1 chữ số thập phân.\n\nDòng 3: Nong hon trung binh: ten (tên thành phố có trung bình cao hơn); nếu bằng nhau in Nong hon trung binh: bang nhau.\n\nDòng 4: So thang ten1 nong hon ten2: k.",
+  "tests": [
+   {
+    "dauVao": "6\nHaNoi\n17 19 22 26 30 31\nHCM\n27 28 29 30 29 28\n",
+    "mongDoi": "HaNoi: max=31, min=17, tb=24.2\nHCM: max=30, min=27, tb=28.5\nNong hon trung binh: HCM\nSo thang HaNoi nong hon HCM: 2\n"
+   },
+   {
+    "dauVao": "3\nA\n20 22 24\nB\n24 22 20\n",
+    "mongDoi": "A: max=24, min=20, tb=22.0\nB: max=24, min=20, tb=22.0\nNong hon trung binh: bang nhau\nSo thang A nong hon B: 1\n"
+   }
+  ]
+ },
+ {
+  "id": "dc20thongke",
+  "soSach": 115,
+  "buoi": 20,
+  "tieuDe": "THỐNG KÊ ĐIỂM KIỂM TRA",
+  "doKho": 1,
+  "maGoc": "DC20THONGKE",
+  "deBai": "Cô giáo vừa chấm xong bài kiểm tra của nhóm. Hãy giúp cô tìm điểm cao nhất, thấp nhất và điểm trung bình của nhóm.\n\n### Đầu vào\nMột dòng gồm n số nguyên (1 ≤ n ≤ 100, mỗi số từ 0 đến 10) cách nhau bởi một dấu cách.\n\n### Đầu ra\nIn 3 dòng: Cao nhat: X, Thap nhat: Y, Trung binh: Z với Z làm tròn và hiển thị đúng 2 chữ số thập phân.",
+  "tests": [
+   {
+    "dauVao": "9 7 10 6 8\n",
+    "mongDoi": "Cao nhat: 10\nThap nhat: 6\nTrung binh: 8.00\n"
+   }
+  ]
+ },
+ {
+  "id": "dc20tiledat",
+  "soSach": 116,
+  "buoi": 20,
+  "tieuDe": "TỈ LỆ ĐẠT",
+  "doKho": 1,
+  "maGoc": "DC20TILEDAT",
+  "deBai": "Một bài kiểm tra được coi là đạt nếu điểm lớn hơn hoặc bằng mức điểm chuẩn k. Hãy đếm số bạn đạt và tính tỉ lệ phần trăm số bạn đạt.\n\n### Đầu vào\nDòng 1: số nguyên k (0 ≤ k ≤ 10). Dòng 2: n số nguyên (1 ≤ n ≤ 100, mỗi số từ 0 đến 10) cách nhau bởi dấu cách.\n\n### Đầu ra\nDòng 1: Dat: a/n. Dòng 2: Ti le: p% với p hiển thị đúng 1 chữ số thập phân.",
+  "tests": [
+   {
+    "dauVao": "8\n9 7 10 6 8\n",
+    "mongDoi": "Dat: 3/5\nTi le: 60.0%\n"
+   }
+  ]
+ },
+ {
+  "id": "dc20xephang",
+  "soSach": 117,
+  "buoi": 20,
+  "tieuDe": "BẢNG XẾP HẠNG",
+  "doKho": 2,
+  "maGoc": "DC20XEPHANG",
+  "deBai": "Cuộc thi lập trình của trường vừa kết thúc. Hãy in bảng xếp hạng: điểm cao đứng trước; nếu bằng điểm thì xếp theo tên theo thứ tự bảng chữ cái.\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng gồm tên (không dấu, không có dấu cách, viết hoa chữ cái đầu và các chữ còn lại viết thường, các tên khác nhau) và điểm (số nguyên từ 0 đến 100), cách nhau bởi một dấu cách.\n\n### Đầu ra\nn dòng, mỗi dòng dạng h. ten diem với h là vị trí từ 1 đến n.",
+  "tests": [
+   {
+    "dauVao": "4\nHa 80\nAn 80\nChi 95\nBinh 70\n",
+    "mongDoi": "1. Chi 95\n2. An 80\n3. Ha 80\n4. Binh 70\n"
+   }
+  ]
+ },
+ {
+  "id": "dc20theoto",
+  "soSach": 118,
+  "buoi": 20,
+  "tieuDe": "ĐIỂM THI ĐUA THEO TỔ",
+  "doKho": 2,
+  "maGoc": "DC20THEOTO",
+  "deBai": "Mỗi khi một bạn làm việc tốt, lớp trưởng ghi lại tên tổ và số điểm thi đua được cộng. Hãy tính tổng điểm của từng tổ và cho biết tổ dẫn đầu.\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 1000). n dòng tiếp theo, mỗi dòng gồm tên tổ (không có dấu cách, ví dụTo1) và số điểm (số nguyên từ 1 đến 100).\n\n### Đầu ra\nMỗi tổ một dòng dạng ten_to: tong_diem, các tổ xếp theo tên tăng dần. Dòng cuối: Dan dau: ten_to; nếu có nhiều tổ cùng điểm cao nhất, chọn tổ có tên nhỏ nhất theo thứ tự bảng chữ cái.",
+  "tests": [
+   {
+    "dauVao": "6\nTo2 10\nTo1 5\nTo3 8\nTo1 7\nTo2 4\nTo3 1\n",
+    "mongDoi": "To1: 12\nTo2: 14\nTo3: 9\nDan dau: To2\n"
+   }
+  ]
+ },
+ {
+  "id": "dc20xuhuong",
+  "soSach": 119,
+  "buoi": 20,
+  "tieuDe": "XU HƯỚNG LƯỢT XEM",
+  "doKho": 2,
+  "maGoc": "DC20XUHUONG",
+  "deBai": "Kênh video của câu lạc bộ Tin học ghi lại số lượt xem trong n tháng liên tiếp. Hãy in mức thay đổi giữa các tháng và kết luận xu hướng.\n\n### Đầu vào\nDòng đầu là số nguyên n (2 ≤ n ≤ 100). Dòng thứ hai gồm n số nguyên không âm (không quá 10^6) cách nhau bởi dấu cách.\n\n### Đầu ra\nDòng 1: các mức thay đổi (tháng sau trừ tháng trước) cách nhau bởi một dấu cách. Dòng 2: TANG LIEN TUC nếu mọi mức thay đổi đều dương; GIAM LIEN TUC nếu mọi mức đều âm; nếu không thì in TANG khi tháng cuối lớn hơn tháng đầu, GIAM khi tháng cuối nhỏ hơn tháng đầu, còn lại in ON DINH.",
+  "tests": [
+   {
+    "dauVao": "5\n120 150 140 180 210\n",
+    "mongDoi": "30 -10 40 30\nTANG\n"
+   },
+   {
+    "dauVao": "4\n95 91 88 86\n",
+    "mongDoi": "-4 -3 -2\nGIAM LIEN TUC\n"
+   }
+  ]
+ },
+ {
+  "id": "dc20dudoan",
+  "soSach": 120,
+  "buoi": 20,
+  "tieuDe": "DỰ ĐOÁN THI ĐUA",
+  "doKho": 3,
+  "maGoc": "DC20DUDOAN",
+  "deBai": "Có m tổ, mỗi tổ có điểm thi đua của k tuần gần nhất. Dự đoán điểm tuần tới của mỗi tổ bằng công thức: điểm tuần cuối + mức thay đổi trung bình giữa các tuần liên tiếp. Hãy in dự đoán của từng tổ và tổ được dự đoán dẫn đầu.\n\n### Đầu vào\nDòng đầu gồm hai số nguyên m và k (1 ≤ m ≤ 20, 2 ≤ k ≤ 52). m dòng tiếp theo, mỗi dòng gồm tên tổ (không có dấu cách) và k số nguyên không âm (không quá 1000) là điểm các tuần theo thứ tự thời gian.\n\n### Đầu ra\nm dòng theo đúng thứ tự nhập, mỗi dòng dạng ten: du doan X với X hiển thị 1 chữ số thập phân (X có thể là số âm nếu điểm giảm mạnh, cứ in đúng kết quả tính được). Dòng cuối: Du doan dan dau: ten; nếu có nhiều tổ cùng dự đoán cao nhất, chọn tổ nhập trước.",
+  "tests": [
+   {
+    "dauVao": "2 4\nTo1 82 85 84 88\nTo2 80 83 87 90\n",
+    "mongDoi": "To1: du doan 90.0\nTo2: du doan 93.3\nDu doan dan dau: To2\n"
+   }
+  ]
+ },
+ {
+  "id": "dc21userstory",
+  "soSach": 121,
+  "buoi": 21,
+  "tieuDe": "USER STORY",
+  "doKho": 1,
+  "maGoc": "DC21USERSTORY",
+  "deBai": "Cô giáo muốn mọi bạn viết user story theo đúng một khuôn câu. Hãy viết chương trình ghép ba phần thành một user story hoàn chỉnh.\n\n### Đầu vào\nBa dòng: dòng 1 là người dùng, dòng 2 là chức năng mong muốn, dòng 3 là lợi ích (mỗi dòng không quá 50 ký tự, không dấu).\n\n### Đầu ra\nMột dòng dạng La mot <nguoi dung>, em muon <chuc nang> de <loi ich>.",
+  "tests": [
+   {
+    "dauVao": "nguoi choi\nchoi lai sau khi thua\nkhong phai mo lai game\n",
+    "mongDoi": "La mot nguoi choi, em muon choi lai sau khi\nthua de khong phai mo lai game.\n"
+   }
+  ]
+ },
+ {
+  "id": "dc21chamdiem",
+  "soSach": 122,
+  "buoi": 21,
+  "tieuDe": "CHẤM ĐIỂM ĐỀ TÀI",
+  "doKho": 1,
+  "maGoc": "DC21CHAMDIEM",
+  "deBai": "Mỗi đề tài Capstone được chấm theo 5 tiêu chí, mỗi tiêu chí từ 1 đến 5 điểm. Tổng từ 20 trở lên là DE TAI TOT, từ 15 đến 19 là CAN DIEU CHINH, dưới 15 là CHON Y TUONG KHAC.\n\n### Đầu vào\nMột dòng gồm 5 số nguyên từ 1 đến 5, cách nhau bởi dấu cách.\n\n### Đầu ra\nDòng 1: Tong diem: T. Dòng 2: kết luận theo quy ước trên.",
+  "tests": [
+   {
+    "dauVao": "5 4 5 5 4\n",
+    "mongDoi": "Tong diem: 23\nDE TAI TOT\n"
+   }
+  ]
+ },
+ {
+  "id": "dc21ytuong",
+  "soSach": 123,
+  "buoi": 21,
+  "tieuDe": "CHỌN Ý TƯỞNG TỐT NHẤT",
+  "doKho": 2,
+  "maGoc": "DC21YTUONG",
+  "deBai": "Cả nhóm có n ý tưởng, mỗi ý tưởng có tên (viết liền, không dấu cách) và 5 điểm tiêu chí. Ý tưởng được chọn là ý tưởng có tổng điểm cao nhất và không có tiêu chí nào dưới 3 điểm. Nếu nhiều ý tưởng bằng điểm, chọn ý tưởng xuất hiện trước.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 20). n dòng tiếp theo, mỗi dòng gồm tên và 5 số nguyên từ 1 đến 5, cách nhau bởi dấu cách.\n\n### Đầu ra\nNếu có ý tưởng hợp lệ, in Chon: <ten> (<tong> diem). Nếu không có ý tưởng nào hợp lệ, in Khong co y tuong phu hop.",
+  "tests": [
+   {
+    "dauVao": "3\nSpaceExplorer 5 4 5 5 4\nMangXaHoi 5 1 5 5 5\nScoreAnalyzer 4 5 5 4 4\n",
+    "mongDoi": "Chon: SpaceExplorer (23 diem)\n"
+   }
+  ]
+ },
+ {
+  "id": "dc21dacta",
+  "soSach": 124,
+  "buoi": 21,
+  "tieuDe": "KIỂM TRA ĐẶC TẢ",
+  "doKho": 2,
+  "maGoc": "DC21DACTA",
+  "deBai": "Tài liệu đặc tả bắt buộc phải có 6 mục: TEN, VAN DE, NGUOI DUNG, MUC TIEU, PHAM VI, KIEM THU. Bạn Lan đã viết một số mục, mỗi mục một dòng dạng MUC: noi dung. Một mục chỉ được tính là \"đã có\" khi phần nội dung sau dấu : không rỗng (sau khi bỏ dấu cách hai đầu). Hãy liệt kê các mục còn thiếu theo đúng thứ tự trong danh sách bắt buộc.\n\n### Đầu vào\nDòng 1: số nguyên n (0 ≤ n ≤ 20). n dòng tiếp theo, mỗi dòng dạng MUC: noi dung (tên mục viết hoa, có đúng một dấu :).\n\n### Đầu ra\nNếu đủ 6 mục, in DAC TA DAY DU. Ngược lại, dòng 1 in Thieu k muc:, sau đó mỗi mục còn thiếu một dòng dạng - MUC.",
+  "tests": [
+   {
+    "dauVao": "4\nTEN: Space Explorer\nNGUOI DUNG: hoc sinh 10-13 tuoi\nMUC TIEU:\nPHAM VI: 5 chuc nang MVP\n",
+    "mongDoi": "Thieu 3 muc:\n- VAN DE\n- MUC TIEU\n- KIEM THU\n"
+   }
+  ]
+ },
+ {
+  "id": "dc21chiaviec",
+  "soSach": 125,
+  "buoi": 21,
+  "tieuDe": "CHIA VIỆC VÀO CÁC BUỔI",
+  "doKho": 2,
+  "maGoc": "DC21CHIAVIEC",
+  "deBai": "Mỗi buổi học có tối đa T phút để lập trình. Các chức năng phải được làm theo đúng thứ tự cho trước (chức năng sau cần chức năng trước). Bắt đầu từ Buổi 22, lần lượt xếp từng chức năng vào buổi hiện tại; nếu tổng thời gian của buổi hiện tại cộng thêm chức năng mới vượt quá T thì chức năng đó chuyển sang buổi kế tiếp. Biết mỗi chức năng cần không quá T phút.\n\n### Đầu vào\nDòng 1: hai số nguyên T và n (1 ≤ T ≤ 300, 1 ≤ n ≤ 30). n dòng tiếp theo, mỗi dòng gồm tên chức năng (viết liền, không dấu cách) và số phút, cách nhau bởi dấu cách.\n\n### Đầu ra\nMỗi buổi một dòng dạng Buoi B (S phut): ten1, ten2, ... với S là tổng số phút của buổi đó.",
+  "tests": [
+   {
+    "dauVao": "100 5\nDieuKhien 40\nVatCan 35\nVaCham 30\nTinhDiem 20\nChoiLai 45\n",
+    "mongDoi": "Buoi 22 (75 phut): DieuKhien, VatCan\nBuoi 23 (95 phut): VaCham, TinhDiem, ChoiLai\n"
+   }
+  ]
+ },
+ {
+  "id": "dc21trangthai",
+  "soSach": 126,
+  "buoi": 21,
+  "tieuDe": "LUỒNG MÀN HÌNH GAME",
+  "doKho": 3,
+  "maGoc": "DC21TRANGTHAI",
+  "deBai": "Game Space Explorer có 5 trạng thái: MENU, PLAYING, PAUSED, GAME_OVER, EXIT. Game bắt đầu ởMENU. Luật chuyển trạng thái như sau: Trạng thái hiện tại Sự kiện Trạng thái mới MENU start PLAYING PLAYING pause PAUSED PLAYING hit GAME_OVER PAUSED resume PLAYING PAUSED menu MENU GAME_OVER restart PLAYING GAME_OVER menu MENU (mọi trạng thái trừ EXIT) quit EXIT\n\nSự kiện không có trong luật thì bị bỏ qua. Khi đã ởEXIT, mọi sự kiện sau đó đều bị bỏ qua. Ngoài ra, mỗi lần chuyển vào trạng thái GAME_OVER được tính là một lượt chơi kết thúc.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100). Dòng 2: n sự kiện viết thường, cách nhau bởi dấu cách.\n\n### Đầu ra\nVới mỗi sự kiện in một dòng: su_kien: CU -> MOI nếu chuyển trạng thái được, hoặc su_kien: bo qua (CU) nếu bị bỏ qua. Dòng cuối: So luot thua: k.",
+  "tests": [
+   {
+    "dauVao": "6\nstart pause hit resume hit restart\n",
+    "mongDoi": "start: MENU -> PLAYING\npause: PLAYING -> PAUSED\nhit: bo qua (PAUSED)\nresume: PAUSED -> PLAYING\nhit: PLAYING -> GAME_OVER\nrestart: GAME_OVER -> PLAYING\nSo luot thua: 1\n"
+   }
+  ]
+ },
+ {
+  "id": "dc22trungbinh",
+  "soSach": 127,
+  "buoi": 22,
+  "tieuDe": "TRUNG BÌNH CỘNG AN TOÀN",
+  "doKho": 1,
+  "maGoc": "DC22TRUNGBINH",
+  "deBai": "Trong tính năng thống kê, DeepCode yêu cầu chương trình không được \"sập\" khi chưa có dữ liệu. Hãy viết hàm tính trung bình cộng an toàn: nếu không có số nào thì trung bình bằng 0.\n\n### Đầu vào\nDòng đầu là số nguyên n (0 ≤ n ≤ 100). Nếu n > 0, dòng thứ hai chứa n số nguyên cách nhau bởi dấu cách (mỗi số từ 0 đến 1000).\n\n### Đầu ra\nIn ra trung bình cộng, làm tròn 2 chữ số thập phân.",
+  "tests": [
+   {
+    "dauVao": "4\n8 9 7 10\n",
+    "mongDoi": "8.50\n"
+   },
+   {
+    "dauVao": "0\n",
+    "mongDoi": "0.00\n"
+   }
+  ]
+ },
+ {
+  "id": "dc22dichuyen",
+  "soSach": 128,
+  "buoi": 22,
+  "tieuDe": "GIỎ HỨNG TRÁI CÂY",
+  "doKho": 1,
+  "maGoc": "DC22DICHUYEN",
+  "deBai": "Màn hình game rộng W điểm ảnh, chiếc giỏ rộng P điểm ảnh, đang ở vị trí x (mép trái). Mỗi khung hình, người chơi nhấn một phím: L (sang trái), R (sang phải) hoặc S (đứng yên). Mỗi lần di chuyển, giỏ đi được v điểm ảnh, nhưng không bao giờ ra ngoài màn hình: x luôn nằm trong đoạn từ 0 đến W − P.\n\n### Đầu vào\nDòng 1: bốn số nguyên W, P, x, v (1 ≤ P ≤ W ≤ 2000; 0 ≤ x ≤ W − P; 1 ≤ v ≤ 100).\n\nDòng 2: chuỗi các phím, chỉ gồm L, R, S (độ dài từ 1 đến 1000).\n\n### Đầu ra\nIn ra vị trí x cuối cùng của giỏ.",
+  "tests": [
+   {
+    "dauVao": "800 100 350 10\nLLLRS\n",
+    "mongDoi": "330\n"
+   },
+   {
+    "dauVao": "800 100 20 15\nLLLL\n",
+    "mongDoi": "0\n"
+   }
+  ]
+ },
+ {
+  "id": "dc22vacham",
+  "soSach": 129,
+  "buoi": 22,
+  "tieuDe": "VA CHẠM HÌNH CHỮ NHẬT",
+  "doKho": 2,
+  "maGoc": "DC22VACHAM",
+  "deBai": "Mỗi đối tượng trong game được bao bởi một hình chữ nhật có góc trên-trái (x, y), chiều rộng w và chiều cao h. Hai hình chữ nhật được coi là va chạm khi chúng có phần diện tích chung lớn hơn 0 (chỉ chạm mép thì không tính), giống như colliderect() của Pygame.\n\n### Đầu vào\nHai dòng, mỗi dòng gồm bốn số nguyên x y w h mô tả một hình chữ nhật (−10000 ≤ x, y ≤ 10000; 1 ≤ w, h ≤ 10000).\n\n### Đầu ra\nIn Va cham hoặc Khong va cham.",
+  "tests": [
+   {
+    "dauVao": "300 500 100 20\n350 490 20 20\n",
+    "mongDoi": "Va cham\n"
+   },
+   {
+    "dauVao": "300 500 100 20\n400 500 20 20\n",
+    "mongDoi": "Khong va cham\n"
+   }
+  ]
+ },
+ {
+  "id": "dc22timsach",
+  "soSach": 130,
+  "buoi": 22,
+  "tieuDe": "TÌM SÁCH THEO TỪ KHÓA",
+  "doKho": 2,
+  "maGoc": "DC22TIMSACH",
+  "deBai": "Sổ tay đọc sách có n cuốn sách. Hãy viết tính năng tìm kiếm: in ra tên những cuốn sách có chứa từ khóa, không phân biệt chữ hoa – chữ thường, theo đúng thứ tự ban đầu.\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng là tên một cuốn sách. Dòng cuối là từ khóa (không rỗng).\n\n### Đầu ra\nMỗi dòng in một tên sách tìm được, giữ nguyên cách viết ban đầu. Nếu không có cuốn nào, in Khong tim thay.",
+  "tests": [
+   {
+    "dauVao": "4\nDoraemon tap 1\nHoc Python\nPython nang cao\nToan lop 6\nPYTHON\n",
+    "mongDoi": "Hoc Python\nPython nang cao\n"
+   },
+   {
+    "dauVao": "2\nDoraemon tap 1\nConan tap 5\nharry\n",
+    "mongDoi": "Khong tim thay\n"
+   }
+  ]
+ },
+ {
+  "id": "dc22kiemthu",
+  "soSach": 131,
+  "buoi": 22,
+  "tieuDe": "CHẤM KIỂM THỬ HÀM XẾP LOẠI",
+  "doKho": 2,
+  "maGoc": "DC22KIEMTHU",
+  "deBai": "Hàm classify(score) xếp loại theo quy định: từ 8 trở lên là Gioi, từ 6.5 đến dưới 8 là Kha, từ 5 đến dưới 6.5 là TB, dưới 5 là Yeu. Một bạn đã viết sẵn n kịch bản kiểm thử, mỗi kịch bản gồm điểm và kết quả mong đợi (có thể bạn ấy ghi nhầm!). Hãy viết hàm classify() đúng, chạy từng kịch bản và báo DAT hoặc SAI.\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 50). n dòng tiếp theo, mỗi dòng gồm một số thực (0 ≤ điểm ≤ 10) và một chuỗi kết quả mong đợi, cách nhau bởi dấu cách.\n\n### Đầu ra\nVới mỗi kịch bản k (đánh số từ 1), in Test k: DAT hoặc Test k: SAI (nhan duoc X) với X là kết quả hàm trả về. Dòng cuối in Tong: a/n test dat.",
+  "tests": [
+   {
+    "dauVao": "4\n9 Gioi\n8 Gioi\n6.5 TB\n4.9 Yeu\n",
+    "mongDoi": "Test 1: DAT\nTest 2: DAT\nTest 3: SAI (nhan duoc Kha)\nTest 4: DAT\nTong: 3/4 test dat\n"
+   }
+  ]
+ },
+ {
+  "id": "dc22gameloop",
+  "soSach": 132,
+  "buoi": 22,
+  "tieuDe": "MÔ PHỎNG VÒNG LẶP GAME",
+  "doKho": 3,
+  "maGoc": "DC22GAMELOOP",
+  "deBai": "Màn hình game có W cột, đánh số từ 1 đến W. Chiếc giỏ rộng 3 cột, tâm giỏ ở cột b (giỏ phủ các cột b − 1, b, b + 1); tâm giỏ luôn nằm trong đoạn từ 2 đến W − 1. Có n quả táo, quả thứ i rơi ở cột x_i và chạm đất ở khung hình t_i.\n\nGame chạy T khung hình, đánh số từ 1 đến T. Ở khung hình thứ k, chương trình làm đúng thứ tự của game loop:\n\n- Xử lý sự kiện: đọc phím thứ k: L thì tâm giỏ sang trái 1 cột, R sang phải 1 cột, S đứng yên (không vượt ra ngoài đoạn 2..W − 1).\n- Cập nhật: mọi quả táo có t_i = k chạm đất: nếu cột x_i nằm trong phạm vi giỏ thì hứng được, ngược lại là rơi mất.\n\nQuả táo có t_i > T thì chưa rơi xuống, không tính.\n\n### Đầu vào\nDòng 1: ba số nguyên W, b, n (3 ≤ W ≤ 100; 2 ≤ b ≤ W − 1; 0 ≤ n ≤ 100).\n\nn dòng tiếp theo: mỗi dòng hai số nguyên x_i, t_i (1 ≤ x_i ≤ W; 1 ≤ t_i ≤ 1000).\n\nDòng cuối: chuỗi phím độ dài T (1 ≤ T ≤ 1000), chỉ gồm L, R, S.\n\n### Đầu ra\nHai dòng: Hung duoc: a và Roi mat: m.",
+  "tests": [
+   {
+    "dauVao": "10 5 4\n2 2\n8 4\n5 4\n9 9\nLLSRR\n",
+    "mongDoi": "Hung duoc: 2\nRoi mat: 1\n"
+   },
+   {
+    "dauVao": "5 3 3\n1 1\n5 3\n3 4\nLRRL\n",
+    "mongDoi": "Hung duoc: 3\nRoi mat: 0\n"
+   }
+  ]
+ },
+ {
+  "id": "dc23kiemtra",
+  "soSach": 133,
+  "buoi": 23,
+  "tieuDe": "KIỂM TRA KẾT QUẢ",
+  "doKho": 1,
+  "maGoc": "DC23KIEMTRA",
+  "deBai": "Bạn Minh vừa viết xong một hàm và muốn biết test của mình có đạt hay không. Hãy viết chương trình so sánh kết quả mong đợi và kết quả thực tế.\n\n### Đầu vào\nDòng 1: kết quả mong đợi (một số nguyên, |x| ≤ 10^9).\n\nDòng 2: kết quả thực tế (một số nguyên, |y| ≤ 10^9).\n\n### Đầu ra\nIn ra DAT nếu hai số bằng nhau. Ngược lại in ra CHUA DAT (lech d) với d là trị tuyệt đối của hiệu hai số.",
+  "tests": [
+   {
+    "dauVao": "150000\n150000\n",
+    "mongDoi": "DAT\n"
+   }
+  ]
+ },
+ {
+  "id": "dc23giatribien",
+  "soSach": 134,
+  "buoi": 23,
+  "tieuDe": "GIÁ TRỊ BIÊN",
+  "doKho": 1,
+  "maGoc": "DC23GIATRIBIEN",
+  "deBai": "Khi dữ liệu hợp lệ nằm trong đoạn [a, b], người kiểm thử thường thử 6 giá trị biên: a - 1, a, a + 1, b - 1, b, b + 1. Hãy in ra các giá trị biên đó.\n\n### Đầu vào\nMột dòng gồm hai số nguyên a và b (-1000 ≤ a, b ≤ 1000; b - a ≥ 2).\n\n### Đầu ra\nIn 6 giá trị biên trên một dòng, cách nhau một dấu cách, theo đúng thứ tự a - 1, a, a + 1, b - 1, b, b + 1.",
+  "tests": [
+   {
+    "dauVao": "0 10\n",
+    "mongDoi": "-1 0 1 9 10 11\n"
+   }
+  ]
+ },
+ {
+  "id": "dc23commit",
+  "soSach": 135,
+  "buoi": 23,
+  "tieuDe": "THÔNG ĐIỆP COMMIT",
+  "doKho": 2,
+  "maGoc": "DC23COMMIT",
+  "deBai": "Nhóm Capstone đặt ra quy tắc cho thông điệp commit:\n\n- Không phải một trong các từ \"vô nghĩa\": update, sua, fix, test (không phân biệt hoa thường).\n- Độ dài (sau khi bỏ khoảng trắng hai đầu) từ 10 đến 50 ký tự.\n- Ký tự đầu tiên phải là chữ cái in hoa.\n\nHãy kiểm tra một thông điệp commit theo đúng thứ tự các quy tắc trên (bỏ khoảng trắng hai đầu trước khi kiểm tra).\n\n### Đầu vào\nMột dòng chứa thông điệp commit (không quá 100 ký tự).\n\n### Đầu ra\nIn ra lỗi đầu tiên gặp phải theo thứ tự: VO NGHIA, QUA NGAN, QUA DAI, CHUA VIET HOA. Nếu không có lỗi, in ra TOT.",
+  "tests": [
+   {
+    "dauVao": "Sua loi chia cho 0 khi danh sach rong\n",
+    "mongDoi": "TOT\n"
+   },
+   {
+    "dauVao": "Fix\n",
+    "mongDoi": "VO NGHIA\n"
+   },
+   {
+    "dauVao": "them chuc nang tim kiem\n",
+    "mongDoi": "CHUA VIET HOA\n"
+   }
+  ]
+ },
+ {
+  "id": "dc23gitlog",
+  "soSach": 136,
+  "buoi": 23,
+  "tieuDe": "LỊCH SỬ COMMIT",
+  "doKho": 2,
+  "maGoc": "DC23GITLOG",
+  "deBai": "Lệnh git log --oneline hiển thị các commit theo thứ tự mới nhất ở trên cùng, mỗi dòng gồm 7 ký tự đầu của mã hash và thông điệp. Cho danh sách commit theo thứ tự thời gian (cũ nhất trước), hãy in ra như git log --oneline.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100).\n\nn dòng tiếp theo: mỗi dòng gồm mã hash (đúng 40 ký tự, không có dấu cách), một dấu cách, rồi thông điệp commit.\n\n### Đầu ra\nn dòng, mỗi dòng gồm 7 ký tự đầu của hash, một dấu cách và thông điệp; commit mới nhất in trước.",
+  "tests": [
+   {
+    "dauVao": "3\n1d7a6e0aa0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5 Initial Capstone project\n8b03f1d00112233445566778899aabbccddeeff0 Them tim kiem theo ten\nc41e9a2ffeeddccbbaa99887766554433221100a Sua loi danh sach rong\n",
+    "mongDoi": "c41e9a2 Sua loi danh sach rong\n8b03f1d Them tim kiem theo ten\n1d7a6e0 Initial Capstone project\n"
+   }
+  ]
+ },
+ {
+  "id": "dc23phieutest",
+  "soSach": 137,
+  "buoi": 23,
+  "tieuDe": "PHIẾU KIỂM THỬ",
+  "doKho": 2,
+  "maGoc": "DC23PHIEUTEST",
+  "deBai": "Mỗi kịch bản kiểm thử được ghi trên một dòng theo dạng ten_test;mong_doi;thuc_te. Hãy in phiếu kết quả và danh sách các test chưa đạt.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 50).\n\nn dòng tiếp theo: mỗi dòng có dạng ten_test;mong_doi;thuc_te (các phần không chứa dấu ;).\n\n### Đầu ra\nn dòng đầu: ten_test: DAT hoặc ten_test: LOI (so sánh chuỗi mong đợi và thực tế, bỏ khoảng trắng hai đầu).\n\nDòng cuối: nếu tất cả đều đạt in San sang push!, ngược lại in Can sua: theo sau là tên các test lỗi, cách nhau bởi dấu phẩy và một dấu cách.",
+  "tests": [
+   {
+    "dauVao": "4\nthem_diem;OK;OK\ntrung_binh_rong;0;ZeroDivisionError\ntim_kiem;2;2\nxep_loai_8;Gioi;Kha\n",
+    "mongDoi": "them_diem: DAT\ntrung_binh_rong: LOI\ntim_kiem: DAT\nxep_loai_8: LOI\nCan sua: trung_binh_rong,\nxep_loai_8\n"
+   }
+  ]
+ },
+ {
+  "id": "dc23bimat",
+  "soSach": 138,
+  "buoi": 23,
+  "tieuDe": "QUÉT THÔNG TIN BÍ MẬT",
+  "doKho": 3,
+  "maGoc": "DC23BIMAT",
+  "deBai": "Trước khi push, nhóm muốn tự động quét mã nguồn để tìm những dòng có thể chứa thông tin bí mật. Một dòng bị coi là nguy hiểm nếu (không phân biệt hoa thường) nó chứa một trong các từ khóa password, token, api_key, mat_khau và có dấu = đứng sau vị trí xuất hiện đầu tiên của từ khóa đó.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100) – số dòng của tệp.\n\nn dòng tiếp theo: nội dung từng dòng của tệp (mỗi dòng có ít nhất một ký tự).\n\n### Đầu ra\nVới mỗi dòng nguy hiểm, in Dong k: CANH BAO (k đánh số từ 1), theo thứ tự tăng dần. Cuối cùng in Tong: c dong nguy hiem. Nếu không có dòng nào nguy hiểm, chỉ in AN TOAN.",
+  "tests": [
+   {
+    "dauVao": "5\nimport os\nAPI_KEY = \"abc123\"\n# nho doi password truoc khi nop\ndiem = 10\nmat_khau=\"12345\"\n",
+    "mongDoi": "Dong 2: CANH BAO\nDong 5: CANH BAO\nTong: 2 dong nguy hiem\n"
+   }
+  ]
+ },
+ {
+  "id": "dc24dongho",
+  "soSach": 139,
+  "buoi": 24,
+  "tieuDe": "ĐỒNG HỒ THUYẾT TRÌNH",
+  "doKho": 1,
+  "maGoc": "DC24DONGHO",
+  "deBai": "Bạn An vừa tập thuyết trình xong và đồng hồ bấm giờ hiện tổng số giây. Hãy đổi số giây đó sang dạng MM:SS (phút và giây đều có đúng 2 chữ số) để An dễ đọc.\n\n### Đầu vào\nMột số nguyên n là số giây (0 ≤ n ≤ 5999).\n\n### Đầu ra\nMột dòng dạng MM:SS.",
+  "tests": [
+   {
+    "dauVao": "425\n",
+    "mongDoi": "07:05\n"
+   },
+   {
+    "dauVao": "59\n",
+    "mongDoi": "00:59\n"
+   }
+  ]
+ },
+ {
+  "id": "dc24diemcapstone",
+  "soSach": 140,
+  "buoi": 24,
+  "tieuDe": "ĐIỂM CAPSTONE",
+  "doKho": 1,
+  "maGoc": "DC24DIEMCAPSTONE",
+  "deBai": "Hội đồng chấm đồ án Capstone theo 6 hạng mục: Ý tưởng, Tính năng & demo, Logic, Kiểm thử, GitHub, Thuyết trình. Hãy tính tổng điểm và xếp loại theo quy ước của bài: từ 85 trở lên là \"Xuat sac\", từ 70 đến dưới 85 là \"Gioi\", từ 50 đến dưới 70 là \"Dat\", dưới 50 là \"Can co gang\".\n\n### Đầu vào\n6 dòng, mỗi dòng một số nguyên là điểm của từng hạng mục theo thứ tự trên (không vượt quá điểm tối đa của hạng mục).\n\n### Đầu ra\nDòng 1: \"Tong: X/100\". Dòng 2: xếp loại.",
+  "tests": [
+   {
+    "dauVao": "12\n27\n16\n8\n9\n13\n",
+    "mongDoi": "Tong: 85/100\nXuat sac\n"
+   }
+  ]
+ },
+ {
+  "id": "dc24tansuat",
+  "soSach": 141,
+  "buoi": 24,
+  "tieuDe": "TẦN SUẤT TỪ KHÓA",
+  "doKho": 2,
+  "maGoc": "DC24TANSUAT",
+  "deBai": "Hội đồng ghi lại các từ khóa xuất hiện trong phần thuyết trình. Hãy đếm mỗi từ xuất hiện bao nhiêu lần (không phân biệt hoa thường) và in ra theo thứ tự xuất hiện lần đầu.\n\n### Đầu vào\nMột dòng gồm các từ cách nhau bởi dấu cách (không quá 200 từ).\n\n### Đầu ra\nMỗi dòng \"tu: so_lan\", từ in ở dạng chữ thường.",
+  "tests": [
+   {
+    "dauVao": "Python game Python data Game python\n",
+    "mongDoi": "python: 3\ngame: 2\ndata: 1\n"
+   }
+  ]
+ },
+ {
+  "id": "dc24vacham",
+  "soSach": 142,
+  "buoi": 24,
+  "tieuDe": "VA CHẠM HÌNH CHỮ NHẬT",
+  "doKho": 2,
+  "maGoc": "DC24VACHAM",
+  "deBai": "Trong game, phi thuyền và thiên thạch đều được bao bởi một hình chữ nhật (x, y, w, h), trong đó (x, y) là góc trên – trái, w là chiều rộng, h là chiều cao. Hai hình chữ nhật va chạm khi chúng có phần diện tích chung; nếu chỉ chạm cạnh hoặc chạm góc thì không tính là va chạm (giống colliderect() của Pygame).\n\n### Đầu vào\nHai dòng, mỗi dòng 4 số nguyên x y w h (0 ≤ x, y ≤ 1000; 1 ≤ w, h ≤ 500).\n\n### Đầu ra\nIn \"VA CHAM\" hoặc \"AN TOAN\".",
+  "tests": [
+   {
+    "dauVao": "100 100 50 40\n130 120 60 60\n",
+    "mongDoi": "VA CHAM\n"
+   },
+   {
+    "dauVao": "0 0 50 50\n50 10 20 20\n",
+    "mongDoi": "AN TOAN\n"
+   }
+  ]
+ },
+ {
+  "id": "dc24lichtrinh",
+  "soSach": 143,
+  "buoi": 24,
+  "tieuDe": "LỊCH TRÌNH THUYẾT TRÌNH",
+  "doKho": 2,
+  "maGoc": "DC24LICHTRINH",
+  "deBai": "Demo Day bắt đầu lúc giờ hh:mm. Có n học viên lần lượt lên trình bày, mỗi bạn 7 phút, giữa hai bạn có 2 phút chuyển lượt. Hãy in lịch trình của từng bạn.\n\n### Đầu vào\nDòng 1: giờ bắt đầu dạng hh:mm (giờ trong ngày, lịch trình kết thúc trước 24:00). Dòng 2: n (1 ≤ n ≤ 20). n dòng tiếp theo là tên các học viên theo thứ tự.\n\n### Đầu ra\nn dòng, mỗi dòng \"hh:mm-hh:mm Ten\" (giờ và phút luôn có 2 chữ số).",
+  "tests": [
+   {
+    "dauVao": "08:55\n3\nAn\nBinh\nChi\n",
+    "mongDoi": "08:55-09:02 An\n09:04-09:11 Binh\n09:13-09:20 Chi\n"
+   }
+  ]
+ },
+ {
+  "id": "dc24xuhuong",
+  "soSach": 144,
+  "buoi": 24,
+  "tieuDe": "XU HƯỚNG TĂNG DÀI NHẤT",
+  "doKho": 3,
+  "maGoc": "DC24XUHUONG",
+  "deBai": "Trong phân tích dữ liệu, ta hay tìm xu hướng tăng: một đoạn các ngày liên tiếp mà giá trị ngày sau luôn lớn hơn ngày trước. Cho số lượt truy cập website của n ngày, hãy tìm đoạn tăng liên tiếp dài nhất. Nếu có nhiều đoạn cùng độ dài, chọn đoạn xuất hiện sớm nhất.\n\n### Đầu vào\nDòng 1: n (1 ≤ n ≤ 1000). Dòng 2: n số nguyên không âm, cách nhau bởi dấu cách.\n\n### Đầu ra\nBa số nguyên cách nhau bởi dấu cách: độ dài đoạn, ngày bắt đầu, ngày kết thúc (ngày đánh số từ 1).",
+  "tests": [
+   {
+    "dauVao": "10\n5 7 9 4 6 8 10 3 2 1\n",
+    "mongDoi": "4 4 7\n"
+   },
+   {
+    "dauVao": "5\n9 8 7 6 5\n",
+    "mongDoi": "1 1 1\n"
+   }
+  ]
+ }
+]

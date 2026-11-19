@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chạy code với `a = 0`. Số 0 có **lớn hơn 0** không? Code của em in ra `YES` hay `NO`? Em cũng thử thêm `a = -1` xem nhé!"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **dấu so sánh**: `>` và `>=` khác nhau đúng ở trường hợp `a = 0`. Ngoài ra em kiểm tra chữ in ra: phải là `YES`/`NO` viết hoa, không thêm dấu chấm hay chữ khác. Và đã **đổi chuỗi sang số** trước khi so sánh chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "\"Lớn hơn\" và \"lớn hơn hoặc bằng\" khác nhau ở **điểm ranh giới**. Ví dụ: vé xe buýt miễn phí cho trẻ **dưới** 6 tuổi — bé đúng 6 tuổi thì phải mua vé, vì 6 không nhỏ hơn 6. Khi đọc đề, em gạch chân chữ \"lớn hơn\" hay \"lớn hơn hoặc bằng\" rồi chọn dấu cho đúng. Em thử kiểm tra lại số nằm ngay ranh giới của bài này xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần đọc vào và tính vài phép là xong, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Em đếm xem đề cho mấy số, còn code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề chỉ cho **số `a`** trên một dòng. Chỗ đáng nghi nhất là có thêm một lệnh `input()` thừa (ví dụ để \"dừng màn hình\" hoặc đọc thử), khiến chương trình đứng chờ một dòng không bao giờ tới. Em xem lại từng lệnh `input()` trong code đã đúng một lần chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 cái bánh, nhưng em lại đứng đợi cái bánh thứ 3 — em sẽ đợi mãi! Máy tính cũng vậy: mỗi lần gọi `input()` là nó đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu của đề, xem chương trình có kết thúc ngay không?"
+ }
+]

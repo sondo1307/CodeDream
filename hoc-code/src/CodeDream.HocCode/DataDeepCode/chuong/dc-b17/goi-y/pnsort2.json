@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1 và k nhỏ hơn mọi số, rồi k lớn hơn mọi số, và các số bằng nhau. Kết quả có giảm dần (không tăng) đúng không? k đã được đưa vào dãy chưa? Các số âm được so sánh đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hay sai: quên thêm k vào dãy trước khi sắp xếp, sắp xếp tăng dần thay vì giảm dần (đề: không tăng), sắp xếp theo chuỗi thay vì theo giá trị số (ví dụ 10 nhỏ hơn 9 theo chuỗi), và định dạng in (cùng một dòng, cách nhau một dấu cách). Em kiểm tra nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Sắp xếp số và sắp xếp chuỗi khác nhau: theo chuỗi \"10\" đứng trước \"9\" vì so sánh ký tự đầu, theo số thì 9 nhỏ hơn 10. Vì vậy phải đổi sang số nguyên trước khi sắp xếp. Em thử đoán thứ tự giảm dần của \"5\", \"30\", \"100\" khi coi là số và khi coi là chuỗi nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em sắp xếp bằng cách hai vòng lặp lồng nhau (như sắp xếp nổi bọt) thì cần bao nhiêu phép so sánh?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Sắp xếp nổi bọt hoặc sắp xếp chọn tốn khoảng n^2 = 10^10 phép so sánh với n = 10^5, quá chậm. Em xem có đang tự viết **hai vòng lặp lồng nhau** để sắp xếp không? Cách đọc 10^5 số có chậm không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Các thuật toán sắp xếp nhanh (như sắp xếp trộn) chỉ cần khoảng n * log n phép so sánh, tức khoảng 1,7 triệu với n = 10^5. Các ngôn ngữ đều có hàm sắp xếp có sẵn như vậy. Ví dụ sắp xếp danh sách điểm thi 10^5 học sinh chỉ trong tích tắc. Em thử dùng hàm có sẵn nhé?"
+ }
+]

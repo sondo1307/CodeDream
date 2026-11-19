@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy 0 -18 10. Số nào là đặc biệt, số nào không? Chương trình của em in ra gì, có bị lỗi khi gặp 0 không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ: số đặc biệt phải là **số nguyên dương**, nên số âm (dù chia hết, như -18 cho 9) không tính, và số 0 có tổng chữ số bằng 0, chia cho 0 sẽ gây lỗi. Số tới 10^18 cần kiểu số nguyên 64 bit. Em kiểm tra các điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tách chữ số bằng phép chia cho 10: **chia lấy dư** cho chữ số cuối, **chia lấy nguyên** để bỏ chữ số cuối. Ví dụ đếm số chữ số 7 trong 4771: dư 1, còn 477; dư 7, còn 47; dư 7, còn 4; dư 4, còn 0 thì dừng, có 2 chữ số 7. Em chú ý số 0 và số âm phải được xử lý trước khi tách và chia nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5, mỗi số có tới 18 chữ số. Khoảng bao nhiêu phép tính tổng chữ số? Có chậm không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Khoảng 2x10^6 phép thì nhanh. Chậm là do vòng lặp tách chữ số quên chia số cho 10 (lặp mãi), hoặc đọc dữ liệu từng số quá chậm. Em xem code ở chỗ tách chữ số nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Đọc nhanh: đọc cả dòng một lần rồi tách. Ví dụ để tách chữ số của 305, vòng lặp chỉ dừng khi số về 0: 305 -> 30 -> 3 -> 0. Nếu quên cập nhật số sau mỗi lượt thì vòng lặp mãi mãi. Em thử kiểm tra."
+ }
+]

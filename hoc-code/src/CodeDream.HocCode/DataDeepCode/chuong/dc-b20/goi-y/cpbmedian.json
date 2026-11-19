@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy nhập lần lượt 5, 1, 2, 2: sau mỗi lần thêm, trung vị là bao nhiêu và in ra đúng 1 chữ số thập phân thế nào? Em chú ý kết quả khi độ dài chẵn và khi các số bằng nhau."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là hai trường hợp: độ dài **lẻ** thì lấy phần tử giữa, độ dài **chẵn** thì lấy trung bình hai phần tử giữa, và phải luôn in đúng một chữ số sau dấu chấm thập phân (kể cả 2.0). Ngoài ra phần tử giữa phải tính **sau khi sắp xếp**. Em kiểm tra xem em đã sắp xếp dãy và định dạng số thực đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi in số thực, ta cần định dạng cố định số chữ số thập phân. Ví dụ: in giá trị 7 (từ phép chia 14 / 2) nên được \"7.0\", còn 7.5 giữ nguyên \"7.5\". Hơn nữa, chia hai số nguyên trong một số ngôn ngữ bị cắt phần lẻ. Em kiểm tra phép chia và định dạng in của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n đến 10^5, sau mỗi lần thêm số em làm gì để có trung vị? Nếu mỗi lần sắp xếp lại toàn bộ dãy thì tổng số phép tính lớn nhất khoảng bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Sắp xếp lại cả dãy sau mỗi lần thêm (hoặc chèn rồi dịch phần tử) lặp n lần sẽ chậm cỡ n bình phương hoặc n² log n. Ngoài ra đọc/in từng dòng bằng hàm chậm cũng có thể mất thời gian. Em thử nghĩ xem có cần giữ toàn bộ dãy sắp xếp không, hay chỉ cần quan tâm phần ở giữa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hàng đợi ưu tiên (heap) cho phép thêm một phần tử và lấy ra phần tử lớn nhất hoặc nhỏ nhất chỉ trong khoảng log n bước. Ví dụ khác: phòng cấp cứu luôn gọi bệnh nhân nặng nhất trong số đang chờ, người mới đến liên tục; dùng heap thì không phải sắp xếp lại cả danh sách mỗi lần. Em nghĩ xem trung vị có liên quan gì tới giá trị lớn nhất hoặc nhỏ nhất của một nhóm số không?"
+ }
+]

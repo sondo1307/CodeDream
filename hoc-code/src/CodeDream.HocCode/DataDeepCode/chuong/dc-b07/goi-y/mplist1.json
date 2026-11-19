@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `n = 1` và số duy nhất là `-5`: kết quả phải là `-5`, không có dấu `*` nào thừa. Chương trình của em có in dấu `*` ở **cuối dòng** hay có **dấu cách** chen vào giữa không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ đáng ngờ nhất là **định dạng in ra**: các số phải nối bằng dấu `*`, không có dấu cách, không có dấu ngoặc vuông như khi in thẳng cả danh sách, và không thừa `*` ở đầu hay cuối. Ngoài ra, em có lỡ in luôn cả số `n` vào danh sách không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: làm dây đèn có 4 bóng, giữa hai bóng cạnh nhau có 1 đoạn dây, vậy chỉ cần **3 đoạn dây**, không phải 4. Dấu `*` cũng vậy: n số thì chỉ có n − 1 dấu ở giữa. Em kiểm tra xem chương trình của em in bao nhiêu dấu `*`?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ xem: với `n` lớn nhất là 1000, chương trình của em làm bao nhiêu phép tính? Con số đó rất nhỏ với máy tính, vậy nếu bị chạy quá thời gian thì có thể chương trình đang **chờ nhập** thêm thứ gì đó không có. Em đếm thử: em gọi `input()` tổng cộng bao nhiêu lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Phần đáng ngờ nhất là **chỗ nhập dữ liệu và vòng lặp**: đề cho `n` ở dòng đầu, rồi **mỗi số nằm trên một dòng riêng**. Nếu vòng nhập chạy nhiều hơn `n` lần, chương trình sẽ đi tìm số không có. Nếu em dùng vòng `while`, biến đếm có tăng sau mỗi lần không, hay vòng lặp chạy mãi? Em xem lại số lần lặp đã đúng bằng `n` chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Mẹo hay: nhập đúng **bao nhiêu lần như đề nói**. Ví dụ bài điểm danh 3 bạn, mỗi dòng một tên: chương trình chỉ cần đọc đúng 3 dòng tên, không hơn không kém; nếu đòi đọc dòng thứ 4 thì máy sẽ đứng chờ mãi. Em thử đếm lại số `input()` của mình nhé?"
+  }
+]

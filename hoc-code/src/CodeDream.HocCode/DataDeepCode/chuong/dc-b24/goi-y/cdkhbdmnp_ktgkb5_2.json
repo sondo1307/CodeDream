@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `n = 2`: dòng 1 có mấy dấu cách ở đầu và những số nào? Dòng 2 thì sao? Em đếm thật kĩ từng dấu cách trên giấy rồi so với chương trình nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai là **số dấu cách đầu dòng**: tầng `i` cần đúng `2·(i − 1)` dấu cách, nhiều bạn chỉ thêm 1 dấu mỗi tầng, hoặc in luôn dấu cách ở tầng đầu tiên. Còn các số trên mỗi tầng giảm dần, em kiểm tra tầng cuối có đúng chỉ còn số 1, không bị thừa hay thiếu một số không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ in một vạch kẻ dài 8 dấu gạch: trong Python, `\"-\" * 8` tạo ra 8 dấu `-` liền nhau, còn `\"-\" * 0` là chuỗi rỗng. Phép nhân chuỗi giúp tạo đúng số ký tự cần thiết. Em thử tạm thay dấu cách bằng dấu `.` khi in để đếm xem mỗi tầng có đúng số dấu cách đề yêu cầu không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Với `n` tối đa là 9, chương trình chỉ cần in vài chục số, rất nhanh. Nếu bị quá thời gian, em kiểm tra xem có đọc thêm `input()` nào mà đề không cho không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng ngờ là **điều kiện dừng của vòng lặp**: nếu dùng `while` mà quên tăng/giảm biến đếm, vòng lặp sẽ chạy mãi. Em kiểm tra mỗi vòng lặp có chắc chắn kết thúc chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ đếm bước lên cầu thang 9 bậc: mỗi bước phải lên một bậc, nếu đứng yên thì không bao giờ tới nơi. Vòng lặp `while` cũng vậy, biến đếm phải thay đổi mỗi lần. Em thử in giá trị biến đếm trong vòng lặp để xem nó có đổi không?"
+  }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với dãy chỉ có một số, hoặc toàn bộ n số giống nhau xem kết quả có đúng chưa? Em có in các giá trị theo thứ tự tăng dần không, kể cả khi trong dãy nhập vào chúng xuất hiện lộn xộn?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **thứ tự in** và **định dạng**: mỗi giá trị chỉ in một lần (không in lặp lại), cùng với số lần xuất hiện, trên một dòng riêng. Nếu em in theo thứ tự xuất hiện trong dãy hoặc in lặp lại mỗi lần gặp thì sẽ sai. Em kiểm tra lại phần in nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số lần bạn nhận từng loại điểm 8, 9, 10 trong lớp. Ta có thể giữ một bảng ghi 'điểm nào xuất hiện mấy lần', mỗi lần gặp một điểm thì tăng bảng lên 1. Cuối cùng đọc bảng theo thứ tự điểm. Em thấy giá trị lên tới 10^6 thì bảng này cần cỡ bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n lên tới 2 × 10^5. Nếu với mỗi phần tử em lại duyệt lại toàn bộ dãy để đếm, chương trình làm khoảng bao nhiêu phép tính?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nghi ngờ nhất là việc **đếm từng giá trị bằng cách duyệt cả dãy** (vòng lặp lồng nhau), cỡ n^2 = 4 × 10^10 phép tính. Ngoài ra đọc/in từng dòng bằng cách chậm của ngôn ngữ cũng làm mất thời gian khi dữ liệu lớn. Em xem lại chỗ nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số lần từng chữ cái xuất hiện trong một đoạn văn dài. Thay vì với mỗi chữ cái đi đọc lại cả đoạn, ta đọc đoạn **một lần** và ghi vào bảng đếm theo chỉ số của chữ cái. Giá trị nhỏ (tối đa 10^6) thì có thể dùng chính giá trị làm chỉ số. Em thử áp dụng được không?"
+ }
+]

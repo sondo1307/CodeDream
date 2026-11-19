@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `x` = 1 và chuỗi `   meo  con` (có dấu cách ở đầu): từ thứ 1 là `meo`. Code của em có in đúng không, hay lại in ra một chuỗi rỗng? Còn với `x` bằng số từ cuối cùng thì sao?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ đáng nghi: một là các **dấu cách thừa** ở đầu và giữa làm em đếm nhầm từ; hai là **lệch một vị trí** vì đề đếm từ thứ 1, còn máy thường đếm từ 0. Em kiểm tra xem code lấy từ thứ `x` hay từ thứ `x + 1`?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trên kệ có các quyển sách cách nhau những khoảng trống to nhỏ khác nhau. Muốn lấy quyển thứ 3, em chỉ đếm **quyển sách**, không đếm khoảng trống. Và nếu máy đánh số quyển đầu là 0 thì quyển thứ 3 mang số mấy? Em thử đếm lại theo cách này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi ở bài này chỉ dài tối đa 255 ký tự, nên chương trình đúng chạy rất nhanh. Nếu bị quá thời gian, em thử chạy code với một chuỗi ngắn như `an  binh` xem chương trình có in kết quả ngay không, hay cứ đứng im chờ mãi?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu** hoặc **vòng lặp**. Đề chỉ cho **2 dòng**: số `x` rồi đến chuỗi. Nếu code đọc nhiều hơn số dòng đó, chương trình sẽ chờ dữ liệu không bao giờ tới. Còn nếu có vòng lặp `while`, em xem điều kiện dừng có bao giờ trở thành sai không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em đếm bậc thang: \"lặp khi còn bậc\" nhưng quên bước lên bậc tiếp theo, thế là em đứng mãi ở một bậc! Mỗi vòng lặp `while` cần có một biến **thay đổi** sau mỗi lần để tiến dần tới điều kiện dừng. Em thử thêm lệnh in ra biến đó trong vòng lặp để xem nó có thay đổi không?"
+ }
+]

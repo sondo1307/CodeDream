@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với n = **1** xem: từ 1 đến 1 không có số chẵn nào, chương trình có in gì lạ không? Còn n = **9** (số lẻ) thì số chẵn lớn nhất in ra là mấy? Có lỡ in số **0** không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai: **bắt đầu** từ đâu (đề hỏi từ 1, nên không có số 0), và **dừng** ở đâu — khi n là số chẵn thì phải in cả n. Em cũng kiểm tra điều kiện \"số chẵn\" của em đã đúng chưa: chia cho 2 **dư 0** nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: muốn biết một năm có phải năm nhuận không (đơn giản hóa), ta xem năm đó chia cho 4 có **dư 0** không: 2024 chia 4 dư 0, 2025 chia 4 dư 1. Phép chia lấy dư `%` giúp kiểm tra \"chia hết\". Ngoài ra `range` còn có thể **nhảy cách đều** bằng tham số thứ ba. Em thử tự kiểm tra: 0 có nằm trong khoảng từ 1 đến n không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Với n lớn nhất là **100**, chương trình chỉ cần in vài chục số. Nếu bị quá giờ, em kiểm tra xem vòng lặp của em **có dừng được không**, và em có đọc nhiều dòng hơn đề cho không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ nghi nhất là **vòng `while`**: em có quên thay đổi biến đếm, hoặc tăng/giảm **sai chiều** (đáng lẽ tăng mà lại giảm) không? Khi đó điều kiện lặp luôn đúng và chương trình chạy mãi. Đọc thừa một `input()` cũng làm chương trình đứng chờ."
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: em chạy vòng quanh sân, tự hứa \"chạy đến khi đủ 5 vòng thì nghỉ\", nhưng lại **quên đếm** số vòng đã chạy, thế là chạy mãi. Vòng `while` cũng vậy: biến trong điều kiện phải **thay đổi** mỗi vòng để có lúc điều kiện sai. Em xem biến trong điều kiện `while` của em có được thay đổi mỗi vòng không?"
+  }
+]

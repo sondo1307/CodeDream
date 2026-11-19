@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em đếm thử xem: với ký tự `x`, chương trình của em in ra **đúng 10** chữ `x` chưa, hay 9, hay 11? Các ký tự có bị **dấu cách** hoặc **xuống dòng** chen vào giữa không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: **số lần lặp** (lặp từ 0 hay từ 1, dừng ở đâu nên bị lệch một lần) và **cách in** — nếu mỗi lần in một ký tự mà để mặc định thì máy sẽ tự xuống dòng hoặc thêm dấu cách. Em xem lại hai chỗ đó nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em in `Tên: An` rồi in tiếp `10 tuổi`, máy lại in thành **hai dòng** vì mỗi lệnh `print` mặc định tự **xuống dòng** ở cuối. Trong Python, lệnh `print` có cách để đổi phần kết thúc đó (ví dụ không in gì thêm). Em thử tìm hiểu cách đó và chạy lại với ký tự `x` xem có ra đúng một dòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình của em lặp **bao nhiêu lần**? Đề chỉ cần 10 lần thôi. Em kiểm tra xem vòng lặp có chắc chắn dừng sau 10 lần không, và em có đang đọc **nhiều dòng hơn** một dòng đề cho không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu dùng vòng `while`, chỗ nghi nhất là **biến đếm**: em có quên tăng biến đếm trong vòng lặp không? Nếu quên, điều kiện lặp luôn đúng và chương trình chạy mãi. Ngoài ra, gọi `input()` hai lần cũng làm chương trình đứng chờ. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em đếm 10 bước nhảy dây, mỗi lần nhảy em phải **đếm thêm 1**; nếu quên đếm thì em nhảy mãi không biết khi nào dừng. Vòng `for` với `range` tự đếm giúp em nên ít bị lỗi này hơn. Em thử đổi sang `for` xem chương trình có dừng không?"
+ }
+]
