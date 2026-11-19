@@ -5,6 +5,8 @@
 @inject LichSuApp LichSu
 @inject CauHinhUi CauHinh
 
+<PageTitle>@CauHinh.TieuDeTrang</PageTitle>
+
 @if (_dangTai)
 {
     <Spinner />
@@ -20,9 +22,9 @@ else if (Auth.User is { } user)
                 <Icon Name="chevron" />
             </button>
             <div class="menu-dau">
-                <a class="menu-thuong-hieu" href="" title="Code Dream">
-                    <span class="chu-day">Code Dream</span>
-                    <span class="chu-gon">CD</span>
+                <a class="menu-thuong-hieu" href="" title="@CauHinh.TenThuongHieu">
+                    <span class="chu-day">@CauHinh.TenThuongHieu</span>
+                    <span class="chu-gon">@CauHinh.TenNgan</span>
                 </a>
                 <div class="menu-phu-de">Quản lý đào tạo</div>
                 <button type="button" class="menu-nut-icon menu-dong-mobile" aria-label="Đóng menu" @onclick="() => _moMenu = false">
@@ -88,7 +90,7 @@ else if (Auth.User is { } user)
         <div class="khung-chinh">
             <header class="thanh-mobile d-print-none">
                 <button type="button" class="menu-nut-icon" aria-label="Mở menu" @onclick="MoMenuDiDong"><Icon Name="menu" /></button>
-                <a class="menu-thuong-hieu" href="">Code Dream</a>
+                <a class="menu-thuong-hieu" href="">@CauHinh.TenThuongHieu</a>
             </header>
             <div class="page-body">
                 <div class="@KhungNoiDung">@Body</div>

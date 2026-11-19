@@ -94,11 +94,13 @@ public static class UiServices
 {
     /// <summary>
     /// Đăng ký các dịch vụ giao diện; apiUrl dạng http://host:port/api/v1/,
-    /// hocCodeUrl là gốc web học code (vd http://localhost:3100) cho các liên kết sang đó.
+    /// hocCodeUrl là gốc web học code (vd http://localhost:3100) cho các liên kết sang đó;
+    /// tenThuongHieu / tenNgan là tên hiện trên giao diện (vd "DeepCode" / "DC").
     /// </summary>
-    public static IServiceCollection AddCodeDreamUi(this IServiceCollection s, string apiUrl, string hocCodeUrl = CauHinhUi.HocCodeUrlMacDinh)
+    public static IServiceCollection AddCodeDreamUi(this IServiceCollection s, string apiUrl, string hocCodeUrl = CauHinhUi.HocCodeUrlMacDinh,
+        string tenThuongHieu = CauHinhUi.TenMacDinh, string tenNgan = CauHinhUi.TenNganMacDinh)
     {
-        s.AddSingleton(new CauHinhUi(hocCodeUrl));
+        s.AddSingleton(new CauHinhUi(hocCodeUrl, tenThuongHieu, tenNgan));
         s.AddScoped(_ => new HttpClient { BaseAddress = new Uri(apiUrl.TrimEnd('/') + "/") });
         s.AddScoped<ApiClient>();
         s.AddScoped<AuthState>();

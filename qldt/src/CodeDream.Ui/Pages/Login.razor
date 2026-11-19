@@ -1,11 +1,12 @@
 @page "/login"
 @layout BlankLayout
+@inject CauHinhUi CauHinh
 
 <div class="page page-center">
     <div class="container container-tight py-4">
         <div class="text-center mb-4 d-flex align-items-center justify-content-center gap-2 fs-2 fw-bold">
             <span class="brand-mark">&lt;/&gt;</span>
-            Code Dream
+            @CauHinh.TenThuongHieu
         </div>
         <div class="card card-md">
             <div class="card-body">
