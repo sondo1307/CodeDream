@@ -1,0 +1,175 @@
+<Modal OnClose="OnClose" Title="@(_sua ? "Sửa khóa học" : "Thông tin khóa học")" Size="lg">
+    <Footer>
+        @if (_sua)
+        {
+            <Button Variant="secondary" OnClick="() => _sua = false">Hủy</Button>
+            <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_ten))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+        }
+        else
+        {
+            <Button Variant="secondary" OnClick="OnClose">Đóng</Button>
+            @if (Auth.CoQuyen(Modules.LopLich, Actions.Update))
+            {
+                <Button OnClick="() => _sua = true">Sửa</Button>
+            }
+        }
+    </Footer>
+    <ChildContent>
+        @if (_sua)
+        {
+            <div class="row g-3">
+                <div class="col-12">
+                    <Input Label="Tên khóa *" @bind-Value="_ten" />
+                </div>
+                <div class="col-12 col-sm-6">
+                    <Input Label="Môn" @bind-Value="_mon" />
+                </div>
+                <div class="col-12 col-sm-6">
+                    <Input Label="Cấp độ" @bind-Value="_capDo" />
+                </div>
+                <div class="col-12 col-sm-6">
+                    <NumberInput TValue="int" Label="Số buổi" @bind-Value="_soBuoi" />
+                </div>
+                <div class="col-12 col-sm-6">
+                    <NumberInput TValue="decimal" Label="Học phí (₫)" @bind-Value="_hocPhi" />
+                </div>
+                <div class="col-12">
+                    <MauInput @bind-Value="_mau" />
+                </div>
+                <div class="col-12">
+                    <Select Label="Trạng thái" Value="@(_kichHoat == true ? "1" : "0")" ValueChanged="@((string v) => _kichHoat = v == "1")">
+                        <option value="1">Đang mở</option>
+                        <option value="0">Ngừng</option>
+                    </Select>
+                </div>
+                <div class="col-12">
+                    <Textarea Label="Mô tả" Rows="3" @bind-Value="_moTa" />
+                </div>
+                <KhoaHocTuVanFields Model="_tv" BoQuaId="Khoa.Id" />
+                @if (!string.IsNullOrEmpty(_loi))
+                {
+                    <div class="col-12"><ErrorText Text="@_loi" /></div>
+                }
+            </div>
+        }
+        else
+        {
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <h2 class="h3 mb-0"><KhoaTen Khoa="Khoa" /></h2>
+                    <Badge Tt="@(Khoa.KichHoat == true ? "active" : "locked")" />
+                </div>
+                <Card Class="mb-3">
+                    <div class="datagrid">
+                        @Row("Môn", Format.Gach(Khoa.Mon))
+                        @Row("Cấp độ", Format.Gach(Khoa.CapDo))
+                        @Row("Số buổi", Khoa.SoBuoi.ToString())
+                        @Row("Học phí", Format.Tien(Khoa.HocPhi))
+                        @Row("Độ tuổi", DoTuoi())
+                        @Row("Điểm test tối thiểu", Khoa.DiemTestToiThieu is { } d ? $"{d}/100" : "—")
+                        @Row("Khoá tiên quyết", Format.Gach(_tenTienQuyet))
+                    </div>
+                </Card>
+                <div>
+                    <div class="subheader mb-1">Mô tả</div>
+                    <p class="text-secondary mb-0">@Format.Gach(Khoa.MoTa)</p>
+                </div>
+            </div>
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public KhoaHoc Khoa { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private bool _sua;
+    private string _ten = "";
+    private string _mon = "";
+    private string _capDo = "";
+    private int _soBuoi;
+    private decimal _hocPhi;
+    private string _moTa = "";
+    private bool? _kichHoat;
+    private string _mau = "";
+    private string _loi = "";
+    private bool _luu;
+    private ThongTinTuVanKhoa _tv = new();
+    private string? _tenTienQuyet;
+
+    private string DoTuoi() => (Khoa.TuoiMin, Khoa.TuoiMax) switch
+    {
+        (null, null) => "—",
+        ({ } a, null) => $"từ {a} tuổi",
+        (null, { } b) => $"đến {b} tuổi",
+        ({ } a, { } b) => $"{a}–{b} tuổi",
+    };
+
+    private RenderFragment Row(string k, string v) =>
+        @<div class="datagrid-item">
+            <div class="datagrid-title">@k</div>
+            <div class="datagrid-content">@v</div>
+        </div>;
+
+    protected override void OnInitialized()
+    {
+        _ten = Khoa.Ten;
+        _mon = Khoa.Mon ?? "";
+        _capDo = Khoa.CapDo ?? "";
+        _soBuoi = Khoa.SoBuoi;
+        _hocPhi = Khoa.HocPhi;
+        _moTa = Khoa.MoTa ?? "";
+        _kichHoat = Khoa.KichHoat;
+        _mau = Khoa.Mau ?? "";
+        _tv = ThongTinTuVanKhoa.Tu(Khoa);
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Khoa.KhoaTienQuyetId is not { } id) return;
+        try
+        {
+            _tenTienQuyet = (await Api.Get<KhoaHoc>($"/khoa-hoc/{id}")).Data?.Ten;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+    }
+
+    private async Task Submit()
+    {
+        // Ô số nhập sai thì báo rõ, không lặng lẽ coi là "không giới hạn".
+        if (_tv.Loi() is { } loiSo) { _loi = loiSo; return; }
+        _loi = "";
+        _luu = true;
+        try
+        {
+            await Api.Put($"/khoa-hoc/{Khoa.Id}", new CapNhatKhoaHocInput
+            {
+                Ten = _ten,
+                Mon = _mon,
+                CapDo = _capDo,
+                SoBuoi = _soBuoi,
+                HocPhi = _hocPhi,
+                MoTa = _moTa,
+                KichHoat = _kichHoat,
+                Mau = _mau,
+                CoThongTinTuVan = true,
+                TuoiMin = ThongTinTuVanKhoa.So(_tv.TuoiMin),
+                TuoiMax = ThongTinTuVanKhoa.So(_tv.TuoiMax),
+                KhoaTienQuyetId = ThongTinTuVanKhoa.Id(_tv.KhoaTienQuyetId),
+                DiemTestToiThieu = ThongTinTuVanKhoa.So(_tv.DiemTestToiThieu),
+            });
+            _sua = false;
+            await OnClose.InvokeAsync();
+            _ = OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

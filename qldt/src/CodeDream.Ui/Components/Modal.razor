@@ -1,0 +1,31 @@
+@if (Open)
+{
+    <div class="modal-backdrop fade show"></div>
+    <div class="modal d-block" tabindex="-1" role="dialog" @onclick="OnClose">
+        <div class="modal-dialog @MaxW" role="document" @onclick:stopPropagation="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@Title</h5>
+                    <button type="button" class="btn-close" aria-label="Đóng" @onclick="OnClose"></button>
+                </div>
+                <div class="modal-body" style="max-height:70vh;overflow-y:auto">@ChildContent</div>
+                @if (Footer is not null)
+                {
+                    <div class="modal-footer">@Footer</div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool Open { get; set; } = true;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public string Title { get; set; } = "";
+    /// <summary>md | lg | xl</summary>
+    [Parameter] public string Size { get; set; } = "md";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? Footer { get; set; }
+
+    private string MaxW => Size switch { "xl" => "modal-xl", "lg" => "modal-lg", _ => "" };
+}

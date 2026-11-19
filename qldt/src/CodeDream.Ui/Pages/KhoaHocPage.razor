@@ -1,0 +1,229 @@
+@page "/khoa-hoc"
+@inject IJSRuntime JS
+
+<div>
+    <PageHeader Title="Khoá học & khung chương trình" Subtitle="Chương trình đào tạo, học phí và lộ trình từng buổi. Bấm vào một khoá để xem lộ trình.">
+        <Actions>
+            @if (Auth.CoQuyen(Modules.LopLich, Actions.Create))
+            {
+                <Button OnClick="() => _mo = true"><Icon Name="plus" /> Thêm khoá</Button>
+            }
+        </Actions>
+    </PageHeader>
+
+    @* Tab nằm cùng dòng với ô tìm kiếm và các nút lọc (tab Quyền học code: chỉ có tab). *@
+    <div class="kh-loc mb-3">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <button type="button" class="nav-link @(_tabHocCode ? "" : "active")" @onclick="() => DoiTab(false)">Khoá học</button>
+            </li>
+            <li class="nav-item">
+                <button type="button" class="nav-link @(_tabHocCode ? "active" : "")" @onclick="() => DoiTab(true)">Quyền học code</button>
+            </li>
+        </ul>
+        @if (!_tabHocCode)
+        {
+        <label class="kh-tim">
+            <Icon Name="search" />
+            <input class="form-control" placeholder="Tìm tên, mã khoá..." value="@_tim" @oninput="e => _tim = e.Value?.ToString() ?? string.Empty" />
+        </label>
+        <div class="kh-chip">
+            @foreach (var (ma, ten) in Locs)
+            {
+                <button type="button" class="@(_locTt == ma ? "dang-chon" : "")" @onclick="() => _locTt = ma">@ten <span>@Dem(ma)</span></button>
+            }
+        </div>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Kiểu hiển thị">
+            <button type="button" class="btn @(_bang ? "" : "btn-primary")" @onclick="() => DoiKieu(false)">Thẻ</button>
+            <button type="button" class="btn @(_bang ? "btn-primary" : "")" @onclick="() => DoiKieu(true)">Bảng</button>
+        </div>
+        }
+    </div>
+
+    @if (_tabHocCode)
+    {
+        <MucHocCodeTab />
+    }
+    else
+    {
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (Loc.Count == 0)
+    {
+        <EmptyState>@(_ds.Count == 0 ? "Chưa có khóa học nào." : "Không có khoá nào khớp.")</EmptyState>
+    }
+    else if (!_bang)
+    {
+        <div class="kh-luoi">
+            @foreach (var kh in Loc)
+            {
+                var coKhung = KhungCt.CoKhung(kh);
+                var gio = KhungCt.TongGio(kh);
+                <div class="kh-the card" @key="kh.Id">
+                    <a class="kh-bia" href="khoa-hoc/@kh.Id" style="@KhungCt.NenBia(kh.Mau)">
+                        @if (!string.IsNullOrEmpty(kh.Mon)) { <span class="kh-ma">@kh.Mon</span> }
+                        <span class="kh-bia-chan">
+                            <span><Icon Name="dong_ho" /> @kh.SoBuoi buổi học</span>
+                            <span class="kh-tt @(coKhung ? "co" : "chua")">@(coKhung ? "Đã có khung CT" : "Chưa thiết kế")</span>
+                        </span>
+                    </a>
+                    <div class="kh-than">
+                        <a class="kh-ten" href="khoa-hoc/@kh.Id">@kh.Ten</a>
+                        @if (!string.IsNullOrEmpty(kh.CapDo)) { <div class="kh-cap">@kh.CapDo</div> }
+                        <p class="kh-mo-ta">@Format.Gach(kh.MoTa)</p>
+                        <div class="kh-gia"><span><Icon Name="taichinh" /> Học phí</span><b>@Format.Tien(kh.HocPhi)</b></div>
+                        <div class="kh-so">
+                            <div class="tim"><span># Số buổi</span><b>@kh.SoBuoi buổi</b></div>
+                            <div class="xanh"><span><Icon Name="dong_ho" /> Tổng giờ</span><b>@(gio is { } g ? $"{g:0.#} giờ" : "—")</b></div>
+                        </div>
+                    </div>
+                    <div class="kh-chan">
+                        <a href="khoa-hoc/@kh.Id" class="kh-xem"><Icon Name="khoahoc" /> Xem lộ trình</a>
+                        <span class="d-flex align-items-center gap-2">
+                            <Badge Tt="@(kh.KichHoat == true ? "active" : "locked")" />
+                            @if (Auth.CoQuyen(Modules.LopLich, Actions.Update))
+                            {
+                                <button type="button" class="btn btn-sm btn-ghost-secondary btn-icon" title="Sửa thông tin khoá" @onclick="() => _chiTiet = kh"><Icon Name="sua" /></button>
+                            }
+                        </span>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr>
+                    <SortTh Label="Tên khóa" Cot="ten" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Mã" Cot="mon" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Cấp độ" Cot="cap_do" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Số buổi" Cot="so_buoi" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    <SortTh Label="Tổng giờ" Cot="tong_gio" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    <SortTh Label="Học phí" Cot="hoc_phi" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    <SortTh Label="Khung CT" Cot="khung" Sort="_sort" OnChange="s => _sort = s" />
+                    <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="s => _sort = s" />
+                </tr>
+            </Head>
+            <ChildContent>
+                @foreach (var kh in _sort.Ap(Loc, Khoa))
+                {
+                    <Tr @key="kh.Id" OnClick='() => Nav.NavigateTo($"/khoa-hoc/{kh.Id}")'>
+                        <Td Class="fw-medium"><KhoaTen Khoa="kh" /></Td>
+                        <Td>@Format.Gach(kh.Mon)</Td>
+                        <Td>@Format.Gach(kh.CapDo)</Td>
+                        <Td Class="text-end">@kh.SoBuoi</Td>
+                        <Td Class="text-end">@(KhungCt.TongGio(kh) is { } g ? g.ToString("0.#") : "—")</Td>
+                        <Td Class="text-end text-nowrap">@Format.Tien(kh.HocPhi)</Td>
+                        <Td>@(KhungCt.CoKhung(kh) ? "Đã có" : "Chưa thiết kế")</Td>
+                        <Td><Badge Tt="@(kh.KichHoat == true ? "active" : "locked")" /></Td>
+                    </Tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+    }
+
+    <TaoKhoaModal Open="_mo" OnClose="() => _mo = false" OnDone="Tai" />
+    @if (_chiTiet is { } chiTiet)
+    {
+        <KhoaHocDetailModal Khoa="chiTiet" OnClose="() => _chiTiet = null" OnDone="Tai" />
+    }
+</div>
+
+@code {
+    private const string KhoaKieu = "cd_khoa_hoc_kieu";
+
+    private List<KhoaHoc> _ds = [];
+    private bool _loading = true;
+    private bool _mo;
+    private bool _bang;
+    private KhoaHoc? _chiTiet;
+    private string _tim = "";
+    private string _locTt = "";
+    private SapXep _sort = new("ten");
+
+    [SupplyParameterFromQuery(Name = "tab")] public string? TabQ { get; set; }
+    private bool _tabHocCode;
+
+    protected override void OnParametersSet() => _tabHocCode = TabQ == "hoc-code";
+
+    private void DoiTab(bool hocCode)
+    {
+        _tabHocCode = hocCode;
+        Nav.NavigateTo(hocCode ? "/khoa-hoc?tab=hoc-code" : "/khoa-hoc", replace: true);
+    }
+
+    private static readonly (string Ma, string Ten)[] Locs =
+        [("", "Tất cả"), ("dang-mo", "Đang mở"), ("co-khung", "Đã có khung CT"), ("chua-khung", "Chưa thiết kế"), ("ngung", "Ngừng")];
+
+    private bool KhopTt(KhoaHoc k, string ma) => ma switch
+    {
+        "dang-mo" => k.KichHoat == true,
+        "ngung" => k.KichHoat != true,
+        "co-khung" => KhungCt.CoKhung(k),
+        "chua-khung" => !KhungCt.CoKhung(k),
+        _ => true,
+    };
+
+    private int Dem(string ma) => _ds.Count(k => KhopTt(k, ma));
+
+    private List<KhoaHoc> Loc
+    {
+        get
+        {
+            var t = KhungCt.BoDau(_tim.Trim());
+            return _ds.Where(k => KhopTt(k, _locTt)
+                    && (t == "" || KhungCt.BoDau(k.Ten).Contains(t) || KhungCt.BoDau(k.Mon ?? "").Contains(t)))
+                .OrderByDescending(k => k.KichHoat == true).ThenBy(k => k.Ten).ToList();
+        }
+    }
+
+    private static IComparable? Khoa(KhoaHoc k, string cot) => cot switch
+    {
+        "mon" => SapXep.Chu(k.Mon),
+        "cap_do" => SapXep.Chu(k.CapDo),
+        "so_buoi" => k.SoBuoi,
+        "tong_gio" => KhungCt.TongGio(k) ?? -1,
+        "hoc_phi" => k.HocPhi,
+        "khung" => KhungCt.CoKhung(k) ? 1 : 0,
+        "trang_thai" => k.KichHoat == true ? 0 : 1,
+        _ => SapXep.Chu(k.Ten),
+    };
+
+    protected override async Task OnInitializedAsync() => await Tai();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            if (await JS.InvokeAsync<string?>("localStorage.getItem", KhoaKieu) == "bang") { _bang = true; StateHasChanged(); }
+        }
+        catch (JSException) { }
+    }
+
+    private async Task DoiKieu(bool bang)
+    {
+        _bang = bang;
+        try { await JS.InvokeVoidAsync("localStorage.setItem", KhoaKieu, bang ? "bang" : "the"); }
+        catch (JSException) { }
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            _ds = (await Api.Get<List<KhoaHoc>>("/khoa-hoc?kich_thuoc=200")).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

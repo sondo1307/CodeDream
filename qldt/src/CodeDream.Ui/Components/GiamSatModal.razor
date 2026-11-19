@@ -1,0 +1,129 @@
+<Modal OnClose="OnClose" Title="@(Loi is null ? "Ghi lỗi giám sát" : "Sửa lỗi giám sát")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || _ngay == "" || string.IsNullOrWhiteSpace(_noiDung))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="row g-3">
+            <div class="col-12 col-sm-6">
+                <Input Label="Ngày *" Type="date" @bind-Value="_ngay" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="Buổi học" @bind-Value="_buoiHocId">
+                    <option value="">— Không gắn buổi —</option>
+                    @if (Loi?.BuoiHocId is { } hienTai && Buois.All(b => b.Id.ToString() != hienTai))
+                    {
+                        <option value="@hienTai">@Loi.TenLop · @Format.NgayGio(Loi.NgayGioBuoi)</option>
+                    }
+                    @foreach (var b in Buois)
+                    {
+                        <option @key="b.Id" value="@b.Id">@b.LopHoc?.Ten · @Format.NgayGio(b.NgayGio)</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12">
+                <Select Label="Lớp" @bind-Value="_lopHocId">
+                    <option value="">— Không gắn lớp —</option>
+                    @if (Loi?.LopHocId is { } lopHienTai && Lops.All(l => l.Id.ToString() != lopHienTai))
+                    {
+                        <option value="@lopHienTai">@Loi.TenLop</option>
+                    }
+                    @foreach (var l in Lops)
+                    {
+                        <option @key="l.Id" value="@l.Id">@l.Ten</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12">
+                <Textarea Label="Nội dung lỗi *" @bind-Value="_noiDung" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <NumberInput TValue="decimal" Label="Tiền phạt" Min="0" Step="1000" @bind-Value="_tienPhat" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <NumberInput TValue="decimal" Label="Trừ giờ dạy" Min="0" Step="0.25" @bind-Value="_truGioDay" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <NumberInput TValue="decimal" Label="Trừ giờ tích lũy" Min="0" Step="0.25" @bind-Value="_truGioTichLuy" />
+            </div>
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public string NguoiDungId { get; set; } = "";
+    /// <summary>Tháng đang xem (yyyy-MM), dùng làm ngày mặc định khi không phải tháng này.</summary>
+    [Parameter, EditorRequired] public string Thang { get; set; } = "";
+    [Parameter, EditorRequired] public List<BuoiHoc> Buois { get; set; } = [];
+    /// <summary>Các lớp của người bị ghi lỗi.</summary>
+    [Parameter] public List<LopHoc> Lops { get; set; } = [];
+    [Parameter] public LoiGiamSatOutput? Loi { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private string _ngay = "";
+    private string _buoiHocId = "";
+    private string _noiDung = "";
+    private string _lopHocId = "";
+    private decimal _tienPhat;
+    private decimal _truGioDay;
+    private decimal _truGioTichLuy;
+    private string _loi = "";
+    private bool _luu;
+
+    protected override void OnInitialized()
+    {
+        if (Loi is { } x)
+        {
+            _ngay = Format.NgayInput(x.Ngay.ToOffset(TimeSpan.FromHours(7)));
+            _buoiHocId = x.BuoiHocId ?? "";
+            _noiDung = x.NoiDung;
+            _truGioDay = x.TruGioDay;
+            _truGioTichLuy = x.TruGioTichLuy;
+            _tienPhat = x.TienPhat;
+            _lopHocId = x.LopHocId ?? "";
+            return;
+        }
+        var homNay = DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7));
+        _ngay = Thang == Format.ThangNay() ? Format.NgayInput(homNay) : Thang + "-01";
+    }
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            if (Loi is { } x)
+            {
+                await Api.Put($"/giam-sat/{x.Id}", new CapNhatLoiGiamSatInput
+                {
+                    Ngay = Format.TuNgayInput(_ngay), BuoiHocId = _buoiHocId, NoiDung = _noiDung,
+                    TruGioDay = _truGioDay, TruGioTichLuy = _truGioTichLuy, TienPhat = _tienPhat, LopHocId = _lopHocId,
+                });
+            }
+            else
+            {
+                await Api.Post("/giam-sat", new TaoLoiGiamSatInput
+                {
+                    NguoiDungId = NguoiDungId, Ngay = Format.TuNgayInput(_ngay), BuoiHocId = _buoiHocId, NoiDung = _noiDung,
+                    TruGioDay = _truGioDay, TruGioTichLuy = _truGioTichLuy, TienPhat = _tienPhat, LopHocId = _lopHocId,
+                });
+            }
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

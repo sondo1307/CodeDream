@@ -1,0 +1,134 @@
+<div>
+    <PageHeader Title="Học phí & công nợ" Subtitle="Theo dõi công nợ và thu học phí.">
+        <Actions>
+            @if (Auth.CoQuyen(Modules.HocPhi, Actions.Update))
+            {
+                <Button Variant="secondary" OnClick="NhacPhi">Nhắc phí tự động</Button>
+            }
+        </Actions>
+    </PageHeader>
+
+    @if (!string.IsNullOrEmpty(_tb))
+    {
+        <div class="alert alert-info mb-3" role="alert">@_tb</div>
+    }
+
+    <div class="row row-cards mb-3">
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="subheader">Tổng công nợ hiển thị</div>
+                    <div class="h1 mt-2 mb-0 text-nowrap text-red">@Format.Tien((decimal)TongNo)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-auto">
+            <Select Value="@(_chiConNo ? "1" : "0")" ValueChanged="DoiLoc">
+                <option value="1">Chỉ còn nợ</option>
+                <option value="0">Tất cả ghi danh</option>
+            </Select>
+        </div>
+    </div>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Không có công nợ.</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr><Th>Học viên</Th><Th>Lớp</Th><Th Class="text-end">Học phí</Th><Th Class="text-end">Đã thu</Th><Th Class="text-end">Còn nợ</Th><Th></Th></tr>
+            </Head>
+            <ChildContent>
+                @foreach (var c in _ds)
+                {
+                    <Tr @key="c.GhiDanhId">
+                        <Td Class="fw-medium">@c.HocVien</Td>
+                        <Td>@c.LopHoc</Td>
+                        <Td Class="text-end">@Format.Tien((decimal)c.HocPhi)</Td>
+                        <Td Class="text-end text-green">@Format.Tien((decimal)(c.DaThanhToan - c.DaHoan))</Td>
+                        <Td Class="@(c.ConNo > 0 ? "text-end fw-semibold text-red" : "text-end fw-semibold text-secondary")">@Format.Tien((decimal)c.ConNo)</Td>
+                        <Td Class="text-end">
+                            <div class="btn-list justify-content-end flex-nowrap">
+                                @if (c.ConNo > 0 && Auth.CoQuyen(Modules.HocPhi, Actions.Create))
+                                {
+                                    <Button Variant="secondary" Class="btn-sm" OnClick="() => _thu = c">Thu phí</Button>
+                                }
+                                @if (DuocHoan && c.DaThanhToan - c.DaHoan > 0)
+                                {
+                                    <Button Variant="secondary" Class="btn-sm" OnClick="() => _hoan = c">Hoàn phí</Button>
+                                }
+                            </div>
+                        </Td>
+                    </Tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+
+    @if (_thu is { } thu)
+    {
+        <ThuPhiModal CongNo="thu" OnClose="() => _thu = null" OnDone="Tai" />
+    }
+    @if (_hoan is { } hoan)
+    {
+        <HoanPhiModal CongNo="hoan" OnClose="() => _hoan = null" OnDone="Tai" />
+    }
+</div>
+
+@code {
+    private List<CongNo> _ds = [];
+    private bool _chiConNo = true;
+    private bool _loading = true;
+    private CongNo? _thu;
+    private CongNo? _hoan;
+    private string _tb = "";
+
+    private bool DuocHoan => Auth.CoQuyen(Modules.HocPhi, Actions.Update);
+
+    private double TongNo => _ds.Sum(c => c.ConNo > 0 ? c.ConNo : 0);
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            _ds = (await Api.Get<List<CongNo>>($"/cong-no?chi_con_no={(_chiConNo ? "true" : "false")}")).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private Task DoiLoc(string v)
+    {
+        _chiConNo = v == "1";
+        return Tai();
+    }
+
+    private async Task NhacPhi()
+    {
+        _tb = "";
+        try
+        {
+            var r = await Api.Post<KetQuaNhacPhi>("/cong-no/nhac-phi");
+            _tb = $"Đã gửi nhắc phí tới {r.Data?.SoPhNhan ?? 0} phụ huynh.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _tb = e is ApiError ? e.Message : "Lỗi";
+        }
+    }
+}

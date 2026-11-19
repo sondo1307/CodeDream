@@ -1,0 +1,81 @@
+<div>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+            <span class="text-secondary">Tháng:</span>
+            <Input Type="month" Value="@_thang" ValueChanged="DoiThang" />
+        </div>
+        <div class="text-secondary">
+            Thu: <span class="fw-semibold text-green">@Format.Tien(Tong)</span>
+            @if (Hoan > 0)
+            {
+                @(" · Hoàn: ")<span class="fw-semibold text-red">@Format.Tien(Hoan)</span>
+            }
+        </div>
+    </div>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Không có giao dịch thu trong tháng này.</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head><tr><Th>Ngày</Th><Th>Học viên</Th><Th>Lớp</Th><Th>Phương thức</Th><Th Class="text-end">Số tiền</Th><Th>Trạng thái</Th></tr></Head>
+            <ChildContent>
+                @foreach (var t in _ds)
+                {
+                    <Tr @key="t.Id">
+                        <Td>@Format.Ngay(t.Ngay)</Td>
+                        <Td Class="fw-medium">@Hoac(t.GhiDanh?.HocVien?.HoTen)</Td>
+                        <Td>@Hoac(t.GhiDanh?.LopHoc?.Ten)</Td>
+                        <Td>@Format.Nhan(t.PhuongThuc)</Td>
+                        <Td Class="@($"text-end fw-semibold {(t.TrangThai == "hoan" ? "text-red" : "text-green")}")">
+                            @(t.TrangThai == "hoan" ? "−" : "")@Format.Tien(t.SoTien)
+                        </Td>
+                        <Td><Badge Tt="@t.TrangThai" /></Td>
+                    </Tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+</div>
+
+@code {
+    private string _thang = Format.ThangNay();
+    private List<ThanhToan> _ds = [];
+    private bool _loading = true;
+
+    private decimal Tong => _ds.Where(t => t.TrangThai == "da_thanh_toan").Sum(t => t.SoTien);
+    private decimal Hoan => _ds.Where(t => t.TrangThai == "hoan").Sum(t => t.SoTien);
+
+    private static string Hoac(string? s) => string.IsNullOrEmpty(s) ? "—" : s;
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private Task DoiThang(string v)
+    {
+        _thang = v;
+        return Tai();
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            _ds = (await Api.Get<List<ThanhToan>>("/bao-cao/thu" + ApiClient.Qs(("thang", _thang)))).Data ?? [];
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            // Bản cũ không báo lỗi tải danh sách.
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

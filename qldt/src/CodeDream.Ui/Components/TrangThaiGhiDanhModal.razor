@@ -1,0 +1,50 @@
+<Modal OnClose="OnClose" Title="@($"Trạng thái ghi danh — {GhiDanh.HocVien?.HoTen}")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || _tt == GhiDanh.TrangThai)">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <Select Label="Trạng thái" @bind-Value="_tt">
+            <option value="dang_hoc">Đang học</option>
+            <option value="bao_luu">Bảo lưu</option>
+            <option value="nghi">Nghỉ</option>
+            <option value="hoan_thanh">Hoàn thành</option>
+        </Select>
+        @if (_loi != "")
+        {
+            <div class="mt-3"><ErrorText Text="@_loi" /></div>
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public GhiDanh GhiDanh { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private string _tt = "";
+    private string _loi = "";
+    private bool _luu;
+
+    protected override void OnInitialized() => _tt = GhiDanh.TrangThai;
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            await Api.Put($"/ghi-danh/{GhiDanh.Id}/trang-thai", new CapNhatTrangThaiGhiDanhInput { TrangThai = _tt });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

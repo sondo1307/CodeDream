@@ -1,0 +1,41 @@
+@* Nhóm trường dùng cho web tư vấn tuyển sinh: gợi ý khoá theo tuổi và điểm bài test đầu vào. Ô để trống = không giới hạn. *@
+<div class="col-12">
+    <div class="subheader mt-2">Tư vấn tuyển sinh</div>
+    <div class="text-secondary small">Web bài test đầu vào dùng các ô này để gợi ý khoá. Để trống = không giới hạn.</div>
+</div>
+<div class="col-6 col-sm-3">
+    <Input Type="number" Label="Tuổi từ" @bind-Value="Model.TuoiMin" Placeholder="vd 6" />
+</div>
+<div class="col-6 col-sm-3">
+    <Input Type="number" Label="Đến tuổi" @bind-Value="Model.TuoiMax" Placeholder="vd 10" />
+</div>
+<div class="col-12 col-sm-6">
+    <Input Type="number" Label="Điểm test tối thiểu (/100)" @bind-Value="Model.DiemTestToiThieu" Placeholder="vd 40" />
+</div>
+<div class="col-12 col-sm-6">
+    <Select Label="Khoá tiên quyết" @bind-Value="Model.KhoaTienQuyetId">
+        <option value="">— Không có —</option>
+        @foreach (var k in _khoas.Where(k => k.Id != BoQuaId))
+        {
+            <option value="@k.Id">@k.Ten</option>
+        }
+    </Select>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public ThongTinTuVanKhoa Model { get; set; } = default!;
+
+    /// <summary>Khoá đang sửa, không cho chọn làm tiên quyết của chính nó.</summary>
+    [Parameter] public Guid? BoQuaId { get; set; }
+
+    private List<KhoaHoc> _khoas = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _khoas = ((await Api.Get<List<KhoaHoc>>("/khoa-hoc?kich_thuoc=200")).Data ?? []).OrderBy(k => k.Ten).ToList();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+    }
+}

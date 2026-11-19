@@ -1,0 +1,50 @@
+@inject IJSRuntime JS
+
+@if (SoTrang > 1 || (ChonSoDong && Tong > 0))
+{
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+            <span class="text-secondary">Tổng @Tong · Trang @Trang/@SoTrang</span>
+            @if (ChonSoDong)
+            {
+                <label class="d-flex align-items-center gap-2 mb-0 text-secondary">
+                    Hiển thị
+                    <select class="form-select form-select-sm w-auto" value="@KichThuoc" @onchange="DoiSoDong" aria-label="Số dòng mỗi trang">
+                        @foreach (var n in SoDongTrang.LuaChon)
+                        {
+                            <option value="@n">@n</option>
+                        }
+                    </select>
+                    dòng/trang
+                </label>
+            }
+        </div>
+        @if (SoTrang > 1)
+        {
+            <div class="btn-list">
+                <button type="button" class="btn btn-outline-secondary" disabled="@(Trang <= 1)" @onclick="() => OnChange.InvokeAsync(Trang - 1)">Trước</button>
+                <button type="button" class="btn btn-outline-secondary" disabled="@(Trang >= SoTrang)" @onclick="() => OnChange.InvokeAsync(Trang + 1)">Sau</button>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public int Trang { get; set; }
+    [Parameter] public int KichThuoc { get; set; }
+    [Parameter] public long Tong { get; set; }
+    [Parameter] public EventCallback<int> OnChange { get; set; }
+
+    /// <summary>Có thì hiện ô chọn 50/100/150/200 dòng; trang gọi lại phải tải lại từ trang 1.</summary>
+    [Parameter] public EventCallback<int> KichThuocChanged { get; set; }
+
+    private bool ChonSoDong => KichThuocChanged.HasDelegate;
+    private int SoTrang => (int)Math.Max(1, Math.Ceiling(Tong / (double)Math.Max(1, KichThuoc)));
+
+    private async Task DoiSoDong(ChangeEventArgs e)
+    {
+        if (!int.TryParse(e.Value?.ToString(), out var n) || !SoDongTrang.LuaChon.Contains(n)) return;
+        await SoDongTrang.Luu(JS, n);
+        await KichThuocChanged.InvokeAsync(n);
+    }
+}

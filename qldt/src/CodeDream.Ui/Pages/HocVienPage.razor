@@ -1,0 +1,324 @@
+@page "/hoc-vien"
+@inject IJSRuntime JS
+@inject NavigationManager Nav
+
+<div>
+    <PageHeader Title="Học viên" Subtitle="Nhấp đúp vào một dòng để xem chi tiết.">
+        <Actions>
+            @if (Auth.CoQuyen(Modules.HocVien, Actions.Create))
+            {
+                <Button OnClick="() => _moTao = true"><Icon Name="plus" /> Thêm học viên</Button>
+                <Button Variant="secondary" OnClick="() => _moNhap = true"><Icon Name="nhap_bang" /> Import Excel</Button>
+            }
+            @if (Auth.CoQuyen(Modules.HocVien, Actions.Update) && _ds.Any(h => h.TaiKhoanHocCode is null))
+            {
+                <Button Variant="secondary" Disabled="_dangCapBu" OnClick="CapBu">Cấp tài khoản học code cho học viên cũ</Button>
+            }
+        </Actions>
+    </PageHeader>
+
+    @if (_tbCapBu != "")
+    {
+        <div class="alert alert-info mb-3" role="alert">@_tbCapBu</div>
+    }
+
+    <BoLoc T="HocVien" Items="DsTab" Cots="Cots" Values="_loc" OnChange="DoiLoc">
+        <Truoc>
+            <ul class="nav nav-tabs">
+                @foreach (var (ma, ten, mau) in Tabs)
+                {
+                    <li class="nav-item">
+                        <button type="button" class="nav-link @(_tab == ma ? "active" : "")" @onclick="() => DoiTab(ma)">
+                            @ten <span class="badge @mau ms-2">@_ds.Count(h => h.TrangThai == ma)</span>
+                        </button>
+                    </li>
+                }
+            </ul>
+        </Truoc>
+        <Tim>
+            <form @onsubmit="TaiDanhSach">
+                <Input Placeholder="Tìm theo tên, SĐT, email, TK học code, trường, phụ huynh..."
+                       Value="@_tuKhoa" ValueChanged="DoiTuKhoa" />
+            </form>
+        </Tim>
+    </BoLoc>
+
+    @if (_loiXoa != "")
+    {
+        <div class="mb-3"><ErrorText Text="@_loiXoa" /></div>
+    }
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (DsLoc.Count == 0)
+    {
+        <EmptyState>@(_tuKhoa != "" || _loc.Values.Any(v => !string.IsNullOrEmpty(v)) ? "Không tìm thấy học viên phù hợp." : $"Chưa có học viên nào {TenTab.ToLower()}.")</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr>
+                    <SortTh Label="Học viên" Cot="ten" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Năm sinh" Cot="ngay_sinh" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Trường" Cot="truong" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Tài khoản học code" Cot="hoc_code" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Phụ huynh" Cot="phu_huynh" Sort="_sort" OnChange="DoiSort" />
+                    <SortTh Label="Ngày vào" Cot="ngay_vao" Sort="_sort" OnChange="DoiSort" />
+                    @if (CoSua || CoXoa)
+                    {
+                        <Th Class="cot-thao-tac"></Th>
+                    }
+                </tr>
+            </Head>
+            <ChildContent>
+                @foreach (var hv in _sort.Ap(DsLoc, Khoa).Skip((_trang - 1) * _kichThuoc).Take(_kichThuoc))
+                {
+                    var phs = PhuHuynhs(hv);
+                    <tr @key="hv.Id"
+                        @ondblclick="() => _chiTietId = hv.Id"
+                        class="table-row-link"
+                        title="Nhấp đúp để xem chi tiết">
+                        <Td>
+                            <div class="fw-medium">@hv.HoTen</div>
+                            @if (!string.IsNullOrEmpty(hv.SoDienThoai))
+                            {
+                                <div class="small">@hv.SoDienThoai</div>
+                            }
+                            <div class="small text-secondary">@Format.Gach(hv.Email)</div>
+                        </Td>
+                        <Td Class="text-nowrap">
+                            <div>@Format.Ngay(hv.NgaySinh)</div>
+                            @if (Format.NhanTuoi(hv.NgaySinh) is { Length: > 0 } tuoi)
+                            {
+                                <div class="small text-secondary">@tuoi</div>
+                            }
+                        </Td>
+                        <Td>@Format.Gach(hv.Truong)</Td>
+                        <Td Class="text-nowrap">
+                            <div>@Format.Gach(hv.TaiKhoanHocCode)</div>
+                            @if (!string.IsNullOrEmpty(hv.MatKhauHocCode))
+                            {
+                                <div class="small text-secondary">MK: @hv.MatKhauHocCode</div>
+                            }
+                        </Td>
+                        <Td>
+                            @if (phs.Count == 0)
+                            {
+                                <span>—</span>
+                            }
+                            @foreach (var (nhan, ph) in phs)
+                            {
+                                <div class="ph-dong">
+                                    <div><span class="text-secondary">@nhan:</span> @ph.HoTen</div>
+                                    @if (!string.IsNullOrEmpty(ph.SoDienThoai))
+                                    {
+                                        <div class="small text-secondary">@ph.SoDienThoai</div>
+                                    }
+                                </div>
+                            }
+                        </Td>
+                        <Td Class="text-nowrap">@Format.Ngay(hv.NgayVao)</Td>
+                        @if (CoSua || CoXoa)
+                        {
+                            <Td Class="cot-thao-tac">
+                                <div class="btn-list justify-content-end flex-nowrap" @onclick:stopPropagation="true" @ondblclick:stopPropagation="true">
+                                    @if (CoSua)
+                                    {
+                                        <NutIcon Loai="sua" OnClick="() => _sua = hv" />
+                                    }
+                                    @if (CoXoa)
+                                    {
+                                        <NutIcon Loai="xoa" OnClick="() => Xoa(hv)" />
+                                    }
+                                </div>
+                            </Td>
+                        }
+                    </tr>
+                }
+            </ChildContent>
+        </Table>
+        <Pagination Trang="_trang" KichThuoc="_kichThuoc" Tong="DsLoc.Count" OnChange="t => _trang = t" KichThuocChanged="DoiSoDong" />
+    }
+
+    <TaoHocVienModal Open="_moTao" OnClose="() => _moTao = false" OnDone="TaiDanhSach" />
+    @if (_moNhap)
+    {
+        <NhapExcelModal Loai="hoc-vien" TenLoai="học viên" OnClose="() => _moNhap = false" OnDone="TaiDanhSach" />
+    }
+    @if (_sua is { } sua)
+    {
+        <SuaHocVienModal Hv="sua" OnClose="() => _sua = null" OnDone="TaiDanhSach" />
+    }
+
+    <Modal Open="@(_chiTietId is not null)" OnClose="() => _chiTietId = null" Title="Chi tiết học viên" Size="xl">
+        @if (_chiTietId is { } id)
+        {
+            <HocVienDetail Id="@id.ToString()" OnUpdated="TaiDanhSach" />
+        }
+    </Modal>
+</div>
+
+@code {
+    private int _kichThuoc = SoDongTrang.MacDinh;
+
+    private List<HocVien> _ds = [];
+    private string _tuKhoa = "";
+    private int _trang = 1;
+    private bool _loading = true;
+    private bool _moTao;
+    private Guid? _chiTietId;
+    private HocVien? _sua;
+    private bool _moNhap;
+    private string _loiXoa = "";
+    private bool CoSua => Auth.CoQuyen(Modules.HocVien, Actions.Update);
+    private bool CoXoa => Auth.CoQuyen(Modules.HocVien, Actions.Delete);
+
+    private async Task Xoa(HocVien hv)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa học viên \"{hv.HoTen}\"? Tài khoản web học code của học viên cũng sẽ bị khoá.")) return;
+        _loiXoa = "";
+        try
+        {
+            await Api.Del($"/hoc-vien/{hv.Id}");
+            await TaiDanhSach();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiXoa = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+    }
+    private bool _dangCapBu;
+    private string _tbCapBu = "";
+    private int _lanTai; // Chỉ nhận kết quả của lần tải mới nhất (tìm kiếm chạy theo từng phím).
+    private readonly Dictionary<string, string> _loc = [];
+    private SapXep _sort = new("ten");
+
+    [SupplyParameterFromQuery(Name = "tab")] public string? TabQ { get; set; }
+    private string _tab = HocVienStatus.DangHoc;
+
+    private static readonly (string Ma, string Ten, string Mau)[] Tabs =
+    [
+        (HocVienStatus.DangHoc, "Đang học", "bg-green-lt"),
+        (HocVienStatus.BaoLuu, "Bảo lưu", "bg-orange-lt"),
+        (HocVienStatus.Nghi, "Nghỉ hẳn", "bg-red-lt"),
+    ];
+
+    private string TenTab => Tabs.First(t => t.Ma == _tab).Ten;
+
+    protected override void OnParametersSet()
+    {
+        var tab = TabQ switch { "bao-luu" => HocVienStatus.BaoLuu, "nghi-han" => HocVienStatus.Nghi, _ => HocVienStatus.DangHoc };
+        if (tab != _tab) _trang = 1; // vd bấm "Học viên" ở menu khi đang ở trang 3 của tab khác
+        _tab = tab;
+    }
+
+    private void DoiTab(string tab)
+    {
+        _tab = tab;
+        _trang = 1;
+        Nav.NavigateTo(tab switch { HocVienStatus.BaoLuu => "/hoc-vien?tab=bao-luu", HocVienStatus.Nghi => "/hoc-vien?tab=nghi-han", _ => "/hoc-vien" }, replace: true);
+    }
+
+    private IEnumerable<HocVien> DsTab => _ds.Where(h => h.TrangThai == _tab);
+    private List<HocVien> DsLoc => LocCot.Ap(DsTab, Cots, _loc);
+
+    /// <summary>Bố, mẹ rồi người giám hộ khác — gộp chung một cột.</summary>
+    private static List<(string Nhan, PhuHuynh Ph)> PhuHuynhs(HocVien h) =>
+        (h.PhuHuynhs ?? [])
+            .OrderBy(p => p.QuanHe switch { "bo" => 0, "me" => 1, _ => 2 })
+            .Select(p => (p.QuanHe switch { "bo" => "Bố", "me" => "Mẹ", null or "" => "PH", var q => char.ToUpper(q[0]) + q[1..] }, p))
+            .ToList();
+
+    private static readonly CotLoc<HocVien>[] Cots =
+    [
+        new("ten", "Họ tên", h => h.HoTen),
+        new("email", "Email", h => h.Email),
+        new("sdt", "SĐT", h => h.SoDienThoai),
+        new("nam_sinh", "Năm sinh", h => h.NgaySinh?.ToOffset(TimeSpan.FromHours(7)).Year.ToString(), true),
+        new("truong", "Trường", h => h.Truong, true),
+        new("hoc_code", "Tài khoản học code", h => h.TaiKhoanHocCode),
+        new("phu_huynh", "Phụ huynh", h => string.Join(" ", (h.PhuHuynhs ?? []).Select(p => $"{p.HoTen} {p.SoDienThoai}"))),
+        new("ngay_vao", "Ngày vào", h => Format.Ngay(h.NgayVao)),
+    ];
+
+    private static IComparable? Khoa(HocVien h, string cot) => cot switch
+    {
+        "sdt" => SapXep.Chu(h.SoDienThoai),
+        "hoc_code" => SapXep.Chu(h.TaiKhoanHocCode),
+        "ngay_sinh" => h.NgaySinh ?? DateTimeOffset.MinValue,
+        "truong" => SapXep.Chu(h.Truong),
+        "phu_huynh" => SapXep.Chu(PhuHuynhs(h).Select(x => x.Ph.HoTen).FirstOrDefault()),
+        "ngay_vao" => h.NgayVao ?? DateTimeOffset.MinValue,
+        _ => SapXep.Chu(h.HoTen),
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        _kichThuoc = await SoDongTrang.Doc(JS);
+        await TaiDanhSach();
+    }
+
+    private void DoiSoDong(int n)
+    {
+        _kichThuoc = n;
+        _trang = 1;
+    }
+
+    // Lọc và sắp xếp chạy trên toàn bộ học viên nên tải hết các trang của API (tối đa 200 dòng/trang).
+    private async Task TaiDanhSach()
+    {
+        var lan = ++_lanTai;
+        _loading = true;
+        try
+        {
+            var ds = new List<HocVien>();
+            for (var trang = 1; ; trang++)
+            {
+                var r = await Api.Get<List<HocVien>>("/hoc-vien" + ApiClient.Qs(("tu_khoa", _tuKhoa), ("trang", trang), ("kich_thuoc", 200)));
+                if (lan != _lanTai) return;
+                ds.AddRange(r.Data ?? []);
+                if (r.Data is not { Count: > 0 } || ds.Count >= (r.PhanTrang?.Tong ?? 0)) break;
+            }
+            _ds = ds;
+            _trang = 1;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+        finally
+        {
+            if (lan == _lanTai) _loading = false;
+        }
+    }
+
+    private sealed class KetQuaCapBu { public int SoTaiKhoanMoi { get; set; } }
+
+    // Học viên nhập trước khi có tính năng tự cấp tài khoản thì cấp bù một lần.
+    private async Task CapBu()
+    {
+        _dangCapBu = true;
+        try
+        {
+            var r = await Api.Post<KetQuaCapBu>("/hoc-vien/tai-khoan-hoc-code/cap-bu");
+            _tbCapBu = $"Đã cấp {r.Data?.SoTaiKhoanMoi ?? 0} tài khoản web học code mới.";
+            await TaiDanhSach();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { _tbCapBu = e.Message; }
+        finally { _dangCapBu = false; }
+    }
+
+    private Task DoiTuKhoa(string v)
+    {
+        _tuKhoa = v;
+        return TaiDanhSach();
+    }
+
+    private void DoiLoc() => _trang = 1;
+
+    private void DoiSort(SapXep s)
+    {
+        _sort = s;
+        _trang = 1;
+    }
+}

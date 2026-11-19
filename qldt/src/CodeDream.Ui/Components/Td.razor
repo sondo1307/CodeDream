@@ -1,0 +1,7 @@
+<td class="@Class" colspan="@ColSpan">@ChildContent</td>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string Class { get; set; } = "";
+    [Parameter] public int? ColSpan { get; set; }
+}

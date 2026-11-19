@@ -1,0 +1,195 @@
+@page "/phan-hoi-luong"
+
+<div>
+    @* Tiêu đề có Badge nên viết trực tiếp theo khung của PageHeader. *@
+    <div class="page-header d-print-none mt-0 mb-3">
+        <div class="row align-items-center g-2">
+            <div class="col">
+                <h2 class="page-title">
+                    Phản hồi lương
+                    @if (_chuaXem > 0)
+                    {
+                        <span class="badge bg-red-lt ms-2">@_chuaXem cần xử lý</span>
+                    }
+                </h2>
+                <div class="text-secondary mt-1">Nhân viên xác nhận / phản hồi sai bảng lương tháng.</div>
+            </div>
+            <div class="col-auto">
+                <div style="width:13rem"><Input Type="month" Value="@_thang" ValueChanged="DoiThang" /></div>
+            </div>
+        </div>
+    </div>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Chưa có xác nhận/phản hồi lương trong tháng này.</EmptyState>
+    }
+    else
+    {
+        var choSua = _ds.Where(x => x.TrangThai == XacNhanStatus.PhanHoi).ToList();
+        var choDong = _ds.Where(x => x.TrangThai == XacNhanStatus.GvDongY).ToList();
+        var choGv = _ds.Where(x => x.TrangThai == XacNhanStatus.DaSua).ToList();
+        var daDong = _ds.Where(x => x.TrangThai == XacNhanStatus.DaDong).ToList();
+        var xacNhan = _ds.Where(x => x.TrangThai == XacNhanStatus.DaXacNhan).ToList();
+
+        @if (_loi != "")
+        {
+            <div class="mb-3"><ErrorText Text="@_loi" /></div>
+        }
+        @NhomTicket(("Chờ sửa", "text-red", choSua, "Giáo viên báo sai lương. Sửa xong bấm \"Đã sửa\" để giáo viên kiểm tra lại."))
+        @NhomTicket(("Giáo viên đã xác nhận đúng — chờ đóng", "text-green", choDong, ""))
+        @NhomTicket(("Chờ giáo viên kiểm tra", "text-blue", choGv, ""))
+        @NhomTicket(("Đã đóng", "text-secondary", daDong, ""))
+
+        @if (xacNhan.Count > 0)
+        {
+            <div>
+                <h3 class="mb-2">Đã xác nhận đúng (@xacNhan.Count)</h3>
+                <div class="d-flex flex-column gap-2">
+                    @foreach (var x in xacNhan)
+                    {
+                        <div @key="x.Id" class="card">
+                            <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-2 py-2">
+                                <span class="fw-medium">@Hoac(x.NguoiDung?.HoTen)</span>
+                                <span class="text-secondary">Tháng @x.Thang · @Format.Tien(x.LuongTinh)</span>
+                                <span class="text-green">Đã xác nhận</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    private string _thang = Format.ThangNay();
+    private List<XacNhanLuong> _ds = [];
+    private long _chuaXem;
+    private bool _loading = true;
+
+    private static string Hoac(string? s) => string.IsNullOrEmpty(s) ? "—" : s;
+
+    private string _loi = "";
+    private Guid? _dangMo;
+    private string _ghiChu = "";
+    private bool _luu;
+
+    private RenderFragment NhomTicket((string Ten, string Mau, List<XacNhanLuong> Ds, string MoTa) n) => __builder =>
+    {
+        if (n.Ds.Count == 0) return;
+        <div class="mb-4">
+            <h3 class="mb-1 @n.Mau">@n.Ten (@n.Ds.Count)</h3>
+            @if (n.MoTa != "")
+            {
+                <div class="small text-secondary mb-2">@n.MoTa</div>
+            }
+            <div class="d-flex flex-column gap-3">
+                @foreach (var x in n.Ds)
+                {
+                    <Card @key="x.Id" Class="@(XacNhanStatus.ChoNhanSu(x.TrangThai) ? "border-yellow" : "")">
+                        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+                            <div style="min-width:0;flex:1">
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <span class="fw-bold">@Hoac(x.NguoiDung?.HoTen)</span>
+                                    <span class="small text-secondary">
+                                        @string.Join(", ", (x.NguoiDung?.VaiTros ?? []).Select(v => v.Ten)) · Tháng @x.Thang
+                                    </span>
+                                </div>
+                                <div class="small text-secondary mt-1 mb-2">
+                                    Lương tính: @Format.Tien(x.LuongTinh) · @x.SoLuong đơn vị · cập nhật @Format.NgayGio(x.UpdatedAt)
+                                </div>
+                                @if (x.LichSu is { Count: > 0 })
+                                {
+                                    <LichSuPhanHoiLuong Ds="x.LichSu" />
+                                }
+                                else
+                                {
+                                    <p class="text-break mb-0">@x.NoiDung</p>
+                                }
+                            </div>
+                            @if (x.TrangThai is XacNhanStatus.PhanHoi or XacNhanStatus.GvDongY && _dangMo != x.Id)
+                            {
+                                <Button Class="btn-sm flex-shrink-0" OnClick="() => MoXuLy(x.Id)">
+                                    @(x.TrangThai == XacNhanStatus.PhanHoi ? "Đã sửa" : "Đóng phản hồi")
+                                </Button>
+                            }
+                        </div>
+                        @if (_dangMo == x.Id)
+                        {
+                            <div class="mt-3">
+                                <textarea class="form-control" rows="2" @bind="_ghiChu" @bind:event="oninput"
+                                          placeholder="@(x.TrangThai == XacNhanStatus.PhanHoi ? "Đã sửa gì (không bắt buộc), ví dụ: bổ sung buổi 12/10..." : "Ghi chú khi đóng (không bắt buộc)")"></textarea>
+                                <div class="btn-list justify-content-end mt-2">
+                                    <Button Variant="secondary" OnClick="() => _dangMo = null">Hủy</Button>
+                                    <Button OnClick="() => XuLy(x)" Disabled="_luu">
+                                        @(_luu ? "Đang lưu..." : x.TrangThai == XacNhanStatus.PhanHoi ? "Báo giáo viên kiểm tra" : "Đóng phản hồi")
+                                    </Button>
+                                </div>
+                            </div>
+                        }
+                    </Card>
+                }
+            </div>
+        </div>
+    };
+
+    private void MoXuLy(Guid id)
+    {
+        _dangMo = id;
+        _ghiChu = "";
+        _loi = "";
+    }
+
+    private async Task XuLy(XacNhanLuong x)
+    {
+        _luu = true;
+        _loi = "";
+        try
+        {
+            var duoi = x.TrangThai == XacNhanStatus.PhanHoi ? "da-sua" : "dong";
+            await Api.Put($"/bao-cao/phan-hoi-luong/{x.Id}/{duoi}", new XuLyPhanHoiLuongInput { GhiChu = _ghiChu });
+            _dangMo = null;
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private Task DoiThang(string v)
+    {
+        _thang = v;
+        return Tai();
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            var r = await Api.Get<HopThuPhanHoi>("/bao-cao/phan-hoi-luong" + ApiClient.Qs(("thang", _thang)));
+            _ds = r.Data?.Ds ?? [];
+            _chuaXem = r.Data?.ChuaXem ?? 0;
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            // Bản cũ không báo lỗi tải hộp thư.
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

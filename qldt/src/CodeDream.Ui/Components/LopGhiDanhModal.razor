@@ -1,0 +1,119 @@
+@using System.Globalization
+@using System.Text
+
+<Modal OnClose="OnClose" Title="Ghi danh học viên" Size="lg">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_chon is null)">Ghi danh@(_chon is null ? "" : $": {_chon.HoTen}")</Button>
+    </Footer>
+    <ChildContent>
+        <Input Placeholder="Tìm theo tên (không cần gõ dấu), SĐT, email..." Value="@_tuKhoa" ValueChanged="v => _tuKhoa = v" />
+        <div class="small text-secondary mt-2 mb-2">
+            @(_dangTai ? "Đang tải…" : $"{Loc.Count} / {_hvs.Count} học viên chưa ở trong lớp")
+        </div>
+        <div class="list-group ghi-danh-ds">
+            @foreach (var h in Loc)
+            {
+                var bo = Format.LayBo(h);
+                var me = Format.LayMe(h);
+                var chon = _chon?.Id == h.Id;
+                <button type="button" @key="h.Id"
+                        class="list-group-item list-group-item-action @(chon ? "active" : "")"
+                        @onclick="() => _chon = h">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                            <div class="fw-medium">@h.HoTen</div>
+                            <div class="small @(chon ? "" : "text-secondary")">
+                                Ngày sinh: @Format.Ngay(h.NgaySinh)@(Format.NhanTuoi(h.NgaySinh) is { Length: > 0 } t ? $" ({t})" : "") · Ngày vào: @Format.Ngay(h.NgayVao)
+                                @if (!string.IsNullOrEmpty(h.Truong)) { <span> · Trường: @h.Truong</span> }
+                            </div>
+                            <div class="small @(chon ? "" : "text-secondary")">
+                                SĐT: @Format.Gach(h.SoDienThoai) · Email: @Format.Gach(h.Email) · TK học code: @Format.Gach(h.TaiKhoanHocCode)
+                            </div>
+                            @if (bo is not null || me is not null)
+                            {
+                                <div class="small @(chon ? "" : "text-secondary")">
+                                    @if (bo is not null) { <span>Bố: @bo.HoTen (@Format.Gach(bo.SoDienThoai))</span> }
+                                    @if (bo is not null && me is not null) { <span> · </span> }
+                                    @if (me is not null) { <span>Mẹ: @me.HoTen (@Format.Gach(me.SoDienThoai))</span> }
+                                </div>
+                            }
+                        </div>
+                        <Badge Tt="@h.TrangThai" />
+                    </div>
+                </button>
+            }
+            @if (!_dangTai && Loc.Count == 0)
+            {
+                <div class="text-secondary p-3 text-center">Không có học viên nào khớp.</div>
+            }
+        </div>
+        @if (_loi != "")
+        {
+            <div class="mt-3"><ErrorText Text="@_loi" /></div>
+        }
+    </ChildContent>
+</Modal>
+
+<style>
+    .ghi-danh-ds { max-height: 55vh; overflow-y: auto; }
+</style>
+
+@code {
+    [Parameter, EditorRequired] public string LopId { get; set; } = "";
+    [Parameter, EditorRequired] public List<GhiDanh> DangCo { get; set; } = [];
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private List<HocVien> _hvs = [];
+    private HocVien? _chon;
+    private string _tuKhoa = "";
+    private string _loi = "";
+    private bool _dangTai = true;
+
+    private List<HocVien> Loc
+    {
+        get
+        {
+            var k = BoDau(_tuKhoa.Trim());
+            if (k == "") return _hvs;
+            return _hvs.Where(h => BoDau(h.HoTen).Contains(k)
+                                   || (h.SoDienThoai ?? "").Contains(k)
+                                   || BoDau(h.Email ?? "").Contains(k)).ToList();
+        }
+    }
+
+    /// <summary>Chữ thường, bỏ dấu tiếng Việt (kể cả đ) để gõ "nguyen" vẫn ra "Nguyễn".</summary>
+    private static string BoDau(string s)
+    {
+        var sb = new StringBuilder(s.Length);
+        foreach (var c in s.Normalize(NormalizationForm.FormD))
+            if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark) sb.Append(c);
+        return sb.ToString().Normalize(NormalizationForm.FormC).Replace('đ', 'd').Replace('Đ', 'D').ToLowerInvariant();
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var ds = await Api.DsHoacNull<HocVien>("/hoc-vien" + ApiClient.Qs(("kich_thuoc", 200)));
+        _dangTai = false;
+        if (ds is null) return;
+        var daCoIds = DangCo.Select(g => g.HocVienId).ToHashSet();
+        _hvs = ds.Where(h => !daCoIds.Contains(h.Id)).OrderBy(h => BoDau(h.HoTen)).ToList();
+    }
+
+    private async Task Submit()
+    {
+        if (_chon is null) return;
+        _loi = "";
+        try
+        {
+            await Api.Post("/ghi-danh", new { hoc_vien_id = _chon.Id, lop_hoc_id = LopId });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+    }
+}

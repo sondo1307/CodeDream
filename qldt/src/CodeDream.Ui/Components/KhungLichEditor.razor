@@ -1,0 +1,39 @@
+<div>
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="form-label mb-0">Lịch lặp theo tuần</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="Them">
+            <Icon Name="plus" /> Thêm khung
+        </button>
+    </div>
+    <div class="d-flex flex-column gap-2">
+        @for (var idx = 0; idx < Lich.Count; idx++)
+        {
+            var i = idx;
+            var k = Lich[i];
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <select class="form-select w-auto" value="@k.Thu" @onchange="@(e => k.Thu = int.Parse(e.Value?.ToString() ?? "1"))">
+                    @for (var t = 1; t <= 7; t++)
+                    {
+                        <option value="@t">@Format.TenThu(t)</option>
+                    }
+                </select>
+                <input type="time" class="form-control w-auto" value="@k.GioBatDau" @oninput="e => k.GioBatDau = e.Value?.ToString() ?? string.Empty" />
+                <span class="text-secondary">→</span>
+                <input type="time" class="form-control w-auto" value="@k.GioKetThuc" @oninput="e => k.GioKetThuc = e.Value?.ToString() ?? string.Empty" />
+                @if (Lich.Count > 1)
+                {
+                    <button type="button" class="btn-close" aria-label="Xóa" @onclick="() => Lich.RemoveAt(i)"></button>
+                }
+            </div>
+        }
+    </div>
+    @ChildContent
+</div>
+
+@code {
+    /// <summary>Danh sách khung; được sửa trực tiếp, nơi gọi đọc lại khi lưu.</summary>
+    [Parameter, EditorRequired] public List<KhungLich> Lich { get; set; } = [];
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private void Them() => Lich.Add(new KhungLich { Thu = 1, GioBatDau = "18:00", GioKetThuc = "19:30" });
+}

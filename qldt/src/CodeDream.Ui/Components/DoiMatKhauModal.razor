@@ -1,0 +1,67 @@
+<Modal OnClose="OnClose" Title="Đổi mật khẩu">
+    <Footer>
+        @if (_xong)
+        {
+            <Button OnClick="() => OnClose.InvokeAsync()">Đóng</Button>
+        }
+        else
+        {
+            <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+            <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang lưu..." : "Đổi mật khẩu")</Button>
+        }
+    </Footer>
+    <ChildContent>
+        @if (_xong)
+        {
+            <div class="alert alert-success mb-0" role="alert">@_tb</div>
+        }
+        else
+        {
+            <div class="row g-3">
+                <div class="col-12"><Input Type="password" Label="Mật khẩu hiện tại" @bind-Value="_cu" /></div>
+                <div class="col-12"><Input Type="password" Label="Mật khẩu mới (ít nhất 6 ký tự)" @bind-Value="_moi" /></div>
+                <div class="col-12"><Input Type="password" Label="Nhập lại mật khẩu mới" @bind-Value="_nhapLai" /></div>
+                @if (_loi != "")
+                {
+                    <div class="col-12"><ErrorText Text="@_loi" /></div>
+                }
+            </div>
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private string _cu = "";
+    private string _moi = "";
+    private string _nhapLai = "";
+    private string _loi = "";
+    private string _tb = "";
+    private bool _luu;
+    private bool _xong;
+
+    private async Task Submit()
+    {
+        _loi = "";
+        if (_cu == "") { _loi = "Vui lòng nhập mật khẩu hiện tại"; return; }
+        if (_moi.Length < 6) { _loi = "Mật khẩu mới phải có ít nhất 6 ký tự"; return; }
+        if (_moi != _nhapLai) { _loi = "Mật khẩu nhập lại không khớp"; return; }
+        _luu = true;
+        try
+        {
+            var r = await Api.Post<object>("/auth/doi-mat-khau", new DoiMatKhauInput { MatKhauCu = _cu, MatKhauMoi = _moi });
+            _tb = string.IsNullOrEmpty(r.Message) ? "Đổi mật khẩu thành công" : r.Message;
+            _xong = true;
+            _cu = _moi = _nhapLai = "";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

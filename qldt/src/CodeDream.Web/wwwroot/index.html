@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" data-giao-dien="dropx">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Dream — Quản lý Đào tạo</title>
+    <meta name="description" content="Hệ thống quản lý đào tạo trung tâm tin học Code Dream" />
+    <base href="/" />
+    <link rel="preload" id="webassembly" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=vietnamese" />
+    <link rel="stylesheet" href="_content/CodeDream.Ui/vendor/tabler/tabler.min.css" />
+    <link rel="stylesheet" href="_content/CodeDream.Ui/theme.css" />
+    <link rel="stylesheet" href="_content/CodeDream.Ui/giao-dien-dropx.css" />
+    <link rel="stylesheet" href="_content/CodeDream.Ui/menu-trai.css" />
+    <link rel="stylesheet" href="_content/CodeDream.Ui/trang-khoa-ho-so.css" />
+    <script>
+        // Áp chế độ sáng/tối đã chọn trước khi vẽ trang (mặc định tối; xem _content/CodeDream.Ui/js/giao-dien.js).
+        (function () {
+            var cd = 'toi';
+            try {
+                cd = localStorage.getItem('cd_che_do_mau') || cd;
+                localStorage.removeItem('cd_giao_dien'); // khóa của nút đổi giao diện đã bỏ
+            } catch (e) { }
+            if (cd !== 'sang') document.documentElement.setAttribute('data-bs-theme', 'dark');
+        })();
+    </script>
+    <link rel="icon" type="image/png" href="icon-192.png" />
+    <script type="importmap"></script>
+</head>
+
+<body>
+    <div id="app">
+        <div style="display:flex;justify-content:center;padding-top:40vh;color:#6b6482;font-family:sans-serif">Đang tải...</div>
+    </div>
+
+    <div id="blazor-error-ui">
+        Đã xảy ra lỗi không mong muốn.
+        <a href="." class="reload">Tải lại</a>
+    </div>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+</body>
+
+</html>

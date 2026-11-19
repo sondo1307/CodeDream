@@ -1,0 +1,137 @@
+@using System.Globalization
+
+<Modal OnClose="OnClose" Title="@(DanhGia is null ? "Thêm đánh giá" : "Sửa đánh giá")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="row g-3">
+            @if (DanhGia is null)
+            {
+                <div class="col-12">
+                    <Select Label="Học viên" @bind-Value="_hocVienId">
+                        <option value="">— Chọn —</option>
+                        @foreach (var g in GhiDanhs)
+                        {
+                            <option @key="g.Id" value="@g.HocVienId">@Format.Gach(g.HocVien?.HoTen)</option>
+                        }
+                    </Select>
+                </div>
+            }
+            <div class="col-12">
+                @* API không cho đổi loại sau khi tạo. *@
+                <Select Label="Loại" @bind-Value="_loai" Disabled="@(DanhGia is not null)">
+                    <option value="bai_tap">Bài tập</option>
+                    <option value="du_an">Dự án</option>
+                    <option value="nhan_xet">Nhận xét</option>
+                    <option value="san_pham">Sản phẩm</option>
+                </Select>
+            </div>
+            <div class="col-12"><Input Label="Tiêu đề" @bind-Value="_tieuDe" /></div>
+            <div class="col-12"><Textarea Label="Nội dung" @bind-Value="_noiDung" /></div>
+            <div class="col-6"><Input Type="number" Label="Điểm" @bind-Value="_diem" /></div>
+            <div class="col-6"><Input Type="date" Label="Hạn nộp" @bind-Value="_hanNop" /></div>
+            <div class="col-12"><Input Label="Link" Placeholder="https://..." @bind-Value="_link" /></div>
+            @if (DanhGia is not null)
+            {
+                <div class="col-12">
+                    <label class="form-check mb-0">
+                        <input type="checkbox" class="form-check-input" @bind="_daNop" />
+                        <span class="form-check-label">Đã nộp</span>
+                    </label>
+                    <div class="small text-secondary mt-2">Để trống điểm hoặc hạn nộp thì giá trị cũ được giữ nguyên.</div>
+                </div>
+            }
+            @if (_loi != "")
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public string LopId { get; set; } = "";
+    [Parameter, EditorRequired] public List<GhiDanh> GhiDanhs { get; set; } = [];
+    /// <summary>null = thêm mới.</summary>
+    [Parameter] public BaiTapDanhGia? DanhGia { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private string _hocVienId = "";
+    private string _loai = LoaiDanhGia.BaiTap;
+    private string _tieuDe = "";
+    private string _noiDung = "";
+    private string _diem = "";
+    private string _hanNop = "";
+    private string _link = "";
+    private bool _daNop;
+    private string _loi = "";
+    private bool _luu;
+
+    protected override void OnInitialized()
+    {
+        if (DanhGia is not { } d) return;
+        _loai = d.Loai;
+        _tieuDe = d.TieuDe ?? "";
+        _noiDung = d.NoiDung ?? "";
+        _diem = d.Diem?.ToString(CultureInfo.InvariantCulture) ?? "";
+        _hanNop = Format.NgayInput(d.HanNop);
+        _link = d.Link ?? "";
+        _daNop = d.DaNop == true;
+    }
+
+    private async Task Submit()
+    {
+        _loi = "";
+        decimal? diem = null;
+        if (_diem != "")
+        {
+            // Cột numeric(5,2): vượt khoảng này API trả lỗi máy chủ.
+            if (!decimal.TryParse(_diem, NumberStyles.Number, CultureInfo.InvariantCulture, out var v) || v < 0 || v > 999.99m)
+            {
+                _loi = "Điểm không hợp lệ";
+                return;
+            }
+            diem = v;
+        }
+        if (DanhGia is null && _hocVienId == "") { _loi = "Vui lòng chọn học viên"; return; }
+        if (_tieuDe.Length > 200) { _loi = "Tiêu đề tối đa 200 ký tự"; return; }
+        if (_link.Length > 500) { _loi = "Link tối đa 500 ký tự"; return; }
+        if (_link != "" && !Format.LinkAnToan(_link)) { _loi = "Link phải bắt đầu bằng http:// hoặc https://"; return; }
+
+        _luu = true;
+        try
+        {
+            if (DanhGia is { } d)
+            {
+                await Api.Put($"/danh-gia/{d.Id}", new CapNhatDanhGiaInput
+                {
+                    TieuDe = _tieuDe, NoiDung = _noiDung, Diem = diem, Link = _link,
+                    HanNop = Format.TuNgayInput(_hanNop),
+                    // Chỉ gửi khi đổi: API đặt lại ngày nộp mỗi lần nhận da_nop = true.
+                    DaNop = _daNop != (d.DaNop == true) ? _daNop : null,
+                });
+            }
+            else
+            {
+                await Api.Post("/danh-gia", new TaoDanhGiaInput
+                {
+                    HocVienId = _hocVienId, LopHocId = LopId, Loai = _loai, TieuDe = _tieuDe, NoiDung = _noiDung,
+                    Diem = diem, Link = _link, HanNop = Format.TuNgayInput(_hanNop),
+                });
+            }
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

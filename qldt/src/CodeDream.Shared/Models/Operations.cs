@@ -1,0 +1,527 @@
+using System.Text.Json.Serialization;
+
+namespace CodeDream.Shared.Models;
+
+/// <summary>Trạng thái điểm danh (SRS FR-DD-01).</summary>
+public static class DiemDanhStatus
+{
+    public const string CoMat = "co_mat";
+    public const string Vang = "vang";
+    public const string Tre = "tre";
+    public const string CoPhep = "co_phep"; // vắng có phép (báo nghỉ)
+}
+
+/// <summary>Điểm danh một học viên trong một buổi (SRS mục 6).</summary>
+public class DiemDanh : Base
+{
+    public Guid BuoiHocId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BuoiHoc? BuoiHoc { get; set; }
+
+    public Guid HocVienId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public HocVien? HocVien { get; set; }
+
+    public string TrangThai { get; set; } = DiemDanhStatus.CoMat;
+    public string? GhiChu { get; set; }
+    public DateTimeOffset? GioVao { get; set; }
+}
+
+/// <summary>Phương thức thanh toán (SRS FR-TC-03).</summary>
+public static class PhuongThucTT
+{
+    public const string TienMat = "tien_mat";
+    public const string ChuyenKhoan = "chuyen_khoan";
+    public const string Online = "online";
+}
+
+/// <summary>Trạng thái thanh toán (SRS FR-TC-03).</summary>
+public static class ThanhToanStatus
+{
+    public const string DaThanhToan = "da_thanh_toan";
+    public const string ChoXuLy = "cho_xu_ly";
+    public const string Hoan = "hoan";
+}
+
+/// <summary>Ghi nhận thu học phí theo ghi danh (SRS mục 6).</summary>
+public class ThanhToan : Base
+{
+    public Guid GhiDanhId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GhiDanh? GhiDanh { get; set; }
+
+    public decimal SoTien { get; set; }
+    public DateTimeOffset Ngay { get; set; }
+    public string PhuongThuc { get; set; } = "";
+    public string TrangThai { get; set; } = ThanhToanStatus.DaThanhToan;
+
+    /// <summary>Mã CK/online để đối soát.</summary>
+    public string? MaGiaoDich { get; set; }
+
+    public string? GhiChu { get; set; }
+
+    /// <summary>Nhân viên thu.</summary>
+    public Guid? NguoiThuId { get; set; }
+}
+
+/// <summary>Loại mục đánh giá.</summary>
+public static class LoaiDanhGia
+{
+    public const string BaiTap = "bai_tap";
+    public const string DuAn = "du_an";
+    public const string NhanXet = "nhan_xet";
+    public const string SanPham = "san_pham";
+}
+
+/// <summary>Bài tập, dự án, nhận xét, điểm, sản phẩm học viên (SRS FR-DG-02/03/04, mục 6).</summary>
+public class BaiTapDanhGia : Base
+{
+    public Guid HocVienId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public HocVien? HocVien { get; set; }
+
+    public Guid LopHocId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public LopHoc? LopHoc { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Guid? BuoiHocId { get; set; }
+
+    public string Loai { get; set; } = "";
+    public string? TieuDe { get; set; }
+    public string? NoiDung { get; set; }
+    public decimal? Diem { get; set; }
+
+    /// <summary>Link/ảnh sản phẩm.</summary>
+    public string? Link { get; set; }
+
+    public DateTimeOffset? HanNop { get; set; }
+    public bool? DaNop { get; set; }
+    public DateTimeOffset? NgayNop { get; set; }
+    public Guid? GiaoVienId { get; set; }
+}
+
+/// <summary>Trạng thái đơn báo nghỉ (SRS FR-PH-06).</summary>
+public static class BaoNghiStatus
+{
+    public const string ChoDuyet = "cho_duyet";
+    public const string DaDuyet = "da_duyet";
+    public const string TuChoi = "tu_choi";
+}
+
+/// <summary>Phụ huynh báo nghỉ/xin phép cho một buổi học của con.</summary>
+public class DonBaoNghi : Base
+{
+    public Guid HocVienId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public HocVien? HocVien { get; set; }
+
+    public Guid BuoiHocId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BuoiHoc? BuoiHoc { get; set; }
+
+    public string? LyDo { get; set; }
+    public string TrangThai { get; set; } = BaoNghiStatus.ChoDuyet;
+
+    /// <summary>PH gửi.</summary>
+    public Guid NguoiGuiId { get; set; }
+
+    public Guid? NguoiDuyetId { get; set; }
+    public DateTimeOffset? NgayDuyet { get; set; }
+}
+
+/// <summary>
+/// Trạng thái xác nhận lương của nhân viên theo tháng. Báo sai mở một ticket:
+/// phan_hoi (chờ nhân sự sửa) → da_sua (chờ GV kiểm tra) → gv_dong_y (chờ đóng) → da_dong.
+/// GV thấy vẫn sai thì ticket quay lại phan_hoi.
+/// </summary>
+public static class XacNhanStatus
+{
+    public const string Chua = "chua";
+    public const string DaXacNhan = "da_xac_nhan";
+    public const string PhanHoi = "phan_hoi";
+    public const string DaSua = "da_sua";
+    public const string GvDongY = "gv_dong_y";
+    public const string DaDong = "da_dong";
+
+    /// <summary>Có ticket phản hồi (đang mở hoặc đã đóng).</summary>
+    public static bool LaTicket(string? v) => v is PhanHoi or DaSua or GvDongY or DaDong;
+
+    /// <summary>Đang chờ nhân sự/quản lý làm gì đó.</summary>
+    public static bool ChoNhanSu(string? v) => v is PhanHoi or GvDongY;
+}
+
+/// <summary>Hành động trong lịch sử một ticket phản hồi lương.</summary>
+public static class HanhDongPhanHoiLuong
+{
+    public const string BaoSai = "bao_sai";
+    public const string DaSua = "da_sua";
+    public const string VanSai = "van_sai";
+    public const string XacNhanDung = "xac_nhan_dung";
+    public const string Dong = "dong";
+}
+
+/// <summary>Một bước trong ticket phản hồi lương: ai làm gì, ghi chú gì.</summary>
+public class PhanHoiLuongLichSu : Base
+{
+    public Guid XacNhanLuongId { get; set; }
+    public Guid NguoiDungId { get; set; }
+
+    /// <summary>Tên người làm tại thời điểm ghi.</summary>
+    public string TenNguoi { get; set; } = "";
+
+    /// <summary>Xem <see cref="HanhDongPhanHoiLuong"/>.</summary>
+    public string HanhDong { get; set; } = "";
+
+    public string? NoiDung { get; set; }
+}
+
+/// <summary>Nhân viên (GV/sale) xác nhận hoặc phản hồi bảng lương tháng. Mỗi (nguoi_dung_id, thang) chỉ có 1 bản ghi.</summary>
+public class XacNhanLuong : Base
+{
+    public Guid NguoiDungId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NguoiDung? NguoiDung { get; set; }
+
+    /// <summary>YYYY-MM.</summary>
+    public string Thang { get; set; } = "";
+
+    public string TrangThai { get; set; } = XacNhanStatus.DaXacNhan;
+
+    /// <summary>Lương tại thời điểm xác nhận.</summary>
+    public decimal? LuongTinh { get; set; }
+
+    /// <summary>Số buổi/lead.</summary>
+    public int? SoLuong { get; set; }
+
+    /// <summary>Nội dung phản hồi gửi admin.</summary>
+    public string? NoiDung { get; set; }
+
+    /// <summary>Admin đã xem phản hồi.</summary>
+    public bool? DaXem { get; set; }
+
+    /// <summary>Lịch sử ticket phản hồi, cũ trước mới sau.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<PhanHoiLuongLichSu>? LichSu { get; set; }
+}
+
+/// <summary>Một lỗi giám sát của giáo viên/trợ giảng. Không ảnh hưởng tới lương.</summary>
+public class LoiGiamSat : Base
+{
+    public Guid NguoiDungId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NguoiDung? NguoiDung { get; set; }
+
+    public Guid? BuoiHocId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BuoiHoc? BuoiHoc { get; set; }
+
+    public DateTimeOffset Ngay { get; set; }
+    public string NoiDung { get; set; } = "";
+    public decimal TruGioDay { get; set; }
+    public decimal TruGioTichLuy { get; set; }
+    public decimal TienPhat { get; set; }
+    public Guid? LopHocId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public LopHoc? LopHoc { get; set; }
+
+    /// <summary>Tên lớp đúng như đã ghi, kể cả khi không khớp được lớp nào.</summary>
+    public string? TenLop { get; set; }
+    public Guid? NguoiGhiId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NguoiDung? NguoiGhi { get; set; }
+}
+
+/// <summary>Loại đơn xin nghỉ của giáo viên/trợ giảng.</summary>
+public static class LoaiDonNghiGv
+{
+    public const string MotBuoi = "mot_buoi";
+    public const string NhieuBuoi = "nhieu_buoi";
+    public const string NghiLop = "nghi_lop";
+
+    public static bool HopLe(string? v) => v is MotBuoi or NhieuBuoi or NghiLop;
+}
+
+/// <summary>Một giá trị cấu hình hệ thống do Admin chỉnh (khóa <see cref="CauHinhMa"/>).</summary>
+public class CauHinh : Base
+{
+    public string Ma { get; set; } = "";
+    public string GiaTri { get; set; } = "";
+}
+
+public static class CauHinhMa
+{
+    /// <summary>Số lớp đang hoạt động tối đa một quản lý phụ trách.</summary>
+    public const string SoLopToiDaMoiQl = "so_lop_toi_da_moi_ql";
+    public const int SoLopToiDaMoiQlMacDinh = 15;
+
+    // Zalo OA: thông tin app (admin nhập), token (tự cập nhật khi kết nối/làm mới), tùy chọn gửi.
+    public const string ZaloAppId = "zalo_app_id";
+    public const string ZaloAppSecret = "zalo_app_secret";
+    public const string ZaloOaSecret = "zalo_oa_secret";
+    public const string ZaloAccessToken = "zalo_access_token";
+    public const string ZaloRefreshToken = "zalo_refresh_token";
+    public const string ZaloHetHan = "zalo_het_han";
+    public const string ZaloOaId = "zalo_oa_id";
+    public const string ZaloOaTen = "zalo_oa_ten";
+    public const string ZaloPkce = "zalo_pkce";
+
+    /// <summary>Danh sách loại thông báo (LoaiThongBao) được gửi kèm qua Zalo, cách nhau dấu phẩy.</summary>
+    public const string ZaloLoaiGui = "zalo_loai_gui";
+}
+
+/// <summary>Quy định xin nghỉ của giáo viên (Nội quy mục 2).</summary>
+public static class QuyDinhNghiGv
+{
+    /// <summary>Phải gửi đơn trước buổi nghỉ đầu tiên ít nhất ngần này giờ.</summary>
+    public const int SoGioBaoTruoc = 48;
+
+    /// <summary>Tiền phạt mỗi đơn gửi muộn, ghi vào Giám sát khi đơn được duyệt.</summary>
+    public const decimal TienPhatNopMuon = 300_000m;
+}
+
+/// <summary>Trạng thái đơn xin nghỉ của giáo viên.</summary>
+public static class DonNghiGvStatus
+{
+    public const string ChoDuyet = "cho_duyet";
+    public const string DaDuyet = "da_duyet";
+    public const string TuChoi = "tu_choi";
+    public const string DaHuy = "da_huy";
+
+    public static bool HopLe(string? v) => v is ChoDuyet or DaDuyet or TuChoi or DaHuy;
+}
+
+/// <summary>Giáo viên/trợ giảng xin nghỉ một hoặc nhiều buổi, hoặc nghỉ hẳn một lớp.</summary>
+public class DonXinNghiGv : Base
+{
+    /// <summary>Người xin nghỉ.</summary>
+    public Guid NguoiDungId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NguoiDung? NguoiDung { get; set; }
+
+    public Guid LopHocId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public LopHoc? LopHoc { get; set; }
+
+    /// <summary>Xem <see cref="LoaiDonNghiGv"/>.</summary>
+    public string Loai { get; set; } = LoaiDonNghiGv.MotBuoi;
+
+    /// <summary>Chỉ với nghỉ hẳn lớp: nghỉ từ ngày này.</summary>
+    public DateTimeOffset? TuNgay { get; set; }
+
+    public string LyDo { get; set; } = "";
+    public string TrangThai { get; set; } = DonNghiGvStatus.ChoDuyet;
+    public Guid? NguoiDuyetId { get; set; }
+    public DateTimeOffset? NgayDuyet { get; set; }
+    public string? GhiChuDuyet { get; set; }
+
+    /// <summary>Người dạy thay chọn khi duyệt; với nghỉ hẳn lớp là người phụ trách mới.</summary>
+    public Guid? GiaoVienThayId { get; set; }
+
+    /// <summary>Gửi chưa đủ <see cref="QuyDinhNghiGv.SoGioBaoTruoc"/> giờ trước buổi nghỉ đầu tiên.</summary>
+    public bool NopMuon { get; set; }
+
+    /// <summary>Tiền phạt người gửi đã chấp nhận khi gửi muộn; ghi vào Giám sát khi đơn được duyệt.</summary>
+    public decimal TienPhat { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<DonXinNghiGvBuoi>? Buois { get; set; }
+}
+
+/// <summary>Một buổi trong đơn xin nghỉ một/nhiều buổi.</summary>
+public class DonXinNghiGvBuoi : Base
+{
+    public Guid DonId { get; set; }
+
+    [JsonIgnore]
+    public DonXinNghiGv? Don { get; set; }
+
+    public Guid BuoiHocId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BuoiHoc? BuoiHoc { get; set; }
+}
+
+/// <summary>Đánh giá một học viên sau một buổi học, theo mẫu "Đánh giá học sinh buổi học" của trung tâm.</summary>
+public class DanhGiaBuoi : Base
+{
+    public Guid BuoiHocId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BuoiHoc? BuoiHoc { get; set; }
+
+    public Guid HocVienId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public HocVien? HocVien { get; set; }
+
+    /// <summary>1. Nhận xét bài tập về nhà của buổi trước.</summary>
+    public string? BtvnBuoiTruoc { get; set; }
+
+    /// <summary>2. Đánh giá buổi học (thái độ, khả năng tiếp thu, mức độ hoàn thành).</summary>
+    public string? DanhGiaBuoiHoc { get; set; }
+
+    /// <summary>3. Nội dung đã học.</summary>
+    public string? NoiDungBuoiHoc { get; set; }
+
+    /// <summary>4. Bài tập về nhà giao cho buổi sau.</summary>
+    public string? Btvn { get; set; }
+
+    /// <summary>5. Dự kiến nội dung buổi tới.</summary>
+    public string? NoiDungBuoiToi { get; set; }
+
+    /// <summary>6. Ghi chú riêng của CSKH.</summary>
+    public string? GhiChuCskh { get; set; }
+
+    public Guid? NguoiGhiId { get; set; }
+}
+
+/// <summary>Kết quả học viên ở đánh giá cuối khoá.</summary>
+public static class KetQuaCuoiKhoa
+{
+    public const string XuatSac = "xuat_sac";
+    public const string Dat = "dat";
+    public const string ChuaDat = "chua_dat";
+
+    public static readonly IReadOnlyList<(string Ma, string Ten)> TatCa = [(XuatSac, "Xuất sắc"), (Dat, "Đạt"), (ChuaDat, "Chưa đạt")];
+
+    public static bool HopLe(string? v) => TatCa.Any(t => t.Ma == v);
+}
+
+/// <summary>Đánh giá cuối khoá của một học viên trong một lớp (kết quả, điểm, nhận xét, đề xuất khoá tiếp).</summary>
+public class DanhGiaCuoiKhoa : Base
+{
+    public Guid LopHocId { get; set; }
+    public Guid HocVienId { get; set; }
+
+    /// <summary>Xem <see cref="KetQuaCuoiKhoa"/>.</summary>
+    public string? KetQua { get; set; }
+
+    /// <summary>Thang 10.</summary>
+    public decimal? Diem { get; set; }
+
+    public string? NhanXet { get; set; }
+
+    /// <summary>Đề xuất: khoá học tiếp theo, học lại, cần bổ trợ...</summary>
+    public string? DeXuat { get; set; }
+
+    public Guid? NguoiGhiId { get; set; }
+}
+
+/// <summary>Loại góp ý gửi admin.</summary>
+public static class LoaiGopY
+{
+    public const string Loi = "loi";
+    public const string DeXuat = "de_xuat";
+    public const string Khac = "khac";
+
+    public static readonly IReadOnlyList<(string Ma, string Ten)> TatCa = [(Loi, "Báo lỗi"), (DeXuat, "Đề xuất tính năng"), (Khac, "Góp ý khác")];
+
+    public static bool HopLe(string? v) => TatCa.Any(t => t.Ma == v);
+}
+
+/// <summary>Trạng thái xử lý góp ý.</summary>
+public static class TrangThaiGopY
+{
+    public const string Moi = "moi";
+    public const string DangXuLy = "dang_xu_ly";
+    public const string DaXong = "da_xong";
+    public const string TuChoi = "tu_choi";
+
+    public static readonly IReadOnlyList<(string Ma, string Ten)> TatCa =
+        [(Moi, "Mới"), (DangXuLy, "Đang xử lý"), (DaXong, "Đã xong"), (TuChoi, "Không thực hiện")];
+
+    public static bool HopLe(string? v) => TatCa.Any(t => t.Ma == v);
+}
+
+/// <summary>Góp ý / báo lỗi / đề xuất nhân viên gửi admin khi dùng hệ thống; admin trả lời ngay trên đó.</summary>
+public class GopY : Base
+{
+    public Guid NguoiGuiId { get; set; }
+    public string TenNguoiGui { get; set; } = "";
+    public string Loai { get; set; } = LoaiGopY.Loi;
+    public string TieuDe { get; set; } = "";
+    public string NoiDung { get; set; } = "";
+
+    /// <summary>Trang đang dùng khi gặp vấn đề (vd /lop-hoc/...), để admin tìm lại.</summary>
+    public string? TrangLienQuan { get; set; }
+
+    public string TrangThai { get; set; } = TrangThaiGopY.Moi;
+    public string? PhanHoi { get; set; }
+    public Guid? NguoiXuLyId { get; set; }
+    public string? TenNguoiXuLy { get; set; }
+    public DateTimeOffset? XuLyLuc { get; set; }
+}
+
+/// <summary>Hành động ghi trong nhật ký thao tác.</summary>
+public static class HanhDongNhatKy
+{
+    public const string Tao = "tao";
+    public const string Sua = "sua";
+    public const string Xoa = "xoa";
+    /// <summary>Bản ghi đã xoá mềm được lấy lại (vd mở lại lớp khôi phục buổi học).</summary>
+    public const string KhoiPhuc = "khoi_phuc";
+    public const string DangNhap = "dang_nhap";
+}
+
+/// <summary>
+/// Nhật ký thao tác: mỗi bản ghi bị tạo/sửa/xóa qua API (người đã đăng nhập) sinh một dòng,
+/// kèm các trường thay đổi (cũ → mới). Ghi tự động trong <c>AppDb.SaveChanges</c>.
+/// </summary>
+public class NhatKyThaoTac : Base
+{
+    /// <summary>
+    /// Mã thao tác: mọi dòng sinh ra từ cùng một lần thao tác (một request) dùng chung mã, để hiển thị gộp thành
+    /// một mục (vd "Xoá lớp" kèm các buổi học bị xoá theo). Hai thao tác dù cùng thời điểm vẫn khác mã.
+    /// </summary>
+    public Guid MaThaoTac { get; set; }
+
+    /// <summary>Tên nghiệp vụ của thao tác (vd "Đóng lớp"); null = suy ra từ dòng chính.</summary>
+    public string? TenThaoTac { get; set; }
+
+    /// <summary>Số thứ tự tăng dần do CSDL cấp: thứ tự ghi tuyệt đối, kể cả khi trùng thời điểm.</summary>
+    public long Stt { get; set; }
+
+    public Guid? NguoiDungId { get; set; }
+    public string? TenNguoi { get; set; }
+    public string HanhDong { get; set; } = "";
+
+    /// <summary>Tên bảng (vd lop_hoc).</summary>
+    public string Bang { get; set; } = "";
+
+    public Guid DoiTuongId { get; set; }
+    public string? TenDoiTuong { get; set; }
+
+    /// <summary>jsonb: { "ten_truong": [cũ, mới] } (tạo: [null, mới]).</summary>
+    public string? ThayDoi { get; set; }
+
+    /// <summary>"PUT /api/v1/lop-hoc/…" — request sinh ra thay đổi.</summary>
+    public string? DuongDan { get; set; }
+
+    public string? Ip { get; set; }
+}
+
+/// <summary>Tin nhắn đã gửi (hoặc gửi lỗi) qua Zalo OA.</summary>
+public class ZaloTinNhan : Base
+{
+    public Guid? PhuHuynhId { get; set; }
+    public string ZaloUserId { get; set; } = "";
+    public string Loai { get; set; } = "";
+    public string NoiDung { get; set; } = "";
+    public bool ThanhCong { get; set; }
+    public string? Loi { get; set; }
+}

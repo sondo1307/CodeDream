@@ -1,0 +1,248 @@
+<Modal OnClose="OnClose" Title="Sửa thông tin lớp học" Size="lg">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || _ten == "")">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="row g-3">
+            <div class="col-12">
+                <Input Label="Tên lớp *" @bind-Value="_ten" />
+            </div>
+            <div class="col-12">
+                <Select Label="Khóa học *" @bind-Value="_khoaHocId">
+                    @foreach (var k in KhoaChon)
+                    {
+                        <option @key="k.Id" value="@k.Id">@k.Ten (@k.SoBuoi buổi)@(k.KichHoat == false ? " — đã ngừng" : "")</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="Giáo viên dạy" @bind-Value="_giaoVienId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var g in _gvs)
+                    {
+                        <option @key="g.Id" value="@g.Id">@g.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="Quản lý lớp" @bind-Value="_quanLyId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var q in _qls)
+                    {
+                        <option @key="q.Id" value="@q.Id">@q.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="Trợ giảng" @bind-Value="_troGiangId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var t in _tgs)
+                    {
+                        <option @key="t.Id" value="@t.Id">@t.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="Cơ sở" @bind-Value="_coSoId">
+                    <option value="">— Chưa gán —</option>
+                    @foreach (var c in CoSoChon)
+                    {
+                        <option @key="c.Id" value="@c.Id">@c.Ten</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Mã lớp" @bind-Value="_maLop" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Link nhóm Zalo" @bind-Value="_linkZalo" Placeholder="https://zalo.me/g/..." />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="GV ra đề" @bind-Value="_gvRaDeId">
+                    <option value="">— Chưa gán —</option>
+                    @if (_gvRaDeId != "" && _gvs.All(g => g.Id.ToString() != _gvRaDeId))
+                    {
+                        <option value="@_gvRaDeId">@(Lop.GvRaDe?.HoTen ?? "Người đã chọn")</option>
+                    }
+                    @foreach (var g in _gvs)
+                    {
+                        <option @key="g.Id" value="@g.Id">@g.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <NumberInput TValue="decimal" Label="Tiền hỗ trợ mỗi buổi" Min="0" Step="1000" @bind-Value="_tienHoTro" />
+            </div>
+            <div class="col-12">
+                <label class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" @bind="_basicAdv" />
+                    <span class="form-check-label">Lớp Basic/Adv/Ôn thi</span>
+                </label>
+            </div>
+            <div class="col-12">
+                <Textarea Label="Ghi chú" Rows="2" @bind-Value="_ghiChu" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="Hình thức học" @bind-Value="_hinhThuc">
+                    <option value="offline">Offline (tại trung tâm)</option>
+                    <option value="online">Online</option>
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                @if (_hinhThuc == "online")
+                {
+                    <Input Label="Link học" @bind-Value="_linkHoc" Placeholder="https://meet.google.com/..." />
+                }
+                else
+                {
+                    <Input Label="Phòng học" @bind-Value="_phong" />
+                }
+            </div>
+            <div class="col-12 col-sm-6">
+                <NumberInput TValue="int" Label="Sĩ số tối đa" @bind-Value="_siSo" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="Trạng thái" @bind-Value="_trangThai">
+                    <option value="sap_mo">Sắp mở</option>
+                    <option value="dang_hoc">Đang học</option>
+                    <option value="hoan_thanh">Hoàn thành</option>
+                    <option value="tam_dung">Tạm dừng</option>
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Ngày bắt đầu" Type="date" @bind-Value="_ngayBatDau" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Ngày kết thúc" Type="date" @bind-Value="_ngayKetThuc" />
+            </div>
+            <div class="col-12">
+                <KhungLichEditor Lich="_lich">
+                    <p class="mt-2 mb-0 small text-secondary">Sau khi đổi lịch, bấm &quot;Sinh lịch buổi học&quot; để tạo lại buổi theo lịch mới.</p>
+                </KhungLichEditor>
+            </div>
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public LopHoc Lop { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private List<NguoiDung> _gvs = [];
+    private List<NguoiDung> _qls = [];
+    private List<NguoiDung> _tgs = [];
+    private List<CoSo> _coSos = [];
+    // Giữ cơ sở hiện tại trong danh sách dù đã ngừng hoạt động.
+    private IEnumerable<CoSo> CoSoChon => _coSos.Where(c => c.KichHoat == true || c.Id == Lop.CoSoId);
+    private List<KhoaHoc> _khoas = [];
+    // Khoá đang kích hoạt, cộng khoá hiện tại của lớp (kể cả đã ngừng / chưa tải được) để không mất lựa chọn.
+    private IEnumerable<KhoaHoc> KhoaChon => _khoas.Where(k => k.KichHoat != false || k.Id == Lop.KhoaHocId)
+        .Concat(_khoas.Any(k => k.Id == Lop.KhoaHocId) ? [] : [Lop.KhoaHoc ?? new KhoaHoc { Id = Lop.KhoaHocId, Ten = "Khoá hiện tại" }])
+        .OrderBy(k => SapXep.Chu(k.Ten));
+    private string _ten = "";
+    private string _khoaHocId = "";
+    private string _giaoVienId = "";
+    private string _quanLyId = "";
+    private string _troGiangId = "";
+    private string _coSoId = "";
+    private bool _basicAdv;
+    private string _maLop = "";
+    private string _linkZalo = "";
+    private string _ghiChu = "";
+    private string _gvRaDeId = "";
+    private decimal _tienHoTro;
+    private string _hinhThuc = "offline";
+    private string _phong = "";
+    private string _linkHoc = "";
+    private int _siSo;
+    private string _trangThai = "";
+    private string _ngayBatDau = "";
+    private string _ngayKetThuc = "";
+    private List<KhungLich> _lich = [];
+    private string _loi = "";
+    private bool _luu;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _ten = Lop.Ten;
+        _khoaHocId = Lop.KhoaHocId.ToString();
+        _giaoVienId = Lop.GiaoVienId?.ToString() ?? "";
+        _quanLyId = Lop.QuanLyId?.ToString() ?? "";
+        _troGiangId = Lop.TroGiangId?.ToString() ?? "";
+        _coSoId = Lop.CoSoId?.ToString() ?? "";
+        _basicAdv = Lop.LoaiGio == LoaiGioDay.BasicAdvOnThi;
+        _maLop = Lop.MaLop ?? "";
+        _linkZalo = Lop.LinkZalo ?? "";
+        _ghiChu = Lop.GhiChu ?? "";
+        _gvRaDeId = Lop.GvRaDeId?.ToString() ?? "";
+        _tienHoTro = Lop.TienHoTro ?? 0;
+        _hinhThuc = string.IsNullOrEmpty(Lop.HinhThuc) ? "offline" : Lop.HinhThuc;
+        _phong = Lop.Phong ?? "";
+        _linkHoc = Lop.LinkHoc ?? "";
+        _siSo = Lop.SiSoToiDa ?? 0;
+        _trangThai = Lop.TrangThai;
+        _ngayBatDau = Format.NgayInput(Lop.NgayBatDau);
+        _ngayKetThuc = Format.NgayInput(Lop.NgayKetThuc);
+        // Chép lại để bấm Hủy không làm đổi lịch của lớp đang hiển thị.
+        _lich = Lop.Lich is { Count: > 0 }
+            ? Lop.Lich.Select(k => new KhungLich { Thu = k.Thu, GioBatDau = k.GioBatDau, GioKetThuc = k.GioKetThuc }).ToList()
+            : [new KhungLich { Thu = 1, GioBatDau = "18:00", GioKetThuc = "19:30" }];
+        await Task.WhenAll(TaiKhoa(), TaiGv(), TaiQl(), TaiTg(), TaiCoSo());
+    }
+
+    private async Task TaiKhoa() => _khoas = await Api.DsHoacNull<KhoaHoc>("/khoa-hoc?kich_thuoc=200") ?? _khoas;
+    private async Task TaiGv() => _gvs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=giao_vien") ?? _gvs;
+    private async Task TaiQl() => _qls = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=quan_ly") ?? _qls;
+
+    private async Task TaiTg() => _tgs = await Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=tro_giang") ?? _tgs;
+    private async Task TaiCoSo() => _coSos = await Api.DsHoacNull<CoSo>("/co-so") ?? _coSos;
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            // Chuỗi rỗng là chủ ý: "" bỏ gán GV/QL, xóa phòng/link; null = không đổi.
+            await Api.Put($"/lop-hoc/{Lop.Id}", new
+            {
+                ten = _ten,
+                khoa_hoc_id = _khoaHocId,
+                giao_vien_id = _giaoVienId,
+                quan_ly_id = _quanLyId,
+                tro_giang_id = _troGiangId,
+                co_so_id = _coSoId,
+                loai_gio = _basicAdv ? LoaiGioDay.BasicAdvOnThi : "",
+                ma_lop = _maLop,
+                link_zalo = _linkZalo,
+                ghi_chu = _ghiChu,
+                gv_ra_de_id = _gvRaDeId,
+                tien_ho_tro = _tienHoTro,
+                hinh_thuc = _hinhThuc,
+                phong = _phong,
+                link_hoc = _linkHoc,
+                si_so_toi_da = _siSo,
+                trang_thai = _trangThai,
+                ngay_bat_dau = Format.TuNgayInputUtc(_ngayBatDau),
+                ngay_ket_thuc = Format.TuNgayInputUtc(_ngayKetThuc),
+                lich = _lich,
+            });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

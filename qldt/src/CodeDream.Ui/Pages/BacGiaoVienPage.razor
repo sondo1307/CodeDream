@@ -1,0 +1,169 @@
+@page "/bac-giao-vien"
+@inject IJSRuntime JS
+
+<div>
+    <PageHeader Title="Bậc & lương giáo viên" Subtitle="Đặt đơn giá theo bậc; giáo viên được gán bậc nào sẽ hưởng lương theo bậc đó.">
+        <Actions>
+            <Button OnClick="MoThem"><Icon Name="plus" /> Thêm bậc</Button>
+        </Actions>
+    </PageHeader>
+
+    @if (!string.IsNullOrEmpty(_loi))
+    {
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
+    }
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Chưa có bậc nào.</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr>
+                    <Th>Bậc</Th>
+                    <Th Class="text-end">Đơn giá</Th>
+                    <Th>Tính theo</Th>
+                    <Th Class="text-end">Số giáo viên</Th>
+                    <Th Class="cot-thao-tac"></Th>
+                </tr>
+            </Head>
+            <ChildContent>
+                @foreach (var b in _ds)
+                {
+                    <tr @key="b.Id">
+                        <Td Class="fw-medium">@b.Ten</Td>
+                        <Td Class="@(b.DonGia > 0 ? "text-end text-nowrap" : "text-end text-nowrap text-red")">@Format.Tien(b.DonGia)</Td>
+                        <Td>Mỗi @DonViLuong.Nhan(b.DonVi)</Td>
+                        <Td Class="text-end">@b.SoGiaoVien</Td>
+                        <Td Class="cot-thao-tac">
+                            <div class="btn-list justify-content-end flex-nowrap">
+                                <NutIcon Loai="sua" OnClick="() => MoSua(b)" />
+                                <NutIcon Loai="xoa" OnClick="() => Xoa(b)" />
+                            </div>
+                        </Td>
+                    </tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+
+    <Modal Open="_moModal" OnClose="() => _moModal = false" Title="@(_sua is null ? "Thêm bậc" : "Sửa bậc")">
+        <Footer>
+            <Button Variant="secondary" OnClick="() => _moModal = false">Hủy</Button>
+            <Button OnClick="Luu" Disabled="@(_luu || string.IsNullOrWhiteSpace(_f.Ten))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+        </Footer>
+        <ChildContent>
+            <div class="row g-3">
+                <div class="col-12">
+                    <Input Label="Tên bậc *" Placeholder="CTV bậc 1, Giáo viên bậc 3..." @bind-Value="_f.Ten" />
+                </div>
+                <div class="col-12 col-sm-6">
+                    <NumberInput TValue="decimal" Label="Đơn giá (₫)" Min="0" @bind-Value="_f.DonGia" />
+                </div>
+                <div class="col-12 col-sm-6">
+                    <Select Label="Tính theo" @bind-Value="_f.DonVi">
+                        <option value="@DonViLuong.Gio">Mỗi giờ dạy</option>
+                        <option value="@DonViLuong.Buoi">Mỗi buổi dạy</option>
+                    </Select>
+                </div>
+                @if (!string.IsNullOrEmpty(_loiModal))
+                {
+                    <div class="col-12"><ErrorText Text="@_loiModal" /></div>
+                }
+            </div>
+        </ChildContent>
+    </Modal>
+</div>
+
+@code {
+    private List<BacGiaoVienChiTiet> _ds = [];
+    private bool _loading = true;
+    private string _loi = "";
+    private bool _moModal;
+    private BacGiaoVienChiTiet? _sua;
+    private LuuBacGiaoVienInput _f = new();
+    private string _loiModal = "";
+    private bool _luu;
+
+    protected override Task OnInitializedAsync()
+    {
+        if (Auth.CoVaiTro(Roles.Admin)) return Tai();
+        Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+        return Task.CompletedTask;
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            _ds = (await Api.Get<List<BacGiaoVienChiTiet>>("/bac-giao-vien")).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được danh sách bậc.";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private void MoThem()
+    {
+        _sua = null;
+        _f = new LuuBacGiaoVienInput();
+        _loiModal = "";
+        _moModal = true;
+    }
+
+    private void MoSua(BacGiaoVienChiTiet b)
+    {
+        _sua = b;
+        _f = new LuuBacGiaoVienInput { Ten = b.Ten, DonGia = b.DonGia, DonVi = b.DonVi };
+        _loiModal = "";
+        _moModal = true;
+    }
+
+    private async Task Luu()
+    {
+        _loiModal = "";
+        _luu = true;
+        try
+        {
+            if (_sua is { } b) await Api.Put($"/bac-giao-vien/{b.Id}", _f);
+            else await Api.Post("/bac-giao-vien", _f);
+            _moModal = false;
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiModal = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+
+    private async Task Xoa(BacGiaoVienChiTiet b)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa bậc \"{b.Ten}\"? {b.SoGiaoVien} giáo viên đang thuộc bậc này sẽ về trạng thái chưa có bậc.")) return;
+        _loi = "";
+        try
+        {
+            await Api.Del($"/bac-giao-vien/{b.Id}");
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+    }
+}

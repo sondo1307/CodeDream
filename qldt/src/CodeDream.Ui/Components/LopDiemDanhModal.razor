@@ -1,0 +1,85 @@
+<Modal OnClose="OnClose" Title="@($"Điểm danh — {Format.NgayGio(Buoi.NgayGio)}")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang lưu..." : "Lưu điểm danh")</Button>
+    </Footer>
+    <ChildContent>
+        @if (HocSinhs.Count == 0)
+        {
+            <EmptyState>Lớp chưa có học viên đang học.</EmptyState>
+        }
+        else
+        {
+            <div class="list-group mb-3">
+                @foreach (var g in HocSinhs)
+                {
+                    <div @key="g.Id" class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <span class="fw-medium">@g.HocVien?.HoTen</span>
+                        <div class="btn-list">
+                            @foreach (var t in Trang)
+                            {
+                                <button type="button" @onclick="() => _trangThai[g.HocVienId] = t"
+                                        class="btn btn-sm @(TrangThaiCua(g) == t ? "btn-primary" : "btn-outline-secondary")">
+                                    @Format.Nhan(t)
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+            <p class="small text-secondary mb-0">Học viên vắng sẽ tự động gửi thông báo cho phụ huynh.</p>
+        }
+        @if (_loi != "")
+        {
+            <div class="mt-3"><ErrorText Text="@_loi" /></div>
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public BuoiHoc Buoi { get; set; } = default!;
+    [Parameter, EditorRequired] public List<GhiDanh> GhiDanhs { get; set; } = [];
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private static readonly string[] Trang = ["co_mat", "tre", "vang", "co_phep"];
+
+    private Dictionary<Guid, string> _trangThai = [];
+    private string _loi = "";
+    private bool _luu;
+
+    private List<GhiDanh> HocSinhs => GhiDanhs.Where(g => g.TrangThai is "dang_hoc" or "bao_luu").ToList();
+
+    private string TrangThaiCua(GhiDanh g) =>
+        _trangThai.TryGetValue(g.HocVienId, out var t) && !string.IsNullOrEmpty(t) ? t : "co_mat";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var ds = await Api.DsHoacNull<DiemDanh>($"/buoi-hoc/{Buoi.Id}/diem-danh");
+        if (ds is null) return;
+        var m = new Dictionary<Guid, string>();
+        foreach (var d in ds) m[d.HocVienId] = d.TrangThai;
+        _trangThai = m;
+    }
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            var items = HocSinhs.Select(g => new { hoc_vien_id = g.HocVienId, trang_thai = TrangThaiCua(g) }).ToList();
+            await Api.Post($"/buoi-hoc/{Buoi.Id}/diem-danh", new { items });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

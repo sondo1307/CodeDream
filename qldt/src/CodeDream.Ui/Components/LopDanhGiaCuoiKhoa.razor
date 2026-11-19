@@ -1,0 +1,157 @@
+@inject IJSRuntime JS
+@using System.Globalization
+@* Tab "Đánh giá cuối khoá" của lớp: kết quả, điểm, nhận xét, đề xuất cho từng học viên; nút lưu và đóng lớp. *@
+
+@if (_loi != "")
+{
+    <div class="mb-3"><ErrorText Text="@_loi" /></div>
+}
+@if (_tb != "")
+{
+    <div class="alert alert-success mb-3">@_tb</div>
+}
+
+@if (_ds is null)
+{
+    <Spinner />
+}
+else if (_ds.Count == 0)
+{
+    <EmptyState>Lớp chưa có học viên để đánh giá.</EmptyState>
+}
+else
+{
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+                <thead>
+                    <tr>
+                        <th>Học viên</th>
+                        <th class="text-center">Chuyên cần</th>
+                        <th style="width:9rem">Kết quả</th>
+                        <th style="width:6rem">Điểm /10</th>
+                        <th>Nhận xét</th>
+                        <th>Đề xuất (khoá tiếp, bổ trợ...)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in _ds)
+                    {
+                        <tr @key="h.HocVienId">
+                            <td>
+                                <div class="fw-medium text-nowrap">@h.HoTen</div>
+                                <div class="small"><Badge Tt="@h.TrangThaiGhiDanh" /></div>
+                            </td>
+                            <td class="text-center text-nowrap">
+                                @if (h.SoBuoiDiemDanh > 0)
+                                {
+                                    <span>@h.SoBuoiCoMat/@h.SoBuoiDiemDanh</span>
+                                    <div class="small text-secondary">@(h.SoBuoiCoMat * 100 / h.SoBuoiDiemDanh)%</div>
+                                }
+                                else
+                                {
+                                    <span class="text-secondary">—</span>
+                                }
+                            </td>
+                            <td>
+                                <select class="form-select form-select-sm" disabled="@(!DuocGhi)" value="@(h.KetQua ?? "")" @onchange="e => h.KetQua = e.Value?.ToString()">
+                                    <option value="">—</option>
+                                    @foreach (var (ma, ten) in KetQuaCuoiKhoa.TatCa)
+                                    {
+                                        <option value="@ma">@ten</option>
+                                    }
+                                </select>
+                            </td>
+                            <td>
+                                <input type="number" min="0" max="10" step="0.5" class="form-control form-control-sm" disabled="@(!DuocGhi)"
+                                       @bind="h.Diem" @bind:culture="CultureInfo.InvariantCulture" />
+                            </td>
+                            <td><textarea class="form-control form-control-sm" rows="2" disabled="@(!DuocGhi)" placeholder="Tiến bộ, điểm mạnh, cần cải thiện..." @bind="h.NhanXet"></textarea></td>
+                            <td><textarea class="form-control form-control-sm" rows="2" disabled="@(!DuocGhi)" placeholder="VD: lên khoá Python 2" @bind="h.DeXuat"></textarea></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span class="small text-secondary">
+                @(Lop.TrangThai == LopStatus.HoanThanh ? "Lớp đã đóng. Vẫn sửa được đánh giá cuối khoá." : "Đánh giá xong thì đóng lớp để chuyển lớp sang \"Đã kết thúc\".")
+            </span>
+            <div class="btn-list">
+                @if (DuocDong && Lop.TrangThai != LopStatus.HoanThanh)
+                {
+                    <Button Variant="secondary" Class="text-danger" Disabled="_dang" OnClick="DongLop">Đóng lớp học</Button>
+                }
+                @if (DuocGhi)
+                {
+                    <Button Disabled="_dang" OnClick="Luu"><Icon Name="luu" /> @(_dang ? "Đang lưu..." : "Lưu đánh giá cuối khoá")</Button>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public LopHoc Lop { get; set; } = default!;
+    [Parameter] public List<GhiDanh> GhiDanhs { get; set; } = [];
+    [Parameter] public EventCallback<string> OnDongLop { get; set; }
+
+    private List<DanhGiaCuoiKhoaHv>? _ds;
+    private string _loi = "";
+    private string _tb = "";
+    private bool _dang;
+
+    /// <summary>Như phía server: Admin, Quản lý của lớp, giáo viên hoặc trợ giảng của lớp.</summary>
+    private bool DuocGhi => Auth.User is { } u
+        && (Auth.CoVaiTro(Roles.Admin) || (Auth.CoVaiTro(Roles.QuanLy) && Lop.QuanLyId == u.Id) || Lop.GiaoVienId == u.Id || Lop.TroGiangId == u.Id);
+
+    private bool DuocDong => Auth.CoQuyen(Modules.LopLich, Actions.Update);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_ds is not null) return;
+        try { _ds = (await Api.Get<List<DanhGiaCuoiKhoaHv>>($"/lop-hoc/{Lop.Id}/danh-gia-cuoi-khoa")).Data ?? []; }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _ds = [];
+            _loi = e is ApiError ? e.Message : "Không tải được đánh giá cuối khoá";
+        }
+    }
+
+    private async Task Luu()
+    {
+        _loi = _tb = "";
+        _dang = true;
+        try
+        {
+            var items = _ds!.Select(h => new LuuDanhGiaCuoiKhoaItem
+            {
+                HocVienId = h.HocVienId, KetQua = h.KetQua, Diem = h.Diem, NhanXet = h.NhanXet, DeXuat = h.DeXuat,
+            }).ToList();
+            _ds = (await Api.Put<List<DanhGiaCuoiKhoaHv>>($"/lop-hoc/{Lop.Id}/danh-gia-cuoi-khoa", new LuuDanhGiaCuoiKhoaInput { Items = items })).Data ?? _ds;
+            _tb = "Đã lưu đánh giá cuối khoá.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối, chưa lưu được";
+        }
+        finally { _dang = false; }
+    }
+
+    private async Task DongLop()
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Đóng lớp \"{Lop.Ten}\"? Lớp chuyển sang \"Đã kết thúc\", các buổi theo kế hoạch chưa học sẽ bị bỏ. Nên lưu đánh giá cuối khoá trước.")) return;
+        _loi = _tb = "";
+        _dang = true;
+        try
+        {
+            var r = await Api.Post<KetQuaThaoTacLop>($"/lop-hoc/{Lop.Id}/dong-lop");
+            await OnDongLop.InvokeAsync(r.Data?.ThongBao ?? "Đã đóng lớp.");
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally { _dang = false; }
+    }
+}

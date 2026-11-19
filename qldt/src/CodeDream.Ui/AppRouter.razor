@@ -1,0 +1,10 @@
+<Router AppAssembly="@typeof(AppRouter).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(AppLayout)" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(AppLayout)">
+            <EmptyState>Không tìm thấy trang.</EmptyState>
+        </LayoutView>
+    </NotFound>
+</Router>

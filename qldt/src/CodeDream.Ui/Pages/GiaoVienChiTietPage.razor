@@ -1,0 +1,421 @@
+@page "/giao-vien/{Id}"
+@inject IJSRuntime JS
+
+<div>
+    @* Nút quay lại để ngoài phần tiêu đề: thanh ghim chỉ bám được trong khối chứa nó (cả trang). *@
+    <NutQuayLai Href="/giao-vien" Chu="Quay lại Nhân sự" />
+    <div class="page-header d-print-none mt-0 mb-3">
+        <div class="row align-items-center g-2">
+            <div class="col">
+                <h2 class="page-title d-flex flex-wrap align-items-center gap-2">
+                    @(_gv?.HoTen ?? "Giáo viên")
+                    @if (_gv is not null)
+                    {
+                        <Badge Tt="@_gv.TrangThai" />
+                        <span class="badge bg-secondary-lt">@Format.Nhan(_gv.VaiTro)</span>
+                    }
+                </h2>
+            </div>
+            @if (_gv is not null && QuanTri)
+            {
+                <div class="col-auto">
+                    <Button Variant="secondary" OnClick="() => _moSua = true">Sửa</Button>
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_gv is null)
+    {
+        <EmptyState>Không tìm thấy giáo viên.</EmptyState>
+    }
+    else
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="datagrid">
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Ngày sinh</div>
+                        <div class="datagrid-content">
+                            @Format.Ngay(_gv.NgaySinh)
+                            @if (Format.NhanTuoi(_gv.NgaySinh) is { Length: > 0 } tuoi) { <div class="small text-secondary">@tuoi</div> }
+                        </div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Nơi công tác</div>
+                        <div class="datagrid-content">@Format.Gach(_gv.NoiCongTac)</div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Các lớp mục tiêu</div>
+                        <div class="datagrid-content">@Format.Gach(_gv.LopMucTieu)</div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Tổng giờ tích lũy</div>
+                        <div class="datagrid-content">@Format.So((decimal)_gv.TongGioTichLuy)</div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Bằng cấp / Thành tích</div>
+                        <div class="datagrid-content" style="white-space:pre-line">@Format.Gach(_gv.BangCap)</div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Mã nhân viên</div>
+                        <div class="datagrid-content">@Format.Gach(_gv.MaNhanVien)</div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Phòng ban</div>
+                        <div class="datagrid-content">@Format.Gach(_gv.PhongBan)</div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Chức vụ</div>
+                        <div class="datagrid-content">@Format.Gach(_gv.ChucVu)</div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Điện thoại</div>
+                        <div class="datagrid-content">@Format.Gach(_gv.SoDienThoai)</div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Email</div>
+                        <div class="datagrid-content">@Format.Gach(_gv.Email)</div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Số lớp đang dạy</div>
+                        <div class="datagrid-content">@_gv.SoLopDangDay</div>
+                    </div>
+                    @if (QuanTri)
+                    {
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">Bậc lương</div>
+                            <div class="datagrid-content">@(_gv.BacTen == "" ? "Chưa có bậc" : $"{_gv.BacTen} · {Format.Tien((decimal)_gv.DonGiaBac)}/{DonViLuong.Nhan(_gv.DonViBac)}")</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <h3 class="h3 mb-2">Lớp phụ trách</h3>
+        @if (_lops.Count == 0)
+        {
+            <div class="card mb-3"><EmptyState>Chưa phụ trách lớp nào.</EmptyState></div>
+        }
+        else
+        {
+            <div class="mb-3">
+                <Table>
+                    <Head>
+                        <tr>
+                            <Th>Tên lớp</Th>
+                            <Th>Khóa</Th>
+                            <Th>Phòng</Th>
+                            <Th>Lịch</Th>
+                            <Th>Trạng thái</Th>
+                        </tr>
+                    </Head>
+                    <ChildContent>
+                        @foreach (var l in _lops)
+                        {
+                            <Tr @key="l.Id" OnClick="@(() => Nav.NavigateTo($"/lop-hoc/{l.Id}"))">
+                                <Td Class="fw-medium">@l.Ten</Td>
+                                <Td><KhoaTen Khoa="l.KhoaHoc" /></Td>
+                                <Td>@(l.HinhThuc == "online" ? "Online" : Format.Gach(l.Phong))</Td>
+                                <Td Class="small">@Format.Gach(string.Join(", ", (l.Lich ?? []).Select(k => $"{Format.TenThu(k.Thu)} {k.GioBatDau}")))</Td>
+                                <Td><Badge Tt="@l.TrangThai" /></Td>
+                            </Tr>
+                        }
+                    </ChildContent>
+                </Table>
+            </div>
+        }
+
+        @if (QuanTri && _nganHang is { } nh)
+        {
+            @* Tài khoản nhận lương do giáo viên tự khai ở trang Hồ sơ & Ngân hàng. *@
+            <div class="card card-body mb-3">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <div class="flex-fill">
+                        <div class="subheader">Tài khoản nhận lương</div>
+                        @if (string.IsNullOrEmpty(nh.SoTaiKhoan))
+                        {
+                            <div class="text-secondary">Giáo viên chưa khai tài khoản ngân hàng.</div>
+                        }
+                        else
+                        {
+                            <div class="fw-bold">@Format.Gach(nh.NganHang)</div>
+                            <div class="font-monospace fs-3">@nh.SoTaiKhoan</div>
+                            <div class="text-secondary small">@nh.ChuTaiKhoan</div>
+                        }
+                    </div>
+                    @if (!string.IsNullOrEmpty(nh.AnhQrNganHang))
+                    {
+                        <img src="@nh.AnhQrNganHang" alt="Mã QR chuyển khoản" style="width:120px;height:120px;object-fit:contain;background:#fff;border-radius:8px" />
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h3 mb-0">Buổi học trong tháng</h3>
+            <div style="width:13rem"><Input Type="month" Value="@_thang" ValueChanged="DoiThang" /></div>
+        </div>
+        <div class="row row-cards mb-3">
+            <div class="col-6 col-md-3"><Card><div class="subheader">Tổng buổi</div><div class="h1 mt-2 mb-0">@_buois.Count</div></Card></div>
+            <div class="col-6 col-md-3"><Card><div class="subheader">Đã dạy</div><div class="h1 mt-2 mb-0">@_buois.Count(b => b.TrangThai == BuoiStatus.DaDay)</div></Card></div>
+            @if (QuanTri && _gv.VaiTro == Roles.GiaoVien)
+            {
+                <div class="col-12 col-md-6"><Card><div class="subheader">Lương tháng</div><div class="h1 mt-2 mb-0 text-nowrap">@Format.Tien((decimal)(_luong?.Luong ?? 0))</div></Card></div>
+            }
+        </div>
+        @if (_buois.Count == 0)
+        {
+            <div class="card"><EmptyState>Không có buổi học trong tháng này.</EmptyState></div>
+        }
+        else
+        {
+            <Table>
+                <Head>
+                    <tr>
+                        <Th>Thời gian</Th>
+                        <Th>Lớp</Th>
+                        <Th>Phòng</Th>
+                        <Th>Trạng thái</Th>
+                    </tr>
+                </Head>
+                <ChildContent>
+                    @foreach (var b in _buois)
+                    {
+                        <Tr @key="b.Id" OnClick="@(() => Nav.NavigateTo($"/lop-hoc/{b.LopHocId}"))">
+                            <Td Class="text-nowrap">@Format.NgayGio(b.NgayGio)</Td>
+                            <Td>
+                                @Format.Gach(b.LopHoc?.Ten)
+                                @if (b.GiaoVienThay is { } thay)
+                                {
+                                    <div class="small text-orange">Dạy thay: @thay.HoTen</div>
+                                }
+                            </Td>
+                            <Td>@Format.Gach(b.Phong)</Td>
+                            <Td><Badge Tt="@b.TrangThai" /></Td>
+                        </Tr>
+                    }
+                </ChildContent>
+            </Table>
+        }
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-4 mb-2">
+            <h3 class="h3 mb-0">Giám sát</h3>
+            @if (!_giamSatCam)
+            {
+                <Button OnClick="MoThemLoi"><Icon Name="plus" /> Ghi lỗi</Button>
+            }
+        </div>
+        @if (!string.IsNullOrEmpty(_loiGiamSat))
+        {
+            <div class="mb-2"><ErrorText Text="@_loiGiamSat" /></div>
+        }
+        @if (_giamSatCam)
+        {
+            <div class="card"><EmptyState>Bạn không phụ trách người này nên không xem được giám sát.</EmptyState></div>
+        }
+        else if (_lois.Count == 0)
+        {
+            <div class="card"><EmptyState>Không có lỗi giám sát trong tháng này.</EmptyState></div>
+        }
+        else
+        {
+            <Table>
+                <Head>
+                    <tr>
+                        <Th>Ngày</Th>
+                        <Th>Lớp / buổi</Th>
+                        <Th>Nội dung</Th>
+                        <Th Class="text-end">Tiền phạt</Th>
+                        <Th Class="text-end">Trừ giờ dạy</Th>
+                        <Th Class="text-end">Trừ giờ tích lũy</Th>
+                        <Th>Người ghi</Th>
+                        <Th Class="cot-thao-tac"></Th>
+                    </tr>
+                </Head>
+                <ChildContent>
+                    @foreach (var x in _lois)
+                    {
+                        <tr @key="x.Id">
+                            <Td Class="text-nowrap">@Format.Ngay(x.Ngay)</Td>
+                            <Td>@(x.BuoiHocId is null ? Format.Gach(x.TenLop) : $"{x.TenLop} · {Format.NgayGio(x.NgayGioBuoi)}")</Td>
+                            <Td>@x.NoiDung</Td>
+                            <Td Class="text-end text-nowrap">@Format.Tien(x.TienPhat)</Td>
+                            <Td Class="text-end">@Format.So(x.TruGioDay)</Td>
+                            <Td Class="text-end">@Format.So(x.TruGioTichLuy)</Td>
+                            <Td>@Format.Gach(x.NguoiGhi)</Td>
+                            <Td Class="cot-thao-tac">
+                                <div class="btn-list justify-content-end flex-nowrap">
+                                    <NutIcon Loai="sua" OnClick="() => MoSuaLoi(x)" />
+                                    <NutIcon Loai="xoa" OnClick="() => XoaLoi(x)" />
+                                </div>
+                            </Td>
+                        </tr>
+                    }
+                </ChildContent>
+            </Table>
+        }
+    }
+
+    @if (_moGiamSat)
+    {
+        <GiamSatModal NguoiDungId="@Id" Thang="@_thang" Buois="_buois" Lops="_lops" Loi="_suaLoi" OnClose="DongGiamSat" OnDone="TaiGiamSat" />
+    }
+
+    @if (_moSua && _gv is not null)
+    {
+        <SuaGVModal Gv="_gv" OnClose="() => _moSua = false" OnDone="TaiGv" />
+    }
+</div>
+
+@code {
+    [Parameter] public string Id { get; set; } = "";
+
+    private GiaoVienChiTiet? _gv;
+    private List<LopHoc> _lops = [];
+    private List<BuoiHoc> _buois = [];
+    private LuongNhanVien? _luong;
+    private NganHangNhanVien? _nganHang;
+    private string _thang = Format.ThangNay();
+    private bool _loading = true;
+    private bool _moSua;
+    private List<LoiGiamSatOutput> _lois = [];
+    private LoiGiamSatOutput? _suaLoi;
+    private bool _moGiamSat;
+    private bool _giamSatCam;
+    private string _loiGiamSat = "";
+
+    private bool QuanTri => Auth.CoVaiTro(Roles.Admin);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        // Cùng phạm vi với mục Giáo viên trên menu.
+        if (!Auth.CoVaiTro(Roles.Admin, Roles.QuanLy))
+        {
+            Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+            return;
+        }
+        _loading = true;
+        await Task.WhenAll(TaiGv(), TaiLop(), TaiThang(), TaiGiamSat(), TaiNganHang());
+        _loading = false;
+    }
+
+    private async Task TaiGv()
+    {
+        try
+        {
+            _gv = (await Api.Get<List<GiaoVienChiTiet>>("/giao-vien")).Data?.FirstOrDefault(g => g.Id == Id);
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+    }
+
+    private async Task TaiNganHang()
+    {
+        _nganHang = null;
+        if (!QuanTri) return;
+        try { _nganHang = (await Api.Get<NganHangNhanVien>($"/giao-vien/{Id}/ngan-hang")).Data; }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+    }
+
+    private async Task TaiLop()
+    {
+        try
+        {
+            var day = Api.Get<List<LopHoc>>("/lop-hoc" + ApiClient.Qs(("giao_vien_id", Id), ("kich_thuoc", 200)));
+            var troGiang = Api.Get<List<LopHoc>>("/lop-hoc" + ApiClient.Qs(("tro_giang_id", Id), ("kich_thuoc", 200)));
+            _lops = ((await day).Data ?? []).Concat((await troGiang).Data ?? []).DistinctBy(l => l.Id).OrderBy(l => SapXep.Chu(l.Ten)).ToList();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+    }
+
+    private async Task TaiThang()
+    {
+        var thang = _thang;
+        if (!DateOnly.TryParseExact(thang + "-01", "yyyy-MM-dd", out var dau)) return;
+        var tu = new DateTimeOffset(dau.Year, dau.Month, 1, 0, 0, 0, TimeSpan.FromHours(7));
+        string Iso(DateTimeOffset d) => d.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture);
+        try
+        {
+            // API lọc theo "<=" ở mốc cuối nên lùi 1 giây để không lấy buổi đúng 00:00 đầu tháng sau.
+            var den = tu.AddMonths(1).AddSeconds(-1);
+            var day = Api.Get<List<BuoiHoc>>("/buoi-hoc" + ApiClient.Qs(("giao_vien_id", Id), ("tu", Iso(tu)), ("den", Iso(den))));
+            var troGiang = Api.Get<List<BuoiHoc>>("/buoi-hoc" + ApiClient.Qs(("tro_giang_id", Id), ("tu", Iso(tu)), ("den", Iso(den))));
+            // Với Quản lý, API bỏ qua giao_vien_id và trả mọi buổi của lớp họ quản lý nên phải lọc lại theo người đang xem.
+            var buois = ((await day).Data ?? []).Concat((await troGiang).Data ?? []).DistinctBy(b => b.Id)
+                .Where(b => b.GiaoViens is { Count: > 0 } ds
+                    ? ds.Any(j => j.NguoiDungId.ToString() == Id)
+                    : b.LopHoc?.GiaoVienId?.ToString() == Id || b.LopHoc?.TroGiangId?.ToString() == Id || b.GiaoVienThayId?.ToString() == Id)
+                .OrderBy(b => b.NgayGio).ToList();
+            LuongNhanVien? luong = null;
+            if (QuanTri)
+                luong = (await Api.Get<BangLuongNhanVien>("/bao-cao/luong-nhan-vien" + ApiClient.Qs(("thang", thang), ("vai_tro", Roles.GiaoVien)))).Data?.Ds?.FirstOrDefault(n => n.NguoiDungId == Id);
+            if (thang != _thang) return;
+            _buois = buois;
+            _luong = luong;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+    }
+
+    private async Task TaiGiamSat()
+    {
+        var thang = _thang;
+        _loiGiamSat = "";
+        try
+        {
+            var ds = (await Api.Get<List<LoiGiamSatOutput>>("/giam-sat" + ApiClient.Qs(("nguoi_dung_id", Id), ("thang", thang)))).Data ?? [];
+            if (thang != _thang) return;
+            _lois = ds;
+            _giamSatCam = false;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            if (thang != _thang) return;
+            _lois = [];
+            _giamSatCam = e is ApiError { Status: 403 };
+            if (!_giamSatCam) _loiGiamSat = e is ApiError ? e.Message : "Không tải được giám sát.";
+        }
+    }
+
+    private void MoThemLoi()
+    {
+        _suaLoi = null;
+        _moGiamSat = true;
+    }
+
+    private void MoSuaLoi(LoiGiamSatOutput x)
+    {
+        _suaLoi = x;
+        _moGiamSat = true;
+    }
+
+    private void DongGiamSat()
+    {
+        _moGiamSat = false;
+        _suaLoi = null;
+    }
+
+    private async Task XoaLoi(LoiGiamSatOutput x)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", "Xóa lỗi giám sát này?")) return;
+        _loiGiamSat = "";
+        try
+        {
+            await Api.Del($"/giam-sat/{x.Id}");
+            await TaiGiamSat();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiGiamSat = e is ApiError ? e.Message : "Lỗi";
+        }
+    }
+
+    private async Task DoiThang(string v)
+    {
+        _thang = v;
+        await Task.WhenAll(TaiThang(), TaiGiamSat());
+    }
+}

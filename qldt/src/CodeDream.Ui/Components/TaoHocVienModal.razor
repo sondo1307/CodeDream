@@ -1,0 +1,106 @@
+<Modal Open="Open" OnClose="OnClose" Title="Thêm học viên">
+    <Footer>
+        <Button Variant="secondary" OnClick="OnClose">
+            Hủy
+        </Button>
+        <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_f.HoTen))">
+            @(_luu ? "Đang lưu..." : "Lưu")
+        </Button>
+    </Footer>
+    <ChildContent>
+        <div class="row g-3">
+            <div class="col-12">
+                <Input Label="Họ tên học viên *" @bind-Value="_f.HoTen" AutoFocus />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Trường" @bind-Value="_f.Truong" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="SĐT học viên" @bind-Value="_f.SoDienThoai" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Email" Type="email" @bind-Value="_f.Email" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="Giới tính" @bind-Value="_f.GioiTinh">
+                    <option value="">—</option>
+                    <option value="nam">Nam</option>
+                    <option value="nu">Nữ</option>
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Ngày sinh" Type="date" @bind-Value="_ngaySinh" />
+                @if (Format.NhanTuoi(_ngaySinh) is { Length: > 0 } tuoiNhap) { <div class="form-hint">@tuoiNhap</div> }
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Ngày vào" Type="date" @bind-Value="_ngayVao" />
+            </div>
+            <div class="col-12">
+                <div class="card card-body">
+                    <div class="subheader mb-3">Thông tin phụ huynh</div>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <Input Label="Họ tên bố" @bind-Value="_f.BoHoTen" />
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <Input Label="SĐT bố" @bind-Value="_f.BoSdt" />
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <Input Label="Họ tên mẹ" @bind-Value="_f.MeHoTen" />
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <Input Label="SĐT mẹ" @bind-Value="_f.MeSdt" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private TaoHocVienInput _f = Moi();
+    private string _ngaySinh = "";
+    private string _ngayVao = Format.NgayInput(DateTimeOffset.Now);
+    private string _loi = "";
+    private bool _luu;
+
+    private static TaoHocVienInput Moi() => new()
+    {
+        HoTen = "", Truong = "", SoDienThoai = "", Email = "", GioiTinh = "",
+        BoHoTen = "", BoSdt = "", MeHoTen = "", MeSdt = "",
+    };
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            _f.NgaySinh = Format.NgayUtc(_ngaySinh);
+            _f.NgayVao = Format.NgayUtc(_ngayVao);
+            await Api.Post("/hoc-vien", _f);
+            _f = Moi();
+            _ngaySinh = "";
+            _ngayVao = Format.NgayInput(DateTimeOffset.Now);
+            await OnClose.InvokeAsync();
+            _ = OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

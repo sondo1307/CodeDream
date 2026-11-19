@@ -1,0 +1,272 @@
+@page "/gop-y"
+
+@* Góp ý & đề xuất: nhân viên báo lỗi / đề xuất khi dùng hệ thống; admin nhận ở "Hộp thư góp ý" và trả lời. *@
+
+<div>
+    <PageHeader Title="Góp ý & đề xuất" Subtitle="Gặp lỗi hoặc cần sửa gì khi dùng hệ thống, hãy gửi ở đây. Admin nhận thông báo ngay và trả lời bạn." />
+
+    @if (LaAdmin)
+    {
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <button type="button" class="nav-link @(_hopThu ? "" : "active")" @onclick="() => _hopThu = false">Gửi góp ý</button>
+            </li>
+            <li class="nav-item">
+                <button type="button" class="nav-link @(_hopThu ? "active" : "")" @onclick="MoHopThu">
+                    Hộp thư góp ý
+                    @if (_tatCa.Count(g => g.TrangThai == TrangThaiGopY.Moi) is > 0 and var moi)
+                    {
+                        <span class="badge bg-red text-red-fg ms-2">@moi mới</span>
+                    }
+                </button>
+            </li>
+        </ul>
+    }
+
+    @if (!_hopThu)
+    {
+        <div class="row g-3">
+            <div class="col-lg-5">
+                <div class="card">
+                    <div class="card-header"><h3 class="card-title">Gửi góp ý cho admin</h3></div>
+                    <div class="card-body">
+                        <div class="d-grid gap-3">
+                            <div>
+                                <span class="form-label">Loại</span>
+                                <div class="btn-group w-100" role="group">
+                                    @foreach (var (ma, ten) in LoaiGopY.TatCa)
+                                    {
+                                        <button type="button" class="btn @(_loai == ma ? "btn-primary" : "")" @onclick="() => _loai = ma">@ten</button>
+                                    }
+                                </div>
+                            </div>
+                            <Input Label="Tiêu đề *" @bind-Value="_tieuDe" Placeholder="@(_loai == LoaiGopY.Loi ? "VD: Không lưu được điểm danh" : "VD: Thêm lọc theo cơ sở ở trang Lịch dạy")" />
+                            <Textarea Label="Nội dung *" Rows="6" @bind-Value="_noiDung" />
+                            <div>
+                                <Input Label="Trang / chức năng liên quan" @bind-Value="_trang" Placeholder="VD: Lớp học > Advanced 1 > Điểm danh" />
+                                <div class="form-hint">Với lỗi: ghi rõ đã làm gì, mong đợi gì và thấy gì để admin sửa nhanh hơn.</div>
+                            </div>
+                            @if (_loiGui != "") { <ErrorText Text="@_loiGui" /> }
+                            @if (_tbGui != "") { <div class="alert alert-success py-2 mb-0">@_tbGui</div> }
+                            <Button OnClick="Gui" Disabled="_dangGui">@(_dangGui ? "Đang gửi..." : "Gửi cho admin")</Button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="card">
+                    <div class="card-header"><h3 class="card-title">Góp ý của tôi <span class="badge bg-secondary-lt ms-2">@_cuaToi.Count</span></h3></div>
+                    @if (_taiCuaToi)
+                    {
+                        <Spinner />
+                    }
+                    else if (_cuaToi.Count == 0)
+                    {
+                        <EmptyState>Bạn chưa gửi góp ý nào.</EmptyState>
+                    }
+                    else
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var g in _cuaToi)
+                            {
+                                <div class="list-group-item" @key="g.Id">@TheGopY((g, false))</div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="kh-chip mb-3">
+            @foreach (var (ma, ten) in LocTrangThai)
+            {
+                <button type="button" class="@(_loc == ma ? "dang-chon" : "")" @onclick="() => _loc = ma">
+                    @ten <span>@(ma == "" ? _tatCa.Count : _tatCa.Count(g => g.TrangThai == ma))</span>
+                </button>
+            }
+        </div>
+        @if (_taiTatCa)
+        {
+            <Spinner />
+        }
+        else if (!HopThuLoc.Any())
+        {
+            <EmptyState>Không có góp ý nào.</EmptyState>
+        }
+        else
+        {
+            <div class="card">
+                <div class="list-group list-group-flush">
+                    @foreach (var g in HopThuLoc)
+                    {
+                        <div class="list-group-item" @key="g.Id">@TheGopY((g, true))</div>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    private static readonly (string Ma, string Ten)[] LocTrangThai =
+        [("", "Tất cả"), (TrangThaiGopY.Moi, "Mới"), (TrangThaiGopY.DangXuLy, "Đang xử lý"), (TrangThaiGopY.DaXong, "Đã xong"), (TrangThaiGopY.TuChoi, "Không thực hiện")];
+
+    private bool LaAdmin => Auth.CoVaiTro(Roles.Admin);
+
+    private bool _hopThu;
+    private string _loai = LoaiGopY.Loi;
+    private string _tieuDe = "", _noiDung = "", _trang = "";
+    private string _loiGui = "", _tbGui = "";
+    private bool _dangGui;
+
+    private List<GopY> _cuaToi = [];
+    private bool _taiCuaToi = true;
+    private List<GopY> _tatCa = [];
+    private bool _taiTatCa = true;
+    private string _loc = TrangThaiGopY.Moi;
+
+    /// <summary>Bản nháp xử lý của admin theo từng góp ý.</summary>
+    private readonly Dictionary<Guid, (string TrangThai, string PhanHoi)> _nhap = [];
+    private readonly HashSet<Guid> _dangLuu = [];
+    private readonly Dictionary<Guid, string> _loiXuLy = [];
+
+    private IEnumerable<GopY> HopThuLoc => _tatCa.Where(g => _loc == "" || g.TrangThai == _loc);
+
+    protected override async Task OnInitializedAsync()
+    {
+        var a = TaiCuaToi();
+        if (LaAdmin) await Task.WhenAll(a, TaiTatCa());
+        else await a;
+    }
+
+    private async Task TaiCuaToi()
+    {
+        try { _cuaToi = (await Api.Get<List<GopY>>("/gop-y/cua-toi")).Data ?? []; }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+        finally { _taiCuaToi = false; }
+    }
+
+    private async Task TaiTatCa()
+    {
+        try
+        {
+            _tatCa = (await Api.Get<List<GopY>>("/gop-y")).Data ?? [];
+            if (_loc == TrangThaiGopY.Moi && _tatCa.All(g => g.TrangThai != TrangThaiGopY.Moi)) _loc = "";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+        finally { _taiTatCa = false; }
+    }
+
+    private async Task MoHopThu()
+    {
+        _hopThu = true;
+        await TaiTatCa();
+    }
+
+    private async Task Gui()
+    {
+        _loiGui = _tbGui = "";
+        if (_tieuDe.Trim() == "") { _loiGui = "Vui lòng nhập tiêu đề"; return; }
+        if (_noiDung.Trim() == "") { _loiGui = "Vui lòng mô tả nội dung"; return; }
+        _dangGui = true;
+        try
+        {
+            await Api.Post("/gop-y", new GuiGopYInput { Loai = _loai, TieuDe = _tieuDe, NoiDung = _noiDung, TrangLienQuan = _trang });
+            _tieuDe = _noiDung = _trang = "";
+            _tbGui = "Đã gửi. Admin sẽ nhận thông báo và trả lời bạn ở đây.";
+            await TaiCuaToi();
+            if (LaAdmin) await TaiTatCa();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiGui = e is ApiError ? e.Message : "Lỗi kết nối, chưa gửi được";
+        }
+        finally { _dangGui = false; }
+    }
+
+    private (string TrangThai, string PhanHoi) Nhap(GopY g) =>
+        _nhap.TryGetValue(g.Id, out var n) ? n : (g.TrangThai == TrangThaiGopY.Moi ? TrangThaiGopY.DangXuLy : g.TrangThai, g.PhanHoi ?? "");
+
+    private async Task XuLy(GopY g)
+    {
+        var n = Nhap(g);
+        _loiXuLy.Remove(g.Id);
+        _dangLuu.Add(g.Id);
+        try
+        {
+            var moi = (await Api.Put<GopY>($"/gop-y/{g.Id}", new XuLyGopYInput { TrangThai = n.TrangThai, PhanHoi = n.PhanHoi })).Data;
+            if (moi is not null)
+            {
+                var i = _tatCa.FindIndex(x => x.Id == g.Id);
+                if (i >= 0) _tatCa[i] = moi;
+            }
+            _nhap.Remove(g.Id);
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiXuLy[g.Id] = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally { _dangLuu.Remove(g.Id); }
+    }
+
+    private static string MauTrangThai(string tt) => tt switch
+    {
+        TrangThaiGopY.Moi => "bg-yellow-lt",
+        TrangThaiGopY.DangXuLy => "bg-blue-lt",
+        TrangThaiGopY.DaXong => "bg-green-lt",
+        _ => "bg-secondary-lt",
+    };
+
+    private static string Ten(IReadOnlyList<(string Ma, string Ten)> ds, string ma) => ds.FirstOrDefault(x => x.Ma == ma).Ten ?? ma;
+
+    private RenderFragment TheGopY((GopY G, bool Admin) x) => __builder =>
+    {
+        var g = x.G;
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-2">
+            <div style="min-width:0">
+                <div class="fw-bold">@g.TieuDe</div>
+                <div class="small text-secondary">
+                    @Ten(LoaiGopY.TatCa, g.Loai) · @Format.NgayGio(g.CreatedAt)
+                    @if (x.Admin) { <span> · Từ <b>@g.TenNguoiGui</b></span> }
+                    @if (!string.IsNullOrEmpty(g.TrangLienQuan)) { <span> · Trang: @g.TrangLienQuan</span> }
+                </div>
+            </div>
+            <span class="badge @MauTrangThai(g.TrangThai)">@Ten(TrangThaiGopY.TatCa, g.TrangThai)</span>
+        </div>
+        <div class="mt-2 text-break" style="white-space:pre-line">@g.NoiDung</div>
+        @if (!string.IsNullOrEmpty(g.PhanHoi))
+        {
+            <div class="mt-2 p-2 rounded" style="background:rgba(var(--tblr-primary-rgb),.08)">
+                <div class="small fw-semibold">Admin @g.TenNguoiXuLy trả lời@(g.XuLyLuc is { } t ? $" · {Format.NgayGio(t)}" : ""):</div>
+                <div class="text-break" style="white-space:pre-line">@g.PhanHoi</div>
+            </div>
+        }
+        @if (x.Admin)
+        {
+            var n = Nhap(g);
+            <div class="row g-2 mt-1 align-items-end">
+                <div class="col-sm-3">
+                    <select class="form-select form-select-sm" value="@n.TrangThai" @onchange="e => _nhap[g.Id] = (e.Value?.ToString() ?? n.TrangThai, Nhap(g).PhanHoi)">
+                        @foreach (var (ma, ten) in TrangThaiGopY.TatCa)
+                        {
+                            <option value="@ma">@ten</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-sm-7">
+                    <textarea class="form-control form-control-sm" rows="1" placeholder="Trả lời người gửi (họ nhận thông báo)" value="@n.PhanHoi"
+                              @oninput="e => _nhap[g.Id] = (Nhap(g).TrangThai, e.Value?.ToString() ?? string.Empty)"></textarea>
+                </div>
+                <div class="col-sm-2 d-grid">
+                    <button type="button" class="btn btn-sm btn-primary" disabled="@_dangLuu.Contains(g.Id)" @onclick="() => XuLy(g)">Lưu & gửi</button>
+                </div>
+            </div>
+            @if (_loiXuLy.GetValueOrDefault(g.Id) is { } loi)
+            {
+                <div class="small text-danger mt-1">@loi</div>
+            }
+        }
+    };
+}

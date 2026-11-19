@@ -1,0 +1,277 @@
+@* Nội dung chi tiết học viên — dùng trong popup và trang riêng. *@
+@if (_loading)
+{
+    <Spinner />
+}
+else if (_hv is not { } hv)
+{
+    <p class="text-secondary">Không tìm thấy học viên.</p>
+}
+else
+{
+    <div>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <h2 class="h3 mb-0">@hv.HoTen</h2>
+                <Badge Tt="@hv.TrangThai" />
+            </div>
+            <div class="btn-list">
+                @if (Auth.CoQuyen(Modules.LoTrinh, Actions.Update))
+                {
+                    <Button Variant="secondary" OnClick="() => _moBaoCao = true">Gửi báo cáo tiến độ</Button>
+                }
+                <Button Variant="secondary" OnClick="() => _moSua = true">Sửa hồ sơ</Button>
+            </div>
+        </div>
+
+        @if (_tbBaoCao != "")
+        {
+            <div class="alert alert-info mb-3" role="alert">@_tbBaoCao</div>
+        }
+
+        <div class="row row-cards">
+            <div class="col-12 col-lg-6">
+            <div class="card h-100">
+                <div class="card-header"><h3 class="card-title">Thông tin học viên</h3></div>
+                <div class="card-body">
+                <div class="datagrid">
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Ngày sinh</div>
+                        <div class="datagrid-content">
+                            @Format.Ngay(hv.NgaySinh)
+                            @if (Format.NhanTuoi(hv.NgaySinh) is { Length: > 0 } tuoi) { <div class="small text-secondary">@tuoi</div> }
+                        </div>
+                    </div>
+                    @Row("Ngày vào", Format.Ngay(hv.NgayVao))
+                    @Row("Giới tính", hv.GioiTinh == "nam" ? "Nam" : hv.GioiTinh == "nu" ? "Nữ" : "—")
+                    @Row("Trường", Format.Gach(hv.Truong))
+                    @Row("SĐT học viên", Format.Gach(hv.SoDienThoai))
+                    @Row("Email", Format.Gach(hv.Email))
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">TK web học code</div>
+                        <div class="datagrid-content">
+                            @Format.Gach(hv.TaiKhoanHocCode)
+                            @if (!string.IsNullOrEmpty(hv.MatKhauHocCode))
+                            {
+                                <span class="text-secondary"> · MK: @hv.MatKhauHocCode</span>
+                            }
+                            @if (Auth.CoQuyen(Modules.HocVien, Actions.Update))
+                            {
+                                <div><a href="" @onclick="CapLaiMatKhau" @onclick:preventDefault>@(hv.TaiKhoanHocCode is null ? "Cấp tài khoản" : "Cấp lại mật khẩu")</a></div>
+                            }
+                        </div>
+                    </div>
+                    @Row("Ghi chú", Format.Gach(hv.GhiChu))
+                </div>
+                </div>
+            </div>
+            </div>
+
+            <div class="col-12 col-lg-6 d-flex flex-column gap-3">
+                <div class="card">
+                    <div class="card-header"><h3 class="card-title">Phụ huynh</h3></div>
+                    <div class="card-body">
+                    <div class="datagrid">
+                        @Row("Bố", TenPhuHuynh(Format.LayBo(hv)))
+                        @Row("Mẹ", TenPhuHuynh(Format.LayMe(hv)))
+                    </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><h3 class="card-title">Chuyên cần</h3></div>
+                    <div class="card-body">
+                    @if (_cc is { TongBuoi: > 0 } cc)
+                    {
+                        <div>
+                            <div class="h1 mb-1 text-primary">@(cc.TyLe.ToString("F0", System.Globalization.CultureInfo.InvariantCulture))%</div>
+                            <div class="text-secondary">
+                                @cc.TongBuoi buổi · Có mặt @cc.CoMat · Trễ @cc.Tre · Vắng @cc.Vang · Phép @cc.CoPhep
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-secondary mb-0">Chưa có dữ liệu điểm danh.</p>
+                    }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <h3 class="mb-2">Lịch sử học tập</h3>
+            @if (hv.GhiDanhs is { Count: > 0 } ghiDanhs)
+            {
+                <Table>
+                    <Head>
+                        <tr><Th>Lớp</Th><Th>Khóa</Th><Th>Ngày ghi danh</Th><Th>Trạng thái</Th></tr>
+                    </Head>
+                    <ChildContent>
+                        @foreach (var g in ghiDanhs)
+                        {
+                            <Tr @key="g.Id">
+                                <Td Class="fw-medium">@Format.Gach(g.LopHoc?.Ten)</Td>
+                                <Td><KhoaTen Khoa="g.LopHoc?.KhoaHoc" /></Td>
+                                <Td>@Format.Ngay(g.NgayGhiDanh)</Td>
+                                <Td>@Format.Nhan(g.TrangThai)</Td>
+                            </Tr>
+                        }
+                    </ChildContent>
+                </Table>
+            }
+            else
+            {
+                <p class="text-secondary">Chưa ghi danh lớp nào.</p>
+            }
+        </div>
+
+        @if (Auth.CoQuyen(Modules.LoTrinh, Actions.View))
+        {
+            <div class="mt-3">
+                <h3 class="mb-2">Bài tập &amp; đánh giá</h3>
+                @if (_loiDanhGia != "")
+                {
+                    <ErrorText Text="@_loiDanhGia" />
+                }
+                else if (_danhGias.Count == 0)
+                {
+                    <p class="text-secondary">Chưa có đánh giá.</p>
+                }
+                else
+                {
+                    <Table>
+                        <Head>
+                            <tr><Th>Loại</Th><Th>Tiêu đề</Th><Th>Lớp</Th><Th>Điểm</Th><Th>Hạn nộp</Th><Th>Đã nộp</Th></tr>
+                        </Head>
+                        <ChildContent>
+                            @foreach (var d in _danhGias)
+                            {
+                                <Tr @key="d.Id">
+                                    <Td Class="text-nowrap">@Format.Nhan(d.Loai)</Td>
+                                    <Td>
+                                        <div class="fw-medium">@Format.Gach(d.TieuDe)</div>
+                                        @if (!string.IsNullOrEmpty(d.NoiDung))
+                                        {
+                                            <div class="small text-secondary text-break">@d.NoiDung</div>
+                                        }
+                                        @if (Format.LinkAnToan(d.Link))
+                                        {
+                                            <a class="small" href="@d.Link" target="_blank" rel="noreferrer">Mở liên kết</a>
+                                        }
+                                    </Td>
+                                    <Td>@Format.Gach(d.LopHoc?.Ten)</Td>
+                                    <Td>@(d.Diem is null ? "—" : Format.So(d.Diem))</Td>
+                                    <Td Class="text-nowrap">@Format.Ngay(d.HanNop)</Td>
+                                    <Td>@(d.DaNop == true ? "Đã nộp" : "Chưa")</Td>
+                                </Tr>
+                            }
+                        </ChildContent>
+                    </Table>
+                }
+            </div>
+        }
+
+        @if (_moBaoCao)
+        {
+            <BaoCaoTienDoModal Hv="hv" OnClose="() => _moBaoCao = false" OnSent="SauKhiGuiBaoCao" />
+        }
+        @if (_moSua)
+        {
+            <SuaHocVienModal Hv="hv" OnClose="() => _moSua = false" OnDone="SauKhiSua" />
+        }
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter] public EventCallback OnUpdated { get; set; }
+
+    private HocVien? _hv;
+    private ThongKeChuyenCan? _cc;
+    private bool _loading = true;
+    private bool _moSua;
+    private bool _moBaoCao;
+    private string _tbBaoCao = "";
+    private List<BaiTapDanhGia> _danhGias = [];
+    private string _loiDanhGia = "";
+    private string? _idDaTai;
+
+    private RenderFragment Row(string k, string v) =>
+        @<div class="datagrid-item">
+            <div class="datagrid-title">@k</div>
+            <div class="datagrid-content">@v</div>
+        </div>;
+
+    private static string TenPhuHuynh(PhuHuynh? p) =>
+        p is null ? "—" : p.HoTen + (string.IsNullOrEmpty(p.SoDienThoai) ? "" : " · " + p.SoDienThoai);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Id == _idDaTai) return;
+        _idDaTai = Id;
+        await Tai();
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            var tHv = Api.Get<HocVien>($"/hoc-vien/{Id}");
+            var tCc = Api.Get<ThongKeChuyenCan>($"/hoc-vien/{Id}/chuyen-can");
+            await Task.WhenAll(tHv, tCc);
+            _hv = tHv.Result.Data;
+            _cc = tCc.Result.Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+        finally
+        {
+            _loading = false;
+        }
+        await TaiDanhGia();
+    }
+
+    // Tải riêng để lỗi phần đánh giá không làm mất hồ sơ học viên.
+    private async Task TaiDanhGia()
+    {
+        if (!Auth.CoQuyen(Modules.LoTrinh, Actions.View)) return;
+        _loiDanhGia = "";
+        try
+        {
+            _danhGias = (await Api.Get<List<BaiTapDanhGia>>("/danh-gia" + ApiClient.Qs(("hoc_vien_id", Id)))).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiDanhGia = e is ApiError ? e.Message : "Không tải được đánh giá";
+        }
+    }
+
+    private void SauKhiGuiBaoCao(int soNguoiNhan)
+    {
+        _moBaoCao = false;
+        _tbBaoCao = soNguoiNhan > 0
+            ? $"Đã gửi báo cáo tiến độ tới {soNguoiNhan} tài khoản."
+            : "Học viên chưa có tài khoản phụ huynh nào liên kết nên chưa ai nhận được báo cáo.";
+    }
+
+    private sealed class KetQuaCapLai { public string? TaiKhoanHocCode { get; set; } public string? MatKhauHocCode { get; set; } }
+
+    private async Task CapLaiMatKhau()
+    {
+        if (_hv is null) return;
+        try
+        {
+            var r = await Api.Post<KetQuaCapLai>($"/hoc-vien/{Id}/tai-khoan-hoc-code");
+            _hv.TaiKhoanHocCode = r.Data?.TaiKhoanHocCode;
+            _hv.MatKhauHocCode = r.Data?.MatKhauHocCode;
+            await OnUpdated.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { _tbBaoCao = e.Message; }
+    }
+
+    private async Task SauKhiSua()
+    {
+        await Task.WhenAll(Tai(), OnUpdated.InvokeAsync());
+    }
+}

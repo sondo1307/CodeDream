@@ -1,0 +1,15 @@
+<span class="badge @Color">@Format.Nhan(Tt)</span>
+
+@code {
+    [Parameter] public string? Tt { get; set; }
+
+    private string Color => Tt switch
+    {
+        "dang_hoc" or "da_day" or "co_mat" or "chot" or "active" or "da_thanh_toan" or "da_duyet" => "bg-green-lt",
+        "hoan" or "nghi" or "vang" or "huy" or "mat" or "tu_choi" => "bg-red-lt",
+        "cho_xu_ly" or "tiem_nang" or "moi" or "sap_mo" or "cho_duyet" => "bg-yellow-lt",
+        "hoan_thanh" or "co_phep" => "bg-blue-lt",
+        "bao_luu" or "tre" => "bg-orange-lt",
+        _ => "bg-secondary-lt",
+    };
+}

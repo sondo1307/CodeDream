@@ -1,0 +1,113 @@
+@page "/noi-quy"
+
+<div class="mx-auto" style="max-width:56rem">
+    <PageHeader Title="Nội quy & Quy trình" Subtitle="Quy định & mức phạt áp dụng cho giáo viên khi vận hành lớp học." />
+
+    <div class="d-flex flex-column gap-3">
+        @foreach (var q in NoiQuy)
+        {
+            <div @key="q.Stt" class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="avatar avatar-sm rounded-circle bg-primary-lt flex-shrink-0">@q.Stt</span>
+                        <div class="flex-fill" style="min-width:0">
+                            <h3 class="card-title mb-0">@q.TieuDe</h3>
+                            @if (!string.IsNullOrEmpty(q.GhiChu))
+                            {
+                                <div class="text-secondary mt-1">@q.GhiChu</div>
+                            }
+
+                            @if (!string.IsNullOrEmpty(q.PhatChung))
+                            {
+                                <div class="mt-2">
+                                    <span class="badge bg-red-lt text-wrap text-start">@q.PhatChung</span>
+                                </div>
+                            }
+
+                            @if (q.Muc is not null)
+                            {
+                                <div class="table-responsive border rounded mt-3">
+                                    <table class="table table-vcenter card-table mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Hành vi vi phạm</th>
+                                                <th style="width:12rem">Mức phạt</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var m in q.Muc)
+                                            {
+                                                <tr>
+                                                    <td>@m.HanhVi</td>
+                                                    <td class="fw-medium text-red">@m.Phat</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private sealed record MucPhat(string HanhVi, string Phat);
+    private sealed record QuyDinh(int Stt, string TieuDe, string? GhiChu = null, MucPhat[]? Muc = null, string? PhatChung = null);
+
+    private static readonly QuyDinh[] NoiQuy =
+    [
+        new(1, "Quy định về việc lên lớp muộn",
+            "Xin lên lớp muộn trước tối thiểu 2 tiếng. Nếu lên lớp muộn thì Giáo viên phải dạy bù đúng số phút lên muộn.",
+            [
+                new("Lên lớp muộn từ 11 – 20 phút", "Trừ 25% ca học"),
+                new("Lên lớp muộn từ 21 – 30 phút", "Trừ 50% ca học"),
+                new("Lên lớp muộn trên 30 phút", "Trừ 100% ca học (không tính lương)"),
+                new("Không lên lớp", "500.000đ/lần"),
+                new("Lên lớp muộn do hỏng xe, tai nạn, sự cố bất khả kháng (có minh chứng hình ảnh/video và vị trí, gửi vào nhóm Giám sát ngay lúc xảy ra vấn đề)", "Không phạt"),
+            ]),
+        new(2, "Quy định xin nghỉ, dạy thay",
+            "Xin nghỉ trước tối thiểu 48 giờ, chủ động nhờ người dạy thay hoặc Trung tâm xếp người dạy thay.",
+            [
+                new("Xin nghỉ sau thời gian quy định và không nhờ được người dạy thay.", "300.000đ/lần"),
+                new("Nhờ người dạy thay nhưng không báo lại Trung tâm.", "50.000đ/lần"),
+            ]),
+        new(3, "Quy định trang phục",
+            "Quần dài + áo đồng phục trung tâm + giày hoặc dép quai hậu.",
+            [new("Mặc sai trang phục quy định.", "50.000đ/lần")]),
+        new(4, "Quy định về điểm danh học sinh",
+            "Giáo viên thông báo tình hình có mặt/vắng mặt của HS + chụp ảnh báo cáo trên nhóm Zalo lớp. Điểm danh đầy đủ HS trên hệ thống của Trung tâm trước khi buổi học kết thúc.",
+            [
+                new("Điểm danh thiếu/thừa học sinh, không điểm danh hoặc điểm danh muộn trên hệ thống và nhóm Zalo lớp.", "50.000đ/lần"),
+                new("Không chụp ảnh lớp học gửi nhóm Zalo lớp (theo quy trình vận hành lớp học).", "50.000đ/lần"),
+            ]),
+        new(5, "Quy định gửi đánh giá sau buổi học",
+            "Hạn chót gửi đánh giá: trong vòng 12 tiếng sau buổi học. Đánh giá theo mẫu có sẵn của trung tâm và gửi Nhóm Zalo lớp/Sale/CSKH (theo quy trình vận hành lớp học).",
+            [
+                new("Gửi đánh giá muộn", "50.000đ/ngày chậm"),
+                new("Gửi đánh giá sai sự thật, sai quy định, sơ sài, hoặc thiếu học sinh.", "50.000đ/lần"),
+            ]),
+        new(6, "Quy định về quản lý lớp học",
+            "Theo quy trình vận hành lớp học.",
+            [
+                new("HS làm việc riêng, chơi game trong lớp.", "Trừ 50% ca học"),
+                new("HS/GV ăn đồ ăn có mùi trong phòng học.", "50.000đ/lần"),
+                new("Không dọn rác trong phòng học.", "50.000đ/lần"),
+                new("Không tắt các thiết bị (đèn, quạt, điều hoà,...) trước khi ra về.", "200.000đ/lần"),
+            ]),
+        new(7, "Quy định quản lý thiết bị, học liệu, đồ dùng",
+            "GV ghi đầy đủ thông tin vào Sổ Quản lý mượn/trả, Sổ theo dõi phát sách/học liệu; chụp ảnh bìa sổ và đồ lên nhóm Zalo Giám sát để ghi nhận. Sau ca dạy, GV trả về đúng vị trí ban đầu, ký xác nhận \"Đã trả\" vào sổ và chụp ảnh ghi nhận.",
+            [
+                new("Mượn/phát đồ nhưng không ghi sổ.", "20.000đ/lần"),
+                new("Mượn/phát đồ nhưng không chụp ảnh ghi nhận.", "10.000đ/lần"),
+                new("Ký sổ sai hoặc thiếu thông tin.", "20.000đ/lần"),
+                new("Không trả đồ / trả đồ sai vị trí.", "20.000đ/lần"),
+                new("Làm thất lạc thiết bị, học liệu.", "100% giá trị đồ"),
+            ]),
+        new(8, "Dạy sai Phân phối chương trình.", PhatChung: "Trừ 100% ca học"),
+        new(9, "Vi phạm nội quy sử dụng CDOJ.", PhatChung: "50.000đ/lỗi"),
+    ];
+}

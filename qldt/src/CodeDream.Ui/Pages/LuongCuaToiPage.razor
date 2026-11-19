@@ -1,0 +1,222 @@
+@page "/luong-cua-toi"
+
+<div class="mx-auto" style="max-width:48rem">
+    <PageHeader Title="Lương của tôi" Subtitle="Xem lương tháng của bạn và xác nhận đúng/sai.">
+        <Actions>
+            <div style="width:10rem"><Input Type="month" Value="@_thang" ValueChanged="DoiThang" /></div>
+        </Actions>
+    </PageHeader>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_luong is null || _luong.SoLuong == 0)
+    {
+        <EmptyState>Tháng này bạn chưa có dữ liệu lương.</EmptyState>
+    }
+    else
+    {
+        <div class="row row-cards mb-3">
+            <div class="col-12 col-sm-4">
+                <Card Class="h-100">
+                    <div class="subheader">@(_luong.VaiTro == "sale" ? "Lead đã chốt" : _luong.DonVi == "giờ" ? "Giờ đã dạy" : "Buổi đã dạy")</div>
+                    <div class="h1 mt-2 mb-0 text-nowrap">@Format.So((decimal)_luong.SoLuong)</div>
+                </Card>
+            </div>
+            <div class="col-12 col-sm-4">
+                <Card Class="h-100">
+                    <div class="subheader">Đơn giá/@_luong.DonVi</div>
+                    <div class="h1 mt-2 mb-0 text-nowrap">@Format.Tien((decimal)_luong.DonGia)</div>
+                </Card>
+            </div>
+            <div class="col-12 col-sm-4">
+                <Card Class="h-100">
+                    <div class="subheader">Lương thực nhận</div>
+                    <div class="h1 mt-2 mb-0 text-nowrap text-green">@Format.Tien((decimal)_luong.Luong)</div>
+                </Card>
+            </div>
+        </div>
+
+        @* Trạng thái xác nhận *@
+        @switch (_xn?.TrangThai)
+        {
+            case XacNhanStatus.DaXacNhan:
+                <div class="alert alert-success mb-3">Bạn đã xác nhận lương tháng này là đúng.</div>
+                break;
+            case XacNhanStatus.PhanHoi:
+                <div class="alert alert-warning mb-3">Bạn đã báo sai lương tháng này. Trung tâm đang kiểm tra và sửa.</div>
+                break;
+            case XacNhanStatus.DaSua:
+                <div class="alert alert-info mb-3">
+                    <div class="fw-bold">Trung tâm đã sửa lương theo phản hồi của bạn.</div>
+                    Vui lòng kiểm tra lại số liệu bên dưới: đúng thì bấm &quot;Đúng rồi&quot;, chưa đúng thì bấm &quot;Vẫn sai&quot; và ghi chú.
+                </div>
+                break;
+            case XacNhanStatus.GvDongY:
+                <div class="alert alert-success mb-3">Bạn đã xác nhận lương đúng sau khi sửa. Trung tâm sẽ đóng phản hồi.</div>
+                break;
+            case XacNhanStatus.DaDong:
+                <div class="alert alert-success mb-3">Phản hồi lương tháng này đã được đóng.</div>
+                break;
+        }
+        @if (_xn?.LichSu is { Count: > 0 })
+        {
+            <Card Class="mb-3">
+                <div class="form-label">Lịch sử phản hồi</div>
+                <LichSuPhanHoiLuong Ds="_xn.LichSu" />
+            </Card>
+        }
+        @if (_loi != "")
+        {
+            <div class="mb-3"><ErrorText Text="@_loi" /></div>
+        }
+        @if (_thongBao != "")
+        {
+            <div class="alert alert-info mb-3">@_thongBao</div>
+        }
+
+        @* Nút xác nhận / báo sai *@
+        @if (!_moPhanHoi && _xn?.TrangThai != XacNhanStatus.PhanHoi)
+        {
+            var daSua = _xn?.TrangThai == XacNhanStatus.DaSua;
+            <div class="btn-list mb-3">
+                <Button OnClick="XacNhan" Disabled="_guiDang">@(daSua ? "Đúng rồi" : "Xác nhận đúng")</Button>
+                <Button Variant="secondary" OnClick="MoPhanHoi" Disabled="_guiDang">@(daSua ? "Vẫn sai" : "Báo sai / Phản hồi")</Button>
+            </div>
+        }
+        @if (_moPhanHoi)
+        {
+            <Card Class="mb-3">
+                <div class="form-label">@(_xn?.TrangThai == XacNhanStatus.DaSua ? "Ghi chú: còn sai ở đâu?" : "Nhập nội dung phản hồi gửi admin")</div>
+                <textarea @ref="_oNhap"
+                          class="form-control"
+                          rows="3"
+                          @bind="_noiDung" @bind:event="oninput"
+                          placeholder="Ví dụ: Em thấy thiếu buổi dạy ngày .../ sai đơn giá..."></textarea>
+                <div class="btn-list justify-content-end mt-2">
+                    <Button Variant="secondary" OnClick="HuyPhanHoi">Hủy</Button>
+                    <Button OnClick="GuiPhanHoi" Disabled="@(_guiDang || string.IsNullOrWhiteSpace(_noiDung))">Gửi phản hồi</Button>
+                </div>
+            </Card>
+        }
+
+        <h3 class="mb-2">Chi tiết</h3>
+        <Table>
+            <Head><tr><Th>Ngày</Th><Th>Nội dung</Th></tr></Head>
+            <ChildContent>
+                @foreach (var c in _luong.ChiTiet ?? [])
+                {
+                    <Tr>
+                        <Td Class="text-nowrap">@Format.Ngay(c.Ngay)</Td>
+                        <Td>@c.MoTa</Td>
+                    </Tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+</div>
+
+@code {
+    private string _thang = Format.ThangNay();
+    private LuongNhanVien? _luong;
+    private XacNhanLuong? _xn;
+    private bool _loading = true;
+    private bool _moPhanHoi;
+    private string _noiDung = "";
+    private string _thongBao = "";
+    private string _loi = "";
+    private bool _guiDang;
+    private ElementReference _oNhap;
+    private bool _canFocus;
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_canFocus) return;
+        _canFocus = false;
+        await _oNhap.FocusAsync();
+    }
+
+    private Task DoiThang(string v)
+    {
+        _thang = v;
+        return Tai();
+    }
+
+    private void MoPhanHoi()
+    {
+        _moPhanHoi = true;
+        _canFocus = true;
+    }
+
+    private void HuyPhanHoi()
+    {
+        _moPhanHoi = false;
+        _noiDung = "";
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        _thongBao = "";
+        try
+        {
+            var r = await Api.Get<LuongCuaToi>("/luong-cua-toi" + ApiClient.Qs(("thang", _thang)));
+            _luong = r.Data?.Luong;
+            _xn = r.Data?.XacNhan;
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            // Bản cũ không báo lỗi tải lương.
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task XacNhan()
+    {
+        _guiDang = true;
+        _loi = "";
+        try
+        {
+            var r = await Api.Post<System.Text.Json.JsonElement>("/luong-cua-toi/xac-nhan", new XacNhanLuongInput { Thang = _thang });
+            await Tai();
+            _thongBao = r.Message ?? "Đã xác nhận lương tháng này.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _guiDang = false;
+        }
+    }
+
+    private async Task GuiPhanHoi()
+    {
+        if (string.IsNullOrWhiteSpace(_noiDung)) return;
+        _guiDang = true;
+        _loi = "";
+        try
+        {
+            var r = await Api.Post<System.Text.Json.JsonElement>("/luong-cua-toi/phan-hoi", new PhanHoiLuongInput { Thang = _thang, NoiDung = _noiDung });
+            _moPhanHoi = false;
+            _noiDung = "";
+            await Tai();
+            _thongBao = r.Message ?? "Đã gửi phản hồi tới admin. Trung tâm sẽ kiểm tra lại.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _guiDang = false;
+        }
+    }
+}

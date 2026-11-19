@@ -1,0 +1,12 @@
+@page "/hoc-vien/{Id}"
+
+@* Trang chi tiết truy cập trực tiếp qua URL. Trong danh sách, chi tiết hiển thị
+   bằng popup khi nhấp đúp (xem HocVienPage.razor). *@
+<div>
+    <NutQuayLai Href="/hoc-vien" Chu="Quay lại danh sách học viên" />
+    <HocVienDetail Id="@Id" />
+</div>
+
+@code {
+    [Parameter] public string Id { get; set; } = "";
+}
