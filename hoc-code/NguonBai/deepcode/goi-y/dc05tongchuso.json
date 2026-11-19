@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = **0**: tổng các chữ số là `0`, chương trình của em có in ra `0` không, hay in trống? Thử thêm n = **909** phải ra `18`, và n = **1000000000000000000** (số rất lớn) phải ra `1`."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là cách **tách chữ số**: nếu dùng phép chia `/` thì kết quả là số thực, với số lớn tới 10^18 số thực bị làm tròn nên chữ số tách ra sai, và kết quả có thể in dạng `9.0`. Trường hợp **n = 0** cũng đáng nghi vì vòng lặp có thể không chạy lần nào. Em kiểm tra lại phép chia và kết quả với n = 0 nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: muốn biết 57 nghìn đồng đổi được mấy tờ 10 nghìn và còn lẻ bao nhiêu, ta dùng chia lấy nguyên và chia lấy dư:\n```python\nprint(57 // 10, 57 % 10)   # 5 7\n```\n`//` bỏ đi phần lẻ, `%` lấy phần lẻ, cả hai luôn cho số nguyên. Em thử tự tính `468 % 10` và `468 // 10` xem được gì?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** chứa n. Em đếm số lần gọi `input()` trong chương trình, có lần nào nằm trong vòng lặp không? Vòng `while` của em có chắc dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng `while`: nếu sau khi lấy chữ số cuối mà em quên **bỏ chữ số đó đi** khỏi n, thì n không bao giờ nhỏ đi và điều kiện lặp mãi đúng. Em xem trong thân vòng lặp có dòng nào làm n ngắn lại một chữ số chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như ăn một gói kẹo: mỗi lần lấy một viên ra khỏi gói thì gói mới vơi dần. Nếu chỉ nhìn viên ngoài cùng mà không lấy ra thì gói không bao giờ hết. Em thử thêm `print(n)` tạm trong vòng lặp, chạy với n = 2025, xem n có ngắn dần thành 0 không?"
+ }
+]

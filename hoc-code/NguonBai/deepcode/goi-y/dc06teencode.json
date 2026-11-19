@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử câu `toi ko an kokoro`: kết quả đúng là `toi khong an kokoro`, từ `kokoro` phải giữ nguyên. Còn `Bn   DI   dc   KO` phải ra `ban di duoc khong`. Chương trình của em in đúng cả hai chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là thay chữ viết tắt **ở bất kỳ đâu trong câu**: làm vậy thì `kokoro`, `koala` hay `jun` cũng bị đổi sai. Đề yêu cầu chỉ thay khi **cả một từ** đúng bằng chữ viết tắt. Em cũng kiểm tra xem đã đổi câu về chữ thường **trước** khi so sánh chưa, vì `Bn` hay `J` cũng phải được dịch. Em đang so sánh từng từ hay cả câu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: cô giáo dặn \"Bạn nào tên **An** thì đứng lên\". Bạn tên \"Anh\" hay \"Lan\" có chữ \"an\" bên trong nhưng không phải tên An, nên không đứng. Muốn làm đúng, cô phải gọi **từng bạn** rồi so cả tên. Em thử nghĩ: chương trình của em đã tách câu thành từng từ để so trọn vẹn từng từ chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **1 dòng** đầu vào. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 1, chương trình sẽ đứng chờ mãi. Em thử chạy với câu `bn ko` xem có in kết quả ngay không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu em dùng vòng lặp `while` để duyệt từng ký tự hoặc từng từ, chỗ đáng nghi nhất là quên tăng biến vị trí ở một nhánh (ví dụ khi gặp dấu cách, hoặc khi vừa thay xong một từ), nên vòng lặp đứng mãi một chỗ. Em kiểm tra xem ở **mọi nhánh**, biến vị trí có tiến lên không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đọc sách mà quên lật trang, đọc mãi một trang không bao giờ hết truyện. Em thử thêm lệnh `print` in biến vị trí trong vòng lặp, rồi chạy với câu ngắn `bn  ko` xem biến đó có tăng tới cuối câu không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử các dòng **1.0**, **-1**, **11**, **8**, abc, 100: kết quả đúng là Khong phai so, Ngoai pham vi, Ngoai pham vi, rồi Ban chon man 8, và dừng ở đó, không in gì cho hai dòng sau. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ tự xét**: phải xét chuỗi có phải số nguyên trước, rồi mới xét có nằm trong 1 đến 10 không. Nếu đổi bằng `float` thì 3.5 hay 1.0 bị coi là số, sai đề. Chỗ thứ hai là **phải dừng ngay** khi gặp lựa chọn hợp lệ, và các câu in phải đúng từng chữ. Em kiểm tra từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Giống bác bảo vệ kiểm tra vé: trước tiên xem có phải **vé thật** không, rồi mới xem vé có đúng **ngày hôm nay** không; vé hợp lệ thì cho vào và thôi không kiểm tra người sau. Trong Python, `except ValueError:` lo trường hợp không phải số, còn `break` dùng để thoát vòng lặp ngay. Em xem chương trình của em xét theo thứ tự nào và đã thoát đúng lúc chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề không cho trước số dòng, chỉ đảm bảo có một dòng hợp lệ. Em xem vòng lặp của em có chắc **dừng lại** ngay khi gặp lựa chọn hợp lệ không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là bắt lỗi quá rộng, như `except:` trống hoặc `except Exception:`. Khi hết dữ liệu, `input()` báo lỗi EOFError; nếu bắt cả lỗi này rồi in Khong phai so và lặp tiếp thì vòng lặp không bao giờ dừng. Chỗ thứ hai là quên thoát vòng lặp ngay khi gặp số hợp lệ. Em xem đã chỉ bắt `ValueError` và có `break` đúng chỗ chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống trò chơi gọi tên: khi có bạn trả lời đúng thì trò chơi **kết thúc**, chứ không gọi mãi vào phòng trống. Em thử chạy với các dòng mot, 15, 4 xem chương trình có in Ban chon man 4 rồi dừng ngay không?"
+ }
+]

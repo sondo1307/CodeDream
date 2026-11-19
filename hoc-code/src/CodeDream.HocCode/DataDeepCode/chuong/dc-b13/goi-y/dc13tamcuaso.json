@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với W = `1001`, H = `701`: kết quả đúng là `500 350`. Thử thêm W = `1`, H = `3`: phải ra `0 1`. Chương trình của em có ra đúng cả hai, với hai số nằm trên **cùng một dòng** cách nhau một dấu cách không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **phép chia**: đề dùng `//` (chia lấy phần nguyên), nên `1001 // 2` là `500`. Nếu dùng `/` em sẽ được `500.5` hoặc `500.0`, không còn là số nguyên như đề yêu cầu. Chỗ thứ hai là cách in: hai số trên một dòng, không có dấu phẩy hay chữ gì thêm. Em xem lại phép chia và lệnh `print` nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép `/` luôn cho số thực, còn `//` bỏ phần lẻ và giữ số nguyên. Ví dụ chia 7 cái kẹo cho 2 bạn, mỗi bạn được mấy cái nguyên vẹn:\n```python\nprint(7 / 2, 7 // 2)   # 3.5 3\n```\nTọa độ điểm ảnh trên màn hình luôn là số nguyên. Em xem chương trình của em đang dùng phép chia nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc hai số và chia đôi, chạy gần như tức thì. Nếu bị quá thời gian, có thể chương trình đang **đứng chờ nhập** thêm. Đề cho đúng 2 dòng; em đếm xem code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề cho W ở **dòng 1** và H ở **dòng 2**, mỗi dòng một số. Chỗ đáng nghi nhất là gọi `input()` thừa, ví dụ đọc thêm một dòng nữa, hoặc vô tình đặt lệnh đọc trong một vòng lặp. Khi đó chương trình chờ một dòng không bao giờ tới. Em kiểm tra code có đúng 2 lệnh `input()` và không có vòng lặp nào không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đứng ở cổng chờ 3 bạn, nhưng hôm nay chỉ có 2 bạn đến — em sẽ chờ mãi! Mỗi `input()` là một lần máy tính đứng chờ **một dòng mới**. Em thử chạy code với đúng dữ liệu ví dụ `800` và `600`, xem chương trình có in `400 300` rồi kết thúc ngay không?"
+ }
+]

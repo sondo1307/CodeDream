@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dữ liệu `100 3`, rồi `A 60`, `B 40`, `C 1`. Vì 60 + 40 = 100 vẫn **không vượt quá** T nên kết quả đúng là `Buoi 22 (100 phut): A, B` rồi `Buoi 23 (1 phut): C`. Bài của em có ra đúng hai dòng này, và có in buổi cuối cùng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Mấy chỗ dễ sai: chỉ chuyển buổi khi tổng **vượt quá** T, bằng đúng T vẫn xếp được; **buổi cuối cùng** rất hay bị quên in; sang buổi mới thì tổng và danh sách tên phải bắt đầu lại; và định dạng phải đúng kiểu `Buoi 22 (75 phut): DieuKhien, VatCan`, tên cách nhau bởi dấu phẩy và một dấu cách, không thừa dấu phẩy cuối. Em soát lại xem nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: xếp đồ vào các thùng, mỗi thùng chịu tối đa 10 kg. Thùng đang có 7 kg, thêm món 3 kg thành đúng 10 kg vẫn **được**; chỉ khi thành 11 kg mới phải mở thùng mới. Và khi hết đồ, thùng đang xếp dở vẫn phải được dán nhãn. Còn để nối tên bằng dấu phẩy:\n```python\nprint(\", \".join([\"An\", \"Binh\"]))\n```\nEm thử áp dụng ý này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho dòng đầu gồm **cả T và n trên một dòng**, sau đó đúng n dòng. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn n + 1 lần, máy sẽ đứng chờ. Vòng lặp của em có chắc dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em đọc T và n bằng hai `input()` riêng trong khi chúng nằm chung một dòng, hoặc đọc tên và số phút bằng hai `input()` riêng. Nếu em dùng `while` để xếp buổi, xem biến đếm có được tăng mỗi vòng không. Em đã đọc mỗi dòng bằng **một** `input()` rồi tách ra chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em nhận một danh sách công việc, dòng đầu ghi \"tối đa T phút, có n việc\". Nếu em cứ chờ thêm một dòng riêng cho n thì sẽ chờ mãi. Em thử chạy với `50 1` và `A 50`: chương trình phải in ngay `Buoi 22 (50 phut): A`. Bài của em có làm được không?"
+ }
+]

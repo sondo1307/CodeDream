@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 2 phiếu **Mai** rồi **Binh**: hai bạn cùng 1 phiếu, Binh đứng trước theo bảng chữ cái nên phải in Binh 1. Thử thêm 4 phiếu Hoang, Hoa, Hoang, Hoa: kết quả đúng là Hoa 2. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **khi hoà phiếu**. Nếu em duyệt theo thứ tự tên xuất hiện và chỉ thay khi số phiếu lớn hơn, em sẽ chọn người được bầu trước chứ không phải người có tên đứng trước. Dùng `>=` lại chọn người sau cùng. Hãy nghĩ: so sánh tên Hoa với Hoang thì tên nào nhỏ hơn? Em thử với một bộ phiếu hoà xem kết quả đã đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bảng xếp hạng bóng đá: hai đội bằng điểm thì đội có tên đứng trước theo bảng chữ cái xếp trên. Python so sánh chuỗi đúng theo thứ tự đó, ví dụ `\"Binh\" < \"Chi\"` là True, và `\"Hoa\" < \"Hoang\"` cũng là True vì chuỗi ngắn là phần đầu của chuỗi dài. Vậy khi hai người **bằng phiếu**, tên nào \"nhỏ hơn\" phải thắng. Em xem chương trình của em đang chọn ai lúc hoà phiếu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có 1 dòng số n và đúng **n dòng** tên. Em đếm xem chương trình gọi `input()` tổng cộng bao nhiêu lần? Có lần nào thừa ngoài vòng lặp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng lặp đọc phiếu: chạy nhiều hơn n lần, hoặc dùng `while` mà quên tăng biến đếm nên không bao giờ dừng. Một lỗi khác là đọc thêm `input()` sau vòng lặp. Em xem vòng đọc tên có chắc chạy đúng n lần rồi dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống thầy đếm phiếu: biết trước có n phiếu thì đếm đủ n phiếu là xong, không ngồi chờ phiếu thứ n+1. Em thử in ra biến đếm sau mỗi lần đọc phiếu, chạy với bộ 4 phiếu Tuan, Tuan, An, Tuan xem nó có dừng đúng ở 4 không?"
+ }
+]

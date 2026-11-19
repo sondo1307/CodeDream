@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử: `3`, `Mua but|9000`, `Mua nuoc|5000`, `Mua but|20000`. Kết quả đúng là 2 dòng `Mua but: 29000` rồi `Mua nuoc: 5000`. Chương trình của em có in đúng 2 dòng, đúng thứ tự xuất hiện lần đầu không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: em **in ngay trong vòng đọc** nên mỗi nội dung bị in nhiều lần với tổng chưa đủ; hoặc **cộng số tiền khi còn là chuỗi** nên bị ghép chữ. Nội dung có dấu cách (như `Mua but`) nên phải tách theo `|`, và dòng in phải đúng dạng `<noi dung>: <tong tien>`. Em đã cộng xong hết rồi mới in chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cộng gộp theo tên giống ghi điểm cho từng đội: gặp tên lần đầu thì mở ô mới bằng 0, gặp lại thì cộng thêm. Ví dụ bài khác: `diem = {}` rồi `diem[\"Do\"] = diem.get(\"Do\", 0) + 3`. Dictionary giữ đúng thứ tự khoá được thêm vào. Em thử cộng cho \"Do\" hai lần rồi in `diem` xem ra gì nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho 1 dòng `n` rồi đúng `n` dòng. Em đếm xem chương trình gọi `input()` bao nhiêu lần? Nếu nhiều hơn `n + 1` lần, máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất: nội dung và số tiền nằm **trên cùng một dòng** (`Mua but|20000`), nhưng em gọi `input()` hai lần mỗi vòng; hoặc em đọc thêm một lần nữa khi in kết quả. Vòng in kết quả chỉ nên duyệt dữ liệu đã lưu. Mỗi dòng giao dịch của em đã chỉ đọc **một lần** chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống đọc một hoá đơn: mỗi dòng có cả tên món và giá, ta đọc một lượt rồi cộng vào, khi tổng kết thì nhìn vào sổ đã ghi chứ không đọc lại hoá đơn. Em thử chạy ví dụ 5 dòng của đề và đếm xem có đúng 6 lần gọi `input()` không nhé?"
+ }
+]

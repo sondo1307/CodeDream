@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `n` = 1: kết quả đúng là `Khong co`. Thử `n` = 6: phải là `6`. Thử `n` = 28: phải là `6 28`. Chương trình của em in đúng cả ba trường hợp chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có bốn chỗ hay sai: hàm `tong_uoc` cộng cả **chính n** (khi đó 6 và 28 không còn được nhận là hoàn hảo); bắt đầu tổng bằng 1 làm số **1** bị coi là hoàn hảo; xét các số đến `n` mà **thiếu chính n**; và in `Khong co` sai chỗ hoặc in nhiều lần. Em kiểm tra từng chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: \"từ 1 đến 10\" thì 10 có được tính không? Có. Nhưng `range` dừng **trước** số cuối:\n```python\nfor i in range(1, 5): print(i)\n```\nchỉ in 1, 2, 3, 4. Em xem lại: khi tìm ước thì cần dừng trước `n`, còn khi duyệt các số cần xét thì có tới `n` chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** chứa `n`. Em đếm xem chương trình gọi `input()` mấy lần? Em cũng kiểm tra: vòng lặp trong `tong_uoc` và vòng lặp duyệt các số có chắc chắn dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng `while` (trong `tong_uoc` hoặc khi duyệt từ 1 đến `n`) **quên tăng** biến đếm, nên lặp mãi. Với `n` tối đa 1000, hai vòng lặp lồng nhau vẫn chạy rất nhanh, nên chậm gần như chắc là do lặp không dừng hoặc có `input()` thừa trong hàm. Em xem lại hai chỗ này chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đi tìm ước của từng số trong 1000 số, nhưng quên lật sang trang tiếp: em sẽ đọc mãi một trang. Em thử chạy với `n` = 1000: kết quả `6 28 496` có hiện ra ngay không?"
+ }
+]

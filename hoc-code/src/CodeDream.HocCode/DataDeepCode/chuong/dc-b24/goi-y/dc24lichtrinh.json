@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bắt đầu **10:55** với 2 bạn Hoa, Tuan: kết quả đúng là `10:55-11:02 Hoa` rồi `11:04-11:11 Tuan`. Thử thêm tên có dấu cách như **Thu Trang** bắt đầu 06:30: dòng đúng là `06:30-06:37 Thu Trang`. Chương trình của em in đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **phút vượt quá 59**: cộng 7 phút vào 10:55 mà chỉ cộng vào phần phút sẽ ra 10:62 thay vì 11:02. Chỗ thứ hai là giờ và phút phải đủ 2 chữ số, như `08:05`. Chỗ thứ ba là bạn sau bắt đầu sau khi bạn trước kết thúc thêm 2 phút, không phải ngay lúc kết thúc. Em kiểm tra cả ba chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đổi mọi thứ về một đơn vị cho dễ cộng: 1 kg 800 g cộng 500 g, đổi hết ra gam là 2300 g, rồi mới đổi lại thành 2 kg 300 g.\n```python\ngam = 1 * 1000 + 800 + 500\nprint(gam // 1000, gam % 1000)   # 2 300\n```\nEm thử nghĩ xem giờ và phút có thể đổi về đơn vị chung nào trước khi cộng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có 1 dòng giờ, 1 dòng n, rồi **n dòng tên**. Em đếm xem chương trình gọi `input()` tổng cộng mấy lần? Nếu đọc nhiều hơn n tên, hoặc đọc giờ và phút bằng hai `input()` riêng, máy sẽ đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là dòng giờ **hh:mm** nằm trên một dòng: nếu em đọc giờ và phút bằng hai lần `input()` thì đã đọc lấn sang dòng n. Nếu em dùng `while` để in lịch thì kiểm tra biến đếm có tăng sau mỗi bạn và có dừng sau đúng n bạn không. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống người dẫn chương trình gọi tên theo danh sách: gọi đủ n bạn là dừng, không đứng chờ bạn thứ n + 1. Em thử chạy với 08:55, n = 3 và ba tên An, Binh, Chi xem có in ngay ba dòng lịch không?"
+ }
+]

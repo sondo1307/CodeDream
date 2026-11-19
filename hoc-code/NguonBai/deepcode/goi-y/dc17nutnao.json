@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 2 nút `PLAY 10 10 100 50` và `QUIT 200 10 100 50`, nhấn 2 lần `250 30` và `5 5`: kết quả đúng là đúng **2 dòng** `QUIT` rồi `KHONG CO`. Chương trình của em có in đúng một dòng cho mỗi cú nhấn không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là in `KHONG CO` **ngay khi một nút không trúng**, nên một cú nhấn in ra nhiều dòng: phải xét hết các nút rồi mới biết là không có. Chỗ thứ hai là kết quả của cú nhấn trước bị **dính sang cú nhấn sau** vì không đặt lại. Em cũng soát cạnh phải và dưới của nút là `x + w` và `y + h`. Em kiểm tra những chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em tìm chìa khoá trong 5 ngăn kéo. Mở ngăn đầu không thấy thì chưa được kết luận \"mất chìa khoá\", phải mở **hết** các ngăn mới nói được. Và mỗi lần tìm món mới, em lại bắt đầu với tâm thế \"chưa thấy\": `tim_thay = False`. Em xem chương trình của em chỉ kết luận `KHONG CO` sau khi xét xong mọi nút, và có đặt lại kết quả cho từng cú nhấn chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có **1 + k + 1 + m** dòng. Em đếm xem chương trình của em gọi `input()` bao nhiêu lần? Nếu em đọc thừa, ví dụ đọc m dòng nhấn bên trong vòng lặp duyệt k nút, máy sẽ đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **đặt `input()` sai vòng lặp**: dòng tọa độ nhấn phải được đọc ở vòng ngoài (mỗi cú nhấn một lần), không phải trong vòng duyệt các nút. Mỗi dòng nút cũng chỉ đọc một lần rồi tách ra tên và bốn số. Em xem lại mỗi `input()` của em nằm ở vòng nào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: thủ thư nhận phiếu mượn của một bạn, rồi mới dò khắp các kệ sách. Nếu với mỗi kệ thủ thư lại đòi thêm một phiếu mới thì sẽ đứng chờ mãi. Em thử để việc đọc tọa độ nhấn nằm **trước** vòng duyệt nút, rồi chạy lại ví dụ trong đề xem sao?"
+ }
+]

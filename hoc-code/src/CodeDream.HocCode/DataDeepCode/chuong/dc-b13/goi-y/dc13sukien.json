@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử N = `2` với hai dòng `KEYUP QUIT MOUSEMOTION` và `KEYDOWN`: kết quả đúng là `So khung hinh da chay: 1`, `So su kien da xu ly: 3`, `Game da dong`. Thử N = `2` với hai dòng `NONE`: phải ra 2 khung hình, 0 sự kiện, `Game van dang chay`. Chương trình của em có đúng cả hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ dễ sai. Một là gặp `QUIT`/`ESC` thì dừng **ngay**, bỏ sót các sự kiện còn lại của khung đó (đề bảo vẫn xử lý nốt). Hai là vẫn chạy tiếp **khung hình sau** khi running đã là False, hoặc ngược lại quên đếm khung có QUIT. Ba là đếm cả chữ `NONE` thành một sự kiện. Em soát lại thời điểm dừng và cách đếm nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới một ca trực: khi chuông báo hết giờ reo, em vẫn làm nốt các việc **đang có trong tay**, chỉ không nhận ca tiếp theo. Tức là chỉ **ghi nhớ** \"đã hết giờ\", rồi mới kiểm tra sau khi xong ca:\n```python\nhet_gio = True   # chỉ ghi nhớ, chưa dừng ngay\n```\nEm xem chương trình của em kiểm tra cờ running ở **cuối** khung hình hay giữa chừng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này có tối đa 1000 khung hình, chạy rất nhanh. Nếu bị quá thời gian, nhiều khả năng là vòng lặp **không dừng**. Em kiểm tra xem vòng lặp các khung hình có chắc chắn kết thúc khi đã chạy đủ N khung hoặc khi running là False không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng `while` của Game Loop: nếu em quên tăng biến đếm khung hình, hoặc điều kiện chỉ dựa vào running mà game không bao giờ có QUIT/ESC, vòng lặp sẽ chạy mãi hoặc đọc vượt quá N dòng. Một chỗ nữa là vòng `while` duyệt sự kiện mà quên tăng chỉ số. Em xem mỗi vòng `while` có biến nào thay đổi sau mỗi lượt không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như chơi trò chạy quanh sân 5 vòng: nếu em quên đếm vòng, em sẽ chạy mãi không biết lúc nào dừng! Mỗi vòng `while` cần một biến **thay đổi** sau mỗi lượt để điều kiện có lúc sai. Em thử chạy code với N = `2` và hai dòng `NONE` (không có QUIT), xem chương trình có in kết quả rồi dừng không?"
+ }
+]

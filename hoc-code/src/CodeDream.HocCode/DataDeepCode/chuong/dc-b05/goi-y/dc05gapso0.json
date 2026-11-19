@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với đầu vào chỉ có một dòng `0`: kết quả phải là `So khoan: 0` và `Tong: 0`. Thử thêm `3`, `-3`, `0`: phải ra `So khoan: 2` và `Tong: 0`. Chương trình của em có lỡ đếm luôn số 0 cuối cùng là một khoản không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **số 0 kết thúc**: nó không được tính vào số khoản, và chương trình không được biết trước có bao nhiêu dòng. Các khoản **chi là số âm** vẫn là một khoản, không được bỏ qua. Dòng in phải đúng từng ký tự `So khoan: ` và `Tong: `, có dấu hai chấm và dấu cách. Em kiểm tra lại ba điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em đếm số xe đi qua cổng, gặp xe màu đỏ thì nghỉ, xe đỏ không đếm. Cách làm là **xem trước rồi mới đếm**: nhìn xe mới, nếu là xe đỏ thì dừng, không phải thì đếm thêm 1. Nếu đếm xong rồi mới xem màu thì xe đỏ đã bị đếm nhầm. Em kiểm tra trong vòng lặp của em, việc so với 0 diễn ra trước hay sau việc cộng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Số dòng đầu vào thay đổi theo từng test, kết thúc bằng số `0`. Sau khi đọc được số 0, chương trình của em còn gọi `input()` nữa không? Vòng lặp của em có chắc dừng khi gặp 0 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vị trí `input()`: nếu chỉ đọc một lần **trước** vòng lặp mà quên đọc số mới **bên trong** vòng lặp, thì x không đổi và vòng `while` chạy mãi. Ngược lại, nếu điều kiện dừng không kiểm tra đúng số 0, chương trình sẽ đứng chờ dòng không có. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như thu tiền từng bạn trong hàng: thu xong một bạn phải gọi bạn tiếp theo lên, nếu cứ đứng thu mãi một bạn thì hàng không bao giờ hết. Em thử thêm `print(x)` tạm trong vòng lặp, chạy với `5`, `-2`, `0`, xem x có lần lượt đổi thành 5, -2 rồi dừng không?"
+ }
+]

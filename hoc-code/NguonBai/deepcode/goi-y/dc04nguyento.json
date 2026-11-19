@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `n` = 1: kết quả đúng là `NO`. Thử `n` = 2: kết quả đúng là `YES`. Thử thêm `n` = 9, phải là `NO`. Chương trình của em in đúng cả ba trường hợp chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ hay sai: trường hợp **`n` = 1** (không phải số nguyên tố), số bắt đầu của `range` (nếu thử chia cho 1 hoặc cho chính `n` thì số nào cũng chia hết), và lệnh `print` đặt **trong** vòng lặp nên in YES/NO nhiều lần. Đề chỉ cần một dòng, đúng chữ in hoa `YES` hoặc `NO`. Em kiểm tra ba chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Giống như kiểm tra cả lớp có ai đi muộn không: em chỉ kết luận \"không ai\" sau khi **xem hết** danh sách, còn gặp một bạn đi muộn là đủ kết luận \"có\". Ta dùng một biến ghi nhớ:\n```python\nco_ai_muon = False\nif ban_nay_muon: co_ai_muon = True\n```\nEm có đợi xét xong mới `print` kết luận không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** chứa `n`. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn một lần, máy sẽ đứng chờ mãi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là có `input()` nằm **trong vòng lặp**. Với `n` tối đa 100000, một vòng `for` thử chia từ 2 đến `n` vẫn chạy kịp; nhưng nếu em đặt vòng lặp **lồng trong** một vòng lặp khác thì số lần chạy sẽ nhân lên rất lớn. Em xem chương trình có `input()` hoặc vòng lặp lồng nào thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như tìm chìa khoá trong 100000 ngăn kéo: mở lần lượt từng ngăn thì vẫn xong, nhưng mỗi ngăn lại mở lại từ đầu tất cả các ngăn thì không bao giờ xong. Em thử chạy chương trình với `n` = 99991: kết quả `YES` có hiện ra ngay không?"
+ }
+]

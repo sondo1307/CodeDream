@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập **5** xem chương trình in đúng `00:05` chưa, rồi thử **3725**: kết quả đúng là `62:05` (đề chỉ có phút và giây, không đổi ra giờ). Thử thêm **5998**, kết quả đúng là `99:58`. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **đủ 2 chữ số**: phút hoặc giây nhỏ hơn 10 phải có số 0 đứng trước, như `07:05` chứ không phải `7:5`. Chỗ thứ hai là phép chia: dùng `/` sẽ ra số thực như 7.08, còn đề cần phần nguyên. Dữ liệu chấm có thể có n nhỏ nhất và lớn nhất theo đề. Em kiểm tra lại cả hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Số phòng khách sạn thường in đủ 3 chữ số: phòng 7 ghi là 007. Python có cách in số với độ rộng cố định và bù số 0 bên trái:\n```python\nphong = 7\nprint(f\"{phong:03d}\")   # in 007\n```\nEm thử nghĩ xem với phút và giây thì cần độ rộng bao nhiêu, rồi chạy lại với n = 425 xem có ra `07:05` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào chỉ có **một dòng** chứa một số n. Em đếm xem chương trình gọi `input()` mấy lần? Nếu gọi nhiều hơn một lần thì máy sẽ đứng chờ dòng không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là dùng vòng lặp `while` để trừ dần 60 giây cho tới khi hết: nếu điều kiện dừng viết sai hoặc quên cập nhật biến thì vòng lặp chạy mãi. Bài này chỉ cần phép chia lấy phần nguyên và phép chia lấy dư, không cần vòng lặp. Em xem lại chương trình có vòng lặp nào không cần thiết không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Muốn biết 425 viên kẹo chia đủ bao nhiêu túi 60 viên, em không cần bốc từng túi ra đếm mà làm một phép tính là xong, còn dư bao nhiêu thì cũng có phép tính cho ngay. Em thử bỏ vòng lặp, thay bằng hai phép tính đó, rồi chạy với 425 xem có in ngay `07:05` không?"
+ }
+]

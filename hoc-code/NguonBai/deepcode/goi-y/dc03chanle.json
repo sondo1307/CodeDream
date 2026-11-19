@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n = 0` nhé: số 0 chia hết cho 2 nên kết quả đúng là `Chan`. Thử thêm `n = 7` (phải ra `Le`) và `n = 58` (phải ra `Chan`). Chương trình của em có in đúng cả ba không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: **chữ in ra** phải đúng y hệt `Chan` và `Le` (không dấu, chữ cái đầu viết hoa, không thêm chữ nào), và **cách kiểm tra chẵn**. Số chẵn là số chia cho 2 **dư 0**, chứ không phải thương bằng 0 hay kết quả chia bằng một số nào đó. Em xem lại phép toán em dùng để kiểm tra đã đúng là phép lấy dư chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép `%` cho ta **số dư**. Ví dụ bài khác: chia 10 cái kẹo cho 4 bạn, mỗi bạn được 2 cái và còn dư 2 cái, trong Python `10 % 4` cho ra `2`. Nếu số dư bằng 0 nghĩa là chia vừa hết. Em thử tính `7 % 2` và `24 % 2` bằng tay rồi so với điều kiện trong bài của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **một dòng** chứa số `n`. Em đếm xem chương trình của em gọi `input()` mấy lần? Nếu nhiều hơn một lần, máy sẽ đứng chờ dòng tiếp theo mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em đọc `input()` thêm một lần nữa trong nhánh `if` hoặc `else`, hay đọc một lần để in thử rồi lại đọc lần nữa để tính. Đề chỉ có một số duy nhất. Em đã đọc `n` **một lần duy nhất ở đầu** rồi dùng lại biến đó chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như bạn Minh chỉ giơ một con số ra, nếu em đợi bạn giơ thêm số thứ hai thì sẽ đợi mãi. Quy tắc nhỏ: **số lần gọi `input()` bằng số dòng đề cho**. Em đếm lại số lần gọi `input()` trong bài và bỏ lần thừa nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `rac but rac` và x là `rac`: kết quả phải là `but`. Em thử thêm `rac rac rac` với x là `rac`: phải in `Rong`. Chương trình của em có bỏ hết **mọi** đồ vật tên x, kể cả khi chúng đứng liền nhau không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **chỉ bỏ được một lần**: có cách xoá chỉ bỏ phần tử khớp **đầu tiên**, và nếu vừa duyệt vừa xoá trên cùng một danh sách thì có thể **bỏ sót** phần tử đứng ngay sau. Ngoài ra, phải so **cả tên** (đồ vật `racrac` không phải `rac`), và khi không còn gì phải in đúng chữ `Rong`. Em kiểm tra lại từng ý này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: danh sách `a = [1, 2, 1]`, gọi `a.remove(1)` chỉ cho `[2, 1]`, số 1 thứ hai vẫn còn. Giống như nhặt rác trên bàn: nhặt một mẩu rồi dừng thì bàn chưa sạch, còn vừa nhặt vừa dịch các món lại gần thì dễ bỏ qua món kế bên. Em thử chạy chương trình với `rac rac but` và x là `rac` xem có còn sót `rac` nào không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có đúng **2 dòng** đầu vào: danh sách đồ vật và tên x. Em đếm thử: chương trình của em gọi `input()` mấy lần? Ngoài ra, nếu em dùng `while` để xoá, vòng lặp có chắc dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **vòng `while` dùng chỉ số**: khi phần tử đang xét **không phải** x mà em quên tăng chỉ số, vòng lặp sẽ xét mãi một chỗ. Hoặc điều kiện dừng không bao giờ sai (ví dụ cứ lặp trong khi danh sách còn phần tử nhưng không bớt đi gì). Em kiểm tra xem mỗi vòng lặp có tiến thêm một bước không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ đời thường: em đi dọc dãy ghế nhặt rác, gặp ghế sạch mà **không bước sang ghế tiếp theo** thì sẽ đứng ở đó mãi. Em thử thêm một dòng `print` in chỉ số và danh sách trong mỗi vòng lặp, chạy với `but giay` và x là `rac` để xem nó có tiến lên không nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử ba bộ này nhé: `6`, `/`, `2` phải in `3.0` (không phải `3`); `5`, `-`, `0` phải in `5` (b bằng 0 nhưng không phải phép chia thì vẫn tính bình thường); `9`, `&`, `0` phải in `Phep toan khong hop le`. Chương trình của em có in đúng cả ba không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **phép chia và trường hợp b bằng 0**. Phép `/` phải là chia thường nên luôn ra số thực như `3.0`, `3.5`, không được làm tròn hay đổi sang số nguyên. Còn \"Khong the chia cho 0\" chỉ in khi phép toán là `/` và b bằng 0; với `+`, `-`, `*` hay một ký tự lạ thì b bằng 0 không được in câu này. Em soát lại thứ tự các nhánh nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Có những câu hỏi chỉ đặt ra **bên trong** một trường hợp. Ví dụ bài khác: \"Nếu đi bơi thì hỏi tiếp: có mang kính chưa?\"; đi xem phim thì không cần hỏi kính. Trong code, ta đặt một `if` nhỏ bên trong nhánh của `if` lớn, thụt lề vào thêm một bậc. Em thử xem kiểm tra b bằng 0 của em đang nằm ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **ba dòng**: số `a`, ký tự phép toán, số `b`. Em đếm xem chương trình gọi `input()` mấy lần? Nhiều hơn 3 lần thì máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em gọi `input()` lại bên trong từng nhánh, ví dụ đọc `b` riêng trong nhánh `/` hoặc đọc lại phép toán để so sánh. Đề chỉ cho đúng ba dòng theo thứ tự a, phép toán, b. Em đã đọc cả ba **một lần ở đầu** rồi chỉ dùng lại các biến đó chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như máy tính bỏ túi: em bấm số, bấm dấu, bấm số rồi chờ kết quả; nếu máy lại đợi em bấm thêm số thứ ba thì em sẽ chẳng bao giờ thấy kết quả. Em đếm số lần gọi `input()` trong bài, chỉ giữ đúng 3 lần ở đầu chương trình nhé?"
+ }
+]

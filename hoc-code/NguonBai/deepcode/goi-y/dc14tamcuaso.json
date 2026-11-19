@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với cửa sổ có kích thước **lẻ** nhé: `W = 799`, `H = 601` thì kết quả đúng là `399 300`. Chương trình của em có in ra đúng hai số nguyên này không, hay lại ra số có phần `.5`?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **phép chia đôi**. Đề yêu cầu lấy **phần nguyên**, nên kết quả phải là số nguyên như `399`, không phải `399.5`; với `W = 800` cũng phải in `400` chứ không phải `400.0`. Ngoài ra hai số phải nằm **trên cùng một dòng**, cách nhau một dấu cách. Em xem lại phép chia mình dùng và cách in đã đúng hai ý này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Trong Python, `/` luôn cho số thực còn `//` lấy phần nguyên. Ví dụ chia 7 cái kẹo cho 2 bạn: mỗi bạn được 3 cái nguyên vẹn, không ai nhận 3.5 cái. Thử `print(7 / 2)` và `print(7 // 2)` để thấy khác nhau. Em đoán xem bài của em cần phép chia nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **hai dòng**, mỗi dòng một số. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 2 lần thì máy sẽ đứng chờ một dòng không bao giờ tới. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em gọi `input()` thêm một lần nữa, ví dụ để đọc lại `W` khi tính tâm, hoặc trong lệnh `print`. Mỗi `input()` thừa là một lần máy đợi dòng không có. Em đã đọc `W` và `H` **một lần ở đầu** rồi chỉ dùng lại hai biến đó chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô giáo chỉ đọc hai con số cho cả lớp chép; nếu em cứ ngồi chờ con số thứ ba thì bài không bao giờ xong. Quy tắc: **số lần gọi `input()` bằng số dòng đề cho**. Em đếm lại và để chương trình chỉ có đúng 2 lần gọi `input()` nhé?"
+ }
+]

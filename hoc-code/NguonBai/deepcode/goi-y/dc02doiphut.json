@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n = 180`: kết quả đúng là `3 gio 0 phut`. Thử `n = 30`: phải in `0 gio 30 phut`. Chương trình của em có in ra số giờ là **số nguyên** như vậy không, hay lại ra số có dấu chấm?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ hay sai. Một là dùng phép chia `/` cho số giờ: nó cho kết quả số thực như `2.25` chứ không phải `2`. Hai là **định dạng in**: phải đúng từng chữ `gio`, `phut` (không dấu, chữ thường), mỗi phần cách nhau một dấu cách. Em so lại số giờ và từng chữ em in với ví dụ `2 gio 15 phut` xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Phép **chia lấy nguyên** `//` cho biết chia được bao nhiêu phần trọn vẹn, còn **chia lấy dư** `%` cho biết còn thừa bao nhiêu. Ví dụ có 250 viên bi, mỗi túi đựng 60 viên:\n```python\nprint(250 // 60, 250 % 60)   # 4 10\n```\nTức là đủ 4 túi và còn thừa 10 viên. Em thử nghĩ: một giờ có 60 phút, vậy số giờ và số phút còn lại ứng với phép nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc một số rồi tính vài phép, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu. Đề chỉ cho đúng 1 dòng; em đếm xem code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề chỉ cho **một số `n`** trên một dòng. Chỗ đáng nghi nhất là có lệnh `input()` thứ hai, ví dụ đọc riêng số giờ và số phút, hoặc gọi `input()` lại ngay trong lệnh `print`, khiến chương trình đứng chờ một dòng không có. Em xem code chỉ có đúng một lệnh `input()` chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 quyển truyện, nhưng em lại đứng đợi quyển thứ 3 — em sẽ đợi mãi! Mỗi lần gọi `input()`, máy tính đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu ví dụ của đề, xem chương trình có in kết quả và kết thúc ngay không?"
+ }
+]

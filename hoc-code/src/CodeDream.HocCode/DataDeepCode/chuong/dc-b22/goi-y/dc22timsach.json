@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 3 cuốn **Hoc Python**, **Toan lop 6**, **Python cho em** với từ khóa **pYtHoN**: kết quả đúng là hai dòng Hoc Python và Python cho em, viết hoa đúng như ban đầu. Chương trình của em có in tên sách bị đổi thành chữ thường không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **không phân biệt hoa thường ở cả hai phía**: phải đưa cả tên sách lẫn từ khóa về cùng một kiểu chữ khi so, nhưng khi in vẫn dùng tên gốc. Chỗ thứ hai là từ khóa có thể chứa dấu cách như \"nang cao\", nên phải lấy nguyên cả dòng. Cuối cùng, Khong tim thay chỉ in **một lần** khi không có cuốn nào khớp. Em kiểm tra ba chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tra danh bạ điện thoại: em gõ \"nam\" vẫn ra \"Hoang NAM\", nhưng danh bạ vẫn hiện tên đúng như lúc lưu. Ví dụ với một tên khác:\n```python\nten = \"Hoang NAM\"\nprint(\"nam\" in ten.lower(), ten)   # in True Hoang NAM\n```\nEm thử xem chương trình của em có giữ được tên gốc khi in không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **n + 2 dòng**: dòng n, n dòng tên sách, rồi một dòng từ khóa. Em đếm xem chương trình gọi `input()` tổng cộng bao nhiêu lần? Nếu đọc thừa một dòng thì máy sẽ đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng lặp đọc tên sách chạy nhiều hơn n lần, ví dụ đọc thêm dòng từ khóa trong vòng lặp rồi lại gọi `input()` cho từ khóa lần nữa. Nếu em dùng `while`, kiểm tra biến đếm có tăng sau mỗi lần đọc không. Em xem lại vòng lặp đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống thủ thư nhận một chồng 4 cuốn sách và một tờ giấy ghi từ khóa: đếm đủ 4 cuốn thì dừng, tờ cuối là từ khóa, không chờ thêm cuốn thứ 5. Em thử chạy ví dụ 2 cuốn Doraemon tap 1, Conan tap 5 với từ khóa harry xem có in ngay Khong tim thay không?"
+ }
+]

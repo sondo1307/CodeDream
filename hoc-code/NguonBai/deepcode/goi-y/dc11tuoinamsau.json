@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập **9.0** và **3e2**: cả hai đều không phải số nguyên nên kết quả đúng là Du lieu khong hop le. Thử thêm 0, kết quả đúng là Nam sau ban 1 tuoi. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **cách kiểm tra chuỗi có phải số nguyên**: nếu đổi bằng `float` thì 9.0 hay 12.5 sẽ bị coi là hợp lệ, trong khi đề chỉ nhận số nguyên. Chỗ thứ hai là câu in: phải đúng từng chữ Nam sau ban ... tuoi, in **t+1** chứ không phải t, cách đều một dấu cách. Em kiểm tra cả hai chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Giống máy bán nước chỉ nhận **đồng xu thật**: bỏ xu giả vào thì máy nhả ra và báo lỗi, chứ không hỏng. Trong Python, `int(\"abc\")` báo **ValueError**; đặt phép đổi trong `try`, còn `except ValueError:` lo việc báo lỗi, ví dụ `try: x = int(\"abc\")` rồi `except ValueError: print(\"sai\")`. Em xem phép đổi sang số của em đã nằm trong `try` và bắt đúng lỗi chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** đầu vào; nếu gọi `input()` nhiều hơn một lần, máy sẽ đứng chờ dòng không có. Em đếm xem chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là gọi `input()` **hai lần**, ví dụ một lần trong `try` và thêm một lần trong `except`, hoặc dùng vòng lặp bắt nhập lại cho đến khi đúng. Bài này chỉ đọc một lần rồi in một dòng là xong. Em xem lại các lần gọi `input()` nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống người bán vé hỏi tuổi em **một lần**, nghe xong là trả lời ngay; nếu cứ đứng chờ em nói lại thì hàng sẽ tắc mãi. Em thử để chương trình chỉ có đúng một `input()`, chạy với muoi xem có in ngay Du lieu khong hop le không?"
+ }
+]

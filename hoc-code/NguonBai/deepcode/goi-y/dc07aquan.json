@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `10 10 9`: kết quả đúng là `9` (hai đội 10 đều là quán quân). Em thử thêm `5 5` và `5`: cả hai đều phải in `Khong co`. Còn `0 0 100` thì phải in `0`. Chương trình của em có ra đúng cả bốn trường hợp này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **điểm quán quân bị trùng**: nếu chỉ sắp xếp rồi lấy phần tử thứ hai, em có thể lấy lại chính điểm quán quân. Chỗ thứ hai là **trường hợp không có á quân**: đừng dùng một giá trị như `0` để đánh dấu \"chưa có\", vì điểm á quân có thể đúng bằng 0. Và phải in đúng chữ `Khong co`. Em kiểm tra lại các ý này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: thi chạy, hai bạn cùng về nhất 10 giây, bạn về 11 giây mới là **hạng nhì**, chứ không phải bạn thứ hai trong danh sách về nhất. Nghĩa là phải tìm mức lớn nhất trong các mức **nhỏ hơn hẳn** mức cao nhất. Em thử áp dụng ý này cho dữ liệu `10 10 9` xem em ra mấy?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** đầu vào chứa điểm của tất cả các đội. Em đếm thử: chương trình của em gọi `input()` mấy lần? Nếu nhiều hơn 1, chương trình sẽ đứng chờ mãi. Ngoài ra, vòng lặp của em có chắc dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **vòng `while` bỏ điểm quán quân**: nếu trong thân vòng lặp em không thật sự **bớt đi một điểm quán quân** khỏi danh sách (ví dụ chỉ đếm, hoặc xoá nhầm một giá trị khác), thì điều kiện \"danh sách còn điểm cao nhất\" sẽ đúng mãi. Em kiểm tra xem sau mỗi vòng, danh sách có ngắn đi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ đời thường: em cất hết các huy chương vàng vào hộp, mỗi lần lấy ra **một chiếc vàng**, hết vàng thì dừng; nếu em không cất chiếc nào ra, hộp không bao giờ hết vàng. Em thử chạy chương trình với `7 7 7 7` và xem nó có dừng và in `Khong co` không nhé?"
+ }
+]

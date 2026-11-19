@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử đầu vào 4 dòng `Ban ? oi`, `Hoi gi?`, `bye nhe`, `bYe`. Kết quả đúng là `So cau: 3` và `So cau hoi: 1`: chỉ `Hoi gi?` là câu hỏi, còn `bye nhe` vẫn là một câu bình thường. Chương trình của em in đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ dễ sai nhất: dừng khi gặp \"bye\" phải **không phân biệt hoa thường** (`BYE`, `Bye` đều dừng) và chỉ khi cả dòng đúng là bye; câu hỏi là câu **kết thúc** bằng `?`, không phải chỉ cần có `?` ở giữa; và dòng `bye` không được đếm. Em cũng soát chữ in ra: `So cau: ` và `So cau hoi: ` phải đúng từng ký tự. Em đang kiểm tra dấu `?` ở đâu trong câu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: thủ thư đếm sách trả về cho đến khi gặp tấm thẻ \"HET\". Tấm thẻ đó chỉ để báo dừng, không phải một cuốn sách, nên không được cộng vào. Nếu thẻ viết \"het\" hay \"Het\" thì vẫn là thẻ dừng. Em thử nghĩ: chương trình của em kiểm tra dòng dừng **trước** hay **sau** khi cộng đếm?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có nhiều dòng và dừng ở dòng `bye`. Em kiểm tra xem `input()` có nằm **bên trong** vòng lặp không, để mỗi vòng đọc một dòng mới? Nếu chỉ đọc một lần trước vòng lặp, chương trình sẽ xét mãi một câu. Em thử chạy với hai dòng `Xin chao bot` và `bye` xem có dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng lặp `while`: biến dùng để kiểm tra điều kiện dừng phải được **gán lại** bằng dòng vừa đọc ở mỗi vòng. Nếu em đọc câu đầu trước vòng lặp mà quên đọc tiếp bên trong, điều kiện \"chưa gặp bye\" luôn đúng và vòng lặp chạy không dừng. Em xem biến đó có thay đổi sau mỗi vòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em hỏi bạn \"Hết chưa?\" nhưng cứ nhìn mãi tờ giấy đầu tiên thay vì lật sang tờ tiếp theo, thế là chẳng bao giờ thấy chữ \"bye\". Em thử thêm lệnh `print` in câu vừa đọc trong mỗi vòng, rồi chạy với vài dòng để xem câu có đổi không?"
+ }
+]

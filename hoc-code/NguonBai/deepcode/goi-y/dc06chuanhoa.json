@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập dòng `  Toi   HOC  ` (có dấu cách ở hai đầu và giữa các từ). Kết quả đúng là `toi   hoc`: hai đầu sạch dấu cách, mọi chữ đều thường, còn dấu cách **ở giữa** vẫn giữ nguyên. Chương trình của em in ra đúng như vậy chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là các lệnh xử lý chuỗi (cắt khoảng trắng, đổi kiểu chữ) **không tự sửa** biến cũ mà tạo ra một chuỗi mới. Nếu em gọi chúng nhưng không lưu lại hoặc không in chính kết quả mới, chương trình vẫn in câu gốc. Em cũng kiểm tra xem mình có lỡ đổi sang chữ hoa, hoặc chỉ đổi chữ cái đầu, thay vì đổi **toàn bộ** thành chữ thường không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em đưa bức ảnh cho tiệm in để in thêm một bản màu. Tiệm trả em **bản mới**, còn bức ảnh gốc vẫn y nguyên. Nếu em đem bức gốc đi khoe thì chẳng ai thấy màu cả! Chuỗi trong Python cũng vậy:\n```python\nten = \"minh\"\nten_moi = ten.upper()\n```\nSau hai dòng này, `ten` vẫn là `minh`. Em xem lệnh `print` của em đang in bản nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **1 dòng** đầu vào. Em đếm xem chương trình của em gọi `input()` mấy lần? Nếu nhiều hơn 1, chương trình sẽ đứng chờ dòng thứ hai không bao giờ tới. Em thử chạy với dòng `  Xin CHAO  ` xem có in kết quả ngay không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bài này chỉ cần đọc một dòng rồi xử lý một lần, không cần vòng lặp. Nếu em có dùng vòng lặp `while` (ví dụ để tự bỏ từng dấu cách ở đầu câu), chỗ đáng nghi là biến dùng trong điều kiện dừng không hề thay đổi sau mỗi vòng, nên vòng lặp chạy mãi. Em kiểm tra lại điều kiện đó nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đứng xếp hàng mua kem mà người bán không bao giờ gọi người tiếp theo: hàng chẳng ngắn đi, em đợi mãi. Vòng lặp cũng phải làm \"hàng ngắn đi\" sau mỗi lần chạy. Em thử bỏ vòng lặp, chỉ dùng một lần `input()` và một lần `print` rồi chạy lại xem sao?"
+ }
+]

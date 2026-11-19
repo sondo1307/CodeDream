@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dữ liệu `3` rồi dòng `10 11 11`. Kết quả đúng là `10.7`. Thử thêm `1` rồi `7`, đúng phải in `7.0` chứ không phải `7`. Chương trình của em có ra đúng cả hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **cách in kết quả**: đề yêu cầu luôn có **đúng 1 chữ số thập phân**. Nếu em dùng phép chia lấy nguyên `//`, hoặc làm tròn về số nguyên, hoặc in thẳng kết quả phép chia thì có thể ra `10`, `11` hay `10.666666666666666`. Em kiểm tra xem em đã chia thường rồi định dạng đúng 1 chữ số sau dấu chấm chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: 25000 đồng chia đều cho 3 người, máy tính ra `8333.333333333334`, nhưng ta muốn in gọn `8333.3`. Trong Python, `x = 25000 / 3` rồi `print(f\"{x:.1f}\")` sẽ in `8333.3`; còn nếu `x = 6 / 2` thì vẫn in `3.0`. Em áp dụng cách in này cho nhiệt độ trung bình của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có đúng **hai dòng**: dòng 1 là n, dòng 2 chứa cả n nhiệt độ. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 2 lần, máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em dùng vòng lặp gọi `input()` n lần để đọc từng nhiệt độ, trong khi cả n số nằm chung **một dòng**, cách nhau bởi dấu cách. Lần gọi thứ hai trở đi sẽ không còn dòng nào để đọc. Em xem lại chỗ đọc dòng thứ hai nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô giáo đọc một lần cả dãy điểm \"7 8 9\" cho em chép, em không cần chờ cô đọc ba lần. Đọc một dòng rồi tách theo dấu cách là đủ có cả danh sách số. Em thử chạy với `3` rồi `10 11 11` xem chương trình có in `10.7` ngay không?"
+ }
+]

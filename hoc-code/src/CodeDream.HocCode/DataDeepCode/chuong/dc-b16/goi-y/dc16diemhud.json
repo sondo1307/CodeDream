@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử điểm **0** và mạng **9**: kết quả đúng là DIEM: 00000 | MANG: 9. Thử thêm 7 và 1: phải ra DIEM: 00007 | MANG: 1. Chương trình của em in đúng từng ký tự như vậy chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **điểm số luôn đủ 5 chữ số**: điểm nhỏ như 0, 7, 42 phải thêm số 0 bên trái, còn 99999 thì giữ nguyên. Dữ liệu chấm có cả những điểm rất nhỏ và rất lớn. Ngoài ra dòng in phải khớp từng ký tự: chữ hoa DIEM và MANG, dấu hai chấm, dấu cách hai bên dấu |. Em so lại dòng in của em với ví dụ trong đề nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Đồng hồ điện tử luôn hiện 07:05 chứ không hiện 7:5, để các chữ số không bị nhảy chỗ. Trong Python, f-string có thể chèn số và yêu cầu đệm số 0 cho đủ độ rộng, ví dụ:\n```python\nphut = 5\nprint(f\"{phut:02d}\")   # in 05\n```\nEm thử áp dụng ý đệm số 0 cho đủ **5** chữ số rồi chạy với điểm 120 xem có ra 00120 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có đúng **2 dòng**: điểm và số mạng. Nếu chương trình gọi `input()` nhiều hơn 2 lần thì máy sẽ đứng chờ dòng không có. Em đếm xem chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc thừa dòng, ví dụ gọi `input()` thêm một lần để thử hoặc đọc lại điểm số. Bài này không cần vòng lặp nào; nếu em có viết vòng lặp `while` thì kiểm tra xem nó có chắc dừng không. Em xem lại từng dòng có `input()` nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống điền phiếu chỉ có 2 ô: điền xong 2 ô là nộp, không ngồi chờ ô thứ ba. Em thử chạy chương trình, gõ 120 rồi 3, xem nó có in ngay DIEM: 00120 | MANG: 3 mà không đợi thêm gì không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử hai khung nằm xa nhau theo cả hai chiều: `0 0 10 10` và `20 20 5 5`. Kết quả đúng là `0`. Thử thêm `0 0 10 10` với `5 20 10 10` (cũng là `0`) và hình chữ thập `0 0 100 10` với `40 -50 10 200` (đúng là `100`). Bài của em có ra đúng cả ba không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là khi hai khung **không giao nhau**, phần chồng theo một chiều có thể ra **số âm**. Nếu cả hai chiều đều âm thì nhân lại thành số dương, chương trình in ra một diện tích sai thay vì 0. Nếu chỉ một chiều âm thì in ra số âm. Em kiểm tra xem trước khi nhân, em đã xử lý trường hợp chiều rộng hoặc chiều cao phần chung không dương chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: An rảnh từ 8 đến 10 giờ, Bình rảnh từ 13 đến 15 giờ. Thời gian rảnh chung = giờ kết thúc sớm hơn trừ giờ bắt đầu muộn hơn = 10 - 13 = -3. Số âm nghĩa là **không có giờ chung nào**, nên phải tính là 0 giờ. Trong Python, `max(0, 10 - 13)` cho ra `0`. Em áp dụng ý này cho cả chiều ngang và chiều dọc của phần giao nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **hai dòng**, mỗi dòng bốn số. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 2 lần, máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em đọc từng số bằng một `input()` riêng, trong khi bốn số của mỗi khung nằm chung **một dòng**. Nếu em đếm từng điểm ảnh chung bằng vòng lặp, khung có thể rộng tới 10000 nên rất chậm, chỉ cần tính bằng vài phép trừ. Em xem lại chỗ đọc dữ liệu và cách tính nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như muốn biết sân hình chữ nhật rộng bao nhiêu, em không cần đếm từng viên gạch, chỉ cần lấy dài nhân rộng. Diện tích phần giao cũng vậy: tìm chiều rộng và chiều cao phần chung rồi nhân. Em thử bỏ vòng lặp đếm (nếu có) và chạy lại với `0 0 10 10` và `5 5 10 10` xem có ra `25` ngay không?"
+ }
+]

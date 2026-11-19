@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử ba thông điệp: `  FIX  ` (có dấu cách hai đầu) phải ra `VO NGHIA`; `Them nut B` (đúng 10 ký tự) phải ra `TOT`; `2 sua loi nhap diem` phải ra `CHUA VIET HOA`. Chương trình của em in gì cho từng cái?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ tự kiểm tra** và **biên độ dài**: phải xét lần lượt vô nghĩa, quá ngắn, quá dài, chưa viết hoa, và độ dài 10 hay 50 vẫn hợp lệ. Cũng đáng nghi: quên bỏ khoảng trắng hai đầu, so từ vô nghĩa có phân biệt hoa thường, hoặc coi `Fixed loi nhap diem` là vô nghĩa chỉ vì chứa chữ fix. Em kiểm tra lại từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Bảo vệ kiểm tra vé theo thứ tự: chưa có vé thì báo ngay, không xét tiếp ghế ngồi. Và \"cấm đúng tên Nam\" khác với \"cấm tên có chữ Nam\": bạn Nam Anh vẫn được vào. Thử trong Python:\n```python\nprint(\"fix\" == \"fixed\", \"fix\" in \"fixed\")   # in False True\n```\nEm xem mình đang dùng kiểu so sánh nào cho từ vô nghĩa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào chỉ có **một dòng** là thông điệp commit. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn một lần, máy sẽ đứng chờ dòng không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là dùng `while` để bỏ dấu cách hai đầu hoặc duyệt từng ký tự mà quên tăng chỉ số, hay điều kiện dừng không bao giờ đúng khi chuỗi toàn dấu cách. Python đã có sẵn cách bỏ khoảng trắng hai đầu chỉ trong một lệnh. Em xem lại các vòng lặp của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống bóc vỏ cam: em bóc một lần là xong, không cần đứng bóc mãi khi đã hết vỏ. Em thử thay vòng lặp bỏ dấu cách bằng `strip()`, rồi chạy với `   Them nut dang nhap   ` xem có in ngay `TOT` không?"
+ }
+]

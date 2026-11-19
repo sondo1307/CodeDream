@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử các bộ này nhé: `2`, `2`, `4` là `Khong phai tam giac` (tổng hai cạnh bằng chứ không lớn hơn); `10`, `6`, `8` là `Tam giac vuong` (cạnh dài nhất đứng đầu); `0`, `4`, `4` là `Khong phai tam giac` (có cạnh bằng 0). Chương trình của em có ra đúng cả ba không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ dễ sai: **thứ tự ưu tiên** các nhánh phải đúng như đề (không phải tam giác → đều → cân → vuông → thường); điều kiện tam giác là tổng hai cạnh **lớn hơn hẳn** cạnh còn lại, nên bằng nhau vẫn là không phải; và cạnh vuông có thể là **bất kỳ** cạnh nào trong ba cạnh, không chỉ c. Em soát lại từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi nhiều quy tắc cùng đúng một lúc, thứ tự xét quyết định kết quả. Ví dụ bài khác: cửa hàng ghi \"khách có thẻ VIP giảm 20%, khách mua trên 500 nghìn giảm 10%\" và chỉ áp dụng một mức. Khách VIP mua 600 nghìn hợp cả hai, nhưng xét VIP trước nên được 20%. Chuỗi `if`/`elif` dừng ở nhánh đúng đầu tiên. Em thử bộ `3`, `3`, `3` xem nó dừng ở nhánh nào trong bài em?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **ba dòng**, mỗi dòng một số a, b, c. Em đếm xem chương trình gọi `input()` mấy lần? Nhiều hơn 3 lần thì máy sẽ đứng chờ dòng không có. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em gọi `input()` lại trong một nhánh `if`/`elif`, ví dụ đọc lại các cạnh khi kiểm tra tam giác vuông. Mỗi lần gọi `input()` thừa là một lần máy đứng đợi. Em đã đọc `a`, `b`, `c` **một lần ở đầu** rồi dùng lại các biến cho mọi phép kiểm tra chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô giáo chỉ đọc ba độ dài, nếu em cứ chờ cô đọc số thứ tư thì sẽ chờ mãi. Quy tắc: **số lần gọi `input()` bằng số dòng đề cho**. Em đếm lại và đảm bảo chương trình chỉ có đúng 3 lần gọi `input()` ở đầu nhé?"
+ }
+]

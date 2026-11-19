@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `a` = 1, `b` = 2: kết quả đúng là `2` (số 1 không phải số nguyên tố). Thử `a` = 8, `b` = 10: phải là `Khong co`. Thử `a` = `b` = 97: phải là `97`. Chương trình của em đúng cả ba lần chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có bốn chỗ hay sai: số **1** bị coi là nguyên tố; xét thiếu số `b` ở cuối đoạn; hàm trả về `True` ngay khi gặp **một** số không chia hết (nên 9 bị nhận là nguyên tố); và in `Khong co` sai chỗ (in nhiều lần, hoặc in cả khi đã có số). Em kiểm tra từng chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: kiểm tra một rổ trứng có quả nào vỡ không. Thấy một quả vỡ là kết luận ngay được \"có\". Nhưng muốn nói \"không có quả nào vỡ\" thì phải **xem hết** cả rổ:\n```python\nfor qua in ro:\n    if qua == \"vo\": return True\n```\nVậy câu `return` kết luận ngược lại nên đặt ở đâu? Em xem hàm của em đặt nó ở đâu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **hai dòng**: dòng 1 là `a`, dòng 2 là `b`. Em đếm xem chương trình gọi `input()` mấy lần? Em cũng kiểm tra: vòng lặp trong hàm `la_nguyen_to` có chắc chắn dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng `while` trong hàm `la_nguyen_to` **quên tăng** số chia, nên cứ thử mãi một số. Cũng đáng nghi nếu có `input()` nằm trong hàm hoặc trong vòng lặp. Với `b` tối đa 2000, thử chia lần lượt vẫn rất nhanh, nên chậm gần như chắc là do lặp không dừng hoặc đứng chờ. Em xem lại hai chỗ này chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em đếm bậc cầu thang mà chân không bước lên: em đếm mãi bậc thứ nhất và không bao giờ lên tới nơi. Em thử chạy với `a` = 1, `b` = 2000: kết quả có hiện ra ngay không?"
+ }
+]

@@ -86,6 +86,411 @@
   "noiDung": "**EOFError** nghĩa là chương trình đọc đầu vào nhiều lần hơn số dòng có sẵn. Em đếm xem chương trình gọi `input()` mấy lần, còn đề bài cho mấy dòng đầu vào?"
  },
  {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "invalid literal for int()",
+  "noiDung": "Máy báo **invalid literal for int()** nghĩa là `int()` nhận một đoạn chữ không phải số nguyên, ví dụ `3.5`, `abc`, chuỗi rỗng, hoặc cả dòng `3 4` có dấu cách. Em xem dòng đầu vào mà em đổi sang số có đúng **chỉ một số nguyên** không?"
+ },
+ {
+  "loai": "RE",
+  "bac": 2,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "invalid literal for int()",
+  "noiDung": "Chỗ hay gặp nhất: một dòng có **nhiều số cách nhau bởi dấu cách** mà em đổi cả dòng bằng `int()`, hoặc số có phần thập phân. Em in thử đoạn chữ ngay trước khi đổi để xem nó là gì. Nếu dòng có nhiều số thì em cần **tách** chúng ra trước, đúng không?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "could not convert string to float",
+  "noiDung": "Máy báo **could not convert string to float** nghĩa là `float()` nhận một đoạn chữ không phải số, ví dụ chữ cái, chuỗi rỗng, cả dòng có nhiều số, hoặc số viết bằng **dấu phẩy** như `1,5` (Python dùng dấu chấm: `1.5`). Em in thử đoạn chữ đó ra xem nó là gì nhé?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "values to unpack",
+  "noiDung": "Máy báo **values to unpack** nghĩa là số biến bên trái dấu `=` không bằng số giá trị bên phải. Câu báo lỗi ghi rõ: `expected 2` là em có 2 biến, `got 3` là có 3 giá trị. Em đọc hai con số đó rồi so với dòng đầu vào trong đề xem dòng đó thật sự có mấy giá trị nhé?"
+ },
+ {
+  "loai": "RE",
+  "bac": 2,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "values to unpack",
+  "noiDung": "Em đọc kỹ phần **Đầu vào** của đề: các số nằm trên **một dòng** hay **mỗi số một dòng**? Nếu mỗi dòng chỉ có một số mà em tách một dòng ra hai biến thì sẽ thiếu. Em đối chiếu từng lần gọi `input()` với từng dòng của ví dụ trong đề nhé?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "cannot unpack non-iterable",
+  "noiDung": "Máy báo **cannot unpack** nghĩa là em gán cho nhiều biến (ví dụ `a, b = ...`) nhưng bên phải chỉ có **một giá trị**, như một số duy nhất. Muốn lấy nhiều số từ một dòng thì em cần **tách** dòng đó ra trước khi đổi sang số. Em xem bên phải dấu `=` đang ra mấy giá trị?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "ZeroDivisionError",
+  "noiDung": "Máy báo **ZeroDivisionError** nghĩa là chương trình đã **chia cho 0** (bằng `/`, `//` hoặc `%`). Em xem phép chia ở dòng máy chỉ ra: số chia có thể bằng 0 với dữ liệu nào? Đề có nói trường hợp đó phải làm gì không?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "cannot access local variable",
+  "noiDung": "Máy báo **cannot access local variable** nghĩa là trong một hàm, em dùng một biến **trước khi** gán cho nó, vì Python coi biến được gán trong hàm là biến **riêng của hàm**. Ví dụ `tong += 1` trong hàm mà trong hàm chưa có `tong = 0`. Em xem biến đó nên được tạo ở đâu, hay nên truyền vào hàm rồi `return` lại?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "NameError",
+  "noiDung": "Máy báo **NameError** nghĩa là em dùng một tên mà Python chưa biết. Em kiểm tra tên ở dòng máy chỉ ra: viết có **đúng chính tả** và **đúng chữ hoa, chữ thường** không? Biến đó đã được gán giá trị **trước** dòng này chưa? Nếu đó là chữ cần in ra thì em có quên dấu nháy `\"` không?"
+ },
+ {
+  "loai": "RE",
+  "bac": 2,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "NameError",
+  "noiDung": "Hai chỗ hay gặp: biến chỉ được gán bên trong một nhánh `if` (nhánh đó không chạy thì biến chưa có), và gõ nhầm tên lệnh như `prnt`, `Print`, `imput`. Cuối câu báo lỗi đôi khi có **Did you mean** gợi ý tên đúng. Em đọc kỹ câu báo lỗi rồi tìm chỗ đầu tiên tên đó được gán giá trị nhé?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "pop from empty list",
+  "noiDung": "Máy báo **pop from empty list** nghĩa là em gọi `pop()` khi danh sách **đã rỗng**, không còn phần tử nào để lấy ra. Em thử in độ dài danh sách ngay trước dòng lỗi xem sao? Trường hợp danh sách rỗng, chương trình nên làm gì?"
+ },
+ {
+  "loai": "RE",
+  "bac": 2,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "pop from empty list",
+  "noiDung": "Em đếm xem chương trình gọi `pop()` bao nhiêu lần, còn danh sách được thêm vào bao nhiêu phần tử. Nếu số lần lấy ra có thể nhiều hơn số lần thêm vào, em cần kiểm tra danh sách **còn phần tử** rồi mới lấy, đúng không?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "IndexError",
+  "noiDung": "Máy báo **IndexError** nghĩa là em lấy phần tử ở **vị trí không có**. Một danh sách hoặc một chuỗi có `n` phần tử thì vị trí hợp lệ là từ `0` đến `n - 1`. Em xem ở dòng máy chỉ ra: vị trí em lấy có lúc nào bằng `n` hoặc lớn hơn không, hay danh sách (chuỗi) đang rỗng?"
+ },
+ {
+  "loai": "RE",
+  "bac": 2,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "IndexError",
+  "noiDung": "Chỗ hay gặp: vòng lặp chạy tới `n` thay vì dừng ở `n - 1`, lấy `a[i + 1]` ở phần tử cuối, hoặc đọc thiếu dữ liệu nên danh sách ngắn hơn em nghĩ. Em thử in độ dài danh sách và vị trí đang lấy ngay trước dòng lỗi xem sao?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "KeyError",
+  "noiDung": "Máy báo **KeyError** nghĩa là em lấy giá trị theo một **khoá chưa có** trong từ điển (dictionary). Em xem khoá được in trong câu báo lỗi: nó đã được thêm vào trước dòng này chưa, có viết khác chữ hoa, chữ thường hay khác kiểu (số `1` với chữ `'1'`) không? Em in thử các khoá đang có ra xem sao?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "cannot be interpreted as an integer",
+  "noiDung": "Máy báo **cannot be interpreted as an integer** nghĩa là một lệnh cần **số nguyên** (thường là `range()`) nhưng nhận phải chữ (`'str'`) hoặc số thực (`'float'`). Nhớ là `input()` luôn trả về chữ, còn phép chia `/` luôn cho số thực. Em xem giá trị đưa vào `range()` ở dòng máy chỉ ra thuộc kiểu nào?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "indices must be integers",
+  "noiDung": "Máy báo **indices must be integers** nghĩa là vị trí trong dấu `[...]` phải là **số nguyên**, nhưng em đưa vào số thực (`float`) hoặc chữ (`str`). Phép chia `/` luôn cho số thực, còn `input()` luôn cho chữ. Em xem vị trí ở dòng máy chỉ ra được tính bằng cách nào?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "is not iterable",
+  "noiDung": "Máy báo **is not iterable** nghĩa là em dùng `for ... in` (hoặc `sum`, `max`...) trên một thứ không chứa nhiều phần tử, thường là **một số**. `for` cần đi qua một dãy, như danh sách, chuỗi hay `range(...)`. Em xem sau chữ `in` ở dòng máy chỉ ra là một số hay một dãy?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "is not subscriptable",
+  "noiDung": "Máy báo **is not subscriptable** nghĩa là em dùng dấu `[ ]` để lấy phần tử từ một thứ không phải dãy, ví dụ một **số** hoặc `None`. Nếu là `NoneType`, có thể em đã gán kết quả của `.sort()` hay `.append()` vào biến (các lệnh này không trả về gì). Em xem biến trước dấu `[` đang là kiểu gì nhé?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "positional argument",
+  "noiDung": "Máy báo **positional argument** nghĩa là số giá trị em truyền vào khi gọi hàm **không khớp** với số tham số lúc em viết `def`. Em đếm xem trong ngoặc của `def` có mấy tham số, còn chỗ gọi hàm ở dòng máy chỉ ra đang truyền mấy giá trị?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "unsupported operand type",
+  "noiDung": "Máy báo **unsupported operand type** nghĩa là em làm phép tính giữa hai kiểu không hợp nhau, thường là **chữ** với **số** (ví dụ `'5' - 1`). `input()` luôn trả về chữ. Em xem ở dòng máy chỉ ra, biến nào vẫn đang là chữ chưa được đổi sang số?"
+ },
+ {
+  "loai": "RE",
+  "bac": 2,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "unsupported operand type",
+  "noiDung": "Câu báo lỗi nói rõ hai kiểu, ví dụ `'str' and 'int'`. Em tìm xem biến kiểu `str` ở dòng đó được đọc từ đâu và đã qua `int()` hoặc `float()` chưa. Nếu là `NoneType` thì có thể em đã gán kết quả của một lệnh không trả về gì, như `a = a.sort()` hay `x = print(...)`, hoặc của một hàm không có `return`. Em kiểm tra nhé?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "not supported between instances",
+  "noiDung": "Máy báo **not supported between instances** nghĩa là em đang **so sánh** hai kiểu không so được với nhau, thường là chữ với số (ví dụ `'5' < 3`). Em xem biến nào ở dòng máy chỉ ra vẫn là chữ, đã được đổi sang số chưa?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "object is not callable",
+  "noiDung": "Máy báo **object is not callable** nghĩa là em đặt dấu `()` ngay sau một thứ không phải hàm, nên Python tưởng em muốn gọi nó. Hay gặp: viết phép nhân kiểu toán như `2(x + 1)` mà quên dấu `*`, hoặc đặt tên biến **trùng tên hàm có sẵn** như `sum`, `max`, `input`, `list` rồi sau đó lại gọi hàm đó. Em xem dòng máy chỉ ra thuộc trường hợp nào?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "AttributeError",
+  "noiDung": "Máy báo **AttributeError** nghĩa là em dùng một lệnh mà kiểu dữ liệu đó không có, ví dụ `.split()` trên một **số**, `.append()` trên một **chuỗi**, hoặc gõ sai tên lệnh như `.spilt()`. Nếu máy nói `NoneType`, có thể em đã gán `a = a.append(...)`. Em xem câu báo lỗi nói kiểu gì và tên lệnh nào nhé?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "RecursionError",
+  "noiDung": "Máy báo **RecursionError** nghĩa là hàm gọi lại chính nó **quá nhiều lần** (Python chỉ cho khoảng 1000 lần lồng nhau). Em kiểm tra: hàm có **trường hợp dừng** chưa, và mỗi lần gọi lại, giá trị có tiến dần tới trường hợp đó không? Nếu hàm đúng mà dữ liệu quá lớn thì em thử nghĩ cách dùng vòng lặp thay cho gọi lại xem?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "TypeError",
+  "noiDung": "Máy báo **TypeError** nghĩa là một lệnh nhận dữ liệu **sai kiểu**, ví dụ dùng chữ ở chỗ cần số. Em đọc phần sau chữ `TypeError` để biết kiểu nào bị dùng sai, rồi xem biến ở dòng máy chỉ ra đã được đổi đúng kiểu chưa nhé?"
+ },
+ {
+  "loai": "RE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "ValueError",
+  "noiDung": "Máy báo **ValueError** nghĩa là một lệnh nhận được dữ liệu nó không xử lý được, ví dụ `int('abc')`: đúng là chữ, nhưng chữ đó không phải số. Em đọc phần sau chữ `ValueError` để biết giá trị nào bị lỗi, rồi in thử giá trị đó ra trước dòng máy chỉ ra xem nó có như em nghĩ không?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "cannot assign to",
+  "noiDung": "Máy báo **cannot assign to** nghĩa là bên trái dấu `=` không phải là tên biến. Có hai khả năng: nếu dòng đó nằm sau `if`, `elif` hay `while` thì có lẽ em đang muốn **so sánh**, mà so sánh bằng nhau dùng dấu nào nhỉ? Còn nếu em muốn **cất kết quả** vào một biến thì tên biến phải đứng bên trái. Dòng máy chỉ ra thuộc trường hợp nào?"
+ },
+ {
+  "loai": "CE",
+  "bac": 2,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "cannot assign to",
+  "noiDung": "Phép gán luôn viết **tên biến ở bên trái**, phép tính ở bên phải: muốn cất kết quả của `a + b` vào biến `tong` thì tên `tong` phải đứng trước dấu `=`. Nếu dòng đó nằm sau `if` hay `while` thì có thể em đang muốn **so sánh**. Em xem dòng máy chỉ ra thuộc trường hợp nào nhé?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "Maybe you meant '=='",
+  "noiDung": "Máy gợi ý **Maybe you meant '=='** nghĩa là em viết `=` ở chỗ cần so sánh, thường là sau `if`, `elif` hoặc `while`. Trong Python, `=` dùng để **gán**, còn so sánh bằng nhau dùng dấu nào? Em xem lại dòng máy chỉ ra nhé."
+ },
+ {
+  "loai": "CE",
+  "bac": 2,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "Maybe you meant '=='",
+  "noiDung": "Em đọc dòng máy chỉ ra như một câu hỏi: \"nếu `x` **có bằng** 5 không?\". Câu hỏi đó cần dấu so sánh `==` (hai dấu bằng), còn một dấu `=` là ra lệnh \"cho `x` **bằng** 5\". Em tìm xem sau `if`, `elif` hay `while` ở dòng đó có dấu `=` nào đứng một mình không?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "Perhaps you forgot a comma",
+  "noiDung": "Máy gợi ý **Perhaps you forgot a comma** nghĩa là có hai thứ đứng cạnh nhau mà không có dấu phẩy ngăn cách, thường là trong `print(...)` hoặc trong danh sách `[...]`. Em xem ở dòng máy chỉ ra, giữa các giá trị đã có đủ dấu `,` chưa?"
+ },
+ {
+  "loai": "CE",
+  "bac": 2,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "Perhaps you forgot a comma",
+  "noiDung": "Em đếm các giá trị trong ngoặc ở dòng máy chỉ ra: có bao nhiêu giá trị thì cần ít hơn một dấu phẩy. Nếu em định in chữ và số cạnh nhau, chữ có nằm trong dấu nháy không, và giữa chữ với biến đã có `,` chưa?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "unterminated",
+  "noiDung": "Máy báo **unterminated** nghĩa là một đoạn chữ mở dấu nháy (hoặc ba dấu nháy) mà **chưa đóng**. Em xem dòng máy chỉ ra: mỗi đoạn chữ có đủ cặp dấu `\"` hoặc `'` ở đầu và cuối không? Nếu trong chữ có dấu `'` (như I'm) thì em thử bọc cả đoạn bằng dấu nháy loại kia xem sao?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "invalid decimal literal",
+  "noiDung": "Máy báo **invalid decimal literal** nghĩa là có một số bị **dính liền với chữ**, ví dụ `2x` hay tên biến `1a`. Trong Python phép nhân phải viết rõ dấu `*`, và tên biến không được bắt đầu bằng chữ số. Em xem ở dòng máy chỉ ra có số nào đứng sát chữ không?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "non-printable character",
+  "noiDung": "Máy báo **non-printable character** nghĩa là trong dòng có một **ký tự ẩn** trông giống dấu cách nhưng không phải, thường do chép code từ trang web, tài liệu hay tin nhắn. Em xoá các dấu cách ở dòng máy chỉ ra rồi tự gõ lại bằng bàn phím xem sao?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "invalid character",
+  "noiDung": "Máy báo **invalid character** nghĩa là có một ký tự Python không hiểu. Hay gặp nhất là dấu nháy cong `“ ”` hoặc `‘ ’`, dấu gạch dài `–` hay dấu nhân `×`, thường do chép từ Word, Zalo hay trang web. Câu báo lỗi có in ra đúng ký tự đó. Em tìm nó ở dòng máy chỉ ra rồi gõ lại bằng bàn phím nhé?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "Missing parentheses in call to 'print'",
+  "noiDung": "Máy báo **Missing parentheses in call to 'print'** nghĩa là thiếu dấu ngoặc khi dùng `print`. Trong Python 3, những gì cần in phải nằm trong cặp ngoặc tròn ngay sau `print`. Em sửa lại dòng máy chỉ ra xem sao?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "does not match opening parenthesis",
+  "noiDung": "Máy báo **does not match opening parenthesis** nghĩa là em mở bằng một loại ngoặc nhưng đóng bằng loại khác, ví dụ mở `[` mà đóng `)`. Mỗi dấu mở `(`, `[`, `{` cần đúng dấu đóng cùng loại. Em xem câu báo lỗi nói hai dấu nào, rồi tìm cặp đó ở dòng máy chỉ ra nhé?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "unmatched",
+  "noiDung": "Máy báo **unmatched** nghĩa là có một dấu ngoặc **đóng** mà không có dấu mở tương ứng. Em đếm số dấu `(` và `)` (hoặc `[` `]`) ở dòng máy chỉ ra xem có bằng nhau không, và có dư một dấu ở cuối không?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "TabError",
+  "noiDung": "Máy báo **TabError** nghĩa là em thụt lề lẫn lộn giữa **phím Tab** và **dấu cách**. Mắt nhìn thì thẳng hàng, nhưng Python đếm khác nhau. Em xoá phần thụt lề ở các dòng trong khối đó rồi thụt lại bằng cùng một kiểu, ví dụ 4 dấu cách, xem sao?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "invalid syntax",
+  "noiDung": "Máy báo **invalid syntax** nghĩa là có một chỗ viết sai luật của Python ở **dòng máy chỉ ra hoặc ngay dòng trên**. Hay gặp: viết dấu so sánh sai như `=>` hay `=<`, hai phép tính đứng liền nhau như `+*`, `else` không có `if` đi trước, hoặc viết chữ ngoài dấu nháy. Em đọc kỹ dòng đó nhé?"
+ },
+ {
+  "loai": "CE",
+  "bac": 2,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "invalid syntax",
+  "noiDung": "Em nhìn vào **dấu mũ `^`** trong câu báo lỗi: nó chỉ vào chỗ Python bắt đầu không hiểu. Lỗi thật thường nằm ngay tại đó hoặc ngay trước đó, ví dụ thiếu một phép tính giữa hai số. Em đọc chậm từng ký tự quanh dấu `^` xem có gì thừa hoặc thiếu không?"
+ },
+ {
+  "loai": "CE",
+  "bac": 1,
+  "ngonNgu": [
+   "python"
+  ],
+  "chua": "SyntaxError",
+  "noiDung": "Máy báo **SyntaxError** nghĩa là có chỗ viết chưa đúng luật của Python nên chương trình chưa chạy được. Em nhìn số dòng và dấu mũ `^` trong câu báo lỗi, rồi đọc phần chữ sau `SyntaxError:` để biết máy thấy sai gì. Em kiểm tra dấu ngoặc, dấu nháy và dấu `:` ở dòng đó và dòng ngay trên nhé?"
+ },
+ {
   "loai": "TLE",
   "bac": 1,
   "noiDung": "Chương trình chạy mãi không dừng. Em tìm vòng lặp trong code: biến dùng để kiểm tra điều kiện dừng có thay đổi sau mỗi vòng không? Nếu không đổi thì vòng lặp có bao giờ dừng không?"

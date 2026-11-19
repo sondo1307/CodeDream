@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập **FrI** có thêm dấu cách ở hai đầu dòng xem có ra Thu sau không? Thử thêm **sunday**: đây không phải tên viết tắt nên phải in Khong hop le. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **chuẩn hoá chuỗi nhập**: phải bỏ dấu cách hai đầu và đổi về cùng một kiểu chữ trước khi tra, và các khoá trong từ điển cũng phải cùng kiểu chữ đó. Chỗ thứ hai: nếu em chỉ lấy 3 chữ đầu thì sunday hay Wedn sẽ bị nhận nhầm là hợp lệ. Cuối cùng, câu in phải đúng từng chữ như Thu hai, Chu nhat. Em kiểm tra ba điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Thủ thư tìm sách theo mã thì trước hết viết mã cho gọn và cùng một kiểu, \" ab12 \" hay \"AB12\" đều đưa về \"ab12\", rồi mới tra sổ. Ví dụ `\"  AbC \".strip().lower()` cho ra \"abc\". Em xem chuỗi nhập đã được làm gọn như vậy trước khi tra từ điển chưa, và khoá trong từ điển có cùng kiểu chữ không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** đầu vào. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 1 thì máy sẽ đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là dùng vòng lặp `while` để bắt nhập lại cho tới khi hợp lệ. Với dữ liệu như abcd, chương trình sẽ đứng chờ dòng tiếp theo mãi. Đề chỉ yêu cầu in Khong hop le rồi kết thúc. Em xem có vòng lặp hay `input()` thừa nào không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống bạn hỏi đường một lần: người kia trả lời \"không biết\" thì em đi hỏi chỗ khác, chứ không đứng chờ họ nói tiếp. Em thử bỏ mọi vòng lặp hỏi lại, chỉ giữ một `input()`, rồi chạy với **qwe** xem có in ngay Khong hop le không?"
+ }
+]

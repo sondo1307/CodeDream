@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với khung có tọa độ âm và cạnh lẻ: x = -5, y = -3, w = 3, h = 5. Kết quả đúng là `left = -5 right = -2`, `top = -3 bottom = 2`, `center = -4 -1`. Chương trình của em có in đúng cả ba dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: **công thức tâm** phải là cạnh trái cộng **nửa chiều rộng** (dùng chia lấy phần nguyên `//`), không phải lấy trung bình kiểu (x + w) chia 2, và không dùng `/` vì sẽ ra số thập phân như `25.0`. Thứ hai là **chữ in ra**: dấu cách quanh dấu `=` và giữa các phần phải đúng như ví dụ. Em so lại từng ký tự nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một đoạn đường bắt đầu ở cột số 100 và dài 30 mét. Điểm giữa đoạn đường là 100 + 15 = 115, chứ không phải (100 + 30) : 2 = 65, vì 65 còn nằm ngoài đoạn đường! Muốn tìm điểm giữa, ta đi từ **điểm bắt đầu** thêm nửa độ dài. Em kiểm tra lại công thức tâm của em với x = 10, w = 30 xem có ra 25 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **bốn dòng**, mỗi dòng một số: x, y, w, h. Em đếm xem chương trình gọi `input()` bao nhiêu lần? Nếu nhiều hơn 4 lần, máy sẽ đứng chờ dòng không bao giờ tới. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em gọi `input()` thêm lần nữa khi tính cạnh phải, cạnh dưới hay tâm, thay vì dùng lại biến đã đọc. Bài này không cần vòng lặp nào cả. Em đã đọc mỗi số **đúng một lần ở đầu** rồi dùng lại biến chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như bạn đưa em đúng 4 tấm thẻ số, nếu em cứ chờ tấm thứ 5 thì sẽ chờ mãi. Quy tắc: **số lần gọi `input()` bằng số dòng đầu vào**. Em đếm lại số lần gọi `input()` trong bài và xoá những lần thừa nhé?"
+ }
+]

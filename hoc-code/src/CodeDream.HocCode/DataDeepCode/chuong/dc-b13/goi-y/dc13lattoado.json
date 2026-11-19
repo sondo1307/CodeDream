@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử W H = `800 600` với điểm `0 100` (điểm nằm **phía trên** tâm): kết quả đúng là `400 200`. Thử W H = `1001 701` với điểm `5 -5`: phải ra `505 355`. Chương trình của em có ra đúng cả hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **dấu của y**: trên màn hình trục y hướng xuống, nên công thức là H // 2 **trừ** y, không phải cộng. Nếu viết cộng, điểm ở trên tâm sẽ bị vẽ xuống dưới. Chỗ thứ hai là phép chia: phải dùng `//` để W lẻ như 1001 vẫn cho số nguyên. Em đối chiếu từng dấu trong công thức với đề nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi một trục đổi chiều, ta phải **đổi dấu** khi đi theo trục đó. Ví dụ thang máy: tầng trệt là 0, đi lên là số dương; nhưng nếu đếm theo số mét **dưới mái nhà** thì càng lên cao, số càng nhỏ:\n```python\ncao_toa, tang_m = 30, 12\nprint(cao_toa - tang_m)   # cách mái 18 mét\n```\nEm xem với trục y của màn hình, chiều tăng có ngược với trục y của Toán không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc hai dòng và tính hai phép cộng trừ. Nếu bị quá thời gian, có thể chương trình đang **đứng chờ nhập**. Đề cho đúng 2 dòng, mỗi dòng **hai số**; em đếm xem code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từng số bằng một `input()` riêng: W và H nằm **chung một dòng**, x và y cũng chung một dòng. Nếu em gọi 4 lần `input()`, chương trình sẽ chờ những dòng không có. Em kiểm tra xem mỗi dòng được đọc bằng đúng một `input()` rồi tách ra hai số chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em nhận một phong bì có hai tấm thiệp, nhưng em lại ngồi chờ người đưa thư mang phong bì thứ hai — không ai mang tới cả! Một `input()` lấy **cả một dòng**, dù dòng có mấy số. Em thử chạy code với dữ liệu ví dụ `800 600` và `100 50`, xem có in `500 250` rồi dừng ngay không?"
+ }
+]

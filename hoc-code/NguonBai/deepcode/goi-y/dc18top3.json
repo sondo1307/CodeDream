@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `3` bạn: `An 90`, `Binh 300`, `Chi 1000`. Kết quả đúng là `1. Chi - 1000`, `2. Binh - 300`, `3. An - 90`. Thử thêm lớp 2 bạn bằng điểm `Anh 90` và `An 90`: phải in `1. An - 90` rồi `2. Anh - 90`. Chương trình của em có ra đúng cả hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **so điểm dưới dạng chuỗi**: khi đó `\"90\"` lớn hơn `\"300\"` vì so từng ký tự. Thứ hai là luật **bằng điểm**: tên đứng trước theo bảng chữ cái được xếp trên. Thứ ba là lớp **ít hơn 3 bạn** thì in tất cả, và mỗi dòng phải đúng mẫu `hạng. Tên - điểm`. Em soát lại ba chỗ này xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Xếp hạng theo hai tiêu chí giống như xếp danh bạ: so **họ** trước, họ bằng nhau mới so **tên**. Trong Python, hai cặp được so phần tử đầu trước, bằng nhau mới so phần tử sau:\n```python\nprint((5, \"Lan\") < (5, \"Mai\"))   # True\n```\nỞ bài này em cần điểm cao xếp trước nhưng tên nhỏ xếp trước. Em nghĩ xem làm sao cho hai tiêu chí cùng một chiều khi sắp xếp?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có tối đa 100 bạn, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **đứng chờ nhập** hoặc **lặp không dừng**. Đề có 1 dòng n rồi đúng n dòng; em đếm xem code gọi `input()` bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc tên và điểm bằng **hai `input()`** trong khi chúng nằm trên **cùng một dòng**, khiến chương trình chờ gấp đôi số dòng. Nếu em tự tìm người cao điểm nhất bằng `while`, hãy chắc vòng lặp dừng cả khi lớp có ít hơn 3 bạn. Em kiểm tra hai chỗ này xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em hứa kể tên 3 bạn giỏi nhất nhưng lớp chỉ có 2 bạn: nếu cứ đợi bạn thứ 3 thì em sẽ đợi mãi. Vòng lặp cần biết **dừng khi hết người**. Em thử chạy code với lớp chỉ có `1` bạn `Minh 0`, xem có in `1. Minh - 0` và dừng ngay không?"
+ }
+]

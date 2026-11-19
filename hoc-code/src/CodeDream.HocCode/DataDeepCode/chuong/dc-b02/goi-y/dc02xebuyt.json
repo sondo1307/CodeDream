@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n = 64`, `k = 16`: đúng là `4` xe và `0` chỗ trống. Thử `n = 65`, `k = 16`: phải là `5` xe và `15` chỗ trống. Chương trình của em có đúng **cả hai** trường hợp, khi chia hết và khi còn dư không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **số xe khi chia còn dư**: chia lấy nguyên chỉ đếm số xe chở đầy, còn mấy bạn dư cũng cần thêm một xe. Nhưng nếu lúc nào cũng cộng thêm 1 thì lại thừa một xe khi chia hết (như 64 và 16). Số chỗ trống tính từ số xe, nên sai số xe là sai cả hai dòng. Em kiểm tra code với cả hai trường hợp chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn **làm tròn lên** khi chia mà chưa dùng câu lệnh rẽ nhánh, có một mẹo: cộng thêm (số chia − 1) rồi mới chia lấy nguyên. Ví dụ trứng xếp khay 10 quả, 23 quả cần 3 khay, 20 quả cần 2 khay:\n```python\nprint((23 + 9) // 10, (20 + 9) // 10)   # 3 2\n```\nEm thử nghĩ vì sao cộng 9 thì phần lẻ đẩy lên thêm một khay, còn chia hết thì không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc hai số và tính vài phép, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu. Đề cho đúng 2 dòng; em đếm xem code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề cho **2 dòng**: dòng 1 là `n`, dòng 2 là `k`, và đầu ra cũng có 2 dòng. Chỗ đáng nghi nhất là nhầm số dòng đầu ra với đầu vào, hoặc gọi lại `input()` khi tính số chỗ trống thay vì dùng biến đã có, khiến chương trình đứng chờ một dòng không có. Em xem code có đúng 2 lệnh `input()` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 quyển truyện, nhưng em lại đứng đợi quyển thứ 3 — em sẽ đợi mãi! Mỗi lần gọi `input()`, máy tính đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu ví dụ của đề, xem chương trình có in kết quả và kết thúc ngay không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `800 50 790`: nhân vật muốn ra quá mép phải, kết quả đúng là `750` (chứ không phải `800`). Thử thêm `100 99 1`: phải ra `1`, vì vị trí lớn nhất cho phép là `100 - 99 = 1`. Chương trình của em có ra đúng cả hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **giới hạn bên phải**: tọa độ x là mép trái của nhân vật, nên x lớn nhất là `W - w`, không phải `W`. Chỗ thứ hai là phải xét **cả hai phía**: x âm thì về `0`, x vượt quá thì về `W - w`, còn nằm giữa thì giữ nguyên. Em kiểm tra lại số em dùng làm giới hạn phải xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Giới hạn một giá trị vào một đoạn giống như **chỉnh âm lượng** chỉ được từ 0 đến 100: vặn quá thì dừng ở 100, vặn xuống quá thì dừng ở 0.\n```python\nam_luong = 130\nprint(max(0, min(am_luong, 100)))   # 100\n```\nỞ bài này, cái gì đóng vai trò số 100? Em thử với `800 50 751` xem code có ra `750` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc một dòng và so sánh vài lần, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **đứng chờ nhập** thêm dữ liệu. Đề chỉ có đúng 1 dòng; em đếm xem code gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Ba số W, w, x nằm **trên cùng một dòng**. Chỗ đáng nghi nhất là đọc mỗi số bằng một `input()` riêng, khi đó lệnh thứ hai sẽ chờ dòng không tồn tại. Nếu em dùng `while` để đẩy x vào trong màn hình, hãy chắc rằng x thay đổi mỗi vòng. Em kiểm tra hai chỗ này xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em đứng chờ xe buýt ở bến mà tuyến đó đã ngừng chạy, em sẽ chờ mãi. Mỗi `input()` thừa giống như vậy: máy chờ một dòng không bao giờ đến. Em thử chạy code với ví dụ `800 50 -12`, xem có in `0` và dừng ngay không?"
+ }
+]

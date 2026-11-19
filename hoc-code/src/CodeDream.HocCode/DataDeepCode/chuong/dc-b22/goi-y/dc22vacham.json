@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử hai hình **0 0 20 20** và **20 5 10 10**: chúng chỉ chạm mép nên kết quả đúng là **Khong va cham**. Thử thêm 0 0 20 20 và -5 8 40 4 (hình thứ hai cắt ngang qua hình thứ nhất): kết quả đúng là **Va cham**. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **dùng `<` hay `<=`**: đề nói chỉ chạm mép thì không tính va chạm, nên một dấu bằng thừa sẽ cho sai. Chỗ thứ hai là cách kiểm tra \"có góc nào nằm trong hình kia\": cách này bỏ sót hai hình cắt nhau hình chữ thập. Dữ liệu chấm có cả chạm mép, chạm góc, lồng nhau và chữ thập. Em kiểm tra điều kiện của em nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai lịch họp chồng giờ nhau khi buổi này bắt đầu trước lúc buổi kia kết thúc, và ngược lại. Họp 8h–9h và 9h–10h thì không trùng. Ví dụ với hai đoạn thời gian:\n```python\ntrung = bat_dau1 < ket_thuc2 and bat_dau2 < ket_thuc1\n```\nEm thử nghĩ xem hình chữ nhật giống hai \"lịch họp\" theo những chiều nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào chỉ có **hai dòng**, mỗi dòng bốn số. Em đếm xem chương trình gọi `input()` mấy lần? Nếu em đọc từng số bằng một `input()` riêng thì máy sẽ đứng chờ những dòng không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc 8 số bằng 8 lần `input()`, trong khi bốn số của mỗi hình nằm chung **một dòng**, cách nhau bởi dấu cách. Em xem lại chỗ đọc dữ liệu: mỗi dòng chỉ cần một `input()` rồi tách ra bốn số nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống phiếu đo phòng học: một dòng ghi cả \"vị trí x, y, chiều rộng, chiều cao\", em đọc cả dòng một lượt rồi tách ra từng con số. Em thử chạy với 300 500 100 20 và 350 490 20 20 xem có in ngay Va cham không?"
+ }
+]

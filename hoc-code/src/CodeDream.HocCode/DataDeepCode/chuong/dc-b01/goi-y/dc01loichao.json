@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập `Minh` xem chương trình có in ra đúng `Xin chao Minh!` không: có **dấu cách** sau chữ `chao` nhưng **không** có dấu cách trước dấu `!`? Lời nhắc trong `input()` như `input(\"Nhap ten: \")` cũng bị in ra và làm kết quả sai, chương trình của em có lời nhắc nào như vậy không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **dấu cách quanh dấu `!`**: khi em in nhiều thứ cách nhau bằng dấu phẩy trong `print`, máy tự chèn một dấu cách vào giữa, nên dễ ra `Xin chao Minh !`. Ngoài ra chữ phải đúng từng ký tự: `Xin chao` viết **không dấu**, chữ `X` viết hoa. Em so lại từng ký tự với đề nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em muốn in `Gio:` và `8h`. Hai cách in cho kết quả khác nhau:\n```python\nprint(\"Gio:\", \"8h\")   # Gio: 8h\nprint(\"Gio:\" + \"8h\")   # Gio:8h\n```\nDấu phẩy tự thêm dấu cách, còn dấu `+` dán liền hai chuỗi. Em thử chạy hai dòng này rồi chọn cách ghép sao cho dấu `!` dính liền sau tên nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **một dòng** đầu vào là tên. Nếu gọi `input()` nhiều hơn 1 lần, máy sẽ đứng chờ một dòng không bao giờ tới. Em đếm xem chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **gọi `input()` thừa**: ví dụ em đã đọc tên vào một biến, rồi trong `print` lại viết thêm `input()` một lần nữa. Mỗi lần gọi `input()` là máy đọc thêm một dòng mới, mà đề chỉ có một dòng. Em xem lại trong bài có bao nhiêu chữ `input` nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ đời thường: cô giáo gọi \"Bạn nào trả lời?\" hai lần nhưng lớp chỉ có một bạn giơ tay; lần gọi thứ hai cô sẽ đứng chờ mãi. Em thử đếm số chữ `input(` trong chương trình và chắc chắn chỉ còn đúng **1** lần nhé?"
+ }
+]

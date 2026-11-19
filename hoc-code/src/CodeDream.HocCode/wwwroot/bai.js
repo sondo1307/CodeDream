@@ -420,9 +420,11 @@ function capNhatNutHoi() {
   const conLai = Math.ceil(GIAY_CHO - (Date.now() - lanGoiYCuoi) / 1000);
   const daSua = codeLucGoiY === null || editor.getValue() !== codeLucGoiY;
   const cho = !daSua && conLai > 0;
-  $("nut-goi-y").disabled = !daChay || cho;
+  const daDung = ketQuaCham === "AC";
+  $("nut-goi-y").disabled = !daChay || daDung || cho;
   $("nut-goi-y").textContent = cho ? `Gợi ý (${conLai}s)` : "Gợi ý";
-  $("nut-goi-y").title = !daChay ? "Em chạy code trước đã nhé" : cho ? "Em thử sửa code theo gợi ý trước, hoặc chờ một chút" : "Gợi ý thầy cô soạn sẵn, mỗi lần bấm rõ hơn một chút";
+  $("nut-goi-y").title = !daChay ? "Em chạy code trước đã nhé" : daDung ? "Bài của em đã đúng hết rồi!"
+    : cho ? "Em thử sửa code theo gợi ý trước, hoặc chờ một chút" : "Gợi ý thầy cô soạn sẵn, mỗi lần bấm rõ hơn một chút";
 }
 setInterval(capNhatNutHoi, 1000);
 capNhatNutHoi();

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 2 quái **trùng khít nhau** `10 10 30 30` và `10 10 30 30`, bắn 3 viên ở cột `20`. Kết quả đúng là `Trung quai 1`, `Trung quai 2`, `Truot`, `Diem: 20`. Thử thêm 1 quái `5 0 10 10`, bắn cột `15` rồi `14`: phải ra `Truot`, `Trung quai 1`, `Diem: 10`. Chương trình của em ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **chọn quái nào**: không phải quái đứng đầu danh sách, mà là quái có mép dưới `y + h` lớn nhất; bằng nhau mới lấy số nhỏ. Thứ hai là quái đã trúng phải **biến mất**. Thứ ba là **số thứ tự** in ra là số ban đầu, nếu em xoá quái khỏi danh sách thì vị trí các quái sau sẽ bị dồn lên. Em soát lại ba chỗ này xem?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tìm phần tử tốt nhất mà vẫn nhớ \"nó là ai\" giống như chọn bạn cao nhất lớp: em nhớ **số báo danh** của bạn đó, chứ không nhớ bạn đang đứng thứ mấy trong hàng, vì hàng có thể đổi. Ví dụ lưu kèm số thứ tự gốc:\n```python\nds = [[1, 150], [2, 162], [3, 158]]\n```\nEm thử 2 quái `0 0 10 10` và `100 0 10 10`, bắn cột `5` rồi `105`: có ra quái 1 rồi quái 2 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này nhỏ (tối đa 100 quái, 100 viên), chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **đứng chờ nhập** hoặc **lặp không dừng**. Em đếm số lần gọi `input()` so với số dòng của đề: 1 dòng n, n dòng quái, 1 dòng m, và **chỉ 1 dòng** cho cả m cột bắn. Có khớp không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc m cột bắn bằng **m lệnh `input()`**, trong khi cả m số nằm **trên cùng một dòng**: từ lệnh thứ hai chương trình đứng chờ mãi. Nếu em dùng `while` để duyệt quái hay xoá quái, hãy chắc biến đếm luôn được cập nhật. Em kiểm tra lại xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như thầy phát cho em một tờ giấy ghi sẵn cả dãy số, mà em lại ngồi chờ thầy phát thêm từng tờ cho từng số, em sẽ chờ đến hết giờ. Một dòng nhiều số thì đọc **một lần** rồi tách ra. Em thử chạy code với đúng ví dụ của đề, xem có in `Diem: 30` và dừng ngay không?"
+ }
+]

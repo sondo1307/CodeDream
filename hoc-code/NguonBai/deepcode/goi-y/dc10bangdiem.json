@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với hai bạn `An,100` và `Binh,92`. Kết quả đúng là `Trung binh: 96.0` và `Cao nhat: An 100`. Thử thêm trường hợp hai bạn `Tuan,0`, `Vy,0` thì phải in `Cao nhat: Tuan 0`. Chương trình của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **so sánh điểm khi điểm còn là chuỗi** và **trường hợp bằng điểm**. Đọc từ tệp ra thì `\"100\"` vẫn là chữ, so chữ thì `\"92\"` lại lớn hơn `\"100\"`. Còn khi hai bạn bằng điểm, phải giữ bạn **xuất hiện trước**, nên dấu `>` hay `>=` rất quan trọng. Giá trị khởi đầu của điểm cao nhất cũng cần xem lại khi mọi điểm đều là 0. Em kiểm tra những chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới việc giữ kỷ lục nhảy xa: chỉ khi ai nhảy **xa hơn hẳn** thì mới thay người giữ kỷ lục, nhảy bằng thì người cũ vẫn giữ. Bài khác, so chiều cao đọc từ tệp: `cao = int(\"150\")` rồi `if cao > ky_luc:`, nhớ đổi sang số trước khi so. Em thử nghĩ xem chương trình của em đã đổi điểm sang số và chọn đúng dấu so sánh chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **1 dòng n** và **n dòng** `ten,diem`. Em đếm xem chương trình gọi `input()` bao nhiêu lần? Nếu nhiều hơn n + 1 lần, máy sẽ đứng chờ dòng không có. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là gọi `input()` khi đang **đọc lại tệp `scores.txt`** để tính trung bình, hoặc dùng `while` mà quên tăng biến đếm. Phần tính toán chỉ nên lấy dữ liệu từ các dòng trong tệp. Em xem lại vòng lặp đọc tệp của mình có chỗ nào gọi `input()` hoặc không bao giờ dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như thầy giáo đã thu đủ bài của cả lớp rồi, chấm điểm thì chỉ cần lật từng bài trong xấp, không cần đợi thêm ai nộp nữa. Em thử chạy với n = 1 và dòng `Mai,70`, xem chương trình có in kết quả rồi kết thúc ngay không?"
+ }
+]

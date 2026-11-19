@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử a = **10**, b = **5**: kết quả đúng là **2.00**, không phải 2.0 hay 2. Thử thêm 1 và 3, kết quả đúng là 0.33; còn 0 và 0 thì in Khong the chia cho 0. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **in đúng 2 chữ số thập phân**: hàm `round` chỉ làm tròn giá trị, nó không thêm số 0 ở cuối, nên 2.0 vẫn in ra 2.0. Chỗ thứ hai là câu thông báo phải đúng từng chữ Khong the chia cho 0, và phải dùng phép chia thường `/` chứ không phải `//`. Em kiểm tra từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Giá tiền trên bảng luôn viết đủ hai số lẻ, ví dụ 5.50 chứ không viết 5.5. Trong Python, f-string có thể định dạng như vậy: `print(f\"{5.5:.2f}\")` in ra 5.50. Còn chia cho 0 thì Python báo **ZeroDivisionError**, có thể bắt bằng `except ZeroDivisionError:`. Em xem câu `print` kết quả của em đã định dạng 2 chữ số chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có đúng **hai dòng**: a rồi b; gọi `input()` nhiều hơn hai lần là máy sẽ đứng chờ. Em đếm xem chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc thêm dòng, ví dụ bắt nhập lại b khi b = 0 bằng vòng lặp `while`, hoặc gọi `input()` lần nữa trong `except`. Đề không yêu cầu nhập lại: b = 0 thì chỉ in thông báo rồi kết thúc. Em xem lại các lần gọi `input()` nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống em hỏi bạn hai con số rồi tự tính, bạn đọc xong hai số là đi, không đọc thêm số thứ ba. Em thử để chương trình chỉ có đúng hai `input()`, chạy với 15 và 0 xem có in ngay Khong the chia cho 0 không?"
+ }
+]

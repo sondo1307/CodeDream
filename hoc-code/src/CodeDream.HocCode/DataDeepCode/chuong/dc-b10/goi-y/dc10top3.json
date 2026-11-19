@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với hai bạn bằng điểm `Tuan,40` và `Mai,40`. Kết quả đúng là `1. Mai - 40` rồi `2. Tuan - 40`, vì bằng điểm thì tên xếp tăng dần. Thử thêm n = 1 với `Vy,0` thì chỉ in `1. Vy - 0`. Chương trình của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **sắp xếp khi bằng điểm**: nếu em sắp cả cặp điểm và tên rồi đảo ngược toàn bộ, thì tên cũng bị xếp giảm dần, `Binh` sẽ đứng trước `An`. Một lỗi khác là quên đổi điểm sang số, khi đó `\"999\"` lại xếp trên `\"1000\"`. Ngoài ra khi n nhỏ hơn 3 chỉ được in đủ số người có. Em kiểm tra lại các chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới bảng xếp hạng bóng đá: đội nhiều điểm hơn đứng trên, bằng điểm thì mới xét tiêu chí phụ. Một mẹo hay khi muốn số **giảm dần** mà vẫn sắp tăng dần: đổi dấu các số, vì số càng lớn thì số âm của nó càng nhỏ. Ví dụ `sorted([-3, -7, -5])` cho `[-7, -5, -3]`, tức là 7, 5, 3. Em thử nghĩ xem mẹo này giúp gì khi vừa cần điểm giảm dần vừa cần tên tăng dần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **1 dòng n** và **n dòng** `ten,diem`. Em đếm xem chương trình gọi `input()` bao nhiêu lần? Nhiều hơn n + 1 lần thì máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng ghi Top 3: nếu em dùng `while` chạy tới khi đủ 3 người mà n chỉ là 1 hoặc 2, hoặc quên tăng biến đếm, vòng lặp có thể không dừng. Gọi `input()` khi đọc lại tệp `scores.txt` hay `top3.txt` cũng làm máy đứng chờ. Em xem lại điều kiện dừng của các vòng lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như trao huy chương: nếu chỉ có 2 vận động viên mà ban tổ chức cứ đợi người thứ ba lên bục thì lễ trao giải không bao giờ kết thúc. Em thử chạy với n = 2, dòng `Tuan,40` và `Mai,40`, xem chương trình có in 2 dòng rồi kết thúc ngay không?"
+ }
+]

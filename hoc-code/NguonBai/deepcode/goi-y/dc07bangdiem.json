@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với dữ liệu `1 2 2`: kết quả đúng là `5` ở dòng 1 và `1.7` ở dòng 2. Em thử thêm `10`: phải in `10` rồi `10.0`. Chương trình của em có ra đúng như vậy không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **dòng điểm trung bình**: em đang chia cho **bao nhiêu**, số đó có thay đổi theo số bài kiểm tra không? Phép chia `//` sẽ làm mất phần lẻ, còn quên làm tròn thì dòng 2 sẽ có nhiều chữ số thập phân như `1.6666666666666667`. Dòng tổng phải là số nguyên như `34`, không phải `34.0`. Em kiểm tra lại từng dòng in ra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: chia 7 cái bánh cho 2 bạn, `7 / 2` cho `3.5` còn `7 // 2` chỉ cho `3`, mất nửa cái bánh. Còn `round(3.14159, 2)` cho `3.14`, giữ đúng 2 chữ số sau dấu phẩy. Em xem phép chia và cách làm tròn trong chương trình của em đã đúng ý chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** đầu vào chứa tất cả các điểm. Em đếm thử: chương trình của em gọi `input()` bao nhiêu lần? Nếu nhiều hơn 1, chương trình sẽ đứng chờ dòng không có. Em thử sửa cho chỉ đọc một dòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **đọc từng điểm bằng nhiều `input()`** (ví dụ trong vòng lặp) trong khi các điểm nằm chung một dòng, hoặc dùng `while` để cộng điểm mà **quên tăng biến đếm**, khiến vòng lặp chạy mãi. Em kiểm tra lại vòng lặp của em có chắc dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ đời thường: thầy đọc một lần cả dãy điểm \"8 7 9 10\", em ghi lại hết rồi mới cộng; nếu em cứ ngồi đợi thầy đọc tiếp từng điểm một thì sẽ đợi mãi. Em thử chạy chương trình với dòng `8 7 9 10` và xem nó có dừng ngay sau khi in hai dòng không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dữ liệu có hai ý tưởng bằng điểm: `A 4 4 4 4 4` và `B 5 5 4 3 3` (cả hai đều 20 điểm). Kết quả đúng là `Chon: A (20 diem)` vì A xuất hiện trước. Thử thêm trường hợp chỉ có `X 5 5 5 5 2`: phải in `Khong co y tuong phu hop`. Bài của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ dễ sai: khi **bằng điểm** phải giữ ý tưởng xuất hiện trước, nên chỉ thay khi điểm mới **lớn hơn hẳn**; tiêu chí đúng 3 điểm vẫn hợp lệ, chỉ dưới 3 mới bị loại; và một ý tưởng tổng cao nhưng có tiêu chí dưới 3 thì không được chọn. Em xem phép so sánh của mình là `>` hay `>=`, và điều kiện loại có đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: lớp tìm bạn chạy nhanh nhất, ai chạy trước thì ghi tên trước. Nếu bạn sau chạy **bằng** thời gian kỷ lục, kỷ lục vẫn giữ tên bạn trước, chỉ đổi khi có người **nhanh hơn hẳn**. Còn bạn nào phạm luật thì bị loại dù chạy nhanh. Em thử soát lại điều kiện thay \"người giỏi nhất\" trong bài của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho dòng đầu là n, sau đó **đúng n dòng**, mỗi dòng gồm tên và 5 điểm. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn n + 1 lần, máy sẽ đứng chờ. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em đọc tên và từng điểm bằng các `input()` riêng (6 lần cho mỗi ý tưởng), trong khi tên và 5 điểm nằm chung **một dòng**. Cũng xem vòng lặp có chạy đúng n lần không. Em đã đọc mỗi ý tưởng bằng **một** `input()` rồi tách ra chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em nhận n tấm thẻ, mỗi thẻ ghi tên ý tưởng và 5 điểm. Nếu với mỗi thẻ em lại chờ thêm 5 thẻ nữa để lấy điểm thì sẽ chờ mãi. Em thử đếm số lần `input()` khi n = 3: phải đúng 4 lần. Bài của em là bao nhiêu?"
+ }
+]

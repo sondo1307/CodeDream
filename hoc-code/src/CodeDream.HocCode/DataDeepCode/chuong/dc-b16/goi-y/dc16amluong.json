@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử **50**: kết quả đúng là 0.50 (đủ 2 chữ số sau dấu chấm, không phải 0.5). Thử thêm -5 phải ra 0.00 và 7 phải ra 0.07. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **in đúng 2 chữ số thập phân**: dùng `round` chỉ làm tròn chứ không thêm số 0, nên 0.5 và 1.0 sẽ bị chấm sai. Chỗ thứ hai là **giới hạn trước rồi mới chia**: số âm thành 0, số lớn hơn 100 thành 100; dữ liệu chấm có cả số âm, số lớn hơn 100 và đúng hai biên 0, 100. Em kiểm tra cả hai chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cân điện tử ở chợ luôn hiện 2.50 kg chứ không hiện 2.5, vì nó định dạng số theo một số chữ số cố định. Trong Python, f-string làm được việc đó:\n```python\nkg = 2.5\nprint(f\"{kg:.2f}\")   # in 2.50\n```\nEm thử in 1.0 theo kiểu này xem có ra 1.00 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào chỉ có **một dòng** với một số nguyên. Gọi `input()` hơn một lần thì máy sẽ đứng chờ dòng không có. Em đếm xem chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là dùng vòng lặp `while` để \"kéo\" số về khoảng 0 đến 100, ví dụ cộng hoặc trừ dần mà điều kiện dừng viết sai nên không bao giờ thoát. Bài này chỉ cần so sánh vài lần, không cần lặp. Em xem chương trình có vòng lặp nào không và nó có chắc dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống chỉnh thanh trượt âm lượng: kéo quá thì thanh dừng ở mép, em không cần kéo đi kéo lại nhiều lần. Em thử chạy với -1000 và 1000 xem chương trình có in ngay 0.00 và 1.00 không?"
+ }
+]

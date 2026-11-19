@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bóng **chạm vừa khít mép** nhé: khung `100 80 5`, bóng `90 40 5 0`, `n = 1`. Bóng tới `95 40`, mép bóng vừa chạm cạnh phải nhưng chưa vượt ra, nên kết quả đúng là `95 40` và `So lan nay: 0`. Chương trình của em có in đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất có hai ý. Thứ nhất là **dấu so sánh**: chỉ nảy khi bóng **vượt** ra ngoài (`<` và `>`), chạm đúng mép thì chưa nảy. Thứ hai là **bóng đâm vào góc**: cả hai trục cùng nảy, tính 2 lần. Với khung `100 80 5`, bóng `5 5 -1 -1`, `n = 1`, kết quả phải là `5 5` và `So lan nay: 2`. Em thử xem nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ đến quả bóng bàn đập vào góc bàn: nó bật ra theo **cả hai hướng** cùng lúc, vì cạnh dài và cạnh ngắn là hai bức tường khác nhau. Mỗi bức tường được kiểm tra riêng, ví dụ `if a < 0: a = 0` và một khối `if b < 0: b = 0` đứng tách riêng, không phải `elif` của khối trước. Em đã để phần trục `y` thành một khối riêng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có **ba dòng** đầu vào. Em đếm xem chương trình gọi `input()` mấy lần, và có lần nào nằm trong vòng lặp không? Vòng lặp của em có chắc dừng sau đúng `n` khung hình không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng lặp `while` đếm số khung hình: nếu em quên **tăng biến đếm** ở cuối mỗi vòng, hoặc điều kiện dừng so với một biến không bao giờ thay đổi, thì vòng lặp chạy mãi. Ngoài ra đừng gọi `input()` bên trong vòng lặp, vì đề chỉ có ba dòng. Em kiểm tra lại hai chỗ này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như đếm số lần nhảy dây: mỗi lần nhảy em phải đếm thêm một, nếu quên đếm thì không bao giờ tới con số 10 để dừng. Em thử in số khung hình ở mỗi vòng với `n = 3` để chắc nó tăng 1, 2, 3 rồi dừng, sau đó xoá lệnh in thử đi nhé?"
+ }
+]

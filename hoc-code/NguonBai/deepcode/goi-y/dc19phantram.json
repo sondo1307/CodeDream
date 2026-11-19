@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `2`, `A 1`, `B 2`. Kết quả đúng là hai dòng `A: 33.3%` và `B: 66.7%`. Thử thêm `1`, `TatCa 1`, đúng phải là `TatCa: 100.0%`. Bài của em có ra đúng từng ký tự không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **dòng in ra**: tên, dấu hai chấm, một dấu cách, số có **đúng 1 chữ số thập phân**, rồi dấu `%` dính liền. Chỗ thứ hai là phải có **tổng tất cả** khoản chi trước khi tính phần trăm của từng khoản, và dùng phép chia thường chứ không phải `//`. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: lớp có 40 bạn, 14 bạn thích bóng đá. Tỉ lệ là 14 chia 40 nhân 100, được 35 phần trăm. Trong Python, `p = 14 / 40 * 100` rồi `print(f\"{p:.1f}%\")` in ra `35.0%`. Em nhớ phải biết đủ 40 bạn rồi mới tính được tỉ lệ, em đã tính tổng trước chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có 1 dòng n rồi **n dòng**, mỗi dòng gồm tên và số tiền. Em đếm xem chương trình gọi `input()` tổng cộng mấy lần? Phải đúng 1 + n lần, nhiều hơn thì máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em đọc tên bằng một `input()` rồi lại đọc số tiền bằng một `input()` khác, trong khi tên và số tiền nằm chung **một dòng**. Như vậy em đọc gấp đôi số dòng có thật. Em xem lại cách tách một dòng thành hai phần nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như đọc một dòng trong sổ chi tiêu \"Sach 45000\": em đọc một lần là có cả tên lẫn số tiền, chỉ cần tách ở dấu cách. Em thử chạy với `4`, `Study 8`, `Play 6`, `Exercise 2`, `Other 8` xem có in đủ 4 dòng ngay không?"
+ }
+]

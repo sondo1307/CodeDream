@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với 3 dòng: `To2 10`, `To1 4`, `To1 6`. Kết quả đúng là `To1: 10`, `To2: 10`, `Dan dau: To1`. Điểm của To1 có được **cộng dồn** cả hai lần không, và khi hai tổ bằng điểm em có chọn tổ tên nhỏ hơn không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ dễ sai: một tổ xuất hiện nhiều lần phải **cộng dồn** điểm chứ không ghi đè; các tổ phải in theo **tên tăng dần**, không theo thứ tự xuất hiện; và khi hoà điểm cao nhất phải chọn tên **nhỏ nhất**, nên cách em so (`>` hay `>=`) và thứ tự em duyệt các tổ đều ảnh hưởng. Dữ liệu chấm có nhiều tổ cùng tổng. Em kiểm tra lại từng chỗ này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm tiền tiết kiệm theo từng heo đất, mỗi lần bỏ tiền thì cộng thêm vào heo đó: `heo[\"Do\"] = heo.get(\"Do\", 0) + 5000`. Nếu viết `heo[\"Do\"] = 5000` thì số cũ bị mất. Còn khi hai heo bằng tiền nhau mà muốn chọn heo có tên đứng trước, em sẽ xét các heo theo thứ tự nào, và khi gặp heo **bằng** tiền thì có nên đổi không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có 1 dòng n và đúng n dòng ghi điểm. Em đếm xem chương trình gọi `input()` bao nhiêu lần? Nếu nhiều hơn n + 1 lần thì máy sẽ đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng đọc: lặp quá n lần, hoặc đọc tên tổ và điểm bằng hai `input()` riêng trong khi chúng nằm chung một dòng. Ngoài ra nếu em tìm tổ dẫn đầu bằng `while`, hãy chắc biến đếm có tăng sau mỗi vòng. Em kiểm tra lại các vòng lặp của mình chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như lớp trưởng đọc sổ ghi chép: sổ có đúng n dòng, đọc hết thì dừng, không chờ thêm dòng mới. Em thử chạy với `2`, `To1 5`, `To2 3` (mỗi cái một dòng): nếu sau dòng thứ ba chương trình vẫn chưa in gì thì đang có `input()` thừa hoặc vòng lặp không dừng."
+ }
+]

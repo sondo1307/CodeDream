@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nút `300 260 200 58` với cú nhấn `502 300`: điểm này đã ra ngoài cạnh phải nên phải in **TRUOT**. Còn cú nhấn `498 316` thì in **TRUNG**. Chương trình của em có cho đúng cả hai kết quả không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **cạnh phải và cạnh dưới** của nút: chúng nằm ở `x + w` và `y + h`, không phải ở `w` và `h`. Lỗi khác là chỉ kiểm tra chiều ngang mà quên chiều dọc, hoặc nối hai điều kiện bằng `or` thay vì `and`. Em thử nút `50 50 20 30` với cú nhấn `60 90`: hoành độ nằm trong nhưng tung độ ở dưới, nên phải in **TRUOT**. Em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: bãi đỗ xe bắt đầu ở mốc 100 m và dài 50 m thì kết thúc ở mốc **100 + 50 = 150**, không phải mốc 50. Bãi hình chữ nhật thì xe phải nằm trong khoảng **theo cả chiều dài lẫn chiều rộng**. Một chiều viết là: `trong = 100 <= vi_tri < 100 + 50`. Em xem điều kiện của em đã cộng điểm bắt đầu với độ dài, và đòi **cả hai chiều** cùng đúng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **đúng 2 dòng**: dòng 1 có 4 số, dòng 2 có 2 số. Em đếm xem chương trình của em gọi `input()` bao nhiêu lần? Nếu nhiều hơn 2 lần thì máy sẽ đứng chờ một dòng không bao giờ tới."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **đọc từng số bằng một `input()` riêng**: bốn số `x y w h` nằm chung trên một dòng, nên nếu em gọi `input()` cho từng số thì sau hai lần là hết dữ liệu và chương trình đứng chờ mãi. Em xem lại mỗi dòng có được đọc một lần rồi tách ra các số chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: bạn lớp trưởng ghi cả bốn số \"3 5 7 9\" lên **một tờ giấy**. Em nhận tờ giấy một lần rồi tách ra bốn số, chứ không đứng chờ thêm ba tờ nữa. Em thử sửa để mỗi dòng chỉ gọi `input()` một lần, rồi tách theo dấu cách, và chạy lại ví dụ trong đề xem sao?"
+ }
+]

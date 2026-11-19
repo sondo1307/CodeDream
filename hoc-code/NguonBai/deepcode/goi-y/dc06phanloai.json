@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử câu `Hoc choi game vui khong`: câu có cả \"game\" và \"hoc\", kết quả đúng là `Giai tri` vì quy tắc \"game\" đứng trước. Còn `Em thich LAP TRINH lam` phải ra `Lap trinh`. Chương trình của em cho đúng cả hai chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ tự xét** và cách viết điều kiện. Các quy tắc phải xét đúng thứ tự từ trên xuống và chỉ in **một** nhóm. Khi ghép hai điều kiện bằng `or`/`and`, mỗi vế phải tự có đủ phép `in`, nếu chỉ viết chữ trơn ở một vế thì điều kiện có thể luôn đúng. Em cũng kiểm tra xem đã đổi câu thành chữ thường trước khi so chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: hỏi \"Trong cặp có thước **hoặc** có bút không?\" thì phải kiểm tra cả hai món. Nếu em chỉ nói \"thước\" mà không hỏi \"có trong cặp không\" thì câu hỏi vô nghĩa.\n```python\nif \"thuoc\" in cap or \"but\" in cap:\n    print(\"Co do dung\")\n```\nEm soát lại từng vế trong các điều kiện của mình, vế nào đang thiếu phép `in`?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **1 dòng** là câu hỏi. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 1, chương trình sẽ đứng chờ dòng không bao giờ tới. Em thử chạy với câu `Lap trinh la gi` xem có in `Lap trinh` ngay không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Bài này chỉ cần đọc một dòng rồi dùng các nhánh `if`/`elif`/`else` một lần, không cần vòng lặp. Nếu em có đặt phần đọc hoặc phần phân loại vào vòng lặp `while`, chỗ đáng nghi là điều kiện dừng không bao giờ sai, nên chương trình hoặc chờ thêm dữ liệu hoặc chạy mãi. Em kiểm tra lại chỗ đó nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như người gác cổng chỉ cần nhìn một vị khách rồi chỉ đường, nhưng lại cứ đứng đợi vị khách thứ hai không bao giờ đến. Em thử viết lại chương trình chỉ với một lần `input()`, một chuỗi `if`/`elif`/`else` và đúng một lần in ra, rồi chạy thử xem sao?"
+ }
+]

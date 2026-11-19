@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dữ liệu `4 4 4 4 4`: tổng là 20 nên kết quả đúng là `Tong diem: 20` rồi `DE TAI TOT`. Thử thêm `3 3 3 3 3`: phải ra `Tong diem: 15` và `CAN DIEU CHINH`. Chương trình của em có ra đúng hai trường hợp này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: **mốc biên** 20 và 15 đều thuộc nhóm cao hơn, nên phải xét \"từ 20 trở lên\" chứ không phải \"lớn hơn 20\". Thứ hai, các điểm đọc vào là chữ, nếu cộng mà chưa đổi sang `int` thì sẽ ra ghép chuỗi chứ không phải tổng. Em xem bài mình có rơi vào một trong hai lỗi đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: rạp phim cho trẻ \"từ 12 tuổi trở lên\" xem phim. Bạn đúng 12 tuổi thì **được** xem, nên điều kiện là `tuoi >= 12`, không phải `tuoi > 12`. Còn `\"4\" + \"4\"` ra `\"44\"`, phải đổi sang số thì mới ra 8:\n```python\nprint(int(\"4\") + int(\"4\"))\n```\nEm thử soát lại từng mốc trong bài của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **một dòng** chứa cả 5 điểm. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 1 lần, máy sẽ đứng chờ dòng không có. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em đọc từng điểm bằng một `input()` riêng (5 lần, có thể nằm trong vòng lặp), trong khi 5 điểm nằm chung **một dòng**, cách nhau bởi dấu cách. Em đã đọc cả dòng bằng **một** `input()` rồi tách ra chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô đưa em một tờ phiếu ghi sẵn 5 điểm. Nếu em cứ chờ thêm 4 tờ nữa thì sẽ chờ mãi. Em đọc một lần cả tờ, rồi tách 5 con số ra để cộng. Em thử sửa lại sao cho cả bài chỉ có đúng một `input()` nhé?"
+ }
+]

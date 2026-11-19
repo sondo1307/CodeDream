@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với hàng `An Binh Chi`, `k = 1`, bạn đến muộn `Ti`: kết quả phải là `Ti An Binh Chi`. Với `k = 4` thì phải là `An Binh Chi Ti`. Chương trình của em có đúng cả hai trường hợp biên này không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **lệch một vị trí**: đề đếm từ **1**, còn chỉ số của danh sách trong Python đếm từ **0**, nên đứng vào vị trí thứ `k` không phải là chỉ số `k`. Ngoài ra, `k` đọc vào là chuỗi, cần đổi sang số; và khi in, các tên phải cách nhau một dấu cách, không có ngoặc vuông hay dấu nháy. Em kiểm tra lại các ý này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: hàng ghế xe buýt `a = [\"x\", \"y\"]`, `a.insert(0, \"z\")` cho `['z', 'x', 'y']` (chen lên ghế đầu), còn `a.insert(2, \"z\")` cho `['x', 'y', 'z']` (ngồi cuối). Ghế \"thứ nhất\" theo cách người đếm ứng với chỉ số 0 của máy. Em thử đối chiếu vị trí em chèn với ví dụ này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có đúng **3 dòng** đầu vào: hàng tên, số `k`, và tên bạn đến muộn. Em đếm thử: chương trình của em gọi `input()` mấy lần? Nếu hơn 3 lần, chương trình sẽ đứng chờ dòng không có. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **đọc từng tên bằng một `input()` riêng** (ví dụ trong vòng lặp) trong khi cả hàng tên nằm chung trên **dòng 1**, hoặc dùng `while` để dời tên mà quên cập nhật biến chạy, khiến vòng lặp không dừng. Em kiểm tra lại chỗ nhập và vòng lặp (nếu có) chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ đời thường: cô đưa em ba mảnh giấy, mảnh 1 ghi cả hàng, mảnh 2 ghi vị trí, mảnh 3 ghi tên bạn mới; đọc xong ba mảnh là đủ, đợi mảnh thứ tư thì sẽ đợi mãi. Em thử chạy chương trình với đúng 3 dòng của ví dụ và xem nó có dừng ngay không?"
+ }
+]

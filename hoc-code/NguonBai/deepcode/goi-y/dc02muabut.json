@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử chạy với `n = 2` và `p = 1500`: kết quả đúng là `3000`. Thử tiếp `n = 100`, `p = 40000`: kết quả phải là `4000000`. Chương trình của em có in ra **đúng một con số** như vậy không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **kiểu dữ liệu**: `input()` luôn trả về chữ (chuỗi), chưa phải số. Nếu chỉ đổi một trong hai số sang số nguyên, phép nhân sẽ không ra tiền mà ra một chuỗi bị lặp lại rất dài. Chỗ thứ hai là in thêm chữ như \"Tong tien:\" mà đề không yêu cầu. Em kiểm tra cả hai số đã được đổi bằng `int()` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với Python, chuỗi `\"5000\"` và số `5000` khác nhau. Nhân chuỗi với 3 nghĩa là **viết lặp lại** 3 lần, còn nhân số với 3 mới là phép tính thật:\n```python\nprint(\"5000\" * 3)   # 500050005000\nprint(5000 * 3)     # 15000\n```\nGiống như chép tờ giấy ghi \"5000\" ba lần khác với đếm ra ba tờ 5000 đồng. Em xem trong code của em, lúc nhân thì hai thứ đem nhân đã là **số** chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc vào và nhân một lần, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** thêm dữ liệu mà đề không cho. Đề cho đúng 2 dòng; em đếm xem code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đề cho **2 dòng**: dòng 1 là `n`, dòng 2 là `p`. Chỗ đáng nghi nhất là có thêm một lệnh `input()` thừa, ví dụ đọc thêm \"số tiền\" hoặc một dòng để \"dừng màn hình\", khiến chương trình đứng chờ một dòng không bao giờ tới. Em xem lại code có đúng 2 lệnh `input()` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 2 quyển truyện, nhưng em lại đứng đợi quyển thứ 3 — em sẽ đợi mãi! Mỗi lần gọi `input()`, máy tính đứng chờ **một dòng mới**. Nếu dữ liệu không có dòng đó, chương trình đứng yên đến hết giờ. Em thử chạy code với đúng dữ liệu ví dụ của đề, xem chương trình có in kết quả và kết thúc ngay không?"
+ }
+]

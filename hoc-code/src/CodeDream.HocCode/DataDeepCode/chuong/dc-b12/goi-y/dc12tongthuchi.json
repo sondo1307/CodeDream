@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dữ liệu chỉ có khoản chi: `2`, `CHI 50000`, `CHI 30000`. Kết quả đúng là `Tong thu: 0`, `Tong chi: 80000`, `So du: -80000`. Chương trình của em có in đúng cả ba dòng, kể cả số dư âm, không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai: **dòng in ra** phải đúng từng ký tự `Tong thu: `, `Tong chi: `, `So du: ` (có dấu hai chấm và một dấu cách), và **kiểu dữ liệu** của số tiền. Số tiền đọc từ dòng vẫn là chuỗi, nếu chưa đổi sang `int` thì không cộng như số được. Em đã đổi số tiền sang số nguyên trước khi cộng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một dòng chứa hai thông tin thì cần **tách** ra rồi mới dùng. Ví dụ bài khác: dòng `Lan 9` gồm tên và điểm; `ten, diem = \"Lan 9\".split()` cho `ten` là `\"Lan\"` còn `diem` là chuỗi `\"9\"`, phải `int(diem)` mới cộng được. Em thử in `\"5\" + \"7\"` và `int(\"5\") + int(\"7\")` để thấy khác nhau nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho 1 dòng số `n` rồi đúng `n` dòng giao dịch. Em đếm xem chương trình gọi `input()` tổng cộng bao nhiêu lần? Nếu nhiều hơn `n + 1` lần, máy sẽ đứng chờ dòng không bao giờ tới. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất: loại giao dịch và số tiền nằm **trên cùng một dòng**, nhưng em lại gọi `input()` hai lần trong mỗi vòng lặp (một lần cho loại, một lần cho số tiền). Như vậy em đọc gấp đôi số dòng đề cho. Mỗi vòng lặp của em đã chỉ đọc **một dòng** rồi tách ra chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống cô thủ quỹ đọc sổ: mỗi dòng ghi cả \"THU 500000\", cô đọc một lần là biết cả loại lẫn số tiền, không ai lật thêm trang để tìm số tiền. Em thử chạy bài với ví dụ 3 giao dịch và đếm xem có đúng 4 lần gọi `input()` không nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập `-18`: kết quả đúng là `-0.4`. Thử thêm `0`, kết quả đúng là `32.0` (có `.0` ở cuối). Chương trình của em in đúng cả hai trường hợp chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có ba chỗ hay sai: dùng `//` thay cho `/` (phép chia lấy nguyên làm mất phần lẻ, ví dụ 37 sẽ ra 98 thay vì 98.6); quên `round(..., 1)` nên in ra số rất dài như `-0.3999999999999986`; hoặc đổi kết quả sang `int` nên mất `.0`. Em kiểm tra phép chia, cách làm tròn và kiểu số khi in chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: chia đều 7 cái bánh cho 2 bạn. Phép `7 / 2` cho `3.5`, còn `7 // 2` chỉ cho `3` vì bỏ phần lẻ. Muốn giữ 1 chữ số sau dấu phẩy ta dùng:\n```python\nprint(round(10 / 3, 1))\n```\nEm thử chạy dòng trên xem ra bao nhiêu, rồi xem bài em đang dùng phép chia nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** chứa `c`. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn một lần, máy sẽ đứng chờ dữ liệu không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là có `input()` nằm **bên trong hàm** `c_sang_f`, hoặc em vừa đọc `c` bên ngoài vừa đọc lại bên trong hàm. Hàm nên nhận `c` qua tham số, không tự đọc thêm. Em xem có `input()` thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như em hỏi bạn nhiệt độ hôm nay, bạn đã trả lời rồi mà em vẫn đứng chờ bạn trả lời lần nữa. Em thử chạy chương trình, gõ `25` rồi Enter một lần: kết quả `77.0` có hiện ra ngay không?"
+ }
+]

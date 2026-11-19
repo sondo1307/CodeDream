@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử các tổng đúng ngưỡng: điểm 12 20 15 8 5 10 có tổng 70, kết quả đúng là `Tong: 70/100` rồi `Gioi`. Điểm 10 15 10 5 5 5 có tổng 50, xếp loại đúng là `Dat`; còn 10 15 10 5 5 4 có tổng 49 là `Can co gang`. Chương trình của em in đúng cả ba chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **dấu so sánh ở ngưỡng**: \"từ 85 trở lên\" nghĩa là 85 cũng được \"Xuat sac\", nên dùng `>` sẽ sai đúng tại 85, 70, 50. Chỗ thứ hai là chữ in phải khớp từng ký tự: `Tong: X/100` có dấu hai chấm, dấu cách và `/100`; xếp loại viết không dấu, đúng hoa thường như `Can co gang`. Em so lại từng ký tự với đề nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Vé xe buýt miễn phí cho người \"từ 60 tuổi trở lên\": bác 60 tuổi vẫn được miễn. Viết điều kiện thì chọn `>=`, không phải `>`:\n```python\ntuoi = 60\nprint(tuoi >= 60)   # True\n```\nEm thử xét lại từng ngưỡng 85, 70, 50 trong đề: số đúng bằng ngưỡng thuộc loại nào, và chương trình của em có xếp đúng như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có đúng **6 dòng**, mỗi dòng một số. Em đếm xem chương trình gọi `input()` tổng cộng mấy lần? Nếu nhiều hơn 6 lần, ví dụ đọc thêm một dòng số lượng không có trong đề, thì máy sẽ đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng lặp đọc điểm: nếu em dùng `while` thì kiểm tra biến đếm có tăng sau mỗi lần đọc không, và điều kiện dừng có đúng sau 6 lần không. Nếu dùng `for` thì xem số lần lặp có đúng bằng 6 không. Em in thử biến đếm ra để kiểm tra nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống cô giáo thu bài của 6 tổ: thu đủ 6 bài là dừng, không đứng chờ tổ thứ 7 không tồn tại. Em thử chạy chương trình với 6 dòng 12 27 16 8 9 13 xem có in ngay `Tong: 85/100` và `Xuat sac` không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử: `4`, `7|CHI|Mua keo|30000`, `8|Thu|Quy lop|90000`, `9|CHI|Dan tuong|-5`, `10|THU|Ung ho|40000|du`. Chỉ dòng đầu hợp lệ, nên kết quả đúng là `Hop le: 1`, `Bo qua: 3`, `Tong thu: 0`, `Tong chi: 30000`. Chương trình của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **bỏ sót một điều kiện**: phải tách được đúng 4 phần (thiếu hay thừa phần đều là hỏng), mã và số tiền phải đổi được sang số nguyên, loại phải đúng `THU` hoặc `CHI` viết hoa, và số tiền phải **lớn hơn 0**. Ngoài ra chỉ cộng tiền khi dòng đã qua **hết** các kiểm tra. Em đã kiểm đủ bốn điều kiện chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một bản ghi hợp lệ phải qua **tất cả** các cửa, hỏng một cửa là loại. Ví dụ bài khác: vé xem phim hợp lệ khi đúng ngày, đúng rạp và chưa dùng; thiếu một ý là không cho vào, và vé đó chỉ đếm vào \"bị từ chối\" **một lần**. Em thử tự nghĩ một dòng hỏng ở từng điều kiện rồi xem chương trình có đếm vào `Bo qua` đúng một lần không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho 1 dòng `n` rồi đúng `n` dòng của tệp. Em đếm xem chương trình gọi `input()` bao nhiêu lần, kể cả trong phần `try`/`except`? Nếu nhiều hơn `n + 1` lần, máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất: khi gặp dòng hỏng em lại gọi `input()` thêm để \"đọc lại\", hoặc dùng `while` lặp đến khi gặp dòng hợp lệ. Dòng hỏng chỉ cần **đếm và bỏ qua**, không đọc thêm. Hoặc vòng `while` của em quên tăng biến đếm. Mỗi lần lặp của em có đọc đúng một dòng và luôn tiến lên không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống kiểm hàng trên băng chuyền: gói nào hỏng thì gạt sang bên và ghi một vạch, băng chuyền vẫn chạy tiếp, không ai đứng chờ gói hỏng tự lành. Em thử chạy với dữ liệu toàn dòng hỏng, ví dụ `2`, `xyz`, `5||`, xem chương trình có dừng và in `Bo qua: 2` không nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với a = **6**, b = **6**: phải in `UCLN = 6` và `BCNN = 6`. Thử a = **1**, b = **1000000000**: phải ra `UCLN = 1` và `BCNN = 1000000000`. Dòng in của em có đúng dấu cách hai bên dấu `=` và kết quả là số nguyên, không phải `36.0` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hai chỗ dễ sai nhất: thứ nhất, sau khi chạy thuật toán Euclid thì a và b **đã bị thay đổi**, nếu em tính BCNN bằng a và b lúc này sẽ ra sai (thường ra 0). Thứ hai, dùng phép chia `/` cho kết quả số thực, với số lớn bị làm tròn sai. Ví dụ a = 999999937, b = 999999929 thì BCNN đúng là `999999866000004473`. Em kiểm tra hai chỗ này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em ghi số tiền tiêu vặt lên một tờ giấy rồi cứ thế viết đè lên khi tính toán, lát sau muốn xem lại số ban đầu thì không còn nữa. Muốn giữ, hãy chép ra trước:\n```python\ngoc = tien\n```\nTương tự, khi tính BCNN em cần a và b **ban đầu**, mà vòng lặp Euclid đã làm chúng thay đổi. Em đã giữ lại giá trị gốc trước vòng lặp chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **2 số trên 2 dòng**. Em đếm số lần gọi `input()` có đúng 2 không? Và vòng lặp của em có chắc dừng nhanh không, kể cả khi a, b lớn tới 10^9?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **số lần lặp**: nếu em thử lần lượt từng số từ 1 trở đi, hoặc làm Euclid kiểu **trừ dần** (lấy số lớn trừ số nhỏ), thì với a = 1000000000, b = 1 phải lặp gần một tỉ lần nên quá thời gian. Ngoài ra, vòng `while` quên cập nhật biến cũng làm lặp mãi. Em thử đếm xem với cặp số đó, vòng lặp của em chạy bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như chia 100 cái kẹo thành từng phần 7 cái: bốc ra từng phần thì mất 14 lượt mới biết dư 2 cái, còn tính `100 % 7` thì ra 2 ngay trong một bước. Trừ dần cũng giống bốc từng phần, rất chậm khi hai số chênh nhau nhiều. Em thử thay phép trừ lặp lại bằng một phép toán cho kết quả ngay, rồi chạy với a = 1000000000, b = 1 nhé?"
+ }
+]

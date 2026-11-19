@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập `3 4 4`: kết quả đúng là `Cao nhat: 4`, `Thap nhat: 3`, `Trung binh: 3.67`. Còn khi chỉ có một số `5` thì dòng cuối phải là `Trung binh: 5.00`. Chương trình của em in có khớp từng ký tự không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là dòng **trung bình**: phải luôn có đúng **2 chữ số thập phân**, kể cả khi chia hết (in `8.00`, không phải `8.0` hay `8`). Ngoài ra chữ `Cao nhat`, `Thap nhat`, `Trung binh`, dấu hai chấm và một dấu cách sau nó phải đúng y đề. Em kiểm tra lại cách em in dòng trung bình chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới việc ghi giá tiền: 15 nghìn chia đều cho 4 người là 3.75, còn 12 chia 4 vẫn nên ghi `3.00` cho đều cột. Trong Python, định dạng giữ số chữ số thập phân cố định trông như `print(f\"{12 / 4:.2f}\")` và in ra `3.00`. Em thử in một phép chia hết theo cách này xem có ra 2 chữ số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** chứa tất cả các điểm. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 1 lần thì máy sẽ đứng chờ dòng không bao giờ tới."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc từng điểm bằng một `input()` riêng (ví dụ trong vòng lặp n lần), trong khi các điểm nằm chung trên một dòng, cách nhau bởi dấu cách. Lần `input()` thứ hai sẽ chờ mãi. Em xem lại chỗ em đọc dữ liệu đã đọc cả dòng một lần rồi tách ra chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô giáo nhận cả tờ danh sách điểm một lần, rồi tự đọc từng con số trên tờ đó, chứ không chờ học sinh nộp thêm từng tờ. Em thử chạy chương trình, gõ đúng một dòng `9 7 10 6 8` rồi Enter: nếu chương trình vẫn đứng chờ thì chỗ đọc dữ liệu đang đọc thừa."
+ }
+]

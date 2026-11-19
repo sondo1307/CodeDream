@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dòng `15 25 25 20 18 25`: có ba tháng cùng nóng nhất, đề yêu cầu in tháng đầu tiên nên kết quả đúng là `Feb 25`. Thử thêm `-5 -3 -8 -1 -1 -4`, đúng phải là `Apr -1`. Bài của em có ra đúng cả hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Có hai chỗ dễ sai. Thứ nhất là **trường hợp hoà**: nếu so bằng `>=` thì sẽ lấy tháng nóng nhất **cuối cùng** thay vì đầu tiên. Thứ hai là **nhiệt độ âm**: nếu em đặt giá trị lớn nhất ban đầu là `0` thì khi cả 6 tháng đều âm sẽ không bao giờ tìm được tháng nào. Em kiểm tra lại điều kiện so sánh và giá trị khởi đầu nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: thầy chấm điểm ba bạn An, Bình, Chi lần lượt `4 9 9` và muốn khen bạn **đầu tiên** đạt điểm cao nhất, tức là Bình. Nếu đi lần lượt và chỉ đổi người được khen khi gặp điểm **cao hơn hẳn**, Chi sẽ không thay Bình. Trong Python, `9 > 9` cho `False` còn `9 >= 9` cho `True`. Em thử chạy bài với `15 25 25 20 18 25` xem có ra `Feb 25` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ có **một dòng** gồm 6 số. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 1 lần, máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em gọi `input()` 6 lần, mỗi lần đọc một nhiệt độ, trong khi cả 6 số nằm chung **một dòng**. Nếu dùng `while` để dò tháng nóng nhất, em cũng kiểm tra xem biến đếm có được tăng sau mỗi lượt không. Em xem lại hai chỗ này nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như đọc bảng nhiệt độ dán trên tường: em nhìn một lần cả hàng 6 số chứ không cần chờ ai đọc từng số. Đọc một dòng rồi tách theo dấu cách là đủ. Em thử chạy với `17 19 22 26 30 31` xem có in `Jun 31` ngay không?"
+ }
+]

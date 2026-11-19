@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bấm đúng vào mép của nút: nút `100 100 50 40`, điểm `150 120` thì kết quả đúng là `TRUOT`, còn điểm `100 100` (góc trên-trái) là `TRUNG` và `149 139` cũng là `TRUNG`. Chương trình của em có in đúng cả ba trường hợp không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **dấu so sánh ở hai đầu**: cạnh trái và cạnh trên được tính là trong nút (`<=`), nhưng cạnh phải x + w và cạnh dưới y + h thì **không** (`<`). Thêm nữa, phải kiểm tra **cả hai trục**: px nằm trong khoảng ngang **và** py nằm trong khoảng dọc. Em xem lại từng dấu trong điều kiện của em nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một ca học từ 7 giờ, kéo dài 2 tiếng. Lúc 7 giờ đúng là đang trong ca, nhưng lúc 9 giờ đúng thì ca đã hết, nên điều kiện là 7 <= giờ < 9. Muốn ở trong một ô chữ nhật, điểm phải thỏa điều kiện như thế theo **cả chiều ngang và chiều dọc** cùng lúc. Em thử viết ra giấy hai điều kiện cho px và py rồi so với bài của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho **hai dòng**: dòng 1 có bốn số, dòng 2 có hai số. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 2 lần, máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em đọc từng số bằng một `input()` riêng (6 lần), trong khi bốn số nằm chung **một dòng** và hai số còn lại nằm chung dòng thứ hai. Em đã đọc mỗi dòng bằng **một** `input()` rồi tách ra thành các số chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô phát cho em **hai tờ giấy**, tờ đầu ghi 4 số, tờ sau ghi 2 số. Nếu em cứ đòi tờ thứ ba thì sẽ chờ mãi. Mỗi `input()` là lấy một tờ, tức một dòng. Em đếm lại số lần gọi `input()` và sửa cho bằng đúng 2 nhé?"
+ }
+]

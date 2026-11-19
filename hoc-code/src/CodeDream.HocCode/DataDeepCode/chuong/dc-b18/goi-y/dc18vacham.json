@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử hai hình **chỉ chạm sát mép**: `0 0 50 50` và `50 0 20 20`, kết quả đúng là `KHONG VA CHAM`. Rồi thử `0 0 50 50` và `49 49 10 10` (chồng nhau đúng 1 ô), phải ra `VA CHAM`. Chương trình của em có ra đúng cả hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là dấu so sánh: đề dùng **`<`** chứ không phải `<=`, vì chạm sát mép không tính là va chạm. Chỗ thứ hai là phải xét **cả trục x lẫn trục y cùng lúc**; nếu chỉ kiểm tra góc của hình này có nằm trong hình kia không, em sẽ sai khi hai hình cắt nhau kiểu chữ thập. Em đối chiếu lại từng điều kiện trong đề với code của em xem đã đủ và đúng dấu chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hai đoạn trên một trục chồng nhau khi **đoạn này bắt đầu trước khi đoạn kia kết thúc, và ngược lại**. Ví dụ ca học 7h–9h và 9h–11h chỉ chạm nhau lúc 9h, không trùng giờ:\n```python\na, b, c, d = 7, 9, 9, 11\nprint(a < d and c < b)   # False\n```\nHình chữ nhật phải chồng nhau trên **cả hai trục**. Em thử hai hình chữ thập `0 0 1000 10` và `500 -100 10 1000` xem có ra `VA CHAM` không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ đọc hai dòng và so sánh vài lần, chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **đứng chờ nhập** thêm dữ liệu. Đề cho đúng 2 dòng; em đếm xem code của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Mỗi dòng của đề có **4 số nằm trên cùng một dòng**. Chỗ đáng nghi nhất là đọc từng số bằng một `input()` riêng: lệnh `input()` thứ ba trở đi sẽ chờ những dòng không hề có. Em xem code đã đọc mỗi dòng bằng một `input()` rồi tách ra 4 số chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô giáo đọc một lần cả dãy số điện thoại, nhưng em lại cứ chờ cô đọc từng số trên một lần khác nhau, em sẽ chờ mãi. Mỗi `input()` lấy **trọn một dòng**, rồi em mới tách dòng đó thành các số. Em thử chạy code với đúng ví dụ của đề, xem chương trình có in kết quả và dừng ngay không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử: `3`, `1|CHI|Mua but|90000`, `2|CHI|Thue xe|120000`, `3|THU|Thu quy|900000`. Kết quả đúng là `Chi lon nhat: Thue xe - 120000` (khoản THU lớn hơn không tính). Chương trình của em có ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ dễ sai: **so sánh số tiền khi còn là chuỗi** (chuỗi `\"90000\"` bị coi là lớn hơn `\"120000\"` vì so từng ký tự), **khi bằng nhau** phải giữ khoản xuất hiện trước, và quên **chỉ xét khoản CHI**. Dòng in cũng phải đúng `Chi lon nhat: <noi dung> - <so tien>`. Em đã đổi số tiền sang `int` trước khi so chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi tìm lớn nhất mà muốn giữ cái **đến trước** lúc hoà, chỉ thay khi gặp cái **lớn hơn hẳn**. Ví dụ bài khác: tìm bạn cao nhất lớp, An 150 cm đứng trước, Bình cũng 150 cm; dùng `>` thì giữ An, dùng `>=` thì đổi sang Bình. Em xem điều kiện so sánh của em là `>` hay `>=` nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho 1 dòng `n` rồi đúng `n` dòng giao dịch. Em đếm xem chương trình gọi `input()` bao nhiêu lần? Nếu nhiều hơn `n + 1` lần, máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất: cả mã, loại, nội dung, số tiền nằm **trên một dòng**, cách nhau bởi `|`, nhưng em lại đọc mỗi phần bằng một `input()` riêng; hoặc em đọc danh sách một lần rồi lại đọc lần nữa trong vòng lặp tìm lớn nhất. Mỗi giao dịch của em đã chỉ đọc **một lần** chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống đọc một dòng trong sổ thu chi: cả dòng `2|CHI|Mua but|120000` được đọc một lần rồi mới cắt ra từng ô. Em thử chạy ví dụ 4 giao dịch của đề, đếm xem có đúng 5 lần gọi `input()` không nhé?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dữ liệu chỉ có 1 bạn được 57 điểm: kết quả đúng là `57` ở cả hai dòng. Thử thêm 3 bạn được 100, 20, 0: phải in `100` rồi `0`. Chương trình của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai nhất là **giá trị ban đầu** của biến lớn nhất và nhỏ nhất. Nếu cho điểm thấp nhất bắt đầu bằng 0, mà mọi bạn đều trên 0, thì kết quả vẫn là 0. Em cũng xem có xét **đủ cả `n` bạn** không (kể cả bạn đầu tiên), và có in điểm cao nhất ở dòng 1 trước không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tìm bạn cao nhất trong hàng: em lấy bạn **đầu tiên** làm mốc, rồi so lần lượt với từng bạn sau, gặp ai cao hơn thì đổi mốc. Đừng lấy một con số tự đặt làm mốc, vì nó có thể không phải chiều cao của bạn nào; tìm bạn thấp nhất cũng cần một mốc riêng như thế. Mốc ban đầu của em đã là điểm của một bạn thật chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có **1 + `n` dòng**: dòng `n` rồi `n` dòng điểm. Em đếm xem tổng số lần chương trình gọi `input()` có đúng bằng 1 + `n` không, hay nhiều hơn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là khi em đã đọc riêng điểm bạn đầu tiên trước vòng lặp, nhưng vòng lặp vẫn đọc thêm **đủ `n` lần**, thành ra đọc thừa một dòng. Em cũng kiểm tra mỗi điểm nằm trên **một dòng riêng**, nên mỗi lần chỉ đọc một số. Vòng lặp của em chạy bao nhiêu lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như cô giáo gọi tên để thu bài: lớp có 5 bạn mà cô gọi tới bạn thứ 6 thì cô cứ đứng chờ mãi. Em thử chạy với dữ liệu `2`, `80`, `80`: sau khi gõ xong hai điểm, chương trình có in ngay kết quả không, hay vẫn đứng chờ?"
+ }
+]

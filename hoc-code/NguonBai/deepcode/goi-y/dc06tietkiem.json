@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 4 lệnh `nap 500`, `rut 500`, `xem`, `thoat`. Kết quả đúng là `Da nap 500. So du: 500`, `Da rut 500. So du: 0`, `So du: 0`, `Tam biet! So du cuoi: 0`. Rút **đúng bằng** số dư vẫn được phép. Chương trình của em in đúng từng dòng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **câu phản hồi** phải đúng từng ký tự, kể cả dấu chấm, dấu `!` và dấu cách. Thứ hai là điều kiện \"x lớn hơn số dư\" mới báo `Khong du tien!`, nên dùng `>` hay `>=` rất đáng nghi. Thứ ba là số tiền đọc từ lệnh vẫn là chuỗi, phải đổi bằng `int` trước khi cộng trừ. Em cũng thử lệnh lạ như `mua sach` xem có in `Lenh khong hop le` không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: máy bán nước cho phép em mua khi tiền trong máy **bằng hoặc nhiều hơn** giá nước, chỉ từ chối khi tiền ít hơn. Ngoài ra chữ \"12\" và số 12 khác nhau:\n```python\nprint(\"12\" + \"3\")\nprint(12 + 3)\n```\nDòng đầu in `123`, dòng sau in `15`. Em kiểm tra số dư của em đang là chữ hay là số?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào có nhiều dòng lệnh, dòng cuối là `thoat`. Em kiểm tra xem `input()` có nằm **bên trong** vòng lặp để mỗi vòng đọc một lệnh mới không, và khi gặp `thoat` chương trình có dừng hẳn không? Em thử chạy với hai lệnh `xem` rồi `thoat` xem chương trình có kết thúc ngay không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là vòng lặp `while`: nếu chỉ đọc lệnh một lần trước vòng lặp, chương trình xử lý mãi một lệnh; nếu điều kiện dừng so với chữ khác `thoat` (sai chính tả, thừa dấu cách), vòng lặp không bao giờ kết thúc. Em kiểm tra xem lệnh `thoat` có thực sự làm vòng lặp dừng (bằng `break` hoặc điều kiện trở thành sai) không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như nhân viên thu ngân cứ phục vụ mãi vị khách đầu tiên vì không bao giờ gọi khách tiếp theo, và cũng không biết lúc nào đóng cửa. Em thử thêm lệnh `print` in ra lệnh vừa đọc ở đầu mỗi vòng, rồi chạy với `nap 100`, `xem`, `thoat` để xem lệnh có đổi và vòng lặp có dừng không?"
+ }
+]

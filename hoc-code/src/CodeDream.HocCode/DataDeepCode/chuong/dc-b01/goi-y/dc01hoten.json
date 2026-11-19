@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập họ `Vo` và tên `Quang`: kết quả đúng là `Ho va ten: Vo Quang`. Chương trình của em có đủ **dấu cách** sau dấu `:` và giữa họ với tên không? Lời nhắc trong `input()` như `input(\"Nhap ho: \")` cũng bị in ra, em đã bỏ hết lời nhắc chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **dấu cách**: nếu ghép bằng `+` mà không tự thêm dấu cách thì sẽ ra `Ho va ten:Vo` hoặc `VoQuang`. Thứ hai là **thứ tự**: họ đứng trước, tên đứng sau. Thứ ba là chữ `Ho va ten:` phải viết **không dấu**, chỉ chữ `H` viết hoa. Em so lại từng ký tự với đề nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: ghép hai chữ `kem` và `dau`. Dấu `+` dán liền hai chuỗi, muốn có dấu cách thì phải tự thêm chuỗi `\" \"` vào giữa:\n```python\nprint(\"kem\" + \"dau\")         # kemdau\nprint(\"kem\" + \" \" + \"dau\")   # kem dau\n```\nCòn dấu phẩy trong `print` thì tự thêm dấu cách. Em thử chạy rồi kiểm tra chương trình của em đang ghép theo cách nào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho đúng **2 dòng**: dòng họ và dòng tên. Nếu gọi `input()` nhiều hơn 2 lần, máy sẽ đứng chờ dòng thứ ba không có. Em đếm xem chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **gọi `input()` thừa**: ví dụ đã đọc họ và tên vào hai biến rồi, nhưng trong `print` lại gọi thêm `input()`. Mỗi lần gọi `input()` máy đọc một dòng mới, nên lần thứ ba sẽ đứng chờ. Em xem lại có đúng 2 chữ `input` chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ đời thường: nhóm em chỉ có 2 bạn; nếu thầy gọi bạn thứ ba lên nhận phiếu thì thầy sẽ đứng chờ mãi vì không còn ai. Em thử đếm số chữ `input(` trong chương trình, chắc chắn chỉ có đúng **2** lần nhé?"
+ }
+]

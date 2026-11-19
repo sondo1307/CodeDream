@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bảng `15 25 35 45 55` với `s = 15`: có 4 điểm lớn hơn hẳn 15, nên `Hang: 5` và `Vao TOP 5!`. Còn `s = 5` thì `Hang: 6` và `Chua vao TOP 5`. Chương trình của em có ra đúng cả hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là đếm cả điểm **bằng** s: đề chỉ tính điểm **lớn hơn hẳn**. Ví dụ bảng `7 3` và `s = 7` thì vẫn là `Hang: 1`. Chỗ thứ hai là mốc Top 5: hạng đúng bằng 5 vẫn được vào. Em cũng soát hai dòng in: `Vao TOP 5!` có dấu chấm than, còn `Chua vao TOP 5` thì không. Em kiểm tra lại chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trong cuộc thi chạy, em về đích cùng lúc với một bạn khác thì hai người **đồng hạng**, không ai đứng sau ai. Hạng của em chỉ bị đẩy xuống bởi những bạn chạy **nhanh hơn hẳn**. Trong Python, `5 > 5` là `False` còn `5 >= 5` là `True`. Em xem phép so sánh khi đếm của em đúng là \"lớn hơn hẳn\" chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có **đúng 3 dòng**: n, dòng các điểm, rồi s. Em đếm xem chương trình của em gọi `input()` bao nhiêu lần? Nếu đọc mỗi điểm bằng một `input()` riêng thì máy sẽ đứng chờ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **đọc dòng điểm**: n điểm nằm chung trên một dòng, nên gọi `input()` n lần sẽ đọc lẫn sang dòng s rồi đứng chờ những dòng không có. Nếu em đếm bằng `while`, em kiểm tra chỉ số có tăng ở mỗi vòng, kể cả khi điểm không lớn hơn s chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em đếm số bạn cao hơn mình bằng cách đi dọc hàng, **mỗi bạn bước qua một lần**, dù bạn đó cao hay thấp. Nếu chỉ bước tiếp khi gặp bạn cao hơn, em sẽ đứng mãi trước một bạn thấp. Em thử cho biến đếm vị trí tăng ở mọi vòng, rồi chạy lại ví dụ trong đề xem sao?"
+ }
+]

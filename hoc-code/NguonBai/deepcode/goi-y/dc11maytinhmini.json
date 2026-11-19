@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử các lệnh `5 ^ 0`, `abc / 0`, `8 ** 2`, `1 + 2 + 3`, `-1 / 3`: kết quả đúng lần lượt là Loi: phep tinh khong ho tro, Loi: so khong hop le, Loi: phep tinh khong ho tro, Loi: sai dinh dang, -0.33. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **thứ tự ưu tiên** các lỗi: sai số phần trước, rồi số không hợp lệ, rồi phép tính lạ, cuối cùng mới chia cho 0. Vì vậy abc / 0 phải báo số không hợp lệ, 5 ^ 0 phải báo phép tính không hỗ trợ. Số phải là **số nguyên** (3.5 là lỗi); phép / in đúng 2 chữ số thập phân, các phép khác in số nguyên. Em kiểm tra từng chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Giống bác sĩ khám theo thứ tự: đo nhiệt độ trước, rồi mới nghe tim; ai sốt thì ghi sốt, không ghi thêm lỗi khác. Mỗi dòng chỉ in **một** lỗi, là lỗi đầu tiên gặp theo thứ tự đề. Ví dụ `if x < 0: print(\"am\")` rồi `elif x == 0: print(\"khong\")`. Em xem các bước kiểm tra của em đúng thứ tự đề và mỗi dòng chỉ in một kết quả chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào gồm 1 dòng n rồi đúng **n** dòng lệnh. Em đếm xem chương trình gọi `input()` tổng cộng mấy lần, có đúng n + 1 không? Vòng lặp của em có chắc dừng sau n lệnh không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là đọc a, op, b bằng **ba** `input()` riêng, trong khi cả lệnh nằm trên **cùng một dòng**, cách nhau bởi dấu cách. Chỗ thứ hai là dùng `while` mà quên tăng biến đếm. Em xem mỗi lệnh em đã đọc một dòng rồi tách ra, và vòng lặp chạy đúng n lần chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống máy tính bỏ túi: em bấm cả phép tính 12 + 30 rồi mới bấm bằng, máy đọc cả dòng một lần. Em thử đọc mỗi lệnh bằng một `input()` rồi tách thành các phần, chạy ví dụ của đề xem có in ngay 7 dòng không?"
+ }
+]

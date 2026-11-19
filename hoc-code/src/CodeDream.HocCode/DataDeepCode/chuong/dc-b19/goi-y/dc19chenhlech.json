@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử `2`, `10 30`, `25 31`: tháng 1 chênh 15 độ, tháng 2 chênh 1 độ, nên đúng là `Thang 1: 15`. Thử thêm `3`, `10 30 20`, `10 10 40`: tháng 2 và 3 cùng chênh 20, đúng là `Thang 2: 20`. Bài của em có ra đúng cả hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **khoảng cách phải không âm**: nếu chỉ lấy A trừ B thì tháng A lạnh hơn B sẽ ra số âm và bị bỏ qua. Thứ hai là **hoà**: so bằng `>=` sẽ chọn tháng sau thay vì tháng nhỏ nhất. Thứ ba là **đánh số tháng từ 1**, còn vị trí trong danh sách bắt đầu từ 0. Em kiểm tra lại cả ba chỗ nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: An cao 150 cm, Bình cao 145 cm. Hỏi hai bạn chênh nhau bao nhiêu thì câu trả lời là 5 cm, dù lấy An trừ Bình hay Bình trừ An. Trong Python, `abs(145 - 150)` cho `5`. Em dùng ý này cho khoảng cách nhiệt độ từng tháng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề có đúng **ba dòng**: n, nhiệt độ thành phố A, nhiệt độ thành phố B. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn 3 lần, máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là em gọi `input()` trong vòng lặp để đọc từng nhiệt độ, trong khi n số của mỗi thành phố nằm chung **một dòng**. Nếu em dùng `while` để duyệt các tháng, hãy kiểm tra biến chỉ số có được tăng mỗi lượt không. Em xem lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống như hai bảng nhiệt độ in trên hai tờ giấy: em đọc mỗi tờ một lần là có đủ số liệu, rồi so từng cột với nhau. Em thử chạy với `6`, `17 19 22 26 30 31`, `27 28 29 30 29 28` xem có in `Thang 1: 10` ngay không?"
+ }
+]

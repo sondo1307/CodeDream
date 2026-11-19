@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử ba chuỗi: `  700  ` (có dấu cách hai đầu) phải ra `Hop le`, `0` phải ra `Phai lon hon 0`, còn `7.5` phải ra `Khong phai so`. Chương trình của em có in đúng cả ba không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **cách kiểm tra \"có phải số nguyên không\"**. Nếu em tự kiểm tra từng ký tự có phải chữ số thì `-200` sẽ bị coi là không phải số (đúng ra là `Phai lon hon 0`), và chuỗi có dấu cách hai đầu cũng bị loại oan. Ngoài ra số `0` không lớn hơn 0. Em đã thử để chính phép đổi sang `int` quyết định chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi không chắc một việc có làm được không, ta cứ **thử làm** và chuẩn bị phương án khi hỏng. Ví dụ bài khác: đọc tuổi, `try:` rồi `tuoi = int(s)`, còn `except ValueError:` thì báo \"tuổi phải là số\". Em thử gõ `int(\" 12 \")`, `int(\"-5\")` và `int(\"1.5\")` để xem cái nào đổi được nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề chỉ cho **một dòng** duy nhất. Em đếm xem chương trình gọi `input()` mấy lần? Nếu nhiều hơn một lần, máy sẽ đứng chờ mãi. Em kiểm tra lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất: em viết theo kiểu phần mềm thật, dùng `while` để **hỏi lại cho tới khi người dùng gõ đúng**. Bài này chỉ cần kiểm tra **một lần** rồi in kết quả; nếu chuỗi sai, vòng lặp sẽ gọi `input()` tiếp và không có dòng nào nữa. Chương trình của em có vòng lặp nào như vậy không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống người bán vé chỉ cần xem một tờ tiền và nói \"hợp lệ\" hay \"không\", chứ không đứng đợi khách đưa tờ khác. Em thử bỏ vòng lặp hỏi lại, chỉ đọc một lần rồi chạy với `abc` xem chương trình có dừng ngay không nhé?"
+ }
+]

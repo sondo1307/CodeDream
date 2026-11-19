@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử 3 cặp pen=but, milk=sua tuoi, pen=cay but rồi tra 3 từ **PEN**, **Milk** và box. Kết quả đúng là cay but, sua tuoi rồi Khong tim thay. Chương trình của em in gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Ba chỗ dễ sai: từ cần tra có thể viết hoa lẫn thường nên phải đổi về chữ thường trước khi tra; nghĩa **có thể có dấu cách** nên không được tách theo dấu cách, phải tách theo dấu =; và từ nhập lại thì nghĩa sau ghi đè nghĩa trước. Câu Khong tim thay cũng phải đúng từng chữ. Em kiểm tra từng điểm nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Sổ ghi số điện thoại: khi bạn Lan đổi số, em gạch số cũ và ghi số mới vào **cùng một dòng** tên Lan, nên tra lại sẽ ra số mới. Từ điển cũng vậy, gán lại khoá cũ là ghi đè. Ví dụ `d[\"lan\"] = \"111\"` rồi `d[\"lan\"] = \"222\"` thì d[\"lan\"] là \"222\". Em xem chương trình có lưu và tra bằng cùng một kiểu chữ không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào gồm: 1 dòng n, n dòng từ, 1 dòng m, m dòng câu hỏi. Em đếm xem chương trình gọi `input()` tổng cộng bao nhiêu lần? Có bằng n + m + 2 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **quên đọc dòng m** rồi dùng luôn n cho phần câu hỏi, hoặc đặt vòng đọc câu hỏi lồng bên trong vòng đọc từ, khiến chương trình đọc nhiều dòng hơn đầu vào có và đứng chờ. Em xem hai vòng lặp đã tách riêng, mỗi vòng chạy đúng số lần chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Giống đi chợ có hai tờ giấy: tờ đầu ghi n món cần mua, tờ sau ghi m việc cần làm. Em đọc hết tờ đầu rồi mới lật sang tờ sau, và đọc con số m trên đầu tờ sau trước. Em thử với ví dụ của đề (n = 3, m = 3) và in số lần đã gọi `input()`, xem có đúng 8 không?"
+ }
+]

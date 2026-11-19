@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử nhập `Lan` và `Mail.VN`: kết quả đúng là `Lan@Mail.VN`, viết **liền nhau**, không có dấu cách và giữ nguyên chữ hoa. Chương trình của em có in đúng như vậy không? Lời nhắc trong `input()` cũng bị in ra, em đã bỏ hết lời nhắc chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai nhất là **dấu cách quanh `@`**: in nhiều thứ cách nhau bằng dấu phẩy thì `print` tự chèn dấu cách, nên ra `Lan @ Mail.VN`. Thứ hai, đề chỉ yêu cầu in **địa chỉ email**, không thêm chữ nào như `Email:`, và không đổi chữ hoa thành thường. Em xem lại hai chỗ đó nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: ghép khối `6` và tên lớp `A1` thành mã lớp `6A1`:\n```python\nprint(\"6\", \"A1\")   # 6 A1\nprint(\"6\" + \"A1\")  # 6A1\n```\nDấu phẩy tự chèn dấu cách, còn dấu `+` dán liền các chuỗi. Em thử chạy và kiểm tra chương trình của em dùng cách nào để nối với `@` nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề cho đúng **2 dòng**: tên người dùng và tên miền. Nếu gọi `input()` nhiều hơn 2 lần, máy sẽ đứng chờ dòng không có. Em đếm xem chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **gọi `input()` thừa**: ví dụ đọc thêm một dòng cho ký tự `@`, trong khi `@` là ký tự em tự in ra, không có trong đầu vào. Hoặc gọi lại `input()` bên trong `print`. Em xem lại có đúng 2 chữ `input` chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ đời thường: em viết địa chỉ lên phong bì, tên người nhận và tên đường là bạn đọc cho em, còn dấu phẩy ở giữa là em tự viết; nếu em chờ bạn đọc cả dấu phẩy thì sẽ chờ mãi. Em thử đếm số chữ `input(` trong chương trình, chắc chắn chỉ có đúng **2** lần nhé?"
+ }
+]
