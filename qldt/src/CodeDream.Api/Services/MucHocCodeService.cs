@@ -166,18 +166,18 @@ public class MucHocCodeService(AppDb db, IHttpClientFactory httpFactory, ILogger
 
     /// <summary>
     /// Chương web học code học sinh được học, theo các khoá của lớp đang học (ghi danh dang_hoc).
-    /// null = không giới hạn: chưa ghi danh lớp nào, hoặc có khoá không giới hạn (hay khoá đã xoá, không còn cấu hình).
-    /// Còn lại là hợp các danh sách (có thể rỗng = chưa mở chương nào).
+    /// Chưa vào lớp nào đang học = rỗng (học viên mới thấy web học code trống); thêm vào lớp nào thì thấy nhóm bài khoá đó mở.
+    /// null = không giới hạn: chỉ khi có khoá đang học được tick đủ mọi nhóm (lưu null). Khoá đã xoá thì bỏ qua.
     /// </summary>
     public static async Task<List<string>?> CuaHocSinh(AppDb db, IReadOnlyCollection<Guid> lopIdsDangHoc)
     {
-        if (lopIdsDangHoc.Count == 0) return null;
+        if (lopIdsDangHoc.Count == 0) return [];
         var khoaIds = await db.LopHocs.AsNoTracking().Where(l => lopIdsDangHoc.Contains(l.Id))
             .Select(l => l.KhoaHocId).Distinct().ToListAsync();
-        if (khoaIds.Count == 0) return null;
+        if (khoaIds.Count == 0) return [];
         var muc = await db.KhoaHocs.AsNoTracking().Where(k => khoaIds.Contains(k.Id))
             .Select(k => new { k.Id, k.MucHocCode }).ToListAsync();
-        if (muc.Count < khoaIds.Count || muc.Any(k => k.MucHocCode is null)) return null;
+        if (muc.Any(k => k.MucHocCode is null)) return null;
         return muc.SelectMany(k => k.MucHocCode!).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
     }
 
