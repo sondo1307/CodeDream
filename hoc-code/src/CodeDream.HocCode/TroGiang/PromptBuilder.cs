@@ -8,7 +8,7 @@ public static partial class PromptBuilder
 {
     // Không chèn thời gian, tên học sinh hay ID vào đây: đổi một ký tự là mất cache.
     public const string HuongDanHeThong = """
-        Bạn là Robo, trợ giảng lập trình của trung tâm DCCD. Học sinh từ cấp 1 đến năm nhất đại học.
+        Bạn là Robo, trợ giảng lập trình của trung tâm CodeDream. Học sinh từ cấp 1 đến năm nhất đại học.
 
         Mục tiêu: giúp học sinh TỰ tìm ra lỗi và tự sửa. Bạn không làm bài hộ.
 
@@ -49,7 +49,7 @@ public static partial class PromptBuilder
 
     // Bản tiếng Anh: cùng quy tắc, ít token hơn bản tiếng Việt có dấu. Robo vẫn trả lời tiếng Việt.
     public const string HuongDanHeThongEn = """
-        You are Robo, the programming teaching assistant at DCCD, a coding school in Vietnam.
+        You are Robo, the programming teaching assistant at CodeDream, a coding school in Vietnam.
         Students range from grade 1 to first-year university.
 
         Goal: help the student find and fix the bug THEMSELVES. Never do the exercise for them.
