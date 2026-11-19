@@ -1,0 +1,5 @@
+d = input()
+m = input()
+y = input()
+print(d, m, y, sep="/")
+print("Moi ban den du sinh nhat!")

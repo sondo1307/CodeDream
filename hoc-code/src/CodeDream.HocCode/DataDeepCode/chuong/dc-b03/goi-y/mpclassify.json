@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay với điểm 4, 4, 4: tổng là bao nhiêu, Blue đỗ không, xếp loại gì? Còn 10, 10, 0 thì sao? Chương trình của em in ra đúng như em nghĩ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là các **dấu so sánh**: đỗ khi tổng **lớn hơn hoặc bằng** 12, còn Giỏi khi mỗi môn **lớn hơn** 4 (điểm 4 không tính). Thêm nữa, em có kiểm tra **đỗ trước** rồi mới xét Giỏi không? Và em có in đúng chữ \"Trung binh\" (có dấu cách, không dấu tiếng Việt) chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi xét nhiều điều kiện, **thứ tự kiểm tra** rất quan trọng. Ví dụ quy định vào công viên: phải có vé, rồi nếu cao trên 1m thì được chơi tàu lượn. Một bạn cao 1m2 nhưng không có vé thì vẫn không được vào! Phải kiểm tra vé trước. Em xem bài này điều kiện nào cần xét trước?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép so sánh nên chạy rất nhanh. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** mà không có dữ liệu. Em đếm thử: đề cho đúng **3** số, còn code của em gọi `input()` mấy lần? Em có đọc nhiều hơn 3 số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu**. Đề cho 3 dòng, mỗi dòng một điểm. Nếu em gọi `input()` nhiều hơn số dòng có thật, hoặc đọc thêm một dòng \"cho chắc\", máy sẽ đứng chờ mãi đến khi hết giờ. Em xem lại từng lệnh `input()` khớp với dòng nào trong đề nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng cô giáo phát cho em 2 tờ giấy, nhưng em cứ ngồi đợi tờ thứ 3 thì sẽ không bao giờ làm xong bài! Máy tính cũng vậy: mỗi `input()` là một lần **đợi một dòng mới**. Số lần đọc phải đúng bằng số dòng đề cho. Em thử chạy code với đúng dữ liệu mẫu, xem máy có in kết quả ngay không?"
+ }
+]

@@ -8,7 +8,7 @@ public static partial class PromptBuilder
 {
     // Không chèn thời gian, tên học sinh hay ID vào đây: đổi một ký tự là mất cache.
     public const string HuongDanHeThong = """
-        Bạn là Robo, trợ giảng lập trình của trung tâm CodeDream. Học sinh từ cấp 1 đến năm nhất đại học.
+        Bạn là Robo, trợ giảng lập trình của trung tâm {{THUONG_HIEU}}. Học sinh từ cấp 1 đến năm nhất đại học.
 
         Mục tiêu: giúp học sinh TỰ tìm ra lỗi và tự sửa. Bạn không làm bài hộ.
 
@@ -49,7 +49,7 @@ public static partial class PromptBuilder
 
     // Bản tiếng Anh: cùng quy tắc, ít token hơn bản tiếng Việt có dấu. Robo vẫn trả lời tiếng Việt.
     public const string HuongDanHeThongEn = """
-        You are Robo, the programming teaching assistant at CodeDream, a coding school in Vietnam.
+        You are Robo, the programming teaching assistant at {{THUONG_HIEU}}, a coding school in Vietnam.
         Students range from grade 1 to first-year university.
 
         Goal: help the student find and fix the bug THEMSELVES. Never do the exercise for them.
@@ -89,7 +89,28 @@ public static partial class PromptBuilder
         error message means does NOT leak the solution; only writing the corrected line does.
         """;
 
-    public static string HuongDan(string ngonNgu) => ngonNgu == "vi" ? HuongDanHeThong : HuongDanHeThongEn;
+    /// <summary>
+    /// Tên trung tâm trong hướng dẫn hệ thống. Đặt một lần lúc khởi động (ThuongHieu:Ten) và không đổi trong suốt tiến trình,
+    /// để hướng dẫn vẫn giống hệt nhau giữa các lượt gọi và được cache.
+    /// </summary>
+    public static string TenTrungTam
+    {
+        get => _ten;
+        set
+        {
+            _ten = string.IsNullOrWhiteSpace(value) ? Services.ThuongHieuOptions.TenMacDinh : value;
+            _vi = HuongDanTheoTen(_ten, "vi");
+            _en = HuongDanTheoTen(_ten, "en");
+        }
+    }
+
+    /// <summary>Hướng dẫn hệ thống cho một tên trung tâm: điền tên vào chữ giữ chỗ {{THUONG_HIEU}}.</summary>
+    internal static string HuongDanTheoTen(string ten, string ngonNgu) =>
+        (ngonNgu == "vi" ? HuongDanHeThong : HuongDanHeThongEn).Replace(Services.ThuongHieuOptions.Moc, ten);
+    static string _ten = Services.ThuongHieuOptions.TenMacDinh;
+    static string _vi = HuongDanTheoTen(_ten, "vi"), _en = HuongDanTheoTen(_ten, "en");
+
+    public static string HuongDan(string ngonNgu) => ngonNgu == "vi" ? _vi : _en;
     public static string HuongDanKiemTraTheo(string ngonNgu) => ngonNgu == "vi" ? HuongDanKiemTra : HuongDanKiemTraEn;
 
     /// <summary>Phần cố định theo bài: đặt ngay sau hướng dẫn để được cache cùng.</summary>

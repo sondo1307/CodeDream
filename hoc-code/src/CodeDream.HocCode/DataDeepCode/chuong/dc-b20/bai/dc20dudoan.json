@@ -1,0 +1,20 @@
+{
+ "id": "dc20dudoan",
+ "tieuDe": "Dự đoán thi đua",
+ "moTaNgan": "Có m tổ, mỗi tổ có điểm thi đua của k tuần gần nhất.",
+ "nhomTuoi": "",
+ "deBai": "Có m tổ, mỗi tổ có điểm thi đua của k tuần gần nhất. Dự đoán điểm tuần tới của mỗi tổ bằng công thức: điểm tuần cuối + mức thay đổi trung bình giữa các tuần liên tiếp. Hãy in dự đoán của từng tổ và tổ được dự đoán dẫn đầu.\n\n### Đầu vào\nDòng đầu gồm hai số nguyên m và k (1 ≤ m ≤ 20, 2 ≤ k ≤ 52). m dòng tiếp theo, mỗi dòng gồm tên tổ (không có dấu cách) và k số nguyên không âm (không quá 1000) là điểm các tuần theo thứ tự thời gian.\n\n### Đầu ra\nm dòng theo đúng thứ tự nhập, mỗi dòng dạng ten: du doan X với X hiển thị 1 chữ số thập phân (X có thể là số âm nếu điểm giảm mạnh, cứ in đúng kết quả tính được). Dòng cuối: Du doan dan dau: ten; nếu có nhiều tổ cùng dự đoán cao nhất, chọn tổ nhập trước.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "2 4\nTo1 82 85 84 88\nTo2 80 83 87 90\n",
+   "mongDoi": "To1: du doan 90.0\nTo2: du doan 93.3\nDu doan dan dau: To2\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC20DUDOAN",
+ "soSanh": "token"
+}

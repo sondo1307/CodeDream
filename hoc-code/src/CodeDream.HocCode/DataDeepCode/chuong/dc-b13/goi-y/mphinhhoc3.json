@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `R = 1`: chu vi phải là **6.280000**, diện tích **3.140000**. Chương trình của em có ra đúng như vậy không, có đủ **6 chữ số** sau dấu phẩy không? Em thử thêm `R = 10` nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi: em có dùng đúng **PI = 3.14** như đề cho không? Nếu dùng số pi có sẵn của Python (3.14159...) thì kết quả sẽ khác. Thêm nữa, đề cho **bán kính**, em có nhầm với **đường kính** trong công thức chu vi hoặc diện tích không? Em xem lại nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đề bài đổi tiền nói 1 đô la = 25 000 đồng thì em phải dùng đúng 25 000, dù tỉ giá ngoài đời có khác một chút. Chỉ cần dùng số khác là mọi kết quả lệch theo. Hằng số mà đề cho sẵn cũng vậy. Em xem lại giá trị pi và bán kính em dùng trong bài nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, máy làm xong ngay lập tức. Nếu chương trình chạy quá lâu, có thể nó đang **đứng chờ** dữ liệu. Em đếm thử: đề cho đúng **1 số** (bán kính R), còn chương trình của em gọi `input()` mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần đáng nghi nhất là chỗ **đọc dữ liệu**. Nếu em gọi `input()` nhiều hơn số dòng đề cho, máy sẽ chờ mãi một dòng không bao giờ tới. Nếu em đọc nhiều số trên cùng một dòng trong khi đề cho mỗi số một dòng thì cũng dễ lỗi. Em so lại từng lần đọc với từng dòng đầu vào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn **1 bạn** đến chơi, nhưng lại đứng ở cửa chờ đủ **2 bạn**: bạn thứ 2 không bao giờ đến nên em đứng chờ mãi! Chương trình cũng vậy: mỗi lần `input()` là một lần chờ một dòng. Đọc đúng bằng số dòng đề cho thì không bao giờ bị kẹt. Em thử chạy với đầu vào mẫu xem chương trình có dừng ngay không?"
+ }
+]

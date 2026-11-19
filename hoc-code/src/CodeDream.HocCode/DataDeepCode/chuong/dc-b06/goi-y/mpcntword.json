@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử bằng tay với chuỗi `   hoc   ` (chỉ có dấu cách hai bên): có mấy từ? Còn chuỗi toàn dấu cách thì có mấy từ? Nếu em đếm số dấu cách rồi cộng 1 thì kết quả có đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là đếm **dấu cách** thay vì đếm **từ**: khi có nhiều dấu cách liền nhau, hoặc dấu cách thừa ở đầu và cuối, cách đếm đó bị sai. Em cũng kiểm tra xem khi đọc vào, em có lỡ cắt mất phần nào của dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: trên dây phơi có 3 cái áo. Tùy cách treo, khoảng trống giữa các áo và ở hai đầu dây có thể rộng hẹp khác nhau, nhiều hay ít chỗ trống. Vì vậy đếm **khoảng trống** không cho biết chắc có mấy cái áo. Em thử nghĩ: dấu hiệu nào cho biết em vừa gặp **một cái áo mới**, dù khoảng trống trước nó dài bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi ở bài này chỉ dài tối đa 1000 ký tự, nên chương trình đúng chạy rất nhanh. Nếu bị quá thời gian, em thử chạy code với một chuỗi ngắn như `a  b` xem chương trình có in kết quả ngay không, hay cứ đứng im chờ mãi?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc dữ liệu** hoặc **vòng lặp**. Đề chỉ cho **1 dòng** là chuỗi `s`. Nếu code đọc nhiều hơn số dòng đó, chương trình sẽ chờ dữ liệu không bao giờ tới. Còn nếu có vòng lặp `while`, em xem điều kiện dừng có bao giờ trở thành sai không nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em đếm bậc thang: \"lặp khi còn bậc\" nhưng quên bước lên bậc tiếp theo, thế là em đứng mãi ở một bậc! Mỗi vòng lặp `while` cần có một biến **thay đổi** sau mỗi lần để tiến dần tới điều kiện dừng. Em thử thêm lệnh in ra biến đó trong vòng lặp để xem nó có thay đổi không?"
+ }
+]

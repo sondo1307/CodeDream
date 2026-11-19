@@ -1,0 +1,24 @@
+{
+ "id": "dc13dosang",
+ "tieuDe": "Chọn màu chữ",
+ "moTaNgan": "Chữ đen trên nền tối hay chữ trắng trên nền sáng đều rất khó đọc.",
+ "nhomTuoi": "",
+ "deBai": "Chữ đen trên nền tối hay chữ trắng trên nền sáng đều rất khó đọc. Để tự động chọn màu chữ, ta tính độ sáng của màu nền theo công thức: do_sang = (299 × R + 587 × G + 114 × B) // 1000. Nếu độ sáng từ 128 trở lên thì nền sáng, nên dùng chữ đen; ngược lại nền tối, nên dùng chữ trắng.\n\n### Đầu vào\nMột dòng gồm ba số nguyên R, G, B cách nhau một dấu cách (0 ≤ R, G, B ≤ 255).\n\n### Đầu ra\nDòng 1: \"Do sang: \" và độ sáng.\n\nDòng 2: \"Nen sang - dung chu den\" hoặc \"Nen toi - dung chu trang\".",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "30 30 60\n",
+   "mongDoi": "Do sang: 33\nNen toi - dung chu trang\n"
+  },
+  {
+   "dauVao": "255 255 0\n",
+   "mongDoi": "Do sang: 225\nNen sang - dung chu den\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "DC13DOSANG",
+ "soSanh": "token"
+}

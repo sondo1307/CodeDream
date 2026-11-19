@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với `n = 2` và các số `-1`, `-7`: không có số không âm nào, vậy phải in gì? Còn với `n = 1` và số `0` thì sao — số 0 có được tính không, và kết quả in là `0.00` chứ? Chương trình của em làm đúng hai trường hợp này chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Có ba chỗ hay sai: điều kiện **không âm** phải gồm cả số 0; nếu không có số nào thỏa thì phải in `-1` thay vì chia cho 0 (chương trình sẽ báo lỗi); và kết quả trung bình phải in **đúng 2 chữ số thập phân**. Em xem lại từng chỗ nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: tính tốc độ xe đạp bằng quãng đường chia cho thời gian. Nếu thời gian bằng 0 (xe chưa chạy) thì phép chia không làm được, máy sẽ báo lỗi. Vì vậy trường hợp đặc biệt luôn cần được xét **trước khi chia**. Em kiểm tra xem chương trình của em có xử lý trường hợp \"không có số nào để chia\" trước khi tính chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ xem: với `n` lớn nhất là 10^5, chương trình của em làm bao nhiêu phép tính? Con số đó rất nhỏ với máy tính, vậy nếu bị chạy quá thời gian thì có thể chương trình đang **chờ nhập** thêm thứ gì đó không có. Em đếm thử: em gọi `input()` tổng cộng bao nhiêu lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Phần đáng ngờ nhất là **chỗ nhập dữ liệu và vòng lặp**: đề cho `n` ở dòng đầu, rồi **mỗi số nằm trên một dòng riêng**. Nếu vòng nhập chạy nhiều hơn `n` lần, chương trình sẽ đi tìm số không có. Nếu em dùng vòng `while`, biến đếm có tăng sau mỗi lần không, hay vòng lặp chạy mãi? Em xem lại số lần lặp đã đúng bằng `n` chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Mẹo hay: nhập đúng **bao nhiêu lần như đề nói**. Ví dụ bài điểm danh 3 bạn, mỗi dòng một tên: vòng lặp nhập chạy đúng 3 lần, mỗi lần một `input()`, không hơn không kém. Ngoài ra, cộng dồn trong lúc nhập (thay vì tính lại tổng từ đầu mỗi lần) cũng giúp chương trình nhanh hơn. Em thử đếm lại số `input()` của mình nhé?"
+  }
+]

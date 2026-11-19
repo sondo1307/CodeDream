@@ -1,0 +1,20 @@
+{
+ "id": "dc06tietkiem",
+ "tieuDe": "Trợ lý tiết kiệm",
+ "moTaNgan": "Minh muốn có một trợ lý ảo giúp quản lý ống heo tiết kiệm.",
+ "nhomTuoi": "",
+ "deBai": "Minh muốn có một trợ lý ảo giúp quản lý ống heo tiết kiệm. Ban đầu ống heo có 0 đồng. Trợ lý nhận lần lượt các lệnh:\n\nnap x: bỏ thêm x đồng vào ống heo, in \"Da nap x. So du: S\". •\n\nrut x: lấy ra x đồng. Nếu x lớn hơn số dư, in \"Khong du tien!\", ngược lại in \"Da •\n\nrut x. So du: S\".\n\nxem: in \"So du: S\". •\n\nthoat: kết thúc, in \"Tam biet! So du cuoi: S\". •\n\n- Lệnh khác: in \"Lenh khong hop le\".\n\nTrong đó S là số dư hiện tại sau khi thực hiện lệnh.\n\n### Đầu vào\nMỗi dòng một lệnh; dòng cuối là thoat. 0 < x ≤ 1 000 000, có không quá 100 lệnh.\n\n### Đầu ra\nMỗi lệnh in ra một dòng phản hồi như mô tả.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "nap 50000\nnap 20000\nrut 100000\nrut 30000\nxem\nan kem\nthoat\n",
+   "mongDoi": "Da nap 50000. So du: 50000\nDa nap 20000. So du: 70000\nKhong du tien!\nDa rut 30000. So du: 40000\nSo du: 40000\nLenh khong hop le\nTam biet! So du cuoi: 40000\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC06TIETKIEM",
+ "soSanh": "token"
+}

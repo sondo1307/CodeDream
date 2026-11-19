@@ -1,0 +1,20 @@
+{
+ "id": "dc12naptep",
+ "tieuDe": "Nạp tệp an toàn",
+ "moTaNgan": "Tệp transactions.txt của bạn Nam bị một người khác sửa linh tinh, có nhiều dòng hỏng.",
+ "nhomTuoi": "",
+ "deBai": "Tệp transactions.txt của bạn Nam bị một người khác sửa linh tinh, có nhiều dòng hỏng. Hãy viết phần nạp dữ liệu an toàn: chỉ nhận các dòng hợp lệ, bỏ qua dòng hỏng, rồi thống kê. Một dòng hợp lệ khi thỏa mãn tất cả:\n\n- Tách theo | được đúng 4 phần.\n- Phần 1 (mã) là số nguyên.\n- Phần 2 (loại) là THU hoặc CHI.\n- Phần 4 (số tiền) là số nguyên lớn hơn 0.\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo là nội dung các dòng trong tệp.\n\n### Đầu ra\n4 dòng: Hop le: <so dong hop le>, Bo qua: <so dong hong>, Tong thu: <X>, Tong chi: <Y> (chỉ tính trên các dòng hợp lệ).",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "6\n1|THU|Thu quy lop|500000\n2|CHI|Mua but|20000\nabc\n3|CHI|Mua hoa|tam muoi\n4|THUE|Thue xe|300000\n5|CHI|In anh|-60000\n",
+   "mongDoi": "Hop le: 2\nBo qua: 4\nTong thu: 500000\nTong chi: 20000\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC12NAPTEP",
+ "soSanh": "token"
+}

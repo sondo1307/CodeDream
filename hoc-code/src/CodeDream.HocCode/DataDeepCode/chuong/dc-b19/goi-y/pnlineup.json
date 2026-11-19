@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **n = 1** (chỉ một người) và dãy có **hai người cao bằng nhau** như 3 5 5 7. Chương trình em in gì? Theo đề, hai người bằng nhau có được coi là thứ tự từ thấp đến cao không, hãy xem ví dụ đề bài."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem lại cách so sánh hai người liền kề: ví dụ 2 trong đề cho thấy hai người **cao bằng nhau** thì không thỏa (in NO), tức là phải **tăng chặt**. Em kiểm tra code đang dùng \"lớn hơn\" hay \"lớn hơn hoặc bằng\"? Em cũng kiểm tra xem có so sánh đủ các cặp liền kề, kể cả cặp cuối, và không so vượt ra ngoài dãy số không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi cần kiểm tra **mọi** thứ đều đúng, chỉ một trường hợp sai là đủ kết luận \"không\". Ví dụ khác: cô giáo xem cả lớp có ai dưới 5 điểm không. Cô dùng một dấu hiệu ban đầu là \"đạt\", gặp bạn nào dưới 5 thì đổi thành \"không đạt\", và chỉ công bố một lần sau khi xem hết. Code của em có in kết quả nhiều lần, hay in trước khi xem hết dữ liệu không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em so sánh mọi cặp (i, j) với nhau thì có khoảng bao nhiêu phép so sánh? Em tính n² xem có vượt 10^8 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm thường là hai vòng lặp lồng nhau so sánh mọi cặp người, khoảng n² = 10^10 phép tính với n = 10^5. Em thử nghĩ: để biết cả hàng có đứng đúng thứ tự không, có thật sự cần so người đầu tiên với người cuối cùng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhiều bài chỉ cần **đi qua dữ liệu một lần** và nhớ một vài giá trị. Ví dụ khác: tìm ngày nóng nhất trong năm, ta đọc từng ngày và chỉ nhớ nhiệt độ cao nhất đã gặp, không cần so mỗi ngày với mọi ngày khác. Như vậy chỉ khoảng 365 phép. Trong bài của em, khi đọc đến một người, em cần nhớ thông tin gì về những người trước?"
+ }
+]

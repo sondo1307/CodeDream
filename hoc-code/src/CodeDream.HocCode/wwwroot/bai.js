@@ -24,7 +24,7 @@ const [bai, dsBai, dsNgonNgu, dsChuong, tienDo] = await Promise.all([
   $("ba-cot").innerHTML = `<section class="bang"><div class="de-bai"><p>${escapeHtml(e.message)}</p><p><a href="/">← Về danh sách bài</a></p></div></section>`;
   return new Promise(() => { });
 });
-document.title = `${bai.tieuDe} · CodeDream`;
+document.title = `${bai.tieuDe} · ${window.THUONG_HIEU?.ten ?? "CodeDream"}`;
 
 // ---------- Chọn bài (bài đã hoàn thành có ✅, làm sai có ❌) ----------
 // Menu chọn của hệ điều hành không cho tô màu chữ trong <option>, nên dùng emoji có sẵn màu xanh/đỏ.
@@ -257,7 +257,7 @@ function veKetQua(dsCham, laNop, thMayChu = null) {
       <div class="chip-hang">${dsCham.map((x, i) => `<button class="chip ${i === chon ? "chon" : ""}" data-i="${i}">
         <span class="cham ${x.loai === "AC" ? "dat" : x.loai === "OK" ? "" : "truot"}"></span>${escapeHtml(x.ten)}</button>`).join("")}</div>
       ${c.an && c.dauVao == null ? `<p class="phu">Đây là test ẩn: em không xem được đầu vào và đáp án.</p>` : `
-      ${c.an && [c.dauVao, c.dauRa, c.mongDoi].some(x => String(x ?? "").endsWith("...")) ? `<p class="phu">Test lớn nên chỉ hiện phần đầu, giống trang chấm của oj.codedream.</p>` : ""}
+      ${c.an && [c.dauVao, c.dauRa, c.mongDoi].some(x => String(x ?? "").endsWith("...")) ? `<p class="phu">Test lớn nên chỉ hiện phần đầu, giống trang chấm gốc.</p>` : ""}
       ${laBaiSql ? `
       <div class="nhan-o">CSDL</div><pre class="o-xem">${escapeHtml(c.dauVao)}</pre>
       <div class="nhan-o">Kết quả của em</div>${c.loai === "CE" || c.loai === "RE" || c.loai === "TLE" ? `<p class="phu">(không có)</p>` : bangHtml(c.dauRa, c.mongDoi, bai.soSanh === "bang-thu-tu")}

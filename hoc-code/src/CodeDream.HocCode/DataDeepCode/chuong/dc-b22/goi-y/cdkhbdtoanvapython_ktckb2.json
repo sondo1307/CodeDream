@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay các tuổi \"ranh giới\": nam 65 tuổi, nam 66 tuổi, nữ 60, nữ 61, tuổi 16, tuổi 0 và tuổi 121. Mỗi trường hợp chương trình em in số mấy?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **các dấu so sánh ở ranh giới** (`<` hay `<=`) và **thứ tự kiểm tra**: tuổi 0 hay tuổi âm cũng nhỏ hơn 16, vậy nếu xét trẻ em trước thì chuyện gì xảy ra? Em cũng kiểm tra xem có nhầm 0 là nữ, 1 là nam không nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ phân loại điểm: dưới 5 là \"chưa đạt\", từ 5 đến 8 là \"khá\", trên 8 là \"giỏi\". Điểm 8 thuộc loại nào? Chữ \"từ… đến…\" nghĩa là **có tính cả hai đầu**. Em dò lại từng dấu so sánh trong code với lời của đề xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, chạy rất nhanh. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **chờ nhập** thêm số nào mà đề không cho không? Em thử đếm: đề cho mấy dòng, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là phần **đọc dữ liệu**: đọc nhiều lần `input()` hơn số dòng đề cho thì chương trình sẽ đứng chờ mãi. Nếu có vòng lặp, em xem điều kiện dừng của nó có chắc chắn trở thành sai không nhé. Em đã kiểm tra hai chỗ này chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới việc gọi điện: nếu em chờ bạn nói câu thứ ba mà bạn chỉ định nói hai câu, em sẽ chờ mãi. Máy tính cũng vậy: mỗi `input()` là chờ một dòng mới. Còn vòng lặp `while x > 0` mà quên giảm `x` thì chạy mãi không dừng. Em thử đếm lại số dòng đầu vào và số lần đọc xem?"
+ }
+]

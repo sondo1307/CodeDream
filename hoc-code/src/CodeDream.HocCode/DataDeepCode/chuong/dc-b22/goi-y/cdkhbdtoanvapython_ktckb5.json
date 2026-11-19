@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với bảng 3 × 3 chỉ có kho báu ở ô `(1, 1)`, chọn ô `(1, 1)` nhé. Lân cận có bao nhiêu kho báu, có tính chính ô đó không? Thử thêm ô ở **góc bảng**: code em có bị lỗi khi xét ô nằm ngoài bảng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai: quên **tính chính ô (x, y)**, quên kiểm tra ô lân cận có **nằm trong bảng** không, hoặc nhầm đánh số từ 1 với chỉ số từ 0. Khi nhiều kho báu cùng gần nhất, em có chọn đúng **hàng nhỏ nhất rồi cột nhỏ nhất** không, hay lấy ô gặp sau cùng?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tìm bạn điểm cao nhất lớp, nếu hai bạn cùng 9 điểm thì chọn bạn có **số thứ tự nhỏ hơn**. Đi từ đầu danh sách, nếu em chỉ thay khi gặp điểm **lớn hơn hẳn** thì bạn đầu tiên được giữ; nếu thay cả khi **bằng nhau** thì bạn cuối cùng được chọn. Em xem phép so sánh trong code mình đang giữ bạn nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bảng có n × n ô. Em ước lượng xem code em duyệt bảng bao nhiêu lần? Nếu với **mỗi ô** em lại duyệt **cả bảng** một lần nữa thì số phép tính là bao nhiêu?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần dễ chậm là **vòng lặp lồng nhau quá nhiều tầng**, ví dụ với mỗi kho báu lại duyệt lại cả bảng. Ngoài ra, nếu code gọi `input()` nhiều hơn số dòng đề cho thì máy sẽ đứng chờ mãi. Em đếm lại số tầng lặp và số lần đọc dữ liệu nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: tìm bạn cao nhất lớp, em chỉ cần đi qua lớp **một lượt**, nhớ bạn cao nhất đến giờ và thay khi gặp bạn cao hơn. Tìm \"gần nhất\" cũng giống vậy. Em thử xem code mình có thể chỉ đi qua bảng một lượt không?"
+ }
+]

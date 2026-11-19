@@ -1,0 +1,28 @@
+{
+ "id": "dc23commit",
+ "tieuDe": "Thông điệp commit",
+ "moTaNgan": "Nhóm Capstone đặt ra quy tắc cho thông điệp commit:",
+ "nhomTuoi": "",
+ "deBai": "Nhóm Capstone đặt ra quy tắc cho thông điệp commit:\n\n- Không phải một trong các từ \"vô nghĩa\": update, sua, fix, test (không phân biệt hoa thường).\n- Độ dài (sau khi bỏ khoảng trắng hai đầu) từ 10 đến 50 ký tự.\n- Ký tự đầu tiên phải là chữ cái in hoa.\n\nHãy kiểm tra một thông điệp commit theo đúng thứ tự các quy tắc trên (bỏ khoảng trắng hai đầu trước khi kiểm tra).\n\n### Đầu vào\nMột dòng chứa thông điệp commit (không quá 100 ký tự).\n\n### Đầu ra\nIn ra lỗi đầu tiên gặp phải theo thứ tự: VO NGHIA, QUA NGAN, QUA DAI, CHUA VIET HOA. Nếu không có lỗi, in ra TOT.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "Sua loi chia cho 0 khi danh sach rong\n",
+   "mongDoi": "TOT\n"
+  },
+  {
+   "dauVao": "Fix\n",
+   "mongDoi": "VO NGHIA\n"
+  },
+  {
+   "dauVao": "them chuc nang tim kiem\n",
+   "mongDoi": "CHUA VIET HOA\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "DC23COMMIT",
+ "soSanh": "token"
+}

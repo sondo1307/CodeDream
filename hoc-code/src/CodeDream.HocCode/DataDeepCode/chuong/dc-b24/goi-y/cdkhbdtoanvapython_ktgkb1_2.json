@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tính tay với `n = 105`: các chữ số là 1, 0, 5 nên tích bằng bao nhiêu? Chương trình của em có in đúng số đó không? Thử thêm `n = 999` nữa nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **tách từng chữ số**: chữ số hàng trăm, hàng chục, hàng đơn vị. Nhiều bạn lấy nhầm hàng chục (lấy luôn cả hai chữ số cuối), hoặc dùng phép chia cho ra số thực có phần thập phân. Em thử in riêng từng chữ số ra xem có đúng là 3 chữ số nguyên không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ đổi 7385 giây: `7385 // 60` cho số phút nguyên là 123, còn `7385 % 60` cho số giây lẻ là 5. Chia lấy nguyên `//` giúp \"cắt bỏ\" phần cuối, còn chia lấy dư `%` giúp \"giữ lại\" phần cuối. Với số 3 chữ số, em thử xem mỗi phép này cắt đi hay giữ lại những chữ số nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, chạy rất nhanh. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **chờ nhập** thêm số nào mà đề không cho không? Em thử đếm: đề cho mấy dòng, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là phần **đọc dữ liệu**: đọc nhiều lần `input()` hơn số dòng đề cho thì chương trình sẽ đứng chờ mãi. Nếu có vòng lặp, em xem điều kiện dừng của nó có chắc chắn trở thành sai không nhé. Em đã kiểm tra hai chỗ này chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới việc gọi điện: nếu em chờ bạn nói câu thứ ba mà bạn chỉ định nói hai câu, em sẽ chờ mãi. Máy tính cũng vậy: mỗi `input()` là chờ một dòng mới. Còn vòng lặp `while x > 0` mà quên giảm `x` thì chạy mãi không dừng. Em thử đếm lại số dòng đầu vào và số lần đọc xem?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1 và năm 2000, rồi năm 1999. Năm 2000 có phải \"trước 2000\" không? Khi chỉ có năm sau 2000 thì in gì? Chương trình em có đọc đủ n năm không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là so sánh: \"trước năm 2000\" nghĩa là nhỏ hơn 2000 (không phải nhỏ hơn hoặc bằng). Ngoài ra, nếu em quyết định kết quả ngay trong lần đầu (đặt YES hay NO quá sớm) rồi ghi đè ở các lần sau thì dễ sai khi chỉ có một năm đủ điều kiện ở giữa dãy. Em xem lại cách ghi nhớ kết quả nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cẩn thận với ranh giới **\"nhỏ hơn\"** và **\"nhỏ hơn hoặc bằng\"**. Ví dụ khác: vé miễn phí cho trẻ \"dưới 6 tuổi\", bé vừa đúng 6 tuổi thì không được miễn; nếu viết điều kiện \"nhỏ hơn hoặc bằng 6\" thì bé đó lại được miễn, sai luật. Em thử chạy code với dãy chỉ gồm một năm là 2000, kết quả có đúng là NO không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^5, em thử đếm số phép của chương trình. Nếu với mỗi năm em lại duyệt qua toàn bộ các năm khác thì tổng cộng là bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là hai vòng lặp lồng nhau cùng chạy theo n (cỡ 10^10 phép), hoặc dừng sớm nhưng vẫn cố đọc hết. Ngoài ra, một vòng lặp mà điều kiện dừng không bao giờ sai cũng sẽ chạy mãi. Em kiểm tra số vòng lặp của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nhiều bài chỉ cần **đi qua dữ liệu một lần**. Ví dụ khác: đếm trong một câu có bao nhiêu chữ a, ta đọc từng ký tự đúng một lần và cộng dần, không cần quay lại so với các ký tự khác. Tổng số phép chỉ bằng độ dài câu. Em xem chương trình của em có vòng lặp nào thừa, chạy lại từ đầu nhiều lần không?"
+ }
+]

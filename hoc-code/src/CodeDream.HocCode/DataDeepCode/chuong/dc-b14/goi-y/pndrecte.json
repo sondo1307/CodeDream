@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử m = 1 và n = 5, rồi m = 4 và n = 1, rồi m = 2 và n = 2. Hình vẽ ra thế nào? Với m = 1, không có \"hàng giữa\", chương trình em in thế nào?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy xem các **trường hợp đặc biệt về kích thước nhỏ**: khi n = 1 hoặc n = 2, phần bên trong hàng có độ rộng n − 2 bằng âm hoặc 0, nên hàng giữa không có dấu cách; khi m = 1 hoặc m = 2 thì không có hàng giữa. Nếu code không xử lý các trường hợp này thì sẽ in sai hoặc thừa ký tự. Em kiểm tra thử n = 1 và n = 2 nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Với các hình vẽ bằng ký tự, ta thường dùng **vòng lặp lồng nhau**: vòng ngoài là hàng, vòng trong là cột, và với mỗi ô quyết định in ký tự nào theo vị trí. Ví dụ: vẽ bảng cờ vua 3 × 3 thì ô nào in 'X' ô nào in 'O' tùy vào chẵn hay lẻ của hàng và cột. Em thử quyết định cho mỗi ô của hình chữ nhật: khi nào in '*', khi nào in dấu cách."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài có m, n ≤ 100 nên chương trình rất nhanh. Em kiểm tra xem vòng lặp có thực sự kết thúc, biến đếm có tăng sau mỗi lần không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu chương trình chạy mãi, thường là vòng lặp trong quên tăng biến đếm hoặc dùng lại biến của vòng ngoài cho vòng trong. Em kiểm tra mỗi vòng lặp dùng biến riêng và biến đó có thay đổi không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với **vòng lặp lồng nhau**, mỗi vòng cần biến riêng và điều kiện dừng riêng. Ví dụ: in bảng cửu chương từ 1 đến 3: vòng ngoài chạy theo hàng, vòng trong chạy theo cột. Nếu dùng chung biến cho hai vòng thì vòng trong làm hỏng vòng ngoài, có thể chạy mãi. Em xem hình vẽ của em có mắc lỗi này không."
+ }
+]

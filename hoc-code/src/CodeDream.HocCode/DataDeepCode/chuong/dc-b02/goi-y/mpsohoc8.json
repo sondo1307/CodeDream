@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 1, a = 1, b = 1: bây giờ Orange 1 tuổi, chị cũng 1 tuổi. Một năm nữa, tổng tuổi hai chị em là bao nhiêu? Chương trình của em có in ra đúng số đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ quên là **b năm nữa thì cả hai người đều thêm b tuổi**, không chỉ một người. Em cũng xem lại: đề hỏi **tổng** tuổi của hai chị em, em có cộng tuổi của cả Orange và chị chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: một lớp có 3 tổ, mỗi tổ 8 bạn. Mỗi tổ nhận thêm 1 bạn mới, vậy cả lớp tăng 3 bạn chứ không phải 1 bạn. Khi đề nói một thay đổi xảy ra với **mỗi** người hoặc **mỗi** nhóm, em phải cộng thay đổi đó cho từng người. Trong đề của em, \"b năm nữa\" xảy ra với những ai?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề bài chỉ cho đúng **3** dòng, mỗi dòng một số (n, a, b). Em đếm thử xem chương trình của em đọc dữ liệu bao nhiêu lần? Nếu em đọc nhiều hơn 3 lần thì máy sẽ đứng chờ mãi một số không bao giờ tới. Em đếm lại nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu** ở đầu chương trình. Phép tính với vài số nhỏ chạy rất nhanh, nên nếu bị quá thời gian thì thường là do em gọi `input()` thừa một lần, hoặc đọc thêm một số mà đề không cho. Em xem có dòng đọc nào bị thừa không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn gặp 3 bạn ở cổng trường nhưng lại đứng chờ bạn thứ 4 không hề được hẹn: em sẽ chờ mãi không về được! Máy tính cũng vậy: mỗi lần đọc dữ liệu, nó dừng lại chờ một dòng. Số lần đọc phải **khớp đúng** số dòng đề cho. Em so lại số lần đọc với phần Đầu vào xem?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử vẽ hình với a = 7, b = 7, r = 5 và với a = 10, b = 1, r = 5. Mỗi hình chữ nhật có đặt vừa trong hình tròn không? Chương trình của em in ra gì cho hai trường hợp này?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần đáng ngờ nhất là **điều kiện so sánh**: em đang so đoạn nào của hình chữ nhật với đoạn nào của hình tròn? So riêng từng cạnh với bán kính hay đường kính thường cho kết quả sai. Ngoài ra bình phương số tới 10^6 cho tới 10^12, vượt kiểu 32 bit, và trường hợp **vừa khít** phải in YES. Em kiểm tra nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Định lý Pytago cho biết đoạn chéo của tam giác vuông: chiếc thang dựa tường, chân thang cách tường 3 m, đầu thang chạm cao 4 m thì thang dài căn của 3×3 + 4×4 = 25, tức 5 m. Muốn tránh căn bậc hai (số thực dễ làm tròn sai), ta so sánh **bình phương** hai bên. Em nghĩ xem khi hình chữ nhật nằm trong hình tròn, đoạn dài nhất của hình chữ nhật phải so với đoạn nào của hình tròn?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính và so sánh. Nếu chương trình chạy mãi không in ra gì, có thể nó đang **chờ nhập thêm dữ liệu** không tồn tại. Đề cho mấy số, và code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em đếm số lần đọc: đề cho 3 số a, b, r nằm trên cùng một dòng. Nếu em đọc từng dòng một thì lần đọc thứ hai sẽ chờ mãi. Em xem cách đọc nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi nhiều số trên một dòng, em đọc cả dòng rồi tách các số ra. Ví dụ dòng \"2 5 9\" chứa ba số, cần một lần đọc dòng. Nếu đọc mỗi số bằng một lần đọc dòng riêng thì sẽ đợi dòng không có. Em thử xem chương trình của mình nhé?"
+ }
+]

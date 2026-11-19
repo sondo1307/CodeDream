@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử với **n = 2**: dòng đầu phải có mấy dấu cách trước số 1? Dòng hai là gì? Code của em có in đúng từng ký tự, kể cả dấu cách, không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai là **số dấu cách đầu dòng** (phải là 2·(n − i), không phải n − i), và **dấu cách thừa ở cuối dòng**. Phần giảm dần sau số lớn nhất cũng hay bị lặp lại số i hai lần. Em kiểm tra từng dòng có đúng từng ký tự chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: in một dòng các số 1 2 3 2 1 giống như leo lên đỉnh núi rồi đi xuống: lên từ 1 đến 3, rồi xuống từ 2 về 1, **đỉnh chỉ in một lần**. Trong Python, `\" \" * 4` cho ra 4 dấu cách. Em thử in riêng phần lên và phần xuống cho một dòng?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Đề chỉ có n ≤ 9 nên chương trình rất nhanh. Nếu quá thời gian, em kiểm tra xem có vòng lặp nào không bao giờ dừng không, ví dụ vòng đếm ngược mà điều kiện dừng không bao giờ đúng?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng nghi là **vòng lặp đếm ngược** cho phần giảm dần: nếu em cộng thay vì trừ, hoặc điều kiện dừng sai, nó sẽ chạy mãi. Hoặc chương trình đang chờ nhập thêm số không có. Em in thử biến đếm để xem nó thay đổi thế nào?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: đếm ngược phóng tên lửa 5, 4, 3, 2, 1. Nếu em bắt đầu từ 5 mà lại **cộng 1** mỗi lần, hoặc quên thay đổi biến đếm, thì vòng `while` chờ biến về 0 sẽ không bao giờ dừng! Mỗi vòng lặp cần biến đếm tiến dần về điều kiện dừng. Em kiểm tra lại phần đếm ngược của mình xem biến đếm có giảm thật không?"
+  }
+]

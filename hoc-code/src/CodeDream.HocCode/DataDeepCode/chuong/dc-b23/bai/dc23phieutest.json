@@ -1,0 +1,20 @@
+{
+ "id": "dc23phieutest",
+ "tieuDe": "Phiếu kiểm thử",
+ "moTaNgan": "Mỗi kịch bản kiểm thử được ghi trên một dòng theo dạng ten_test;mong_doi;thuc_te.",
+ "nhomTuoi": "",
+ "deBai": "Mỗi kịch bản kiểm thử được ghi trên một dòng theo dạng ten_test;mong_doi;thuc_te. Hãy in phiếu kết quả và danh sách các test chưa đạt.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 50).\n\nn dòng tiếp theo: mỗi dòng có dạng ten_test;mong_doi;thuc_te (các phần không chứa dấu ;).\n\n### Đầu ra\nn dòng đầu: ten_test: DAT hoặc ten_test: LOI (so sánh chuỗi mong đợi và thực tế, bỏ khoảng trắng hai đầu).\n\nDòng cuối: nếu tất cả đều đạt in San sang push!, ngược lại in Can sua: theo sau là tên các test lỗi, cách nhau bởi dấu phẩy và một dấu cách.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "4\nthem_diem;OK;OK\ntrung_binh_rong;0;ZeroDivisionError\ntim_kiem;2;2\nxep_loai_8;Gioi;Kha\n",
+   "mongDoi": "them_diem: DAT\ntrung_binh_rong: LOI\ntim_kiem: DAT\nxep_loai_8: LOI\nCan sua: trung_binh_rong,\nxep_loai_8\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 2,
+ "maGoc": "DC23PHIEUTEST",
+ "soSanh": "token"
+}

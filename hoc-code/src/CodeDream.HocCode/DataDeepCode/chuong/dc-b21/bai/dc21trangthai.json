@@ -1,0 +1,20 @@
+{
+ "id": "dc21trangthai",
+ "tieuDe": "Luồng màn hình game",
+ "moTaNgan": "Game Space Explorer có 5 trạng thái: MENU, PLAYING, PAUSED, GAME_OVER, EXIT.",
+ "nhomTuoi": "",
+ "deBai": "Game Space Explorer có 5 trạng thái: MENU, PLAYING, PAUSED, GAME_OVER, EXIT. Game bắt đầu ởMENU. Luật chuyển trạng thái như sau: Trạng thái hiện tại Sự kiện Trạng thái mới MENU start PLAYING PLAYING pause PAUSED PLAYING hit GAME_OVER PAUSED resume PLAYING PAUSED menu MENU GAME_OVER restart PLAYING GAME_OVER menu MENU (mọi trạng thái trừ EXIT) quit EXIT\n\nSự kiện không có trong luật thì bị bỏ qua. Khi đã ởEXIT, mọi sự kiện sau đó đều bị bỏ qua. Ngoài ra, mỗi lần chuyển vào trạng thái GAME_OVER được tính là một lượt chơi kết thúc.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100). Dòng 2: n sự kiện viết thường, cách nhau bởi dấu cách.\n\n### Đầu ra\nVới mỗi sự kiện in một dòng: su_kien: CU -> MOI nếu chuyển trạng thái được, hoặc su_kien: bo qua (CU) nếu bị bỏ qua. Dòng cuối: So luot thua: k.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "6\nstart pause hit resume hit restart\n",
+   "mongDoi": "start: MENU -> PLAYING\npause: PLAYING -> PAUSED\nhit: bo qua (PAUSED)\nresume: PAUSED -> PLAYING\nhit: PLAYING -> GAME_OVER\nrestart: GAME_OVER -> PLAYING\nSo luot thua: 1\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC21TRANGTHAI",
+ "soSanh": "token"
+}

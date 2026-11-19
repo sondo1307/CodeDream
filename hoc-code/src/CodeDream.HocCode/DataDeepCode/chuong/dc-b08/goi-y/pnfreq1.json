@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử trường hợp x không có trong dãy (đáp án 0) và dãy toàn x. Em cũng thử số âm như -5. Code của em in ra gì?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi nhất là **thứ tự đọc**: x nằm ở dòng cuối, sau dãy số, nên em phải đọc n số của dãy trước rồi mới đọc x. Em cũng kiểm tra kiểu so sánh (so số với số, không so chuỗi như '4' với '04' hoặc '-0'), và bộ đếm đã được đặt về 0 trước khi đếm chưa."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm là **đếm có điều kiện** bằng một biến đếm. Ví dụ ở bài khác: đếm xem dãy 3 8 6 1 9 có bao nhiêu số lớn hơn 5: biến đếm bắt đầu từ 0, mỗi số thỏa thì tăng thêm 1, kết quả là 3. Điều kiện chỉ so sánh được khi đã biết giá trị cần so. Em kiểm tra xem lúc em so sánh, em đã đọc x chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu em đọc dữ liệu bằng cách chậm hoặc với mỗi phần tử lại duyệt lại cả dãy thì khoảng bao nhiêu phép?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem có vòng lặp lồng nhau không cần thiết, hoặc đọc dữ liệu bằng cách chậm (ví dụ đọc từng ký tự, hay dùng cách đọc chậm của ngôn ngữ). Với n = 10^5, một lần duyệt là đủ."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Quy tắc là **chỉ duyệt một lần** và đọc nhanh. Ví dụ ở bài khác: tính tổng 10^5 số chỉ cần một vòng lặp, mỗi số cộng vào đúng một lần, không cần quay lại các số trước. Nếu dùng ngôn ngữ có cách đọc chậm thì nên đọc theo cách nhanh hơn. Em kiểm tra xem code của em có đúng như vậy không?"
+ }
+]

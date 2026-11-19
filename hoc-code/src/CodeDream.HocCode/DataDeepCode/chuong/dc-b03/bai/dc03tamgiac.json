@@ -1,0 +1,28 @@
+{
+ "id": "dc03tamgiac",
+ "tieuDe": "Phân loại tam giác",
+ "moTaNgan": "Trong giờ Toán, cô giáo cho ba độ dài a, b, c và hỏi: đây có phải ba cạnh của một tam giác không?",
+ "nhomTuoi": "",
+ "deBai": "Trong giờ Toán, cô giáo cho ba độ dài a, b, c và hỏi: đây có phải ba cạnh của một tam giác không? Nếu có thì là tam giác gì? Ba số dương là ba cạnh tam giác khi tổng hai cạnh bất kỳ luôn lớn hơn cạnh còn lại.\n\n### Đầu vào\nBa dòng, mỗi dòng một số nguyên a, b, c (-1000 ≤ a, b, c ≤ 1000).\n\n### Đầu ra\nIn ra một trong các dòng sau, xét theo đúng thứ tự ưu tiên:\n\n- \"Khong phai tam giac\" nếu có cạnh không dương hoặc không thỏa điều kiện tam giác.\n- \"Tam giac deu\" nếu ba cạnh bằng nhau.\n- \"Tam giac can\" nếu có đúng hai cạnh bằng nhau.\n- \"Tam giac vuong\" nếu bình phương một cạnh bằng tổng bình phương hai cạnh còn lại.\n- \"Tam giac thuong\" trong các trường hợp còn lại.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "3\n4\n5\n",
+   "mongDoi": "Tam giac vuong\n"
+  },
+  {
+   "dauVao": "5\n5\n8\n",
+   "mongDoi": "Tam giac can\n"
+  },
+  {
+   "dauVao": "1\n2\n3\n",
+   "mongDoi": "Khong phai tam giac\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC03TAMGIAC",
+ "soSanh": "token"
+}

@@ -13,8 +13,11 @@ namespace CodeDream.HocCode.Tests;
 /// </summary>
 public class LoiGiaiMauTests
 {
-    [Fact]
-    public async Task MoiBai_LoiGiaiMauDuocAC()
+    /// <summary>Data = web DCCD; DataDeepCode = web DeepCode (nhánh deepcode, cổng 4100).</summary>
+    [Theory]
+    [InlineData("Data", 667)]
+    [InlineData("DataDeepCode", 278)]
+    public async Task MoiBai_LoiGiaiMauDuocAC(string thuMucData, int toiThieu)
     {
         if (Environment.GetEnvironmentVariable("CHAM_TOAN_BO") != "1") return;
 
@@ -32,7 +35,7 @@ public class LoiGiaiMauTests
         await sql.StartAsync(default);
         for (int i = 0; i < 120 && !sql.SanSang && sql.LyDo?.Contains("khởi động") == true; i++) await Task.Delay(500);
         var bo = new BoChayCode(Options.Create(cfg.GetSection("ChayCode").Get<ChayCodeOptions>()!), sql);
-        var store = BaiHocStore.TuThuMuc(Path.Combine(app, "Data"));
+        var store = BaiHocStore.TuThuMuc(Path.Combine(app, thuMucData));
         var cham = new ChamBai(bo, store);
 
         var loiGiai = Directory.GetFiles(Path.Combine(goc.FullName, "NguonBai"), "*.*", SearchOption.AllDirectories)
@@ -50,7 +53,7 @@ public class LoiGiaiMauTests
                 hong.Add($"{b.Id}: {sai.Count}/{kq.Tests.Count} không AC — {string.Join(", ", sai.Take(3).Select(t => $"{t.Ten} {t.Loai} {t.ThongBaoLoi}"))}");
         });
 
-        Assert.True(bai.Count >= 667, $"Chỉ có {bai.Count} bài");
+        Assert.True(bai.Count >= toiThieu, $"Chỉ có {bai.Count} bài");
         await sql.StopAsync(default);
         Assert.True(hong.IsEmpty, string.Join("\n", hong.OrderBy(x => x)));
     }

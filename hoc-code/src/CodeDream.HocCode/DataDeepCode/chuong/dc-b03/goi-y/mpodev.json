@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tự chạy bằng tay với `n = 0` và `n = -7` xem chương trình in ra gì nhé. Số 0 là số chẵn hay số lẻ? Còn -7 thì sao? Kết quả của em có đúng như em nghĩ không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Phần dễ sai nhất là **điều kiện kiểm tra chẵn** và **thứ tự in 1 / 0**. Đề muốn số chẵn in **1**, số lẻ in **0** – nhiều bạn in ngược. Ngoài ra với số âm, phần dư khi chia cho 2 có thể không như em đoán. Em xem lại điều kiện của mình đã đúng với cả số 0 và số âm chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một số chia hết cho một số khác khi **phần dư bằng 0**. Ví dụ bài khác: 24 cái bánh chia đều cho 6 bạn thì dư 0, nên 24 chia hết cho 6; còn 25 cái thì dư 1. Kiểm tra \"dư bằng 0\" thường an toàn hơn kiểm tra \"dư bằng 1\", vì với số âm phần dư có thể khác. Em thử nghĩ xem điều kiện của em đang kiểm tra kiểu nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đầu vào của bài này chỉ có **một dòng** chứa số `n`. Em đếm thử xem chương trình của em gọi `input()` bao nhiêu lần? Nếu số lần gọi nhiều hơn số dòng đề cho thì chương trình sẽ làm gì nhỉ?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là phần **đọc đầu vào**. Bài này rất nhỏ, chỉ một phép kiểm tra nên không thể chạy lâu. Nếu chương trình bị quá giờ, rất có thể nó đang gọi `input()` nhiều hơn một lần và đứng chờ một dòng không tồn tại. Em kiểm tra lại xem nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn 2 bạn đến chơi, nhưng em lại đứng ở cửa chờ bạn thứ 3. Em sẽ chờ mãi vì bạn thứ 3 không bao giờ đến! Mỗi lần `input()` cũng vậy: nó đứng chờ **đúng một dòng** mới. Nếu dữ liệu đã hết mà máy vẫn chờ, chương trình bị treo và hết giờ. Em thử so số lần gọi `input()` với số dòng đầu vào xem đã khớp chưa?"
+ }
+]

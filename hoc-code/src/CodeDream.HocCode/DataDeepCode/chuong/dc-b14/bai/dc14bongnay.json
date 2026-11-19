@@ -1,0 +1,20 @@
+{
+ "id": "dc14bongnay",
+ "tieuDe": "Bóng nảy trong khung",
+ "moTaNgan": "Quả bóng bán kính r chuyển động trong khung rộng W, cao H.",
+ "nhomTuoi": "",
+ "deBai": "Quả bóng bán kính r chuyển động trong khung rộng W, cao H. Ban đầu tâm bóng ở (x, y), mỗi khung hình bóng dịch chuyển dx theo trục x và dy theo trục y. Sau khi dịch chuyển trong mỗi khung hình:\n\n- Nếu x − r < 0 thì đặt x = r và đổi dấu dx; nếu x + r > W thì đặt x = W − r và đổi dấu dx.\n- Nếu y − r < 0 thì đặt y = r và đổi dấu dy; nếu y + r > H thì đặt y = H − r và đổi dấu dy.\n\nMỗi lần đổi dấu dx hoặc dy được tính là một lần nảy. Hãy cho biết vị trí tâm bóng sau n khung hình và tổng số lần nảy.\n\n### Đầu vào\nDòng 1: ba số nguyên W H r (10 ≤ W, H ≤ 2000, 1 ≤ r, 2r < W, 2r < H).\n\nDòng 2: bốn số nguyên x y dx dy (r ≤ x ≤ W − r, r ≤ y ≤ H − r, −20 ≤ dx, dy ≤ 20).\n\nDòng 3: số nguyên n (1 ≤ n ≤ 10000).\n\n### Đầu ra\nDòng 1: x y – vị trí tâm bóng sau n khung hình.\n\nDòng 2: So lan nay: và tổng số lần nảy.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "100 80 5\n50 40 10 7\n6\n",
+   "mongDoi": "85 75\nSo lan nay: 2\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC14BONGNAY",
+ "soSanh": "token"
+}

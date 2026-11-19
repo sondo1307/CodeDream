@@ -10,11 +10,19 @@ using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Thương hiệu: tên lấy từ cấu hình (appsettings.json: CodeDream; `--environment DeepCode` → appsettings.DeepCode.json: DeepCode).
+var thuongHieu = builder.Configuration.GetSection("ThuongHieu").Get<ThuongHieuOptions>() ?? new();
+builder.Services.AddSingleton(thuongHieu);
+PromptBuilder.TenTrungTam = thuongHieu.Ten;
+string Goc(params string[] p) => Path.Combine([builder.Environment.ContentRootPath, .. p]);
+if (!string.IsNullOrEmpty(thuongHieu.ThuMucGiaoDien))
+    builder.Environment.WebRootPath = Goc(thuongHieu.ThuMucGiaoDien);
+
 // Mỗi lượt gọi tối đa 15s: model quá tải thì còn đủ thời gian lùi xuống model khác trong hạn 40s của cả câu.
 builder.Services.AddHttpClient("ai", c => c.Timeout = TimeSpan.FromSeconds(15));
 builder.Services.AddSingleton(TimeProvider.System);
 // Điền API key vào file này (tạo sẵn với ô trống ở lần chạy đầu). Sửa xong thì khởi động lại server.
-builder.Services.AddSingleton(ApiKeyFile.DocHoacTao(Path.Combine(builder.Environment.ContentRootPath, ApiKeyFile.TenFile)));
+builder.Services.AddSingleton(ApiKeyFile.DocHoacTao(Goc(thuongHieu.FileApiKeys)));
 builder.Services.AddSingleton<IProviderRegistry, ProviderRegistry>();
 builder.Services.Configure<TroGiangOptions>(builder.Configuration.GetSection("TroGiang"));
 builder.Services.AddSingleton<IPostConfigureOptions<TroGiangOptions>, ChonNhaCungCap>();
@@ -22,13 +30,13 @@ builder.Services.AddSingleton<IPostConfigureOptions<TroGiangOptions>, ChonNhaCun
 // Bộ kiểm thử (kiem-thu) không đọc lựa chọn trên web: chạy đúng cấu hình truyền vào dòng lệnh.
 builder.Services.AddSingleton(sp => new NhaCungCapHienTai(sp.GetRequiredService<IOptions<TroGiangOptions>>().Value,
     sp.GetRequiredService<ApiKeyFile>(),
-    args.FirstOrDefault() == "kiem-thu" ? null : Path.Combine(builder.Environment.ContentRootPath, "du-lieu", "nha-cung-cap.json"),
+    args.FirstOrDefault() == "kiem-thu" ? null : Goc(thuongHieu.ThuMucDuLieu, "nha-cung-cap.json"),
     sp.GetRequiredService<ILogger<NhaCungCapHienTai>>(), sp.GetRequiredService<IProviderRegistry>().CoKey));
 // Bộ kiểm thử Robo dùng 2 bài riêng (KiemThu/bai-kiem-thu.json), không hiện trên web.
-builder.Services.AddSingleton(_ => BaiHocStore.TuThuMuc(Path.Combine(builder.Environment.ContentRootPath, "Data"),
+builder.Services.AddSingleton(_ => BaiHocStore.TuThuMuc(Goc(thuongHieu.ThuMucData),
     args.FirstOrDefault() == "kiem-thu" ? Path.Combine(builder.Environment.ContentRootPath, "KiemThu", "bai-kiem-thu.json") : null));
-builder.Services.AddSingleton(_ => GoiYSoanSanStore.TuFile(Path.Combine(builder.Environment.ContentRootPath, "Data", "goi-y-chung.json")));
-builder.Services.AddSingleton(sp => new PhienStore(sp.GetRequiredService<TimeProvider>(), Path.Combine(builder.Environment.ContentRootPath, "du-lieu", "phien")));
+builder.Services.AddSingleton(_ => GoiYSoanSanStore.TuFile(Goc(thuongHieu.ThuMucData, "goi-y-chung.json")));
+builder.Services.AddSingleton(sp => new PhienStore(sp.GetRequiredService<TimeProvider>(), Goc(thuongHieu.ThuMucDuLieu, "phien")));
 builder.Services.AddSingleton<ThongKeToken>();
 builder.Services.AddSingleton<TroGiangService>();
 builder.Services.Configure<ChayCodeOptions>(builder.Configuration.GetSection("ChayCode"));
@@ -43,15 +51,16 @@ builder.Services.AddSingleton<ChamBai>();
 var lienKet = builder.Configuration.GetSection("LienKetQldt").Get<LienKetQldtOptions>() ?? new();
 builder.Services.AddSingleton(lienKet);
 builder.Services.AddHttpClient<IQldtClient, QldtClient>(c => c.Timeout = TimeSpan.FromSeconds(15));
-builder.Services.AddSingleton(_ => new CodeDream.HocCode.TienDo.BaiNopStore(Path.Combine(builder.Environment.ContentRootPath, "du-lieu", "bai-nop")));
-builder.Services.AddSingleton(_ => new HoiDapStore(Path.Combine(builder.Environment.ContentRootPath, "du-lieu", "hoi-dap.json")));
+builder.Services.AddSingleton(_ => new CodeDream.HocCode.TienDo.BaiNopStore(Goc(thuongHieu.ThuMucDuLieu, "bai-nop")));
+builder.Services.AddSingleton(_ => new HoiDapStore(Goc(thuongHieu.ThuMucDuLieu, "hoi-dap.json")));
 builder.Services.AddSingleton<HoiDapService>();
 builder.Services.AddSingleton<CodeDream.HocCode.TienDo.TienDoLopService>();
 // Chương nào học sinh được học (QLĐT đặt theo khoá học).
-builder.Services.AddSingleton<QuyenMuc>();
+builder.Services.AddSingleton(sp => new QuyenMuc(sp.GetRequiredService<IQldtClient>(), sp.GetRequiredService<TimeProvider>(),
+    sp.GetRequiredService<ILogger<QuyenMuc>>(), sp.GetRequiredService<BaiHocStore>(), thuongHieu.BoQuaMucHocCode));
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(o =>
 {
-    o.Cookie.Name = "hoc_code_dang_nhap";
+    o.Cookie.Name = thuongHieu.CookieDangNhap;
     o.Cookie.HttpOnly = true;
     o.Cookie.SameSite = SameSiteMode.Lax;
     o.SlidingExpiration = true;
@@ -81,7 +90,7 @@ if (app.Configuration.GetValue("TruyCap:ChiTailscale", true))
         {
             ctx.Response.StatusCode = 403;
             ctx.Response.ContentType = "text/plain; charset=utf-8";
-            await ctx.Response.WriteAsync("Web học code chỉ mở cho máy trong mạng Tailscale của CodeDream. Em hỏi thầy cô cách vào nhé.");
+            await ctx.Response.WriteAsync($"Web học code chỉ mở cho máy trong mạng Tailscale của {thuongHieu.Ten}. Em hỏi thầy cô cách vào nhé.");
             return;
         }
         await next();
@@ -90,10 +99,10 @@ if (app.Configuration.GetValue("TruyCap:ChiTailscale", true))
 // Mã học viên ẩn danh trong cookie: dùng cho phiên chat và hạn mức, không gửi lên API.
 app.Use(async (ctx, next) =>
 {
-    if (!ctx.Request.Cookies.ContainsKey("hv"))
+    if (!ctx.Request.Cookies.ContainsKey(thuongHieu.CookieAnDanh))
     {
         var id = Guid.NewGuid().ToString("N");
-        ctx.Response.Cookies.Append("hv", id, new CookieOptions { HttpOnly = true, SameSite = SameSiteMode.Lax, MaxAge = TimeSpan.FromDays(365) });
+        ctx.Response.Cookies.Append(thuongHieu.CookieAnDanh, id, new CookieOptions { HttpOnly = true, SameSite = SameSiteMode.Lax, MaxAge = TimeSpan.FromDays(365) });
         ctx.Items["hv"] = id;
     }
     await next();
@@ -129,6 +138,22 @@ app.Use(async (ctx, next) =>
     }
     await next(); // css/js/worker của trang: không chứa dữ liệu bài học
 });
+
+// Trang HTML: điền tên thương hiệu vào chữ giữ chỗ {{THUONG_HIEU}} (mọi web, kể cả CodeDream).
+{
+    var trang = new TrangTheoThuongHieu(app.Environment.WebRootFileProvider, thuongHieu);
+    app.Use(async (ctx, next) =>
+    {
+        if ((HttpMethods.IsGet(ctx.Request.Method) || HttpMethods.IsHead(ctx.Request.Method)) && trang.Lay(ctx.Request.Path.Value ?? "/") is { } noi)
+        {
+            ctx.Response.ContentType = "text/html; charset=utf-8";
+            ctx.Response.Headers.CacheControl = "no-cache";
+            if (HttpMethods.IsGet(ctx.Request.Method)) await ctx.Response.WriteAsync(noi);
+            return;
+        }
+        await next();
+    });
+}
 
 // Chưa biết học sinh học lớp nào (QLĐT lỗi, chưa có kết quả cũ): mọi API cần quyền bài trả 503 với lời nhắn rõ ràng.
 app.Use(async (ctx, next) =>
@@ -184,7 +209,7 @@ api.MapPost("/tro-giang/hoi", async (YeuCauHoi yc, HttpContext ctx, TroGiangServ
     if (!await q.DuocHocBaiAsync(NguoiDungHienTai.Tu(ctx.User), s, yc.BaiId, ctx.RequestAborted))
         return Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403);
     // Đã đăng nhập thì phiên chat và hạn mức tính theo tài khoản, không theo trình duyệt.
-    var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies["hv"] ?? ctx.Items["hv"] as string ?? "an-danh";
+    var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies[thuongHieu.CookieAnDanh] ?? ctx.Items["hv"] as string ?? "an-danh";
     try
     {
         return Results.Ok(await svc.HoiAsync(yc, hv, ctx.Connection.RemoteIpAddress?.ToString(), ctx.RequestAborted));
@@ -209,7 +234,7 @@ api.MapPost("/tro-giang/hoi-truc-tiep", async (YeuCauHoi yc, HttpContext ctx, Tr
         await Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403).ExecuteAsync(ctx);
         return;
     }
-    var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies["hv"] ?? ctx.Items["hv"] as string ?? "an-danh";
+    var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies[thuongHieu.CookieAnDanh] ?? ctx.Items["hv"] as string ?? "an-danh";
     ctx.Response.ContentType = "application/x-ndjson; charset=utf-8";
     ctx.Response.Headers.CacheControl = "no-cache";
     ctx.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpResponseBodyFeature>()?.DisableBuffering();
@@ -250,7 +275,7 @@ api.MapGet("/tro-giang/lich-su", async (string baiId, HttpContext ctx, TroGiangS
 {
     if (!await q.DuocHocBaiAsync(NguoiDungHienTai.Tu(ctx.User), s, baiId, ctx.RequestAborted))
         return Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403);
-    var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies["hv"] ?? ctx.Items["hv"] as string ?? "an-danh";
+    var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies[thuongHieu.CookieAnDanh] ?? ctx.Items["hv"] as string ?? "an-danh";
     return Results.Ok(svc.LichSuChat(hv, baiId));
 });
 
@@ -259,7 +284,7 @@ api.MapGet("/tro-giang/luot-phan-tich", async (string baiId, HttpContext ctx, Tr
 {
     if (!await q.DuocHocBaiAsync(NguoiDungHienTai.Tu(ctx.User), s, baiId, ctx.RequestAborted))
         return Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403);
-    var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies["hv"] ?? ctx.Items["hv"] as string ?? "an-danh";
+    var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies[thuongHieu.CookieAnDanh] ?? ctx.Items["hv"] as string ?? "an-danh";
     var (conLai, tong) = svc.LuotPhanTich(hv, baiId);
     return Results.Ok(new { conLai, tong });
 });

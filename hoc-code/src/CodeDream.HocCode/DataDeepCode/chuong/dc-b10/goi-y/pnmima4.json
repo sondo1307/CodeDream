@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử dãy 5 phần tử: 3 3 3 3 3, thì vị trí cuối của số nhỏ nhất và vị trí đầu của số lớn nhất là bao nhiêu? Rồi thử dãy toàn số âm như -1 -5 -5 -2. Code em in ra đúng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng ngờ: khi có **nhiều số cùng bằng** giá trị nhỏ nhất (hoặc lớn nhất). Đề muốn vị trí CUỐI CÙNG của số nhỏ nhất nhưng vị trí ĐẦU TIÊN của số lớn nhất, hai yêu cầu ngược nhau. Code của em xử lý thế nào khi gặp lại một giá trị bằng giá trị tốt nhất đang có? Và vị trí đếm từ 1 nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khái niệm: duy trì 'giá trị tốt nhất tạm thời' và vị trí của nó khi đọc từng số. Ví dụ khác: tìm ngày mưa to nhất (đầu tiên) trong tuần, ta ghi lại lượng mưa lớn nhất và ngày của nó; gặp ngày mưa hơn hẳn thì thay, gặp ngày bằng thì giữ nguyên. Nếu muốn ngày cuối cùng thì cập nhật cả khi bằng. Em thử nghĩ nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "n tới 10^5. Nếu với mỗi số em lại so sánh với tất cả các số khác thì tổng là bao nhiêu phép? Con số đó có vượt 10^8 không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Phần chậm có thể là vòng lặp lồng nhau (so từng cặp, cỡ n² = 10^10), hoặc tìm lại số nhỏ nhất/lớn nhất từ đầu cho mỗi số. Em nghĩ có thể xử lý chỉ trong một lượt đọc không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Kỹ thuật: duyệt một lần (O(n)). Ví dụ khác: tìm điểm cao nhất của 100000 học sinh, ta đọc từng điểm và cập nhật 'điểm cao nhất tới giờ', không cần quay lại từ đầu. Em thử áp dụng nhé? Chú ý dùng kiểu số nhận được giá trị tới 10^9 và âm."
+ }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tay với `n = 1` và `n = 5`: phần số lẻ là gì, phần số chẵn là gì? Với `n = 1` thì không có số chẵn nào cả, chương trình em in đúng chưa?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai là **phần số chẵn từ lớn đến bé**: bắt đầu từ số chẵn nào khi `n` lẻ, khi `n` chẵn? Bắt đầu nhầm từ `n` khi `n` lẻ sẽ in ra số lẻ. Em cũng xem lại có thừa/thiếu dấu cách, hay in mỗi số một dòng không nhé?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ về đếm ngược với `range`: `range(10, 0, -3)` cho ra 10, 7, 4, 1 — số đứng đầu được lấy, còn điểm dừng 0 thì **không bao giờ** được lấy, và bước âm nghĩa là đi lùi. Nếu viết `range(1, 10, -3)` thì không ra số nào cả, vì đi lùi mà điểm dừng lại lớn hơn! Em thử in riêng phần số chẵn với một `n` lẻ và một `n` chẵn, xem số đầu tiên và số cuối cùng có đúng không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này in không nhiều số, nên chạy rất nhanh. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **chờ nhập** thêm `input()` mà đề không cho không? Vòng lặp của em có chắc chắn dừng không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng ngờ là **vòng lặp đếm ngược** phần số chẵn: nếu biến chạy lại được cộng thêm thay vì trừ đi, hoặc điều kiện dừng không bao giờ sai (ví dụ chờ biến đúng bằng một số mà nó nhảy qua mất), vòng lặp sẽ chạy mãi. Em kiểm tra điều kiện dừng của từng vòng lặp chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ đếm ngược 10, 7, 4, 1: mỗi lần trừ 3. Nếu em chờ đến khi số **bằng 0** mới dừng thì sẽ không bao giờ dừng, vì dãy nhảy từ 1 sang -2, bỏ qua số 0! Nếu lỡ cộng 3 thì số càng ngày càng lớn. Em thử in giá trị biến chạy ở mỗi vòng để xem nó có tiến về điểm dừng không?"
+  }
+]

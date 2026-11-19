@@ -1,0 +1,24 @@
+{
+ "id": "dc15diemtrong",
+ "tieuDe": "Nút bấm có trúng không?",
+ "moTaNgan": "Màn hình menu có một nút bấm hình chữ nhật với góc trên-trái (x, y), rộng w, cao h.",
+ "nhomTuoi": "",
+ "deBai": "Màn hình menu có một nút bấm hình chữ nhật với góc trên-trái (x, y), rộng w, cao h. Người chơi bấm chuột tại điểm (px, py). Giống collidepoint() của Pygame, điểm nằm trong nút khi x <= px < x + w và y <= py < y + h. Hãy cho biết người chơi có bấm trúng nút không.\n\n### Đầu vào\nDòng 1: bốn số nguyên x, y, w, h (0 ≤ x, y ≤ 2000; 1 ≤ w, h ≤ 500).\n\nDòng 2: hai số nguyên px, py (0 ≤ px, py ≤ 3000).\n\n### Đầu ra\nIn ra \"TRUNG\" nếu bấm trúng nút, ngược lại in \"TRUOT\".",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "300 250 200 60\n350 280\n",
+   "mongDoi": "TRUNG\n"
+  },
+  {
+   "dauVao": "300 250 200 60\n500 280\n",
+   "mongDoi": "TRUOT\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 2,
+ "doKho": 1,
+ "maGoc": "DC15DIEMTRONG",
+ "soSanh": "token"
+}

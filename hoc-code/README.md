@@ -159,6 +159,41 @@ Kiểm lại toàn bộ (vài phút) bằng lệnh `CHAM_TOAN_BO=1 dotnet test -
 
 Trang chủ liệt kê bài theo chương dạng bảng: trạng thái (vòng tròn trống, ✓ xanh, ✗ đỏ), tên bài, độ khó 1–5 sao; mỗi chương ghi số bài hoàn thành, có bộ lọc theo trạng thái. Bài đã hoàn thành có dấu ✓ cạnh tên đề và trong danh sách chọn bài ở trên cùng. Tab **Bài nộp** ở trang làm bài liệt kê mọi lần nộp (kết quả, số test đúng, ngôn ngữ, thời gian, lúc nộp) và bấm **Xem code** để mở lại code. API: `GET /api/tien-do` trả trạng thái các bài đã nộp; `GET /api/bai-nop/{baiId}` trả lịch sử nộp một bài. Nút **Chạy** chỉ chạy thử, không lưu vào tiến độ.
 
+## Hệ thống DeepCode (cổng 4000 / 4100)
+
+Đây là **nhánh `deepcode`**, kế thừa nhánh chính của CodeDream (xem [ADR-0007](docs/adr/0007-web-deepcode-cung-ma-nguon.md)). Nhánh chính không chứa gì của DeepCode.
+
+| | CodeDream (nhánh chính) | DeepCode (nhánh `deepcode`, worktree riêng) |
+| --- | --- | --- |
+| QLĐT (web / API) | `Kinh Doanh CodeDream`: 3000 / 8080, CSDL `codedream_qldt` | `DeepCode-QLDT`: 4000 / 4080, CSDL `deepcode_qldt` |
+| Web học code | `CodeDream-HocCode`: 3100 | `DeepCode-HocCode`: 4100 |
+
+Chạy (hoặc dùng `qldt-api-deepcode`, `qldt-web-deepcode`, `hoc-code-deepcode` trong `.claude/launch.json`):
+
+```bash
+dotnet run --project src/CodeDream.HocCode --no-launch-profile -- --environment DeepCode
+```
+
+Nhận bản sửa lỗi và tính năng mới của CodeDream:
+
+```bash
+git merge them-667-bai-tien-do-giao-dien
+```
+
+(Thay bằng tên nhánh chính hiện tại; làm tương tự trong `DeepCode-QLDT`.)
+
+- **Khoá:** `src/CodeDream.HocCode/api-keys.deepcode.json` (không commit) chứa API key AI và khoá tích hợp. Giá trị khoá tích hợp phải trùng với `TICH_HOP_HOC_CODE_KEY` trong `DeepCode-QLDT/src/CodeDream.Api/.env`.
+- **Bài:** 278 bài theo 24 buổi, số bài 1–278. Mỗi buổi có 6 bài Coding của sách và các bài luyện thêm lấy từ kho DCCD.
+- **Nguồn bài:** `NguonBai/deepcode/`.
+  - `de-sach.json`: đề bài.
+  - `loigiai/`: lời giải theo Phụ lục A của sách.
+  - `sinh/`: bộ sinh test ẩn.
+  - `doc-lap/`: lời giải viết độc lập để đối chiếu.
+- **Sửa đề hoặc test:**
+  1. Chạy `python3 NguonBai/deepcode/cong-cu/kiem_bai.py --buoi N` để kiểm tra.
+  2. Chạy `python3 NguonBai/deepcode/cong-cu/tao_data.py` để dựng lại `DataDeepCode/`.
+  3. Chạy `CHAM_TOAN_BO=1 dotnet test --filter LoiGiaiMau` để kiểm lời giải mẫu qua bộ chấm thật.
+
 ## Khoá SQL (MySQL)
 
 187 bài kiểu HackerRank theo giáo án CSDL của trung tâm (Google Drive "Giáo án CSDL", buổi 3–18):

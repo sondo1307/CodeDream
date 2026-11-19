@@ -1,0 +1,20 @@
+{
+ "id": "dc17maytrangthai",
+ "tieuDe": "Máy trạng thái game",
+ "moTaNgan": "Game Space Shooter có 5 trạng thái và các luật chuyển như bảng dưới.",
+ "nhomTuoi": "",
+ "deBai": "Game Space Shooter có 5 trạng thái và các luật chuyển như bảng dưới. Game bắt đầu ởMENU. Cho n sự kiện, với mỗi sự kiện: nếu hợp lệ ở trạng thái hiện tại thì chuyển trạng thái và in trạng thái mới; nếu không hợp lệ thì in Bo qua: <sự kiện> và giữ nguyên trạng thái. Trạng thái Sự kiện → Trạng thái mới MENU START → PLAYING; BOARD → LEADERBOARD PLAYING PAUSE → PAUSED; DIE → GAME_OVER PAUSED RESUME → PLAYING; MENU → MENU GAME_OVER AGAIN → PLAYING; MENU → MENU LEADERBOARD BACK → MENU\n\n### Đầu vào\nDòng đầu là số nguyên n (1 ≤ n ≤ 100). n dòng tiếp theo, mỗi dòng một sự kiện viết hoa.\n\n### Đầu ra\nn dòng kết quả như mô tả.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "6\nPAUSE\nSTART\nPAUSE\nRESUME\nDIE\nAGAIN\n",
+   "mongDoi": "Bo qua: PAUSE\nPLAYING\nPAUSED\nPLAYING\nGAME_OVER\nPLAYING\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "DC17MAYTRANGTHAI",
+ "soSanh": "token"
+}

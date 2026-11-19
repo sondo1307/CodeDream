@@ -1,0 +1,24 @@
+{
+ "id": "dc06demluot",
+ "tieuDe": "Đếm lượt trò chuyện",
+ "moTaNgan": "Sau mỗi phiên trò chuyện, chatbot muốn thống kê: người dùng đã gửi bao nhiêu câu, và trong đó có bao nhiêu câu là câu hỏi (kết thúc bằng dấu \"?\").",
+ "nhomTuoi": "",
+ "deBai": "Sau mỗi phiên trò chuyện, chatbot muốn thống kê: người dùng đã gửi bao nhiêu câu, và trong đó có bao nhiêu câu là câu hỏi (kết thúc bằng dấu \"?\"). Phiên trò chuyện kết thúc khi người dùng nhập \"bye\" (không phân biệt hoa thường); câu \"bye\" không được đếm.\n\n### Đầu vào\nNhiều dòng, mỗi dòng là một câu người dùng gửi (không có dòng trống). Dòng cuối cùng là \"bye\". Có không quá 100 dòng.\n\n### Đầu ra\nDòng 1: \"So cau: \" và số câu đã gửi. Dòng 2: \"So cau hoi: \" và số câu hỏi.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "Xin chao\nBan ten gi?\nBan bao nhieu tuoi?\nToi 11 tuoi\nBYE\n",
+   "mongDoi": "So cau: 4\nSo cau hoi: 2\n"
+  },
+  {
+   "dauVao": "bye\n",
+   "mongDoi": "So cau: 0\nSo cau hoi: 0\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "DC06DEMLUOT",
+ "soSanh": "token"
+}

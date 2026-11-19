@@ -1,0 +1,20 @@
+{
+ "id": "dc21chiaviec",
+ "tieuDe": "Chia việc vào các buổi",
+ "moTaNgan": "Mỗi buổi học có tối đa T phút để lập trình.",
+ "nhomTuoi": "",
+ "deBai": "Mỗi buổi học có tối đa T phút để lập trình. Các chức năng phải được làm theo đúng thứ tự cho trước (chức năng sau cần chức năng trước). Bắt đầu từ Buổi 22, lần lượt xếp từng chức năng vào buổi hiện tại; nếu tổng thời gian của buổi hiện tại cộng thêm chức năng mới vượt quá T thì chức năng đó chuyển sang buổi kế tiếp. Biết mỗi chức năng cần không quá T phút.\n\n### Đầu vào\nDòng 1: hai số nguyên T và n (1 ≤ T ≤ 300, 1 ≤ n ≤ 30). n dòng tiếp theo, mỗi dòng gồm tên chức năng (viết liền, không dấu cách) và số phút, cách nhau bởi dấu cách.\n\n### Đầu ra\nMỗi buổi một dòng dạng Buoi B (S phut): ten1, ten2, ... với S là tổng số phút của buổi đó.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "100 5\nDieuKhien 40\nVatCan 35\nVaCham 30\nTinhDiem 20\nChoiLai 45\n",
+   "mongDoi": "Buoi 22 (75 phut): DieuKhien, VatCan\nBuoi 23 (95 phut): VaCham, TinhDiem, ChoiLai\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 5,
+ "doKho": 2,
+ "maGoc": "DC21CHIAVIEC",
+ "soSanh": "token"
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với danh sách 3 -1 3 và `k = 3`: sắp **không tăng** sẽ ra gì? Có số nào bị mất hoặc lặp sai không? Còn `k` âm như -5 thì nó nằm ở đâu?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **chiều sắp xếp**: \"không tăng\" nghĩa là từ lớn đến nhỏ (cho phép bằng nhau). Em cũng xem em đã **đổi sang số** trước khi sắp chưa, vì nếu sắp chuỗi thì máy sẽ coi \"9\" lớn hơn \"10\". Và em đã thêm `k` vào danh sách chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: sắp các chữ \"10\", \"9\", \"2\" như sắp chữ trong từ điển thì \"10\" đứng trước \"2\" vì so kí tự đầu \"1\" < \"2\". Nhưng sắp theo **giá trị số** thì 2 < 9 < 10. Em kiểm tra danh sách của em đang chứa **số** hay **chuỗi** nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này danh sách chỉ nằm trên **một dòng**. Em thử nghĩ: nếu chương trình gọi `input()` nhiều lần trong khi dữ liệu chỉ có một hoặc hai dòng thì máy sẽ làm gì? Em đếm xem chương trình của em đọc bao nhiêu dòng nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **phần đọc dữ liệu**: nếu em đọc từng số bằng một `input()` riêng, hoặc dùng vòng lặp `while` chờ đến khi hết số, chương trình có thể đứng chờ mãi một dòng không bao giờ tới. Em xem lại vòng lặp đọc dữ liệu có điểm dừng rõ ràng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: cô giáo đọc một dãy điểm \"7 8 9\" trên **một dòng**. Em chỉ cần nghe một lần rồi tách ra từng số, thay vì đứng chờ cô đọc thêm dòng thứ hai, thứ ba. Trong Python, một dòng có thể đọc một lần rồi **tách theo dấu cách** để ra nhiều số. Em thử đọc cả dòng một lần xem sao?"
+ }
+]

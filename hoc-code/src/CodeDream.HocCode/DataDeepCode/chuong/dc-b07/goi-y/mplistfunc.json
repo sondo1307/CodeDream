@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với `n = 1`, danh sách chỉ có số 3: sau truy vấn 1 còn 3 2025. **Giữa** của danh sách 2 phần tử là ở đâu? Rồi đến truy vấn 5, danh sách còn mấy phần tử, có bị bỏ qua không? Em tự làm từng bước trên giấy nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất là **truy vấn 2 (chèn vào giữa)** khi độ dài chẵn hay lẻ, và **truy vấn 5** khi danh sách ngắn hơn 2. Em hãy so vị trí chèn của em với ví dụ trong đề. Ngoài ra, em có nhớ in danh sách **sau mỗi truy vấn** không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: hàng có 3 bạn An, Bình, Chi, đánh số từ 0. Chèn bạn Dũng vào **vị trí 1** nghĩa là Dũng đứng ngay trước Bình: An, Dũng, Bình, Chi. Chỉ lệch vị trí chèn một ô là cả dòng kết quả khác đi. Em dò lại ví dụ trong đề: lúc chèn, danh sách dài bao nhiêu, và số 15 nằm ngay **sau** số nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Danh sách chỉ có tối đa 1000 số và 7 truy vấn, nên chạy rất nhanh. Nếu bị quá thời gian, có lẽ chương trình đang **chờ dữ liệu**. Em đếm xem em đọc đúng `n` số sau dòng đầu tiên chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là **phần đọc dữ liệu** hoặc một vòng lặp `while` không có điểm dừng, ví dụ cứ xóa phần tử trong khi điều kiện luôn đúng. Em xem lại các vòng lặp của em có chắc chắn kết thúc không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: em được dặn \"đọc đúng 3 tờ giấy\" mà em lại cứ chờ tờ thứ 4, thì em sẽ đứng đợi mãi. Chương trình cũng vậy: chỉ nên đọc đúng số lượng dữ liệu đề cho, và mỗi vòng lặp phải có lúc dừng. Em thử in thử từng bước để xem chương trình dừng ở đâu?"
+ }
+]

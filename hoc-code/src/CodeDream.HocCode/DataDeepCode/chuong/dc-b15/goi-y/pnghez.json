@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay: miếng 2×3 và miếng 3×4. Hai miếng có ghép được thành hình chữ nhật không? Nếu xoay miếng thứ hai thành 4×3 thì sao? Em nhớ miếng bìa có thể xoay, nên cạnh chung có thể là a hoặc b của mỗi miếng."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai: chỉ so sánh a1 với a2 và b1 với b2 thì bỏ sót trường hợp phải xoay miếng bìa; cần xét tất cả các cách ghép cặp cạnh. Ngoài ra đề yêu cầu in 1 hoặc 0, không phải YES hay NO. Em kiểm tra cả bốn cách ghép cặp cạnh chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Một tấm bìa có thể **xoay**: tấm 2×5 xoay đi vẫn là tấm ấy, chỉ là cạnh nằm ngang và cạnh đứng đổi chỗ. Ví dụ khác: muốn biết khung ảnh 4×6 có cạnh nào dài bằng thanh gỗ 6 không, em phải so thanh gỗ với **cả hai** cạnh của khung chứ không chỉ cạnh \"đầu tiên\". Em xem điều kiện trong code đã xét đủ các khả năng khi mỗi miếng bìa được xoay chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chương trình chạy mãi không in kết quả thì có thể đang chờ nhập dữ liệu. Em kiểm tra xem code đọc đúng bốn số, và cách đọc có khớp với việc bốn số nằm trên cùng một dòng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Nếu đọc a1, b1 rồi chờ a2, b2 ở dòng khác trong khi đầu vào chỉ có một dòng thì chương trình sẽ chờ mãi. Em kiểm tra cách đọc của em có khớp với đầu vào 'bốn số cách nhau bởi dấu cách' không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Có hai cách đọc: đọc cả dòng rồi tách theo dấu cách, hoặc đọc từng giá trị bất kể xuống dòng. Ví dụ đầu vào '1 2 3 4' cần được tách thành bốn số rồi mới tính. Em đảm bảo số lần đọc đúng bằng số giá trị nhé."
+ }
+]

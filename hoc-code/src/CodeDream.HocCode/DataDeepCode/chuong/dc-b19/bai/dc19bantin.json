@@ -1,0 +1,24 @@
+{
+ "id": "dc19bantin",
+ "tieuDe": "Bản tin hai thành phố",
+ "moTaNgan": "Hãy viết phần \"nhận xét có căn cứ\" cho bản tin thời tiết.",
+ "nhomTuoi": "",
+ "deBai": "Hãy viết phần \"nhận xét có căn cứ\" cho bản tin thời tiết. Cho tên và nhiệt độ của hai thành phố trong n tháng, in ra cho từng thành phố: nhiệt độ cao nhất, thấp nhất, trung bình; sau đó cho biết thành phố nào có trung bình cao hơn và có bao nhiêu tháng thành phố thứ nhất nóng hơn thành phố thứ hai.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 12).\n\nDòng 2: tên thành phố thứ nhất (không dấu cách).\n\nDòng 3: n số nguyên – nhiệt độ thành phố thứ nhất.\n\nDòng 4: tên thành phố thứ hai (không dấu cách).\n\nDòng 5: n số nguyên – nhiệt độ thành phố thứ hai.\n\n### Đầu ra\nHai dòng đầu, mỗi dòng cho một thành phố theo thứ tự nhập: ten: max=a, min=b, tb=c với c hiển thị đúng 1 chữ số thập phân.\n\nDòng 3: Nong hon trung binh: ten (tên thành phố có trung bình cao hơn); nếu bằng nhau in Nong hon trung binh: bang nhau.\n\nDòng 4: So thang ten1 nong hon ten2: k.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "6\nHaNoi\n17 19 22 26 30 31\nHCM\n27 28 29 30 29 28\n",
+   "mongDoi": "HaNoi: max=31, min=17, tb=24.2\nHCM: max=30, min=27, tb=28.5\nNong hon trung binh: HCM\nSo thang HaNoi nong hon HCM: 2\n"
+  },
+  {
+   "dauVao": "3\nA\n20 22 24\nB\n24 22 20\n",
+   "mongDoi": "A: max=24, min=20, tb=22.0\nB: max=24, min=20, tb=22.0\nNong hon trung binh: bang nhau\nSo thang A nong hon B: 1\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 6,
+ "doKho": 3,
+ "maGoc": "DC19BANTIN",
+ "soSanh": "token"
+}

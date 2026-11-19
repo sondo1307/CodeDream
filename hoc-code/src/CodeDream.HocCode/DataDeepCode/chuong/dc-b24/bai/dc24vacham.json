@@ -1,0 +1,24 @@
+{
+ "id": "dc24vacham",
+ "tieuDe": "Va chạm hình chữ nhật",
+ "moTaNgan": "Trong game, phi thuyền và thiên thạch đều được bao bởi một hình chữ nhật (x, y, w, h), trong đó (x, y) là góc trên – trái, w là chiều rộng, h là chiều cao.",
+ "nhomTuoi": "",
+ "deBai": "Trong game, phi thuyền và thiên thạch đều được bao bởi một hình chữ nhật (x, y, w, h), trong đó (x, y) là góc trên – trái, w là chiều rộng, h là chiều cao. Hai hình chữ nhật va chạm khi chúng có phần diện tích chung; nếu chỉ chạm cạnh hoặc chạm góc thì không tính là va chạm (giống colliderect() của Pygame).\n\n### Đầu vào\nHai dòng, mỗi dòng 4 số nguyên x y w h (0 ≤ x, y ≤ 1000; 1 ≤ w, h ≤ 500).\n\n### Đầu ra\nIn \"VA CHAM\" hoặc \"AN TOAN\".",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "100 100 50 40\n130 120 60 60\n",
+   "mongDoi": "VA CHAM\n"
+  },
+  {
+   "dauVao": "0 0 50 50\n50 10 20 20\n",
+   "mongDoi": "AN TOAN\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "DC24VACHAM",
+ "soSanh": "token"
+}

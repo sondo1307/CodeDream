@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Học code cùng Robo · CodeDream</title>
+  <title>Học code cùng Robo · {{THUONG_HIEU}}</title>
   <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }
     addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "s") e.preventDefault(); }, true);</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <aside class="thanh-ben" id="thanh-ben">
     <a class="thuong-hieu" href="/">
       <span class="logo-o" id="logo-o"></span>
-      <span><b>CodeDream</b><small>Học code cùng Robo</small></span>
+      <span><b>{{THUONG_HIEU}}</b><small>Học code cùng Robo</small></span>
     </a>
     <nav class="menu-ben" id="menu-ben"></nav>
   </aside>
@@ -102,7 +102,7 @@
       return `<span class="tien-do" title="${x}/${bc.length} bài hoàn thành"><span class="vach"><span style="width:${p}%"></span></span><span class="so">${x}/${bc.length}</span></span>`;
     };
     const le = ds.filter(b => !b.chuong);
-    const nhomCua = ten => /^Toán và Python/.test(ten) ? "Toán và Python" : /^SQL/.test(ten) ? "SQL · Cơ sở dữ liệu" : /^Newbie/.test(ten) ? "Newbie" : /^Basic/.test(ten) ? "Basic" : "Đề thi";
+    const nhomCua = ten => /^Toán và Python/.test(ten) ? "Toán và Python" : /^SQL/.test(ten) ? "SQL · Cơ sở dữ liệu" : /^Newbie/.test(ten) ? "Newbie" : /^Basic/.test(ten) ? "Basic" : /^DeepCode/.test(ten) ? "Python cùng DeepCode" : "Đề thi";
     const nhomDs = [];
     dsChuong.forEach(c => { const n = nhomCua(c.ten), cuoi = nhomDs[nhomDs.length - 1]; cuoi && cuoi[0] === n ? cuoi[1].push(c) : nhomDs.push([n, [c]]); });
     $("ds-bai").innerHTML =
@@ -113,7 +113,7 @@
         const bn = cs.flatMap(baiCua);
         return `<section class="nhom-ds"><h3 class="dau-nhom-ds">${icon("book-open")}<span>${escapeHtml(nhom)}</span><small>${cs.length} chương · ${bn.length} bài</small>${tienDoChuong(bn)}</h3><div class="con-nhom">` +
           cs.map(c => { const bc = baiCua(c); return `<details class="khung chuong" id="ch-${escapeHtml(c.id)}" ${c === dsChuong[0] ? "open" : ""}>
-        <summary class="dau-khung">${icon("folder")}<b>${escapeHtml(c.ten.replace(/^(Toán và Python|Newbie|Basic|SQL) · /, ""))}</b><small>${c.soBai} bài</small>${tienDoChuong(bc)}<span class="mui">${icon("chevron-right", 16)}</span></summary>
+        <summary class="dau-khung">${icon("folder")}<b>${escapeHtml(c.ten.replace(/^(Toán và Python|Newbie|Basic|SQL|DeepCode) · /, ""))}</b><small>${c.soBai} bài</small>${tienDoChuong(bc)}<span class="mui">${icon("chevron-right", 16)}</span></summary>
         ${c.gioiThieu ? `<details class="chuong-ly-thuyet"><summary>📘 Kiến thức cần nhớ</summary>${markdown(c.gioiThieu)}</details>` : ""}
         ${bang(bc)}</details>`; }).join("") + `</div></section>`;
       }).join("") +
@@ -124,12 +124,12 @@
       <p class="trong" style="margin:0">Khi em được thêm vào lớp học, bài tập của lớp sẽ hiện ở đây. Em hỏi thầy cô nhé.</p></div>`;
 
     // ---------- Menu thanh bên: nhóm Toán và Python / Newbie / Basic / Đề thi, mỗi chương kèm số bài đã xong ----------
-    const tenNgan = ten => ten.replace(/^(Newbie|Basic|SQL) · Chương /, "").replace(/^Toán và Python · Phần (A|B) · Chương (\d+)\. /, "$1$2. ").replace(/^Toán và Python · /, "");
+    const tenNgan = ten => ten.replace(/^(Newbie|Basic|SQL) · Chương /, "").replace(/^Toán và Python · Phần (A|B) · Chương (\d+)\. /, "$1$2. ").replace(/^Toán và Python · /, "").replace(/^DeepCode · /, "");
     let nhomTruoc = "";
     $("menu-ben").innerHTML = `<div class="nhom-ben">Học tập</div>
       <a class="muc-ben chon" href="#tong-quan">${icon("grid")}<span>Tổng quan</span></a>
       <a class="muc-ben" href="#ds-bai">${icon("book-open")}<span>Tất cả bài</span><span class="dem-ben">${tong}</span></a>
-      <a class="muc-ben" href="sql.html">${icon("grid")}<span>Sân chơi SQL</span></a>` +
+      ${window.THUONG_HIEU?.coSql === false ? "" : `<a class="muc-ben" href="sql.html">${icon("grid")}<span>Sân chơi SQL</span></a>`}` +
       dsChuong.map(c => {
         const nhom = nhomCua(c.ten), dau = nhom !== nhomTruoc ? `<div class="nhom-ben">${nhom}</div>` : "";
         nhomTruoc = nhom; const bc = baiCua(c);

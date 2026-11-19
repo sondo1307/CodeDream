@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử r = 1 và r rất lớn như 10^9. Em vẽ hình tròn và hình vuông nằm bên trong chạm đường tròn ở bốn đỉnh: đoạn nào của hình vuông bằng đúng đường kính? Kết quả code của em với hai giá trị r này có đúng và có bị tràn số không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điều đáng nghi nhất là **kiểu số**: r lên tới 10^9 nên kết quả có thể tới cỡ 10^18, vượt xa giới hạn kiểu số nguyên 32 bit. Em cũng kiểm tra xem có nhầm cạnh hình vuông với bán kính, dùng căn bậc hai làm ra số thực bị sai lệch, hoặc in thừa phần thập phân không nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Hình **nội tiếp** chạm hình ngoài nên chúng có chung một độ dài. Ví dụ khác: hình tròn nội tiếp hình vuông cạnh 6 chạm cả bốn cạnh, nên đường kính hình tròn bằng cạnh hình vuông là 6, bán kính là 3. Với bài của em, độ dài chung đó là gì? Và em có tính được diện tích hình vuông từ độ dài đó mà không cần căn bậc hai không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có một số r. Nếu chương trình chạy mãi thì có thể em đang chờ nhập thêm dữ liệu. Em kiểm tra xem em đọc đúng một số chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Có thể em đọc nhiều hơn một lần trong khi đề chỉ cho một số. Em đếm lại số lần đọc nhé."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Mỗi lệnh đọc đều chờ dữ liệu; thiếu dữ liệu thì chương trình đứng yên hoặc báo lỗi. Ví dụ ở bài khác: đề cho một số nguyên rồi tính bình phương, ta chỉ đọc đúng một số. Em xem code của em có khớp với đề không?"
+ }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tay với `A = 5000, B = 5000`: không có tiền thừa thì in ra gì? Thử thêm `A = 1000, B = 10000` (thừa 9 000 đồng): ít tờ nhất là mấy tờ mỗi loại?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai là **thứ tự in ra**: đề yêu cầu in số tờ theo loại 1 000, 2 000, 5 000, 10 000, có thể khác với thứ tự em tính. Ngoài ra em kiểm tra xem sau khi dùng một loại tiền, **số tiền còn phải trả** có được cập nhật đúng trước khi xét loại tiếp theo không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ đổi 200 phút ra giờ: `200 // 60 = 3` giờ trọn, còn `200 % 60 = 20` phút lẻ. Phép `//` cho biết lấy được mấy phần trọn, phép `%` cho biết phần còn lại để xử lý tiếp. Với tiền thừa, em nghĩ xem nên dùng tờ mệnh giá nào trước để tổng số tờ ít nhất, rồi kiểm tra lại thứ tự in nhé?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Bài này chỉ cần vài phép tính, chạy rất nhanh. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **chờ nhập** thêm số nào mà đề không cho không? Em thử đếm: đề cho mấy dòng, còn code của em đọc mấy lần?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ đáng ngờ nhất là phần **đọc dữ liệu**: đọc nhiều lần `input()` hơn số dòng đề cho thì chương trình sẽ đứng chờ mãi. Nếu có vòng lặp, em xem điều kiện dừng của nó có chắc chắn trở thành sai không nhé. Em đã kiểm tra hai chỗ này chưa?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Hãy nghĩ tới việc gọi điện: nếu em chờ bạn nói câu thứ ba mà bạn chỉ định nói hai câu, em sẽ chờ mãi. Máy tính cũng vậy: mỗi `input()` là chờ một dòng mới. Còn vòng lặp `while x > 0` mà quên giảm `x` thì chạy mãi không dừng. Em thử đếm lại số dòng đầu vào và số lần đọc xem?"
+  }
+]

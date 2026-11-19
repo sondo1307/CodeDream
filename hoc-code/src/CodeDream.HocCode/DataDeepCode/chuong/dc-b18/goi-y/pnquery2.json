@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử truy vấn x = y (một vị trí) và x = 1, y = n (cả dãy). Kết quả của chương trình em có tính cả hai đầu x và y không? Vị trí em đếm từ 1 hay từ 0?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Hãy chú ý hai điều: **tràn số**, vì mỗi số tới 10^9 và có thể cộng tới 1000 số, tổng lên đến 10^12, vượt kiểu 32 bit, nên cần kiểu 64 bit như `long long` / `long`; và **chỉ số**, đề đếm từ 1 và tính cả hai đầu x, y. Em kiểm tra kiểu của biến tổng và các cận của vòng lặp nhé."
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Tràn số xảy ra khi kết quả lớn hơn sức chứa của kiểu dữ liệu. Ví dụ bài khác: cộng tiền tiết kiệm của 2000 bạn, mỗi bạn 2 × 10^6 đồng: tổng 4 × 10^9, vượt giới hạn khoảng 2,1 × 10^9 của kiểu số nguyên 32 bit nên ra số âm lạ. Với bài của em, tổng lớn nhất và nhỏ nhất có thể là bao nhiêu, và biến tổng của em đủ chứa chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n, m ≤ 1000, mỗi truy vấn cộng tối đa n số thì tổng khoảng bao nhiêu phép? Chương trình của em có đọc đủ m truy vấn rồi dừng không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Dữ liệu nhỏ nên cách cộng trực tiếp vẫn nhanh. Nếu chương trình chạy quá lâu hoặc không kết thúc, em kiểm tra vòng lặp đọc truy vấn: có đọc nhiều hơn m lần không, và vòng lặp cộng có tăng biến đếm không."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi có nhiều lần hỏi trên cùng một dãy, ta nên **chuẩn bị bảng một lần**. Ví dụ: hỏi tổng số bài tập của lớp trong nhiều khoảng ngày: lập bảng cộng dồn rồi mỗi câu hỏi chỉ cần một phép trừ. Với n, m nhỏ như bài này cách cộng trực tiếp cũng đủ, miễn là vòng lặp đọc và cộng dừng đúng lúc. Em kiểm tra các cận vòng lặp nhé."
+ }
+]

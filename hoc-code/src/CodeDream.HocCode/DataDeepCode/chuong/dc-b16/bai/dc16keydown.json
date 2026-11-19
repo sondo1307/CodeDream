@@ -1,0 +1,20 @@
+{
+ "id": "dc16keydown",
+ "tieuDe": "KEYDOWN hay giữ phím?",
+ "moTaNgan": "An ghi lại trạng thái phím Space trong từng frame của game thành một chuỗi: 1 là đang giữ phím, 0 là không giữ.",
+ "nhomTuoi": "",
+ "deBai": "An ghi lại trạng thái phím Space trong từng frame của game thành một chuỗi: 1 là đang giữ phím, 0 là không giữ. Nếu phát âm thanh ở mọi frame đang giữ phím, số lần phát bằng số ký tự 1. Nếu chỉ phát khi có sự kiện KEYDOWN (phím vừa chuyển từ không nhấn sang nhấn), số lần phát bằng số lần nhấn thật. Biết trước frame đầu tiên phím không được nhấn. Hãy tính cả hai con số.\n\n### Đầu vào\nMột chuỗi chỉ gồm ký tự0 và 1 (độ dài từ 1 đến 1000).\n\n### Đầu ra\nDòng 1: Moi frame: a – số lần phát nếu phát ở mọi frame giữ phím.\n\nDòng 2: KEYDOWN: b – số lần phát nếu chỉ phát khi có sự kiện KEYDOWN.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "0111001101\n",
+   "mongDoi": "Moi frame: 6\nKEYDOWN: 3\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "DC16KEYDOWN",
+ "soSanh": "token"
+}

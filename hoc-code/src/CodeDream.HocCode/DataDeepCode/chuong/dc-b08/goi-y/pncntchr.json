@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với chuỗi \"a a\" (có dấu cách) và kiểm tra ký tự là dấu cách, rồi thử ký tự hoa `A` và thường `a`: kết quả đếm là bao nhiêu? Chữ hoa và chữ thường có được coi là cùng một ký tự không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Điểm đáng nghi là: chữ hoa và chữ thường là hai ký tự khác nhau, chuỗi s có thể chứa dấu cách (nên đọc cả dòng chứ không đọc từng từ), và ký tự cần kiểm tra cũng có thể là dấu cách. Ngoài ra chương trình cần in đúng m dòng, mỗi dòng một số, theo thứ tự đề cho. Em kiểm tra xem code đã đọc và in đúng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi cần đọc một dòng có dấu cách, ta phải đọc cả dòng chứ không đọc theo từng từ. Ví dụ: dòng \"xin chao ban\" có hai dấu cách; nếu đọc theo từ, em chỉ có \"xin\". Ngoài ra, sau khi đọc một số, cần đọc bỏ phần xuống dòng còn lại trước khi đọc tiếp một dòng khác, nếu không sẽ bị thiếu hoặc lệch dòng."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Chuỗi dài tới 1000 và có tới 100 ký tự cần kiểm tra. Em ước tính chương trình làm khoảng bao nhiêu phép so sánh? Con số đó có lớn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Con số 1000 × 100 là rất nhỏ nên chạy chậm thường do vòng lặp không dừng, hoặc chương trình chờ đọc thêm dữ liệu không có. Em kiểm tra xem số lần đọc ký tự cần kiểm tra có đúng bằng m không, hoặc điều kiện dừng đúng chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với dữ liệu nhỏ thì thuật toán đơn giản là đủ nhanh; chương trình chạy lâu thường vì vòng lặp mãi hoặc đọc thừa. Ví dụ: đếm chữ `a` trong một câu chỉ cần duyệt câu một lần và tăng biến đếm. Em kiểm tra lại các vòng lặp, và số lần đọc dữ liệu."
+ }
+]

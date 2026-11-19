@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử một chuỗi truy vấn rất ngắn: chỉ có lệnh 3 rồi lệnh 2 khi dãy còn rỗng, sau đó 1 5 rồi 3. Chương trình in ra gì ở mỗi lệnh 3? Có khớp với đề bài không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Những chỗ hay sai là dãy rỗng: lệnh 2 không được lỗi khi không có gì để bỏ, lệnh 3 phải in -1. Ngoài ra lệnh 1 có hai số trên một dòng còn lệnh 2, 3 chỉ có một số, nên đọc dữ liệu cần cẩn thận. Em kiểm tra xem code xử lý các trường hợp này chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Cấu trúc \"vào sau ra trước\" gọi là ngăn xếp (stack), giống chồng đĩa: chỉ lấy hoặc xem chiếc đĩa trên cùng. Ví dụ: xếp 3 đĩa A, B, C rồi lấy một đĩa thì lấy C, và đĩa trên cùng giờ là B; nếu chồng hết đĩa thì không có gì để lấy. Em thử áp dụng cho bài này."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "q có thể rất lớn. Nếu mỗi lệnh em phải duyệt lại toàn bộ dãy thì tổng cộng làm khoảng bao nhiêu phép tính? Con số đó có quá lớn không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Em kiểm tra xem lệnh thêm, bỏ hoặc xem phần tử cuối có đang tạo lại hoặc sao chép cả dãy không. Việc đọc input từng dòng bằng cách chậm và in kết quả từng dòng một cũng có thể làm chậm khi q lớn."
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Thao tác ở cuối dãy (thêm, bỏ, xem) có thể làm trong thời gian gần như không đổi, nên không cần duyệt cả dãy. Ví dụ: một chồng sách chỉ cần nhìn quyển trên cùng, không cần đếm hết cả chồng. Hãy dùng cấu trúc cho phép thao tác ở cuối nhanh, và đọc, in dữ liệu theo khối lớn khi có nhiều dòng."
+ }
+]

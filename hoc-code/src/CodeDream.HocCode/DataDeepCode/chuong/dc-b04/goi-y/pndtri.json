@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử n = 1 và tự đếm số sao của từng hàng. Có bao nhiêu hàng tất cả, và mỗi hàng có bao nhiêu sao? Chương trình của em in ra đúng số hàng đó không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Em kiểm tra: số hàng là 2n + 1, số sao tăng 1, 3, 5, ... tới hàng giữa rồi giảm lại; hàng **giữa chỉ in một lần**. Ngoài ra ví dụ không có khoảng trắng đầu dòng. Em đếm lại hàng giữa và hàng cuối của mình nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Muốn in hình tam giác lệch mà hàng thứ i có i dấu +: ngoài lặp theo hàng, trong mỗi hàng lặp thêm i lần để in dấu. Với hình hai nửa đối xứng, ta in nửa tăng rồi nửa giảm, đỉnh giữa chỉ một lần. Em chia hình tháp thành nửa tăng và nửa giảm như thế nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n ≤ 10 chương trình chỉ chạy vài chục lần lặp. Nếu nó chạy mãi, vòng lặp nào của em có thể không bao giờ dừng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Với n nhỏ thế, chạy mãi nghĩa là một vòng lặp (đặc biệt là vòng trong) **không thay đổi biến điều kiện** hoặc dùng nhầm biến của vòng ngoài. Em kiểm tra từng vòng lặp nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Với hai vòng lặp lồng nhau, mỗi vòng cần một biến riêng và biến đó phải thay đổi để dừng. Nếu vòng trong dùng nhầm biến của vòng ngoài, hoặc quên tăng/giảm, thì sẽ chạy mãi. Em xem từng vòng lặp của mình có biến riêng không?"
+ }
+]

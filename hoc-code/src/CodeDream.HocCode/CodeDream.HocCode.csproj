@@ -16,9 +16,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Update="Data\**\*.json;KiemThu\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="Data\**\*.json;DataDeepCode\**\*.json;KiemThu\**\*.json" CopyToOutputDirectory="PreserveNewest" />
     <!-- Test ẩn nén và chương trình kiểm tra bài nhiều đáp án -->
-    <None Update="Data\**\*.gz;Data\**\*.py" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Data\**\*.gz;Data\**\*.py;DataDeepCode\**\*.gz;DataDeepCode\**\*.py" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

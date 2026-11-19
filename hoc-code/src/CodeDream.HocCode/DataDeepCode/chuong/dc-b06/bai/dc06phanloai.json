@@ -1,0 +1,24 @@
+{
+ "id": "dc06phanloai",
+ "tieuDe": "Phân loại câu hỏi",
+ "moTaNgan": "Chatbot của lớp 6A phân loại câu hỏi theo các quy tắc sau, xét theo đúng thứ tự từ trên xuống (sau khi đổi câu thành chữ thường).",
+ "nhomTuoi": "",
+ "deBai": "Chatbot của lớp 6A phân loại câu hỏi theo các quy tắc sau, xét theo đúng thứ tự từ trên xuống (sau khi đổi câu thành chữ thường). \"Có\" nghĩa là chuỗi đó xuất hiện ở bất kỳ đâu trong câu, giống phép in:\n\n- Có \"xin chao\" hoặc \"hello\": in \"Chao hoi\".\n- Có \"game\" và \"python\": in \"Lam game\".\n- Có \"game\": in \"Giai tri\".\n- Có \"python\" hoặc \"lap trinh\": in \"Lap trinh\".\n- Có \"bai tap\" hoặc \"hoc\": in \"Hoc tap\".\n- Không thỏa quy tắc nào: in \"Khong ro\".\n\n### Đầu vào\nMột dòng chứa câu hỏi (không dấu).\n\n### Đầu ra\nIn nhóm của câu hỏi.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "Viet GAME bang Python the nao\n",
+   "mongDoi": "Lam game\n"
+  },
+  {
+   "dauVao": "Toi thich an kem\n",
+   "mongDoi": "Khong ro\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "DC06PHANLOAI",
+ "soSanh": "token"
+}

@@ -1,0 +1,6 @@
+k = int(input())
+a = list(map(int, input().split()))
+n = len(a)
+d = sum(1 for x in a if x >= k)
+print(f"Dat: {d}/{n}")
+print(f"Ti le: {d * 100 / n:.1f}%")

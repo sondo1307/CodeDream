@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay các trường hợp ranh giới: tuổi 15, 16, 0, 120, 121 với cả loại ngày 0 và 1. Mỗi trường hợp chương trình em in số mấy?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **thứ tự kiểm tra**: một người 200 tuổi hay bé 5 tuổi đều thỏa điều kiện \"loại ngày = 0\". Nếu chương trình xét loại ngày quá sớm, các bạn ấy sẽ được xếp vào loại vé nào? Em kiểm tra thêm dấu `<`, `<=` ở tuổi 16 và 120 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ soát vé xe buýt: đầu tiên kiểm tra vé có thật không, rồi mới xem là vé học sinh hay vé thường. Làm ngược lại sẽ cho vé giả lên xe! Trong chuỗi `if… elif… else`, điều kiện nào đúng trước thì được chọn. Em sắp lại thứ tự điều kiện cho hợp lý xem?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, chạy rất nhanh. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **chờ nhập** thêm số nào mà đề không cho không? Em thử đếm: đề cho mấy dòng, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là phần **đọc dữ liệu**: đọc nhiều lần `input()` hơn số dòng đề cho thì chương trình sẽ đứng chờ mãi. Nếu có vòng lặp, em xem điều kiện dừng của nó có chắc chắn trở thành sai không nhé. Em đã kiểm tra hai chỗ này chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới việc gọi điện: nếu em chờ bạn nói câu thứ ba mà bạn chỉ định nói hai câu, em sẽ chờ mãi. Máy tính cũng vậy: mỗi `input()` là chờ một dòng mới. Còn vòng lặp `while x > 0` mà quên giảm `x` thì chạy mãi không dừng. Em thử đếm lại số dòng đầu vào và số lần đọc xem?"
+ }
+]

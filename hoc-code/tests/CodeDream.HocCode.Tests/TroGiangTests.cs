@@ -557,7 +557,7 @@ public class TroGiangServiceTests
         var (svc, traLoi, _) = Tao(["Em thử nhé?"], []);
         await svc.HoiAsync(Hoi(), "hv1", null);
         var yc = traLoi.DaNhan[0];
-        Assert.Equal(PromptBuilder.HuongDanHeThong, yc.HuongDan); // mặc định: hướng dẫn tiếng Việt
+        Assert.Equal(PromptBuilder.HuongDan("vi"), yc.HuongDan); // mặc định: hướng dẫn tiếng Việt (đã điền tên thương hiệu)
         Assert.Contains("Tính tổng 1..n", yc.NguCanh);
         Assert.DoesNotContain("hv1", yc.HuongDan + yc.NguCanh + yc.TinNhan[^1].NoiDung); // mã học viên không gửi lên API
     }

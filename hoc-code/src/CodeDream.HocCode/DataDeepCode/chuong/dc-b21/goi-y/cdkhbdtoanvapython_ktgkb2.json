@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **a = 5, b = 1, c = 1** và **a = 2, b = 2, c = 4**: có thành tam giác không? Code của em có in `NO` cho cả hai không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **chỉ kiểm tra một cặp cạnh** (ví dụ chỉ a + b > c) khi cạnh lớn nhất lại là a hoặc b. Cũng hay nhầm dùng `>=` thay vì `>`: tổng bằng đúng cạnh còn lại thì không phải tam giác. Em xem lại cả ba điều kiện, và in đúng chữ hoa `YES`/`NO` chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: muốn biết một bạn được vào đội, cần **cả ba** điều: cao trên 1,4 m, nặng trên 30 kg, chạy dưới 10 giây. Thiếu một điều là không được. Trong Python ta nối các điều kiện bằng `and`. Em thử viết đủ cả ba phép so sánh cho ba cạnh?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Đề này chỉ có vài con số, máy tính làm trong nháy mắt. Nếu bị quá thời gian, có thể chương trình đang **chờ nhập** một số không có. Em đếm xem đề cho mấy số đầu vào, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi là phần **đọc đầu vào**: em đọc nhiều số hơn đề cho, hoặc các số nằm mỗi số một dòng mà em lại đọc sai cách (hay ngược lại). Khi thiếu dữ liệu, chương trình cứ đứng đợi mãi. Em kiểm tra lại số lần `input()` của em nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy tưởng tượng em hẹn bạn mang 3 quyển sách, nhưng em đứng đợi quyển thứ 4 - em sẽ chờ mãi! Chương trình cũng vậy: mỗi lần đọc, nó đợi đúng một dòng. Nếu có vòng lặp, hãy chắc điều kiện dừng sẽ đến. Em thử chạy với ví dụ và xem chương trình có dừng ngay không?"
+ }
+]

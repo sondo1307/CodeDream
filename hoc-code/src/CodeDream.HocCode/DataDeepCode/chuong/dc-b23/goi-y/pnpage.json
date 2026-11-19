@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với **n = 9**, **n = 10** và **n = 100**. Cần bao nhiêu chữ số? Chương trình của em in ra đúng cả ba không, nhất là khi n đúng bằng 10 hay 100?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là các **mốc** mà số chữ số của số trang thay đổi, nhất là khi n đúng bằng một mốc như 10, 100, 1000. Ngoài ra n tới 10^9 nên kết quả có thể lên tới khoảng 9 × 10^9, vượt kiểu số nguyên 32 bit; em cần kiểu số nguyên 64 bit như long long / long. Em đã kiểm tra chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Khi cần cộng nhiều thứ giống nhau, ta gom thành nhóm và dùng phép nhân. Ví dụ bài khác: vé xe tính theo bậc: 10 vé đầu giá 5 nghìn, vé 11 đến 50 giá 4 nghìn, từ vé 51 giá 3 nghìn. Mua 63 vé hết 10 × 5 + 40 × 4 + 13 × 3 = 249 nghìn, không cần cộng từng vé. Em thấy các trang sách có thể chia nhóm theo tiêu chí nào?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^9, nếu em đếm chữ số của từng trang từ 1 tới n thì cần bao nhiêu phép tính? Mỗi giây máy chỉ làm khoảng 10^8 phép đơn giản."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chạy từng trang từ 1 tới n rồi đếm số chữ số của từng số thì tốn khoảng 10^9 bước (cộng thêm phép chia để đếm chữ số), vượt giới hạn thời gian. Em kiểm tra xem code có vòng lặp chạy tới n không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi lặp nhiều lần cùng một kiểu việc, ta gom thành nhóm, tính mỗi nhóm bằng phép nhân, rồi chỉ lặp qua các nhóm. Ví dụ bài khác: tiền điện bậc thang cho 350 số: 100 số đầu giá 2, 100 số tiếp giá 3, phần còn lại giá 4, chỉ cần 3 phép nhân thay vì 350 lần cộng. Với n tới 10^9, bài của em có bao nhiêu nhóm như vậy?"
+ }
+]

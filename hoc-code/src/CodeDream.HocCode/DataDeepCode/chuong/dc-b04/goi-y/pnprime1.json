@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với n = 2, n = 4 và n = 9. Hai số đầu có phải số nguyên tố không? Số 9 có ước nào ngoài 1 và 9? Em thử thêm một số nguyên tố lớn như 999999937 chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng nghi nhất: n = 2 là số nguyên tố chẵn duy nhất; các số như 4, 9, 25, 49 (bình phương của số nguyên tố) hay bị coi nhầm là nguyên tố nếu vòng lặp dừng sớm hơn một bước (so sánh < thay vì ≤). Ngoài ra, với n lớn mà là số nguyên tố, vòng lặp có chạy hết và in đúng YES không? Em kiểm tra các trường hợp này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: kiểm tra 49 có phải số nguyên tố không. Em chỉ cần thử các số từ 2 tới 7, vì nếu 49 = a × b mà a ≤ b thì a ≤ 7. Ở đây 7 chia hết 49 nên 49 không phải nguyên tố. Số 47 thử 2, 3, 4, 5, 6 đều không chia hết nên nguyên tố. Hãy nghĩ vì sao chỉ cần tới căn."
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Với n tới 10^9, nếu em thử mọi số từ 2 tới n - 1, em đếm xem cần khoảng bao nhiêu phép chia? Có kịp trong 1 giây không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ chậm là thử mọi ước từ 2 tới n - 1 (cỡ 10^9 phép chia), nhất là khi n là số nguyên tố, vì khi đó vòng lặp phải chạy hết. Em xem có cách giảm giới hạn vòng lặp không, và có dừng ngay khi tìm thấy ước đầu tiên không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Nếu n có ước a thì n cũng có ước n / a, nên ít nhất một trong hai ước không vượt quá căn bậc hai của n. Ví dụ: để kiểm tra 97, ta thử các số từ 2 tới 9 (vì 10 × 10 > 97), không có ước nên 97 nguyên tố. Chỉ cỡ 31623 lần thử với n = 10^9. Em thử đổi giới hạn vòng lặp và dừng sớm khi gặp ước nhé."
+ }
+]

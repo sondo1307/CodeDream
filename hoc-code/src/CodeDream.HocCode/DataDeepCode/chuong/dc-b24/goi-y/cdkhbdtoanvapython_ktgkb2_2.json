@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với `a = 2, b = 2, c = 5`: hai số đầu bằng nhau thì có phải dãy **tăng dần** không? Thử thêm `3, 1, 2` và số âm `-5, -1, 0`. Chương trình em in đúng hết chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ dễ sai là **điều kiện so sánh**: đề yêu cầu `a < b < c` là lớn hơn hẳn, nên dùng nhầm `<=` sẽ sai khi có hai số bằng nhau. Ngoài ra em xem lại chữ in ra có đúng `YES`/`NO` viết hoa không, và có đọc đủ ba dòng không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ xếp hàng theo chiều cao: An 130 cm, Bình 130 cm, Chi 140 cm. Hàng này có \"cao dần\" hẳn không? Không, vì An và Bình bằng nhau! \"Lớn hơn\" (`>`) khác \"lớn hơn hoặc bằng\" (`>=`). Em đọc lại đề xem bài này cần loại nào nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ cần vài phép tính, chạy rất nhanh. Nếu bị quá thời gian, em kiểm tra xem chương trình có đang **chờ nhập** thêm số nào mà đề không cho không? Em thử đếm: đề cho mấy dòng, còn code của em đọc mấy lần?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ nhất là phần **đọc dữ liệu**: đọc nhiều lần `input()` hơn số dòng đề cho thì chương trình sẽ đứng chờ mãi. Nếu có vòng lặp, em xem điều kiện dừng của nó có chắc chắn trở thành sai không nhé. Em đã kiểm tra hai chỗ này chưa?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Hãy nghĩ tới việc gọi điện: nếu em chờ bạn nói câu thứ ba mà bạn chỉ định nói hai câu, em sẽ chờ mãi. Máy tính cũng vậy: mỗi `input()` là chờ một dòng mới. Còn vòng lặp `while x > 0` mà quên giảm `x` thì chạy mãi không dừng. Em thử đếm lại số dòng đầu vào và số lần đọc xem?"
+ }
+]

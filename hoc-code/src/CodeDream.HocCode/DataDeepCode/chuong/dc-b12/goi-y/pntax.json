@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử thu nhập thấp hơn mức giảm trừ gia cảnh (thuế bằng 0, bậc mấy?), thu nhập đúng bằng ranh giới giữa hai bậc như 5 triệu tính thuế, và thu nhập rất cao. Em đã xử lý số âm của thu nhập tính thuế chưa, và đơn vị đầu ra có đúng đồng chưa?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là ba điểm: một là thu nhập tính thuế có thể âm hoặc bằng 0 sau khi trừ giảm trừ gia cảnh; hai là ranh giới các bậc (≤ hay <); ba là các số thập phân như 4.4 triệu, 0.25 triệu khi tính bằng số thực có thể lệch một chút. Thêm nữa, tiền thuế tính theo đồng có thể tới hàng trăm triệu tỷ, vượt kiểu 32 bit. Em kiểm tra các điểm này nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Số thực trong máy tính có thể lệch một chút: 0.1 + 0.2 có thể ra 0.30000000000000004, và khi đổi sang số nguyên có thể bị hụt 1. Khi cần chính xác từng đồng, ta đổi sang đơn vị nhỏ hơn để chỉ dùng số nguyên. Ví dụ khác: mua 1.5 kg táo giá 32.5 nghìn/kg, đổi ra 1500 g và 32500 đồng/kg thì tiền = 1500 × 32500 ÷ 1000 = 48750 đồng. Em thử nghĩ đơn vị nào giúp mọi hằng số của bài thành số nguyên?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Bài này chỉ có hai số và vài phép so sánh nên chạy rất nhanh. Nếu chương trình chạy mãi, em kiểm tra xem có đang đọc nhiều hơn hai số không? Khi đó chương trình đứng chờ dữ liệu không có."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chương trình chỉ tính vài phép toán nên rất nhanh. Quá thời gian thường do lệnh đọc nhiều hơn dữ liệu có sẵn, khiến chương trình đứng chờ mãi. Em đếm lại số lệnh đọc của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi còn lệnh đọc mà hết dữ liệu, chương trình đứng chờ và bị tính là quá thời gian. Ví dụ bài cho hai số mà em đọc ba lần thì lần ba chờ mãi. Em xem chương trình đọc đúng hai số theo đề không?"
+ }
+]

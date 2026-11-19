@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử tay với mảng 1 hàng 1 cột (m = n = 1), rồi mảng 2 × 3 và truy vấn hàng 2, cột 1. Phần tử lấy ra có đúng không? Em nhớ phần tử có thể là số âm."
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ đáng ngờ là chỉ số hàng và cột: đề đánh số từ **1** nhưng nhiều ngôn ngữ đánh số từ 0, nên dễ lấy lệch một ô. Ngoài ra, cần phân biệt hàng và cột: x là hàng, y là cột, và mảng có m hàng, n cột, nên đọc nhầm m, n sẽ lệch. Em kiểm tra chỗ nào em hoán đổi hai chỉ số?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Mảng hai chiều a[i][j] là bảng có hàng i, cột j. Ví dụ bảng điểm của 3 bạn (hàng) qua 4 môn (cột): điểm bạn thứ 2 môn thứ 3 nằm ở hàng 2 cột 3, nhưng nếu ngôn ngữ đếm từ 0 thì là chỉ số [1][2]. Em xác định cách đánh số của ngôn ngữ em dùng và đổi từ số của đề sang chỉ số trong chương trình?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Mảng có tới 10^6 phần tử. Chương trình của em có đọc đủ m × n số trước khi đọc x, y không? Nếu đọc thiếu hoặc thừa thì sẽ chờ mãi."
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Đọc 10^6 số bằng cách nhập chậm (như hàm nhập mặc định không tối ưu) có thể mất thời gian, và nếu số lần đọc không khớp m × n thì chương trình đợi dữ liệu không có. Em kiểm tra số lần đọc và tốc độ nhập nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Khi dữ liệu lớn, nên dùng cách nhập nhanh (đọc cả đầu vào một lần rồi tách ra, hoặc tắt đồng bộ luồng nhập) và đọc đúng số lượng. Ví dụ đọc bảng 1000 × 1000 thì có đúng 10^6 số nằm giữa hai dòng. Em tìm cách nhập nhanh trong ngôn ngữ của em, và đếm xem số lần đọc khớp m × n chưa?"
+ }
+]

@@ -1,0 +1,7 @@
+x = int(input())
+y = int(input())
+w = int(input())
+h = int(input())
+print("left =", x, "right =", x + w)
+print("top =", y, "bottom =", y + h)
+print("center =", x + w // 2, y + h // 2)

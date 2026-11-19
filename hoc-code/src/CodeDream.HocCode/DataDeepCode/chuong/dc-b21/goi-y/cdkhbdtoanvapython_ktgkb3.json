@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử tính tay với **n = 0, n = 10, n = 20, n = 50**: mỗi lần trả bao nhiêu tiền? Code của em có ra 0, 45000, 80000, 175000 không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ hay sai là **thứ tự kiểm tra điều kiện**: nếu xét \"từ 10 quyển\" trước thì 60 quyển chỉ được giảm 10%. Chỗ thứ hai là **số thực**: nhân với 0.7 hay 0.9 có thể cho ra số như 178499.99999 thay vì 178500, đổi sang số nguyên là mất 1 đồng; hoặc kết quả bị in thành `100000.0`. Em thử với n = 51 xem code của em có in đúng 178500 không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: xếp loại học lực, điểm từ 8 trở lên là Giỏi, từ 6.5 là Khá. Nếu kiểm tra \"từ 6.5\" trước thì bạn 9 điểm lại thành Khá! Phải xét **mốc lớn nhất trước**. Còn để giữ số nguyên, có thể nhân trước rồi chia lấy nguyên `//` sau. Em thử sắp xếp lại các mốc của em?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Em thử nghĩ: với n = 10^9 quyển, nếu chương trình cộng tiền từng quyển một thì phải cộng bao nhiêu lần? Hay em có thể tính ngay bằng một phép nhân?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Chỗ có thể chậm là **vòng lặp cộng từng quyển** đến n, với n tới một tỉ thì mất rất lâu. Một khả năng khác là chương trình đang chờ nhập thêm số không có. Em kiểm tra lại code xem có vòng lặp chạy n lần, hoặc đọc nhiều hơn một số không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: mua 1 000 000 cái bút giá 2 000 đồng. Thay vì cộng 2 000 một triệu lần, ta chỉ cần **một phép nhân**: số lượng × giá. Máy làm xong ngay lập tức. Em thử tính tiền vở bằng phép nhân thay vì lặp nhé?"
+  }
+]

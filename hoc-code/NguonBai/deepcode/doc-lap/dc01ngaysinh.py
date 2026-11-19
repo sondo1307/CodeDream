@@ -1,0 +1,5 @@
+ngay = input().strip()
+thang = input().strip()
+nam = input().strip()
+print(ngay + "/" + thang + "/" + nam)
+print("Moi ban den du sinh nhat!")

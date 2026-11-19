@@ -1,0 +1,7 @@
+w, h = input().split()
+x, y = input().split()
+w = int(w)
+h = int(h)
+x = int(x)
+y = int(y)
+print(w // 2 + x, h // 2 - y)

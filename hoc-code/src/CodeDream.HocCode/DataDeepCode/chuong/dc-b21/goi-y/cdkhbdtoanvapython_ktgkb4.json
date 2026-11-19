@@ -1,0 +1,32 @@
+[
+ {
+  "loai": "WA",
+  "bac": 1,
+  "noiDung": "Em thử với **n = 1** và **n = 3**: dãy in ra là gì? Code của em có in `1` và `1 3 6` trên **một dòng**, cách nhau đúng một dấu cách không?"
+ },
+ {
+  "loai": "WA",
+  "bac": 2,
+  "noiDung": "Chỗ hay sai là **số thứ tự** của số hạng: số hạng thứ 2 cộng thêm 2, thứ 3 cộng thêm 3. Nếu vòng lặp bắt đầu sai chỗ thì dãy bị lệch hoặc thừa/thiếu một số hạng. Em cũng xem có in mỗi số một dòng thay vì cùng một dòng không nhé?"
+ },
+ {
+  "loai": "WA",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: in các số chẵn 2 4 6 8 trên cùng một dòng. Nếu mỗi lần `print` một số thì mỗi số nằm một dòng riêng. Ta có thể bảo `print` không xuống dòng bằng `end=\" \"`, hoặc gom các số thành một chuỗi rồi in một lần. Em xem dòng kết quả của em có đúng một dấu cách giữa các số không?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 1,
+  "noiDung": "Em thử nghĩ: nếu n rất lớn, mỗi số hạng em lại cộng lại từ đầu 1 + 2 + ... thì tổng cộng máy làm bao nhiêu phép cộng?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 2,
+  "noiDung": "Chỗ có thể chậm là **tính lại mỗi số hạng từ đầu** bằng một vòng lặp bên trong vòng lặp khác. Cũng có thể vòng lặp của em không bao giờ dừng vì điều kiện sai, hoặc em quên tăng biến đếm. Em xem lại vòng lặp của mình nhé?"
+ },
+ {
+  "loai": "TLE",
+  "bac": 3,
+  "noiDung": "Ví dụ khác: đếm số bậc thang đã leo, em không đếm lại từ bậc 1 mỗi lần bước lên, mà chỉ **cộng thêm 1 vào số cũ**. Giữ lại kết quả trước để dùng tiếp làm chương trình nhanh hơn rất nhiều. Em thử dùng số hạng trước để tính số hạng sau?"
+ }
+]

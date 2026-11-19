@@ -1,0 +1,24 @@
+{
+ "id": "dc22vacham",
+ "tieuDe": "Va chạm hình chữ nhật",
+ "moTaNgan": "Mỗi đối tượng trong game được bao bởi một hình chữ nhật có góc trên-trái (x, y), chiều rộng w và chiều cao h.",
+ "nhomTuoi": "",
+ "deBai": "Mỗi đối tượng trong game được bao bởi một hình chữ nhật có góc trên-trái (x, y), chiều rộng w và chiều cao h. Hai hình chữ nhật được coi là va chạm khi chúng có phần diện tích chung lớn hơn 0 (chỉ chạm mép thì không tính), giống như colliderect() của Pygame.\n\n### Đầu vào\nHai dòng, mỗi dòng gồm bốn số nguyên x y w h mô tả một hình chữ nhật (−10000 ≤ x, y ≤ 10000; 1 ≤ w, h ≤ 10000).\n\n### Đầu ra\nIn Va cham hoặc Khong va cham.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "300 500 100 20\n350 490 20 20\n",
+   "mongDoi": "Va cham\n"
+  },
+  {
+   "dauVao": "300 500 100 20\n400 500 20 20\n",
+   "mongDoi": "Khong va cham\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 3,
+ "doKho": 2,
+ "maGoc": "DC22VACHAM",
+ "soSanh": "token"
+}

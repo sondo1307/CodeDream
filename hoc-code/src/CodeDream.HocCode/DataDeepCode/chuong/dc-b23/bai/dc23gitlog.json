@@ -1,0 +1,20 @@
+{
+ "id": "dc23gitlog",
+ "tieuDe": "Lịch sử commit",
+ "moTaNgan": "Lệnh git log --oneline hiển thị các commit theo thứ tự mới nhất ở trên cùng, mỗi dòng gồm 7 ký tự đầu của mã hash và thông điệp.",
+ "nhomTuoi": "",
+ "deBai": "Lệnh git log --oneline hiển thị các commit theo thứ tự mới nhất ở trên cùng, mỗi dòng gồm 7 ký tự đầu của mã hash và thông điệp. Cho danh sách commit theo thứ tự thời gian (cũ nhất trước), hãy in ra như git log --oneline.\n\n### Đầu vào\nDòng 1: số nguyên n (1 ≤ n ≤ 100).\n\nn dòng tiếp theo: mỗi dòng gồm mã hash (đúng 40 ký tự, không có dấu cách), một dấu cách, rồi thông điệp commit.\n\n### Đầu ra\nn dòng, mỗi dòng gồm 7 ký tự đầu của hash, một dấu cách và thông điệp; commit mới nhất in trước.",
+ "codeMau": {},
+ "tests": [
+  {
+   "dauVao": "3\n1d7a6e0aa0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5 Initial Capstone project\n8b03f1d00112233445566778899aabbccddeeff0 Them tim kiem theo ten\nc41e9a2ffeeddccbbaa99887766554433221100a Sua loi danh sach rong\n",
+   "mongDoi": "c41e9a2 Sua loi danh sach rong\n8b03f1d Them tim kiem theo ten\n1d7a6e0 Initial Capstone project\n"
+  }
+ ],
+ "bacGoiYToiDa": 0,
+ "khaiNiemChuaDay": [],
+ "thuTu": 4,
+ "doKho": 2,
+ "maGoc": "DC23GITLOG",
+ "soSanh": "token"
+}

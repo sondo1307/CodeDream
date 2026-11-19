@@ -1,0 +1,32 @@
+[
+  {
+    "loai": "WA",
+    "bac": 1,
+    "noiDung": "Em thử làm bằng tay với danh sách `1 2 3` và `k = 3` nhé: kết quả em nghĩ là gì? Còn khi `k = 1` thì sao? Chương trình của em có in ra đúng như em tính tay không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 2,
+    "noiDung": "Chỗ dễ sai nhất là **vị trí `k`**: đề đánh số từ 1, còn Python đếm từ 0, nên số đầu tiên được in rất dễ bị lệch một ô. Hai trường hợp đặc biệt cũng hay sai: `k = 1` và `k` bằng độ dài danh sách. Khi đi lùi tới đầu danh sách, chương trình của em có quay vòng sang cuối đúng chỗ, không bỏ sót hay lặp lại số nào không?"
+  },
+  {
+    "loai": "WA",
+    "bac": 3,
+    "noiDung": "Ví dụ khác: các ngày trong tuần xếp thành **vòng tròn**: sau Chủ nhật lại đến thứ Hai. Hôm nay là thứ Ba, đếm **lùi** 3 ngày: thứ Hai, Chủ nhật, thứ Bảy. Khi lùi qua điểm đầu tuần, ta không dừng mà nhảy sang cuối tuần rồi lùi tiếp. Em thử nhìn kỹ ví dụ trong đề: sau khi lùi đến số `1`, số tiếp theo là số nào, và vì sao?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 1,
+    "noiDung": "Danh sách trong đề nằm trên một dòng và `k` ở dòng thứ hai. Em đọc dữ liệu có đúng **2 dòng** không? Nếu em gọi đọc thêm dòng thứ ba, chương trình sẽ đứng chờ mãi. Em thử đếm số lần đọc dữ liệu trong code xem?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 2,
+    "noiDung": "Phần dễ làm chương trình chạy mãi là vòng lặp vòng tròn: nếu em dùng vòng lặp `while` để đi lùi rồi quay vòng, điều kiện dừng có chắc chắn xảy ra không? Biến đếm có tăng (hoặc giảm) sau mỗi lần lặp không?"
+  },
+  {
+    "loai": "TLE",
+    "bac": 3,
+    "noiDung": "Khi đi vòng tròn, cách an toàn là đếm **đúng số bước** bằng độ dài danh sách. Ví dụ đồng hồ có 12 số: đi lùi từ số 3 thì sau đúng 12 bước là đã gặp đủ mọi số, dừng lại. Python cũng có cách **cắt** và **đảo** danh sách rất nhanh mà không cần tự lặp. Em đã thử cách nào?"
+  }
+]
