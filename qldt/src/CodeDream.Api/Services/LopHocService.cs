@@ -99,6 +99,14 @@ public partial class LopHocService(AppDb db)
     {
         var lop = await db.LopHocs.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
         if (input.Ten is not null) lop.Ten = input.Ten;
+        if (input.KhoaHocId is not null)
+        {
+            var kh = Guid.TryParse(input.KhoaHocId, out var k) ? k : throw ApiException.BadRequest("khoa_hoc_id không hợp lệ");
+            // Chỉ cho chuyển sang khoá đang kích hoạt; giữ nguyên khoá cũ (kể cả đã ngừng) thì không chặn.
+            if (kh != lop.KhoaHocId && !await db.KhoaHocs.AnyAsync(x => x.Id == kh && x.KichHoat != false))
+                throw ApiException.BadRequest("khóa học không tồn tại hoặc đã ngừng");
+            lop.KhoaHocId = kh;
+        }
         if (input.GiaoVienId is not null)
         {
             if (input.GiaoVienId == "") lop.GiaoVienId = null;
