@@ -1,0 +1,203 @@
+@using System.Globalization
+
+<Modal OnClose="OnClose" Title="Sửa buổi học">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="row g-3">
+            <div class="col-12 col-sm-6">
+                <Input Label="Ngày giờ" Type="datetime-local" @bind-Value="_ngayGio" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Phòng" @bind-Value="_phong" />
+            </div>
+            <div class="col-12">
+                <Select Label="Trạng thái" Value="@_trangThai" ValueChanged="DoiTrangThai">
+                    <option value="theo_ke_hoach">Theo kế hoạch</option>
+                    <option value="da_day">Đã dạy</option>
+                    <option value="day_bu">Dạy bù</option>
+                    <option value="huy">Hủy</option>
+                </Select>
+            </div>
+            <div class="col-12">
+                <Select Label="Tình trạng" Value="@_tinhTrang" ValueChanged="DoiTinhTrang">
+                    <option value="">— Tự động: @TinhTrangBuoi.Nhan(TinhTrangBuoi.Hieu(Buoi)) —</option>
+                    @foreach (var t in TinhTrangBuoi.TatCa)
+                    {
+                        <option @key="t.Ma" value="@t.Ma">@t.Ten</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12">
+                <Select Label="Giáo viên dạy thay (buổi này)" @bind-Value="_giaoVienThayId">
+                    <option value="">— GV mặc định của lớp@(string.IsNullOrEmpty(GvMacDinh) ? "" : $": {GvMacDinh}") —</option>
+                    @foreach (var g in _gvs)
+                    {
+                        <option @key="g.Id" value="@g.Id">@g.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12">
+                <span class="form-label">Người thực dạy</span>
+                <div class="border rounded p-2" style="max-height:9rem;overflow-y:auto">
+                    @foreach (var g in NguoiDayChon)
+                    {
+                        <label @key="g.Id" class="form-check mb-1">
+                            <input class="form-check-input" type="checkbox" checked="@_chon.Contains(g.Id)" @onchange="e => DoiNguoiDay(g.Id, e)" />
+                            <span class="form-check-label">@g.HoTen</span>
+                        </label>
+                    }
+                </div>
+                <div class="small text-secondary mt-1">Không chọn ai: tính theo GV dạy thay hoặc GV lớp và trợ giảng.</div>
+            </div>
+            <div class="col-12 col-sm-6">
+                <Select Label="GV ra đề" @bind-Value="_gvRaDeId">
+                    <option value="">— Không có —</option>
+                    @if (_gvRaDeId != "" && _gvs.All(g => g.Id.ToString() != _gvRaDeId))
+                    {
+                        <option value="@_gvRaDeId">Người đã chọn</option>
+                    }
+                    @foreach (var g in _gvs)
+                    {
+                        <option @key="g.Id" value="@g.Id">@g.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                <NumberInput TValue="decimal" Label="Tiền hỗ trợ" Min="0" Step="1000" @bind-Value="_tienHoTro" />
+            </div>
+            <div class="col-12">
+                <Input Label="Link học" @bind-Value="_linkHoc" />
+            </div>
+            <div class="col-12">
+                <label class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" @bind="_laBasicAdv" />
+                    <span class="form-check-label">Buổi Basic/Adv/Ôn thi</span>
+                </label>
+            </div>
+            <div class="col-12">
+                <Textarea Label="Ghi chú" Rows="2" @bind-Value="_ghiChu" />
+            </div>
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public BuoiHoc Buoi { get; set; } = default!;
+    [Parameter] public string? GvMacDinh { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private static readonly TimeSpan GioVn = TimeSpan.FromHours(7);
+
+    private List<NguoiDung> _gvs = [];
+    private string _ngayGio = "";
+    private string _ngayGioBanDau = "";
+    private List<NguoiDung> _tgs = [];
+    private string _tinhTrang = "";
+    private bool _laBasicAdv;
+    private string _gvRaDeId = "";
+    private decimal _tienHoTro;
+    private string _ghiChu = "";
+    private string _linkHoc = "";
+    private HashSet<Guid> _chon = [];
+    private HashSet<Guid> _chonBanDau = [];
+
+    // Giữ cả người đã gán nhưng không còn trong danh sách giáo viên/trợ giảng.
+    private IEnumerable<NguoiDung> NguoiDayChon => _gvs.Concat(_tgs)
+        .Concat((Buoi.GiaoViens ?? []).Where(g => g.NguoiDung is not null).Select(g => g.NguoiDung!))
+        .DistinctBy(g => g.Id).OrderBy(g => g.HoTen);
+    private string _phong = "";
+    private string _trangThai = "";
+    private string _giaoVienThayId = "";
+    private string _loi = "";
+    private bool _luu;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // input datetime-local cần định dạng "yyyy-MM-ddTHH:mm" theo giờ địa phương.
+        _ngayGio = Buoi.NgayGio.ToOffset(GioVn).ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture);
+        _ngayGioBanDau = _ngayGio;
+        _tinhTrang = Buoi.TinhTrang ?? "";
+        _laBasicAdv = Buoi.LaBasicAdv == true;
+        _gvRaDeId = Buoi.GvRaDeId?.ToString() ?? "";
+        _tienHoTro = Buoi.TienHoTro ?? 0;
+        _ghiChu = Buoi.GhiChu ?? "";
+        _linkHoc = Buoi.LinkHoc ?? "";
+        _chonBanDau = (Buoi.GiaoViens ?? []).Select(g => g.NguoiDungId).ToHashSet();
+        _chon = [.. _chonBanDau];
+        _phong = Buoi.Phong ?? "";
+        _trangThai = Buoi.TrangThai;
+        _giaoVienThayId = Buoi.GiaoVienThayId?.ToString() ?? "";
+        var gv = Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=giao_vien");
+        var tg = Api.DsHoacNull<NguoiDung>("/auth/nhan-vien?vai_tro=tro_giang");
+        _gvs = await gv ?? _gvs;
+        _tgs = await tg ?? _tgs;
+    }
+
+    // Tình trạng và trạng thái phải khớp nhau: buổi nghỉ luôn là buổi hủy và ngược lại.
+    private void DoiTinhTrang(string v)
+    {
+        _tinhTrang = v;
+        if (TinhTrangBuoi.LaNghi(v)) _trangThai = BuoiStatus.Huy;
+        else if (v != "" && _trangThai == BuoiStatus.Huy) _trangThai = BuoiStatus.TheoKeHoach;
+    }
+
+    private void DoiTrangThai(string v)
+    {
+        _trangThai = v;
+        if (_tinhTrang != "" && TinhTrangBuoi.LaNghi(_tinhTrang) != (v == BuoiStatus.Huy)) _tinhTrang = "";
+    }
+
+    private void DoiNguoiDay(Guid id, ChangeEventArgs e)
+    {
+        if (e.Value is true) _chon.Add(id);
+        else _chon.Remove(id);
+    }
+
+    // Không đổi thì không gửi, để buổi không bị tính là đã dời lịch (ô nhập làm tròn tới phút).
+    private DateTimeOffset? NgayGioGui() =>
+        _ngayGio != _ngayGioBanDau && DateTime.TryParse(_ngayGio, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+            ? new DateTimeOffset(d, GioVn)
+            : null;
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            // Chuỗi rỗng là chủ ý: giao_vien_thay_id = "" để bỏ GV dạy thay.
+            await Api.Put($"/buoi-hoc/{Buoi.Id}", new
+            {
+                ngay_gio = NgayGioGui(),
+                phong = _phong,
+                trang_thai = _trangThai,
+                giao_vien_thay_id = _giaoVienThayId,
+                tinh_trang = _tinhTrang,
+                la_basic_adv = _laBasicAdv,
+                gv_ra_de_id = _gvRaDeId,
+                tien_ho_tro = _tienHoTro,
+                ghi_chu = _ghiChu,
+                link_hoc = _linkHoc,
+                giao_vien_ids = _chon.SetEquals(_chonBanDau) ? null : _chon.Select(g => g.ToString()).ToList(),
+            });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (e is ApiError or HttpRequestException)
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

@@ -1,0 +1,13 @@
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+            <thead>@Head</thead>
+            <tbody>@ChildContent</tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? Head { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

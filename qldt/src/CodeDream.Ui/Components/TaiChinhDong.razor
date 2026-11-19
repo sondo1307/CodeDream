@@ -1,0 +1,13 @@
+<div class="col-12 col-md-6">
+    <div class="d-flex justify-content-between gap-3 border-bottom py-2">
+        <dt class="fw-normal text-secondary">@K</dt>
+        <dd class="mb-0 text-nowrap @(Do ? "fw-medium text-red" : Dam ? "fw-bold" : "fw-medium")">@V</dd>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string K { get; set; } = "";
+    [Parameter] public string V { get; set; } = "";
+    [Parameter] public bool Do { get; set; }
+    [Parameter] public bool Dam { get; set; }
+}

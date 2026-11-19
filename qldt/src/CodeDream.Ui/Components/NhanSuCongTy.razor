@@ -1,0 +1,115 @@
+@* Tab "Nhân sự công ty": tài khoản văn phòng (quản trị, quản lý, sale, lễ tân/kế toán) đang hoạt động. *@
+
+<BoLoc T="NguoiDung" Items="Ds" Cots="Cots" Values="_loc" OnChange="() => { }" Truoc="Tabs" Phai="SoLieu"
+       TimChung="true" GoiYTim="Tìm mã NV, tên, SĐT, email, vai trò..." />
+
+@if (DangTai)
+{
+    <Spinner />
+}
+else if (Ds.Count == 0)
+{
+    <EmptyState>Chưa có nhân sự văn phòng nào.</EmptyState>
+}
+else
+{
+    <Table>
+        <Head>
+            <tr>
+                <SortTh Label="Mã NV" Cot="ma_nv" Sort="_sort" OnChange="s => _sort = s" />
+                <SortTh Label="Họ tên" Cot="ten" Sort="_sort" OnChange="s => _sort = s" />
+                @if (QuanTri)
+                {
+                    <Th>Tài khoản</Th>
+                }
+                <SortTh Label="Vai trò" Cot="vai_tro" Sort="_sort" OnChange="s => _sort = s" />
+                <SortTh Label="Phòng ban" Cot="phong_ban" Sort="_sort" OnChange="s => _sort = s" />
+                <SortTh Label="Chức vụ" Cot="chuc_vu" Sort="_sort" OnChange="s => _sort = s" />
+                <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="s => _sort = s" />
+            </tr>
+        </Head>
+        <ChildContent>
+            @foreach (var u in _sort.Ap(LocCot.Ap(Ds, Cots, _loc), Khoa))
+            {
+                <tr @key="u.Id">
+                    <Td Class="text-nowrap">@Format.Gach(u.MaNhanVien)</Td>
+                    <Td>
+                            <div class="fw-medium text-nowrap">@u.HoTen</div>
+                            @if (!string.IsNullOrEmpty(u.SoDienThoai)) { <div class="small text-nowrap">@u.SoDienThoai</div> }
+                            @if (!string.IsNullOrEmpty(u.Email)) { <div class="small text-secondary">@u.Email</div> }
+                        </Td>
+                    @if (QuanTri)
+                    {
+                        <Td><TaiKhoanNhanSuO Tk="@TaiKhoans.GetValueOrDefault(u.Id)" Ten="@u.HoTen" /></Td>
+                    }
+                    <Td>
+                        <div class="d-flex flex-wrap gap-1">
+                            @foreach (var v in u.VaiTros ?? [])
+                            {
+                                <span class="badge @(LaVanPhong(v.Ma) ? "bg-blue-lt" : "bg-green-lt")">@v.Ten</span>
+                            }
+                        </div>
+                    </Td>
+                    <Td>@Format.Gach(u.PhongBan)</Td>
+                    <Td>@Format.Gach(u.ChucVu)</Td>
+                    <Td><Badge Tt="@u.TrangThai" /></Td>
+                </tr>
+            }
+        </ChildContent>
+    </Table>
+}
+
+@code {
+    [Parameter, EditorRequired] public List<NguoiDung> Ds { get; set; } = [];
+    [Parameter] public bool DangTai { get; set; }
+    /// <summary>Thanh tab của trang Nhân sự, đặt bên trái thanh bộ lọc.</summary>
+    [Parameter] public RenderFragment? Tabs { get; set; }
+    /// <summary>Tài khoản + MK ban đầu theo id (rỗng nếu không phải admin).</summary>
+    [Parameter] public Dictionary<Guid, TaiKhoanNhanSu> TaiKhoans { get; set; } = [];
+
+    private bool QuanTri => Auth.CoVaiTro(Roles.Admin);
+
+    /// <summary>Số nhân sự theo nhóm, ở góc phải thanh bộ lọc (trước nút Bộ lọc).</summary>
+    private RenderFragment SoLieu => __builder =>
+    {
+        <div class="so-lieu-gon">
+            @foreach (var (ma, ten) in Nhom)
+            {
+                <div class="so-lieu-o" @key="ma"><span class="subheader">@ten</span><b>@(DangTai ? "…" : Ds.Count(u => u.CoVaiTro(ma)).ToString())</b></div>
+            }
+        </div>
+    };
+
+    private readonly Dictionary<string, string> _loc = [];
+    private SapXep _sort = new("ten");
+
+    private static readonly (string Ma, string Ten)[] Nhom =
+        [(Roles.Admin, "Quản trị"), (Roles.QuanLy, "Quản lý / Vận hành"), (Roles.Sale, "Sale / Tư vấn"), (Roles.LeTanKeToan, "Lễ tân / Kế toán")];
+
+    private static bool LaVanPhong(string ma) => Nhom.Any(n => n.Ma == ma);
+
+    private static string VaiTro(NguoiDung u) => string.Join(", ", u.VaiTros?.Select(v => v.Ten) ?? []);
+
+    private static readonly CotLoc<NguoiDung>[] Cots =
+    [
+        new("ma_nv", "Mã NV", u => u.MaNhanVien),
+        new("ten", "Họ tên", u => u.HoTen),
+        new("vai_tro", "Vai trò", VaiTro, true),
+        new("phong_ban", "Phòng ban", u => u.PhongBan, true),
+        new("chuc_vu", "Chức vụ", u => u.ChucVu, true),
+        new("sdt", "Điện thoại", u => u.SoDienThoai),
+        new("email", "Email", u => u.Email),
+    ];
+
+    private static IComparable? Khoa(NguoiDung u, string cot) => cot switch
+    {
+        "ma_nv" => SapXep.Chu(u.MaNhanVien),
+        "vai_tro" => SapXep.Chu(VaiTro(u)),
+        "phong_ban" => SapXep.Chu(u.PhongBan),
+        "chuc_vu" => SapXep.Chu(u.ChucVu),
+        "sdt" => SapXep.Chu(u.SoDienThoai),
+        "email" => SapXep.Chu(u.Email),
+        "trang_thai" => SapXep.Chu(u.TrangThai),
+        _ => SapXep.Chu(u.HoTen),
+    };
+}

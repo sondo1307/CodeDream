@@ -1,0 +1,171 @@
+<Modal OnClose="OnClose" Title="Sửa hồ sơ học viên">
+    <Footer>
+        <Button Variant="secondary" OnClick="OnClose">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_f.HoTen))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="row g-3">
+            <div class="col-12">
+                <Input Label="Họ tên học viên *" @bind-Value="_f.HoTen" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Trường" @bind-Value="_f.Truong" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="SĐT học viên" @bind-Value="_f.SoDienThoai" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Email" Type="email" @bind-Value="_f.Email" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <Select Label="Giới tính" @bind-Value="_f.GioiTinh">
+                    <option value="">—</option>
+                    <option value="nam">Nam</option>
+                    <option value="nu">Nữ</option>
+                </Select>
+            </div>
+            <div class="col-12 col-sm-4">
+                <Input Label="Ngày sinh" Type="date" @bind-Value="_ngaySinh" />
+                @if (Format.NhanTuoi(_ngaySinh) is { Length: > 0 } tuoiNhap) { <div class="form-hint">@tuoiNhap</div> }
+            </div>
+            <div class="col-12 col-sm-4">
+                <Input Label="Ngày vào" Type="date" @bind-Value="_ngayVao" />
+            </div>
+            <div class="col-12 col-sm-4">
+                <Select Label="Trạng thái" @bind-Value="_f.TrangThai">
+                    <option value="dang_hoc">Đang học</option>
+                    <option value="bao_luu">Bảo lưu</option>
+                    <option value="nghi">Nghỉ hẳn</option>
+                </Select>
+            </div>
+            <div class="col-12">
+                <Textarea Label="Ghi chú" Rows="2" @bind-Value="_ghiChu" />
+            </div>
+            <div class="col-12">
+                <div class="card card-body">
+                    <div class="subheader mb-3">Tài khoản web học code</div>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <Input Label="Tên đăng nhập" @bind-Value="_taiKhoan" Placeholder="@(string.IsNullOrEmpty(Hv.TaiKhoanHocCode) ? "Để trống = tự cấp" : "")" />
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <Input Label="Mật khẩu" @bind-Value="_matKhau" Placeholder="@(string.IsNullOrEmpty(Hv.MatKhauHocCode) ? "Nhập để đặt mật khẩu mới" : "")" />
+                        </div>
+                    </div>
+                    <div class="form-hint mt-2">Học sinh đăng nhập web học code bằng tên và mật khẩu này. Đổi ở đây thì lần sau học sinh dùng thông tin mới.</div>
+                    @if (_moThem is { MucHocCodeThem.Count: > 0 } mt)
+                    {
+                        <div class="small mt-2">
+                            Học code: mở thêm @string.Join(", ", mt.MucHocCodeThem)@(mt.Han is { } han ? $" (đến {han.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)})" : "")
+                            @if (mt.HetHan) { <span class="badge bg-red-lt ms-1">Hết hạn</span> }
+                            <a href="/khoa-hoc?tab=hoc-code" class="ms-1">Sửa</a>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="card card-body">
+                    <div class="subheader mb-3">Thông tin phụ huynh</div>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <Input Label="Họ tên bố" @bind-Value="_f.BoHoTen" />
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <Input Label="SĐT bố" @bind-Value="_f.BoSdt" />
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <Input Label="Họ tên mẹ" @bind-Value="_f.MeHoTen" />
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <Input Label="SĐT mẹ" @bind-Value="_f.MeSdt" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public HocVien Hv { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private CapNhatHocVienInput _f = new();
+    private string _ngaySinh = "";
+    private string _ngayVao = "";
+    private string _ghiChu = "";
+    private string _taiKhoan = "";
+    private string _matKhau = "";
+    private string _loi = "";
+    private bool _luu;
+    /// <summary>Nhóm web học code mở thêm riêng cho học viên (chỉ để nhắc; sửa ở tab Quyền học code).</summary>
+    private HocVienMucHocCodeThem? _moThem;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Auth.CoQuyen(Modules.LopLich, Actions.View)) return;
+        try
+        {
+            _moThem = (await Api.Get<HocVienMucHocCodeThem>($"/khoa-hoc/muc-hoc-code/hoc-vien/{Hv.Id}")).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _moThem = null; // không lấy được thì không hiện gì
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        var bo = Format.LayBo(Hv);
+        var me = Format.LayMe(Hv);
+        _f = new CapNhatHocVienInput
+        {
+            HoTen = Hv.HoTen,
+            Truong = Hv.Truong ?? "",
+            SoDienThoai = Hv.SoDienThoai ?? "",
+            Email = Hv.Email ?? "",
+            GioiTinh = Hv.GioiTinh ?? "",
+            TrangThai = Hv.TrangThai,
+            BoHoTen = bo?.HoTen ?? "",
+            BoSdt = bo?.SoDienThoai ?? "",
+            MeHoTen = me?.HoTen ?? "",
+            MeSdt = me?.SoDienThoai ?? "",
+        };
+        _ngaySinh = Format.NgayInput(Hv.NgaySinh);
+        _ngayVao = Format.NgayInput(Hv.NgayVao);
+        _ghiChu = Hv.GhiChu ?? "";
+        _taiKhoan = Hv.TaiKhoanHocCode ?? "";
+        _matKhau = Hv.MatKhauHocCode ?? "";
+    }
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            _f.NgaySinh = Format.NgayUtc(_ngaySinh);
+            _f.NgayVao = Format.NgayUtc(_ngayVao);
+            _f.GhiChu = _ghiChu;
+            // Chỉ gửi khi đổi để không vô tình cấp tài khoản cho học viên chưa có.
+            _f.TaiKhoanHocCode = _taiKhoan.Trim() == (Hv.TaiKhoanHocCode ?? "") ? null : _taiKhoan.Trim();
+            _f.MatKhauHocCode = _matKhau.Trim() == (Hv.MatKhauHocCode ?? "") ? null : _matKhau.Trim();
+            await Api.Put($"/hoc-vien/{Hv.Id}", _f);
+            await OnClose.InvokeAsync();
+            _ = OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

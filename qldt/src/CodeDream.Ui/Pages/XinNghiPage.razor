@@ -1,0 +1,146 @@
+@page "/xin-nghi"
+@inject IJSRuntime JS
+
+<div>
+    <PageHeader Title="Xin nghỉ" Subtitle="Gửi đơn xin nghỉ buổi dạy hoặc nghỉ hẳn lớp; quản lý sẽ sắp xếp người dạy thay.">
+        <Actions>
+            <Button OnClick="() => _moTao = true"><Icon Name="plus" /> Tạo đơn</Button>
+        </Actions>
+    </PageHeader>
+
+    @if (_tb != "")
+    {
+        <div class="alert alert-success mb-3" role="alert">@_tb</div>
+    }
+    @if (_loi != "")
+    {
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
+    }
+
+    @if (_dangTai)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Bạn chưa gửi đơn xin nghỉ nào.</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr>
+                    <th>Lớp</th>
+                    <th>Hình thức</th>
+                    <th>Buổi / từ ngày</th>
+                    <th>Lý do</th>
+                    <th>Trạng thái</th>
+                    <th>Kết quả</th>
+                    <th>Gửi lúc</th>
+                    <th></th>
+                </tr>
+            </Head>
+            <ChildContent>
+                @foreach (var d in _ds)
+                {
+                    <tr @key="d.Id">
+                        <td class="fw-medium" style="min-width:12rem">@Format.Gach(d.TenLop)</td>
+                        <td class="text-nowrap">@Format.Nhan(d.Loai)</td>
+                        <td><DonNghiBuoi Don="d" /></td>
+                        <td class="text-break" style="min-width:12rem">@d.LyDo</td>
+                        <td>
+                            <Badge Tt="@d.TrangThai" />
+                            @if (d.NopMuon)
+                            {
+                                <div><span class="badge bg-red-lt mt-1" title="Gửi chưa đủ @QuyDinhNghiGv.SoGioBaoTruoc giờ trước buổi nghỉ">Gửi muộn · phạt @Format.Tien(d.TienPhat)</span></div>
+                            }
+                        </td>
+                        <td class="small" style="min-width:10rem">
+                            @if (d.TrangThai == DonNghiGvStatus.DaDuyet)
+                            {
+                                <div>@(d.TenGiaoVienThay is { } t ? $"Người thay: {t}" : "Không có người thay, buổi được hủy")</div>
+                            }
+                            @if (!string.IsNullOrEmpty(d.GhiChuDuyet))
+                            {
+                                <div class="text-secondary text-break">@d.GhiChuDuyet</div>
+                            }
+                            @if (d.TenNguoiDuyet is not null)
+                            {
+                                <div class="text-secondary">@d.TenNguoiDuyet · @Format.NgayGio(d.NgayDuyet)</div>
+                            }
+                        </td>
+                        <td class="text-nowrap text-secondary">@Format.NgayGio(d.CreatedAt)</td>
+                        <td class="text-end">
+                            @if (d.TrangThai == DonNghiGvStatus.ChoDuyet)
+                            {
+                                <Button Variant="secondary" Class="btn-sm" Disabled="_dangHuy" OnClick="() => Huy(d)">Hủy đơn</Button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+
+    @if (_moTao)
+    {
+        <TaoDonNghiModal OnClose="() => _moTao = false" OnDone="SauKhiTao" />
+    }
+</div>
+
+@code {
+    private List<DonNghiGv> _ds = [];
+    private bool _dangTai = true;
+    private bool _dangHuy;
+    private bool _moTao;
+    private string _loi = "";
+    private string _tb = "";
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private async Task Tai()
+    {
+        _dangTai = true;
+        try
+        {
+            _ds = (await Api.Get<List<DonNghiGv>>("/don-nghi-gv")).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được danh sách đơn";
+        }
+        finally
+        {
+            _dangTai = false;
+        }
+    }
+
+    private async Task SauKhiTao()
+    {
+        _tb = "Đã gửi đơn xin nghỉ. Bạn sẽ nhận thông báo khi đơn được xử lý.";
+        _loi = "";
+        await Tai();
+    }
+
+    private async Task Huy(DonNghiGv d)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Hủy đơn xin nghỉ lớp {d.TenLop}?")) return;
+        _loi = "";
+        _tb = "";
+        _dangHuy = true;
+        try
+        {
+            await Api.Put($"/don-nghi-gv/{d.Id}/huy");
+            _tb = "Đã hủy đơn xin nghỉ.";
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dangHuy = false;
+        }
+    }
+}

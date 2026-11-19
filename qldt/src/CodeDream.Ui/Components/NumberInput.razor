@@ -1,0 +1,26 @@
+@typeparam TValue where TValue : struct, System.Numerics.INumber<TValue>
+<label class="d-block">
+    @if (Label is not null)
+    {
+        <span class="form-label">@Label</span>
+    }
+    <input type="number" value="@Value.ToString(null, System.Globalization.CultureInfo.InvariantCulture)" placeholder="@Placeholder" disabled="@Disabled" step="@Step" min="@Min" max="@Max"
+           @oninput="OnInput"
+           class="form-control @Class" />
+</label>
+
+@code {
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public TValue Value { get; set; }
+    [Parameter] public EventCallback<TValue> ValueChanged { get; set; }
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public string? Step { get; set; }
+    [Parameter] public string? Min { get; set; }
+    [Parameter] public string? Max { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public string Class { get; set; } = "";
+
+    // Ô trống tính là 0, như Number("") ở bản web cũ.
+    private Task OnInput(ChangeEventArgs e) =>
+        ValueChanged.InvokeAsync(TValue.TryParse(e.Value?.ToString(), System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : TValue.Zero);
+}

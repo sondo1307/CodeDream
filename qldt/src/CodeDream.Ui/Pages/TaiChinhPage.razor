@@ -1,0 +1,45 @@
+@page "/tai-chinh"
+
+<div>
+    <PageHeader Title="Chi & Thu" Subtitle="Báo cáo tài chính của trung tâm theo tháng." />
+
+    <ul class="nav nav-bordered flex-nowrap overflow-auto text-nowrap mb-3">
+        @foreach (var (k, label) in Tabs)
+        {
+            <li @key="k" class="nav-item">
+                <button @onclick="() => _tab = k" class="nav-link @(_tab == k ? "active" : "")">
+                    @label
+                </button>
+            </li>
+        }
+    </ul>
+
+    @if (_tab == "tong_quan")
+    {
+        <TaiChinhTongQuanTab />
+    }
+    @if (_tab == "thu")
+    {
+        <TaiChinhThuTab />
+    }
+    @if (_tab == "chi")
+    {
+        <LuongNhanVienTab />
+    }
+    @if (_tab == "cong_no")
+    {
+        <BangCongNo />
+    }
+</div>
+
+@code {
+    private static readonly (string K, string Label)[] Tabs =
+    [
+        ("tong_quan", "Tổng quan"),
+        ("thu", "Thu"),
+        ("chi", "Lương nhân viên"),
+        ("cong_no", "Công nợ"),
+    ];
+
+    private string _tab = "tong_quan";
+}

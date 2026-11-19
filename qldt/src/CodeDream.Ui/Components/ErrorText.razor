@@ -1,0 +1,8 @@
+@if (!string.IsNullOrEmpty(Text))
+{
+    <div class="alert alert-danger mb-0" role="alert">@Text</div>
+}
+
+@code {
+    [Parameter] public string? Text { get; set; }
+}

@@ -1,0 +1,172 @@
+@page "/co-so"
+@inject IJSRuntime JS
+
+<div>
+    <PageHeader Title="Cơ sở" Subtitle="Danh mục cơ sở của trung tâm, dùng để gán lớp và báo cáo vận hành.">
+        <Actions>
+            <Button OnClick="MoThem"><Icon Name="plus" /> Thêm cơ sở</Button>
+        </Actions>
+    </PageHeader>
+
+    @if (!string.IsNullOrEmpty(_loi))
+    {
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
+    }
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Chưa có cơ sở nào.</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr>
+                    <Th>Mã</Th>
+                    <Th>Tên cơ sở</Th>
+                    <Th>Trạng thái</Th>
+                    <Th Class="cot-thao-tac"></Th>
+                </tr>
+            </Head>
+            <ChildContent>
+                @foreach (var c in _ds)
+                {
+                    <tr @key="c.Id">
+                        <Td Class="text-nowrap">@c.Ma</Td>
+                        <Td Class="fw-medium">@c.Ten</Td>
+                        <Td><Badge Tt="@(c.KichHoat == true ? "active" : "locked")" /></Td>
+                        <Td Class="cot-thao-tac">
+                            <div class="btn-list justify-content-end flex-nowrap">
+                                <NutIcon Loai="sua" OnClick="() => MoSua(c)" />
+                                <NutIcon Loai="xoa" OnClick="() => Xoa(c)" />
+                            </div>
+                        </Td>
+                    </tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+
+    <Modal Open="_moModal" OnClose="() => _moModal = false" Title="@(_sua is null ? "Thêm cơ sở" : "Sửa cơ sở")">
+        <Footer>
+            <Button Variant="secondary" OnClick="() => _moModal = false">Hủy</Button>
+            <Button OnClick="Luu" Disabled="@(_luu || string.IsNullOrWhiteSpace(_ma) || string.IsNullOrWhiteSpace(_ten))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+        </Footer>
+        <ChildContent>
+            <div class="row g-3">
+                <div class="col-12 col-sm-4">
+                    <Input Label="Mã *" @bind-Value="_ma" />
+                </div>
+                <div class="col-12 col-sm-8">
+                    <Input Label="Tên cơ sở *" @bind-Value="_ten" />
+                </div>
+                <div class="col-12">
+                    <Select Label="Trạng thái" @bind-Value="_trangThai">
+                        <option value="active">Hoạt động</option>
+                        <option value="locked">Ngừng hoạt động</option>
+                    </Select>
+                </div>
+                @if (!string.IsNullOrEmpty(_loiModal))
+                {
+                    <div class="col-12"><ErrorText Text="@_loiModal" /></div>
+                }
+            </div>
+        </ChildContent>
+    </Modal>
+</div>
+
+@code {
+    private List<CoSo> _ds = [];
+    private bool _loading = true;
+    private string _loi = "";
+    private bool _moModal;
+    private CoSo? _sua;
+    private string _ma = "";
+    private string _ten = "";
+    private string _trangThai = "active";
+    private string _loiModal = "";
+    private bool _luu;
+
+    protected override Task OnInitializedAsync()
+    {
+        if (Auth.CoVaiTro(Roles.Admin)) return Tai();
+        Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+        return Task.CompletedTask;
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            _ds = (await Api.Get<List<CoSo>>("/co-so")).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được danh sách cơ sở.";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private void MoThem()
+    {
+        _sua = null;
+        _ma = _ten = _loiModal = "";
+        _trangThai = "active";
+        _moModal = true;
+    }
+
+    private void MoSua(CoSo c)
+    {
+        _sua = c;
+        _ma = c.Ma;
+        _ten = c.Ten;
+        _trangThai = c.KichHoat == true ? "active" : "locked";
+        _loiModal = "";
+        _moModal = true;
+    }
+
+    private async Task Luu()
+    {
+        _loiModal = "";
+        _luu = true;
+        try
+        {
+            var kichHoat = _trangThai == "active";
+            if (_sua is { } c) await Api.Put($"/co-so/{c.Id}", new CapNhatCoSoInput { Ma = _ma, Ten = _ten, KichHoat = kichHoat });
+            else await Api.Post("/co-so", new TaoCoSoInput { Ma = _ma, Ten = _ten, KichHoat = kichHoat });
+            _moModal = false;
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiModal = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+
+    private async Task Xoa(CoSo c)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa cơ sở \"{c.Ten}\"? Các lớp thuộc cơ sở này sẽ về trạng thái chưa gán cơ sở.")) return;
+        _loi = "";
+        try
+        {
+            await Api.Del($"/co-so/{c.Id}");
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+    }
+}

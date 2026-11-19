@@ -1,0 +1,184 @@
+@implements IDisposable
+
+<button type="button" class="@(TrongMenu ? "menu-nut-icon" : "btn btn-ghost-secondary btn-icon") position-relative" title="Thông báo" aria-label="Thông báo" @onclick="BatTat">
+    <Icon Name="bell" />
+    @if (_chuaDoc > 0)
+    {
+        <span class="badge bg-red text-red-fg badge-pill badge-notification">@(_chuaDoc > 99 ? "99+" : _chuaDoc.ToString())</span>
+    }
+</button>
+
+@if (_mo)
+{
+    @* Lớp phủ trong suốt để bấm ra ngoài thì đóng. Bảng dùng position:fixed nên không tràn trên điện thoại. *@
+    <div style="position:fixed;inset:0;z-index:1040" @onclick="() => _mo = false"></div>
+    <div class="card thong-bao-bang @(TrongMenu ? "trong-menu" : "")">
+        <div class="card-header d-flex align-items-center justify-content-between gap-2">
+            <h3 class="card-title mb-0">Thông báo</h3>
+            @if (_chuaDoc > 0)
+            {
+                <Button Variant="ghost" Class="btn-sm" OnClick="DocTatCa">Đánh dấu đã đọc tất cả</Button>
+            }
+        </div>
+        <div style="overflow-y:auto">
+            @if (_loi != "")
+            {
+                <div class="p-3"><ErrorText Text="@_loi" /></div>
+            }
+            @if (_dangTai && _ds.Count == 0)
+            {
+                <Spinner />
+            }
+            else if (_ds.Count == 0 && _loi == "")
+            {
+                <EmptyState>Chưa có thông báo.</EmptyState>
+            }
+            else
+            {
+                <div class="list-group list-group-flush">
+                    @foreach (var t in _ds)
+                    {
+                        var chuaDoc = t.TrangThai == LoaiThongBao.ChuaDoc;
+                        <div @key="t.Id" class="list-group-item">
+                            <div class="d-flex align-items-start justify-content-between gap-2">
+                                <div style="min-width:0">
+                                    <div class="@(chuaDoc ? "fw-bold" : "")">@t.TieuDe</div>
+                                    @if (!string.IsNullOrEmpty(t.NoiDung))
+                                    {
+                                        <div class="small text-secondary text-break">@t.NoiDung</div>
+                                    }
+                                    <div class="small text-secondary mt-1">@Format.NgayGio(t.CreatedAt)</div>
+                                </div>
+                                @if (chuaDoc)
+                                {
+                                    <Button Variant="ghost" Class="btn-sm flex-shrink-0" OnClick="() => DocMot(t)">Đã đọc</Button>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+                @if (_ds.Count < _tong)
+                {
+                    <div class="p-2 text-center">
+                        <Button Variant="ghost" Class="btn-sm" Disabled="_dangTai" OnClick="XemThem">Xem thêm</Button>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+}
+
+@code {
+    /// <summary>Chuông nằm ở chân menu trái: bảng thông báo mở lên trên, cạnh menu.</summary>
+    [Parameter] public bool TrongMenu { get; set; }
+
+    private const int KichThuoc = 20;
+
+    private List<ThongBao> _ds = [];
+    private long _chuaDoc;
+    private long _tong;
+    private int _trang = 1;
+    private bool _mo;
+    private bool _dangTai;
+    private string _loi = "";
+    private int _lanTai; // Bỏ kết quả của lần tải cũ khi mở lại liên tục.
+    private bool _daHuy;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Nav.LocationChanged += KhiChuyenTrang;
+        await TaiSoChuaDoc();
+    }
+
+    private void KhiChuyenTrang(object? sender, LocationChangedEventArgs e) => _ = InvokeAsync(async () =>
+    {
+        _mo = false;
+        await TaiSoChuaDoc();
+    });
+
+    private async Task TaiSoChuaDoc()
+    {
+        try
+        {
+            var r = await Api.Get<SoChuaDoc>("/thong-bao/chua-doc");
+            if (_daHuy) return;
+            _chuaDoc = r.Data?.ChuaDoc ?? 0;
+            StateHasChanged();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { } // Giữ số cũ; chuông không được làm hỏng trang.
+    }
+
+    private async Task BatTat()
+    {
+        _mo = !_mo;
+        if (!_mo) return;
+        _trang = 1;
+        _ds = [];
+        await Task.WhenAll(TaiSoChuaDoc(), TaiTrang());
+    }
+
+    private async Task TaiTrang()
+    {
+        var lan = ++_lanTai;
+        _dangTai = true;
+        _loi = "";
+        try
+        {
+            var r = await Api.Get<List<ThongBao>>("/thong-bao" + ApiClient.Qs(("trang", _trang), ("kich_thuoc", KichThuoc)));
+            if (lan != _lanTai) return;
+            var moi = r.Data ?? [];
+            _ds = _trang == 1 ? moi : [.. _ds, .. moi.Where(m => _ds.All(d => d.Id != m.Id))];
+            _tong = r.PhanTrang?.Tong ?? _ds.Count;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            if (lan == _lanTai) _loi = e is ApiError ? e.Message : "Không tải được thông báo";
+        }
+        finally
+        {
+            if (lan == _lanTai) _dangTai = false;
+        }
+    }
+
+    private Task XemThem()
+    {
+        _trang++;
+        return TaiTrang();
+    }
+
+    private async Task DocMot(ThongBao t)
+    {
+        _loi = "";
+        try
+        {
+            await Api.Put($"/thong-bao/{t.Id}/da-doc");
+            t.TrangThai = LoaiThongBao.DaDoc;
+            _chuaDoc = Math.Max(0, _chuaDoc - 1);
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+    }
+
+    private async Task DocTatCa()
+    {
+        _loi = "";
+        try
+        {
+            await Api.Put("/thong-bao/doc-tat-ca");
+            foreach (var t in _ds) t.TrangThai = LoaiThongBao.DaDoc;
+            _chuaDoc = 0;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+    }
+
+    public void Dispose()
+    {
+        _daHuy = true;
+        Nav.LocationChanged -= KhiChuyenTrang;
+    }
+}

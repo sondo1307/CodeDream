@@ -1,0 +1,70 @@
+<Modal OnClose="OnClose" Title="@($"Báo cáo tiến độ — {Hv.HoTen}")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang gửi..." : "Gửi phụ huynh")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="row g-3">
+            <div class="col-12">
+                <Select Label="Lớp (không bắt buộc)" @bind-Value="_lopId">
+                    <option value="">— Không chọn —</option>
+                    @foreach (var g in Hv.GhiDanhs ?? [])
+                    {
+                        <option @key="g.Id" value="@g.LopHocId">@Format.Gach(g.LopHoc?.Ten)</option>
+                    }
+                </Select>
+            </div>
+            <div class="col-12"><Input Label="Tiêu đề" @bind-Value="_tieuDe" /></div>
+            <div class="col-12"><Textarea Label="Nội dung" Rows="6" @bind-Value="_noiDung" /></div>
+            @if (_loi != "")
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public HocVien Hv { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    /// <summary>Gửi xong, kèm số tài khoản nhận.</summary>
+    [Parameter] public EventCallback<int> OnSent { get; set; }
+
+    private string _lopId = "";
+    private string _tieuDe = "";
+    private string _noiDung = "";
+    private string _loi = "";
+    private bool _luu;
+
+    protected override void OnInitialized() => _tieuDe = $"Báo cáo tiến độ của {Hv.HoTen}";
+
+    private async Task Submit()
+    {
+        _loi = "";
+        if (string.IsNullOrWhiteSpace(_tieuDe) || string.IsNullOrWhiteSpace(_noiDung))
+        {
+            _loi = "Vui lòng nhập tiêu đề và nội dung";
+            return;
+        }
+        _luu = true;
+        try
+        {
+            var r = await Api.Post<KetQuaGuiBaoCao>("/danh-gia/bao-cao-tien-do", new BaoCaoTienDoInput
+            {
+                HocVienId = Hv.Id.ToString(),
+                LopHocId = _lopId == "" ? null : _lopId,
+                TieuDe = _tieuDe.Trim(),
+                NoiDung = _noiDung.Trim(),
+            });
+            await OnSent.InvokeAsync(r.Data?.SoNguoiNhan ?? 0);
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

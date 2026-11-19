@@ -1,0 +1,299 @@
+@page "/cong-ph"
+@using System.Globalization
+
+<div>
+    <PageHeader Title="@(Auth.CoVaiTro(Roles.PhuHuynh) ? "Con của tôi" : "Học tập của tôi")" Subtitle="@(_con?.HoTen)" />
+
+    @if (_dangTaiCon)
+    {
+        <Spinner />
+    }
+    else if (_cons.Count == 0)
+    {
+        @if (_loi != "")
+        {
+            <ErrorText Text="@_loi" />
+        }
+        else
+        {
+            <EmptyState>Tài khoản chưa được liên kết với học viên nào. Vui lòng liên hệ trung tâm.</EmptyState>
+        }
+    }
+    else
+    {
+        @if (_cons.Count > 1)
+        {
+            <div class="mb-3">
+                <Select Label="Chọn học viên" Value="@_con?.Id.ToString()" ValueChanged="DoiCon">
+                    @foreach (var c in _cons)
+                    {
+                        <option @key="c.Id" value="@c.Id">@c.HoTen</option>
+                    }
+                </Select>
+            </div>
+        }
+
+        <ul class="nav nav-bordered flex-nowrap overflow-auto text-nowrap mb-3">
+            @foreach (var (ma, ten) in Tabs)
+            {
+                <li class="nav-item" @key="ma">
+                    <button type="button" class="nav-link @(_tab == ma ? "active" : "")" @onclick="() => DoiTab(ma)">@ten</button>
+                </li>
+            }
+        </ul>
+
+        @if (_loi != "")
+        {
+            <div class="mb-3"><ErrorText Text="@_loi" /></div>
+        }
+
+        @if (_dangTai)
+        {
+            <Spinner />
+        }
+        else if (_loi == "")
+        {
+            @switch (_tab)
+            {
+                case "lich": @TabLich break;
+                case "diem-danh": @TabDiemDanh break;
+                case "tien-do": @TabTienDo break;
+                default: @TabHocPhi break;
+            }
+        }
+    }
+</div>
+
+@code {
+    private static readonly (string Ma, string Ten)[] Tabs =
+        [("lich", "Lịch học"), ("diem-danh", "Điểm danh"), ("tien-do", "Tiến độ"), ("hoc-phi", "Học phí")];
+
+    private List<HocVien> _cons = [];
+    private HocVien? _con;
+    private string _tab = "lich";
+    private bool _dangTaiCon = true;
+    private bool _dangTai;
+    private string _loi = "";
+    private int _lanTai;
+
+    private List<BuoiHoc> _lich = [];
+    private DiemDanhConKetQua? _diemDanh;
+    private List<BaiTapDanhGia> _tienDo = [];
+    private List<CongNo> _hocPhi = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _cons = (await Api.Get<List<HocVien>>("/cong-ph/con")).Data ?? [];
+            _con = _cons.FirstOrDefault();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được dữ liệu";
+        }
+        finally
+        {
+            _dangTaiCon = false;
+        }
+        if (_con is not null) await TaiTab();
+    }
+
+    private Task DoiCon(string id)
+    {
+        _con = _cons.FirstOrDefault(c => c.Id.ToString() == id);
+        return TaiTab();
+    }
+
+    private Task DoiTab(string tab)
+    {
+        _tab = tab;
+        return TaiTab();
+    }
+
+    private async Task TaiTab()
+    {
+        if (_con is not { } con) return;
+        var lan = ++_lanTai;
+        var tab = _tab;
+        _dangTai = true;
+        _loi = "";
+        try
+        {
+            var goc = $"/cong-ph/con/{con.Id}";
+            switch (tab)
+            {
+                case "lich":
+                    // Từ 2 tuần trước để thấy cả buổi vừa học; API không giới hạn phía sau.
+                    var tu = DateTimeOffset.UtcNow.AddDays(-14).ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture);
+                    var lich = (await Api.Get<List<BuoiHoc>>($"{goc}/lich" + ApiClient.Qs(("tu", tu)))).Data ?? [];
+                    if (lan == _lanTai) _lich = lich;
+                    break;
+                case "diem-danh":
+                    var dd = (await Api.Get<DiemDanhConKetQua>($"{goc}/diem-danh")).Data;
+                    if (lan == _lanTai) _diemDanh = dd;
+                    break;
+                case "tien-do":
+                    var td = (await Api.Get<List<BaiTapDanhGia>>($"{goc}/tien-do")).Data ?? [];
+                    if (lan == _lanTai) _tienDo = td;
+                    break;
+                default:
+                    var hp = (await Api.Get<List<CongNo>>($"{goc}/hoc-phi")).Data ?? [];
+                    if (lan == _lanTai) _hocPhi = hp;
+                    break;
+            }
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            if (lan == _lanTai) _loi = e is ApiError ? e.Message : "Không tải được dữ liệu";
+        }
+        finally
+        {
+            if (lan == _lanTai) _dangTai = false;
+        }
+    }
+
+    private RenderFragment TabLich => @<text>
+        @if (_lich.Count == 0)
+        {
+            <EmptyState>Chưa có lịch học.</EmptyState>
+        }
+        else
+        {
+            <div class="card">
+                <div class="list-group list-group-flush">
+                    @foreach (var b in _lich)
+                    {
+                        <div @key="b.Id" class="list-group-item">
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                <div style="min-width:0">
+                                    <div class="fw-medium">@Format.NgayGio(b.NgayGio)</div>
+                                    <div class="small text-secondary text-break">
+                                        @Format.Gach(b.LopHoc?.Ten)
+                                        @if (!string.IsNullOrEmpty(b.LopHoc?.GiaoVien?.HoTen))
+                                        {
+                                            @($" · GV: {b.LopHoc.GiaoVien.HoTen}")
+                                        }
+                                        @if (!string.IsNullOrEmpty(b.Phong ?? b.LopHoc?.Phong))
+                                        {
+                                            @($" · Phòng {b.Phong ?? b.LopHoc?.Phong}")
+                                        }
+                                    </div>
+                                    @if (b.LopHoc?.HinhThuc == HinhThuc.Online && Format.LinkAnToan(b.LopHoc.LinkHoc))
+                                    {
+                                        <a class="small" href="@b.LopHoc.LinkHoc" target="_blank" rel="noreferrer">Link học</a>
+                                    }
+                                </div>
+                                <Badge Tt="@b.TrangThai" />
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </text>;
+
+    private RenderFragment TabDiemDanh => @<text>
+        @if (_diemDanh?.ChuyenCan is { TongBuoi: > 0 } cc)
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="h1 mb-1 text-primary">@(cc.TyLe.ToString("F0", CultureInfo.InvariantCulture))%</div>
+                    <div class="text-secondary">@cc.TongBuoi buổi · Có mặt @cc.CoMat · Trễ @cc.Tre · Vắng @cc.Vang · Phép @cc.CoPhep</div>
+                </div>
+            </div>
+        }
+        @if (_diemDanh?.DiemDanh is not { Count: > 0 } ds)
+        {
+            <EmptyState>Chưa có dữ liệu điểm danh.</EmptyState>
+        }
+        else
+        {
+            <div class="card">
+                <div class="list-group list-group-flush">
+                    @foreach (var d in ds)
+                    {
+                        <div @key="d.Id" class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <div style="min-width:0">
+                                <div class="fw-medium">@Format.NgayGio(d.BuoiHoc?.NgayGio)</div>
+                                <div class="small text-secondary text-break">@Format.Gach(d.BuoiHoc?.LopHoc?.Ten)</div>
+                                @if (!string.IsNullOrEmpty(d.GhiChu))
+                                {
+                                    <div class="small text-secondary text-break">@d.GhiChu</div>
+                                }
+                            </div>
+                            <Badge Tt="@d.TrangThai" />
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </text>;
+
+    private RenderFragment TabTienDo => @<text>
+        @if (_tienDo.Count == 0)
+        {
+            <EmptyState>Chưa có bài tập hoặc nhận xét.</EmptyState>
+        }
+        else
+        {
+            <div class="card">
+                <div class="list-group list-group-flush">
+                    @foreach (var d in _tienDo)
+                    {
+                        <div @key="d.Id" class="list-group-item">
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                <span class="fw-medium text-break">@Format.Gach(d.TieuDe)</span>
+                                <span class="badge bg-secondary-lt">@Format.Nhan(d.Loai)</span>
+                            </div>
+                            <div class="small text-secondary">
+                                @Format.Gach(d.LopHoc?.Ten)
+                                @if (d.Diem is not null)
+                                {
+                                    @($" · Điểm {Format.So(d.Diem)}")
+                                }
+                                @if (d.HanNop is not null)
+                                {
+                                    @($" · Hạn {Format.Ngay(d.HanNop)} · {(d.DaNop == true ? "Đã nộp" : "Chưa nộp")}")
+                                }
+                            </div>
+                            @if (!string.IsNullOrEmpty(d.NoiDung))
+                            {
+                                <div class="mt-1 text-break">@d.NoiDung</div>
+                            }
+                            @if (Format.LinkAnToan(d.Link))
+                            {
+                                <a class="small" href="@d.Link" target="_blank" rel="noreferrer">Mở liên kết</a>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </text>;
+
+    private RenderFragment TabHocPhi => @<text>
+        @if (_hocPhi.Count == 0)
+        {
+            <EmptyState>Chưa có thông tin học phí.</EmptyState>
+        }
+        else
+        {
+            <div class="row row-cards">
+                @foreach (var c in _hocPhi)
+                {
+                    <div @key="c.GhiDanhId" class="col-12 col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="fw-medium mb-2">@c.LopHoc</div>
+                                <div class="d-flex justify-content-between"><span class="text-secondary">Học phí</span><span>@Format.Tien((decimal)c.HocPhi)</span></div>
+                                <div class="d-flex justify-content-between"><span class="text-secondary">Đã đóng</span><span class="text-green">@Format.Tien((decimal)(c.DaThanhToan - c.DaHoan))</span></div>
+                                <div class="d-flex justify-content-between"><span class="text-secondary">Còn nợ</span><span class="fw-semibold @(c.ConNo > 0 ? "text-red" : "text-secondary")">@Format.Tien((decimal)c.ConNo)</span></div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </text>;
+}

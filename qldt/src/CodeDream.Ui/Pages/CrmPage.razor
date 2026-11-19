@@ -1,0 +1,166 @@
+@page "/crm"
+@inject IJSRuntime JS
+
+<div>
+    <PageHeader Title="CRM & Sale" Subtitle="Quản lý khách tiềm năng & phễu chuyển đổi.">
+        <Actions>
+            <Button OnClick="() => _mo = true"><Icon Name="plus" /> Thêm lead</Button>
+        </Actions>
+    </PageHeader>
+
+    @if (_pheu is { } pheu)
+    {
+        <div class="row row-cards mb-3">
+            <div class="col-6 col-sm-3">
+                <Card Class="h-100"><div class="subheader">Tổng lead</div><div class="h1 mt-2 mb-0 text-nowrap">@pheu.Tong</div></Card>
+            </div>
+            <div class="col-6 col-sm-3">
+                <Card Class="h-100"><div class="subheader">Đã chốt</div><div class="h1 mt-2 mb-0 text-nowrap text-green">@pheu.DaChot</div></Card>
+            </div>
+            <div class="col-6 col-sm-3">
+                <Card Class="h-100"><div class="subheader">Tỷ lệ chuyển đổi</div><div class="h1 mt-2 mb-0 text-nowrap">@(pheu.TyLeChuyenDoi.ToString("F1", System.Globalization.CultureInfo.InvariantCulture))%</div></Card>
+            </div>
+        </div>
+    }
+
+    <div class="row g-2 mb-3">
+        <div class="col-auto">
+            <Select Value="@_trangThai" ValueChanged="DoiLoc">
+                <option value="">Tất cả trạng thái</option>
+                <option value="moi">Mới</option>
+                <option value="dang_tu_van">Đang tư vấn</option>
+                <option value="hoc_thu">Học thử</option>
+                <option value="chot">Đã chốt</option>
+                <option value="mat">Mất</option>
+            </Select>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(_loi))
+    {
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
+    }
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_ds.Count == 0)
+    {
+        <EmptyState>Chưa có lead nào.</EmptyState>
+    }
+    else
+    {
+        <Table>
+            <Head>
+                <tr><Th>Tên</Th><Th>Điện thoại</Th><Th>Nguồn</Th><Th>Quan tâm</Th><Th>Trạng thái</Th><Th></Th></tr>
+            </Head>
+            <ChildContent>
+                @foreach (var l in _ds)
+                {
+                    <Tr @key="l.Id">
+                        <Td Class="fw-medium">@l.Ten</Td>
+                        <Td Class="text-nowrap">@l.SoDienThoai</Td>
+                        <Td>@l.Nguon</Td>
+                        <Td>@Format.Gach(l.QuanTam)</Td>
+                        <Td>
+                            <select value="@l.TrangThai"
+                                    @onchange="e => DoiTrangThai(l.Id, e.Value?.ToString() ?? string.Empty)"
+                                    disabled="@(l.TrangThai == "chot")"
+                                    class="form-select form-select-sm w-auto">
+                                @foreach (var t in CacTrangThai)
+                                {
+                                    <option @key="t" value="@t">@Format.Nhan(t)</option>
+                                }
+                            </select>
+                        </Td>
+                        <Td Class="text-end">
+                            @if (l.TrangThai != "chot")
+                            {
+                                <Button Variant="secondary" Class="btn-sm" OnClick="() => Chot(l.Id)">Chốt</Button>
+                            }
+                            @if (l.TrangThai == "chot")
+                            {
+                                <Badge Tt="chot" />
+                            }
+                        </Td>
+                    </Tr>
+                }
+            </ChildContent>
+        </Table>
+    }
+
+    <TaoLeadModal Open="_mo" OnClose="() => _mo = false" OnDone="Tai" />
+</div>
+
+@code {
+    private static readonly string[] CacTrangThai = ["moi", "dang_tu_van", "hoc_thu", "chot", "mat"];
+
+    private List<Lead> _ds = [];
+    private ThongKePheu? _pheu;
+    private string _trangThai = "";
+    private bool _loading = true;
+    private bool _mo;
+    private string _loi = "";
+
+    protected override Task OnInitializedAsync()
+    {
+        if (TinhNang.Sale) return Tai();
+        Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+        return Task.CompletedTask;
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            var tLeads = Api.Get<List<Lead>>("/crm/leads" + ApiClient.Qs(("trang_thai", _trangThai)));
+            var tPheu = Api.Get<ThongKePheu>("/crm/pheu");
+            await Task.WhenAll(tLeads, tPheu);
+            _ds = tLeads.Result.Data ?? [];
+            _pheu = tPheu.Result.Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private Task DoiLoc(string v)
+    {
+        _trangThai = v;
+        return Tai();
+    }
+
+    private async Task DoiTrangThai(Guid id, string tt)
+    {
+        _loi = "";
+        try
+        {
+            await Api.Put($"/crm/leads/{id}", new CapNhatLeadInput { TrangThai = tt });
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        // Tải lại cả khi lỗi để ô chọn trở về trạng thái thật của lead.
+        await Tai();
+    }
+
+    private async Task Chot(Guid id)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", "Chốt lead này thành học viên?")) return;
+        _loi = "";
+        try
+        {
+            await Api.Post($"/crm/leads/{id}/chot", new { });
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+    }
+}

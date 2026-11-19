@@ -1,0 +1,67 @@
+@page "/dashboard"
+
+@if (_loading)
+{
+    <Spinner />
+}
+else if (_data is not { } data)
+{
+    <p class="text-secondary">Không tải được dữ liệu.</p>
+}
+else
+{
+    <PageHeader Title="Tổng quan" Subtitle="Bức tranh nhanh về hoạt động của trung tâm." />
+
+    <div class="row row-cards">
+        @TheSoLieu("Học viên đang học", data.HocVienDangHoc.ToString(), "", $"Tổng {data.TongHocVien} hồ sơ")
+        @TheSoLieu("Lớp đang học", data.LopDangHoc.ToString(), "", $"{data.BuoiHomNay} buổi hôm nay")
+        @TheSoLieu("Doanh thu tháng này", Format.Tien((decimal)data.DoanhThuThang), "text-green")
+        @TheSoLieu("Tổng công nợ", Format.Tien((decimal)data.TongCongNo), "text-red", "Học phí chưa thu")
+        @if (TinhNang.Sale)
+        {
+            @TheSoLieu("Lead mới tháng này", data.LeadMoiThang.ToString(), "")
+        @TheSoLieu("Tỷ lệ chuyển đổi", data.TyLeChuyenDoi.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) + "%", "", "Lead → học viên")
+        }
+    </div>
+}
+
+@code {
+    private TongQuan? _data;
+    private bool _loading = true;
+
+    private RenderFragment TheSoLieu(string nhan, string giaTri, string mau, string? phu = null) =>
+        @<div class="col-sm-6 col-lg-3">
+            <div class="card h-100 the-so-lieu">
+                <div class="card-body">
+                    <div class="subheader">@nhan</div>
+                    <div class="h1 mt-2 mb-1 text-nowrap @mau">@giaTri</div>
+                    @if (!string.IsNullOrEmpty(phu))
+                    {
+                        <div class="text-secondary">@phu</div>
+                    }
+                </div>
+            </div>
+        </div>;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Giáo viên không có quyền xem báo cáo → chuyển về trang chủ phù hợp.
+        if (!Auth.CoQuyen(Modules.BaoCao, Actions.View))
+        {
+            Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+            return;
+        }
+        try
+        {
+            _data = (await Api.Get<TongQuan>("/bao-cao/tong-quan")).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            // Giữ _data = null: trang hiện "Không tải được dữ liệu."
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

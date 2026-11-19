@@ -1,0 +1,26 @@
+@inject IJSRuntime JS
+@inject LichSuApp LichSu
+@* Nút quay lại trang trước (lịch sử trình duyệt); mở thẳng trang này (không có trang trước) thì về Href. *@
+
+@* Ghim ở đầu trang: cuộn nội dung dài vẫn thấy nút quay lại. *@
+<div class="thanh-quay-lai">
+    <button type="button" class="btn btn-ghost-secondary btn-sm nut-quay-lai" @onclick="QuayLai">
+        <Icon Name="quay_lai" /> @Chu
+    </button>
+</div>
+
+@code {
+    [Parameter] public string Href { get; set; } = "/";
+    [Parameter] public string Chu { get; set; } = "Quay lại";
+
+    private async Task QuayLai()
+    {
+        // Chỉ lùi lịch sử khi đã đi qua trang khác trong app; mở thẳng từ link ngoài thì về danh sách.
+        if (LichSu.SoLanChuyenTrang > 0)
+        {
+            try { await JS.InvokeVoidAsync("history.back"); return; }
+            catch (JSException) { }
+        }
+        Nav.NavigateTo(Href);
+    }
+}

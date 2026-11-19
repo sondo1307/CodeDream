@@ -1,0 +1,366 @@
+@page "/ho-so"
+@using System.Globalization
+@using System.Text
+@using Microsoft.AspNetCore.Components.Forms
+
+@* Hồ sơ cá nhân & ngân hàng: mỗi người tự sửa thông tin của mình (kiểu trang Hồ sơ của EduCRM). *@
+
+@if (_hs is null)
+{
+    @if (_loiTai != "") { <ErrorText Text="@_loiTai" /> } else { <Spinner /> }
+}
+else
+{
+    <div class="ho-so">
+        <div class="ho-so-dau card">
+            <div class="ho-so-bia">
+                <span class="ho-so-xac-thuc"><Icon Name="chia_khoa" /> Tài khoản QLĐT Code Dream</span>
+            </div>
+            <div class="ho-so-than">
+                <div class="ho-so-avatar">@VietTat(_hs.HoTen)</div>
+                <div class="ho-so-ten">
+                    <h2>@_hs.HoTen</h2>
+                    @if (!string.IsNullOrEmpty(_hs.Email)) { <div class="text-secondary small">@_hs.Email</div> }
+                    <div class="d-flex flex-wrap gap-1 mt-1">
+                        @foreach (var vt in _hs.VaiTros) { <span class="ho-so-the xanh">@vt</span> }
+                        @if (!string.IsNullOrEmpty(_hs.PhongBan)) { <span class="ho-so-the tim">Phòng @_hs.PhongBan</span> }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ho-so-tab">
+            @if (_hs.CoNganHang)
+            {
+                <button type="button" class="@(_tab == "ngan-hang" ? "dang-chon" : "")" @onclick='() => DoiTab("ngan-hang")'>
+                    <Icon Name="ngan_hang" /> Tài khoản ngân hàng & mã QR
+                    @if (!string.IsNullOrEmpty(_hs.SoTaiKhoan)) { <span class="cham-xanh"></span> }
+                </button>
+            }
+            <button type="button" class="@(_tab == "ca-nhan" ? "dang-chon" : "")" @onclick='() => DoiTab("ca-nhan")'><Icon Name="nguoi" /> Thông tin cá nhân</button>
+            <button type="button" class="@(_tab == "mat-khau" ? "dang-chon" : "")" @onclick='() => DoiTab("mat-khau")'><Icon Name="chia_khoa" /> Đổi mật khẩu</button>
+        </div>
+
+        @if (_tab == "ngan-hang")
+        {
+            <div class="row g-3">
+                <div class="col-lg-7">
+                    <div class="card card-body">
+                        <h3 class="ho-so-muc"><Icon Name="ngan_hang" /> Tài khoản ngân hàng nhận thanh toán</h3>
+                        <p class="text-secondary small">Dùng để trung tâm chuyển lương, tạm ứng, hoa hồng. Chỉ bạn và quản trị viên xem được.</p>
+                        <label class="d-block mb-3">
+                            <span class="form-label">Ngân hàng thụ hưởng <span class="text-danger">*</span></span>
+                            <input class="form-control" list="ds-ngan-hang" placeholder="Gõ để chọn, vd MBBank" value="@_nganHang"
+                                   @oninput="e => _nganHang = e.Value?.ToString() ?? string.Empty" />
+                            <datalist id="ds-ngan-hang">
+                                @foreach (var nh in NganHangs) { <option value="@nh"></option> }
+                            </datalist>
+                        </label>
+                        <label class="d-block mb-3">
+                            <span class="form-label">Số tài khoản <span class="text-danger">*</span></span>
+                            <input class="form-control font-monospace" inputmode="numeric" placeholder="Chỉ gồm chữ số" @bind="_soTk" @bind:event="oninput" />
+                        </label>
+                        <label class="d-block mb-3">
+                            <span class="form-label">Tên chủ tài khoản (in hoa không dấu)</span>
+                            <input class="form-control font-monospace text-uppercase" placeholder="VD: NGUYEN VAN A" @bind="_chuTk" @bind:event="oninput" />
+                            <div class="form-hint">Có dấu cũng được, khi lưu sẽ tự đổi sang in hoa không dấu.</div>
+                        </label>
+                        <div class="d-flex align-items-center justify-content-between mb-1">
+                            <span class="form-label mb-0"><Icon Name="qr" /> Mã QR ngân hàng cá nhân</span>
+                            @if (_qr is not null) { <span class="text-success small fw-semibold">✓ Đã có mã QR</span> }
+                        </div>
+                        <label class="ho-so-qr-o @(_qr is null ? "" : "co-anh")">
+                            @* Đổi @key sau mỗi lần chọn/xoá để ô chọn file mới tinh: chọn lại đúng file cũ vẫn nhận. *@
+                            <InputFile @key="_lanChonQr" class="d-none" accept="image/png,image/jpeg,image/webp" OnChange="ChonQr" />
+                            @if (_qr is null)
+                            {
+                                <Icon Name="tai_len" />
+                                <span><b>Tải ảnh mã QR</b><br /><span class="small text-secondary">PNG, JPG hoặc WEBP, tối đa 2 MB. Lấy từ app ngân hàng của bạn.</span></span>
+                            }
+                            else
+                            {
+                                <img src="@_qr" alt="Mã QR đã tải lên" />
+                                <span class="flex-fill"><b>Ảnh mã QR đã tải lên</b><br /><span class="small text-secondary">Bấm vào đây để chọn ảnh khác thay thế</span></span>
+                            }
+                        </label>
+                        @if (_qr is not null)
+                        {
+                            <div class="d-flex gap-2 mt-2">
+                                <Button Variant="ghost" Class="btn-sm" OnClick="() => _xemQr = true"><Icon Name="xem" /> Xem to</Button>
+                                <Button Variant="ghost" Class="btn-sm text-danger" OnClick="() => { _qr = null; _lanChonQr++; }"><Icon Name="xoa" /> Xoá ảnh</Button>
+                            </div>
+                        }
+                        @if (_loiQr != "") { <div class="mt-2"><ErrorText Text="@_loiQr" /></div> }
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="ho-so-the-nh">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <span class="chip"></span>
+                            <span class="ten-nh">@(string.IsNullOrWhiteSpace(_nganHang) ? "Ngân hàng" : _nganHang)</span>
+                        </div>
+                        <div class="nhan mt-3">Số tài khoản</div>
+                        <div class="so-tk">@(SoTkSach == "" ? "•••• •••• ••••" : NhomSo(SoTkSach))</div>
+                        <div class="d-flex justify-content-between align-items-end mt-3">
+                            <div>
+                                <div class="nhan">Chủ tài khoản</div>
+                                <div class="chu-tk">@(ChuTkSach == "" ? "CHƯA ĐIỀN" : ChuTkSach)</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="nhan">Trạng thái</div>
+                                <div class="@(DuNganHang ? "san-sang" : "chua-du")">@(DuNganHang ? "✓ Sẵn sàng" : "Chưa đủ thông tin")</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card card-body mt-3 text-center">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="ho-so-muc mb-0"><Icon Name="qr" /> Mã QR chuyển khoản</span>
+                            @if (_qr is not null) { <button type="button" class="btn btn-sm btn-ghost-primary" @onclick="() => _xemQr = true">Phóng to</button> }
+                        </div>
+                        @if (_qr is null)
+                        {
+                            <div class="text-secondary small py-4">Chưa có ảnh mã QR.</div>
+                        }
+                        else
+                        {
+                            <img src="@_qr" alt="Mã QR chuyển khoản" class="ho-so-qr-lon" @onclick="() => _xemQr = true" />
+                            <div class="fw-bold mt-2">@ChuTkSach</div>
+                            <div class="small text-secondary font-monospace">@_nganHang — @SoTkSach</div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+        else if (_tab == "ca-nhan")
+        {
+            <div class="card card-body">
+                <h3 class="ho-so-muc"><Icon Name="nguoi" /> Thông tin lý lịch & liên hệ</h3>
+                <p class="text-secondary small">Thông tin cơ bản phục vụ liên lạc và quản lý nhân sự.</p>
+                <div class="row g-3">
+                    <div class="col-md-6"><Input Label="Họ và tên *" @bind-Value="_hoTen" /></div>
+                    <div class="col-md-6">
+                        <label class="d-block">
+                            <span class="form-label d-flex justify-content-between">Email (định danh) <span class="text-secondary small">không thể sửa</span></span>
+                            <input class="form-control" value="@Format.Gach(_hs.Email)" disabled />
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+                        <Input Label="Số điện thoại" Type="tel" @bind-Value="_sdt" />
+                        <div class="form-hint">Cũng là tài khoản đăng nhập. Đổi số thì lần sau đăng nhập bằng số mới.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <Input Label="Ngày sinh" Type="date" @bind-Value="_ngaySinh" />
+                        @if (Format.NhanTuoi(_ngaySinh) is { Length: > 0 } tuoiNhap) { <div class="form-hint">@tuoiNhap</div> }
+                    </div>
+                    <div class="col-md-6">
+                        <Select Label="Giới tính" @bind-Value="_gioiTinh">
+                            <option value="">— Chưa chọn —</option>
+                            <option value="@GioiTinhMa.Nam">Nam</option>
+                            <option value="@GioiTinhMa.Nu">Nữ</option>
+                            <option value="@GioiTinhMa.Khac">Khác</option>
+                        </Select>
+                    </div>
+                    <div class="col-md-6"><Input Label="Quê quán / địa chỉ thường trú" @bind-Value="_diaChi" /></div>
+                </div>
+                <div class="ho-so-phu mt-3">
+                    <span>Phòng ban: <b>@Format.Gach(_hs.PhongBan)</b>@(string.IsNullOrEmpty(_hs.ChucVu) ? "" : $" · Chức vụ: {_hs.ChucVu}")</span>
+                    <span>Vai trò hệ thống: <b>@string.Join(", ", _hs.VaiTros)</b></span>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="card card-body ho-so-mat-khau">
+                <h3 class="ho-so-muc"><Icon Name="chia_khoa" /> Đổi mật khẩu tài khoản</h3>
+                <p class="text-secondary small">Để bảo vệ an toàn, nên dùng mật khẩu ít nhất 6 ký tự, có cả chữ và số.</p>
+                <div class="d-grid gap-3">
+                    <Input Type="@(_hienMk ? "text" : "password")" Label="Mật khẩu hiện tại" @bind-Value="_mkCu" />
+                    <Input Type="@(_hienMk ? "text" : "password")" Label="Mật khẩu mới (tối thiểu 6 ký tự)" @bind-Value="_mkMoi" />
+                    <Input Type="@(_hienMk ? "text" : "password")" Label="Xác nhận lại mật khẩu mới" @bind-Value="_mkLai" />
+                    <label class="form-check mb-0">
+                        <input type="checkbox" class="form-check-input" checked="@_hienMk" @onchange="e => _hienMk = e.Value is true" />
+                        <span class="form-check-label">Hiện mật khẩu</span>
+                    </label>
+                </div>
+            </div>
+        }
+
+        <div class="card card-body ho-so-chan">
+            <span class="text-secondary small">
+                @(_tab == "mat-khau" ? "Sau khi đổi, lần đăng nhập sau dùng mật khẩu mới." : "Mọi thay đổi thông tin cá nhân và ngân hàng có hiệu lực ngay trên toàn hệ thống.")
+            </span>
+            <div class="d-flex align-items-center gap-2">
+                @if (_tb != "") { <span class="text-success small fw-semibold">@_tb</span> }
+                @if (_tab == "mat-khau")
+                {
+                    <Button OnClick="DoiMatKhau" Disabled="_luu"><Icon Name="chia_khoa" /> @(_luu ? "Đang đổi..." : "Đổi mật khẩu")</Button>
+                }
+                else
+                {
+                    <Button OnClick="Luu" Disabled="_luu" Class="ho-so-nut-luu"><Icon Name="luu" /> @(_luu ? "Đang lưu..." : "Lưu thay đổi hồ sơ")</Button>
+                }
+            </div>
+        </div>
+        @if (_loi != "") { <ErrorText Text="@_loi" /> }
+    </div>
+
+    @if (_xemQr && _qr is not null)
+    {
+        <Modal Title="Mã QR chuyển khoản" OnClose="() => _xemQr = false">
+            <ChildContent>
+                <div class="text-center">
+                    <img src="@_qr" alt="Mã QR chuyển khoản" style="max-width:100%;max-height:70vh" />
+                    <div class="fw-bold mt-2">@ChuTkSach</div>
+                    <div class="small text-secondary font-monospace">@_nganHang — @SoTkSach</div>
+                </div>
+            </ChildContent>
+        </Modal>
+    }
+}
+
+@code {
+    private static readonly string[] NganHangs =
+    [
+        "Vietcombank", "VietinBank", "BIDV", "Agribank", "MBBank - Ngân hàng Quân Đội", "Techcombank", "ACB", "VPBank", "TPBank",
+        "Sacombank", "HDBank", "VIB", "SHB", "MSB", "SeABank", "OCB", "Eximbank", "LPBank", "Nam A Bank", "Bac A Bank",
+        "ABBANK", "PVcomBank", "Kienlongbank", "VietBank", "BaoViet Bank", "NCB", "Saigonbank", "Cake by VPBank", "Timo", "MoMo",
+    ];
+
+    private const long QrToiDa = 2 * 1024 * 1024;
+
+    private HoSoCuaToi? _hs;
+    private string _tab = "ca-nhan";
+    private string _loiTai = "";
+    private string _loi = "";
+    private string _loiQr = "";
+    private string _tb = "";
+    private bool _luu;
+    private bool _xemQr;
+
+    private string _hoTen = "", _sdt = "", _ngaySinh = "", _gioiTinh = "", _diaChi = "";
+    private string _nganHang = "", _soTk = "", _chuTk = "";
+    private string? _qr;
+    private int _lanChonQr;
+    private string _mkCu = "", _mkMoi = "", _mkLai = "";
+    private bool _hienMk;
+
+    private string SoTkSach => new(_soTk.Where(char.IsDigit).ToArray());
+    private string ChuTkSach => InHoaKhongDau(_chuTk).Trim();
+    private bool DuNganHang => !string.IsNullOrWhiteSpace(_nganHang) && SoTkSach.Length >= 6 && ChuTkSach != "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Nap((await Api.Get<HoSoCuaToi>("/ho-so")).Data!);
+            _tab = _hs!.CoNganHang ? "ngan-hang" : "ca-nhan";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiTai = e is ApiError ? e.Message : "Không tải được hồ sơ";
+        }
+    }
+
+    private void Nap(HoSoCuaToi hs)
+    {
+        _hs = hs;
+        _hoTen = hs.HoTen;
+        _sdt = hs.SoDienThoai ?? "";
+        _ngaySinh = hs.NgaySinh?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "";
+        _gioiTinh = hs.GioiTinh ?? "";
+        _diaChi = hs.DiaChi ?? "";
+        _nganHang = hs.NganHang ?? "";
+        _soTk = hs.SoTaiKhoan ?? "";
+        _chuTk = hs.ChuTaiKhoan ?? "";
+        _qr = hs.AnhQrNganHang;
+    }
+
+    private void DoiTab(string tab)
+    {
+        _tab = tab;
+        _loi = _tb = "";
+    }
+
+    private async Task ChonQr(InputFileChangeEventArgs e)
+    {
+        _loiQr = "";
+        var f = e.File;
+        _lanChonQr++;
+        if (f.ContentType is not ("image/png" or "image/jpeg" or "image/webp")) { _loiQr = "Chỉ nhận ảnh PNG, JPG hoặc WEBP"; return; }
+        if (f.Size > QrToiDa) { _loiQr = "Ảnh quá lớn, tối đa 2 MB"; return; }
+        try
+        {
+            await using var s = f.OpenReadStream(QrToiDa);
+            using var ms = new MemoryStream();
+            await s.CopyToAsync(ms);
+            _qr = $"data:{f.ContentType};base64,{Convert.ToBase64String(ms.ToArray())}";
+        }
+        catch (IOException) { _loiQr = "Không đọc được ảnh, hãy thử lại"; }
+    }
+
+    private async Task Luu()
+    {
+        _loi = _tb = "";
+        if (_hoTen.Trim() == "") { _loi = "Họ và tên không được để trống"; _tab = "ca-nhan"; return; }
+        DateTimeOffset? ngaySinh = null;
+        if (_ngaySinh != "")
+        {
+            if (!DateTime.TryParseExact(_ngaySinh, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d))
+            { _loi = "Ngày sinh không hợp lệ"; return; }
+            ngaySinh = new DateTimeOffset(d, TimeSpan.FromHours(7));
+        }
+        _luu = true;
+        try
+        {
+            var hs = (await Api.Put<HoSoCuaToi>("/ho-so", new CapNhatHoSoInput
+            {
+                HoTen = _hoTen.Trim(), SoDienThoai = _sdt, NgaySinh = ngaySinh, GioiTinh = _gioiTinh, DiaChi = _diaChi,
+                NganHang = _nganHang, SoTaiKhoan = _soTk, ChuTaiKhoan = ChuTkSach,
+                // null = giữ nguyên ảnh cũ (không gửi lại cả ảnh khi không đổi), "" = xoá.
+                AnhQrNganHang = _qr == _hs?.AnhQrNganHang ? null : _qr ?? "",
+            })).Data!;
+            Nap(hs);
+            Auth.CapNhatTen(hs.HoTen);
+            _tb = "✓ Đã lưu hồ sơ";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối, chưa lưu được";
+        }
+        finally { _luu = false; }
+    }
+
+    private async Task DoiMatKhau()
+    {
+        _loi = _tb = "";
+        if (_mkCu == "") { _loi = "Vui lòng nhập mật khẩu hiện tại"; return; }
+        if (_mkMoi.Length < 6) { _loi = "Mật khẩu mới phải có ít nhất 6 ký tự"; return; }
+        if (_mkMoi != _mkLai) { _loi = "Mật khẩu nhập lại không khớp"; return; }
+        _luu = true;
+        try
+        {
+            await Api.Post("/auth/doi-mat-khau", new DoiMatKhauInput { MatKhauCu = _mkCu, MatKhauMoi = _mkMoi });
+            _mkCu = _mkMoi = _mkLai = "";
+            _tb = "✓ Đã đổi mật khẩu";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally { _luu = false; }
+    }
+
+    private static string VietTat(string hoTen) =>
+        hoTen.Split(' ', StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?[..1].ToUpperInvariant() ?? "";
+
+    private static string NhomSo(string so) =>
+        string.Join(" ", Enumerable.Range(0, (so.Length + 3) / 4).Select(i => so.Substring(i * 4, Math.Min(4, so.Length - i * 4))));
+
+    private static string InHoaKhongDau(string s)
+    {
+        var sb = new StringBuilder(s.Length);
+        foreach (var c in s.Normalize(NormalizationForm.FormD))
+            if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark) sb.Append(c);
+        return sb.ToString().Normalize(NormalizationForm.FormC).Replace('đ', 'd').Replace('Đ', 'D').ToUpperInvariant();
+    }
+}

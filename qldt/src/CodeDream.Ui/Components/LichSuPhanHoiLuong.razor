@@ -1,0 +1,42 @@
+@* Các bước của một ticket phản hồi lương, cũ trước mới sau. *@
+@if (Ds is { Count: > 0 })
+{
+    <ul class="list-unstyled small mb-0">
+        @foreach (var h in Ds)
+        {
+            <li @key="h.Id" class="d-flex gap-2 mb-1">
+                <span class="badge @Mau(h.HanhDong) flex-shrink-0">@Nhan(h.HanhDong)</span>
+                <span class="text-break">
+                    <span class="fw-medium">@h.TenNguoi</span>
+                    <span class="text-secondary">· @Format.NgayGio(h.CreatedAt)</span>
+                    @if (!string.IsNullOrEmpty(h.NoiDung))
+                    {
+                        <span>: @h.NoiDung</span>
+                    }
+                </span>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    [Parameter] public List<PhanHoiLuongLichSu>? Ds { get; set; }
+
+    private static string Nhan(string hd) => hd switch
+    {
+        HanhDongPhanHoiLuong.BaoSai => "Báo sai",
+        HanhDongPhanHoiLuong.DaSua => "Đã sửa",
+        HanhDongPhanHoiLuong.VanSai => "Vẫn sai",
+        HanhDongPhanHoiLuong.XacNhanDung => "Xác nhận đúng",
+        HanhDongPhanHoiLuong.Dong => "Đóng",
+        _ => hd,
+    };
+
+    private static string Mau(string hd) => hd switch
+    {
+        HanhDongPhanHoiLuong.BaoSai or HanhDongPhanHoiLuong.VanSai => "bg-red-lt",
+        HanhDongPhanHoiLuong.DaSua => "bg-blue-lt",
+        HanhDongPhanHoiLuong.XacNhanDung => "bg-green-lt",
+        _ => "bg-secondary-lt",
+    };
+}

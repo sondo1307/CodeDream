@@ -1,0 +1,253 @@
+<Modal OnClose="OnClose" Title="Tạo đơn xin nghỉ" Size="lg">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="() => Gui()" Disabled="_luu">@(_luu ? "Đang gửi..." : "Gửi đơn")</Button>
+    </Footer>
+    <ChildContent>
+        @if (_dangTaiLop)
+        {
+            <Spinner />
+        }
+        else if (_lops.Count == 0)
+        {
+            <EmptyState>Bạn chưa phụ trách lớp nào đang học.</EmptyState>
+        }
+        else
+        {
+            <div class="row g-3">
+                <div class="col-12">
+                    <Select Label="Lớp" Value="@_lopId" ValueChanged="DoiLop">
+                        <option value="">— Chọn lớp —</option>
+                        @foreach (var l in _lops)
+                        {
+                            <option @key="l.Id" value="@l.Id">@l.Ten</option>
+                        }
+                    </Select>
+                </div>
+                <div class="col-12">
+                    <span class="form-label">Hình thức nghỉ</span>
+                    <div>
+                        @foreach (var (ma, ten) in Loais)
+                        {
+                            <label @key="ma" class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="loai-don-nghi" checked="@(_loai == ma)" @onchange="() => DoiLoai(ma)" />
+                                <span class="form-check-label">@ten</span>
+                            </label>
+                        }
+                    </div>
+                    @if (_loai == LoaiDonNghiGv.NghiLop && LopChon is { PhuTrach: false })
+                    {
+                        <div class="small text-secondary mt-1">Bạn chỉ dạy thay một số buổi của lớp này; đơn áp dụng cho các buổi bạn đang dạy.</div>
+                    }
+                </div>
+
+                @if (_loai == LoaiDonNghiGv.NghiLop)
+                {
+                    <div class="col-12 col-sm-6">
+                        <Input Type="date" Label="Nghỉ từ ngày" @bind-Value="_tuNgay" />
+                    </div>
+                }
+                else if (_lopId != "")
+                {
+                    <div class="col-12">
+                        <span class="form-label">@(_loai == LoaiDonNghiGv.MotBuoi ? "Chọn buổi nghỉ" : "Chọn các buổi nghỉ")</span>
+                        @if (_dangTaiBuoi)
+                        {
+                            <Spinner />
+                        }
+                        else if (_buois.Count == 0)
+                        {
+                            <div class="text-secondary">Không có buổi sắp tới nào bạn đang dạy ở lớp này.</div>
+                        }
+                        else
+                        {
+                            <div class="list-group" style="max-height:16rem;overflow-y:auto">
+                                @foreach (var b in _buois)
+                                {
+                                    <label @key="b.BuoiHocId" class="list-group-item d-flex align-items-center gap-2 @(b.DaCoDon ? "text-secondary" : "")">
+                                        @if (_loai == LoaiDonNghiGv.MotBuoi)
+                                        {
+                                            <input class="form-check-input m-0" type="radio" name="buoi-nghi" disabled="@b.DaCoDon"
+                                                   checked="@_chon.Contains(b.BuoiHocId)" @onchange="() => ChonMot(b.BuoiHocId)" />
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input m-0" type="checkbox" disabled="@b.DaCoDon"
+                                                   checked="@_chon.Contains(b.BuoiHocId)" @onchange="() => DoiChon(b.BuoiHocId)" />
+                                        }
+                                        <span>@Format.NgayGio(b.NgayGio)</span>
+                                        @if (!string.IsNullOrEmpty(b.Phong))
+                                        {
+                                            <span class="text-secondary">· @b.Phong</span>
+                                        }
+                                        @if (b.DaCoDon)
+                                        {
+                                            <span class="small ms-auto">Đã có đơn</span>
+                                        }
+                                    </label>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+
+                <div class="col-12">
+                    <Textarea Label="Lý do" @bind-Value="_lyDo" Rows="3" />
+                </div>
+            </div>
+        }
+        @if (_loi != "")
+        {
+            <div class="mt-3"><ErrorText Text="@_loi" /></div>
+        }
+    </ChildContent>
+</Modal>
+
+@if (_canhBaoPhat is not null)
+{
+    @* Lớp z-index riêng để popup nằm trên modal tạo đơn. *@
+    <div style="position:relative;z-index:1070">
+        <Modal OnClose="() => _canhBaoPhat = null" Title="Xin nghỉ muộn hơn quy định">
+            <Footer>
+                <Button Variant="secondary" OnClick="() => _canhBaoPhat = null">Quay lại</Button>
+                <Button Variant="danger" OnClick="() => Gui(chapNhanPhat: true)" Disabled="_luu">@(_luu ? "Đang gửi..." : "Đồng ý và gửi đơn")</Button>
+            </Footer>
+            <ChildContent>
+                <div class="alert alert-danger mb-3" role="alert">@_canhBaoPhat</div>
+                <div class="text-secondary small">
+                    Quy định: xin nghỉ trước buổi nghỉ đầu tiên ít nhất @QuyDinhNghiGv.SoGioBaoTruoc giờ.
+                    Nếu vẫn gửi, khoản phạt @Format.Tien(QuyDinhNghiGv.TienPhatNopMuon) sẽ được ghi vào Giám sát khi quản lý duyệt đơn.
+                </div>
+            </ChildContent>
+        </Modal>
+    </div>
+}
+
+@code {
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private static readonly (string Ma, string Ten)[] Loais =
+        [(LoaiDonNghiGv.MotBuoi, "Nghỉ 1 buổi"), (LoaiDonNghiGv.NhieuBuoi, "Nghỉ nhiều buổi"), (LoaiDonNghiGv.NghiLop, "Nghỉ hẳn lớp này")];
+
+    private List<LopXinNghi> _lops = [];
+    private List<DonNghiGvBuoi> _buois = [];
+    private readonly HashSet<Guid> _chon = [];
+    private string _lopId = "";
+    private string _loai = LoaiDonNghiGv.MotBuoi;
+    private string _tuNgay = Format.NgayInput(DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7)));
+    private string _lyDo = "";
+    private string _loi = "";
+    private string? _canhBaoPhat;
+    private bool _dangTaiLop = true;
+    private bool _dangTaiBuoi;
+    private bool _luu;
+    private int _lanTai;
+
+    private LopXinNghi? LopChon => _lops.FirstOrDefault(l => l.Id.ToString() == _lopId);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _lops = (await Api.Get<List<LopXinNghi>>("/don-nghi-gv/lop-cua-toi")).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được danh sách lớp";
+        }
+        finally
+        {
+            _dangTaiLop = false;
+        }
+    }
+
+    private async Task DoiLop(string id)
+    {
+        _lopId = id;
+        _chon.Clear();
+        _buois = [];
+        _loi = "";
+        if (id == "") return;
+        var lan = ++_lanTai;
+        _dangTaiBuoi = true;
+        try
+        {
+            var ds = (await Api.Get<List<DonNghiGvBuoi>>($"/don-nghi-gv/lop/{id}/buoi-sap-toi")).Data ?? [];
+            if (lan == _lanTai) _buois = ds;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            if (lan == _lanTai) _loi = e is ApiError ? e.Message : "Không tải được lịch của lớp";
+        }
+        finally
+        {
+            if (lan == _lanTai) _dangTaiBuoi = false;
+        }
+    }
+
+    private void DoiLoai(string loai)
+    {
+        // Từ nhiều buổi về một buổi: chỉ giữ buổi sớm nhất đã chọn.
+        if (loai == LoaiDonNghiGv.MotBuoi && _chon.Count > 1)
+        {
+            var dau = _buois.First(b => _chon.Contains(b.BuoiHocId)).BuoiHocId;
+            _chon.Clear();
+            _chon.Add(dau);
+        }
+        _loai = loai;
+    }
+
+    private void ChonMot(Guid id)
+    {
+        _chon.Clear();
+        _chon.Add(id);
+    }
+
+    private void DoiChon(Guid id)
+    {
+        if (!_chon.Remove(id)) _chon.Add(id);
+    }
+
+    private async Task Gui(bool chapNhanPhat = false)
+    {
+        _loi = "";
+        if (_lopId == "") { _loi = "Vui lòng chọn lớp"; return; }
+        var nghiLop = _loai == LoaiDonNghiGv.NghiLop;
+        var tuNgay = nghiLop ? Format.TuNgayInput(_tuNgay) : null;
+        if (nghiLop && tuNgay is null) { _loi = "Vui lòng chọn ngày bắt đầu nghỉ"; return; }
+        if (!nghiLop && _chon.Count == 0) { _loi = "Vui lòng chọn buổi nghỉ"; return; }
+        if (string.IsNullOrWhiteSpace(_lyDo)) { _loi = "Vui lòng nhập lý do xin nghỉ"; return; }
+
+        _luu = true;
+        try
+        {
+            await Api.Post("/don-nghi-gv", new TaoDonNghiGvInput
+            {
+                LopHocId = _lopId,
+                Loai = _loai,
+                BuoiHocIds = nghiLop ? null : _chon.Select(x => x.ToString()).ToList(),
+                TuNgay = tuNgay,
+                LyDo = _lyDo.Trim(),
+                ChapNhanPhat = chapNhanPhat,
+            });
+            _canhBaoPhat = null;
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (ApiError e) when (e.Status == 409 && !chapNhanPhat)
+        {
+            // Gửi muộn hơn 48 giờ: hỏi lại người dùng có chấp nhận bị phạt không.
+            _canhBaoPhat = e.Message;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _canhBaoPhat = null;
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

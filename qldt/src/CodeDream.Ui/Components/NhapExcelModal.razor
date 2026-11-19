@@ -1,0 +1,148 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using System.Net.Http.Headers
+@* Import hàng loạt từ file mẫu Excel: tải mẫu → chọn file → hệ thống kiểm tra từng dòng → xác nhận mới nhập. *@
+
+<Modal OnClose="Dong" Title="@($"Import {TenLoai} từ Excel")" Size="xl">
+    <Footer>
+        <Button Variant="secondary" OnClick="Dong">@(_kq?.DaNhap == true ? "Xong" : "Huỷ")</Button>
+        @if (_kq is { DaNhap: false } k && k.LoiFile.Count == 0)
+        {
+            <Button Disabled="@(_dang || k.SoLoi > 0 || k.SoSeNhap == 0)" OnClick="Nhap">
+                @(_dang ? "Đang nhập..." : $"Nhập {k.SoSeNhap} dòng")
+            </Button>
+        }
+    </Footer>
+    <ChildContent>
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+            <a class="btn btn-outline-primary" href="@($"_content/CodeDream.Ui/mau-import/{Loai}.xlsx")" download="@($"mau-import-{Loai}.xlsx")">
+                <Icon Name="tai_xuong" /> Tải file mẫu
+            </a>
+            <label class="btn btn-primary mb-0 @(_dang ? "disabled" : "")">
+                <Icon Name="tai_len" /> @(_tenFile is null ? "Chọn file Excel đã điền" : "Chọn file khác")
+                <InputFile @key="_lanChon" class="d-none" accept=".xlsx,.csv" OnChange="ChonFile" />
+            </label>
+            @if (_tenFile is not null) { <span class="text-secondary small">@_tenFile</span> }
+        </div>
+        <div class="small text-secondary mb-3">
+            Điền theo file mẫu (giữ dòng tiêu đề, xem sheet "Hướng dẫn"), lưu dạng .xlsx rồi chọn file. Hệ thống kiểm tra trước,
+            <b>chưa ghi gì</b> cho tới khi bấm "Nhập". Còn dòng lỗi thì sửa file và chọn lại.
+        </div>
+
+        @if (_loi != "") { <ErrorText Text="@_loi" /> }
+        @if (_dang && _kq is null) { <Spinner /> }
+
+        @if (_kq is { } kq)
+        {
+            @foreach (var l in kq.LoiFile) { <div class="alert alert-danger py-2">@l</div> }
+            @if (kq.LoiFile.Count == 0)
+            {
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="badge bg-secondary-lt fs-5">@kq.Dong.Count dòng</span>
+                    @if (kq.DaNhap)
+                    {
+                        <span class="badge bg-green-lt fs-5">Đã nhập @kq.SoThanhCong</span>
+                        @if (kq.Dong.Count(d => d.Loi.Count > 0) is > 0 and var hong) { <span class="badge bg-red-lt fs-5">@hong dòng không nhập được</span> }
+                    }
+                    else
+                    {
+                        <span class="badge bg-green-lt fs-5">@kq.SoSeNhap dòng hợp lệ</span>
+                        @if (kq.SoLoi > 0) { <span class="badge bg-red-lt fs-5">@kq.SoLoi dòng lỗi</span> }
+                    }
+                    @if (kq.Dong.Count(d => d.BoQua) is > 0 and var bq) { <span class="badge bg-yellow-lt fs-5">@bq dòng bỏ qua (trùng)</span> }
+                </div>
+                @if (!kq.DaNhap && kq.SoLoi > 0)
+                {
+                    <div class="alert alert-warning py-2">Sửa các dòng lỗi trong file rồi chọn lại file. Chưa có dòng nào được nhập.</div>
+                }
+                @if (kq.DaNhap)
+                {
+                    <div class="alert alert-success py-2">Đã nhập xong. Mật khẩu tự tạo (nếu có) hiện ở cột kết quả — lưu lại để gửi cho từng người.</div>
+                }
+                <div class="table-responsive" style="max-height:55vh">
+                    <table class="table table-sm table-vcenter">
+                        <thead class="sticky-top">
+                            <tr><th style="width:4rem">Dòng</th><th>Dữ liệu</th><th>Kết quả kiểm tra</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var d in kq.Dong.OrderByDescending(x => x.Loi.Count > 0).ThenByDescending(x => x.BoQua).ThenBy(x => x.Dong))
+                            {
+                                <tr @key="d.Dong" class="@(d.Loi.Count > 0 ? "table-danger" : d.BoQua ? "table-warning" : "")">
+                                    <td>@d.Dong</td>
+                                    <td>@d.MoTa</td>
+                                    <td>
+                                        @foreach (var l in d.Loi) { <div class="text-danger small">✕ @l</div> }
+                                        @foreach (var c in d.CanhBao) { <div class="text-warning small">⚠ @c</div> }
+                                        @if (d.DaNhap) { <div class="text-success small">✓ @d.KetQua</div> }
+                                        else if (d.Loi.Count == 0 && !d.BoQua) { <div class="text-success small">✓ Hợp lệ</div> }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    /// <summary>hoc-vien | giao-vien | nhan-su | lop-hoc.</summary>
+    [Parameter, EditorRequired] public string Loai { get; set; } = "";
+    [Parameter, EditorRequired] public string TenLoai { get; set; } = "";
+    [Parameter] public EventCallback OnClose { get; set; }
+    /// <summary>Gọi khi đã nhập (để trang tải lại danh sách).</summary>
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private const long ToiDa = 5 * 1024 * 1024;
+    private byte[]? _file;
+    private string? _tenFile;
+    private int _lanChon;
+    private KetQuaNhap? _kq;
+    private bool _dang;
+    private string _loi = "";
+
+    private async Task ChonFile(InputFileChangeEventArgs e)
+    {
+        _loi = "";
+        _kq = null;
+        _lanChon++;
+        var f = e.File;
+        if (f.Size > ToiDa) { _loi = "File quá lớn (tối đa 5 MB)"; return; }
+        try
+        {
+            await using var s = f.OpenReadStream(ToiDa);
+            using var ms = new MemoryStream();
+            await s.CopyToAsync(ms);
+            _file = ms.ToArray();
+            _tenFile = f.Name;
+        }
+        catch (IOException) { _loi = "Không đọc được file, hãy thử lại"; return; }
+        await Gui(xacNhan: false);
+    }
+
+    private Task Nhap() => Gui(xacNhan: true);
+
+    private async Task Gui(bool xacNhan)
+    {
+        if (_file is null) return;
+        _dang = true;
+        _loi = "";
+        try
+        {
+            using var noiDung = new MultipartFormDataContent();
+            var tep = new ByteArrayContent(_file);
+            tep.Headers.ContentType = new MediaTypeHeaderValue(_tenFile!.EndsWith(".csv", StringComparison.OrdinalIgnoreCase)
+                ? "text/csv" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+            noiDung.Add(tep, "file", _tenFile);
+            _kq = (await Api.PostNoiDung<KetQuaNhap>($"/nhap/{Loai}?xac_nhan={(xacNhan ? 1 : 0)}", noiDung)).Data;
+            if (xacNhan && _kq?.DaNhap == true) await OnDone.InvokeAsync();
+        }
+        catch (Exception ex) when (ApiClient.LaLoiGoi(ex))
+        {
+            _loi = ex is ApiError ? ex.Message : "Lỗi kết nối";
+        }
+        finally { _dang = false; }
+    }
+
+    private Task Dong() => OnClose.InvokeAsync();
+}

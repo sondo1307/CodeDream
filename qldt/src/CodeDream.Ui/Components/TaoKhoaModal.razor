@@ -1,0 +1,77 @@
+<Modal Open="Open" OnClose="OnClose" Title="Thêm khóa học">
+    <Footer>
+        <Button Variant="secondary" OnClick="OnClose">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_f.Ten))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="row g-3">
+            <div class="col-12">
+                <Input Label="Tên khóa *" @bind-Value="_f.Ten" AutoFocus />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Môn" @bind-Value="_f.Mon" Placeholder="Scratch, Python..." />
+            </div>
+            <div class="col-12 col-sm-6">
+                <Input Label="Cấp độ" @bind-Value="_f.CapDo" Placeholder="Cơ bản..." />
+            </div>
+            <div class="col-12 col-sm-6">
+                <NumberInput TValue="int" Label="Số buổi" @bind-Value="_f.SoBuoi" />
+            </div>
+            <div class="col-12 col-sm-6">
+                <NumberInput TValue="decimal" Label="Học phí (₫)" @bind-Value="_f.HocPhi" />
+            </div>
+            <div class="col-12">
+                <MauInput @bind-Value="_f.Mau" />
+            </div>
+            <div class="col-12">
+                <Textarea Label="Mô tả" Rows="3" @bind-Value="_f.MoTa" />
+            </div>
+            <KhoaHocTuVanFields Model="_tv" />
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private TaoKhoaHocInput _f = Moi();
+    private ThongTinTuVanKhoa _tv = new();
+    private string _loi = "";
+    private bool _luu;
+
+    private static TaoKhoaHocInput Moi() => new() { Ten = "", Mon = "", CapDo = "", SoBuoi = 8, HocPhi = 0, MoTa = "" };
+
+    private async Task Submit()
+    {
+        // Ô số nhập sai thì báo rõ, không lặng lẽ coi là "không giới hạn".
+        if (_tv.Loi() is { } loiSo) { _loi = loiSo; return; }
+        _loi = "";
+        _luu = true;
+        try
+        {
+            _f.TuoiMin = ThongTinTuVanKhoa.So(_tv.TuoiMin);
+            _f.TuoiMax = ThongTinTuVanKhoa.So(_tv.TuoiMax);
+            _f.KhoaTienQuyetId = ThongTinTuVanKhoa.Id(_tv.KhoaTienQuyetId);
+            _f.DiemTestToiThieu = ThongTinTuVanKhoa.So(_tv.DiemTestToiThieu);
+            await Api.Post("/khoa-hoc", _f);
+            _f = Moi();
+            _tv = new();
+            await OnClose.InvokeAsync();
+            _ = OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}
