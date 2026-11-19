@@ -366,6 +366,17 @@ public class TroGiangServiceTests
     }
 
     [Fact]
+    public async Task NutGoiY_BaiDaDung_BaoDaDung_KhongBaoThieuGoiY()
+    {
+        var (svc, traLoi, _) = Tao([], [], soanSan: BaBac);
+        var tl = await svc.HoiAsync(NutGoiY("x", "AC"), "hv-ac", null);
+        Assert.Equal(TroGiangService.BaiDaDung, tl.NoiDung);
+        Assert.Empty(traLoi.DaNhan);
+        // Sau đó nộp sai: vẫn bắt đầu từ bậc 1.
+        Assert.Equal("B1", (await svc.HoiAsync(NutGoiY("y"), "hv-ac", null)).NoiDung);
+    }
+
+    [Fact]
     public async Task NutPhanTich_GoiModel_Bac2_BoQuaSoanSan()
     {
         var (svc, traLoi, _) = Tao(["Dòng 2 đáng nghi?"], [KhongLo], soanSan: BaBac);
@@ -850,6 +861,70 @@ public class GoiYSoanSanStoreTests
         Assert.NotNull(Store.Tim(bai, "python", "CE", "SyntaxError: expected ':'", 1));
         Assert.NotNull(Store.Tim(bai, "cpp", "CE", "main.cpp:3:5: error: expected ';' after expression", 1));
         Assert.Null(Store.Tim(bai, "go", "CE", "syntax error: unexpected newline", 1));
+    }
+
+    // Câu báo lỗi thật của Python 3.12 (Pyodide) → gợi ý chung phải chọn đúng mục; mục cụ thể thắng mục chung (ValueError, TypeError, invalid syntax).
+    [Theory]
+    [InlineData("RE", "ValueError: invalid literal for int() with base 10: '3 4'", "invalid literal for int()")]
+    [InlineData("RE", "ValueError: could not convert string to float: 'abc'", "could not convert string to float")]
+    [InlineData("RE", "ValueError: too many values to unpack (expected 2)", "values to unpack")]
+    [InlineData("RE", "ValueError: not enough values to unpack (expected 3, got 2)", "values to unpack")]
+    [InlineData("RE", "ValueError: math domain error", "ValueError")]
+    [InlineData("RE", "ZeroDivisionError: integer division or modulo by zero", "ZeroDivisionError")]
+    [InlineData("RE", "NameError: name 'prnt' is not defined", "NameError")]
+    [InlineData("RE", "IndexError: list index out of range", "IndexError")]
+    [InlineData("RE", "KeyError: 'b'", "KeyError")]
+    [InlineData("RE", "TypeError: unsupported operand type(s) for -: 'str' and 'int'", "unsupported operand type")]
+    [InlineData("RE", "TypeError: '<' not supported between instances of 'str' and 'int'", "not supported between instances")]
+    [InlineData("RE", "TypeError: 'int' object is not callable", "object is not callable")]
+    [InlineData("RE", "TypeError: can only concatenate str (not \"int\") to str", "can only concatenate str")]
+    [InlineData("RE", "TypeError: object of type 'int' has no len()", "TypeError")]
+    [InlineData("RE", "AttributeError: 'int' object has no attribute 'split'", "AttributeError")]
+    [InlineData("RE", "RecursionError: maximum recursion depth exceeded", "RecursionError")]
+    [InlineData("RE", "EOFError: EOF when reading a line", "EOFError")]
+    [InlineData("RE", "TypeError: cannot unpack non-iterable int object", "cannot unpack non-iterable")]
+    [InlineData("RE", "UnboundLocalError: cannot access local variable 't' where it is not associated with a value", "cannot access local variable")]
+    [InlineData("RE", "IndexError: pop from empty list", "pop from empty list")]
+    [InlineData("RE", "TypeError: 'str' object cannot be interpreted as an integer", "cannot be interpreted as an integer")]
+    [InlineData("RE", "TypeError: list indices must be integers or slices, not float", "indices must be integers")]
+    [InlineData("RE", "TypeError: 'int' object is not iterable", "is not iterable")]
+    [InlineData("RE", "TypeError: 'int' object is not subscriptable", "is not subscriptable")]
+    [InlineData("RE", "TypeError: f() missing 1 required positional argument: 'a'", "positional argument")]
+    [InlineData("RE", "TypeError: f() takes 1 positional argument but 2 were given", "positional argument")]
+    [InlineData("CE", "SyntaxError: invalid decimal literal", "invalid decimal literal")]
+    [InlineData("CE", "SyntaxError: invalid non-printable character U+00A0", "non-printable character")]
+    [InlineData("CE", "TabError: inconsistent use of tabs and spaces in indentation", "TabError")]
+    [InlineData("CE", "SyntaxError: closing parenthesis ')' does not match opening parenthesis '['", "does not match opening parenthesis")]
+    [InlineData("CE", "SyntaxError: invalid syntax. Perhaps you forgot a comma?", "Perhaps you forgot a comma")]
+    [InlineData("CE", "SyntaxError: unterminated triple-quoted string literal (detected at line 1)", "unterminated")]
+    [InlineData("CE", "SyntaxError: 'return' outside function", "SyntaxError")]
+    [InlineData("CE", "SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?", "Maybe you meant '=='")]
+    [InlineData("CE", "SyntaxError: cannot assign to expression here. Maybe you meant '==' instead of '='?", "cannot assign to")]
+    [InlineData("CE", "SyntaxError: unterminated string literal (detected at line 1)", "unterminated")]
+    [InlineData("CE", "SyntaxError: invalid character '“' (U+201C)", "invalid character")]
+    [InlineData("CE", "SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?", "Missing parentheses in call to 'print'")]
+    [InlineData("CE", "SyntaxError: unmatched ')'", "unmatched")]
+    [InlineData("CE", "SyntaxError: invalid syntax", "invalid syntax")]
+    [InlineData("CE", "SyntaxError: expected ':'", "expected ':'")]
+    [InlineData("CE", "IndentationError: expected an indented block after 'if' statement on line 1", "IndentationError")]
+    public void LoiPythonHayGap_CoGoiYChungDungMuc(string loai, string dongLoi, string chua)
+    {
+        var bai = Bai.Lay("tong-1-den-n")!;
+        var ketQua = loai == "RE" ? "RE test 1: đầu vào 5" : "CE";
+        var thongBao = loai == "RE" ? "Traceback:\n  File \"bai.py\", line 1, in <module>\n" + dongLoi : "  File \"bai.py\", line 1\n" + dongLoi;
+        var g = Store.Tim(bai, "python", ketQua, thongBao, 1);
+        Assert.NotNull(g);
+        Assert.Equal(chua, g!.Chua);
+        // Bậc 2 luôn có gợi ý (mục không soạn bậc 2 thì lùi về bậc 1 ở TroGiangService), nhưng nếu có bậc 2 thì phải cùng mục.
+        if (Store.Tim(bai, "python", ketQua, thongBao, 2) is { } g2) Assert.Equal(chua, g2.Chua);
+    }
+
+    [Fact]
+    public void GoiYChung_KhongCoKhoiCode()
+    {
+        var chung = System.Text.Json.JsonSerializer.Deserialize<List<GoiYSoanSan>>(
+            File.ReadAllText(Path.Combine(TimThuMuc(), "Data", "goi-y-chung.json")), System.Text.Json.JsonSerializerOptions.Web)!;
+        Assert.All(chung, g => Assert.False(KiemTraDapAn.QuaNhieuCode(g.NoiDung, g.Bac), g.NoiDung));
     }
 
     [Fact]

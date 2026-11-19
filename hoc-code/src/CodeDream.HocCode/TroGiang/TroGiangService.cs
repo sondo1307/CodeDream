@@ -62,6 +62,8 @@ public sealed class TroGiangService(
     public const string LoiChuyenGiaoVien = "Câu này thầy cô sẽ giúp em tốt hơn Robo! Em bấm \"Hỏi thầy cô\" hoặc giơ tay hỏi thầy cô trong lớp nhé.";
     public const string LoiTuChoi = "Robo chưa trả lời được câu này. Em hỏi về bài đang làm nhé, hoặc bấm \"Hỏi thầy cô\".";
     public const string LoiChuaCoGoiYSoanSan = "Lỗi này chưa có gợi ý soạn sẵn. Em bấm **Phân tích lỗi sai** để Robo đọc code của em nhé.";
+    /// <summary>Bấm "Gợi ý" khi lần chạy/nộp gần nhất đã đúng hết (AC): không có lỗi nào để gợi ý.</summary>
+    public const string BaiDaDung = "Bài của em đã **đúng hết các test** rồi, không cần gợi ý nữa! Em có thể làm bài tiếp theo, hoặc nếu muốn code gọn hơn thì bấm **Phân tích lỗi sai** để Robo xem giúp nhé.";
     public const string NhacCodeChuaDoi = "Code của em chưa thay đổi so với lần phân tích trước, nên Robo nhắc lại phân tích lúc nãy. Em thử sửa theo gợi ý rồi chạy lại nhé:";
     public const string HetLuotPhanTich = "Em đã dùng hết {0} lần **Phân tích lỗi sai** cho bài này rồi. Em thử tự đọc lại code với các phân tích trước, bấm **Gợi ý** để xem gợi ý của thầy cô, hoặc **Hỏi thầy cô** nhé.";
     public const string NhacKetQuaChuaDoi = "Code đã đổi nhưng kết quả chạy vẫn y hệt lần trước, nên lỗi có lẽ vẫn ở chỗ cũ. Robo nhắc lại phân tích lúc nãy, em xem kỹ lại nhé:";
@@ -466,6 +468,7 @@ public sealed class TroGiangService(
     TraLoi GoiYSoanSanTheoBac(BaiHoc bai, YeuCauHoi yc, Phien p, string cauHoi)
     {
         var loai = yc.KetQuaCham.Split(' ', 2)[0].ToUpperInvariant();
+        if (loai == "AC") return new TraLoi(BaiDaDung, 0, false, false, "he-thong", "", false, SoanSan: true);
         var maCode = Bam(yc.NgonNgu + "\n" + yc.Code + "\n" + yc.KetQuaCham);
         var toiDa = Math.Clamp(bai.BacGoiYToiDa, 1, 4);
         int bac;
