@@ -21,6 +21,10 @@ Toàn bộ viết bằng **C# / .NET 10**. Một API + một CSDL dùng chung; w
 
 ## Bắt đầu
 
+> **DeepCode (nhánh `deepcode`, API 4080 / web 4000, CSDL `deepcode_qldt`):** cài trên máy mới bằng script
+> `python3 ../DeepCode-HocCode/trien-khai/deepcode-may-moi.py --chay`. Script tạo `.env` từ `src/CodeDream.Api/.env.deepcode.example`
+> và bật cả web học code 4100. Xem mục "Cài DeepCode trên máy mới" trong README của repo CodeDream-HocCode (nhánh `deepcode`).
+
 ```bash
 ./scripts/db.sh start                 # khởi động PostgreSQL portable
 cp -n src/CodeDream.Api/.env.example src/CodeDream.Api/.env   # lần đầu
