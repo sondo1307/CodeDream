@@ -8,7 +8,7 @@
 set -euo pipefail
 
 HOC_CODE="$(cd "$(dirname "$0")/.." && pwd)"
-QLDT="${1:-$HOME/Documents/Kinh Doanh CodeDream}"
+QLDT="${1:-$HOME/Documents/CodeDream-QLDT}"
 RA="${2:-$HOME/Desktop/codedream-chuyen-may-$(date +%Y%m%d-%H%M).tar.gz}"
 APP="$HOC_CODE/src/CodeDream.HocCode"
 ENV_QLDT="$QLDT/src/CodeDream.Api/.env"

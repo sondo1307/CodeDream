@@ -5,7 +5,7 @@
 
   Chuẩn bị: clone hai repo cạnh nhau, ví dụ
     C:\codedream\CodeDream-HocCode       (nhánh them-667-bai-tien-do-giao-dien)
-    C:\codedream\Kinh-Doanh-CodeDream    (nhánh chuyen-sang-dotnet)
+    C:\codedream\CodeDream-QLDT    (nhánh chuyen-sang-dotnet)
   Mở PowerShell bằng "Run as administrator" rồi chạy:
     Set-ExecutionPolicy -Scope Process Bypass
     C:\codedream\CodeDream-HocCode\trien-khai\cai-dat-windows.ps1 -Goi C:\duong-dan\codedream-chuyen-may-XXXX.tar.gz
@@ -18,7 +18,7 @@ param(
 # "Continue": Windows PowerShell 5.1 coi dòng stderr của lệnh ngoài là lỗi; script tự kiểm tra $LASTEXITCODE.
 $ErrorActionPreference = "Continue"
 $HocCode = Split-Path -Parent $PSScriptRoot
-if (-not $Qldt) { $Qldt = Join-Path (Split-Path -Parent $HocCode) "Kinh-Doanh-CodeDream" }
+if (-not $Qldt) { $Qldt = Join-Path (Split-Path -Parent $HocCode) "CodeDream-QLDT" }
 $App = Join-Path $HocCode "src\CodeDream.HocCode"
 $Api = Join-Path $Qldt "src\CodeDream.Api"
 $Docker = "C:\Program Files\Docker\Docker\resources\bin\docker.exe"

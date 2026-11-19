@@ -3,14 +3,14 @@
 #
 # Chuẩn bị: clone hai repo cạnh nhau, ví dụ
 #   ~/codedream/CodeDream-HocCode        (nhánh có hộp cách ly)
-#   ~/codedream/Kinh-Doanh-CodeDream     (QLĐT, nhánh chuyen-sang-dotnet)
+#   ~/codedream/CodeDream-QLDT     (QLĐT, nhánh chuyen-sang-dotnet)
 # Chạy (người dùng thường có quyền sudo, KHÔNG chạy bằng root):
-#   ./trien-khai/cai-dat-linux.sh [--goi codedream-chuyen-may-....tar.gz] [--qldt ../Kinh-Doanh-CodeDream]
+#   ./trien-khai/cai-dat-linux.sh [--goi codedream-chuyen-may-....tar.gz] [--qldt ../CodeDream-QLDT]
 # Chạy lại nhiều lần được (bước nào xong rồi thì bỏ qua). Thêm --goi chỉ ở lần đầu: lần sau sẽ ghi đè dữ liệu.
 set -euo pipefail
 
 HOC_CODE="$(cd "$(dirname "$0")/.." && pwd)"
-QLDT="$(cd "$HOC_CODE/.." && pwd)/Kinh-Doanh-CodeDream"
+QLDT="$(cd "$HOC_CODE/.." && pwd)/CodeDream-QLDT"
 GOI=""
 while [ $# -gt 0 ]; do
   case "$1" in

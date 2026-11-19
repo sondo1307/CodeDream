@@ -22,7 +22,7 @@ DeepCode **kế thừa bằng git**: mỗi repo có nhánh `deepcode` tách từ
 | | CodeDream (nhánh chính) | DeepCode (nhánh `deepcode`) |
 | --- | --- | --- |
 | Web học code | `CodeDream-HocCode`, cổng 3100 | `DeepCode-HocCode`, cổng 4100, chạy `-- --environment DeepCode` |
-| QLĐT web / API | `Kinh Doanh CodeDream`, 3000 / 8080 | `DeepCode-QLDT`, 4000 / 4080 |
+| QLĐT web / API | `CodeDream-QLDT`, 3000 / 8080 | `DeepCode-QLDT`, 4000 / 4080 |
 | CSDL | `codedream_qldt` | `deepcode_qldt` (cùng máy chủ PostgreSQL) |
 | Khoá tích hợp | `api-keys.json` ↔ `TICH_HOP_HOC_CODE_KEY` trong `.env` | `api-keys.deepcode.json` ↔ `.env` của worktree DeepCode-QLDT (khoá khác) |
 

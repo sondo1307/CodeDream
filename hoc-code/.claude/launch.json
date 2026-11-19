@@ -19,7 +19,7 @@
       "runtimeArgs": [
         "-NoProfile",
         "-Command",
-        "Set-Location 'C:\\Users\\SON_PC\\Documents\\GitHub\\Kinh-Doanh-CodeDream\\src\\CodeDream.Api'; & 'C:\\Program Files\\dotnet\\dotnet.exe' 'bin\\Release\\net10.0\\CodeDream.Api.dll'"
+        "Set-Location 'C:\\Users\\SON_PC\\Documents\\GitHub\\CodeDream-QLDT\\src\\CodeDream.Api'; & 'C:\\Program Files\\dotnet\\dotnet.exe' 'bin\\Release\\net10.0\\CodeDream.Api.dll'"
       ],
       "port": 8080
     },
@@ -52,7 +52,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "export TICH_HOP_HOC_CODE_KEY=\"$(python3 -c 'import json;print(json.load(open(\"/Users/codedream/Documents/CodeDream-HocCode/src/CodeDream.HocCode/api-keys.json\"))[\"Qldt\"][\"KhoaTichHop\"])')\" && cd '/Users/codedream/Documents/Kinh Doanh CodeDream' && exec dotnet run --project src/CodeDream.Api --no-launch-profile"
+        "export TICH_HOP_HOC_CODE_KEY=\"$(python3 -c 'import json;print(json.load(open(\"/Users/codedream/Documents/CodeDream-HocCode/src/CodeDream.HocCode/api-keys.json\"))[\"Qldt\"][\"KhoaTichHop\"])')\" && cd '/Users/codedream/Documents/CodeDream-QLDT' && exec dotnet run --project src/CodeDream.Api --no-launch-profile"
       ],
       "port": 8080
     },
@@ -61,7 +61,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "cd '/Users/codedream/Documents/Kinh Doanh CodeDream' && exec dotnet run --project src/CodeDream.Web"
+        "cd '/Users/codedream/Documents/CodeDream-QLDT' && exec dotnet run --project src/CodeDream.Web"
       ],
       "port": 3000
     },

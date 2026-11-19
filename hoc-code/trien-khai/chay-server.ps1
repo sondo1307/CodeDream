@@ -7,7 +7,7 @@
 param([string]$Qldt = "")
 $ErrorActionPreference = "Continue"
 $HocCode = Split-Path -Parent $PSScriptRoot
-if (-not $Qldt) { $Qldt = Join-Path (Split-Path -Parent $HocCode) "Kinh-Doanh-CodeDream" }
+if (-not $Qldt) { $Qldt = Join-Path (Split-Path -Parent $HocCode) "CodeDream-QLDT" }
 $App = Join-Path $HocCode "src\CodeDream.HocCode"
 $Api = Join-Path $Qldt "src\CodeDream.Api"
 $Docker = "C:\Program Files\Docker\Docker\resources\bin\docker.exe"

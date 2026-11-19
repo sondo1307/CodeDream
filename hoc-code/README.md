@@ -106,7 +106,7 @@ Web học code và QLĐT chạy thẳng trên Windows 10/11 (.NET 10). Code họ
 2. **Trên máy Windows:** clone hai repo cạnh nhau, ví dụ vào `C:\codedream`:
    ```powershell
    git clone -b them-667-bai-tien-do-giao-dien https://github.com/sondo1307/CodeDream-HocCode.git
-   git clone -b chuyen-sang-dotnet https://github.com/sondo1307/Kinh-Doanh-CodeDream.git
+   git clone -b chuyen-sang-dotnet https://github.com/sondo1307/Kinh-Doanh-CodeDream.git CodeDream-QLDT
    ```
    Mở PowerShell bằng **Run as administrator** rồi chạy:
    ```powershell
@@ -165,7 +165,7 @@ Trang chủ liệt kê bài theo chương dạng bảng: trạng thái (vòng tr
 
 | | CodeDream (nhánh chính) | DeepCode (nhánh `deepcode`, worktree riêng) |
 | --- | --- | --- |
-| QLĐT (web / API) | `Kinh Doanh CodeDream`: 3000 / 8080, CSDL `codedream_qldt` | `DeepCode-QLDT`: 4000 / 4080, CSDL `deepcode_qldt` |
+| QLĐT (web / API) | `CodeDream-QLDT`: 3000 / 8080, CSDL `codedream_qldt` | `DeepCode-QLDT`: 4000 / 4080, CSDL `deepcode_qldt` |
 | Web học code | `CodeDream-HocCode`: 3100 | `DeepCode-HocCode`: 4100 |
 
 Chạy (hoặc dùng `qldt-api-deepcode`, `qldt-web-deepcode`, `hoc-code-deepcode` trong `.claude/launch.json`):
@@ -234,7 +234,7 @@ git merge them-667-bai-tien-do-giao-dien
 
 ## Hỏi thầy cô và liên kết với QLĐT
 
-**Phải đăng nhập mới dùng được web** (mở `localhost:3100` là vào trang đăng nhập; trang và API bài học đều bị chặn khi chưa đăng nhập). Học sinh và thầy cô **đăng nhập bằng tài khoản QLĐT** (hệ thống quản lý đào tạo, repo `Kinh Doanh CodeDream`). Web học code hỏi QLĐT để kiểm tra mật khẩu, rồi giữ phiên đăng nhập riêng (cookie).
+**Phải đăng nhập mới dùng được web** (mở `localhost:3100` là vào trang đăng nhập; trang và API bài học đều bị chặn khi chưa đăng nhập). Học sinh và thầy cô **đăng nhập bằng tài khoản QLĐT** (hệ thống quản lý đào tạo, repo `CodeDream-QLDT`). Web học code hỏi QLĐT để kiểm tra mật khẩu, rồi giữ phiên đăng nhập riêng (cookie).
 
 | Ai | Làm được gì | Trang |
 | --- | --- | --- |
