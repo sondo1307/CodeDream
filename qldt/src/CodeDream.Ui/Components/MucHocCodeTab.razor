@@ -2,6 +2,8 @@
    Lưu tên nhóm: web học code mở mọi chương của nhóm, kể cả chương thêm sau. Khoá lưu null = không giới hạn; tick đủ mọi nhóm thì lưu null.
    Bên dưới: mở thêm nhóm cho từng học viên (cộng vào quyền theo khoá, có hạn dùng). *@
 
+@inject CauHinhUi CauHinh
+
 @if (_tb != "")
 {
     <div class="alert alert-success mb-3" role="alert">@_tb</div>
@@ -20,7 +22,7 @@ else if (_dl.Chuong is null)
     <div class="alert alert-warning mb-3" role="alert">
         <div class="fw-bold mb-1">Chưa lấy được danh sách chương từ web học code</div>
         <div>@_dl.LoiHocCode</div>
-        <div class="mt-1 text-secondary">Ma trận cần web học code (cổng 3100) đang chạy và hai bên đặt cùng khoá tích hợp. Các quyền đã lưu vẫn giữ nguyên.</div>
+        <div class="mt-1 text-secondary">Ma trận cần web học code (@CauHinh.HocCodeUrl) đang chạy và hai bên đặt cùng khoá tích hợp. Các quyền đã lưu vẫn giữ nguyên.</div>
         <Button Variant="secondary" Class="btn-sm mt-2" OnClick="Tai">Tải lại</Button>
     </div>
 }

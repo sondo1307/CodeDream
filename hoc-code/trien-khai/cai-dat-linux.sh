@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 # Cài máy chủ web học code + QLĐT trên Ubuntu 22.04/24.04 (máy thật, máy ảo, hoặc WSL2 trên Windows).
 #
-# Chuẩn bị: clone hai repo cạnh nhau, ví dụ
-#   ~/codedream/CodeDream-HocCode        (nhánh có hộp cách ly)
-#   ~/codedream/CodeDream-QLDT     (QLĐT, nhánh chuyen-sang-dotnet)
-# Chạy (người dùng thường có quyền sudo, KHÔNG chạy bằng root):
-#   ./trien-khai/cai-dat-linux.sh [--goi codedream-chuyen-may-....tar.gz] [--qldt ../CodeDream-QLDT]
+# Chuẩn bị: clone repo CodeDream (gồm hoc-code/ và qldt/), ví dụ
+#   git clone https://github.com/sondo1307/CodeDream.git ~/codedream/CodeDream
+# Chạy (người dùng thường có quyền sudo, KHÔNG chạy bằng root), trong thư mục repo:
+#   ./hoc-code/trien-khai/cai-dat-linux.sh [--goi codedream-chuyen-may-....tar.gz] [--qldt <thư mục qldt khác>]
 # Chạy lại nhiều lần được (bước nào xong rồi thì bỏ qua). Thêm --goi chỉ ở lần đầu: lần sau sẽ ghi đè dữ liệu.
+# Dịch vụ tự khởi động chỉ dựng cho CodeDream (3100/8080). Gói có dữ liệu DeepCode thì khoá, dữ liệu,
+# .env.deepcode và CSDL deepcode_qldt cũng được khôi phục (chạy DeepCode: python3 scripts/codedream.py chay --thuong-hieu deepcode).
 set -euo pipefail
 
 HOC_CODE="$(cd "$(dirname "$0")/.." && pwd)"
-QLDT="$(cd "$HOC_CODE/.." && pwd)/CodeDream-QLDT"
+QLDT="$(cd "$HOC_CODE/.." && pwd)/qldt"
 GOI=""
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -25,7 +26,7 @@ NGUOI="$(id -un)"
 buoc() { echo; echo "=== $* ==="; }
 
 [ "$(id -u)" -ne 0 ] || { echo "❌ Chạy bằng người dùng thường (có sudo), không chạy bằng root."; exit 1; }
-[ -d "$API" ] || { echo "❌ Không thấy repo QLĐT ở $QLDT (dùng --qldt <thư mục>)."; exit 1; }
+[ -d "$API" ] || { echo "❌ Không thấy QLĐT ở $QLDT (repo phải có thư mục qldt/ cạnh hoc-code/, hoặc dùng --qldt <thư mục>)."; exit 1; }
 . /etc/os-release
 [[ "${ID:-} ${ID_LIKE:-}" == *ubuntu* || "${ID:-} ${ID_LIKE:-}" == *debian* ]] || echo "⚠️  Script viết cho Ubuntu/Debian; hệ khác có thể cần sửa."
 LA_WSL=0; grep -qi microsoft /proc/version 2>/dev/null && LA_WSL=1
@@ -56,24 +57,47 @@ sudo docker build -t codedream-cham:1 "$HOC_CODE/trien-khai/docker"
 sudo docker volume create codedream-cache >/dev/null
 
 buoc "4. Khôi phục dữ liệu từ máy cũ"
+# Nạp một bộ (file .env + bản sao lưu .sql) vào PostgreSQL của máy này (cổng 5432).
+# Chạy trong subshell để biến DB_ của hai thương hiệu không lẫn vào nhau.
+nap_db() (
+  env_file="$1"; sql="$2"; mac_dinh="$3"
+  sed -i -E 's/^DB_HOST=.*/DB_HOST=localhost/; s/^DB_PORT=.*/DB_PORT=5432/' "$env_file"
+  eval "$(grep -E '^DB_[A-Z_]+=' "$env_file" | sed -E 's/^/export /')"
+  echo "→ Đặt mật khẩu tài khoản ${DB_USER:-postgres} của PostgreSQL theo $(basename "$env_file"), tạo và nạp ${DB_NAME:-$mac_dinh}"
+  [ "${DB_USER:-postgres}" = postgres ] || sudo -u postgres createuser "$DB_USER" 2>/dev/null || true
+  echo "ALTER USER \"${DB_USER:-postgres}\" PASSWORD :'mk';" | sudo -u postgres psql -q -v mk="${DB_PASSWORD:-}"
+  sudo -u postgres dropdb --if-exists "${DB_NAME:-$mac_dinh}"
+  sudo -u postgres createdb -O "${DB_USER:-postgres}" "${DB_NAME:-$mac_dinh}"
+  # Bản sao lưu có thể từ pg_dump mới hơn: vài lệnh SET không có ở bản cũ sẽ báo lỗi, bỏ qua được.
+  # Đưa file qua stdin: người dùng postgres không đọc được thư mục tạm (quyền 700) của người cài.
+  sudo -u postgres psql -q -d "${DB_NAME:-$mac_dinh}" < "$sql" 2>&1 | grep -v -i "transaction_timeout" || true
+)
 if [ -n "$GOI" ]; then
   TAM="$(mktemp -d)"; trap 'rm -rf "$TAM"' EXIT
   tar -xzf "$GOI" -C "$TAM"
   install -m 600 "$TAM/goi/hoc-code/api-keys.json" "$APP/api-keys.json"
   if [ -d "$TAM/goi/hoc-code/du-lieu" ]; then rm -rf "$APP/du-lieu"; cp -R "$TAM/goi/hoc-code/du-lieu" "$APP/du-lieu"; fi
   install -m 600 "$TAM/goi/qldt/.env" "$API/.env"
-  sed -i -E 's/^DB_HOST=.*/DB_HOST=localhost/' "$API/.env"
-  eval "$(grep -E '^DB_[A-Z_]+=' "$API/.env" | sed -E 's/^/export /')"
-  echo "→ Đặt mật khẩu tài khoản ${DB_USER:-postgres} của PostgreSQL theo .env, tạo và nạp cơ sở dữ liệu"
-  [ "${DB_USER:-postgres}" = postgres ] || sudo -u postgres createuser "$DB_USER" 2>/dev/null || true
-  echo "ALTER USER \"${DB_USER:-postgres}\" PASSWORD :'mk';" | sudo -u postgres psql -q -v mk="${DB_PASSWORD:-}"
-  sudo -u postgres dropdb --if-exists "${DB_NAME:-codedream_qldt}"
-  sudo -u postgres createdb -O "${DB_USER:-postgres}" "${DB_NAME:-codedream_qldt}"
-  # Bản sao lưu có thể từ pg_dump mới hơn: vài lệnh SET không có ở bản cũ sẽ báo lỗi, bỏ qua được.
-  sudo -u postgres psql -q -d "${DB_NAME:-codedream_qldt}" -f "$TAM/goi/qldt/codedream_qldt.sql" 2>&1 | grep -v -i "transaction_timeout" || true
+  nap_db "$API/.env" "$TAM/goi/qldt/codedream_qldt.sql" codedream_qldt
+  # DeepCode (nếu gói có).
+  if [ -f "$TAM/goi/hoc-code/api-keys.deepcode.json" ]; then install -m 600 "$TAM/goi/hoc-code/api-keys.deepcode.json" "$APP/api-keys.deepcode.json"; fi
+  if [ -d "$TAM/goi/hoc-code/du-lieu-deepcode" ]; then rm -rf "$APP/du-lieu-deepcode"; cp -R "$TAM/goi/hoc-code/du-lieu-deepcode" "$APP/du-lieu-deepcode"; fi
+  if [ -f "$TAM/goi/qldt/.env.deepcode" ]; then
+    install -m 600 "$TAM/goi/qldt/.env.deepcode" "$API/.env.deepcode"
+    if [ -f "$TAM/goi/qldt/deepcode_qldt.sql" ]; then nap_db "$API/.env.deepcode" "$TAM/goi/qldt/deepcode_qldt.sql" deepcode_qldt; fi
+  fi
 else
   [ -f "$APP/api-keys.json" ] || echo "⚠️  Chưa có $APP/api-keys.json: Robo chạy chế độ thử và QLĐT không nhận tích hợp. Chạy lại với --goi."
-  [ -f "$API/.env" ] || { cp "$API/.env.example" "$API/.env"; chmod 600 "$API/.env"; echo "⚠️  Đã tạo $API/.env từ mẫu: sửa DB_PASSWORD, JWT_SECRET, ADMIN_PASSWORD."; }
+  if [ ! -f "$API/.env" ]; then
+    # Mẫu trỏ PostgreSQL của compose (5433); máy chủ này dùng PostgreSQL cài bằng apt (5432).
+    # JWT_SECRET và mật khẩu admin sinh ngẫu nhiên thay cho ô mẫu <...>.
+    MK_ADMIN="$(python3 -c 'import secrets;print(secrets.token_hex(6))')"
+    JWT="$(python3 -c 'import secrets;print(secrets.token_hex(32))')"
+    sed -E "s/^DB_PORT=.*/DB_PORT=5432/; s/^JWT_SECRET=.*/JWT_SECRET=$JWT/; s/^ADMIN_PASSWORD=.*/ADMIN_PASSWORD=$MK_ADMIN/" \
+      "$API/.env.example" > "$API/.env"
+    chmod 600 "$API/.env"
+    echo "⚠️  Đã tạo $API/.env từ mẫu: sửa DB_PASSWORD theo PostgreSQL của máy này. Đăng nhập QLĐT lần đầu: admin / $MK_ADMIN"
+  fi
 fi
 
 buoc "5. Biên dịch web học code và QLĐT"

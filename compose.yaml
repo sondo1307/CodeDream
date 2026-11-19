@@ -1,0 +1,29 @@
+# PostgreSQL cho QLĐT trên máy mới, dùng chung cho CodeDream và DeepCode (mỗi thương hiệu một database,
+# API tự tạo database ở lần chạy đầu). scripts/codedream.py tự bật; bật tay: docker compose up -d postgres
+# Biến lấy từ file .env cạnh file này (tự sinh, không đưa lên git):
+#   PG_PORT      cổng trên máy (mặc định 5433, tránh đụng PostgreSQL cài sẵn ở 5432)
+#   PG_PASSWORD  mật khẩu user postgres; chỉ có tác dụng lúc tạo volume codedream-pg lần đầu
+name: codedream
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?Chưa có PG_PASSWORD trong file .env ở gốc repo - chạy python3 scripts/codedream.py cai}
+    ports:
+      # Chỉ nghe trên máy này.
+      - "127.0.0.1:${PG_PORT:-5433}:5432"
+    volumes:
+      - codedream-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  codedream-pg:
+    name: codedream-pg

@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "qldt-api",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["scripts/codedream.py", "api"],
+      "port": 8080
+    },
+    {
+      "name": "qldt-web",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["scripts/codedream.py", "web"],
+      "port": 3000
+    },
+    {
+      "name": "hoc-code",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["scripts/codedream.py", "hoc"],
+      "port": 3100
+    },
+    {
+      "name": "qldt-api-deepcode",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["scripts/codedream.py", "api", "--thuong-hieu", "deepcode"],
+      "port": 4080
+    },
+    {
+      "name": "qldt-web-deepcode",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["scripts/codedream.py", "web", "--thuong-hieu", "deepcode"],
+      "port": 4000
+    },
+    {
+      "name": "hoc-code-deepcode",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["scripts/codedream.py", "hoc", "--thuong-hieu", "deepcode"],
+      "port": 4100
+    }
+  ]
+}

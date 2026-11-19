@@ -3,13 +3,14 @@
   Cài máy chủ web học code + QLĐT trên Windows 10/11.
   Web và QLĐT chạy thẳng trên Windows (.NET 10); code học sinh chạy trong Docker Desktop (image chấm bài).
 
-  Chuẩn bị: clone hai repo cạnh nhau, ví dụ
-    C:\codedream\CodeDream-HocCode       (nhánh them-667-bai-tien-do-giao-dien)
-    C:\codedream\CodeDream-QLDT    (nhánh chuyen-sang-dotnet)
+  Chuẩn bị: clone repo CodeDream (gồm hoc-code\ và qldt\), ví dụ
+    git clone https://github.com/sondo1307/CodeDream.git C:\codedream\CodeDream
   Mở PowerShell bằng "Run as administrator" rồi chạy:
     Set-ExecutionPolicy -Scope Process Bypass
-    C:\codedream\CodeDream-HocCode\trien-khai\cai-dat-windows.ps1 -Goi C:\duong-dan\codedream-chuyen-may-XXXX.tar.gz
+    C:\codedream\CodeDream\hoc-code\trien-khai\cai-dat-windows.ps1 -Goi C:\duong-dan\codedream-chuyen-may-XXXX.tar.gz
   Chạy lại được nhiều lần (bước nào xong thì bỏ qua). Chỉ thêm -Goi ở lần đầu: lần sau sẽ ghi đè dữ liệu.
+  Tác vụ tự bật chỉ dựng cho CodeDream (3100/8080). Gói có dữ liệu DeepCode thì khoá, dữ liệu, .env.deepcode
+  và CSDL deepcode_qldt cũng được khôi phục (chạy DeepCode: py scripts\codedream.py chay --thuong-hieu deepcode).
 #>
 param(
   [string]$Goi = "",
@@ -18,7 +19,8 @@ param(
 # "Continue": Windows PowerShell 5.1 coi dòng stderr của lệnh ngoài là lỗi; script tự kiểm tra $LASTEXITCODE.
 $ErrorActionPreference = "Continue"
 $HocCode = Split-Path -Parent $PSScriptRoot
-if (-not $Qldt) { $Qldt = Join-Path (Split-Path -Parent $HocCode) "CodeDream-QLDT" }
+# Repo CodeDream: hoc-code\ và qldt\ nằm cạnh nhau trong cùng thư mục gốc.
+if (-not $Qldt) { $Qldt = Join-Path (Split-Path -Parent $HocCode) "qldt" }
 $App = Join-Path $HocCode "src\CodeDream.HocCode"
 $Api = Join-Path $Qldt "src\CodeDream.Api"
 $Docker = "C:\Program Files\Docker\Docker\resources\bin\docker.exe"
@@ -36,7 +38,7 @@ function CaiWinget($id, $them = @()) {
   if ($LASTEXITCODE -ne 0) { throw "Cài $id lỗi (mã $LASTEXITCODE)." }
 }
 
-if (-not (Test-Path $Api)) { throw "Không thấy repo QLĐT ở $Qldt (dùng -Qldt <thư mục>)." }
+if (-not (Test-Path $Api)) { throw "Không thấy QLĐT ở $Qldt (repo phải có thư mục qldt\ cạnh hoc-code\, hoặc dùng -Qldt <thư mục>)." }
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { throw "Cần winget (cài 'App Installer' trong Microsoft Store)." }
 
 Buoc "1. Đọc gói dữ liệu từ máy cũ"
@@ -58,8 +60,6 @@ if (-not $EnvCu.Count -and (Test-Path $EnvHienTai)) {
 # PostgreSQL trên Windows bắt buộc có mật khẩu: máy cũ để trống thì tạo mật khẩu ngẫu nhiên.
 $MatKhauDb = $EnvCu["DB_PASSWORD"]
 if (-not $MatKhauDb) { $MatKhauDb = -join ((48..57) + (65..90) + (97..122) | Get-Random -Count 24 | ForEach-Object { [char]$_ }) }
-$TenDb = if ($EnvCu["DB_NAME"]) { $EnvCu["DB_NAME"] } else { "codedream_qldt" }
-$NguoiDb = if ($EnvCu["DB_USER"]) { $EnvCu["DB_USER"] } else { "postgres" }
 
 Buoc "2. Cài phần mềm (winget)"
 CaiWinget "Git.Git"
@@ -81,27 +81,50 @@ if ($LASTEXITCODE -ne 0) {
 if ($LASTEXITCODE -ne 0) { throw "Build image chấm bài lỗi." }
 & $Docker volume create codedream-cache | Out-Null
 
+# Chép một file .env từ gói (sửa máy chủ CSDL thành máy này) rồi tạo và nạp CSDL từ bản sao lưu .sql.
+# Ghi UTF-8 không BOM (QLĐT đọc .env từng dòng; BOM làm hỏng tên biến đầu tiên).
+function NapDb($envGoi, $envDich, $sql, $tenMacDinh) {
+  $e = @{}
+  Get-Content $envGoi | ForEach-Object { if ($_ -match '^\s*([A-Z_]+)\s*=\s*(.*)$') { $e[$Matches[1]] = $Matches[2].Trim().Trim('"') } }
+  $ten = if ($e["DB_NAME"]) { $e["DB_NAME"] } else { $tenMacDinh }
+  $nguoi = if ($e["DB_USER"]) { $e["DB_USER"] } else { "postgres" }
+  [IO.File]::WriteAllLines($envDich, [string[]]((Get-Content $envGoi) `
+    -replace '^DB_HOST=.*', 'DB_HOST=localhost' -replace '^DB_PORT=.*', 'DB_PORT=5432' -replace '^DB_PASSWORD=.*', "DB_PASSWORD=$MatKhauDb"))
+  $env:PGPASSWORD = $MatKhauDb
+  if ($nguoi -ne "postgres") { & $Psql -h localhost -U postgres -q -c "DO `$`$BEGIN IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname='$nguoi') THEN CREATE ROLE `"$nguoi`" LOGIN PASSWORD '$MatKhauDb'; END IF; END`$`$;" }
+  & $Psql -h localhost -U postgres -q -c "DROP DATABASE IF EXISTS `"$ten`";"
+  & $Psql -h localhost -U postgres -q -c "CREATE DATABASE `"$ten`" OWNER `"$nguoi`";"
+  if (Test-Path $sql) {
+    # Bản sao lưu có thể từ pg_dump mới hơn: vài lệnh SET không có ở bản cũ sẽ báo lỗi, bỏ qua được.
+    & $Psql -h localhost -U postgres -q -d $ten -f $sql 2>&1 | Where-Object { "$_" -notmatch "transaction_timeout" }
+  }
+}
+
 Buoc "4. Khôi phục dữ liệu và cơ sở dữ liệu QLĐT"
 if ($Tam) {
   Copy-Item (Join-Path $Tam "goi\hoc-code\api-keys.json") (Join-Path $App "api-keys.json") -Force
   $DuLieu = Join-Path $Tam "goi\hoc-code\du-lieu"
   if (Test-Path $DuLieu) { Remove-Item (Join-Path $App "du-lieu") -Recurse -Force -ErrorAction SilentlyContinue; Copy-Item $DuLieu (Join-Path $App "du-lieu") -Recurse }
-  # .env của QLĐT: máy chủ cơ sở dữ liệu là chính máy này, mật khẩu theo PostgreSQL vừa cài.
-  # Ghi UTF-8 không BOM (QLĐT đọc .env từng dòng; BOM làm hỏng tên biến đầu tiên).
-  [IO.File]::WriteAllLines($EnvHienTai, [string[]]((Get-Content (Join-Path $Tam "goi\qldt\.env")) `
-    -replace '^DB_HOST=.*', 'DB_HOST=localhost' -replace '^DB_PASSWORD=.*', "DB_PASSWORD=$MatKhauDb"))
-  $env:PGPASSWORD = $MatKhauDb
-  if ($NguoiDb -ne "postgres") { & $Psql -h localhost -U postgres -q -c "DO `$`$BEGIN IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname='$NguoiDb') THEN CREATE ROLE `"$NguoiDb`" LOGIN PASSWORD '$MatKhauDb'; END IF; END`$`$;" }
-  & $Psql -h localhost -U postgres -q -c "DROP DATABASE IF EXISTS `"$TenDb`";"
-  & $Psql -h localhost -U postgres -q -c "CREATE DATABASE `"$TenDb`" OWNER `"$NguoiDb`";"
-  # Bản sao lưu có thể từ pg_dump mới hơn: vài lệnh SET không có ở bản cũ sẽ báo lỗi, bỏ qua được.
-  & $Psql -h localhost -U postgres -q -d $TenDb -f (Join-Path $Tam "goi\qldt\codedream_qldt.sql") 2>&1 | Where-Object { "$_" -notmatch "transaction_timeout" }
+  # .env của QLĐT: máy chủ cơ sở dữ liệu là chính máy này (cổng 5432), mật khẩu theo PostgreSQL vừa cài.
+  NapDb (Join-Path $Tam "goi\qldt\.env") $EnvHienTai (Join-Path $Tam "goi\qldt\codedream_qldt.sql") "codedream_qldt"
+  # DeepCode (nếu gói có).
+  $KeyDc = Join-Path $Tam "goi\hoc-code\api-keys.deepcode.json"
+  if (Test-Path $KeyDc) { Copy-Item $KeyDc (Join-Path $App "api-keys.deepcode.json") -Force }
+  $DuLieuDc = Join-Path $Tam "goi\hoc-code\du-lieu-deepcode"
+  if (Test-Path $DuLieuDc) { Remove-Item (Join-Path $App "du-lieu-deepcode") -Recurse -Force -ErrorAction SilentlyContinue; Copy-Item $DuLieuDc (Join-Path $App "du-lieu-deepcode") -Recurse }
+  $EnvDc = Join-Path $Tam "goi\qldt\.env.deepcode"
+  if (Test-Path $EnvDc) { NapDb $EnvDc (Join-Path $Api ".env.deepcode") (Join-Path $Tam "goi\qldt\deepcode_qldt.sql") "deepcode_qldt" }
   Remove-Item $Tam -Recurse -Force
 } else {
   if (-not (Test-Path (Join-Path $App "api-keys.json"))) { Write-Warning "Chưa có api-keys.json: Robo chạy chế độ thử. Chạy lại với -Goi." }
   if (-not (Test-Path $EnvHienTai)) {
-    [IO.File]::WriteAllLines($EnvHienTai, [string[]]((Get-Content (Join-Path $Api ".env.example")) -replace '^DB_PASSWORD=.*', "DB_PASSWORD=$MatKhauDb"))
-    Write-Warning "Đã tạo $EnvHienTai từ mẫu: sửa JWT_SECRET và ADMIN_PASSWORD."
+    # JWT_SECRET và mật khẩu admin sinh ngẫu nhiên thay cho ô mẫu <...>.
+    $KyTu = (48..57) + (65..90) + (97..122)
+    $Jwt = -join (1..64 | ForEach-Object { [char]($KyTu | Get-Random) })
+    $MkAdmin = -join (1..12 | ForEach-Object { [char]($KyTu | Get-Random) })
+    [IO.File]::WriteAllLines($EnvHienTai, [string[]]((Get-Content (Join-Path $Api ".env.example")) -replace '^DB_PORT=.*', 'DB_PORT=5432' `
+      -replace '^DB_PASSWORD=.*', "DB_PASSWORD=$MatKhauDb" -replace '^JWT_SECRET=.*', "JWT_SECRET=$Jwt" -replace '^ADMIN_PASSWORD=.*', "ADMIN_PASSWORD=$MkAdmin"))
+    Write-Warning "Đã tạo $EnvHienTai từ mẫu. Đăng nhập QLĐT lần đầu: admin / $MkAdmin"
   }
 }
 

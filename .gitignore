@@ -1,0 +1,56 @@
+# Gộp từ hoc-code/.gitignore và qldt/.gitignore (hai file đó vẫn còn, quy tắc giống nhau).
+
+# Env & secrets
+.env
+*.env
+.env.*
+!*.env.example
+!.env.*.example
+# File .env ở gốc repo (PG_PORT, PG_PASSWORD cho compose.yaml), do scripts/codedream.py sinh
+/.env
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.log
+
+# DB dumps / backups
+*.sql.gz
+backups/
+# Gói chuyển máy (hoc-code/trien-khai/dong-goi-tu-mac.sh) chứa mật khẩu và khoá
+codedream-chuyen-may-*.tar.gz
+*.truoc-goi-*
+
+# Log của server khi chạy bằng scripts/codedream.py chay
+/log/
+
+# --- hoc-code ---
+# Kết quả bộ kiểm thử chất lượng
+hoc-code/src/CodeDream.HocCode/KiemThu/ket-qua-*.json
+# API key điền bằng tay
+hoc-code/src/CodeDream.HocCode/api-keys.json
+hoc-code/src/CodeDream.HocCode/api-keys.*.json
+# Câu hỏi gửi thầy cô, bài nộp (dữ liệu thật)
+hoc-code/src/CodeDream.HocCode/du-lieu/
+hoc-code/src/CodeDream.HocCode/du-lieu-deepcode/
+# Log của server khi chạy bằng trien-khai/chay-server.ps1
+hoc-code/trien-khai/log/
+
+# --- qldt ---
+# Nội dung file của kho lưu trữ (LUU_TRU_DIR)
+qldt/**/du-lieu/
+
+# Python (scripts/codedream.py)
+__pycache__/
+*.pyc
+
+# Cấu hình Claude Code riêng từng máy
+.claude/settings.local.json

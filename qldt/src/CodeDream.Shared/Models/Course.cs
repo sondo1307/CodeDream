@@ -39,7 +39,7 @@ public class KhoaHoc : Base
     public List<ModuleKhung>? KhungChuongTrinh { get; set; }
 
     /// <summary>
-    /// Các chương trên web học code (cổng 3100) học sinh của khoá này được học (id chương bên HocCode).
+    /// Các chương trên web học code (HOC_CODE_URL, mặc định cổng 3100) học sinh của khoá này được học (id chương bên HocCode).
     /// null = không giới hạn (mọi chương, kể cả chương thêm sau); danh sách rỗng = chưa mở chương nào.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

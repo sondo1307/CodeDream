@@ -21,24 +21,18 @@ Toàn bộ viết bằng **C# / .NET 10**. Một API + một CSDL dùng chung; w
 
 ## Bắt đầu
 
-```bash
-./scripts/db.sh start                 # khởi động PostgreSQL portable
-cp -n src/CodeDream.Api/.env.example src/CodeDream.Api/.env   # lần đầu
-```
-
-Chạy API từ thư mục của nó để đọc đúng `.env` (tự tạo DB, migrate, seed vai trò & admin), tại http://localhost:8080:
+Chạy từ **thư mục gốc monorepo** (một lệnh cài đủ PostgreSQL, cấu hình, build rồi bật API + web + web học code):
 
 ```bash
-cd src/CodeDream.Api && dotnet run
+./run.sh                          # CodeDream: API :8080, web :3000, học code :3100
+./run.sh --thuong-hieu deepcode   # DeepCode:  API :4080, web :4000, học code :4100
 ```
 
-Chạy web ở terminal khác, tại http://localhost:3000:
-
-```bash
-dotnet run --project src/CodeDream.Web
-```
-
-Đăng nhập: `admin` / `admin123` (đổi mật khẩu sau khi vào).
+Lần chạy đầu script tạo `src/CodeDream.Api/.env` (DeepCode: `.env.deepcode`) từ file mẫu `.env.example` / `.env.deepcode.example`
+và in mật khẩu admin (tài khoản `admin`). API đọc file theo biến `ENV_FILE`, không có thì đọc `.env`
+(ở thư mục đang chạy, rồi cạnh `CodeDream.Api.csproj`); tự tạo DB, migrate, seed khi khởi động.
+Địa chỉ API và web học code của giao diện web nằm ở `src/CodeDream.Web/wwwroot/appsettings.json`
+(DeepCode: `appsettings.DeepCode.json`, bật bằng `ASPNETCORE_ENVIRONMENT=DeepCode`).
 
 ### Dữ liệu mẫu
 
@@ -47,7 +41,7 @@ cd src/CodeDream.Api && dotnet run -- seed         # XÓA sạch dữ liệu ngh
 cd src/CodeDream.Api && dotnet run -- seed --giu   # chỉ thêm, giữ dữ liệu cũ
 ```
 
-Mật khẩu mẫu: admin `admin123`; nhân viên & phụ huynh có tài khoản dùng `123456`.
+Mật khẩu mẫu: nhân viên & phụ huynh có tài khoản dùng `123456`.
 
 ### App di động
 
@@ -95,8 +89,7 @@ Prefix `/api/v1`, yêu cầu `Authorization: Bearer <token>` trừ `/health` và
 Admin · Quản lý/Vận hành · Sale/Tư vấn · Lễ tân/Kế toán · Giáo viên · Phụ huynh · Học sinh.
 Phân quyền theo ma trận SRS mục 7 (`src/CodeDream.Shared/Models/Permission.cs`).
 
-## Cài lại PostgreSQL portable (nếu cần)
+## PostgreSQL
 
-Bộ nhị phân nằm ở `~/.codedream-pg/pgsql`, dữ liệu ở `~/.codedream-pg/data`. Nếu mất, tải lại gói
-`embedded-postgres-binaries-darwin-arm64v8` (zonky), giải nén vào `~/.codedream-pg/pgsql`, rồi
-`initdb -D ~/.codedream-pg/data -U postgres --auth=trust`.
+`./run.sh` tự bật PostgreSQL 16 bằng `compose.yaml` ở gốc monorepo (cổng `PG_PORT`, mặc định 5433) khi `DB_HOST`
+là máy này và `DB_PORT` trùng `PG_PORT`; đặt `DB_HOST`/`DB_PORT` khác trong file `.env` của API để dùng máy chủ PostgreSQL có sẵn.

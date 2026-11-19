@@ -3,7 +3,7 @@
 | Mục | Nội dung |
 | --- | --- |
 | Phiên bản | 1.0 · 18/11/2026 |
-| Áp dụng cho | Mọi thay đổi trong repo `CodeDream-HocCode` (code, nội dung bài, tài liệu) |
+| Áp dụng cho | Mọi thay đổi trong `hoc-code/` của repo `CodeDream` (code, nội dung bài, tài liệu) |
 
 ## 1. Vòng đời một thay đổi
 

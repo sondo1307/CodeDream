@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace CodeDream.Api.Services;
 
 /// <summary>
-/// Ma trận "Quyền học code": khoá học nào được học chương nào trên web học code (repo CodeDream-HocCode, cổng 3100).
+/// Ma trận "Quyền học code": khoá học nào được học chương nào trên web học code (thư mục hoc-code của monorepo).
 /// Danh sách chương lấy từ HocCode (GET /api/tich-hop/qldt/chuong, khoá X-Tich-Hop-Key = TICH_HOP_HOC_CODE_KEY);
 /// địa chỉ web học code đặt ở HOC_CODE_URL (mặc định http://localhost:3100).
 /// </summary>

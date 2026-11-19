@@ -92,9 +92,13 @@ public class AuthState(ApiClient api, ITokenStore tokens)
 
 public static class UiServices
 {
-    /// <summary>Đăng ký các dịch vụ giao diện; apiUrl dạng http://host:port/api/v1/.</summary>
-    public static IServiceCollection AddCodeDreamUi(this IServiceCollection s, string apiUrl)
+    /// <summary>
+    /// Đăng ký các dịch vụ giao diện; apiUrl dạng http://host:port/api/v1/,
+    /// hocCodeUrl là gốc web học code (vd http://localhost:3100) cho các liên kết sang đó.
+    /// </summary>
+    public static IServiceCollection AddCodeDreamUi(this IServiceCollection s, string apiUrl, string hocCodeUrl = CauHinhUi.HocCodeUrlMacDinh)
     {
+        s.AddSingleton(new CauHinhUi(hocCodeUrl));
         s.AddScoped(_ => new HttpClient { BaseAddress = new Uri(apiUrl.TrimEnd('/') + "/") });
         s.AddScoped<ApiClient>();
         s.AddScoped<AuthState>();

@@ -3,8 +3,8 @@
 | Thuật ngữ | Nghĩa |
 | --- | --- |
 | **Robo** | Trợ giảng AI trong trang làm bài. Gợi ý để học sinh tự sửa, không đưa lời giải. |
-| **QLĐT** | Hệ thống quản lý đào tạo của trung tâm (repo `CodeDream-QLDT`). Là nguồn sự thật về tài khoản, vai trò, lớp, học viên. |
-| **Web học code** | Hệ thống của repo này (`CodeDream.HocCode`), cổng 3100. |
+| **QLĐT** | Hệ thống quản lý đào tạo của trung tâm (thư mục `qldt/` của repo CodeDream). Là nguồn sự thật về tài khoản, vai trò, lớp, học viên. |
+| **Web học code** | Hệ thống trong thư mục `hoc-code/` của repo CodeDream (`CodeDream.HocCode`), cổng 3100. |
 | **Web tuyển sinh** | Hệ thống tư vấn tuyển sinh, gọi web học code để chấm bài test đầu vào. |
 | **Học sinh (HS)** | Người học có tài khoản QLĐT vai trò `hoc_sinh`, gắn với một hồ sơ học viên. |
 | **Thầy cô (TC)** | Giáo viên, trợ giảng hoặc quản lý lớp trên QLĐT (`giao_vien`, `tro_giang`, `quan_ly`). |

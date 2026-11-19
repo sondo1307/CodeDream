@@ -3,8 +3,8 @@
 | Mục | Nội dung |
 | --- | --- |
 | Phiên bản | 1.0 · 18/11/2026 |
-| Script | `trien-khai/` |
-| Hướng dẫn cài từng bước | [README gốc](../README.md) mục "Chạy", "Cho học sinh ở xa vào học", "Chuyển máy chủ sang Windows" |
+| Script | `hoc-code/trien-khai/` (máy chủ); `scripts/codedream.py`, `./run.sh` ở thư mục gốc repo (máy làm việc, cả hai thương hiệu) |
+| Hướng dẫn cài từng bước | [README gốc của repo](../../README.md); [README web học code](../README.md) mục "Chạy", "Cho học sinh ở xa vào học", "Chuyển máy chủ sang Windows" |
 
 ## 1. Môi trường
 
@@ -35,8 +35,9 @@ Máy chủ không được ngủ (macOS: `caffeinate -dis`; Windows: không ng�
 | Hệ | Lệnh |
 | --- | --- |
 | Windows 10/11 | PowerShell (Administrator): `trien-khai/cai-dat-windows.ps1 [-Goi <gói chuyển máy>.tar.gz]` |
-| Linux / WSL2 | `trien-khai/cai-dat-linux.sh` |
-| Chuyển từ Mac cũ | Trên Mac: `trien-khai/dong-goi-tu-mac.sh` → chép gói bằng USB (có mật khẩu, khoá) |
+| Linux / WSL2 | `trien-khai/cai-dat-linux.sh [--goi <gói chuyển máy>.tar.gz]` |
+| Máy làm việc / thử (macOS, Linux, Windows) | Ở thư mục gốc repo: `./run.sh [--thuong-hieu deepcode] [--goi <gói>]` |
+| Chuyển từ Mac cũ | Trên Mac: `trien-khai/dong-goi-tu-mac.sh` → chép gói bằng USB (có mật khẩu, khoá; gồm cả DeepCode nếu có) |
 
 Sau khi cài, **bắt buộc** kiểm tra:
 

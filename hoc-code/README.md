@@ -6,6 +6,15 @@ Trang web dạy code cho học sinh, có trợ giảng AI "Robo". Robo gợi ý 
 
 ## Chạy
 
+Thư mục này là `hoc-code/` trong repo **CodeDream** (cùng `qldt/`). Cài và bật cả bộ (PostgreSQL, QLĐT API + web, web học code) bằng một lệnh ở thư mục gốc repo, xem [README gốc](../README.md):
+
+```bash
+./run.sh                          # CodeDream: QLĐT 3000/8080, học code 3100
+./run.sh --thuong-hieu deepcode   # DeepCode:  QLĐT 4000/4080, học code 4100
+```
+
+Chỉ chạy riêng web học code (trong thư mục `hoc-code/`):
+
 ```bash
 dotnet run --project src/CodeDream.HocCode
 ```
@@ -100,31 +109,31 @@ Web học code và QLĐT chạy thẳng trên Windows 10/11 (.NET 10). Code họ
 
 1. **Trên máy Mac cũ:** đóng gói những thứ không có trong git (khoá, dữ liệu bài nộp, `.env` và bản sao lưu cơ sở dữ liệu QLĐT):
    ```bash
-   ./trien-khai/dong-goi-tu-mac.sh
+   ./hoc-code/trien-khai/dong-goi-tu-mac.sh
    ```
+   Gói lấy cả bộ CodeDream và DeepCode (`api-keys*.json`, `du-lieu*`, `qldt/src/CodeDream.Api/.env*`, `pg_dump` từng CSDL; PostgreSQL chạy bằng `compose.yaml` thì sao lưu qua `docker compose exec`). Máy còn bố cục hai repo cũ thì thêm `--cu <thư mục chứa CodeDream-QLDT>`.
    File `.tar.gz` ra ở Desktop chứa mật khẩu và khoá: chép sang máy Windows bằng USB, không gửi qua chat.
-2. **Trên máy Windows:** clone hai repo cạnh nhau, ví dụ vào `C:\codedream`:
+2. **Trên máy Windows:** clone repo CodeDream, ví dụ vào `C:\codedream\CodeDream`:
    ```powershell
-   git clone -b them-667-bai-tien-do-giao-dien https://github.com/sondo1307/CodeDream-HocCode.git
-   git clone -b chuyen-sang-dotnet https://github.com/sondo1307/Kinh-Doanh-CodeDream.git CodeDream-QLDT
+   git clone https://github.com/sondo1307/CodeDream.git C:\codedream\CodeDream
    ```
    Mở PowerShell bằng **Run as administrator** rồi chạy:
    ```powershell
    Set-ExecutionPolicy -Scope Process Bypass
-   C:\codedream\CodeDream-HocCode\trien-khai\cai-dat-windows.ps1 -Goi C:\duong-dan\codedream-chuyen-may-XXXX.tar.gz
+   C:\codedream\CodeDream\hoc-code\trien-khai\cai-dat-windows.ps1 -Goi C:\duong-dan\codedream-chuyen-may-XXXX.tar.gz
    ```
-   Script (`trien-khai/cai-dat-windows.ps1`) làm các việc sau:
+   Script (`hoc-code/trien-khai/cai-dat-windows.ps1`) làm các việc sau:
    - Cài .NET 10, Git, Docker Desktop, PostgreSQL 16 và Tailscale bằng `winget`.
    - Build image chấm bài.
-   - Nạp lại cơ sở dữ liệu.
+   - Nạp lại cơ sở dữ liệu (cả `deepcode_qldt` nếu gói có).
    - Đặt tường lửa: cổng 3100 chỉ mở cho mạng Tailscale, QLĐT 8080 và PostgreSQL 5432 chặn từ ngoài.
-   - Tạo tác vụ **CodeDream server** tự bật web và QLĐT mỗi khi đăng nhập Windows (`trien-khai/chay-server.ps1`, log ở `trien-khai/log`).
+   - Tạo tác vụ **CodeDream server** tự bật web và QLĐT mỗi khi đăng nhập Windows (`hoc-code/trien-khai/chay-server.ps1`, log ở `hoc-code/trien-khai/log`).
 
    Lần đầu Docker Desktop có thể đòi bật WSL2 và khởi động lại máy. Làm theo rồi chạy lại script (không thêm `-Goi` nữa).
 3. **Kiểm tra hộp cách ly:** chạy `$env:CAN_DOCKER='1'; dotnet test --filter HopDocker`, mọi test phải đạt.
 4. **Share máy Windows** cho học sinh trong trang quản trị Tailscale (địa chỉ `100.x` mới), và đặt máy không ngủ khi cắm sạc.
 
-Muốn dùng Linux (hoặc WSL2) thay Windows thì dùng `trien-khai/cai-dat-linux.sh`, các bước tương tự.
+Muốn dùng Linux (hoặc WSL2) thay Windows thì dùng `hoc-code/trien-khai/cai-dat-linux.sh --goi <file>`, các bước tương tự. Tác vụ / dịch vụ tự bật chỉ dựng cho CodeDream; DeepCode bật bằng `./run.sh --thuong-hieu deepcode`.
 
 ## Bài theo chương (lấy từ oj.codedream)
 
@@ -161,28 +170,30 @@ Trang chủ liệt kê bài theo chương dạng bảng: trạng thái (vòng tr
 
 ## Hệ thống DeepCode (cổng 4000 / 4100)
 
-Đây là **nhánh `deepcode`**, kế thừa nhánh chính của CodeDream (xem [ADR-0007](docs/adr/0007-web-deepcode-cung-ma-nguon.md)). Nhánh chính không chứa gì của DeepCode.
+CodeDream và DeepCode dùng **chung mã nguồn trong cùng repo**, chỉ khác cấu hình (xem [ADR-0007](docs/adr/0007-web-deepcode-cung-ma-nguon.md)). Không còn nhánh `deepcode` hay worktree riêng.
 
-| | CodeDream (nhánh chính) | DeepCode (nhánh `deepcode`, worktree riêng) |
+| | CodeDream | DeepCode |
 | --- | --- | --- |
-| QLĐT (web / API) | `CodeDream-QLDT`: 3000 / 8080, CSDL `codedream_qldt` | `DeepCode-QLDT`: 4000 / 4080, CSDL `deepcode_qldt` |
-| Web học code | `CodeDream-HocCode`: 3100 | `DeepCode-HocCode`: 4100 |
+| QLĐT (web / API) | `qldt/`: 3000 / 8080, CSDL `codedream_qldt`, `qldt/src/CodeDream.Api/.env` | `qldt/`: 4000 / 4080, CSDL `deepcode_qldt`, `qldt/src/CodeDream.Api/.env.deepcode` |
+| Web học code | `hoc-code/`: 3100 (`appsettings.json`) | `hoc-code/`: 4100 (`--environment DeepCode` → `appsettings.DeepCode.json`) |
+| Khoá | `src/CodeDream.HocCode/api-keys.json` | `src/CodeDream.HocCode/api-keys.deepcode.json` |
+| Dữ liệu | `src/CodeDream.HocCode/du-lieu/` | `src/CodeDream.HocCode/du-lieu-deepcode/` |
 
-Chạy (hoặc dùng `qldt-api-deepcode`, `qldt-web-deepcode`, `hoc-code-deepcode` trong `.claude/launch.json`):
+Cài và bật cả bộ DeepCode (tạo file cấu hình còn thiếu, đồng bộ khoá tích hợp), ở thư mục gốc repo:
+
+```bash
+./run.sh --thuong-hieu deepcode                       # = python3 scripts/codedream.py chay --thuong-hieu deepcode
+```
+
+Chỉ chạy riêng web học code DeepCode (trong `hoc-code/`):
 
 ```bash
 dotnet run --project src/CodeDream.HocCode --no-launch-profile -- --environment DeepCode
 ```
 
-Nhận bản sửa lỗi và tính năng mới của CodeDream:
+Lệnh cũ `python3 hoc-code/trien-khai/deepcode-may-moi.py [--chay]` vẫn dùng được, nay chỉ gọi `scripts/codedream.py`.
 
-```bash
-git merge them-667-bai-tien-do-giao-dien
-```
-
-(Thay bằng tên nhánh chính hiện tại; làm tương tự trong `DeepCode-QLDT`.)
-
-- **Khoá:** `src/CodeDream.HocCode/api-keys.deepcode.json` (không commit) chứa API key AI và khoá tích hợp. Giá trị khoá tích hợp phải trùng với `TICH_HOP_HOC_CODE_KEY` trong `DeepCode-QLDT/src/CodeDream.Api/.env`.
+- **Khoá:** `src/CodeDream.HocCode/api-keys.deepcode.json` (không commit) chứa API key AI và khoá tích hợp. Giá trị khoá tích hợp phải trùng với `TICH_HOP_HOC_CODE_KEY` trong `qldt/src/CodeDream.Api/.env.deepcode`.
 - **Bài:** 278 bài theo 24 buổi, số bài 1–278. Mỗi buổi có 6 bài Coding của sách và các bài luyện thêm lấy từ kho DCCD.
 - **Nguồn bài:** `NguonBai/deepcode/`.
   - `de-sach.json`: đề bài.
@@ -234,7 +245,7 @@ git merge them-667-bai-tien-do-giao-dien
 
 ## Hỏi thầy cô và liên kết với QLĐT
 
-**Phải đăng nhập mới dùng được web** (mở `localhost:3100` là vào trang đăng nhập; trang và API bài học đều bị chặn khi chưa đăng nhập). Học sinh và thầy cô **đăng nhập bằng tài khoản QLĐT** (hệ thống quản lý đào tạo, repo `CodeDream-QLDT`). Web học code hỏi QLĐT để kiểm tra mật khẩu, rồi giữ phiên đăng nhập riêng (cookie).
+**Phải đăng nhập mới dùng được web** (mở `localhost:3100` là vào trang đăng nhập; trang và API bài học đều bị chặn khi chưa đăng nhập). Học sinh và thầy cô **đăng nhập bằng tài khoản QLĐT** (hệ thống quản lý đào tạo, thư mục `qldt/` của repo). Web học code hỏi QLĐT để kiểm tra mật khẩu, rồi giữ phiên đăng nhập riêng (cookie).
 
 | Ai | Làm được gì | Trang |
 | --- | --- | --- |
@@ -248,10 +259,10 @@ Câu hỏi mới được gửi vào **chuông thông báo của QLĐT** cho gi�
 
 ### Cài đặt liên kết
 
-1. **QLĐT:** đặt biến môi trường `TICH_HOP_HOC_CODE_KEY` (hoặc dòng đó trong file `.env` ở thư mục gốc repo QLĐT). Không đặt thì nhóm API tích hợp tắt.
+1. **QLĐT:** đặt biến môi trường `TICH_HOP_HOC_CODE_KEY` (hoặc dòng đó trong file `qldt/src/CodeDream.Api/.env`; DeepCode: `.env.deepcode`). Không đặt thì nhóm API tích hợp tắt.
 2. **Web học code:** điền cùng giá trị vào ô `Qldt.KhoaTichHop` trong `src/CodeDream.HocCode/api-keys.json`.
 3. Địa chỉ hai bên ở mục `LienKetQldt` của `appsettings.json` (mặc định API QLĐT `http://localhost:8080/api/v1`, web QLĐT `http://localhost:3000`). Link menu bên QLĐT nằm ở `LinkHocCode` trong `src/CodeDream.Ui/Layout/AppLayout.razor`.
-4. Chạy QLĐT API (cổng 8080), web QLĐT (cổng 3000, cho nút "Về QLĐT") và web học code (cổng 3100). Trong `.claude/launch.json` có sẵn `qldt-api`, `qldt-web`, `hoc-code`. Nút "Về QLĐT" kiểm tra trước, QLĐT chưa chạy thì báo rõ.
+4. Chạy QLĐT API (cổng 8080), web QLĐT (cổng 3000, cho nút "Về QLĐT") và web học code (cổng 3100). Cách nhanh nhất: `./run.sh` ở thư mục gốc repo (tự tạo khoá tích hợp và điền vào cả hai bên); `.claude/launch.json` ở thư mục gốc cũng có sẵn từng server. Nút "Về QLĐT" kiểm tra trước, QLĐT chưa chạy thì báo rõ.
 
 API tích hợp bên QLĐT (`src/CodeDream.Api/Endpoints/TichHopHocCodeEndpoints.cs`, đều cần header `X-Tich-Hop-Key`):
 

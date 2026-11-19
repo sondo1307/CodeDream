@@ -1,6 +1,6 @@
 namespace CodeDream.Shared.Dtos;
 
-/// <summary>Một chương trên web học code (cổng 3100), lấy từ GET /api/tich-hop/qldt/chuong bên HocCode.</summary>
+/// <summary>Một chương trên web học code (HOC_CODE_URL, mặc định cổng 3100), lấy từ GET /api/tich-hop/qldt/chuong bên HocCode.</summary>
 public class ChuongHocCode
 {
     public string Id { get; set; } = "";

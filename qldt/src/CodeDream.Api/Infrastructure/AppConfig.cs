@@ -31,7 +31,7 @@ public class AppConfig
     /// <summary>Đọc file .env (nếu có) rồi trả về cấu hình. Production dùng biến môi trường thật.</summary>
     public static AppConfig Load()
     {
-        NapEnvFile(".env");
+        if (TimEnvFile() is { } envFile) NapEnvFile(envFile);
         var cfg = new AppConfig
         {
             AppEnv = Env("APP_ENV", "development"),
@@ -49,6 +49,9 @@ public class AppConfig
             LuuTruDir = Path.GetFullPath(Env("LUU_TRU_DIR", Path.Combine("du-lieu", "luu-tru"))),
             LuuTruToiDaByte = (long.TryParse(Environment.GetEnvironmentVariable("LUU_TRU_TOI_DA_MB"), out var mb) && mb > 0 ? mb : 1024) * 1024 * 1024,
         };
+        // File .env chép thẳng từ .env.example còn ô mẫu dạng <...>: chuỗi đó công khai trên git, không dùng làm khoá.
+        if (cfg.JwtSecret.StartsWith('<') && cfg.JwtSecret.EndsWith('>'))
+            throw new InvalidOperationException("JWT_SECRET còn là ô mẫu <...>: điền chuỗi ngẫu nhiên (vd openssl rand -hex 32)");
         if (cfg.IsProduction && cfg.JwtSecret == SecretMacDinh)
             throw new InvalidOperationException("Phải đặt JWT_SECRET riêng khi chạy production");
         return cfg;
@@ -65,9 +68,37 @@ public class AppConfig
         return string.IsNullOrEmpty(v) ? fallback : v;
     }
 
+    /// <summary>
+    /// Chọn file .env để nạp, theo thứ tự:
+    /// 1) biến ENV_FILE (đường dẫn tuyệt đối hoặc tương đối với thư mục đang chạy), vd .env.deepcode cho DeepCode;
+    /// 2) .env ở thư mục đang chạy;
+    /// 3) .env cạnh CodeDream.Api.csproj (dò ngược từ thư mục chứa file chạy lên), để chạy từ thư mục gốc repo vẫn đúng.
+    /// </summary>
+    private static string? TimEnvFile()
+    {
+        var chiDinh = Environment.GetEnvironmentVariable("ENV_FILE");
+        if (!string.IsNullOrWhiteSpace(chiDinh))
+        {
+            var duongDan = Path.GetFullPath(chiDinh);
+            if (!File.Exists(duongDan))
+                throw new FileNotFoundException($"Không thấy file cấu hình ENV_FILE: {duongDan}", duongDan);
+            return duongDan;
+        }
+
+        var taiCho = Path.GetFullPath(".env");
+        if (File.Exists(taiCho)) return taiCho;
+
+        for (var thuMuc = new DirectoryInfo(AppContext.BaseDirectory); thuMuc is not null; thuMuc = thuMuc.Parent)
+        {
+            if (!File.Exists(Path.Combine(thuMuc.FullName, "CodeDream.Api.csproj"))) continue;
+            var canhProject = Path.Combine(thuMuc.FullName, ".env");
+            return File.Exists(canhProject) ? canhProject : null;
+        }
+        return null;
+    }
+
     private static void NapEnvFile(string path)
     {
-        if (!File.Exists(path)) return;
         foreach (var raw in File.ReadAllLines(path))
         {
             var line = raw.Trim();

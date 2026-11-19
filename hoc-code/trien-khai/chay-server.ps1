@@ -1,13 +1,14 @@
 ﻿<#
   Bật QLĐT (cổng 8080) và web học code (cổng 3100) chạy nền trên Windows. Tác vụ "CodeDream server"
   (do cai-dat-windows.ps1 tạo) tự chạy script này khi đăng nhập Windows. Chạy tay để khởi động lại:
-    powershell -ExecutionPolicy Bypass -File C:\codedream\CodeDream-HocCode\trien-khai\chay-server.ps1
-  Log: trien-khai\log\*.log
+    powershell -ExecutionPolicy Bypass -File C:\codedream\CodeDream\hoc-code\trien-khai\chay-server.ps1
+  Log: hoc-code\trien-khai\log\*.log
 #>
 param([string]$Qldt = "")
 $ErrorActionPreference = "Continue"
 $HocCode = Split-Path -Parent $PSScriptRoot
-if (-not $Qldt) { $Qldt = Join-Path (Split-Path -Parent $HocCode) "CodeDream-QLDT" }
+# Repo CodeDream: hoc-code\ và qldt\ nằm cạnh nhau trong cùng thư mục gốc.
+if (-not $Qldt) { $Qldt = Join-Path (Split-Path -Parent $HocCode) "qldt" }
 $App = Join-Path $HocCode "src\CodeDream.HocCode"
 $Api = Join-Path $Qldt "src\CodeDream.Api"
 $Docker = "C:\Program Files\Docker\Docker\resources\bin\docker.exe"

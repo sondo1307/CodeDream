@@ -24,7 +24,7 @@ public static class KhoaHocEndpoints
             Api.Created(await svc.Tao(await c.BodyHopLe<TaoKhoaHocInput>())))
             .Can(Modules.LopLich, Actions.Create);
 
-        // Ma trận "Quyền học code": chương web học code (cổng 3100) × khoá học.
+        // Ma trận "Quyền học code": chương web học code (HOC_CODE_URL, mặc định cổng 3100) × khoá học.
         kh.MapGet("/muc-hoc-code", async (HttpContext c, MucHocCodeService svc) =>
             Api.Ok(await svc.Lay(c.RequestAborted)))
             .Can(Modules.LopLich, Actions.View);

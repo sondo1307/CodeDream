@@ -1,6 +1,6 @@
 # ADR-0007: DeepCode là nhánh `deepcode` kế thừa CodeDream
 
-- **Trạng thái:** Đã chấp nhận
+- **Trạng thái:** Bị thay thế bởi [ADR-0008](0008-mot-repo-thuong-hieu-bang-cau-hinh.md) (một repo, thương hiệu bằng cấu hình)
 - **Ngày:** 2026-11-19
 
 ## Bối cảnh

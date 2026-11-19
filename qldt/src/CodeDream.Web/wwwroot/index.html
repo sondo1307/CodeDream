@@ -39,7 +39,24 @@
         Đã xảy ra lỗi không mong muốn.
         <a href="." class="reload">Tải lại</a>
     </div>
-    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js" autostart="false"></script>
+    <script>
+        // Chọn thương hiệu bằng cấu hình: .NET 10 ghi cố định môi trường (Development) vào dotnet.js lúc build, nên
+        // ASPNETCORE_ENVIRONMENT của máy chủ dev không tự tới trình duyệt. Máy chủ dev vẫn gửi header Blazor-Environment
+        // ở đường dẫn _framework/blazor.boot.json: đọc header đó rồi bật Blazor với môi trường ấy, để nạp
+        // wwwroot/appsettings.<môi trường>.json (DeepCode: appsettings.DeepCode.json, API cổng 4080).
+        // Không có header (bản publish, máy chủ khác) thì giữ môi trường lúc build.
+        (function () {
+            var daBat = false;
+            function bat(moiTruong) {
+                if (daBat) return;
+                daBat = true;
+                Blazor.start(moiTruong ? { environment: moiTruong } : {});
+            }
+            fetch('_framework/blazor.boot.json', { method: 'HEAD', cache: 'no-store' })
+                .then(function (r) { bat(r.headers.get('Blazor-Environment')); }, function () { bat(); });
+        })();
+    </script>
 </body>
 
 </html>
