@@ -168,6 +168,31 @@ Trang chủ liệt kê bài theo chương dạng bảng: trạng thái (vòng tr
 | QLĐT (web / API) | `CodeDream-QLDT`: 3000 / 8080, CSDL `codedream_qldt` | `DeepCode-QLDT`: 4000 / 4080, CSDL `deepcode_qldt` |
 | Web học code | `CodeDream-HocCode`: 3100 | `DeepCode-HocCode`: 4100 |
 
+### Cài DeepCode trên máy mới
+
+Cần sẵn: .NET 10 SDK, PostgreSQL đang chạy (cổng 5432), Python 3, git.
+
+1. Clone hai repo, nhánh `deepcode`, đặt **cạnh nhau** trong cùng một thư mục:
+
+   ```bash
+   git clone -b deepcode https://github.com/sondo1307/CodeDream-HocCode.git DeepCode-HocCode
+   git clone -b deepcode https://github.com/sondo1307/Kinh-Doanh-CodeDream.git DeepCode-QLDT
+   ```
+
+2. Chạy script cài đặt. Script kiểm tra máy, hỏi mật khẩu PostgreSQL và mật khẩu admin QLĐT, rồi tạo hai file không nằm trong git:
+   - `DeepCode-QLDT/src/CodeDream.Api/.env`, tạo từ `.env.deepcode.example`. JWT secret và khoá tích hợp được sinh ngẫu nhiên.
+   - `DeepCode-HocCode/src/CodeDream.HocCode/api-keys.deepcode.json`, với khoá tích hợp trùng với `.env`. Script cũng hỏi API key Gemini, có thể bỏ qua.
+
+   ```bash
+   python3 DeepCode-HocCode/trien-khai/deepcode-may-moi.py --chay
+   ```
+
+   Có `--chay` thì cài xong bật luôn cả 3 server (API trước, rồi web QLĐT và web học code). Ctrl+C để tắt hết. Không có `--chay` thì script in lệnh để bật từng server ở terminal riêng. Trên Windows dùng `py` thay cho `python3`. Chạy lại script lúc nào cũng được: file đã có thì giữ nguyên, script chỉ báo chỗ sai và đồng bộ khoá tích hợp.
+
+3. Mở <http://localhost:4000> để vào QLĐT, đăng nhập `admin` với mật khẩu vừa đặt. Tạo khoá học, lớp, học viên, rồi vào <http://localhost:4100> để học code.
+
+CSDL `deepcode_qldt` của máy mới bắt đầu **trống**: API tự tạo bảng và tài khoản admin ở lần chạy đầu. Lớp, học viên và tiến độ làm bài (`src/CodeDream.HocCode/du-lieu-deepcode/`) của máy khác không đi theo git.
+
 Chạy (hoặc dùng `qldt-api-deepcode`, `qldt-web-deepcode`, `hoc-code-deepcode` trong `.claude/launch.json`):
 
 ```bash
