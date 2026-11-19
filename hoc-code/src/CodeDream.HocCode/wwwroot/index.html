@@ -57,7 +57,14 @@
     $("nut-thanh-ben").onclick = () => document.body.classList.toggle(hep() ? "mo-thanh-ben" : "thu-thanh-ben");
     $("man-che").onclick = () => document.body.classList.remove("mo-thanh-ben");
 
-    const [ds, dsChuong, tienDo] = await Promise.all([layJson("/api/bai-hoc"), layJson("/api/chuong"), layJson("/api/tien-do").catch(() => ({}))]);
+    let ds, dsChuong, tienDo;
+    try {
+      [ds, dsChuong, tienDo] = await Promise.all([layJson("/api/bai-hoc"), layJson("/api/chuong"), layJson("/api/tien-do").catch(() => ({}))]);
+    } catch (e) {
+      // vd. 503 khi máy chủ quản lý đang bận: báo rõ và dừng, không vẽ trang trống như "chưa có bài".
+      $("ds-bai").innerHTML = `<div class="khung" style="padding:28px 24px; text-align:center"><p style="margin:0">${escapeHtml(e.message)}</p></div>`;
+      await new Promise(() => { });
+    }
     const tt = id => tienDo[id]?.trangThai ?? "chua";   // dung | sai | chua
     const dem = (dsB, t) => dsB.filter(b => tt(b.id) === t).length;
     const baiCua = c => ds.filter(b => b.chuong === c.id);
@@ -111,6 +118,10 @@
         ${bang(bc)}</details>`; }).join("") + `</div></section>`;
       }).join("") +
       `<p class="trong khong-thay" id="khong-thay" hidden>Không có bài nào khớp.</p>`;
+    // Học viên chưa vào lớp nào (hoặc khoá chưa mở nhóm bài nào): chưa có bài tập để làm.
+    if (!ds.length) $("ds-bai").innerHTML = `<div class="khung" style="padding:28px 24px; text-align:center">
+      <p style="margin:0 0 6px; font-weight:600">Em chưa có bài tập nào.</p>
+      <p class="trong" style="margin:0">Khi em được thêm vào lớp học, bài tập của lớp sẽ hiện ở đây. Em hỏi thầy cô nhé.</p></div>`;
 
     // ---------- Menu thanh bên: nhóm Toán và Python / Newbie / Basic / Đề thi, mỗi chương kèm số bài đã xong ----------
     const tenNgan = ten => ten.replace(/^(Newbie|Basic|SQL) · Chương /, "").replace(/^Toán và Python · Phần (A|B) · Chương (\d+)\. /, "$1$2. ").replace(/^Toán và Python · /, "");
@@ -145,9 +156,9 @@
         d.hidden = !n; d.open = dangLoc ? n > 0 : i === 0;
       });
       document.querySelectorAll("section.nhom-ds").forEach(g => g.hidden = !g.querySelector("details.chuong:not([hidden])"));
-      $("khong-thay").hidden = con > 0;
+      if ($("khong-thay")) $("khong-thay").hidden = con > 0;
     };
-    $("loc-tt").onclick = e => {
+    if ($("loc-tt")) $("loc-tt").onclick = e => {
       const k = e.target.closest("[data-loc]")?.dataset.loc; if (!k) return;
       locTT = k;
       document.querySelectorAll("#loc-tt button").forEach(b => b.classList.toggle("chon", b.dataset.loc === k));

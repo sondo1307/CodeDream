@@ -6,7 +6,7 @@ namespace CodeDream.HocCode.LienKet;
 
 /// <summary>
 /// Chương nào học sinh được học: QLĐT đặt theo khoá học (tab "Quyền học code" ở trang Khoá học),
-/// trả về trong /tich-hop/hoc-code/hoc-sinh/{id} ô muc_hoc_code.
+/// trả về trong /tich-hop/hoc-code/hoc-sinh/{id} ô muc_hoc_code. Học viên chưa vào lớp nào: rỗng (trừ phần mở thêm riêng).
 /// Mỗi mục là tên nhóm ("Newbie", "Toán và Python"…: mở mọi chương của nhóm, kể cả chương thêm sau) hoặc id một chương.
 /// Thầy cô, quản trị và người chưa đăng nhập không bị giới hạn.
 /// </summary>
@@ -32,14 +32,24 @@ public sealed class QuyenMuc(IQldtClient qldt, TimeProvider clock, ILogger<Quyen
             _nho[nd.UserId] = (bayGio, muc);
             return muc;
         }
+        catch (QldtException e) when (e.Status == 404)
+        {
+            // QLĐT trả lời rõ: tài khoản chưa gắn hồ sơ học viên → chưa có lớp nào → không mở bài nào.
+            var rong = new HashSet<string>(StringComparer.Ordinal);
+            _nho[nd.UserId] = (bayGio, rong);
+            return rong;
+        }
         catch (Exception e) when (e is QldtException or HttpRequestException || (e is TaskCanceledException && !ct.IsCancellationRequested))
         {
-            // QLĐT lỗi: dùng kết quả lần trước, chưa có thì cho học hết (không chặn học sinh vì QLĐT tắt).
-            // Ghi lại để 60 giây tới không hỏi lại QLĐT ở mỗi request.
+            // QLĐT lỗi / chậm: không phải bằng chứng "chưa có lớp". Dùng kết quả lần trước; chưa có thì báo chưa tải được
+            // (không mở hết bài, cũng không khoá nhầm học sinh đang có lớp) và không ghi nhớ để lần sau hỏi lại ngay.
             log.LogWarning("Không lấy được quyền học code của {UserId} từ QLĐT: {Loi}", nd.UserId, e.Message);
-            var muc = coNho ? cu.Muc : null;
-            _nho[nd.UserId] = (bayGio, muc);
-            return muc;
+            if (coNho)
+            {
+                _nho[nd.UserId] = (bayGio, cu.Muc);
+                return cu.Muc;
+            }
+            throw new ChuaTaiDuocQuyenException();
         }
     }
 
@@ -61,6 +71,10 @@ public sealed class QuyenMuc(IQldtClient qldt, TimeProvider clock, ILogger<Quyen
     public async Task<bool> DuocHocBaiAsync(NguoiDungHienTai? nd, BaiHocStore s, string? baiId, CancellationToken ct = default) =>
         baiId is null || s.Lay(baiId) is not { } b || DuocHoc(await MucDuocHocAsync(nd, ct), b.Chuong);
 }
+
+/// <summary>QLĐT đang lỗi và chưa có kết quả cũ: chưa biết học sinh học lớp nào. Máy chủ trả 503 với <see cref="Exception.Message"/>.</summary>
+public sealed class ChuaTaiDuocQuyenException()
+    : Exception("Chưa tải được bài tập của lớp em (máy chủ quản lý đang bận). Em tải lại trang sau ít phút nhé.");
 
 /// <summary>Chương gửi sang QLĐT để dựng ma trận khoá học × chương.</summary>
 public sealed record ChuongChoQldt(string Id, string Ten, string TenDayDu, string Nhom, int ThuTu, int SoBai);

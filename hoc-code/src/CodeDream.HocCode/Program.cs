@@ -130,6 +130,17 @@ app.Use(async (ctx, next) =>
     await next(); // css/js/worker của trang: không chứa dữ liệu bài học
 });
 
+// Chưa biết học sinh học lớp nào (QLĐT lỗi, chưa có kết quả cũ): mọi API cần quyền bài trả 503 với lời nhắn rõ ràng.
+app.Use(async (ctx, next) =>
+{
+    try { await next(); }
+    catch (CodeDream.HocCode.LienKet.ChuaTaiDuocQuyenException e) when (!ctx.Response.HasStarted)
+    {
+        ctx.Response.StatusCode = 503;
+        await ctx.Response.WriteAsJsonAsync(new { loi = e.Message });
+    }
+});
+
 app.UseDefaultFiles();
 app.UseStaticFiles(new StaticFileOptions
 {
