@@ -2,9 +2,11 @@
   Bật QLĐT (cổng 8080) và web học code (cổng 3100) chạy nền trên Windows. Tác vụ "CodeDream server"
   (do cai-dat-windows.ps1 tạo) tự chạy script này khi đăng nhập Windows. Chạy tay để khởi động lại:
     powershell -ExecutionPolicy Bypass -File C:\codedream\CodeDream\hoc-code\trien-khai\chay-server.ps1
+  Thêm -Funnel để web nhận học sinh qua Tailscale Funnel (cai-dat-windows.ps1 -Funnel tự thêm vào tác vụ).
+  Thêm -Cloudflare để bật cả Cloudflare Tunnel (cấu hình %USERPROFILE%\.cloudflared\config.yml do cai-dat-windows.ps1 -Cloudflare tạo).
   Log: hoc-code\trien-khai\log\*.log
 #>
-param([string]$Qldt = "")
+param([string]$Qldt = "", [switch]$Funnel, [switch]$Cloudflare)
 $ErrorActionPreference = "Continue"
 $HocCode = Split-Path -Parent $PSScriptRoot
 # Repo CodeDream: hoc-code\ và qldt\ nằm cạnh nhau trong cùng thư mục gốc.
@@ -38,5 +40,20 @@ function Bat($thuMuc, $dll, $ten) {
 }
 Bat $Api "bin\Release\net10.0\CodeDream.Api.dll" "qldt"
 Start-Sleep 5
+# Không có -Funnel thì web tự chặn yêu cầu qua Funnel (appsettings.json: TruyCap:ChoFunnel = false).
+$env:TruyCap__ChoFunnel = if ($Funnel) { "true" } else { "false" }
+$env:TruyCap__ChoCloudflare = if ($Cloudflare) { "true" } else { "false" }
 Bat $App "bin\Release\net10.0\CodeDream.HocCode.dll" "hoc-code"
 Write-Host "Đã bật QLĐT (8080) và web học code (3100). Log: $Log"
+
+# Cloudflare Tunnel: tên miền của trung tâm -> web học code (cổng 3100). Tắt bản cũ rồi bật lại.
+if ($Cloudflare) {
+  $Cf = (Get-Command cloudflared -ErrorAction SilentlyContinue).Source
+  if (-not $Cf) { $Cf = @("C:\Program Files (x86)\cloudflared\cloudflared.exe", "C:\Program Files\cloudflared\cloudflared.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1 }
+  if (-not $Cf) { Write-Warning "Không thấy cloudflared. Chạy cai-dat-windows.ps1 -Cloudflare."; exit 1 }
+  Get-Process cloudflared -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+  $CauHinh = Join-Path $env:USERPROFILE ".cloudflared\config.yml"
+  Start-Process $Cf -ArgumentList "tunnel --no-autoupdate --config `"$CauHinh`" run" -WindowStyle Hidden `
+    -RedirectStandardOutput (Join-Path $Log "cloudflared.log") -RedirectStandardError (Join-Path $Log "cloudflared-loi.log")
+  Write-Host "Đã bật Cloudflare Tunnel ($CauHinh)."
+}

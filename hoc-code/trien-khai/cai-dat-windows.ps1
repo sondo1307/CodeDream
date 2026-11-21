@@ -8,13 +8,19 @@
   Mở PowerShell bằng "Run as administrator" rồi chạy:
     Set-ExecutionPolicy -Scope Process Bypass
     C:\codedream\CodeDream\hoc-code\trien-khai\cai-dat-windows.ps1 -Goi C:\duong-dan\codedream-chuyen-may-XXXX.tar.gz
+  Thêm -Cloudflare để dùng lại Cloudflare Tunnel của máy cũ (khoá tunnel nằm trong gói -Goi, xem dong-goi-tu-mac.sh):
+  web học code chạy ở tên miền của trung tâm (vd. https://hoccode.uk), nhanh hơn Funnel. Nhớ tắt tunnel ở máy cũ trước.
+  Thêm -Funnel để mở web học code ra Internet qua Tailscale Funnel (https://<máy>.<tailnet>.ts.net): học sinh chỉ cần
+  trình duyệt, không cài Tailscale, không cần email. Không có -Funnel thì chỉ máy trong mạng Tailscale vào được.
   Chạy lại được nhiều lần (bước nào xong thì bỏ qua). Chỉ thêm -Goi ở lần đầu: lần sau sẽ ghi đè dữ liệu.
   Tác vụ tự bật chỉ dựng cho CodeDream (3100/8080). Gói có dữ liệu DeepCode thì khoá, dữ liệu, .env.deepcode
   và CSDL deepcode_qldt cũng được khôi phục (chạy DeepCode: py scripts\codedream.py chay --thuong-hieu deepcode).
 #>
 param(
   [string]$Goi = "",
-  [string]$Qldt = ""
+  [string]$Qldt = "",
+  [switch]$Funnel,
+  [switch]$Cloudflare
 )
 # "Continue": Windows PowerShell 5.1 coi dòng stderr của lệnh ngoài là lỗi; script tự kiểm tra $LASTEXITCODE.
 $ErrorActionPreference = "Continue"
@@ -27,6 +33,8 @@ $Docker = "C:\Program Files\Docker\Docker\resources\bin\docker.exe"
 $DockerApp = "C:\Program Files\Docker\Docker\Docker Desktop.exe"
 $Psql = "C:\Program Files\PostgreSQL\16\bin\psql.exe"
 $Tailscale = "C:\Program Files\Tailscale\tailscale.exe"
+# Khoá và cấu hình Cloudflare Tunnel: thư mục mặc định của cloudflared cho người dùng này (tác vụ tự bật chạy bằng người dùng này).
+$CfDir = Join-Path $env:USERPROFILE ".cloudflared"
 
 function Buoc($t) { Write-Host "`n=== $t ===" -ForegroundColor Cyan }
 function LamMoiPath { $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User") }
@@ -66,6 +74,7 @@ CaiWinget "Git.Git"
 CaiWinget "Microsoft.DotNet.SDK.10"
 CaiWinget "Docker.DockerDesktop"
 CaiWinget "Tailscale.Tailscale"
+if ($Cloudflare) { CaiWinget "Cloudflare.cloudflared" }
 CaiWinget "PostgreSQL.PostgreSQL.16" @("--override", "--mode unattended --unattendedmodeui none --superpassword `"$MatKhauDb`" --serverport 5432")
 LamMoiPath
 
@@ -107,6 +116,9 @@ if ($Tam) {
   if (Test-Path $DuLieu) { Remove-Item (Join-Path $App "du-lieu") -Recurse -Force -ErrorAction SilentlyContinue; Copy-Item $DuLieu (Join-Path $App "du-lieu") -Recurse }
   # .env của QLĐT: máy chủ cơ sở dữ liệu là chính máy này (cổng 5432), mật khẩu theo PostgreSQL vừa cài.
   NapDb (Join-Path $Tam "goi\qldt\.env") $EnvHienTai (Join-Path $Tam "goi\qldt\codedream_qldt.sql") "codedream_qldt"
+  # Khoá Cloudflare Tunnel (nếu gói có): cert.pem, <tunnel>.json, tunnel.env (TUNNEL_ID, TEN_MIEN).
+  $CfGoi = Join-Path $Tam "goi\cloudflared"
+  if (Test-Path $CfGoi) { New-Item -ItemType Directory -Force $CfDir | Out-Null; Copy-Item (Join-Path $CfGoi "*") $CfDir -Force }
   # DeepCode (nếu gói có).
   $KeyDc = Join-Path $Tam "goi\hoc-code\api-keys.deepcode.json"
   if (Test-Path $KeyDc) { Copy-Item $KeyDc (Join-Path $App "api-keys.deepcode.json") -Force }
@@ -143,7 +155,7 @@ New-NetFirewallRule -DisplayName "CodeDream chan PostgreSQL tu ngoai" -Direction
 
 Buoc "7. Tự bật server khi đăng nhập Windows"
 $Chay = Join-Path $PSScriptRoot "chay-server.ps1"
-$HanhDong = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$Chay`" -Qldt `"$Qldt`""
+$HanhDong = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$Chay`" -Qldt `"$Qldt`"$(if ($Funnel) { ' -Funnel' })$(if ($Cloudflare) { ' -Cloudflare' })"
 $KhiNao = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
 $CaiDat = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName "CodeDream server" -Action $HanhDong -Trigger $KhiNao -Settings $CaiDat -Force | Out-Null
@@ -156,6 +168,33 @@ if ($LASTEXITCODE -ne 0) {
   & $Tailscale up
 }
 $IpTs = (& $Tailscale ip -4 | Select-Object -First 1)
+$DiaChi = "http://${IpTs}:3100"
+if ($Funnel) {
+  Write-Host "→ Bật Funnel. Nếu hiện đường link 'Funnel is not enabled', mở link bằng tài khoản admin Tailscale, bấm đồng ý; script tự chạy tiếp."
+  & $Tailscale funnel --bg 3100
+  if ($LASTEXITCODE -ne 0) { throw "Bật Funnel lỗi (mã $LASTEXITCODE)." }
+  $DiaChiFunnel = "https://" + ((& $Tailscale status --json | Out-String | ConvertFrom-Json).Self.DNSName.TrimEnd('.'))
+  $DiaChi = $DiaChiFunnel
+} else {
+  # Lần trước có bật Funnel thì tắt đi (web cũng tự chặn Funnel khi không có -Funnel).
+  & $Tailscale funnel reset *> $null
+}
+
+if ($Cloudflare) {
+  Buoc "8b. Cloudflare Tunnel"
+  $TunnelEnv = Join-Path $CfDir "tunnel.env"
+  if (-not (Test-Path $TunnelEnv)) { throw "Không thấy $TunnelEnv. Chạy lại với -Goi <gói từ máy cũ có Cloudflare Tunnel> (xem README, mục Cloudflare Tunnel)." }
+  $Tn = @{}
+  Get-Content $TunnelEnv | ForEach-Object { if ($_ -match '^\s*([A-Z_]+)=(.*)$') { $Tn[$Matches[1]] = $Matches[2].Trim() } }
+  $TunnelId = $Tn["TUNNEL_ID"]; $TenMien = $Tn["TEN_MIEN"]
+  $KhoaTunnel = Join-Path $CfDir "$TunnelId.json"
+  if (-not (Test-Path $KhoaTunnel)) { throw "Thiếu file khoá tunnel $KhoaTunnel." }
+  # config.yml: tên miền -> web học code trên máy này. Ghi UTF-8 không BOM.
+  [IO.File]::WriteAllLines((Join-Path $CfDir "config.yml"), [string[]]@(
+    "tunnel: $TunnelId", "credentials-file: $KhoaTunnel", "ingress:",
+    "  - hostname: $TenMien", "    service: http://127.0.0.1:3100", "  - service: http_status:404"))
+  Write-Host "✓ Tunnel $TunnelId -> https://$TenMien (cloudflared tự bật cùng server, log trong trien-khai\log)"
+}
 
 Buoc "9. Bật server và kiểm tra"
 # Bật qua tác vụ (quyền thường, như khi đăng nhập), không bật thẳng trong cửa sổ admin:
@@ -168,11 +207,22 @@ Start-ScheduledTask -TaskName "CodeDream server"
 Start-Sleep 20
 try { $r = Invoke-WebRequest "http://${IpTs}:3100/dang-nhap.html" -UseBasicParsing -TimeoutSec 15; Write-Host "Web qua Tailscale: HTTP $($r.StatusCode)" }
 catch { Write-Warning "Chưa vào được web qua Tailscale: $_  (xem log trong $HocCode\trien-khai\log)" }
+if ($Cloudflare) {
+  $DiaChi = "https://$TenMien"
+  try { $r = Invoke-WebRequest "$DiaChi/dang-nhap.html" -UseBasicParsing -TimeoutSec 30; Write-Host "Web qua Cloudflare Tunnel: HTTP $($r.StatusCode)" }
+  catch { Write-Warning "Chưa vào được $DiaChi : $_  (tunnel mới nối cần 1-2 phút; xem trien-khai\log\cloudflared-loi.log)" }
+}
+if ($Funnel) {
+  try { $r = Invoke-WebRequest "$DiaChiFunnel/dang-nhap.html" -UseBasicParsing -TimeoutSec 30; Write-Host "Web qua Funnel (Internet): HTTP $($r.StatusCode)" }
+  catch { Write-Warning "Chưa vào được qua Funnel: $_  (đợi 1-2 phút rồi thử lại $DiaChiFunnel)" }
+}
 
 Write-Host ""
 Write-Host "Kiểm tra hộp cách ly Docker (đọc trộm file, mạng, fork bomb, ngốn RAM phải bị chặn):"
 Write-Host "  cd $HocCode; `$env:CAN_DOCKER='1'; dotnet test --filter HopDocker"
 Write-Host ""
-Write-Host "✅ Xong. Địa chỉ cho học sinh: http://${IpTs}:3100" -ForegroundColor Green
-Write-Host "   Nhớ Share máy này cho học sinh trong login.tailscale.com/admin/machines."
+Write-Host "✅ Xong. Địa chỉ cho học sinh: $DiaChi" -ForegroundColor Green
+if ($Cloudflare -and $Funnel) { Write-Host "   Địa chỉ dự phòng (Funnel, chậm hơn): $DiaChiFunnel" }
+if ($Funnel -or $Cloudflare) { Write-Host "   Học sinh mở bằng trình duyệt bất kỳ, đăng nhập bằng tài khoản QLĐT. Web mở cho cả Internet: đặt mật khẩu khó đoán." }
+else { Write-Host "   Nhớ Share máy này cho học sinh trong login.tailscale.com/admin/machines." }
 Write-Host "   Để máy không ngủ khi cắm sạc: Settings > System > Power > Screen and sleep > When plugged in: Never."

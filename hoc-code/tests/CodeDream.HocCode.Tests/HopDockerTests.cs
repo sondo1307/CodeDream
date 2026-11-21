@@ -163,4 +163,74 @@ public class LocMangTests
     [InlineData("14.191.167.116", false)]
     public void ChoCungWifi(string ip, bool duoc) =>
         Assert.Equal(duoc, CodeDream.HocCode.LienKet.LocMang.DuocVao(System.Net.IPAddress.Parse(ip), choCungWifi: true));
+
+    static System.Net.IPAddress Ip(string s) => System.Net.IPAddress.Parse(s);
+    static (System.Net.IPAddress? Ip, CodeDream.HocCode.LienKet.NguonVao Nguon) IpThat(string ketNoi, string? xff, string? funnel, string? cf = null) =>
+        CodeDream.HocCode.LienKet.LocMang.IpThat(Ip(ketNoi), xff, funnel, cf);
+
+    [Fact]
+    public void Funnel_DoiSangIpThat()
+    {
+        var (ip, nguon) = IpThat("127.0.0.1", "14.191.167.116", "?1");
+        Assert.Equal(Ip("14.191.167.116"), ip);
+        Assert.Equal(CodeDream.HocCode.LienKet.NguonVao.Funnel, nguon);
+    }
+
+    [Fact]
+    public void Funnel_LayDiaChiCuoi_KhongTinPhanNguoiDungTuGui() =>
+        Assert.Equal(Ip("8.8.8.8"), IpThat("::1", "127.0.0.1, 100.64.0.9 , 8.8.8.8", "?1").Ip);
+
+    [Fact]
+    public void Funnel_KhongCoIp_KhongBiCoiLaMayChu() =>
+        Assert.Equal(System.Net.IPAddress.None, IpThat("127.0.0.1", "", "?1").Ip);
+
+    [Fact]
+    public void Funnel_GuiCfConnectingIpGia_KhongDoiDuocIp()
+    {
+        var (ip, nguon) = IpThat("127.0.0.1", "14.191.167.116", "?1", cf: "100.64.0.1");
+        Assert.Equal(Ip("14.191.167.116"), ip);
+        Assert.Equal(CodeDream.HocCode.LienKet.NguonVao.Funnel, nguon);
+    }
+
+    [Fact]
+    public void Cloudflare_DoiSangIpThat()
+    {
+        var (ip, nguon) = IpThat("127.0.0.1", "1.1.1.1, 14.191.167.116", null, cf: "14.191.167.116");
+        Assert.Equal(Ip("14.191.167.116"), ip);
+        Assert.Equal(CodeDream.HocCode.LienKet.NguonVao.Cloudflare, nguon);
+        Assert.False(CodeDream.HocCode.LienKet.LocMang.DuocVao(ip));
+    }
+
+    [Theory]
+    [InlineData("127.0.0.1")]
+    [InlineData("::1")]
+    [InlineData("rac")]
+    public void Cloudflare_IpLaMayChuHoacSai_KhongBiCoiLaMayChu(string cf) =>
+        Assert.Equal(System.Net.IPAddress.None, IpThat("127.0.0.1", null, null, cf).Ip);
+
+    [Fact]
+    public void TailscaleServe_TrongMangRieng_VanVaoDuoc()
+    {
+        var (ip, nguon) = IpThat("127.0.0.1", "100.101.102.103", null);
+        Assert.Equal(CodeDream.HocCode.LienKet.NguonVao.TrucTiep, nguon);
+        Assert.True(CodeDream.HocCode.LienKet.LocMang.DuocVao(ip));
+    }
+
+    [Theory]
+    [InlineData("127.0.0.1")]
+    [InlineData("::1")]
+    public void MayChu_KhongQuaProxy_GiuNguyen(string ketNoi)
+    {
+        var (ip, nguon) = IpThat(ketNoi, null, null);
+        Assert.Equal(Ip(ketNoi), ip);
+        Assert.Equal(CodeDream.HocCode.LienKet.NguonVao.TrucTiep, nguon);
+    }
+
+    [Fact]
+    public void MayKhac_GuiHeaderGia_BiBoQua()
+    {
+        var (ip, nguon) = IpThat("192.168.1.3", "127.0.0.1", "?1", cf: "127.0.0.1");
+        Assert.Equal(Ip("192.168.1.3"), ip);
+        Assert.Equal(CodeDream.HocCode.LienKet.NguonVao.TrucTiep, nguon);
+    }
 }

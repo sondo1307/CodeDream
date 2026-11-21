@@ -181,4 +181,60 @@ public class TrangTheoThuongHieuTests
         }
         finally { thu.Delete(true); }
     }
+
+    [Fact]
+    public void GanPhienBan_DoiDuongDanTuongDoi()
+    {
+        const string html = """
+            <link rel="stylesheet" href="../app.css"><link rel="stylesheet" href="thay-co.css">
+            <script type="module" src="thay-co.js"></script>
+            <script type="module">import { a } from "../app.js"; import "./x.js";</script>
+            <a href="/bai.html">x</a><a href="https://cdn.example/lib.js">y</a><script src="/goi-y.js"></script>
+            """;
+        var ra = TrangTheoThuongHieu.GanPhienBan(html, "/thay-co/index.html", "abc");
+        Assert.Contains("href=\"/v/abc/app.css\"", ra);
+        Assert.Contains("href=\"/v/abc/thay-co/thay-co.css\"", ra);
+        Assert.Contains("src=\"/v/abc/thay-co/thay-co.js\"", ra);
+        Assert.Contains("from \"/v/abc/app.js\"", ra);
+        Assert.Contains("import \"/v/abc/thay-co/x.js\"", ra);
+        // Đường dẫn tuyệt đối, link ngoài và trang HTML giữ nguyên.
+        Assert.Contains("href=\"/bai.html\"", ra);
+        Assert.Contains("https://cdn.example/lib.js", ra);
+        Assert.Contains("src=\"/goi-y.js\"", ra);
+    }
+
+    [Theory]
+    [InlineData("/v/abc/app.js", "abc", "/app.js")]
+    [InlineData("/v/abc/thay-co/thay-co.css", "abc", "/thay-co/thay-co.css")]
+    public void TachPhienBan_DungDang(string duong, string pb, string conLai) =>
+        Assert.Equal((pb, conLai), TrangTheoThuongHieu.TachPhienBan(duong));
+
+    [Theory]
+    [InlineData("/app.js")]
+    [InlineData("/v/abc/bai.html")]
+    [InlineData("/v//app.js")]
+    [InlineData("/v/abc/../api-keys.json")]
+    [InlineData("/v/abc/../../x.js")]
+    public void TachPhienBan_KhongPhai(string duong) => Assert.Null(TrangTheoThuongHieu.TachPhienBan(duong));
+
+    [Fact]
+    public void PhienBan_DoiKhiSuaJs_TrangTroSangBanMoi()
+    {
+        var thu = Directory.CreateTempSubdirectory();
+        try
+        {
+            File.WriteAllText(Path.Combine(thu.FullName, "bai.html"), "<html><head><title>{{THUONG_HIEU}}</title></head><script src=\"app.js\"></script></html>");
+            var js = Path.Combine(thu.FullName, "app.js");
+            File.WriteAllText(js, "1");
+            using var web = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(thu.FullName);
+            var trang = new TrangTheoThuongHieu(web, new ThuongHieuOptions());
+            var pb1 = trang.PhienBan();
+            Assert.Contains($"src=\"/v/{pb1}/app.js\"", trang.Lay("/bai.html"));
+            File.WriteAllText(js, "12");
+            var pb2 = trang.PhienBan();
+            Assert.NotEqual(pb1, pb2);
+            Assert.Contains($"src=\"/v/{pb2}/app.js\"", trang.Lay("/bai.html"));
+        }
+        finally { thu.Delete(true); }
+    }
 }

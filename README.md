@@ -88,7 +88,7 @@ Trên máy mới, chỉ ở lần đầu:
 
 - File cấu hình đã có trên máy mới được đổi tên thành `*.truoc-goi-<thời gian>` rồi thay bằng bản trong gói. Địa chỉ và mật khẩu CSDL trong `.env` cũ được đổi theo PostgreSQL của máy mới.
 - CSDL chỉ được nạp khi còn trống; đã có bảng thì script bỏ qua, không ghi đè.
-- Máy chủ Linux/Windows chạy nền (systemd, Tailscale): dùng `hoc-code/trien-khai/` như hướng dẫn trong [hoc-code/README.md](hoc-code/README.md).
+- Máy chủ Linux/Windows chạy nền (tự bật cùng máy, `hoccode.uk` qua Cloudflare Tunnel, Funnel): một lệnh, xem mục **Chuyển máy chủ sang máy khác** trong [hoc-code/README.md](hoc-code/README.md#chuyển-máy-chủ-sang-máy-khác-windows-hoặc-linux).
 
 ## Cấu trúc thư mục gốc
 

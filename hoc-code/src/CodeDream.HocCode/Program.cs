@@ -81,12 +81,35 @@ if (args.FirstOrDefault() == "kiem-thu")
     return await KiemThuRunner.ChayAsync(app.Services, builder.Environment.ContentRootPath, gioiHan, theoLo: args.Contains("--lo"), giayNghi, modelCham);
 }
 
-// Chỉ cho chính máy chủ, các máy trong mạng riêng Tailscale (học sinh ở xa) và — nếu bật ChoCungWifi — máy cùng Wi‑Fi vào.
+// Yêu cầu qua Tailscale Funnel/serve hoặc Cloudflare Tunnel đến từ 127.0.0.1: đổi sang IP thật của người dùng, để người
+// ở ngoài không bị coi là chính máy chủ (chạy code ngoài hộp cách ly) và mỗi em có bộ đếm đăng nhập sai riêng. Đường mở
+// web ra Internet chỉ vào được khi bật trong cấu hình: "TruyCap:ChoFunnel", "TruyCap:ChoCloudflare".
+var choFunnel = app.Configuration.GetValue("TruyCap:ChoFunnel", false);
+var choCloudflare = app.Configuration.GetValue("TruyCap:ChoCloudflare", false);
+app.Use(async (ctx, next) =>
+{
+    var h = ctx.Request.Headers;
+    var (ip, nguon) = CodeDream.HocCode.LienKet.LocMang.IpThat(ctx.Connection.RemoteIpAddress,
+        h["X-Forwarded-For"].ToString(), h["Tailscale-Funnel-Request"].ToString(), h["CF-Connecting-IP"].ToString());
+    ctx.Connection.RemoteIpAddress = ip;
+    if ((nguon == NguonVao.Funnel && !choFunnel) || (nguon == NguonVao.Cloudflare && !choCloudflare))
+    {
+        ctx.Response.StatusCode = 403;
+        ctx.Response.ContentType = "text/plain; charset=utf-8";
+        await ctx.Response.WriteAsync($"Web học code của {thuongHieu.Ten} chưa mở cho Internet. Em hỏi thầy cô cách vào nhé.");
+        return;
+    }
+    ctx.Items["QuaInternet"] = nguon != NguonVao.TrucTiep;
+    await next();
+});
+
+// Chỉ cho chính máy chủ, các máy trong mạng riêng Tailscale (học sinh ở xa), Funnel/Cloudflare (nếu bật ở trên) và — nếu
+// bật ChoCungWifi — máy cùng Wi‑Fi vào.
 var choCungWifi = app.Configuration.GetValue("TruyCap:ChoCungWifi", false);
 if (app.Configuration.GetValue("TruyCap:ChiTailscale", true))
     app.Use(async (ctx, next) =>
     {
-        if (!CodeDream.HocCode.LienKet.LocMang.DuocVao(ctx.Connection.RemoteIpAddress, choCungWifi))
+        if (ctx.Items["QuaInternet"] is not true && !CodeDream.HocCode.LienKet.LocMang.DuocVao(ctx.Connection.RemoteIpAddress, choCungWifi))
         {
             ctx.Response.StatusCode = 403;
             ctx.Response.ContentType = "text/plain; charset=utf-8";
@@ -139,9 +162,9 @@ app.Use(async (ctx, next) =>
     await next(); // css/js/worker của trang: không chứa dữ liệu bài học
 });
 
-// Trang HTML: điền tên thương hiệu vào chữ giữ chỗ {{THUONG_HIEU}} (mọi web, kể cả CodeDream).
+// Trang HTML: điền tên thương hiệu vào chữ giữ chỗ {{THUONG_HIEU}} (mọi web, kể cả CodeDream) và gắn phiên bản cho js/css.
+var trang = new TrangTheoThuongHieu(app.Environment.WebRootFileProvider, thuongHieu);
 {
-    var trang = new TrangTheoThuongHieu(app.Environment.WebRootFileProvider, thuongHieu);
     app.Use(async (ctx, next) =>
     {
         if ((HttpMethods.IsGet(ctx.Request.Method) || HttpMethods.IsHead(ctx.Request.Method)) && trang.Lay(ctx.Request.Path.Value ?? "/") is { } noi)
@@ -166,14 +189,28 @@ app.Use(async (ctx, next) =>
     }
 });
 
+// js/css có phiên bản (/v/<phiên bản>/app.js, xem TrangTheoThuongHieu.GanPhienBan): trả file thật, trình duyệt giữ một năm.
+// Phiên bản cũ (trang mở từ trước khi sửa code) vẫn trả file mới nhưng không cho giữ.
+app.Use(async (ctx, next) =>
+{
+    if (TrangTheoThuongHieu.TachPhienBan(ctx.Request.Path.Value ?? "") is { } t)
+    {
+        ctx.Request.Path = t.Duong;
+        ctx.Items["GiuLau"] = t.PhienBan == trang.PhienBan();
+    }
+    await next();
+});
+
 app.UseDefaultFiles();
 app.UseStaticFiles(new StaticFileOptions
 {
-    // Trang và code giao diện luôn hỏi lại server (304 nếu chưa đổi), để chặn đăng nhập và bản sửa mới
-    // có hiệu lực ngay thay vì trình duyệt dùng bản cũ trong cache.
+    // Trang và code giao diện gọi thẳng (không có phiên bản) luôn hỏi lại server (304 nếu chưa đổi), để chặn đăng nhập
+    // và bản sửa mới có hiệu lực ngay thay vì trình duyệt dùng bản cũ trong cache.
     OnPrepareResponse = c =>
     {
-        if (Path.GetExtension(c.File.Name).ToLowerInvariant() is ".html" or ".js" or ".css")
+        if (c.Context.Items["GiuLau"] is true)
+            c.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+        else if (Path.GetExtension(c.File.Name).ToLowerInvariant() is ".html" or ".js" or ".css")
             c.Context.Response.Headers.CacheControl = "no-cache";
     },
 });

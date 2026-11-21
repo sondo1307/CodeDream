@@ -3,6 +3,8 @@
 #   - khoá AI + khoá tích hợp QLĐT (api-keys.json, api-keys.deepcode.json),
 #     dữ liệu bài nộp và hỏi đáp (du-lieu/, du-lieu-deepcode/)
 #   - cấu hình QLĐT (qldt/src/CodeDream.Api/.env, .env.deepcode) và bản sao lưu cơ sở dữ liệu QLĐT (pg_dump)
+#   - khoá Cloudflare Tunnel (~/.cloudflared: cert.pem + file khoá của tunnel trong config.yml), nếu máy này có tunnel:
+#     máy mới dùng lại đúng tunnel đó nên tên miền (vd. hoccode.uk) không phải cấu hình lại
 # Thương hiệu nào chưa có file thì bỏ qua. Bắt buộc phải có ít nhất bộ CodeDream (api-keys.json + .env).
 # Dùng (trên máy Mac đang chạy QLĐT, trong repo CodeDream):
 #   ./hoc-code/trien-khai/dong-goi-tu-mac.sh ["file kết quả .tar.gz"] [--cu "thư mục chứa các repo cũ"]
@@ -108,9 +110,24 @@ if [ -n "$ENV_DC" ] || [ -n "$KEY_DC" ]; then
   fi
 fi
 
+# Cloudflare Tunnel: tunnel, tên miền và file khoá lấy từ ~/.cloudflared/config.yml.
+CF="$HOME/.cloudflared"
+if [ -f "$CF/config.yml" ]; then
+  TUNNEL_ID="$(sed -nE 's/^tunnel:[[:space:]]*([0-9a-f-]+).*/\1/p' "$CF/config.yml" | head -1)"
+  TEN_MIEN="$(sed -nE 's/^[[:space:]]*-[[:space:]]*hostname:[[:space:]]*([^[:space:]]+).*/\1/p' "$CF/config.yml" | head -1)"
+  if [ -n "$TUNNEL_ID" ] && [ -f "$CF/$TUNNEL_ID.json" ]; then
+    echo "→ Cloudflare Tunnel: $TUNNEL_ID ($TEN_MIEN)"
+    mkdir -p "$TAM/goi/cloudflared"
+    cp "$CF/$TUNNEL_ID.json" "$TAM/goi/cloudflared/"
+    if [ -f "$CF/cert.pem" ]; then cp "$CF/cert.pem" "$TAM/goi/cloudflared/"; fi
+    printf 'TUNNEL_ID=%s\nTEN_MIEN=%s\n' "$TUNNEL_ID" "$TEN_MIEN" > "$TAM/goi/cloudflared/tunnel.env"
+    echo "   Nhớ tắt tunnel trên máy này trước khi bật ở máy mới (một tunnel chỉ chạy ở một máy)."
+  fi
+fi
+
 (umask 077; tar -czf "$RA" -C "$TAM" goi)
 echo "✅ Đã đóng gói: $RA ($(du -h "$RA" | cut -f1))"
 echo "   Chép file này sang máy mới rồi chạy (trong thư mục repo CodeDream):"
-echo "     ./hoc-code/trien-khai/cai-dat-linux.sh --goi <file>      (máy chủ Linux / WSL2)"
-echo "     .\\hoc-code\\trien-khai\\cai-dat-windows.ps1 -Goi <file>   (máy chủ Windows, PowerShell admin)"
+echo "     ./hoc-code/trien-khai/cai-dat-linux.sh --goi <file> --cloudflare      (máy chủ Linux / WSL2)"
+echo "     .\\hoc-code\\trien-khai\\cai-dat-windows.ps1 -Goi <file> -Cloudflare   (máy chủ Windows, PowerShell admin)"
 echo "     ./run.sh --goi <file>                                     (máy làm việc, chạy thử)"

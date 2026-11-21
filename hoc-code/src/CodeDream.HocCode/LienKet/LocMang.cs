@@ -29,6 +29,37 @@ public static class LocMang
             || (choCungWifi && NoiBo.Any(t => TrongMang(ip, t.Mang, t.Bit)));
     }
 
+    /// <summary>
+    /// Tailscale Funnel/serve và Cloudflare Tunnel (cloudflared) nhận yêu cầu rồi chuyển vào web qua 127.0.0.1. Hàm này tìm
+    /// IP thật của người dùng để họ không bị coi là chính máy chủ. Chỉ tin header khi kết nối đến từ chính máy chủ (máy khác
+    /// tự gửi header giả thì bị bỏ qua):
+    /// - Funnel: có header Tailscale-Funnel-Request; IP thật là địa chỉ cuối của X-Forwarded-For (Tailscale ghi đè).
+    /// - Cloudflare: có header CF-Connecting-IP (Cloudflare ghi đè giá trị người dùng tự gửi).
+    /// - tailscale serve trong mạng riêng: chỉ có X-Forwarded-For (IP 100.x của máy trong tailnet).
+    /// Không tìm được IP, hoặc IP chuyển tới lại là 127.0.0.1, thì trả IPAddress.None (người ngoài không rõ địa chỉ).
+    /// Funnel được xét trước: người dùng Funnel tự gửi CF-Connecting-IP cũng không đổi được IP của mình.
+    /// </summary>
+    public static (IPAddress? Ip, NguonVao Nguon) IpThat(IPAddress? ketNoi, string? xForwardedFor, string? funnel, string? cfConnectingIp = null)
+    {
+        if (ketNoi is null || !IPAddress.IsLoopback(ketNoi.IsIPv4MappedToIPv6 ? ketNoi.MapToIPv4() : ketNoi))
+            return (ketNoi, NguonVao.TrucTiep);
+        if (!string.IsNullOrWhiteSpace(funnel)) return (KhongPhaiMayChu(DiaChiCuoi(xForwardedFor)), NguonVao.Funnel);
+        if (!string.IsNullOrWhiteSpace(cfConnectingIp)) return (KhongPhaiMayChu(DiaChiCuoi(cfConnectingIp)), NguonVao.Cloudflare);
+        return (DiaChiCuoi(xForwardedFor) is { } ip ? KhongPhaiMayChu(ip) : ketNoi, NguonVao.TrucTiep);
+    }
+
+    // Lấy địa chỉ cuối cùng: do proxy thêm vào, phần trước đó người dùng tự gửi được.
+    static IPAddress? DiaChiCuoi(string? danhSach)
+    {
+        var cuoi = (danhSach ?? "").Split(',').Select(x => x.Trim()).LastOrDefault(x => x.Length > 0);
+        if (cuoi is null) return null;
+        if (IPAddress.TryParse(cuoi, out var ip)) return ip;
+        return IPEndPoint.TryParse(cuoi, out var ep) ? ep.Address : null; // "1.2.3.4:5678"
+    }
+
+    static IPAddress KhongPhaiMayChu(IPAddress? ip) =>
+        ip is null || IPAddress.IsLoopback(ip.IsIPv4MappedToIPv6 ? ip.MapToIPv4() : ip) ? IPAddress.None : ip;
+
     static bool TrongMang(IPAddress ip, IPAddress mang, int bit)
     {
         if (ip.AddressFamily != mang.AddressFamily) return false;
@@ -42,3 +73,6 @@ public static class LocMang
         return true;
     }
 }
+
+/// <summary>Yêu cầu vào web bằng đường nào (xem <see cref="LocMang.IpThat"/>).</summary>
+public enum NguonVao { TrucTiep, Funnel, Cloudflare }

@@ -91,9 +91,83 @@ Ngôn ngữ nào máy chưa cài sẽ hiện mờ trong danh sách. Thêm hoặc
 >
 > Cài một lần: Docker Desktop (macOS, Windows) hoặc `docker.io` (Linux), rồi chạy `docker build -t codedream-cham:1 trien-khai/docker`. Khi có Docker, người đã đăng nhập ở máy khác chạy và nộp được. Chưa có Docker (hoặc `"CachLy": "khong"`) thì code chạy thẳng trên máy và chỉ chính máy chủ (localhost) được chạy hay nộp. Kiểm tra bằng `CAN_DOCKER=1 dotnet test --filter HopDocker`: đọc trộm file, ghi file, mạng, fork bomb, ngốn RAM đều phải bị chặn, và 7 ngôn ngữ phải chạy đúng.
 
-### Cho học sinh ở xa vào học (Tailscale)
+### Cho học sinh ở xa vào học (Tailscale, Cloudflare)
 
-Web chỉ mở cho **chính máy chủ và các máy trong mạng riêng Tailscale** (`LienKet/LocMang.cs`, cấu hình `"TruyCap": { "ChiTailscale": true }`). Máy cùng Wi‑Fi hay ngoài Internet đều bị từ chối, dù web nghe ở mọi địa chỉ (`"Urls": "http://0.0.0.0:3100"`). Tailscale miễn phí cho nhóm nhỏ.
+Web chỉ mở cho **chính máy chủ và các máy trong mạng riêng Tailscale** (`LienKet/LocMang.cs`, cấu hình `"TruyCap": { "ChiTailscale": true }`). Máy cùng Wi‑Fi hay ngoài Internet đều bị từ chối, dù web nghe ở mọi địa chỉ (`"Urls": "http://0.0.0.0:3100"`). Tailscale miễn phí cho nhóm nhỏ. Có hai cách cho học sinh vào:
+
+| | **Funnel** | **Cloudflare Tunnel** (nhanh nhất) | **Share máy** |
+|---|---|---|---|
+| Học sinh cần | Chỉ trình duyệt | Chỉ trình duyệt | Cài Tailscale, có tài khoản Google/Microsoft… (email) |
+| Địa chỉ | `https://<máy>.<tailnet>.ts.net` | Tên miền của trung tâm: `https://hoccode.uk` | `http://100.x.y.z:3100` |
+| Trung tâm cần | Tài khoản Tailscale | Tài khoản Cloudflare + một tên miền | Tài khoản Tailscale |
+| Ai tới được trang đăng nhập | Cả Internet (chỉ tài khoản QLĐT mới vào được) | Cả Internet | Chỉ máy được share |
+
+Đo ngày 21/11/2026 từ máy chủ ở Việt Nam (mạng nhà, NAT hai lớp), tải trang đăng nhập: Funnel trung bình 2,9 giây (chậm nhất 4,6 giây), Cloudflare Tunnel 0,35 giây. Funnel chậm vì đi vòng qua máy trung gian của Tailscale (Singapore) và HTTPS được giải mã trên chính máy chủ; Cloudflare xử lý HTTPS ngay ở máy chủ gần học sinh.
+
+Với cả hai đường, file js/css được gọi qua `/v/<phiên bản>/...` và trình duyệt giữ một năm (`TrangTheoThuongHieu.GanPhienBan`). Lần mở sau chỉ còn trang HTML phải hỏi máy chủ. Sửa file js/css nào thì phiên bản đổi, học sinh nhận bản mới ngay.
+
+#### Cách 1: Tailscale Funnel (không cần email, không cài gì)
+
+Funnel đưa web ra Internet qua HTTPS của Tailscale. Học sinh mở link bằng máy tính, tablet hay điện thoại của gia đình, đăng nhập bằng **tài khoản QLĐT do thầy cô cấp**.
+
+- **Máy chủ Windows / Linux:** thêm `-Funnel` (Windows) hoặc `--funnel` (Linux) khi chạy script cài đặt ở mục [Chuyển máy chủ sang máy khác](#chuyển-máy-chủ-sang-máy-khác-windows-hoặc-linux). Script tự bật Funnel, cho web nhận Funnel và in ra địa chỉ gửi học sinh.
+- **Máy chủ Mac (chạy bằng `./run.sh`):**
+  ```bash
+  TruyCap__ChoFunnel=true ./run.sh
+  ```
+  rồi ở cửa sổ khác:
+  ```bash
+  tailscale funnel --bg 3100
+  ```
+  Xem địa chỉ bằng `tailscale funnel status`. Tắt: `tailscale funnel reset`.
+
+Lần đầu tailnet chưa bật Funnel thì lệnh in ra link *"Funnel is not enabled"*: mở link bằng tài khoản admin Tailscale của trung tâm, bấm đồng ý (một lần cho cả tailnet).
+
+An toàn khi bật Funnel:
+- Funnel chuyển yêu cầu vào web qua `127.0.0.1`. Web đọc IP thật của học sinh từ header Tailscale gửi kèm (`LocMang.IpThat`), nên học sinh ở ngoài **không** bị coi là chính máy chủ: code chỉ chạy trong hộp cách ly, và đăng nhập sai bị khoá theo từng IP (một em gõ sai không khoá cả lớp).
+- Web chỉ nhận Funnel khi bật `"TruyCap:ChoFunnel": true` (script tự đặt qua biến môi trường `TruyCap__ChoFunnel`). Mặc định là `false`: lỡ bật Funnel thì người ngoài chỉ thấy "chưa mở cho Internet".
+- Ai cũng mở được trang đăng nhập, nên mật khẩu học sinh phải khó đoán (không dùng `123456`, ngày sinh…).
+- Nút "Về QLĐT" trỏ tới `localhost:3000`, học sinh ở xa không dùng được.
+
+#### Cách 2: Cloudflare Tunnel (không cần email, nhanh hơn Funnel)
+
+Máy chủ chạy `cloudflared` để mở một đường hầm ra Cloudflare. Không cần mở cổng trên router, không cần IP tĩnh. Web đọc IP thật của học sinh từ header `CF-Connecting-IP` (Cloudflare tự ghi đè, người dùng không giả được) và chỉ nhận đường này khi bật `"TruyCap:ChoCloudflare": true`.
+
+1. **Cài `cloudflared`:** macOS `brew install cloudflared`, Windows `winget install Cloudflare.cloudflared`, Linux xem [trang tải chính thức](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/). Hoặc tải bản `cloudflared-<hệ>-<chip>` ở [github.com/cloudflare/cloudflared/releases](https://github.com/cloudflare/cloudflared/releases).
+2. **Bật server cho phép Cloudflare:**
+   ```bash
+   TruyCap__ChoCloudflare=true ./run.sh
+   ```
+   Cùng lúc dùng cả Funnel thì thêm `TruyCap__ChoFunnel=true` vào trước.
+3. **Thử nhanh (không cần tài khoản):**
+   ```bash
+   cloudflared tunnel --url http://127.0.0.1:3100
+   ```
+   Lệnh in ra địa chỉ dạng `https://<bốn-từ-ngẫu-nhiên>.trycloudflare.com`. Địa chỉ này **đổi mỗi lần chạy lại**, chỉ để thử, không gửi cho học sinh.
+4. **Dùng lâu dài (địa chỉ cố định):** cần tài khoản Cloudflare (miễn phí) và một tên miền đã chuyển DNS sang Cloudflare.
+   ```bash
+   cloudflared tunnel login
+   ```
+   ```bash
+   cloudflared tunnel create hoc-code
+   ```
+   ```bash
+   cloudflared tunnel route dns hoc-code hoc.<tên-miền>
+   ```
+   ```bash
+   cloudflared tunnel run --url http://127.0.0.1:3100 hoc-code
+   ```
+   Lệnh đầu mở trình duyệt để chọn tên miền. Muốn tunnel tự bật khi khởi động máy thì chạy `sudo cloudflared service install` (macOS/Linux) hoặc `cloudflared service install` trong PowerShell admin (Windows), theo hướng dẫn của Cloudflare.
+
+Tunnel `hoc-code` cho `hoccode.uk` đã tạo sẵn (bước 4 làm một lần). Chuyển sang máy chủ khác thì không làm lại: gói chuyển máy mang theo khoá tunnel, script cài đặt có `-Cloudflare` / `--cloudflare` tự dựng lại, xem [Chuyển máy chủ sang máy khác](#chuyển-máy-chủ-sang-máy-khác-windows-hoặc-linux).
+
+Trên macOS, `cloudflared service install` tạo file `~/Library/LaunchAgents/com.cloudflare.cloudflared.plist` **thiếu tham số `tunnel run`**, nên dịch vụ báo lỗi và tự tắt. Sửa bằng:
+```bash
+plutil -replace ProgramArguments -json '["'"$(command -v cloudflared)"'","tunnel","--no-autoupdate","--config","'"$HOME"'/.cloudflared/config.yml","run"]' ~/Library/LaunchAgents/com.cloudflare.cloudflared.plist
+```
+rồi `launchctl unload` và `launchctl load` lại file đó.
+
+#### Cách 3: Share máy (học sinh có tài khoản Tailscale)
 
 1. **Máy chủ:** cài Tailscale (App Store hoặc tailscale.com/download), đăng nhập bằng tài khoản của trung tâm. Xem địa chỉ của máy bằng menu Tailscale → "This device" (dạng `100.x.y.z`).
 2. **Mời học sinh:** trong trang quản trị (login.tailscale.com/admin/machines), ở dòng máy chủ chọn "Share…" rồi gửi link cho học sinh. Học sinh chỉ thấy đúng máy này, không thấy máy khác của trung tâm.
@@ -103,37 +177,107 @@ Web chỉ mở cho **chính máy chủ và các máy trong mạng riêng Tailsca
 Code học sinh chạy trong hộp cách ly (phần trên), nên học sinh qua Tailscale chạy và nộp bài được mà không đụng tới máy chủ. Thôi chia sẻ cho học sinh nào thì bỏ share máy đó trong trang quản trị Tailscale.
 
 
-### Chuyển máy chủ sang Windows
+### Chuyển máy chủ sang máy khác (Windows hoặc Linux)
 
-Web học code và QLĐT chạy thẳng trên Windows 10/11 (.NET 10). Code học sinh chạy trong Docker Desktop, PostgreSQL bản Windows, Tailscale bản Windows.
+Cả bộ (QLĐT, web học code, Cloudflare Tunnel `hoccode.uk`, Funnel) dựng lại trên máy mới bằng **một lệnh**. Code học sinh chạy trong Docker, PostgreSQL cài thẳng trên máy.
 
-1. **Trên máy Mac cũ:** đóng gói những thứ không có trong git (khoá, dữ liệu bài nộp, `.env` và bản sao lưu cơ sở dữ liệu QLĐT):
-   ```bash
-   ./hoc-code/trien-khai/dong-goi-tu-mac.sh
-   ```
-   Gói lấy cả bộ CodeDream và DeepCode (`api-keys*.json`, `du-lieu*`, `qldt/src/CodeDream.Api/.env*`, `pg_dump` từng CSDL; PostgreSQL chạy bằng `compose.yaml` thì sao lưu qua `docker compose exec`). Máy còn bố cục hai repo cũ thì thêm `--cu <thư mục chứa CodeDream-QLDT>`.
-   File `.tar.gz` ra ở Desktop chứa mật khẩu và khoá: chép sang máy Windows bằng USB, không gửi qua chat.
-2. **Trên máy Windows:** clone repo CodeDream, ví dụ vào `C:\codedream\CodeDream`:
-   ```powershell
-   git clone https://github.com/sondo1307/CodeDream.git C:\codedream\CodeDream
-   ```
-   Mở PowerShell bằng **Run as administrator** rồi chạy:
-   ```powershell
-   Set-ExecutionPolicy -Scope Process Bypass
-   C:\codedream\CodeDream\hoc-code\trien-khai\cai-dat-windows.ps1 -Goi C:\duong-dan\codedream-chuyen-may-XXXX.tar.gz
-   ```
-   Script (`hoc-code/trien-khai/cai-dat-windows.ps1`) làm các việc sau:
-   - Cài .NET 10, Git, Docker Desktop, PostgreSQL 16 và Tailscale bằng `winget`.
-   - Build image chấm bài.
-   - Nạp lại cơ sở dữ liệu (cả `deepcode_qldt` nếu gói có).
-   - Đặt tường lửa: cổng 3100 chỉ mở cho mạng Tailscale, QLĐT 8080 và PostgreSQL 5432 chặn từ ngoài.
-   - Tạo tác vụ **CodeDream server** tự bật web và QLĐT mỗi khi đăng nhập Windows (`hoc-code/trien-khai/chay-server.ps1`, log ở `hoc-code/trien-khai/log`).
+**Đang dùng (cập nhật 22/11/2026):**
+- Tên miền `hoccode.uk`, mua ở NameSilo (gia hạn khoảng 6,5 USD/năm, đã bật tự gia hạn), DNS ở Cloudflare (gói Free).
+- Cloudflare Tunnel tên `hoc-code`, trỏ `hoccode.uk` tới web học code (cổng 3100) của máy đang chạy tunnel.
+- Funnel dự phòng: `https://<tên-máy>.<tailnet>.ts.net`, đổi theo tên máy chủ.
 
-   Lần đầu Docker Desktop có thể đòi bật WSL2 và khởi động lại máy. Làm theo rồi chạy lại script (không thêm `-Goi` nữa).
-3. **Kiểm tra hộp cách ly:** chạy `$env:CAN_DOCKER='1'; dotnet test --filter HopDocker`, mọi test phải đạt.
-4. **Share máy Windows** cho học sinh trong trang quản trị Tailscale (địa chỉ `100.x` mới), và đặt máy không ngủ khi cắm sạc.
+#### Bước 1: trên máy cũ, đóng gói rồi tắt hết
 
-Muốn dùng Linux (hoặc WSL2) thay Windows thì dùng `hoc-code/trien-khai/cai-dat-linux.sh --goi <file>`, các bước tương tự. Tác vụ / dịch vụ tự bật chỉ dựng cho CodeDream; DeepCode bật bằng `./run.sh --thuong-hieu deepcode`.
+```bash
+./hoc-code/trien-khai/dong-goi-tu-mac.sh
+```
+
+Gói (`~/Desktop/codedream-chuyen-may-<ngày>.tar.gz`) chứa những thứ không có trong git:
+- khoá AI và khoá tích hợp (`api-keys*.json`), dữ liệu bài nộp và hỏi đáp (`du-lieu*`)
+- cấu hình QLĐT (`qldt/src/CodeDream.Api/.env*`) và bản sao lưu cơ sở dữ liệu (`pg_dump`, cả DeepCode nếu có)
+- **khoá Cloudflare Tunnel** (`~/.cloudflared`: `cert.pem`, file khoá của tunnel, tên miền). Nhờ vậy máy mới dùng lại đúng tunnel `hoc-code`, `hoccode.uk` không phải cấu hình lại.
+
+Gói chứa mật khẩu và khoá: **chép bằng USB**, không gửi qua chat hay email. Máy còn bố cục hai repo cũ thì thêm `--cu <thư mục chứa CodeDream-QLDT>`.
+
+Sau khi đóng gói, **tắt hết trên máy cũ**. Một tunnel chỉ được chạy ở một máy: nếu hai máy cùng chạy, Cloudflare chia học sinh ngẫu nhiên vào hai máy có dữ liệu khác nhau.
+- Mac: tắt server (`Ctrl+C` ở cửa sổ `./run.sh`), rồi:
+  ```bash
+  launchctl unload ~/Library/LaunchAgents/com.cloudflare.cloudflared.plist
+  ```
+  ```bash
+  tailscale funnel reset
+  ```
+- Windows: `Unregister-ScheduledTask -TaskName "CodeDream server"`, rồi tắt `cloudflared` trong Task Manager.
+- Linux: `sudo systemctl disable --now codedream-tunnel codedream-hoc-code codedream-qldt`.
+
+#### Bước 2: trên máy mới, clone repo và chạy script cài đặt
+
+**Windows 10/11:** mở PowerShell bằng **Run as administrator**.
+```powershell
+git clone https://github.com/sondo1307/CodeDream.git C:\codedream\CodeDream
+```
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+```
+```powershell
+C:\codedream\CodeDream\hoc-code\trien-khai\cai-dat-windows.ps1 -Goi C:\duong-dan\codedream-chuyen-may-XXXX.tar.gz -Cloudflare -Funnel
+```
+
+**Ubuntu 22.04/24.04 (máy thật, máy ảo, WSL2):** chạy bằng người dùng thường có `sudo`.
+```bash
+git clone https://github.com/sondo1307/CodeDream.git ~/codedream/CodeDream
+```
+```bash
+~/codedream/CodeDream/hoc-code/trien-khai/cai-dat-linux.sh --goi ~/codedream-chuyen-may-XXXX.tar.gz --cloudflare --funnel
+```
+
+Chọn tham số:
+| Tham số | Học sinh vào bằng | Bỏ đi khi |
+|---|---|---|
+| `-Cloudflare` / `--cloudflare` | `https://hoccode.uk` (nhanh, khuyên dùng) | Gói không có khoá tunnel |
+| `-Funnel` / `--funnel` | `https://<máy>.<tailnet>.ts.net` (dự phòng, chậm hơn) | Không cần đường dự phòng |
+| (không có cả hai) | Chỉ máy được Share trong Tailscale | |
+
+Script làm hết những việc sau:
+- Cài phần mềm: .NET 10, Git, Docker, PostgreSQL 16, Tailscale; có `-Cloudflare` thì cài thêm `cloudflared` (Windows: `winget`, Linux: `apt` và kho chính thức của Cloudflare).
+- Build image chấm bài, nạp lại cơ sở dữ liệu và dữ liệu bài nộp từ gói.
+- Khôi phục khoá tunnel (Windows: `%USERPROFILE%\.cloudflared`, Linux: `/etc/cloudflared`, chỉ root đọc được) và tạo `config.yml` trỏ tên miền vào cổng 3100.
+- Tạo phần tự bật cùng máy:
+  - Windows: tác vụ **CodeDream server** bật QLĐT, web học code và `cloudflared` mỗi khi đăng nhập Windows (`trien-khai/chay-server.ps1`, log ở `trien-khai/log`).
+  - Linux: dịch vụ systemd `codedream-qldt`, `codedream-hoc-code`, `codedream-tunnel`, tự bật khi khởi động máy.
+- Cho web nhận đường đã chọn (`TruyCap__ChoCloudflare`, `TruyCap__ChoFunnel`). Đường nào không chọn thì web tự chặn.
+- Đặt tường lửa (cổng 3100 chỉ mở cho Tailscale; tunnel và Funnel đi đường ra nên không cần mở cổng), đăng nhập Tailscale, bật Funnel nếu có `-Funnel`.
+- Thử mở web qua từng đường và in **địa chỉ gửi học sinh**.
+
+Lần đầu Docker Desktop trên Windows có thể đòi bật WSL2 và khởi động lại máy. Làm theo rồi chạy lại script (lần chạy lại **bỏ `-Goi`** để không nạp đè dữ liệu, giữ nguyên `-Cloudflare -Funnel`).
+
+#### Bước 3: kiểm tra
+
+1. Mở `https://hoccode.uk` bằng điện thoại **dùng 4G** (không dùng Wi‑Fi ở máy chủ). Phải thấy trang **"Đăng nhập · CodeDream"**.
+2. Kiểm tra hộp cách ly:
+   - Windows: `$env:CAN_DOCKER='1'; dotnet test --filter HopDocker` trong `hoc-code`
+   - Linux: `CAN_DOCKER=1 sg docker -c "dotnet test --filter HopDocker"` trong `hoc-code`
+
+   Mọi test phải đạt.
+3. Đặt máy chủ **không ngủ** khi cắm sạc. Windows: Settings → System → Power → Screen and sleep → When plugged in: Never.
+
+#### Đổi sau khi đã cài
+
+Chạy lại script cài đặt, **không có `-Goi`/`--goi`**, thêm hoặc bỏ `-Cloudflare`/`--cloudflare` và `-Funnel`/`--funnel`.
+
+Tác vụ / dịch vụ tự bật chỉ dựng cho CodeDream; DeepCode bật bằng `./run.sh --thuong-hieu deepcode`.
+
+#### Sự cố hay gặp với `hoccode.uk`
+
+| Thấy gì | Nguyên nhân | Cách sửa |
+|---|---|---|
+| Trang "Loading" hoặc trang quảng cáo ParkLogic | DNS của mạng đó còn nhớ địa chỉ cũ của NameSilo | Đặt DNS máy (hoặc router) thành `1.1.1.1`, `8.8.8.8`; hoặc chờ tối đa 48 giờ |
+| `ERR_SSL_VERSION_OR_CIPHER_MISMATCH` | Cloudflare chưa cấp xong chứng chỉ HTTPS | Chờ. Xem trạng thái ở Cloudflare → `hoccode.uk` → SSL/TLS → Edge Certificates (phải là **Active**) |
+| Lỗi 1033 của Cloudflare | Tunnel không chạy trên máy chủ nào | Bật lại server: Windows chạy `chay-server.ps1 -Cloudflare`, Linux `sudo systemctl restart codedream-tunnel` |
+| "Web học code … chưa mở cho Internet" | Web chạy mà không bật `ChoCloudflare` | Chạy lại script cài đặt có `-Cloudflare` / `--cloudflare` |
+| Lỗi 502 / 504 | Tunnel chạy nhưng web học code (cổng 3100) đã tắt | Xem log web học code, bật lại server |
+
+Khi chứng chỉ HTTPS đã Active, bật **Always Use HTTPS** (Cloudflare → `hoccode.uk` → SSL/TLS → Edge Certificates) để mọi truy cập `http://` tự chuyển sang `https://`, mật khẩu học sinh luôn được mã hoá.
 
 ## Bài theo chương (lấy từ oj.codedream)
 
