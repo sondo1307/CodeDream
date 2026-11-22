@@ -13,8 +13,9 @@
   Thêm -Funnel để mở web học code ra Internet qua Tailscale Funnel (https://<máy>.<tailnet>.ts.net): học sinh chỉ cần
   trình duyệt, không cài Tailscale, không cần email. Không có -Funnel thì chỉ máy trong mạng Tailscale vào được.
   Chạy lại được nhiều lần (bước nào xong thì bỏ qua). Chỉ thêm -Goi ở lần đầu: lần sau sẽ ghi đè dữ liệu.
-  Tác vụ tự bật chỉ dựng cho CodeDream (3100/8080). Gói có dữ liệu DeepCode thì khoá, dữ liệu, .env.deepcode
-  và CSDL deepcode_qldt cũng được khôi phục (chạy DeepCode: py scripts\codedream.py chay --thuong-hieu deepcode).
+  Tác vụ tự bật CodeDream (3100/8080). Gói có dữ liệu DeepCode thì khoá, dữ liệu, .env.deepcode và CSDL deepcode_qldt
+  cũng được khôi phục, và tác vụ bật cả DeepCode (4100/4080). Với -Cloudflare: <tên miền> và codedream.<tên miền> vào
+  CodeDream, deepcode.<tên miền> vào DeepCode.
 #>
 param(
   [string]$Goi = "",
@@ -151,6 +152,10 @@ New-NetFirewallRule -DisplayName "CodeDream web hoc code (Tailscale)" -Direction
 New-NetFirewallRule -DisplayName "CodeDream chan web hoc code ngoai Tailscale" -Direction Inbound -Protocol TCP -LocalPort 3100 -RemoteAddress "0.0.0.0-100.63.255.255", "100.128.0.0-255.255.255.255" -Action Block | Out-Null
 # QLĐT và PostgreSQL chỉ dùng trong máy.
 New-NetFirewallRule -DisplayName "CodeDream chan QLDT tu ngoai" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Block | Out-Null
+# DeepCode: web học code 4100 (như 3100), QLĐT 4080 chỉ dùng trong máy. Cloudflare Tunnel vào qua 127.0.0.1, không cần mở cổng.
+New-NetFirewallRule -DisplayName "CodeDream web hoc code DeepCode (Tailscale)" -Direction Inbound -Protocol TCP -LocalPort 4100 -RemoteAddress 100.64.0.0/10 -Action Allow | Out-Null
+New-NetFirewallRule -DisplayName "CodeDream chan web hoc code DeepCode ngoai Tailscale" -Direction Inbound -Protocol TCP -LocalPort 4100 -RemoteAddress "0.0.0.0-100.63.255.255", "100.128.0.0-255.255.255.255" -Action Block | Out-Null
+New-NetFirewallRule -DisplayName "CodeDream chan QLDT DeepCode tu ngoai" -Direction Inbound -Protocol TCP -LocalPort 4080 -Action Block | Out-Null
 New-NetFirewallRule -DisplayName "CodeDream chan PostgreSQL tu ngoai" -Direction Inbound -Protocol TCP -LocalPort 5432 -Action Block | Out-Null
 
 Buoc "7. Tự bật server khi đăng nhập Windows"
@@ -189,17 +194,22 @@ if ($Cloudflare) {
   $TunnelId = $Tn["TUNNEL_ID"]; $TenMien = $Tn["TEN_MIEN"]
   $KhoaTunnel = Join-Path $CfDir "$TunnelId.json"
   if (-not (Test-Path $KhoaTunnel)) { throw "Thiếu file khoá tunnel $KhoaTunnel." }
-  # config.yml: tên miền -> web học code trên máy này. Ghi UTF-8 không BOM.
-  [IO.File]::WriteAllLines((Join-Path $CfDir "config.yml"), [string[]]@(
-    "tunnel: $TunnelId", "credentials-file: $KhoaTunnel", "ingress:",
-    "  - hostname: $TenMien", "    service: http://127.0.0.1:3100", "  - service: http_status:404"))
-  Write-Host "✓ Tunnel $TunnelId -> https://$TenMien (cloudflared tự bật cùng server, log trong trien-khai\log)"
+  # config.yml (ghi UTF-8 không BOM): <tên miền> và codedream.<tên miền> -> web CodeDream (3100),
+  # deepcode.<tên miền> -> web DeepCode (4100). Bản ghi DNS của hai tên con đã tạo sẵn trên Cloudflare (xem README).
+  $CoDeepCode = (Test-Path (Join-Path $Api ".env.deepcode")) -and (Test-Path (Join-Path $App "api-keys.deepcode.json"))
+  $DongCauHinh = @("tunnel: $TunnelId", "credentials-file: $KhoaTunnel", "ingress:",
+    "  - hostname: $TenMien", "    service: http://127.0.0.1:3100",
+    "  - hostname: codedream.$TenMien", "    service: http://127.0.0.1:3100")
+  if ($CoDeepCode) { $DongCauHinh += @("  - hostname: deepcode.$TenMien", "    service: http://127.0.0.1:4100") }
+  $DongCauHinh += "  - service: http_status:404"
+  [IO.File]::WriteAllLines((Join-Path $CfDir "config.yml"), [string[]]$DongCauHinh)
+  Write-Host "✓ Tunnel $TunnelId -> https://$TenMien, https://codedream.$TenMien$(if ($CoDeepCode) { ", https://deepcode.$TenMien (DeepCode)" })"
 }
 
 Buoc "9. Bật server và kiểm tra"
 # Bật qua tác vụ (quyền thường, như khi đăng nhập), không bật thẳng trong cửa sổ admin:
 # server chạy quyền admin thì sau này chay-server.ps1 chạy thường không tắt được để khởi động lại.
-foreach ($cong in 8080, 3100) {
+foreach ($cong in 8080, 3100, 4080, 4100) {
   Get-NetTCPConnection -LocalPort $cong -State Listen -ErrorAction SilentlyContinue |
     ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
 }
@@ -208,9 +218,13 @@ Start-Sleep 20
 try { $r = Invoke-WebRequest "http://${IpTs}:3100/dang-nhap.html" -UseBasicParsing -TimeoutSec 15; Write-Host "Web qua Tailscale: HTTP $($r.StatusCode)" }
 catch { Write-Warning "Chưa vào được web qua Tailscale: $_  (xem log trong $HocCode\trien-khai\log)" }
 if ($Cloudflare) {
-  $DiaChi = "https://$TenMien"
-  try { $r = Invoke-WebRequest "$DiaChi/dang-nhap.html" -UseBasicParsing -TimeoutSec 30; Write-Host "Web qua Cloudflare Tunnel: HTTP $($r.StatusCode)" }
-  catch { Write-Warning "Chưa vào được $DiaChi : $_  (tunnel mới nối cần 1-2 phút; xem trien-khai\log\cloudflared-loi.log)" }
+  $DiaChi = "https://codedream.$TenMien"
+  $CanThu = @("https://$TenMien", $DiaChi)
+  if ($CoDeepCode) { $CanThu += "https://deepcode.$TenMien" }
+  foreach ($u in $CanThu) {
+    try { $r = Invoke-WebRequest "$u/dang-nhap.html" -UseBasicParsing -TimeoutSec 30; Write-Host "$u : HTTP $($r.StatusCode)" }
+    catch { Write-Warning "Chưa vào được $u : $_  (tunnel mới nối cần 1-2 phút; xem trien-khai\log\cloudflared-loi.log, hoc-code*-loi.log)" }
+  }
 }
 if ($Funnel) {
   try { $r = Invoke-WebRequest "$DiaChiFunnel/dang-nhap.html" -UseBasicParsing -TimeoutSec 30; Write-Host "Web qua Funnel (Internet): HTTP $($r.StatusCode)" }
@@ -222,6 +236,7 @@ Write-Host "Kiểm tra hộp cách ly Docker (đọc trộm file, mạng, fork b
 Write-Host "  cd $HocCode; `$env:CAN_DOCKER='1'; dotnet test --filter HopDocker"
 Write-Host ""
 Write-Host "✅ Xong. Địa chỉ cho học sinh: $DiaChi" -ForegroundColor Green
+if ($Cloudflare -and $CoDeepCode) { Write-Host "   Học sinh DeepCode: https://deepcode.$TenMien" -ForegroundColor Green }
 if ($Cloudflare -and $Funnel) { Write-Host "   Địa chỉ dự phòng (Funnel, chậm hơn): $DiaChiFunnel" }
 if ($Funnel -or $Cloudflare) { Write-Host "   Học sinh mở bằng trình duyệt bất kỳ, đăng nhập bằng tài khoản QLĐT. Web mở cho cả Internet: đặt mật khẩu khó đoán." }
 else { Write-Host "   Nhớ Share máy này cho học sinh trong login.tailscale.com/admin/machines." }

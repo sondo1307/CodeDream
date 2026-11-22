@@ -10,8 +10,9 @@
 # --funnel: mở web học code ra Internet qua Tailscale Funnel (địa chỉ https://<máy>.<tailnet>.ts.net), học sinh chỉ cần
 #   trình duyệt, không cài Tailscale, không cần email. Không có --funnel thì chỉ máy trong mạng Tailscale vào được.
 # Chạy lại nhiều lần được (bước nào xong rồi thì bỏ qua). Thêm --goi chỉ ở lần đầu: lần sau sẽ ghi đè dữ liệu.
-# Dịch vụ tự khởi động chỉ dựng cho CodeDream (3100/8080). Gói có dữ liệu DeepCode thì khoá, dữ liệu,
-# .env.deepcode và CSDL deepcode_qldt cũng được khôi phục (chạy DeepCode: python3 scripts/codedream.py chay --thuong-hieu deepcode).
+# Dịch vụ tự khởi động cho CodeDream (3100/8080). Gói có dữ liệu DeepCode thì khoá, dữ liệu, .env.deepcode và CSDL
+# deepcode_qldt cũng được khôi phục, và có thêm dịch vụ DeepCode (4100/4080). Với --cloudflare: <tên miền> và
+# codedream.<tên miền> vào CodeDream, deepcode.<tên miền> vào DeepCode.
 set -euo pipefail
 
 HOC_CODE="$(cd "$(dirname "$0")/.." && pwd)"
@@ -171,19 +172,76 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now postgresql codedream-qldt codedream-hoc-code
 sudo systemctl restart codedream-qldt codedream-hoc-code
 
+# DeepCode (có .env.deepcode và api-keys.deepcode.json): QLĐT 4080 đọc .env.deepcode (ENV_FILE),
+# web học code 4100 chạy với --environment DeepCode (appsettings.DeepCode.json). Funnel chỉ dùng cho CodeDream.
+CO_DEEPCODE=0
+if [ -f "$API/.env.deepcode" ] && [ -f "$APP/api-keys.deepcode.json" ]; then
+  CO_DEEPCODE=1
+  KHOA_DC="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["Qldt"]["KhoaTichHop"])' "$APP/api-keys.deepcode.json" 2>/dev/null || true)"
+  echo "TICH_HOP_HOC_CODE_KEY=$KHOA_DC" | sudo tee /etc/codedream/qldt-deepcode.env >/dev/null
+  sudo chmod 600 /etc/codedream/qldt-deepcode.env
+  sudo tee /etc/systemd/system/codedream-qldt-deepcode.service >/dev/null <<EOF
+[Unit]
+Description=DeepCode QLDT API
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=$NGUOI
+WorkingDirectory=$API
+Environment=ENV_FILE=.env.deepcode
+EnvironmentFile=/etc/codedream/qldt-deepcode.env
+ExecStart=/usr/bin/dotnet $API/bin/Release/net10.0/CodeDream.Api.dll
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF
+  sudo tee /etc/systemd/system/codedream-hoc-code-deepcode.service >/dev/null <<EOF
+[Unit]
+Description=DeepCode web học code
+After=network-online.target codedream-qldt-deepcode.service
+Wants=network-online.target
+
+[Service]
+User=$NGUOI
+WorkingDirectory=$APP
+Environment=TruyCap__ChoFunnel=false
+Environment=TruyCap__ChoCloudflare=$([ $CLOUDFLARE = 1 ] && echo true || echo false)
+ExecStart=/usr/bin/dotnet $APP/bin/Release/net10.0/CodeDream.HocCode.dll --environment DeepCode
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF
+  sudo systemctl daemon-reload
+  sudo systemctl enable --now codedream-qldt-deepcode codedream-hoc-code-deepcode
+  sudo systemctl restart codedream-qldt-deepcode codedream-hoc-code-deepcode
+fi
+
 if [ $CLOUDFLARE = 1 ]; then
   buoc "6b. Cloudflare Tunnel"
   sudo test -f "$CF_DIR/tunnel.env" || { echo "❌ Không thấy $CF_DIR/tunnel.env. Chạy lại với --goi <gói từ máy cũ có Cloudflare Tunnel> (xem README)."; exit 1; }
   TUNNEL_ID="$(sudo sed -n 's/^TUNNEL_ID=//p' "$CF_DIR/tunnel.env")"
   TEN_MIEN="$(sudo sed -n 's/^TEN_MIEN=//p' "$CF_DIR/tunnel.env")"
   sudo test -f "$CF_DIR/$TUNNEL_ID.json" || { echo "❌ Thiếu file khoá tunnel $CF_DIR/$TUNNEL_ID.json"; exit 1; }
+  # <tên miền> và codedream.<tên miền> -> CodeDream (3100), deepcode.<tên miền> -> DeepCode (4100).
+  # Bản ghi DNS của hai tên con đã tạo sẵn trên Cloudflare (xem README).
+  DONG_DC=""
+  [ $CO_DEEPCODE = 1 ] && DONG_DC="  - hostname: deepcode.$TEN_MIEN
+    service: http://127.0.0.1:4100
+"
   sudo tee "$CF_DIR/config.yml" >/dev/null <<EOF
 tunnel: $TUNNEL_ID
 credentials-file: $CF_DIR/$TUNNEL_ID.json
 ingress:
   - hostname: $TEN_MIEN
     service: http://127.0.0.1:3100
-  - service: http_status:404
+  - hostname: codedream.$TEN_MIEN
+    service: http://127.0.0.1:3100
+${DONG_DC}  - service: http_status:404
 EOF
   sudo chmod 600 "$CF_DIR/config.yml"
   sudo tee /etc/systemd/system/codedream-tunnel.service >/dev/null <<EOF
@@ -241,18 +299,24 @@ sleep 5
 systemctl is-active codedream-qldt codedream-hoc-code postgresql || true
 curl -s -o /dev/null -w "Web qua Tailscale: HTTP %{http_code}\n" "http://$IP_TS:3100/dang-nhap.html" || true
 [ $FUNNEL = 1 ] && { curl -s -m 30 -o /dev/null -w "Web qua Funnel (Internet): HTTP %{http_code}\n" "$DIA_CHI_FUNNEL/dang-nhap.html" || echo "Chưa vào được qua Funnel, đợi 1-2 phút rồi thử lại $DIA_CHI_FUNNEL"; }
+[ $CO_DEEPCODE = 1 ] && { systemctl is-active codedream-qldt-deepcode codedream-hoc-code-deepcode || true; }
 if [ $CLOUDFLARE = 1 ]; then
   systemctl is-active codedream-tunnel || true
-  curl -s -m 30 -o /dev/null -w "Web qua Cloudflare Tunnel: HTTP %{http_code}\n" "https://$TEN_MIEN/dang-nhap.html" \
-    || echo "Chưa vào được https://$TEN_MIEN (tunnel mới nối cần 1-2 phút; xem journalctl -u codedream-tunnel)"
+  CAN_THU="https://$TEN_MIEN https://codedream.$TEN_MIEN"
+  [ $CO_DEEPCODE = 1 ] && CAN_THU="$CAN_THU https://deepcode.$TEN_MIEN"
+  for u in $CAN_THU; do
+    curl -s -m 30 -o /dev/null -w "$u : HTTP %{http_code}\n" "$u/dang-nhap.html" \
+      || echo "Chưa vào được $u (tunnel mới nối cần 1-2 phút; xem journalctl -u codedream-tunnel)"
+  done
 fi
 echo
 echo "Kiểm tra hộp cách ly Docker (đọc trộm file, mạng, fork bomb, ngốn RAM phải bị chặn):"
 echo "  cd $HOC_CODE && CAN_DOCKER=1 sg docker -c \"dotnet test --filter HopDocker\""
 echo
 [ $FUNNEL = 1 ] && DIA_CHI="$DIA_CHI_FUNNEL"
-[ $CLOUDFLARE = 1 ] && DIA_CHI="https://$TEN_MIEN"
+[ $CLOUDFLARE = 1 ] && DIA_CHI="https://codedream.$TEN_MIEN"
 echo "✅ Xong. Địa chỉ cho học sinh: $DIA_CHI"
+[ $CLOUDFLARE = 1 ] && [ $CO_DEEPCODE = 1 ] && echo "   Học sinh DeepCode: https://deepcode.$TEN_MIEN"
 [ $FUNNEL = 1 ] && [ $CLOUDFLARE = 1 ] && echo "   Địa chỉ dự phòng (Funnel, chậm hơn): $DIA_CHI_FUNNEL"
 if [ $FUNNEL = 1 ] || [ $CLOUDFLARE = 1 ]; then
   echo "   Học sinh mở bằng trình duyệt bất kỳ, đăng nhập bằng tài khoản QLĐT. Web mở cho cả Internet: đặt mật khẩu khó đoán."

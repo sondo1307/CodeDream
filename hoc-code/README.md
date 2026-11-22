@@ -98,7 +98,7 @@ Web chỉ mở cho **chính máy chủ và các máy trong mạng riêng Tailsca
 | | **Funnel** | **Cloudflare Tunnel** (nhanh nhất) | **Share máy** |
 |---|---|---|---|
 | Học sinh cần | Chỉ trình duyệt | Chỉ trình duyệt | Cài Tailscale, có tài khoản Google/Microsoft… (email) |
-| Địa chỉ | `https://<máy>.<tailnet>.ts.net` | Tên miền của trung tâm: `https://hoccode.uk` | `http://100.x.y.z:3100` |
+| Địa chỉ | `https://<máy>.<tailnet>.ts.net` | `https://codedream.hoccode.uk`, `https://deepcode.hoccode.uk` | `http://100.x.y.z:3100` |
 | Trung tâm cần | Tài khoản Tailscale | Tài khoản Cloudflare + một tên miền | Tài khoản Tailscale |
 | Ai tới được trang đăng nhập | Cả Internet (chỉ tài khoản QLĐT mới vào được) | Cả Internet | Chỉ máy được share |
 
@@ -183,7 +183,13 @@ Cả bộ (QLĐT, web học code, Cloudflare Tunnel `hoccode.uk`, Funnel) dựng
 
 **Đang dùng (cập nhật 22/11/2026):**
 - Tên miền `hoccode.uk`, mua ở NameSilo (gia hạn khoảng 6,5 USD/năm, đã bật tự gia hạn), DNS ở Cloudflare (gói Free).
-- Cloudflare Tunnel tên `hoc-code`, trỏ `hoccode.uk` tới web học code (cổng 3100) của máy đang chạy tunnel.
+- Cloudflare Tunnel tên `hoc-code`, chạy trên máy chủ, có 3 địa chỉ (bản ghi DNS đã tạo sẵn trên Cloudflare):
+
+  | Địa chỉ | Vào | Cổng trên máy chủ |
+  |---|---|---|
+  | `https://codedream.hoccode.uk` | Web học code CodeDream | 3100 |
+  | `https://deepcode.hoccode.uk` | Web học code DeepCode (khi gói có dữ liệu DeepCode) | 4100 |
+  | `https://hoccode.uk` | Giống `codedream.hoccode.uk` | 3100 |
 - Funnel dự phòng: `https://<tên-máy>.<tailnet>.ts.net`, đổi theo tên máy chủ.
 
 #### Bước 1: trên máy cũ, đóng gói rồi tắt hết
@@ -234,17 +240,17 @@ git clone https://github.com/sondo1307/CodeDream.git ~/codedream/CodeDream
 Chọn tham số:
 | Tham số | Học sinh vào bằng | Bỏ đi khi |
 |---|---|---|
-| `-Cloudflare` / `--cloudflare` | `https://hoccode.uk` (nhanh, khuyên dùng) | Gói không có khoá tunnel |
+| `-Cloudflare` / `--cloudflare` | `https://codedream.hoccode.uk`, `https://deepcode.hoccode.uk` (nhanh, khuyên dùng) | Gói không có khoá tunnel |
 | `-Funnel` / `--funnel` | `https://<máy>.<tailnet>.ts.net` (dự phòng, chậm hơn) | Không cần đường dự phòng |
 | (không có cả hai) | Chỉ máy được Share trong Tailscale | |
 
 Script làm hết những việc sau:
 - Cài phần mềm: .NET 10, Git, Docker, PostgreSQL 16, Tailscale; có `-Cloudflare` thì cài thêm `cloudflared` (Windows: `winget`, Linux: `apt` và kho chính thức của Cloudflare).
 - Build image chấm bài, nạp lại cơ sở dữ liệu và dữ liệu bài nộp từ gói.
-- Khôi phục khoá tunnel (Windows: `%USERPROFILE%\.cloudflared`, Linux: `/etc/cloudflared`, chỉ root đọc được) và tạo `config.yml` trỏ tên miền vào cổng 3100.
-- Tạo phần tự bật cùng máy:
-  - Windows: tác vụ **CodeDream server** bật QLĐT, web học code và `cloudflared` mỗi khi đăng nhập Windows (`trien-khai/chay-server.ps1`, log ở `trien-khai/log`).
-  - Linux: dịch vụ systemd `codedream-qldt`, `codedream-hoc-code`, `codedream-tunnel`, tự bật khi khởi động máy.
+- Khôi phục khoá tunnel (Windows: `%USERPROFILE%\.cloudflared`, Linux: `/etc/cloudflared`, chỉ root đọc được) và tạo `config.yml`: `hoccode.uk`, `codedream.hoccode.uk` vào cổng 3100, `deepcode.hoccode.uk` vào cổng 4100.
+- Tạo phần tự bật cùng máy, cho cả CodeDream và (nếu gói có) DeepCode:
+  - Windows: tác vụ **CodeDream server** bật QLĐT (8080, DeepCode 4080), web học code (3100, DeepCode 4100) và `cloudflared` mỗi khi đăng nhập Windows (`trien-khai/chay-server.ps1`, log ở `trien-khai/log`).
+  - Linux: dịch vụ systemd `codedream-qldt`, `codedream-hoc-code`, `codedream-qldt-deepcode`, `codedream-hoc-code-deepcode`, `codedream-tunnel`, tự bật khi khởi động máy.
 - Cho web nhận đường đã chọn (`TruyCap__ChoCloudflare`, `TruyCap__ChoFunnel`). Đường nào không chọn thì web tự chặn.
 - Đặt tường lửa (cổng 3100 chỉ mở cho Tailscale; tunnel và Funnel đi đường ra nên không cần mở cổng), đăng nhập Tailscale, bật Funnel nếu có `-Funnel`.
 - Thử mở web qua từng đường và in **địa chỉ gửi học sinh**.
@@ -253,7 +259,7 @@ Lần đầu Docker Desktop trên Windows có thể đòi bật WSL2 và khởi 
 
 #### Bước 3: kiểm tra
 
-1. Mở `https://hoccode.uk` bằng điện thoại **dùng 4G** (không dùng Wi‑Fi ở máy chủ). Phải thấy trang **"Đăng nhập · CodeDream"**.
+1. Bằng điện thoại **dùng 4G** (không dùng Wi‑Fi ở máy chủ), mở `https://codedream.hoccode.uk` (phải thấy **"Đăng nhập · CodeDream"**) và `https://deepcode.hoccode.uk` (phải thấy **"Đăng nhập · DeepCode"**).
 2. Kiểm tra hộp cách ly:
    - Windows: `$env:CAN_DOCKER='1'; dotnet test --filter HopDocker` trong `hoc-code`
    - Linux: `CAN_DOCKER=1 sg docker -c "dotnet test --filter HopDocker"` trong `hoc-code`
@@ -265,7 +271,9 @@ Lần đầu Docker Desktop trên Windows có thể đòi bật WSL2 và khởi 
 
 Chạy lại script cài đặt, **không có `-Goi`/`--goi`**, thêm hoặc bỏ `-Cloudflare`/`--cloudflare` và `-Funnel`/`--funnel`.
 
-Tác vụ / dịch vụ tự bật chỉ dựng cho CodeDream; DeepCode bật bằng `./run.sh --thuong-hieu deepcode`.
+Funnel chỉ dùng cho web CodeDream (cổng 3100). Học sinh DeepCode vào qua `https://deepcode.hoccode.uk`.
+
+Muốn thêm tên con khác (ví dụ cho một thương hiệu mới): tạo bản ghi DNS trỏ vào tunnel bằng `cloudflared tunnel route dns hoc-code <tên>.hoccode.uk` (trên máy có `cert.pem`), rồi thêm dòng `hostname` tương ứng vào phần tạo `config.yml` trong hai script cài đặt.
 
 #### Sự cố hay gặp với `hoccode.uk`
 

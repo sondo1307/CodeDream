@@ -1,5 +1,6 @@
 ﻿<#
-  Bật QLĐT (cổng 8080) và web học code (cổng 3100) chạy nền trên Windows. Tác vụ "CodeDream server"
+  Bật QLĐT (cổng 8080) và web học code (cổng 3100) chạy nền trên Windows; có dữ liệu DeepCode (qldt .env.deepcode +
+  api-keys.deepcode.json) thì bật cả QLĐT DeepCode (4080) và web học code DeepCode (4100). Tác vụ "CodeDream server"
   (do cai-dat-windows.ps1 tạo) tự chạy script này khi đăng nhập Windows. Chạy tay để khởi động lại:
     powershell -ExecutionPolicy Bypass -File C:\codedream\CodeDream\hoc-code\trien-khai\chay-server.ps1
   Thêm -Funnel để web nhận học sinh qua Tailscale Funnel (cai-dat-windows.ps1 -Funnel tự thêm vào tác vụ).
@@ -24,8 +25,8 @@ if ($LASTEXITCODE -ne 0) {
   for ($i = 0; $i -lt 36; $i++) { Start-Sleep 5; & $Docker info *> $null; if ($LASTEXITCODE -eq 0) { break } }
 }
 
-# Dừng bản đang chạy (nếu có) trên hai cổng.
-foreach ($cong in 8080, 3100) {
+# Dừng bản đang chạy (nếu có) trên các cổng của CodeDream và DeepCode.
+foreach ($cong in 8080, 3100, 4080, 4100) {
   Get-NetTCPConnection -LocalPort $cong -State Listen -ErrorAction SilentlyContinue |
     ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
 }
@@ -34,8 +35,8 @@ Start-Sleep 2
 # QLĐT nhận khoá tích hợp từ api-keys.json của web học code.
 try { $env:TICH_HOP_HOC_CODE_KEY = (Get-Content (Join-Path $App "api-keys.json") -Raw | ConvertFrom-Json).Qldt.KhoaTichHop } catch { }
 
-function Bat($thuMuc, $dll, $ten) {
-  Start-Process "dotnet" -ArgumentList "`"$(Join-Path $thuMuc $dll)`"" -WorkingDirectory $thuMuc -WindowStyle Hidden `
+function Bat($thuMuc, $dll, $ten, $thamSo = "") {
+  Start-Process "dotnet" -ArgumentList "`"$(Join-Path $thuMuc $dll)`" $thamSo" -WorkingDirectory $thuMuc -WindowStyle Hidden `
     -RedirectStandardOutput (Join-Path $Log "$ten.log") -RedirectStandardError (Join-Path $Log "$ten-loi.log")
 }
 Bat $Api "bin\Release\net10.0\CodeDream.Api.dll" "qldt"
@@ -46,7 +47,21 @@ $env:TruyCap__ChoCloudflare = if ($Cloudflare) { "true" } else { "false" }
 Bat $App "bin\Release\net10.0\CodeDream.HocCode.dll" "hoc-code"
 Write-Host "Đã bật QLĐT (8080) và web học code (3100). Log: $Log"
 
-# Cloudflare Tunnel: tên miền của trung tâm -> web học code (cổng 3100). Tắt bản cũ rồi bật lại.
+# DeepCode: QLĐT đọc .env.deepcode (ENV_FILE), web học code chạy với --environment DeepCode (appsettings.DeepCode.json).
+# Biến môi trường thật được QLĐT ưu tiên hơn file .env, nên đổi khoá tích hợp sang khoá DeepCode trước khi bật.
+$KeyDc = Join-Path $App "api-keys.deepcode.json"
+if ((Test-Path (Join-Path $Api ".env.deepcode")) -and (Test-Path $KeyDc)) {
+  try { $env:TICH_HOP_HOC_CODE_KEY = (Get-Content $KeyDc -Raw | ConvertFrom-Json).Qldt.KhoaTichHop } catch { Remove-Item Env:TICH_HOP_HOC_CODE_KEY -ErrorAction SilentlyContinue }
+  $env:ENV_FILE = ".env.deepcode"
+  Bat $Api "bin\Release\net10.0\CodeDream.Api.dll" "qldt-deepcode"
+  Remove-Item Env:ENV_FILE
+  Start-Sleep 5
+  $env:TruyCap__ChoFunnel = "false"   # Funnel chỉ dùng cho web CodeDream (cổng 3100)
+  Bat $App "bin\Release\net10.0\CodeDream.HocCode.dll" "hoc-code-deepcode" "--environment DeepCode"
+  Write-Host "Đã bật QLĐT DeepCode (4080) và web học code DeepCode (4100)."
+}
+
+# Cloudflare Tunnel: tên miền của trung tâm -> web học code (CodeDream 3100, DeepCode 4100). Tắt bản cũ rồi bật lại.
 if ($Cloudflare) {
   $Cf = (Get-Command cloudflared -ErrorAction SilentlyContinue).Source
   if (-not $Cf) { $Cf = @("C:\Program Files (x86)\cloudflared\cloudflared.exe", "C:\Program Files\cloudflared\cloudflared.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1 }
