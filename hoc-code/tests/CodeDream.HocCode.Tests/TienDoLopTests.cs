@@ -15,13 +15,34 @@ public class TienDoLopTests
     static readonly NguoiDungHienTai ThayKhac = new(GvKhac, "Thầy Bảo", VaiTroHocCode.ThayCo, null);
     static readonly NguoiDungHienTai An = new(HsAn, "Nguyễn An", VaiTroHocCode.HocSinh, Guid.NewGuid());
 
-    static (TienDoLopService Svc, BaiNopStore Nop) Tao()
+    static (TienDoLopService Svc, BaiNopStore Nop) Tao() => Tao(new CodeDream.HocCode.TroGiang.PhienStore(TimeProvider.System));
+
+    static (TienDoLopService Svc, BaiNopStore Nop) Tao(CodeDream.HocCode.TroGiang.PhienStore phien)
     {
         var qldt = new QldtGia();
         qldt.LopNguoiDay[Gv] = [Lop];
         qldt.LopNguoiDay[Admin] = [Lop];
         var nop = new BaiNopStore(null);
-        return (new TienDoLopService(qldt, nop), nop);
+        return (new TienDoLopService(qldt, nop, phien), nop);
+    }
+
+    [Fact]
+    public async Task DemSoLanAiPhanTichTheoBai()
+    {
+        var phien = new CodeDream.HocCode.TroGiang.PhienStore(TimeProvider.System);
+        var (svc, nop) = Tao(phien);
+        nop.Ghi(HsAn, "b1", "python", "x", "WA", 1, 3, 10);
+        CodeDream.HocCode.TroGiang.TinDaLuu Robo(bool phanTich) =>
+            new(false, "...", DateTimeOffset.UtcNow, new(2, "mock", false, false, false, false, phanTich, null));
+        var p1 = phien.LayHoacTao(HsAn.ToString(), "b1");
+        p1.DaHien.AddRange([Robo(true), Robo(true), Robo(false)]);   // câu hỏi thường không tính
+        phien.LayHoacTao(HsAn.ToString(), "b2").DaHien.Add(Robo(true)); // bài chưa nộp vẫn đếm
+
+        var an = (await svc.LopAsync(CoHang, Lop.Id)).HocVien.Single(h => h.UserId == HsAn);
+
+        Assert.Equal(3, an.SoLanPhanTich);
+        Assert.Equal(2, an.PhanTich["b1"]);
+        Assert.Equal(1, an.PhanTich["b2"]);
     }
 
     [Fact]

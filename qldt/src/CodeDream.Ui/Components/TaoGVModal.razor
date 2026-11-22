@@ -7,8 +7,14 @@
     </Footer>
     <ChildContent>
         <div class="row g-3">
-            <div class="col-12 col-sm-6">
+            <div class="col-12 col-sm-4">
                 <Input Label="Họ tên *" @bind-Value="_f.HoTen" AutoFocus />
+            </div>
+            <div class="col-12 col-sm-2">
+                <Select Label="Danh xưng" Value="@(_f.DanhXung ?? "")" ValueChanged="v => _f.DanhXung = v">
+                    <option value="">—</option>
+                    @foreach (var d in MauPhieuDanhGia.DanhXung) { <option value="@d">@d</option> }
+                </Select>
             </div>
             <div class="col-12 col-sm-6">
                 <Select Label="Loại nhân sự" @bind-Value="_f.Loai">

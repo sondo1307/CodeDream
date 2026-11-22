@@ -32,6 +32,7 @@ else
                         <th style="width:6rem">Điểm /10</th>
                         <th>Nhận xét</th>
                         <th>Đề xuất (khoá tiếp, bổ trợ...)</th>
+                        <th class="cot-thao-tac">Phiếu đánh giá</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -68,6 +69,11 @@ else
                             </td>
                             <td><textarea class="form-control form-control-sm" rows="2" disabled="@(!DuocGhi)" placeholder="Tiến bộ, điểm mạnh, cần cải thiện..." @bind="h.NhanXet"></textarea></td>
                             <td><textarea class="form-control form-control-sm" rows="2" disabled="@(!DuocGhi)" placeholder="VD: lên khoá Python 2" @bind="h.DeXuat"></textarea></td>
+                            <td class="cot-thao-tac">
+                                <button type="button" class="btn btn-sm btn-primary" @onclick="() => _phieu = (h, LoaiChinh)">
+                                    <Icon Name="file" /> @(Lop.LaHocThu ? "Phiếu học thử" : "Phiếu cuối khoá")
+                                </button>
+                            </td>
                         </tr>
                     }
                 </tbody>
@@ -91,7 +97,17 @@ else
     </div>
 }
 
+@if (_phieu is var (hvPhieu, loaiPhieu))
+{
+    <PhieuDanhGiaModal LopId="Lop.Id" HocVienId="hvPhieu.HocVienId" HoTen="@hvPhieu.HoTen" Loai="@loaiPhieu" DuocGhi="DuocGhi"
+                       OnClose="() => _phieu = null" />
+}
+
 @code {
+    private (DanhGiaCuoiKhoaHv Hv, string Loai)? _phieu;
+    /// <summary>Lớp học thử chỉ có phiếu học thử; lớp chính quy chỉ có phiếu cuối khoá.</summary>
+    private string LoaiChinh => Lop.LaHocThu ? LoaiPhieuDanhGia.HocThu : LoaiPhieuDanhGia.CuoiKhoa;
+
     [Parameter, EditorRequired] public LopHoc Lop { get; set; } = default!;
     [Parameter] public List<GhiDanh> GhiDanhs { get; set; } = [];
     [Parameter] public EventCallback<string> OnDongLop { get; set; }

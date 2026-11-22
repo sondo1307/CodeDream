@@ -1,0 +1,215 @@
+@* Sửa nhanh các lớp một học viên đang tham gia: thêm vào lớp, đổi trạng thái, chuyển lớp, bỏ khỏi lớp.
+   Dùng bên phải popup "Sửa hồ sơ học viên" và trong popup "Lớp học" ở trang chi tiết học viên. *@
+
+<div class="card hv-lop-panel">
+    <div class="card-header">
+        <h3 class="card-title">Lớp học tham gia</h3>
+        <div class="card-actions small text-secondary">@(_ds.Count) lớp</div>
+    </div>
+    <div class="card-body">
+        @if (_dangTai)
+        {
+            <Spinner />
+        }
+        else
+        {
+            @if (_ds.Count == 0)
+            {
+                <p class="text-secondary mb-3">Chưa ghi danh lớp nào.</p>
+            }
+            <div class="d-flex flex-column gap-2 mb-3">
+                @foreach (var g in _ds)
+                {
+                    var dangSua = _chuyen?.Id == g.Id;
+                    <div class="border rounded p-2" @key="g.Id">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div class="min-w-0">
+                                <div class="fw-medium text-truncate" title="@g.LopHoc?.Ten">@Format.Gach(g.LopHoc?.Ten)</div>
+                                <div class="small text-secondary">
+                                    <KhoaTen Khoa="g.LopHoc?.KhoaHoc" /> · ghi danh @Format.Ngay(g.NgayGhiDanh)
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                                @if (SuaDuoc)
+                                {
+                                    <NutIcon Loai="sua" Title="Chuyển sang lớp khác" Disabled="_ban" OnClick="() => MoChuyen(g)" />
+                                }
+                                @if (XoaDuoc)
+                                {
+                                    <NutIcon Loai="xoa" Title="Bỏ khỏi lớp" Disabled="_ban" OnClick="() => _xoa = g" />
+                                }
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <Select Value="@g.TrangThai" Disabled="@(_ban || !SuaDuoc)" Class="form-select-sm" Title="Trạng thái trong lớp này"
+                                    ValueChanged="v => DoiTrangThai(g, v)">
+                                <option value="dang_hoc">Đang học</option>
+                                <option value="bao_luu">Bảo lưu</option>
+                                <option value="nghi">Nghỉ</option>
+                                <option value="hoan_thanh">Hoàn thành</option>
+                            </Select>
+                        </div>
+                        @if (dangSua)
+                        {
+                            <div class="mt-2 d-flex gap-2">
+                                <div class="flex-grow-1">
+                                    <Select @bind-Value="_lopChuyen" Class="form-select-sm">
+                                        <option value="">— Chuyển sang lớp —</option>
+                                        @foreach (var l in LopChuaCo.Where(l => l.Id != g.LopHocId))
+                                        {
+                                            <option @key="l.Id" value="@l.Id">@l.Ten</option>
+                                        }
+                                    </Select>
+                                </div>
+                                <Button Class="btn-sm" Disabled="@(_ban || _lopChuyen == "")" OnClick="() => Chuyen(g)">Chuyển</Button>
+                                <Button Class="btn-sm" Variant="secondary" OnClick="() => _chuyen = null">Hủy</Button>
+                            </div>
+                            <div class="form-hint">Học phí, thanh toán và công nợ đi theo sang lớp mới.</div>
+                        }
+                        @if (_xoa?.Id == g.Id)
+                        {
+                            <div class="alert alert-danger mt-2 mb-0 p-2 small">
+                                Bỏ @Hv.HoTen khỏi lớp <b>@g.LopHoc?.Ten</b>? (ghi nhầm lớp; nếu em nghỉ học thì đổi trạng thái sang Nghỉ)
+                                <div class="mt-2 d-flex gap-2">
+                                    <Button Class="btn-sm" Variant="danger" Disabled="_ban" OnClick="() => Xoa(g)">Bỏ khỏi lớp</Button>
+                                    <Button Class="btn-sm" Variant="secondary" OnClick="() => _xoa = null">Không</Button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            @if (ThemDuoc)
+            {
+                <div class="subheader mb-2">Thêm vào lớp</div>
+                <div class="d-flex gap-2">
+                    <div class="flex-grow-1">
+                        <Select @bind-Value="_lopThem">
+                            <option value="">— Chọn lớp —</option>
+                            @foreach (var l in LopChuaCo)
+                            {
+                                <option @key="l.Id" value="@l.Id">@l.Ten (@Format.Nhan(l.TrangThai))</option>
+                            }
+                        </Select>
+                    </div>
+                    <Button Disabled="@(_ban || _lopThem == "")" OnClick="Them"><Icon Name="plus" /> Thêm</Button>
+                </div>
+            }
+            @if (_loi != "")
+            {
+                <div class="mt-2"><ErrorText Text="@_loi" /></div>
+            }
+            @if (_tb != "")
+            {
+                <div class="small text-success mt-2">@_tb</div>
+            }
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public HocVien Hv { get; set; } = default!;
+    /// <summary>Gọi sau mỗi lần thêm / bớt / sửa thành công (để trang cha tải lại).</summary>
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private List<GhiDanh> _ds = [];
+    private List<LopHoc> _lops = [];
+    private bool _dangTai = true;
+    private bool _ban;
+    private string _lopThem = "";
+    private string _lopChuyen = "";
+    private GhiDanh? _chuyen;
+    private GhiDanh? _xoa;
+    private string _loi = "";
+    private string _tb = "";
+
+    private bool ThemDuoc => Auth.CoQuyen(Modules.LopLich, Actions.Create);
+    private bool SuaDuoc => Auth.CoQuyen(Modules.LopLich, Actions.Update);
+    private bool XoaDuoc => Auth.CoQuyen(Modules.LopLich, Actions.Delete);
+
+    /// <summary>Lớp chưa kết thúc mà học viên chưa ở trong đó.</summary>
+    private IEnumerable<LopHoc> LopChuaCo =>
+        _lops.Where(l => l.TrangThai != LopStatus.HoanThanh && _ds.All(g => g.LopHocId != l.Id));
+
+    protected override async Task OnInitializedAsync()
+    {
+        var tLop = Api.DsHoacNull<LopHoc>("/lop-hoc" + ApiClient.Qs(("kich_thuoc", 200)));
+        await Task.WhenAll(TaiGhiDanh(), tLop);
+        _lops = (tLop.Result ?? []).OrderBy(l => l.Ten).ToList();
+        _dangTai = false;
+    }
+
+    private async Task TaiGhiDanh()
+    {
+        try
+        {
+            var hv = (await Api.Get<HocVien>($"/hoc-vien/{Hv.Id}")).Data;
+            _ds = (hv?.GhiDanhs ?? []).OrderByDescending(g => g.TrangThai == GhiDanhStatus.DangHoc).ThenByDescending(g => g.NgayGhiDanh).ToList();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = "Không tải được danh sách lớp của học viên";
+        }
+    }
+
+    private void MoChuyen(GhiDanh g)
+    {
+        _xoa = null;
+        _lopChuyen = "";
+        _chuyen = _chuyen?.Id == g.Id ? null : g;
+    }
+
+    /// <summary>Chạy một thao tác: khoá nút, báo lỗi, tải lại danh sách và báo cho trang cha.</summary>
+    private async Task Lam(Func<Task> viec, string thongBao)
+    {
+        _loi = _tb = "";
+        _ban = true;
+        try
+        {
+            await viec();
+            _tb = thongBao;
+            await TaiGhiDanh();
+            await OnChanged.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is not ApiError ? "Lỗi kết nối"
+                : e.Message.Contains("idx_ghidanh_hv_lop") ? "Học viên đã ghi danh lớp này" : e.Message;
+            await TaiGhiDanh(); // trạng thái hiện trên ô chọn quay về giá trị thật
+        }
+        finally
+        {
+            _ban = false;
+        }
+    }
+
+    private Task Them()
+    {
+        var ten = _lops.FirstOrDefault(l => l.Id.ToString() == _lopThem)?.Ten;
+        return Lam(async () =>
+        {
+            await Api.Post("/ghi-danh", new { hoc_vien_id = Hv.Id, lop_hoc_id = _lopThem });
+            _lopThem = "";
+        }, $"Đã thêm vào lớp {ten}");
+    }
+
+    private Task DoiTrangThai(GhiDanh g, string tt)
+    {
+        if (tt == g.TrangThai) return Task.CompletedTask;
+        return Lam(() => Api.Put($"/ghi-danh/{g.Id}/trang-thai", new CapNhatTrangThaiGhiDanhInput { TrangThai = tt }),
+            $"Đã đổi trạng thái ở lớp {g.LopHoc?.Ten}");
+    }
+
+    private Task Chuyen(GhiDanh g) => Lam(async () =>
+    {
+        await Api.Post($"/ghi-danh/{g.Id}/chuyen-lop", new ChuyenLopInput { LopMoiId = _lopChuyen });
+        _chuyen = null;
+    }, "Đã chuyển lớp");
+
+    private Task Xoa(GhiDanh g) => Lam(async () =>
+    {
+        await Api.Del($"/ghi-danh/{g.Id}");
+        _xoa = null;
+    }, $"Đã bỏ khỏi lớp {g.LopHoc?.Ten}");
+}

@@ -1,0 +1,119 @@
+@* Admin sửa nhân sự văn phòng (PUT /nhan-su/{id}): thông tin, vai trò văn phòng, trạng thái, đặt lại mật khẩu. *@
+
+<Modal OnClose="OnClose" Title="@($"Sửa nhân sự — {Ns.HoTen}")" Size="lg">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || _hoTen.Trim() == "")">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="row g-3">
+            <div class="col-12 col-md-6"><Input Label="Họ và tên *" @bind-Value="_hoTen" /></div>
+            <div class="col-12 col-md-6"><Input Label="Mã nhân viên" @bind-Value="_maNv" /></div>
+            <div class="col-12 col-md-6">
+                <Input Label="Số điện thoại" Type="tel" @bind-Value="_sdt" />
+                <div class="form-hint">Dùng để đăng nhập. Đổi số thì lần sau nhân sự đăng nhập bằng số mới.</div>
+            </div>
+            <div class="col-12 col-md-6"><Input Label="Email" Type="email" @bind-Value="_email" /></div>
+            <div class="col-12 col-md-4"><Input Label="Phòng ban" @bind-Value="_phongBan" /></div>
+            <div class="col-12 col-md-4"><Input Label="Chức vụ" @bind-Value="_chucVu" /></div>
+            <div class="col-12 col-md-4">
+                <Input Label="Ngày sinh" Type="date" Value="@Format.NgayInput(_ngaySinh)" ValueChanged="v => _ngaySinh = Format.TuNgayInput(v)" />
+            </div>
+            <div class="col-12">
+                <span class="form-label">Vai trò văn phòng</span>
+                <div class="d-flex flex-wrap gap-3">
+                    @foreach (var (ma, ten) in VaiTros)
+                    {
+                        <label class="form-check mb-0" @key="ma">
+                            <input type="checkbox" class="form-check-input" checked="@_chon.Contains(ma)"
+                                   @onchange="e => Chon(ma, e.Value is true)" />
+                            <span class="form-check-label">@ten</span>
+                        </label>
+                    }
+                </div>
+                @if (VaiTroKhac.Length > 0)
+                {
+                    <div class="form-hint">Vai trò khác giữ nguyên: @string.Join(", ", VaiTroKhac)</div>
+                }
+            </div>
+            <div class="col-12 col-md-6">
+                <Select Label="Trạng thái" @bind-Value="_trangThai">
+                    <option value="active">Hoạt động</option>
+                    <option value="locked">Khóa</option>
+                    <option value="inactive">Ngừng</option>
+                </Select>
+                @if (_trangThai != "active")
+                {
+                    <div class="form-hint">Không đăng nhập được nữa và ẩn khỏi danh sách nhân sự.</div>
+                }
+            </div>
+            <div class="col-12 col-md-6">
+                <Input Label="Đặt lại mật khẩu (để trống nếu không đổi)" Type="password" @bind-Value="_matKhauMoi" />
+            </div>
+            @if (_loi != "")
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public NguoiDung Ns { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private static readonly (string Ma, string Ten)[] VaiTros =
+    [
+        (Roles.QuanLy, "Quản lý / Vận hành"), (Roles.LeTanKeToan, "Lễ tân / Kế toán"), (Roles.Sale, "Sale / Tư vấn"), (Roles.Admin, "Admin / Chủ trung tâm"),
+    ];
+
+    private string _hoTen = "", _maNv = "", _sdt = "", _email = "", _phongBan = "", _chucVu = "", _trangThai = "active", _matKhauMoi = "", _loi = "";
+    private DateTimeOffset? _ngaySinh;
+    private readonly HashSet<string> _chon = [];
+    private bool _luu;
+
+    private string[] VaiTroKhac => (Ns.VaiTros ?? []).Where(v => VaiTros.All(x => x.Ma != v.Ma)).Select(v => v.Ten).ToArray();
+
+    protected override void OnInitialized()
+    {
+        _hoTen = Ns.HoTen;
+        _maNv = Ns.MaNhanVien ?? "";
+        _sdt = Ns.SoDienThoai ?? "";
+        _email = Ns.Email ?? "";
+        _phongBan = Ns.PhongBan ?? "";
+        _chucVu = Ns.ChucVu ?? "";
+        _ngaySinh = Ns.NgaySinh;
+        _trangThai = Ns.TrangThai;
+        foreach (var v in Ns.VaiTros ?? []) if (VaiTros.Any(x => x.Ma == v.Ma)) _chon.Add(v.Ma);
+    }
+
+    private void Chon(string ma, bool co)
+    {
+        if (co) _chon.Add(ma); else _chon.Remove(ma);
+    }
+
+    private async Task Submit()
+    {
+        _loi = "";
+        if (_chon.Count == 0 && VaiTroKhac.Length == 0) { _loi = "Chọn ít nhất một vai trò"; return; }
+        if (_matKhauMoi != "" && _matKhauMoi.Length < 6) { _loi = "Mật khẩu phải có ít nhất 6 ký tự"; return; }
+        _luu = true;
+        try
+        {
+            await Api.Put($"/nhan-su/{Ns.Id}", new CapNhatNhanSuInput
+            {
+                HoTen = _hoTen.Trim(), MaNhanVien = _maNv.Trim(), SoDienThoai = _sdt.Trim(), Email = _email.Trim(),
+                PhongBan = _phongBan.Trim(), ChucVu = _chucVu.Trim(), NgaySinh = _ngaySinh, TrangThai = _trangThai,
+                VaiTros = _chon.ToList(), MatKhauMoi = _matKhauMoi == "" ? null : _matKhauMoi,
+            });
+            await OnClose.InvokeAsync();
+            _ = OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally { _luu = false; }
+    }
+}

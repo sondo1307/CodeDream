@@ -65,6 +65,9 @@ public class TaoGiaoVienInput
     public DateTimeOffset? NgaySinh { get; set; }
     [MaxLength(255)]
     public string? NoiCongTac { get; set; }
+    /// <summary>"Thầy" | "Cô"; "" = bỏ, null = không đổi.</summary>
+    [MaxLength(20)]
+    public string? DanhXung { get; set; }
     public string? BangCap { get; set; }
     [MaxLength(255)]
     public string? LopMucTieu { get; set; }
@@ -74,6 +77,14 @@ public class TaoGiaoVienInput
 }
 
 /// <summary>Cập nhật giáo viên (null = không đổi).</summary>
+/// <summary>Admin sửa nhân sự văn phòng (PUT /nhan-su/{id}): các trường như giáo viên + vai trò văn phòng.</summary>
+public class CapNhatNhanSuInput : CapNhatGiaoVienInput
+{
+    /// <summary>Vai trò văn phòng (admin, quan_ly, sale, le_tan_ke_toan) thay cho các vai trò văn phòng cũ;
+    /// vai trò khác (giáo viên, trợ giảng...) giữ nguyên. null = không đổi.</summary>
+    public List<string>? VaiTros { get; set; }
+}
+
 public class CapNhatGiaoVienInput
 {
     public string? HoTen { get; set; }
@@ -93,6 +104,9 @@ public class CapNhatGiaoVienInput
     public DateTimeOffset? NgaySinh { get; set; }
     [MaxLength(255)]
     public string? NoiCongTac { get; set; }
+    /// <summary>"Thầy" | "Cô"; "" = bỏ, null = không đổi.</summary>
+    [MaxLength(20)]
+    public string? DanhXung { get; set; }
     public string? BangCap { get; set; }
     [MaxLength(255)]
     public string? LopMucTieu { get; set; }
@@ -136,6 +150,7 @@ public class GiaoVienChiTiet
     /// <summary>Chỉ trả cho Admin và Quản lý.</summary>
     public DateTimeOffset? NgaySinh { get; set; }
     public string NoiCongTac { get; set; } = "";
+    public string DanhXung { get; set; } = "";
     public string BangCap { get; set; } = "";
     public string LopMucTieu { get; set; } = "";
     public double TongGioTichLuy { get; set; }

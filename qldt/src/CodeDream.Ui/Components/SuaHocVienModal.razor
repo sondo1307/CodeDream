@@ -1,23 +1,26 @@
-<Modal OnClose="OnClose" Title="Sửa hồ sơ học viên">
+<Modal OnClose="Dong" Title="@($"Sửa hồ sơ học viên — {Hv.HoTen}")" Size="rong">
     <Footer>
-        <Button Variant="secondary" OnClick="OnClose">Hủy</Button>
+        <Button Variant="secondary" OnClick="Dong">@(_doiLop ? "Đóng" : "Hủy")</Button>
         <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_f.HoTen))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
     </Footer>
     <ChildContent>
+        @* Trái: hồ sơ; phải: các lớp đang tham gia (sửa ngay, không cần bấm Lưu). Màn hẹp thì xếp dọc. *@
         <div class="row g-3">
-            <div class="col-12">
+        <div class="col-12 col-xl-8">
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
                 <Input Label="Họ tên học viên *" @bind-Value="_f.HoTen" />
             </div>
-            <div class="col-12 col-sm-6">
+            <div class="col-12 col-md-6">
                 <Input Label="Trường" @bind-Value="_f.Truong" />
             </div>
-            <div class="col-12 col-sm-6">
+            <div class="col-12 col-sm-6 col-md-4">
                 <Input Label="SĐT học viên" @bind-Value="_f.SoDienThoai" />
             </div>
-            <div class="col-12 col-sm-6">
+            <div class="col-12 col-sm-6 col-md-4">
                 <Input Label="Email" Type="email" @bind-Value="_f.Email" />
             </div>
-            <div class="col-12 col-sm-4">
+            <div class="col-12 col-sm-4 col-md-4">
                 <Select Label="Giới tính" @bind-Value="_f.GioiTinh">
                     <option value="">—</option>
                     <option value="nam">Nam</option>
@@ -41,8 +44,8 @@
             <div class="col-12">
                 <Textarea Label="Ghi chú" Rows="2" @bind-Value="_ghiChu" />
             </div>
-            <div class="col-12">
-                <div class="card card-body">
+            <div class="col-12 col-lg-6">
+                <div class="card card-body h-100">
                     <div class="subheader mb-3">Tài khoản web học code</div>
                     <div class="row g-3">
                         <div class="col-12 col-sm-6">
@@ -63,8 +66,8 @@
                     }
                 </div>
             </div>
-            <div class="col-12">
-                <div class="card card-body">
+            <div class="col-12 col-lg-6">
+                <div class="card card-body h-100">
                     <div class="subheader mb-3">Thông tin phụ huynh</div>
                     <div class="row g-3">
                         <div class="col-12 col-sm-6">
@@ -87,6 +90,14 @@
                 <div class="col-12"><ErrorText Text="@_loi" /></div>
             }
         </div>
+        </div>
+        @if (Auth.CoQuyen(Modules.LopLich, Actions.View))
+        {
+            <div class="col-12 col-xl-4">
+                <HocVienLopPanel Hv="Hv" OnChanged="() => _doiLop = true" />
+            </div>
+        }
+        </div>
     </ChildContent>
 </Modal>
 
@@ -103,6 +114,14 @@
     private string _matKhau = "";
     private string _loi = "";
     private bool _luu;
+    /// <summary>Đã thêm/bớt/sửa lớp ở panel bên phải: đóng popup thì báo trang cha tải lại.</summary>
+    private bool _doiLop;
+
+    private async Task Dong()
+    {
+        await OnClose.InvokeAsync();
+        if (_doiLop) _ = OnDone.InvokeAsync();
+    }
     /// <summary>Nhóm web học code mở thêm riêng cho học viên (chỉ để nhắc; sửa ở tab Quyền học code).</summary>
     private HocVienMucHocCodeThem? _moThem;
 

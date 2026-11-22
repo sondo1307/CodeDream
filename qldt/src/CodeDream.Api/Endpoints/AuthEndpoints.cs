@@ -68,6 +68,16 @@ public static class AuthEndpoints
         ns.MapGet("/tai-khoan", async (AuthService svc) => Api.Ok(await svc.TaiKhoanNhanSu()));
         ns.MapPost("/{id}/cap-lai-mat-khau", async (HttpContext c, AuthService svc) =>
             Api.Ok(new { mat_khau = await svc.CapLaiMatKhau(c.RouteId()) }));
+        ns.MapPut("/{id}", async (HttpContext c, AuthService svc) =>
+        {
+            await svc.CapNhatNhanSu(c.RouteId(), await c.BodyHopLe<CapNhatNhanSuInput>(), c.UserId());
+            return Api.OkMsg("Đã cập nhật nhân sự");
+        });
+        ns.MapDelete("/{id}", async (HttpContext c, AuthService svc) =>
+        {
+            await svc.XoaNhanSu(c.RouteId(), c.UserId());
+            return Api.OkMsg("Đã xoá nhân sự");
+        });
 
         // CRUD giáo viên — tạm thời chỉ Admin.
         var gv = api.MapGroup("/giao-vien").RequireLogin().RequireRole(Roles.Admin);

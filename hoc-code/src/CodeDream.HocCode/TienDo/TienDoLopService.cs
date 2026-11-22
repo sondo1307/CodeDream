@@ -1,5 +1,6 @@
 using CodeDream.HocCode.HoiDap;
 using CodeDream.HocCode.LienKet;
+using CodeDream.HocCode.TroGiang;
 
 namespace CodeDream.HocCode.TienDo;
 
@@ -7,7 +8,9 @@ namespace CodeDream.HocCode.TienDo;
 public sealed record TienDoHocVien(
     Guid HocVienId, string HoTen, Guid? UserId,
     int SoDung, int SoSai, int SoLanNop, DateTimeOffset? LanCuoi,
-    IReadOnlyDictionary<string, TrangThaiBai> Bai);
+    IReadOnlyDictionary<string, TrangThaiBai> Bai,
+    int SoLanPhanTich,                              // tổng số lần bấm "Phân tích lỗi sai" (AI) ở mọi bài
+    IReadOnlyDictionary<string, int> PhanTich);     // số lần theo từng bài (bài chưa nộp cũng có thể có)
 
 public sealed record TienDoLop(Guid LopId, string Ten, List<TienDoHocVien> HocVien);
 
@@ -15,7 +18,7 @@ public sealed record TienDoLop(Guid LopId, string Ten, List<TienDoHocVien> HocVi
 /// Thầy cô xem quá trình làm bài của học viên lớp mình. Quyền giống phần hỏi đáp:
 /// chỉ lớp đang phụ trách trên QLĐT (admin xem mọi lớp), và chỉ học viên đang ở trong lớp đó.
 /// </summary>
-public sealed class TienDoLopService(IQldtClient qldt, BaiNopStore nop)
+public sealed class TienDoLopService(IQldtClient qldt, BaiNopStore nop, PhienStore phien)
 {
     async Task<LopQldt> LopDuocXemAsync(NguoiDungHienTai nd, Guid lopId, CancellationToken ct)
     {
@@ -31,12 +34,13 @@ public sealed class TienDoLopService(IQldtClient qldt, BaiNopStore nop)
         var hv = (lop.HocVien ?? []).Select(h =>
         {
             var bai = h.UserId is { } uid ? nop.TrangThai(uid) : new Dictionary<string, TrangThaiBai>();
+            var pt = h.UserId is { } u2 ? phien.DemPhanTich(u2.ToString()) : new Dictionary<string, int>();
             return new TienDoHocVien(h.Id, h.HoTen, h.UserId,
                 bai.Values.Count(b => b.TrangThai == "dung"),
                 bai.Values.Count(b => b.TrangThai == "sai"),
                 bai.Values.Sum(b => b.SoLanNop),
                 bai.Count == 0 ? null : bai.Values.Max(b => b.LanCuoi),
-                bai);
+                bai, pt.Values.Sum(), pt);
         }).OrderBy(h => h.HoTen, StringComparer.Create(new System.Globalization.CultureInfo("vi-VN"), false)).ToList();
         return new TienDoLop(lop.Id, lop.Ten, hv);
     }

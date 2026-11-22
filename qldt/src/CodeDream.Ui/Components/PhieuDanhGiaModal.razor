@@ -1,0 +1,293 @@
+@inject IJSRuntime JS
+@inject CauHinhUi CauHinh
+@using System.Net
+@* Phiếu đánh giá chi tiết của một học viên (cuối khoá / học thử) theo MauPhieuDanhGia: điền, lưu, xuất PDF. *@
+
+<Modal OnClose="OnClose" Title="@($"{LoaiPhieuDanhGia.Ten(Loai)} — {HoTen}")" Size="rong">
+    <Footer>
+        @if (_capNhat is { } cn)
+        {
+            <span class="small text-secondary me-auto">Lưu lúc @cn.ToOffset(TimeSpan.FromHours(7)).ToString("HH:mm dd/MM/yyyy")</span>
+        }
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Đóng</Button>
+        <Button Variant="secondary" Disabled="_nd is null" OnClick="XuatPdf"><Icon Name="file" /> Xuất PDF</Button>
+        @if (DuocGhi)
+        {
+            <Button Disabled="@(_nd is null || _luu)" OnClick="Luu">@(_luu ? "Đang lưu..." : "Lưu phiếu")</Button>
+        }
+    </Footer>
+    <ChildContent>
+        @if (_nd is null)
+        {
+            @if (_loi != "") { <ErrorText Text="@_loi" /> } else { <Spinner /> }
+        }
+        else
+        {
+            @if (!_daLuu)
+            {
+                <div class="alert alert-info py-2">Phiếu chưa lưu: thông tin lớp và học sinh đã được điền sẵn từ hồ sơ, thầy cô kiểm tra lại nhé.</div>
+            }
+            <div class="row g-3">
+                @{ var soNhomNgan = MauPhieuDanhGia.Theo(Loai).Count(n => !NhomRong(n)); }
+                @foreach (var nhom in MauPhieuDanhGia.Theo(Loai))
+                {
+                    // Nhóm ô ngắn đứng cạnh nhau (2 cột); chỉ có một nhóm ngắn thì trải hết chiều ngang.
+                    var rong = NhomRong(nhom) || soNhomNgan == 1;
+                    <div class="@(rong ? "col-12" : "col-12 col-xl-6")" @key="nhom.Ten">
+                        <div class="card h-100">
+                            <div class="card-header py-2"><h3 class="card-title text-uppercase small fw-bold">@nhom.Ten</h3></div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    @foreach (var o in nhom.O)
+                                    {
+                                        <div class="@CotO(o, rong && !NhomRong(nhom))" @key="o.Ma">@VeO(o)</div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            @if (_loi != "")
+            {
+                <div class="mt-3"><ErrorText Text="@_loi" /></div>
+            }
+            @if (_tb != "")
+            {
+                <div class="mt-3 small text-success">@_tb</div>
+            }
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public Guid LopId { get; set; }
+    [Parameter, EditorRequired] public Guid HocVienId { get; set; }
+    [Parameter, EditorRequired] public string Loai { get; set; } = LoaiPhieuDanhGia.CuoiKhoa;
+    [Parameter] public string HoTen { get; set; } = "";
+    [Parameter] public bool DuocGhi { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private Dictionary<string, string>? _nd;
+    private bool _daLuu;
+    private DateTimeOffset? _capNhat;
+    private string _tenLop = "";
+    private List<CoSo> _coSos = [];
+    private List<KhoaHoc> _khoas = [];
+    private string _loi = "", _tb = "";
+    private bool _luu;
+    private readonly HashSet<string> _thieu = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var tCs = Api.DsHoacNull<CoSo>("/co-so");
+        var tKh = Loai == LoaiPhieuDanhGia.HocThu ? Api.DsHoacNull<KhoaHoc>("/khoa-hoc?kich_thuoc=200") : Task.FromResult<List<KhoaHoc>?>(null);
+        try
+        {
+            var r = (await Api.Get<PhieuDanhGiaDto>($"/lop-hoc/{LopId}/phieu-danh-gia/{HocVienId}?loai={Loai}")).Data;
+            NapPhieu(r);
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được phiếu";
+        }
+        _coSos = (await tCs ?? []).Where(c => c.KichHoat != false).OrderBy(c => c.Ten).ToList();
+        _khoas = (await tKh ?? []).OrderBy(k => k.Ten).ToList();
+    }
+
+    private void NapPhieu(PhieuDanhGiaDto? r)
+    {
+        _nd = r?.NoiDung ?? [];
+        _daLuu = r?.DaLuu == true;
+        _capNhat = r?.CapNhatLuc;
+        _tenLop = r?.TenLop ?? "";
+    }
+
+    private string Lay(string ma) => _nd!.GetValueOrDefault(ma, "");
+
+    private void Dat(string ma, string? v)
+    {
+        if (string.IsNullOrEmpty(v)) _nd!.Remove(ma); else _nd![ma] = v;
+        _thieu.Remove(ma);
+    }
+
+    /// <summary>Chọn một mẫu nhanh: ô trống thì điền, có chữ rồi thì nối thêm dòng mới.</summary>
+    /// <summary>Đổi số này thì ô "mẫu nhanh" được vẽ lại, quay về dòng gợi ý (chọn lại cùng mẫu vẫn được).</summary>
+    private int _lanChenMau;
+
+    private void ChenMau(string ma, string? mau)
+    {
+        _lanChenMau++;
+        if (string.IsNullOrEmpty(mau)) return;
+        var cu = Lay(ma).TrimEnd();
+        Dat(ma, cu == "" ? mau : cu + "\n" + mau);
+    }
+
+    private static bool NhomRong(NhomPhieu n) => n.O.Any(o => o.Kieu is "textarea" or "combo");
+
+    private static string CotO(OPhieu o, bool trai) => o.Kieu switch
+    {
+        "textarea" or "combo" => "col-12",
+        "muc" => "col-12 col-md-6",
+        _ => trai ? "col-12 col-sm-6 col-lg-3" : "col-12 col-sm-6",
+    };
+
+    /// <summary>Lựa chọn của ô select / mẫu nhanh: cơ sở và khoá học lấy từ dữ liệu.</summary>
+    private IEnumerable<(string Gt, string Ten)> LuaChon(OPhieu o) => o.Ma switch
+    {
+        MauPhieuDanhGia.MaCoSo => _coSos.Select(c => (c.Id.ToString(), c.Ten)),
+        MauPhieuDanhGia.MaKhoaPhuHop => _khoas.Select(k => (k.Ten, k.Ten)),
+        _ => (o.GoiY ?? []).Select(g => (g, g)),
+    };
+
+    private RenderFragment VeO(OPhieu o) => __builder =>
+    {
+        var thieu = _thieu.Contains(o.Ma);
+        <label class="form-label @(o.BatBuoc ? "required" : "")">@o.Nhan</label>
+        @switch (o.Kieu)
+        {
+            case "select":
+                <select class="form-select @(thieu ? "is-invalid" : "")" value="@Lay(o.Ma)" disabled="@(!DuocGhi)" @onchange="e => Dat(o.Ma, e.Value?.ToString())">
+                    <option value="">@(o.GoiYNhap ?? "—")</option>
+                    @foreach (var (gt, ten) in LuaChon(o))
+                    {
+                        <option value="@gt">@ten</option>
+                    }
+                </select>
+                break;
+            case "date":
+                <input type="date" class="form-control @(thieu ? "is-invalid" : "")" value="@Lay(o.Ma)" disabled="@(!DuocGhi)" @onchange="e => Dat(o.Ma, e.Value?.ToString())" />
+                break;
+            case "muc":
+                <div class="btn-group w-100 @(thieu ? "border border-danger rounded" : "")" role="group">
+                    @foreach (var m in MauPhieuDanhGia.MucRenLuyen)
+                    {
+                        var chon = Lay(o.Ma) == m;
+                        <button type="button" class="btn btn-sm @(chon ? "btn-primary" : "btn-outline-secondary")" disabled="@(!DuocGhi)"
+                                @onclick="() => Dat(o.Ma, chon ? null : m)">@m</button>
+                    }
+                </div>
+                break;
+            case "combo":
+                var dl = "dl-" + o.Ma;
+                <input class="form-control @(thieu ? "is-invalid" : "")" list="@dl" placeholder="@o.GoiYNhap" value="@Lay(o.Ma)" disabled="@(!DuocGhi)"
+                       @onchange="e => Dat(o.Ma, e.Value?.ToString())" />
+                <datalist id="@dl">
+                    @foreach (var g in o.GoiY ?? []) { <option value="@g"></option> }
+                </datalist>
+                break;
+            case "textarea":
+                var mau = LuaChon(o).ToList();
+                @if (mau.Count > 0 && DuocGhi)
+                {
+                    <select class="form-select form-select-sm mb-2" @key="_lanChenMau" @onchange="e => ChenMau(o.Ma, e.Value?.ToString())">
+                        <option value="">@(o.GoiYNhap ?? "-- Chọn mẫu nhanh --")</option>
+                        @foreach (var (gt, ten) in mau) { <option value="@gt">@ten</option> }
+                    </select>
+                }
+                <textarea class="form-control @(thieu ? "is-invalid" : "")" rows="3" disabled="@(!DuocGhi)"
+                          placeholder="@(mau.Count > 0 ? "Chọn mẫu ở trên hoặc tự nhập..." : o.GoiYNhap)"
+                          value="@Lay(o.Ma)" @onchange="e => Dat(o.Ma, e.Value?.ToString())"></textarea>
+                break;
+            default:
+                <input class="form-control @(thieu ? "is-invalid" : "")" placeholder="@o.GoiYNhap" value="@Lay(o.Ma)" disabled="@(!DuocGhi)"
+                       @onchange="e => Dat(o.Ma, e.Value?.ToString())" />
+                break;
+        }
+    };
+
+    private bool KiemTraBatBuoc()
+    {
+        _thieu.Clear();
+        foreach (var o in MauPhieuDanhGia.TatCaO(Loai))
+            if (o.BatBuoc && string.IsNullOrWhiteSpace(Lay(o.Ma))) _thieu.Add(o.Ma);
+        if (_thieu.Count == 0) return true;
+        _loi = "Còn thiếu: " + string.Join(", ", MauPhieuDanhGia.TatCaO(Loai).Where(o => _thieu.Contains(o.Ma)).Select(o => o.Nhan));
+        return false;
+    }
+
+    private async Task Luu()
+    {
+        _loi = _tb = "";
+        if (!KiemTraBatBuoc()) return;
+        _luu = true;
+        try
+        {
+            var r = (await Api.Put<PhieuDanhGiaDto>($"/lop-hoc/{LopId}/phieu-danh-gia/{HocVienId}?loai={Loai}",
+                new LuuPhieuDanhGiaInput { NoiDung = _nd })).Data;
+            NapPhieu(r);
+            _tb = "Đã lưu phiếu.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối, chưa lưu được";
+        }
+        finally { _luu = false; }
+    }
+
+    // ---------- Xuất PDF: dựng HTML khổ A4 rồi mở hộp in (Lưu dưới dạng PDF) ----------
+
+    private string GiaTriIn(OPhieu o)
+    {
+        var v = Lay(o.Ma);
+        if (o.Ma == MauPhieuDanhGia.MaCoSo) return _coSos.FirstOrDefault(c => c.Id.ToString() == v)?.Ten ?? v;
+        if (o.Kieu == "date" && DateOnly.TryParse(v, System.Globalization.CultureInfo.InvariantCulture, out var d)) return d.ToString("dd/MM/yyyy");
+        return v;
+    }
+
+    private static string E(string? s) => WebUtility.HtmlEncode(s ?? "");
+
+    private async Task XuatPdf()
+    {
+        _loi = "";
+        if (DuocGhi && !KiemTraBatBuoc()) { _loi += ". Điền đủ rồi hãy xuất PDF."; return; }
+        var sb = new System.Text.StringBuilder();
+        sb.Append($"<div class=\"dau\"><div class=\"thuong-hieu\">{E(CauHinh.TenThuongHieu)}</div><div class=\"ngay\">Lớp: {E(_tenLop)} · Ngày {DateTime.Now:dd/MM/yyyy}</div></div>");
+        sb.Append($"<h1>{E(LoaiPhieuDanhGia.Ten(Loai).ToUpperInvariant())}</h1>");
+        foreach (var nhom in MauPhieuDanhGia.Theo(Loai))
+        {
+            sb.Append($"<h2>{E(nhom.Ten)}</h2>");
+            if (nhom.O.All(o => o.Kieu == "muc"))
+            {
+                sb.Append("<table class=\"muc\"><tr><td class=\"nhan\">Tiêu chí</td>");
+                foreach (var m in MauPhieuDanhGia.MucRenLuyen) sb.Append($"<td class=\"nhan\" style=\"text-align:center;width:15%\">{E(m)}</td>");
+                sb.Append("</tr>");
+                foreach (var o in nhom.O)
+                {
+                    sb.Append($"<tr><td class=\"nhan\">{E(o.Nhan)}</td>");
+                    foreach (var m in MauPhieuDanhGia.MucRenLuyen) sb.Append($"<td>{(Lay(o.Ma) == m ? "<span class=\"x\">✔</span>" : "")}</td>");
+                    sb.Append("</tr>");
+                }
+                sb.Append("</table>");
+            }
+            else if (nhom.O.Any(o => o.Kieu is "textarea" or "combo"))
+            {
+                sb.Append("<table>");
+                foreach (var o in nhom.O) sb.Append($"<tr><td class=\"nhan\">{E(o.Nhan)}</td><td class=\"van\">{E(GiaTriIn(o))}</td></tr>");
+                sb.Append("</table>");
+            }
+            else
+            {
+                // Ô ngắn: hai cặp nhãn / giá trị mỗi dòng.
+                sb.Append("<table class=\"luoi\">");
+                for (var i = 0; i < nhom.O.Length; i += 2)
+                {
+                    sb.Append("<tr>");
+                    foreach (var o in nhom.O.Skip(i).Take(2)) sb.Append($"<td class=\"nhan\">{E(o.Nhan)}</td><td class=\"gt\">{E(GiaTriIn(o))}</td>");
+                    if (i + 1 >= nhom.O.Length) sb.Append("<td class=\"nhan\"></td><td class=\"gt\"></td>");
+                    sb.Append("</tr>");
+                }
+                sb.Append("</table>");
+            }
+        }
+        var gv = $"{Lay("danh_xung")} {Lay("giao_vien")}".Trim();
+        sb.Append($"<div class=\"ky\"><div><b>Phụ huynh</b><div class=\"chu-ky\"></div>{E(Lay("phu_huynh"))}</div><div><b>Giáo viên</b><div class=\"chu-ky\"></div>{E(gv)}</div></div>");
+        var ten = $"{(Loai == LoaiPhieuDanhGia.HocThu ? "Phieu-hoc-thu" : "Phieu-cuoi-khoa")} - {Lay("hoc_sinh")} - {_tenLop}";
+        try
+        {
+            await using var m = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/CodeDream.Ui/js/inPhieu.js");
+            await m.InvokeVoidAsync("inPhieu", sb.ToString(), ten);
+        }
+        catch (JSException) { _loi = "Trình duyệt không mở được hộp in."; }
+    }
+}

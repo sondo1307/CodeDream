@@ -49,7 +49,7 @@ else if (Auth.User is { } user)
                                     var ngoai = item.Href.StartsWith("http");
                                     <li @key="item.Href">
                                         <a class="menu-muc @(DangMo(item.Href) ? "dang-mo" : "")" href="@(ngoai ? item.Href : item.Href.TrimStart('/'))"
-                                           target="@(ngoai ? "_blank" : null)" rel="@(ngoai ? "noopener" : null)"
+                                           target="@(ngoai ? "_blank" : null)" rel="@(ngoai ? "noopener" : null)" data-tab-ten="@(ngoai ? TenTab(item.Href) : null)"
                                            title="@(ThuGonHien ? item.Label : null)" @onclick="() => _moMenu = false">
                                             <Icon Name="@item.Icon" />
                                             <span class="menu-chu">@item.Label</span>
@@ -107,6 +107,9 @@ else if (Auth.User is { } user)
 
     // Web học code (thư mục hoc-code): thầy cô nhận và trả lời câu hỏi của học sinh. Địa chỉ lấy từ cấu hình HocCodeUrl.
     private string LinkHocCode => CauHinh.HocCodeUrl + "/thay-co/";
+
+    // Tên tab cố định theo địa chỉ (giao-dien.js): bấm lại thì nhảy sang tab đang mở thay vì mở tab mới.
+    private static string TenTab(string href) => "cd-" + new string(href.Where(char.IsLetterOrDigit).ToArray());
 
     private NhomMenu[]? _nhom;
 

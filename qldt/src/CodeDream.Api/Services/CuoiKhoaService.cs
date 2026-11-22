@@ -79,6 +79,82 @@ public class CuoiKhoaService(AppDb db, LopHocService lopSvc)
         return await Lay(user, lopId);
     }
 
+    /// <summary>Phiếu đánh giá chi tiết của một học viên. Chưa lưu thì điền sẵn từ lớp, giáo viên và hồ sơ học viên.</summary>
+    public async Task<PhieuDanhGiaDto> LayPhieu(NguoiDung user, Guid lopId, Guid hvId, string loai)
+    {
+        if (!LoaiPhieuDanhGia.HopLe(loai)) throw ApiException.BadRequest("Loại phiếu không hợp lệ");
+        if (await db.KiemTraXemLop(user, lopId)) throw ApiException.Forbidden("Bạn chỉ dạy thay một số buổi của lớp này");
+        var lop = await db.LopHocs.AsNoTracking().FirstOrDefaultAsync(l => l.Id == lopId) ?? throw ApiException.NotFound("Không tìm thấy lớp");
+        if (!await db.GhiDanhs.AnyAsync(g => g.LopHocId == lopId && g.HocVienId == hvId)) throw ApiException.BadRequest("Học viên không thuộc lớp này");
+        var p = await db.PhieuDanhGias.AsNoTracking().FirstOrDefaultAsync(x => x.LopHocId == lopId && x.HocVienId == hvId && x.Loai == loai);
+        if (p is not null)
+            return new PhieuDanhGiaDto
+            {
+                Loai = loai, DaLuu = true, CapNhatLuc = p.UpdatedAt, TenLop = lop.Ten,
+                NoiDung = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(p.NoiDung) ?? [],
+            };
+
+        var hv = await db.HocViens.AsNoTracking().Include(h => h.PhuHuynhs).FirstOrDefaultAsync(h => h.Id == hvId);
+        var gv = lop.GiaoVienId is { } gvId ? await db.NguoiDungs.AsNoTracking().FirstOrDefaultAsync(u => u.Id == gvId) : null;
+        var ph = hv?.PhuHuynhs?.FirstOrDefault(x => !string.IsNullOrEmpty(x.SoDienThoai)) ?? hv?.PhuHuynhs?.FirstOrDefault();
+        var macDinh = new Dictionary<string, string?>
+        {
+            ["giao_vien"] = gv?.HoTen,
+            ["danh_xung"] = gv?.DanhXung ?? (gv?.GioiTinh == GioiTinhMa.Nam ? "Thầy" : gv?.GioiTinh == GioiTinhMa.Nu ? "Cô" : null),
+            [MauPhieuDanhGia.MaCoSo] = lop.CoSoId?.ToString(),
+            ["ma_lop"] = string.IsNullOrEmpty(lop.MaLop) ? lop.Ten : lop.MaLop,
+            ["hoc_sinh"] = hv?.HoTen,
+            ["ngay_sinh"] = hv?.NgaySinh is { } ns ? ns.ToOffset(Vn.Offset).ToString("yyyy-MM-dd") : null,
+            ["truong"] = hv?.Truong,
+            ["phu_huynh"] = ph?.HoTen,
+            ["sdt_phu_huynh"] = ph?.SoDienThoai,
+        };
+        if (loai == LoaiPhieuDanhGia.CuoiKhoa && await db.DanhGiaCuoiKhoas.AsNoTracking()
+                .FirstOrDefaultAsync(d => d.LopHocId == lopId && d.HocVienId == hvId) is { } dg)
+        {
+            // Đã có nhận xét / đề xuất ở bảng đánh giá nhanh: mang sang phiếu.
+            macDinh["lam_tot"] = dg.NhanXet;
+            macDinh["dinh_huong"] = dg.DeXuat;
+        }
+        var ma = MauPhieuDanhGia.TatCaO(loai).Select(o => o.Ma).ToHashSet();
+        return new PhieuDanhGiaDto
+        {
+            Loai = loai, TenLop = lop.Ten,
+            NoiDung = macDinh.Where(kv => ma.Contains(kv.Key) && !string.IsNullOrEmpty(kv.Value)).ToDictionary(kv => kv.Key, kv => kv.Value!),
+        };
+    }
+
+    public async Task<PhieuDanhGiaDto> LuuPhieu(NguoiDung user, Guid lopId, Guid hvId, string loai, LuuPhieuDanhGiaInput input)
+    {
+        if (!LoaiPhieuDanhGia.HopLe(loai)) throw ApiException.BadRequest("Loại phiếu không hợp lệ");
+        var lop = await LopDuocGhi(user, lopId);
+        if (lop.LaHocThu != (loai == LoaiPhieuDanhGia.HocThu))
+            throw ApiException.BadRequest(lop.LaHocThu ? "Lớp học thử chỉ có phiếu đánh giá học thử" : "Lớp chính quy chỉ có phiếu đánh giá cuối khoá");
+        if (!await db.GhiDanhs.AnyAsync(g => g.LopHocId == lopId && g.HocVienId == hvId)) throw ApiException.BadRequest("Học viên không thuộc lớp này");
+        var mau = MauPhieuDanhGia.TatCaO(loai).ToDictionary(o => o.Ma);
+        var nd = new Dictionary<string, string>();
+        foreach (var (k, v) in input.NoiDung ?? [])
+        {
+            if (!mau.ContainsKey(k)) continue; // ô lạ (mẫu cũ): bỏ
+            if (Gon(v, mau[k].Nhan) is { } g) nd[k] = g;
+        }
+        var thieu = mau.Values.Where(o => o.BatBuoc && !nd.ContainsKey(o.Ma)).Select(o => o.Nhan).ToList();
+        if (thieu.Count > 0) throw ApiException.BadRequest("Còn thiếu: " + string.Join(", ", thieu));
+
+        var json = System.Text.Json.JsonSerializer.Serialize(nd);
+        var p = await db.PhieuDanhGias.IgnoreQueryFilters().FirstOrDefaultAsync(x => x.LopHocId == lopId && x.HocVienId == hvId && x.Loai == loai);
+        if (p is null)
+            db.PhieuDanhGias.Add(new PhieuDanhGia { LopHocId = lopId, HocVienId = hvId, Loai = loai, NoiDung = json, NguoiGhiId = user.Id });
+        else
+        {
+            p.DeletedAt = null;
+            p.NoiDung = json;
+            p.NguoiGhiId = user.Id;
+        }
+        await db.Luu(_ => ApiException.ServerError("Không lưu được phiếu đánh giá"));
+        return await LayPhieu(user, lopId, hvId, loai);
+    }
+
     /// <summary>Đóng lớp: chuyển sang "hoàn thành", ghi ngày kết thúc, bỏ các buổi theo kế hoạch còn ở phía sau.</summary>
     public async Task<KetQuaThaoTacLop> DongLop(Guid lopId)
     {

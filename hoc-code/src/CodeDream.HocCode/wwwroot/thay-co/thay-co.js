@@ -233,7 +233,13 @@ const layBaiHoc = async () => {
 let td = null;
 const NHAN_TT = { dung: `<span class="tt-td dung">✓ Đúng</span>`, sai: `<span class="tt-td sai">✗ Chưa đúng</span>`, chua: `<span class="tt-td chua">Chưa làm</span>` };
 const BAY_NGAY = 7 * 24 * 3600 * 1000;
-const tenBai = id => baiHoc?.bai.get(id)?.tieuDe ?? id;
+// Tên bài kèm số thứ tự như học sinh thấy (theo sách nếu chương có số bài đầu, không thì thứ tự trong chương).
+const tenBai = id => {
+  const b = baiHoc?.bai.get(id);
+  if (!b) return id;
+  const so = b.soHienThi || b.thuTu;
+  return so ? `${so}. ${b.tieuDe}` : b.tieuDe;
+};
 const tenChuong = id => baiHoc?.chuong.find(c => c.id === id)?.ten ?? "";
 const hoatDong = iso => iso ? `<span class="${Date.now() - new Date(iso) > BAY_NGAY ? "cu" : ""}" title="${new Date(iso).toLocaleString("vi-VN")}">${thoiGian(iso)}</span>` : `<span class="cu">chưa nộp bài nào</span>`;
 
@@ -288,20 +294,26 @@ function veCaLopTheoHv(lop) {
   if (!ds.length) return `<p class="trong">Lớp chưa có học viên.</p>`;
   const tuanNay = ds.filter(h => h.lanCuoi && Date.now() - new Date(h.lanCuoi) <= BAY_NGAY).length;
   return `<p class="trong">${tuanNay}/${ds.length} em có nộp bài trong 7 ngày qua. Bấm vào một em để xem chi tiết.</p>
-    <table class="ds-nop bang-td"><thead><tr><th>#</th><th>Học sinh</th><th>Đã đúng</th><th>Chưa đúng</th><th>Lần nộp</th><th>Nộp gần nhất</th></tr></thead>
+    <table class="ds-nop bang-td"><thead><tr><th>#</th><th>Học sinh</th><th>Đã đúng</th><th>Chưa đúng</th><th>Lần nộp</th><th title="Số lần bấm Phân tích lỗi sai (AI)">AI phân tích</th><th>Nộp gần nhất</th></tr></thead>
     <tbody>${ds.map((h, i) => `<tr ${h.userId ? `class="bam" data-td-hv="${h.userId}"` : ""}>
       <td>${i + 1}</td><td>${escapeHtml(h.hoTen)}${h.userId ? "" : ` <span class="trong">(chưa có tài khoản)</span>`}</td>
       <td><b class="so-dung">${h.soDung}</b></td><td>${h.soSai ? `<span class="so-sai">${h.soSai}</span>` : "0"}</td>
-      <td>${h.soLanNop}</td><td>${hoatDong(h.lanCuoi)}</td></tr>`).join("")}</tbody></table>`;
+      <td>${h.soLanNop}</td><td>${soPt(h.soLanPhanTich)}</td><td>${hoatDong(h.lanCuoi)}</td></tr>`).join("")}</tbody></table>`;
 }
+
+// Số lần học sinh bấm "Phân tích lỗi sai" (Robo AI đọc code), kể cả lần Robo nhắc lại phân tích cũ.
+const soPt = n => n ? `<span class="so-pt" title="Số lần dùng AI phân tích lỗi">🤖 ${n}</span>` : `<span class="cu">0</span>`;
 
 function thongKeBai(lop) {
   const m = new Map();
-  for (const h of lop.hocVien) for (const [id, b] of Object.entries(h.bai ?? {})) {
-    const x = m.get(id) ?? { id, dung: 0, sai: 0, lanCuoi: null };
-    x[b.trangThai === "dung" ? "dung" : "sai"]++;
-    if (!x.lanCuoi || b.lanCuoi > x.lanCuoi) x.lanCuoi = b.lanCuoi;
-    m.set(id, x);
+  const lay = id => m.get(id) ?? (m.set(id, { id, dung: 0, sai: 0, pt: 0, lanCuoi: null }), m.get(id));
+  for (const h of lop.hocVien) {
+    for (const [id, b] of Object.entries(h.bai ?? {})) {
+      const x = lay(id);
+      x[b.trangThai === "dung" ? "dung" : "sai"]++;
+      if (!x.lanCuoi || b.lanCuoi > x.lanCuoi) x.lanCuoi = b.lanCuoi;
+    }
+    for (const [id, n] of Object.entries(h.phanTich ?? {})) lay(id).pt += n;
   }
   return [...m.values()].sort((a, b) => (b.lanCuoi ?? "").localeCompare(a.lanCuoi ?? ""));
 }
@@ -310,11 +322,11 @@ function veCaLopTheoBai(lop) {
   const ds = thongKeBai(lop), si = lop.hocVien.length;
   if (!ds.length) return `<p class="trong">Chưa em nào nộp bài.</p>`;
   return `<p class="trong">${ds.length} bài đã có em nộp, bài có người nộp gần đây nhất ở trên cùng. Bấm vào một bài để xem từng em.</p>
-    <table class="ds-nop bang-td"><thead><tr><th>Bài</th><th>Đúng</th><th>Chưa đúng</th><th>Chưa làm</th><th>Nộp gần nhất</th></tr></thead>
+    <table class="ds-nop bang-td"><thead><tr><th>Bài</th><th>Đúng</th><th>Chưa đúng</th><th>Chưa làm</th><th title="Tổng số lần cả lớp bấm Phân tích lỗi sai (AI)">AI phân tích</th><th>Nộp gần nhất</th></tr></thead>
     <tbody>${ds.map(x => `<tr class="bam" data-td-bai="${escapeHtml(x.id)}">
       <td>${escapeHtml(tenBai(x.id))}<div class="trong">${escapeHtml(tenChuong(baiHoc.bai.get(x.id)?.chuong))}</div></td>
       <td><b class="so-dung">${x.dung}</b></td><td>${x.sai ? `<span class="so-sai">${x.sai}</span>` : "0"}</td>
-      <td>${si - x.dung - x.sai}</td><td>${hoatDong(x.lanCuoi)}</td></tr>`).join("")}</tbody></table>`;
+      <td>${si - x.dung - x.sai}</td><td>${soPt(x.pt)}</td><td>${hoatDong(x.lanCuoi)}</td></tr>`).join("")}</tbody></table>`;
 }
 
 function veMotHv(lop) {
@@ -322,16 +334,19 @@ function veMotHv(lop) {
   if (!h) return `<p class="trong">Không thấy học viên này trong lớp.</p>`;
   const bai = h.bai ?? {};
   const theoChuong = new Map();
-  for (const [id, b] of Object.entries(bai)) {
+  const pt = h.phanTich ?? {};
+  // Bài chưa nộp nhưng đã dùng AI phân tích cũng hiện (trạng thái "chưa làm").
+  const ids = new Set([...Object.keys(bai), ...Object.keys(pt)]);
+  for (const id of ids) {
     const c = baiHoc.bai.get(id)?.chuong ?? "";
     if (!theoChuong.has(c)) theoChuong.set(c, []);
-    theoChuong.get(c).push({ id, ...b });
+    theoChuong.get(c).push({ id, trangThai: "chua", soLanNop: 0, ...bai[id], pt: pt[id] ?? 0 });
   }
   const chuong = [...theoChuong.keys()].sort((a, b) =>
     (baiHoc.chuong.find(c => c.id === a)?.thuTu ?? 1e9) - (baiHoc.chuong.find(c => c.id === b)?.thuTu ?? 1e9));
   return `<p class="thanh-quay-lai"><button class="nut phu nho" data-td-xem="hv">← Cả lớp</button></p>
     <h3 class="ten-td">${escapeHtml(h.hoTen)}</h3>
-    <p class="trong">Đúng ${h.soDung} bài · chưa đúng ${h.soSai} bài · ${h.soLanNop} lần nộp · nộp gần nhất: ${hoatDong(h.lanCuoi)}</p>
+    <p class="trong">Đúng ${h.soDung} bài · chưa đúng ${h.soSai} bài · ${h.soLanNop} lần nộp · ${h.soLanPhanTich ?? 0} lần AI phân tích · nộp gần nhất: ${hoatDong(h.lanCuoi)}</p>
     ${chuong.length ? chuong.map(c => {
       const ds = theoChuong.get(c).sort((a, b) => (baiHoc.bai.get(a.id)?.thuTu ?? 0) - (baiHoc.bai.get(b.id)?.thuTu ?? 0));
       const tong = baiHoc.chuong.find(x => x.id === c)?.soBai ?? ds.length, dung = ds.filter(x => x.trangThai === "dung").length;
@@ -339,22 +354,22 @@ function veMotHv(lop) {
           <span class="trong"> · đúng ${dung}/${tong} bài</span><span class="thanh-td"><i style="width:${Math.round(100 * dung / Math.max(1, tong))}%"></i></span></summary>
         <table class="ds-nop bang-td"><tbody>${ds.map(x => `<tr class="bam" data-td-nop="${h.userId}|${escapeHtml(x.id)}">
           <td>${escapeHtml(tenBai(x.id))}</td><td>${NHAN_TT[x.trangThai]}</td>
-          <td>${x.soLanNop} lần · tốt nhất ${x.totNhat}/${x.tong} test</td><td>${hoatDong(x.lanCuoi)}</td></tr>`).join("")}</tbody></table>
+          <td>${x.soLanNop ? `${x.soLanNop} lần · tốt nhất ${x.totNhat}/${x.tong} test` : "chưa nộp"}</td><td>${soPt(x.pt)}</td><td>${x.lanCuoi ? hoatDong(x.lanCuoi) : "—"}</td></tr>`).join("")}</tbody></table>
       </details>`;
     }).join("") : `<p class="trong">Em chưa nộp bài nào.</p>`}`;
 }
 
 function veMotBai(lop) {
   const id = td.bai;
-  const ds = lop.hocVien.map(h => ({ h, b: h.bai?.[id] }))
+  const ds = lop.hocVien.map(h => ({ h, b: h.bai?.[id], pt: h.phanTich?.[id] ?? 0 }))
     .sort((x, y) => (x.b ? 0 : 1) - (y.b ? 0 : 1) || (x.b?.trangThai === "sai" ? 0 : 1) - (y.b?.trangThai === "sai" ? 0 : 1));
   return `<p class="thanh-quay-lai"><button class="nut phu nho" data-td-xem="bai">← Mọi bài</button></p>
     <h3 class="ten-td"><a href="/bai.html?id=${encodeURIComponent(id)}" target="_blank">${escapeHtml(tenBai(id))}</a></h3>
     <p class="trong">${escapeHtml(tenChuong(baiHoc.bai.get(id)?.chuong))}. Em chưa đúng xếp trên cùng; bấm vào để xem các lần nộp.</p>
-    <table class="ds-nop bang-td"><thead><tr><th>Học sinh</th><th>Kết quả</th><th>Lần nộp</th><th>Nộp gần nhất</th></tr></thead>
-    <tbody>${ds.map(({ h, b }) => `<tr ${b && h.userId ? `class="bam" data-td-nop="${h.userId}|${escapeHtml(id)}"` : ""}>
+    <table class="ds-nop bang-td"><thead><tr><th>Học sinh</th><th>Kết quả</th><th>Lần nộp</th><th title="Số lần bấm Phân tích lỗi sai (AI)">AI phân tích</th><th>Nộp gần nhất</th></tr></thead>
+    <tbody>${ds.map(({ h, b, pt }) => `<tr ${b && h.userId ? `class="bam" data-td-nop="${h.userId}|${escapeHtml(id)}"` : ""}>
       <td>${escapeHtml(h.hoTen)}</td><td>${NHAN_TT[b?.trangThai ?? "chua"]}</td>
-      <td>${b ? `${b.soLanNop} lần · tốt nhất ${b.totNhat}/${b.tong} test` : "—"}</td><td>${b ? hoatDong(b.lanCuoi) : "—"}</td></tr>`).join("")}</tbody></table>`;
+      <td>${b ? `${b.soLanNop} lần · tốt nhất ${b.totNhat}/${b.tong} test` : "—"}</td><td>${soPt(pt)}</td><td>${b ? hoatDong(b.lanCuoi) : "—"}</td></tr>`).join("")}</tbody></table>`;
 }
 
 async function taiCacLanNop() {

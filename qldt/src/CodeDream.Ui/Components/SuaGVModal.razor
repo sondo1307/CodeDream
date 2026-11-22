@@ -1,17 +1,23 @@
-<Modal OnClose="OnClose" Title="Sửa giáo viên">
+<Modal OnClose="OnClose" Title="@($"Sửa giáo viên — {Gv.HoTen}")" Size="xl">
     <Footer>
         <Button Variant="secondary" OnClick="OnClose">Hủy</Button>
         <Button OnClick="Submit" Disabled="@(_luu || string.IsNullOrEmpty(_hoTen))">@(_luu ? "Đang lưu..." : "Lưu")</Button>
     </Footer>
     <ChildContent>
         <div class="row g-3">
-            <div class="col-12">
+            <div class="col-12 col-md-3">
                 <Input Label="Họ tên *" @bind-Value="_hoTen" />
             </div>
-            <div class="col-12 col-sm-6">
+            <div class="col-12 col-md-1">
+                <Select Label="Danh xưng" @bind-Value="_danhXung">
+                    <option value="">—</option>
+                    @foreach (var d in MauPhieuDanhGia.DanhXung) { <option value="@d">@d</option> }
+                </Select>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4">
                 <Input Label="Số điện thoại" @bind-Value="_soDienThoai" />
             </div>
-            <div class="col-12 col-sm-6">
+            <div class="col-12 col-sm-6 col-md-4">
                 <Input Label="Email" Type="email" @bind-Value="_email" />
             </div>
             <div class="col-12 col-sm-4">
@@ -33,11 +39,14 @@
             <div class="col-12 col-sm-4">
                 <NumberInput TValue="decimal" Label="Tổng giờ đã tích lũy" Step="0.25" @bind-Value="_tongGio" />
             </div>
-            <div class="col-12">
+            <div class="col-12 col-md-6">
                 <Input Label="Các lớp mục tiêu" Placeholder="C1, C2, B1..." @bind-Value="_lopMucTieu" />
             </div>
+            <div class="col-12 col-md-6">
+                <Input Label="Đặt lại mật khẩu (để trống nếu không đổi)" Type="password" @bind-Value="_matKhauMoi" />
+            </div>
             <div class="col-12">
-                <Textarea Label="Bằng cấp / Thành tích" Rows="3" @bind-Value="_bangCap" />
+                <Textarea Label="Bằng cấp / Thành tích" Rows="4" @bind-Value="_bangCap" />
             </div>
             <div class="col-12 col-sm-6">
                 <Select Label="Bậc giáo viên (quyết định đơn giá)" @bind-Value="_bac">
@@ -54,9 +63,6 @@
                     <option value="locked">Khóa</option>
                     <option value="inactive">Ngừng</option>
                 </Select>
-            </div>
-            <div class="col-12">
-                <Input Label="Đặt lại mật khẩu (để trống nếu không đổi)" Type="password" @bind-Value="_matKhauMoi" />
             </div>
             @if (!string.IsNullOrEmpty(_loi))
             {
@@ -79,6 +85,7 @@
     private string _chucVu = "";
     private DateTimeOffset? _ngaySinh;
     private string _noiCongTac = "";
+    private string _danhXung = "";
     private string _bangCap = "";
     private string _lopMucTieu = "";
     private decimal _tongGio;
@@ -101,6 +108,7 @@
         _chucVu = Gv.ChucVu;
         _ngaySinh = Gv.NgaySinh;
         _noiCongTac = Gv.NoiCongTac;
+        _danhXung = Gv.DanhXung;
         _bangCap = Gv.BangCap;
         _lopMucTieu = Gv.LopMucTieu;
         _tongGio = (decimal)Gv.TongGioTichLuy;
@@ -124,6 +132,7 @@
                 ChucVu = _chucVu,
                 NgaySinh = _ngaySinh,
                 NoiCongTac = _noiCongTac,
+                DanhXung = _danhXung,
                 BangCap = _bangCap,
                 LopMucTieu = _lopMucTieu,
                 TongGioTichLuy = _tongGio,

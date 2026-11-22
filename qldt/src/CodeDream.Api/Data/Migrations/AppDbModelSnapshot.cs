@@ -1634,6 +1634,11 @@ namespace CodeDream.Api.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
 
+                    b.Property<string>("DanhXung")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("danh_xung");
+
                     b.Property<DateTimeOffset?>("DeletedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("deleted_at");
@@ -1910,6 +1915,62 @@ namespace CodeDream.Api.Data.Migrations
                         .HasDatabaseName("idx_phan_hoi_luong_lich_su_xac_nhan_luong_id");
 
                     b.ToTable("phan_hoi_luong_lich_su", (string)null);
+                });
+
+            modelBuilder.Entity("CodeDream.Shared.Models.PhieuDanhGia", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<Guid>("HocVienId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("hoc_vien_id");
+
+                    b.Property<string>("Loai")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("loai");
+
+                    b.Property<Guid>("LopHocId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lop_hoc_id");
+
+                    b.Property<Guid?>("NguoiGhiId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_ghi_id");
+
+                    b.Property<string>("NoiDung")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("noi_dung");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("idx_phieu_danh_gia_deleted_at");
+
+                    b.HasIndex("HocVienId")
+                        .HasDatabaseName("idx_phieu_danh_gia_hoc_vien_id");
+
+                    b.HasIndex("LopHocId", "HocVienId", "Loai")
+                        .IsUnique()
+                        .HasDatabaseName("idx_phieu_danh_gia_lop_hoc_id_hoc_vien_id_loai");
+
+                    b.ToTable("phieu_danh_gia", (string)null);
                 });
 
             modelBuilder.Entity("CodeDream.Shared.Models.PhuHuynh", b =>
@@ -2823,6 +2884,21 @@ namespace CodeDream.Api.Data.Migrations
                     b.HasOne("CodeDream.Shared.Models.XacNhanLuong", null)
                         .WithMany("LichSu")
                         .HasForeignKey("XacNhanLuongId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("CodeDream.Shared.Models.PhieuDanhGia", b =>
+                {
+                    b.HasOne("CodeDream.Shared.Models.HocVien", null)
+                        .WithMany()
+                        .HasForeignKey("HocVienId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeDream.Shared.Models.LopHoc", null)
+                        .WithMany()
+                        .HasForeignKey("LopHocId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

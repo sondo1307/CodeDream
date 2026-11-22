@@ -65,6 +65,12 @@ public static class LopHocEndpoints
         lh.MapPut("/{id}/danh-gia-cuoi-khoa", async (HttpContext c, CuoiKhoaService svc) =>
             Api.Ok(await svc.Luu(c.NguoiDung(), c.RouteId(), await c.Body<LuuDanhGiaCuoiKhoaInput>())));
 
+        // Phiếu đánh giá chi tiết (cuối khoá / học thử) của một học viên; loai = cuoi_khoa | hoc_thu.
+        lh.MapGet("/{id}/phieu-danh-gia/{hvId:guid}", async (HttpContext c, Guid hvId, string loai, CuoiKhoaService svc) =>
+            Api.Ok(await svc.LayPhieu(c.NguoiDung(), c.RouteId(), hvId, loai))).Can(Modules.LopLich, Actions.View);
+        lh.MapPut("/{id}/phieu-danh-gia/{hvId:guid}", async (HttpContext c, Guid hvId, string loai, CuoiKhoaService svc) =>
+            Api.Ok(await svc.LuuPhieu(c.NguoiDung(), c.RouteId(), hvId, loai, await c.Body<LuuPhieuDanhGiaInput>())));
+
         lh.MapPost("/{id}/dong-lop", async (HttpContext c, CuoiKhoaService svc) =>
             Api.Ok(await svc.DongLop(c.RouteId()))).Can(Modules.LopLich, Actions.Update);
 
@@ -211,6 +217,13 @@ public static class LopHocEndpoints
             if (string.IsNullOrEmpty(trangThai)) throw ApiException.BadRequest("Thiếu trạng thái");
             return Api.Ok(await svc.CapNhatTrangThai(id, trangThai, c.NguoiDung()));
         }).Can(Modules.LopLich, Actions.Update);
+
+        // Bỏ học viên khỏi lớp (ghi nhầm lớp). Ghi danh đã có thanh toán thì không xoá, đổi trạng thái sang Nghỉ.
+        gd.MapDelete("/{id}", async (HttpContext c, GhiDanhService svc) =>
+        {
+            await svc.Xoa(c.RouteId(), c.NguoiDung());
+            return Api.OkMsg("Đã bỏ học viên khỏi lớp");
+        }).Can(Modules.LopLich, Actions.Delete);
 
         // Học phí theo ghi danh (module hoc_phi).
         gd.MapGet("/{id}/thanh-toan", async (HttpContext c, TaiChinhService svc) =>

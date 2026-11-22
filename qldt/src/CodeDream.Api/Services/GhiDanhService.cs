@@ -21,6 +21,9 @@ public class GhiDanhService(AppDb db)
 
         if (await db.GhiDanhs.AnyAsync(g => g.HocVienId == hvId && g.LopHocId == lopId))
             throw ApiException.BadRequest("học viên đã ghi danh lớp này");
+        // Ghi danh cũ đã bị bỏ khỏi lớp (xoá mềm) vẫn giữ chỗ trong chỉ mục duy nhất: xoá hẳn trước khi ghi lại.
+        if (await db.GhiDanhs.IgnoreQueryFilters().FirstOrDefaultAsync(g => g.HocVienId == hvId && g.LopHocId == lopId && g.DeletedAt != null) is { } cu)
+            await db.GhiDanhs.IgnoreQueryFilters().Where(g => g.Id == cu.Id).ExecuteDeleteAsync();
 
         if (lop.SiSoToiDa > 0)
         {
@@ -83,6 +86,17 @@ public class GhiDanhService(AppDb db)
         gd.UpdatedAt = Vn.Now;
         await db.Luu(ApiException.BadRequest);
         return await LayTheoId(id);
+    }
+
+    /// <summary>Bỏ học viên khỏi lớp (ghi nhầm). Có thanh toán học phí thì không cho xoá.</summary>
+    public async Task Xoa(Guid id, NguoiDung user)
+    {
+        var gd = await db.GhiDanhs.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
+        await db.KiemTraLop(user, gd.LopHocId);
+        if (await db.ThanhToans.AnyAsync(t => t.GhiDanhId == id))
+            throw ApiException.BadRequest("Ghi danh này đã có thanh toán học phí nên không bỏ khỏi lớp được. Hãy đổi trạng thái sang Nghỉ.");
+        db.GhiDanhs.Remove(gd);
+        await db.Luu(_ => ApiException.ServerError("Không xoá được"));
     }
 
     /// <summary>Đổi trạng thái ghi danh (bảo lưu/nghỉ/hoàn thành) — FR-HV-05.</summary>

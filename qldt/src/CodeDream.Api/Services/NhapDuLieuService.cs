@@ -77,6 +77,14 @@ public partial class NhapDuLieuService(AppDb db, HocVienService hocVienSvc, Auth
     }
 
     /// <summary>Giá trị ô dạng chữ (ô số Excel hiện như chữ).</summary>
+    /// <summary>Cột "Danh xưng" (không bắt buộc): "thầy"/"thay" → Thầy, "cô"/"co" → Cô, còn lại bỏ trống.</summary>
+    private static string? DanhXungTu(string s) => s.Trim().ToLowerInvariant() switch
+    {
+        "thầy" or "thay" => "Thầy",
+        "cô" or "co" => "Cô",
+        _ => null,
+    };
+
     private static string O(DongDoc d, string khoa) => Chu(d.O.GetValueOrDefault(khoa, ""));
 
     /// <summary>Giá trị ô thô (giữ dấu ô số) — dùng cho cột ngày.</summary>
@@ -167,6 +175,7 @@ public partial class NhapDuLieuService(AppDb db, HocVienService hocVienSvc, Auth
             {
                 HoTen = O(d, "ho ten"), MaNhanVien = O(d, "ma nv"), PhongBan = O(d, "phong ban"), ChucVu = O(d, "chuc vu"),
                 NoiCongTac = O(d, "noi cong tac"), BangCap = O(d, "bang cap"), LopMucTieu = O(d, "lop muc tieu"),
+                DanhXung = DanhXungTu(O(d, "danh xung")),
             };
             if (input.HoTen == "") dong.Loi.Add("Thiếu họ tên");
             input.SoDienThoai = TaiKhoanMoi(dong, O(d, "sdt"), dangDung);

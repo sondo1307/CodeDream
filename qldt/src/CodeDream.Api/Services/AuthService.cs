@@ -104,6 +104,7 @@ public class AuthService(AppDb db, AppConfig cfg, TokenService tokens)
             TrangThai = UserStatus.Active, LuongMoiBuoi = input.LuongMoiBuoi, VaiTros = [vt],
             MaNhanVien = RongLaNull(input.MaNhanVien), PhongBan = RongLaNull(input.PhongBan), ChucVu = RongLaNull(input.ChucVu),
             NgaySinh = input.NgaySinh, NoiCongTac = RongLaNull(input.NoiCongTac), BangCap = RongLaNull(input.BangCap),
+            DanhXung = RongLaNull(input.DanhXung),
             LopMucTieu = RongLaNull(input.LopMucTieu), TongGioTichLuy = input.TongGioTichLuy,
             BacGiaoVienId = await BacHopLe(input.BacGiaoVienId),
         };
@@ -127,7 +128,7 @@ public class AuthService(AppDb db, AppConfig cfg, TokenService tokens)
     {
         const string loi = "Không cập nhật được";
         var doiMatKhau = !string.IsNullOrEmpty(input.MatKhauMoi);
-        if (input is { HoTen: null, SoDienThoai: null, Email: null, TrangThai: null, LuongMoiBuoi: null, MaNhanVien: null, PhongBan: null, ChucVu: null, NgaySinh: null, NoiCongTac: null, BangCap: null, LopMucTieu: null, TongGioTichLuy: null, BacGiaoVienId: null } && !doiMatKhau) return;
+        if (input is { HoTen: null, SoDienThoai: null, Email: null, TrangThai: null, LuongMoiBuoi: null, MaNhanVien: null, PhongBan: null, ChucVu: null, NgaySinh: null, NoiCongTac: null, DanhXung: null, BangCap: null, LopMucTieu: null, TongGioTichLuy: null, BacGiaoVienId: null } && !doiMatKhau) return;
         var hash = doiMatKhau ? DbLoi.BamMatKhau(input.MatKhauMoi!, _ => ApiException.ServerError(loi)) : null;
 
         var u = await db.NguoiDungs.FirstOrDefaultAsync(x => x.Id == id);
@@ -142,6 +143,7 @@ public class AuthService(AppDb db, AppConfig cfg, TokenService tokens)
         if (input.ChucVu is not null) u.ChucVu = RongLaNull(input.ChucVu);
         if (input.NgaySinh is not null) u.NgaySinh = input.NgaySinh;
         if (input.NoiCongTac is not null) u.NoiCongTac = RongLaNull(input.NoiCongTac);
+        if (input.DanhXung is not null) u.DanhXung = RongLaNull(input.DanhXung);
         if (input.BangCap is not null) u.BangCap = RongLaNull(input.BangCap);
         if (input.LopMucTieu is not null) u.LopMucTieu = RongLaNull(input.LopMucTieu);
         if (input.TongGioTichLuy is not null) u.TongGioTichLuy = input.TongGioTichLuy;
@@ -154,6 +156,54 @@ public class AuthService(AppDb db, AppConfig cfg, TokenService tokens)
         }
         u.UpdatedAt = Vn.Now;
         await db.Luu(_ => ApiException.ServerError(loi));
+    }
+
+    /// <summary>Vai trò văn phòng admin được gán/bỏ ở popup sửa nhân sự công ty.</summary>
+    public static readonly string[] VaiTroVanPhong = [Roles.Admin, Roles.QuanLy, Roles.Sale, Roles.LeTanKeToan];
+
+    /// <summary>Admin sửa nhân sự văn phòng: thông tin chung (như giáo viên) + vai trò văn phòng.</summary>
+    public async Task CapNhatNhanSu(Guid id, CapNhatNhanSuInput input, Guid nguoiSua)
+    {
+        const string loi = "Không cập nhật được";
+        var u = await db.NguoiDungs.Include(x => x.VaiTros).FirstOrDefaultAsync(x => x.Id == id)
+            ?? throw ApiException.NotFound("Không tìm thấy nhân sự");
+        u.VaiTros ??= [];
+        if (input.HoTen is not null && input.HoTen.Trim() == "") throw ApiException.BadRequest("Vui lòng nhập họ tên");
+        if (RongLaNull(input.SoDienThoai) is { } sdt && sdt != u.SoDienThoai
+            && await db.NguoiDungs.AnyAsync(x => x.Id != id && x.SoDienThoai == sdt))
+            throw ApiException.BadRequest(TaiKhoanTonTai);
+        if (id == nguoiSua && input.TrangThai is { } tt && tt != UserStatus.Active)
+            throw ApiException.BadRequest("Không tự khoá tài khoản của chính mình được");
+
+        if (input.VaiTros is { } chon)
+        {
+            if (chon.Any(m => !VaiTroVanPhong.Contains(m))) throw ApiException.BadRequest("vai trò không hợp lệ");
+            if (id == nguoiSua && u.VaiTros.Any(v => v.Ma == Roles.Admin) && !chon.Contains(Roles.Admin))
+                throw ApiException.BadRequest("Không tự bỏ quyền Admin của chính mình được");
+            var giu = u.VaiTros.Where(v => !VaiTroVanPhong.Contains(v.Ma)).ToList();
+            if (giu.Count + chon.Count == 0) throw ApiException.BadRequest("Chọn ít nhất một vai trò");
+            var moi = await db.VaiTros.Where(v => chon.Contains(v.Ma)).ToListAsync();
+            u.VaiTros.RemoveAll(v => VaiTroVanPhong.Contains(v.Ma) && !chon.Contains(v.Ma));
+            foreach (var v in moi) if (!u.VaiTros.Any(x => x.Id == v.Id)) u.VaiTros.Add(v);
+            await db.Luu(_ => ApiException.ServerError(loi));
+        }
+        await CapNhatGiaoVien(id, input);
+    }
+
+    /// <summary>Admin xoá (mềm) một nhân sự văn phòng. Không tự xoá mình, không xoá admin cuối cùng.</summary>
+    public async Task XoaNhanSu(Guid id, Guid nguoiXoa)
+    {
+        if (id == nguoiXoa) throw ApiException.BadRequest("Không tự xoá tài khoản của chính mình được");
+        var u = await db.NguoiDungs.Include(x => x.VaiTros).FirstOrDefaultAsync(x => x.Id == id)
+            ?? throw ApiException.NotFound("Không tìm thấy nhân sự");
+        if (u.CoVaiTro(Roles.Admin))
+        {
+            var adminKhac = (await IdsCoVaiTro(Roles.Admin)).Where(x => x != id).ToList();
+            if (!await db.NguoiDungs.AnyAsync(n => adminKhac.Contains(n.Id) && n.TrangThai == UserStatus.Active))
+                throw ApiException.BadRequest("Đây là admin cuối cùng, không xoá được");
+        }
+        db.NguoiDungs.Remove(u);
+        await db.Luu(_ => ApiException.ServerError("Không xóa được"));
     }
 
     /// <summary>Tài khoản đăng nhập + mật khẩu ban đầu của mọi nhân sự (không gồm phụ huynh/học sinh). Chỉ admin.</summary>
@@ -213,7 +263,7 @@ public class AuthService(AppDb db, AppConfig cfg, TokenService tokens)
             .Select(u => new
             {
                 u.Id, u.HoTen, u.SoDienThoai, u.Email, u.TrangThai, u.LuongMoiBuoi, u.MaNhanVien, u.PhongBan, u.ChucVu,
-                u.NgaySinh, u.NoiCongTac, u.BangCap, u.LopMucTieu, u.TongGioTichLuy, u.BacGiaoVienId,
+                u.NgaySinh, u.NoiCongTac, u.DanhXung, u.BangCap, u.LopMucTieu, u.TongGioTichLuy, u.BacGiaoVienId,
                 SoLop = db.LopHocs.LongCount(l => (l.GiaoVienId == u.Id || l.TroGiangId == u.Id) && (l.TrangThai == LopStatus.DangHoc || l.TrangThai == LopStatus.SapMo)),
             })
             .ToListAsync();
@@ -226,7 +276,7 @@ public class AuthService(AppDb db, AppConfig cfg, TokenService tokens)
             Id = r.Id.ToString(), HoTen = r.HoTen, SoDienThoai = r.SoDienThoai ?? "", Email = r.Email ?? "",
             TrangThai = r.TrangThai, LuongMoiBuoi = (double)(r.LuongMoiBuoi ?? 0m), SoLopDangDay = r.SoLop,
             MaNhanVien = r.MaNhanVien ?? "", PhongBan = r.PhongBan ?? "", ChucVu = r.ChucVu ?? "",
-            NgaySinh = xemNgaySinh ? r.NgaySinh : null, NoiCongTac = r.NoiCongTac ?? "", BangCap = r.BangCap ?? "",
+            NgaySinh = xemNgaySinh ? r.NgaySinh : null, NoiCongTac = r.NoiCongTac ?? "", DanhXung = r.DanhXung ?? "", BangCap = r.BangCap ?? "",
             LopMucTieu = r.LopMucTieu ?? "", TongGioTichLuy = (double)(r.TongGioTichLuy ?? 0m),
             VaiTro = idsGv.Contains(r.Id) ? Roles.GiaoVien : Roles.TroGiang,
             };

@@ -128,6 +128,22 @@ public sealed partial class PhienStore
         return _phien.GetValueOrDefault($"{hocVienId}|{baiId}");
     }
 
+    /// <summary>Số lần học viên bấm "Phân tích lỗi sai" ở từng bài (kể cả lần Robo nhắc lại phân tích cũ), để thầy cô xem.</summary>
+    public IReadOnlyDictionary<string, int> DemPhanTich(string hocVienId)
+    {
+        NapNeuCan(hocVienId);
+        var dau = hocVienId + "|";
+        var kq = new Dictionary<string, int>();
+        foreach (var (khoa, p) in _phien)
+        {
+            if (!khoa.StartsWith(dau, StringComparison.Ordinal)) continue;
+            int n;
+            lock (p.Khoa) n = p.DaHien.Count(t => t.Hien?.PhanTich == true);
+            if (n > 0) kq[p.BaiId] = n;
+        }
+        return kq;
+    }
+
     /// <summary>Ghi thêm một dòng vào file của học viên.</summary>
     public void Ghi(string hocVienId, SuKienPhien s)
     {

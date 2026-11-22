@@ -1,8 +1,13 @@
+@inject IJSRuntime JS
 @* Tab "Nhân sự công ty": tài khoản văn phòng (quản trị, quản lý, sale, lễ tân/kế toán) đang hoạt động. *@
 
 <BoLoc T="NguoiDung" Items="Ds" Cots="Cots" Values="_loc" OnChange="() => { }" Truoc="Tabs" Phai="SoLieu"
        TimChung="true" GoiYTim="Tìm mã NV, tên, SĐT, email, vai trò..." />
 
+@if (_loi != "")
+{
+    <div class="mb-2"><ErrorText Text="@_loi" /></div>
+}
 @if (DangTai)
 {
     <Spinner />
@@ -26,6 +31,10 @@ else
                 <SortTh Label="Phòng ban" Cot="phong_ban" Sort="_sort" OnChange="s => _sort = s" />
                 <SortTh Label="Chức vụ" Cot="chuc_vu" Sort="_sort" OnChange="s => _sort = s" />
                 <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="s => _sort = s" />
+                @if (QuanTri)
+                {
+                    <Th Class="cot-thao-tac"></Th>
+                }
             </tr>
         </Head>
         <ChildContent>
@@ -53,13 +62,47 @@ else
                     <Td>@Format.Gach(u.PhongBan)</Td>
                     <Td>@Format.Gach(u.ChucVu)</Td>
                     <Td><Badge Tt="@u.TrangThai" /></Td>
+                    @if (QuanTri)
+                    {
+                        <Td Class="cot-thao-tac">
+                            <div class="btn-list justify-content-end flex-nowrap">
+                                <NutIcon Loai="sua" OnClick="() => _sua = u" />
+                                <NutIcon Loai="xoa" Disabled="@(u.Id == Auth.User?.Id)" Title="@(u.Id == Auth.User?.Id ? "Không tự xoá mình" : null)" OnClick="() => Xoa(u)" />
+                            </div>
+                        </Td>
+                    }
                 </tr>
             }
         </ChildContent>
     </Table>
 }
 
+@if (_sua is { } ns)
+{
+    <SuaNhanSuModal Ns="ns" OnClose="() => _sua = null" OnDone="OnDone" />
+}
+
 @code {
+    /// <summary>Gọi sau khi admin sửa một nhân sự (trang cha tải lại danh sách).</summary>
+    [Parameter] public EventCallback OnDone { get; set; }
+    private NguoiDung? _sua;
+    private string _loi = "";
+
+    private async Task Xoa(NguoiDung u)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa nhân sự \"{u.HoTen}\"? Tài khoản này sẽ không đăng nhập được nữa.")) return;
+        _loi = "";
+        try
+        {
+            await Api.Del($"/nhan-su/{u.Id}");
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+    }
+
     [Parameter, EditorRequired] public List<NguoiDung> Ds { get; set; } = [];
     [Parameter] public bool DangTai { get; set; }
     /// <summary>Thanh tab của trang Nhân sự, đặt bên trái thanh bộ lọc.</summary>

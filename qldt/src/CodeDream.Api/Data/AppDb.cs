@@ -41,6 +41,7 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
     public DbSet<DonXinNghiGv> DonXinNghiGvs => Set<DonXinNghiGv>();
     public DbSet<DanhGiaBuoi> DanhGiaBuois => Set<DanhGiaBuoi>();
     public DbSet<DanhGiaCuoiKhoa> DanhGiaCuoiKhoas => Set<DanhGiaCuoiKhoa>();
+    public DbSet<PhieuDanhGia> PhieuDanhGias => Set<PhieuDanhGia>();
     public DbSet<GopY> GopYs => Set<GopY>();
     public DbSet<CauHinh> CauHinhs => Set<CauHinh>();
     public DbSet<PhanHoiLuongLichSu> PhanHoiLuongLichSus => Set<PhanHoiLuongLichSu>();
@@ -82,6 +83,7 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.PhongBan).HasMaxLength(100);
             e.Property(x => x.ChucVu).HasMaxLength(100);
             e.Property(x => x.NoiCongTac).HasMaxLength(255);
+            e.Property(x => x.DanhXung).HasMaxLength(20);
             e.Property(x => x.BangCap).HasColumnType("text");
             e.Property(x => x.GioiTinh).HasMaxLength(10);
             e.Property(x => x.DiaChi).HasMaxLength(255);
@@ -451,6 +453,15 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.NhanXet).HasColumnType("text");
             e.Property(x => x.DeXuat).HasColumnType("text");
             e.HasIndex(x => new { x.LopHocId, x.HocVienId }).IsUnique();
+            e.HasOne<LopHoc>().WithMany().HasForeignKey(x => x.LopHocId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<HocVien>().WithMany().HasForeignKey(x => x.HocVienId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        Entity<PhieuDanhGia>(m, "phieu_danh_gia", e =>
+        {
+            e.Property(x => x.Loai).HasMaxLength(20);
+            e.Property(x => x.NoiDung).HasColumnType("jsonb");
+            e.HasIndex(x => new { x.LopHocId, x.HocVienId, x.Loai }).IsUnique();
             e.HasOne<LopHoc>().WithMany().HasForeignKey(x => x.LopHocId).OnDelete(DeleteBehavior.Cascade);
             e.HasOne<HocVien>().WithMany().HasForeignKey(x => x.HocVienId).OnDelete(DeleteBehavior.Cascade);
         });

@@ -60,6 +60,9 @@ public class NguoiDung : Base
     /// <summary>Ngày sinh; chỉ Admin và Quản lý xem được qua thư mục giáo viên.</summary>
     public DateTimeOffset? NgaySinh { get; set; }
     public string? NoiCongTac { get; set; }
+
+    /// <summary>Danh xưng của giáo viên ("Thầy" / "Cô"), điền sẵn vào phiếu đánh giá học sinh.</summary>
+    public string? DanhXung { get; set; }
     public string? BangCap { get; set; }
 
     /// <summary>Các lớp có thể dạy, ví dụ "C1, C2, B1".</summary>

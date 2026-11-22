@@ -35,3 +35,18 @@ public class KetQuaThaoTacLop
 {
     public string ThongBao { get; set; } = "";
 }
+
+/// <summary>Phiếu đánh giá chi tiết (cuối khoá / học thử) của một học viên: nội dung đã lưu, hoặc điền sẵn từ hồ sơ nếu chưa có.</summary>
+public class PhieuDanhGiaDto
+{
+    public string Loai { get; set; } = "";
+    public Dictionary<string, string> NoiDung { get; set; } = [];
+    public bool DaLuu { get; set; }
+    public DateTimeOffset? CapNhatLuc { get; set; }
+    public string TenLop { get; set; } = "";
+}
+
+public class LuuPhieuDanhGiaInput
+{
+    public Dictionary<string, string>? NoiDung { get; set; }
+}
