@@ -1,0 +1,212 @@
+{
+  "id": "bs7-5",
+  "thuTu": 2145,
+  "ten": "Đội hình trung vị",
+  "khaiNiem": "Chặt nhị phân đáp án",
+  "moTa": "Đội Robo xếp hàng thi đấu. Sức mạnh của cả đội là **trung vị**: xếp dãy sức mạnh tăng dần, số đứng chính giữa (dãy luôn có số phần tử lẻ). Bảng đầu tiên ghi dãy sức mạnh của đội.\n\nTrước mỗi cửa có bảng ghi số **k**: Robo có k viên pin, mỗi viên pin **tăng một số bất kỳ trong dãy thêm 1**. Mã cửa là **trung vị lớn nhất** đạt được khi dùng **tối đa** k viên pin.\n\nVí dụ [1, 3, 5] và k = 2: dồn cả 2 viên vào số 3 được [1, 5, 5], trung vị là **5**. Muốn trung vị 6 thì phải tăng cả số 3 lên 6 và số 5 lên 6, cần 4 viên: không đủ.\n\nMẹo: sắp xếp dãy. Trung vị đạt ít nhất m khi mọi số từ chính giữa tới cuối đều ≥ m, số pin cần là tổng các phần thiếu. Càng muốn m lớn càng tốn pin, nên tìm m lớn nhất bằng **tìm kiếm nhị phân**.\n\n**Kiến thức:** sắp xếp + chặt nhị phân đáp án (như bài *Trung vị lớn nhất*).",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 24
+  },
+  "banDo": [
+    {
+      "o": [
+        "#################",
+        "#RB.^.BD..BD.^.C#",
+        "#################"
+      ],
+      "bang": {
+        "1,2": [
+          23,
+          5,
+          41,
+          17,
+          8,
+          36,
+          29,
+          12,
+          50
+        ],
+        "1,6": 10,
+        "1,10": 37
+      },
+      "maCua": {
+        "1,7": 31,
+        "1,11": 41
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "##################",
+        "#RB..BD^.BD..BD.C#",
+        "##################"
+      ],
+      "bang": {
+        "1,2": [
+          14,
+          52,
+          7,
+          33,
+          26,
+          19,
+          45,
+          3,
+          38,
+          21,
+          60
+        ],
+        "1,5": 6,
+        "1,9": 25,
+        "1,13": 70
+      },
+      "maCua": {
+        "1,6": 32,
+        "1,10": 40,
+        "1,14": 52
+      },
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "###########",
+        "#RB.^..BDC#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": [
+          31,
+          9,
+          44,
+          18,
+          27,
+          55,
+          12
+        ],
+        "1,7": 40
+      },
+      "maCua": {
+        "1,8": 47
+      },
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "###############",
+        "#RBBD.^..BD..C#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": [
+          6,
+          48,
+          19,
+          35,
+          11,
+          27,
+          40,
+          2,
+          33
+        ],
+        "1,3": 3,
+        "1,9": 58
+      },
+      "maCua": {
+        "1,4": 30,
+        "1,10": 48
+      },
+      "buocToiDa": 14
+    }
+  ],
+  "codeMau": "# Bảng đầu tiên: dãy sức mạnh (số phần tử lẻ).\n# Trước mỗi cửa: số pin k. Mã cửa = trung vị lớn nhất đạt được.\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Chú ý bản đồ có thể có bảng ngay sát cửa đầu tiên. Vẫn khung cũ: phía phải bị chắn thì Robo đang đứng trên bảng của cửa.",
+    "Sắp xếp dãy tăng dần thành b, gọi giữa = n / 2 (chia nguyên). Số pin để trung vị đạt m là tổng của (m − b[i]) với mọi i từ giữa tới cuối mà b[i] < m.",
+    "Tìm kiếm nhị phân m trong khoảng từ b[giữa] tới b[giữa] + k: đủ pin thì thử lớn hơn, thiếu pin thì thử nhỏ hơn."
+  ],
+  "loiGiaiMau": "def tv(a, k):\n    b = sorted(a)\n    giua = len(b) // 2\n    lo = b[giua]\n    hi = b[giua] + k\n    while lo < hi:\n        m = (lo + hi + 1) // 2\n        can = 0\n        for x in b[giua:]:\n            if x < m:\n                can += m - x\n        if can <= k:\n            lo = m\n        else:\n            hi = m - 1\n    return lo\n\nrobo.di_phai()\na = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        k = robo.doc_bang()\n        robo.mo_cua(tv(a, k))\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng đầu tiên: dãy sức mạnh (số phần tử lẻ).\n    // Trước mỗi cửa: số pin k. Mã cửa = trung vị lớn nhất đạt được.\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Chú ý bản đồ có thể có bảng ngay sát cửa đầu tiên. Vẫn khung cũ: phía phải bị chắn thì Robo đang đứng trên bảng của cửa.",
+        "Sắp xếp dãy tăng dần thành b, gọi giua = n / 2. Số pin để trung vị đạt m là tổng của (m − b[i]) với mọi i từ giua tới cuối mà b[i] < m.",
+        "Tìm kiếm nhị phân m trong khoảng từ b[giua] tới b[giua] + k: đủ pin thì thử lớn hơn, thiếu pin thì thử nhỏ hơn."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint tv(vector<int> b, int k) {\n    sort(b.begin(), b.end());\n    int giua = b.size() / 2;\n    int lo = b[giua], hi = b[giua] + k;\n    while (lo < hi) {\n        int m = (lo + hi + 1) / 2;\n        int can = 0;\n        for (int i = giua; i < b.size(); i++) {\n            if (b[i] < m) {\n                can += m - b[i];\n            }\n        }\n        if (can <= k) {\n            lo = m;\n        } else {\n            hi = m - 1;\n        }\n    }\n    return lo;\n}\n\nint main() {\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            robo.mo_cua(tv(a, k));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    // Bảng đầu tiên: dãy sức mạnh (số phần tử lẻ).\n    // Trước mỗi cửa: số pin k. Mã cửa = trung vị lớn nhất đạt được.\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    return 0;\n}\n",
+      "goiY": [
+        "Chú ý bản đồ có thể có bảng ngay sát cửa đầu tiên. Vẫn khung cũ: phía phải bị chắn thì Robo đang đứng trên bảng của cửa.",
+        "Sắp xếp dãy tăng dần thành b (`qsort`), gọi giữa = n / 2. Số pin để trung vị đạt m là tổng của (m − b[i]) với mọi i từ giữa tới cuối mà b[i] < m.",
+        "Tìm kiếm nhị phân m trong khoảng từ b[giữa] tới b[giữa] + k: đủ pin thì thử lớn hơn, thiếu pin thì thử nhỏ hơn."
+      ],
+      "gon": 27,
+      "loiGiaiMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint so_sanh(const void *x, const void *y) {\n    return *(const int *)x - *(const int *)y;\n}\n\nint tv(int b[], int n, int k) {\n    qsort(b, n, sizeof b[0], so_sanh);\n    int giua = n / 2;\n    int lo = b[giua];\n    int hi = b[giua] + k;\n    while (lo < hi) {\n        int m = (lo + hi + 1) / 2;\n        int can = 0;\n        for (int i = giua; i < n; i++) {\n            if (b[i] < m) {\n                can += m - b[i];\n            }\n        }\n        if (can <= k) {\n            lo = m;\n        } else {\n            hi = m - 1;\n        }\n    }\n    return lo;\n}\n\nint main(void) {\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            robo.mo_cua(tv(a, n, k));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu tiên: dãy sức mạnh (số phần tử lẻ).\n        // Trước mỗi cửa: số pin k. Mã cửa = trung vị lớn nhất đạt được.\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Chú ý bản đồ có thể có bảng ngay sát cửa đầu tiên. Vẫn khung cũ: phía phải bị chắn thì Robo đang đứng trên bảng của cửa.",
+        "Sắp xếp dãy tăng dần thành b (`int[] b = a.clone(); Arrays.sort(b);`), gọi giữa = n / 2. Số pin để trung vị đạt m là tổng của (m − b[i]) với mọi i từ giữa tới cuối mà b[i] < m.",
+        "Tìm kiếm nhị phân m trong khoảng từ b[giữa] tới b[giữa] + k: đủ pin thì thử lớn hơn, thiếu pin thì thử nhỏ hơn."
+      ],
+      "gon": 25,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static int tv(int[] a, int k) {\n        int[] b = a.clone();\n        Arrays.sort(b);\n        int giua = b.length / 2;\n        int lo = b[giua];\n        int hi = b[giua] + k;\n        while (lo < hi) {\n            int m = (lo + hi + 1) / 2;\n            int can = 0;\n            for (int i = giua; i < b.length; i++) {\n                if (b[i] < m) {\n                    can += m - b[i];\n                }\n            }\n            if (can <= k) {\n                lo = m;\n            } else {\n                hi = m - 1;\n            }\n        }\n        return lo;\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int k = robo.doc_bang();\n                robo.mo_cua(tv(a, k));\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu tiên: dãy sức mạnh (số phần tử lẻ).\n// Trước mỗi cửa: số pin k. Mã cửa = trung vị lớn nhất đạt được.\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "goiY": [
+        "Chú ý bản đồ có thể có bảng ngay sát cửa đầu tiên. Vẫn khung cũ: phía phải bị chắn thì Robo đang đứng trên bảng của cửa.",
+        "Sắp xếp dãy tăng dần thành b (`sort((x, y) => x - y)`), gọi giữa = n / 2 (chia nguyên). Số pin để trung vị đạt m là tổng của (m − b[i]) với mọi i từ giữa tới cuối mà b[i] < m.",
+        "Tìm kiếm nhị phân m trong khoảng từ b[giữa] tới b[giữa] + k: đủ pin thì thử lớn hơn, thiếu pin thì thử nhỏ hơn."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "function tv(a, k) {\n  let b = [...a].sort((x, y) => x - y);\n  let giua = Math.floor(b.length / 2);\n  let lo = b[giua];\n  let hi = b[giua] + k;\n  while (lo < hi) {\n    let m = Math.floor((lo + hi + 1) / 2);\n    let can = 0;\n    for (const x of b.slice(giua)) {\n      if (x < m) {\n        can += m - x;\n      }\n    }\n    if (can <= k) {\n      lo = m;\n    } else {\n      hi = m - 1;\n    }\n  }\n  return lo;\n}\n\nrobo.di_phai();\nlet a = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let k = robo.doc_bang();\n    robo.mo_cua(tv(a, k));\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu tiên: dãy sức mạnh (số phần tử lẻ).\n// Trước mỗi cửa: số pin k. Mã cửa = trung vị lớn nhất đạt được.\nrobo.di_phai();\nint[] a = robo.doc_bang();\n",
+      "goiY": [
+        "Chú ý bản đồ có thể có bảng ngay sát cửa đầu tiên. Vẫn khung cũ: phía phải bị chắn thì Robo đang đứng trên bảng của cửa.",
+        "Sắp xếp dãy tăng dần thành b, gọi giữa = n / 2 (chia nguyên). Số pin để trung vị đạt m là tổng của (m − b[i]) với mọi i từ giữa tới cuối mà b[i] < m.",
+        "Tìm kiếm nhị phân m trong khoảng từ b[giữa] tới b[giữa] + k: đủ pin thì thử lớn hơn, thiếu pin thì thử nhỏ hơn."
+      ],
+      "gon": 25,
+      "loiGiaiMau": "var robo = new Robo();\n\nint tv(int[] a, int k)\n{\n    List<int> b = new List<int>(a);\n    b.Sort();\n    int giua = b.Count / 2;\n    int lo = b[giua];\n    int hi = b[giua] + k;\n    while (lo < hi)\n    {\n        int m = (lo + hi + 1) / 2;\n        int can = 0;\n        for (int i = giua; i < b.Count; i++)\n        {\n            if (b[i] < m)\n            {\n                can += m - b[i];\n            }\n        }\n        if (can <= k)\n        {\n            lo = m;\n        }\n        else\n        {\n            hi = m - 1;\n        }\n    }\n    return lo;\n}\n\nrobo.di_phai();\nint[] a = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int k = robo.doc_bang();\n        robo.mo_cua(tv(a, k));\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu tiên: dãy sức mạnh (số phần tử lẻ).\n\t// Trước mỗi cửa: số pin k. Mã cửa = trung vị lớn nhất đạt được.\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Chú ý bản đồ có thể có bảng ngay sát cửa đầu tiên. Vẫn khung cũ: phía phải bị chắn thì Robo đang đứng trên bảng của cửa.",
+        "Sắp xếp dãy tăng dần thành b (`b := slices.Clone(a)` rồi `slices.Sort(b)`), gọi `giua := len(b) / 2`. Số pin để trung vị đạt m là tổng của (m − b[i]) với mọi i từ giữa tới cuối (`b[giua:]`) mà b[i] < m.",
+        "Tìm kiếm nhị phân m trong khoảng từ b[giữa] tới b[giữa] + k: đủ pin thì thử lớn hơn, thiếu pin thì thử nhỏ hơn."
+      ],
+      "gon": 25,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc tv(a []int, k int) int {\n\tb := slices.Clone(a)\n\tslices.Sort(b)\n\tgiua := len(b) / 2\n\tlo := b[giua]\n\thi := b[giua] + k\n\tfor lo < hi {\n\t\tm := (lo + hi + 1) / 2\n\t\tcan := 0\n\t\tfor i := giua; i < len(b); i++ {\n\t\t\tif b[i] < m {\n\t\t\t\tcan += m - b[i]\n\t\t\t}\n\t\t}\n\t\tif can <= k {\n\t\t\tlo = m\n\t\t} else {\n\t\t\thi = m - 1\n\t\t}\n\t}\n\treturn lo\n}\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tk := robo.doc_bang().So()\n\t\t\trobo.mo_cua(tv(a, k))\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

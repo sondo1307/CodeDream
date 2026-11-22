@@ -1,0 +1,282 @@
+{
+  "id": "nb5-6",
+  "thuTu": 1106,
+  "ten": "Tháp xoắn ốc",
+  "khaiNiem": "Bảng xoắn ốc, đếm cặp có tổng bằng x",
+  "moTa": "Robo leo lên một toà tháp cao: cứ đi **lên** cho tới cờ ở đỉnh tháp.\n\n- Bảng 1 ghi ba số `[m, n, h]`. Hãy tưởng tượng một bảng m hàng n cột điền các số 1, 2, 3, ... theo **hình xoắn ốc** cùng chiều kim đồng hồ, bắt đầu từ ô trái trên (như bài *Vẽ bảng #7*). Mã cửa 1 là **hàng thứ h** của bảng đó (một dãy số). Ví dụ `[3, 4, 2]`: bảng là `[[1, 2, 3, 4], [10, 11, 12, 5], [9, 8, 7, 6]]`, mã là `[10, 11, 12, 5]`.\n- Ngay trên cửa 1 là bảng 2: một dãy số a. Bảng 3 nằm ngay dưới cửa 2, ghi số x. Mã cửa 2 là **số cặp vị trí i < j** mà a[i] + a[j] = x (như bài *Đếm cặp #3*).\n\nMỗi tháp cao thấp khác nhau. Kiến thức: tạo và điền mảng hai chiều; xét mọi cặp phần tử.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 47
+  },
+  "banDo": [
+    {
+      "o": [
+        "###",
+        "#C#",
+        "#D#",
+        "#B#",
+        "#.#",
+        "#.#",
+        "#B#",
+        "#D#",
+        "#.#",
+        "#B#",
+        "#R#",
+        "###"
+      ],
+      "bang": {
+        "9,1": [
+          3,
+          4,
+          2
+        ],
+        "6,1": [
+          1,
+          5,
+          3,
+          3,
+          2,
+          4
+        ],
+        "3,1": 6
+      },
+      "maCua": {
+        "7,1": [
+          10,
+          11,
+          12,
+          5
+        ],
+        "2,1": 3
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "###",
+        "#C#",
+        "#.#",
+        "#.#",
+        "#D#",
+        "#B#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#B#",
+        "#D#",
+        "#.#",
+        "#.#",
+        "#B#",
+        "#R#",
+        "###"
+      ],
+      "bang": {
+        "13,1": [
+          4,
+          3,
+          3
+        ],
+        "9,1": [
+          2,
+          2,
+          2,
+          7,
+          5,
+          0
+        ],
+        "5,1": 4
+      },
+      "maCua": {
+        "10,1": [
+          9,
+          12,
+          5
+        ],
+        "4,1": 3
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "###",
+        "#C#",
+        "#.#",
+        "#D#",
+        "#B#",
+        "#.#",
+        "#B#",
+        "#D#",
+        "#B#",
+        "#R#",
+        "###"
+      ],
+      "bang": {
+        "8,1": [
+          2,
+          5,
+          2
+        ],
+        "6,1": [
+          9,
+          1,
+          8,
+          2,
+          7,
+          3,
+          5,
+          5
+        ],
+        "4,1": 10
+      },
+      "maCua": {
+        "7,1": [
+          10,
+          9,
+          8,
+          7,
+          6
+        ],
+        "3,1": 4
+      },
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "###",
+        "#C#",
+        "#.#",
+        "#D#",
+        "#B#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#B#",
+        "#D#",
+        "#.#",
+        "#B#",
+        "#R#",
+        "###"
+      ],
+      "bang": {
+        "12,1": [
+          5,
+          4,
+          4
+        ],
+        "9,1": [
+          6,
+          0,
+          3,
+          3,
+          1,
+          5,
+          4
+        ],
+        "4,1": 6
+      },
+      "maCua": {
+        "10,1": [
+          12,
+          19,
+          18,
+          7
+        ],
+        "3,1": 3
+      },
+      "buocToiDa": 14
+    }
+  ],
+  "codeMau": "# Bảng 1 ghi [m, n, h].\nrobo.di_len()\nk = robo.doc_bang()\n# Tạo bảng m hàng n cột toàn số 0 rồi điền xoắn ốc...\n",
+  "goiY": [
+    "Tạo bảng m hàng n cột toàn số 0. Giữ bốn biên: hàng trên, hàng dưới, cột trái, cột phải. Mỗi vòng điền hàng trên (trái sang phải), cột phải (trên xuống), hàng dưới (phải sang trái), cột trái (dưới lên), rồi thu hẹp các biên.",
+    "Cẩn thận khi chỉ còn một hàng hoặc một cột: chỉ điền hàng dưới khi hàng trên vẫn chưa vượt hàng dưới, chỉ điền cột trái khi cột trái chưa vượt cột phải.",
+    "Đi lên tới khi phía trên bị chắn (`robo.co_tuong(\"len\")`) rồi mở cửa 1. Đi lên 2 ô là tới bảng 2. Lại đi lên tới khi bị chắn: Robo đứng trên bảng 3, ngay dưới cửa 2."
+  ],
+  "loiGiaiMau": "robo.di_len()\nk = robo.doc_bang()\nm = k[0]\nn = k[1]\nb = []\nfor i in range(m):\n    b.append([0] * n)\ntren = 0\nduoi = m - 1\ntrai = 0\nphai = n - 1\nso = 1\nwhile tren <= duoi and trai <= phai:\n    for j in range(trai, phai + 1):\n        b[tren][j] = so\n        so = so + 1\n    tren = tren + 1\n    for i in range(tren, duoi + 1):\n        b[i][phai] = so\n        so = so + 1\n    phai = phai - 1\n    if tren <= duoi:\n        for j in range(phai, trai - 1, -1):\n            b[duoi][j] = so\n            so = so + 1\n        duoi = duoi - 1\n    if trai <= phai:\n        for i in range(duoi, tren - 1, -1):\n            b[i][trai] = so\n            so = so + 1\n        trai = trai + 1\nwhile not robo.co_tuong(\"len\"):\n    robo.di_len()\nrobo.mo_cua(b[k[2] - 1])\nrobo.di_len(2)\na = robo.doc_bang()\nwhile not robo.co_tuong(\"len\"):\n    robo.di_len()\nx = robo.doc_bang()\ndem = 0\nfor i in range(len(a)):\n    for j in range(i + 1, len(a)):\n        if a[i] + a[j] == x:\n            dem = dem + 1\nrobo.mo_cua(dem)\nwhile not robo.den_dich():\n    robo.di_len()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Bảng 1 ghi {m, n, h}.\n    robo.di_len();\n    vector<int> k = robo.doc_bang();\n    // Tạo bảng m hàng n cột toàn số 0 rồi điền xoắn ốc...\n    return 0;\n}\n",
+      "moTa": "Robo leo lên một toà tháp cao: cứ đi **lên** cho tới cờ ở đỉnh tháp.\n\n- Bảng 1 ghi ba số `{m, n, h}`. Hãy tưởng tượng một bảng m hàng n cột điền các số 1, 2, 3, ... theo **hình xoắn ốc** cùng chiều kim đồng hồ, bắt đầu từ ô trái trên (như bài *Vẽ bảng #7*). Mã cửa 1 là **hàng thứ h** của bảng đó (một dãy số). Ví dụ `{3, 4, 2}`: bảng là `{{1, 2, 3, 4}, {10, 11, 12, 5}, {9, 8, 7, 6}}`, mã là `{10, 11, 12, 5}` (mở cửa bằng một `vector<int>`).\n- Ngay trên cửa 1 là bảng 2: một dãy số a (`vector<int>`). Bảng 3 nằm ngay dưới cửa 2, ghi số x. Mã cửa 2 là **số cặp vị trí i < j** mà a[i] + a[j] = x (như bài *Đếm cặp #3*).\n\nMỗi tháp cao thấp khác nhau. Kiến thức: tạo và điền mảng hai chiều; xét mọi cặp phần tử.",
+      "goiY": [
+        "Tạo bảng m hàng n cột toàn số 0: `vector<vector<int>> b(m, vector<int>(n, 0));`. Giữ bốn biên: hàng trên, hàng dưới, cột trái, cột phải. Mỗi vòng điền hàng trên (trái sang phải), cột phải (trên xuống), hàng dưới (phải sang trái), cột trái (dưới lên), rồi thu hẹp các biên.",
+        "Cẩn thận khi chỉ còn một hàng hoặc một cột: chỉ điền hàng dưới khi hàng trên vẫn chưa vượt hàng dưới, chỉ điền cột trái khi cột trái chưa vượt cột phải.",
+        "Đi lên tới khi phía trên bị chắn (`robo.co_tuong(\"len\")`) rồi mở cửa 1. Đi lên 2 ô là tới bảng 2. Lại đi lên tới khi bị chắn: Robo đứng trên bảng 3, ngay dưới cửa 2."
+      ],
+      "gon": 45,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    robo.di_len();\n    vector<int> k = robo.doc_bang();\n    int m = k[0];\n    int n = k[1];\n    vector<vector<int>> b(m, vector<int>(n, 0));\n    int tren = 0;\n    int duoi = m - 1;\n    int trai = 0;\n    int phai = n - 1;\n    int so = 1;\n    while (tren <= duoi && trai <= phai) {\n        for (int j = trai; j <= phai; j++) {\n            b[tren][j] = so;\n            so = so + 1;\n        }\n        tren = tren + 1;\n        for (int i = tren; i <= duoi; i++) {\n            b[i][phai] = so;\n            so = so + 1;\n        }\n        phai = phai - 1;\n        if (tren <= duoi) {\n            for (int j = phai; j >= trai; j--) {\n                b[duoi][j] = so;\n                so = so + 1;\n            }\n            duoi = duoi - 1;\n        }\n        if (trai <= phai) {\n            for (int i = duoi; i >= tren; i--) {\n                b[i][trai] = so;\n                so = so + 1;\n            }\n            trai = trai + 1;\n        }\n    }\n    while (!robo.co_tuong(\"len\")) {\n        robo.di_len();\n    }\n    robo.mo_cua(b[k[2] - 1]);\n    robo.di_len(2);\n    vector<int> a = robo.doc_bang();\n    while (!robo.co_tuong(\"len\")) {\n        robo.di_len();\n    }\n    int x = robo.doc_bang();\n    int dem = 0;\n    for (int i = 0; i < a.size(); i++) {\n        for (int j = i + 1; j < a.size(); j++) {\n            if (a[i] + a[j] == x) {\n                dem = dem + 1;\n            }\n        }\n    }\n    robo.mo_cua(dem);\n    while (!robo.den_dich()) {\n        robo.di_len();\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1 ghi [m, n, h].\n    robo.di_len();\n    int k[3];\n    robo.doc_day(k);\n    // Tạo bảng m hàng n cột rồi điền xoắn ốc...\n    return 0;\n}\n",
+      "goiY": [
+        "Tạo bảng `int b[20][20];` (dùng m hàng, n cột đầu). Giữ bốn biên: hàng trên, hàng dưới, cột trái, cột phải. Mỗi vòng điền hàng trên (trái sang phải), cột phải (trên xuống), hàng dưới (phải sang trái), cột trái (dưới lên), rồi thu hẹp các biên.",
+        "Cẩn thận khi chỉ còn một hàng hoặc một cột: chỉ điền hàng dưới khi hàng trên vẫn chưa vượt hàng dưới, chỉ điền cột trái khi cột trái chưa vượt cột phải.",
+        "Đi lên tới khi phía trên bị chắn (`robo.co_tuong(\"len\")`) rồi mở cửa 1: hàng h là `b[h - 1]`, mở bằng `robo.mo_cua_day(b[h - 1], n);`. Đi lên 2 ô là tới bảng 2. Lại đi lên tới khi bị chắn: Robo đứng trên bảng 3, ngay dưới cửa 2."
+      ],
+      "gon": 47,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_len();\n    int k[3];\n    robo.doc_day(k);\n    int m = k[0];\n    int n = k[1];\n    int b[20][20];\n    int tren = 0;\n    int duoi = m - 1;\n    int trai = 0;\n    int phai = n - 1;\n    int so = 1;\n    while (tren <= duoi && trai <= phai) {\n        for (int j = trai; j <= phai; j++) {\n            b[tren][j] = so;\n            so++;\n        }\n        tren++;\n        for (int i = tren; i <= duoi; i++) {\n            b[i][phai] = so;\n            so++;\n        }\n        phai--;\n        if (tren <= duoi) {\n            for (int j = phai; j >= trai; j--) {\n                b[duoi][j] = so;\n                so++;\n            }\n            duoi--;\n        }\n        if (trai <= phai) {\n            for (int i = duoi; i >= tren; i--) {\n                b[i][trai] = so;\n                so++;\n            }\n            trai++;\n        }\n    }\n    while (!robo.co_tuong(\"len\")) {\n        robo.di_len();\n    }\n    robo.mo_cua_day(b[k[2] - 1], n);\n    robo.di_len(2);\n    int a[100];\n    int na = robo.doc_day(a);\n    while (!robo.co_tuong(\"len\")) {\n        robo.di_len();\n    }\n    int x = robo.doc_bang();\n    int dem = 0;\n    for (int i = 0; i < na; i++) {\n        for (int j = i + 1; j < na; j++) {\n            if (a[i] + a[j] == x) {\n                dem++;\n            }\n        }\n    }\n    robo.mo_cua(dem);\n    while (!robo.den_dich()) {\n        robo.di_len();\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1 ghi {m, n, h}.\n        robo.di_len();\n        int[] k = robo.doc_bang();\n        // Tạo bảng m hàng n cột toàn số 0 rồi điền xoắn ốc...\n    }\n}\n",
+      "goiY": [
+        "Tạo bảng m hàng n cột toàn số 0: `int[][] b = new int[m][n];`. Giữ bốn biên: hàng trên, hàng dưới, cột trái, cột phải. Mỗi vòng điền hàng trên (trái sang phải), cột phải (trên xuống), hàng dưới (phải sang trái), cột trái (dưới lên), rồi thu hẹp các biên.",
+        "Cẩn thận khi chỉ còn một hàng hoặc một cột: chỉ điền hàng dưới khi hàng trên vẫn chưa vượt hàng dưới, chỉ điền cột trái khi cột trái chưa vượt cột phải.",
+        "Đi lên tới khi phía trên bị chắn (`robo.co_tuong(\"len\")`) rồi mở cửa 1 bằng cả một hàng `b[h - 1]`. Đi lên 2 ô là tới bảng 2. Lại đi lên tới khi bị chắn: Robo đứng trên bảng 3, ngay dưới cửa 2."
+      ],
+      "gon": 45,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_len();\n        int[] k = robo.doc_bang();\n        int m = k[0];\n        int n = k[1];\n        int[][] b = new int[m][n];\n        int tren = 0;\n        int duoi = m - 1;\n        int trai = 0;\n        int phai = n - 1;\n        int so = 1;\n        while (tren <= duoi && trai <= phai) {\n            for (int j = trai; j <= phai; j++) {\n                b[tren][j] = so;\n                so = so + 1;\n            }\n            tren = tren + 1;\n            for (int i = tren; i <= duoi; i++) {\n                b[i][phai] = so;\n                so = so + 1;\n            }\n            phai = phai - 1;\n            if (tren <= duoi) {\n                for (int j = phai; j >= trai; j--) {\n                    b[duoi][j] = so;\n                    so = so + 1;\n                }\n                duoi = duoi - 1;\n            }\n            if (trai <= phai) {\n                for (int i = duoi; i >= tren; i--) {\n                    b[i][trai] = so;\n                    so = so + 1;\n                }\n                trai = trai + 1;\n            }\n        }\n        while (!robo.co_tuong(\"len\")) {\n            robo.di_len();\n        }\n        robo.mo_cua(b[k[2] - 1]);\n        robo.di_len(2);\n        int[] a = robo.doc_bang();\n        while (!robo.co_tuong(\"len\")) {\n            robo.di_len();\n        }\n        int x = robo.doc_bang();\n        int dem = 0;\n        for (int i = 0; i < a.length; i++) {\n            for (int j = i + 1; j < a.length; j++) {\n                if (a[i] + a[j] == x) {\n                    dem = dem + 1;\n                }\n            }\n        }\n        robo.mo_cua(dem);\n        while (!robo.den_dich()) {\n            robo.di_len();\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1 ghi [m, n, h].\nrobo.di_len();\nlet k = robo.doc_bang();\n// Tạo bảng m hàng n cột toàn số 0 rồi điền xoắn ốc...\n",
+      "goiY": [
+        "Tạo bảng m hàng n cột toàn số 0: m lần `b.push(new Array(n).fill(0));`. Giữ bốn biên: hàng trên, hàng dưới, cột trái, cột phải. Mỗi vòng điền hàng trên (trái sang phải), cột phải (trên xuống), hàng dưới (phải sang trái), cột trái (dưới lên), rồi thu hẹp các biên.",
+        "Cẩn thận khi chỉ còn một hàng hoặc một cột: chỉ điền hàng dưới khi hàng trên vẫn chưa vượt hàng dưới, chỉ điền cột trái khi cột trái chưa vượt cột phải.",
+        "Đi lên tới khi phía trên bị chắn (`robo.co_tuong(\"len\")`) rồi mở cửa 1. Đi lên 2 ô là tới bảng 2. Lại đi lên tới khi bị chắn: Robo đứng trên bảng 3, ngay dưới cửa 2."
+      ],
+      "gon": 47,
+      "loiGiaiMau": "robo.di_len();\nlet k = robo.doc_bang();\nlet m = k[0];\nlet n = k[1];\nlet b = [];\nfor (let i = 0; i < m; i++) {\n  b.push(new Array(n).fill(0));\n}\nlet tren = 0;\nlet duoi = m - 1;\nlet trai = 0;\nlet phai = n - 1;\nlet so = 1;\nwhile (tren <= duoi && trai <= phai) {\n  for (let j = trai; j <= phai; j++) {\n    b[tren][j] = so;\n    so = so + 1;\n  }\n  tren = tren + 1;\n  for (let i = tren; i <= duoi; i++) {\n    b[i][phai] = so;\n    so = so + 1;\n  }\n  phai = phai - 1;\n  if (tren <= duoi) {\n    for (let j = phai; j >= trai; j--) {\n      b[duoi][j] = so;\n      so = so + 1;\n    }\n    duoi = duoi - 1;\n  }\n  if (trai <= phai) {\n    for (let i = duoi; i >= tren; i--) {\n      b[i][trai] = so;\n      so = so + 1;\n    }\n    trai = trai + 1;\n  }\n}\nwhile (!robo.co_tuong(\"len\")) {\n  robo.di_len();\n}\nrobo.mo_cua(b[k[2] - 1]);\nrobo.di_len(2);\nlet a = robo.doc_bang();\nwhile (!robo.co_tuong(\"len\")) {\n  robo.di_len();\n}\nlet x = robo.doc_bang();\nlet dem = 0;\nfor (let i = 0; i < a.length; i++) {\n  for (let j = i + 1; j < a.length; j++) {\n    if (a[i] + a[j] == x) {\n      dem = dem + 1;\n    }\n  }\n}\nrobo.mo_cua(dem);\nwhile (!robo.den_dich()) {\n  robo.di_len();\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1 ghi [m, n, h].\nrobo.di_len();\nint[] k = robo.doc_bang();\n// Tạo bảng m hàng n cột toàn số 0 rồi điền xoắn ốc...\n",
+      "goiY": [
+        "Tạo bảng m hàng n cột: `int[][] b = new int[m][];` rồi cho mỗi hàng `b[i] = new int[n];` (mảng mới toàn số 0). Giữ bốn biên: hàng trên, hàng dưới, cột trái, cột phải. Mỗi vòng điền hàng trên (trái sang phải), cột phải (trên xuống), hàng dưới (phải sang trái), cột trái (dưới lên), rồi thu hẹp các biên.",
+        "Cẩn thận khi chỉ còn một hàng hoặc một cột: chỉ điền hàng dưới khi hàng trên vẫn chưa vượt hàng dưới, chỉ điền cột trái khi cột trái chưa vượt cột phải.",
+        "Đi lên tới khi phía trên bị chắn (`robo.co_tuong(\"len\")`) rồi mở cửa 1 bằng cả hàng `b[h - 1]`. Đi lên 2 ô là tới bảng 2. Lại đi lên tới khi bị chắn: Robo đứng trên bảng 3, ngay dưới cửa 2."
+      ],
+      "gon": 47,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_len();\nint[] k = robo.doc_bang();\nint m = k[0];\nint n = k[1];\nint[][] b = new int[m][];\nfor (int i = 0; i < m; i++)\n{\n    b[i] = new int[n];\n}\nint tren = 0;\nint duoi = m - 1;\nint trai = 0;\nint phai = n - 1;\nint so = 1;\nwhile (tren <= duoi && trai <= phai)\n{\n    for (int j = trai; j <= phai; j++)\n    {\n        b[tren][j] = so;\n        so++;\n    }\n    tren++;\n    for (int i = tren; i <= duoi; i++)\n    {\n        b[i][phai] = so;\n        so++;\n    }\n    phai--;\n    if (tren <= duoi)\n    {\n        for (int j = phai; j >= trai; j--)\n        {\n            b[duoi][j] = so;\n            so++;\n        }\n        duoi--;\n    }\n    if (trai <= phai)\n    {\n        for (int i = duoi; i >= tren; i--)\n        {\n            b[i][trai] = so;\n            so++;\n        }\n        trai++;\n    }\n}\nwhile (!robo.co_tuong(\"len\"))\n{\n    robo.di_len();\n}\nrobo.mo_cua(b[k[2] - 1]);\nrobo.di_len(2);\nint[] a = robo.doc_bang();\nwhile (!robo.co_tuong(\"len\"))\n{\n    robo.di_len();\n}\nint x = robo.doc_bang();\nint dem = 0;\nfor (int i = 0; i < a.Length; i++)\n{\n    for (int j = i + 1; j < a.Length; j++)\n    {\n        if (a[i] + a[j] == x)\n        {\n            dem++;\n        }\n    }\n}\nrobo.mo_cua(dem);\nwhile (!robo.den_dich())\n{\n    robo.di_len();\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1 ghi [m, n, h].\n\trobo.di_len()\n\tk := robo.doc_bang().Day()\n\t_ = k // Go báo lỗi nếu biến chưa dùng: dùng k rồi thì xoá dòng này.\n\t// Tạo bảng m hàng n cột toàn số 0 rồi điền xoắn ốc...\n}\n",
+      "moTa": "Robo leo lên một toà tháp cao: cứ đi **lên** cho tới cờ ở đỉnh tháp.\n\n- Bảng 1 ghi ba số `[]int{m, n, h}` (đọc bằng `robo.doc_bang().Day()`). Hãy tưởng tượng một bảng m hàng n cột điền các số 1, 2, 3, ... theo **hình xoắn ốc** cùng chiều kim đồng hồ, bắt đầu từ ô trái trên (như bài *Vẽ bảng #7*). Mã cửa 1 là **hàng thứ h** của bảng đó (một dãy số). Ví dụ `[]int{3, 4, 2}`: bảng là `[][]int{{1, 2, 3, 4}, {10, 11, 12, 5}, {9, 8, 7, 6}}`, mã là `[]int{10, 11, 12, 5}`.\n- Ngay trên cửa 1 là bảng 2: một dãy số a. Bảng 3 nằm ngay dưới cửa 2, ghi số x. Mã cửa 2 là **số cặp vị trí i < j** mà a[i] + a[j] = x (như bài *Đếm cặp #3*).\n\nMỗi tháp cao thấp khác nhau. Kiến thức: tạo và điền mảng hai chiều; xét mọi cặp phần tử.",
+      "goiY": [
+        "Tạo bảng m hàng n cột toàn số 0: bắt đầu `b := [][]int{}`, mỗi hàng thêm `make([]int, n)`. Giữ bốn biên: hàng trên, hàng dưới, cột trái, cột phải. Mỗi vòng điền hàng trên (trái sang phải), cột phải (trên xuống), hàng dưới (phải sang trái), cột trái (dưới lên), rồi thu hẹp các biên.",
+        "Cẩn thận khi chỉ còn một hàng hoặc một cột: chỉ điền hàng dưới khi hàng trên vẫn chưa vượt hàng dưới, chỉ điền cột trái khi cột trái chưa vượt cột phải.",
+        "Đi lên tới khi phía trên bị chắn (`robo.co_tuong(\"len\")`) rồi mở cửa 1. Đi lên 2 ô là tới bảng 2. Lại đi lên tới khi bị chắn: Robo đứng trên bảng 3, ngay dưới cửa 2."
+      ],
+      "gon": 47,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_len()\n\tk := robo.doc_bang().Day()\n\tm := k[0]\n\tn := k[1]\n\tb := [][]int{}\n\tfor i := 0; i < m; i++ {\n\t\tb = append(b, make([]int, n))\n\t}\n\ttren := 0\n\tduoi := m - 1\n\ttrai := 0\n\tphai := n - 1\n\tso := 1\n\tfor tren <= duoi && trai <= phai {\n\t\tfor j := trai; j <= phai; j++ {\n\t\t\tb[tren][j] = so\n\t\t\tso++\n\t\t}\n\t\ttren++\n\t\tfor i := tren; i <= duoi; i++ {\n\t\t\tb[i][phai] = so\n\t\t\tso++\n\t\t}\n\t\tphai--\n\t\tif tren <= duoi {\n\t\t\tfor j := phai; j >= trai; j-- {\n\t\t\t\tb[duoi][j] = so\n\t\t\t\tso++\n\t\t\t}\n\t\t\tduoi--\n\t\t}\n\t\tif trai <= phai {\n\t\t\tfor i := duoi; i >= tren; i-- {\n\t\t\t\tb[i][trai] = so\n\t\t\t\tso++\n\t\t\t}\n\t\t\ttrai++\n\t\t}\n\t}\n\tfor !robo.co_tuong(\"len\") {\n\t\trobo.di_len()\n\t}\n\trobo.mo_cua(b[k[2]-1])\n\trobo.di_len(2)\n\ta := robo.doc_bang().Day()\n\tfor !robo.co_tuong(\"len\") {\n\t\trobo.di_len()\n\t}\n\tx := robo.doc_bang().So()\n\tdem := 0\n\tfor i := 0; i < len(a); i++ {\n\t\tfor j := i + 1; j < len(a); j++ {\n\t\t\tif a[i]+a[j] == x {\n\t\t\t\tdem++\n\t\t\t}\n\t\t}\n\t}\n\trobo.mo_cua(dem)\n\tfor !robo.den_dich() {\n\t\trobo.di_len()\n\t}\n}\n"
+    }
+  }
+}

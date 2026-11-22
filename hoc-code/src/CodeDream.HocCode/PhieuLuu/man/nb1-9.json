@@ -1,0 +1,189 @@
+{
+  "id": "nb1-9",
+  "thuTu": 1029,
+  "ten": "Lâu đài gương thần",
+  "khaiNiem": "Tầng của ô trong lưới, dịch chữ vòng tròn, chữ đối xứng",
+  "moTa": "Màn trùm của chương! Lâu đài là một lưới **m hàng, n cột**, các tầng đánh số từ ngoài vào trong: ô ở viền ngoài cùng là tầng 1, viền ngay bên trong là tầng 2…\n\n- Bốn bảng đầu ghi **m, n, x, y**. Cửa 1 mở bằng **số tầng của ô (x, y)** (hàng x, cột y). Ô (x, y) cách bốn mép là x, y, m − x + 1, n − y + 1: tầng là số **nhỏ nhất** trong bốn số đó.\n- Sau cửa 1 có hai bảng: **một chữ cái thường c** và **một số d**. Cửa 2 là chiếc **gương thần**, mở bằng chữ cái nhận được sau 3 bước:\n  1. dịch c sang **trái** d lần (bên trái `\"a\"` là `\"z\"`);\n  2. đổi sang chữ **đối xứng** (a↔z, b↔y, c↔x…);\n  3. dịch sang **phải** d lần (bên phải `\"z\"` là `\"a\"`).\n- Qua cửa 2, Robo đi xuống đúng **số tầng** ở cửa 1 là tới cờ.\n\nVí dụ `\"k\"`, d = 3: dịch trái được `\"h\"`, đối xứng được `\"s\"`, dịch phải được `\"v\"`. Mẹo: đánh số chữ cái từ 0 (a là 0, z là 25) rồi dùng chia lấy dư cho 26.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 18
+  },
+  "banDo": [
+    {
+      "o": [
+        "#############",
+        "#RBBBBD.BBD^#",
+        "##########.##",
+        "##########C##",
+        "##########^##",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 5,
+        "1,3": 8,
+        "1,4": 2,
+        "1,5": 3,
+        "1,8": "k",
+        "1,9": 3
+      },
+      "maCua": {
+        "1,6": 2,
+        "1,10": "v"
+      },
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBBBD.BBD^#",
+        "##########.##",
+        "##########.##",
+        "##########.##",
+        "##########C##",
+        "##########^##",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 9,
+        "1,3": 12,
+        "1,4": 6,
+        "1,5": 7,
+        "1,8": "c",
+        "1,9": 7
+      },
+      "maCua": {
+        "1,6": 4,
+        "1,10": "l"
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBBBD.BBD^#",
+        "##########.##",
+        "##########C##",
+        "##########^##",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 7,
+        "1,3": 7,
+        "1,4": 4,
+        "1,5": 6,
+        "1,8": "t",
+        "1,9": 30
+      },
+      "maCua": {
+        "1,6": 2,
+        "1,10": "o"
+      },
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBBBD.BBD^#",
+        "##########.##",
+        "##########C##",
+        "##########^##",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 10,
+        "1,3": 6,
+        "1,4": 9,
+        "1,5": 4,
+        "1,8": "a",
+        "1,9": 53
+      },
+      "maCua": {
+        "1,6": 2,
+        "1,10": "b"
+      },
+      "buocToiDa": 13
+    }
+  ],
+  "codeMau": "# Bảng 1-4: m, n, x, y. Bảng 5: chữ cái c. Bảng 6: số d.\n# Có thể dùng hàm min của ngôn ngữ em học.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Tầng của ô (x, y) là số nhỏ nhất trong x, y, m − x + 1, n − y + 1 (dùng hàm min). Cất vào biến vì cuối màn còn dùng để đi xuống.",
+    "Đổi chữ ra số thứ tự từ 0: mã ASCII trừ 97. Dịch trái d lần: trừ d rồi chia lấy dư cho 26 (nhớ giữ kết quả không âm: cộng thêm 26 nếu cần). Chữ đối xứng của số p là 25 − p.",
+    "Dịch phải d lần: cộng d rồi chia lấy dư cho 26, cộng 97 và đổi lại thành chữ. Mở cửa 2, bước vào ô cửa, rồi đi xuống đúng số tầng."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nm = robo.doc_bang()\nrobo.di_phai()\nn = robo.doc_bang()\nrobo.di_phai()\nx = robo.doc_bang()\nrobo.di_phai()\ny = robo.doc_bang()\ntang = min(x, y, m - x + 1, n - y + 1)\nrobo.mo_cua(tang)\nrobo.di_phai(3)\nc = robo.doc_bang()\nrobo.di_phai()\nd = robo.doc_bang()\np = (ord(c) - 97 - d) % 26\nrobo.mo_cua(chr((25 - p + d) % 26 + 97))\nrobo.di_phai()\nrobo.di_xuong(tang)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng 1-4: m, n, x, y. Bảng 5: chữ cái c. Bảng 6: số d.\n    // Số nhỏ nhất trong bốn số: min({a, b, c, d}) (cần #include <algorithm>).\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Màn trùm của chương! Lâu đài là một lưới **m hàng, n cột**, các tầng đánh số từ ngoài vào trong: ô ở viền ngoài cùng là tầng 1, viền ngay bên trong là tầng 2…\n\n- Bốn bảng đầu ghi **m, n, x, y**. Cửa 1 mở bằng **số tầng của ô (x, y)** (hàng x, cột y). Ô (x, y) cách bốn mép là x, y, m − x + 1, n − y + 1: tầng là số **nhỏ nhất** trong bốn số đó.\n- Sau cửa 1 có hai bảng: **một chữ cái thường c** và **một số d**. Cửa 2 là chiếc **gương thần**, mở bằng chữ cái nhận được sau 3 bước:\n  1. dịch c sang **trái** d lần (bên trái `'a'` là `'z'`);\n  2. đổi sang chữ **đối xứng** (a↔z, b↔y, c↔x…);\n  3. dịch sang **phải** d lần (bên phải `'z'` là `'a'`).\n- Qua cửa 2, Robo đi xuống đúng **số tầng** ở cửa 1 là tới cờ.\n\nVí dụ `'k'`, d = 3: dịch trái được `'h'`, đối xứng được `'s'`, dịch phải được `'v'`. Mẹo: đánh số chữ cái từ 0 (a là 0, z là 25) rồi dùng chia lấy dư cho 26.",
+      "goiY": [
+        "Tầng của ô (x, y) là số nhỏ nhất trong x, y, m − x + 1, n − y + 1. Hàm `min` của C++ nhận nhiều số nếu em đặt chúng trong ngoặc nhọn: `min({...})`. Cất vào biến vì cuối màn còn dùng để đi xuống.",
+        "Đọc chữ cái vào `char c`, số thứ tự từ 0 là `c - 'a'`. Dịch trái d lần: trừ d rồi chia lấy dư cho 26. C++ cho phần dư âm khi số bị chia âm, nên cộng thêm 26 rồi chia dư cho 26 lần nữa (d có thể lớn hơn 26!). Chữ đối xứng của số p là 25 − p.",
+        "Dịch phải d lần: cộng d rồi chia lấy dư cho 26, cộng `'a'` và đổi lại thành chữ bằng `char(...)`. Mở cửa 2, bước vào ô cửa, rồi đi xuống đúng số tầng."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int m = robo.doc_bang();\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    int x = robo.doc_bang();\n    robo.di_phai();\n    int y = robo.doc_bang();\n    int tang = min({x, y, m - x + 1, n - y + 1});\n    robo.mo_cua(tang);\n    robo.di_phai(3);\n    char c = robo.doc_bang();\n    robo.di_phai();\n    int d = robo.doc_bang();\n    int p = ((c - 'a' - d) % 26 + 26) % 26;\n    robo.mo_cua(char((25 - p + d) % 26 + 'a'));\n    robo.di_phai();\n    robo.di_xuong(tang);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    // Bảng 1-4: m, n, x, y. Bảng 5: chữ cái c. Bảng 6: số d.\n    // Có thể dùng hàm fmin(a, b) của math.h (số nhỏ hơn trong hai số).\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Tầng của ô (x, y) là số nhỏ nhất trong x, y, m − x + 1, n − y + 1. `fmin(a, b)` cho số nhỏ hơn trong hai số, lồng nhiều lần để so bốn số. Cất vào biến `int` vì cuối màn còn dùng để đi xuống.",
+        "Đọc chữ bằng `char *c = robo.doc_chu();`. Đổi chữ ra số thứ tự từ 0: `c[0] - 97`. Dịch trái d lần: trừ d rồi chia lấy dư cho 26. Trong C, `%` của số âm ra số âm, nên cộng thêm 26 rồi chia dư cho 26 lần nữa. Chữ đối xứng của số p là 25 − p.",
+        "Dịch phải d lần: cộng d rồi chia lấy dư cho 26, cộng 97 và đổi lại thành chữ bằng `(char)`. Mở cửa 2, bước vào ô cửa, rồi đi xuống đúng số tầng."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    robo.di_phai();\n    int m = robo.doc_bang();\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    int x = robo.doc_bang();\n    robo.di_phai();\n    int y = robo.doc_bang();\n    int tang = fmin(fmin(x, y), fmin(m - x + 1, n - y + 1));\n    robo.mo_cua(tang);\n    robo.di_phai(3);\n    char *c = robo.doc_chu();\n    robo.di_phai();\n    int d = robo.doc_bang();\n    int p = ((c[0] - 97 - d) % 26 + 26) % 26;\n    robo.mo_cua((char)((25 - p + d) % 26 + 97));\n    robo.di_phai();\n    robo.di_xuong(tang);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1-4: m, n, x, y. Bảng 5: chữ cái c. Bảng 6: số d.\n        // Có thể dùng hàm Math.min của Java.\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Tầng của ô (x, y) là số nhỏ nhất trong x, y, m − x + 1, n − y + 1. `Math.min` chỉ nhận hai số, nên lồng nhau: `Math.min(Math.min(...), Math.min(...))`. Cất vào biến vì cuối màn còn dùng để đi xuống.",
+        "Đổi chữ ra số thứ tự từ 0: `c.charAt(0) - 97`. Dịch trái d lần: trừ d rồi chia lấy dư cho 26; Java cho phần dư âm khi số bị chia âm, nên cộng thêm 26 rồi chia dư lần nữa. Chữ đối xứng của số p là 25 − p.",
+        "Dịch phải d lần: cộng d rồi chia lấy dư cho 26, cộng 97 và đổi lại thành chữ bằng `(char)`. Mở cửa 2, bước vào ô cửa, rồi đi xuống đúng số tầng."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int m = robo.doc_bang();\n        robo.di_phai();\n        int n = robo.doc_bang();\n        robo.di_phai();\n        int x = robo.doc_bang();\n        robo.di_phai();\n        int y = robo.doc_bang();\n        int tang = Math.min(Math.min(x, y), Math.min(m - x + 1, n - y + 1));\n        robo.mo_cua(tang);\n        robo.di_phai(3);\n        String c = robo.doc_bang();\n        robo.di_phai();\n        int d = robo.doc_bang();\n        int p = ((c.charAt(0) - 97 - d) % 26 + 26) % 26;\n        robo.mo_cua((char) ((25 - p + d) % 26 + 97));\n        robo.di_phai();\n        robo.di_xuong(tang);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1-4: m, n, x, y. Bảng 5: chữ cái c. Bảng 6: số d.\n// Có thể dùng hàm Math.min của JavaScript.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Tầng của ô (x, y) là số nhỏ nhất trong x, y, m − x + 1, n − y + 1 (dùng `Math.min`). Cất vào biến vì cuối màn còn dùng để đi xuống.",
+        "Đổi chữ ra số thứ tự từ 0: `c.charCodeAt(0) - 97`. Dịch trái d lần: trừ d rồi chia lấy dư cho 26. JavaScript cho phần dư âm với số âm, nên cộng thêm 26 rồi chia dư cho 26 lần nữa. Chữ đối xứng của số p là 25 − p.",
+        "Dịch phải d lần: cộng d rồi chia lấy dư cho 26, cộng 97 và đổi lại thành chữ bằng `String.fromCharCode(...)`. Mở cửa 2, bước vào ô cửa, rồi đi xuống đúng số tầng."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "robo.di_phai();\nlet m = robo.doc_bang();\nrobo.di_phai();\nlet n = robo.doc_bang();\nrobo.di_phai();\nlet x = robo.doc_bang();\nrobo.di_phai();\nlet y = robo.doc_bang();\nlet tang = Math.min(x, y, m - x + 1, n - y + 1);\nrobo.mo_cua(tang);\nrobo.di_phai(3);\nlet c = robo.doc_bang();\nrobo.di_phai();\nlet d = robo.doc_bang();\nlet p = ((c.charCodeAt(0) - 97 - d) % 26 + 26) % 26;\nrobo.mo_cua(String.fromCharCode((25 - p + d) % 26 + 97));\nrobo.di_phai();\nrobo.di_xuong(tang);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1-4: m, n, x, y. Bảng 5: chữ cái c. Bảng 6: số d.\n// Math.Min(a, b) cho số nhỏ hơn trong hai số.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Tầng của ô (x, y) là số nhỏ nhất trong x, y, m − x + 1, n − y + 1. `Math.Min` chỉ nhận hai số, nên lồng nó vào nhau. Cất vào biến vì cuối màn còn dùng để đi xuống.",
+        "Đọc chữ vào biến `char`, đổi ra số thứ tự từ 0: trừ 97. Dịch trái d lần: trừ d rồi chia lấy dư cho 26. C# cho phần dư âm khi số bị chia âm, nên cộng thêm 26 rồi chia dư cho 26 lần nữa. Chữ đối xứng của số p là 25 − p.",
+        "Dịch phải d lần: cộng d rồi chia lấy dư cho 26, cộng 97 và đổi lại thành chữ bằng `(char)(...)`. Mở cửa 2, bước vào ô cửa, rồi đi xuống đúng số tầng."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint m = robo.doc_bang();\nrobo.di_phai();\nint n = robo.doc_bang();\nrobo.di_phai();\nint x = robo.doc_bang();\nrobo.di_phai();\nint y = robo.doc_bang();\nint tang = Math.Min(Math.Min(x, y), Math.Min(m - x + 1, n - y + 1));\nrobo.mo_cua(tang);\nrobo.di_phai(3);\nchar c = robo.doc_bang();\nrobo.di_phai();\nint d = robo.doc_bang();\nint p = ((c - 97 - d) % 26 + 26) % 26;\nrobo.mo_cua((char)((25 - p + d) % 26 + 97));\nrobo.di_phai();\nrobo.di_xuong(tang);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1-4: m, n, x, y. Bảng 5: chữ cái c. Bảng 6: số d.\n\t// Go có sẵn hàm min, ví dụ min(a, b, c, d).\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Tầng của ô (x, y) là số nhỏ nhất trong x, y, m − x + 1, n − y + 1 (hàm `min` của Go nhận được nhiều số một lúc). Cất vào biến vì cuối màn còn dùng để đi xuống.",
+        "Đổi chữ ra số thứ tự từ 0: `int(c[0]) - 97`. Dịch trái d lần: trừ d rồi chia lấy dư cho 26. Trong Go, `%` của số âm ra số âm, nên cộng thêm 26 rồi chia dư cho 26 lần nữa. Chữ đối xứng của số p là 25 − p.",
+        "Dịch phải d lần: cộng d rồi chia lấy dư cho 26, cộng 97 và đổi lại thành chữ bằng `string(rune(...))`. Mở cửa 2, bước vào ô cửa, rồi đi xuống đúng số tầng."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tm := robo.doc_bang().So()\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\trobo.di_phai()\n\tx := robo.doc_bang().So()\n\trobo.di_phai()\n\ty := robo.doc_bang().So()\n\ttang := min(x, y, m-x+1, n-y+1)\n\trobo.mo_cua(tang)\n\trobo.di_phai(3)\n\tc := robo.doc_bang().Chu()\n\trobo.di_phai()\n\td := robo.doc_bang().So()\n\tp := ((int(c[0])-97-d)%26 + 26) % 26\n\trobo.mo_cua(string(rune((25-p+d)%26 + 97)))\n\trobo.di_phai()\n\trobo.di_xuong(tang)\n}\n"
+    }
+  }
+}

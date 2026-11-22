@@ -1,0 +1,195 @@
+{
+  "id": "a3-1",
+  "thuTu": 9,
+  "ten": "Vẽ vườn hình thang",
+  "khaiNiem": "Diện tích hình thang",
+  "moTa": "Làng nhờ Robo đánh dấu một mảnh vườn **hình thang vuông** rồi mở cổng kho hạt giống. Ba tấm bảng ở đầu đường ghi **đáy nhỏ**, **đáy lớn** và **chiều cao**, mỗi lần chơi lại ghi số khác.\n\nTừ bảng thứ ba, bước xuống là tới đỉnh trên bên trái. Đáy nhỏ là cạnh trên (đi sang phải), chiều cao là cạnh bên trái (đi xuống), đáy lớn là cạnh dưới. Dùng **Cọ vẽ** tô bốn đỉnh: trên trái `robo.to_mau(\"do\")`, trên phải `\"vang\"`, dưới phải `\"xanh\"`, dưới trái `\"lam\"`.\n\nCổng kho nằm ngay bên trái đỉnh dưới trái, mã cổng là **diện tích** hình thang = (đáy nhỏ + đáy lớn) × cao rồi chia 2. Qua cổng một ô là tới cờ.",
+  "mucTieu": {
+    "veTranh": true,
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua",
+    "to_mau",
+    "mau_o"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 17
+  },
+  "banDo": [
+    {
+      "o": [
+        "###########",
+        "#RBBB######",
+        "####....###",
+        "####....###",
+        "####.....##",
+        "####......#",
+        "##CD......#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 3,
+        "1,3": 5,
+        "1,4": 4
+      },
+      "maCua": 16,
+      "tranh": {
+        "2,4": "do",
+        "2,7": "vang",
+        "6,9": "xanh",
+        "6,4": "lam"
+      },
+      "buocToiDa": 25
+    },
+    {
+      "o": [
+        "############",
+        "#RBBB#######",
+        "####...#####",
+        "####....####",
+        "####......##",
+        "##CD.......#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 2,
+        "1,3": 6,
+        "1,4": 3
+      },
+      "maCua": 12,
+      "tranh": {
+        "2,4": "do",
+        "2,6": "vang",
+        "5,10": "xanh",
+        "5,4": "lam"
+      },
+      "buocToiDa": 26
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBB########",
+        "####.....####",
+        "####.......##",
+        "##CD........#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 4,
+        "1,3": 7,
+        "1,4": 2
+      },
+      "maCua": 11,
+      "tranh": {
+        "2,4": "do",
+        "2,8": "vang",
+        "4,11": "xanh",
+        "4,4": "lam"
+      },
+      "buocToiDa": 27
+    },
+    {
+      "o": [
+        "##############",
+        "#RBBB#########",
+        "####....######",
+        "####.....#####",
+        "####......####",
+        "####.......###",
+        "####........##",
+        "##CD.........#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": 3,
+        "1,3": 8,
+        "1,4": 5
+      },
+      "maCua": 27,
+      "tranh": {
+        "2,4": "do",
+        "2,7": "vang",
+        "7,12": "xanh",
+        "7,4": "lam"
+      },
+      "buocToiDa": 32
+    }
+  ],
+  "codeMau": "# Bảng 1: đáy nhỏ. Bảng 2: đáy lớn. Bảng 3: chiều cao.\n# Đọc cả ba bảng, cất vào biến, rồi đi tô bốn đỉnh.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Từ đỉnh trên phải, đi xuống đúng chiều cao là chạm cạnh dưới. Nhưng đỉnh dưới phải còn xa hơn về bên phải: đáy lớn dài hơn đáy nhỏ bao nhiêu?",
+    "Từ đỉnh dưới phải về đỉnh dưới trái là đi sang trái hết cả đáy lớn.",
+    "Mã cổng: `(a + b) * h // 2`, đứng ở đỉnh dưới trái là sát cổng."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\nrobo.di_phai()\nb = robo.doc_bang()\nrobo.di_phai()\nh = robo.doc_bang()\nrobo.di_xuong()\nrobo.to_mau(\"do\")\nrobo.di_phai(a)\nrobo.to_mau(\"vang\")\nrobo.di_xuong(h)\nrobo.di_phai(b - a)\nrobo.to_mau(\"xanh\")\nrobo.di_trai(b)\nrobo.to_mau(\"lam\")\nrobo.mo_cua((a + b) * h // 2)\nrobo.di_trai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bảng 1: đáy nhỏ. Bảng 2: đáy lớn. Bảng 3: chiều cao.\n    // Đọc cả ba bảng, cất vào biến, rồi đi tô bốn đỉnh.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Từ đỉnh trên phải, đi xuống đúng chiều cao là chạm cạnh dưới. Nhưng đỉnh dưới phải còn xa hơn về bên phải: đáy lớn dài hơn đáy nhỏ bao nhiêu?",
+        "Từ đỉnh dưới phải về đỉnh dưới trái là đi sang trái hết cả đáy lớn.",
+        "Mã cổng: `(a + b) * h / 2` (nhân trước rồi mới chia), đứng ở đỉnh dưới trái là sát cổng."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_phai();\n    int h = robo.doc_bang();\n    robo.di_xuong();\n    robo.to_mau(\"do\");\n    robo.di_phai(a);\n    robo.to_mau(\"vang\");\n    robo.di_xuong(h);\n    robo.di_phai(b - a);\n    robo.to_mau(\"xanh\");\n    robo.di_trai(b);\n    robo.to_mau(\"lam\");\n    robo.mo_cua((a + b) * h / 2);\n    robo.di_trai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: đáy nhỏ. Bảng 2: đáy lớn. Bảng 3: chiều cao.\n    // Đọc cả ba bảng, cất vào biến, rồi đi tô bốn đỉnh.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Từ đỉnh trên phải, đi xuống đúng chiều cao là chạm cạnh dưới. Nhưng đỉnh dưới phải còn xa hơn về bên phải: đáy lớn dài hơn đáy nhỏ bao nhiêu?",
+        "Từ đỉnh dưới phải về đỉnh dưới trái là đi sang trái hết cả đáy lớn.",
+        "Mã cổng: `(a + b) * h / 2` (hai số `int` chia nhau là chia lấy phần nguyên), đứng ở đỉnh dưới trái là sát cổng."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_phai();\n    int h = robo.doc_bang();\n    robo.di_xuong();\n    robo.to_mau(\"do\");\n    robo.di_phai(a);\n    robo.to_mau(\"vang\");\n    robo.di_xuong(h);\n    robo.di_phai(b - a);\n    robo.to_mau(\"xanh\");\n    robo.di_trai(b);\n    robo.to_mau(\"lam\");\n    robo.mo_cua((a + b) * h / 2);\n    robo.di_trai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: đáy nhỏ. Bảng 2: đáy lớn. Bảng 3: chiều cao.\n        // Đọc cả ba bảng, cất vào biến, rồi đi tô bốn đỉnh.\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Từ đỉnh trên phải, đi xuống đúng chiều cao là chạm cạnh dưới. Nhưng đỉnh dưới phải còn xa hơn về bên phải: đáy lớn dài hơn đáy nhỏ bao nhiêu?",
+        "Từ đỉnh dưới phải về đỉnh dưới trái là đi sang trái hết cả đáy lớn.",
+        "Mã cổng: `(a + b) * h / 2` (nhân trước rồi mới chia), đứng ở đỉnh dưới trái là sát cổng."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int a = robo.doc_bang();\n        robo.di_phai();\n        int b = robo.doc_bang();\n        robo.di_phai();\n        int h = robo.doc_bang();\n        robo.di_xuong();\n        robo.to_mau(\"do\");\n        robo.di_phai(a);\n        robo.to_mau(\"vang\");\n        robo.di_xuong(h);\n        robo.di_phai(b - a);\n        robo.to_mau(\"xanh\");\n        robo.di_trai(b);\n        robo.to_mau(\"lam\");\n        robo.mo_cua((a + b) * h / 2);\n        robo.di_trai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: đáy nhỏ. Bảng 2: đáy lớn. Bảng 3: chiều cao.\n// Đọc cả ba bảng, cất vào biến, rồi đi tô bốn đỉnh.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Từ đỉnh trên phải, đi xuống đúng chiều cao là chạm cạnh dưới. Nhưng đỉnh dưới phải còn xa hơn về bên phải: đáy lớn dài hơn đáy nhỏ bao nhiêu?",
+        "Từ đỉnh dưới phải về đỉnh dưới trái là đi sang trái hết cả đáy lớn.",
+        "Mã cổng: `Math.floor((a + b) * h / 2)`, đứng ở đỉnh dưới trái là sát cổng."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nrobo.di_phai();\nlet b = robo.doc_bang();\nrobo.di_phai();\nlet h = robo.doc_bang();\nrobo.di_xuong();\nrobo.to_mau(\"do\");\nrobo.di_phai(a);\nrobo.to_mau(\"vang\");\nrobo.di_xuong(h);\nrobo.di_phai(b - a);\nrobo.to_mau(\"xanh\");\nrobo.di_trai(b);\nrobo.to_mau(\"lam\");\nrobo.mo_cua(Math.floor((a + b) * h / 2));\nrobo.di_trai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: đáy nhỏ. Bảng 2: đáy lớn. Bảng 3: chiều cao.\n// Đọc cả ba bảng, cất vào biến, rồi đi tô bốn đỉnh.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Từ đỉnh trên phải, đi xuống đúng chiều cao là chạm cạnh dưới. Nhưng đỉnh dưới phải còn xa hơn về bên phải: đáy lớn dài hơn đáy nhỏ bao nhiêu?",
+        "Từ đỉnh dưới phải về đỉnh dưới trái là đi sang trái hết cả đáy lớn.",
+        "Mã cổng: `(a + b) * h / 2`, đứng ở đỉnh dưới trái là sát cổng."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint a = robo.doc_bang();\nrobo.di_phai();\nint b = robo.doc_bang();\nrobo.di_phai();\nint h = robo.doc_bang();\nrobo.di_xuong();\nrobo.to_mau(\"do\");\nrobo.di_phai(a);\nrobo.to_mau(\"vang\");\nrobo.di_xuong(h);\nrobo.di_phai(b - a);\nrobo.to_mau(\"xanh\");\nrobo.di_trai(b);\nrobo.to_mau(\"lam\");\nrobo.mo_cua((a + b) * h / 2);\nrobo.di_trai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: đáy nhỏ. Bảng 2: đáy lớn. Bảng 3: chiều cao.\n\t// Đọc cả ba bảng, cất vào biến, rồi đi tô bốn đỉnh.\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Từ đỉnh trên phải, đi xuống đúng chiều cao là chạm cạnh dưới. Nhưng đỉnh dưới phải còn xa hơn về bên phải: đáy lớn dài hơn đáy nhỏ bao nhiêu?",
+        "Từ đỉnh dưới phải về đỉnh dưới trái là đi sang trái hết cả đáy lớn.",
+        "Mã cổng: `(a + b) * h / 2` (số nguyên chia nhau bằng `/` là ra số nguyên), đứng ở đỉnh dưới trái là sát cổng."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\trobo.di_phai()\n\tb := robo.doc_bang().So()\n\trobo.di_phai()\n\th := robo.doc_bang().So()\n\trobo.di_xuong()\n\trobo.to_mau(\"do\")\n\trobo.di_phai(a)\n\trobo.to_mau(\"vang\")\n\trobo.di_xuong(h)\n\trobo.di_phai(b - a)\n\trobo.to_mau(\"xanh\")\n\trobo.di_trai(b)\n\trobo.to_mau(\"lam\")\n\trobo.mo_cua((a + b) * h / 2)\n\trobo.di_trai(2)\n}\n"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robo phiêu lưu · {{THUONG_HIEU}}</title>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }
+    addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "s") e.preventDefault(); }, true);</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="phieu-luu.css">
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="/"><span class="logo-o" data-icon="bot"></span><span class="chu-logo">{{THUONG_HIEU}}</span></a>
+    <div class="chuyen-bai">
+      <button class="nut-icon" id="man-truoc" data-icon="chevron-left" title="Màn trước" aria-label="Màn trước"></button>
+      <select class="chon-ngon-ngu" id="chon-man" aria-label="Chọn màn"></select>
+      <button class="nut-icon" id="man-sau" data-icon="chevron-right" title="Màn sau" aria-label="Màn sau"></button>
+    </div>
+    <div class="giua">
+      <button class="nut phu" id="nut-chay" disabled title="Chạy trên bản đồ mẫu (Ctrl+Enter)"><span data-icon="play"></span>Chạy</button>
+      <button class="nut xanh" id="nut-nop" disabled title="Chạy trên mọi bản đồ và nhận sao"><span data-icon="upload"></span>Nộp</button>
+    </div>
+    <span class="huy-hieu an-hep" id="trang-thai">Đang tải…</span>
+    <button class="nut-icon" id="nut-giao-dien" aria-label="Đổi nền sáng/tối"></button>
+    <span id="nguoi-dung"></span>
+  </header>
+
+  <main class="pl-trang">
+    <div class="pl-cot trai">
+      <section class="bang">
+        <div class="the-tab">
+          <span class="pl-tieu-de" id="ten-man">Robo phiêu lưu</span>
+          <div class="day-phai"><span class="pl-sao" id="sao-man" title="Sao em đã có ở màn này"></span></div>
+        </div>
+        <div class="pl-khung-ban-do" id="khung-ban-do"><canvas id="ban-do" role="img" aria-label="Bản đồ màn chơi"></canvas></div>
+        <div class="pl-dieu-khien">
+          <button class="nut-icon" id="nut-tua" title="Xem lại từ đầu" aria-label="Xem lại từ đầu"></button>
+          <button class="nut-icon" id="nut-phat" title="Dừng / chạy tiếp" aria-label="Dừng hoặc chạy tiếp"></button>
+          <button class="nut-icon" id="nut-buoc" title="Đi từng bước" aria-label="Đi từng bước"></button>
+          <input type="range" id="toc-do" min="1" max="5" value="3" title="Tốc độ" aria-label="Tốc độ">
+          <span class="pl-dem" id="dem-buoc"></span>
+          <div class="pl-cac-ban-do" id="cac-ban-do"></div>
+        </div>
+        <div class="pl-bang-so" id="bang-so" hidden></div>
+      </section>
+      <section class="bang pl-ket-qua" id="ket-qua" aria-live="polite"></section>
+    </div>
+
+    <div class="pl-cot phai">
+      <section class="bang">
+        <div class="the-tab" data-nhom="phai">
+          <button class="tab chon" data-tab="nhiem-vu">🎯 Nhiệm vụ</button>
+          <button class="tab" data-tab="lenh">🧰 Lệnh của Robo</button>
+          <button class="tab" data-tab="goi-y">💡 Gợi ý</button>
+        </div>
+        <div class="noi-dung pl-nhiem-vu" data-noi="nhiem-vu" id="nhiem-vu"></div>
+        <div class="noi-dung pl-lenh" data-noi="lenh" id="ds-lenh" hidden></div>
+        <div class="noi-dung pl-goi-y" data-noi="goi-y" id="goi-y" hidden></div>
+      </section>
+      <section class="bang pl-code">
+        <div class="the-tab">
+          <label class="pl-chon-nn"><span>&lt;/&gt; Code</span>
+            <select class="chon-ngon-ngu" id="chon-ngon-ngu" aria-label="Chọn ngôn ngữ"><option value="python">Python 3</option></select></label>
+          <div class="day-phai"><button class="nut phu nho" id="nut-lam-lai" title="Trả về code ban đầu của màn">↺</button></div>
+        </div>
+        <div class="vung-code" id="vung-code"></div>
+        <div class="pl-man-hinh" id="man-hinh" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="phieu-luu.js"></script>
+</body>
+</html>

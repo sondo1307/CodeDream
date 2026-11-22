@@ -1,0 +1,332 @@
+{
+  "id": "bs1-1",
+  "thuTu": 2021,
+  "ten": "Biển đèn nhị phân",
+  "khaiNiem": "Đổi hệ cơ số, chia hết",
+  "moTa": "Hội chợ Máy Tính Cổ thuê Robo vẽ **biển đèn**! Biển là một tấm lưới rộng **8 ô**, cao bao nhiêu hàng tuỳ biển.\n\nBảng bên trái ghi một dãy số, mỗi số là **một hàng** của bức tranh, từ trên xuống. Viết số đó trong **hệ 2** cho đủ 8 chữ số (thêm số 0 ở đầu): chữ số **1** là ô phải tô **đỏ**, chữ số **0** là ô để trống. Ví dụ `102` = `01100110`: hàng đó tô ô thứ 2, 3, 6, 7 tính từ trái.\n\nRobo tô ô đang đứng bằng `robo.to_mau(\"do\")` (1 bước). Tô thừa ô nào là hỏng tranh, không xoá được đâu nhé! Mỗi biển một hình: số hàng và các số đều đổi.\n\n**Kiến thức:** đổi hệ 10 sang hệ 2 bằng chia lấy dư cho 2 (chữ số cuối) rồi chia nguyên cho 2, lặp 8 lần. Mẹo đi nhanh: đếm hàng từ 0, hàng chẵn đi sang phải, hàng lẻ đi sang trái (như rắn bò), vì chia cho 2 cho ra chữ số **bên phải** trước.",
+  "mucTieu": {
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "to_mau",
+    "mau_o"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 20
+  },
+  "banDo": [
+    {
+      "o": [
+        "###########",
+        "#R#########",
+        "#B........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "###########"
+      ],
+      "bang": {
+        "2,1": [
+          102,
+          255,
+          255,
+          126,
+          60,
+          24
+        ]
+      },
+      "tranh": {
+        "2,3": "do",
+        "2,4": "do",
+        "2,7": "do",
+        "2,8": "do",
+        "3,2": "do",
+        "3,3": "do",
+        "3,4": "do",
+        "3,5": "do",
+        "3,6": "do",
+        "3,7": "do",
+        "3,8": "do",
+        "3,9": "do",
+        "4,2": "do",
+        "4,3": "do",
+        "4,4": "do",
+        "4,5": "do",
+        "4,6": "do",
+        "4,7": "do",
+        "4,8": "do",
+        "4,9": "do",
+        "5,3": "do",
+        "5,4": "do",
+        "5,5": "do",
+        "5,6": "do",
+        "5,7": "do",
+        "5,8": "do",
+        "6,4": "do",
+        "6,5": "do",
+        "6,6": "do",
+        "6,7": "do",
+        "7,5": "do",
+        "7,6": "do"
+      },
+      "buocToiDa": 81
+    },
+    {
+      "o": [
+        "###########",
+        "#R#########",
+        "#B........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "###########"
+      ],
+      "bang": {
+        "2,1": [
+          60,
+          66,
+          165,
+          129,
+          165,
+          153,
+          66,
+          60
+        ]
+      },
+      "tranh": {
+        "2,4": "do",
+        "2,5": "do",
+        "2,6": "do",
+        "2,7": "do",
+        "3,3": "do",
+        "3,8": "do",
+        "4,2": "do",
+        "4,4": "do",
+        "4,7": "do",
+        "4,9": "do",
+        "5,2": "do",
+        "5,9": "do",
+        "6,2": "do",
+        "6,4": "do",
+        "6,7": "do",
+        "6,9": "do",
+        "7,2": "do",
+        "7,5": "do",
+        "7,6": "do",
+        "7,9": "do",
+        "8,3": "do",
+        "8,8": "do",
+        "9,4": "do",
+        "9,5": "do",
+        "9,6": "do",
+        "9,7": "do"
+      },
+      "buocToiDa": 91
+    },
+    {
+      "o": [
+        "###########",
+        "#R#########",
+        "#B........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "###########"
+      ],
+      "bang": {
+        "2,1": [
+          24,
+          60,
+          126,
+          255,
+          66,
+          90,
+          126
+        ]
+      },
+      "tranh": {
+        "2,5": "do",
+        "2,6": "do",
+        "3,4": "do",
+        "3,5": "do",
+        "3,6": "do",
+        "3,7": "do",
+        "4,3": "do",
+        "4,4": "do",
+        "4,5": "do",
+        "4,6": "do",
+        "4,7": "do",
+        "4,8": "do",
+        "5,2": "do",
+        "5,3": "do",
+        "5,4": "do",
+        "5,5": "do",
+        "5,6": "do",
+        "5,7": "do",
+        "5,8": "do",
+        "5,9": "do",
+        "6,3": "do",
+        "6,8": "do",
+        "7,3": "do",
+        "7,5": "do",
+        "7,6": "do",
+        "7,8": "do",
+        "8,3": "do",
+        "8,4": "do",
+        "8,5": "do",
+        "8,6": "do",
+        "8,7": "do",
+        "8,8": "do"
+      },
+      "buocToiDa": 89
+    },
+    {
+      "o": [
+        "###########",
+        "#R#########",
+        "#B........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "###########"
+      ],
+      "bang": {
+        "2,1": [
+          24,
+          60,
+          126,
+          219,
+          24,
+          24,
+          24
+        ]
+      },
+      "tranh": {
+        "2,5": "do",
+        "2,6": "do",
+        "3,4": "do",
+        "3,5": "do",
+        "3,6": "do",
+        "3,7": "do",
+        "4,3": "do",
+        "4,4": "do",
+        "4,5": "do",
+        "4,6": "do",
+        "4,7": "do",
+        "4,8": "do",
+        "5,2": "do",
+        "5,3": "do",
+        "5,5": "do",
+        "5,6": "do",
+        "5,8": "do",
+        "5,9": "do",
+        "6,5": "do",
+        "6,6": "do",
+        "7,5": "do",
+        "7,6": "do",
+        "8,5": "do",
+        "8,6": "do"
+      },
+      "buocToiDa": 81
+    }
+  ],
+  "codeMau": "# Đứng lên bảng đọc dãy số, rồi bước vào góc trên bên trái của biển.\n# Mỗi số -> 8 chữ số hệ 2. Chữ số 1 thì robo.to_mau(\"do\").\nrobo.di_xuong()\na = robo.doc_bang()\nrobo.di_phai()\n",
+  "goiY": [
+    "Lấy 8 chữ số hệ 2 của n: lặp 8 lần, mỗi lần ghi lại n chia lấy dư 2 rồi gán n bằng n chia nguyên 2. Chữ số ghi được đầu tiên là chữ số **bên phải nhất** của hàng.",
+    "Đi kiểu rắn bò: hàng 0, 2, 4… đi từ trái sang phải nên cần đảo ngược dãy chữ số; hàng 1, 3, 5… đi từ phải sang trái thì dùng luôn thứ tự vừa chia ra. Hết một hàng thì đi xuống một ô.",
+    "Mỗi hàng có 8 ô nhưng chỉ cần đi 7 bước ngang: tô (nếu là 1) rồi mới bước, ô cuối thì không bước nữa."
+  ],
+  "loiGiaiMau": "robo.di_xuong()\na = robo.doc_bang()\nrobo.di_phai()\nfor i in range(len(a)):\n    so = []\n    n = a[i]\n    for k in range(8):\n        so.append(n % 2)\n        n //= 2\n    if i % 2 == 0:\n        so.reverse()\n    for k in range(8):\n        if so[k] == 1:\n            robo.to_mau(\"do\")\n        if k < 7 and i % 2 == 0:\n            robo.di_phai()\n        elif k < 7:\n            robo.di_trai()\n    if i < len(a) - 1:\n        robo.di_xuong()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Đứng lên bảng đọc dãy số, rồi bước vào góc trên bên trái của biển.\n    // Mỗi số -> 8 chữ số hệ 2. Chữ số 1 thì robo.to_mau(\"do\").\n    robo.di_xuong();\n    vector<int> a = robo.doc_bang();\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Lấy 8 chữ số hệ 2 của n: lặp 8 lần, mỗi lần ghi lại `n % 2` (thêm vào cuối một `vector<int>`) rồi `n /= 2`. Chữ số ghi được đầu tiên là chữ số **bên phải nhất** của hàng.",
+        "Đi kiểu rắn bò: hàng 0, 2, 4… đi từ trái sang phải nên cần đảo ngược dãy chữ số (`reverse(so.begin(), so.end());`, cần `#include <algorithm>`); hàng 1, 3, 5… đi từ phải sang trái thì dùng luôn thứ tự vừa chia ra. Hết một hàng thì đi xuống một ô.",
+        "Mỗi hàng có 8 ô nhưng chỉ cần đi 7 bước ngang: tô (nếu là 1) rồi mới bước, ô cuối thì không bước nữa."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    robo.di_xuong();\n    vector<int> a = robo.doc_bang();\n    robo.di_phai();\n    for (int i = 0; i < (int)a.size(); i++) {\n        vector<int> so;\n        int n = a[i];\n        for (int k = 0; k < 8; k++) {\n            so.push_back(n % 2);\n            n /= 2;\n        }\n        if (i % 2 == 0) {\n            reverse(so.begin(), so.end());\n        }\n        for (int k = 0; k < 8; k++) {\n            if (so[k] == 1) {\n                robo.to_mau(\"do\");\n            }\n            if (k < 7 && i % 2 == 0) {\n                robo.di_phai();\n            } else if (k < 7) {\n                robo.di_trai();\n            }\n        }\n        if (i < (int)a.size() - 1) {\n            robo.di_xuong();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đứng lên bảng đọc dãy số, rồi bước vào góc trên bên trái của biển.\n    // Mỗi số -> 8 chữ số hệ 2. Chữ số 1 thì robo.to_mau(\"do\").\n    robo.di_xuong();\n    int a[100];\n    int n = robo.doc_day(a);\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Lấy 8 chữ số hệ 2 của x: lặp 8 lần, mỗi lần ghi lại `x % 2` rồi `x /= 2;`. Chữ số ghi được đầu tiên là chữ số **bên phải nhất** của hàng.",
+        "Đi kiểu rắn bò: hàng 0, 2, 4… đi từ trái sang phải nên cần đảo ngược thứ tự chữ số (ghi chữ số thứ k vào `so[7 - k]`); hàng 1, 3, 5… đi từ phải sang trái thì dùng luôn thứ tự vừa chia ra. Hết một hàng thì đi xuống một ô.",
+        "Mỗi hàng có 8 ô nhưng chỉ cần đi 7 bước ngang: tô (nếu là 1) rồi mới bước, ô cuối thì không bước nữa."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_xuong();\n    int a[100];\n    int n = robo.doc_day(a);\n    robo.di_phai();\n    for (int i = 0; i < n; i++) {\n        int so[8];\n        int x = a[i];\n        for (int k = 0; k < 8; k++) {\n            if (i % 2 == 0) {\n                so[7 - k] = x % 2;\n            } else {\n                so[k] = x % 2;\n            }\n            x /= 2;\n        }\n        for (int k = 0; k < 8; k++) {\n            if (so[k] == 1) {\n                robo.to_mau(\"do\");\n            }\n            if (k < 7 && i % 2 == 0) {\n                robo.di_phai();\n            } else if (k < 7) {\n                robo.di_trai();\n            }\n        }\n        if (i < n - 1) {\n            robo.di_xuong();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đứng lên bảng đọc dãy số, rồi bước vào góc trên bên trái của biển.\n        // Mỗi số -> 8 chữ số hệ 2. Chữ số 1 thì robo.to_mau(\"do\").\n        robo.di_xuong();\n        int[] a = robo.doc_bang();\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Lấy 8 chữ số hệ 2 của n: lặp 8 lần, mỗi lần ghi lại n chia lấy dư 2 (`so.add(n % 2);`) rồi `n /= 2;`. Chữ số ghi được đầu tiên là chữ số **bên phải nhất** của hàng.",
+        "Đi kiểu rắn bò: hàng 0, 2, 4… đi từ trái sang phải nên cần đảo ngược dãy chữ số (`Collections.reverse(so);`); hàng 1, 3, 5… đi từ phải sang trái thì dùng luôn thứ tự vừa chia ra. Hết một hàng thì đi xuống một ô.",
+        "Mỗi hàng có 8 ô nhưng chỉ cần đi 7 bước ngang: tô (nếu là 1) rồi mới bước, ô cuối thì không bước nữa."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_xuong();\n        int[] a = robo.doc_bang();\n        robo.di_phai();\n        for (int i = 0; i < a.length; i++) {\n            List<Integer> so = new ArrayList<>();\n            int n = a[i];\n            for (int k = 0; k < 8; k++) {\n                so.add(n % 2);\n                n /= 2;\n            }\n            if (i % 2 == 0) {\n                Collections.reverse(so);\n            }\n            for (int k = 0; k < 8; k++) {\n                if (so.get(k) == 1) {\n                    robo.to_mau(\"do\");\n                }\n                if (k < 7 && i % 2 == 0) {\n                    robo.di_phai();\n                } else if (k < 7) {\n                    robo.di_trai();\n                }\n            }\n            if (i < a.length - 1) {\n                robo.di_xuong();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đứng lên bảng đọc dãy số, rồi bước vào góc trên bên trái của biển.\n// Mỗi số -> 8 chữ số hệ 2. Chữ số 1 thì robo.to_mau(\"do\").\nrobo.di_xuong();\nlet a = robo.doc_bang();\nrobo.di_phai();\n",
+      "goiY": [
+        "Lấy 8 chữ số hệ 2 của n: lặp 8 lần, mỗi lần ghi lại `n % 2` rồi gán `n = Math.floor(n / 2)`. Chữ số ghi được đầu tiên là chữ số **bên phải nhất** của hàng.",
+        "Đi kiểu rắn bò: hàng 0, 2, 4… đi từ trái sang phải nên cần đảo ngược dãy chữ số (`so.reverse()`); hàng 1, 3, 5… đi từ phải sang trái thì dùng luôn thứ tự vừa chia ra. Hết một hàng thì đi xuống một ô.",
+        "Mỗi hàng có 8 ô nhưng chỉ cần đi 7 bước ngang: tô (nếu là 1) rồi mới bước, ô cuối thì không bước nữa."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "robo.di_xuong();\nlet a = robo.doc_bang();\nrobo.di_phai();\nfor (let i = 0; i < a.length; i++) {\n  let so = [];\n  let n = a[i];\n  for (let k = 0; k < 8; k++) {\n    so.push(n % 2);\n    n = Math.floor(n / 2);\n  }\n  if (i % 2 == 0) {\n    so.reverse();\n  }\n  for (let k = 0; k < 8; k++) {\n    if (so[k] == 1) {\n      robo.to_mau(\"do\");\n    }\n    if (k < 7 && i % 2 == 0) {\n      robo.di_phai();\n    } else if (k < 7) {\n      robo.di_trai();\n    }\n  }\n  if (i < a.length - 1) {\n    robo.di_xuong();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đứng lên bảng đọc dãy số, rồi bước vào góc trên bên trái của biển.\n// Mỗi số -> 8 chữ số hệ 2. Chữ số 1 thì robo.to_mau(\"do\").\nrobo.di_xuong();\nint[] a = robo.doc_bang();\nrobo.di_phai();\n",
+      "goiY": [
+        "Lấy 8 chữ số hệ 2 của n: lặp 8 lần, mỗi lần ghi lại n chia lấy dư 2 rồi gán n bằng n chia nguyên 2. Chữ số ghi được đầu tiên là chữ số **bên phải nhất** của hàng.",
+        "Đi kiểu rắn bò: hàng 0, 2, 4… đi từ trái sang phải nên cần đảo ngược dãy chữ số (với `List<int>` là `.Reverse()`); hàng 1, 3, 5… đi từ phải sang trái thì dùng luôn thứ tự vừa chia ra. Hết một hàng thì đi xuống một ô.",
+        "Mỗi hàng có 8 ô nhưng chỉ cần đi 7 bước ngang: tô (nếu là 1) rồi mới bước, ô cuối thì không bước nữa."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_xuong();\nint[] a = robo.doc_bang();\nrobo.di_phai();\nfor (int i = 0; i < a.Length; i++)\n{\n    List<int> so = new List<int>();\n    int n = a[i];\n    for (int k = 0; k < 8; k++)\n    {\n        so.Add(n % 2);\n        n /= 2;\n    }\n    if (i % 2 == 0)\n    {\n        so.Reverse();\n    }\n    for (int k = 0; k < 8; k++)\n    {\n        if (so[k] == 1)\n        {\n            robo.to_mau(\"do\");\n        }\n        if (k < 7 && i % 2 == 0)\n        {\n            robo.di_phai();\n        }\n        else if (k < 7)\n        {\n            robo.di_trai();\n        }\n    }\n    if (i < a.Length - 1)\n    {\n        robo.di_xuong();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đứng lên bảng đọc dãy số, rồi bước vào góc trên bên trái của biển.\n\t// Mỗi số -> 8 chữ số hệ 2. Chữ số 1 thì robo.to_mau(\"do\").\n\trobo.di_xuong()\n\ta := robo.doc_bang().Day()\n\trobo.di_phai()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Lấy 8 chữ số hệ 2 của n: lặp 8 lần, mỗi lần ghi lại `n % 2` (`so = append(so, n%2)`) rồi gán `n /= 2`. Chữ số ghi được đầu tiên là chữ số **bên phải nhất** của hàng.",
+        "Đi kiểu rắn bò: hàng 0, 2, 4… đi từ trái sang phải nên cần đảo ngược dãy chữ số (`slices.Reverse(so)`, nhớ `import \"slices\"`); hàng 1, 3, 5… đi từ phải sang trái thì dùng luôn thứ tự vừa chia ra. Hết một hàng thì đi xuống một ô.",
+        "Mỗi hàng có 8 ô nhưng chỉ cần đi 7 bước ngang: tô (nếu là 1) rồi mới bước, ô cuối thì không bước nữa."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc main() {\n\trobo.di_xuong()\n\ta := robo.doc_bang().Day()\n\trobo.di_phai()\n\tfor i := 0; i < len(a); i++ {\n\t\tso := []int{}\n\t\tn := a[i]\n\t\tfor k := 0; k < 8; k++ {\n\t\t\tso = append(so, n%2)\n\t\t\tn /= 2\n\t\t}\n\t\tif i%2 == 0 {\n\t\t\tslices.Reverse(so)\n\t\t}\n\t\tfor k := 0; k < 8; k++ {\n\t\t\tif so[k] == 1 {\n\t\t\t\trobo.to_mau(\"do\")\n\t\t\t}\n\t\t\tif k < 7 && i%2 == 0 {\n\t\t\t\trobo.di_phai()\n\t\t\t} else if k < 7 {\n\t\t\t\trobo.di_trai()\n\t\t\t}\n\t\t}\n\t\tif i < len(a)-1 {\n\t\t\trobo.di_xuong()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

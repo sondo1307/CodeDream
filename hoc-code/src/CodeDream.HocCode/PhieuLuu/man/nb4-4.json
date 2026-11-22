@@ -1,0 +1,255 @@
+{
+  "id": "nb4-4",
+  "thuTu": 1084,
+  "ten": "Lịch tránh lính gác",
+  "khaiNiem": "Mã hoá Caesar",
+  "moTa": "Hang kho báu có **quái gác** đi tuần lên xuống không ngừng. Kẻ trộm đã ghi lại **lịch đi an toàn** của hắn, nhưng viết bằng **mã Caesar**: mỗi chữ cái được dời đi cùng một số bước `k` trong bảng chữ cái (quá `z` thì quay về `a`).\n\nNhư bài **Mã hoá #4**, Robo tìm `k` nhờ manh mối:\n\n- **Bảng 1**: một từ mẫu chưa mã hoá, ví dụ `\"robo\"`.\n- **Bảng 2**: chính từ đó sau khi mã hoá, ví dụ `\"urer\"` (vậy `k` = 3).\n- **Bảng 3**: lịch đi đã mã hoá. Giải xong, mỗi chữ là một việc, làm lần lượt từ đầu tới cuối, bắt đầu từ ô bảng 3:\n\n| Chữ | Việc |\n| --- | --- |\n| `p` | sang phải 1 ô |\n| `t` | sang trái 1 ô |\n| `l` | đi lên 1 ô |\n| `x` | đi xuống 1 ô |\n| `d` | đứng đợi 1 bước: `robo.doi()` |\n\nMỗi bước của Robo (cả lúc đợi), mỗi con quái đi 1 ô, gặp tường thì quay đầu. Chạm quái là bị bắt! Đi đúng lịch thì về tới cờ an toàn. Mỗi hang quái đứng một chỗ, lịch cũng khác.\n\nKiến thức: mã ASCII của chữ, phép chia lấy dư để quay vòng bảng chữ cái, duyệt từng ký tự của chuỗi.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "doi",
+    "co_quai"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 18
+  },
+  "banDo": [
+    {
+      "o": [
+        "################",
+        "######.###.#####",
+        "######.###.#####",
+        "#RBBB.........C#",
+        "######.###.#####",
+        "######.###.#####",
+        "################"
+      ],
+      "bang": {
+        "3,2": "robo",
+        "3,3": "urer",
+        "3,4": "sssggsssssss"
+      },
+      "quai": [
+        {
+          "o": [
+            1,
+            6
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            4,
+            10
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "#################",
+        "#######.#########",
+        "#######.#########",
+        "#RBBB.........###",
+        "#######.#####.###",
+        "#######.##......#",
+        "##########.###.##",
+        "##########.###C##",
+        "#################"
+      ],
+      "bang": {
+        "3,2": "code",
+        "3,3": "jvkl",
+        "3,4": "kkwwwwkwwwwweewee"
+      },
+      "quai": [
+        {
+          "o": [
+            2,
+            7
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            6,
+            10
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            5,
+            12
+          ],
+          "huong": "phai"
+        }
+      ],
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "##############",
+        "#RBBB.#.#.#..#",
+        "#####.#.#.#.##",
+        "#####.......##",
+        "#####.#.#.#.##",
+        "#######.#.#.##",
+        "###########C##",
+        "##############"
+      ],
+      "bang": {
+        "1,2": "meo",
+        "1,3": "xpz",
+        "1,4": "oooooaiiaaaoaaaiii"
+      },
+      "quai": [
+        {
+          "o": [
+            1,
+            7
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            5,
+            9
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            3,
+            11
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "###############",
+        "############C##",
+        "#######.##.#.##",
+        "#######.##.#.##",
+        "#RBBB........##",
+        "#######.##.####",
+        "#######.##.####",
+        "###############"
+      ],
+      "bang": {
+        "4,2": "sao",
+        "4,3": "mui",
+        "4,4": "xxxjjjjjjjjfff"
+      },
+      "quai": [
+        {
+          "o": [
+            6,
+            7
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            2,
+            10
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 17
+    }
+  ],
+  "codeMau": "# Đọc 3 bảng, tìm k rồi giải mã lịch đi.\n# Mỗi chữ của lịch đã giải là một việc: p t l x là đi, d là robo.doi().\nrobo.di_phai()\nmau = robo.doc_bang()\nrobo.di_phai()\nma_hoa = robo.doc_bang()\nrobo.di_phai()\nlich = robo.doc_bang()\n",
+  "goiY": [
+    "k là khoảng cách giữa chữ đầu của từ đã mã hoá và chữ đầu của từ mẫu. Lấy hiệu hai mã ASCII, cộng 26 rồi chia lấy dư cho 26 để k không bị âm.",
+    "Giải một chữ: đổi chữ thành số thứ tự 0 tới 25 (mã ASCII trừ mã của \"a\"), lùi k bước, quay vòng bằng % 26, rồi đổi lại thành chữ.",
+    "Giải được chữ nào thì làm việc đó ngay: dùng if để chọn đi phải, trái, lên, xuống hay robo.doi()."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nmau = robo.doc_bang()\nrobo.di_phai()\nma_hoa = robo.doc_bang()\nrobo.di_phai()\nlich = robo.doc_bang()\nk = (ord(ma_hoa[0]) - ord(mau[0]) + 26) % 26\nfor ch in lich:\n    c = chr((ord(ch) - ord(\"a\") - k + 26) % 26 + ord(\"a\"))\n    if c == \"p\":\n        robo.di_phai()\n    elif c == \"t\":\n        robo.di_trai()\n    elif c == \"l\":\n        robo.di_len()\n    elif c == \"x\":\n        robo.di_xuong()\n    else:\n        robo.doi()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Đọc 3 bảng, tìm k rồi giải mã lịch đi.\n    // Mỗi chữ của lịch đã giải là một việc: p t l x là đi, d là robo.doi().\n    robo.di_phai();\n    string mau = robo.doc_bang();\n    robo.di_phai();\n    string ma_hoa = robo.doc_bang();\n    robo.di_phai();\n    string lich = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "k là khoảng cách giữa chữ đầu của từ đã mã hoá và chữ đầu của từ mẫu. Lấy hiệu hai mã ASCII (trong C++ trừ thẳng hai `char`), cộng 26 rồi chia lấy dư cho 26 để k không bị âm.",
+        "Giải một chữ: đổi chữ thành số thứ tự 0 tới 25 (`ch - 'a'`), lùi k bước, quay vòng bằng % 26, rồi cộng lại `'a'` để được chữ.",
+        "Giải được chữ nào thì làm việc đó ngay: dùng if để chọn đi phải, trái, lên, xuống hay `robo.doi();`."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    string mau = robo.doc_bang();\n    robo.di_phai();\n    string ma_hoa = robo.doc_bang();\n    robo.di_phai();\n    string lich = robo.doc_bang();\n    int k = (ma_hoa[0] - mau[0] + 26) % 26;\n    for (char ch : lich) {\n        char c = (ch - 'a' - k + 26) % 26 + 'a';\n        if (c == 'p') {\n            robo.di_phai();\n        } else if (c == 't') {\n            robo.di_trai();\n        } else if (c == 'l') {\n            robo.di_len();\n        } else if (c == 'x') {\n            robo.di_xuong();\n        } else {\n            robo.doi();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đọc 3 bảng, tìm k rồi giải mã lịch đi.\n    // Mỗi chữ của lịch đã giải là một việc: p t l x là đi, d là robo.doi().\n    robo.di_phai();\n    char *mau = robo.doc_chu();\n    robo.di_phai();\n    char *ma_hoa = robo.doc_chu();\n    robo.di_phai();\n    char *lich = robo.doc_chu();\n    return 0;\n}\n",
+      "goiY": [
+        "k là khoảng cách giữa chữ đầu của từ đã mã hoá và chữ đầu của từ mẫu. Trong C một chữ cái chính là mã ASCII của nó: lấy hiệu `ma_hoa[0] - mau[0]`, cộng 26 rồi chia lấy dư cho 26 để k không bị âm.",
+        "Giải một chữ: đổi chữ thành số thứ tự 0 tới 25 (trừ đi `'a'`), lùi k bước, quay vòng bằng `% 26`, rồi cộng lại `'a'` để được chữ.",
+        "Giải được chữ nào thì làm việc đó ngay: dùng `if` để chọn đi phải, trái, lên, xuống hay `robo.doi();`."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    char *mau = robo.doc_chu();\n    robo.di_phai();\n    char *ma_hoa = robo.doc_chu();\n    robo.di_phai();\n    char *lich = robo.doc_chu();\n    int k = (ma_hoa[0] - mau[0] + 26) % 26;\n    for (int i = 0; i < strlen(lich); i++) {\n        char c = (lich[i] - 'a' - k + 26) % 26 + 'a';\n        if (c == 'p') {\n            robo.di_phai();\n        } else if (c == 't') {\n            robo.di_trai();\n        } else if (c == 'l') {\n            robo.di_len();\n        } else if (c == 'x') {\n            robo.di_xuong();\n        } else {\n            robo.doi();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đọc 3 bảng, tìm k rồi giải mã lịch đi.\n        // Mỗi chữ của lịch đã giải là một việc: p t l x là đi, d là robo.doi().\n        robo.di_phai();\n        String mau = robo.doc_bang();\n        robo.di_phai();\n        String ma_hoa = robo.doc_bang();\n        robo.di_phai();\n        String lich = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "k là khoảng cách giữa chữ đầu của từ đã mã hoá và chữ đầu của từ mẫu: `ma_hoa.charAt(0) - mau.charAt(0)`. Cộng 26 rồi chia lấy dư cho 26 để k không bị âm.",
+        "Giải một chữ: đổi chữ thành số thứ tự 0 tới 25 (`ch - 'a'`), lùi k bước, quay vòng bằng % 26, rồi cộng lại `'a'` và ép kiểu `(char)` để được chữ.",
+        "Giải được chữ nào thì làm việc đó ngay: dùng if để chọn đi phải, trái, lên, xuống hay `robo.doi();`."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        String mau = robo.doc_bang();\n        robo.di_phai();\n        String ma_hoa = robo.doc_bang();\n        robo.di_phai();\n        String lich = robo.doc_bang();\n        int k = (ma_hoa.charAt(0) - mau.charAt(0) + 26) % 26;\n        for (char ch : lich.toCharArray()) {\n            char c = (char) ((ch - 'a' - k + 26) % 26 + 'a');\n            if (c == 'p') {\n                robo.di_phai();\n            } else if (c == 't') {\n                robo.di_trai();\n            } else if (c == 'l') {\n                robo.di_len();\n            } else if (c == 'x') {\n                robo.di_xuong();\n            } else {\n                robo.doi();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đọc 3 bảng, tìm k rồi giải mã lịch đi.\n// Mỗi chữ của lịch đã giải là một việc: p t l x là đi, d là robo.doi().\nrobo.di_phai();\nlet mau = robo.doc_bang();\nrobo.di_phai();\nlet ma_hoa = robo.doc_bang();\nrobo.di_phai();\nlet lich = robo.doc_bang();\n",
+      "goiY": [
+        "k là khoảng cách giữa chữ đầu của từ đã mã hoá và chữ đầu của từ mẫu. Lấy hiệu hai mã ASCII (`s.charCodeAt(0)`), cộng 26 rồi chia lấy dư cho 26 để k không bị âm.",
+        "Giải một chữ: đổi chữ thành số thứ tự 0 tới 25 (mã ASCII trừ mã của \"a\"), lùi k bước, quay vòng bằng % 26, rồi đổi lại thành chữ bằng `String.fromCharCode(...)`.",
+        "Giải được chữ nào thì làm việc đó ngay: dùng if để chọn đi phải, trái, lên, xuống hay robo.doi()."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "robo.di_phai();\nlet mau = robo.doc_bang();\nrobo.di_phai();\nlet ma_hoa = robo.doc_bang();\nrobo.di_phai();\nlet lich = robo.doc_bang();\nlet k = (ma_hoa.charCodeAt(0) - mau.charCodeAt(0) + 26) % 26;\nfor (const ch of lich) {\n  let c = String.fromCharCode((ch.charCodeAt(0) - \"a\".charCodeAt(0) - k + 26) % 26 + \"a\".charCodeAt(0));\n  if (c == \"p\") {\n    robo.di_phai();\n  } else if (c == \"t\") {\n    robo.di_trai();\n  } else if (c == \"l\") {\n    robo.di_len();\n  } else if (c == \"x\") {\n    robo.di_xuong();\n  } else {\n    robo.doi();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đọc 3 bảng, tìm k rồi giải mã lịch đi.\n// Mỗi chữ của lịch đã giải là một việc: p t l x là đi, d là robo.doi().\nrobo.di_phai();\nstring mau = robo.doc_bang();\nrobo.di_phai();\nstring ma_hoa = robo.doc_bang();\nrobo.di_phai();\nstring lich = robo.doc_bang();\n",
+      "goiY": [
+        "k là khoảng cách giữa chữ đầu của từ đã mã hoá và chữ đầu của từ mẫu. Lấy hiệu hai mã ASCII (trừ hai `char` cho nhau là được số), cộng 26 rồi chia lấy dư cho 26 để k không bị âm.",
+        "Giải một chữ: đổi chữ thành số thứ tự 0 tới 25 (mã ASCII trừ mã của 'a'), lùi k bước, quay vòng bằng % 26, rồi đổi lại thành chữ bằng `(char)(...)`.",
+        "Giải được chữ nào thì làm việc đó ngay: dùng if để chọn đi phải, trái, lên, xuống hay robo.doi()."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nstring mau = robo.doc_bang();\nrobo.di_phai();\nstring ma_hoa = robo.doc_bang();\nrobo.di_phai();\nstring lich = robo.doc_bang();\nint k = (ma_hoa[0] - mau[0] + 26) % 26;\nforeach (char ch in lich)\n{\n    char c = (char)((ch - 'a' - k + 26) % 26 + 'a');\n    if (c == 'p')\n    {\n        robo.di_phai();\n    }\n    else if (c == 't')\n    {\n        robo.di_trai();\n    }\n    else if (c == 'l')\n    {\n        robo.di_len();\n    }\n    else if (c == 'x')\n    {\n        robo.di_xuong();\n    }\n    else\n    {\n        robo.doi();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đọc 3 bảng, tìm k rồi giải mã lịch đi.\n\t// Mỗi chữ của lịch đã giải là một việc: p t l x là đi, d là robo.doi().\n\trobo.di_phai()\n\tmau := robo.doc_bang().Chu()\n\trobo.di_phai()\n\tma_hoa := robo.doc_bang().Chu()\n\trobo.di_phai()\n\tlich := robo.doc_bang().Chu()\n\t_, _, _ = mau, ma_hoa, lich // Go báo lỗi nếu biến chưa dùng: dùng rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "k là khoảng cách giữa chữ đầu của từ đã mã hoá và chữ đầu của từ mẫu. Lấy hiệu hai mã ASCII (`int(ma_hoa[0]) - int(mau[0])`), cộng 26 rồi chia lấy dư cho 26 để k không bị âm.",
+        "Giải một chữ: đổi chữ thành số thứ tự 0 tới 25 (mã ASCII trừ mã của `'a'`), lùi k bước, quay vòng bằng `% 26`, rồi cộng lại `'a'` để được chữ.",
+        "Giải được chữ nào thì làm việc đó ngay: dùng if để chọn đi phải, trái, lên, xuống hay robo.doi()."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tmau := robo.doc_bang().Chu()\n\trobo.di_phai()\n\tma_hoa := robo.doc_bang().Chu()\n\trobo.di_phai()\n\tlich := robo.doc_bang().Chu()\n\tk := (int(ma_hoa[0]) - int(mau[0]) + 26) % 26\n\tfor _, ch := range lich {\n\t\tc := rune((int(ch)-'a'-k+26)%26 + 'a')\n\t\tif c == 'p' {\n\t\t\trobo.di_phai()\n\t\t} else if c == 't' {\n\t\t\trobo.di_trai()\n\t\t} else if c == 'l' {\n\t\t\trobo.di_len()\n\t\t} else if c == 'x' {\n\t\t\trobo.di_xuong()\n\t\t} else {\n\t\t\trobo.doi()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

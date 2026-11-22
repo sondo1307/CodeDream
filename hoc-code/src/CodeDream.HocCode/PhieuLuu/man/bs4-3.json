@@ -1,0 +1,210 @@
+{
+  "id": "bs4-3",
+  "thuTu": 2083,
+  "ten": "Gộp sỏi tiết kiệm",
+  "khaiNiem": "Hàng đợi ưu tiên: lấy hai số nhỏ nhất",
+  "moTa": "Mỏ sỏi dưới chân núi nằm trên các bậc thang: hết đường bên phải thì Robo bước xuống bậc dưới. Trước mỗi cửa là bảng ghi số sỏi của các đống, ví dụ `[10, 11, 12, 13]`.\n\nMỗi lần ghép **hai đống bất kỳ** thành một đống, Robo tốn công bằng **tổng số sỏi** của hai đống đó. Mã cửa là **tổng công ít nhất** để ghép tất cả thành một đống.\n\nVí dụ trên: ghép 10 + 11 = 21 (công 21), ghép 12 + 13 = 25 (công 25), ghép 21 + 25 = 46 (công 46): tổng **92**.\n\n**Kiến thức:** hàng đợi ưu tiên (priority queue) như bài *Bốc sỏi*: mỗi lần lấy ra **hai đống nhỏ nhất**, ghép lại, cộng công, rồi cho đống mới vào hàng đợi; lặp tới khi chỉ còn một đống.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 13
+  },
+  "banDo": [
+    {
+      "o": [
+        "###########",
+        "#R...######",
+        "####.######",
+        "####...BDC#",
+        "###########"
+      ],
+      "bang": {
+        "3,7": [
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "maCua": 92,
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "###############",
+        "#R.....########",
+        "######.########",
+        "######.BD.#####",
+        "#########.#####",
+        "#########..BDC#",
+        "###############"
+      ],
+      "bang": {
+        "3,7": [
+          5,
+          2,
+          4,
+          7,
+          1
+        ],
+        "5,11": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "maCua": {
+        "3,8": 41,
+        "5,12": 128
+      },
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "##########",
+        "#R....BDC#",
+        "##########"
+      ],
+      "bang": {
+        "1,6": [
+          3,
+          1,
+          4,
+          1,
+          5,
+          9,
+          2,
+          6
+        ]
+      },
+      "maCua": 84,
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "############",
+        "#R.#########",
+        "##.#########",
+        "##.BD#######",
+        "####.#######",
+        "####.#######",
+        "####...BDC##",
+        "############"
+      ],
+      "bang": {
+        "3,3": [
+          20,
+          1,
+          1,
+          1
+        ],
+        "6,7": [
+          7,
+          3,
+          15,
+          2,
+          9,
+          4
+        ]
+      },
+      "maCua": {
+        "3,4": 28,
+        "6,8": 94
+      },
+      "buocToiDa": 15
+    }
+  ],
+  "codeMau": "# Hết đường bên phải mà bên dưới còn đường thì bước xuống.\n# Mỗi bảng trước cửa: số sỏi các đống. Mã cửa: tổng công ít nhất (luôn ghép hai đống nhỏ nhất).\nwhile not robo.den_dich():\n    robo.di_phai()\n",
+  "goiY": [
+    "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải chắn mà bên dưới trống thì đi xuống; còn lại thì Robo đứng trên bảng cạnh cửa: tính mã và mở.",
+    "Cho mọi đống vào hàng đợi ưu tiên **lấy số nhỏ nhất trước**. Chừng nào hàng đợi còn từ hai đống trở lên: lấy ra hai đống nhỏ nhất, cộng lại.",
+    "Tổng hai đống vừa lấy vừa cộng vào tổng công, vừa được cho lại vào hàng đợi như một đống mới. Còn một đống thì tổng công chính là mã."
+  ],
+  "loiGiaiMau": "import heapq\n\nwhile not robo.den_dich():\n    if not robo.co_tuong(\"phai\"):\n        robo.di_phai()\n    elif not robo.co_tuong(\"xuong\"):\n        robo.di_xuong()\n    else:\n        h = sorted(robo.doc_bang())\n        cong = 0\n        while len(h) > 1:\n            x = heapq.heappop(h) + heapq.heappop(h)\n            cong += x\n            heapq.heappush(h, x)\n        robo.mo_cua(cong)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // Hết đường bên phải mà bên dưới còn đường thì bước xuống.\n    // Mỗi bảng trước cửa: số sỏi các đống. Mã cửa: tổng công ít nhất (luôn ghép hai đống nhỏ nhất).\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải chắn mà bên dưới trống thì đi xuống; còn lại thì Robo đứng trên bảng cạnh cửa: tính mã và mở.",
+        "Cho mọi đống vào hàng đợi ưu tiên **lấy số nhỏ nhất trước**: `priority_queue<int, vector<int>, greater<int>>`. Chừng nào hàng đợi còn từ hai đống trở lên: lấy ra hai đống nhỏ nhất (`top()` rồi `pop()`), cộng lại.",
+        "Tổng hai đống vừa lấy vừa cộng vào tổng công, vừa được `push` lại vào hàng đợi như một đống mới. Còn một đống thì tổng công chính là mã."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <functional>\nusing namespace std;\n\nint main() {\n    while (!robo.den_dich()) {\n        if (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n        } else if (!robo.co_tuong(\"xuong\")) {\n            robo.di_xuong();\n        } else {\n            vector<int> a = robo.doc_bang();\n            priority_queue<int, vector<int>, greater<int>> h(a.begin(), a.end());\n            int cong = 0;\n            while (h.size() > 1) {\n                int x = h.top();\n                h.pop();\n                x += h.top();\n                h.pop();\n                cong += x;\n                h.push(x);\n            }\n            robo.mo_cua(cong);\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    // Hết đường bên phải mà bên dưới còn đường thì bước xuống.\n    // Mỗi bảng trước cửa: số sỏi các đống. Mã cửa: tổng công ít nhất (luôn ghép hai đống nhỏ nhất).\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải chắn mà bên dưới trống thì đi xuống; còn lại thì Robo đứng trên bảng cạnh cửa: tính mã và mở.",
+        "C không có sẵn hàng đợi ưu tiên, nhưng ở đây ít đống: mỗi lượt sắp xếp lại mảng tăng dần (`qsort`), hai số đầu là hai đống nhỏ nhất. Chừng nào còn từ hai đống trở lên: lấy hai đống nhỏ nhất, cộng lại.",
+        "Tổng hai đống vừa lấy vừa cộng vào tổng công, vừa thay cho hai đống đó như một đống mới (mảng bớt đi một phần tử). Còn một đống thì tổng công chính là mã."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint so_sanh(const void *x, const void *y) {\n    return *(const int *)x - *(const int *)y;\n}\n\nint main(void) {\n    while (!robo.den_dich()) {\n        if (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n        } else if (!robo.co_tuong(\"xuong\")) {\n            robo.di_xuong();\n        } else {\n            int h[100];\n            int n = robo.doc_day(h);\n            int cong = 0;\n            while (n > 1) {\n                qsort(h, n, sizeof h[0], so_sanh);\n                int x = h[0] + h[1];\n                cong += x;\n                h[0] = x;\n                h[1] = h[n - 1];\n                n--;\n            }\n            robo.mo_cua(cong);\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Hết đường bên phải mà bên dưới còn đường thì bước xuống.\n        // Mỗi bảng trước cửa: số sỏi các đống. Mã cửa: tổng công ít nhất (luôn ghép hai đống nhỏ nhất).\n        while (!robo.den_dich()) {\n            robo.di_phai();\n        }\n    }\n}\n",
+      "goiY": [
+        "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải chắn mà bên dưới trống thì đi xuống; còn lại thì Robo đứng trên bảng cạnh cửa: tính mã và mở.",
+        "Cho mọi đống vào hàng đợi ưu tiên `PriorityQueue<Integer>` (mặc định **lấy số nhỏ nhất trước**). Chừng nào hàng đợi còn từ hai đống trở lên (`h.size() > 1`): lấy ra hai đống nhỏ nhất bằng `h.poll()`, cộng lại.",
+        "Tổng hai đống vừa lấy vừa cộng vào tổng công, vừa được cho lại vào hàng đợi (`h.add(...)`) như một đống mới. Còn một đống thì tổng công chính là mã."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        while (!robo.den_dich()) {\n            if (!robo.co_tuong(\"phai\")) {\n                robo.di_phai();\n            } else if (!robo.co_tuong(\"xuong\")) {\n                robo.di_xuong();\n            } else {\n                int[] a = robo.doc_bang();\n                PriorityQueue<Integer> h = new PriorityQueue<>();\n                for (int x : a) {\n                    h.add(x);\n                }\n                int cong = 0;\n                while (h.size() > 1) {\n                    int x = h.poll() + h.poll();\n                    cong += x;\n                    h.add(x);\n                }\n                robo.mo_cua(cong);\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Hết đường bên phải mà bên dưới còn đường thì bước xuống.\n// Mỗi bảng trước cửa: số sỏi các đống. Mã cửa: tổng công ít nhất (luôn ghép hai đống nhỏ nhất).\nwhile (!robo.den_dich()) {\n  robo.di_phai();\n}\n",
+      "goiY": [
+        "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải chắn mà bên dưới trống thì đi xuống; còn lại thì Robo đứng trên bảng cạnh cửa: tính mã và mở.",
+        "Cần lấy ra **hai đống nhỏ nhất** mỗi lần. JavaScript không có sẵn hàng đợi ưu tiên, nhưng số đống ở đây ít: mỗi lượt sắp xếp mảng tăng dần (`sort((x, y) => x - y)`) rồi lấy hai số đầu bằng `shift()`. Lặp chừng nào còn từ hai đống trở lên.",
+        "Tổng hai đống vừa lấy vừa cộng vào tổng công, vừa được cho lại vào hàng đợi như một đống mới. Còn một đống thì tổng công chính là mã."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "while (!robo.den_dich()) {\n  if (!robo.co_tuong(\"phai\")) {\n    robo.di_phai();\n  } else if (!robo.co_tuong(\"xuong\")) {\n    robo.di_xuong();\n  } else {\n    let h = robo.doc_bang();\n    let cong = 0;\n    while (h.length > 1) {\n      h.sort((x, y) => x - y);\n      let x = h.shift() + h.shift();\n      cong += x;\n      h.push(x);\n    }\n    robo.mo_cua(cong);\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Hết đường bên phải mà bên dưới còn đường thì bước xuống.\n// Mỗi bảng trước cửa: số sỏi các đống. Mã cửa: tổng công ít nhất (luôn ghép hai đống nhỏ nhất).\nwhile (!robo.den_dich())\n{\n    robo.di_phai();\n}\n",
+      "goiY": [
+        "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải chắn mà bên dưới trống thì đi xuống; còn lại thì Robo đứng trên bảng cạnh cửa: tính mã và mở.",
+        "Cho mọi đống vào hàng đợi ưu tiên `PriorityQueue<int, int>`, **lấy số nhỏ nhất trước**: `h.Enqueue(x, x)` (giá trị và độ ưu tiên đều là số sỏi). Chừng nào `h.Count` còn từ 2 trở lên: lấy ra hai đống nhỏ nhất bằng `h.Dequeue()`, cộng lại.",
+        "Tổng hai đống vừa lấy vừa cộng vào tổng công, vừa được cho lại vào hàng đợi như một đống mới. Còn một đống thì tổng công chính là mã."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "var robo = new Robo();\n\nwhile (!robo.den_dich())\n{\n    if (!robo.co_tuong(\"phai\"))\n    {\n        robo.di_phai();\n    }\n    else if (!robo.co_tuong(\"xuong\"))\n    {\n        robo.di_xuong();\n    }\n    else\n    {\n        PriorityQueue<int, int> h = new PriorityQueue<int, int>();\n        foreach (int s in robo.doc_bang())\n        {\n            h.Enqueue(s, s);\n        }\n        int cong = 0;\n        while (h.Count > 1)\n        {\n            int x = h.Dequeue() + h.Dequeue();\n            cong += x;\n            h.Enqueue(x, x);\n        }\n        robo.mo_cua(cong);\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Hết đường bên phải mà bên dưới còn đường thì bước xuống.\n\t// Mỗi bảng trước cửa: số sỏi các đống. Mã cửa: tổng công ít nhất (luôn ghép hai đống nhỏ nhất).\n\tfor !robo.den_dich() {\n\t\trobo.di_phai()\n\t}\n}\n",
+      "goiY": [
+        "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải chắn mà bên dưới trống thì đi xuống; còn lại thì Robo đứng trên bảng cạnh cửa: tính mã và mở.",
+        "Go không có sẵn hàng đợi ưu tiên đơn giản như C++ (có `container/heap` nhưng phải viết nhiều). Số đống ở đây ít, nên cứ mỗi lần `slices.Sort(h)` là hai đống nhỏ nhất nằm ở `h[0]`, `h[1]`. Chừng nào còn từ hai đống trở lên: lấy hai đống nhỏ nhất, cộng lại.",
+        "Tổng hai đống vừa lấy vừa cộng vào tổng công, vừa được cho lại vào danh sách như một đống mới (`h = append(h[2:], x)`). Còn một đống thì tổng công chính là mã."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc main() {\n\tfor !robo.den_dich() {\n\t\tif !robo.co_tuong(\"phai\") {\n\t\t\trobo.di_phai()\n\t\t} else if !robo.co_tuong(\"xuong\") {\n\t\t\trobo.di_xuong()\n\t\t} else {\n\t\t\th := robo.doc_bang().Day()\n\t\t\tcong := 0\n\t\t\tfor len(h) > 1 {\n\t\t\t\tslices.Sort(h)\n\t\t\t\tx := h[0] + h[1]\n\t\t\t\tcong += x\n\t\t\t\th = append(h[2:], x)\n\t\t\t}\n\t\t\trobo.mo_cua(cong)\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

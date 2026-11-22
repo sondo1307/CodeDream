@@ -1,0 +1,179 @@
+{
+  "id": "nb1-4",
+  "thuTu": 1024,
+  "ten": "Lá cờ chữ ngược",
+  "khaiNiem": "Mã ASCII, chữ hoa và chữ thường, đảo ngược chuỗi",
+  "moTa": "Robo tới Phòng tranh Chữ cái và được giao vẽ **một lá cờ ba ô** đứng dọc! Bảng đầu tiên ghi **một chữ cái in hoa**.\n\n- Cửa phòng tranh mở bằng **chữ cái in thường** tương ứng (ví dụ `\"E\"` thì mã là `\"e\"`). Trong bảng mã ASCII, chữ thường lớn hơn chữ hoa đúng 32.\n- Qua cửa có hai bảng ghi **tên hai màu bị viết ngược**, ví dụ `\"od\"` là màu `\"do\"`, `\"gnav\"` là `\"vang\"`.\n- Đứng trên bảng thứ ba, Robo đi sang phải đúng **số thứ tự của chữ cái** ở bảng đầu (A là 1, B là 2…). Ô đó là đỉnh lá cờ. Mã ASCII của `\"A\"` là 65.\n- Tô lá cờ từ trên xuống: ô trên **màu 1**, ô giữa **màu 2**, ô dưới lại **màu 1**. Tô ô đang đứng bằng `robo.to_mau(\"do\")`.\n\nTô sai màu hay tô thừa ô nào là bức tranh chưa đạt đâu nhé!",
+  "mucTieu": {
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua",
+    "to_mau"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 13
+  },
+  "banDo": [
+    {
+      "o": [
+        "#############",
+        "#RBDBB......#",
+        "######......#",
+        "######......#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": "C",
+        "1,4": "od",
+        "1,5": "gnav"
+      },
+      "maCua": "c",
+      "tranh": {
+        "1,8": "do",
+        "2,8": "vang",
+        "3,8": "do"
+      },
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "#############",
+        "#RBDBB......#",
+        "######......#",
+        "######......#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": "E",
+        "1,4": "mal",
+        "1,5": "gnart"
+      },
+      "maCua": "e",
+      "tranh": {
+        "1,10": "lam",
+        "2,10": "trang",
+        "3,10": "lam"
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "#############",
+        "#RBDBB......#",
+        "######......#",
+        "######......#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": "B",
+        "1,4": "gnoh",
+        "1,5": "mit"
+      },
+      "maCua": "b",
+      "tranh": {
+        "1,7": "hong",
+        "2,7": "tim",
+        "3,7": "hong"
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "#############",
+        "#RBDBB......#",
+        "######......#",
+        "######......#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": "F",
+        "1,4": "hnax",
+        "1,5": "uan"
+      },
+      "maCua": "f",
+      "tranh": {
+        "1,11": "xanh",
+        "2,11": "nau",
+        "3,11": "xanh"
+      },
+      "buocToiDa": 16
+    }
+  ],
+  "codeMau": "# Bảng 1: chữ cái in hoa. Bảng 2, 3: tên màu viết ngược.\n# Mã cửa là chữ (chuỗi).\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Chữ thường có mã ASCII lớn hơn chữ hoa 32: đổi chữ ra số, cộng 32, rồi đổi lại thành chữ để mở cửa.",
+    "Đảo ngược tên màu ngay khi đọc bảng rồi cất vào biến, ví dụ `\"gnoh\"` thành `\"hong\"`. Ngôn ngữ nào cũng có cách đảo ngược một chuỗi, em xem lại bài học về chuỗi nhé.",
+    "Số thứ tự của chữ cái là mã ASCII của nó trừ 64. Tô ô trên xong thì đi xuống 1 ô rồi tô tiếp."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nc = robo.doc_bang()\nrobo.mo_cua(chr(ord(c) + 32))\nrobo.di_phai(2)\nm1 = robo.doc_bang()[::-1]\nrobo.di_phai()\nm2 = robo.doc_bang()[::-1]\nrobo.di_phai(ord(c) - 64)\nrobo.to_mau(m1)\nrobo.di_xuong()\nrobo.to_mau(m2)\nrobo.di_xuong()\nrobo.to_mau(m1)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng 1: chữ cái in hoa. Bảng 2, 3: tên màu viết ngược.\n    // Mã cửa là chữ (char hoặc string).\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Chữ thường có mã ASCII lớn hơn chữ hoa 32: đọc chữ vào `char c`, cộng 32, rồi đổi lại thành chữ bằng `char(...)` để mở cửa.",
+        "Đảo ngược tên màu ngay khi đọc bảng rồi cất vào biến, ví dụ `\"gnoh\"` thành `\"hong\"`. Trong C++ có `reverse(s.begin(), s.end());` (cần `#include <algorithm>`), em xem lại bài học về chuỗi nhé.",
+        "Số thứ tự của chữ cái là mã ASCII của nó trừ 64. Tô ô trên xong thì đi xuống 1 ô rồi tô tiếp."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    char c = robo.doc_bang();\n    robo.mo_cua(char(c + 32));\n    robo.di_phai(2);\n    string m1 = robo.doc_bang();\n    reverse(m1.begin(), m1.end());\n    robo.di_phai();\n    string m2 = robo.doc_bang();\n    reverse(m2.begin(), m2.end());\n    robo.di_phai(c - 64);\n    robo.to_mau(m1);\n    robo.di_xuong();\n    robo.to_mau(m2);\n    robo.di_xuong();\n    robo.to_mau(m1);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: chữ cái in hoa. Bảng 2, 3: tên màu viết ngược.\n    // Mã cửa là chữ (chuỗi): char *c = robo.doc_chu();\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Chữ thường có mã ASCII lớn hơn chữ hoa 32. Trong C một chữ cái chính là một số: đọc `char *c = robo.doc_chu();`, `c[0] = c[0] + 32;` là `c` thành chữ thường, rồi `robo.mo_cua(c);`. Nhớ tính số thứ tự của chữ cái trước khi đổi.",
+        "C không có lệnh đảo ngược chuỗi, mà màn này chưa có vòng lặp. Mẹo: tên màu dài nhiều nhất 5 chữ. Chép tên màu vào giữa một mảng toàn số 0: `char a[16] = {0};` rồi `strcpy(a + 8, robo.doc_chu());`. Với `n = strlen(a + 8)`, chữ cuối là `a[n + 7]`, chữ áp cuối là `a[n + 6]`... Ghép 5 chữ như thế thành mảng mới `{a[n + 7], a[n + 6], ..., 0}`: tên ngắn hơn 5 chữ thì gặp số 0 ở trước tên, chuỗi tự kết thúc đúng chỗ.",
+        "Số thứ tự của chữ cái là mã ASCII của nó trừ 64. Tô ô trên xong thì đi xuống 1 ô rồi tô tiếp."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    robo.di_phai();\n    char *c = robo.doc_chu();\n    int so = c[0] - 64;\n    c[0] = c[0] + 32;\n    robo.mo_cua(c);\n    robo.di_phai(2);\n    char a[16] = {0};\n    strcpy(a + 8, robo.doc_chu());\n    int n = strlen(a + 8);\n    char m1[6] = {a[n + 7], a[n + 6], a[n + 5], a[n + 4], a[n + 3], 0};\n    robo.di_phai();\n    char b[16] = {0};\n    strcpy(b + 8, robo.doc_chu());\n    n = strlen(b + 8);\n    char m2[6] = {b[n + 7], b[n + 6], b[n + 5], b[n + 4], b[n + 3], 0};\n    robo.di_phai(so);\n    robo.to_mau(m1);\n    robo.di_xuong();\n    robo.to_mau(m2);\n    robo.di_xuong();\n    robo.to_mau(m1);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: chữ cái in hoa. Bảng 2, 3: tên màu viết ngược.\n        // Mã cửa là chữ (chuỗi).\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Chữ thường có mã ASCII lớn hơn chữ hoa 32: lấy chữ ra bằng `c.charAt(0)` (dùng như một số), cộng 32, rồi ép lại thành `(char)` và đổi sang chuỗi bằng `String.valueOf(...)` để mở cửa.",
+        "Đảo ngược tên màu ngay khi đọc bảng rồi cất vào biến, ví dụ `\"gnoh\"` thành `\"hong\"`. Trong Java: `new StringBuilder(s).reverse().toString()`.",
+        "Số thứ tự của chữ cái là mã ASCII của nó trừ 64. Tô ô trên xong thì đi xuống 1 ô rồi tô tiếp."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        String c = robo.doc_bang();\n        robo.mo_cua(String.valueOf((char) (c.charAt(0) + 32)));\n        robo.di_phai(2);\n        String m1 = robo.doc_bang();\n        m1 = new StringBuilder(m1).reverse().toString();\n        robo.di_phai();\n        String m2 = robo.doc_bang();\n        m2 = new StringBuilder(m2).reverse().toString();\n        robo.di_phai(c.charAt(0) - 64);\n        robo.to_mau(m1);\n        robo.di_xuong();\n        robo.to_mau(m2);\n        robo.di_xuong();\n        robo.to_mau(m1);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: chữ cái in hoa. Bảng 2, 3: tên màu viết ngược.\n// Mã cửa là chữ (chuỗi).\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Chữ thường có mã ASCII lớn hơn chữ hoa 32: đổi chữ ra số (`c.charCodeAt(0)`), cộng 32, rồi đổi lại thành chữ (`String.fromCharCode(...)`) để mở cửa.",
+        "Đảo ngược tên màu ngay khi đọc bảng rồi cất vào biến, ví dụ `\"gnoh\"` thành `\"hong\"`. Ngôn ngữ nào cũng có cách đảo ngược một chuỗi, em xem lại bài học về chuỗi nhé.",
+        "Số thứ tự của chữ cái là mã ASCII của nó trừ 64. Tô ô trên xong thì đi xuống 1 ô rồi tô tiếp."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "robo.di_phai();\nlet c = robo.doc_bang();\nrobo.mo_cua(String.fromCharCode(c.charCodeAt(0) + 32));\nrobo.di_phai(2);\nlet m1 = robo.doc_bang().split(\"\").reverse().join(\"\");\nrobo.di_phai();\nlet m2 = robo.doc_bang().split(\"\").reverse().join(\"\");\nrobo.di_phai(c.charCodeAt(0) - 64);\nrobo.to_mau(m1);\nrobo.di_xuong();\nrobo.to_mau(m2);\nrobo.di_xuong();\nrobo.to_mau(m1);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: chữ cái in hoa. Bảng 2, 3: tên màu viết ngược.\n// Mã cửa là chữ (char hoặc string).\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Chữ thường có mã ASCII lớn hơn chữ hoa 32: cộng 32 vào chữ (`char`), rồi đổi lại thành chữ bằng `(char)(...)` để mở cửa.",
+        "Đảo ngược tên màu ngay khi đọc bảng rồi cất vào biến, ví dụ `\"gnoh\"` thành `\"hong\"`. Ngôn ngữ nào cũng có cách đảo ngược một chuỗi, em xem lại bài học về chuỗi nhé.",
+        "Số thứ tự của chữ cái là mã ASCII của nó trừ 64. Tô ô trên xong thì đi xuống 1 ô rồi tô tiếp."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nchar c = robo.doc_bang();\nrobo.mo_cua((char)(c + 32));\nrobo.di_phai(2);\nchar[] m1 = robo.doc_bang();\nArray.Reverse(m1);\nrobo.di_phai();\nchar[] m2 = robo.doc_bang();\nArray.Reverse(m2);\nrobo.di_phai(c - 64);\nrobo.to_mau(new string(m1));\nrobo.di_xuong();\nrobo.to_mau(new string(m2));\nrobo.di_xuong();\nrobo.to_mau(new string(m1));\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: chữ cái in hoa. Bảng 2, 3: tên màu viết ngược.\n\t// Mã cửa là chữ (chuỗi).\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Chữ thường có mã ASCII lớn hơn chữ hoa 32. Trong Go, `c[0]` là mã ASCII của chữ đầu tiên trong chuỗi `c`: cộng 32, rồi `string(...)` để đổi lại thành chữ mà mở cửa.",
+        "Đảo ngược tên màu ngay khi đọc bảng rồi cất vào biến, ví dụ `\"gnoh\"` thành `\"hong\"`. Trong Go: đổi chuỗi thành `[]byte(...)`, đảo bằng `slices.Reverse(...)` (nhớ `import \"slices\"`), lúc tô thì `string(...)` lại.",
+        "Số thứ tự của chữ cái là mã ASCII của nó trừ 64, ví dụ `int(c[0]) - 64`. Tô ô trên xong thì đi xuống 1 ô rồi tô tiếp."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc main() {\n\trobo.di_phai()\n\tc := robo.doc_bang().Chu()\n\trobo.mo_cua(string(c[0] + 32))\n\trobo.di_phai(2)\n\tm1 := []byte(robo.doc_bang().Chu())\n\tslices.Reverse(m1)\n\trobo.di_phai()\n\tm2 := []byte(robo.doc_bang().Chu())\n\tslices.Reverse(m2)\n\trobo.di_phai(int(c[0]) - 64)\n\trobo.to_mau(string(m1))\n\trobo.di_xuong()\n\trobo.to_mau(string(m2))\n\trobo.di_xuong()\n\trobo.to_mau(string(m1))\n}\n"
+    }
+  }
+}

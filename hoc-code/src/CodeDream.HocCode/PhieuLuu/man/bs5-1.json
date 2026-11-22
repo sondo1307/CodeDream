@@ -1,0 +1,318 @@
+{
+  "id": "bs5-1",
+  "thuTu": 2101,
+  "ten": "Luống rau truy vấn",
+  "khaiNiem": "Mảng cộng dồn",
+  "moTa": "Robo hái dưa ở vườn Tháp Số! Bảng đầu tiên, ngay bên phải Robo, là **sổ dưa**: một dãy số a[1], a[2], …, a[n].\n\nDọc hành lang, dưới một số bảng có một **luống dọc** cắm sâu xuống (các ô đất G). Bảng ngay trên luống ghi **hai số [l, r]**: luống đó có đúng **a[l] + a[l+1] + … + a[r]** cây dưa **chín**, nằm liền nhau từ ô trên cùng trở xuống (đánh số từ 1); các cây bên dưới còn **non**.\n\nRobo đi xuống từng ô, `robo.thu_hoach()` mỗi cây chín, rồi quay lên hành lang. **Hái dưa non là hỏng cây** (thua), mà bỏ sót cây chín thì chưa xong. Hái hết mọi cây chín rồi tới cờ là thắng. Gặp bẫy thì nhảy qua!\n\nVí dụ sổ [3, 0, 2, 1] và bảng [2, 4] thì luống đó có 0 + 2 + 1 = **3** cây chín: hái 3 ô trên cùng.\n\nLệnh mới (Bộ làm vườn): `robo.thu_hoach()` hái cây ở ô đang đứng. Luống nằm ngay dưới bảng: `robo.co_tuong(\"xuong\")` là sai thì phía dưới có luống.\n\n**Kiến thức:** mảng cộng dồn, tổng đoạn (như bài *Tổng đoạn số*): tính p một lần (p[0] = 0, p[i] = p[i-1] + a[i]), rồi mỗi bảng chỉ cần một phép trừ p[r] - p[l-1].",
+  "mucTieu": {
+    "denDich": true,
+    "thuHoach": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "thu_hoach"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 17
+  },
+  "banDo": [
+    {
+      "o": [
+        "##############",
+        "#RB..B.^.B.BC#",
+        "#####G###G#G##",
+        "#####G###G#G##",
+        "#####G###G#G##",
+        "#####G###G####",
+        "##############"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          0,
+          1,
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        "1,5": [
+          2,
+          4
+        ],
+        "1,9": [
+          6,
+          8
+        ],
+        "1,11": [
+          1,
+          2
+        ]
+      },
+      "dat": {
+        "2,5": 0,
+        "3,5": 0,
+        "4,5": 1,
+        "5,5": 2,
+        "2,9": 0,
+        "3,9": 0,
+        "4,9": 0,
+        "5,9": 2,
+        "2,11": 0,
+        "3,11": 0,
+        "4,11": 1
+      },
+      "canThu": 7,
+      "buocToiDa": 32
+    },
+    {
+      "o": [
+        "#################",
+        "#RB.B^.B..B.^.BC#",
+        "####G##G##G###G##",
+        "####G##G##G###G##",
+        "####G##G######G##",
+        "#######G######G##",
+        "#################"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          2,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "1,4": [
+          3,
+          6
+        ],
+        "1,7": [
+          1,
+          2
+        ],
+        "1,10": [
+          5,
+          6
+        ],
+        "1,14": [
+          7,
+          10
+        ]
+      },
+      "dat": {
+        "2,4": 0,
+        "3,4": 2,
+        "4,4": 1,
+        "2,7": 0,
+        "3,7": 0,
+        "4,7": 0,
+        "5,7": 2,
+        "2,10": 1,
+        "3,10": 2,
+        "2,14": 0,
+        "3,14": 0,
+        "4,14": 0,
+        "5,14": 2
+      },
+      "canThu": 7,
+      "buocToiDa": 35
+    },
+    {
+      "o": [
+        "############",
+        "#RB...B^.BC#",
+        "######G##G##",
+        "######G##G##",
+        "######G#####",
+        "######G#####",
+        "######G#####",
+        "######G#####",
+        "############"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        "1,6": [
+          1,
+          7
+        ],
+        "1,9": [
+          3,
+          5
+        ]
+      },
+      "dat": {
+        "2,6": 0,
+        "3,6": 0,
+        "4,6": 0,
+        "5,6": 0,
+        "6,6": 0,
+        "7,6": 2,
+        "2,9": 1,
+        "3,9": 2
+      },
+      "canThu": 5,
+      "buocToiDa": 24
+    },
+    {
+      "o": [
+        "#################",
+        "#RB.^.B.B..B^.BC#",
+        "######G#G##G##G##",
+        "######G#G##G##G##",
+        "######G#G#####G##",
+        "########G#####G##",
+        "########G#####G##",
+        "#################"
+      ],
+      "bang": {
+        "1,2": [
+          0,
+          1,
+          1,
+          2,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "1,6": [
+          6,
+          9
+        ],
+        "1,8": [
+          2,
+          4
+        ],
+        "1,11": [
+          1,
+          1
+        ],
+        "1,14": [
+          3,
+          6
+        ]
+      },
+      "dat": {
+        "2,6": 0,
+        "3,6": 0,
+        "4,6": 1,
+        "2,8": 0,
+        "3,8": 0,
+        "4,8": 0,
+        "5,8": 0,
+        "6,8": 1,
+        "2,11": 1,
+        "3,11": 2,
+        "2,14": 0,
+        "3,14": 0,
+        "4,14": 0,
+        "5,14": 0,
+        "6,14": 1
+      },
+      "canThu": 10,
+      "buocToiDa": 44
+    }
+  ],
+  "codeMau": "# Bảng đầu (ngay bên phải): sổ dưa a. Bảng có luống ngay dưới: [l, r].\n# Luống đó có a[l] + ... + a[r] cây chín ở trên cùng (đánh số từ 1), bên dưới là dưa non.\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Đọc sổ ở bảng đầu và tính mảng cộng dồn p (n + 1 số, p[0] = 0). Rồi vòng lặp tới cờ: bẫy thì nhảy, còn lại đi sang phải.",
+    "Trong vòng lặp, trước khi đi tiếp: nếu `robo.co_tuong(\"xuong\")` là sai thì em đang đứng trên bảng có luống: đọc [l, r] rồi tính s = p[r] - p[l - 1].",
+    "Lặp s lần: đi xuống 1 ô rồi hái. Xong thì đi lên s ô về hành lang. Có luống không có cây chín nào (s = 0): khi đó đừng đi xuống!"
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\np = [0]\nfor x in a:\n    p.append(p[-1] + x)\nwhile not robo.den_dich():\n    if not robo.co_tuong(\"xuong\"):\n        l, r = robo.doc_bang()\n        s = p[r] - p[l - 1]\n        for i in range(s):\n            robo.di_xuong()\n            robo.thu_hoach()\n        if s > 0:\n            robo.di_len(s)\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Bảng đầu (ngay bên phải): sổ dưa a. Bảng có luống ngay dưới: [l, r].\n    // Luống đó có a[l] + ... + a[r] cây chín ở trên cùng (đánh số từ 1), bên dưới là dưa non.\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc sổ ở bảng đầu và tính mảng cộng dồn p (n + 1 số, p[0] = 0), ví dụ `vector<int> p = {0};` rồi `push_back`. Rồi vòng lặp tới cờ: bẫy thì nhảy, còn lại đi sang phải.",
+        "Trong vòng lặp, trước khi đi tiếp: nếu `robo.co_tuong(\"xuong\")` là sai thì em đang đứng trên bảng có luống: đọc [l, r] vào một `vector<int>` rồi tính s = p[r] - p[l - 1].",
+        "Lặp s lần: đi xuống 1 ô rồi hái. Xong thì đi lên s ô về hành lang. Có luống không có cây chín nào (s = 0): khi đó đừng đi xuống!"
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    vector<int> p = {0};\n    for (int x : a) {\n        p.push_back(p.back() + x);\n    }\n    while (!robo.den_dich()) {\n        if (!robo.co_tuong(\"xuong\")) {\n            vector<int> lr = robo.doc_bang();\n            int s = p[lr[1]] - p[lr[0] - 1];\n            for (int i = 0; i < s; i++) {\n                robo.di_xuong();\n                robo.thu_hoach();\n            }\n            if (s > 0) {\n                robo.di_len(s);\n            }\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu (ngay bên phải): sổ dưa a. Bảng có luống ngay dưới: [l, r].\n    // Luống đó có a[l] + ... + a[r] cây chín ở trên cùng (đánh số từ 1), bên dưới là dưa non.\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc sổ ở bảng đầu vào mảng (`int n = robo.doc_day(a);`, mảng C đếm từ 0 nên số thứ i của sổ là `a[i - 1]`) và tính mảng cộng dồn p (n + 1 số, `p[0] = 0`, `p[i + 1] = p[i] + a[i]`). Rồi vòng lặp tới cờ: bẫy thì nhảy, còn lại đi sang phải.",
+        "Trong vòng lặp, trước khi đi tiếp: nếu `robo.co_tuong(\"xuong\")` là sai thì em đang đứng trên bảng có luống: đọc `int lr[2]; robo.doc_day(lr);` rồi tính s = p[r] - p[l - 1].",
+        "Lặp s lần: đi xuống 1 ô rồi hái. Xong thì đi lên s ô về hành lang. Có luống không có cây chín nào (s = 0): khi đó đừng đi xuống!"
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    int p[101];\n    p[0] = 0;\n    for (int i = 0; i < n; i++) {\n        p[i + 1] = p[i] + a[i];\n    }\n    while (!robo.den_dich()) {\n        if (!robo.co_tuong(\"xuong\")) {\n            int lr[2];\n            robo.doc_day(lr);\n            int s = p[lr[1]] - p[lr[0] - 1];\n            for (int i = 0; i < s; i++) {\n                robo.di_xuong();\n                robo.thu_hoach();\n            }\n            if (s > 0) {\n                robo.di_len(s);\n            }\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu (ngay bên phải): sổ dưa a. Bảng có luống ngay dưới: [l, r].\n        // Luống đó có a[l] + ... + a[r] cây chín ở trên cùng (đánh số từ 1), bên dưới là dưa non.\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đọc sổ ở bảng đầu và tính mảng cộng dồn `int[] p` (n + 1 số, p[0] = 0). Rồi vòng lặp tới cờ: bẫy thì nhảy, còn lại đi sang phải. Chú ý trong Java a[0] là a[1] của đề bài.",
+        "Trong vòng lặp, trước khi đi tiếp: nếu `robo.co_tuong(\"xuong\")` là sai thì em đang đứng trên bảng có luống: đọc `int[] lr = robo.doc_bang();` (l = `lr[0]`, r = `lr[1]`) rồi tính s = p[r] - p[l - 1].",
+        "Lặp s lần: đi xuống 1 ô rồi hái. Xong thì đi lên s ô về hành lang. Có luống không có cây chín nào (s = 0): khi đó đừng đi xuống!"
+      ],
+      "gon": 17,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n        int[] p = new int[a.length + 1];\n        for (int i = 0; i < a.length; i++) {\n            p[i + 1] = p[i] + a[i];\n        }\n        while (!robo.den_dich()) {\n            if (!robo.co_tuong(\"xuong\")) {\n                int[] lr = robo.doc_bang();\n                int s = p[lr[1]] - p[lr[0] - 1];\n                for (int i = 0; i < s; i++) {\n                    robo.di_xuong();\n                    robo.thu_hoach();\n                }\n                if (s > 0) {\n                    robo.di_len(s);\n                }\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu (ngay bên phải): sổ dưa a. Bảng có luống ngay dưới: [l, r].\n// Luống đó có a[l] + ... + a[r] cây chín ở trên cùng (đánh số từ 1), bên dưới là dưa non.\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc sổ ở bảng đầu và tính mảng cộng dồn p (n + 1 số, p[0] = 0). Rồi vòng lặp tới cờ: bẫy thì nhảy, còn lại đi sang phải.",
+        "Trong vòng lặp, trước khi đi tiếp: nếu `robo.co_tuong(\"xuong\")` là sai thì em đang đứng trên bảng có luống: đọc `let [l, r] = robo.doc_bang();` rồi tính s = p[r] - p[l - 1].",
+        "Lặp s lần: đi xuống 1 ô rồi hái. Xong thì đi lên s ô về hành lang. Có luống không có cây chín nào (s = 0): khi đó đừng đi xuống!"
+      ],
+      "gon": 17,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nlet p = [0];\nfor (const x of a) {\n  p.push(p.at(-1) + x);\n}\nwhile (!robo.den_dich()) {\n  if (!robo.co_tuong(\"xuong\")) {\n    let [l, r] = robo.doc_bang();\n    let s = p[r] - p[l - 1];\n    for (let i = 0; i < s; i++) {\n      robo.di_xuong();\n      robo.thu_hoach();\n    }\n    if (s > 0) {\n      robo.di_len(s);\n    }\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu (ngay bên phải): sổ dưa a. Bảng có luống ngay dưới: [l, r].\n// Luống đó có a[l] + ... + a[r] cây chín ở trên cùng (đánh số từ 1), bên dưới là dưa non.\nrobo.di_phai();\nint[] a = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc sổ ở bảng đầu và tính mảng cộng dồn p (n + 1 số, p[0] = 0). Rồi vòng lặp tới cờ: bẫy thì nhảy, còn lại đi sang phải.",
+        "Trong vòng lặp, trước khi đi tiếp: nếu `robo.co_tuong(\"xuong\")` là sai thì em đang đứng trên bảng có luống: đọc `(int l, int r) = robo.doc_bang();` rồi tính s = p[r] - p[l - 1].",
+        "Lặp s lần: đi xuống 1 ô rồi hái. Xong thì đi lên s ô về hành lang. Có luống không có cây chín nào (s = 0): khi đó đừng đi xuống!"
+      ],
+      "gon": 17,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[] a = robo.doc_bang();\nList<int> p = new List<int> { 0 };\nforeach (int x in a)\n{\n    p.Add(p[p.Count - 1] + x);\n}\nwhile (!robo.den_dich())\n{\n    if (!robo.co_tuong(\"xuong\"))\n    {\n        (int l, int r) = robo.doc_bang();\n        int s = p[r] - p[l - 1];\n        for (int i = 0; i < s; i++)\n        {\n            robo.di_xuong();\n            robo.thu_hoach();\n        }\n        if (s > 0)\n        {\n            robo.di_len(s);\n        }\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu (ngay bên phải): sổ dưa a. Bảng có luống ngay dưới: [l, r].\n\t// Luống đó có a[l] + ... + a[r] cây chín ở trên cùng (đánh số từ 1), bên dưới là dưa non.\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đọc sổ ở bảng đầu (`robo.doc_bang().Day()`) và tính mảng cộng dồn p (n + 1 số, p[0] = 0). Rồi vòng lặp tới cờ: bẫy thì nhảy, còn lại đi sang phải.",
+        "Trong vòng lặp, trước khi đi tiếp: nếu `robo.co_tuong(\"xuong\")` là sai thì em đang đứng trên bảng có luống: đọc [l, r] bằng `.Day()` rồi tính s = p[r] - p[l - 1].",
+        "Lặp s lần: đi xuống 1 ô rồi hái. Xong thì đi lên s ô về hành lang. Có luống không có cây chín nào (s = 0): khi đó đừng đi xuống!"
+      ],
+      "gon": 18,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\tp := []int{0}\n\tfor _, x := range a {\n\t\tp = append(p, p[len(p)-1]+x)\n\t}\n\tfor !robo.den_dich() {\n\t\tif !robo.co_tuong(\"xuong\") {\n\t\t\tlr := robo.doc_bang().Day()\n\t\t\tl, r := lr[0], lr[1]\n\t\t\ts := p[r] - p[l-1]\n\t\t\tfor i := 0; i < s; i++ {\n\t\t\t\trobo.di_xuong()\n\t\t\t\trobo.thu_hoach()\n\t\t\t}\n\t\t\tif s > 0 {\n\t\t\t\trobo.di_len(s)\n\t\t\t}\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

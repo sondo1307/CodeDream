@@ -1,0 +1,357 @@
+{
+  "id": "bs6-1",
+  "thuTu": 2121,
+  "ten": "Bảng đèn số khổng lồ",
+  "khaiNiem": "Cộng, trừ số lớn",
+  "moTa": "Sân vận động có **bảng đèn khổng lồ** để khoe hai số bí mật **a** và **b** (a > b). Robo không biết a, b, chỉ biết: bảng thứ nhất ghi **t = a + b**, bảng thứ hai ghi **h = a - b**.\n\nRobo phải **tô từng chữ số**: hàng trên (ngay sau bảng thứ hai, đi sang phải) là các chữ số của **a**; hàng dưới là các chữ số của **b**, **căn phải** thẳng hàng với a như khi đặt phép tính. Mỗi chữ số có một màu:\n\n| Chữ số | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Màu | do | cam | vang | xanh | lam | tim | hong | nau | den | trang |\n\nVí dụ t = \"100\", h = \"20\" thì a = \"60\", b = \"40\": hàng trên tô hồng, đỏ; hàng dưới tô lam, đỏ.\n\nSố dài tới **30 chữ số**, nên bảng ghi dạng **chuỗi**. Biến số nguyên thường của nhiều ngôn ngữ (C++, C, Java, C#, Go…) chỉ chứa khoảng 19 chữ số: em tự làm phép **cộng, trừ** hai chuỗi số (từ phải sang trái, có nhớ, có mượn) và **chia chuỗi số cho 2**.\n\nLệnh mới (Cọ vẽ): `robo.to_mau(\"do\")` tô ô Robo đang đứng.\n\n**Kiến thức:** cộng, trừ, chia số lớn cho số nhỏ (như bài *Bài toán tổng hiệu với số lớn*).",
+  "mucTieu": {
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "to_mau",
+    "mau_o"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 13
+  },
+  "banDo": [
+    {
+      "o": [
+        "###############################",
+        "#RBB..........................#",
+        "######........................#",
+        "###############################"
+      ],
+      "bang": {
+        "1,2": "96631877431626163701847864",
+        "1,3": "95655848980123758987763158"
+      },
+      "tranh": {
+        "1,4": "trang",
+        "1,5": "hong",
+        "1,6": "cam",
+        "1,7": "lam",
+        "1,8": "xanh",
+        "1,9": "den",
+        "1,10": "hong",
+        "1,11": "xanh",
+        "1,12": "vang",
+        "1,13": "do",
+        "1,14": "tim",
+        "1,15": "den",
+        "1,16": "nau",
+        "1,17": "lam",
+        "1,18": "trang",
+        "1,19": "hong",
+        "1,20": "cam",
+        "1,21": "xanh",
+        "1,22": "lam",
+        "1,23": "lam",
+        "1,24": "den",
+        "1,25": "do",
+        "1,26": "tim",
+        "1,27": "tim",
+        "1,28": "cam",
+        "1,29": "cam",
+        "2,6": "lam",
+        "2,7": "den",
+        "2,8": "den",
+        "2,9": "do",
+        "2,10": "cam",
+        "2,11": "lam",
+        "2,12": "vang",
+        "2,13": "vang",
+        "2,14": "tim",
+        "2,15": "nau",
+        "2,16": "tim",
+        "2,17": "cam",
+        "2,18": "vang",
+        "2,19": "do",
+        "2,20": "vang",
+        "2,21": "xanh",
+        "2,22": "tim",
+        "2,23": "nau",
+        "2,24": "do",
+        "2,25": "lam",
+        "2,26": "vang",
+        "2,27": "xanh",
+        "2,28": "tim",
+        "2,29": "xanh"
+      },
+      "buocToiDa": 102
+    },
+    {
+      "o": [
+        "###################################",
+        "#RBB..............................#",
+        "####..............................#",
+        "###################################"
+      ],
+      "bang": {
+        "1,2": "850303017982548069518108888453",
+        "1,3": "463283904703560776532662245965"
+      },
+      "tranh": {
+        "1,4": "hong",
+        "1,5": "tim",
+        "1,6": "hong",
+        "1,7": "nau",
+        "1,8": "trang",
+        "1,9": "xanh",
+        "1,10": "lam",
+        "1,11": "hong",
+        "1,12": "cam",
+        "1,13": "xanh",
+        "1,14": "lam",
+        "1,15": "xanh",
+        "1,16": "do",
+        "1,17": "tim",
+        "1,18": "lam",
+        "1,19": "lam",
+        "1,20": "vang",
+        "1,21": "xanh",
+        "1,22": "do",
+        "1,23": "vang",
+        "1,24": "tim",
+        "1,25": "xanh",
+        "1,26": "den",
+        "1,27": "tim",
+        "1,28": "tim",
+        "1,29": "hong",
+        "1,30": "nau",
+        "1,31": "vang",
+        "1,32": "do",
+        "1,33": "trang",
+        "2,4": "cam",
+        "2,5": "trang",
+        "2,6": "xanh",
+        "2,7": "tim",
+        "2,8": "do",
+        "2,9": "trang",
+        "2,10": "tim",
+        "2,11": "tim",
+        "2,12": "hong",
+        "2,13": "hong",
+        "2,14": "xanh",
+        "2,15": "trang",
+        "2,16": "lam",
+        "2,17": "trang",
+        "2,18": "xanh",
+        "2,19": "hong",
+        "2,20": "lam",
+        "2,21": "hong",
+        "2,22": "lam",
+        "2,23": "trang",
+        "2,24": "vang",
+        "2,25": "nau",
+        "2,26": "vang",
+        "2,27": "xanh",
+        "2,28": "xanh",
+        "2,29": "vang",
+        "2,30": "cam",
+        "2,31": "vang",
+        "2,32": "lam",
+        "2,33": "lam"
+      },
+      "buocToiDa": 122
+    },
+    {
+      "o": [
+        "###########################",
+        "#RBB......................#",
+        "#####.....................#",
+        "###########################"
+      ],
+      "bang": {
+        "1,2": "7671254741586699174375",
+        "1,3": "6257688482438849290185"
+      },
+      "tranh": {
+        "1,4": "hong",
+        "1,5": "trang",
+        "1,6": "hong",
+        "1,7": "lam",
+        "1,8": "lam",
+        "1,9": "nau",
+        "1,10": "cam",
+        "1,11": "hong",
+        "1,12": "cam",
+        "1,13": "vang",
+        "1,14": "do",
+        "1,15": "cam",
+        "1,16": "vang",
+        "1,17": "nau",
+        "1,18": "nau",
+        "1,19": "lam",
+        "1,20": "vang",
+        "1,21": "xanh",
+        "1,22": "vang",
+        "1,23": "vang",
+        "1,24": "den",
+        "1,25": "do",
+        "2,5": "nau",
+        "2,6": "do",
+        "2,7": "hong",
+        "2,8": "nau",
+        "2,9": "den",
+        "2,10": "xanh",
+        "2,11": "cam",
+        "2,12": "vang",
+        "2,13": "trang",
+        "2,14": "tim",
+        "2,15": "nau",
+        "2,16": "xanh",
+        "2,17": "trang",
+        "2,18": "vang",
+        "2,19": "lam",
+        "2,20": "trang",
+        "2,21": "lam",
+        "2,22": "vang",
+        "2,23": "do",
+        "2,24": "trang",
+        "2,25": "tim"
+      },
+      "buocToiDa": 88
+    },
+    {
+      "o": [
+        "#################################",
+        "#RBB............................#",
+        "#######################.........#",
+        "#################################"
+      ],
+      "bang": {
+        "1,2": "7286553518160236737983640398",
+        "1,3": "7286553518160236737409366370"
+      },
+      "tranh": {
+        "1,4": "nau",
+        "1,5": "vang",
+        "1,6": "den",
+        "1,7": "hong",
+        "1,8": "tim",
+        "1,9": "tim",
+        "1,10": "xanh",
+        "1,11": "tim",
+        "1,12": "cam",
+        "1,13": "den",
+        "1,14": "cam",
+        "1,15": "hong",
+        "1,16": "do",
+        "1,17": "vang",
+        "1,18": "xanh",
+        "1,19": "hong",
+        "1,20": "nau",
+        "1,21": "xanh",
+        "1,22": "nau",
+        "1,23": "hong",
+        "1,24": "trang",
+        "1,25": "hong",
+        "1,26": "tim",
+        "1,27": "do",
+        "1,28": "xanh",
+        "1,29": "xanh",
+        "1,30": "den",
+        "1,31": "lam",
+        "2,23": "vang",
+        "2,24": "den",
+        "2,25": "nau",
+        "2,26": "cam",
+        "2,27": "xanh",
+        "2,28": "nau",
+        "2,29": "do",
+        "2,30": "cam",
+        "2,31": "lam"
+      },
+      "buocToiDa": 76
+    }
+  ],
+  "codeMau": "# Bảng 1: t = a + b, bảng 2: h = a - b (chuỗi chữ số rất dài).\n# Hàng trên tô chữ số của a, hàng dưới tô chữ số của b (căn phải).\nmau = [\"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\"]\nrobo.di_phai()\nt = robo.doc_bang()\nrobo.di_phai()\nh = robo.doc_bang()\n",
+  "goiY": [
+    "a = (t + h) / 2 và b = (t - h) / 2. Cộng hai chuỗi: đi từ chữ số cuối lên đầu, cộng từng cặp với số nhớ; trừ thì có số mượn.",
+    "Chia chuỗi số cho 2: đi từ chữ số đầu, du = du * 10 + chữ số; chữ số thương là du / 2 (chia nguyên), du còn du % 2. Bỏ số 0 thừa ở đầu.",
+    "Tô a: với mỗi chữ số, đi sang phải một ô rồi tô. Ở chữ số cuối của a, đi xuống là tới chữ số cuối của b: tô b từ cuối lên đầu, đi sang trái giữa hai lần tô (bên trái chữ số đầu của b là tường)."
+  ],
+  "loiGiaiMau": "mau = [\"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\"]\nrobo.di_phai()\nt = int(robo.doc_bang())\nrobo.di_phai()\nh = int(robo.doc_bang())\nfor c in str((t + h) // 2):\n    robo.di_phai()\n    robo.to_mau(mau[int(c)])\nrobo.di_xuong()\nfor c in str((t - h) // 2)[::-1]:\n    robo.to_mau(mau[int(c)])\n    if not robo.co_tuong(\"trai\"):\n        robo.di_trai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Bảng 1: t = a + b, bảng 2: h = a - b (chuỗi chữ số rất dài).\n    // Hàng trên tô chữ số của a, hàng dưới tô chữ số của b (căn phải).\n    vector<string> mau = {\"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\"};\n    robo.di_phai();\n    string t = robo.doc_bang();\n    robo.di_phai();\n    string h = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "a = (t + h) / 2 và b = (t - h) / 2. Cộng hai chuỗi: đi từ chữ số cuối lên đầu, cộng từng cặp với số nhớ; trừ thì có số mượn. Chữ số `c` đổi ra số bằng `c - '0'`, số `s` đổi ra chữ số bằng `char('0' + s)`.",
+        "Chia chuỗi số cho 2: đi từ chữ số đầu, `du = du * 10 + chữ số`; chữ số thương là `du / 2`, du còn `du % 2`. Bỏ số 0 thừa ở đầu.",
+        "Tô a: với mỗi chữ số, đi sang phải một ô rồi tô. Ở chữ số cuối của a, đi xuống là tới chữ số cuối của b: tô b từ cuối lên đầu, đi sang trái giữa hai lần tô (bên trái chữ số đầu của b là tường)."
+      ],
+      "gon": 57,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nstring cong(string x, string y) {\n    string kq = \"\";\n    int nho = 0;\n    int i = x.size() - 1;\n    int j = y.size() - 1;\n    while (i >= 0 || j >= 0 || nho > 0) {\n        int s = nho;\n        if (i >= 0) {\n            s += x[i] - '0';\n            i--;\n        }\n        if (j >= 0) {\n            s += y[j] - '0';\n            j--;\n        }\n        kq = char('0' + s % 10) + kq;\n        nho = s / 10;\n    }\n    return kq;\n}\n\nstring tru(string x, string y) {\n    string kq = \"\";\n    int muon = 0;\n    int j = y.size() - 1;\n    for (int i = x.size() - 1; i >= 0; i--) {\n        int s = x[i] - '0' - muon;\n        if (j >= 0) {\n            s -= y[j] - '0';\n            j--;\n        }\n        muon = 0;\n        if (s < 0) {\n            s += 10;\n            muon = 1;\n        }\n        kq = char('0' + s) + kq;\n    }\n    return kq;\n}\n\nstring chia2(string x) {\n    string kq = \"\";\n    int du = 0;\n    for (char c : x) {\n        du = du * 10 + (c - '0');\n        if (kq != \"\" || du / 2 > 0) {\n            kq += char('0' + du / 2);\n        }\n        du %= 2;\n    }\n    if (kq == \"\") {\n        kq = \"0\";\n    }\n    return kq;\n}\n\nint main() {\n    vector<string> mau = {\"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\"};\n    robo.di_phai();\n    string t = robo.doc_bang();\n    robo.di_phai();\n    string h = robo.doc_bang();\n    string a = chia2(cong(t, h));\n    string b = chia2(tru(t, h));\n    for (char c : a) {\n        robo.di_phai();\n        robo.to_mau(mau[c - '0']);\n    }\n    robo.di_xuong();\n    for (int i = b.size() - 1; i >= 0; i--) {\n        robo.to_mau(mau[b[i] - '0']);\n        if (!robo.co_tuong(\"trai\")) {\n            robo.di_trai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: t = a + b, bảng 2: h = a - b (chuỗi chữ số rất dài).\n    // Hàng trên tô chữ số của a, hàng dưới tô chữ số của b (căn phải).\n    char *mau[] = {\"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\"};\n    robo.di_phai();\n    char *t = robo.doc_chu();\n    robo.di_phai();\n    char *h = robo.doc_chu();\n    return 0;\n}\n",
+      "goiY": [
+        "a = (t + h) / 2 và b = (t - h) / 2. Viết hàm cộng hai chuỗi: đi từ chữ số cuối lên đầu, cộng từng cặp (`x[i] - '0'`) với số nhớ; hàm trừ thì có số mượn. Kết quả ghi vào một mảng `char` và nhớ thêm `0` ở cuối chuỗi.",
+        "Chia chuỗi số cho 2: đi từ chữ số đầu, `du = du * 10 + chữ số`; chữ số thương là `du / 2`, du còn `du % 2`. Bỏ số 0 thừa ở đầu.",
+        "Tô a: với mỗi chữ số, đi sang phải một ô rồi tô `mau[a[i] - '0']`. Ở chữ số cuối của a, đi xuống là tới chữ số cuối của b: tô b từ cuối lên đầu, đi sang trái giữa hai lần tô (bên trái chữ số đầu của b là tường)."
+      ],
+      "gon": 65,
+      "loiGiaiMau": "#include <stdio.h>\n\n// kq = x + y\nvoid cong(char *x, char *y, char *kq) {\n    int i = strlen(x) - 1;\n    int j = strlen(y) - 1;\n    int k = 0;\n    int nho = 0;\n    char tam[100];\n    while (i >= 0 || j >= 0 || nho > 0) {\n        int s = nho;\n        if (i >= 0) {\n            s += x[i] - '0';\n            i--;\n        }\n        if (j >= 0) {\n            s += y[j] - '0';\n            j--;\n        }\n        tam[k] = '0' + s % 10;\n        k++;\n        nho = s / 10;\n    }\n    for (int q = 0; q < k; q++) {\n        kq[q] = tam[k - 1 - q];\n    }\n    kq[k] = 0;\n}\n\n// kq = x - y (x >= y), có thể còn số 0 ở đầu\nvoid tru(char *x, char *y, char *kq) {\n    int n = strlen(x);\n    int lech = n - strlen(y);\n    int muon = 0;\n    for (int i = n - 1; i >= 0; i--) {\n        int s = x[i] - '0' - muon;\n        if (i >= lech) {\n            s -= y[i - lech] - '0';\n        }\n        muon = 0;\n        if (s < 0) {\n            s += 10;\n            muon = 1;\n        }\n        kq[i] = '0' + s;\n    }\n    kq[n] = 0;\n}\n\n// kq = x / 2, bỏ số 0 ở đầu\nvoid chia2(char *x, char *kq) {\n    int du = 0;\n    int k = 0;\n    for (int i = 0; i < strlen(x); i++) {\n        du = du * 10 + x[i] - '0';\n        if (k > 0 || du / 2 > 0) {\n            kq[k] = '0' + du / 2;\n            k++;\n        }\n        du %= 2;\n    }\n    if (k == 0) {\n        kq[k] = '0';\n        k++;\n    }\n    kq[k] = 0;\n}\n\nint main(void) {\n    char *mau[] = {\"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\"};\n    robo.di_phai();\n    char *t = robo.doc_chu();\n    robo.di_phai();\n    char *h = robo.doc_chu();\n    char x[100], a[100], b[100];\n    cong(t, h, x);\n    chia2(x, a);\n    tru(t, h, x);\n    chia2(x, b);\n    for (int i = 0; i < strlen(a); i++) {\n        robo.di_phai();\n        robo.to_mau(mau[a[i] - '0']);\n    }\n    robo.di_xuong();\n    for (int i = strlen(b) - 1; i >= 0; i--) {\n        robo.to_mau(mau[b[i] - '0']);\n        if (!robo.co_tuong(\"trai\")) {\n            robo.di_trai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.math.BigInteger;\nimport java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: t = a + b, bảng 2: h = a - b (chuỗi chữ số rất dài).\n        // Hàng trên tô chữ số của a, hàng dưới tô chữ số của b (căn phải).\n        String[] mau = {\"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\"};\n        robo.di_phai();\n        String t = robo.doc_bang();\n        robo.di_phai();\n        String h = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "a = (t + h) / 2 và b = (t - h) / 2. Cộng hai chuỗi: đi từ chữ số cuối lên đầu, cộng từng cặp với số nhớ; trừ thì có số mượn. Java có sẵn `BigInteger` (đã có dòng import) làm hộ việc này: `new BigInteger(s)`, `.add`, `.subtract`, `.divide`, `.toString()`.",
+        "Chia chuỗi số cho 2: đi từ chữ số đầu, du = du * 10 + chữ số; chữ số thương là du / 2 (chia nguyên), du còn du % 2. Bỏ số 0 thừa ở đầu.",
+        "Tô a: với mỗi chữ số `c`, đi sang phải một ô rồi tô màu `mau[c - '0']`. Ở chữ số cuối của a, đi xuống là tới chữ số cuối của b: tô b từ cuối lên đầu, đi sang trái giữa hai lần tô (bên trái chữ số đầu của b là tường)."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "import java.math.BigInteger;\nimport java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        String[] mau = {\"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\"};\n        robo.di_phai();\n        String st = robo.doc_bang();\n        BigInteger t = new BigInteger(st);\n        robo.di_phai();\n        String sh = robo.doc_bang();\n        BigInteger h = new BigInteger(sh);\n        BigInteger hai = BigInteger.valueOf(2);\n        for (char c : t.add(h).divide(hai).toString().toCharArray()) {\n            robo.di_phai();\n            robo.to_mau(mau[c - '0']);\n        }\n        robo.di_xuong();\n        String b = t.subtract(h).divide(hai).toString();\n        for (char c : new StringBuilder(b).reverse().toString().toCharArray()) {\n            robo.to_mau(mau[c - '0']);\n            if (!robo.co_tuong(\"trai\")) {\n                robo.di_trai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: t = a + b, bảng 2: h = a - b (chuỗi chữ số rất dài).\n// Hàng trên tô chữ số của a, hàng dưới tô chữ số của b (căn phải).\nlet mau = [\"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\"];\nrobo.di_phai();\nlet t = robo.doc_bang();\nrobo.di_phai();\nlet h = robo.doc_bang();\n",
+      "moTa": "Sân vận động có **bảng đèn khổng lồ** để khoe hai số bí mật **a** và **b** (a > b). Robo không biết a, b, chỉ biết: bảng thứ nhất ghi **t = a + b**, bảng thứ hai ghi **h = a - b**.\n\nRobo phải **tô từng chữ số**: hàng trên (ngay sau bảng thứ hai, đi sang phải) là các chữ số của **a**; hàng dưới là các chữ số của **b**, **căn phải** thẳng hàng với a như khi đặt phép tính. Mỗi chữ số có một màu:\n\n| Chữ số | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Màu | do | cam | vang | xanh | lam | tim | hong | nau | den | trang |\n\nVí dụ t = \"100\", h = \"20\" thì a = \"60\", b = \"40\": hàng trên tô hồng, đỏ; hàng dưới tô lam, đỏ.\n\nSố dài tới **30 chữ số**, nên bảng ghi dạng **chuỗi**. Số thường (`Number`) của JavaScript chỉ giữ đúng khoảng 15 chữ số: em dùng **`BigInt`** (`BigInt(\"123\")` đổi chuỗi thành số nguyên lớn), hoặc tự làm phép **cộng, trừ** hai chuỗi số (từ phải sang trái, có nhớ, có mượn) và **chia chuỗi số cho 2**.\n\nLệnh mới (Cọ vẽ): `robo.to_mau(\"do\")` tô ô Robo đang đứng.\n\n**Kiến thức:** cộng, trừ, chia số lớn cho số nhỏ (như bài *Bài toán tổng hiệu với số lớn*).",
+      "goiY": [
+        "a = (t + h) / 2 và b = (t - h) / 2. Đổi hai chuỗi thành `BigInt(...)` thì cộng, trừ, chia như số thường (số 2 viết là `2n`, chia `BigInt` tự bỏ phần lẻ). Không dùng `BigInt` thì tự cộng hai chuỗi: đi từ chữ số cuối lên đầu, cộng từng cặp với số nhớ; trừ thì có số mượn.",
+        "Tự chia chuỗi số cho 2: đi từ chữ số đầu, du = du * 10 + chữ số; chữ số thương là `Math.floor(du / 2)`, du còn du % 2. Bỏ số 0 thừa ở đầu.",
+        "Tô a: với mỗi chữ số, đi sang phải một ô rồi tô. Ở chữ số cuối của a, đi xuống là tới chữ số cuối của b: tô b từ cuối lên đầu, đi sang trái giữa hai lần tô (bên trái chữ số đầu của b là tường)."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "let mau = [\"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\"];\nrobo.di_phai();\nlet t = BigInt(robo.doc_bang());\nrobo.di_phai();\nlet h = BigInt(robo.doc_bang());\nfor (const c of String((t + h) / 2n)) {\n  robo.di_phai();\n  robo.to_mau(mau[Number(c)]);\n}\nrobo.di_xuong();\nfor (const c of String((t - h) / 2n).split(\"\").reverse()) {\n  robo.to_mau(mau[Number(c)]);\n  if (!robo.co_tuong(\"trai\")) {\n    robo.di_trai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "using System.Numerics;\n\nvar robo = new Robo();\n\n// Bảng 1: t = a + b, bảng 2: h = a - b (chuỗi chữ số rất dài).\n// Hàng trên tô chữ số của a, hàng dưới tô chữ số của b (căn phải).\nstring[] mau = { \"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\" };\nrobo.di_phai();\nstring t = robo.doc_bang();\nrobo.di_phai();\nstring h = robo.doc_bang();\n",
+      "goiY": [
+        "a = (t + h) / 2 và b = (t - h) / 2. Cộng hai chuỗi: đi từ chữ số cuối lên đầu, cộng từng cặp với số nhớ; trừ thì có số mượn. (C# có sẵn kiểu số không giới hạn `System.Numerics.BigInteger`, đọc chuỗi bằng `BigInteger.Parse(...)`, cũng dùng được.)",
+        "Chia chuỗi số cho 2: đi từ chữ số đầu, du = du * 10 + chữ số; chữ số thương là du / 2 (chia nguyên), du còn du % 2. Bỏ số 0 thừa ở đầu.",
+        "Tô a: với mỗi chữ số, đi sang phải một ô rồi tô (chữ số `char c` có giá trị `c - '0'`). Ở chữ số cuối của a, đi xuống là tới chữ số cuối của b: tô b từ cuối lên đầu, đi sang trái giữa hai lần tô (bên trái chữ số đầu của b là tường)."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "using System.Numerics;\n\nvar robo = new Robo();\n\nstring[] mau = { \"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\" };\nrobo.di_phai();\nBigInteger t = BigInteger.Parse(robo.doc_bang());\nrobo.di_phai();\nBigInteger h = BigInteger.Parse(robo.doc_bang());\nforeach (char c in ((t + h) / 2).ToString())\n{\n    robo.di_phai();\n    robo.to_mau(mau[c - '0']);\n}\nrobo.di_xuong();\nforeach (char c in ((t - h) / 2).ToString().Reverse())\n{\n    robo.to_mau(mau[c - '0']);\n    if (!robo.co_tuong(\"trai\"))\n    {\n        robo.di_trai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: t = a + b, bảng 2: h = a - b (chuỗi chữ số rất dài).\n\t// Hàng trên tô chữ số của a, hàng dưới tô chữ số của b (căn phải).\n\tmau := []string{\"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\"}\n\trobo.di_phai()\n\tt := robo.doc_bang().Chu()\n\trobo.di_phai()\n\th := robo.doc_bang().Chu()\n\t_, _, _ = mau, t, h // Go báo lỗi nếu biến chưa dùng: dùng rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "a = (t + h) / 2 và b = (t - h) / 2. Cộng hai chuỗi: đi từ chữ số cuối lên đầu, cộng từng cặp với số nhớ; trừ thì có số mượn. Chữ số thứ i của chuỗi x là `int(x[i] - '0')`.",
+        "Chia chuỗi số cho 2: đi từ chữ số đầu, `du = du*10 + chữ số`; chữ số thương là `du / 2`, du còn `du % 2`. Bỏ số 0 thừa ở đầu.",
+        "Tô a: với mỗi chữ số, đi sang phải một ô rồi tô. Ở chữ số cuối của a, đi xuống là tới chữ số cuối của b: tô b từ cuối lên đầu, đi sang trái giữa hai lần tô (bên trái chữ số đầu của b là tường)."
+      ],
+      "gon": 51,
+      "loiGiaiMau": "package main\n\nfunc cong(x string, y string) string {\n\tkq := \"\"\n\tnho := 0\n\tfor i, j := len(x)-1, len(y)-1; i >= 0 || j >= 0 || nho > 0; i, j = i-1, j-1 {\n\t\ts := nho\n\t\tif i >= 0 {\n\t\t\ts += int(x[i] - '0')\n\t\t}\n\t\tif j >= 0 {\n\t\t\ts += int(y[j] - '0')\n\t\t}\n\t\tkq = string(rune('0'+s%10)) + kq\n\t\tnho = s / 10\n\t}\n\treturn kq\n}\n\nfunc tru(x string, y string) string {\n\tkq := \"\"\n\tmuon := 0\n\tfor i, j := len(x)-1, len(y)-1; i >= 0; i, j = i-1, j-1 {\n\t\ts := int(x[i]-'0') - muon\n\t\tif j >= 0 {\n\t\t\ts -= int(y[j] - '0')\n\t\t}\n\t\tmuon = 0\n\t\tif s < 0 {\n\t\t\ts += 10\n\t\t\tmuon = 1\n\t\t}\n\t\tkq = string(rune('0'+s)) + kq\n\t}\n\treturn kq\n}\n\nfunc chia2(x string) string {\n\tkq := \"\"\n\tdu := 0\n\tfor i := 0; i < len(x); i++ {\n\t\tdu = du*10 + int(x[i]-'0')\n\t\tif du/2 > 0 || kq != \"\" {\n\t\t\tkq += string(rune('0' + du/2))\n\t\t}\n\t\tdu %= 2\n\t}\n\tif kq == \"\" {\n\t\tkq = \"0\"\n\t}\n\treturn kq\n}\n\nfunc main() {\n\tmau := []string{\"do\", \"cam\", \"vang\", \"xanh\", \"lam\", \"tim\", \"hong\", \"nau\", \"den\", \"trang\"}\n\trobo.di_phai()\n\tt := robo.doc_bang().Chu()\n\trobo.di_phai()\n\th := robo.doc_bang().Chu()\n\ta := chia2(cong(t, h))\n\tb := chia2(tru(t, h))\n\tfor i := 0; i < len(a); i++ {\n\t\trobo.di_phai()\n\t\trobo.to_mau(mau[a[i]-'0'])\n\t}\n\trobo.di_xuong()\n\tfor i := len(b) - 1; i >= 0; i-- {\n\t\trobo.to_mau(mau[b[i]-'0'])\n\t\tif !robo.co_tuong(\"trai\") {\n\t\t\trobo.di_trai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

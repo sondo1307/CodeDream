@@ -1,0 +1,197 @@
+{
+  "id": "b2-5",
+  "thuTu": 20,
+  "ten": "Pháo đài tam giác",
+  "khaiNiem": "Tổng hợp rẽ nhánh",
+  "moTa": "Thử thách cuối chương! Ba bảng trước Pháo đài ghi ba số `a`, `b`, `c`. Nếu đó là ba cạnh một tam giác thì mở cổng bằng mã loại tam giác: **1** là đều, **2** là cân, **3** là tam giác khác, rồi đi thẳng tới cờ.\n\nNếu ba số không tạo thành tam giác, cổng bị kẹt (không mã nào mở được): Robo phải xuống đường hầm dưới, nhảy qua bẫy và vòng lên cờ. Còn khi là tam giác thì đường hầm dưới bị tường chắn ngang, chỉ đi qua cổng được thôi.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if"
+  ],
+  "sao": {
+    "gon": 18
+  },
+  "banDo": [
+    {
+      "o": [
+        "#############",
+        "#RBBBD.....C#",
+        "####.######.#",
+        "####..^..#..#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 3,
+        "1,3": 4,
+        "1,4": 5
+      },
+      "maCua": 3,
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBBD.....C#",
+        "####.######.#",
+        "####..^.....#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 4,
+        "1,3": 9,
+        "1,4": 4
+      },
+      "maCua": "kẹt",
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBBD.....C#",
+        "####.######.#",
+        "####..^..#..#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 6,
+        "1,3": 6,
+        "1,4": 6
+      },
+      "maCua": 1,
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBBD.....C#",
+        "####.######.#",
+        "####..^..#..#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 5,
+        "1,3": 8,
+        "1,4": 5
+      },
+      "maCua": 2,
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBBD.....C#",
+        "####.######.#",
+        "####..^.....#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 4,
+        "1,3": 1,
+        "1,4": 3
+      },
+      "maCua": "kẹt",
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBBD.....C#",
+        "####.######.#",
+        "####..^..#..#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 7,
+        "1,3": 7,
+        "1,4": 3
+      },
+      "maCua": 2,
+      "buocToiDa": 11
+    }
+  ],
+  "codeMau": "# Ba số là ba cạnh tam giác khi tổng hai cạnh bất kỳ lớn hơn cạnh còn lại.\n# Có thể đặt if bên trong if (lùi vào thêm 4 dấu cách).\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Đọc đủ ba bảng trước đã. Kiểm tra \"không phải tam giác\" trước: chỉ cần một cặp cạnh có tổng nhỏ hơn hoặc bằng cạnh còn lại, nối bằng `or`.",
+    "Đường hầm dưới: xuống 2, sang phải 1, `robo.nhay(\"phai\")` qua bẫy, sang phải 4, lên 2. Bộ ba 1, 2, 3 không phải tam giác vì 1 + 2 = 3.",
+    "Trong nhánh `else:` (là tam giác), đặt thêm `if a == b and b == c:` / `elif a == b or b == c or a == c:` / `else:` để chọn mã 1, 2, 3; mở cổng xong thì `robo.di_phai(7)`."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\nrobo.di_phai()\nb = robo.doc_bang()\nrobo.di_phai()\nc = robo.doc_bang()\nif a + b <= c or a + c <= b or b + c <= a:\n    robo.di_xuong(2)\n    robo.di_phai()\n    robo.nhay(\"phai\")\n    robo.di_phai(4)\n    robo.di_len(2)\nelse:\n    if a == b and b == c:\n        robo.mo_cua(1)\n    elif a == b or b == c or a == c:\n        robo.mo_cua(2)\n    else:\n        robo.mo_cua(3)\n    robo.di_phai(7)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Ba số là ba cạnh tam giác khi tổng hai cạnh bất kỳ lớn hơn cạnh còn lại.\n    // Có thể đặt if bên trong if (trong ngoặc nhọn của if ngoài).\n    robo.di_phai();\n    int a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc đủ ba bảng trước đã. Kiểm tra \"không phải tam giác\" trước: chỉ cần một cặp cạnh có tổng nhỏ hơn hoặc bằng cạnh còn lại, nối bằng `||`.",
+        "Đường hầm dưới: xuống 2, sang phải 1, `robo.nhay(\"phai\");` qua bẫy, sang phải 4, lên 2. Bộ ba 1, 2, 3 không phải tam giác vì 1 + 2 = 3.",
+        "Trong nhánh `else` (là tam giác), đặt thêm `if (a == b && b == c)` / `else if (a == b || b == c || a == c)` / `else` để chọn mã 1, 2, 3; mở cổng xong thì `robo.di_phai(7);`."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_phai();\n    int c = robo.doc_bang();\n    if (a + b <= c || a + c <= b || b + c <= a) {\n        robo.di_xuong(2);\n        robo.di_phai();\n        robo.nhay(\"phai\");\n        robo.di_phai(4);\n        robo.di_len(2);\n    } else {\n        if (a == b && b == c) {\n            robo.mo_cua(1);\n        } else if (a == b || b == c || a == c) {\n            robo.mo_cua(2);\n        } else {\n            robo.mo_cua(3);\n        }\n        robo.di_phai(7);\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Ba số là ba cạnh tam giác khi tổng hai cạnh bất kỳ lớn hơn cạnh còn lại.\n    // Có thể đặt if bên trong if (trong ngoặc nhọn của if ngoài).\n    robo.di_phai();\n    int a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc đủ ba bảng trước đã. Kiểm tra \"không phải tam giác\" trước: chỉ cần một cặp cạnh có tổng nhỏ hơn hoặc bằng cạnh còn lại, nối bằng `||`.",
+        "Đường hầm dưới: xuống 2, sang phải 1, `robo.nhay(\"phai\");` qua bẫy, sang phải 4, lên 2. Bộ ba 1, 2, 3 không phải tam giác vì 1 + 2 = 3.",
+        "Trong nhánh `else` (là tam giác), đặt thêm `if (a == b && b == c)` / `else if (a == b || b == c || a == c)` / `else` để chọn mã 1, 2, 3; mở cổng xong thì `robo.di_phai(7);`."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_phai();\n    int c = robo.doc_bang();\n    if (a + b <= c || a + c <= b || b + c <= a) {\n        robo.di_xuong(2);\n        robo.di_phai();\n        robo.nhay(\"phai\");\n        robo.di_phai(4);\n        robo.di_len(2);\n    } else {\n        if (a == b && b == c) {\n            robo.mo_cua(1);\n        } else if (a == b || b == c || a == c) {\n            robo.mo_cua(2);\n        } else {\n            robo.mo_cua(3);\n        }\n        robo.di_phai(7);\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Ba số là ba cạnh tam giác khi tổng hai cạnh bất kỳ lớn hơn cạnh còn lại.\n        // Có thể đặt if bên trong if (trong ngoặc nhọn của if ngoài).\n        robo.di_phai();\n        int a = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đọc đủ ba bảng trước đã. Kiểm tra \"không phải tam giác\" trước: chỉ cần một cặp cạnh có tổng nhỏ hơn hoặc bằng cạnh còn lại, nối bằng `||`.",
+        "Đường hầm dưới: xuống 2, sang phải 1, `robo.nhay(\"phai\");` qua bẫy, sang phải 4, lên 2. Bộ ba 1, 2, 3 không phải tam giác vì 1 + 2 = 3.",
+        "Trong nhánh `else` (là tam giác), đặt thêm `if (a == b && b == c)` / `else if (a == b || b == c || a == c)` / `else` để chọn mã 1, 2, 3; mở cổng xong thì `robo.di_phai(7);`."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int a = robo.doc_bang();\n        robo.di_phai();\n        int b = robo.doc_bang();\n        robo.di_phai();\n        int c = robo.doc_bang();\n        if (a + b <= c || a + c <= b || b + c <= a) {\n            robo.di_xuong(2);\n            robo.di_phai();\n            robo.nhay(\"phai\");\n            robo.di_phai(4);\n            robo.di_len(2);\n        } else {\n            if (a == b && b == c) {\n                robo.mo_cua(1);\n            } else if (a == b || b == c || a == c) {\n                robo.mo_cua(2);\n            } else {\n                robo.mo_cua(3);\n            }\n            robo.di_phai(7);\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Ba số là ba cạnh tam giác khi tổng hai cạnh bất kỳ lớn hơn cạnh còn lại.\n// Có thể đặt if bên trong if (trong ngoặc nhọn { } của if ngoài).\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc đủ ba bảng trước đã. Kiểm tra \"không phải tam giác\" trước: chỉ cần một cặp cạnh có tổng nhỏ hơn hoặc bằng cạnh còn lại, nối bằng `||`.",
+        "Đường hầm dưới: xuống 2, sang phải 1, `robo.nhay(\"phai\");` qua bẫy, sang phải 4, lên 2. Bộ ba 1, 2, 3 không phải tam giác vì 1 + 2 = 3.",
+        "Trong nhánh `else` (là tam giác), đặt thêm `if (a == b && b == c)` / `else if (a == b || b == c || a == c)` / `else` để chọn mã 1, 2, 3; mở cổng xong thì `robo.di_phai(7);`."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nrobo.di_phai();\nlet b = robo.doc_bang();\nrobo.di_phai();\nlet c = robo.doc_bang();\nif (a + b <= c || a + c <= b || b + c <= a) {\n  robo.di_xuong(2);\n  robo.di_phai();\n  robo.nhay(\"phai\");\n  robo.di_phai(4);\n  robo.di_len(2);\n} else {\n  if (a == b && b == c) {\n    robo.mo_cua(1);\n  } else if (a == b || b == c || a == c) {\n    robo.mo_cua(2);\n  } else {\n    robo.mo_cua(3);\n  }\n  robo.di_phai(7);\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Ba số là ba cạnh tam giác khi tổng hai cạnh bất kỳ lớn hơn cạnh còn lại.\n// Có thể đặt if bên trong if (trong ngoặc nhọn của if ngoài).\nrobo.di_phai();\nint a = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc đủ ba bảng trước đã. Kiểm tra \"không phải tam giác\" trước: chỉ cần một cặp cạnh có tổng nhỏ hơn hoặc bằng cạnh còn lại, nối bằng `||`.",
+        "Đường hầm dưới: xuống 2, sang phải 1, `robo.nhay(\"phai\");` qua bẫy, sang phải 4, lên 2. Bộ ba 1, 2, 3 không phải tam giác vì 1 + 2 = 3.",
+        "Trong nhánh `else` (là tam giác), đặt thêm `if (a == b && b == c)` / `else if (a == b || b == c || a == c)` / `else` để chọn mã 1, 2, 3; mở cổng xong thì `robo.di_phai(7);`."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint a = robo.doc_bang();\nrobo.di_phai();\nint b = robo.doc_bang();\nrobo.di_phai();\nint c = robo.doc_bang();\nif (a + b <= c || a + c <= b || b + c <= a)\n{\n    robo.di_xuong(2);\n    robo.di_phai();\n    robo.nhay(\"phai\");\n    robo.di_phai(4);\n    robo.di_len(2);\n}\nelse\n{\n    if (a == b && b == c)\n    {\n        robo.mo_cua(1);\n    }\n    else if (a == b || b == c || a == c)\n    {\n        robo.mo_cua(2);\n    }\n    else\n    {\n        robo.mo_cua(3);\n    }\n    robo.di_phai(7);\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Ba số là ba cạnh tam giác khi tổng hai cạnh bất kỳ lớn hơn cạnh còn lại.\n\t// Có thể đặt if bên trong if (viết trong ngoặc nhọn của if ngoài).\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đọc đủ ba bảng trước đã. Kiểm tra \"không phải tam giác\" trước: chỉ cần một cặp cạnh có tổng nhỏ hơn hoặc bằng cạnh còn lại, nối bằng `||` (hoặc).",
+        "Đường hầm dưới: xuống 2, sang phải 1, `robo.nhay(\"phai\")` qua bẫy, sang phải 4, lên 2. Bộ ba 1, 2, 3 không phải tam giác vì 1 + 2 = 3.",
+        "Trong nhánh `else` (là tam giác), đặt thêm `if a == b && b == c {` / `} else if a == b || b == c || a == c {` / `} else {` để chọn mã 1, 2, 3; mở cổng xong thì `robo.di_phai(7)`."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\trobo.di_phai()\n\tb := robo.doc_bang().So()\n\trobo.di_phai()\n\tc := robo.doc_bang().So()\n\tif a+b <= c || a+c <= b || b+c <= a {\n\t\trobo.di_xuong(2)\n\t\trobo.di_phai()\n\t\trobo.nhay(\"phai\")\n\t\trobo.di_phai(4)\n\t\trobo.di_len(2)\n\t} else {\n\t\tif a == b && b == c {\n\t\t\trobo.mo_cua(1)\n\t\t} else if a == b || b == c || a == c {\n\t\t\trobo.mo_cua(2)\n\t\t} else {\n\t\t\trobo.mo_cua(3)\n\t\t}\n\t\trobo.di_phai(7)\n\t}\n}\n"
+    }
+  }
+}

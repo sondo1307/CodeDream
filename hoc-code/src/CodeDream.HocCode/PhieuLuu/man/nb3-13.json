@@ -1,0 +1,217 @@
+{
+  "id": "nb3-13",
+  "thuTu": 1073,
+  "ten": "Hang rồng ngủ",
+  "khaiNiem": "Tổng hợp vòng lặp",
+  "moTa": "Thử thách cuối chương! Con rồng đang ngủ say trong hang, quanh nó là cả kho đá quý. Robo phải qua hai cửa và nhặt hết đá mà không giẫm bẫy.\n\n- **Cửa 1:** bảng đầu ghi **n**, n bảng sau ghi n số nguyên. Mã là **độ dài đoạn liên tiếp dài nhất chỉ gồm số dương**. Ví dụ 3, 5, −2, 4, 1, 7, 0, 2: đoạn 4, 1, 7 dài 3 là dài nhất, mã là 3.\n- **Cửa 2:** bảng sau cửa 1 ghi **m**. Mã là **số chữ số 0 ở tận cùng của m!** (m giai thừa). Mỗi chữ số 0 tận cùng do một cặp 2 × 5 tạo ra, mà thừa số 5 hiếm hơn, nên chỉ cần đếm có bao nhiêu thừa số 5: lấy m chia lấy nguyên cho 5, cộng kết quả vào đáp án, rồi lặp lại với kết quả mới tới khi bằng 0. Ví dụ m = 30: 30 → 6 → 1 → 0, mã là 6 + 1 = 7.\n\nSau cửa 2 là hang rồng: bẫy và đá quý mỗi lần một chỗ.\n\n**Kiến thức:** vòng lặp đọc dãy và đếm đoạn liên tiếp (như các bài Dãy số), vòng lặp `while` với phép chia, vòng lặp với cảm biến.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 26
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########################",
+        "#RBBBBBBBBBDBD.*^.*..^*.C#",
+        "##########################"
+      ],
+      "bang": {
+        "1,2": 8,
+        "1,3": 3,
+        "1,4": 5,
+        "1,5": -2,
+        "1,6": 4,
+        "1,7": 1,
+        "1,8": 7,
+        "1,9": 0,
+        "1,10": 2,
+        "1,12": 30
+      },
+      "maCua": {
+        "1,11": 3,
+        "1,13": 7
+      },
+      "buocToiDa": 28
+    },
+    {
+      "o": [
+        "########################",
+        "#RBBBBBBBDBD*^*.^.**.*C#",
+        "########################"
+      ],
+      "bang": {
+        "1,2": 6,
+        "1,3": 1,
+        "1,4": 2,
+        "1,5": 3,
+        "1,6": 4,
+        "1,7": -5,
+        "1,8": 6,
+        "1,10": 100
+      },
+      "maCua": {
+        "1,9": 4,
+        "1,11": 24
+      },
+      "buocToiDa": 28
+    },
+    {
+      "o": [
+        "####################",
+        "#RBBBBBBBDBD..^..*C#",
+        "####################"
+      ],
+      "bang": {
+        "1,2": 6,
+        "1,3": -1,
+        "1,4": 8,
+        "1,5": -3,
+        "1,6": 9,
+        "1,7": 9,
+        "1,8": -4,
+        "1,10": 57
+      },
+      "maCua": {
+        "1,9": 2,
+        "1,11": 13
+      },
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "#############################",
+        "#RBBBBBBBBBBBDBD*.*^*^*.^.*C#",
+        "#############################"
+      ],
+      "bang": {
+        "1,2": 10,
+        "1,3": 0,
+        "1,4": 6,
+        "1,5": 2,
+        "1,6": 0,
+        "1,7": 5,
+        "1,8": 5,
+        "1,9": 5,
+        "1,10": 5,
+        "1,11": -1,
+        "1,12": 3,
+        "1,14": 125
+      },
+      "maCua": {
+        "1,13": 4,
+        "1,15": 31
+      },
+      "buocToiDa": 33
+    },
+    {
+      "o": [
+        "###############",
+        "#RBBBBDBD.^.*C#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": 3,
+        "1,3": 7,
+        "1,4": 7,
+        "1,5": 7,
+        "1,7": 9
+      },
+      "maCua": {
+        "1,6": 3,
+        "1,8": 1
+      },
+      "buocToiDa": 15
+    }
+  ],
+  "codeMau": "# Cửa 1: độ dài đoạn liên tiếp dài nhất toàn số dương.\n# Cửa 2: số chữ số 0 tận cùng của m! (đếm thừa số 5).\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Đoạn dương dài nhất: dùng hai biến, một biến là độ dài đoạn dương đang đi, một biến là độ dài dài nhất. Gặp số dương thì đoạn đang đi dài thêm 1 (và so với dài nhất), gặp số không dương thì đoạn đang đi về 0.",
+    "Không tính m! (quá lớn!). Chừng nào m còn lớn hơn 0: chia lấy nguyên m cho 5, cộng m mới vào đáp án.",
+    "Hang rồng: chừng nào chưa tới cờ, phía phải có bẫy thì nhảy, không thì đi 1 ô; sau mỗi lần di chuyển, có đá quý dưới chân thì nhặt."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\ndai = 0\ntot = 0\nfor i in range(n):\n    robo.di_phai()\n    x = robo.doc_bang()\n    if x > 0:\n        dai = dai + 1\n        if dai > tot:\n            tot = dai\n    else:\n        dai = 0\nrobo.mo_cua(tot)\nrobo.di_phai(2)\nm = robo.doc_bang()\nz = 0\nwhile m > 0:\n    m = m // 5\n    z = z + m\nrobo.mo_cua(z)\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    else:\n        robo.di_phai()\n    if robo.thay_da_quy():\n        robo.nhat()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Cửa 1: độ dài đoạn liên tiếp dài nhất toàn số dương.\n    // Cửa 2: số chữ số 0 tận cùng của m! (đếm thừa số 5).\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đoạn dương dài nhất: dùng hai biến, một biến là độ dài đoạn dương đang đi, một biến là độ dài dài nhất. Gặp số dương thì đoạn đang đi dài thêm 1 (và so với dài nhất), gặp số không dương thì đoạn đang đi về 0.",
+        "Không tính m! (quá lớn!). Chừng nào m còn lớn hơn 0: chia lấy nguyên m cho 5, cộng m mới vào đáp án.",
+        "Hang rồng: chừng nào chưa tới cờ, phía phải có bẫy thì nhảy, không thì đi 1 ô; sau mỗi lần di chuyển, có đá quý dưới chân thì nhặt."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int dai = 0;\n    int tot = 0;\n    for (int i = 0; i < n; i++) {\n        robo.di_phai();\n        int x = robo.doc_bang();\n        if (x > 0) {\n            dai = dai + 1;\n            if (dai > tot) {\n                tot = dai;\n            }\n        } else {\n            dai = 0;\n        }\n    }\n    robo.mo_cua(tot);\n    robo.di_phai(2);\n    int m = robo.doc_bang();\n    int z = 0;\n    while (m > 0) {\n        m = m / 5;\n        z = z + m;\n    }\n    robo.mo_cua(z);\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Cửa 1: độ dài đoạn liên tiếp dài nhất toàn số dương.\n    // Cửa 2: số chữ số 0 tận cùng của m! (đếm thừa số 5).\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đoạn dương dài nhất: dùng hai biến, một biến là độ dài đoạn dương đang đi, một biến là độ dài dài nhất. Gặp số dương thì đoạn đang đi dài thêm 1 (và so với dài nhất), gặp số không dương thì đoạn đang đi về 0.",
+        "Không tính m! (quá lớn, `int` không chứa nổi!). Chừng nào m còn lớn hơn 0: `m = m / 5;` rồi cộng m mới vào đáp án.",
+        "Hang rồng: chừng nào chưa tới cờ, phía phải có bẫy thì nhảy, không thì đi 1 ô; sau mỗi lần di chuyển, có đá quý dưới chân thì nhặt."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int dai = 0;\n    int tot = 0;\n    for (int i = 0; i < n; i++) {\n        robo.di_phai();\n        int x = robo.doc_bang();\n        if (x > 0) {\n            dai++;\n            if (dai > tot) {\n                tot = dai;\n            }\n        } else {\n            dai = 0;\n        }\n    }\n    robo.mo_cua(tot);\n    robo.di_phai(2);\n    int m = robo.doc_bang();\n    int z = 0;\n    while (m > 0) {\n        m = m / 5;\n        z += m;\n    }\n    robo.mo_cua(z);\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Cửa 1: độ dài đoạn liên tiếp dài nhất toàn số dương.\n        // Cửa 2: số chữ số 0 tận cùng của m! (đếm thừa số 5).\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đoạn dương dài nhất: dùng hai biến, một biến là độ dài đoạn dương đang đi, một biến là độ dài dài nhất. Gặp số dương thì đoạn đang đi dài thêm 1 (và so với dài nhất), gặp số không dương thì đoạn đang đi về 0.",
+        "Không tính m! (quá lớn, `int` không chứa nổi!). `while (m > 0)`: chia lấy nguyên m cho 5, cộng m mới vào đáp án.",
+        "Hang rồng: `while (!robo.den_dich())`, phía phải có bẫy thì nhảy, không thì đi 1 ô; sau mỗi lần di chuyển, có đá quý dưới chân thì nhặt."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        int dai = 0;\n        int tot = 0;\n        for (int i = 0; i < n; i++) {\n            robo.di_phai();\n            int x = robo.doc_bang();\n            if (x > 0) {\n                dai = dai + 1;\n                if (dai > tot) {\n                    tot = dai;\n                }\n            } else {\n                dai = 0;\n            }\n        }\n        robo.mo_cua(tot);\n        robo.di_phai(2);\n        int m = robo.doc_bang();\n        int z = 0;\n        while (m > 0) {\n            m = m / 5;\n            z = z + m;\n        }\n        robo.mo_cua(z);\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else {\n                robo.di_phai();\n            }\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Cửa 1: độ dài đoạn liên tiếp dài nhất toàn số dương.\n// Cửa 2: số chữ số 0 tận cùng của m! (đếm thừa số 5).\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Đoạn dương dài nhất: dùng hai biến, một biến là độ dài đoạn dương đang đi, một biến là độ dài dài nhất. Gặp số dương thì đoạn đang đi dài thêm 1 (và so với dài nhất), gặp số không dương thì đoạn đang đi về 0.",
+        "Không tính m! (quá lớn!). Chừng nào m còn lớn hơn 0: chia lấy nguyên m cho 5 (`Math.floor(m / 5)`), cộng m mới vào đáp án.",
+        "Hang rồng: chừng nào chưa tới cờ, phía phải có bẫy thì nhảy, không thì đi 1 ô; sau mỗi lần di chuyển, có đá quý dưới chân thì nhặt."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nlet dai = 0;\nlet tot = 0;\nfor (let i = 0; i < n; i++) {\n  robo.di_phai();\n  let x = robo.doc_bang();\n  if (x > 0) {\n    dai = dai + 1;\n    if (dai > tot) {\n      tot = dai;\n    }\n  } else {\n    dai = 0;\n  }\n}\nrobo.mo_cua(tot);\nrobo.di_phai(2);\nlet m = robo.doc_bang();\nlet z = 0;\nwhile (m > 0) {\n  m = Math.floor(m / 5);\n  z = z + m;\n}\nrobo.mo_cua(z);\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else {\n    robo.di_phai();\n  }\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Cửa 1: độ dài đoạn liên tiếp dài nhất toàn số dương.\n// Cửa 2: số chữ số 0 tận cùng của m! (đếm thừa số 5).\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Đoạn dương dài nhất: dùng hai biến, một biến là độ dài đoạn dương đang đi, một biến là độ dài dài nhất. Gặp số dương thì đoạn đang đi dài thêm 1 (và so với dài nhất), gặp số không dương thì đoạn đang đi về 0.",
+        "Không tính m! (quá lớn, tràn cả `long`!). Chừng nào m còn lớn hơn 0: chia lấy nguyên m cho 5, cộng m mới vào đáp án.",
+        "Hang rồng: chừng nào chưa tới cờ, phía phải có bẫy thì nhảy, không thì đi 1 ô; sau mỗi lần di chuyển, có đá quý dưới chân thì nhặt."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nint dai = 0;\nint tot = 0;\nfor (int i = 0; i < n; i++)\n{\n    robo.di_phai();\n    int x = robo.doc_bang();\n    if (x > 0)\n    {\n        dai++;\n        if (dai > tot)\n        {\n            tot = dai;\n        }\n    }\n    else\n    {\n        dai = 0;\n    }\n}\nrobo.mo_cua(tot);\nrobo.di_phai(2);\nint m = robo.doc_bang();\nint z = 0;\nwhile (m > 0)\n{\n    m /= 5;\n    z += m;\n}\nrobo.mo_cua(z);\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else\n    {\n        robo.di_phai();\n    }\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Cửa 1: độ dài đoạn liên tiếp dài nhất toàn số dương.\n\t// Cửa 2: số chữ số 0 tận cùng của m! (đếm thừa số 5).\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đoạn dương dài nhất: dùng hai biến, một biến là độ dài đoạn dương đang đi, một biến là độ dài dài nhất. Gặp số dương thì đoạn đang đi dài thêm 1 (và so với dài nhất), gặp số không dương thì đoạn đang đi về 0.",
+        "Không tính m! (quá lớn, Go tràn số ngay!). Chừng nào m còn lớn hơn 0 (`for m > 0 {`): chia lấy nguyên m cho 5, cộng m mới vào đáp án.",
+        "Hang rồng: chừng nào chưa tới cờ, phía phải có bẫy thì nhảy, không thì đi 1 ô; sau mỗi lần di chuyển, có đá quý dưới chân thì nhặt."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tdai := 0\n\ttot := 0\n\tfor i := 0; i < n; i++ {\n\t\trobo.di_phai()\n\t\tx := robo.doc_bang().So()\n\t\tif x > 0 {\n\t\t\tdai++\n\t\t\tif dai > tot {\n\t\t\t\ttot = dai\n\t\t\t}\n\t\t} else {\n\t\t\tdai = 0\n\t\t}\n\t}\n\trobo.mo_cua(tot)\n\trobo.di_phai(2)\n\tm := robo.doc_bang().So()\n\tz := 0\n\tfor m > 0 {\n\t\tm /= 5\n\t\tz += m\n\t}\n\trobo.mo_cua(z)\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

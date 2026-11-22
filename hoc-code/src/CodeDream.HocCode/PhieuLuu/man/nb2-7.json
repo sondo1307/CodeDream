@@ -1,0 +1,211 @@
+{
+  "id": "nb2-7",
+  "thuTu": 1047,
+  "ten": "Hai vòng tròn phép thuật",
+  "khaiNiem": "Vị trí hai hình tròn, cảm biến bẫy",
+  "moTa": "Thử thách cuối chương, phần 1! Hai vòng tròn phép thuật khoá cửa.\n\nHàng bảng **trên** (từ trái sang) ghi **x1, y1, r1**: tâm và bán kính vòng 1. Hàng bảng **dưới** (từ trái sang) ghi **x2, y2, r2** của vòng 2. Gọi **d** là khoảng cách hai tâm. Mã cửa là:\n\n- **1** nếu hai vòng **trùng nhau** (cùng tâm, cùng bán kính);\n- **2** nếu một vòng **nằm trong** vòng kia (d nhỏ hơn hiệu hai bán kính);\n- **3** nếu hai vòng **cắt nhau** (d nhỏ hơn tổng hai bán kính);\n- **4** nếu hai vòng **rời nhau**.\n\nMẹo: so sánh **d × d** với bình phương hiệu, bình phương tổng bán kính, khỏi phải lấy căn.\n\nSau cửa có **hai ô bí ẩn**: mỗi ô là bẫy hoặc đá quý. Đứng trước mỗi ô, dùng `robo.co_bay(\"phai\")`: có bẫy thì nhảy qua, không thì bước vào nhặt đá. Phải nhặt **hết** đá quý rồi tới cờ.\n\n**Kiến thức:** `if` / `else if` nhiều nhánh, cảm biến của Kính dò đường.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if"
+  ],
+  "sao": {
+    "gon": 33
+  },
+  "banDo": [
+    {
+      "o": [
+        "#############",
+        "#RBBB########",
+        "##BBBD.^.*.C#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 2,
+        "1,3": 3,
+        "1,4": 5,
+        "2,2": 5,
+        "2,3": 7,
+        "2,4": 4
+      },
+      "maCua": 3,
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBB########",
+        "##BBBD.*.^.C#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 10,
+        "1,3": 10,
+        "1,4": 2,
+        "2,2": 14,
+        "2,3": 13,
+        "2,4": 2
+      },
+      "maCua": 4,
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBB########",
+        "##BBBD.*.*.C#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 6,
+        "1,3": 6,
+        "1,4": 9,
+        "2,2": 9,
+        "2,3": 10,
+        "2,4": 2
+      },
+      "maCua": 2,
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBB########",
+        "##BBBD.^.^.C#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 4,
+        "1,3": 4,
+        "1,4": 3,
+        "2,2": 4,
+        "2,3": 4,
+        "2,4": 3
+      },
+      "maCua": 1,
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBB########",
+        "##BBBD.*.^.C#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 1,
+        "1,3": 1,
+        "1,4": 1,
+        "2,2": 7,
+        "2,3": 9,
+        "2,4": 3
+      },
+      "maCua": 4,
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBB########",
+        "##BBBD.^.*.C#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 3,
+        "1,3": 3,
+        "1,4": 2,
+        "2,2": 6,
+        "2,3": 7,
+        "2,4": 9
+      },
+      "maCua": 2,
+      "buocToiDa": 17
+    }
+  ],
+  "codeMau": "# Hàng trên: x1, y1, r1. Hàng dưới đọc từ phải sang trái là r2, y2, x2.\nrobo.di_phai()\nx1 = robo.doc_bang()\n",
+  "goiY": [
+    "Đọc hết hàng trên, xuống 1 ô là đứng trên bảng r2, đi sang trái đọc y2 rồi x2. Đọc xong quay lại sang phải 2 ô là sát cửa.",
+    "Bình phương khoảng cách: (x1 − x2) × (x1 − x2) + (y1 − y2) × (y1 − y2). Xét lần lượt: trùng nhau, nằm trong, cắt nhau, còn lại là rời nhau.",
+    "Mở cửa xong sang phải 2 ô. Mỗi ô bí ẩn: nếu robo.co_bay(\"phai\") thì robo.nhay(\"phai\"); nếu không thì sang phải, nhặt, sang phải. Làm hai lần rồi đi 1 ô tới cờ."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nx1 = robo.doc_bang()\nrobo.di_phai()\ny1 = robo.doc_bang()\nrobo.di_phai()\nr1 = robo.doc_bang()\nrobo.di_xuong()\nr2 = robo.doc_bang()\nrobo.di_trai()\ny2 = robo.doc_bang()\nrobo.di_trai()\nx2 = robo.doc_bang()\nrobo.di_phai(2)\nd = (x1 - x2) ** 2 + (y1 - y2) ** 2\nif d == 0 and r1 == r2:\n    robo.mo_cua(1)\nelif d < (r1 - r2) ** 2:\n    robo.mo_cua(2)\nelif d < (r1 + r2) ** 2:\n    robo.mo_cua(3)\nelse:\n    robo.mo_cua(4)\nrobo.di_phai(2)\nif robo.co_bay(\"phai\"):\n    robo.nhay(\"phai\")\nelse:\n    robo.di_phai()\n    robo.nhat()\n    robo.di_phai()\nif robo.co_bay(\"phai\"):\n    robo.nhay(\"phai\")\nelse:\n    robo.di_phai()\n    robo.nhat()\n    robo.di_phai()\nrobo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Hàng trên: x1, y1, r1. Hàng dưới đọc từ phải sang trái là r2, y2, x2.\n    robo.di_phai();\n    int x1 = robo.doc_bang();\n    return 0;\n}\n",
+      "moTa": "Thử thách cuối chương, phần 1! Hai vòng tròn phép thuật khoá cửa.\n\nHàng bảng **trên** (từ trái sang) ghi **x1, y1, r1**: tâm và bán kính vòng 1. Hàng bảng **dưới** (từ trái sang) ghi **x2, y2, r2** của vòng 2. Gọi **d** là khoảng cách hai tâm. Mã cửa là:\n\n- **1** nếu hai vòng **trùng nhau** (cùng tâm, cùng bán kính);\n- **2** nếu một vòng **nằm trong** vòng kia (d nhỏ hơn hiệu hai bán kính);\n- **3** nếu hai vòng **cắt nhau** (d nhỏ hơn tổng hai bán kính);\n- **4** nếu hai vòng **rời nhau**.\n\nMẹo: so sánh **d × d** với bình phương hiệu, bình phương tổng bán kính, khỏi phải lấy căn.\n\nSau cửa có **hai ô bí ẩn**: mỗi ô là bẫy hoặc đá quý. Đứng trước mỗi ô, dùng `if (robo.co_bay(\"phai\"))`: có bẫy thì nhảy qua, không thì bước vào nhặt đá. Phải nhặt **hết** đá quý rồi tới cờ.\n\n**Kiến thức:** `if` / `else if` nhiều nhánh, cảm biến của Kính dò đường.",
+      "goiY": [
+        "Đọc hết hàng trên, xuống 1 ô là đứng trên bảng r2, đi sang trái đọc y2 rồi x2. Đọc xong quay lại sang phải 2 ô là sát cửa.",
+        "Bình phương khoảng cách: (x1 − x2) × (x1 − x2) + (y1 − y2) × (y1 − y2). Xét lần lượt: trùng nhau, nằm trong, cắt nhau, còn lại là rời nhau.",
+        "Mở cửa xong sang phải 2 ô. Mỗi ô bí ẩn: nếu `robo.co_bay(\"phai\")` thì nhảy sang phải; nếu không thì sang phải, nhặt, sang phải. Làm hai lần rồi đi 1 ô tới cờ."
+      ],
+      "gon": 33,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int x1 = robo.doc_bang();\n    robo.di_phai();\n    int y1 = robo.doc_bang();\n    robo.di_phai();\n    int r1 = robo.doc_bang();\n    robo.di_xuong();\n    int r2 = robo.doc_bang();\n    robo.di_trai();\n    int y2 = robo.doc_bang();\n    robo.di_trai();\n    int x2 = robo.doc_bang();\n    robo.di_phai(2);\n    int d = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);\n    if (d == 0 && r1 == r2) {\n        robo.mo_cua(1);\n    } else if (d < (r1 - r2) * (r1 - r2)) {\n        robo.mo_cua(2);\n    } else if (d < (r1 + r2) * (r1 + r2)) {\n        robo.mo_cua(3);\n    } else {\n        robo.mo_cua(4);\n    }\n    robo.di_phai(2);\n    if (robo.co_bay(\"phai\")) {\n        robo.nhay(\"phai\");\n    } else {\n        robo.di_phai();\n        robo.nhat();\n        robo.di_phai();\n    }\n    if (robo.co_bay(\"phai\")) {\n        robo.nhay(\"phai\");\n    } else {\n        robo.di_phai();\n        robo.nhat();\n        robo.di_phai();\n    }\n    robo.di_phai();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Hàng trên: x1, y1, r1. Hàng dưới đọc từ phải sang trái là r2, y2, x2.\n    robo.di_phai();\n    int x1 = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc hết hàng trên, xuống 1 ô là đứng trên bảng r2, đi sang trái đọc y2 rồi x2. Đọc xong quay lại sang phải 2 ô là sát cửa.",
+        "Bình phương khoảng cách: `(x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2)`. Xét lần lượt: trùng nhau, nằm trong, cắt nhau, còn lại là rời nhau.",
+        "Mở cửa xong sang phải 2 ô. Mỗi ô bí ẩn: nếu `robo.co_bay(\"phai\")` thì `robo.nhay(\"phai\");`; nếu không thì sang phải, nhặt, sang phải. Làm hai lần rồi đi 1 ô tới cờ."
+      ],
+      "gon": 33,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int x1 = robo.doc_bang();\n    robo.di_phai();\n    int y1 = robo.doc_bang();\n    robo.di_phai();\n    int r1 = robo.doc_bang();\n    robo.di_xuong();\n    int r2 = robo.doc_bang();\n    robo.di_trai();\n    int y2 = robo.doc_bang();\n    robo.di_trai();\n    int x2 = robo.doc_bang();\n    robo.di_phai(2);\n    int d = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);\n    if (d == 0 && r1 == r2) {\n        robo.mo_cua(1);\n    } else if (d < (r1 - r2) * (r1 - r2)) {\n        robo.mo_cua(2);\n    } else if (d < (r1 + r2) * (r1 + r2)) {\n        robo.mo_cua(3);\n    } else {\n        robo.mo_cua(4);\n    }\n    robo.di_phai(2);\n    if (robo.co_bay(\"phai\")) {\n        robo.nhay(\"phai\");\n    } else {\n        robo.di_phai();\n        robo.nhat();\n        robo.di_phai();\n    }\n    if (robo.co_bay(\"phai\")) {\n        robo.nhay(\"phai\");\n    } else {\n        robo.di_phai();\n        robo.nhat();\n        robo.di_phai();\n    }\n    robo.di_phai();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Hàng trên: x1, y1, r1. Hàng dưới đọc từ phải sang trái là r2, y2, x2.\n        robo.di_phai();\n        int x1 = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đọc hết hàng trên, xuống 1 ô là đứng trên bảng r2, đi sang trái đọc y2 rồi x2. Đọc xong quay lại sang phải 2 ô là sát cửa.",
+        "Bình phương khoảng cách: `(x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2)`. Xét lần lượt: trùng nhau, nằm trong, cắt nhau, còn lại là rời nhau.",
+        "Mở cửa xong sang phải 2 ô. Mỗi ô bí ẩn: nếu `robo.co_bay(\"phai\")` thì `robo.nhay(\"phai\");`; nếu không thì sang phải, nhặt, sang phải. Làm hai lần rồi đi 1 ô tới cờ."
+      ],
+      "gon": 33,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int x1 = robo.doc_bang();\n        robo.di_phai();\n        int y1 = robo.doc_bang();\n        robo.di_phai();\n        int r1 = robo.doc_bang();\n        robo.di_xuong();\n        int r2 = robo.doc_bang();\n        robo.di_trai();\n        int y2 = robo.doc_bang();\n        robo.di_trai();\n        int x2 = robo.doc_bang();\n        robo.di_phai(2);\n        int d = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);\n        if (d == 0 && r1 == r2) {\n            robo.mo_cua(1);\n        } else if (d < (r1 - r2) * (r1 - r2)) {\n            robo.mo_cua(2);\n        } else if (d < (r1 + r2) * (r1 + r2)) {\n            robo.mo_cua(3);\n        } else {\n            robo.mo_cua(4);\n        }\n        robo.di_phai(2);\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n            robo.nhat();\n            robo.di_phai();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n            robo.nhat();\n            robo.di_phai();\n        }\n        robo.di_phai();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Hàng trên: x1, y1, r1. Hàng dưới đọc từ phải sang trái là r2, y2, x2.\nrobo.di_phai();\nlet x1 = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc hết hàng trên, xuống 1 ô là đứng trên bảng r2, đi sang trái đọc y2 rồi x2. Đọc xong quay lại sang phải 2 ô là sát cửa.",
+        "Bình phương khoảng cách: (x1 − x2) × (x1 − x2) + (y1 − y2) × (y1 − y2). Xét lần lượt: trùng nhau, nằm trong, cắt nhau, còn lại là rời nhau.",
+        "Mở cửa xong sang phải 2 ô. Mỗi ô bí ẩn: nếu `robo.co_bay(\"phai\")` thì `robo.nhay(\"phai\");`, nếu không thì sang phải, nhặt, sang phải. Làm hai lần rồi đi 1 ô tới cờ."
+      ],
+      "gon": 33,
+      "loiGiaiMau": "robo.di_phai();\nlet x1 = robo.doc_bang();\nrobo.di_phai();\nlet y1 = robo.doc_bang();\nrobo.di_phai();\nlet r1 = robo.doc_bang();\nrobo.di_xuong();\nlet r2 = robo.doc_bang();\nrobo.di_trai();\nlet y2 = robo.doc_bang();\nrobo.di_trai();\nlet x2 = robo.doc_bang();\nrobo.di_phai(2);\nlet d = (x1 - x2) ** 2 + (y1 - y2) ** 2;\nif (d == 0 && r1 == r2) {\n  robo.mo_cua(1);\n} else if (d < (r1 - r2) ** 2) {\n  robo.mo_cua(2);\n} else if (d < (r1 + r2) ** 2) {\n  robo.mo_cua(3);\n} else {\n  robo.mo_cua(4);\n}\nrobo.di_phai(2);\nif (robo.co_bay(\"phai\")) {\n  robo.nhay(\"phai\");\n} else {\n  robo.di_phai();\n  robo.nhat();\n  robo.di_phai();\n}\nif (robo.co_bay(\"phai\")) {\n  robo.nhay(\"phai\");\n} else {\n  robo.di_phai();\n  robo.nhat();\n  robo.di_phai();\n}\nrobo.di_phai();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Hàng trên: x1, y1, r1. Hàng dưới đọc từ phải sang trái là r2, y2, x2.\nrobo.di_phai();\nint x1 = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc hết hàng trên, xuống 1 ô là đứng trên bảng r2, đi sang trái đọc y2 rồi x2. Đọc xong quay lại sang phải 2 ô là sát cửa.",
+        "Bình phương khoảng cách: (x1 − x2) × (x1 − x2) + (y1 − y2) × (y1 − y2). Xét lần lượt: trùng nhau, nằm trong, cắt nhau, còn lại là rời nhau.",
+        "Mở cửa xong sang phải 2 ô. Mỗi ô bí ẩn: nếu `robo.co_bay(\"phai\")` thì `robo.nhay(\"phai\");`; nếu không thì sang phải, nhặt, sang phải. Làm hai lần rồi đi 1 ô tới cờ."
+      ],
+      "gon": 33,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint x1 = robo.doc_bang();\nrobo.di_phai();\nint y1 = robo.doc_bang();\nrobo.di_phai();\nint r1 = robo.doc_bang();\nrobo.di_xuong();\nint r2 = robo.doc_bang();\nrobo.di_trai();\nint y2 = robo.doc_bang();\nrobo.di_trai();\nint x2 = robo.doc_bang();\nrobo.di_phai(2);\nint d = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);\nif (d == 0 && r1 == r2)\n{\n    robo.mo_cua(1);\n}\nelse if (d < (r1 - r2) * (r1 - r2))\n{\n    robo.mo_cua(2);\n}\nelse if (d < (r1 + r2) * (r1 + r2))\n{\n    robo.mo_cua(3);\n}\nelse\n{\n    robo.mo_cua(4);\n}\nrobo.di_phai(2);\nif (robo.co_bay(\"phai\"))\n{\n    robo.nhay(\"phai\");\n}\nelse\n{\n    robo.di_phai();\n    robo.nhat();\n    robo.di_phai();\n}\nif (robo.co_bay(\"phai\"))\n{\n    robo.nhay(\"phai\");\n}\nelse\n{\n    robo.di_phai();\n    robo.nhat();\n    robo.di_phai();\n}\nrobo.di_phai();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Hàng trên: x1, y1, r1. Hàng dưới đọc từ phải sang trái là r2, y2, x2.\n\trobo.di_phai()\n\tx1 := robo.doc_bang().So()\n\t_ = x1 // Go báo lỗi nếu biến chưa dùng: dùng x1 rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đọc hết hàng trên, xuống 1 ô là đứng trên bảng r2, đi sang trái đọc y2 rồi x2. Đọc xong quay lại sang phải 2 ô là sát cửa.",
+        "Bình phương khoảng cách: `(x1-x2)*(x1-x2) + (y1-y2)*(y1-y2)` (Go không có phép mũ, cứ nhân với chính nó). Xét lần lượt: trùng nhau, nằm trong, cắt nhau, còn lại là rời nhau.",
+        "Mở cửa xong sang phải 2 ô. Mỗi ô bí ẩn: nếu robo.co_bay(\"phai\") thì robo.nhay(\"phai\"); nếu không thì sang phải, nhặt, sang phải. Làm hai lần rồi đi 1 ô tới cờ."
+      ],
+      "gon": 33,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tx1 := robo.doc_bang().So()\n\trobo.di_phai()\n\ty1 := robo.doc_bang().So()\n\trobo.di_phai()\n\tr1 := robo.doc_bang().So()\n\trobo.di_xuong()\n\tr2 := robo.doc_bang().So()\n\trobo.di_trai()\n\ty2 := robo.doc_bang().So()\n\trobo.di_trai()\n\tx2 := robo.doc_bang().So()\n\trobo.di_phai(2)\n\td := (x1-x2)*(x1-x2) + (y1-y2)*(y1-y2)\n\tif d == 0 && r1 == r2 {\n\t\trobo.mo_cua(1)\n\t} else if d < (r1-r2)*(r1-r2) {\n\t\trobo.mo_cua(2)\n\t} else if d < (r1+r2)*(r1+r2) {\n\t\trobo.mo_cua(3)\n\t} else {\n\t\trobo.mo_cua(4)\n\t}\n\trobo.di_phai(2)\n\tif robo.co_bay(\"phai\") {\n\t\trobo.nhay(\"phai\")\n\t} else {\n\t\trobo.di_phai()\n\t\trobo.nhat()\n\t\trobo.di_phai()\n\t}\n\tif robo.co_bay(\"phai\") {\n\t\trobo.nhay(\"phai\")\n\t} else {\n\t\trobo.di_phai()\n\t\trobo.nhat()\n\t\trobo.di_phai()\n\t}\n\trobo.di_phai()\n}\n"
+    }
+  }
+}

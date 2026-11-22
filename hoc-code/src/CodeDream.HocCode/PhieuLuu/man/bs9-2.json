@@ -1,0 +1,514 @@
+{
+  "id": "bs9-2",
+  "thuTu": 2182,
+  "ten": "Hành lang quái tuần tra",
+  "khaiNiem": "Quy hoạch động trên lưới",
+  "moTa": "Robo phải băng qua một **hành lang** tới cờ. Dưới hành lang có những **giếng sâu**, trong mỗi giếng có một con quái chạy lên chạy xuống không nghỉ: lên tới hành lang thì quay xuống, chạm đáy thì quay lên.\n\nBảng ghi lịch của quái: phần tử thứ i ứng với ô thứ i của hành lang (ô Robo đứng lúc đầu là ô 0, bảng là ô 1). Phần tử **[p, r]** nghĩa là quái của giếng đó có mặt trên hành lang ở các **thời điểm t mà t chia p dư r** (thời điểm t = số bước Robo đã làm, lúc đầu t = 0). **[0, 0]** là ô không có giếng.\n\nMỗi bước Robo đi sang trái, sang phải, hoặc đứng chờ `robo.doi()`, rồi quái đi theo. **Sau bước thứ t, Robo đứng ở ô i an toàn khi ô i không có quái ở cả thời điểm t − 1 lẫn thời điểm t.**\n\nCứ lao thẳng thì bị bắt; cứ thấy nguy là đứng chờ cũng có lúc chính chỗ đứng chờ bị quái trồi lên! Hãy tìm cách tới cờ **sớm nhất**.\n\n**Kiến thức:** **quy hoạch động trên bảng** (thời gian × vị trí): đi[t][i] = Robo có thể đứng ở ô i sau bước t hay không, tính từ đi[t − 1][i − 1], đi[t − 1][i], đi[t − 1][i + 1]. Nhớ ô đến từ đâu để lần ngược ra đường đi (như bài *Di chuyển trên bàn cờ*).",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "doi",
+    "co_quai"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 29
+  },
+  "banDo": [
+    {
+      "o": [
+        "###############",
+        "#RB..........C#",
+        "#######....####",
+        "#######....####",
+        "#######.#..####",
+        "#########.#####",
+        "###############"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "quai": [
+        {
+          "o": [
+            3,
+            7
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            2,
+            8
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            2,
+            9
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            3,
+            10
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 22
+    },
+    {
+      "o": [
+        "##############",
+        "#RB.........C#",
+        "####...##..###",
+        "####...##..###",
+        "#####.###..###",
+        "##############"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "quai": [
+        {
+          "o": [
+            3,
+            4
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            2,
+            5
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            3,
+            6
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            4,
+            9
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            3,
+            10
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 26
+    },
+    {
+      "o": [
+        "################",
+        "#RB...........C#",
+        "#####.....######",
+        "#####.....######",
+        "#####.#..#######",
+        "#####.##########",
+        "################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "quai": [
+        {
+          "o": [
+            5,
+            5
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            3,
+            6
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            4,
+            7
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            4,
+            8
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            3,
+            9
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 25
+    },
+    {
+      "o": [
+        "##############",
+        "#RB.........C#",
+        "####.###....##",
+        "####.###....##",
+        "####.####.#.##",
+        "###########.##",
+        "##############"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "quai": [
+        {
+          "o": [
+            2,
+            4
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            2,
+            8
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            1,
+            9
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            1,
+            10
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            4,
+            11
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 24
+    }
+  ],
+  "codeMau": "# Bảng: lịch quái. q[i] = [p, r]: ô i có quái ở thời điểm t khi t % p == r ([0, 0]: không có quái).\n# Sau bước t, đứng ở ô i an toàn khi ô i không có quái ở thời điểm t - 1 và t.\nrobo.di_phai()\nq = robo.doc_bang()\n",
+  "goiY": [
+    "Robo đang ở ô 1 sau bước 1. Ghi lại mọi cặp (t, i) mà Robo có thể đứng: từ các ô có thể đứng sau bước t − 1, thử đi trái, đi phải, đứng chờ; ô mới phải an toàn ở bước t.",
+    "Lặp t = 2, 3, ... cho tới khi ô cuối (cờ) đứng được. Với mỗi (t, i) nhớ ô trước đó, rồi lần ngược từ cờ về để biết từng bước đi trái, đi phải hay chờ.",
+    "Lần ngược xong em được danh sách vị trí theo thứ tự ngược: đảo lại rồi cho Robo đi theo. Đứng yên thì robo.doi()."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nq = robo.doc_bang()\nn = len(q)\n\n\ndef an_toan(i, t):\n    p, r = q[i]\n    return p == 0 or ((t - 1) % p != r and t % p != r)\n\n\ntruoc = {(1, 1): 1}\nt = 1\nwhile (t, n - 1) not in truoc:\n    t += 1\n    for i in range(n):\n        if an_toan(i, t):\n            for j in (i, i - 1, i + 1):\n                if (t - 1, j) in truoc:\n                    truoc[(t, i)] = j\nduong = []\ni = n - 1\nwhile t > 1:\n    duong.append(i)\n    i = truoc[(t, i)]\n    t -= 1\no = 1\nfor i in reversed(duong):\n    if i > o:\n        robo.di_phai()\n    elif i < o:\n        robo.di_trai()\n    else:\n        robo.doi()\n    o = i\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <map>\nusing namespace std;\n\nint main() {\n    // Bảng: lịch quái. q[i] = {p, r}: ô i có quái ở thời điểm t khi t % p == r ({0, 0}: không có quái).\n    // Sau bước t, đứng ở ô i an toàn khi ô i không có quái ở thời điểm t - 1 và t.\n    robo.di_phai();\n    vector<vector<int>> q = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Robo đang ở ô 1 sau bước 1. Ghi lại mọi cặp (t, i) mà Robo có thể đứng: từ các ô có thể đứng sau bước t − 1, thử đi trái, đi phải, đứng chờ; ô mới phải an toàn ở bước t.",
+        "Lặp t = 2, 3, ... cho tới khi ô cuối (cờ) đứng được. Với mỗi (t, i) nhớ ô trước đó (ví dụ trong `map<pair<int, int>, int>`), rồi lần ngược từ cờ về để biết từng bước đi trái, đi phải hay chờ.",
+        "Lần ngược xong em được danh sách vị trí theo thứ tự ngược: duyệt từ cuối về đầu rồi cho Robo đi theo. Đứng yên thì `robo.doi();`."
+      ],
+      "gon": 31,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <map>\nusing namespace std;\n\nvector<vector<int>> q;\n\nbool an_toan(int i, int t) {\n    int p = q[i][0], r = q[i][1];\n    return p == 0 || ((t - 1) % p != r && t % p != r);\n}\n\nint main() {\n    robo.di_phai();\n    q = robo.doc_bang();\n    int n = q.size();\n    map<pair<int, int>, int> truoc;\n    truoc[{1, 1}] = 1;\n    int t = 1;\n    while (!truoc.count({t, n - 1})) {\n        t++;\n        for (int i = 0; i < n; i++) {\n            if (an_toan(i, t)) {\n                for (int j : {i, i - 1, i + 1}) {\n                    if (truoc.count({t - 1, j})) {\n                        truoc[{t, i}] = j;\n                    }\n                }\n            }\n        }\n    }\n    vector<int> duong;\n    int i = n - 1;\n    while (t > 1) {\n        duong.push_back(i);\n        i = truoc[{t, i}];\n        t--;\n    }\n    int o = 1;\n    for (int k = duong.size() - 1; k >= 0; k--) {\n        if (duong[k] > o) {\n            robo.di_phai();\n        } else if (duong[k] < o) {\n            robo.di_trai();\n        } else {\n            robo.doi();\n        }\n        o = duong[k];\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng: lịch quái. q[i] = {p, r}: ô i có quái ở thời điểm t khi t % p == r ({0, 0}: không có quái).\n    // Sau bước t, đứng ở ô i an toàn khi ô i không có quái ở thời điểm t - 1 và t.\n    robo.di_phai();\n    int q[50][2], n, c;\n    robo.doc_ma_tran(q, &n, &c);\n    return 0;\n}\n",
+      "goiY": [
+        "Robo đang ở ô 1 sau bước 1. Dùng mảng hai chiều `truoc[t][i]` ghi lại mọi cặp (t, i) mà Robo có thể đứng (lúc đầu toàn -1: `memset(truoc, -1, sizeof(truoc));`): từ các ô có thể đứng sau bước t − 1, thử đi trái, đi phải, đứng chờ; ô mới phải an toàn ở bước t.",
+        "Lặp t = 2, 3, ... cho tới khi ô cuối (cờ) đứng được. Với mỗi (t, i) nhớ ô trước đó, rồi lần ngược từ cờ về để biết từng bước đi trái, đi phải hay chờ.",
+        "Lần ngược xong em được mảng vị trí theo thứ tự ngược: duyệt từ cuối mảng về đầu rồi cho Robo đi theo. Đứng yên thì `robo.doi();`."
+      ],
+      "gon": 34,
+      "loiGiaiMau": "#include <stdio.h>\n\nint q[50][2];\nint truoc[200][50];   // truoc[t][i]: ô Robo đứng sau bước t - 1 để sau bước t đứng ở ô i (-1: không tới được)\n\nbool an_toan(int i, int t) {\n    int p = q[i][0], r = q[i][1];\n    return p == 0 || ((t - 1) % p != r && t % p != r);\n}\n\nint main(void) {\n    robo.di_phai();\n    int n, c;\n    robo.doc_ma_tran(q, &n, &c);\n    memset(truoc, -1, sizeof(truoc));\n    truoc[1][1] = 1;\n    int t = 1;\n    while (truoc[t][n - 1] < 0) {\n        t++;\n        for (int i = 0; i < n; i++) {\n            if (an_toan(i, t)) {\n                for (int j = i - 1; j <= i + 1; j++) {\n                    if (j >= 0 && j < n && truoc[t - 1][j] >= 0) {\n                        truoc[t][i] = j;\n                    }\n                }\n            }\n        }\n    }\n    int duong[200];\n    int k = 0;\n    int i = n - 1;\n    while (t > 1) {\n        duong[k] = i;\n        k++;\n        i = truoc[t][i];\n        t--;\n    }\n    int o = 1;\n    for (int j = k - 1; j >= 0; j--) {\n        if (duong[j] > o) {\n            robo.di_phai();\n        } else if (duong[j] < o) {\n            robo.di_trai();\n        } else {\n            robo.doi();\n        }\n        o = duong[j];\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng: lịch quái. q[i] = [p, r]: ô i có quái ở thời điểm t khi t % p == r ([0, 0]: không có quái).\n        // Sau bước t, đứng ở ô i an toàn khi ô i không có quái ở thời điểm t - 1 và t.\n        robo.di_phai();\n        int[][] q = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Robo đang ở ô 1 sau bước 1. Ghi lại mọi cặp (t, i) mà Robo có thể đứng, ví dụ một `List<int[]>`: phần tử thứ t là mảng n số, ô i ghi ô đứng trước đó (−1 nếu không tới được). Từ các ô có thể đứng sau bước t − 1, thử đi trái, đi phải, đứng chờ; ô mới phải an toàn ở bước t.",
+        "Lặp t = 2, 3, ... cho tới khi ô cuối (cờ) đứng được. Với mỗi (t, i) nhớ ô trước đó, rồi lần ngược từ cờ về để biết từng bước đi trái, đi phải hay chờ.",
+        "Lần ngược xong em được danh sách vị trí theo thứ tự ngược: đảo lại (`Collections.reverse(...)`) rồi cho Robo đi theo. Đứng yên thì `robo.doi();`."
+      ],
+      "gon": 40,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static int[][] q;\n\n    static boolean an_toan(int i, int t) {\n        int p = q[i][0];\n        int r = q[i][1];\n        return p == 0 || ((t - 1) % p != r && t % p != r);\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        q = robo.doc_bang();\n        int n = q.length;\n        List<int[]> truoc = new ArrayList<>();\n        truoc.add(new int[n]);\n        int[] dau = new int[n];\n        Arrays.fill(dau, -1);\n        dau[1] = 1;\n        truoc.add(dau);\n        int t = 1;\n        while (truoc.get(t)[n - 1] < 0) {\n            t += 1;\n            int[] moi = new int[n];\n            Arrays.fill(moi, -1);\n            for (int i = 0; i < n; i++) {\n                if (an_toan(i, t)) {\n                    for (int j : new int[] {i, i - 1, i + 1}) {\n                        if (j >= 0 && j < n && truoc.get(t - 1)[j] >= 0) {\n                            moi[i] = j;\n                        }\n                    }\n                }\n            }\n            truoc.add(moi);\n        }\n        List<Integer> duong = new ArrayList<>();\n        int i = n - 1;\n        while (t > 1) {\n            duong.add(i);\n            i = truoc.get(t)[i];\n            t -= 1;\n        }\n        Collections.reverse(duong);\n        int o = 1;\n        for (int x : duong) {\n            if (x > o) {\n                robo.di_phai();\n            } else if (x < o) {\n                robo.di_trai();\n            } else {\n                robo.doi();\n            }\n            o = x;\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng: lịch quái. q[i] = [p, r]: ô i có quái ở thời điểm t khi t % p == r ([0, 0]: không có quái).\n// Sau bước t, đứng ở ô i an toàn khi ô i không có quái ở thời điểm t - 1 và t.\nrobo.di_phai();\nlet q = robo.doc_bang();\n",
+      "goiY": [
+        "Robo đang ở ô 1 sau bước 1. Ghi lại mọi cặp (t, i) mà Robo có thể đứng (ví dụ object có khoá là chuỗi `` `${t},${i}` ``): từ các ô có thể đứng sau bước t − 1, thử đi trái, đi phải, đứng chờ; ô mới phải an toàn ở bước t.",
+        "Lặp t = 2, 3, ... cho tới khi ô cuối (cờ) đứng được. Với mỗi (t, i) nhớ ô trước đó, rồi lần ngược từ cờ về để biết từng bước đi trái, đi phải hay chờ.",
+        "Lần ngược xong em được mảng vị trí theo thứ tự ngược: đảo lại (`reverse()`) rồi cho Robo đi theo. Đứng yên thì `robo.doi();`."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "robo.di_phai();\nlet q = robo.doc_bang();\nlet n = q.length;\n\nfunction an_toan(i, t) {\n  let [p, r] = q[i];\n  return p == 0 || ((t - 1) % p != r && t % p != r);\n}\n\nlet truoc = {\"1,1\": 1};\nlet t = 1;\nwhile (!(`${t},${n - 1}` in truoc)) {\n  t++;\n  for (let i = 0; i < n; i++) {\n    if (an_toan(i, t)) {\n      for (const j of [i, i - 1, i + 1]) {\n        if (`${t - 1},${j}` in truoc) {\n          truoc[`${t},${i}`] = j;\n        }\n      }\n    }\n  }\n}\nlet duong = [];\nlet i = n - 1;\nwhile (t > 1) {\n  duong.push(i);\n  i = truoc[`${t},${i}`];\n  t--;\n}\nlet o = 1;\nfor (const i of duong.reverse()) {\n  if (i > o) {\n    robo.di_phai();\n  } else if (i < o) {\n    robo.di_trai();\n  } else {\n    robo.doi();\n  }\n  o = i;\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng: lịch quái. q[i] = [p, r]: ô i có quái ở thời điểm t khi t % p == r ([0, 0]: không có quái).\n// Sau bước t, đứng ở ô i an toàn khi ô i không có quái ở thời điểm t - 1 và t.\nrobo.di_phai();\nint[][] q = robo.doc_bang();\n",
+      "goiY": [
+        "Robo đang ở ô 1 sau bước 1. Ghi lại mọi cặp (t, i) mà Robo có thể đứng: từ các ô có thể đứng sau bước t − 1, thử đi trái, đi phải, đứng chờ; ô mới phải an toàn ở bước t.",
+        "Lặp t = 2, 3, ... cho tới khi ô cuối (cờ) đứng được. Với mỗi (t, i) nhớ ô trước đó (ví dụ trong `Dictionary<(int, int), int>`), rồi lần ngược từ cờ về để biết từng bước đi trái, đi phải hay chờ.",
+        "Lần ngược xong em được danh sách vị trí theo thứ tự ngược: đảo lại rồi cho Robo đi theo. Đứng yên thì robo.doi()."
+      ],
+      "gon": 31,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[][] q = robo.doc_bang();\nint n = q.Length;\n\nbool an_toan(int i, int t)\n{\n    int p = q[i][0];\n    int r = q[i][1];\n    return p == 0 || ((t - 1) % p != r && t % p != r);\n}\n\nDictionary<(int, int), int> truoc = new Dictionary<(int, int), int>();\ntruoc[(1, 1)] = 1;\nint t = 1;\nwhile (!truoc.ContainsKey((t, n - 1)))\n{\n    t += 1;\n    for (int i = 0; i < n; i++)\n    {\n        if (an_toan(i, t))\n        {\n            foreach (int j in new int[] { i, i - 1, i + 1 })\n            {\n                if (truoc.ContainsKey((t - 1, j)))\n                {\n                    truoc[(t, i)] = j;\n                }\n            }\n        }\n    }\n}\nList<int> duong = new List<int>();\nint o = n - 1;\nwhile (t > 1)\n{\n    duong.Add(o);\n    o = truoc[(t, o)];\n    t -= 1;\n}\nduong.Reverse();\nforeach (int x in duong)\n{\n    if (x > o)\n    {\n        robo.di_phai();\n    }\n    else if (x < o)\n    {\n        robo.di_trai();\n    }\n    else\n    {\n        robo.doi();\n    }\n    o = x;\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng: lịch quái. q[i] = [p, r]: ô i có quái ở thời điểm t khi t % p == r ([0, 0]: không có quái).\n\t// Sau bước t, đứng ở ô i an toàn khi ô i không có quái ở thời điểm t - 1 và t.\n\trobo.di_phai()\n\tq := robo.doc_bang().MaTran()\n\t_ = q // Go báo lỗi nếu biến chưa dùng: dùng q rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Robo đang ở ô 1 sau bước 1. Ghi lại mọi cặp (t, i) mà Robo có thể đứng, ví dụ trong `map[[2]int]int` (khoá là `[2]int{t, i}`, giá trị là ô trước đó): từ các ô có thể đứng sau bước t − 1, thử đi trái, đi phải, đứng chờ; ô mới phải an toàn ở bước t.",
+        "Lặp t = 2, 3, ... cho tới khi ô cuối (cờ) đứng được. Với mỗi (t, i) nhớ ô trước đó, rồi lần ngược từ cờ về để biết từng bước đi trái, đi phải hay chờ.",
+        "Lần ngược xong em được danh sách vị trí theo thứ tự ngược: đảo lại (`slices.Reverse`, nhớ `import \"slices\"`) rồi cho Robo đi theo. Đứng yên thì robo.doi()."
+      ],
+      "gon": 34,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nvar q [][]int\n\nfunc an_toan(i int, t int) bool {\n\tp, r := q[i][0], q[i][1]\n\treturn p == 0 || ((t-1)%p != r && t%p != r)\n}\n\nfunc main() {\n\trobo.di_phai()\n\tq = robo.doc_bang().MaTran()\n\tn := len(q)\n\ttruoc := map[[2]int]int{{1, 1}: 1}\n\tt := 1\n\tfor {\n\t\tif _, xong := truoc[[2]int{t, n - 1}]; xong {\n\t\t\tbreak\n\t\t}\n\t\tt++\n\t\tfor i := 0; i < n; i++ {\n\t\t\tif an_toan(i, t) {\n\t\t\t\tfor _, j := range []int{i, i - 1, i + 1} {\n\t\t\t\t\tif _, co := truoc[[2]int{t - 1, j}]; co {\n\t\t\t\t\t\ttruoc[[2]int{t, i}] = j\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tduong := []int{}\n\ti := n - 1\n\tfor t > 1 {\n\t\tduong = append(duong, i)\n\t\ti = truoc[[2]int{t, i}]\n\t\tt--\n\t}\n\tslices.Reverse(duong)\n\to := 1\n\tfor _, i := range duong {\n\t\tif i > o {\n\t\t\trobo.di_phai()\n\t\t} else if i < o {\n\t\t\trobo.di_trai()\n\t\t} else {\n\t\t\trobo.doi()\n\t\t}\n\t\to = i\n\t}\n}\n"
+    }
+  }
+}

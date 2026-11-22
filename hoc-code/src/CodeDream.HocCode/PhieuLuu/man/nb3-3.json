@@ -1,0 +1,183 @@
+{
+  "id": "nb3-3",
+  "thuTu": 1063,
+  "ten": "Hàng rào ngắn nhất",
+  "khaiNiem": "Ước số, tổng nhỏ nhất",
+  "moTa": "Bác nông dân muốn rào một mảnh vườn hình chữ nhật có **diện tích n** (ghi trên bảng), hai cạnh là số nguyên **a** và **b** (a × b = n). Bác muốn hàng rào **ngắn nhất**, tức là a + b nhỏ nhất. Ví dụ n = 12: có thể chọn 1 × 12, 2 × 6 hoặc 3 × 4; chọn 3 × 4 vì 3 + 4 = 7 là nhỏ nhất.\n\n**Nhiệm vụ:** đọc bảng, tìm a và b (lấy **a ≤ b**). Từ bảng, Robo đi sang phải **a** ô rồi đi xuống **b** ô là tới cờ. Khu vườn có bẫy rải rác: đi sai số ô là gặp nguy!\n\n**Kiến thức:** vòng lặp duyệt các ước của n. Cặp có tổng nhỏ nhất là cặp mà a gần b nhất: a là ước lớn nhất của n mà a × a không vượt quá n.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 8
+  },
+  "banDo": [
+    {
+      "o": [
+        "###########",
+        "#RB....^..#",
+        "#.^.......#",
+        "#^........#",
+        "#.........#",
+        "#....^..^.#",
+        "#.........#",
+        "#.....C^..#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 24
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "############",
+        "#RB.....^..#",
+        "#.^........#",
+        "#^.........#",
+        "#..........#",
+        "#.....^....#",
+        "#........^.#",
+        "#..........#",
+        "#......C^..#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 35
+      },
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "###########",
+        "#RB...^...#",
+        "#.^.......#",
+        "#^........#",
+        "#.......^.#",
+        "#...^.....#",
+        "#.........#",
+        "#....C^...#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 18
+      },
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "###########",
+        "#RB.....^.#",
+        "#.^.......#",
+        "#^........#",
+        "#.........#",
+        "#.....^...#",
+        "#.......^.#",
+        "#......C^.#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 30
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "############",
+        "#RB....^...#",
+        "#.^........#",
+        "#^.........#",
+        "#..........#",
+        "#....^...^.#",
+        "#..........#",
+        "#..........#",
+        "#.....C^...#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 28
+      },
+      "buocToiDa": 12
+    }
+  ],
+  "codeMau": "# Tìm a, b với a × b = n, a ≤ b và a + b nhỏ nhất.\n# Rồi đi sang phải a ô, xuống b ô.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Thử mọi số i từ 1 đến n. Số i nào vừa là ước của n, vừa có i × i không lớn hơn n thì nhớ lại i. Số nhớ cuối cùng chính là a.",
+    "Có a rồi thì b là thương của n chia a. Ví dụ n = 24: a = 4, b = 6, Robo đi sang phải 4 ô rồi xuống 6 ô."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\na = 1\nfor i in range(1, n + 1):\n    if i * i <= n and n % i == 0:\n        a = i\nrobo.di_phai(a)\nrobo.di_xuong(n // a)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Tìm a, b với a × b = n, a ≤ b và a + b nhỏ nhất.\n    // Rồi đi sang phải a ô, xuống b ô.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Thử mọi số i từ 1 đến n. Số i nào vừa là ước của n, vừa có i × i không lớn hơn n thì nhớ lại i. Số nhớ cuối cùng chính là a.",
+        "Có a rồi thì b là thương của n chia a. Ví dụ n = 24: a = 4, b = 6, Robo đi sang phải 4 ô rồi xuống 6 ô."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int a = 1;\n    for (int i = 1; i <= n; i++) {\n        if (i * i <= n && n % i == 0) {\n            a = i;\n        }\n    }\n    robo.di_phai(a);\n    robo.di_xuong(n / a);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Tìm a, b với a × b = n, a ≤ b và a + b nhỏ nhất.\n    // Rồi đi sang phải a ô, xuống b ô.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Thử mọi số i từ 1 đến n. Số i nào vừa là ước của n, vừa có i × i không lớn hơn n thì nhớ lại i. Số nhớ cuối cùng chính là a.",
+        "Có a rồi thì b là thương n / a. Ví dụ n = 24: a = 4, b = 6, Robo đi sang phải 4 ô rồi xuống 6 ô."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int a = 1;\n    for (int i = 1; i <= n; i++) {\n        if (i * i <= n && n % i == 0) {\n            a = i;\n        }\n    }\n    robo.di_phai(a);\n    robo.di_xuong(n / a);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Tìm a, b với a × b = n, a ≤ b và a + b nhỏ nhất.\n        // Rồi đi sang phải a ô, xuống b ô.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Thử mọi số i từ 1 đến n. Số i nào vừa là ước của n (`n % i == 0`), vừa có `i * i` không lớn hơn n thì nhớ lại i. Số nhớ cuối cùng chính là a.",
+        "Có a rồi thì b là thương `n / a`. Ví dụ n = 24: a = 4, b = 6, Robo đi sang phải 4 ô rồi xuống 6 ô."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        int a = 1;\n        for (int i = 1; i <= n; i++) {\n            if (i * i <= n && n % i == 0) {\n                a = i;\n            }\n        }\n        robo.di_phai(a);\n        robo.di_xuong(n / a);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Tìm a, b với a × b = n, a ≤ b và a + b nhỏ nhất.\n// Rồi đi sang phải a ô, xuống b ô.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Thử mọi số i từ 1 đến n. Số i nào vừa là ước của n, vừa có i × i không lớn hơn n thì nhớ lại i. Số nhớ cuối cùng chính là a.",
+        "Có a rồi thì b là thương của n chia a. Ví dụ n = 24: a = 4, b = 6, Robo đi sang phải 4 ô rồi xuống 6 ô."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nlet a = 1;\nfor (let i = 1; i <= n; i++) {\n  if (i * i <= n && n % i == 0) {\n    a = i;\n  }\n}\nrobo.di_phai(a);\nrobo.di_xuong(n / a);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Tìm a, b với a × b = n, a ≤ b và a + b nhỏ nhất.\n// Rồi đi sang phải a ô, xuống b ô.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Thử mọi số i từ 1 đến n. Số i nào vừa là ước của n (`n % i == 0`), vừa có i × i không lớn hơn n thì nhớ lại i. Số nhớ cuối cùng chính là a.",
+        "Có a rồi thì b là thương `n / a`. Ví dụ n = 24: a = 4, b = 6, Robo đi sang phải 4 ô rồi xuống 6 ô."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nint a = 1;\nfor (int i = 1; i <= n; i++)\n{\n    if (i * i <= n && n % i == 0)\n    {\n        a = i;\n    }\n}\nrobo.di_phai(a);\nrobo.di_xuong(n / a);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Tìm a, b với a × b = n, a ≤ b và a + b nhỏ nhất.\n\t// Rồi đi sang phải a ô, xuống b ô.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Thử mọi số i từ 1 đến n. Số i nào vừa là ước của n, vừa có `i*i` không lớn hơn n thì nhớ lại i. Số nhớ cuối cùng chính là a.",
+        "Có a rồi thì b là thương của n chia a. Ví dụ n = 24: a = 4, b = 6, Robo đi sang phải 4 ô rồi xuống 6 ô."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\ta := 1\n\tfor i := 1; i <= n; i++ {\n\t\tif i*i <= n && n%i == 0 {\n\t\t\ta = i\n\t\t}\n\t}\n\trobo.di_phai(a)\n\trobo.di_xuong(n / a)\n}\n"
+    }
+  }
+}

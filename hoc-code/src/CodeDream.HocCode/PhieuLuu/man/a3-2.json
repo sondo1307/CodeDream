@@ -1,0 +1,223 @@
+{
+  "id": "a3-2",
+  "thuTu": 10,
+  "ten": "Quái gác sân bóng",
+  "khaiNiem": "Tính ngược từ chu vi",
+  "moTa": "Robo tới sân bóng hình chữ nhật nhưng chỉ biết **chu vi** và **chiều rộng** của sân, ghi trên hai bảng. Đường chạy dọc theo chiều dài sân, cuối đường là cửa phòng thay đồ, mã cửa là **diện tích** sân.\n\nNguy rồi: hai con **quái gác sân** chạy lên chạy xuống cắt ngang đường chạy! Mỗi bước của Robo (đi một ô, mở cửa, đứng chờ...) thì mỗi quái cũng đi một ô, đụng tường thì quay đầu. Đụng quái là bị bắt.\n\nEm vừa nhận **Đồng hồ cát**: `robo.doi()` cho Robo đứng yên chờ một bước. Bấm Chạy, xem quái đi thế nào rồi canh đúng lúc mà chạy qua. Nửa chu vi bằng dài cộng rộng, nhớ dùng phép chia lấy phần nguyên nhé.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua",
+    "doi"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 10
+  },
+  "banDo": [
+    {
+      "o": [
+        "#############",
+        "#RB.##.######",
+        "##B.......DC#",
+        "###.##.######",
+        "###.##.######",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 20,
+        "2,2": 3
+      },
+      "maCua": 21,
+      "quai": [
+        {
+          "o": [
+            3,
+            3
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            3,
+            6
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "###############",
+        "#RB.####.######",
+        "##B.........DC#",
+        "###.####.######",
+        "###.####.######",
+        "###############"
+      ],
+      "bang": {
+        "1,2": 26,
+        "2,2": 4
+      },
+      "maCua": 36,
+      "quai": [
+        {
+          "o": [
+            3,
+            3
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            1,
+            8
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "###############",
+        "#RB.######.####",
+        "##B.........DC#",
+        "###.######.####",
+        "###.######.####",
+        "###############"
+      ],
+      "bang": {
+        "1,2": 22,
+        "2,2": 2
+      },
+      "maCua": 18,
+      "quai": [
+        {
+          "o": [
+            2,
+            3
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            4,
+            10
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "################",
+        "#RB.###.########",
+        "##B..........DC#",
+        "###.###.########",
+        "###.###.########",
+        "################"
+      ],
+      "bang": {
+        "1,2": 30,
+        "2,2": 5
+      },
+      "maCua": 50,
+      "quai": [
+        {
+          "o": [
+            2,
+            3
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            1,
+            7
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 17
+    }
+  ],
+  "codeMau": "# Bảng 1: chu vi sân. Bảng 2: chiều rộng sân.\n# Chiều dài sân = số ô đi sang phải tới sát cửa.\n# Quái đi một ô mỗi khi Robo làm một bước: robo.doi() để đứng chờ.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Nửa chu vi bằng dài cộng rộng, nên `dai = chu_vi // 2 - rong`. Dùng `//`: `/` cho ra số thực như `7.0`, mà Robo chỉ đi được số ô nguyên.",
+    "Đi thẳng ngay thì đâm đầu vào quái thứ nhất. Đứng ở bảng thứ hai, đếm xem phải chờ mấy bước thì quái đi xa khỏi đường chạy.",
+    "Canh đúng rồi thì chạy một mạch không dừng: quái thứ hai đã được tính sẵn để Robo vừa kịp qua. Chờ thừa hay thiếu đều bị bắt!"
+  ],
+  "loiGiaiMau": "robo.di_phai()\nchu_vi = robo.doc_bang()\nrobo.di_xuong()\nrong = robo.doc_bang()\ndai = chu_vi // 2 - rong\nrobo.doi()\nrobo.doi()\nrobo.di_phai(dai)\nrobo.mo_cua(dai * rong)\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bảng 1: chu vi sân. Bảng 2: chiều rộng sân.\n    // Chiều dài sân = số ô đi sang phải tới sát cửa.\n    // Quái đi một ô mỗi khi Robo làm một bước: robo.doi() để đứng chờ.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Nửa chu vi bằng dài cộng rộng, nên `int dai = chu_vi / 2 - rong;`. Cất vào biến `int` để Robo đi được số ô nguyên.",
+        "Đi thẳng ngay thì đâm đầu vào quái thứ nhất. Đứng ở bảng thứ hai, đếm xem phải chờ mấy bước thì quái đi xa khỏi đường chạy.",
+        "Canh đúng rồi thì chạy một mạch không dừng: quái thứ hai đã được tính sẵn để Robo vừa kịp qua. Chờ thừa hay thiếu đều bị bắt!"
+      ],
+      "gon": 10,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int chu_vi = robo.doc_bang();\n    robo.di_xuong();\n    int rong = robo.doc_bang();\n    int dai = chu_vi / 2 - rong;\n    robo.doi();\n    robo.doi();\n    robo.di_phai(dai);\n    robo.mo_cua(dai * rong);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: chu vi sân. Bảng 2: chiều rộng sân.\n    // Chiều dài sân = số ô đi sang phải tới sát cửa.\n    // Quái đi một ô mỗi khi Robo làm một bước: robo.doi() để đứng chờ.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Nửa chu vi bằng dài cộng rộng, nên `int dai = chu_vi / 2 - rong;`. Trong C, hai số `int` chia nhau bằng `/` là chia lấy phần nguyên, nên Robo đi được ngay.",
+        "Đi thẳng ngay thì đâm đầu vào quái thứ nhất. Đứng ở bảng thứ hai, đếm xem phải chờ mấy bước thì quái đi xa khỏi đường chạy.",
+        "Canh đúng rồi thì chạy một mạch không dừng: quái thứ hai đã được tính sẵn để Robo vừa kịp qua. Chờ thừa hay thiếu đều bị bắt!"
+      ],
+      "gon": 10,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int chu_vi = robo.doc_bang();\n    robo.di_xuong();\n    int rong = robo.doc_bang();\n    int dai = chu_vi / 2 - rong;\n    robo.doi();\n    robo.doi();\n    robo.di_phai(dai);\n    robo.mo_cua(dai * rong);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: chu vi sân. Bảng 2: chiều rộng sân.\n        // Chiều dài sân = số ô đi sang phải tới sát cửa.\n        // Quái đi một ô mỗi khi Robo làm một bước: robo.doi() để đứng chờ.\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Nửa chu vi bằng dài cộng rộng, nên `int dai = chu_vi / 2 - rong;`. Hai số `int` chia nhau bằng `/` thì Java bỏ phần dư, ra đúng số ô nguyên mà Robo đi được.",
+        "Đi thẳng ngay thì đâm đầu vào quái thứ nhất. Đứng ở bảng thứ hai, đếm xem phải chờ mấy bước thì quái đi xa khỏi đường chạy.",
+        "Canh đúng rồi thì chạy một mạch không dừng: quái thứ hai đã được tính sẵn để Robo vừa kịp qua. Chờ thừa hay thiếu đều bị bắt!"
+      ],
+      "gon": 10,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int chu_vi = robo.doc_bang();\n        robo.di_xuong();\n        int rong = robo.doc_bang();\n        int dai = chu_vi / 2 - rong;\n        robo.doi();\n        robo.doi();\n        robo.di_phai(dai);\n        robo.mo_cua(dai * rong);\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: chu vi sân. Bảng 2: chiều rộng sân.\n// Chiều dài sân = số ô đi sang phải tới sát cửa.\n// Quái đi một ô mỗi khi Robo làm một bước: robo.doi() để đứng chờ.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Nửa chu vi bằng dài cộng rộng, nên `dai = Math.floor(chu_vi / 2) - rong`. `Math.floor` lấy phần nguyên của phép chia, vì Robo chỉ đi được số ô nguyên.",
+        "Đi thẳng ngay thì đâm đầu vào quái thứ nhất. Đứng ở bảng thứ hai, đếm xem phải chờ mấy bước thì quái đi xa khỏi đường chạy.",
+        "Canh đúng rồi thì chạy một mạch không dừng: quái thứ hai đã được tính sẵn để Robo vừa kịp qua. Chờ thừa hay thiếu đều bị bắt!"
+      ],
+      "gon": 10,
+      "loiGiaiMau": "robo.di_phai();\nlet chu_vi = robo.doc_bang();\nrobo.di_xuong();\nlet rong = robo.doc_bang();\nlet dai = Math.floor(chu_vi / 2) - rong;\nrobo.doi();\nrobo.doi();\nrobo.di_phai(dai);\nrobo.mo_cua(dai * rong);\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: chu vi sân. Bảng 2: chiều rộng sân.\n// Chiều dài sân = số ô đi sang phải tới sát cửa.\n// Quái đi một ô mỗi khi Robo làm một bước: robo.doi() để đứng chờ.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Nửa chu vi bằng dài cộng rộng, nên `int dai = chu_vi / 2 - rong;`. Hai số `int` chia nhau bằng `/` là chia lấy phần nguyên, đúng thứ Robo cần: Robo chỉ đi được số ô nguyên.",
+        "Đi thẳng ngay thì đâm đầu vào quái thứ nhất. Đứng ở bảng thứ hai, đếm xem phải chờ mấy bước thì quái đi xa khỏi đường chạy.",
+        "Canh đúng rồi thì chạy một mạch không dừng: quái thứ hai đã được tính sẵn để Robo vừa kịp qua. Chờ thừa hay thiếu đều bị bắt!"
+      ],
+      "gon": 10,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint chu_vi = robo.doc_bang();\nrobo.di_xuong();\nint rong = robo.doc_bang();\nint dai = chu_vi / 2 - rong;\nrobo.doi();\nrobo.doi();\nrobo.di_phai(dai);\nrobo.mo_cua(dai * rong);\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: chu vi sân. Bảng 2: chiều rộng sân.\n\t// Chiều dài sân = số ô đi sang phải tới sát cửa.\n\t// Quái đi một ô mỗi khi Robo làm một bước: robo.doi() để đứng chờ.\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Nửa chu vi bằng dài cộng rộng, nên `dai := chu_vi/2 - rong`. Đọc bảng bằng `.So()` để được số nguyên: hai số nguyên chia nhau bằng `/` là ra số nguyên, Robo đi được.",
+        "Đi thẳng ngay thì đâm đầu vào quái thứ nhất. Đứng ở bảng thứ hai, đếm xem phải chờ mấy bước thì quái đi xa khỏi đường chạy.",
+        "Canh đúng rồi thì chạy một mạch không dừng: quái thứ hai đã được tính sẵn để Robo vừa kịp qua. Chờ thừa hay thiếu đều bị bắt!"
+      ],
+      "gon": 10,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tchu_vi := robo.doc_bang().So()\n\trobo.di_xuong()\n\trong := robo.doc_bang().So()\n\tdai := chu_vi/2 - rong\n\trobo.doi()\n\trobo.doi()\n\trobo.di_phai(dai)\n\trobo.mo_cua(dai * rong)\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

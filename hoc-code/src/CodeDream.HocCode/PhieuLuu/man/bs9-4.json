@@ -1,0 +1,198 @@
+{
+  "id": "bs9-4",
+  "thuTu": 2184,
+  "ten": "Ví xu kỳ lạ",
+  "khaiNiem": "Quy hoạch động: đổi tiền",
+  "moTa": "Ở xứ Xu Lạ, tiền xu có những mệnh giá rất kỳ quặc. Bảng đầu tiên, ngay bên phải Robo, ghi **các mệnh giá xu** (mỗi loại có bao nhiêu xu cũng được). Trước mỗi cửa có bảng ghi **số tiền S** người gác cửa đòi.\n\nMã cửa là **số xu ít nhất** để trả đúng S. Không trả đúng được thì mã là **-1**.\n\nVí dụ mệnh giá [1, 7, 10] và S = 14: lấy xu to nhất trước thì 10 + 1 + 1 + 1 + 1 là 5 xu, nhưng 7 + 7 chỉ cần **2** xu!\n\nDọc đường có đá quý và bẫy.\n\n**Kiến thức:** quy hoạch động đổi tiền như bài *Đồng xu*.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 18
+  },
+  "banDo": [
+    {
+      "o": [
+        "###################",
+        "#RB.*BD.^.BD*.BD.C#",
+        "###################"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          7,
+          10
+        ],
+        "1,5": 14,
+        "1,10": 23,
+        "1,14": 30
+      },
+      "maCua": {
+        "1,6": 2,
+        "1,11": 5,
+        "1,15": 3
+      },
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "#######################",
+        "#RB*.BD^.BD.*BD.^*BD.C#",
+        "#######################"
+      ],
+      "bang": {
+        "1,2": [
+          3,
+          7,
+          11
+        ],
+        "1,5": 5,
+        "1,9": 25,
+        "1,13": 41,
+        "1,18": 31
+      },
+      "maCua": {
+        "1,6": -1,
+        "1,10": 3,
+        "1,14": 7,
+        "1,19": 5
+      },
+      "buocToiDa": 27
+    },
+    {
+      "o": [
+        "###############",
+        "#RB.^*BD.*BD.C#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          5,
+          12,
+          19
+        ],
+        "1,6": 16,
+        "1,10": 39
+      },
+      "maCua": {
+        "1,7": 4,
+        "1,11": 3
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "##################",
+        "#RB*BD.^.*BD.BD*C#",
+        "##################"
+      ],
+      "bang": {
+        "1,2": [
+          4,
+          9,
+          15
+        ],
+        "1,4": 18,
+        "1,10": 11,
+        "1,13": 37
+      },
+      "maCua": {
+        "1,5": 2,
+        "1,11": -1,
+        "1,14": 4
+      },
+      "buocToiDa": 21
+    }
+  ],
+  "codeMau": "# Bảng đầu (ngay bên phải Robo): các mệnh giá xu.\n# Trước mỗi cửa: số tiền S. Mã cửa: số xu ít nhất để trả đúng S (không được thì -1).\nrobo.di_phai()\nxu = robo.doc_bang()\n",
+  "goiY": [
+    "Đọc các mệnh giá ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+    "Gọi f[x] là số xu ít nhất để trả đúng x. f[0] = 0. Muốn trả x, đồng xu cuối cùng có mệnh giá c nào đó (c không quá x), nên f[x] là nhỏ nhất của f[x - c] + 1 qua mọi mệnh giá c.",
+    "Cho f[1..S] bắt đầu bằng một số rất lớn (coi như \"không trả được\"), tính f[x] lần lượt cho x từ 1 tới S. Cuối cùng f[S] vẫn còn là số rất lớn thì mã là -1."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nxu = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        s = robo.doc_bang()\n        f = [0] + [1000] * s\n        for x in range(1, s + 1):\n            for c in xu:\n                if c <= x:\n                    f[x] = min(f[x], f[x - c] + 1)\n        if f[s] == 1000:\n            robo.mo_cua(-1)\n        else:\n            robo.mo_cua(f[s])\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng đầu (ngay bên phải Robo): các mệnh giá xu.\n    // Trước mỗi cửa: số tiền S. Mã cửa: số xu ít nhất để trả đúng S (không được thì -1).\n    robo.di_phai();\n    vector<int> xu = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc các mệnh giá ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[x] là số xu ít nhất để trả đúng x. f[0] = 0. Muốn trả x, đồng xu cuối cùng có mệnh giá c nào đó (c không quá x), nên f[x] là nhỏ nhất của f[x - c] + 1 qua mọi mệnh giá c.",
+        "Cho f[1..S] bắt đầu bằng một số rất lớn (coi như \"không trả được\"), ví dụ `vector<int> f(s + 1, 1000);` rồi f[0] = 0. Tính f[x] lần lượt cho x từ 1 tới S. Cuối cùng f[S] vẫn còn là số rất lớn thì mã là -1."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<int> xu = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int s = robo.doc_bang();\n            vector<int> f(s + 1, 1000);\n            f[0] = 0;\n            for (int x = 1; x <= s; x++) {\n                for (int c : xu) {\n                    if (c <= x) {\n                        f[x] = min(f[x], f[x - c] + 1);\n                    }\n                }\n            }\n            if (f[s] == 1000) {\n                robo.mo_cua(-1);\n            } else {\n                robo.mo_cua(f[s]);\n            }\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu (ngay bên phải Robo): các mệnh giá xu.\n    // Trước mỗi cửa: số tiền S. Mã cửa: số xu ít nhất để trả đúng S (không được thì -1).\n    robo.di_phai();\n    int xu[100];\n    int k = robo.doc_day(xu);\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc các mệnh giá ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[x] là số xu ít nhất để trả đúng x. f[0] = 0. Muốn trả x, đồng xu cuối cùng có mệnh giá c nào đó (c không quá x), nên f[x] là nhỏ nhất của f[x - c] + 1 qua mọi mệnh giá c.",
+        "Cho f[1..S] bắt đầu bằng một số rất lớn (coi như \"không trả được\", ví dụ 1000), tính f[x] lần lượt cho x từ 1 tới S. Cuối cùng f[S] vẫn còn là số rất lớn thì mã là -1."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int xu[100];\n    int k = robo.doc_day(xu);\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int s = robo.doc_bang();\n            int f[1000];\n            f[0] = 0;\n            for (int x = 1; x <= s; x++) {\n                f[x] = 1000;\n                for (int i = 0; i < k; i++) {\n                    if (xu[i] <= x && f[x - xu[i]] + 1 < f[x]) {\n                        f[x] = f[x - xu[i]] + 1;\n                    }\n                }\n            }\n            if (f[s] == 1000) {\n                robo.mo_cua(-1);\n            } else {\n                robo.mo_cua(f[s]);\n            }\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu (ngay bên phải Robo): các mệnh giá xu.\n        // Trước mỗi cửa: số tiền S. Mã cửa: số xu ít nhất để trả đúng S (không được thì -1).\n        robo.di_phai();\n        int[] xu = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đọc các mệnh giá ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[x] là số xu ít nhất để trả đúng x. f[0] = 0. Muốn trả x, đồng xu cuối cùng có mệnh giá c nào đó (c không quá x), nên f[x] là nhỏ nhất (`Math.min`) của f[x - c] + 1 qua mọi mệnh giá c.",
+        "Cho f[1..S] bắt đầu bằng một số rất lớn (coi như \"không trả được\"; `Arrays.fill(f, 1000);` gán cả mảng một lần), tính f[x] lần lượt cho x từ 1 tới S. Cuối cùng f[S] vẫn còn là số rất lớn thì mã là -1."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] xu = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int s = robo.doc_bang();\n                int[] f = new int[s + 1];\n                Arrays.fill(f, 1000);\n                f[0] = 0;\n                for (int x = 1; x <= s; x++) {\n                    for (int c : xu) {\n                        if (c <= x) {\n                            f[x] = Math.min(f[x], f[x - c] + 1);\n                        }\n                    }\n                }\n                if (f[s] == 1000) {\n                    robo.mo_cua(-1);\n                } else {\n                    robo.mo_cua(f[s]);\n                }\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu (ngay bên phải Robo): các mệnh giá xu.\n// Trước mỗi cửa: số tiền S. Mã cửa: số xu ít nhất để trả đúng S (không được thì -1).\nrobo.di_phai();\nlet xu = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc các mệnh giá ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[x] là số xu ít nhất để trả đúng x. f[0] = 0. Muốn trả x, đồng xu cuối cùng có mệnh giá c nào đó (c không quá x), nên f[x] là nhỏ nhất của f[x - c] + 1 qua mọi mệnh giá c.",
+        "Cho f[1..S] bắt đầu bằng một số rất lớn (coi như \"không trả được\"), tính f[x] lần lượt cho x từ 1 tới S. Cuối cùng f[S] vẫn còn là số rất lớn thì mã là -1."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "robo.di_phai();\nlet xu = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let s = robo.doc_bang();\n    let f = new Array(s + 1).fill(1000);\n    f[0] = 0;\n    for (let x = 1; x <= s; x++) {\n      for (const c of xu) {\n        if (c <= x) {\n          f[x] = Math.min(f[x], f[x - c] + 1);\n        }\n      }\n    }\n    if (f[s] == 1000) {\n      robo.mo_cua(-1);\n    } else {\n      robo.mo_cua(f[s]);\n    }\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu (ngay bên phải Robo): các mệnh giá xu.\n// Trước mỗi cửa: số tiền S. Mã cửa: số xu ít nhất để trả đúng S (không được thì -1).\nrobo.di_phai();\nint[] xu = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc các mệnh giá ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[x] là số xu ít nhất để trả đúng x. f[0] = 0. Muốn trả x, đồng xu cuối cùng có mệnh giá c nào đó (c không quá x), nên f[x] là nhỏ nhất của f[x - c] + 1 qua mọi mệnh giá c.",
+        "Cho f[1..S] bắt đầu bằng một số rất lớn (coi như \"không trả được\"; `Array.Fill(f, 1000)` gán cả mảng một lần), tính f[x] lần lượt cho x từ 1 tới S. Cuối cùng f[S] vẫn còn là số rất lớn thì mã là -1."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[] xu = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int s = robo.doc_bang();\n        int[] f = new int[s + 1];\n        Array.Fill(f, 1000);\n        f[0] = 0;\n        for (int x = 1; x <= s; x++)\n        {\n            foreach (int c in xu)\n            {\n                if (c <= x)\n                {\n                    f[x] = Math.Min(f[x], f[x - c] + 1);\n                }\n            }\n        }\n        if (f[s] == 1000)\n        {\n            robo.mo_cua(-1);\n        }\n        else\n        {\n            robo.mo_cua(f[s]);\n        }\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu (ngay bên phải Robo): các mệnh giá xu.\n\t// Trước mỗi cửa: số tiền S. Mã cửa: số xu ít nhất để trả đúng S (không được thì -1).\n\trobo.di_phai()\n\txu := robo.doc_bang().Day()\n\t_ = xu // Go báo lỗi nếu biến chưa dùng: dùng xu rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đọc các mệnh giá ở bảng đầu. Khung quen thuộc: vòng lặp `for !robo.den_dich() {`; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[x] là số xu ít nhất để trả đúng x. f[0] = 0. Muốn trả x, đồng xu cuối cùng có mệnh giá c nào đó (c không quá x), nên f[x] là nhỏ nhất của f[x - c] + 1 qua mọi mệnh giá c.",
+        "Cho f[1..S] bắt đầu bằng một số rất lớn (coi như \"không trả được\"), tính f[x] lần lượt cho x từ 1 tới S. Cuối cùng f[S] vẫn còn là số rất lớn thì mã là -1."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\txu := robo.doc_bang().Day()\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\ts := robo.doc_bang().So()\n\t\t\tf := make([]int, s+1)\n\t\t\tfor x := 1; x <= s; x++ {\n\t\t\t\tf[x] = 1000\n\t\t\t\tfor _, c := range xu {\n\t\t\t\t\tif c <= x {\n\t\t\t\t\t\tf[x] = min(f[x], f[x-c]+1)\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tif f[s] == 1000 {\n\t\t\t\trobo.mo_cua(-1)\n\t\t\t} else {\n\t\t\t\trobo.mo_cua(f[s])\n\t\t\t}\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

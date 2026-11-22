@@ -1,0 +1,278 @@
+{
+  "id": "b5-2",
+  "thuTu": 28,
+  "ten": "Bức tranh mật mã",
+  "khaiNiem": "Duyệt chuỗi",
+  "moTa": "Hoạ sĩ Mèo gửi Robo một bức tranh bằng **mật mã chữ**! Mỗi hàng của bức tranh có một bảng ở đầu hàng, ghi một **chuỗi**: chữ thứ nhất là màu của ô thứ nhất bên phải bảng, chữ thứ hai là màu ô thứ hai... `D` đỏ, `V` vàng, `X` xanh, `L` lam, `N` nâu, còn dấu chấm `.` là **để trống** (tô vào là sai tranh).\n\nVí dụ bảng `\"D.V\"`: tô ô 1 màu đỏ, bỏ qua ô 2, tô ô 3 màu vàng, bằng `robo.to_mau(\"do\")`, `robo.to_mau(\"vang\")`. Duyệt từng chữ của chuỗi, tô xong một hàng thì quay về bảng và xuống hàng sau. Bảng của hàng đầu nằm ngay dưới chỗ Robo đứng. Mỗi bức tranh một hình, số hàng cũng khác nhau!",
+  "mucTieu": {
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "to_mau",
+    "mau_o"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 16
+  },
+  "banDo": [
+    {
+      "o": [
+        "########",
+        "#R######",
+        "#B.....#",
+        "#B.....#",
+        "#B.....#",
+        "#B.....#",
+        "########"
+      ],
+      "bang": {
+        "2,1": ".D.D.",
+        "3,1": "DDDDD",
+        "4,1": ".DDD.",
+        "5,1": "..D.."
+      },
+      "tranh": {
+        "2,3": "do",
+        "2,5": "do",
+        "3,2": "do",
+        "3,3": "do",
+        "3,4": "do",
+        "3,5": "do",
+        "3,6": "do",
+        "4,3": "do",
+        "4,4": "do",
+        "4,5": "do",
+        "5,4": "do"
+      },
+      "buocToiDa": 55
+    },
+    {
+      "o": [
+        "########",
+        "#R######",
+        "#B.....#",
+        "#B.....#",
+        "#B.....#",
+        "#B.....#",
+        "########"
+      ],
+      "bang": {
+        "2,1": "DDDDD",
+        "3,1": "DDVDD",
+        "4,1": "DVVVD",
+        "5,1": "DDDDD"
+      },
+      "tranh": {
+        "2,2": "do",
+        "2,3": "do",
+        "2,4": "do",
+        "2,5": "do",
+        "2,6": "do",
+        "3,2": "do",
+        "3,3": "do",
+        "3,4": "vang",
+        "3,5": "do",
+        "3,6": "do",
+        "4,2": "do",
+        "4,3": "vang",
+        "4,4": "vang",
+        "4,5": "vang",
+        "4,6": "do",
+        "5,2": "do",
+        "5,3": "do",
+        "5,4": "do",
+        "5,5": "do",
+        "5,6": "do"
+      },
+      "buocToiDa": 64
+    },
+    {
+      "o": [
+        "########",
+        "#R######",
+        "#B.....#",
+        "#B.....#",
+        "#B.....#",
+        "#B.....#",
+        "#B.....#",
+        "########"
+      ],
+      "bang": {
+        "2,1": ".XXX.",
+        "3,1": "XXDXX",
+        "4,1": "XXXXX",
+        "5,1": "..N..",
+        "6,1": "..N.."
+      },
+      "tranh": {
+        "2,3": "xanh",
+        "2,4": "xanh",
+        "2,5": "xanh",
+        "3,2": "xanh",
+        "3,3": "xanh",
+        "3,4": "do",
+        "3,5": "xanh",
+        "3,6": "xanh",
+        "4,2": "xanh",
+        "4,3": "xanh",
+        "4,4": "xanh",
+        "4,5": "xanh",
+        "4,6": "xanh",
+        "5,4": "nau",
+        "6,4": "nau"
+      },
+      "buocToiDa": 70
+    },
+    {
+      "o": [
+        "########",
+        "#R######",
+        "#B.....#",
+        "#B.....#",
+        "#B.....#",
+        "#B.....#",
+        "########"
+      ],
+      "bang": {
+        "2,1": "LLVLL",
+        "3,1": "LVVVL",
+        "4,1": "LLVLL",
+        "5,1": "XXXXX"
+      },
+      "tranh": {
+        "2,2": "lam",
+        "2,3": "lam",
+        "2,4": "vang",
+        "2,5": "lam",
+        "2,6": "lam",
+        "3,2": "lam",
+        "3,3": "vang",
+        "3,4": "vang",
+        "3,5": "vang",
+        "3,6": "lam",
+        "4,2": "lam",
+        "4,3": "lam",
+        "4,4": "vang",
+        "4,5": "lam",
+        "4,6": "lam",
+        "5,2": "xanh",
+        "5,3": "xanh",
+        "5,4": "xanh",
+        "5,5": "xanh",
+        "5,6": "xanh"
+      },
+      "buocToiDa": 64
+    },
+    {
+      "o": [
+        "#######",
+        "#R#####",
+        "#B....#",
+        "#B....#",
+        "#B....#",
+        "#######"
+      ],
+      "bang": {
+        "2,1": "V..V",
+        "3,1": ".LL.",
+        "4,1": "L..L"
+      },
+      "tranh": {
+        "2,2": "vang",
+        "2,5": "vang",
+        "3,3": "lam",
+        "3,4": "lam",
+        "4,2": "lam",
+        "4,5": "lam"
+      },
+      "buocToiDa": 33
+    }
+  ],
+  "codeMau": "# D đỏ, V vàng, X xanh, L lam, N nâu, . để trống.\n# Bảng ở đầu mỗi hàng; hàng đầu ở ngay dưới Robo.\nrobo.di_xuong()\ns = robo.doc_bang()\n",
+  "goiY": [
+    "Duyệt chuỗi bằng `for ch in s:`. Mỗi chữ: đi sang phải 1 ô trước, rồi dùng `if ch == \"D\":` ... `elif` ... để chọn màu. Gặp dấu chấm thì không tô gì.",
+    "Bản đồ mẫu chỉ có màu đỏ, nhưng tranh khác dùng đủ 5 chữ: chữ nào cũng phải có nhánh của nó.",
+    "Hết một hàng: `robo.di_trai(len(s))` về lại bảng. Số hàng mỗi tranh một khác: lặp cho tới khi bên dưới là tường."
+  ],
+  "loiGiaiMau": "while not robo.co_tuong(\"xuong\"):\n    robo.di_xuong()\n    s = robo.doc_bang()\n    for ch in s:\n        robo.di_phai()\n        if ch == \"D\":\n            robo.to_mau(\"do\")\n        elif ch == \"V\":\n            robo.to_mau(\"vang\")\n        elif ch == \"X\":\n            robo.to_mau(\"xanh\")\n        elif ch == \"L\":\n            robo.to_mau(\"lam\")\n        elif ch == \"N\":\n            robo.to_mau(\"nau\")\n    robo.di_trai(len(s))\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // D đỏ, V vàng, X xanh, L lam, N nâu, . để trống.\n    // Bảng ở đầu mỗi hàng; hàng đầu ở ngay dưới Robo.\n    robo.di_xuong();\n    string s = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Duyệt chuỗi bằng `for (char ch : s)`. Mỗi chữ: đi sang phải 1 ô trước, rồi dùng `if (ch == 'D')` ... `else if` ... để chọn màu. Gặp dấu chấm thì không tô gì.",
+        "Bản đồ mẫu chỉ có màu đỏ, nhưng tranh khác dùng đủ 5 chữ: chữ nào cũng phải có nhánh của nó.",
+        "Hết một hàng: `robo.di_trai(s.size());` về lại bảng. Số hàng mỗi tranh một khác: lặp cho tới khi bên dưới là tường."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    while (!robo.co_tuong(\"xuong\")) {\n        robo.di_xuong();\n        string s = robo.doc_bang();\n        for (char ch : s) {\n            robo.di_phai();\n            if (ch == 'D') {\n                robo.to_mau(\"do\");\n            } else if (ch == 'V') {\n                robo.to_mau(\"vang\");\n            } else if (ch == 'X') {\n                robo.to_mau(\"xanh\");\n            } else if (ch == 'L') {\n                robo.to_mau(\"lam\");\n            } else if (ch == 'N') {\n                robo.to_mau(\"nau\");\n            }\n        }\n        robo.di_trai(s.size());\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // D đỏ, V vàng, X xanh, L lam, N nâu, . để trống.\n    // Bảng ở đầu mỗi hàng; hàng đầu ở ngay dưới Robo.\n    robo.di_xuong();\n    char *s = robo.doc_chu();\n    return 0;\n}\n",
+      "goiY": [
+        "Duyệt chuỗi bằng `for (int i = 0; i < strlen(s); i++)`. Mỗi chữ `s[i]`: đi sang phải 1 ô trước, rồi dùng `if (s[i] == 'D')` ... `else if` ... để chọn màu (một chữ cái thì viết trong ngoặc đơn `'D'`). Gặp dấu chấm thì không tô gì.",
+        "Bản đồ mẫu chỉ có màu đỏ, nhưng tranh khác dùng đủ 5 chữ: chữ nào cũng phải có nhánh của nó.",
+        "Hết một hàng: `robo.di_trai(strlen(s));` về lại bảng. Số hàng mỗi tranh một khác: lặp cho tới khi bên dưới là tường."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    while (!robo.co_tuong(\"xuong\")) {\n        robo.di_xuong();\n        char *s = robo.doc_chu();\n        for (int i = 0; i < strlen(s); i++) {\n            robo.di_phai();\n            if (s[i] == 'D') {\n                robo.to_mau(\"do\");\n            } else if (s[i] == 'V') {\n                robo.to_mau(\"vang\");\n            } else if (s[i] == 'X') {\n                robo.to_mau(\"xanh\");\n            } else if (s[i] == 'L') {\n                robo.to_mau(\"lam\");\n            } else if (s[i] == 'N') {\n                robo.to_mau(\"nau\");\n            }\n        }\n        robo.di_trai(strlen(s));\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // D đỏ, V vàng, X xanh, L lam, N nâu, . để trống.\n        // Bảng ở đầu mỗi hàng; hàng đầu ở ngay dưới Robo.\n        robo.di_xuong();\n        String s = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Duyệt chuỗi bằng `for (char ch : s.toCharArray())`. Mỗi chữ: đi sang phải 1 ô trước, rồi dùng `if (ch == 'D')` ... `else if` ... để chọn màu (một chữ `char` viết trong dấu nháy đơn). Gặp dấu chấm thì không tô gì.",
+        "Bản đồ mẫu chỉ có màu đỏ, nhưng tranh khác dùng đủ 5 chữ: chữ nào cũng phải có nhánh của nó.",
+        "Hết một hàng: `robo.di_trai(s.length());` về lại bảng. Số hàng mỗi tranh một khác: lặp cho tới khi bên dưới là tường."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        while (!robo.co_tuong(\"xuong\")) {\n            robo.di_xuong();\n            String s = robo.doc_bang();\n            for (char ch : s.toCharArray()) {\n                robo.di_phai();\n                if (ch == 'D') {\n                    robo.to_mau(\"do\");\n                } else if (ch == 'V') {\n                    robo.to_mau(\"vang\");\n                } else if (ch == 'X') {\n                    robo.to_mau(\"xanh\");\n                } else if (ch == 'L') {\n                    robo.to_mau(\"lam\");\n                } else if (ch == 'N') {\n                    robo.to_mau(\"nau\");\n                }\n            }\n            robo.di_trai(s.length());\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// D đỏ, V vàng, X xanh, L lam, N nâu, . để trống.\n// Bảng ở đầu mỗi hàng; hàng đầu ở ngay dưới Robo.\nrobo.di_xuong();\nlet s = robo.doc_bang();\n",
+      "goiY": [
+        "Duyệt chuỗi bằng `for (const ch of s)`. Mỗi chữ: đi sang phải 1 ô trước, rồi dùng `if (ch == \"D\")` ... `else if` ... để chọn màu. Gặp dấu chấm thì không tô gì.",
+        "Bản đồ mẫu chỉ có màu đỏ, nhưng tranh khác dùng đủ 5 chữ: chữ nào cũng phải có nhánh của nó.",
+        "Hết một hàng: `robo.di_trai(s.length);` về lại bảng. Số hàng mỗi tranh một khác: lặp cho tới khi bên dưới là tường."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "while (!robo.co_tuong(\"xuong\")) {\n  robo.di_xuong();\n  let s = robo.doc_bang();\n  for (const ch of s) {\n    robo.di_phai();\n    if (ch == \"D\") {\n      robo.to_mau(\"do\");\n    } else if (ch == \"V\") {\n      robo.to_mau(\"vang\");\n    } else if (ch == \"X\") {\n      robo.to_mau(\"xanh\");\n    } else if (ch == \"L\") {\n      robo.to_mau(\"lam\");\n    } else if (ch == \"N\") {\n      robo.to_mau(\"nau\");\n    }\n  }\n  robo.di_trai(s.length);\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// D đỏ, V vàng, X xanh, L lam, N nâu, . để trống.\n// Bảng ở đầu mỗi hàng; hàng đầu ở ngay dưới Robo.\nrobo.di_xuong();\nstring s = robo.doc_bang();\n",
+      "goiY": [
+        "Duyệt chuỗi bằng `foreach (char ch in s)`. Mỗi chữ: đi sang phải 1 ô trước, rồi dùng `if (ch == 'D')` ... `else if` ... để chọn màu (chữ `char` viết trong nháy đơn). Gặp dấu chấm thì không tô gì.",
+        "Bản đồ mẫu chỉ có màu đỏ, nhưng tranh khác dùng đủ 5 chữ: chữ nào cũng phải có nhánh của nó.",
+        "Hết một hàng: `robo.di_trai(s.Length);` về lại bảng. Số hàng mỗi tranh một khác: lặp cho tới khi bên dưới là tường."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "var robo = new Robo();\n\nwhile (!robo.co_tuong(\"xuong\"))\n{\n    robo.di_xuong();\n    string s = robo.doc_bang();\n    foreach (char ch in s)\n    {\n        robo.di_phai();\n        if (ch == 'D')\n        {\n            robo.to_mau(\"do\");\n        }\n        else if (ch == 'V')\n        {\n            robo.to_mau(\"vang\");\n        }\n        else if (ch == 'X')\n        {\n            robo.to_mau(\"xanh\");\n        }\n        else if (ch == 'L')\n        {\n            robo.to_mau(\"lam\");\n        }\n        else if (ch == 'N')\n        {\n            robo.to_mau(\"nau\");\n        }\n    }\n    robo.di_trai(s.Length);\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// D đỏ, V vàng, X xanh, L lam, N nâu, . để trống.\n\t// Bảng ở đầu mỗi hàng; hàng đầu ở ngay dưới Robo.\n\trobo.di_xuong()\n\ts := robo.doc_bang().Chu()\n\t_ = s // Go báo lỗi nếu biến chưa dùng: dùng s rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Duyệt chuỗi bằng `for _, ch := range s {`. Mỗi chữ: đi sang phải 1 ô trước, rồi dùng `if ch == 'D' {` ... `else if` ... để chọn màu (một chữ cái viết trong nháy đơn). Gặp dấu chấm thì không tô gì.",
+        "Bản đồ mẫu chỉ có màu đỏ, nhưng tranh khác dùng đủ 5 chữ: chữ nào cũng phải có nhánh của nó.",
+        "Hết một hàng: `robo.di_trai(len(s))` về lại bảng. Số hàng mỗi tranh một khác: lặp cho tới khi bên dưới là tường."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\tfor !robo.co_tuong(\"xuong\") {\n\t\trobo.di_xuong()\n\t\ts := robo.doc_bang().Chu()\n\t\tfor _, ch := range s {\n\t\t\trobo.di_phai()\n\t\t\tif ch == 'D' {\n\t\t\t\trobo.to_mau(\"do\")\n\t\t\t} else if ch == 'V' {\n\t\t\t\trobo.to_mau(\"vang\")\n\t\t\t} else if ch == 'X' {\n\t\t\t\trobo.to_mau(\"xanh\")\n\t\t\t} else if ch == 'L' {\n\t\t\t\trobo.to_mau(\"lam\")\n\t\t\t} else if ch == 'N' {\n\t\t\t\trobo.to_mau(\"nau\")\n\t\t\t}\n\t\t}\n\t\trobo.di_trai(len(s))\n\t}\n}\n"
+    }
+  }
+}

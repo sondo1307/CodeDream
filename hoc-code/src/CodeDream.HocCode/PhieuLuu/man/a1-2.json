@@ -1,0 +1,153 @@
+{
+  "id": "a1-2",
+  "thuTu": 2,
+  "ten": "Kho pin",
+  "khaiNiem": "Chia nguyên // và chia dư %",
+  "moTa": "Robo lạc vào kho pin! Bảng thứ nhất ghi số viên pin, bảng thứ hai ghi mỗi hộp xếp được mấy viên. Mã cửa kho là **số hộp xếp đầy**; vào trong, Robo đứng lên viên đá quý rồi `robo.nhat()`, sau đó đi tiếp sang phải đúng **số viên pin lẻ** ô là tới cờ.\n\nEm vừa nhận **Bộ giải mã**: đứng lên ô bảng rồi viết `n = robo.doc_bang()` để đọc số và cất vào biến `n`. Đứng sát cửa rồi `robo.mo_cua(mã)` để mở (cửa mở rồi thì đi qua được), sai mã là thua!",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 8
+  },
+  "banDo": [
+    {
+      "o": [
+        "#########",
+        "#RBBD*.C#",
+        "#########"
+      ],
+      "bang": {
+        "1,2": 17,
+        "1,3": 5
+      },
+      "maCua": 3,
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "##########",
+        "#RBBD*..C#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 23,
+        "1,3": 4
+      },
+      "maCua": 5,
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "##########",
+        "#RBBD*..C#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 45,
+        "1,3": 7
+      },
+      "maCua": 6,
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "########",
+        "#RBBD*C#",
+        "########"
+      ],
+      "bang": {
+        "1,2": 50,
+        "1,3": 7
+      },
+      "maCua": 7,
+      "buocToiDa": 7
+    }
+  ],
+  "codeMau": "# Mỗi bản đồ có số trên bảng khác nhau: đọc bảng rồi tính, đừng đếm sẵn!\n# Robo đứng lên bảng thì mới đọc được.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Đọc cả hai bảng và cất vào hai biến, ví dụ `n` (số pin) và `a` (số pin mỗi hộp). Bảng thứ hai ở ngay bên phải bảng thứ nhất.",
+    "Số hộp xếp đầy là `n // a`, số pin lẻ là `n % a`. Robo cần đứng ở bảng thứ hai (sát cửa) khi mở cửa.",
+    "Mở cửa xong: đi 2 ô tới đá quý, `robo.nhat()`, rồi đi tiếp sang phải `n % a` ô là tới cờ."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nrobo.di_phai()\na = robo.doc_bang()\nrobo.mo_cua(n // a)\nrobo.di_phai(2)\nrobo.nhat()\nrobo.di_phai(n % a)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Mỗi bản đồ có số trên bảng khác nhau: đọc bảng rồi tính, đừng đếm sẵn!\n    // Robo đứng lên bảng thì mới đọc được.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Robo lạc vào kho pin! Bảng thứ nhất ghi số viên pin, bảng thứ hai ghi mỗi hộp xếp được mấy viên. Mã cửa kho là **số hộp xếp đầy**; vào trong, Robo đứng lên viên đá quý rồi `robo.nhat();`, sau đó đi tiếp sang phải đúng **số viên pin lẻ** ô là tới cờ.\n\nEm vừa nhận **Bộ giải mã**: đứng lên ô bảng rồi viết `int n = robo.doc_bang();` để đọc số và cất vào biến `n`. Đứng sát cửa rồi `robo.mo_cua(mã);` để mở (cửa mở rồi thì đi qua được), sai mã là thua!",
+      "goiY": [
+        "Đọc cả hai bảng và cất vào hai biến, ví dụ `n` (số pin) và `a` (số pin mỗi hộp). Bảng thứ hai ở ngay bên phải bảng thứ nhất.",
+        "Số hộp xếp đầy là `n / a` (hai số nguyên chia nhau thì C++ bỏ phần dư), số pin lẻ là `n % a`. Robo cần đứng ở bảng thứ hai (sát cửa) khi mở cửa.",
+        "Mở cửa xong: đi 2 ô tới đá quý, `robo.nhat();`, rồi đi tiếp sang phải `n % a` ô là tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.mo_cua(n / a);\n    robo.di_phai(2);\n    robo.nhat();\n    robo.di_phai(n % a);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Mỗi bản đồ có số trên bảng khác nhau: đọc bảng rồi tính, đừng đếm sẵn!\n    // Robo đứng lên bảng thì mới đọc được.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Robo lạc vào kho pin! Bảng thứ nhất ghi số viên pin, bảng thứ hai ghi mỗi hộp xếp được mấy viên. Mã cửa kho là **số hộp xếp đầy**; vào trong, Robo đứng lên viên đá quý rồi `robo.nhat();`, sau đó đi tiếp sang phải đúng **số viên pin lẻ** ô là tới cờ.\n\nEm vừa nhận **Bộ giải mã**: đứng lên ô bảng rồi viết `int n = robo.doc_bang();` để đọc số và cất vào biến `n`. Đứng sát cửa rồi `robo.mo_cua(mã);` để mở (cửa mở rồi thì đi qua được), sai mã là thua!",
+      "goiY": [
+        "Đọc cả hai bảng và cất vào hai biến, ví dụ `n` (số pin) và `a` (số pin mỗi hộp). Bảng thứ hai ở ngay bên phải bảng thứ nhất.",
+        "Số hộp xếp đầy là `n / a` (hai số nguyên chia nhau thì C bỏ phần dư), số pin lẻ là `n % a`. Robo cần đứng ở bảng thứ hai (sát cửa) khi mở cửa.",
+        "Mở cửa xong: đi 2 ô tới đá quý, `robo.nhat();`, rồi đi tiếp sang phải `n % a` ô là tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.mo_cua(n / a);\n    robo.di_phai(2);\n    robo.nhat();\n    robo.di_phai(n % a);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Mỗi bản đồ có số trên bảng khác nhau: đọc bảng rồi tính, đừng đếm sẵn!\n        // Robo đứng lên bảng thì mới đọc được.\n\n        robo.di_phai();\n    }\n}\n",
+      "moTa": "Robo lạc vào kho pin! Bảng thứ nhất ghi số viên pin, bảng thứ hai ghi mỗi hộp xếp được mấy viên. Mã cửa kho là **số hộp xếp đầy**; vào trong, Robo đứng lên viên đá quý rồi `robo.nhat();`, sau đó đi tiếp sang phải đúng **số viên pin lẻ** ô là tới cờ.\n\nEm vừa nhận **Bộ giải mã**: đứng lên ô bảng rồi viết `int n = robo.doc_bang();` để đọc số và cất vào biến `n`. Đứng sát cửa rồi `robo.mo_cua(mã);` để mở (cửa mở rồi thì đi qua được), sai mã là thua!",
+      "goiY": [
+        "Đọc cả hai bảng và cất vào hai biến, ví dụ `n` (số pin) và `a` (số pin mỗi hộp). Bảng thứ hai ở ngay bên phải bảng thứ nhất.",
+        "Số hộp xếp đầy là `n / a` (hai số `int` chia nhau thì Java bỏ phần dư), số pin lẻ là `n % a`. Robo cần đứng ở bảng thứ hai (sát cửa) khi mở cửa.",
+        "Mở cửa xong: đi 2 ô tới đá quý, `robo.nhat();`, rồi đi tiếp sang phải `n % a` ô là tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        robo.di_phai();\n        int a = robo.doc_bang();\n        robo.mo_cua(n / a);\n        robo.di_phai(2);\n        robo.nhat();\n        robo.di_phai(n % a);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Mỗi bản đồ có số trên bảng khác nhau: đọc bảng rồi tính, đừng đếm sẵn!\n// Robo đứng lên bảng thì mới đọc được.\n\nrobo.di_phai();\n",
+      "moTa": "Robo lạc vào kho pin! Bảng thứ nhất ghi số viên pin, bảng thứ hai ghi mỗi hộp xếp được mấy viên. Mã cửa kho là **số hộp xếp đầy**; vào trong, Robo đứng lên viên đá quý rồi `robo.nhat();`, sau đó đi tiếp sang phải đúng **số viên pin lẻ** ô là tới cờ.\n\nEm vừa nhận **Bộ giải mã**: đứng lên ô bảng rồi viết `let n = robo.doc_bang();` để đọc số và cất vào biến `n`. Đứng sát cửa rồi `robo.mo_cua(mã);` để mở (cửa mở rồi thì đi qua được), sai mã là thua!",
+      "goiY": [
+        "Đọc cả hai bảng và cất vào hai biến, ví dụ `n` (số pin) và `a` (số pin mỗi hộp). Bảng thứ hai ở ngay bên phải bảng thứ nhất.",
+        "Số hộp xếp đầy là `Math.floor(n / a)` (chia rồi bỏ phần sau dấu phẩy), số pin lẻ là `n % a`. Robo cần đứng ở bảng thứ hai (sát cửa) khi mở cửa.",
+        "Mở cửa xong: đi 2 ô tới đá quý, `robo.nhat();`, rồi đi tiếp sang phải `n % a` ô là tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nrobo.di_phai();\nlet a = robo.doc_bang();\nrobo.mo_cua(Math.floor(n / a));\nrobo.di_phai(2);\nrobo.nhat();\nrobo.di_phai(n % a);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Mỗi bản đồ có số trên bảng khác nhau: đọc bảng rồi tính, đừng đếm sẵn!\n// Robo đứng lên bảng thì mới đọc được.\n\nrobo.di_phai();\n",
+      "moTa": "Robo lạc vào kho pin! Bảng thứ nhất ghi số viên pin, bảng thứ hai ghi mỗi hộp xếp được mấy viên. Mã cửa kho là **số hộp xếp đầy**; vào trong, Robo đứng lên viên đá quý rồi `robo.nhat();`, sau đó đi tiếp sang phải đúng **số viên pin lẻ** ô là tới cờ.\n\nEm vừa nhận **Bộ giải mã**: đứng lên ô bảng rồi viết `int n = robo.doc_bang();` để đọc số và cất vào biến `n`. Đứng sát cửa rồi `robo.mo_cua(mã);` để mở (cửa mở rồi thì đi qua được), sai mã là thua!",
+      "goiY": [
+        "Đọc cả hai bảng và cất vào hai biến, ví dụ `n` (số pin) và `a` (số pin mỗi hộp). Bảng thứ hai ở ngay bên phải bảng thứ nhất.",
+        "Số hộp xếp đầy là `n / a` (hai số `int` chia nhau thì C# bỏ phần dư), số pin lẻ là `n % a`. Robo cần đứng ở bảng thứ hai (sát cửa) khi mở cửa.",
+        "Mở cửa xong: đi 2 ô tới đá quý, `robo.nhat();`, rồi đi tiếp sang phải `n % a` ô là tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nrobo.di_phai();\nint a = robo.doc_bang();\nrobo.mo_cua(n / a);\nrobo.di_phai(2);\nrobo.nhat();\nrobo.di_phai(n % a);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Mỗi bản đồ có số trên bảng khác nhau: đọc bảng rồi tính, đừng đếm sẵn!\n\t// Robo đứng lên bảng thì mới đọc được.\n\n\trobo.di_phai()\n}\n",
+      "moTa": "Robo lạc vào kho pin! Bảng thứ nhất ghi số viên pin, bảng thứ hai ghi mỗi hộp xếp được mấy viên. Mã cửa kho là **số hộp xếp đầy**; vào trong, Robo đứng lên viên đá quý rồi `robo.nhat()`, sau đó đi tiếp sang phải đúng **số viên pin lẻ** ô là tới cờ.\n\nEm vừa nhận **Bộ giải mã**: đứng lên ô bảng rồi viết `n := robo.doc_bang().So()` để đọc số và cất vào biến `n`. Đứng sát cửa rồi `robo.mo_cua(mã)` để mở (cửa mở rồi thì đi qua được), sai mã là thua!",
+      "goiY": [
+        "Đọc cả hai bảng và cất vào hai biến, ví dụ `n` (số pin) và `a` (số pin mỗi hộp). Bảng thứ hai ở ngay bên phải bảng thứ nhất.",
+        "Số hộp xếp đầy là `n / a` (hai số nguyên chia nhau thì Go bỏ phần dư), số pin lẻ là `n % a`. Robo cần đứng ở bảng thứ hai (sát cửa) khi mở cửa.",
+        "Mở cửa xong: đi 2 ô tới đá quý, `robo.nhat()`, rồi đi tiếp sang phải `n % a` ô là tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\trobo.mo_cua(n / a)\n\trobo.di_phai(2)\n\trobo.nhat()\n\trobo.di_phai(n % a)\n}\n"
+    }
+  }
+}

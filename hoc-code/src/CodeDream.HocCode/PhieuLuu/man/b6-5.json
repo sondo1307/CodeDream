@@ -1,0 +1,265 @@
+{
+  "id": "b6-5",
+  "thuTu": 36,
+  "ten": "Tháp kho báu cuối khoá",
+  "khaiNiem": "Tổng hợp list",
+  "moTa": "Thử thách cuối khoá! Trên kệ dài bên phải Robo, mỗi ô có một **hộp kho báu** mang số (có ô trống, không có hộp). Robo phải dựng tất cả thành **một tháp** ở ô ngay dưới chỗ Robo đứng. Luật tháp cổ: **không được đặt hộp số to lên hộp số nhỏ** (đặt sai là tháp đổ, thua). Vậy hộp to nhất ở dưới cùng, nhỏ nhất trên cùng.\n\n**Tay nâng**: `robo.nhac_hop()`, `robo.dat_hop()`, và `robo.xem_hop()` cho biết số của hộp trên cùng ở ô Robo đứng (`0` nếu không có hộp). Đi dọc kệ ghi số từng ô vào **một danh sách**, rồi dùng sắp xếp và tìm vị trí trong danh sách để biết lần lượt phải lấy hộp ở ô nào. Mỗi kệ dài ngắn, số hộp và thứ tự một khác.",
+  "mucTieu": {
+    "xepHop": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop",
+    "xem_hop",
+    "so_hop",
+    "dang_cam"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 14
+  },
+  "banDo": [
+    {
+      "o": [
+        "########",
+        "#R.....#",
+        "#.######",
+        "########"
+      ],
+      "hop": {
+        "1,2": [
+          3
+        ],
+        "1,4": [
+          1
+        ],
+        "1,5": [
+          4
+        ],
+        "1,6": [
+          2
+        ]
+      },
+      "dichHop": {
+        "2,1": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "haNoi": true,
+      "buocToiDa": 52
+    },
+    {
+      "o": [
+        "##########",
+        "#R.......#",
+        "#.########",
+        "##########"
+      ],
+      "hop": {
+        "1,2": [
+          2
+        ],
+        "1,3": [
+          5
+        ],
+        "1,5": [
+          1
+        ],
+        "1,7": [
+          3
+        ],
+        "1,8": [
+          4
+        ]
+      },
+      "dichHop": {
+        "2,1": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "haNoi": true,
+      "buocToiDa": 74
+    },
+    {
+      "o": [
+        "######",
+        "#R...#",
+        "#.####",
+        "######"
+      ],
+      "hop": {
+        "1,2": [
+          1
+        ],
+        "1,3": [
+          2
+        ],
+        "1,4": [
+          3
+        ]
+      },
+      "dichHop": {
+        "2,1": [
+          3,
+          2,
+          1
+        ]
+      },
+      "haNoi": true,
+      "buocToiDa": 30
+    },
+    {
+      "o": [
+        "#########",
+        "#R......#",
+        "#.#######",
+        "#########"
+      ],
+      "hop": {
+        "1,2": [
+          6
+        ],
+        "1,4": [
+          4
+        ],
+        "1,5": [
+          9
+        ],
+        "1,7": [
+          7
+        ]
+      },
+      "dichHop": {
+        "2,1": [
+          9,
+          7,
+          6,
+          4
+        ]
+      },
+      "haNoi": true,
+      "buocToiDa": 56
+    },
+    {
+      "o": [
+        "#######",
+        "#R....#",
+        "#.#####",
+        "#######"
+      ],
+      "hop": {
+        "1,2": [
+          5
+        ],
+        "1,3": [
+          1
+        ],
+        "1,5": [
+          2
+        ]
+      },
+      "dichHop": {
+        "2,1": [
+          5,
+          2,
+          1
+        ]
+      },
+      "haNoi": true,
+      "buocToiDa": 34
+    }
+  ],
+  "codeMau": "# Ghi số các hộp trên kệ vào danh sách, ô trống ghi 0.\na = []\n# Tháp ở ô ngay dưới chỗ Robo đứng lúc đầu: hộp to ở dưới.\n",
+  "goiY": [
+    "Đi sang phải tới khi `robo.co_tuong(\"phai\")`, mỗi ô `a.append(robo.xem_hop())`. Xong thì quay về chỗ cũ.",
+    "Lấy hộp theo thứ tự từ to tới nhỏ: `sorted(a, reverse=True)`, bỏ qua số 0. Hộp `v` nằm ở ô thứ `a.index(v) + 1` tính từ chỗ đứng đầu.",
+    "Mỗi hộp: sang phải tới ô của nó, nhấc, quay về, đi xuống đặt lên tháp, rồi đi lên lại."
+  ],
+  "loiGiaiMau": "a = []\nwhile not robo.co_tuong(\"phai\"):\n    robo.di_phai()\n    a.append(robo.xem_hop())\nrobo.di_trai(len(a))\nfor v in sorted(a, reverse=True):\n    if v > 0:\n        k = a.index(v) + 1\n        robo.di_phai(k)\n        robo.nhac_hop()\n        robo.di_trai(k)\n        robo.di_xuong()\n        robo.dat_hop()\n        robo.di_len()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Ghi số các hộp trên kệ vào danh sách, ô trống ghi 0.\n    vector<int> a;\n    // Tháp ở ô ngay dưới chỗ Robo đứng lúc đầu: hộp to ở dưới.\n    return 0;\n}\n",
+      "goiY": [
+        "Đi sang phải tới khi `robo.co_tuong(\"phai\")`, mỗi ô `a.push_back(robo.xem_hop());`. Xong thì quay về chỗ cũ.",
+        "Lấy hộp theo thứ tự từ to tới nhỏ: chép `a` sang `vector<int> b = a;` rồi `sort(b.rbegin(), b.rend());` (cần `#include <algorithm>`), bỏ qua số 0. Hộp `v` nằm ở ô thứ `find(a.begin(), a.end(), v) - a.begin() + 1` tính từ chỗ đứng đầu.",
+        "Mỗi hộp: sang phải tới ô của nó, nhấc, quay về, đi xuống đặt lên tháp, rồi đi lên lại."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    vector<int> a;\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        a.push_back(robo.xem_hop());\n    }\n    robo.di_trai(a.size());\n    vector<int> b = a;\n    sort(b.rbegin(), b.rend());\n    for (int v : b) {\n        if (v > 0) {\n            int k = find(a.begin(), a.end(), v) - a.begin() + 1;\n            robo.di_phai(k);\n            robo.nhac_hop();\n            robo.di_trai(k);\n            robo.di_xuong();\n            robo.dat_hop();\n            robo.di_len();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Ghi số các hộp trên kệ vào mảng, ô trống ghi 0.\n    int a[100];\n    int n = 0;\n    // Tháp ở ô ngay dưới chỗ Robo đứng lúc đầu: hộp to ở dưới.\n    return 0;\n}\n",
+      "goiY": [
+        "Đi sang phải tới khi `robo.co_tuong(\"phai\")`, mỗi ô ghi `a[n] = robo.xem_hop();` rồi `n++;`. Xong thì quay về chỗ cũ.",
+        "Lấy hộp theo thứ tự từ to tới nhỏ. C không có sẵn lệnh sắp xếp, nên mỗi lượt em tìm vị trí `k` của số lớn nhất còn lại trong mảng; số đó lớn hơn 0 thì hộp nằm ở ô thứ `k + 1` tính từ chỗ đứng đầu. Lấy xong gán `a[k] = 0;` để lượt sau bỏ qua.",
+        "Mỗi hộp: sang phải tới ô của nó, nhấc, quay về, đi xuống đặt lên tháp, rồi đi lên lại."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    int a[100];\n    int n = 0;\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        a[n] = robo.xem_hop();\n        n++;\n    }\n    robo.di_trai(n);\n    for (int t = 0; t < n; t++) {\n        int k = 0;\n        for (int i = 1; i < n; i++) {\n            if (a[i] > a[k]) {\n                k = i;\n            }\n        }\n        if (a[k] > 0) {\n            robo.di_phai(k + 1);\n            robo.nhac_hop();\n            robo.di_trai(k + 1);\n            robo.di_xuong();\n            robo.dat_hop();\n            robo.di_len();\n            a[k] = 0;\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Ghi số các hộp trên kệ vào danh sách, ô trống ghi 0.\n        List<Integer> a = new ArrayList<>();\n        // Tháp ở ô ngay dưới chỗ Robo đứng lúc đầu: hộp to ở dưới.\n    }\n}\n",
+      "goiY": [
+        "Đi sang phải tới khi `robo.co_tuong(\"phai\")`, mỗi ô `a.add(robo.xem_hop());`. Xong thì quay về chỗ cũ.",
+        "Lấy hộp theo thứ tự từ to tới nhỏ: chép ra danh sách mới `new ArrayList<>(a)` rồi `.sort(Collections.reverseOrder())`, bỏ qua số 0. Hộp `v` nằm ở ô thứ `a.indexOf(v) + 1` tính từ chỗ đứng đầu.",
+        "Mỗi hộp: sang phải tới ô của nó, nhấc, quay về, đi xuống đặt lên tháp, rồi đi lên lại."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        List<Integer> a = new ArrayList<>();\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n            a.add(robo.xem_hop());\n        }\n        robo.di_trai(a.size());\n        List<Integer> b = new ArrayList<>(a);\n        b.sort(Collections.reverseOrder());\n        for (int v : b) {\n            if (v > 0) {\n                int k = a.indexOf(v) + 1;\n                robo.di_phai(k);\n                robo.nhac_hop();\n                robo.di_trai(k);\n                robo.di_xuong();\n                robo.dat_hop();\n                robo.di_len();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Ghi số các hộp trên kệ vào mảng, ô trống ghi 0.\nlet a = [];\n// Tháp ở ô ngay dưới chỗ Robo đứng lúc đầu: hộp to ở dưới.\n",
+      "goiY": [
+        "Đi sang phải tới khi `robo.co_tuong(\"phai\")`, mỗi ô `a.push(robo.xem_hop());`. Xong thì quay về chỗ cũ.",
+        "Lấy hộp theo thứ tự từ to tới nhỏ: `[...a].sort((x, y) => y - x)` (chép ra mảng mới rồi xếp giảm dần, `a` giữ nguyên), bỏ qua số 0. Hộp `v` nằm ở ô thứ `a.indexOf(v) + 1` tính từ chỗ đứng đầu.",
+        "Mỗi hộp: sang phải tới ô của nó, nhấc, quay về, đi xuống đặt lên tháp, rồi đi lên lại."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "let a = [];\nwhile (!robo.co_tuong(\"phai\")) {\n  robo.di_phai();\n  a.push(robo.xem_hop());\n}\nrobo.di_trai(a.length);\nfor (const v of [...a].sort((x, y) => y - x)) {\n  if (v > 0) {\n    let k = a.indexOf(v) + 1;\n    robo.di_phai(k);\n    robo.nhac_hop();\n    robo.di_trai(k);\n    robo.di_xuong();\n    robo.dat_hop();\n    robo.di_len();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Ghi số các hộp trên kệ vào danh sách, ô trống ghi 0.\nList<int> a = new List<int>();\n// Tháp ở ô ngay dưới chỗ Robo đứng lúc đầu: hộp to ở dưới.\n",
+      "goiY": [
+        "Đi sang phải tới khi `robo.co_tuong(\"phai\")`, mỗi ô `a.Add(robo.xem_hop());`. Xong thì quay về chỗ cũ.",
+        "Lấy hộp theo thứ tự từ to tới nhỏ: `a.OrderByDescending(x => x)` xếp các số giảm dần, bỏ qua số 0. Hộp `v` nằm ở ô thứ `a.IndexOf(v) + 1` tính từ chỗ đứng đầu.",
+        "Mỗi hộp: sang phải tới ô của nó, nhấc, quay về, đi xuống đặt lên tháp, rồi đi lên lại."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "var robo = new Robo();\n\nList<int> a = new List<int>();\nwhile (!robo.co_tuong(\"phai\"))\n{\n    robo.di_phai();\n    a.Add(robo.xem_hop());\n}\nrobo.di_trai(a.Count);\nforeach (int v in a.OrderByDescending(x => x))\n{\n    if (v > 0)\n    {\n        int k = a.IndexOf(v) + 1;\n        robo.di_phai(k);\n        robo.nhac_hop();\n        robo.di_trai(k);\n        robo.di_xuong();\n        robo.dat_hop();\n        robo.di_len();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Ghi số các hộp trên kệ vào danh sách, ô trống ghi 0.\n\ta := []int{}\n\t// Tháp ở ô ngay dưới chỗ Robo đứng lúc đầu: hộp to ở dưới.\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đi sang phải tới khi `robo.co_tuong(\"phai\")`, mỗi ô `a = append(a, robo.xem_hop())`. Xong thì quay về chỗ cũ.",
+        "Lấy hộp theo thứ tự từ to tới nhỏ: chép ra `b := slices.Clone(a)`, rồi `slices.Sort(b)` và `slices.Reverse(b)` (nhớ `import \"slices\"`), bỏ qua số 0. Hộp `v` nằm ở ô thứ `slices.Index(a, v) + 1` tính từ chỗ đứng đầu.",
+        "Mỗi hộp: sang phải tới ô của nó, nhấc, quay về, đi xuống đặt lên tháp, rồi đi lên lại."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc main() {\n\ta := []int{}\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t\ta = append(a, robo.xem_hop())\n\t}\n\trobo.di_trai(len(a))\n\tb := slices.Clone(a)\n\tslices.Sort(b)\n\tslices.Reverse(b)\n\tfor _, v := range b {\n\t\tif v > 0 {\n\t\t\tk := slices.Index(a, v) + 1\n\t\t\trobo.di_phai(k)\n\t\t\trobo.nhac_hop()\n\t\t\trobo.di_trai(k)\n\t\t\trobo.di_xuong()\n\t\t\trobo.dat_hop()\n\t\t\trobo.di_len()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

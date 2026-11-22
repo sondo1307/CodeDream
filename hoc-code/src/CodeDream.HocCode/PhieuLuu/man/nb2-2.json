@@ -1,0 +1,182 @@
+{
+  "id": "nb2-2",
+  "thuTu": 1042,
+  "ten": "Ba ô ruộng của bà",
+  "khaiNiem": "if / elif / else",
+  "moTa": "Bà nhờ Robo chăm **ba ô ruộng** liền nhau và hái được **3 cây**. Mỗi ô ruộng có thể đang:\n\n- **còn trống**: gieo hạt (`robo.gieo()`), tưới 1 lần (`robo.tuoi()`) là cây chín;\n- **có cây chưa chín**, còn phải tưới 1 lần: tưới rồi hái;\n- **có cây đã chín**: hái luôn bằng `robo.thu_hoach()`.\n\nĐứng trên ô ruộng, `robo.xem_dat()` cho biết tình trạng: **-1** là đất trống, **1** là còn phải tưới 1 lần, **0** là đã chín. Mỗi bản đồ tình trạng ba ô khác nhau. Hái non là hỏng cây, gieo lên ô đã có cây là lỗi, còn tưới thừa thì phí nước (tốn bước)!\n\n**Kiến thức:** `if` / `else if` / `else` (Python viết `elif`), so sánh bằng `==`.",
+  "mucTieu": {
+    "thuHoach": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "gieo",
+    "tuoi",
+    "thu_hoach",
+    "xem_dat"
+  ],
+  "cuPhap": [
+    "if"
+  ],
+  "sao": {
+    "gon": 24
+  },
+  "banDo": [
+    {
+      "o": [
+        "#######",
+        "#RGGG.#",
+        "#######"
+      ],
+      "dat": {
+        "1,2": -1,
+        "1,3": 1,
+        "1,4": 0
+      },
+      "soLanTuoi": 1,
+      "canThu": 3,
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "#######",
+        "#RGGG.#",
+        "#######"
+      ],
+      "dat": {
+        "1,2": 0,
+        "1,3": -1,
+        "1,4": 1
+      },
+      "soLanTuoi": 1,
+      "canThu": 3,
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "#######",
+        "#RGGG.#",
+        "#######"
+      ],
+      "dat": {
+        "1,2": 1,
+        "1,3": 0,
+        "1,4": -1
+      },
+      "soLanTuoi": 1,
+      "canThu": 3,
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "#######",
+        "#RGGG.#",
+        "#######"
+      ],
+      "dat": {
+        "1,2": 1,
+        "1,3": -1,
+        "1,4": 0
+      },
+      "soLanTuoi": 1,
+      "canThu": 3,
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "#######",
+        "#RGGG.#",
+        "#######"
+      ],
+      "dat": {
+        "1,2": 0,
+        "1,3": 0,
+        "1,4": -1
+      },
+      "soLanTuoi": 1,
+      "canThu": 3,
+      "buocToiDa": 8
+    }
+  ],
+  "codeMau": "# xem_dat(): -1 đất trống, 1 còn phải tưới 1 lần, 0 đã chín.\nrobo.di_phai()\nd = robo.xem_dat()\n",
+  "goiY": [
+    "Đứng lên từng ô rồi mới xem đất. Có ba trường hợp: -1 (đất trống), 1 (cần tưới) và 0 (chín rồi). Dùng `if` cho trường hợp đầu, `elif` cho trường hợp sau.",
+    "Đất trống thì gieo rồi tưới. Cây cần tưới thì tưới. Cây chín thì chưa phải làm gì thêm.",
+    "Ô nào cuối cùng cũng phải hái: viết `robo.thu_hoach()` một lần sau câu `if`, đừng chép vào cả ba nhánh. Ba ô ruộng làm giống hệt nhau."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nd = robo.xem_dat()\nif d == -1:\n    robo.gieo()\n    robo.tuoi()\nelif d == 1:\n    robo.tuoi()\nrobo.thu_hoach()\nrobo.di_phai()\nd = robo.xem_dat()\nif d == -1:\n    robo.gieo()\n    robo.tuoi()\nelif d == 1:\n    robo.tuoi()\nrobo.thu_hoach()\nrobo.di_phai()\nd = robo.xem_dat()\nif d == -1:\n    robo.gieo()\n    robo.tuoi()\nelif d == 1:\n    robo.tuoi()\nrobo.thu_hoach()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // xem_dat(): -1 đất trống, 1 còn phải tưới 1 lần, 0 đã chín.\n    robo.di_phai();\n    int d = robo.xem_dat();\n    return 0;\n}\n",
+      "moTa": "Bà nhờ Robo chăm **ba ô ruộng** liền nhau và hái được **3 cây**. Mỗi ô ruộng có thể đang:\n\n- **còn trống**: gieo hạt (`robo.gieo()`), tưới 1 lần (`robo.tuoi()`) là cây chín;\n- **có cây chưa chín**, còn phải tưới 1 lần: tưới rồi hái;\n- **có cây đã chín**: hái luôn bằng `robo.thu_hoach()`.\n\nĐứng trên ô ruộng, `robo.xem_dat()` cho biết tình trạng: **-1** là đất trống, **1** là còn phải tưới 1 lần, **0** là đã chín. Mỗi bản đồ tình trạng ba ô khác nhau. Hái non là hỏng cây, gieo lên ô đã có cây là lỗi, còn tưới thừa thì phí nước (tốn bước)!\n\n**Kiến thức:** `if` / `else if` / `else`, so sánh bằng `==`.",
+      "goiY": [
+        "Đứng lên từng ô rồi mới xem đất. Có ba trường hợp: -1 (đất trống), 1 (cần tưới) và 0 (chín rồi). Dùng `if` cho trường hợp đầu, `else if` cho trường hợp sau.",
+        "Đất trống thì gieo rồi tưới. Cây cần tưới thì tưới. Cây chín thì chưa phải làm gì thêm.",
+        "Ô nào cuối cùng cũng phải hái: viết `robo.thu_hoach();` một lần sau câu `if`, đừng chép vào cả ba nhánh. Ba ô ruộng làm giống hệt nhau."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int d = robo.xem_dat();\n    if (d == -1) {\n        robo.gieo();\n        robo.tuoi();\n    } else if (d == 1) {\n        robo.tuoi();\n    }\n    robo.thu_hoach();\n    robo.di_phai();\n    d = robo.xem_dat();\n    if (d == -1) {\n        robo.gieo();\n        robo.tuoi();\n    } else if (d == 1) {\n        robo.tuoi();\n    }\n    robo.thu_hoach();\n    robo.di_phai();\n    d = robo.xem_dat();\n    if (d == -1) {\n        robo.gieo();\n        robo.tuoi();\n    } else if (d == 1) {\n        robo.tuoi();\n    }\n    robo.thu_hoach();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // xem_dat(): -1 đất trống, 1 còn phải tưới 1 lần, 0 đã chín.\n    robo.di_phai();\n    int d = robo.xem_dat();\n    return 0;\n}\n",
+      "goiY": [
+        "Đứng lên từng ô rồi mới xem đất. Có ba trường hợp: -1 (đất trống), 1 (cần tưới) và 0 (chín rồi). Dùng `if` cho trường hợp đầu, `else if` cho trường hợp sau.",
+        "Đất trống thì gieo rồi tưới. Cây cần tưới thì tưới. Cây chín thì chưa phải làm gì thêm.",
+        "Ô nào cuối cùng cũng phải hái: viết `robo.thu_hoach();` một lần sau câu `if`, đừng chép vào cả ba nhánh. Ba ô ruộng làm giống hệt nhau."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int d = robo.xem_dat();\n    if (d == -1) {\n        robo.gieo();\n        robo.tuoi();\n    } else if (d == 1) {\n        robo.tuoi();\n    }\n    robo.thu_hoach();\n    robo.di_phai();\n    d = robo.xem_dat();\n    if (d == -1) {\n        robo.gieo();\n        robo.tuoi();\n    } else if (d == 1) {\n        robo.tuoi();\n    }\n    robo.thu_hoach();\n    robo.di_phai();\n    d = robo.xem_dat();\n    if (d == -1) {\n        robo.gieo();\n        robo.tuoi();\n    } else if (d == 1) {\n        robo.tuoi();\n    }\n    robo.thu_hoach();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // xem_dat(): -1 đất trống, 1 còn phải tưới 1 lần, 0 đã chín.\n        robo.di_phai();\n        int d = robo.xem_dat();\n    }\n}\n",
+      "goiY": [
+        "Đứng lên từng ô rồi mới xem đất. Có ba trường hợp: -1 (đất trống), 1 (cần tưới) và 0 (chín rồi). Dùng `if` cho trường hợp đầu, `else if` cho trường hợp sau.",
+        "Đất trống thì gieo rồi tưới. Cây cần tưới thì tưới. Cây chín thì chưa phải làm gì thêm.",
+        "Ô nào cuối cùng cũng phải hái: viết `robo.thu_hoach();` một lần sau câu `if`, đừng chép vào cả ba nhánh. Ba ô ruộng làm giống hệt nhau (biến `d` khai báo `int` một lần, ô sau chỉ gán lại)."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int d = robo.xem_dat();\n        if (d == -1) {\n            robo.gieo();\n            robo.tuoi();\n        } else if (d == 1) {\n            robo.tuoi();\n        }\n        robo.thu_hoach();\n        robo.di_phai();\n        d = robo.xem_dat();\n        if (d == -1) {\n            robo.gieo();\n            robo.tuoi();\n        } else if (d == 1) {\n            robo.tuoi();\n        }\n        robo.thu_hoach();\n        robo.di_phai();\n        d = robo.xem_dat();\n        if (d == -1) {\n            robo.gieo();\n            robo.tuoi();\n        } else if (d == 1) {\n            robo.tuoi();\n        }\n        robo.thu_hoach();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// xem_dat(): -1 đất trống, 1 còn phải tưới 1 lần, 0 đã chín.\nrobo.di_phai();\nlet d = robo.xem_dat();\n",
+      "goiY": [
+        "Đứng lên từng ô rồi mới xem đất. Có ba trường hợp: -1 (đất trống), 1 (cần tưới) và 0 (chín rồi). Dùng `if` cho trường hợp đầu, `else if` cho trường hợp sau.",
+        "Đất trống thì gieo rồi tưới. Cây cần tưới thì tưới. Cây chín thì chưa phải làm gì thêm.",
+        "Ô nào cuối cùng cũng phải hái: viết `robo.thu_hoach();` một lần sau câu `if`, đừng chép vào cả ba nhánh. Ba ô ruộng làm giống hệt nhau."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "robo.di_phai();\nlet d = robo.xem_dat();\nif (d == -1) {\n  robo.gieo();\n  robo.tuoi();\n} else if (d == 1) {\n  robo.tuoi();\n}\nrobo.thu_hoach();\nrobo.di_phai();\nd = robo.xem_dat();\nif (d == -1) {\n  robo.gieo();\n  robo.tuoi();\n} else if (d == 1) {\n  robo.tuoi();\n}\nrobo.thu_hoach();\nrobo.di_phai();\nd = robo.xem_dat();\nif (d == -1) {\n  robo.gieo();\n  robo.tuoi();\n} else if (d == 1) {\n  robo.tuoi();\n}\nrobo.thu_hoach();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// xem_dat(): -1 đất trống, 1 còn phải tưới 1 lần, 0 đã chín.\nrobo.di_phai();\nint d = robo.xem_dat();\n",
+      "goiY": [
+        "Đứng lên từng ô rồi mới xem đất. Có ba trường hợp: -1 (đất trống), 1 (cần tưới) và 0 (chín rồi). Dùng `if` cho trường hợp đầu, `else if` cho trường hợp sau.",
+        "Đất trống thì gieo rồi tưới. Cây cần tưới thì tưới. Cây chín thì chưa phải làm gì thêm.",
+        "Ô nào cuối cùng cũng phải hái: viết `robo.thu_hoach();` một lần sau câu `if`, đừng chép vào cả ba nhánh. Ba ô ruộng làm giống hệt nhau."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint d = robo.xem_dat();\nif (d == -1)\n{\n    robo.gieo();\n    robo.tuoi();\n}\nelse if (d == 1)\n{\n    robo.tuoi();\n}\nrobo.thu_hoach();\nrobo.di_phai();\nd = robo.xem_dat();\nif (d == -1)\n{\n    robo.gieo();\n    robo.tuoi();\n}\nelse if (d == 1)\n{\n    robo.tuoi();\n}\nrobo.thu_hoach();\nrobo.di_phai();\nd = robo.xem_dat();\nif (d == -1)\n{\n    robo.gieo();\n    robo.tuoi();\n}\nelse if (d == 1)\n{\n    robo.tuoi();\n}\nrobo.thu_hoach();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// xem_dat(): -1 đất trống, 1 còn phải tưới 1 lần, 0 đã chín.\n\trobo.di_phai()\n\td := robo.xem_dat()\n\t_ = d // Go báo lỗi nếu biến chưa dùng: dùng d rồi thì xoá dòng này.\n}\n",
+      "moTa": "Bà nhờ Robo chăm **ba ô ruộng** liền nhau và hái được **3 cây**. Mỗi ô ruộng có thể đang:\n\n- **còn trống**: gieo hạt (`robo.gieo()`), tưới 1 lần (`robo.tuoi()`) là cây chín;\n- **có cây chưa chín**, còn phải tưới 1 lần: tưới rồi hái;\n- **có cây đã chín**: hái luôn bằng `robo.thu_hoach()`.\n\nĐứng trên ô ruộng, `robo.xem_dat()` cho biết tình trạng: **-1** là đất trống, **1** là còn phải tưới 1 lần, **0** là đã chín. Mỗi bản đồ tình trạng ba ô khác nhau. Hái non là hỏng cây, gieo lên ô đã có cây là lỗi, còn tưới thừa thì phí nước (tốn bước)!\n\n**Kiến thức:** `if` / `else if` / `else`, so sánh bằng `==`.",
+      "goiY": [
+        "Đứng lên từng ô rồi mới xem đất. Có ba trường hợp: -1 (đất trống), 1 (cần tưới) và 0 (chín rồi). Dùng `if` cho trường hợp đầu, `else if` cho trường hợp sau.",
+        "Đất trống thì gieo rồi tưới. Cây cần tưới thì tưới. Cây chín thì chưa phải làm gì thêm.",
+        "Ô nào cuối cùng cũng phải hái: viết `robo.thu_hoach()` một lần sau câu `if`, đừng chép vào cả ba nhánh. Ba ô ruộng làm giống hệt nhau (ô sau dùng lại biến cũ: `d = robo.xem_dat()`)."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\td := robo.xem_dat()\n\tif d == -1 {\n\t\trobo.gieo()\n\t\trobo.tuoi()\n\t} else if d == 1 {\n\t\trobo.tuoi()\n\t}\n\trobo.thu_hoach()\n\trobo.di_phai()\n\td = robo.xem_dat()\n\tif d == -1 {\n\t\trobo.gieo()\n\t\trobo.tuoi()\n\t} else if d == 1 {\n\t\trobo.tuoi()\n\t}\n\trobo.thu_hoach()\n\trobo.di_phai()\n\td = robo.xem_dat()\n\tif d == -1 {\n\t\trobo.gieo()\n\t\trobo.tuoi()\n\t} else if d == 1 {\n\t\trobo.tuoi()\n\t}\n\trobo.thu_hoach()\n}\n"
+    }
+  }
+}

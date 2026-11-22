@@ -1,0 +1,239 @@
+{
+  "id": "nb6-3",
+  "thuTu": 1123,
+  "ten": "Tháp Hà Nội",
+  "khaiNiem": "Đệ quy: tháp Hà Nội",
+  "moTa": "Thử thách cuối chương! Kho báu lớn nhất nằm trong một chồng **hộp** xếp theo luật **Tháp Hà Nội**: có 3 chỗ `A`, `B`, `C`. Chỗ `A` có một chồng `n` hộp, số to ở dưới, số nhỏ ở trên. Robo phải chuyển cả chồng sang chỗ `C`.\n\n- Bảng (bên phải Robo) ghi dãy `[a, b, c]`: chỗ `A`, `B`, `C` cách bảng bao nhiêu ô **về bên phải**. Ví dụ `[2, 4, 6]`. Mỗi kho xếp một kiểu, `C` có khi nằm bên trái `A`!\n- `robo.nhac_hop()` nhấc hộp trên cùng của chồng Robo đứng, `robo.dat_hop()` đặt hộp đang cầm lên chồng Robo đứng, `robo.so_hop()` cho biết chồng Robo đứng có mấy hộp.\n- Luật tháp: mỗi lần chỉ cầm 1 hộp, **không bao giờ đặt hộp số to lên hộp số nhỏ** (đặt sai là đổ tháp!).\n\nKiến thức: như bài **Tháp Hà Nội**, muốn chuyển `n` hộp từ chỗ nguồn sang chỗ đích (nhờ chỗ trung gian): chuyển `n − 1` hộp từ nguồn sang trung gian, chuyển hộp to nhất từ nguồn sang đích, rồi chuyển `n − 1` hộp từ trung gian sang đích. Không có hộp nào thì không phải làm gì. Hàm đệ quy còn cần biết Robo đang đứng ở đâu để đi tới đúng chỗ.",
+  "mucTieu": {
+    "xepHop": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop",
+    "xem_hop",
+    "so_hop",
+    "dang_cam"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 19
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#RB......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          4,
+          6
+        ]
+      },
+      "hop": {
+        "1,4": [
+          3,
+          2,
+          1
+        ]
+      },
+      "haNoi": true,
+      "dichHop": {
+        "1,4": [],
+        "1,6": [],
+        "1,8": [
+          3,
+          2,
+          1
+        ]
+      },
+      "buocToiDa": 53
+    },
+    {
+      "o": [
+        "#########",
+        "#RB.....#",
+        "#########"
+      ],
+      "bang": {
+        "1,2": [
+          5,
+          2,
+          3
+        ]
+      },
+      "hop": {
+        "1,7": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "haNoi": true,
+      "dichHop": {
+        "1,7": [],
+        "1,4": [],
+        "1,5": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "buocToiDa": 94
+    },
+    {
+      "o": [
+        "###########",
+        "#RB.......#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": [
+          3,
+          7,
+          1
+        ]
+      },
+      "hop": {
+        "1,5": [
+          2,
+          1
+        ]
+      },
+      "haNoi": true,
+      "dichHop": {
+        "1,5": [],
+        "1,9": [],
+        "1,3": [
+          2,
+          1
+        ]
+      },
+      "buocToiDa": 32
+    },
+    {
+      "o": [
+        "##########",
+        "#RB......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          6,
+          3
+        ]
+      },
+      "hop": {
+        "1,3": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "haNoi": true,
+      "dichHop": {
+        "1,3": [],
+        "1,8": [],
+        "1,5": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "buocToiDa": 130
+    }
+  ],
+  "codeMau": "# Viết hàm đi từ chỗ này tới chỗ kia (tính theo số ô cách bảng),\n# và hàm đệ quy chuyển n hộp từ nguồn sang đích nhờ trung gian.\nrobo.di_phai()\nvi_tri = robo.doc_bang()\n",
+  "goiY": [
+    "Tính chỗ đứng bằng số ô cách bảng: bảng là 0. Hàm đi tới nhận chỗ đang đứng và chỗ cần tới: tới lớn hơn thì đi phải, nhỏ hơn thì đi trái.",
+    "Hàm chuyển n hộp nhận thêm chỗ Robo đang đứng và trả về chỗ Robo đứng khi xong, để lần gọi sau biết Robo ở đâu.",
+    "Đi tới chỗ A trước, dùng robo.so_hop() để biết n, rồi gọi hàm chuyển với nguồn A, trung gian B, đích C."
+  ],
+  "loiGiaiMau": "def di_toi(tu, den):\n    if den > tu:\n        robo.di_phai(den - tu)\n    if den < tu:\n        robo.di_trai(tu - den)\n\n\ndef chuyen(n, nguon, giua, dich, o):\n    if n == 0:\n        return o\n    o = chuyen(n - 1, nguon, dich, giua, o)\n    di_toi(o, nguon)\n    robo.nhac_hop()\n    di_toi(nguon, dich)\n    robo.dat_hop()\n    return chuyen(n - 1, giua, nguon, dich, dich)\n\n\nrobo.di_phai()\nvt = robo.doc_bang()\ndi_toi(0, vt[0])\nn = robo.so_hop()\nchuyen(n, vt[0], vt[1], vt[2], vt[0])\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\n// Viết hàm đi từ chỗ này tới chỗ kia (tính theo số ô cách bảng),\n// và hàm đệ quy chuyển n hộp từ nguồn sang đích nhờ trung gian.\n\nint main() {\n    robo.di_phai();\n    vector<int> vi_tri = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Tính chỗ đứng bằng số ô cách bảng: bảng là 0. Hàm đi tới nhận chỗ đang đứng và chỗ cần tới: tới lớn hơn thì đi phải, nhỏ hơn thì đi trái.",
+        "Hàm chuyển n hộp nhận thêm chỗ Robo đang đứng và trả về (`int`) chỗ Robo đứng khi xong, để lần gọi sau biết Robo ở đâu.",
+        "Đi tới chỗ A trước, dùng `robo.so_hop()` để biết n, rồi gọi hàm chuyển với nguồn A, trung gian B, đích C."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvoid di_toi(int tu, int den) {\n    if (den > tu) {\n        robo.di_phai(den - tu);\n    }\n    if (den < tu) {\n        robo.di_trai(tu - den);\n    }\n}\n\nint chuyen(int n, int nguon, int giua, int dich, int o) {\n    if (n == 0) {\n        return o;\n    }\n    o = chuyen(n - 1, nguon, dich, giua, o);\n    di_toi(o, nguon);\n    robo.nhac_hop();\n    di_toi(nguon, dich);\n    robo.dat_hop();\n    return chuyen(n - 1, giua, nguon, dich, dich);\n}\n\nint main() {\n    robo.di_phai();\n    vector<int> vt = robo.doc_bang();\n    di_toi(0, vt[0]);\n    int n = robo.so_hop();\n    chuyen(n, vt[0], vt[1], vt[2], vt[0]);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Viết hàm đi từ chỗ này tới chỗ kia (tính theo số ô cách bảng),\n    // và hàm đệ quy chuyển n hộp từ nguồn sang đích nhờ trung gian.\n    robo.di_phai();\n    int vi_tri[3];\n    robo.doc_day(vi_tri);\n    return 0;\n}\n",
+      "goiY": [
+        "Tính chỗ đứng bằng số ô cách bảng: bảng là 0. Hàm `void di_toi(int tu, int den)` nhận chỗ đang đứng và chỗ cần tới: tới lớn hơn thì đi phải, nhỏ hơn thì đi trái.",
+        "Hàm chuyển n hộp nhận thêm chỗ Robo đang đứng và trả về (`int`) chỗ Robo đứng khi xong, để lần gọi sau biết Robo ở đâu.",
+        "Đi tới chỗ A trước, dùng `robo.so_hop()` để biết n, rồi gọi hàm chuyển với nguồn A, trung gian B, đích C."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <stdio.h>\n\nvoid di_toi(int tu, int den) {\n    if (den > tu) {\n        robo.di_phai(den - tu);\n    }\n    if (den < tu) {\n        robo.di_trai(tu - den);\n    }\n}\n\nint chuyen(int n, int nguon, int giua, int dich, int o) {\n    if (n == 0) {\n        return o;\n    }\n    o = chuyen(n - 1, nguon, dich, giua, o);\n    di_toi(o, nguon);\n    robo.nhac_hop();\n    di_toi(nguon, dich);\n    robo.dat_hop();\n    return chuyen(n - 1, giua, nguon, dich, dich);\n}\n\nint main(void) {\n    robo.di_phai();\n    int vt[3];\n    robo.doc_day(vt);\n    di_toi(0, vt[0]);\n    int n = robo.so_hop();\n    chuyen(n, vt[0], vt[1], vt[2], vt[0]);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Viết hàm đi từ chỗ này tới chỗ kia (tính theo số ô cách bảng),\n        // và hàm đệ quy chuyển n hộp từ nguồn sang đích nhờ trung gian.\n        robo.di_phai();\n        int[] vi_tri = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Tính chỗ đứng bằng số ô cách bảng: bảng là 0. Hàm `static void di_toi(int tu, int den)` nhận chỗ đang đứng và chỗ cần tới: tới lớn hơn thì đi phải, nhỏ hơn thì đi trái.",
+        "Hàm chuyển n hộp nhận thêm chỗ Robo đang đứng và trả về (`static int ...`, `return`) chỗ Robo đứng khi xong, để lần gọi sau biết Robo ở đâu.",
+        "Đi tới chỗ A trước, dùng `robo.so_hop()` để biết n, rồi gọi hàm chuyển với nguồn A, trung gian B, đích C."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static void di_toi(int tu, int den) {\n        if (den > tu) {\n            robo.di_phai(den - tu);\n        }\n        if (den < tu) {\n            robo.di_trai(tu - den);\n        }\n    }\n\n    static int chuyen(int n, int nguon, int giua, int dich, int o) {\n        if (n == 0) {\n            return o;\n        }\n        o = chuyen(n - 1, nguon, dich, giua, o);\n        di_toi(o, nguon);\n        robo.nhac_hop();\n        di_toi(nguon, dich);\n        robo.dat_hop();\n        return chuyen(n - 1, giua, nguon, dich, dich);\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] vt = robo.doc_bang();\n        di_toi(0, vt[0]);\n        int n = robo.so_hop();\n        chuyen(n, vt[0], vt[1], vt[2], vt[0]);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Viết hàm đi từ chỗ này tới chỗ kia (tính theo số ô cách bảng),\n// và hàm đệ quy chuyển n hộp từ nguồn sang đích nhờ trung gian.\nrobo.di_phai();\nlet vi_tri = robo.doc_bang();\n",
+      "goiY": [
+        "Tính chỗ đứng bằng số ô cách bảng: bảng là 0. Hàm đi tới nhận chỗ đang đứng và chỗ cần tới: tới lớn hơn thì đi phải, nhỏ hơn thì đi trái.",
+        "Hàm chuyển n hộp nhận thêm chỗ Robo đang đứng và trả về chỗ Robo đứng khi xong, để lần gọi sau biết Robo ở đâu.",
+        "Đi tới chỗ A trước, dùng robo.so_hop() để biết n, rồi gọi hàm chuyển với nguồn A, trung gian B, đích C."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "function di_toi(tu, den) {\n  if (den > tu) {\n    robo.di_phai(den - tu);\n  }\n  if (den < tu) {\n    robo.di_trai(tu - den);\n  }\n}\n\nfunction chuyen(n, nguon, giua, dich, o) {\n  if (n == 0) {\n    return o;\n  }\n  o = chuyen(n - 1, nguon, dich, giua, o);\n  di_toi(o, nguon);\n  robo.nhac_hop();\n  di_toi(nguon, dich);\n  robo.dat_hop();\n  return chuyen(n - 1, giua, nguon, dich, dich);\n}\n\nrobo.di_phai();\nlet vt = robo.doc_bang();\ndi_toi(0, vt[0]);\nlet n = robo.so_hop();\nchuyen(n, vt[0], vt[1], vt[2], vt[0]);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Viết hàm đi từ chỗ này tới chỗ kia (tính theo số ô cách bảng),\n// và hàm đệ quy chuyển n hộp từ nguồn sang đích nhờ trung gian.\nrobo.di_phai();\nint[] vi_tri = robo.doc_bang();\n",
+      "goiY": [
+        "Tính chỗ đứng bằng số ô cách bảng: bảng là 0. Hàm đi tới nhận chỗ đang đứng và chỗ cần tới: tới lớn hơn thì đi phải, nhỏ hơn thì đi trái.",
+        "Hàm chuyển n hộp nhận thêm chỗ Robo đang đứng và trả về (`int`) chỗ Robo đứng khi xong, để lần gọi sau biết Robo ở đâu.",
+        "Đi tới chỗ A trước, dùng robo.so_hop() để biết n, rồi gọi hàm chuyển với nguồn A, trung gian B, đích C."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "var robo = new Robo();\n\nvoid di_toi(int tu, int den)\n{\n    if (den > tu)\n    {\n        robo.di_phai(den - tu);\n    }\n    if (den < tu)\n    {\n        robo.di_trai(tu - den);\n    }\n}\n\nint chuyen(int n, int nguon, int giua, int dich, int o)\n{\n    if (n == 0)\n    {\n        return o;\n    }\n    o = chuyen(n - 1, nguon, dich, giua, o);\n    di_toi(o, nguon);\n    robo.nhac_hop();\n    di_toi(nguon, dich);\n    robo.dat_hop();\n    return chuyen(n - 1, giua, nguon, dich, dich);\n}\n\nrobo.di_phai();\nint[] vt = robo.doc_bang();\ndi_toi(0, vt[0]);\nint n = robo.so_hop();\nchuyen(n, vt[0], vt[1], vt[2], vt[0]);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\n// Viết hàm đi từ chỗ này tới chỗ kia (tính theo số ô cách bảng),\n// và hàm đệ quy chuyển n hộp từ nguồn sang đích nhờ trung gian (viết bên ngoài func main).\n\nfunc main() {\n\trobo.di_phai()\n\tvi_tri := robo.doc_bang().Day()\n\t_ = vi_tri // Go báo lỗi nếu biến chưa dùng: dùng vi_tri rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Tính chỗ đứng bằng số ô cách bảng: bảng là 0. Hàm đi tới nhận chỗ đang đứng và chỗ cần tới: tới lớn hơn thì đi phải, nhỏ hơn thì đi trái.",
+        "Hàm chuyển n hộp nhận thêm chỗ Robo đang đứng và trả về chỗ Robo đứng khi xong (`func chuyen(...) int`), để lần gọi sau biết Robo ở đâu.",
+        "Đi tới chỗ A trước, dùng robo.so_hop() để biết n, rồi gọi hàm chuyển với nguồn A, trung gian B, đích C."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "package main\n\nfunc di_toi(tu int, den int) {\n\tif den > tu {\n\t\trobo.di_phai(den - tu)\n\t}\n\tif den < tu {\n\t\trobo.di_trai(tu - den)\n\t}\n}\n\nfunc chuyen(n int, nguon int, giua int, dich int, o int) int {\n\tif n == 0 {\n\t\treturn o\n\t}\n\to = chuyen(n-1, nguon, dich, giua, o)\n\tdi_toi(o, nguon)\n\trobo.nhac_hop()\n\tdi_toi(nguon, dich)\n\trobo.dat_hop()\n\treturn chuyen(n-1, giua, nguon, dich, dich)\n}\n\nfunc main() {\n\trobo.di_phai()\n\tvt := robo.doc_bang().Day()\n\tdi_toi(0, vt[0])\n\tn := robo.so_hop()\n\tchuyen(n, vt[0], vt[1], vt[2], vt[0])\n}\n"
+    }
+  }
+}

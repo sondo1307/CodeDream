@@ -1,0 +1,135 @@
+{
+  "id": "da-quy-rai-rac",
+  "thuTu": 23,
+  "ten": "Đá quý rải rác",
+  "khaiNiem": "Câu lệnh if",
+  "moTa": "Một trận động đất làm đá quý văng khắp hành lang, mỗi lần một kiểu! Robo phải nhặt hết rồi tới cờ.\n\nKết hợp vòng lặp với `if`: đi từng ô, `if robo.thay_da_quy():` thì mới nhặt.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 4
+  },
+  "banDo": [
+    {
+      "o": [
+        "###########",
+        "#R.*..*.*C#",
+        "###########"
+      ],
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "###########",
+        "#R**....*C#",
+        "###########"
+      ],
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "###########",
+        "#R...*...C#",
+        "###########"
+      ],
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "###########",
+        "#R*.*.*.*C#",
+        "###########"
+      ],
+      "buocToiDa": 12
+    }
+  ],
+  "codeMau": "# Đá quý mỗi bản đồ nằm một chỗ khác.\n# Nhặt ở ô không có đá thì tốn bước mà không được gì.\n\n",
+  "goiY": [
+    "Đường đi luôn là 8 ô sang phải. Sau mỗi bước, Robo nhìn xuống chân xem có đá quý không.",
+    "Trong vòng lặp: đi 1 ô, rồi `if robo.thay_da_quy():` thì mới `robo.nhat()`."
+  ],
+  "loiGiaiMau": "for i in range(8):\n    robo.di_phai()\n    if robo.thay_da_quy():\n        robo.nhat()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Đá quý mỗi bản đồ nằm một chỗ khác.\n    // Nhặt ở ô không có đá thì tốn bước mà không được gì.\n    return 0;\n}\n",
+      "moTa": "Một trận động đất làm đá quý văng khắp hành lang, mỗi lần một kiểu! Robo phải nhặt hết rồi tới cờ.\n\nKết hợp vòng lặp với `if`: đi từng ô, `if (robo.thay_da_quy())` thì mới nhặt.",
+      "goiY": [
+        "Đường đi luôn là 8 ô sang phải. Sau mỗi bước, Robo nhìn xuống chân xem có đá quý không.",
+        "Trong vòng lặp: đi 1 ô, rồi `if (robo.thay_da_quy())` thì mới `robo.nhat();`."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 0; i < 8; i++) {\n        robo.di_phai();\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đá quý mỗi bản đồ nằm một chỗ khác.\n    // Nhặt ở ô không có đá thì tốn bước mà không được gì.\n    return 0;\n}\n",
+      "moTa": "Một trận động đất làm đá quý văng khắp hành lang, mỗi lần một kiểu! Robo phải nhặt hết rồi tới cờ.\n\nKết hợp vòng lặp với `if`: đi từng ô, `if (robo.thay_da_quy())` thì mới nhặt.",
+      "goiY": [
+        "Đường đi luôn là 8 ô sang phải. Sau mỗi bước, Robo nhìn xuống chân xem có đá quý không.",
+        "Trong vòng lặp: đi 1 ô, rồi `if (robo.thay_da_quy())` thì mới `robo.nhat();`."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 8; i++) {\n        robo.di_phai();\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đá quý mỗi bản đồ nằm một chỗ khác.\n        // Nhặt ở ô không có đá thì tốn bước mà không được gì.\n    }\n}\n",
+      "moTa": "Một trận động đất làm đá quý văng khắp hành lang, mỗi lần một kiểu! Robo phải nhặt hết rồi tới cờ.\n\nKết hợp vòng lặp với `if`: đi từng ô, `if (robo.thay_da_quy())` thì mới nhặt.",
+      "goiY": [
+        "Đường đi luôn là 8 ô sang phải. Sau mỗi bước, Robo nhìn xuống chân xem có đá quý không.",
+        "Trong vòng lặp: đi 1 ô, rồi `if (robo.thay_da_quy())` thì mới `robo.nhat();`."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        for (int i = 0; i < 8; i++) {\n            robo.di_phai();\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đá quý mỗi bản đồ nằm một chỗ khác.\n// Nhặt ở ô không có đá thì tốn bước mà không được gì.\n\n",
+      "moTa": "Một trận động đất làm đá quý văng khắp hành lang, mỗi lần một kiểu! Robo phải nhặt hết rồi tới cờ.\n\nKết hợp vòng lặp với `if`: đi từng ô, `if (robo.thay_da_quy())` thì mới nhặt.",
+      "goiY": [
+        "Đường đi luôn là 8 ô sang phải. Sau mỗi bước, Robo nhìn xuống chân xem có đá quý không.",
+        "Trong vòng lặp: đi 1 ô, rồi `if (robo.thay_da_quy())` thì mới `robo.nhat();`."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "for (let i = 0; i < 8; i++) {\n  robo.di_phai();\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đá quý mỗi bản đồ nằm một chỗ khác.\n// Nhặt ở ô không có đá thì tốn bước mà không được gì.\n",
+      "moTa": "Một trận động đất làm đá quý văng khắp hành lang, mỗi lần một kiểu! Robo phải nhặt hết rồi tới cờ.\n\nKết hợp vòng lặp với `if`: đi từng ô, `if (robo.thay_da_quy())` thì mới nhặt.",
+      "goiY": [
+        "Đường đi luôn là 8 ô sang phải. Sau mỗi bước, Robo nhìn xuống chân xem có đá quý không.",
+        "Trong vòng lặp: đi 1 ô, rồi `if (robo.thay_da_quy())` thì mới `robo.nhat();`."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "var robo = new Robo();\n\nfor (int i = 0; i < 8; i++)\n{\n    robo.di_phai();\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đá quý mỗi bản đồ nằm một chỗ khác.\n\t// Nhặt ở ô không có đá thì tốn bước mà không được gì.\n}\n",
+      "moTa": "Một trận động đất làm đá quý văng khắp hành lang, mỗi lần một kiểu! Robo phải nhặt hết rồi tới cờ.\n\nKết hợp vòng lặp với `if`: đi từng ô, `if robo.thay_da_quy() { ... }` thì mới nhặt.",
+      "goiY": [
+        "Đường đi luôn là 8 ô sang phải. Sau mỗi bước, Robo nhìn xuống chân xem có đá quý không.",
+        "Trong vòng lặp: đi 1 ô, rồi `if robo.thay_da_quy() {` thì mới `robo.nhat()`."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\tfor i := 0; i < 8; i++ {\n\t\trobo.di_phai()\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

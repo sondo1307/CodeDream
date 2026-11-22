@@ -1,0 +1,32 @@
+{
+  "khung": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n{{CODE}}\n",
+  "lenh": {
+    "di_len": "robo.di_len();",
+    "di_xuong": "robo.di_xuong(2);",
+    "di_trai": "robo.di_trai();",
+    "di_phai": "robo.di_phai(3);",
+    "nhat": "robo.nhat();",
+    "nhay": "robo.nhay(\"phai\");",
+    "co_tuong": "if (robo.co_tuong(\"phai\")) { robo.di_xuong(); }",
+    "co_bay": "if (robo.co_bay(\"phai\")) { robo.nhay(\"phai\"); }",
+    "thay_da_quy": "if (robo.thay_da_quy()) { robo.nhat(); }",
+    "den_dich": "while (!robo.den_dich()) { robo.di_phai(); }",
+    "doc_bang": "let x = robo.doc_bang();",
+    "mo_cua": "robo.mo_cua(x * 2);",
+    "to_mau": "robo.to_mau(\"do\");",
+    "mau_o": "if (robo.mau_o() === \"\") { robo.to_mau(\"vang\"); }",
+    "nhac_hop": "robo.nhac_hop();",
+    "dat_hop": "robo.dat_hop();",
+    "xem_hop": "let h = robo.xem_hop();",
+    "so_hop": "while (robo.so_hop() > 0) { robo.nhac_hop(); robo.di_phai(); robo.dat_hop(); robo.di_trai(); }",
+    "dang_cam": "if (robo.dang_cam() > 0) { robo.dat_hop(); }",
+    "doi": "robo.doi();",
+    "co_quai": "while (robo.co_quai(\"phai\")) { robo.doi(); }",
+    "gieo": "robo.gieo();",
+    "tuoi": "robo.tuoi();",
+    "thu_hoach": "robo.thu_hoach();",
+    "xem_dat": "while (robo.xem_dat() > 0) { robo.tuoi(); }"
+  },
+  "docBang": "`robo.doc_bang()` trả về đúng giá trị ghi trên bảng. Em cất vào một biến bằng `let`.\n\n**Số:**\n```js\nlet n = robo.doc_bang();      // ví dụ 17\nrobo.mo_cua(Math.floor(n / 5)); // chia lấy phần nguyên\n```\n**Chuỗi:**\n```js\nlet s = robo.doc_bang();      // ví dụ \"Robo Vui\"\nrobo.mo_cua(s.toUpperCase()); // mở cửa bằng chuỗi\n```\nChuỗi chứa các số cách nhau bởi dấu cách thì tách ra rồi đổi sang số:\n```js\nlet a = robo.doc_bang().split(\" \").map(Number); // \"7 2 9\" thành [7, 2, 9]\n```\n**Mảng số:**\n```js\nlet [x, y] = robo.doc_bang(); // ví dụ [2, 1]: x là 2, y là 1\n```\n**Mảng 2 chiều:**\n```js\nlet m = robo.doc_bang();      // ví dụ [[4, 7, 1], [9, 2, 6]]\nlet o = m[1][0];              // hàng 2, cột 1: 9 (đếm từ 0)\n```\n**Mảng chuỗi:**\n```js\nlet h = robo.doc_bang();      // ví dụ [\"len\", \"phai\"]\nrobo.nhay(h[0]);\n```\n**Mở cửa** bằng số, chuỗi hoặc mảng, đúng kiểu cửa cần:\n```js\nrobo.mo_cua(12);\nrobo.mo_cua(\"ROBO\");\nrobo.mo_cua([7, 2, 9]);\n```\nLưu ý: `\"5\"` (chuỗi) khác `5` (số). Cửa cần số mà bảng ghi chuỗi thì dùng `Number(s)`. Không chắc giá trị là gì thì in ra: `console.log(x)`.\n\n**Lệnh hỏi của các kiểu chơi mới:** `robo.mau_o()` trả chuỗi tên màu (`\"\"` nếu ô chưa tô), so bằng `===`: `if (robo.mau_o() === \"do\") { ... }`. `robo.xem_hop()`, `robo.so_hop()`, `robo.dang_cam()` trả số (0 là trống / tay không), `robo.xem_dat()` trả số (-2 không phải đất, -1 đất trống, 0 cây đã chín). `robo.co_quai(\"phai\")` trả `true` hoặc `false`, dùng thẳng trong `if` hay `while`.",
+  "ghiChu": "Máy chủ tự thêm thư viện robo, em không cần `require` hay `import`. Mỗi lệnh kết thúc bằng dấu `;`. In ra màn hình bằng `console.log(...)`."
+}

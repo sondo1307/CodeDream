@@ -113,8 +113,69 @@ public sealed class BoChayCode
 
     // ---------- Trong Docker ----------
 
-    async Task<IReadOnlyList<KetQuaChay>> ChayTrongDockerAsync(NgonNguOptions nn, string thuMuc, IReadOnlyList<string> dauVao, CancellationToken ct)
+    /// <summary>
+    /// Chạy chương trình nhiều file với lệnh biên dịch, lệnh chạy riêng (Robo phiêu lưu: code học sinh + thư viện robo +
+    /// luật chơi). Như <see cref="ChayAsync"/>: có Docker thì biên dịch và chạy trong hộp cách ly, không thì chạy thẳng trên
+    /// máy (chỉ khi cho phép). Một đầu vào, chạy tối đa <paramref name="giayChay"/> giây. Lỗi biên dịch: LoaiLoi "CE".
+    /// </summary>
+    /// <param name="tepSauBienDich">
+    /// File chỉ ghi vào SAU khi biên dịch xong (luật chơi): bước biên dịch chạy với thư mục ghi được, nên không để nó thấy
+    /// hay sửa được những file này. File cùng tên do bước biên dịch tạo ra (kể cả liên kết tượng trưng) bị xoá trước.
+    /// </param>
+    public async Task<KetQuaChay> ChayTepAsync(IReadOnlyDictionary<string, string> tep, IReadOnlyList<string> bienDich, int? giayBienDich,
+        IReadOnlyList<string> chay, string dauVao, int giayChay, CancellationToken ct, bool batBuocCachLy = false,
+        IReadOnlyDictionary<string, string>? tepSauBienDich = null)
     {
+        var docker = CoCachLy;
+        if (batBuocCachLy && !docker) throw new InvalidOperationException("Máy chấm chưa bật hộp cách ly Docker.");
+        if (!docker && !_opt.ChoPhepChayTrenMay) throw new InvalidOperationException("Máy chủ chưa bật chạy code.");
+        if (tep.Sum(t => t.Value.Length) > 400_000) throw new ArgumentException("Code quá dài.");
+        var nn = new NgonNguOptions { Id = "tep", Ten = "tep", BienDich = [.. bienDich], Chay = [.. chay], GiayBienDichToiDa = giayBienDich };
+        if (!docker)
+            foreach (var l in new[] { nn.BienDich.FirstOrDefault(), nn.Chay.FirstOrDefault() })
+                if (l is not null && !l.StartsWith("./") && TimLenh(l) is null) throw new InvalidOperationException($"Máy chưa cài '{l}'.");
+
+        await _hang.WaitAsync(ct);
+        var thuMuc = Directory.CreateTempSubdirectory("codedream-").FullName;
+        try
+        {
+            static void KiemTen(string ten)
+            {
+                if (ten.Contains('/') || ten.Contains('\\') || ten.StartsWith('.')) throw new ArgumentException("Tên file không hợp lệ.");
+            }
+            foreach (var (ten, noiDung) in tep)
+            {
+                KiemTen(ten);
+                await File.WriteAllTextAsync(Path.Combine(thuMuc, ten), noiDung, ct);
+            }
+            void GhiSauBienDich()
+            {
+                foreach (var (ten, noiDung) in tepSauBienDich ?? new Dictionary<string, string>())
+                {
+                    KiemTen(ten);
+                    var f = Path.Combine(thuMuc, ten);
+                    var fi = new FileInfo(f);
+                    if (fi.Exists || fi.LinkTarget is not null) File.Delete(f);              // xoá file/liên kết (không theo liên kết)
+                    if (Directory.Exists(f)) throw new InvalidOperationException("Bước biên dịch tạo thư mục trùng tên file chấm.");
+                    using var ghi = new FileStream(f, FileMode.CreateNew, FileAccess.Write);  // CreateNew: không ghi qua liên kết
+                    ghi.Write(new System.Text.UTF8Encoding(false).GetBytes(noiDung));
+                }
+            }
+            var kq = docker ? await ChayTrongDockerAsync(nn, thuMuc, [dauVao], ct, giayChay, GhiSauBienDich)
+                : await ChayTrenMayAsync(nn, thuMuc, [dauVao], ct, giayChay, GhiSauBienDich);
+            return kq.Count > 0 ? kq[0] : new KetQuaChay("", "RE", "Không chạy được.", 0);
+        }
+        finally
+        {
+            _hang.Release();
+            try { Directory.Delete(thuMuc, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        }
+    }
+
+    async Task<IReadOnlyList<KetQuaChay>> ChayTrongDockerAsync(NgonNguOptions nn, string thuMuc, IReadOnlyList<string> dauVao, CancellationToken ct,
+        int? giayChay = null, Action? sauBienDich = null)
+    {
+        var giay = giayChay ?? _opt.GiayChayToiDa;
         var d = _docker!;
         if (nn.BienDich.Count > 0)
         {
@@ -126,6 +187,7 @@ public sealed class BoChayCode
             if (bd.HetGio) return [new("", "CE", "Biên dịch quá lâu.", bd.Ms)];
             if (bd.MaThoat != 0) return [new("", "CE", LamGon(bd.Loi + bd.Ra, thuMuc), bd.Ms)];
         }
+        sauBienDich?.Invoke();
 
         var ten = HopDocker.TenMoi("chay");
         try
@@ -136,12 +198,12 @@ public sealed class BoChayCode
             foreach (var vao in dauVao)
             {
                 // "timeout" trong container dừng đúng giờ; bên ngoài chờ thêm chút cho docker exec.
-                var r = await ChayTienTrinhAsync(d.LenhChay(ten, nn.Chay, _opt.GiayChayToiDa), null, vao, _opt.GiayChayToiDa + 10, ct);
+                var r = await ChayTienTrinhAsync(d.LenhChay(ten, nn.Chay, giay), null, vao, giay + 10, ct);
                 ketQua.Add(r switch
                 {
-                    { HetGio: true } or { MaThoat: 124 } => new(r.Ra, "TLE", $"Chương trình chạy quá {_opt.GiayChayToiDa} giây.", r.Ms),
+                    { HetGio: true } or { MaThoat: 124 } => new(r.Ra, "TLE", $"Chương trình chạy quá {giay} giây.", r.Ms),
                     // 137 = bị KILL: chạy hết giờ (không chịu dừng) thì là quá giờ, còn sớm hơn thì là bị giết vì quá RAM.
-                    { MaThoat: 137 } when r.Ms >= _opt.GiayChayToiDa * 1000 => new(r.Ra, "TLE", $"Chương trình chạy quá {_opt.GiayChayToiDa} giây.", r.Ms),
+                    { MaThoat: 137 } when r.Ms >= giay * 1000 => new(r.Ra, "TLE", $"Chương trình chạy quá {giay} giây.", r.Ms),
                     { MaThoat: 137 } => new(r.Ra, "RE", $"Chương trình dùng quá {_opt.MbBoNhoToiDa} MB bộ nhớ.", r.Ms),
                     { MaThoat: not 0 } => new(r.Ra, "RE", LamGon(string.IsNullOrWhiteSpace(r.Loi) ? $"Chương trình dừng với mã lỗi {r.MaThoat}." : r.Loi, thuMuc), r.Ms),
                     _ => new(r.Ra, null, null, r.Ms),
@@ -185,8 +247,10 @@ public sealed class BoChayCode
 
     // ---------- Thẳng trên máy (không cách ly, chỉ cho chính máy chủ) ----------
 
-    async Task<IReadOnlyList<KetQuaChay>> ChayTrenMayAsync(NgonNguOptions nn, string thuMuc, IReadOnlyList<string> dauVao, CancellationToken ct)
+    async Task<IReadOnlyList<KetQuaChay>> ChayTrenMayAsync(NgonNguOptions nn, string thuMuc, IReadOnlyList<string> dauVao, CancellationToken ct,
+        int? giayChay = null, Action? sauBienDich = null)
     {
+        var giay = giayChay ?? _opt.GiayChayToiDa;
         List<string> Lenh(List<string> l) => [l[0].StartsWith("./") ? Path.Combine(thuMuc, l[0][2..]) : TimLenh(l[0]) ?? l[0], .. l.Skip(1)];
         if (nn.BienDich.Count > 0)
         {
@@ -194,11 +258,12 @@ public sealed class BoChayCode
             if (bd.HetGio) return [new("", "CE", "Biên dịch quá lâu.", bd.Ms)];
             if (bd.MaThoat != 0) return [new("", "CE", LamGon(bd.Loi + bd.Ra, thuMuc), bd.Ms)];
         }
+        sauBienDich?.Invoke();
         var ketQua = new List<KetQuaChay>();
         foreach (var vao in dauVao)
         {
-            var r = await ChayTienTrinhAsync(Lenh(nn.Chay), thuMuc, vao, _opt.GiayChayToiDa, ct);
-            if (r.HetGio) ketQua.Add(new(r.Ra, "TLE", $"Chương trình chạy quá {_opt.GiayChayToiDa} giây.", r.Ms));
+            var r = await ChayTienTrinhAsync(Lenh(nn.Chay), thuMuc, vao, giay, ct);
+            if (r.HetGio) ketQua.Add(new(r.Ra, "TLE", $"Chương trình chạy quá {giay} giây.", r.Ms));
             else if (r.MaThoat != 0)
                 ketQua.Add(new(r.Ra, "RE", LamGon(string.IsNullOrWhiteSpace(r.Loi) ? $"Chương trình dừng với mã lỗi {r.MaThoat}." : r.Loi, thuMuc), r.Ms));
             else ketQua.Add(new(r.Ra, null, null, r.Ms));

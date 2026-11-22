@@ -1,0 +1,240 @@
+{
+  "id": "nb5-1",
+  "thuTu": 1101,
+  "ten": "Nhật ký ruộng rau",
+  "khaiNiem": "Duyệt mảng, đếm tần suất",
+  "moTa": "Bác nông dân nhờ Robo trông **ruộng rau** một hàng các ô đất, đánh số 1, 2, 3, ... từ trái sang phải. Máy đo đất của Robo bị hỏng, nên Robo chỉ còn trông vào **cuốn nhật ký** của bác.\n\n- **Bảng 1**: nhật ký là một **dãy số**, mỗi số là số hiệu ô bác đã tưới một lần, ví dụ `[2, 4, 2]`: ô 2 được tưới 2 lần, ô 4 được tưới 1 lần.\n- **Bảng 2**: số lần tưới một cây cần để **chín**.\n\nÔ có tên trong nhật ký là ô đã có cây (bác gieo rồi). Ô không có tên là **đất trống**.\n\n**Nhiệm vụ:** thu hoạch **đủ mọi ô**, từ ô 1 tới ô cuối (sát tường). Ô trống thì `robo.gieo()` trước. Mỗi cây phải tưới đủ số lần còn thiếu bằng `robo.tuoi()` rồi mới `robo.thu_hoach()`: hái cây chưa chín là hỏng cây! Gieo vào ô đã có cây hay thu hoạch ô trống thì Robo bối rối dừng lại. Tưới thừa thì phí bước.\n\nMỗi ruộng dài ngắn khác nhau. Kiến thức: đọc mảng từ bảng, **đếm tần suất** một giá trị trong mảng (như bài *Tần suất #1*).",
+  "mucTieu": {
+    "thuHoach": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "gieo",
+    "tuoi",
+    "thu_hoach"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 17
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#RBBGGGGG#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          4,
+          2,
+          5,
+          4,
+          2
+        ],
+        "1,3": 3
+      },
+      "dat": {
+        "1,5": 0,
+        "1,7": 1,
+        "1,8": 2
+      },
+      "soLanTuoi": 3,
+      "canThu": 5,
+      "buocToiDa": 23
+    },
+    {
+      "o": [
+        "###########",
+        "#RBBGGGGGG#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          1,
+          6,
+          3
+        ],
+        "1,3": 2
+      },
+      "dat": {
+        "1,4": 0,
+        "1,6": 1,
+        "1,9": 1
+      },
+      "soLanTuoi": 2,
+      "canThu": 6,
+      "buocToiDa": 25
+    },
+    {
+      "o": [
+        "############",
+        "#RBBGGGGGGG#",
+        "############"
+      ],
+      "bang": {
+        "1,2": [
+          7,
+          3,
+          3,
+          1,
+          3,
+          7,
+          5,
+          3
+        ],
+        "1,3": 4
+      },
+      "dat": {
+        "1,4": 3,
+        "1,6": 0,
+        "1,8": 3,
+        "1,10": 2
+      },
+      "soLanTuoi": 4,
+      "canThu": 7,
+      "buocToiDa": 39
+    },
+    {
+      "o": [
+        "#########",
+        "#RBBGGGG#",
+        "#########"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          4
+        ],
+        "1,3": 1
+      },
+      "dat": {
+        "1,5": 0,
+        "1,7": 0
+      },
+      "soLanTuoi": 1,
+      "canThu": 4,
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBGGGGGGGG#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": [
+          3,
+          1,
+          8,
+          3,
+          6,
+          8,
+          1,
+          3,
+          6,
+          3,
+          2,
+          8
+        ],
+        "1,3": 4
+      },
+      "dat": {
+        "1,4": 2,
+        "1,5": 3,
+        "1,6": 0,
+        "1,9": 2,
+        "1,11": 1
+      },
+      "soLanTuoi": 4,
+      "canThu": 8,
+      "buocToiDa": 41
+    }
+  ],
+  "codeMau": "# Đọc nhật ký (dãy số) và số lần tưới cây cần.\n# Rồi đi qua từng ô đất: đếm xem ô đó được tưới mấy lần.\nrobo.di_phai()\nnhat_ky = robo.doc_bang()\nrobo.di_phai()\ncan = robo.doc_bang()\n",
+  "goiY": [
+    "Dùng một biến ghi số hiệu ô Robo đang đứng: mỗi lần bước sang ô đất mới thì tăng thêm 1. Đi tới khi bên phải là tường.",
+    "Với mỗi ô, duyệt cả nhật ký và đếm số lần số hiệu ô đó xuất hiện. Đếm được 0 thì ô đó còn trống.",
+    "Cây vừa gieo cần tưới đủ số lần ở bảng 2. Cây đã được tưới dem lần thì chỉ còn thiếu (số ở bảng 2 − dem) lần."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nnhat_ky = robo.doc_bang()\nrobo.di_phai()\ncan = robo.doc_bang()\nso_hieu = 0\nwhile not robo.co_tuong(\"phai\"):\n    robo.di_phai()\n    so_hieu = so_hieu + 1\n    dem = 0\n    for v in nhat_ky:\n        if v == so_hieu:\n            dem = dem + 1\n    if dem == 0:\n        robo.gieo()\n    for i in range(can - dem):\n        robo.tuoi()\n    robo.thu_hoach()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Đọc nhật ký (dãy số) và số lần tưới cây cần.\n    // Rồi đi qua từng ô đất: đếm xem ô đó được tưới mấy lần.\n    robo.di_phai();\n    vector<int> nhat_ky = robo.doc_bang();\n    robo.di_phai();\n    int can = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Dùng một biến ghi số hiệu ô Robo đang đứng: mỗi lần bước sang ô đất mới thì tăng thêm 1. Đi tới khi bên phải là tường.",
+        "Với mỗi ô, duyệt cả nhật ký (`for (int v : nhat_ky)`) và đếm số lần số hiệu ô đó xuất hiện. Đếm được 0 thì ô đó còn trống.",
+        "Cây vừa gieo cần tưới đủ số lần ở bảng 2. Cây đã được tưới dem lần thì chỉ còn thiếu (số ở bảng 2 − dem) lần."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<int> nhat_ky = robo.doc_bang();\n    robo.di_phai();\n    int can = robo.doc_bang();\n    int so_hieu = 0;\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        so_hieu = so_hieu + 1;\n        int dem = 0;\n        for (int v : nhat_ky) {\n            if (v == so_hieu) {\n                dem = dem + 1;\n            }\n        }\n        if (dem == 0) {\n            robo.gieo();\n        }\n        for (int i = 0; i < can - dem; i++) {\n            robo.tuoi();\n        }\n        robo.thu_hoach();\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đọc nhật ký (dãy số) và số lần tưới cây cần.\n    // Rồi đi qua từng ô đất: đếm xem ô đó được tưới mấy lần.\n    robo.di_phai();\n    int nhat_ky[100];\n    int n = robo.doc_day(nhat_ky);\n    robo.di_phai();\n    int can = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Dùng một biến ghi số hiệu ô Robo đang đứng: mỗi lần bước sang ô đất mới thì tăng thêm 1. Đi tới khi bên phải là tường.",
+        "Với mỗi ô, duyệt cả mảng nhật ký (`n` phần tử) và đếm số lần số hiệu ô đó xuất hiện. Đếm được 0 thì ô đó còn trống.",
+        "Cây vừa gieo cần tưới đủ số lần ở bảng 2. Cây đã được tưới `dem` lần thì chỉ còn thiếu (số ở bảng 2 − `dem`) lần."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int nhat_ky[100];\n    int n = robo.doc_day(nhat_ky);\n    robo.di_phai();\n    int can = robo.doc_bang();\n    int so_hieu = 0;\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        so_hieu = so_hieu + 1;\n        int dem = 0;\n        for (int i = 0; i < n; i++) {\n            if (nhat_ky[i] == so_hieu) {\n                dem = dem + 1;\n            }\n        }\n        if (dem == 0) {\n            robo.gieo();\n        }\n        for (int i = 0; i < can - dem; i++) {\n            robo.tuoi();\n        }\n        robo.thu_hoach();\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đọc nhật ký (dãy số) và số lần tưới cây cần.\n        // Rồi đi qua từng ô đất: đếm xem ô đó được tưới mấy lần.\n        robo.di_phai();\n        int[] nhat_ky = robo.doc_bang();\n        robo.di_phai();\n        int can = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Dùng một biến ghi số hiệu ô Robo đang đứng: mỗi lần bước sang ô đất mới thì tăng thêm 1. Đi tới khi bên phải là tường.",
+        "Với mỗi ô, duyệt cả nhật ký (`for (int v : nhat_ky)`) và đếm số lần số hiệu ô đó xuất hiện. Đếm được 0 thì ô đó còn trống.",
+        "Cây vừa gieo cần tưới đủ số lần ở bảng 2. Cây đã được tưới dem lần thì chỉ còn thiếu (số ở bảng 2 − dem) lần."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] nhat_ky = robo.doc_bang();\n        robo.di_phai();\n        int can = robo.doc_bang();\n        int so_hieu = 0;\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n            so_hieu = so_hieu + 1;\n            int dem = 0;\n            for (int v : nhat_ky) {\n                if (v == so_hieu) {\n                    dem = dem + 1;\n                }\n            }\n            if (dem == 0) {\n                robo.gieo();\n            }\n            for (int i = 0; i < can - dem; i++) {\n                robo.tuoi();\n            }\n            robo.thu_hoach();\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đọc nhật ký (dãy số) và số lần tưới cây cần.\n// Rồi đi qua từng ô đất: đếm xem ô đó được tưới mấy lần.\nrobo.di_phai();\nlet nhat_ky = robo.doc_bang();\nrobo.di_phai();\nlet can = robo.doc_bang();\n",
+      "goiY": [
+        "Dùng một biến ghi số hiệu ô Robo đang đứng: mỗi lần bước sang ô đất mới thì tăng thêm 1. Đi tới khi bên phải là tường.",
+        "Với mỗi ô, duyệt cả nhật ký và đếm số lần số hiệu ô đó xuất hiện. Đếm được 0 thì ô đó còn trống.",
+        "Cây vừa gieo cần tưới đủ số lần ở bảng 2. Cây đã được tưới dem lần thì chỉ còn thiếu (số ở bảng 2 − dem) lần."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "robo.di_phai();\nlet nhat_ky = robo.doc_bang();\nrobo.di_phai();\nlet can = robo.doc_bang();\nlet so_hieu = 0;\nwhile (!robo.co_tuong(\"phai\")) {\n  robo.di_phai();\n  so_hieu = so_hieu + 1;\n  let dem = 0;\n  for (const v of nhat_ky) {\n    if (v == so_hieu) {\n      dem = dem + 1;\n    }\n  }\n  if (dem == 0) {\n    robo.gieo();\n  }\n  for (let i = 0; i < can - dem; i++) {\n    robo.tuoi();\n  }\n  robo.thu_hoach();\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đọc nhật ký (dãy số) và số lần tưới cây cần.\n// Rồi đi qua từng ô đất: đếm xem ô đó được tưới mấy lần.\nrobo.di_phai();\nint[] nhat_ky = robo.doc_bang();\nrobo.di_phai();\nint can = robo.doc_bang();\n",
+      "goiY": [
+        "Dùng một biến ghi số hiệu ô Robo đang đứng: mỗi lần bước sang ô đất mới thì tăng thêm 1. Đi tới khi bên phải là tường.",
+        "Với mỗi ô, duyệt cả nhật ký và đếm số lần số hiệu ô đó xuất hiện. Đếm được 0 thì ô đó còn trống.",
+        "Cây vừa gieo cần tưới đủ số lần ở bảng 2. Cây đã được tưới dem lần thì chỉ còn thiếu (số ở bảng 2 − dem) lần."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[] nhat_ky = robo.doc_bang();\nrobo.di_phai();\nint can = robo.doc_bang();\nint so_hieu = 0;\nwhile (!robo.co_tuong(\"phai\"))\n{\n    robo.di_phai();\n    so_hieu = so_hieu + 1;\n    int dem = 0;\n    foreach (int v in nhat_ky)\n    {\n        if (v == so_hieu)\n        {\n            dem = dem + 1;\n        }\n    }\n    if (dem == 0)\n    {\n        robo.gieo();\n    }\n    for (int i = 0; i < can - dem; i++)\n    {\n        robo.tuoi();\n    }\n    robo.thu_hoach();\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đọc nhật ký (dãy số) và số lần tưới cây cần.\n\t// Rồi đi qua từng ô đất: đếm xem ô đó được tưới mấy lần.\n\trobo.di_phai()\n\tnhat_ky := robo.doc_bang().Day()\n\trobo.di_phai()\n\tcan := robo.doc_bang().So()\n\t_, _ = nhat_ky, can // Go báo lỗi nếu biến chưa dùng: dùng rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Dùng một biến ghi số hiệu ô Robo đang đứng: mỗi lần bước sang ô đất mới thì tăng thêm 1. Đi tới khi bên phải là tường.",
+        "Với mỗi ô, duyệt cả nhật ký (`for _, v := range nhat_ky {`) và đếm số lần số hiệu ô đó xuất hiện. Đếm được 0 thì ô đó còn trống.",
+        "Cây vừa gieo cần tưới đủ số lần ở bảng 2. Cây đã được tưới dem lần thì chỉ còn thiếu (số ở bảng 2 − dem) lần."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tnhat_ky := robo.doc_bang().Day()\n\trobo.di_phai()\n\tcan := robo.doc_bang().So()\n\tso_hieu := 0\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t\tso_hieu = so_hieu + 1\n\t\tdem := 0\n\t\tfor _, v := range nhat_ky {\n\t\t\tif v == so_hieu {\n\t\t\t\tdem = dem + 1\n\t\t\t}\n\t\t}\n\t\tif dem == 0 {\n\t\t\trobo.gieo()\n\t\t}\n\t\tfor i := 0; i < can-dem; i++ {\n\t\t\trobo.tuoi()\n\t\t}\n\t\trobo.thu_hoach()\n\t}\n}\n"
+    }
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "id": "bs2-3",
+  "thuTu": 2043,
+  "ten": "Robo chặt cây",
+  "khaiNiem": "Mô phỏng trên mảng",
+  "moTa": "Thử thách cuối chương! Robo đi xuống **Đồi Hàng Cây** của cô Ngát. Đồi có nhiều bậc, em không biết trước có mấy bậc. Cuối mỗi bậc là một bảng ghi chiều cao một hàng cây, cửa sập nằm **ngay dưới bảng**.\n\nMỗi ngày, cô Ngát đi từ đầu tới cuối hàng, đánh dấu mọi cây **thấp hơn hoặc bằng** cây đứng liền trước nó (so với hàng sáng hôm đó), rồi Robo chặt hết cây được đánh dấu. Mã cửa là **số ngày** để hàng cây cao dần (như bài Hàng cây #1).\n\nVí dụ `[3, 1, 2, 5, 4, 6]`: ngày 1 chặt 1 và 4 còn `[3, 2, 5, 6]`; ngày 2 chặt 2 còn `[3, 5, 6]`: đã cao dần, mã là **2**. Hàng đã cao dần từ đầu thì mã là 0.\n\nTrên các bậc có bẫy và đá quý: nhảy qua bẫy, nhặt hết đá rồi về cờ.\n\n**Kiến thức:** mô phỏng trên mảng: mỗi ngày tạo hàng mới chỉ gồm những cây được giữ lại.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 20
+  },
+  "banDo": [
+    {
+      "o": [
+        "#####################",
+        "#R.*.^.B#############",
+        "#######D*..B#########",
+        "###########D.^.*B####",
+        "################D.*C#",
+        "#####################"
+      ],
+      "bang": {
+        "1,7": [
+          3,
+          1,
+          2,
+          5,
+          4,
+          6
+        ],
+        "2,11": [
+          6,
+          5,
+          8,
+          4,
+          7,
+          10,
+          9
+        ],
+        "3,16": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "maCua": {
+        "2,7": 2,
+        "3,11": 2,
+        "4,16": 5
+      },
+      "buocToiDa": 28
+    },
+    {
+      "o": [
+        "#################",
+        "#R^.*B###########",
+        "#####D..*.^.B####",
+        "############D*.C#",
+        "#################"
+      ],
+      "bang": {
+        "1,5": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "2,12": [
+          4,
+          9,
+          2,
+          3,
+          8,
+          1,
+          5,
+          6
+        ]
+      },
+      "maCua": {
+        "2,5": 1,
+        "3,12": 3
+      },
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "###################",
+        "#R.*B##############",
+        "####D^.B###########",
+        "#######D*..B#######",
+        "###########D.^.B###",
+        "###############D*C#",
+        "###################"
+      ],
+      "bang": {
+        "1,4": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "2,7": [
+          9,
+          7,
+          8,
+          5,
+          6,
+          3,
+          4
+        ],
+        "3,11": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "4,15": [
+          8,
+          1,
+          9,
+          2,
+          10,
+          3,
+          11
+        ]
+      },
+      "maCua": {
+        "2,4": 0,
+        "3,7": 2,
+        "4,11": 1,
+        "5,15": 1
+      },
+      "buocToiDa": 27
+    },
+    {
+      "o": [
+        "#####################",
+        "#R..*B###############",
+        "#####D.^.*.B#########",
+        "###########D*.B######",
+        "##############D..^.C#",
+        "#####################"
+      ],
+      "bang": {
+        "1,5": [
+          7,
+          3,
+          5,
+          4,
+          6,
+          2,
+          8
+        ],
+        "2,11": [
+          20,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14
+        ],
+        "3,14": [
+          1,
+          5,
+          2,
+          6,
+          3,
+          7
+        ]
+      },
+      "maCua": {
+        "2,5": 3,
+        "3,11": 7,
+        "4,14": 1
+      },
+      "buocToiDa": 27
+    }
+  ],
+  "codeMau": "# Lặp tới khi tới cờ. Phía phải là tường: đang trên bảng, cửa ở ngay dưới.\n# Mã = số ngày chặt cây cho tới khi hàng cây cao dần.\nrobo.di_phai()\n",
+  "goiY": [
+    "Viết một hàm nhận hàng cây, trả về số ngày. Mỗi ngày: tạo hàng mới, giữ cây đầu tiên, rồi giữ cây i nếu nó cao hơn hẳn cây i - 1 của hàng cũ.",
+    "Hàng mới dài bằng hàng cũ nghĩa là hôm nay không chặt cây nào: dừng, trả về số ngày đã đếm. Không thì thay hàng cũ bằng hàng mới, đếm thêm 1 ngày.",
+    "Đường đi: lặp khi `robo.den_dich()` còn sai. Phía phải là tường thì đọc bảng, `robo.mo_cua(...)`, `robo.di_xuong()`; có bẫy thì nhảy; không thì đi sang phải. Đứng trên đá thì nhặt."
+  ],
+  "loiGiaiMau": "def so_ngay(h):\n    d = 0\n    while True:\n        moi = [h[0]]\n        for i in range(1, len(h)):\n            if h[i] > h[i - 1]:\n                moi.append(h[i])\n        if len(moi) == len(h):\n            return d\n        h = moi\n        d += 1\n\nwhile not robo.den_dich():\n    if robo.co_tuong(\"phai\"):\n        robo.mo_cua(so_ngay(robo.doc_bang()))\n        robo.di_xuong()\n    elif robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    else:\n        robo.di_phai()\n    if robo.thay_da_quy():\n        robo.nhat()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Lặp tới khi tới cờ. Phía phải là tường: đang trên bảng, cửa ở ngay dưới.\n    // Mã = số ngày chặt cây cho tới khi hàng cây cao dần.\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Viết một hàm `int so_ngay(vector<int> h)` nhận hàng cây, trả về số ngày. Mỗi ngày: tạo hàng mới, giữ cây đầu tiên, rồi giữ cây i nếu nó cao hơn hẳn cây i - 1 của hàng cũ.",
+        "Hàng mới dài bằng hàng cũ nghĩa là hôm nay không chặt cây nào: dừng, trả về số ngày đã đếm. Không thì thay hàng cũ bằng hàng mới, đếm thêm 1 ngày.",
+        "Đường đi: lặp khi `robo.den_dich()` còn sai. Phía phải là tường thì đọc bảng, `robo.mo_cua(...)`, `robo.di_xuong()`; có bẫy thì nhảy; không thì đi sang phải. Đứng trên đá thì nhặt."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint so_ngay(vector<int> h) {\n    int d = 0;\n    while (true) {\n        vector<int> moi = {h[0]};\n        for (int i = 1; i < h.size(); i++) {\n            if (h[i] > h[i - 1]) {\n                moi.push_back(h[i]);\n            }\n        }\n        if (moi.size() == h.size()) {\n            return d;\n        }\n        h = moi;\n        d++;\n    }\n}\n\nint main() {\n    while (!robo.den_dich()) {\n        if (robo.co_tuong(\"phai\")) {\n            robo.mo_cua(so_ngay(robo.doc_bang()));\n            robo.di_xuong();\n        } else if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Lặp tới khi tới cờ. Phía phải là tường: đang trên bảng, cửa ở ngay dưới.\n    // Mã = số ngày chặt cây cho tới khi hàng cây cao dần.\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Viết một hàm `int so_ngay(int h[], int n)` nhận hàng cây, trả về số ngày. Mỗi ngày: tạo hàng mới (một mảng khác), giữ cây đầu tiên, rồi giữ cây i nếu nó cao hơn hẳn cây i - 1 của hàng cũ.",
+        "Hàng mới dài bằng hàng cũ nghĩa là hôm nay không chặt cây nào: dừng, trả về số ngày đã đếm. Không thì chép hàng mới đè lên hàng cũ (`memcpy` hoặc một vòng lặp), đếm thêm 1 ngày.",
+        "Đường đi: lặp khi `robo.den_dich()` còn sai. Phía phải là tường thì đọc bảng, `robo.mo_cua(...);`, `robo.di_xuong();`; có bẫy thì nhảy; không thì đi sang phải. Đứng trên đá thì nhặt."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "#include <stdio.h>\n\nint so_ngay(int h[], int n) {\n    int d = 0;\n    while (true) {\n        int moi[100];\n        moi[0] = h[0];\n        int k = 1;\n        for (int i = 1; i < n; i++) {\n            if (h[i] > h[i - 1]) {\n                moi[k] = h[i];\n                k++;\n            }\n        }\n        if (k == n) {\n            return d;\n        }\n        memcpy(h, moi, k * sizeof(int));\n        n = k;\n        d++;\n    }\n}\n\nint main(void) {\n    while (!robo.den_dich()) {\n        if (robo.co_tuong(\"phai\")) {\n            int h[100];\n            int n = robo.doc_day(h);\n            robo.mo_cua(so_ngay(h, n));\n            robo.di_xuong();\n        } else if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Lặp tới khi tới cờ. Phía phải là tường: đang trên bảng, cửa ở ngay dưới.\n        // Mã = số ngày chặt cây cho tới khi hàng cây cao dần.\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Viết một hàm `static int so_ngay(int[] h)` trả về số ngày. Mỗi ngày: tạo hàng mới, giữ cây đầu tiên, rồi giữ cây i nếu nó cao hơn hẳn cây i - 1 của hàng cũ.",
+        "Hàng mới dài bằng hàng cũ nghĩa là hôm nay không chặt cây nào: dừng, trả về số ngày đã đếm. Không thì thay hàng cũ bằng hàng mới (`Arrays.copyOf(moi, n)` cắt lấy n cây đầu), đếm thêm 1 ngày.",
+        "Đường đi: lặp khi `robo.den_dich()` còn sai. Phía phải là tường thì đọc bảng, `robo.mo_cua(...);`, `robo.di_xuong();`; có bẫy thì nhảy; không thì đi sang phải. Đứng trên đá thì nhặt."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static int so_ngay(int[] h) {\n        int d = 0;\n        while (true) {\n            int[] moi = new int[h.length];\n            moi[0] = h[0];\n            int n = 1;\n            for (int i = 1; i < h.length; i++) {\n                if (h[i] > h[i - 1]) {\n                    moi[n] = h[i];\n                    n++;\n                }\n            }\n            if (n == h.length) {\n                return d;\n            }\n            h = Arrays.copyOf(moi, n);\n            d++;\n        }\n    }\n\n    public static void main(String[] args) {\n        while (!robo.den_dich()) {\n            if (robo.co_tuong(\"phai\")) {\n                robo.mo_cua(so_ngay(robo.doc_bang()));\n                robo.di_xuong();\n            } else if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else {\n                robo.di_phai();\n            }\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Lặp tới khi tới cờ. Phía phải là tường: đang trên bảng, cửa ở ngay dưới.\n// Mã = số ngày chặt cây cho tới khi hàng cây cao dần.\nrobo.di_phai();\n",
+      "goiY": [
+        "Viết một hàm nhận hàng cây, trả về số ngày. Mỗi ngày: tạo hàng mới, giữ cây đầu tiên, rồi giữ cây i nếu nó cao hơn hẳn cây i - 1 của hàng cũ.",
+        "Hàng mới dài bằng hàng cũ nghĩa là hôm nay không chặt cây nào: dừng, trả về số ngày đã đếm. Không thì thay hàng cũ bằng hàng mới, đếm thêm 1 ngày.",
+        "Đường đi: lặp khi `robo.den_dich()` còn sai. Phía phải là tường thì đọc bảng, `robo.mo_cua(...)`, `robo.di_xuong()`; có bẫy thì nhảy; không thì đi sang phải. Đứng trên đá thì nhặt."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "function so_ngay(h) {\n  let d = 0;\n  while (true) {\n    let moi = [h[0]];\n    for (let i = 1; i < h.length; i++) {\n      if (h[i] > h[i - 1]) {\n        moi.push(h[i]);\n      }\n    }\n    if (moi.length == h.length) {\n      return d;\n    }\n    h = moi;\n    d++;\n  }\n}\n\nwhile (!robo.den_dich()) {\n  if (robo.co_tuong(\"phai\")) {\n    robo.mo_cua(so_ngay(robo.doc_bang()));\n    robo.di_xuong();\n  } else if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else {\n    robo.di_phai();\n  }\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Lặp tới khi tới cờ. Phía phải là tường: đang trên bảng, cửa ở ngay dưới.\n// Mã = số ngày chặt cây cho tới khi hàng cây cao dần.\nrobo.di_phai();\n",
+      "goiY": [
+        "Viết một hàm nhận hàng cây (`List<int> h`), trả về số ngày. Mỗi ngày: tạo hàng mới, giữ cây đầu tiên, rồi giữ cây i nếu nó cao hơn hẳn cây i - 1 của hàng cũ.",
+        "Hàng mới dài bằng hàng cũ (so `Count`) nghĩa là hôm nay không chặt cây nào: dừng, trả về số ngày đã đếm. Không thì thay hàng cũ bằng hàng mới, đếm thêm 1 ngày.",
+        "Đường đi: lặp khi `robo.den_dich()` còn sai. Phía phải là tường thì đọc bảng, `robo.mo_cua(...)`, `robo.di_xuong()`; có bẫy thì nhảy; không thì đi sang phải. Đứng trên đá thì nhặt."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "var robo = new Robo();\n\nint so_ngay(List<int> h)\n{\n    int d = 0;\n    while (true)\n    {\n        List<int> moi = new List<int> { h[0] };\n        for (int i = 1; i < h.Count; i++)\n        {\n            if (h[i] > h[i - 1])\n            {\n                moi.Add(h[i]);\n            }\n        }\n        if (moi.Count == h.Count)\n        {\n            return d;\n        }\n        h = moi;\n        d++;\n    }\n}\n\nwhile (!robo.den_dich())\n{\n    if (robo.co_tuong(\"phai\"))\n    {\n        robo.mo_cua(so_ngay(robo.doc_bang()));\n        robo.di_xuong();\n    }\n    else if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else\n    {\n        robo.di_phai();\n    }\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Lặp tới khi tới cờ. Phía phải là tường: đang trên bảng, cửa ở ngay dưới.\n\t// Mã = số ngày chặt cây cho tới khi hàng cây cao dần.\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Viết một hàm `func soNgay(h []int) int {` nhận hàng cây, trả về số ngày. Mỗi ngày: tạo hàng mới `moi := []int{h[0]}` (giữ cây đầu tiên), rồi giữ cây i nếu nó cao hơn hẳn cây i - 1 của hàng cũ (`append`).",
+        "Hàng mới dài bằng hàng cũ nghĩa là hôm nay không chặt cây nào: dừng, trả về số ngày đã đếm. Không thì thay hàng cũ bằng hàng mới, đếm thêm 1 ngày. Go lặp mãi bằng `for {` không điều kiện.",
+        "Đường đi: lặp `for !robo.den_dich() {`. Phía phải là tường thì đọc bảng (`.Day()`), `robo.mo_cua(...)`, `robo.di_xuong()`; có bẫy thì nhảy; không thì đi sang phải. Đứng trên đá thì nhặt."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "package main\n\nfunc soNgay(h []int) int {\n\td := 0\n\tfor {\n\t\tmoi := []int{h[0]}\n\t\tfor i := 1; i < len(h); i++ {\n\t\t\tif h[i] > h[i-1] {\n\t\t\t\tmoi = append(moi, h[i])\n\t\t\t}\n\t\t}\n\t\tif len(moi) == len(h) {\n\t\t\treturn d\n\t\t}\n\t\th = moi\n\t\td++\n\t}\n}\n\nfunc main() {\n\tfor !robo.den_dich() {\n\t\tif robo.co_tuong(\"phai\") {\n\t\t\trobo.mo_cua(soNgay(robo.doc_bang().Day()))\n\t\t\trobo.di_xuong()\n\t\t} else if robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

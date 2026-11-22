@@ -1,0 +1,168 @@
+{
+  "id": "nb3-2",
+  "thuTu": 1062,
+  "ten": "Hai cổng toán học",
+  "khaiNiem": "Giai thừa, tổng ước",
+  "moTa": "Ngôi đền cổ có hai cổng đá. Mỗi cổng có một bảng số đứng trước, và một câu đố khắc trên cổng.\n\n- **Cổng 1:** bảng ghi số **n**. Mã là **n giai thừa**: n! = 1 × 2 × 3 × … × n. Ví dụ 4! = 24.\n- **Cổng 2:** bảng ghi số **k**. Mã là **tổng các ước lẻ** của k. Ví dụ k = 12 có các ước 1, 2, 3, 4, 6, 12; ước lẻ là 1 và 3, nên mã là 4.\n\nGiữa bảng thứ hai và cổng 2 có một cái bẫy: nhớ nhảy qua bằng `robo.nhay(\"phai\")`.\n\n**Kiến thức:** vòng lặp nhân dồn (tích) và vòng lặp cộng dồn có điều kiện (tổng ước).",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 17
+  },
+  "banDo": [
+    {
+      "o": [
+        "#############",
+        "#RB.D.B.^.DC#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 5,
+        "1,6": 36
+      },
+      "maCua": {
+        "1,4": 120,
+        "1,10": 13
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "#############",
+        "#RB.D.B.^.DC#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 7,
+        "1,6": 90
+      },
+      "maCua": {
+        "1,4": 5040,
+        "1,10": 78
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "#############",
+        "#RB.D.B.^.DC#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 6,
+        "1,6": 100
+      },
+      "maCua": {
+        "1,4": 720,
+        "1,10": 31
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "#############",
+        "#RB.D.B.^.DC#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 8,
+        "1,6": 63
+      },
+      "maCua": {
+        "1,4": 40320,
+        "1,10": 104
+      },
+      "buocToiDa": 12
+    }
+  ],
+  "codeMau": "# Cổng 1: mã là n! (n giai thừa).\n# Cổng 2: mã là tổng các ước lẻ của k.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Tính n!: bắt đầu với tích bằng 1 (không phải 0!), rồi lần lượt nhân với 1, 2, …, n.",
+    "Ước lẻ của k: số d từ 1 đến k mà k chia d dư 0, và d chia 2 dư 1. Cộng hết các số d đó lại.",
+    "Đường đi: đọc n, sang phải 1 ô là sát cổng 1. Mở xong đi 3 ô tới bảng k, sang 1 ô, nhảy qua bẫy, mở cổng 2, đi 2 ô tới cờ."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\ngt = 1\nfor i in range(1, n + 1):\n    gt = gt * i\nrobo.di_phai()\nrobo.mo_cua(gt)\nrobo.di_phai(3)\nk = robo.doc_bang()\ntong = 0\nfor d in range(1, k + 1):\n    if k % d == 0 and d % 2 == 1:\n        tong = tong + d\nrobo.di_phai()\nrobo.nhay(\"phai\")\nrobo.mo_cua(tong)\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Cổng 1: mã là n! (n giai thừa).\n    // Cổng 2: mã là tổng các ước lẻ của k.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "moTa": "Ngôi đền cổ có hai cổng đá. Mỗi cổng có một bảng số đứng trước, và một câu đố khắc trên cổng.\n\n- **Cổng 1:** bảng ghi số **n**. Mã là **n giai thừa**: n! = 1 × 2 × 3 × … × n. Ví dụ 4! = 24.\n- **Cổng 2:** bảng ghi số **k**. Mã là **tổng các ước lẻ** của k. Ví dụ k = 12 có các ước 1, 2, 3, 4, 6, 12; ước lẻ là 1 và 3, nên mã là 4.\n\nGiữa bảng thứ hai và cổng 2 có một cái bẫy: nhớ nhảy qua bằng `robo.nhay(\"phai\");`.\n\n**Kiến thức:** vòng lặp nhân dồn (tích) và vòng lặp cộng dồn có điều kiện (tổng ước).",
+      "goiY": [
+        "Tính n!: bắt đầu với tích bằng 1 (không phải 0!), rồi lần lượt nhân với 1, 2, …, n.",
+        "Ước lẻ của k: số d từ 1 đến k mà k chia d dư 0, và d chia 2 dư 1. Cộng hết các số d đó lại.",
+        "Đường đi: đọc n, sang phải 1 ô là sát cổng 1. Mở xong đi 3 ô tới bảng k, sang 1 ô, nhảy qua bẫy, mở cổng 2, đi 2 ô tới cờ."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int gt = 1;\n    for (int i = 1; i <= n; i++) {\n        gt = gt * i;\n    }\n    robo.di_phai();\n    robo.mo_cua(gt);\n    robo.di_phai(3);\n    int k = robo.doc_bang();\n    int tong = 0;\n    for (int d = 1; d <= k; d++) {\n        if (k % d == 0 && d % 2 == 1) {\n            tong = tong + d;\n        }\n    }\n    robo.di_phai();\n    robo.nhay(\"phai\");\n    robo.mo_cua(tong);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Cổng 1: mã là n! (n giai thừa).\n    // Cổng 2: mã là tổng các ước lẻ của k.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Tính n!: bắt đầu với tích bằng 1 (không phải 0!), rồi lần lượt nhân với 1, 2, …, n.",
+        "Ước lẻ của k: số d từ 1 đến k mà `k % d == 0` và `d % 2 == 1`. Cộng hết các số d đó lại.",
+        "Đường đi: đọc n, sang phải 1 ô là sát cổng 1. Mở xong đi 3 ô tới bảng k, sang 1 ô, nhảy qua bẫy, mở cổng 2, đi 2 ô tới cờ."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int gt = 1;\n    for (int i = 1; i <= n; i++) {\n        gt *= i;\n    }\n    robo.di_phai();\n    robo.mo_cua(gt);\n    robo.di_phai(3);\n    int k = robo.doc_bang();\n    int tong = 0;\n    for (int d = 1; d <= k; d++) {\n        if (k % d == 0 && d % 2 == 1) {\n            tong += d;\n        }\n    }\n    robo.di_phai();\n    robo.nhay(\"phai\");\n    robo.mo_cua(tong);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Cổng 1: mã là n! (n giai thừa).\n        // Cổng 2: mã là tổng các ước lẻ của k.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Tính n!: bắt đầu với `int gt = 1;` (không phải 0!), rồi lần lượt nhân với 1, 2, …, n.",
+        "Ước lẻ của k: số d từ 1 đến k mà `k % d == 0` và `d % 2 == 1`. Cộng hết các số d đó lại.",
+        "Đường đi: đọc n, sang phải 1 ô là sát cổng 1. Mở xong đi 3 ô tới bảng k, sang 1 ô, nhảy qua bẫy, mở cổng 2, đi 2 ô tới cờ."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        int gt = 1;\n        for (int i = 1; i <= n; i++) {\n            gt = gt * i;\n        }\n        robo.di_phai();\n        robo.mo_cua(gt);\n        robo.di_phai(3);\n        int k = robo.doc_bang();\n        int tong = 0;\n        for (int d = 1; d <= k; d++) {\n            if (k % d == 0 && d % 2 == 1) {\n                tong = tong + d;\n            }\n        }\n        robo.di_phai();\n        robo.nhay(\"phai\");\n        robo.mo_cua(tong);\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Cổng 1: mã là n! (n giai thừa).\n// Cổng 2: mã là tổng các ước lẻ của k.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Tính n!: bắt đầu với tích bằng 1 (không phải 0!), rồi lần lượt nhân với 1, 2, …, n.",
+        "Ước lẻ của k: số d từ 1 đến k mà `k % d == 0` và `d % 2 == 1` (nối hai điều kiện bằng `&&`). Cộng hết các số d đó lại.",
+        "Đường đi: đọc n, sang phải 1 ô là sát cổng 1. Mở xong đi 3 ô tới bảng k, sang 1 ô, nhảy qua bẫy, mở cổng 2, đi 2 ô tới cờ."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nlet gt = 1;\nfor (let i = 1; i <= n; i++) {\n  gt = gt * i;\n}\nrobo.di_phai();\nrobo.mo_cua(gt);\nrobo.di_phai(3);\nlet k = robo.doc_bang();\nlet tong = 0;\nfor (let d = 1; d <= k; d++) {\n  if (k % d == 0 && d % 2 == 1) {\n    tong = tong + d;\n  }\n}\nrobo.di_phai();\nrobo.nhay(\"phai\");\nrobo.mo_cua(tong);\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Cổng 1: mã là n! (n giai thừa).\n// Cổng 2: mã là tổng các ước lẻ của k.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Tính n!: bắt đầu với tích bằng 1 (không phải 0!), rồi lần lượt nhân với 1, 2, …, n.",
+        "Ước lẻ của k: số d từ 1 đến k mà `k % d == 0` và `d % 2 == 1`. Cộng hết các số d đó lại.",
+        "Đường đi: đọc n, sang phải 1 ô là sát cổng 1. Mở xong đi 3 ô tới bảng k, sang 1 ô, nhảy qua bẫy, mở cổng 2, đi 2 ô tới cờ."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nint gt = 1;\nfor (int i = 1; i <= n; i++)\n{\n    gt *= i;\n}\nrobo.di_phai();\nrobo.mo_cua(gt);\nrobo.di_phai(3);\nint k = robo.doc_bang();\nint tong = 0;\nfor (int d = 1; d <= k; d++)\n{\n    if (k % d == 0 && d % 2 == 1)\n    {\n        tong += d;\n    }\n}\nrobo.di_phai();\nrobo.nhay(\"phai\");\nrobo.mo_cua(tong);\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Cổng 1: mã là n! (n giai thừa).\n\t// Cổng 2: mã là tổng các ước lẻ của k.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Tính n!: bắt đầu với tích bằng 1 (không phải 0!), rồi lần lượt nhân với 1, 2, …, n.",
+        "Ước lẻ của k: số d từ 1 đến k mà `k%d == 0` và `d%2 == 1`. Cộng hết các số d đó lại.",
+        "Đường đi: đọc n, sang phải 1 ô là sát cổng 1. Mở xong đi 3 ô tới bảng k, sang 1 ô, nhảy qua bẫy, mở cổng 2, đi 2 ô tới cờ."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tgt := 1\n\tfor i := 1; i <= n; i++ {\n\t\tgt *= i\n\t}\n\trobo.di_phai()\n\trobo.mo_cua(gt)\n\trobo.di_phai(3)\n\tk := robo.doc_bang().So()\n\ttong := 0\n\tfor d := 1; d <= k; d++ {\n\t\tif k%d == 0 && d%2 == 1 {\n\t\t\ttong += d\n\t\t}\n\t}\n\trobo.di_phai()\n\trobo.nhay(\"phai\")\n\trobo.mo_cua(tong)\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

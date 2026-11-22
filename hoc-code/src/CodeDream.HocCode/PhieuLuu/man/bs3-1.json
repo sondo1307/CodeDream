@@ -1,0 +1,256 @@
+{
+  "id": "bs3-1",
+  "thuTu": 2061,
+  "ten": "Xe tải kén chọn",
+  "khaiNiem": "Sắp xếp rồi chọn",
+  "moTa": "Kho hàng có một dãy kệ, mỗi kệ để **một hộp** mang một số (các số khác nhau), có kệ để trống. Ô cuối dãy, sát tường, là **thùng xe tải**.\n\nBảng đầu kho ghi số **K**: xe cần chở **K hộp có số lớn nhất**, xếp thành một chồng. Xe này kén lắm: hộp số to phải nằm **dưới**, đặt hộp số to lên hộp số nhỏ là đổ cả chồng (thua)!\n\nTay nâng của Robo: `robo.xem_hop()` cho số của hộp trên cùng ở ô đang đứng (0 nếu trống, không tốn bước), `robo.nhac_hop()` nhấc hộp lên, `robo.dat_hop()` đặt hộp xuống (mỗi lệnh 1 bước, tay chỉ cầm được 1 hộp). Mỗi kho một khác: số kệ, các số và K đều đổi.\n\n**Kiến thức:** đi một lượt ghi số của mọi kệ vào danh sách, **sắp xếp giảm dần** rồi **chọn** K số đầu, chở lần lượt từ số to nhất.",
+  "mucTieu": {
+    "xepHop": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop",
+    "xem_hop",
+    "so_hop",
+    "dang_cam"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 13
+  },
+  "banDo": [
+    {
+      "o": [
+        "###########",
+        "#RB.......#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 3
+      },
+      "hop": {
+        "1,3": [
+          4
+        ],
+        "1,4": [
+          9
+        ],
+        "1,6": [
+          2
+        ],
+        "1,7": [
+          7
+        ],
+        "1,8": [
+          5
+        ]
+      },
+      "dichHop": {
+        "1,9": [
+          9,
+          7,
+          5
+        ]
+      },
+      "haNoi": true,
+      "buocToiDa": 30
+    },
+    {
+      "o": [
+        "############",
+        "#RB........#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 2
+      },
+      "hop": {
+        "1,3": [
+          8
+        ],
+        "1,4": [
+          3
+        ],
+        "1,6": [
+          12
+        ],
+        "1,7": [
+          6
+        ],
+        "1,9": [
+          1
+        ]
+      },
+      "dichHop": {
+        "1,10": [
+          12,
+          8
+        ]
+      },
+      "haNoi": true,
+      "buocToiDa": 35
+    },
+    {
+      "o": [
+        "#############",
+        "#RB.........#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 4
+      },
+      "hop": {
+        "1,3": [
+          5
+        ],
+        "1,5": [
+          11
+        ],
+        "1,6": [
+          7
+        ],
+        "1,7": [
+          3
+        ],
+        "1,8": [
+          9
+        ],
+        "1,9": [
+          6
+        ],
+        "1,10": [
+          2
+        ]
+      },
+      "dichHop": {
+        "1,11": [
+          11,
+          9,
+          7,
+          6
+        ]
+      },
+      "haNoi": true,
+      "buocToiDa": 50
+    },
+    {
+      "o": [
+        "##########",
+        "#RB......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 3
+      },
+      "hop": {
+        "1,3": [
+          15
+        ],
+        "1,4": [
+          4
+        ],
+        "1,5": [
+          10
+        ],
+        "1,7": [
+          13
+        ]
+      },
+      "dichHop": {
+        "1,8": [
+          15,
+          13,
+          10
+        ]
+      },
+      "haNoi": true,
+      "buocToiDa": 31
+    }
+  ],
+  "codeMau": "# Đọc K, đi một lượt sang phải ghi số hộp của từng kệ (robo.xem_hop()).\n# Dừng ở thùng xe (sát tường). Rồi chở K hộp số lớn nhất, to trước nhỏ sau.\nrobo.di_phai()\nk = robo.doc_bang()\n",
+  "goiY": [
+    "Đi sang phải chừng nào phía phải chưa là tường, mỗi ô ghi `robo.xem_hop()` vào cuối một danh sách. Phần tử cuối là thùng xe (0).",
+    "Sắp xếp các số giảm dần, lấy K số đầu. Với mỗi số, tìm vị trí của nó trong danh sách ban đầu để biết kệ đó cách thùng xe bao nhiêu ô.",
+    "Một chuyến chở: đi sang trái d ô, nhấc hộp, đi sang phải d ô, đặt hộp. Chở số to trước thì chồng không bao giờ đổ."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nk = robo.doc_bang()\nhop = []\nwhile not robo.co_tuong(\"phai\"):\n    robo.di_phai()\n    hop.append(robo.xem_hop())\nn = len(hop)\nfor v in sorted(hop, reverse=True)[:k]:\n    d = n - 1 - hop.index(v)\n    robo.di_trai(d)\n    robo.nhac_hop()\n    robo.di_phai(d)\n    robo.dat_hop()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Đọc K, đi một lượt sang phải ghi số hộp của từng kệ (robo.xem_hop()).\n    // Dừng ở thùng xe (sát tường). Rồi chở K hộp số lớn nhất, to trước nhỏ sau.\n    robo.di_phai();\n    int k = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đi sang phải chừng nào phía phải chưa là tường, mỗi ô `push_back(robo.xem_hop())` vào cuối một `vector<int>`. Phần tử cuối là thùng xe (0).",
+        "Chép danh sách ra một bản rồi sắp xếp giảm dần (`sort(b.rbegin(), b.rend());`, cần `#include <algorithm>`), lấy K số đầu. Với mỗi số, tìm vị trí của nó trong danh sách ban đầu (`find`) để biết kệ đó cách thùng xe bao nhiêu ô.",
+        "Một chuyến chở: đi sang trái d ô, nhấc hộp, đi sang phải d ô, đặt hộp. Chở số to trước thì chồng không bao giờ đổ."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int k = robo.doc_bang();\n    vector<int> hop;\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        hop.push_back(robo.xem_hop());\n    }\n    int n = hop.size();\n    vector<int> b = hop;\n    sort(b.rbegin(), b.rend());\n    for (int i = 0; i < k; i++) {\n        int d = n - 1 - (find(hop.begin(), hop.end(), b[i]) - hop.begin());\n        robo.di_trai(d);\n        robo.nhac_hop();\n        robo.di_phai(d);\n        robo.dat_hop();\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đọc K, đi một lượt sang phải ghi số hộp của từng kệ (robo.xem_hop()).\n    // Dừng ở thùng xe (sát tường). Rồi chở K hộp số lớn nhất, to trước nhỏ sau.\n    robo.di_phai();\n    int k = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đi sang phải chừng nào phía phải chưa là tường, mỗi ô ghi `robo.xem_hop()` vào cuối một mảng (`hop[n] = robo.xem_hop(); n++;`). Phần tử cuối là thùng xe (0).",
+        "C không có sẵn lệnh sắp xếp: mỗi lượt em tìm vị trí `vt` của số lớn nhất còn lại trong mảng, đó là hộp phải chở tiếp theo; kệ đó cách thùng xe `n - 1 - vt` ô. Chở xong thì gán `hop[vt] = 0;` để lượt sau bỏ qua. Làm K lượt.",
+        "Một chuyến chở: đi sang trái d ô, nhấc hộp, đi sang phải d ô, đặt hộp. Chở số to trước thì chồng không bao giờ đổ."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int k = robo.doc_bang();\n    int hop[100];\n    int n = 0;\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        hop[n] = robo.xem_hop();\n        n++;\n    }\n    for (int t = 0; t < k; t++) {\n        int vt = 0;\n        for (int i = 1; i < n; i++) {\n            if (hop[i] > hop[vt]) {\n                vt = i;\n            }\n        }\n        int d = n - 1 - vt;\n        robo.di_trai(d);\n        robo.nhac_hop();\n        robo.di_phai(d);\n        robo.dat_hop();\n        hop[vt] = 0;\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đọc K, đi một lượt sang phải ghi số hộp của từng kệ (robo.xem_hop()).\n        // Dừng ở thùng xe (sát tường). Rồi chở K hộp số lớn nhất, to trước nhỏ sau.\n        robo.di_phai();\n        int k = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đi sang phải chừng nào phía phải chưa là tường, mỗi ô `hop.add(robo.xem_hop());` vào cuối một `List<Integer>`. Phần tử cuối là thùng xe (0).",
+        "Chép ra danh sách mới, sắp xếp giảm dần (`.sort(Collections.reverseOrder())`), lấy K số đầu (`.subList(0, k)`). Với mỗi số, tìm vị trí của nó trong danh sách ban đầu (`hop.indexOf(v)`) để biết kệ đó cách thùng xe bao nhiêu ô.",
+        "Một chuyến chở: đi sang trái d ô, nhấc hộp, đi sang phải d ô, đặt hộp. Chở số to trước thì chồng không bao giờ đổ."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int k = robo.doc_bang();\n        List<Integer> hop = new ArrayList<>();\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n            hop.add(robo.xem_hop());\n        }\n        int n = hop.size();\n        List<Integer> lon = new ArrayList<>(hop);\n        lon.sort(Collections.reverseOrder());\n        for (int v : lon.subList(0, k)) {\n            int d = n - 1 - hop.indexOf(v);\n            robo.di_trai(d);\n            robo.nhac_hop();\n            robo.di_phai(d);\n            robo.dat_hop();\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đọc K, đi một lượt sang phải ghi số hộp của từng kệ (robo.xem_hop()).\n// Dừng ở thùng xe (sát tường). Rồi chở K hộp số lớn nhất, to trước nhỏ sau.\nrobo.di_phai();\nlet k = robo.doc_bang();\n",
+      "goiY": [
+        "Đi sang phải chừng nào phía phải chưa là tường, mỗi ô `push` `robo.xem_hop()` vào cuối một mảng. Phần tử cuối là thùng xe (0).",
+        "Sắp xếp các số giảm dần (`[...hop].sort((x, y) => y - x)`), lấy K số đầu bằng `slice(0, k)`. Với mỗi số, tìm vị trí của nó trong mảng ban đầu (`indexOf`) để biết kệ đó cách thùng xe bao nhiêu ô.",
+        "Một chuyến chở: đi sang trái d ô, nhấc hộp, đi sang phải d ô, đặt hộp. Chở số to trước thì chồng không bao giờ đổ."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "robo.di_phai();\nlet k = robo.doc_bang();\nlet hop = [];\nwhile (!robo.co_tuong(\"phai\")) {\n  robo.di_phai();\n  hop.push(robo.xem_hop());\n}\nlet n = hop.length;\nfor (const v of [...hop].sort((x, y) => y - x).slice(0, k)) {\n  let d = n - 1 - hop.indexOf(v);\n  robo.di_trai(d);\n  robo.nhac_hop();\n  robo.di_phai(d);\n  robo.dat_hop();\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đọc K, đi một lượt sang phải ghi số hộp của từng kệ (robo.xem_hop()).\n// Dừng ở thùng xe (sát tường). Rồi chở K hộp số lớn nhất, to trước nhỏ sau.\nrobo.di_phai();\nint k = robo.doc_bang();\n",
+      "goiY": [
+        "Đi sang phải chừng nào phía phải chưa là tường, mỗi ô thêm `robo.xem_hop()` vào cuối một `List<int>`. Phần tử cuối là thùng xe (0).",
+        "Sắp xếp các số giảm dần (`OrderByDescending`), lấy K số đầu (`Take`). Với mỗi số, tìm vị trí của nó trong danh sách ban đầu (`IndexOf`) để biết kệ đó cách thùng xe bao nhiêu ô.",
+        "Một chuyến chở: đi sang trái d ô, nhấc hộp, đi sang phải d ô, đặt hộp. Chở số to trước thì chồng không bao giờ đổ."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint k = robo.doc_bang();\nList<int> hop = new List<int>();\nwhile (!robo.co_tuong(\"phai\"))\n{\n    robo.di_phai();\n    hop.Add(robo.xem_hop());\n}\nint n = hop.Count;\nforeach (int v in hop.OrderByDescending(x => x).Take(k))\n{\n    int d = n - 1 - hop.IndexOf(v);\n    robo.di_trai(d);\n    robo.nhac_hop();\n    robo.di_phai(d);\n    robo.dat_hop();\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đọc K, đi một lượt sang phải ghi số hộp của từng kệ (robo.xem_hop()).\n\t// Dừng ở thùng xe (sát tường). Rồi chở K hộp số lớn nhất, to trước nhỏ sau.\n\trobo.di_phai()\n\tk := robo.doc_bang().So()\n\t_ = k // Go báo lỗi nếu biến chưa dùng: dùng k rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đi sang phải chừng nào phía phải chưa là tường, mỗi ô ghi `robo.xem_hop()` vào cuối một slice (`hop = append(hop, robo.xem_hop())`). Phần tử cuối là thùng xe (0).",
+        "Sắp xếp các số giảm dần (chép ra bằng `slices.Clone`, rồi `slices.Sort` và `slices.Reverse`, nhớ `import \"slices\"`), lấy K số đầu. Với mỗi số, tìm vị trí của nó trong danh sách ban đầu (`slices.Index`) để biết kệ đó cách thùng xe bao nhiêu ô.",
+        "Một chuyến chở: đi sang trái d ô, nhấc hộp, đi sang phải d ô, đặt hộp. Chở số to trước thì chồng không bao giờ đổ."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc main() {\n\trobo.di_phai()\n\tk := robo.doc_bang().So()\n\thop := []int{}\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t\thop = append(hop, robo.xem_hop())\n\t}\n\tn := len(hop)\n\tb := slices.Clone(hop)\n\tslices.Sort(b)\n\tslices.Reverse(b)\n\tfor i := 0; i < k; i++ {\n\t\td := n - 1 - slices.Index(hop, b[i])\n\t\trobo.di_trai(d)\n\t\trobo.nhac_hop()\n\t\trobo.di_phai(d)\n\t\trobo.dat_hop()\n\t}\n}\n"
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "bs7-6",
+  "thuTu": 2146,
+  "ten": "Nọc độc của rồng",
+  "khaiNiem": "Chặt nhị phân đáp án",
+  "moTa": "Trận cuối của chương: Robo đấu rồng lửa! Bảng đầu tiên ghi **các giây Robo phóng mũi tên độc** (tăng dần).\n\nMũi tên trúng ở giây t làm rồng trúng độc **k giây**: giây t, t + 1, ..., t + k − 1, mỗi giây mất 1 máu. Đang trúng độc mà bị bắn tiếp thì độc **tính lại từ đầu**, không cộng dồn. Trước mỗi cửa có bảng ghi **máu h** của một con rồng. Mã cửa là **k nhỏ nhất** để rồng mất ít nhất h máu.\n\nVí dụ bắn ở giây [1, 5] và h = 5: k = 3 thì rồng mất 3 + 3 = 6 máu, đủ; k = 2 chỉ mất 2 + 2 = 4 máu. Mã là **3**.\n\nDọc đường còn có **đá quý**: nhặt hết rồi mới tới cờ! Gặp bẫy thì nhảy qua.\n\nMẹo: với k cho trước, mũi tên thứ i gây min(k, t[i+1] − t[i]) máu, mũi tên cuối gây đủ k máu. k càng lớn thì rồng mất càng nhiều máu, nên tìm k nhỏ nhất bằng **tìm kiếm nhị phân** từ 1 tới h.\n\n**Kiến thức:** chặt nhị phân đáp án (như bài *Trúng độc*).",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 25
+  },
+  "banDo": [
+    {
+      "o": [
+        "#####################",
+        "#RB.*.^.BD.*.BD^.*.C#",
+        "#####################"
+      ],
+      "bang": {
+        "1,2": [
+          3,
+          8,
+          20,
+          22,
+          37,
+          41,
+          60
+        ],
+        "1,8": 40,
+        "1,13": 95
+      },
+      "maCua": {
+        "1,9": 8,
+        "1,14": 38
+      },
+      "buocToiDa": 23
+    },
+    {
+      "o": [
+        "######################",
+        "#RB*.BD.^.*BD..*BD*.C#",
+        "######################"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          4,
+          15,
+          16,
+          29,
+          47,
+          52,
+          70
+        ],
+        "1,5": 18,
+        "1,11": 66,
+        "1,16": 140
+      },
+      "maCua": {
+        "1,6": 3,
+        "1,12": 12,
+        "1,17": 71
+      },
+      "buocToiDa": 26
+    },
+    {
+      "o": [
+        "##############",
+        "#RB*.^.*.BD*C#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": [
+          5,
+          9,
+          30,
+          33,
+          34,
+          58
+        ],
+        "1,9": 77
+      },
+      "maCua": {
+        "1,10": 24
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "###################",
+        "#RB.^*.BD*.^.*BD.C#",
+        "###################"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          12,
+          13,
+          25,
+          40,
+          44,
+          61,
+          63,
+          90
+        ],
+        "1,7": 35,
+        "1,14": 120
+      },
+      "maCua": {
+        "1,8": 5,
+        "1,15": 32
+      },
+      "buocToiDa": 21
+    }
+  ],
+  "codeMau": "# Bảng đầu tiên: các giây phóng tên (tăng dần).\n# Trước mỗi cửa: máu h. Mã cửa = k nhỏ nhất để rồng mất ít nhất h máu.\n# Nhớ nhặt hết đá quý!\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Có đá quý, nên mỗi vòng lặp hỏi robo.thay_da_quy() trước: thấy thì robo.nhat(). Sau đó mới xét bẫy, cửa, đi tiếp như mọi khi.",
+    "Viết hàm tính số máu mất với k: cộng min(k, t[i+1] − t[i]) cho mọi i trừ mũi tên cuối, rồi cộng thêm k.",
+    "Tìm kiếm nhị phân: lo = 1, hi = h. Lấy g ở giữa: máu mất với g đủ h thì hi = g, chưa đủ thì lo = g + 1. Khi lo = hi là xong."
+  ],
+  "loiGiaiMau": "def mat_mau(t, k):\n    s = k\n    for i in range(len(t) - 1):\n        s += min(k, t[i + 1] - t[i])\n    return s\n\n\ndef rong(t, h):\n    lo = 1\n    hi = h\n    while lo < hi:\n        g = (lo + hi) // 2\n        if mat_mau(t, g) >= h:\n            hi = g\n        else:\n            lo = g + 1\n    return lo\n\nrobo.di_phai()\na = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        k = robo.doc_bang()\n        robo.mo_cua(rong(a, k))\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng đầu tiên: các giây phóng tên (tăng dần).\n    // Trước mỗi cửa: máu h. Mã cửa = k nhỏ nhất để rồng mất ít nhất h máu.\n    // Nhớ nhặt hết đá quý!\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Có đá quý, nên mỗi vòng lặp hỏi robo.thay_da_quy() trước: thấy thì robo.nhat(). Sau đó mới xét bẫy, cửa, đi tiếp như mọi khi.",
+        "Viết hàm `int mat_mau(vector<int> t, int k)` tính số máu mất với k: cộng min(k, t[i+1] − t[i]) cho mọi i trừ mũi tên cuối, rồi cộng thêm k.",
+        "Tìm kiếm nhị phân: lo = 1, hi = h. Lấy g ở giữa: máu mất với g đủ h thì hi = g, chưa đủ thì lo = g + 1. Khi lo = hi là xong."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint mat_mau(vector<int> t, int k) {\n    int s = k;\n    for (int i = 0; i + 1 < t.size(); i++) {\n        s += min(k, t[i + 1] - t[i]);\n    }\n    return s;\n}\n\nint rong(vector<int> t, int h) {\n    int lo = 1, hi = h;\n    while (lo < hi) {\n        int g = (lo + hi) / 2;\n        if (mat_mau(t, g) >= h) {\n            hi = g;\n        } else {\n            lo = g + 1;\n        }\n    }\n    return lo;\n}\n\nint main() {\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            robo.mo_cua(rong(a, k));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu tiên: các giây phóng tên (tăng dần).\n    // Trước mỗi cửa: máu h. Mã cửa = k nhỏ nhất để rồng mất ít nhất h máu.\n    // Nhớ nhặt hết đá quý!\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    return 0;\n}\n",
+      "goiY": [
+        "Có đá quý, nên mỗi vòng lặp hỏi `robo.thay_da_quy()` trước: thấy thì `robo.nhat();`. Sau đó mới xét bẫy, cửa, đi tiếp như mọi khi.",
+        "Viết hàm tính số máu mất với k: cộng số nhỏ hơn giữa k và t[i+1] − t[i] cho mọi i trừ mũi tên cuối, rồi cộng thêm k. Mảng trong C không tự biết độ dài: truyền cả số phần tử n vào hàm.",
+        "Tìm kiếm nhị phân: lo = 1, hi = h. Lấy g = (lo + hi) / 2: máu mất với g đủ h thì hi = g, chưa đủ thì lo = g + 1. Khi lo = hi là xong."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "#include <stdio.h>\n\nint mat_mau(int t[], int n, int k) {\n    int s = k;\n    for (int i = 0; i < n - 1; i++) {\n        int d = t[i + 1] - t[i];\n        if (d > k) {\n            d = k;\n        }\n        s += d;\n    }\n    return s;\n}\n\nint rong(int t[], int n, int h) {\n    int lo = 1;\n    int hi = h;\n    while (lo < hi) {\n        int g = (lo + hi) / 2;\n        if (mat_mau(t, n, g) >= h) {\n            hi = g;\n        } else {\n            lo = g + 1;\n        }\n    }\n    return lo;\n}\n\nint main(void) {\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            robo.mo_cua(rong(a, n, k));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu tiên: các giây phóng tên (tăng dần).\n        // Trước mỗi cửa: máu h. Mã cửa = k nhỏ nhất để rồng mất ít nhất h máu.\n        // Nhớ nhặt hết đá quý!\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Có đá quý, nên mỗi vòng lặp hỏi `robo.thay_da_quy()` trước: thấy thì `robo.nhat();`. Sau đó mới xét bẫy, cửa, đi tiếp như mọi khi.",
+        "Viết hàm `static int mat_mau(int[] t, int k)` tính số máu mất với k: cộng `Math.min(k, t[i + 1] - t[i])` cho mọi i trừ mũi tên cuối, rồi cộng thêm k.",
+        "Tìm kiếm nhị phân: lo = 1, hi = h. Lấy g ở giữa: máu mất với g đủ h thì hi = g, chưa đủ thì lo = g + 1. Khi lo = hi là xong."
+      ],
+      "gon": 25,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static int mat_mau(int[] t, int k) {\n        int s = k;\n        for (int i = 0; i < t.length - 1; i++) {\n            s += Math.min(k, t[i + 1] - t[i]);\n        }\n        return s;\n    }\n\n    static int rong(int[] t, int h) {\n        int lo = 1;\n        int hi = h;\n        while (lo < hi) {\n            int g = (lo + hi) / 2;\n            if (mat_mau(t, g) >= h) {\n                hi = g;\n            } else {\n                lo = g + 1;\n            }\n        }\n        return lo;\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int k = robo.doc_bang();\n                robo.mo_cua(rong(a, k));\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu tiên: các giây phóng tên (tăng dần).\n// Trước mỗi cửa: máu h. Mã cửa = k nhỏ nhất để rồng mất ít nhất h máu.\n// Nhớ nhặt hết đá quý!\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "goiY": [
+        "Có đá quý, nên mỗi vòng lặp hỏi robo.thay_da_quy() trước: thấy thì robo.nhat(). Sau đó mới xét bẫy, cửa, đi tiếp như mọi khi.",
+        "Viết hàm tính số máu mất với k: cộng `Math.min(k, t[i + 1] - t[i])` cho mọi i trừ mũi tên cuối, rồi cộng thêm k.",
+        "Tìm kiếm nhị phân: lo = 1, hi = h. Lấy g ở giữa: máu mất với g đủ h thì hi = g, chưa đủ thì lo = g + 1. Khi lo = hi là xong."
+      ],
+      "gon": 25,
+      "loiGiaiMau": "function mat_mau(t, k) {\n  let s = k;\n  for (let i = 0; i < t.length - 1; i++) {\n    s += Math.min(k, t[i + 1] - t[i]);\n  }\n  return s;\n}\n\nfunction rong(t, h) {\n  let lo = 1;\n  let hi = h;\n  while (lo < hi) {\n    let g = Math.floor((lo + hi) / 2);\n    if (mat_mau(t, g) >= h) {\n      hi = g;\n    } else {\n      lo = g + 1;\n    }\n  }\n  return lo;\n}\n\nrobo.di_phai();\nlet a = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let k = robo.doc_bang();\n    robo.mo_cua(rong(a, k));\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu tiên: các giây phóng tên (tăng dần).\n// Trước mỗi cửa: máu h. Mã cửa = k nhỏ nhất để rồng mất ít nhất h máu.\n// Nhớ nhặt hết đá quý!\nrobo.di_phai();\nint[] a = robo.doc_bang();\n",
+      "goiY": [
+        "Có đá quý, nên mỗi vòng lặp hỏi `robo.thay_da_quy()` trước: thấy thì `robo.nhat()`. Sau đó mới xét bẫy, cửa, đi tiếp như mọi khi.",
+        "Viết hàm tính số máu mất với k: cộng `Math.Min(k, t[i + 1] - t[i])` cho mọi i trừ mũi tên cuối, rồi cộng thêm k.",
+        "Tìm kiếm nhị phân: lo = 1, hi = h. Lấy g ở giữa: máu mất với g đủ h thì hi = g, chưa đủ thì lo = g + 1. Khi lo = hi là xong."
+      ],
+      "gon": 25,
+      "loiGiaiMau": "var robo = new Robo();\n\nint mat_mau(int[] t, int k)\n{\n    int s = k;\n    for (int i = 0; i < t.Length - 1; i++)\n    {\n        s += Math.Min(k, t[i + 1] - t[i]);\n    }\n    return s;\n}\n\nint rong(int[] t, int h)\n{\n    int lo = 1;\n    int hi = h;\n    while (lo < hi)\n    {\n        int g = (lo + hi) / 2;\n        if (mat_mau(t, g) >= h)\n        {\n            hi = g;\n        }\n        else\n        {\n            lo = g + 1;\n        }\n    }\n    return lo;\n}\n\nrobo.di_phai();\nint[] a = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int k = robo.doc_bang();\n        robo.mo_cua(rong(a, k));\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu tiên: các giây phóng tên (tăng dần).\n\t// Trước mỗi cửa: máu h. Mã cửa = k nhỏ nhất để rồng mất ít nhất h máu.\n\t// Nhớ nhặt hết đá quý!\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Có đá quý, nên mỗi vòng lặp hỏi robo.thay_da_quy() trước: thấy thì robo.nhat(). Sau đó mới xét bẫy, cửa, đi tiếp như mọi khi.",
+        "Viết hàm `func matMau(t []int, k int) int {` tính số máu mất với k: cộng `min(k, t[i+1]-t[i])` cho mọi i trừ mũi tên cuối, rồi cộng thêm k.",
+        "Tìm kiếm nhị phân: lo = 1, hi = h. Lấy g ở giữa: máu mất với g đủ h thì hi = g, chưa đủ thì lo = g + 1. Khi lo = hi là xong."
+      ],
+      "gon": 25,
+      "loiGiaiMau": "package main\n\nfunc matMau(t []int, k int) int {\n\ts := k\n\tfor i := 0; i < len(t)-1; i++ {\n\t\ts += min(k, t[i+1]-t[i])\n\t}\n\treturn s\n}\n\nfunc rong(t []int, h int) int {\n\tlo := 1\n\thi := h\n\tfor lo < hi {\n\t\tg := (lo + hi) / 2\n\t\tif matMau(t, g) >= h {\n\t\t\thi = g\n\t\t} else {\n\t\t\tlo = g + 1\n\t\t}\n\t}\n\treturn lo\n}\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tk := robo.doc_bang().So()\n\t\t\trobo.mo_cua(rong(a, k))\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

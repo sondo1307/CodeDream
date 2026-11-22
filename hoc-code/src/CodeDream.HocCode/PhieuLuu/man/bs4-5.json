@@ -1,0 +1,229 @@
+{
+  "id": "bs4-5",
+  "thuTu": 2085,
+  "ten": "Túi khuyến mại",
+  "khaiNiem": "Lấy lớn nhất và nhỏ nhất mỗi ngày",
+  "moTa": "Thử thách cuối chương! Siêu thị Robo có một **túi phiếu** khuyến mại, lúc đầu rỗng. Mỗi ngày là một chặng: bảng trước cửa ghi các số phiếu **thêm vào túi** hôm đó, ví dụ `[5, 1, 9]`.\n\nThêm xong, mã cửa của ngày là **số lớn nhất trừ số nhỏ nhất** trong túi. Mở cửa xong thì **bỏ số lớn nhất và số nhỏ nhất** ra khỏi túi (mỗi thứ một phiếu); các phiếu còn lại ở trong túi sang ngày sau.\n\nVí dụ ngày 1 thêm `[5, 1, 9]`: mã 9 − 1 = **8**, túi còn `5`. Ngày 2 thêm `[2, 7]`: túi là 5, 2, 7, mã 7 − 2 = **5**, túi còn `5`.\n\nĐường đi có bẫy: nhảy qua nhé!\n\n**Kiến thức:** như bài *Khuyến mại*: cần lấy nhanh cả số lớn nhất và nhỏ nhất (multiset trong C++, hoặc hai hàng đợi ưu tiên). Dữ liệu ở đây nhỏ: sắp xếp túi mỗi ngày cũng được.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 9
+  },
+  "banDo": [
+    {
+      "o": [
+        "################",
+        "#R.BD^.BD.^.BDC#",
+        "################"
+      ],
+      "bang": {
+        "1,3": [
+          5,
+          1,
+          9
+        ],
+        "1,7": [
+          2,
+          7
+        ],
+        "1,12": [
+          3,
+          3,
+          8
+        ]
+      },
+      "maCua": {
+        "1,4": 8,
+        "1,8": 5,
+        "1,13": 5
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "#####################",
+        "#R^.BD.BD^.BD.^.BD.C#",
+        "#####################"
+      ],
+      "bang": {
+        "1,4": [
+          10,
+          20
+        ],
+        "1,7": [
+          15,
+          5,
+          30
+        ],
+        "1,11": [
+          1,
+          2,
+          3
+        ],
+        "1,16": [
+          40,
+          12
+        ]
+      },
+      "maCua": {
+        "1,5": 10,
+        "1,8": 25,
+        "1,12": 14,
+        "1,17": 38
+      },
+      "buocToiDa": 22
+    },
+    {
+      "o": [
+        "#############",
+        "#R..^.BD.BDC#",
+        "#############"
+      ],
+      "bang": {
+        "1,6": [
+          -4,
+          6,
+          0,
+          2
+        ],
+        "1,9": [
+          -10,
+          9
+        ]
+      },
+      "maCua": {
+        "1,7": 10,
+        "1,10": 19
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "###################",
+        "#R.BDBD^.BD^.BDBDC#",
+        "###################"
+      ],
+      "bang": {
+        "1,3": [
+          8,
+          8,
+          8
+        ],
+        "1,5": [
+          1
+        ],
+        "1,9": [
+          100,
+          50,
+          2
+        ],
+        "1,13": [
+          7,
+          7
+        ],
+        "1,15": [
+          60,
+          3
+        ]
+      },
+      "maCua": {
+        "1,4": 0,
+        "1,6": 7,
+        "1,10": 98,
+        "1,14": 43,
+        "1,16": 57
+      },
+      "buocToiDa": 21
+    }
+  ],
+  "codeMau": "# Túi phiếu lúc đầu rỗng. Mỗi bảng trước cửa: các phiếu thêm vào túi.\n# Mã cửa: lớn nhất trừ nhỏ nhất trong túi; mở xong bỏ hai phiếu đó ra.\ntui = []\n",
+  "goiY": [
+    "Vòng lặp tới cờ: bẫy thì nhảy, cửa thì đọc bảng và mở, còn lại thì đi. Túi phải giữ **ngoài** vòng lặp, vì phiếu còn lại dùng tiếp cho cửa sau.",
+    "Ở mỗi cửa: thêm mọi số trên bảng vào túi, rồi sắp xếp túi tăng dần: số nhỏ nhất đứng đầu, số lớn nhất đứng cuối.",
+    "Mở cửa bằng hiệu số cuối trừ số đầu, rồi bỏ phần tử cuối và phần tử đầu ra khỏi túi. Hai ngày ví dụ ở mô tả cho mã 8 rồi 5: chạy thử để so."
+  ],
+  "loiGiaiMau": "tui = []\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        tui = sorted(tui + robo.doc_bang())\n        robo.mo_cua(tui[-1] - tui[0])\n        tui = tui[1:-1]\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Túi phiếu lúc đầu rỗng. Mỗi bảng trước cửa: các phiếu thêm vào túi.\n    // Mã cửa: lớn nhất trừ nhỏ nhất trong túi; mở xong bỏ hai phiếu đó ra.\n    vector<int> tui;\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: bẫy thì nhảy, cửa thì đọc bảng và mở, còn lại thì đi. Túi phải khai báo **ngoài** vòng lặp, vì phiếu còn lại dùng tiếp cho cửa sau.",
+        "Ở mỗi cửa: thêm mọi số trên bảng vào cuối túi (`push_back` từng số, hoặc `tui.insert(tui.end(), ...)`), rồi `sort` túi tăng dần: số nhỏ nhất đứng đầu, số lớn nhất đứng cuối.",
+        "Mở cửa bằng hiệu số cuối (`tui.back()`) trừ số đầu, rồi bỏ phần tử cuối (`pop_back()`) và phần tử đầu (`erase(tui.begin())`) ra khỏi túi. Hai ngày ví dụ ở mô tả cho mã 8 rồi 5: chạy thử để so."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    vector<int> tui;\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            vector<int> a = robo.doc_bang();\n            tui.insert(tui.end(), a.begin(), a.end());\n            sort(tui.begin(), tui.end());\n            robo.mo_cua(tui.back() - tui[0]);\n            tui.pop_back();\n            tui.erase(tui.begin());\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    // Túi phiếu lúc đầu rỗng. Mỗi bảng trước cửa: các phiếu thêm vào túi.\n    // Mã cửa: lớn nhất trừ nhỏ nhất trong túi; mở xong bỏ hai phiếu đó ra.\n    int tui[200];\n    int n = 0;\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: bẫy thì nhảy, cửa thì đọc bảng và mở, còn lại thì đi. Túi (mảng `tui` và số phiếu `n`) phải khai báo **ngoài** vòng lặp, vì phiếu còn lại dùng tiếp cho cửa sau.",
+        "Ở mỗi cửa: đọc các số trên bảng nối vào cuối túi (`robo.doc_day(tui + n)` ghi vào từ ô `tui[n]`, trả về số phiếu mới), rồi sắp xếp túi tăng dần: số nhỏ nhất đứng đầu, số lớn nhất đứng cuối.",
+        "Mở cửa bằng hiệu số cuối trừ số đầu, rồi bỏ phần tử cuối và phần tử đầu ra khỏi túi (dồn các phiếu còn lại lên đầu mảng). Hai ngày ví dụ ở mô tả cho mã 8 rồi 5: chạy thử để so."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint so_sanh(const void *x, const void *y) {\n    return *(const int *)x - *(const int *)y;\n}\n\nint main(void) {\n    int tui[200];\n    int n = 0;\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            n += robo.doc_day(tui + n);\n            qsort(tui, n, sizeof tui[0], so_sanh);\n            robo.mo_cua(tui[n - 1] - tui[0]);\n            n -= 2;\n            for (int i = 0; i < n; i++) {\n                tui[i] = tui[i + 1];\n            }\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Túi phiếu lúc đầu rỗng. Mỗi bảng trước cửa: các phiếu thêm vào túi.\n        // Mã cửa: lớn nhất trừ nhỏ nhất trong túi; mở xong bỏ hai phiếu đó ra.\n        List<Integer> tui = new ArrayList<>();\n    }\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: bẫy thì nhảy, cửa thì đọc bảng và mở, còn lại thì đi. Túi phải khai báo **ngoài** vòng lặp, vì phiếu còn lại dùng tiếp cho cửa sau.",
+        "Ở mỗi cửa: thêm mọi số trên bảng vào túi (`tui.add(x)`), rồi sắp xếp túi tăng dần bằng `Collections.sort(tui);`: số nhỏ nhất đứng đầu, số lớn nhất đứng cuối.",
+        "Mở cửa bằng hiệu số cuối trừ số đầu (`tui.get(...)`), rồi bỏ phần tử cuối và phần tử đầu ra khỏi túi (`tui.remove(vị trí)`). Hai ngày ví dụ ở mô tả cho mã 8 rồi 5: chạy thử để so."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        List<Integer> tui = new ArrayList<>();\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int[] a = robo.doc_bang();\n                for (int x : a) {\n                    tui.add(x);\n                }\n                Collections.sort(tui);\n                robo.mo_cua(tui.get(tui.size() - 1) - tui.get(0));\n                tui.remove(tui.size() - 1);\n                tui.remove(0);\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Túi phiếu lúc đầu rỗng. Mỗi bảng trước cửa: các phiếu thêm vào túi.\n// Mã cửa: lớn nhất trừ nhỏ nhất trong túi; mở xong bỏ hai phiếu đó ra.\nlet tui = [];\n",
+      "goiY": [
+        "Vòng lặp tới cờ: bẫy thì nhảy, cửa thì đọc bảng và mở, còn lại thì đi. Túi phải giữ **ngoài** vòng lặp, vì phiếu còn lại dùng tiếp cho cửa sau.",
+        "Ở mỗi cửa: thêm mọi số trên bảng vào túi (`tui.concat(...)`), rồi sắp xếp túi tăng dần bằng `sort((x, y) => x - y)`: số nhỏ nhất đứng đầu, số lớn nhất đứng cuối.",
+        "Mở cửa bằng hiệu số cuối trừ số đầu, rồi bỏ phần tử cuối và phần tử đầu ra khỏi túi. Hai ngày ví dụ ở mô tả cho mã 8 rồi 5: chạy thử để so."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "let tui = [];\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    tui = tui.concat(robo.doc_bang()).sort((x, y) => x - y);\n    robo.mo_cua(tui.at(-1) - tui[0]);\n    tui = tui.slice(1, -1);\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Túi phiếu lúc đầu rỗng. Mỗi bảng trước cửa: các phiếu thêm vào túi.\n// Mã cửa: lớn nhất trừ nhỏ nhất trong túi; mở xong bỏ hai phiếu đó ra.\nList<int> tui = new List<int>();\n",
+      "goiY": [
+        "Vòng lặp tới cờ: bẫy thì nhảy, cửa thì đọc bảng và mở, còn lại thì đi. Túi (`List<int> tui`) phải giữ **ngoài** vòng lặp, vì phiếu còn lại dùng tiếp cho cửa sau.",
+        "Ở mỗi cửa: thêm mọi số trên bảng vào túi (`tui.AddRange(a)`), rồi sắp xếp túi tăng dần (`tui.Sort()`): số nhỏ nhất đứng đầu, số lớn nhất đứng cuối.",
+        "Mở cửa bằng hiệu số cuối trừ số đầu, rồi bỏ phần tử cuối và phần tử đầu ra khỏi túi (`RemoveAt`). Hai ngày ví dụ ở mô tả cho mã 8 rồi 5: chạy thử để so."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "var robo = new Robo();\n\nList<int> tui = new List<int>();\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int[] a = robo.doc_bang();\n        tui.AddRange(a);\n        tui.Sort();\n        robo.mo_cua(tui[tui.Count - 1] - tui[0]);\n        tui.RemoveAt(tui.Count - 1);\n        tui.RemoveAt(0);\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Túi phiếu lúc đầu rỗng. Mỗi bảng trước cửa: các phiếu thêm vào túi.\n\t// Mã cửa: lớn nhất trừ nhỏ nhất trong túi; mở xong bỏ hai phiếu đó ra.\n\ttui := []int{}\n\t_ = tui // Go báo lỗi nếu biến chưa dùng: dùng tui rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: bẫy thì nhảy, cửa thì đọc bảng và mở, còn lại thì đi. Túi phải giữ **ngoài** vòng lặp, vì phiếu còn lại dùng tiếp cho cửa sau.",
+        "Ở mỗi cửa: thêm mọi số trên bảng vào túi (`tui = append(tui, ds...)`), rồi sắp xếp túi tăng dần (`slices.Sort`): số nhỏ nhất đứng đầu, số lớn nhất đứng cuối.",
+        "Mở cửa bằng hiệu số cuối trừ số đầu, rồi bỏ phần tử cuối và phần tử đầu ra khỏi túi (`tui[1 : len(tui)-1]`). Hai ngày ví dụ ở mô tả cho mã 8 rồi 5: chạy thử để so."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc main() {\n\ttui := []int{}\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\ttui = append(tui, robo.doc_bang().Day()...)\n\t\t\tslices.Sort(tui)\n\t\t\trobo.mo_cua(tui[len(tui)-1] - tui[0])\n\t\t\ttui = tui[1 : len(tui)-1]\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

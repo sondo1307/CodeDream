@@ -1,0 +1,291 @@
+{
+  "id": "bs9-3",
+  "thuTu": 2183,
+  "ten": "Túi ba gang",
+  "khaiNiem": "Quy hoạch động: cái túi",
+  "moTa": "Chim thần chở Robo tới đảo vàng. Bảng đầu tiên, ngay bên phải Robo, ghi danh sách **báu vật**: mỗi báu vật là một cặp [khối lượng, giá trị]. Trước mỗi cửa có một bảng ghi **sức chứa W** của túi.\n\nMã cửa là **tổng giá trị lớn nhất** của các báu vật bỏ vừa túi (tổng khối lượng không quá W). Mỗi báu vật chỉ có **một cái**: lấy hoặc không lấy.\n\nVí dụ báu vật [[1, 1], [3, 4], [4, 5], [5, 7]] và W = 7: lấy báu vật 2 và 3 được 4 + 5 = **9**.\n\nCẩn thận: cứ chọn món \"đáng giá nhất trên mỗi cân\" trước (báu vật 4, rồi báu vật 1) thì chỉ được 8 thôi!\n\n**Kiến thức:** bài toán cái túi như bài *Cây khế*, *Siêu thị may mắn*.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 15
+  },
+  "banDo": [
+    {
+      "o": [
+        "################",
+        "#RB.*.BD.^.BD*C#",
+        "################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            5,
+            10
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            7,
+            13
+          ]
+        ],
+        "1,6": 10,
+        "1,11": 15
+      },
+      "maCua": {
+        "1,7": 18,
+        "1,12": 28
+      },
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "#####################",
+        "#RB*BD.^.*BD.^.BD*.C#",
+        "#####################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            6,
+            13
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "1,4": 11,
+        "1,10": 20,
+        "1,15": 27
+      },
+      "maCua": {
+        "1,5": 23,
+        "1,11": 41,
+        "1,16": 56
+      },
+      "buocToiDa": 24
+    },
+    {
+      "o": [
+        "############",
+        "#RB.^.BD*.C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            9,
+            20
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            10,
+            21
+          ]
+        ],
+        "1,6": 19
+      },
+      "maCua": {
+        "1,7": 42
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "#####################",
+        "#RB.*BD^.*BD.BD.*^.C#",
+        "#####################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            7,
+            15
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            5,
+            12
+          ]
+        ],
+        "1,5": 9,
+        "1,10": 13,
+        "1,13": 22
+      },
+      "maCua": {
+        "1,6": 21,
+        "1,11": 29,
+        "1,14": 48
+      },
+      "buocToiDa": 24
+    }
+  ],
+  "codeMau": "# Bảng đầu (ngay bên phải Robo): danh sách báu vật [khối lượng, giá trị].\n# Trước mỗi cửa: sức chứa W. Mã cửa: tổng giá trị lớn nhất bỏ vừa túi.\nrobo.di_phai()\ndo = robo.doc_bang()\n",
+  "goiY": [
+    "Đọc danh sách báu vật ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+    "Gọi f[c] là giá trị lớn nhất với túi sức chứa c. Ban đầu (chưa xét báu vật nào) mọi f[c] = 0. Xét lần lượt từng báu vật [k, v]: với túi c từ k trở lên, có thể lấy nó: f[c] thành số lớn hơn giữa f[c] và f[c - k] + v.",
+    "Mỗi báu vật chỉ lấy một lần, nên khi xét một báu vật, cho c chạy **từ W lùi về k** (đi lùi để không dùng lại món vừa lấy). Xét hết báu vật thì mã là f[W]."
+  ],
+  "loiGiaiMau": "robo.di_phai()\ndo = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        w = robo.doc_bang()\n        f = [0] * (w + 1)\n        for k, v in do:\n            for c in range(w, k - 1, -1):\n                f[c] = max(f[c], f[c - k] + v)\n        robo.mo_cua(f[w])\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng đầu (ngay bên phải Robo): danh sách báu vật {khối lượng, giá trị}.\n    // Trước mỗi cửa: sức chứa W. Mã cửa: tổng giá trị lớn nhất bỏ vừa túi.\n    robo.di_phai();\n    vector<vector<int>> bau = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc danh sách báu vật ở bảng đầu (`vector<vector<int>>`). Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[c] là giá trị lớn nhất với túi sức chứa c. Ban đầu (chưa xét báu vật nào) mọi f[c] = 0: `vector<int> f(w + 1, 0);`. Xét lần lượt từng báu vật {k, v}: với túi c từ k trở lên, có thể lấy nó: f[c] thành số lớn hơn giữa f[c] và f[c - k] + v.",
+        "Mỗi báu vật chỉ lấy một lần, nên khi xét một báu vật, cho c chạy **từ W lùi về k** (đi lùi để không dùng lại món vừa lấy). Xét hết báu vật thì mã là f[W]."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<vector<int>> bau = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int w = robo.doc_bang();\n            vector<int> f(w + 1, 0);\n            for (vector<int> b : bau) {\n                for (int c = w; c >= b[0]; c--) {\n                    f[c] = max(f[c], f[c - b[0]] + b[1]);\n                }\n            }\n            robo.mo_cua(f[w]);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu (ngay bên phải Robo): danh sách báu vật [khối lượng, giá trị].\n    // Trước mỗi cửa: sức chứa W. Mã cửa: tổng giá trị lớn nhất bỏ vừa túi.\n    robo.di_phai();\n    int bau[100][2], n, cot;\n    robo.doc_ma_tran(bau, &n, &cot);\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc danh sách báu vật ở bảng đầu (`int bau[100][2], n, cot;` rồi `robo.doc_ma_tran(bau, &n, &cot);`). Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[c] là giá trị lớn nhất với túi sức chứa c. Ban đầu (chưa xét báu vật nào) mọi f[c] = 0 (`int f[1000] = {0};`). Xét lần lượt từng báu vật [k, v]: với túi c từ k trở lên, có thể lấy nó: f[c] thành số lớn hơn giữa f[c] và f[c - k] + v.",
+        "Mỗi báu vật chỉ lấy một lần, nên khi xét một báu vật, cho c chạy **từ W lùi về k** (đi lùi để không dùng lại món vừa lấy). Xét hết báu vật thì mã là f[W]."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int bau[100][2], n, cot;\n    robo.doc_ma_tran(bau, &n, &cot);\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int w = robo.doc_bang();\n            int f[1000] = {0};\n            for (int i = 0; i < n; i++) {\n                for (int c = w; c >= bau[i][0]; c--) {\n                    if (f[c - bau[i][0]] + bau[i][1] > f[c]) {\n                        f[c] = f[c - bau[i][0]] + bau[i][1];\n                    }\n                }\n            }\n            robo.mo_cua(f[w]);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu (ngay bên phải Robo): danh sách báu vật {khối lượng, giá trị}.\n        // Trước mỗi cửa: sức chứa W. Mã cửa: tổng giá trị lớn nhất bỏ vừa túi.\n        robo.di_phai();\n        int[][] vat = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đọc danh sách báu vật ở bảng đầu (`vat[i][0]` là khối lượng, `vat[i][1]` là giá trị). Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[c] là giá trị lớn nhất với túi sức chứa c. Ban đầu (chưa xét báu vật nào) mọi f[c] = 0 (`new int[w + 1]` cho sẵn toàn số 0). Xét lần lượt từng báu vật {k, v}: với túi c từ k trở lên, có thể lấy nó: f[c] thành số lớn hơn giữa f[c] và f[c - k] + v.",
+        "Mỗi báu vật chỉ lấy một lần, nên khi xét một báu vật, cho c chạy **từ W lùi về k** (đi lùi để không dùng lại món vừa lấy). Xét hết báu vật thì mã là f[W]."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[][] vat = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int w = robo.doc_bang();\n                int[] f = new int[w + 1];\n                for (int[] p : vat) {\n                    for (int c = w; c >= p[0]; c--) {\n                        f[c] = Math.max(f[c], f[c - p[0]] + p[1]);\n                    }\n                }\n                robo.mo_cua(f[w]);\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu (ngay bên phải Robo): danh sách báu vật [khối lượng, giá trị].\n// Trước mỗi cửa: sức chứa W. Mã cửa: tổng giá trị lớn nhất bỏ vừa túi.\nrobo.di_phai();\nlet bau = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc danh sách báu vật ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[c] là giá trị lớn nhất với túi sức chứa c. Ban đầu (chưa xét báu vật nào) mọi f[c] = 0. Xét lần lượt từng báu vật [k, v]: với túi c từ k trở lên, có thể lấy nó: f[c] thành số lớn hơn giữa f[c] và f[c - k] + v.",
+        "Mỗi báu vật chỉ lấy một lần, nên khi xét một báu vật, cho c chạy **từ W lùi về k** (đi lùi để không dùng lại món vừa lấy). Xét hết báu vật thì mã là f[W]."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "robo.di_phai();\nlet bau = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let w = robo.doc_bang();\n    let f = new Array(w + 1).fill(0);\n    for (const [k, v] of bau) {\n      for (let c = w; c >= k; c--) {\n        f[c] = Math.max(f[c], f[c - k] + v);\n      }\n    }\n    robo.mo_cua(f[w]);\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu (ngay bên phải Robo): danh sách báu vật { khối lượng, giá trị }.\n// Trước mỗi cửa: sức chứa W. Mã cửa: tổng giá trị lớn nhất bỏ vừa túi.\nrobo.di_phai();\nint[][] bau = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc danh sách báu vật ở bảng đầu (`int[][]`). Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[c] là giá trị lớn nhất với túi sức chứa c. Ban đầu (chưa xét báu vật nào) mọi f[c] = 0 (`new int[w + 1]`). Xét lần lượt từng báu vật { k, v }: với túi c từ k trở lên, có thể lấy nó: f[c] thành số lớn hơn giữa f[c] và f[c - k] + v.",
+        "Mỗi báu vật chỉ lấy một lần, nên khi xét một báu vật, cho c chạy **từ W lùi về k** (đi lùi để không dùng lại món vừa lấy). Xét hết báu vật thì mã là f[W]."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[][] bau = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int w = robo.doc_bang();\n        int[] f = new int[w + 1];\n        foreach (int[] b in bau)\n        {\n            for (int c = w; c >= b[0]; c--)\n            {\n                f[c] = Math.Max(f[c], f[c - b[0]] + b[1]);\n            }\n        }\n        robo.mo_cua(f[w]);\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu (ngay bên phải Robo): danh sách báu vật [khối lượng, giá trị].\n\t// Trước mỗi cửa: sức chứa W. Mã cửa: tổng giá trị lớn nhất bỏ vừa túi.\n\trobo.di_phai()\n\tbau := robo.doc_bang().MaTran()\n\t_ = bau // Go báo lỗi nếu biến chưa dùng: dùng bau rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đọc danh sách báu vật ở bảng đầu (`.MaTran()`). Khung quen thuộc: vòng lặp `for !robo.den_dich() {`; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[c] là giá trị lớn nhất với túi sức chứa c: `f := make([]int, w+1)` (mọi f[c] = 0). Xét lần lượt từng báu vật [k, v]: với túi c từ k trở lên, có thể lấy nó: f[c] thành số lớn hơn giữa f[c] và f[c - k] + v.",
+        "Mỗi báu vật chỉ lấy một lần, nên khi xét một báu vật, cho c chạy **từ W lùi về k** (`c--`, đi lùi để không dùng lại món vừa lấy). Xét hết báu vật thì mã là f[W]."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tbau := robo.doc_bang().MaTran()\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tw := robo.doc_bang().So()\n\t\t\tf := make([]int, w+1)\n\t\t\tfor _, b := range bau {\n\t\t\t\tfor c := w; c >= b[0]; c-- {\n\t\t\t\t\tf[c] = max(f[c], f[c-b[0]]+b[1])\n\t\t\t\t}\n\t\t\t}\n\t\t\trobo.mo_cua(f[w])\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

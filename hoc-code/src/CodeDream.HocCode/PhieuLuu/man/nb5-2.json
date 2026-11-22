@@ -1,0 +1,390 @@
+{
+  "id": "nb5-2",
+  "thuTu": 1102,
+  "ten": "Ba thùng nặng nhất",
+  "khaiNiem": "Sắp xếp, ba số lớn nhất, số còn thiếu",
+  "moTa": "Robo làm thủ kho ở cảng biển. Trên một hàng ô, mỗi ô có **một thùng hàng** mang số cân nặng, các số **khác nhau**. Bảng (bên phải Robo) ghi **dãy số** các thùng, từ trái sang phải, ví dụ `[15, 42, 8, 31, 27]`.\n\nRobo có **Tay nâng**: `robo.nhac_hop()` nhấc thùng ở ô Robo đứng, `robo.dat_hop()` đặt thùng đang cầm xuống ô Robo đứng (mỗi lệnh 1 bước, mỗi lần chỉ cầm được 1 thùng).\n\n**Nhiệm vụ:** chất **ba thùng nặng nhất** lên **xe hàng** ở ô Robo đứng lúc đầu (ngay bên trái bảng), thùng **nặng nhất ở dưới cùng**, rồi tới thùng nặng thứ hai, trên cùng là thùng nặng thứ ba. Với ví dụ trên, xe chở `42`, `31`, `27` (từ dưới lên). Các thùng khác để yên chỗ cũ.\n\nMỗi cảng số thùng một khác. Kiến thức: **sắp xếp** dãy, lấy **ba số lớn nhất** (như bài *Ba lớn nhất*), tìm vị trí một số trong dãy.",
+  "mucTieu": {
+    "xepHop": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 12
+  },
+  "banDo": [
+    {
+      "o": [
+        "#########",
+        "#RB.....#",
+        "#########"
+      ],
+      "bang": {
+        "1,2": [
+          15,
+          42,
+          8,
+          31,
+          27
+        ]
+      },
+      "hop": {
+        "1,3": [
+          15
+        ],
+        "1,4": [
+          42
+        ],
+        "1,5": [
+          8
+        ],
+        "1,6": [
+          31
+        ],
+        "1,7": [
+          27
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          42,
+          31,
+          27
+        ],
+        "1,3": [
+          15
+        ],
+        "1,4": [],
+        "1,5": [
+          8
+        ],
+        "1,6": [],
+        "1,7": []
+      },
+      "buocToiDa": 36
+    },
+    {
+      "o": [
+        "###########",
+        "#RB.......#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": [
+          5,
+          19,
+          3,
+          12,
+          7,
+          25,
+          1
+        ]
+      },
+      "hop": {
+        "1,3": [
+          5
+        ],
+        "1,4": [
+          19
+        ],
+        "1,5": [
+          3
+        ],
+        "1,6": [
+          12
+        ],
+        "1,7": [
+          7
+        ],
+        "1,8": [
+          25
+        ],
+        "1,9": [
+          1
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          25,
+          19,
+          12
+        ],
+        "1,3": [
+          5
+        ],
+        "1,4": [],
+        "1,5": [
+          3
+        ],
+        "1,6": [],
+        "1,7": [
+          7
+        ],
+        "1,8": [],
+        "1,9": [
+          1
+        ]
+      },
+      "buocToiDa": 38
+    },
+    {
+      "o": [
+        "##########",
+        "#RB......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          60,
+          9,
+          44,
+          71,
+          13,
+          52
+        ]
+      },
+      "hop": {
+        "1,3": [
+          60
+        ],
+        "1,4": [
+          9
+        ],
+        "1,5": [
+          44
+        ],
+        "1,6": [
+          71
+        ],
+        "1,7": [
+          13
+        ],
+        "1,8": [
+          52
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          71,
+          60,
+          52
+        ],
+        "1,3": [],
+        "1,4": [
+          9
+        ],
+        "1,5": [
+          44
+        ],
+        "1,6": [],
+        "1,7": [
+          13
+        ],
+        "1,8": []
+      },
+      "buocToiDa": 36
+    },
+    {
+      "o": [
+        "########",
+        "#RB....#",
+        "########"
+      ],
+      "bang": {
+        "1,2": [
+          4,
+          2,
+          9,
+          6
+        ]
+      },
+      "hop": {
+        "1,3": [
+          4
+        ],
+        "1,4": [
+          2
+        ],
+        "1,5": [
+          9
+        ],
+        "1,6": [
+          6
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          9,
+          6,
+          4
+        ],
+        "1,3": [],
+        "1,4": [
+          2
+        ],
+        "1,5": [],
+        "1,6": []
+      },
+      "buocToiDa": 30
+    },
+    {
+      "o": [
+        "############",
+        "#RB........#",
+        "############"
+      ],
+      "bang": {
+        "1,2": [
+          33,
+          81,
+          17,
+          90,
+          26,
+          58,
+          74,
+          11
+        ]
+      },
+      "hop": {
+        "1,3": [
+          33
+        ],
+        "1,4": [
+          81
+        ],
+        "1,5": [
+          17
+        ],
+        "1,6": [
+          90
+        ],
+        "1,7": [
+          26
+        ],
+        "1,8": [
+          58
+        ],
+        "1,9": [
+          74
+        ],
+        "1,10": [
+          11
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          90,
+          81,
+          74
+        ],
+        "1,3": [
+          33
+        ],
+        "1,4": [],
+        "1,5": [
+          17
+        ],
+        "1,6": [],
+        "1,7": [
+          26
+        ],
+        "1,8": [
+          58
+        ],
+        "1,9": [],
+        "1,10": [
+          11
+        ]
+      },
+      "buocToiDa": 40
+    }
+  ],
+  "codeMau": "# Đọc dãy cân nặng các thùng.\n# Tìm ba số lớn nhất, rồi lần lượt chở từng thùng về xe (ô Robo đứng lúc đầu).\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Đọc bảng thêm một lần nữa vào một biến khác rồi sắp xếp biến đó: ba số cuối là ba thùng nặng nhất. Dãy gốc giữ nguyên để biết thùng nào nằm ở ô nào.",
+    "Thùng thứ i trong dãy (đếm từ 0) cách xe i + 2 ô về bên phải.",
+    "Chở thùng nặng nhất trước. Mỗi chuyến: đi từ xe tới ô của thùng, nhấc, quay về xe, đặt."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\nb = robo.doc_bang()\nrobo.di_trai()\nb.sort()\nfor k in range(3):\n    for i in range(len(a)):\n        if a[i] == b[len(b) - 1 - k]:\n            robo.di_phai(i + 2)\n            robo.nhac_hop()\n            robo.di_trai(i + 2)\n            robo.dat_hop()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Đọc dãy cân nặng các thùng.\n    // Tìm ba số lớn nhất, rồi lần lượt chở từng thùng về xe (ô Robo đứng lúc đầu).\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Chép dãy sang một biến khác (`vector<int> b = a;`) rồi sắp xếp biến đó bằng `sort(b.begin(), b.end());` (cần `#include <algorithm>`): ba số cuối là ba thùng nặng nhất. Dãy gốc giữ nguyên để biết thùng nào nằm ở ô nào.",
+        "Thùng thứ i trong dãy (đếm từ 0) cách xe i + 2 ô về bên phải.",
+        "Chở thùng nặng nhất trước. Mỗi chuyến: đi từ xe tới ô của thùng, nhấc, quay về xe, đặt."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    vector<int> b = a;\n    robo.di_trai();\n    sort(b.begin(), b.end());\n    for (int k = 0; k < 3; k++) {\n        for (int i = 0; i < (int)a.size(); i++) {\n            if (a[i] == b[b.size() - 1 - k]) {\n                robo.di_phai(i + 2);\n                robo.nhac_hop();\n                robo.di_trai(i + 2);\n                robo.dat_hop();\n            }\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đọc dãy cân nặng các thùng.\n    // Tìm ba số lớn nhất, rồi lần lượt chở từng thùng về xe (ô Robo đứng lúc đầu).\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc bảng thêm một lần nữa vào một mảng khác rồi sắp xếp mảng đó: ba số cuối là ba thùng nặng nhất. Mảng gốc giữ nguyên để biết thùng nào nằm ở ô nào. C không có sẵn lệnh sắp xếp: dùng hai vòng lặp lồng nhau, hai số cạnh nhau mà số trước lớn hơn thì đổi chỗ (sắp xếp nổi bọt).",
+        "Thùng thứ i trong dãy (đếm từ 0) cách xe i + 2 ô về bên phải.",
+        "Chở thùng nặng nhất trước. Mỗi chuyến: đi từ xe tới ô của thùng, nhấc, quay về xe, đặt."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    int b[100];\n    robo.doc_day(b);\n    robo.di_trai();\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j + 1 < n - i; j++) {\n            if (b[j] > b[j + 1]) {\n                int tam = b[j];\n                b[j] = b[j + 1];\n                b[j + 1] = tam;\n            }\n        }\n    }\n    for (int k = 0; k < 3; k++) {\n        for (int i = 0; i < n; i++) {\n            if (a[i] == b[n - 1 - k]) {\n                robo.di_phai(i + 2);\n                robo.nhac_hop();\n                robo.di_trai(i + 2);\n                robo.dat_hop();\n            }\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đọc dãy cân nặng các thùng.\n        // Tìm ba số lớn nhất, rồi lần lượt chở từng thùng về xe (ô Robo đứng lúc đầu).\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đọc bảng thêm một lần nữa vào một mảng khác rồi sắp xếp mảng đó bằng `Arrays.sort(b);`: ba số cuối là ba thùng nặng nhất. Mảng gốc giữ nguyên để biết thùng nào nằm ở ô nào.",
+        "Thùng thứ i trong mảng (đếm từ 0) cách xe i + 2 ô về bên phải.",
+        "Chở thùng nặng nhất trước. Mỗi chuyến: đi từ xe tới ô của thùng, nhấc, quay về xe, đặt."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n        int[] b = robo.doc_bang();\n        robo.di_trai();\n        Arrays.sort(b);\n        for (int k = 0; k < 3; k++) {\n            for (int i = 0; i < a.length; i++) {\n                if (a[i] == b[b.length - 1 - k]) {\n                    robo.di_phai(i + 2);\n                    robo.nhac_hop();\n                    robo.di_trai(i + 2);\n                    robo.dat_hop();\n                }\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đọc dãy cân nặng các thùng.\n// Tìm ba số lớn nhất, rồi lần lượt chở từng thùng về xe (ô Robo đứng lúc đầu).\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc bảng thêm một lần nữa vào một biến khác rồi sắp xếp biến đó: ba số cuối là ba thùng nặng nhất. Dãy gốc giữ nguyên để biết thùng nào nằm ở ô nào. Cẩn thận: `sort()` của mảng thường xếp số như xếp chữ (10 đứng trước 9); đọc vào `new Int32Array(robo.doc_bang())` thì `sort()` xếp đúng theo số.",
+        "Thùng thứ i trong dãy (đếm từ 0) cách xe i + 2 ô về bên phải.",
+        "Chở thùng nặng nhất trước. Mỗi chuyến: đi từ xe tới ô của thùng, nhấc, quay về xe, đặt."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nlet b = new Int32Array(robo.doc_bang());\nrobo.di_trai();\nb.sort();\nfor (let k = 0; k < 3; k++) {\n  for (let i = 0; i < a.length; i++) {\n    if (a[i] == b[b.length - 1 - k]) {\n      robo.di_phai(i + 2);\n      robo.nhac_hop();\n      robo.di_trai(i + 2);\n      robo.dat_hop();\n    }\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đọc dãy cân nặng các thùng.\n// Tìm ba số lớn nhất, rồi lần lượt chở từng thùng về xe (ô Robo đứng lúc đầu).\nrobo.di_phai();\nint[] a = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc bảng thêm một lần nữa vào một mảng khác rồi sắp xếp mảng đó bằng `Array.Sort(...)`: ba số cuối là ba thùng nặng nhất. Mảng gốc giữ nguyên để biết thùng nào nằm ở ô nào.",
+        "Thùng thứ i trong dãy (đếm từ 0) cách xe i + 2 ô về bên phải.",
+        "Chở thùng nặng nhất trước. Mỗi chuyến: đi từ xe tới ô của thùng, nhấc, quay về xe, đặt."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[] a = robo.doc_bang();\nint[] b = robo.doc_bang();\nrobo.di_trai();\nArray.Sort(b);\nfor (int k = 0; k < 3; k++)\n{\n    for (int i = 0; i < a.Length; i++)\n    {\n        if (a[i] == b[b.Length - 1 - k])\n        {\n            robo.di_phai(i + 2);\n            robo.nhac_hop();\n            robo.di_trai(i + 2);\n            robo.dat_hop();\n        }\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đọc dãy cân nặng các thùng.\n\t// Tìm ba số lớn nhất, rồi lần lượt chở từng thùng về xe (ô Robo đứng lúc đầu).\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đọc bảng thêm một lần nữa vào một biến khác rồi sắp xếp biến đó bằng `sort.Ints(b)` (nhớ `import \"sort\"`): ba số cuối là ba thùng nặng nhất. Dãy gốc giữ nguyên để biết thùng nào nằm ở ô nào.",
+        "Thùng thứ i trong dãy (đếm từ 0) cách xe i + 2 ô về bên phải.",
+        "Chở thùng nặng nhất trước. Mỗi chuyến: đi từ xe tới ô của thùng, nhấc, quay về xe, đặt."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "package main\n\nimport \"sort\"\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\tb := robo.doc_bang().Day()\n\trobo.di_trai()\n\tsort.Ints(b)\n\tfor k := 0; k < 3; k++ {\n\t\tv := b[len(b)-1-k]\n\t\tfor i := 0; i < len(a); i++ {\n\t\t\tif a[i] == v {\n\t\t\t\trobo.di_phai(i + 2)\n\t\t\t\trobo.nhac_hop()\n\t\t\t\trobo.di_trai(i + 2)\n\t\t\t\trobo.dat_hop()\n\t\t\t}\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

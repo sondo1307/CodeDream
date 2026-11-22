@@ -1,0 +1,184 @@
+{
+  "id": "nb1-6",
+  "thuTu": 1026,
+  "ten": "Đồng hồ cát",
+  "khaiNiem": "Đổi giây sang giờ, phút, giây; diện tích hình tròn",
+  "moTa": "Robo tìm thấy một chiếc đồng hồ cát cổ! Bảng đầu ghi **n giây**. Đổi n giây ra **giờ : phút : giây** (1 giờ = 3600 giây, 1 phút = 60 giây).\n\n- Từ bảng đầu, Robo đi sang phải đúng **số giờ** ô, rồi đi xuống đúng **số phút** ô là tới bảng thứ hai.\n- Cửa 1 (bên phải bảng thứ hai) mở bằng **số giây** còn lẻ.\n- Bảng thứ hai ghi **bán kính r** của một chiếc khiên tròn. Cửa 2 mở bằng **phần nguyên diện tích hình tròn**: 3.14 nhân r nhân r, bỏ phần sau dấu phẩy. Qua cửa 2 là tới cờ.\n\nVí dụ n = 3865 giây là 1 giờ 4 phút 25 giây.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 9
+  },
+  "banDo": [
+    {
+      "o": [
+        "########",
+        "#RB.^###",
+        "###.####",
+        "###.####",
+        "###.####",
+        "###BDDC#",
+        "###^####",
+        "########"
+      ],
+      "bang": {
+        "1,2": 3865,
+        "5,3": 3
+      },
+      "maCua": {
+        "5,4": 25,
+        "5,5": 28
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "#########",
+        "#RB..^###",
+        "####.####",
+        "####.####",
+        "####.####",
+        "####.####",
+        "####.####",
+        "####.####",
+        "####BDDC#",
+        "####^####",
+        "#########"
+      ],
+      "bang": {
+        "1,2": 7662,
+        "8,4": 7
+      },
+      "maCua": {
+        "8,5": 42,
+        "8,6": 153
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "##########",
+        "#RB...^###",
+        "#####.####",
+        "#####BDDC#",
+        "#####^####",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 10929,
+        "3,5": 6
+      },
+      "maCua": {
+        "3,6": 9,
+        "3,7": 113
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "########",
+        "#RB.^###",
+        "###.####",
+        "###.####",
+        "###.####",
+        "###.####",
+        "###.####",
+        "###.####",
+        "###.####",
+        "###.####",
+        "###BDDC#",
+        "###^####",
+        "########"
+      ],
+      "bang": {
+        "1,2": 4198,
+        "10,3": 9
+      },
+      "maCua": {
+        "10,4": 58,
+        "10,5": 254
+      },
+      "buocToiDa": 16
+    }
+  ],
+  "codeMau": "# Bảng 1: số giây n. Bảng 2: bán kính r.\n# 1 giờ = 3600 giây, 1 phút = 60 giây.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Số giờ là n chia lấy phần nguyên cho 3600. Phần dư của n khi chia 3600 là số giây chưa đủ một giờ.",
+    "Từ số giây chưa đủ một giờ, chia lấy phần nguyên cho 60 được số phút. Số giây lẻ là n chia lấy dư cho 60.",
+    "Đứng ở bảng thứ hai, mở cửa 1 bằng số giây lẻ, bước sang phải một ô, mở cửa 2 bằng phần nguyên của 3.14 × r × r, rồi đi sang phải 2 ô."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nrobo.di_phai(n // 3600)\nrobo.di_xuong(n % 3600 // 60)\nr = robo.doc_bang()\nrobo.mo_cua(n % 60)\nrobo.di_phai()\nrobo.mo_cua(int(3.14 * r * r))\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bảng 1: số giây n. Bảng 2: bán kính r.\n    // 1 giờ = 3600 giây, 1 phút = 60 giây.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Số giờ là n chia lấy phần nguyên cho 3600. Phần dư của n khi chia 3600 là số giây chưa đủ một giờ.",
+        "Từ số giây chưa đủ một giờ, chia lấy phần nguyên cho 60 được số phút. Số giây lẻ là n chia lấy dư cho 60.",
+        "Đứng ở bảng thứ hai, mở cửa 1 bằng số giây lẻ, bước sang phải một ô, mở cửa 2 bằng phần nguyên của 3.14 × r × r (đổi sang `(int)` để bỏ phần sau dấu phẩy), rồi đi sang phải 2 ô."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai(n / 3600);\n    robo.di_xuong(n % 3600 / 60);\n    int r = robo.doc_bang();\n    robo.mo_cua(n % 60);\n    robo.di_phai();\n    robo.mo_cua((int)(3.14 * r * r));\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: số giây n. Bảng 2: bán kính r.\n    // 1 giờ = 3600 giây, 1 phút = 60 giây.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Số giờ là n / 3600 (hai số `int` chia nhau ra phần nguyên). Phần dư của n khi chia 3600 (`n % 3600`) là số giây chưa đủ một giờ.",
+        "Từ số giây chưa đủ một giờ, chia lấy phần nguyên cho 60 được số phút. Số giây lẻ là n chia lấy dư cho 60.",
+        "Đứng ở bảng thứ hai, mở cửa 1 bằng số giây lẻ, bước sang phải một ô, mở cửa 2 bằng phần nguyên của 3.14 × r × r (dùng `(int)`), rồi đi sang phải 2 ô."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai(n / 3600);\n    robo.di_xuong(n % 3600 / 60);\n    int r = robo.doc_bang();\n    robo.mo_cua(n % 60);\n    robo.di_phai();\n    robo.mo_cua((int)(3.14 * r * r));\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: số giây n. Bảng 2: bán kính r.\n        // 1 giờ = 3600 giây, 1 phút = 60 giây.\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Số giờ là n chia lấy phần nguyên cho 3600 (`n / 3600`). Phần dư của n khi chia 3600 là số giây chưa đủ một giờ.",
+        "Từ số giây chưa đủ một giờ, chia lấy phần nguyên cho 60 được số phút. Số giây lẻ là `n % 60`.",
+        "Đứng ở bảng thứ hai, mở cửa 1 bằng số giây lẻ, bước sang phải một ô, mở cửa 2 bằng `(int) (3.14 * r * r)`, rồi đi sang phải 2 ô."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        robo.di_phai(n / 3600);\n        robo.di_xuong(n % 3600 / 60);\n        int r = robo.doc_bang();\n        robo.mo_cua(n % 60);\n        robo.di_phai();\n        robo.mo_cua((int) (3.14 * r * r));\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: số giây n. Bảng 2: bán kính r.\n// 1 giờ = 3600 giây, 1 phút = 60 giây.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Số giờ là `Math.floor(n / 3600)`. Phần dư `n % 3600` là số giây chưa đủ một giờ.",
+        "Từ số giây chưa đủ một giờ, chia lấy phần nguyên cho 60 được số phút. Số giây lẻ là `n % 60`.",
+        "Đứng ở bảng thứ hai, mở cửa 1 bằng số giây lẻ, bước sang phải một ô, mở cửa 2 bằng `Math.floor(3.14 * r * r)`, rồi đi sang phải 2 ô."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nrobo.di_phai(Math.floor(n / 3600));\nrobo.di_xuong(Math.floor(n % 3600 / 60));\nlet r = robo.doc_bang();\nrobo.mo_cua(n % 60);\nrobo.di_phai();\nrobo.mo_cua(Math.floor(3.14 * r * r));\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: số giây n. Bảng 2: bán kính r.\n// 1 giờ = 3600 giây, 1 phút = 60 giây.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Số giờ là `n / 3600` (hai số `int` chia nhau thì bỏ phần dư). Phần dư `n % 3600` là số giây chưa đủ một giờ.",
+        "Từ số giây chưa đủ một giờ, chia lấy phần nguyên cho 60 được số phút. Số giây lẻ là `n % 60`.",
+        "Đứng ở bảng thứ hai, mở cửa 1 bằng số giây lẻ, bước sang phải một ô, mở cửa 2 bằng phần nguyên của 3.14 × r × r (dùng `(int)(...)`), rồi đi sang phải 2 ô."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nrobo.di_phai(n / 3600);\nrobo.di_xuong(n % 3600 / 60);\nint r = robo.doc_bang();\nrobo.mo_cua(n % 60);\nrobo.di_phai();\nrobo.mo_cua((int)(3.14 * r * r));\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: số giây n. Bảng 2: bán kính r.\n\t// 1 giờ = 3600 giây, 1 phút = 60 giây.\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Số giờ là n chia lấy phần nguyên cho 3600 (`n / 3600`). Phần dư của n khi chia 3600 là số giây chưa đủ một giờ.",
+        "Từ số giây chưa đủ một giờ, chia lấy phần nguyên cho 60 được số phút. Số giây lẻ là `n % 60`.",
+        "Đứng ở bảng thứ hai, mở cửa 1 bằng số giây lẻ, bước sang phải một ô, mở cửa 2 bằng phần nguyên của 3.14 × r × r, rồi đi sang phải 2 ô. Trong Go, muốn nhân 3.14 với số nguyên r thì đổi r bằng `float64(r)`, xong đổi kết quả về `int(...)`."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\trobo.di_phai(n / 3600)\n\trobo.di_xuong(n % 3600 / 60)\n\tr := robo.doc_bang().So()\n\trobo.mo_cua(n % 60)\n\trobo.di_phai()\n\trobo.mo_cua(int(3.14 * float64(r) * float64(r)))\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

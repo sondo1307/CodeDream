@@ -1,0 +1,180 @@
+{
+  "id": "b6-1",
+  "thuTu": 32,
+  "ten": "Kho kẹo danh sách",
+  "khaiNiem": "Phần tử đầu, cuối và len",
+  "moTa": "Kho kẹo của câu lạc bộ có cửa khoá, chìa khoá giấu trong một **danh sách** ghi trên bảng. Từ chương này **Bộ giải mã** đọc được cả list: `a = robo.doc_bang()` cho `a` kiểu `[4, 9, 2]`.\n\nMã cửa là phần tử đầu cộng phần tử cuối (`a[0]`, `a[-1]`). Mở cửa xong, cờ cách bảng đúng `len(a)` ô (số phần tử của danh sách).",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 4
+  },
+  "banDo": [
+    {
+      "o": [
+        "#########",
+        "#RBD..C.#",
+        "#########"
+      ],
+      "bang": {
+        "1,2": [
+          4,
+          9,
+          2,
+          7
+        ]
+      },
+      "maCua": 11,
+      "buocToiDa": 6
+    },
+    {
+      "o": [
+        "###########",
+        "#RBD....C.#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": [
+          5,
+          1,
+          8,
+          3,
+          6,
+          2
+        ]
+      },
+      "maCua": 7,
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "########",
+        "#RBD.C.#",
+        "########"
+      ],
+      "bang": {
+        "1,2": [
+          12,
+          3,
+          10
+        ]
+      },
+      "maCua": 22,
+      "buocToiDa": 5
+    },
+    {
+      "o": [
+        "##########",
+        "#RBD...C.#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          7,
+          7,
+          1,
+          9,
+          4
+        ]
+      },
+      "maCua": 11,
+      "buocToiDa": 7
+    }
+  ],
+  "codeMau": "# Đứng lên bảng rồi đọc danh sách, thử print(a) xem bên trong có gì.\nrobo.di_phai()\n",
+  "goiY": [
+    "Đứng lên bảng rồi `a = robo.doc_bang()`. Danh sách mỗi bản đồ dài ngắn khác nhau, đừng đếm tay.",
+    "Phần tử đầu là `a[0]`, phần tử cuối là `a[-1]`; mã cửa là tổng hai số đó.",
+    "Sau khi mở cửa, Robo đi sang phải đúng `len(a)` ô là tới cờ."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\nrobo.mo_cua(a[0] + a[-1])\nrobo.di_phai(len(a))\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Đứng lên bảng rồi đọc danh sách: vector<int> a = robo.doc_bang();\n    // In thử a.size() bằng cout xem danh sách có mấy phần tử.\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Kho kẹo của câu lạc bộ có cửa khoá, chìa khoá giấu trong một **danh sách** ghi trên bảng. Từ chương này **Bộ giải mã** đọc được cả danh sách: `vector<int> a = robo.doc_bang();` cho `a` kiểu `{4, 9, 2}`.\n\nMã cửa là phần tử đầu cộng phần tử cuối (`a[0]`, `a.back()`). Mở cửa xong, cờ cách bảng đúng `a.size()` ô (số phần tử của danh sách).",
+      "goiY": [
+        "Đứng lên bảng rồi `vector<int> a = robo.doc_bang();`. Danh sách mỗi bản đồ dài ngắn khác nhau, đừng đếm tay.",
+        "Phần tử đầu là `a[0]`, phần tử cuối là `a.back()` (hay `a[a.size() - 1]`); mã cửa là tổng hai số đó.",
+        "Sau khi mở cửa, Robo đi sang phải đúng `a.size()` ô (số phần tử của danh sách) là tới cờ."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    robo.mo_cua(a[0] + a.back());\n    robo.di_phai(a.size());\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đứng lên bảng rồi đọc danh sách: int a[100]; int n = robo.doc_day(a);\n    // In thử n bằng printf xem danh sách có mấy phần tử.\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Kho kẹo của câu lạc bộ có cửa khoá, chìa khoá giấu trong một **danh sách** ghi trên bảng. Từ chương này **Bộ giải mã** đọc được cả danh sách: `int a[100];` rồi `int n = robo.doc_day(a);` cất danh sách, ví dụ `[4, 9, 2]`, vào mảng `a`, còn `n` là số phần tử.\n\nMã cửa là phần tử đầu cộng phần tử cuối (`a[0]`, `a[n - 1]`). Mở cửa xong, cờ cách bảng đúng `n` ô (số phần tử của danh sách).",
+      "goiY": [
+        "Đứng lên bảng rồi `int a[100];` và `int n = robo.doc_day(a);`. Danh sách mỗi bản đồ dài ngắn khác nhau, đừng đếm tay: `n` là số phần tử.",
+        "Phần tử đầu là `a[0]`, phần tử cuối là `a[n - 1]`; mã cửa là tổng hai số đó.",
+        "Sau khi mở cửa, Robo đi sang phải đúng `n` ô (số phần tử của danh sách) là tới cờ."
+      ],
+      "gon": 5,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    robo.mo_cua(a[0] + a[n - 1]);\n    robo.di_phai(n);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đứng lên bảng rồi đọc danh sách: int[] a = robo.doc_bang();\n        // In thử a.length bằng System.out.println xem danh sách có mấy phần tử.\n        robo.di_phai();\n    }\n}\n",
+      "moTa": "Kho kẹo của câu lạc bộ có cửa khoá, chìa khoá giấu trong một **danh sách** ghi trên bảng. Từ chương này **Bộ giải mã** đọc được cả danh sách: `int[] a = robo.doc_bang();` cho `a` kiểu `{4, 9, 2}`.\n\nMã cửa là phần tử đầu cộng phần tử cuối (`a[0]`, `a[a.length - 1]`). Mở cửa xong, cờ cách bảng đúng `a.length` ô (số phần tử của danh sách).",
+      "goiY": [
+        "Đứng lên bảng rồi `int[] a = robo.doc_bang();`. Danh sách mỗi bản đồ dài ngắn khác nhau, đừng đếm tay.",
+        "Phần tử đầu là `a[0]`, phần tử cuối là `a[a.length - 1]`; mã cửa là tổng hai số đó.",
+        "Sau khi mở cửa, Robo đi sang phải đúng `a.length` ô (số phần tử của mảng) là tới cờ."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n        robo.mo_cua(a[0] + a[a.length - 1]);\n        robo.di_phai(a.length);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đứng lên bảng rồi đọc mảng, thử console.log(a); xem bên trong có gì.\nrobo.di_phai();\n",
+      "moTa": "Kho kẹo của câu lạc bộ có cửa khoá, chìa khoá giấu trong một **mảng** ghi trên bảng. Từ chương này **Bộ giải mã** đọc được cả mảng: `let a = robo.doc_bang();` cho `a` kiểu `[4, 9, 2]`.\n\nMã cửa là phần tử đầu cộng phần tử cuối (`a[0]`, `a[a.length - 1]`). Mở cửa xong, cờ cách bảng đúng `a.length` ô (số phần tử của mảng).",
+      "goiY": [
+        "Đứng lên bảng rồi `let a = robo.doc_bang();`. Mảng mỗi bản đồ dài ngắn khác nhau, đừng đếm tay.",
+        "Phần tử đầu là `a[0]`, phần tử cuối là `a[a.length - 1]`; mã cửa là tổng hai số đó.",
+        "Sau khi mở cửa, Robo đi sang phải đúng `a.length` ô là tới cờ."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nrobo.mo_cua(a[0] + a[a.length - 1]);\nrobo.di_phai(a.length);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đứng lên bảng rồi đọc danh sách: int[] a = robo.doc_bang();\n// In thử a.Length bằng Console.WriteLine xem mảng có mấy phần tử.\nrobo.di_phai();\n",
+      "moTa": "Kho kẹo của câu lạc bộ có cửa khoá, chìa khoá giấu trong một **danh sách** ghi trên bảng. Từ chương này **Bộ giải mã** đọc được cả danh sách: `int[] a = robo.doc_bang();` cho mảng `a` kiểu `{ 4, 9, 2 }`.\n\nMã cửa là phần tử đầu cộng phần tử cuối (`a[0]`, `a[a.Length - 1]`). Mở cửa xong, cờ cách bảng đúng `a.Length` ô (số phần tử của mảng).",
+      "goiY": [
+        "Đứng lên bảng rồi `int[] a = robo.doc_bang();`. Danh sách mỗi bản đồ dài ngắn khác nhau, đừng đếm tay.",
+        "Phần tử đầu là `a[0]`, phần tử cuối là `a[a.Length - 1]` (hay viết gọn `a[^1]`); mã cửa là tổng hai số đó.",
+        "Sau khi mở cửa, Robo đi sang phải đúng `a.Length` ô (số phần tử của mảng) là tới cờ."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[] a = robo.doc_bang();\nrobo.mo_cua(a[0] + a[a.Length - 1]);\nrobo.di_phai(a.Length);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đứng lên bảng rồi đọc danh sách: a := robo.doc_bang().Day()\n\t// Thử fmt.Println(a) xem bên trong có gì (nhớ import \"fmt\").\n\trobo.di_phai()\n}\n",
+      "moTa": "Kho kẹo của câu lạc bộ có cửa khoá, chìa khoá giấu trong một **danh sách** ghi trên bảng. Từ chương này **Bộ giải mã** đọc được cả danh sách: `a := robo.doc_bang().Day()` cho `a` kiểu `[]int{4, 9, 2}`.\n\nMã cửa là phần tử đầu cộng phần tử cuối (`a[0]`, `a[len(a)-1]`). Mở cửa xong, cờ cách bảng đúng `len(a)` ô (số phần tử của danh sách).",
+      "goiY": [
+        "Đứng lên bảng rồi `a := robo.doc_bang().Day()`, `a` có kiểu `[]int`. Danh sách mỗi bản đồ dài ngắn khác nhau, đừng đếm tay.",
+        "Phần tử đầu là `a[0]`, phần tử cuối là `a[len(a)-1]`; mã cửa là tổng hai số đó.",
+        "Sau khi mở cửa, Robo đi sang phải đúng `len(a)` ô là tới cờ."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\trobo.mo_cua(a[0] + a[len(a)-1])\n\trobo.di_phai(len(a))\n}\n"
+    }
+  }
+}

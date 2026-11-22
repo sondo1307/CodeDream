@@ -4,6 +4,7 @@ using CodeDream.HocCode.HoiDap;
 using CodeDream.HocCode.LienKet;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using CodeDream.HocCode.KiemThu;
+using CodeDream.HocCode.PhieuLuu;
 using CodeDream.HocCode.Services;
 using CodeDream.HocCode.TroGiang;
 using Microsoft.Extensions.Options;
@@ -36,6 +37,12 @@ builder.Services.AddSingleton(sp => new NhaCungCapHienTai(sp.GetRequiredService<
 builder.Services.AddSingleton(_ => BaiHocStore.TuThuMuc(Goc(thuongHieu.ThuMucData),
     args.FirstOrDefault() == "kiem-thu" ? Path.Combine(builder.Environment.ContentRootPath, "KiemThu", "bai-kiem-thu.json") : null));
 builder.Services.AddSingleton(_ => GoiYSoanSanStore.TuFile(Goc(thuongHieu.ThuMucData, "goi-y-chung.json")));
+// Robo phiêu lưu (bản thử, trang phieu-luu.html): màn chơi dùng chung cho mọi thương hiệu.
+builder.Services.AddSingleton(_ => PhieuLuuStore.TuThuMuc(Goc("PhieuLuu")));
+// Lộ trình chèn màn game vào chương (theo thương hiệu) và sao game của từng tài khoản.
+builder.Services.AddSingleton(_ => LoTrinhPhieuLuu.TuFile(Goc(thuongHieu.ThuMucData, "phieu-luu.json")));
+builder.Services.AddSingleton(_ => new TienDoPhieuLuuStore(Goc(thuongHieu.ThuMucDuLieu, "phieu-luu")));
+builder.Services.AddSingleton<PhieuLuuDichVu>();
 builder.Services.AddSingleton(sp => new PhienStore(sp.GetRequiredService<TimeProvider>(), Goc(thuongHieu.ThuMucDuLieu, "phien")));
 builder.Services.AddSingleton<ThongKeToken>();
 builder.Services.AddSingleton<TroGiangService>();
@@ -369,6 +376,7 @@ api.MapGet("/sql/csdl/{ten}", async (string ten, MaySql sql, HttpContext ctx) =>
 });
 
 api.MapHoiDap();
+api.MapPhieuLuu();
 
 // Chạy code trên chính máy này: chỉ nhận request từ localhost (không phải sandbox).
 // Chạy/nộp code: có hộp cách ly thì mọi người đã đăng nhập đều dùng được (code chạy trong hộp, không đụng máy chủ);

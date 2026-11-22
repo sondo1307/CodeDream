@@ -1,0 +1,148 @@
+{
+  "id": "b1-1",
+  "thuTu": 13,
+  "ten": "Tiệm pizza của Robo",
+  "khaiNiem": "Chia lấy phần nguyên",
+  "moTa": "Lớp Tin đặt pizza liên hoan, mỗi chiếc bánh cắt đúng 8 miếng, mỗi bạn một miếng. Bảng ở cửa tiệm ghi số bạn trong lớp; cửa kho chỉ mở khi Robo nói đúng **số chiếc bánh ít nhất** cần mua. Mua bao nhiêu chiếc thì quầy giao bánh (lá cờ) nằm cách cửa bấy nhiêu ô.\n\nGame không có `input()`: Robo đứng lên bảng rồi `n = robo.doc_bang()` là \"nhập\" được số. `print(n)` hiện giá trị ở khung Màn hình để em kiểm tra.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [],
+  "banDo": [
+    {
+      "o": [
+        "###########",
+        "#RBD...C..#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 30
+      },
+      "maCua": 4,
+      "buocToiDa": 7
+    },
+    {
+      "o": [
+        "##########",
+        "#RBD..C..#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 17
+      },
+      "maCua": 3,
+      "buocToiDa": 6
+    },
+    {
+      "o": [
+        "#############",
+        "#RBD.....C..#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 48
+      },
+      "maCua": 6,
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "###############",
+        "#RBD.......C..#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": 57
+      },
+      "maCua": 8,
+      "buocToiDa": 11
+    }
+  ],
+  "codeMau": "# Đứng lên bảng, đọc số bạn trong lớp: n = robo.doc_bang()\n# Tính số chiếc pizza ít nhất (mỗi chiếc 8 miếng), mở cửa bằng số đó,\n# rồi đi qua cửa thêm đúng ngần ấy ô tới cờ.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "30 bạn thì 3 chiếc (24 miếng) chưa đủ, phải mua 4 chiếc. Nếu số bạn chia hết cho 8 thì không cần mua thêm chiếc nào: 48 bạn chỉ cần 6 chiếc.",
+    "Mẹo làm tròn lên không cần if: cộng thêm 7 rồi mới chia lấy phần nguyên `//` cho 8. Thử `print((48 + 7) // 8)` xem có ra 6 không.",
+    "Robo đứng ngay trước cửa: `robo.mo_cua(p)` rồi đi sang phải `p + 1` ô (1 ô vào chỗ cửa vừa mở, p ô tới cờ)."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\np = (n + 7) // 8\nrobo.mo_cua(p)\nrobo.di_phai(p + 1)\n",
+  "sao": {
+    "gon": 5
+  },
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Đứng lên bảng, đọc số bạn trong lớp: int n = robo.doc_bang();\n    // Tính số chiếc pizza ít nhất (mỗi chiếc 8 miếng), mở cửa bằng số đó,\n    // rồi đi qua cửa thêm đúng ngần ấy ô tới cờ.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Lớp Tin đặt pizza liên hoan, mỗi chiếc bánh cắt đúng 8 miếng, mỗi bạn một miếng. Bảng ở cửa tiệm ghi số bạn trong lớp; cửa kho chỉ mở khi Robo nói đúng **số chiếc bánh ít nhất** cần mua. Mua bao nhiêu chiếc thì quầy giao bánh (lá cờ) nằm cách cửa bấy nhiêu ô.\n\nGame không có `cin`: Robo đứng lên bảng rồi `int n = robo.doc_bang();` là \"nhập\" được số. `cout << n << endl;` hiện giá trị ở khung Màn hình để em kiểm tra.",
+      "goiY": [
+        "30 bạn thì 3 chiếc (24 miếng) chưa đủ, phải mua 4 chiếc. Nếu số bạn chia hết cho 8 thì không cần mua thêm chiếc nào: 48 bạn chỉ cần 6 chiếc.",
+        "Mẹo làm tròn lên không cần if: cộng thêm 7 rồi mới chia lấy phần nguyên cho 8 (`/` giữa hai số `int`). Thử `cout << (48 + 7) / 8 << endl;` xem có ra 6 không.",
+        "Robo đứng ngay trước cửa: `robo.mo_cua(p);` rồi đi sang phải `p + 1` ô (1 ô vào chỗ cửa vừa mở, p ô tới cờ)."
+      ],
+      "gon": 5,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int p = (n + 7) / 8;\n    robo.mo_cua(p);\n    robo.di_phai(p + 1);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đứng lên bảng, đọc số bạn trong lớp: int n = robo.doc_bang();\n    // Tính số chiếc pizza ít nhất (mỗi chiếc 8 miếng), mở cửa bằng số đó,\n    // rồi đi qua cửa thêm đúng ngần ấy ô tới cờ.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Lớp Tin đặt pizza liên hoan, mỗi chiếc bánh cắt đúng 8 miếng, mỗi bạn một miếng. Bảng ở cửa tiệm ghi số bạn trong lớp; cửa kho chỉ mở khi Robo nói đúng **số chiếc bánh ít nhất** cần mua. Mua bao nhiêu chiếc thì quầy giao bánh (lá cờ) nằm cách cửa bấy nhiêu ô.\n\nGame không có `scanf`: Robo đứng lên bảng rồi `int n = robo.doc_bang();` là \"nhập\" được số. `printf(\"%d\\n\", n);` hiện giá trị ở khung Màn hình để em kiểm tra.",
+      "goiY": [
+        "30 bạn thì 3 chiếc (24 miếng) chưa đủ, phải mua 4 chiếc. Nếu số bạn chia hết cho 8 thì không cần mua thêm chiếc nào: 48 bạn chỉ cần 6 chiếc.",
+        "Mẹo làm tròn lên không cần if: cộng thêm 7 rồi mới chia lấy phần nguyên cho 8 (`/` giữa hai số `int`). Thử `printf(\"%d\\n\", (48 + 7) / 8);` xem có ra 6 không.",
+        "Robo đứng ngay trước cửa: `robo.mo_cua(p);` rồi đi sang phải `p + 1` ô (1 ô vào chỗ cửa vừa mở, p ô tới cờ)."
+      ],
+      "gon": 5,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int p = (n + 7) / 8;\n    robo.mo_cua(p);\n    robo.di_phai(p + 1);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đứng lên bảng, đọc số bạn trong lớp: int n = robo.doc_bang();\n        // Tính số chiếc pizza ít nhất (mỗi chiếc 8 miếng), mở cửa bằng số đó,\n        // rồi đi qua cửa thêm đúng ngần ấy ô tới cờ.\n\n        robo.di_phai();\n    }\n}\n",
+      "moTa": "Lớp Tin đặt pizza liên hoan, mỗi chiếc bánh cắt đúng 8 miếng, mỗi bạn một miếng. Bảng ở cửa tiệm ghi số bạn trong lớp; cửa kho chỉ mở khi Robo nói đúng **số chiếc bánh ít nhất** cần mua. Mua bao nhiêu chiếc thì quầy giao bánh (lá cờ) nằm cách cửa bấy nhiêu ô.\n\nGame không có `Scanner`: Robo đứng lên bảng rồi `int n = robo.doc_bang();` là \"nhập\" được số. `System.out.println(n);` hiện giá trị ở khung Màn hình để em kiểm tra.",
+      "goiY": [
+        "30 bạn thì 3 chiếc (24 miếng) chưa đủ, phải mua 4 chiếc. Nếu số bạn chia hết cho 8 thì không cần mua thêm chiếc nào: 48 bạn chỉ cần 6 chiếc.",
+        "Mẹo làm tròn lên không cần if: cộng thêm 7 rồi mới chia lấy phần nguyên cho 8 (`/` giữa hai số `int`). Thử `System.out.println((48 + 7) / 8);` xem có ra 6 không.",
+        "Robo đứng ngay trước cửa: `robo.mo_cua(p);` rồi đi sang phải `p + 1` ô (1 ô vào chỗ cửa vừa mở, p ô tới cờ)."
+      ],
+      "gon": 5,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        int p = (n + 7) / 8;\n        robo.mo_cua(p);\n        robo.di_phai(p + 1);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đứng lên bảng, đọc số bạn trong lớp: let n = robo.doc_bang();\n// Tính số chiếc pizza ít nhất (mỗi chiếc 8 miếng), mở cửa bằng số đó,\n// rồi đi qua cửa thêm đúng ngần ấy ô tới cờ.\n\nrobo.di_phai();\n",
+      "moTa": "Lớp Tin đặt pizza liên hoan, mỗi chiếc bánh cắt đúng 8 miếng, mỗi bạn một miếng. Bảng ở cửa tiệm ghi số bạn trong lớp; cửa kho chỉ mở khi Robo nói đúng **số chiếc bánh ít nhất** cần mua. Mua bao nhiêu chiếc thì quầy giao bánh (lá cờ) nằm cách cửa bấy nhiêu ô.\n\nGame không nhập từ bàn phím được: Robo đứng lên bảng rồi `let n = robo.doc_bang();` là \"nhập\" được số. `console.log(n);` hiện giá trị ở khung Màn hình để em kiểm tra.",
+      "goiY": [
+        "30 bạn thì 3 chiếc (24 miếng) chưa đủ, phải mua 4 chiếc. Nếu số bạn chia hết cho 8 thì không cần mua thêm chiếc nào: 48 bạn chỉ cần 6 chiếc.",
+        "Mẹo làm tròn lên không cần if: cộng thêm 7 rồi mới chia lấy phần nguyên cho 8, `Math.floor((n + 7) / 8)`. Thử `console.log(Math.floor((48 + 7) / 8));` xem có ra 6 không.",
+        "Robo đứng ngay trước cửa: `robo.mo_cua(p);` rồi đi sang phải `p + 1` ô (1 ô vào chỗ cửa vừa mở, p ô tới cờ)."
+      ],
+      "gon": 5,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nlet p = Math.floor((n + 7) / 8);\nrobo.mo_cua(p);\nrobo.di_phai(p + 1);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đứng lên bảng, đọc số bạn trong lớp: int n = robo.doc_bang();\n// Tính số chiếc pizza ít nhất (mỗi chiếc 8 miếng), mở cửa bằng số đó,\n// rồi đi qua cửa thêm đúng ngần ấy ô tới cờ.\n\nrobo.di_phai();\n",
+      "moTa": "Lớp Tin đặt pizza liên hoan, mỗi chiếc bánh cắt đúng 8 miếng, mỗi bạn một miếng. Bảng ở cửa tiệm ghi số bạn trong lớp; cửa kho chỉ mở khi Robo nói đúng **số chiếc bánh ít nhất** cần mua. Mua bao nhiêu chiếc thì quầy giao bánh (lá cờ) nằm cách cửa bấy nhiêu ô.\n\nGame không có `Console.ReadLine()`: Robo đứng lên bảng rồi `int n = robo.doc_bang();` là \"nhập\" được số. `Console.WriteLine(n);` hiện giá trị ở khung Màn hình để em kiểm tra.",
+      "goiY": [
+        "30 bạn thì 3 chiếc (24 miếng) chưa đủ, phải mua 4 chiếc. Nếu số bạn chia hết cho 8 thì không cần mua thêm chiếc nào: 48 bạn chỉ cần 6 chiếc.",
+        "Mẹo làm tròn lên không cần if: cộng thêm 7 rồi mới chia lấy phần nguyên cho 8 (`/` giữa hai số `int`). Thử `Console.WriteLine((48 + 7) / 8);` xem có ra 6 không.",
+        "Robo đứng ngay trước cửa: `robo.mo_cua(p);` rồi đi sang phải `p + 1` ô (1 ô vào chỗ cửa vừa mở, p ô tới cờ)."
+      ],
+      "gon": 5,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nint p = (n + 7) / 8;\nrobo.mo_cua(p);\nrobo.di_phai(p + 1);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đứng lên bảng, đọc số bạn trong lớp: n := robo.doc_bang().So()\n\t// Tính số chiếc pizza ít nhất (mỗi chiếc 8 miếng), mở cửa bằng số đó,\n\t// rồi đi qua cửa thêm đúng ngần ấy ô tới cờ.\n\n\trobo.di_phai()\n}\n",
+      "moTa": "Lớp Tin đặt pizza liên hoan, mỗi chiếc bánh cắt đúng 8 miếng, mỗi bạn một miếng. Bảng ở cửa tiệm ghi số bạn trong lớp; cửa kho chỉ mở khi Robo nói đúng **số chiếc bánh ít nhất** cần mua. Mua bao nhiêu chiếc thì quầy giao bánh (lá cờ) nằm cách cửa bấy nhiêu ô.\n\nGame không có `fmt.Scan()`: Robo đứng lên bảng rồi `n := robo.doc_bang().So()` là \"nhập\" được số. `fmt.Println(n)` hiện giá trị ở khung Màn hình để em kiểm tra (nhớ `import \"fmt\"`).",
+      "goiY": [
+        "30 bạn thì 3 chiếc (24 miếng) chưa đủ, phải mua 4 chiếc. Nếu số bạn chia hết cho 8 thì không cần mua thêm chiếc nào: 48 bạn chỉ cần 6 chiếc.",
+        "Mẹo làm tròn lên không cần if: cộng thêm 7 rồi mới chia cho 8 (hai số nguyên chia nhau bằng `/` thì Go bỏ phần dư). Thử `fmt.Println((48 + 7) / 8)` xem có ra 6 không (nhớ `import \"fmt\"`).",
+        "Robo đứng ngay trước cửa: `robo.mo_cua(p)` rồi đi sang phải `p + 1` ô (1 ô vào chỗ cửa vừa mở, p ô tới cờ)."
+      ],
+      "gon": 5,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tp := (n + 7) / 8\n\trobo.mo_cua(p)\n\trobo.di_phai(p + 1)\n}\n"
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "id": "nb1-8",
+  "thuTu": 1028,
+  "ten": "Ruộng bội số",
+  "khaiNiem": "Bội số gần nhất, số chính phương gần nhất",
+  "moTa": "Robo về quê làm vườn! Trước mặt là một luống ruộng dài, các ô đất đánh số **1, 2, 3…** từ ô ngay bên phải bảng thứ ba. Ba bảng đầu ghi ba số **x**, **k** và **y**.\n\n- Ô đất số **a** = bội số của k **lớn nhất không vượt quá x** có cây **đã chín**: hái bằng `robo.thu_hoach()`.\n- Ô đất số **b** = bội số của k **nhỏ nhất không bé hơn x** có cây **còn phải tưới 1 lần** (`robo.tuoi()`) rồi mới hái được.\n- Ô đất số **s** = số chính phương **lớn nhất không vượt quá y** (1, 4, 9, 16…) còn trống: gieo hạt (`robo.gieo()`), tưới 1 lần là cây chín ngay, rồi hái.\n\nBa ô luôn theo thứ tự a, rồi b, rồi s từ trái sang phải. Các ô khác cây còn non: **hái non là hỏng cây**! Ví dụ x = 10, k = 4: a = 8, b = 12. y = 20 thì s = 16.",
+  "mucTieu": {
+    "thuHoach": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua",
+    "gieo",
+    "tuoi",
+    "thu_hoach"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 18
+  },
+  "banDo": [
+    {
+      "o": [
+        "#######################",
+        "#RBBBGGGGGGGGGGGGGGGGG#",
+        "#######################"
+      ],
+      "bang": {
+        "1,2": 10,
+        "1,3": 4,
+        "1,4": 20
+      },
+      "dat": {
+        "1,5": 2,
+        "1,6": 2,
+        "1,7": 2,
+        "1,8": 2,
+        "1,9": 2,
+        "1,10": 2,
+        "1,11": 2,
+        "1,12": 0,
+        "1,13": 2,
+        "1,14": 2,
+        "1,15": 2,
+        "1,16": 1,
+        "1,17": 2,
+        "1,18": 2,
+        "1,19": 2,
+        "1,21": 2
+      },
+      "soLanTuoi": 1,
+      "canThu": 3,
+      "buocToiDa": 25
+    },
+    {
+      "o": [
+        "################",
+        "#RBBBGGGGGGGGGG#",
+        "################"
+      ],
+      "bang": {
+        "1,2": 5,
+        "1,3": 3,
+        "1,4": 11
+      },
+      "dat": {
+        "1,5": 2,
+        "1,6": 2,
+        "1,7": 0,
+        "1,8": 2,
+        "1,9": 2,
+        "1,10": 1,
+        "1,11": 2,
+        "1,12": 2,
+        "1,14": 2
+      },
+      "soLanTuoi": 1,
+      "canThu": 3,
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "#######################",
+        "#RBBBGGGGGGGGGGGGGGGGG#",
+        "#######################"
+      ],
+      "bang": {
+        "1,2": 7,
+        "1,3": 3,
+        "1,4": 18
+      },
+      "dat": {
+        "1,5": 2,
+        "1,6": 2,
+        "1,7": 2,
+        "1,8": 2,
+        "1,9": 2,
+        "1,10": 0,
+        "1,11": 2,
+        "1,12": 2,
+        "1,13": 1,
+        "1,14": 2,
+        "1,15": 2,
+        "1,16": 2,
+        "1,17": 2,
+        "1,18": 2,
+        "1,19": 2,
+        "1,21": 2
+      },
+      "soLanTuoi": 1,
+      "canThu": 3,
+      "buocToiDa": 25
+    },
+    {
+      "o": [
+        "#######################",
+        "#RBBBGGGGGGGGGGGGGGGGG#",
+        "#######################"
+      ],
+      "bang": {
+        "1,2": 11,
+        "1,3": 5,
+        "1,4": 17
+      },
+      "dat": {
+        "1,5": 2,
+        "1,6": 2,
+        "1,7": 2,
+        "1,8": 2,
+        "1,9": 2,
+        "1,10": 2,
+        "1,11": 2,
+        "1,12": 2,
+        "1,13": 2,
+        "1,14": 0,
+        "1,15": 2,
+        "1,16": 2,
+        "1,17": 2,
+        "1,18": 2,
+        "1,19": 1,
+        "1,21": 2
+      },
+      "soLanTuoi": 1,
+      "canThu": 3,
+      "buocToiDa": 25
+    }
+  ],
+  "codeMau": "# Bảng 1: x. Bảng 2: k. Bảng 3: y.\n# Ô đất số 1 ở ngay bên phải bảng 3.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Bội lớn nhất không vượt x: chia x cho k lấy phần nguyên rồi nhân lại với k. Bội nhỏ nhất không bé hơn x: làm tròn lên phép chia (cộng k − 1 trước khi chia) rồi nhân với k.",
+    "Số chính phương lớn nhất không vượt y là bình phương của phần nguyên căn bậc hai của y.",
+    "Đứng trên bảng thứ ba thì đi sang phải a ô là tới ô a. Từ ô a sang ô b chỉ cần đi thêm b − a ô."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nx = robo.doc_bang()\nrobo.di_phai()\nk = robo.doc_bang()\nrobo.di_phai()\ny = robo.doc_bang()\na = x // k * k\nb = (x + k - 1) // k * k\ns = int(y ** 0.5) ** 2\nrobo.di_phai(a)\nrobo.thu_hoach()\nrobo.di_phai(b - a)\nrobo.tuoi()\nrobo.thu_hoach()\nrobo.di_phai(s - b)\nrobo.gieo()\nrobo.tuoi()\nrobo.thu_hoach()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    // Bảng 1: x. Bảng 2: k. Bảng 3: y.\n    // Ô đất số 1 ở ngay bên phải bảng 3.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Bội lớn nhất không vượt x: chia x cho k lấy phần nguyên rồi nhân lại với k. Bội nhỏ nhất không bé hơn x: làm tròn lên phép chia (cộng k − 1 trước khi chia) rồi nhân với k.",
+        "Số chính phương lớn nhất không vượt y là bình phương của phần nguyên căn bậc hai của y: `sqrt(y)` (cần `#include <cmath>`) cất vào biến `int` là bỏ phần lẻ.",
+        "Đứng trên bảng thứ ba thì đi sang phải a ô là tới ô a. Từ ô a sang ô b chỉ cần đi thêm b − a ô."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int x = robo.doc_bang();\n    robo.di_phai();\n    int k = robo.doc_bang();\n    robo.di_phai();\n    int y = robo.doc_bang();\n    int a = x / k * k;\n    int b = (x + k - 1) / k * k;\n    int can = sqrt(y);\n    int s = can * can;\n    robo.di_phai(a);\n    robo.thu_hoach();\n    robo.di_phai(b - a);\n    robo.tuoi();\n    robo.thu_hoach();\n    robo.di_phai(s - b);\n    robo.gieo();\n    robo.tuoi();\n    robo.thu_hoach();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    // Bảng 1: x. Bảng 2: k. Bảng 3: y.\n    // Ô đất số 1 ở ngay bên phải bảng 3.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Bội lớn nhất không vượt x: chia x cho k lấy phần nguyên rồi nhân lại với k. Bội nhỏ nhất không bé hơn x: làm tròn lên phép chia (cộng k − 1 trước khi chia) rồi nhân với k.",
+        "Số chính phương lớn nhất không vượt y là bình phương của phần nguyên căn bậc hai của y: `sqrt(y)` (cần `#include <math.h>`) cho số thực, gán vào biến `int` là bỏ phần lẻ.",
+        "Đứng trên bảng thứ ba thì đi sang phải a ô là tới ô a. Từ ô a sang ô b chỉ cần đi thêm b − a ô."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    robo.di_phai();\n    int x = robo.doc_bang();\n    robo.di_phai();\n    int k = robo.doc_bang();\n    robo.di_phai();\n    int y = robo.doc_bang();\n    int a = x / k * k;\n    int b = (x + k - 1) / k * k;\n    int r = sqrt(y);\n    int s = r * r;\n    robo.di_phai(a);\n    robo.thu_hoach();\n    robo.di_phai(b - a);\n    robo.tuoi();\n    robo.thu_hoach();\n    robo.di_phai(s - b);\n    robo.gieo();\n    robo.tuoi();\n    robo.thu_hoach();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: x. Bảng 2: k. Bảng 3: y.\n        // Ô đất số 1 ở ngay bên phải bảng 3.\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Bội lớn nhất không vượt x: chia x cho k lấy phần nguyên rồi nhân lại với k. Bội nhỏ nhất không bé hơn x: làm tròn lên phép chia (cộng k − 1 trước khi chia) rồi nhân với k.",
+        "Số chính phương lớn nhất không vượt y là bình phương của phần nguyên căn bậc hai của y: `(int) Math.sqrt(y)` cho phần nguyên căn bậc hai.",
+        "Đứng trên bảng thứ ba thì đi sang phải a ô là tới ô a. Từ ô a sang ô b chỉ cần đi thêm b − a ô."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int x = robo.doc_bang();\n        robo.di_phai();\n        int k = robo.doc_bang();\n        robo.di_phai();\n        int y = robo.doc_bang();\n        int a = x / k * k;\n        int b = (x + k - 1) / k * k;\n        int can = (int) Math.sqrt(y);\n        int s = can * can;\n        robo.di_phai(a);\n        robo.thu_hoach();\n        robo.di_phai(b - a);\n        robo.tuoi();\n        robo.thu_hoach();\n        robo.di_phai(s - b);\n        robo.gieo();\n        robo.tuoi();\n        robo.thu_hoach();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: x. Bảng 2: k. Bảng 3: y.\n// Ô đất số 1 ở ngay bên phải bảng 3.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Bội lớn nhất không vượt x: chia x cho k lấy phần nguyên rồi nhân lại với k. Bội nhỏ nhất không bé hơn x: làm tròn lên phép chia (cộng k − 1 trước khi chia) rồi nhân với k.",
+        "Số chính phương lớn nhất không vượt y là bình phương của phần nguyên căn bậc hai của y (`Math.sqrt`, `Math.floor`).",
+        "Đứng trên bảng thứ ba thì đi sang phải a ô là tới ô a. Từ ô a sang ô b chỉ cần đi thêm b − a ô."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "robo.di_phai();\nlet x = robo.doc_bang();\nrobo.di_phai();\nlet k = robo.doc_bang();\nrobo.di_phai();\nlet y = robo.doc_bang();\nlet a = Math.floor(x / k) * k;\nlet b = Math.floor((x + k - 1) / k) * k;\nlet s = Math.floor(Math.sqrt(y)) ** 2;\nrobo.di_phai(a);\nrobo.thu_hoach();\nrobo.di_phai(b - a);\nrobo.tuoi();\nrobo.thu_hoach();\nrobo.di_phai(s - b);\nrobo.gieo();\nrobo.tuoi();\nrobo.thu_hoach();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: x. Bảng 2: k. Bảng 3: y.\n// Ô đất số 1 ở ngay bên phải bảng 3.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Bội lớn nhất không vượt x: chia x cho k lấy phần nguyên rồi nhân lại với k. Bội nhỏ nhất không bé hơn x: làm tròn lên phép chia (cộng k − 1 trước khi chia) rồi nhân với k.",
+        "Số chính phương lớn nhất không vượt y là bình phương của phần nguyên căn bậc hai của y (`Math.Sqrt` cho số thực, ép về `int` để bỏ phần lẻ).",
+        "Đứng trên bảng thứ ba thì đi sang phải a ô là tới ô a. Từ ô a sang ô b chỉ cần đi thêm b − a ô."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint x = robo.doc_bang();\nrobo.di_phai();\nint k = robo.doc_bang();\nrobo.di_phai();\nint y = robo.doc_bang();\nint a = x / k * k;\nint b = (x + k - 1) / k * k;\nint r = (int)Math.Sqrt(y);\nint s = r * r;\nrobo.di_phai(a);\nrobo.thu_hoach();\nrobo.di_phai(b - a);\nrobo.tuoi();\nrobo.thu_hoach();\nrobo.di_phai(s - b);\nrobo.gieo();\nrobo.tuoi();\nrobo.thu_hoach();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: x. Bảng 2: k. Bảng 3: y.\n\t// Ô đất số 1 ở ngay bên phải bảng 3.\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Bội lớn nhất không vượt x: chia x cho k lấy phần nguyên rồi nhân lại với k. Bội nhỏ nhất không bé hơn x: làm tròn lên phép chia (cộng k − 1 trước khi chia) rồi nhân với k.",
+        "Số chính phương lớn nhất không vượt y là bình phương của phần nguyên căn bậc hai của y: `int(math.Sqrt(float64(y)))` (nhớ `import \"math\"`).",
+        "Đứng trên bảng thứ ba thì đi sang phải a ô là tới ô a. Từ ô a sang ô b chỉ cần đi thêm b − a ô."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "package main\n\nimport \"math\"\n\nfunc main() {\n\trobo.di_phai()\n\tx := robo.doc_bang().So()\n\trobo.di_phai()\n\tk := robo.doc_bang().So()\n\trobo.di_phai()\n\ty := robo.doc_bang().So()\n\ta := x / k * k\n\tb := (x + k - 1) / k * k\n\tcan := int(math.Sqrt(float64(y)))\n\ts := can * can\n\trobo.di_phai(a)\n\trobo.thu_hoach()\n\trobo.di_phai(b - a)\n\trobo.tuoi()\n\trobo.thu_hoach()\n\trobo.di_phai(s - b)\n\trobo.gieo()\n\trobo.tuoi()\n\trobo.thu_hoach()\n}\n"
+    }
+  }
+}

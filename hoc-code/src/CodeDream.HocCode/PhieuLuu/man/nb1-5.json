@@ -1,0 +1,193 @@
+{
+  "id": "nb1-5",
+  "thuTu": 1025,
+  "ten": "Vườn hình học",
+  "khaiNiem": "Diện tích hình thoi, độ dài chuỗi, đường chéo hình vuông",
+  "moTa": "Robo làm vườn ở Khu vườn hình học. Hai bảng đầu ghi độ dài **hai đường chéo** của luống hoa hình thoi.\n\n- Cửa 1 mở bằng **diện tích hình thoi**: tích hai đường chéo chia 2.\n- Sau cửa có bảng ghi **tên một loài hoa**. Robo đi xuống đúng **số chữ cái** của tên đó (độ dài chuỗi) là tới bảng cuối.\n- Bảng cuối ghi **cạnh a** của một luống hoa hình vuông. Cửa 2 (bên phải bảng cuối) mở bằng **phần nguyên** của đường chéo hình vuông: a nhân căn bậc hai của 2, bỏ phần sau dấu phẩy (không làm tròn). Qua cửa 2 là tới cờ.\n\nVí dụ cạnh 5 thì đường chéo khoảng 7,07, mã là 7.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 11
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#RBBD.B###",
+        "######.###",
+        "######.###",
+        "######.###",
+        "######.###",
+        "######BDC#",
+        "######^###",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 6,
+        "1,3": 8,
+        "1,6": "tulip",
+        "6,6": 5
+      },
+      "maCua": {
+        "1,4": 24,
+        "6,7": 7
+      },
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "##########",
+        "#RBBD.B###",
+        "######.###",
+        "######.###",
+        "######.###",
+        "######.###",
+        "######.###",
+        "######.###",
+        "######BDC#",
+        "######^###",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 5,
+        "1,3": 12,
+        "1,6": "hoahong",
+        "8,6": 8
+      },
+      "maCua": {
+        "1,4": 30,
+        "8,7": 11
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "##########",
+        "#RBBD.B###",
+        "######.###",
+        "######.###",
+        "######BDC#",
+        "######^###",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 7,
+        "1,3": 10,
+        "1,6": "lan",
+        "4,6": 12
+      },
+      "maCua": {
+        "1,4": 35,
+        "4,7": 16
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "##########",
+        "#RBBD.B###",
+        "######.###",
+        "######.###",
+        "######.###",
+        "######.###",
+        "######.###",
+        "######.###",
+        "######.###",
+        "######BDC#",
+        "######^###",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 9,
+        "1,3": 4,
+        "1,6": "camtucau",
+        "9,6": 7
+      },
+      "maCua": {
+        "1,4": 18,
+        "9,7": 9
+      },
+      "buocToiDa": 17
+    }
+  ],
+  "codeMau": "# Bảng 1, 2: hai đường chéo. Bảng 3: tên hoa. Bảng 4: cạnh hình vuông.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Diện tích hình thoi = đường chéo 1 nhân đường chéo 2 rồi chia 2 (luôn ra số nguyên ở màn này). Cửa 1 ở ngay bên phải bảng thứ hai.",
+    "Mở cửa 1 xong đi sang phải 3 ô là tới bảng tên hoa. Đọc tên hoa, lấy độ dài chuỗi, rồi đi xuống đúng chừng đó ô.",
+    "Đường chéo hình vuông cạnh a là a nhân căn bậc hai của 2 (khoảng 1,414). Lấy phần nguyên rồi mở cửa, đi sang phải 2 ô là tới cờ."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nd1 = robo.doc_bang()\nrobo.di_phai()\nd2 = robo.doc_bang()\nrobo.mo_cua(d1 * d2 // 2)\nrobo.di_phai(3)\nten = robo.doc_bang()\nrobo.di_xuong(len(ten))\na = robo.doc_bang()\nrobo.mo_cua(int(a * 2 ** 0.5))\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    // Bảng 1, 2: hai đường chéo. Bảng 3: tên hoa. Bảng 4: cạnh hình vuông.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Diện tích hình thoi = đường chéo 1 nhân đường chéo 2 rồi chia 2 (luôn ra số nguyên ở màn này). Cửa 1 ở ngay bên phải bảng thứ hai.",
+        "Mở cửa 1 xong đi sang phải 3 ô là tới bảng tên hoa. Đọc tên hoa vào biến `string`, lấy độ dài chuỗi bằng `.size()`, rồi đi xuống đúng chừng đó ô.",
+        "Đường chéo hình vuông cạnh a là a nhân căn bậc hai của 2: `sqrt(2)` (cần `#include <cmath>`), khoảng 1,414. Đổi sang `(int)` để lấy phần nguyên rồi mở cửa, đi sang phải 2 ô là tới cờ."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int d1 = robo.doc_bang();\n    robo.di_phai();\n    int d2 = robo.doc_bang();\n    robo.mo_cua(d1 * d2 / 2);\n    robo.di_phai(3);\n    string ten = robo.doc_bang();\n    robo.di_xuong(ten.size());\n    int a = robo.doc_bang();\n    robo.mo_cua((int)(a * sqrt(2)));\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <math.h>\n#include <string.h>\n\nint main(void) {\n    // Bảng 1, 2: hai đường chéo. Bảng 3: tên hoa. Bảng 4: cạnh hình vuông.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Diện tích hình thoi = đường chéo 1 nhân đường chéo 2 rồi chia 2 (luôn ra số nguyên ở màn này). Cửa 1 ở ngay bên phải bảng thứ hai.",
+        "Mở cửa 1 xong đi sang phải 3 ô là tới bảng tên hoa. Đọc tên hoa bằng `robo.doc_chu()`, lấy độ dài chuỗi bằng `strlen`, rồi đi xuống đúng chừng đó ô.",
+        "Đường chéo hình vuông cạnh a là a nhân căn bậc hai của 2 (`sqrt(2)`, khoảng 1,414). Lấy phần nguyên bằng `(int)` rồi mở cửa, đi sang phải 2 ô là tới cờ."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "#include <stdio.h>\n#include <math.h>\n#include <string.h>\n\nint main(void) {\n    robo.di_phai();\n    int d1 = robo.doc_bang();\n    robo.di_phai();\n    int d2 = robo.doc_bang();\n    robo.mo_cua(d1 * d2 / 2);\n    robo.di_phai(3);\n    char *ten = robo.doc_chu();\n    robo.di_xuong(strlen(ten));\n    int a = robo.doc_bang();\n    robo.mo_cua((int)(a * sqrt(2)));\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1, 2: hai đường chéo. Bảng 3: tên hoa. Bảng 4: cạnh hình vuông.\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Diện tích hình thoi = đường chéo 1 nhân đường chéo 2 rồi chia 2 (luôn ra số nguyên ở màn này). Cửa 1 ở ngay bên phải bảng thứ hai.",
+        "Mở cửa 1 xong đi sang phải 3 ô là tới bảng tên hoa. Đọc tên hoa vào biến `String`, lấy độ dài chuỗi bằng `.length()`, rồi đi xuống đúng chừng đó ô.",
+        "Đường chéo hình vuông cạnh a là a nhân căn bậc hai của 2 (`Math.sqrt(2)`, khoảng 1,414). Lấy phần nguyên bằng `(int) (...)` rồi mở cửa, đi sang phải 2 ô là tới cờ."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int d1 = robo.doc_bang();\n        robo.di_phai();\n        int d2 = robo.doc_bang();\n        robo.mo_cua(d1 * d2 / 2);\n        robo.di_phai(3);\n        String ten = robo.doc_bang();\n        robo.di_xuong(ten.length());\n        int a = robo.doc_bang();\n        robo.mo_cua((int) (a * Math.sqrt(2)));\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1, 2: hai đường chéo. Bảng 3: tên hoa. Bảng 4: cạnh hình vuông.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Diện tích hình thoi = đường chéo 1 nhân đường chéo 2 rồi chia 2 (luôn ra số nguyên ở màn này). Cửa 1 ở ngay bên phải bảng thứ hai.",
+        "Mở cửa 1 xong đi sang phải 3 ô là tới bảng tên hoa. Đọc tên hoa, lấy độ dài chuỗi bằng `.length`, rồi đi xuống đúng chừng đó ô.",
+        "Đường chéo hình vuông cạnh a là a nhân `Math.sqrt(2)` (khoảng 1,414). Lấy phần nguyên bằng `Math.floor(...)` rồi mở cửa, đi sang phải 2 ô là tới cờ."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "robo.di_phai();\nlet d1 = robo.doc_bang();\nrobo.di_phai();\nlet d2 = robo.doc_bang();\nrobo.mo_cua(d1 * d2 / 2);\nrobo.di_phai(3);\nlet ten = robo.doc_bang();\nrobo.di_xuong(ten.length);\nlet a = robo.doc_bang();\nrobo.mo_cua(Math.floor(a * Math.sqrt(2)));\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1, 2: hai đường chéo. Bảng 3: tên hoa. Bảng 4: cạnh hình vuông.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Diện tích hình thoi = đường chéo 1 nhân đường chéo 2 rồi chia 2 (luôn ra số nguyên ở màn này). Cửa 1 ở ngay bên phải bảng thứ hai.",
+        "Mở cửa 1 xong đi sang phải 3 ô là tới bảng tên hoa. Đọc tên hoa vào biến `string`, độ dài chuỗi là `.Length`, rồi đi xuống đúng chừng đó ô.",
+        "Đường chéo hình vuông cạnh a là a nhân căn bậc hai của 2 (`Math.Sqrt(2)`, khoảng 1,414). Lấy phần nguyên bằng `(int)(...)` rồi mở cửa, đi sang phải 2 ô là tới cờ."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint d1 = robo.doc_bang();\nrobo.di_phai();\nint d2 = robo.doc_bang();\nrobo.mo_cua(d1 * d2 / 2);\nrobo.di_phai(3);\nstring ten = robo.doc_bang();\nrobo.di_xuong(ten.Length);\nint a = robo.doc_bang();\nrobo.mo_cua((int)(a * Math.Sqrt(2)));\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1, 2: hai đường chéo. Bảng 3: tên hoa. Bảng 4: cạnh hình vuông.\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Diện tích hình thoi = đường chéo 1 nhân đường chéo 2 rồi chia 2 (luôn ra số nguyên ở màn này). Cửa 1 ở ngay bên phải bảng thứ hai.",
+        "Mở cửa 1 xong đi sang phải 3 ô là tới bảng tên hoa. Đọc tên hoa bằng `.Chu()`, lấy độ dài chuỗi bằng `len(...)`, rồi đi xuống đúng chừng đó ô.",
+        "Đường chéo hình vuông cạnh a là a nhân căn bậc hai của 2: `math.Sqrt(2)` (nhớ `import \"math\"`). Phải đổi a sang số thực bằng `float64(a)` mới nhân được, rồi `int(...)` bỏ phần sau dấu phẩy. Mở cửa, đi sang phải 2 ô là tới cờ."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "package main\n\nimport \"math\"\n\nfunc main() {\n\trobo.di_phai()\n\td1 := robo.doc_bang().So()\n\trobo.di_phai()\n\td2 := robo.doc_bang().So()\n\trobo.mo_cua(d1 * d2 / 2)\n\trobo.di_phai(3)\n\tten := robo.doc_bang().Chu()\n\trobo.di_xuong(len(ten))\n\ta := robo.doc_bang().So()\n\trobo.mo_cua(int(float64(a) * math.Sqrt(2)))\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

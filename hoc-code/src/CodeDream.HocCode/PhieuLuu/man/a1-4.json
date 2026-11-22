@@ -1,0 +1,182 @@
+{
+  "id": "a1-4",
+  "thuTu": 4,
+  "ten": "Cọc hoa bốn góc vườn",
+  "khaiNiem": "Tổng – tỉ, chu vi và diện tích",
+  "moTa": "Robo được nhờ đánh dấu bốn góc một khu vườn hình chữ nhật bằng **Cọ vẽ**. Bảng thứ nhất ghi **chu vi** khu vườn, bảng thứ hai cho biết chiều dài **gấp mấy lần** chiều rộng.\n\nTừ bảng thứ hai, Robo bước xuống là tới góc trên bên trái. Cạnh trên dài đúng bằng **chiều dài** (số ô đi sang phải), cạnh bên dài đúng bằng **chiều rộng** (số ô đi xuống). Tô bốn góc theo chiều kim đồng hồ: góc trên trái `robo.to_mau(\"do\")`, góc trên phải màu `\"vang\"`, góc dưới phải `\"xanh\"`, góc dưới trái `\"lam\"`.\n\nTô thừa ô nào hay sai màu là bức tranh chưa xong. Mỗi bản đồ vườn một cỡ, nên em phải tính bằng biến!",
+  "mucTieu": {
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua",
+    "to_mau",
+    "mau_o"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 14
+  },
+  "banDo": [
+    {
+      "o": [
+        "###########",
+        "#RBB#######",
+        "###.......#",
+        "###.......#",
+        "###.......#",
+        "###.......#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 18,
+        "1,3": 2
+      },
+      "tranh": {
+        "2,3": "do",
+        "2,9": "vang",
+        "5,9": "xanh",
+        "5,3": "lam"
+      },
+      "buocToiDa": 22
+    },
+    {
+      "o": [
+        "###########",
+        "#RBB#######",
+        "###.......#",
+        "###.......#",
+        "###.......#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 16,
+        "1,3": 3
+      },
+      "tranh": {
+        "2,3": "do",
+        "2,9": "vang",
+        "4,9": "xanh",
+        "4,3": "lam"
+      },
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "#############",
+        "#RBB#########",
+        "###.........#",
+        "###.........#",
+        "###.........#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 20,
+        "1,3": 4
+      },
+      "tranh": {
+        "2,3": "do",
+        "2,11": "vang",
+        "4,11": "xanh",
+        "4,3": "lam"
+      },
+      "buocToiDa": 25
+    },
+    {
+      "o": [
+        "##############",
+        "#RBB##########",
+        "###..........#",
+        "###..........#",
+        "###..........#",
+        "###..........#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": 24,
+        "1,3": 3
+      },
+      "tranh": {
+        "2,3": "do",
+        "2,12": "vang",
+        "5,12": "xanh",
+        "5,3": "lam"
+      },
+      "buocToiDa": 28
+    }
+  ],
+  "codeMau": "# Chu vi = (dài + rộng) x 2. Chiều dài gấp k lần chiều rộng (k ghi trên bảng thứ hai).\n# Tính rộng, dài trước, cất vào biến, rồi mới cho Robo đi tô.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Nửa chu vi là tổng của chiều dài và chiều rộng. Đây là bài toán tổng – tỉ: chiều rộng là 1 phần, chiều dài là k phần như thế.",
+    "Tổng có `k + 1` phần bằng nhau, nên chiều rộng là `p // 2 // (k + 1)`, nhớ ngoặc nhé! Cất vào biến, rồi chiều dài = chiều rộng nhân k.",
+    "Mỗi lần tới một góc thì tô ngay rồi mới đi tiếp. Đi hết cạnh trên, xuống hết cạnh bên, rồi quay sang trái hết cạnh dưới."
+  ],
+  "loiGiaiMau": "robo.di_phai()\np = robo.doc_bang()\nrobo.di_phai()\nk = robo.doc_bang()\nrong = p // 2 // (k + 1)\ndai = rong * k\nrobo.di_xuong()\nrobo.to_mau(\"do\")\nrobo.di_phai(dai)\nrobo.to_mau(\"vang\")\nrobo.di_xuong(rong)\nrobo.to_mau(\"xanh\")\nrobo.di_trai(dai)\nrobo.to_mau(\"lam\")\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Chu vi = (dài + rộng) x 2. Chiều dài gấp k lần chiều rộng (k ghi trên bảng thứ hai).\n    // Tính rộng, dài trước, cất vào biến, rồi mới cho Robo đi tô.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Nửa chu vi là tổng của chiều dài và chiều rộng. Đây là bài toán tổng – tỉ: chiều rộng là 1 phần, chiều dài là k phần như thế.",
+        "Tổng có `k + 1` phần bằng nhau, nên chiều rộng là `p / 2 / (k + 1)`, nhớ ngoặc nhé! Cất vào biến `int`, rồi chiều dài = chiều rộng nhân k.",
+        "Mỗi lần tới một góc thì tô ngay rồi mới đi tiếp. Đi hết cạnh trên, xuống hết cạnh bên, rồi quay sang trái hết cạnh dưới."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int p = robo.doc_bang();\n    robo.di_phai();\n    int k = robo.doc_bang();\n    int rong = p / 2 / (k + 1);\n    int dai = rong * k;\n    robo.di_xuong();\n    robo.to_mau(\"do\");\n    robo.di_phai(dai);\n    robo.to_mau(\"vang\");\n    robo.di_xuong(rong);\n    robo.to_mau(\"xanh\");\n    robo.di_trai(dai);\n    robo.to_mau(\"lam\");\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Chu vi = (dài + rộng) x 2. Chiều dài gấp k lần chiều rộng (k ghi trên bảng thứ hai).\n    // Tính rộng, dài trước, cất vào biến, rồi mới cho Robo đi tô.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Nửa chu vi là tổng của chiều dài và chiều rộng. Đây là bài toán tổng – tỉ: chiều rộng là 1 phần, chiều dài là k phần như thế.",
+        "Tổng có `k + 1` phần bằng nhau, nên chiều rộng là `p / 2 / (k + 1)`, nhớ ngoặc nhé! Cất vào biến `int`, rồi chiều dài = chiều rộng nhân k.",
+        "Mỗi lần tới một góc thì tô ngay rồi mới đi tiếp. Đi hết cạnh trên, xuống hết cạnh bên, rồi quay sang trái hết cạnh dưới."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int p = robo.doc_bang();\n    robo.di_phai();\n    int k = robo.doc_bang();\n    int rong = p / 2 / (k + 1);\n    int dai = rong * k;\n    robo.di_xuong();\n    robo.to_mau(\"do\");\n    robo.di_phai(dai);\n    robo.to_mau(\"vang\");\n    robo.di_xuong(rong);\n    robo.to_mau(\"xanh\");\n    robo.di_trai(dai);\n    robo.to_mau(\"lam\");\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Chu vi = (dài + rộng) x 2. Chiều dài gấp k lần chiều rộng (k ghi trên bảng thứ hai).\n        // Tính rộng, dài trước, cất vào biến, rồi mới cho Robo đi tô.\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Nửa chu vi là tổng của chiều dài và chiều rộng. Đây là bài toán tổng – tỉ: chiều rộng là 1 phần, chiều dài là k phần như thế.",
+        "Tổng có `k + 1` phần bằng nhau, nên chiều rộng là `p / 2 / (k + 1)`, nhớ ngoặc nhé! Cất vào biến `int rong`, rồi chiều dài = chiều rộng nhân k.",
+        "Mỗi lần tới một góc thì tô ngay rồi mới đi tiếp. Đi hết cạnh trên, xuống hết cạnh bên, rồi quay sang trái hết cạnh dưới."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int p = robo.doc_bang();\n        robo.di_phai();\n        int k = robo.doc_bang();\n        int rong = p / 2 / (k + 1);\n        int dai = rong * k;\n        robo.di_xuong();\n        robo.to_mau(\"do\");\n        robo.di_phai(dai);\n        robo.to_mau(\"vang\");\n        robo.di_xuong(rong);\n        robo.to_mau(\"xanh\");\n        robo.di_trai(dai);\n        robo.to_mau(\"lam\");\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Chu vi = (dài + rộng) x 2. Chiều dài gấp k lần chiều rộng (k ghi trên bảng thứ hai).\n// Tính rộng, dài trước, cất vào biến, rồi mới cho Robo đi tô.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Nửa chu vi là tổng của chiều dài và chiều rộng. Đây là bài toán tổng – tỉ: chiều rộng là 1 phần, chiều dài là k phần như thế.",
+        "Tổng có `k + 1` phần bằng nhau, nên chiều rộng là `Math.floor(p / 2 / (k + 1))`, nhớ ngoặc nhé! Cất vào biến, rồi chiều dài = chiều rộng nhân k.",
+        "Mỗi lần tới một góc thì tô ngay rồi mới đi tiếp. Đi hết cạnh trên, xuống hết cạnh bên, rồi quay sang trái hết cạnh dưới."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "robo.di_phai();\nlet p = robo.doc_bang();\nrobo.di_phai();\nlet k = robo.doc_bang();\nlet rong = Math.floor(p / 2 / (k + 1));\nlet dai = rong * k;\nrobo.di_xuong();\nrobo.to_mau(\"do\");\nrobo.di_phai(dai);\nrobo.to_mau(\"vang\");\nrobo.di_xuong(rong);\nrobo.to_mau(\"xanh\");\nrobo.di_trai(dai);\nrobo.to_mau(\"lam\");\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Chu vi = (dài + rộng) x 2. Chiều dài gấp k lần chiều rộng (k ghi trên bảng thứ hai).\n// Tính rộng, dài trước, cất vào biến, rồi mới cho Robo đi tô.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Nửa chu vi là tổng của chiều dài và chiều rộng. Đây là bài toán tổng – tỉ: chiều rộng là 1 phần, chiều dài là k phần như thế.",
+        "Tổng có `k + 1` phần bằng nhau, nên chiều rộng là `p / 2 / (k + 1)` (chia hai số `int` là chia lấy phần nguyên), nhớ ngoặc nhé! Cất vào biến, rồi chiều dài = chiều rộng nhân k.",
+        "Mỗi lần tới một góc thì tô ngay rồi mới đi tiếp. Đi hết cạnh trên, xuống hết cạnh bên, rồi quay sang trái hết cạnh dưới."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint p = robo.doc_bang();\nrobo.di_phai();\nint k = robo.doc_bang();\nint rong = p / 2 / (k + 1);\nint dai = rong * k;\nrobo.di_xuong();\nrobo.to_mau(\"do\");\nrobo.di_phai(dai);\nrobo.to_mau(\"vang\");\nrobo.di_xuong(rong);\nrobo.to_mau(\"xanh\");\nrobo.di_trai(dai);\nrobo.to_mau(\"lam\");\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Chu vi = (dài + rộng) x 2. Chiều dài gấp k lần chiều rộng (k ghi trên bảng thứ hai).\n\t// Tính rộng, dài trước, cất vào biến, rồi mới cho Robo đi tô.\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Nửa chu vi là tổng của chiều dài và chiều rộng. Đây là bài toán tổng – tỉ: chiều rộng là 1 phần, chiều dài là k phần như thế.",
+        "Tổng có `k + 1` phần bằng nhau, nên chiều rộng là `p / 2 / (k + 1)`, nhớ ngoặc nhé! Cất vào biến, rồi chiều dài = chiều rộng nhân k.",
+        "Mỗi lần tới một góc thì tô ngay rồi mới đi tiếp. Đi hết cạnh trên, xuống hết cạnh bên, rồi quay sang trái hết cạnh dưới."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tp := robo.doc_bang().So()\n\trobo.di_phai()\n\tk := robo.doc_bang().So()\n\trong := p / 2 / (k + 1)\n\tdai := rong * k\n\trobo.di_xuong()\n\trobo.to_mau(\"do\")\n\trobo.di_phai(dai)\n\trobo.to_mau(\"vang\")\n\trobo.di_xuong(rong)\n\trobo.to_mau(\"xanh\")\n\trobo.di_trai(dai)\n\trobo.to_mau(\"lam\")\n}\n"
+    }
+  }
+}

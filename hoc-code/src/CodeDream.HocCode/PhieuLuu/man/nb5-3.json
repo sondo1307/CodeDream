@@ -1,0 +1,312 @@
+{
+  "id": "nb5-3",
+  "thuTu": 1103,
+  "ten": "Tháp kỷ lục",
+  "khaiNiem": "Kỷ lục cao nhất, thấp nhất; tổng từng hàng",
+  "moTa": "Robo dự giải bóng bàn trên một toà tháp. Bảng đầu tiên ghi **điểm từng trận** thành một dãy số, trận đầu tiên là kỷ lục ban đầu (vừa cao nhất vừa thấp nhất).\n\n- Cửa 1 (trên hành lang ngang): mã là dãy hai số `[số lần phá kỷ lục thấp nhất, số lần phá kỷ lục cao nhất]` (như bài *Phá vỡ kỷ lục*). Điểm bằng kỷ lục thì không tính là phá.\n- Đi hết hành lang ngang, Robo rẽ **xuống**. Trước cửa 2 có bảng là một **bảng số nhiều hàng** (mảng hai chiều), ví dụ `[[3, 5, 1], [8, 2, 6]]`. Mã là dãy **tổng từng hàng**: `[9, 16]` (như bài *Mảng hai chiều cơ bản #7*).\n\nMỗi toà tháp dài ngắn khác nhau. Kiến thức: duyệt mảng giữ giá trị lớn nhất, nhỏ nhất; duyệt mảng hai chiều theo từng hàng.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 30
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#RB..D...#",
+        "########.#",
+        "########.#",
+        "########B#",
+        "########D#",
+        "########.#",
+        "########C#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          10,
+          12,
+          7,
+          15,
+          9,
+          3,
+          20
+        ],
+        "4,8": [
+          [
+            3,
+            5,
+            1
+          ],
+          [
+            8,
+            2,
+            6
+          ]
+        ]
+      },
+      "maCua": {
+        "1,5": [
+          2,
+          3
+        ],
+        "5,8": [
+          9,
+          16
+        ]
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "###########",
+        "#RB....D..#",
+        "#########.#",
+        "#########B#",
+        "#########D#",
+        "#########.#",
+        "#########.#",
+        "#########C#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": [
+          50,
+          40,
+          60,
+          70,
+          30,
+          55,
+          80,
+          20,
+          90
+        ],
+        "3,9": [
+          [
+            4,
+            4
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      "maCua": {
+        "1,7": [
+          3,
+          4
+        ],
+        "4,9": [
+          8,
+          8,
+          9,
+          10
+        ]
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "#######",
+        "#RB.D.#",
+        "#####.#",
+        "#####.#",
+        "#####.#",
+        "#####B#",
+        "#####D#",
+        "#####.#",
+        "#####.#",
+        "#####.#",
+        "#####C#",
+        "#######"
+      ],
+      "bang": {
+        "1,2": [
+          5,
+          5,
+          4,
+          6,
+          3,
+          7
+        ],
+        "5,5": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            10,
+            20,
+            30,
+            40
+          ]
+        ]
+      },
+      "maCua": {
+        "1,4": [
+          2,
+          2
+        ],
+        "6,5": [
+          10,
+          100
+        ]
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "#############",
+        "#RB.....D...#",
+        "###########B#",
+        "###########D#",
+        "###########.#",
+        "###########C#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": [
+          8,
+          9,
+          1,
+          10,
+          0,
+          11,
+          2,
+          12
+        ],
+        "2,11": [
+          [
+            6,
+            1,
+            2
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            9,
+            0,
+            7
+          ]
+        ]
+      },
+      "maCua": {
+        "1,8": [
+          2,
+          4
+        ],
+        "3,11": [
+          9,
+          9,
+          16
+        ]
+      },
+      "buocToiDa": 16
+    }
+  ],
+  "codeMau": "# Bảng đầu tiên: điểm từng trận.\nrobo.di_phai()\ns = robo.doc_bang()\n# Đếm số lần phá kỷ lục, rồi đi tới cửa 1...\n",
+  "goiY": [
+    "Giữ hai biến: kỷ lục thấp nhất và cao nhất, lúc đầu đều bằng điểm trận đầu. Duyệt các trận: điểm nhỏ hơn kỷ lục thấp thì đếm thêm 1 và cập nhật kỷ lục; tương tự với kỷ lục cao.",
+    "Đi sang phải cho tới khi phía phải bị chắn (`robo.co_tuong(\"phai\")`): đó là cửa 1. Mở xong lại đi sang phải tới góc tường, rồi đi xuống cho tới khi phía dưới bị chắn: Robo đang đứng trên bảng thứ hai, ngay trên cửa 2.",
+    "Với mỗi hàng của bảng số, cộng các phần tử của hàng đó rồi thêm tổng vào một dãy mới. Mở cửa 2 bằng dãy đó, rồi đi xuống tới cờ."
+  ],
+  "loiGiaiMau": "robo.di_phai()\ns = robo.doc_bang()\nthap = s[0]\ncao = s[0]\ndem_thap = 0\ndem_cao = 0\nfor v in s:\n    if v < thap:\n        dem_thap = dem_thap + 1\n        thap = v\n    if v > cao:\n        dem_cao = dem_cao + 1\n        cao = v\nwhile not robo.co_tuong(\"phai\"):\n    robo.di_phai()\nrobo.mo_cua([dem_thap, dem_cao])\nwhile not robo.co_tuong(\"phai\"):\n    robo.di_phai()\nwhile not robo.co_tuong(\"xuong\"):\n    robo.di_xuong()\nm = robo.doc_bang()\ntong = []\nfor hang in m:\n    t = 0\n    for v in hang:\n        t = t + v\n    tong.append(t)\nrobo.mo_cua(tong)\nwhile not robo.den_dich():\n    robo.di_xuong()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Bảng đầu tiên: điểm từng trận.\n    robo.di_phai();\n    vector<int> s = robo.doc_bang();\n    // Đếm số lần phá kỷ lục, rồi đi tới cửa 1...\n    return 0;\n}\n",
+      "moTa": "Robo dự giải bóng bàn trên một toà tháp. Bảng đầu tiên ghi **điểm từng trận** thành một dãy số, trận đầu tiên là kỷ lục ban đầu (vừa cao nhất vừa thấp nhất).\n\n- Cửa 1 (trên hành lang ngang): mã là dãy hai số `{số lần phá kỷ lục thấp nhất, số lần phá kỷ lục cao nhất}` (như bài *Phá vỡ kỷ lục*). Điểm bằng kỷ lục thì không tính là phá.\n- Đi hết hành lang ngang, Robo rẽ **xuống**. Trước cửa 2 có bảng là một **bảng số nhiều hàng** (mảng hai chiều `vector<vector<int>>`), ví dụ `{{3, 5, 1}, {8, 2, 6}}`. Mã là dãy **tổng từng hàng**: `{9, 16}` (như bài *Mảng hai chiều cơ bản #7*).\n\nMỗi toà tháp dài ngắn khác nhau. Kiến thức: duyệt mảng giữ giá trị lớn nhất, nhỏ nhất; duyệt mảng hai chiều theo từng hàng.",
+      "goiY": [
+        "Giữ hai biến: kỷ lục thấp nhất và cao nhất, lúc đầu đều bằng điểm trận đầu. Duyệt các trận: điểm nhỏ hơn kỷ lục thấp thì đếm thêm 1 và cập nhật kỷ lục; tương tự với kỷ lục cao.",
+        "Đi sang phải cho tới khi phía phải bị chắn (`robo.co_tuong(\"phai\")`): đó là cửa 1. Mở xong lại đi sang phải tới góc tường, rồi đi xuống cho tới khi phía dưới bị chắn: Robo đang đứng trên bảng thứ hai, ngay trên cửa 2.",
+        "Đọc bảng số vào `vector<vector<int>> m`. Với mỗi hàng, cộng các phần tử của hàng đó rồi `push_back` tổng vào một `vector<int>` mới. Mở cửa 2 bằng dãy đó, rồi đi xuống tới cờ."
+      ],
+      "gon": 30,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<int> s = robo.doc_bang();\n    int thap = s[0];\n    int cao = s[0];\n    int dem_thap = 0;\n    int dem_cao = 0;\n    for (int v : s) {\n        if (v < thap) {\n            dem_thap = dem_thap + 1;\n            thap = v;\n        }\n        if (v > cao) {\n            dem_cao = dem_cao + 1;\n            cao = v;\n        }\n    }\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n    }\n    robo.mo_cua({dem_thap, dem_cao});\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n    }\n    while (!robo.co_tuong(\"xuong\")) {\n        robo.di_xuong();\n    }\n    vector<vector<int>> m = robo.doc_bang();\n    vector<int> tong;\n    for (vector<int> hang : m) {\n        int t = 0;\n        for (int v : hang) {\n            t = t + v;\n        }\n        tong.push_back(t);\n    }\n    robo.mo_cua(tong);\n    while (!robo.den_dich()) {\n        robo.di_xuong();\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu tiên: điểm từng trận.\n    robo.di_phai();\n    int s[100];\n    int n = robo.doc_day(s);\n    // Đếm số lần phá kỷ lục, rồi đi tới cửa 1...\n    return 0;\n}\n",
+      "goiY": [
+        "Giữ hai biến: kỷ lục thấp nhất và cao nhất, lúc đầu đều bằng điểm trận đầu `s[0]`. Duyệt các trận: điểm nhỏ hơn kỷ lục thấp thì đếm thêm 1 và cập nhật kỷ lục; tương tự với kỷ lục cao. Mã cửa 1 là mảng hai số: `int kq[2] = {...};` rồi `robo.mo_cua_day(kq, 2);`.",
+        "Đi sang phải cho tới khi phía phải bị chắn (`robo.co_tuong(\"phai\")`): đó là cửa 1. Mở xong lại đi sang phải tới góc tường, rồi đi xuống cho tới khi phía dưới bị chắn: Robo đang đứng trên bảng thứ hai, ngay trên cửa 2.",
+        "Đọc bảng số: `int m[20][20], h, c;` rồi `robo.doc_ma_tran(m, &h, &c);` (h hàng, c cột). Với mỗi hàng i, cộng các phần tử của hàng đó vào `tong[i]`. Mở cửa 2 bằng `robo.mo_cua_day(tong, h);`, rồi đi xuống tới cờ."
+      ],
+      "gon": 32,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int s[100];\n    int n = robo.doc_day(s);\n    int thap = s[0];\n    int cao = s[0];\n    int dem_thap = 0;\n    int dem_cao = 0;\n    for (int i = 0; i < n; i++) {\n        if (s[i] < thap) {\n            dem_thap++;\n            thap = s[i];\n        }\n        if (s[i] > cao) {\n            dem_cao++;\n            cao = s[i];\n        }\n    }\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n    }\n    int kq[2] = {dem_thap, dem_cao};\n    robo.mo_cua_day(kq, 2);\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n    }\n    while (!robo.co_tuong(\"xuong\")) {\n        robo.di_xuong();\n    }\n    int m[20][20], h, c;\n    robo.doc_ma_tran(m, &h, &c);\n    int tong[20];\n    for (int i = 0; i < h; i++) {\n        tong[i] = 0;\n        for (int j = 0; j < c; j++) {\n            tong[i] += m[i][j];\n        }\n    }\n    robo.mo_cua_day(tong, h);\n    while (!robo.den_dich()) {\n        robo.di_xuong();\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu tiên: điểm từng trận.\n        robo.di_phai();\n        int[] s = robo.doc_bang();\n        // Đếm số lần phá kỷ lục, rồi đi tới cửa 1...\n    }\n}\n",
+      "goiY": [
+        "Giữ hai biến: kỷ lục thấp nhất và cao nhất, lúc đầu đều bằng `s[0]`. Duyệt các trận: điểm nhỏ hơn kỷ lục thấp thì đếm thêm 1 và cập nhật kỷ lục; tương tự với kỷ lục cao. Mở cửa 1 bằng mảng hai số `new int[] {..., ...}`.",
+        "Đi sang phải cho tới khi phía phải bị chắn (`robo.co_tuong(\"phai\")`): đó là cửa 1. Mở xong lại đi sang phải tới góc tường, rồi đi xuống cho tới khi phía dưới bị chắn: Robo đang đứng trên bảng thứ hai, ngay trên cửa 2.",
+        "Bảng thứ hai đọc vào `int[][] m`. Với mỗi hàng `for (int[] hang : m)`, cộng các phần tử của hàng đó rồi `add` tổng vào một `List<Integer>` mới. Mở cửa 2 bằng danh sách đó, rồi đi xuống tới cờ."
+      ],
+      "gon": 30,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] s = robo.doc_bang();\n        int thap = s[0];\n        int cao = s[0];\n        int dem_thap = 0;\n        int dem_cao = 0;\n        for (int v : s) {\n            if (v < thap) {\n                dem_thap = dem_thap + 1;\n                thap = v;\n            }\n            if (v > cao) {\n                dem_cao = dem_cao + 1;\n                cao = v;\n            }\n        }\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n        }\n        robo.mo_cua(new int[] {dem_thap, dem_cao});\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n        }\n        while (!robo.co_tuong(\"xuong\")) {\n            robo.di_xuong();\n        }\n        int[][] m = robo.doc_bang();\n        List<Integer> tong = new ArrayList<>();\n        for (int[] hang : m) {\n            int t = 0;\n            for (int v : hang) {\n                t = t + v;\n            }\n            tong.add(t);\n        }\n        robo.mo_cua(tong);\n        while (!robo.den_dich()) {\n            robo.di_xuong();\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu tiên: điểm từng trận.\nrobo.di_phai();\nlet s = robo.doc_bang();\n// Đếm số lần phá kỷ lục, rồi đi tới cửa 1...\n",
+      "goiY": [
+        "Giữ hai biến: kỷ lục thấp nhất và cao nhất, lúc đầu đều bằng điểm trận đầu (`s[0]`). Duyệt các trận: điểm nhỏ hơn kỷ lục thấp thì đếm thêm 1 và cập nhật kỷ lục; tương tự với kỷ lục cao.",
+        "Đi sang phải cho tới khi phía phải bị chắn (`robo.co_tuong(\"phai\")`): đó là cửa 1. Mở xong lại đi sang phải tới góc tường, rồi đi xuống cho tới khi phía dưới bị chắn: Robo đang đứng trên bảng thứ hai, ngay trên cửa 2.",
+        "Với mỗi hàng của bảng số, cộng các phần tử của hàng đó rồi thêm tổng vào một dãy mới bằng `push`. Mở cửa 2 bằng dãy đó, rồi đi xuống tới cờ."
+      ],
+      "gon": 30,
+      "loiGiaiMau": "robo.di_phai();\nlet s = robo.doc_bang();\nlet thap = s[0];\nlet cao = s[0];\nlet dem_thap = 0;\nlet dem_cao = 0;\nfor (const v of s) {\n  if (v < thap) {\n    dem_thap = dem_thap + 1;\n    thap = v;\n  }\n  if (v > cao) {\n    dem_cao = dem_cao + 1;\n    cao = v;\n  }\n}\nwhile (!robo.co_tuong(\"phai\")) {\n  robo.di_phai();\n}\nrobo.mo_cua([dem_thap, dem_cao]);\nwhile (!robo.co_tuong(\"phai\")) {\n  robo.di_phai();\n}\nwhile (!robo.co_tuong(\"xuong\")) {\n  robo.di_xuong();\n}\nlet m = robo.doc_bang();\nlet tong = [];\nfor (const hang of m) {\n  let t = 0;\n  for (const v of hang) {\n    t = t + v;\n  }\n  tong.push(t);\n}\nrobo.mo_cua(tong);\nwhile (!robo.den_dich()) {\n  robo.di_xuong();\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu tiên: điểm từng trận.\nrobo.di_phai();\nint[] s = robo.doc_bang();\n// Đếm số lần phá kỷ lục, rồi đi tới cửa 1...\n",
+      "goiY": [
+        "Giữ hai biến: kỷ lục thấp nhất và cao nhất, lúc đầu đều bằng `s[0]`. Duyệt các trận: điểm nhỏ hơn kỷ lục thấp thì đếm thêm 1 và cập nhật kỷ lục; tương tự với kỷ lục cao. Mã cửa 1 là mảng hai số `new int[] { ..., ... }`.",
+        "Đi sang phải cho tới khi phía phải bị chắn (`robo.co_tuong(\"phai\")`): đó là cửa 1. Mở xong lại đi sang phải tới góc tường, rồi đi xuống cho tới khi phía dưới bị chắn: Robo đang đứng trên bảng thứ hai, ngay trên cửa 2.",
+        "Bảng thứ hai đọc vào `int[][]`. Với mỗi hàng, cộng các phần tử của hàng đó rồi `Add` tổng vào một `List<int>` mới. Mở cửa 2 bằng danh sách đó, rồi đi xuống tới cờ."
+      ],
+      "gon": 30,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[] s = robo.doc_bang();\nint thap = s[0];\nint cao = s[0];\nint dem_thap = 0;\nint dem_cao = 0;\nforeach (int v in s)\n{\n    if (v < thap)\n    {\n        dem_thap++;\n        thap = v;\n    }\n    if (v > cao)\n    {\n        dem_cao++;\n        cao = v;\n    }\n}\nwhile (!robo.co_tuong(\"phai\"))\n{\n    robo.di_phai();\n}\nrobo.mo_cua(new int[] { dem_thap, dem_cao });\nwhile (!robo.co_tuong(\"phai\"))\n{\n    robo.di_phai();\n}\nwhile (!robo.co_tuong(\"xuong\"))\n{\n    robo.di_xuong();\n}\nint[][] m = robo.doc_bang();\nList<int> tong = new List<int>();\nforeach (int[] hang in m)\n{\n    int t = 0;\n    foreach (int v in hang)\n    {\n        t += v;\n    }\n    tong.Add(t);\n}\nrobo.mo_cua(tong);\nwhile (!robo.den_dich())\n{\n    robo.di_xuong();\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu tiên: điểm từng trận.\n\trobo.di_phai()\n\ts := robo.doc_bang().Day()\n\t_ = s // Go báo lỗi nếu biến chưa dùng: dùng s rồi thì xoá dòng này.\n\t// Đếm số lần phá kỷ lục, rồi đi tới cửa 1...\n}\n",
+      "moTa": "Robo dự giải bóng bàn trên một toà tháp. Bảng đầu tiên ghi **điểm từng trận** thành một dãy số, trận đầu tiên là kỷ lục ban đầu (vừa cao nhất vừa thấp nhất).\n\n- Cửa 1 (trên hành lang ngang): mã là dãy hai số `[]int{số lần phá kỷ lục thấp nhất, số lần phá kỷ lục cao nhất}` (như bài *Phá vỡ kỷ lục*). Điểm bằng kỷ lục thì không tính là phá.\n- Đi hết hành lang ngang, Robo rẽ **xuống**. Trước cửa 2 có bảng là một **bảng số nhiều hàng** (mảng hai chiều), đọc bằng `robo.doc_bang().MaTran()`, ví dụ `[][]int{{3, 5, 1}, {8, 2, 6}}`. Mã là dãy **tổng từng hàng**: `[]int{9, 16}` (như bài *Mảng hai chiều cơ bản #7*).\n\nMỗi toà tháp dài ngắn khác nhau. Kiến thức: duyệt mảng giữ giá trị lớn nhất, nhỏ nhất; duyệt mảng hai chiều theo từng hàng.",
+      "goiY": [
+        "Giữ hai biến: kỷ lục thấp nhất và cao nhất, lúc đầu đều bằng điểm trận đầu (`s[0]`). Duyệt các trận: điểm nhỏ hơn kỷ lục thấp thì đếm thêm 1 và cập nhật kỷ lục; tương tự với kỷ lục cao. Mã cửa 1 là `[]int{...}` gồm hai số đếm.",
+        "Đi sang phải cho tới khi phía phải bị chắn (`robo.co_tuong(\"phai\")`): đó là cửa 1. Mở xong lại đi sang phải tới góc tường, rồi đi xuống cho tới khi phía dưới bị chắn: Robo đang đứng trên bảng thứ hai, ngay trên cửa 2.",
+        "Đọc bảng số bằng `.MaTran()`. Với mỗi hàng (`for _, hang := range m {`), cộng các phần tử của hàng đó rồi `append` tổng vào một dãy mới. Mở cửa 2 bằng dãy đó, rồi đi xuống tới cờ."
+      ],
+      "gon": 30,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ts := robo.doc_bang().Day()\n\tthap := s[0]\n\tcao := s[0]\n\tdemThap := 0\n\tdemCao := 0\n\tfor _, v := range s {\n\t\tif v < thap {\n\t\t\tdemThap++\n\t\t\tthap = v\n\t\t}\n\t\tif v > cao {\n\t\t\tdemCao++\n\t\t\tcao = v\n\t\t}\n\t}\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t}\n\trobo.mo_cua([]int{demThap, demCao})\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t}\n\tfor !robo.co_tuong(\"xuong\") {\n\t\trobo.di_xuong()\n\t}\n\tm := robo.doc_bang().MaTran()\n\ttong := []int{}\n\tfor _, hang := range m {\n\t\tt := 0\n\t\tfor _, v := range hang {\n\t\t\tt += v\n\t\t}\n\t\ttong = append(tong, t)\n\t}\n\trobo.mo_cua(tong)\n\tfor !robo.den_dich() {\n\t\trobo.di_xuong()\n\t}\n}\n"
+    }
+  }
+}

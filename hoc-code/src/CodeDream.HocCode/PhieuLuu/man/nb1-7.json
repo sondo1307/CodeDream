@@ -1,0 +1,182 @@
+{
+  "id": "nb1-7",
+  "thuTu": 1027,
+  "ten": "Bến thuyền chẵn lẻ",
+  "khaiNiem": "Chia làm tròn lên, đếm số lẻ không cần if",
+  "moTa": "Robo chở hàng qua sông! Bảng 1 ghi **số thùng hàng n**, bảng 2 ghi **mỗi chuyến thuyền chở được k thùng**.\n\n- Cửa 1 mở bằng **số chuyến ít nhất** để chở hết hàng. Chuyến cuối có thể chưa đầy, ví dụ 23 thùng, mỗi chuyến 5 thùng thì cần 5 chuyến.\n- Qua cửa 1 có **5 bảng** liền nhau, mỗi bảng một số nguyên dương. Cửa 2 mở bằng **số cặp số khác tính chẵn lẻ** (một số chẵn đi với một số lẻ). Nếu có 2 số lẻ và 3 số chẵn thì có 2 × 3 = 6 cặp.\n- Qua cửa 2 là tới cờ.\n\nMàn này chưa có `if`: hãy dùng phép toán! Chia lấy dư cho 2 được 1 nếu số lẻ, 0 nếu số chẵn. Còn làm tròn lên: cộng thêm k − 1 vào n rồi mới chia lấy phần nguyên.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 18
+  },
+  "banDo": [
+    {
+      "o": [
+        "#############",
+        "#RBBDBBBBBDC#",
+        "#####^^^^^###",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 23,
+        "1,3": 5,
+        "1,5": 12,
+        "1,6": 7,
+        "1,7": 9,
+        "1,8": 20,
+        "1,9": 4
+      },
+      "maCua": {
+        "1,4": 5,
+        "1,10": 6
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBDBBBBBDC#",
+        "#####^^^^^###",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 40,
+        "1,3": 8,
+        "1,5": 3,
+        "1,6": 5,
+        "1,7": 8,
+        "1,8": 11,
+        "1,9": 13
+      },
+      "maCua": {
+        "1,4": 5,
+        "1,10": 4
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBDBBBBBDC#",
+        "#####^^^^^###",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 17,
+        "1,3": 3,
+        "1,5": 2,
+        "1,6": 4,
+        "1,7": 6,
+        "1,8": 9,
+        "1,9": 10
+      },
+      "maCua": {
+        "1,4": 6,
+        "1,10": 4
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBDBBBBBDC#",
+        "#####^^^^^###",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 50,
+        "1,3": 7,
+        "1,5": 21,
+        "1,6": 14,
+        "1,7": 33,
+        "1,8": 8,
+        "1,9": 6
+      },
+      "maCua": {
+        "1,4": 8,
+        "1,10": 6
+      },
+      "buocToiDa": 12
+    }
+  ],
+  "codeMau": "# Bảng 1: số thùng n. Bảng 2: mỗi chuyến chở k thùng.\n# Sau cửa 1 là 5 bảng số.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Số chuyến: (n + k − 1) chia lấy phần nguyên cho k. Thử với 40 thùng, mỗi chuyến 8 thùng: phải ra 5, không phải 6.",
+    "Đọc lần lượt 5 bảng sau cửa 1 (mỗi lần sang phải 1 ô). Cộng phần dư khi chia 2 của cả 5 số là ra số lượng số lẻ.",
+    "Gọi số lượng số lẻ là le, thì số lượng số chẵn là 5 − le. Số cặp khác tính chẵn lẻ là tích của hai số đó. Cửa 2 ở ngay bên phải bảng thứ năm."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nrobo.di_phai()\nk = robo.doc_bang()\nrobo.mo_cua((n + k - 1) // k)\nrobo.di_phai(2)\na = robo.doc_bang()\nrobo.di_phai()\nb = robo.doc_bang()\nrobo.di_phai()\nc = robo.doc_bang()\nrobo.di_phai()\nd = robo.doc_bang()\nrobo.di_phai()\ne = robo.doc_bang()\nle = a % 2 + b % 2 + c % 2 + d % 2 + e % 2\nrobo.mo_cua(le * (5 - le))\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bảng 1: số thùng n. Bảng 2: mỗi chuyến chở k thùng.\n    // Sau cửa 1 là 5 bảng số.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Số chuyến: (n + k − 1) chia lấy phần nguyên cho k. Thử với 40 thùng, mỗi chuyến 8 thùng: phải ra 5, không phải 6.",
+        "Đọc lần lượt 5 bảng sau cửa 1 (mỗi lần sang phải 1 ô). Cộng phần dư khi chia 2 của cả 5 số là ra số lượng số lẻ.",
+        "Gọi số lượng số lẻ là le, thì số lượng số chẵn là 5 − le. Số cặp khác tính chẵn lẻ là tích của hai số đó. Cửa 2 ở ngay bên phải bảng thứ năm."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    int k = robo.doc_bang();\n    robo.mo_cua((n + k - 1) / k);\n    robo.di_phai(2);\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_phai();\n    int c = robo.doc_bang();\n    robo.di_phai();\n    int d = robo.doc_bang();\n    robo.di_phai();\n    int e = robo.doc_bang();\n    int le = a % 2 + b % 2 + c % 2 + d % 2 + e % 2;\n    robo.mo_cua(le * (5 - le));\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: số thùng n. Bảng 2: mỗi chuyến chở k thùng.\n    // Sau cửa 1 là 5 bảng số.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Số chuyến: (n + k − 1) / k. Thử với 40 thùng, mỗi chuyến 8 thùng: phải ra 5, không phải 6.",
+        "Đọc lần lượt 5 bảng sau cửa 1 (mỗi lần sang phải 1 ô). Cộng phần dư khi chia 2 (`% 2`) của cả 5 số là ra số lượng số lẻ.",
+        "Gọi số lượng số lẻ là le, thì số lượng số chẵn là 5 − le. Số cặp khác tính chẵn lẻ là tích của hai số đó. Cửa 2 ở ngay bên phải bảng thứ năm."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    int k = robo.doc_bang();\n    robo.mo_cua((n + k - 1) / k);\n    robo.di_phai(2);\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_phai();\n    int c = robo.doc_bang();\n    robo.di_phai();\n    int d = robo.doc_bang();\n    robo.di_phai();\n    int e = robo.doc_bang();\n    int le = a % 2 + b % 2 + c % 2 + d % 2 + e % 2;\n    robo.mo_cua(le * (5 - le));\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: số thùng n. Bảng 2: mỗi chuyến chở k thùng.\n        // Sau cửa 1 là 5 bảng số.\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Số chuyến: `(n + k - 1) / k`. Thử với 40 thùng, mỗi chuyến 8 thùng: phải ra 5, không phải 6.",
+        "Đọc lần lượt 5 bảng sau cửa 1 (mỗi lần sang phải 1 ô). Cộng phần dư khi chia 2 của cả 5 số là ra số lượng số lẻ.",
+        "Gọi số lượng số lẻ là `le`, thì số lượng số chẵn là `5 - le`. Số cặp khác tính chẵn lẻ là tích của hai số đó. Cửa 2 ở ngay bên phải bảng thứ năm."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        robo.di_phai();\n        int k = robo.doc_bang();\n        robo.mo_cua((n + k - 1) / k);\n        robo.di_phai(2);\n        int a = robo.doc_bang();\n        robo.di_phai();\n        int b = robo.doc_bang();\n        robo.di_phai();\n        int c = robo.doc_bang();\n        robo.di_phai();\n        int d = robo.doc_bang();\n        robo.di_phai();\n        int e = robo.doc_bang();\n        int le = a % 2 + b % 2 + c % 2 + d % 2 + e % 2;\n        robo.mo_cua(le * (5 - le));\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: số thùng n. Bảng 2: mỗi chuyến chở k thùng.\n// Sau cửa 1 là 5 bảng số.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Số chuyến: `Math.floor((n + k - 1) / k)`. Thử với 40 thùng, mỗi chuyến 8 thùng: phải ra 5, không phải 6.",
+        "Đọc lần lượt 5 bảng sau cửa 1 (mỗi lần sang phải 1 ô). Cộng phần dư khi chia 2 (`x % 2`) của cả 5 số là ra số lượng số lẻ.",
+        "Gọi số lượng số lẻ là le, thì số lượng số chẵn là 5 − le. Số cặp khác tính chẵn lẻ là tích của hai số đó. Cửa 2 ở ngay bên phải bảng thứ năm."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nrobo.di_phai();\nlet k = robo.doc_bang();\nrobo.mo_cua(Math.floor((n + k - 1) / k));\nrobo.di_phai(2);\nlet a = robo.doc_bang();\nrobo.di_phai();\nlet b = robo.doc_bang();\nrobo.di_phai();\nlet c = robo.doc_bang();\nrobo.di_phai();\nlet d = robo.doc_bang();\nrobo.di_phai();\nlet e = robo.doc_bang();\nlet le = a % 2 + b % 2 + c % 2 + d % 2 + e % 2;\nrobo.mo_cua(le * (5 - le));\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: số thùng n. Bảng 2: mỗi chuyến chở k thùng.\n// Sau cửa 1 là 5 bảng số.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Số chuyến: `(n + k - 1) / k`. Thử với 40 thùng, mỗi chuyến 8 thùng: phải ra 5, không phải 6.",
+        "Đọc lần lượt 5 bảng sau cửa 1 (mỗi lần sang phải 1 ô). Cộng phần dư khi chia 2 của cả 5 số là ra số lượng số lẻ.",
+        "Gọi số lượng số lẻ là le, thì số lượng số chẵn là 5 − le. Số cặp khác tính chẵn lẻ là tích của hai số đó. Cửa 2 ở ngay bên phải bảng thứ năm."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nrobo.di_phai();\nint k = robo.doc_bang();\nrobo.mo_cua((n + k - 1) / k);\nrobo.di_phai(2);\nint a = robo.doc_bang();\nrobo.di_phai();\nint b = robo.doc_bang();\nrobo.di_phai();\nint c = robo.doc_bang();\nrobo.di_phai();\nint d = robo.doc_bang();\nrobo.di_phai();\nint e = robo.doc_bang();\nint le = a % 2 + b % 2 + c % 2 + d % 2 + e % 2;\nrobo.mo_cua(le * (5 - le));\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: số thùng n. Bảng 2: mỗi chuyến chở k thùng.\n\t// Sau cửa 1 là 5 bảng số.\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Số chuyến: `(n + k - 1) / k` (Go chia hai số nguyên ra phần nguyên). Thử với 40 thùng, mỗi chuyến 8 thùng: phải ra 5, không phải 6.",
+        "Đọc lần lượt 5 bảng sau cửa 1 (mỗi lần sang phải 1 ô). Cộng phần dư khi chia 2 (`x % 2`) của cả 5 số là ra số lượng số lẻ.",
+        "Gọi số lượng số lẻ là le, thì số lượng số chẵn là 5 − le. Số cặp khác tính chẵn lẻ là tích của hai số đó. Cửa 2 ở ngay bên phải bảng thứ năm."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\trobo.di_phai()\n\tk := robo.doc_bang().So()\n\trobo.mo_cua((n + k - 1) / k)\n\trobo.di_phai(2)\n\ta := robo.doc_bang().So()\n\trobo.di_phai()\n\tb := robo.doc_bang().So()\n\trobo.di_phai()\n\tc := robo.doc_bang().So()\n\trobo.di_phai()\n\td := robo.doc_bang().So()\n\trobo.di_phai()\n\te := robo.doc_bang().So()\n\tle := a%2 + b%2 + c%2 + d%2 + e%2\n\trobo.mo_cua(le * (5 - le))\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

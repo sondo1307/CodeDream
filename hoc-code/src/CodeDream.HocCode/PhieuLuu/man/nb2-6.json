@@ -1,0 +1,203 @@
+{
+  "id": "nb2-6",
+  "thuTu": 1046,
+  "ten": "Cửa chính phương",
+  "khaiNiem": "Số chính phương, lập phương, số thứ k",
+  "moTa": "Hai cửa toán học chặn đường Robo.\n\n**Cửa 1:** bảng ghi số **n**. Mã cửa là:\n\n- **6** nếu n vừa là số chính phương (bình phương một số nguyên, như 49 = 7 × 7) vừa là số lập phương (như 27 = 3 × 3 × 3);\n- **2** nếu n chỉ là số chính phương; **3** nếu chỉ là số lập phương; **0** nếu không phải cả hai.\n\n**Cửa 2:** hai bảng ghi **N** và **k**. Xếp các số 1, 2, …, N: các số **lẻ** đứng trước (tăng dần), rồi tới các số **chẵn** (tăng dần). Mã cửa là số đứng thứ **k**. Ví dụ N = 10: 1 3 5 7 9 2 4 6 8 10, số thứ 7 là 4.\n\n**Kiến thức:** căn bậc hai, làm tròn, đếm số lẻ từ 1 tới N, `if` lồng nhau.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if"
+  ],
+  "sao": {
+    "gon": 20
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "#RBD.BBD..C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 64,
+        "1,5": 10,
+        "1,6": 7
+      },
+      "maCua": {
+        "1,3": 6,
+        "1,7": 4
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "############",
+        "#RBD.BBD..C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 27,
+        "1,5": 9,
+        "1,6": 3
+      },
+      "maCua": {
+        "1,3": 3,
+        "1,7": 5
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "############",
+        "#RBD.BBD..C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 49,
+        "1,5": 15,
+        "1,6": 12
+      },
+      "maCua": {
+        "1,3": 2,
+        "1,7": 8
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "############",
+        "#RBD.BBD..C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 50,
+        "1,5": 7,
+        "1,6": 4
+      },
+      "maCua": {
+        "1,3": 0,
+        "1,7": 7
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "############",
+        "#RBD.BBD..C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 729,
+        "1,5": 20,
+        "1,6": 10
+      },
+      "maCua": {
+        "1,3": 6,
+        "1,7": 19
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "############",
+        "#RBD.BBD..C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 125,
+        "1,5": 11,
+        "1,6": 6
+      },
+      "maCua": {
+        "1,3": 3,
+        "1,7": 11
+      },
+      "buocToiDa": 11
+    }
+  ],
+  "codeMau": "# Số chính phương: lấy căn bậc hai, làm tròn thành số nguyên x, xem x * x có bằng n không.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Kiểm tra chính phương: làm tròn căn bậc hai của n thành số nguyên x, rồi so x × x với n. Lập phương cũng vậy với căn bậc ba (luỹ thừa 1/3) và x × x × x.",
+    "Từ 1 tới N có (N + 1) chia 2 (lấy phần nguyên) số lẻ. Nếu k không vượt quá số lượng số lẻ, số thứ k là số lẻ thứ k: 2 × k − 1.",
+    "Nếu k lớn hơn số lượng số lẻ thì số thứ k là số chẵn thứ (k − số lượng số lẻ). Đường đi: bảng n sát cửa 1; sau cửa 1 đi 3 ô tới bảng N, thêm 1 ô tới bảng k (sát cửa 2), cuối cùng đi 4 ô."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nchinh = round(n ** 0.5) ** 2 == n\nlap = round(n ** (1 / 3)) ** 3 == n\nif chinh and lap:\n    robo.mo_cua(6)\nelif chinh:\n    robo.mo_cua(2)\nelif lap:\n    robo.mo_cua(3)\nelse:\n    robo.mo_cua(0)\nrobo.di_phai(3)\nN = robo.doc_bang()\nrobo.di_phai()\nk = robo.doc_bang()\nle = (N + 1) // 2\nif k <= le:\n    robo.mo_cua(2 * k - 1)\nelse:\n    robo.mo_cua(2 * (k - le))\nrobo.di_phai(4)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    // Số chính phương: lấy căn bậc hai, làm tròn thành số nguyên x, xem x * x có bằng n không.\n    // sqrt (căn bậc hai), cbrt (căn bậc ba), round (làm tròn) cần #include <cmath>.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Kiểm tra chính phương: làm tròn căn bậc hai của n thành số nguyên x bằng `round(sqrt(n))`, rồi so x × x với n. Lập phương cũng vậy với căn bậc ba `cbrt(n)` và x × x × x. Có thể cất kết quả so sánh vào biến `bool`.",
+        "Từ 1 tới N có (N + 1) chia 2 (lấy phần nguyên) số lẻ. Nếu k không vượt quá số lượng số lẻ, số thứ k là số lẻ thứ k: 2 × k − 1.",
+        "Nếu k lớn hơn số lượng số lẻ thì số thứ k là số chẵn thứ (k − số lượng số lẻ). Đường đi: bảng n sát cửa 1; sau cửa 1 đi 3 ô tới bảng N, thêm 1 ô tới bảng k (sát cửa 2), cuối cùng đi 4 ô."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int x = round(sqrt(n));\n    int y = round(cbrt(n));\n    bool chinh = x * x == n;\n    bool lap = y * y * y == n;\n    if (chinh && lap) {\n        robo.mo_cua(6);\n    } else if (chinh) {\n        robo.mo_cua(2);\n    } else if (lap) {\n        robo.mo_cua(3);\n    } else {\n        robo.mo_cua(0);\n    }\n    robo.di_phai(3);\n    int N = robo.doc_bang();\n    robo.di_phai();\n    int k = robo.doc_bang();\n    int le = (N + 1) / 2;\n    if (k <= le) {\n        robo.mo_cua(2 * k - 1);\n    } else {\n        robo.mo_cua(2 * (k - le));\n    }\n    robo.di_phai(4);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <math.h>\n#include <stdbool.h>\n\nint main(void) {\n    // Số chính phương: lấy căn bậc hai, làm tròn thành số nguyên x, xem x * x có bằng n không.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Kiểm tra chính phương: làm tròn căn bậc hai của n (`round(sqrt(n))`) thành số nguyên x, rồi so x × x với n. Lập phương cũng vậy với căn bậc ba `cbrt(n)` và x × x × x. Có thể cất kết quả so sánh vào biến `bool`.",
+        "Từ 1 tới N có (N + 1) / 2 số lẻ. Nếu k không vượt quá số lượng số lẻ, số thứ k là số lẻ thứ k: 2 × k − 1.",
+        "Nếu k lớn hơn số lượng số lẻ thì số thứ k là số chẵn thứ (k − số lượng số lẻ). Đường đi: bảng n sát cửa 1; sau cửa 1 đi 3 ô tới bảng N, thêm 1 ô tới bảng k (sát cửa 2), cuối cùng đi 4 ô."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <stdio.h>\n#include <math.h>\n#include <stdbool.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    bool chinh = pow(round(sqrt(n)), 2) == n;\n    bool lap = pow(round(cbrt(n)), 3) == n;\n    if (chinh && lap) {\n        robo.mo_cua(6);\n    } else if (chinh) {\n        robo.mo_cua(2);\n    } else if (lap) {\n        robo.mo_cua(3);\n    } else {\n        robo.mo_cua(0);\n    }\n    robo.di_phai(3);\n    int N = robo.doc_bang();\n    robo.di_phai();\n    int k = robo.doc_bang();\n    int le = (N + 1) / 2;\n    if (k <= le) {\n        robo.mo_cua(2 * k - 1);\n    } else {\n        robo.mo_cua(2 * (k - le));\n    }\n    robo.di_phai(4);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Số chính phương: lấy căn bậc hai, làm tròn thành số nguyên x, xem x * x có bằng n không.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Kiểm tra chính phương: làm tròn căn bậc hai của n thành số nguyên x (`Math.round(Math.sqrt(n))`), rồi so x × x với n. Lập phương cũng vậy với căn bậc ba `Math.cbrt(n)` và x × x × x. Có thể cất kết quả so sánh vào biến `boolean`.",
+        "Từ 1 tới N có `(N + 1) / 2` số lẻ. Nếu k không vượt quá số lượng số lẻ, số thứ k là số lẻ thứ k: 2 × k − 1.",
+        "Nếu k lớn hơn số lượng số lẻ thì số thứ k là số chẵn thứ (k − số lượng số lẻ). Đường đi: bảng n sát cửa 1; sau cửa 1 đi 3 ô tới bảng N, thêm 1 ô tới bảng k (sát cửa 2), cuối cùng đi 4 ô."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        boolean chinh = Math.pow(Math.round(Math.sqrt(n)), 2) == n;\n        boolean lap = Math.pow(Math.round(Math.cbrt(n)), 3) == n;\n        if (chinh && lap) {\n            robo.mo_cua(6);\n        } else if (chinh) {\n            robo.mo_cua(2);\n        } else if (lap) {\n            robo.mo_cua(3);\n        } else {\n            robo.mo_cua(0);\n        }\n        robo.di_phai(3);\n        int N = robo.doc_bang();\n        robo.di_phai();\n        int k = robo.doc_bang();\n        int le = (N + 1) / 2;\n        if (k <= le) {\n            robo.mo_cua(2 * k - 1);\n        } else {\n            robo.mo_cua(2 * (k - le));\n        }\n        robo.di_phai(4);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Số chính phương: lấy căn bậc hai, làm tròn thành số nguyên x, xem x * x có bằng n không.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Kiểm tra chính phương: làm tròn căn bậc hai của n thành số nguyên x (`Math.round(Math.sqrt(n))`), rồi so x × x với n. Lập phương cũng vậy với căn bậc ba `Math.cbrt(n)` và x × x × x.",
+        "Từ 1 tới N có `Math.floor((N + 1) / 2)` số lẻ. Nếu k không vượt quá số lượng số lẻ, số thứ k là số lẻ thứ k: 2 × k − 1.",
+        "Nếu k lớn hơn số lượng số lẻ thì số thứ k là số chẵn thứ (k − số lượng số lẻ). Đường đi: bảng n sát cửa 1; sau cửa 1 đi 3 ô tới bảng N, thêm 1 ô tới bảng k (sát cửa 2), cuối cùng đi 4 ô."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nlet chinh = Math.round(Math.sqrt(n)) ** 2 == n;\nlet lap = Math.round(Math.cbrt(n)) ** 3 == n;\nif (chinh && lap) {\n  robo.mo_cua(6);\n} else if (chinh) {\n  robo.mo_cua(2);\n} else if (lap) {\n  robo.mo_cua(3);\n} else {\n  robo.mo_cua(0);\n}\nrobo.di_phai(3);\nlet N = robo.doc_bang();\nrobo.di_phai();\nlet k = robo.doc_bang();\nlet le = Math.floor((N + 1) / 2);\nif (k <= le) {\n  robo.mo_cua(2 * k - 1);\n} else {\n  robo.mo_cua(2 * (k - le));\n}\nrobo.di_phai(4);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Số chính phương: lấy căn bậc hai, làm tròn thành số nguyên x, xem x * x có bằng n không.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Kiểm tra chính phương: làm tròn căn bậc hai của n thành số nguyên x (`(int)Math.Round(Math.Sqrt(n))`), rồi so x × x với n. Lập phương cũng vậy với căn bậc ba `Math.Cbrt(n)` và x × x × x. (Cẩn thận: trong C#, `1 / 3` bằng 0 vì là chia số nguyên.)",
+        "Từ 1 tới N có `(N + 1) / 2` số lẻ. Nếu k không vượt quá số lượng số lẻ, số thứ k là số lẻ thứ k: 2 × k − 1.",
+        "Nếu k lớn hơn số lượng số lẻ thì số thứ k là số chẵn thứ (k − số lượng số lẻ). Đường đi: bảng n sát cửa 1; sau cửa 1 đi 3 ô tới bảng N, thêm 1 ô tới bảng k (sát cửa 2), cuối cùng đi 4 ô."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nint x = (int)Math.Round(Math.Sqrt(n));\nint y = (int)Math.Round(Math.Cbrt(n));\nbool chinh = x * x == n;\nbool lap = y * y * y == n;\nif (chinh && lap)\n{\n    robo.mo_cua(6);\n}\nelse if (chinh)\n{\n    robo.mo_cua(2);\n}\nelse if (lap)\n{\n    robo.mo_cua(3);\n}\nelse\n{\n    robo.mo_cua(0);\n}\nrobo.di_phai(3);\nint N = robo.doc_bang();\nrobo.di_phai();\nint k = robo.doc_bang();\nint le = (N + 1) / 2;\nif (k <= le)\n{\n    robo.mo_cua(2 * k - 1);\n}\nelse\n{\n    robo.mo_cua(2 * (k - le));\n}\nrobo.di_phai(4);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Số chính phương: lấy căn bậc hai, làm tròn thành số nguyên x, xem x*x có bằng n không.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Kiểm tra chính phương: làm tròn căn bậc hai của n thành số nguyên x (`int(math.Round(math.Sqrt(float64(n))))`, nhớ `import \"math\"`), rồi so x × x với n. Lập phương cũng vậy với căn bậc ba `math.Cbrt` và x × x × x.",
+        "Từ 1 tới N có `(N + 1) / 2` số lẻ (Go chia hai số nguyên ra phần nguyên). Nếu k không vượt quá số lượng số lẻ, số thứ k là số lẻ thứ k: 2 × k − 1.",
+        "Nếu k lớn hơn số lượng số lẻ thì số thứ k là số chẵn thứ (k − số lượng số lẻ). Đường đi: bảng n sát cửa 1; sau cửa 1 đi 3 ô tới bảng N, thêm 1 ô tới bảng k (sát cửa 2), cuối cùng đi 4 ô."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "package main\n\nimport \"math\"\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tx := int(math.Round(math.Sqrt(float64(n))))\n\ty := int(math.Round(math.Cbrt(float64(n))))\n\tchinh := x*x == n\n\tlap := y*y*y == n\n\tif chinh && lap {\n\t\trobo.mo_cua(6)\n\t} else if chinh {\n\t\trobo.mo_cua(2)\n\t} else if lap {\n\t\trobo.mo_cua(3)\n\t} else {\n\t\trobo.mo_cua(0)\n\t}\n\trobo.di_phai(3)\n\tN := robo.doc_bang().So()\n\trobo.di_phai()\n\tk := robo.doc_bang().So()\n\tle := (N + 1) / 2\n\tif k <= le {\n\t\trobo.mo_cua(2*k - 1)\n\t} else {\n\t\trobo.mo_cua(2 * (k - le))\n\t}\n\trobo.di_phai(4)\n}\n"
+    }
+  }
+}

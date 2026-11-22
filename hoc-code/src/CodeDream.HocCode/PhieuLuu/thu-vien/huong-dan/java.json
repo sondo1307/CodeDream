@@ -1,0 +1,32 @@
+{
+  "khung": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        {{CODE}}\n    }\n}\n",
+  "lenh": {
+    "di_len": "robo.di_len();",
+    "di_xuong": "robo.di_xuong();",
+    "di_trai": "robo.di_trai();",
+    "di_phai": "robo.di_phai(2);",
+    "nhat": "robo.nhat();",
+    "nhay": "robo.nhay(\"phai\");",
+    "co_tuong": "robo.co_tuong(\"phai\")",
+    "co_bay": "robo.co_bay(\"phai\")",
+    "thay_da_quy": "robo.thay_da_quy()",
+    "den_dich": "robo.den_dich()",
+    "doc_bang": "int x = robo.doc_bang();",
+    "mo_cua": "robo.mo_cua(ma);",
+    "to_mau": "robo.to_mau(\"do\");",
+    "mau_o": "String m = robo.mau_o();",
+    "nhac_hop": "robo.nhac_hop();",
+    "dat_hop": "robo.dat_hop();",
+    "xem_hop": "int h = robo.xem_hop();",
+    "so_hop": "int n = robo.so_hop();",
+    "dang_cam": "int c = robo.dang_cam();",
+    "doi": "robo.doi();",
+    "co_quai": "robo.co_quai(\"phai\")",
+    "gieo": "robo.gieo();",
+    "tuoi": "robo.tuoi();",
+    "thu_hoach": "robo.thu_hoach();",
+    "xem_dat": "int k = robo.xem_dat();"
+  },
+  "docBang": "`robo.doc_bang()` trả về giá trị trên bảng. Em cất vào biến **đúng kiểu** của bảng, Java tự hiểu theo kiểu của biến:\n\n| Bảng ghi | Cách đọc |\n|---|---|\n| số, ví dụ `17` | `int n = robo.doc_bang();` |\n| chuỗi, ví dụ `\"+\"` | `String p = robo.doc_bang();` |\n| mảng số, ví dụ `[2, 1]` | `int[] a = robo.doc_bang();` rồi dùng `a[0]`, `a.length` |\n| mảng 2 chiều, ví dụ `[[4, 7], [9, 2]]` | `int[][] m = robo.doc_bang();` rồi dùng `m[i][j]` |\n| mảng chuỗi, ví dụ `[\"len\", \"phai\"]` | `String[] ds = robo.doc_bang();` |\n\nĐọc sai kiểu (ví dụ bảng ghi chuỗi mà em cất vào `int`) thì Robo báo lỗi và chỉ kiểu đúng.\n\nCất vào biến trước rồi mới tính hay in ra: `int k = robo.doc_bang(); System.out.println(k * 2);`. Viết thẳng `System.out.println(robo.doc_bang());` thì Java báo lỗi.\n\nSo sánh chuỗi dùng `.equals`, không dùng `==`: `if (p.equals(\"+\")) { ... }`.\n\nMở cửa: đưa mã vào `robo.mo_cua(...)`. Mã là số, chuỗi hay mảng đều được:\n\n```java\nrobo.mo_cua(n / a);              // số\nrobo.mo_cua(s.toUpperCase());    // chuỗi\nrobo.mo_cua(new int[] {12, 3});  // mảng số\nrobo.mo_cua(m[x - 1][y - 1]);    // một số trong mảng 2 chiều\n```\n\nHai số `int` chia nhau bằng `/` thì Java bỏ phần dư (7 / 2 là 3).\n\nCác lệnh nhìn khác cũng trả về giá trị, cất vào biến đúng kiểu:\n\n- `String m = robo.mau_o();` màu ô đang đứng (`\"\"` nếu chưa tô), so sánh bằng `m.equals(\"do\")`.\n- `int h = robo.xem_hop();`, `int n = robo.so_hop();`, `int c = robo.dang_cam();`: số trên hộp trên cùng, số hộp trong chồng, số hộp đang cầm (`0` là không có).\n- `int k = robo.xem_dat();`: `-2` không phải đất, `-1` đất trống, `0` cây đã chín, còn lại là số lần phải tưới nữa.\n- `robo.co_quai(\"phai\")` là `boolean`, dùng thẳng trong `if` / `while` như `co_tuong`.",
+  "ghiChu": "Máy chủ tự thêm thư viện Robo, em không cần import gì cho Robo: cứ dùng `robo.` trong `main` hoặc trong hàm `static` em tự viết. Đừng xoá dòng `static Robo robo = new Robo();`. Mỗi lệnh kết thúc bằng dấu chấm phẩy `;`."
+}

@@ -1,0 +1,254 @@
+{
+  "id": "nb2-4",
+  "thuTu": 1044,
+  "ten": "Xe Khổng Lồ, xe Tí Hon",
+  "khaiNiem": "Tìm lớn nhất, nhỏ nhất",
+  "moTa": "Bốn chồng hộp xếp thành hàng, mỗi chồng **một hộp mang số**. Ngay sau chồng thứ tư là chỗ đỗ **Xe Khổng Lồ**, sau nữa là **Xe Tí Hon**.\n\n- Xe Khổng Lồ chở hộp có số **lớn nhất**, Xe Tí Hon chở hộp có số **nhỏ nhất**.\n- Đứng trên chồng hộp, `robo.xem_hop()` cho biết số trên hộp (không tốn bước). `robo.nhac_hop()` nhấc hộp lên, `robo.dat_hop()` đặt hộp xuống ô đang đứng. Tay nâng chỉ cầm được **một hộp**.\n\nMẹo hay: vừa đi vừa nhớ số lớn nhất, số nhỏ nhất **tới lúc này** và **chồng thứ mấy** có nó. Đi hết bốn chồng rồi mới quay lại mang hộp.\n\n**Kiến thức:** nhiều câu `if` nối tiếp, cập nhật biến.",
+  "mucTieu": {
+    "xepHop": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop",
+    "xem_hop"
+  ],
+  "cuPhap": [
+    "if"
+  ],
+  "sao": {
+    "gon": 38
+  },
+  "banDo": [
+    {
+      "o": [
+        "#########",
+        "#R......#",
+        "#########"
+      ],
+      "hop": {
+        "1,2": [
+          7
+        ],
+        "1,3": [
+          3
+        ],
+        "1,4": [
+          12
+        ],
+        "1,5": [
+          5
+        ]
+      },
+      "dichHop": {
+        "1,6": [
+          12
+        ],
+        "1,7": [
+          3
+        ]
+      },
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "#########",
+        "#R......#",
+        "#########"
+      ],
+      "hop": {
+        "1,2": [
+          9
+        ],
+        "1,3": [
+          14
+        ],
+        "1,4": [
+          2
+        ],
+        "1,5": [
+          6
+        ]
+      },
+      "dichHop": {
+        "1,6": [
+          14
+        ],
+        "1,7": [
+          2
+        ]
+      },
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "#########",
+        "#R......#",
+        "#########"
+      ],
+      "hop": {
+        "1,2": [
+          4
+        ],
+        "1,3": [
+          11
+        ],
+        "1,4": [
+          8
+        ],
+        "1,5": [
+          1
+        ]
+      },
+      "dichHop": {
+        "1,6": [
+          11
+        ],
+        "1,7": [
+          1
+        ]
+      },
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "#########",
+        "#R......#",
+        "#########"
+      ],
+      "hop": {
+        "1,2": [
+          13
+        ],
+        "1,3": [
+          6
+        ],
+        "1,4": [
+          10
+        ],
+        "1,5": [
+          15
+        ]
+      },
+      "dichHop": {
+        "1,6": [
+          15
+        ],
+        "1,7": [
+          6
+        ]
+      },
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "#########",
+        "#R......#",
+        "#########"
+      ],
+      "hop": {
+        "1,2": [
+          2
+        ],
+        "1,3": [
+          5
+        ],
+        "1,4": [
+          3
+        ],
+        "1,5": [
+          9
+        ]
+      },
+      "dichHop": {
+        "1,6": [
+          9
+        ],
+        "1,7": [
+          2
+        ]
+      },
+      "buocToiDa": 20
+    }
+  ],
+  "codeMau": "# Hộp đầu tiên: số lớn nhất và nhỏ nhất lúc này đều là nó, ở chồng thứ 1.\nrobo.di_phai()\nlon = robo.xem_hop()\n",
+  "goiY": [
+    "Ngoài số lớn nhất, nhỏ nhất, hãy nhớ thêm **vị trí**: chồng thứ mấy. Mỗi lần thay số lớn nhất thì thay luôn vị trí.",
+    "Đứng ở chồng thứ i, gặp x lớn hơn số lớn nhất thì số lớn nhất = x và vị trí lớn nhất = i. Số nhỏ nhất làm tương tự bằng một câu `if` riêng.",
+    "Xe Khổng Lồ đỗ ở vị trí 5, Xe Tí Hon ở vị trí 6. Từ vị trí 5 tới chồng thứ i là đi sang trái 5 − i ô."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nlon = robo.xem_hop()\nnho = lon\nvt_lon = 1\nvt_nho = 1\nrobo.di_phai()\nx = robo.xem_hop()\nif x > lon:\n    lon = x\n    vt_lon = 2\nif x < nho:\n    nho = x\n    vt_nho = 2\nrobo.di_phai()\nx = robo.xem_hop()\nif x > lon:\n    lon = x\n    vt_lon = 3\nif x < nho:\n    nho = x\n    vt_nho = 3\nrobo.di_phai()\nx = robo.xem_hop()\nif x > lon:\n    lon = x\n    vt_lon = 4\nif x < nho:\n    nho = x\n    vt_nho = 4\nrobo.di_phai()\nrobo.di_trai(5 - vt_lon)\nrobo.nhac_hop()\nrobo.di_phai(5 - vt_lon)\nrobo.dat_hop()\nrobo.di_trai(5 - vt_nho)\nrobo.nhac_hop()\nrobo.di_phai(6 - vt_nho)\nrobo.dat_hop()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Hộp đầu tiên: số lớn nhất và nhỏ nhất lúc này đều là nó, ở chồng thứ 1.\n    robo.di_phai();\n    int lon = robo.xem_hop();\n    return 0;\n}\n",
+      "goiY": [
+        "Ngoài số lớn nhất, nhỏ nhất, hãy nhớ thêm **vị trí**: chồng thứ mấy. Mỗi lần thay số lớn nhất thì thay luôn vị trí.",
+        "Đứng ở chồng thứ i, gặp x lớn hơn số lớn nhất thì số lớn nhất = x và vị trí lớn nhất = i. Số nhỏ nhất làm tương tự bằng một câu `if` riêng.",
+        "Xe Khổng Lồ đỗ ở vị trí 5, Xe Tí Hon ở vị trí 6. Từ vị trí 5 tới chồng thứ i là đi sang trái 5 − i ô."
+      ],
+      "gon": 38,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int lon = robo.xem_hop();\n    int nho = lon;\n    int vt_lon = 1;\n    int vt_nho = 1;\n    robo.di_phai();\n    int x = robo.xem_hop();\n    if (x > lon) {\n        lon = x;\n        vt_lon = 2;\n    }\n    if (x < nho) {\n        nho = x;\n        vt_nho = 2;\n    }\n    robo.di_phai();\n    x = robo.xem_hop();\n    if (x > lon) {\n        lon = x;\n        vt_lon = 3;\n    }\n    if (x < nho) {\n        nho = x;\n        vt_nho = 3;\n    }\n    robo.di_phai();\n    x = robo.xem_hop();\n    if (x > lon) {\n        lon = x;\n        vt_lon = 4;\n    }\n    if (x < nho) {\n        nho = x;\n        vt_nho = 4;\n    }\n    robo.di_phai();\n    robo.di_trai(5 - vt_lon);\n    robo.nhac_hop();\n    robo.di_phai(5 - vt_lon);\n    robo.dat_hop();\n    robo.di_trai(5 - vt_nho);\n    robo.nhac_hop();\n    robo.di_phai(6 - vt_nho);\n    robo.dat_hop();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Hộp đầu tiên: số lớn nhất và nhỏ nhất lúc này đều là nó, ở chồng thứ 1.\n    robo.di_phai();\n    int lon = robo.xem_hop();\n    return 0;\n}\n",
+      "goiY": [
+        "Ngoài số lớn nhất, nhỏ nhất, hãy nhớ thêm **vị trí**: chồng thứ mấy. Mỗi lần thay số lớn nhất thì thay luôn vị trí.",
+        "Đứng ở chồng thứ i, gặp `x` lớn hơn số lớn nhất thì số lớn nhất = `x` và vị trí lớn nhất = i. Số nhỏ nhất làm tương tự bằng một câu `if` riêng.",
+        "Xe Khổng Lồ đỗ ở vị trí 5, Xe Tí Hon ở vị trí 6. Từ vị trí 5 tới chồng thứ i là đi sang trái 5 − i ô."
+      ],
+      "gon": 38,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int lon = robo.xem_hop();\n    int nho = lon;\n    int vt_lon = 1;\n    int vt_nho = 1;\n    robo.di_phai();\n    int x = robo.xem_hop();\n    if (x > lon) {\n        lon = x;\n        vt_lon = 2;\n    }\n    if (x < nho) {\n        nho = x;\n        vt_nho = 2;\n    }\n    robo.di_phai();\n    x = robo.xem_hop();\n    if (x > lon) {\n        lon = x;\n        vt_lon = 3;\n    }\n    if (x < nho) {\n        nho = x;\n        vt_nho = 3;\n    }\n    robo.di_phai();\n    x = robo.xem_hop();\n    if (x > lon) {\n        lon = x;\n        vt_lon = 4;\n    }\n    if (x < nho) {\n        nho = x;\n        vt_nho = 4;\n    }\n    robo.di_phai();\n    robo.di_trai(5 - vt_lon);\n    robo.nhac_hop();\n    robo.di_phai(5 - vt_lon);\n    robo.dat_hop();\n    robo.di_trai(5 - vt_nho);\n    robo.nhac_hop();\n    robo.di_phai(6 - vt_nho);\n    robo.dat_hop();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Hộp đầu tiên: số lớn nhất và nhỏ nhất lúc này đều là nó, ở chồng thứ 1.\n        robo.di_phai();\n        int lon = robo.xem_hop();\n    }\n}\n",
+      "goiY": [
+        "Ngoài số lớn nhất, nhỏ nhất, hãy nhớ thêm **vị trí**: chồng thứ mấy. Mỗi lần thay số lớn nhất thì thay luôn vị trí.",
+        "Đứng ở chồng thứ i, gặp x lớn hơn số lớn nhất thì số lớn nhất = x và vị trí lớn nhất = i. Số nhỏ nhất làm tương tự bằng một câu `if` riêng.",
+        "Xe Khổng Lồ đỗ ở vị trí 5, Xe Tí Hon ở vị trí 6. Từ vị trí 5 tới chồng thứ i là đi sang trái 5 − i ô."
+      ],
+      "gon": 38,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int lon = robo.xem_hop();\n        int nho = lon;\n        int vt_lon = 1;\n        int vt_nho = 1;\n        robo.di_phai();\n        int x = robo.xem_hop();\n        if (x > lon) {\n            lon = x;\n            vt_lon = 2;\n        }\n        if (x < nho) {\n            nho = x;\n            vt_nho = 2;\n        }\n        robo.di_phai();\n        x = robo.xem_hop();\n        if (x > lon) {\n            lon = x;\n            vt_lon = 3;\n        }\n        if (x < nho) {\n            nho = x;\n            vt_nho = 3;\n        }\n        robo.di_phai();\n        x = robo.xem_hop();\n        if (x > lon) {\n            lon = x;\n            vt_lon = 4;\n        }\n        if (x < nho) {\n            nho = x;\n            vt_nho = 4;\n        }\n        robo.di_phai();\n        robo.di_trai(5 - vt_lon);\n        robo.nhac_hop();\n        robo.di_phai(5 - vt_lon);\n        robo.dat_hop();\n        robo.di_trai(5 - vt_nho);\n        robo.nhac_hop();\n        robo.di_phai(6 - vt_nho);\n        robo.dat_hop();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Hộp đầu tiên: số lớn nhất và nhỏ nhất lúc này đều là nó, ở chồng thứ 1.\nrobo.di_phai();\nlet lon = robo.xem_hop();\n",
+      "goiY": [
+        "Ngoài số lớn nhất, nhỏ nhất, hãy nhớ thêm **vị trí**: chồng thứ mấy. Mỗi lần thay số lớn nhất thì thay luôn vị trí.",
+        "Đứng ở chồng thứ i, gặp x lớn hơn số lớn nhất thì số lớn nhất = x và vị trí lớn nhất = i. Số nhỏ nhất làm tương tự bằng một câu `if` riêng.",
+        "Xe Khổng Lồ đỗ ở vị trí 5, Xe Tí Hon ở vị trí 6. Từ vị trí 5 tới chồng thứ i là đi sang trái 5 − i ô."
+      ],
+      "gon": 38,
+      "loiGiaiMau": "robo.di_phai();\nlet lon = robo.xem_hop();\nlet nho = lon;\nlet vt_lon = 1;\nlet vt_nho = 1;\nrobo.di_phai();\nlet x = robo.xem_hop();\nif (x > lon) {\n  lon = x;\n  vt_lon = 2;\n}\nif (x < nho) {\n  nho = x;\n  vt_nho = 2;\n}\nrobo.di_phai();\nx = robo.xem_hop();\nif (x > lon) {\n  lon = x;\n  vt_lon = 3;\n}\nif (x < nho) {\n  nho = x;\n  vt_nho = 3;\n}\nrobo.di_phai();\nx = robo.xem_hop();\nif (x > lon) {\n  lon = x;\n  vt_lon = 4;\n}\nif (x < nho) {\n  nho = x;\n  vt_nho = 4;\n}\nrobo.di_phai();\nrobo.di_trai(5 - vt_lon);\nrobo.nhac_hop();\nrobo.di_phai(5 - vt_lon);\nrobo.dat_hop();\nrobo.di_trai(5 - vt_nho);\nrobo.nhac_hop();\nrobo.di_phai(6 - vt_nho);\nrobo.dat_hop();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Hộp đầu tiên: số lớn nhất và nhỏ nhất lúc này đều là nó, ở chồng thứ 1.\nrobo.di_phai();\nint lon = robo.xem_hop();\n",
+      "goiY": [
+        "Ngoài số lớn nhất, nhỏ nhất, hãy nhớ thêm **vị trí**: chồng thứ mấy. Mỗi lần thay số lớn nhất thì thay luôn vị trí.",
+        "Đứng ở chồng thứ i, gặp x lớn hơn số lớn nhất thì số lớn nhất = x và vị trí lớn nhất = i. Số nhỏ nhất làm tương tự bằng một câu `if` riêng.",
+        "Xe Khổng Lồ đỗ ở vị trí 5, Xe Tí Hon ở vị trí 6. Từ vị trí 5 tới chồng thứ i là đi sang trái 5 − i ô."
+      ],
+      "gon": 38,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint lon = robo.xem_hop();\nint nho = lon;\nint vt_lon = 1;\nint vt_nho = 1;\nrobo.di_phai();\nint x = robo.xem_hop();\nif (x > lon)\n{\n    lon = x;\n    vt_lon = 2;\n}\nif (x < nho)\n{\n    nho = x;\n    vt_nho = 2;\n}\nrobo.di_phai();\nx = robo.xem_hop();\nif (x > lon)\n{\n    lon = x;\n    vt_lon = 3;\n}\nif (x < nho)\n{\n    nho = x;\n    vt_nho = 3;\n}\nrobo.di_phai();\nx = robo.xem_hop();\nif (x > lon)\n{\n    lon = x;\n    vt_lon = 4;\n}\nif (x < nho)\n{\n    nho = x;\n    vt_nho = 4;\n}\nrobo.di_phai();\nrobo.di_trai(5 - vt_lon);\nrobo.nhac_hop();\nrobo.di_phai(5 - vt_lon);\nrobo.dat_hop();\nrobo.di_trai(5 - vt_nho);\nrobo.nhac_hop();\nrobo.di_phai(6 - vt_nho);\nrobo.dat_hop();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Hộp đầu tiên: số lớn nhất và nhỏ nhất lúc này đều là nó, ở chồng thứ 1.\n\trobo.di_phai()\n\tlon := robo.xem_hop()\n\t_ = lon // Go báo lỗi nếu biến chưa dùng: dùng lon rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Ngoài số lớn nhất, nhỏ nhất, hãy nhớ thêm **vị trí**: chồng thứ mấy. Mỗi lần thay số lớn nhất thì thay luôn vị trí.",
+        "Đứng ở chồng thứ i, gặp x lớn hơn số lớn nhất thì số lớn nhất = x và vị trí lớn nhất = i. Số nhỏ nhất làm tương tự bằng một câu `if` riêng. Trong Go, tạo biến lần đầu bằng `:=`, gán lại bằng `=`.",
+        "Xe Khổng Lồ đỗ ở vị trí 5, Xe Tí Hon ở vị trí 6. Từ vị trí 5 tới chồng thứ i là đi sang trái 5 − i ô."
+      ],
+      "gon": 38,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tlon := robo.xem_hop()\n\tnho := lon\n\tvt_lon := 1\n\tvt_nho := 1\n\trobo.di_phai()\n\tx := robo.xem_hop()\n\tif x > lon {\n\t\tlon = x\n\t\tvt_lon = 2\n\t}\n\tif x < nho {\n\t\tnho = x\n\t\tvt_nho = 2\n\t}\n\trobo.di_phai()\n\tx = robo.xem_hop()\n\tif x > lon {\n\t\tlon = x\n\t\tvt_lon = 3\n\t}\n\tif x < nho {\n\t\tnho = x\n\t\tvt_nho = 3\n\t}\n\trobo.di_phai()\n\tx = robo.xem_hop()\n\tif x > lon {\n\t\tlon = x\n\t\tvt_lon = 4\n\t}\n\tif x < nho {\n\t\tnho = x\n\t\tvt_nho = 4\n\t}\n\trobo.di_phai()\n\trobo.di_trai(5 - vt_lon)\n\trobo.nhac_hop()\n\trobo.di_phai(5 - vt_lon)\n\trobo.dat_hop()\n\trobo.di_trai(5 - vt_nho)\n\trobo.nhac_hop()\n\trobo.di_phai(6 - vt_nho)\n\trobo.dat_hop()\n}\n"
+    }
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "id": "bs6-2",
+  "thuTu": 2122,
+  "ten": "Hành lang giếng quái",
+  "khaiNiem": "Số lớn chia lấy dư",
+  "moTa": "Hành lang dưới lòng đất có mấy cái **giếng dọc**, mỗi giếng một **con quái** tuần tra lên xuống không nghỉ. Ô dưới cùng của giếng là **ngã tư** nằm ngay trên hành lang của Robo.\n\nTrước mỗi giếng có hai bảng: bảng thứ nhất ghi **N** = số bước con quái **đã đi** trước khi Robo xuất phát (một số rất lớn, dạng **chuỗi**), bảng thứ hai ghi **L** = số ô của giếng (tính cả ngã tư). Sau bảng thứ hai là ngã tư, rồi một ô nữa (ở giếng cuối là cờ).\n\nQuái bắt đầu ở ô trên cùng, đi xuống tới ngã tư rồi quay lên, cứ thế: một vòng mất **p = 2 × (L − 1)** bước. Quái đã đi tổng cộng s bước thì nó **đứng ở ngã tư khi s chia p dư L − 1**.\n\nMỗi bước của Robo (đi 1 ô, chờ…) thì quái cũng đi 1 ô. Robo bước vào ngã tư lúc quái đang ở đó, hay vừa bước vào thì quái đi tới: **bị bắt**! Robo không nhìn thấy quái, nên phải **tính**: đứng ở bảng thứ hai, chờ bằng `robo.doi()` (Đồng hồ cát, tốn 1 bước) tới khi bước vào ngã tư là an toàn.\n\nN có tới 44 chữ số, không cất vừa biến số nguyên thường của nhiều ngôn ngữ (C++, C, Java, C#, Go…). Chia lấy dư thì không cần cả số: đi từng chữ số từ trái sang phải, du = (du × 10 + chữ số) chia lấy dư cho p.\n\n**Kiến thức:** số lớn chia lấy dư cho số nhỏ (như bài *Kiểm tra chính phương*, *Đổi hệ cơ số với số lớn*).",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "doi"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 14
+  },
+  "banDo": [
+    {
+      "o": [
+        "###############",
+        "############.##",
+        "####.#######.##",
+        "####.###.###.##",
+        "####.###.###.##",
+        "#RBB..BB..BB.C#",
+        "###############"
+      ],
+      "bang": {
+        "5,2": "50837223010261285982169472663820154788092153",
+        "5,3": 4,
+        "5,6": "36302429558570537340321244677936310589164299",
+        "5,7": 3,
+        "5,10": "82785495296834037031750250099878035442664903",
+        "5,11": 5
+      },
+      "quai": [
+        {
+          "o": [
+            3,
+            4
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            4,
+            8
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            2,
+            12
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "###############",
+        "####.##########",
+        "####.###.######",
+        "####.###.###.##",
+        "####.###.###.##",
+        "#RBB..BB..BB.C#",
+        "###############"
+      ],
+      "bang": {
+        "5,2": "22910040458958731474169177799290606989289642",
+        "5,3": 5,
+        "5,6": "50736787150979737570068654827111505364265677",
+        "5,7": 4,
+        "5,10": "40524971532734408214813876971340993823710601",
+        "5,11": 3
+      },
+      "quai": [
+        {
+          "o": [
+            3,
+            4
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            3,
+            8
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            4,
+            12
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "###################",
+        "########.##########",
+        "########.###.######",
+        "####.###.###.###.##",
+        "####.###.###.###.##",
+        "#RBB..BB..BB..BB.C#",
+        "###################"
+      ],
+      "bang": {
+        "5,2": "57246503557108755226781693667209936249448467",
+        "5,3": 3,
+        "5,6": "14774571006052462466912267804811680375353044",
+        "5,7": 5,
+        "5,10": "33746752698056273535728183882563723652827586",
+        "5,11": 4,
+        "5,14": "13439432828303781876742505906283506562303411",
+        "5,15": 3
+      },
+      "quai": [
+        {
+          "o": [
+            4,
+            4
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            5,
+            8
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            4,
+            12
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            4,
+            16
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 22
+    },
+    {
+      "o": [
+        "###################",
+        "####.##############",
+        "####.###.#######.##",
+        "####.###.###.###.##",
+        "####.###.###.###.##",
+        "#RBB..BB..BB..BB.C#",
+        "###################"
+      ],
+      "bang": {
+        "5,2": "60630758453738614824353891037224310770959922",
+        "5,3": 5,
+        "5,6": "70453874098712761482308665474005499599632617",
+        "5,7": 4,
+        "5,10": "2719154340952564245469474379105039904315781",
+        "5,11": 3,
+        "5,14": "45605220803779925388540848685232926161032989",
+        "5,15": 4
+      },
+      "quai": [
+        {
+          "o": [
+            3,
+            4
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            3,
+            8
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            4,
+            12
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            5,
+            16
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 21
+    }
+  ],
+  "codeMau": "# Trước mỗi giếng: bảng N (chuỗi, số bước quái đã đi), bảng L (số ô của giếng).\n# Quái ở ngã tư khi (số bước quái đã đi) chia 2 * (L - 1) dư L - 1.\nwhile not robo.den_dich():\n    robo.di_phai()\n    n = robo.doc_bang()\n    robo.di_phai()\n    L = robo.doc_bang()\n    robo.di_phai(2)\n",
+  "goiY": [
+    "Dùng biến t đếm số bước Robo đã làm (mỗi ô đi, mỗi lần chờ cộng 1). Quái của giếng đã đi tổng cộng N + t bước.",
+    "Tính m = N chia p lấy dư một lần (p = 2 × (L − 1)), làm từng chữ số như bài số lớn. Khi đó quái ở ngã tư lúc (m + t) chia p dư L − 1.",
+    "Đứng ở bảng thứ hai, bước tới ngã tư chỉ an toàn khi quái không ở ngã tư bây giờ (m + t) và cả sau bước đó (m + t + 1). Chừng nào chưa an toàn thì `robo.doi()` và tăng t."
+  ],
+  "loiGiaiMau": "t = 0\nwhile not robo.den_dich():\n    robo.di_phai()\n    n = robo.doc_bang()\n    robo.di_phai()\n    L = robo.doc_bang()\n    t += 2\n    p = 2 * (L - 1)\n    m = int(n) % p\n    while (m + t) % p == L - 1 or (m + t + 1) % p == L - 1:\n        robo.doi()\n        t += 1\n    robo.di_phai(2)\n    t += 2\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Trước mỗi giếng: bảng N (chuỗi, số bước quái đã đi), bảng L (số ô của giếng).\n    // Quái ở ngã tư khi (số bước quái đã đi) chia 2 * (L - 1) dư L - 1.\n    while (!robo.den_dich()) {\n        robo.di_phai();\n        string n = robo.doc_bang();\n        robo.di_phai();\n        int L = robo.doc_bang();\n        robo.di_phai(2);\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Dùng biến t đếm số bước Robo đã làm (mỗi ô đi, mỗi lần chờ cộng 1). Quái của giếng đã đi tổng cộng N + t bước.",
+        "Tính m = N chia p lấy dư một lần (p = 2 × (L − 1)), làm từng chữ số như bài số lớn: `m = (m * 10 + (c - '0')) % p;`. Khi đó quái ở ngã tư lúc (m + t) chia p dư L − 1.",
+        "Đứng ở bảng thứ hai, bước tới ngã tư chỉ an toàn khi quái không ở ngã tư bây giờ (m + t) và cả sau bước đó (m + t + 1). Chừng nào chưa an toàn thì `robo.doi();` và tăng t."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int t = 0;\n    while (!robo.den_dich()) {\n        robo.di_phai();\n        string n = robo.doc_bang();\n        robo.di_phai();\n        int L = robo.doc_bang();\n        t += 2;\n        int p = 2 * (L - 1);\n        int m = 0;\n        for (char c : n) {\n            m = (m * 10 + (c - '0')) % p;\n        }\n        while ((m + t) % p == L - 1 || (m + t + 1) % p == L - 1) {\n            robo.doi();\n            t++;\n        }\n        robo.di_phai(2);\n        t += 2;\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Trước mỗi giếng: bảng N (chuỗi, số bước quái đã đi), bảng L (số ô của giếng).\n    // Quái ở ngã tư khi (số bước quái đã đi) chia 2 * (L - 1) dư L - 1.\n    while (!robo.den_dich()) {\n        robo.di_phai();\n        char *n = robo.doc_chu();\n        robo.di_phai();\n        int L = robo.doc_bang();\n        robo.di_phai(2);\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Dùng biến t đếm số bước Robo đã làm (mỗi ô đi, mỗi lần chờ cộng 1). Quái của giếng đã đi tổng cộng N + t bước.",
+        "Tính m = N chia p lấy dư một lần (p = 2 × (L − 1)), làm từng chữ số `n[i] - '0'` như bài số lớn: `m = (m * 10 + chữ số) % p`. Khi đó quái ở ngã tư lúc (m + t) chia p dư L − 1.",
+        "Đứng ở bảng thứ hai, bước tới ngã tư chỉ an toàn khi quái không ở ngã tư bây giờ (m + t) và cả sau bước đó (m + t + 1). Chừng nào chưa an toàn thì `robo.doi();` và tăng t."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    int t = 0;\n    while (!robo.den_dich()) {\n        robo.di_phai();\n        char *n = robo.doc_chu();\n        robo.di_phai();\n        int L = robo.doc_bang();\n        t += 2;\n        int p = 2 * (L - 1);\n        int m = 0;\n        for (int i = 0; i < strlen(n); i++) {\n            m = (m * 10 + n[i] - '0') % p;\n        }\n        while ((m + t) % p == L - 1 || (m + t + 1) % p == L - 1) {\n            robo.doi();\n            t++;\n        }\n        robo.di_phai(2);\n        t += 2;\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.math.BigInteger;\nimport java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Trước mỗi giếng: bảng N (chuỗi, số bước quái đã đi), bảng L (số ô của giếng).\n        // Quái ở ngã tư khi (số bước quái đã đi) chia 2 * (L - 1) dư L - 1.\n        while (!robo.den_dich()) {\n            robo.di_phai();\n            String n = robo.doc_bang();\n            robo.di_phai();\n            int L = robo.doc_bang();\n            robo.di_phai(2);\n        }\n    }\n}\n",
+      "goiY": [
+        "Dùng biến t đếm số bước Robo đã làm (mỗi ô đi, mỗi lần chờ cộng 1). Quái của giếng đã đi tổng cộng N + t bước.",
+        "Tính m = N chia p lấy dư một lần (p = 2 × (L − 1)), làm từng chữ số như bài số lớn (`n.charAt(i) - '0'` là chữ số thứ i), hoặc dùng `BigInteger` (đã có dòng import): `new BigInteger(n).mod(BigInteger.valueOf(p)).intValue()`. Khi đó quái ở ngã tư lúc (m + t) chia p dư L − 1.",
+        "Đứng ở bảng thứ hai, bước tới ngã tư chỉ an toàn khi quái không ở ngã tư bây giờ (m + t) và cả sau bước đó (m + t + 1). Chừng nào chưa an toàn thì `robo.doi();` và tăng t."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "import java.math.BigInteger;\nimport java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        int t = 0;\n        while (!robo.den_dich()) {\n            robo.di_phai();\n            String n = robo.doc_bang();\n            robo.di_phai();\n            int L = robo.doc_bang();\n            t += 2;\n            int p = 2 * (L - 1);\n            int m = new BigInteger(n).mod(BigInteger.valueOf(p)).intValue();\n            while ((m + t) % p == L - 1 || (m + t + 1) % p == L - 1) {\n                robo.doi();\n                t += 1;\n            }\n            robo.di_phai(2);\n            t += 2;\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Trước mỗi giếng: bảng N (chuỗi, số bước quái đã đi), bảng L (số ô của giếng).\n// Quái ở ngã tư khi (số bước quái đã đi) chia 2 * (L - 1) dư L - 1.\nwhile (!robo.den_dich()) {\n  robo.di_phai();\n  let n = robo.doc_bang();\n  robo.di_phai();\n  let L = robo.doc_bang();\n  robo.di_phai(2);\n}\n",
+      "moTa": "Hành lang dưới lòng đất có mấy cái **giếng dọc**, mỗi giếng một **con quái** tuần tra lên xuống không nghỉ. Ô dưới cùng của giếng là **ngã tư** nằm ngay trên hành lang của Robo.\n\nTrước mỗi giếng có hai bảng: bảng thứ nhất ghi **N** = số bước con quái **đã đi** trước khi Robo xuất phát (một số rất lớn, dạng **chuỗi**), bảng thứ hai ghi **L** = số ô của giếng (tính cả ngã tư). Sau bảng thứ hai là ngã tư, rồi một ô nữa (ở giếng cuối là cờ).\n\nQuái bắt đầu ở ô trên cùng, đi xuống tới ngã tư rồi quay lên, cứ thế: một vòng mất **p = 2 × (L − 1)** bước. Quái đã đi tổng cộng s bước thì nó **đứng ở ngã tư khi s chia p dư L − 1**.\n\nMỗi bước của Robo (đi 1 ô, chờ…) thì quái cũng đi 1 ô. Robo bước vào ngã tư lúc quái đang ở đó, hay vừa bước vào thì quái đi tới: **bị bắt**! Robo không nhìn thấy quái, nên phải **tính**: đứng ở bảng thứ hai, chờ bằng `robo.doi()` (Đồng hồ cát, tốn 1 bước) tới khi bước vào ngã tư là an toàn.\n\nN có tới 44 chữ số, số thường (`Number`) của JavaScript không giữ đúng được: dùng **`BigInt`** (`BigInt(n) % BigInt(p)`), hoặc chia lấy dư không cần cả số: đi từng chữ số từ trái sang phải, du = (du × 10 + chữ số) chia lấy dư cho p.\n\n**Kiến thức:** số lớn chia lấy dư cho số nhỏ (như bài *Kiểm tra chính phương*, *Đổi hệ cơ số với số lớn*).",
+      "goiY": [
+        "Dùng biến t đếm số bước Robo đã làm (mỗi ô đi, mỗi lần chờ cộng 1). Quái của giếng đã đi tổng cộng N + t bước.",
+        "Tính m = N chia p lấy dư một lần (p = 2 × (L − 1)): dùng `BigInt(n) % BigInt(p)` rồi đổi lại bằng `Number(...)`, hoặc làm từng chữ số như bài số lớn. Khi đó quái ở ngã tư lúc (m + t) chia p dư L − 1.",
+        "Đứng ở bảng thứ hai, bước tới ngã tư chỉ an toàn khi quái không ở ngã tư bây giờ (m + t) và cả sau bước đó (m + t + 1). Chừng nào chưa an toàn thì `robo.doi();` và tăng t."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "let t = 0;\nwhile (!robo.den_dich()) {\n  robo.di_phai();\n  let n = robo.doc_bang();\n  robo.di_phai();\n  let L = robo.doc_bang();\n  t += 2;\n  let p = 2 * (L - 1);\n  let m = Number(BigInt(n) % BigInt(p));\n  while ((m + t) % p == L - 1 || (m + t + 1) % p == L - 1) {\n    robo.doi();\n    t++;\n  }\n  robo.di_phai(2);\n  t += 2;\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Trước mỗi giếng: bảng N (chuỗi, số bước quái đã đi), bảng L (số ô của giếng).\n// Quái ở ngã tư khi (số bước quái đã đi) chia 2 * (L - 1) dư L - 1.\nwhile (!robo.den_dich())\n{\n    robo.di_phai();\n    string n = robo.doc_bang();\n    robo.di_phai();\n    int L = robo.doc_bang();\n    robo.di_phai(2);\n}\n",
+      "goiY": [
+        "Dùng biến t đếm số bước Robo đã làm (mỗi ô đi, mỗi lần chờ cộng 1). Quái của giếng đã đi tổng cộng N + t bước.",
+        "Tính m = N chia p lấy dư một lần (p = 2 × (L − 1)), làm từng chữ số như bài số lớn (hoặc dùng `System.Numerics.BigInteger.Parse(n) % p`). Khi đó quái ở ngã tư lúc (m + t) chia p dư L − 1.",
+        "Đứng ở bảng thứ hai, bước tới ngã tư chỉ an toàn khi quái không ở ngã tư bây giờ (m + t) và cả sau bước đó (m + t + 1). Chừng nào chưa an toàn thì `robo.doi();` và tăng t."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "var robo = new Robo();\n\nint t = 0;\nwhile (!robo.den_dich())\n{\n    robo.di_phai();\n    string n = robo.doc_bang();\n    robo.di_phai();\n    int L = robo.doc_bang();\n    t += 2;\n    int p = 2 * (L - 1);\n    int m = (int)(System.Numerics.BigInteger.Parse(n) % p);\n    while ((m + t) % p == L - 1 || (m + t + 1) % p == L - 1)\n    {\n        robo.doi();\n        t += 1;\n    }\n    robo.di_phai(2);\n    t += 2;\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Trước mỗi giếng: bảng N (chuỗi, số bước quái đã đi), bảng L (số ô của giếng).\n\t// Quái ở ngã tư khi (số bước quái đã đi) chia 2 * (L - 1) dư L - 1.\n\tfor !robo.den_dich() {\n\t\trobo.di_phai()\n\t\tn := robo.doc_bang().Chu()\n\t\trobo.di_phai()\n\t\tL := robo.doc_bang().So()\n\t\t_, _ = n, L // Go báo lỗi nếu biến chưa dùng: dùng rồi thì xoá dòng này.\n\t\trobo.di_phai(2)\n\t}\n}\n",
+      "goiY": [
+        "Dùng biến t đếm số bước Robo đã làm (mỗi ô đi, mỗi lần chờ cộng 1). Quái của giếng đã đi tổng cộng N + t bước.",
+        "Tính m = N chia p lấy dư một lần (p = 2 × (L − 1)), làm từng chữ số như bài số lớn: `for _, c := range n {` rồi `m = (m*10 + int(c-'0')) % p`. Khi đó quái ở ngã tư lúc (m + t) chia p dư L − 1.",
+        "Đứng ở bảng thứ hai, bước tới ngã tư chỉ an toàn khi quái không ở ngã tư bây giờ (m + t) và cả sau bước đó (m + t + 1). Chừng nào chưa an toàn thì `robo.doi()` và tăng t."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\tt := 0\n\tfor !robo.den_dich() {\n\t\trobo.di_phai()\n\t\tn := robo.doc_bang().Chu()\n\t\trobo.di_phai()\n\t\tL := robo.doc_bang().So()\n\t\tt += 2\n\t\tp := 2 * (L - 1)\n\t\tm := 0\n\t\tfor _, c := range n {\n\t\t\tm = (m*10 + int(c-'0')) % p\n\t\t}\n\t\tfor (m+t)%p == L-1 || (m+t+1)%p == L-1 {\n\t\t\trobo.doi()\n\t\t\tt++\n\t\t}\n\t\trobo.di_phai(2)\n\t\tt += 2\n\t}\n}\n"
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "b5-5",
+  "thuTu": 31,
+  "ten": "Mật thư Caesar",
+  "khaiNiem": "Tổng hợp chuỗi",
+  "moTa": "Thử thách cuối chương! Mật thư chỉ đường bị mã hoá kiểu Caesar: bảng thứ nhất ghi số `k`, bảng thứ hai là mật thư, mỗi chữ trong đó đã bị dịch đi `k` chữ trong bảng chữ cái in hoa, theo vòng tròn (sau `Z` lại là `A`). Dịch ngược lại `k` chữ thì được đường đi: `P` sang phải, `L` đi lên, `X` đi xuống.\n\nĐi hết đường, Robo đứng sát cửa kho báu. Lính gác hỏi: đường vừa đi có phải chuỗi đối xứng không? Đúng thì mã là `\"YES\"`, sai thì `\"NO\"`. Qua cửa thêm 1 ô là cờ.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 16
+  },
+  "banDo": [
+    {
+      "o": [
+        "###########",
+        "#RBB.######",
+        "####.#..DC#",
+        "####...####",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 3,
+        "1,3": "SAASSOS"
+      },
+      "maCua": "NO",
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "############",
+        "#RBB..######",
+        "#####..#####",
+        "######...DC#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 14,
+        "1,3": "DDLDLDD"
+      },
+      "maCua": "YES",
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "##########",
+        "####..####",
+        "####..####",
+        "#RBB...DC#",
+        "##########"
+      ],
+      "bang": {
+        "3,2": 20,
+        "3,3": "JFFJRRJ"
+      },
+      "maCua": "NO",
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "###########",
+        "######..DC#",
+        "####...####",
+        "#RBB.######",
+        "###########"
+      ],
+      "bang": {
+        "3,2": 11,
+        "3,3": "AWAAWA"
+      },
+      "maCua": "YES",
+      "buocToiDa": 11
+    }
+  ],
+  "codeMau": "# Bảng 1: số k. Bảng 2: mật thư, mỗi chữ bị dịch đi k chữ (sau Z lại tới A).\n# Giải mã cả mật thư thành chuỗi đường đi trước, rồi mới đi.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Đọc `k` ở bảng thứ nhất, mật thư ở bảng thứ hai. Giải mã hết mật thư thành chuỗi `duong` trước (ghép từng chữ bằng `+=`), rồi mới duyệt `duong` để đi, vì cuối cùng còn phải hỏi `duong` có đối xứng không.",
+    "Chữ `A` có số hiệu 65, nên `ord(c) - 65` là thứ tự của chữ (A là 0). Lùi `k` chữ rồi lấy `% 26` để vòng từ `A` về `Z` (như bài ASCII #7), cuối cùng cộng lại 65 và đổi về chữ bằng `chr`.",
+    "Chuỗi đối xứng khi `duong == duong[::-1]`. Mở cửa xong thì `robo.di_phai(2)`."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nk = robo.doc_bang()\nrobo.di_phai()\nduong = \"\"\nfor c in robo.doc_bang():\n    duong += chr((ord(c) - 65 - k) % 26 + 65)\nfor h in duong:\n    if h == \"P\":\n        robo.di_phai()\n    elif h == \"L\":\n        robo.di_len()\n    else:\n        robo.di_xuong()\nif duong == duong[::-1]:\n    robo.mo_cua(\"YES\")\nelse:\n    robo.mo_cua(\"NO\")\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Bảng 1: số k. Bảng 2: mật thư, mỗi chữ bị dịch đi k chữ (sau Z lại tới A).\n    // Giải mã cả mật thư thành chuỗi đường đi trước, rồi mới đi.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc `k` ở bảng thứ nhất, mật thư ở bảng thứ hai. Giải mã hết mật thư thành chuỗi `duong` trước (ghép từng chữ bằng `+=`), rồi mới duyệt `duong` để đi, vì cuối cùng còn phải hỏi `duong` có đối xứng không.",
+        "Chữ `A` có số hiệu 65, nên `c - 65` là thứ tự của chữ (A là 0). Lùi `k` chữ rồi lấy dư cho 26 để vòng từ `A` về `Z` (như bài ASCII #7). Trong C++ `%` của số âm vẫn âm, nên viết `((c - 65 - k) % 26 + 26) % 26`, cuối cùng cộng lại 65 và đổi về chữ bằng `(char)`.",
+        "Chuỗi đảo ngược của `duong` là `string(duong.rbegin(), duong.rend())`; đối xứng khi nó bằng `duong`. Mở cửa xong thì `robo.di_phai(2);`."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int k = robo.doc_bang();\n    robo.di_phai();\n    string mat_thu = robo.doc_bang();\n    string duong = \"\";\n    for (char c : mat_thu) {\n        duong += (char)(((c - 65 - k) % 26 + 26) % 26 + 65);\n    }\n    for (char h : duong) {\n        if (h == 'P') {\n            robo.di_phai();\n        } else if (h == 'L') {\n            robo.di_len();\n        } else {\n            robo.di_xuong();\n        }\n    }\n    if (duong == string(duong.rbegin(), duong.rend())) {\n        robo.mo_cua(\"YES\");\n    } else {\n        robo.mo_cua(\"NO\");\n    }\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: số k. Bảng 2: mật thư, mỗi chữ bị dịch đi k chữ (sau Z lại tới A).\n    // Giải mã cả mật thư thành chuỗi đường đi trước, rồi mới đi.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc `k` bằng `robo.doc_bang()`, mật thư bằng `char *duong = robo.doc_chu();`. Giải mã hết mật thư ngay trong `duong` trước (đổi từng chữ `duong[i]`), rồi mới duyệt `duong` để đi, vì cuối cùng còn phải hỏi `duong` có đối xứng không.",
+        "Chữ `A` có số hiệu 65, nên `c - 65` là thứ tự của chữ (A là 0). Lùi `k` chữ rồi lấy dư cho 26 để vòng từ `A` về `Z` (như bài ASCII #7). Trong C `%` của số âm vẫn âm, nên viết `((c - 65 - k) % 26 + 26) % 26`, cuối cùng cộng lại 65.",
+        "Đối xứng là chữ thứ `i` bằng chữ thứ `n - 1 - i` với mọi `i`. Dùng một biến `bool doi_xung = true;`, gặp một cặp khác nhau thì đổi thành `false`. Mở cửa xong thì `robo.di_phai(2);`."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int k = robo.doc_bang();\n    robo.di_phai();\n    char *duong = robo.doc_chu();\n    int n = strlen(duong);\n    for (int i = 0; i < n; i++) {\n        duong[i] = ((duong[i] - 65 - k) % 26 + 26) % 26 + 65;\n    }\n    for (int i = 0; i < n; i++) {\n        if (duong[i] == 'P') {\n            robo.di_phai();\n        } else if (duong[i] == 'L') {\n            robo.di_len();\n        } else {\n            robo.di_xuong();\n        }\n    }\n    bool doi_xung = true;\n    for (int i = 0; i < n; i++) {\n        if (duong[i] != duong[n - 1 - i]) {\n            doi_xung = false;\n        }\n    }\n    if (doi_xung) {\n        robo.mo_cua(\"YES\");\n    } else {\n        robo.mo_cua(\"NO\");\n    }\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: số k. Bảng 2: mật thư, mỗi chữ bị dịch đi k chữ (sau Z lại tới A).\n        // Giải mã cả mật thư thành chuỗi đường đi trước, rồi mới đi.\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Đọc `k` ở bảng thứ nhất, mật thư ở bảng thứ hai (vào biến `String`). Giải mã hết mật thư thành chuỗi `duong` trước (ghép từng chữ bằng `+=`), rồi mới duyệt `duong` để đi, vì cuối cùng còn phải hỏi `duong` có đối xứng không.",
+        "Chữ `A` có số hiệu 65, nên `c - 65` là thứ tự của chữ (A là 0). Lùi `k` chữ rồi lấy dư cho 26 để vòng từ `A` về `Z` (như bài ASCII #7). Trong Java `%` của số âm vẫn âm, nên viết `((c - 65 - k) % 26 + 26) % 26`, cuối cùng cộng lại 65 và đổi về chữ bằng `(char)`.",
+        "Chuỗi đảo ngược của `duong` là `new StringBuilder(duong).reverse().toString()`; đối xứng khi nó bằng `duong` (so sánh chuỗi bằng `.equals`). Mở cửa xong thì `robo.di_phai(2);`."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int k = robo.doc_bang();\n        robo.di_phai();\n        String mat_thu = robo.doc_bang();\n        String duong = \"\";\n        for (char c : mat_thu.toCharArray()) {\n            duong += (char) (((c - 65 - k) % 26 + 26) % 26 + 65);\n        }\n        for (char h : duong.toCharArray()) {\n            if (h == 'P') {\n                robo.di_phai();\n            } else if (h == 'L') {\n                robo.di_len();\n            } else {\n                robo.di_xuong();\n            }\n        }\n        if (duong.equals(new StringBuilder(duong).reverse().toString())) {\n            robo.mo_cua(\"YES\");\n        } else {\n            robo.mo_cua(\"NO\");\n        }\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: số k. Bảng 2: mật thư, mỗi chữ bị dịch đi k chữ (sau Z lại tới A).\n// Giải mã cả mật thư thành chuỗi đường đi trước, rồi mới đi.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Đọc `k` ở bảng thứ nhất, mật thư ở bảng thứ hai. Giải mã hết mật thư thành chuỗi `duong` trước (ghép từng chữ bằng `+=`), rồi mới duyệt `duong` để đi, vì cuối cùng còn phải hỏi `duong` có đối xứng không.",
+        "Chữ `A` có số hiệu 65, nên `c.charCodeAt(0) - 65` là thứ tự của chữ (A là 0). Lùi `k` chữ rồi lấy `% 26` để vòng từ `A` về `Z` (như bài ASCII #7). Cẩn thận: trong JavaScript số âm `% 26` vẫn ra số âm, nên viết `((x - k) % 26 + 26) % 26`. Cuối cùng cộng lại 65 và đổi về chữ bằng `String.fromCharCode`.",
+        "Chuỗi đối xứng khi nó bằng chuỗi đảo ngược của nó: `duong.split(\"\").reverse().join(\"\")`. Mở cửa xong thì `robo.di_phai(2);`."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "robo.di_phai();\nlet k = robo.doc_bang();\nrobo.di_phai();\nlet duong = \"\";\nfor (const c of robo.doc_bang()) {\n  duong += String.fromCharCode(((c.charCodeAt(0) - 65 - k) % 26 + 26) % 26 + 65);\n}\nfor (const h of duong) {\n  if (h == \"P\") {\n    robo.di_phai();\n  } else if (h == \"L\") {\n    robo.di_len();\n  } else {\n    robo.di_xuong();\n  }\n}\nif (duong == duong.split(\"\").reverse().join(\"\")) {\n  robo.mo_cua(\"YES\");\n} else {\n  robo.mo_cua(\"NO\");\n}\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: số k. Bảng 2: mật thư, mỗi chữ bị dịch đi k chữ (sau Z lại tới A).\n// Giải mã cả mật thư thành chuỗi đường đi trước, rồi mới đi.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Đọc `k` ở bảng thứ nhất, mật thư ở bảng thứ hai. Giải mã hết mật thư thành chuỗi `duong` trước (ghép từng chữ bằng `+=`), rồi mới duyệt `duong` để đi, vì cuối cùng còn phải hỏi `duong` có đối xứng không.",
+        "Chữ `A` có số hiệu 65, nên `c - 65` là thứ tự của chữ (A là 0). Lùi `k` chữ rồi lấy dư cho 26 để vòng từ `A` về `Z` (như bài ASCII #7). Trong C# `%` của số âm vẫn âm, nên viết `((c - 65 - k) % 26 + 26) % 26`, cuối cùng cộng lại 65 và đổi về chữ bằng `(char)`.",
+        "Đảo ngược chuỗi: `char[] dao = duong.ToCharArray();` rồi `Array.Reverse(dao);`. Chuỗi đối xứng khi `new string(dao)` bằng `duong`. Mở cửa xong thì `robo.di_phai(2);`."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint k = robo.doc_bang();\nrobo.di_phai();\nstring mat_thu = robo.doc_bang();\nstring duong = \"\";\nforeach (char c in mat_thu)\n{\n    duong += (char)(((c - 65 - k) % 26 + 26) % 26 + 65);\n}\nforeach (char h in duong)\n{\n    if (h == 'P')\n    {\n        robo.di_phai();\n    }\n    else if (h == 'L')\n    {\n        robo.di_len();\n    }\n    else\n    {\n        robo.di_xuong();\n    }\n}\nchar[] dao = duong.ToCharArray();\nArray.Reverse(dao);\nif (duong == new string(dao))\n{\n    robo.mo_cua(\"YES\");\n}\nelse\n{\n    robo.mo_cua(\"NO\");\n}\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: số k. Bảng 2: mật thư, mỗi chữ bị dịch đi k chữ (sau Z lại tới A).\n\t// Giải mã cả mật thư thành chuỗi đường đi trước, rồi mới đi.\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Đọc `k` ở bảng thứ nhất, mật thư ở bảng thứ hai. Giải mã hết mật thư thành chuỗi `duong` trước (ghép từng chữ bằng `+=`), rồi mới duyệt `duong` để đi, vì cuối cùng còn phải hỏi `duong` có đối xứng không.",
+        "Chữ `'A'` có số hiệu 65, nên `int(c) - 65` là thứ tự của chữ (A là 0). Lùi `k` chữ rồi lấy phần dư khi chia cho 26 để vòng từ `A` về `Z` (như bài ASCII #7). Cẩn thận: trong Go số âm `% 26` vẫn ra số âm (`-3 % 26` là `-3`), nên viết `((x % 26) + 26) % 26`. Cuối cùng cộng lại 65 và đổi về chữ bằng `string(rune(...))`.",
+        "Go không có lệnh đảo chuỗi có sẵn: tự ghép chuỗi đảo `dao`, mỗi chữ `h` ghép vào **đầu**: `dao = string(h) + dao`. Chuỗi đối xứng khi `duong == dao`. Mở cửa xong thì `robo.di_phai(2)`."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tk := robo.doc_bang().So()\n\trobo.di_phai()\n\tduong := \"\"\n\tfor _, c := range robo.doc_bang().Chu() {\n\t\tduong += string(rune(((int(c)-65-k)%26+26)%26 + 65))\n\t}\n\tdao := \"\"\n\tfor _, h := range duong {\n\t\tif h == 'P' {\n\t\t\trobo.di_phai()\n\t\t} else if h == 'L' {\n\t\t\trobo.di_len()\n\t\t} else {\n\t\t\trobo.di_xuong()\n\t\t}\n\t\tdao = string(h) + dao\n\t}\n\tif duong == dao {\n\t\trobo.mo_cua(\"YES\")\n\t} else {\n\t\trobo.mo_cua(\"NO\")\n\t}\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "nb4-5",
+  "thuTu": 1085,
+  "ten": "Kho mật thư ASCII",
+  "khaiNiem": "Giải mã ASCII, đếm chuỗi con",
+  "moTa": "Thử thách cuối chương, phần 1! Kho mật thư có hai cửa.\n\n- **Bảng 1** là một từ đã được mã hoá bằng cách viết **mã ASCII** của từng chữ in thường liền nhau (như bài **Mã hóa #5**): `\"ab\"` thành `\"9798\"`. **Cửa 1** mở bằng từ gốc.\n- Đi hết hành lang tới **bảng 2**, ngay trước **cửa 2**. Bảng 2 là một chuỗi dài. Mã cửa 2 là **số lần từ gốc xuất hiện** trong chuỗi bảng 2 (như bài **Tìm kiếm**).\n- Qua cửa 2, đi sang phải 2 ô là tới cờ.\n\nMẹo giải mã: chữ `a` tới `c` có mã 97 tới 99 (2 chữ số), chữ `d` tới `z` có mã 100 tới 122 (3 chữ số). Nên nếu chữ số đang xét là `9` thì lấy 2 chữ số, còn là `1` thì lấy 3 chữ số.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": false
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 20
+  },
+  "banDo": [
+    {
+      "o": [
+        "###########",
+        "#RBD...BDC#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": "11411198111",
+        "1,7": "roborobobrobobocoderobo"
+      },
+      "maCua": {
+        "1,3": "robo",
+        "1,8": 4
+      },
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "##############",
+        "#RBD......BDC#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": "99111100101",
+        "1,10": "codedreamcodcodeecode"
+      },
+      "maCua": {
+        "1,3": "code",
+        "1,11": 3
+      },
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "#########",
+        "#RBD.BDC#",
+        "#########"
+      ],
+      "bang": {
+        "1,2": "989799",
+        "1,5": "abacbacbcabacbbacxbacbac"
+      },
+      "maCua": {
+        "1,3": "bac",
+        "1,6": 6
+      },
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "################",
+        "#RBD........BDC#",
+        "################"
+      ],
+      "bang": {
+        "1,2": "122105112",
+        "1,12": "zipzapzipzopzpizi"
+      },
+      "maCua": {
+        "1,3": "zip",
+        "1,13": 2
+      },
+      "buocToiDa": 15
+    }
+  ],
+  "codeMau": "# Bảng 1: mã ASCII của từng chữ viết liền nhau. Giải ra từ gốc để mở cửa 1.\n# Bảng 2 (cuối hành lang): đếm số lần từ gốc xuất hiện.\nrobo.di_phai()\nma = robo.doc_bang()\n",
+  "goiY": [
+    "Dùng một biến vị trí i, bắt đầu từ 0, chạy trong khi i còn nhỏ hơn độ dài chuỗi. Ký tự ở vị trí i là \"9\" thì mã gồm 2 chữ số, là \"1\" thì gồm 3 chữ số. Lấy đủ các chữ số đó ghép thành số, đổi số ra chữ, rồi tăng i thêm 2 hoặc 3.",
+    "Mở cửa 1 bằng từ gốc, rồi đi sang phải tới khi bên phải là tường: lúc đó Robo đứng trên bảng 2.",
+    "Đếm: xét mọi vị trí bắt đầu i từ 0 tới (độ dài chuỗi − độ dài từ). Nếu đoạn con dài bằng từ, bắt đầu ở i, giống hệt từ gốc thì đếm thêm 1."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nma = robo.doc_bang()\ntu = \"\"\ni = 0\nwhile i < len(ma):\n    if ma[i] == \"9\":\n        tu += chr(int(ma[i:i + 2]))\n        i += 2\n    else:\n        tu += chr(int(ma[i:i + 3]))\n        i += 3\nrobo.mo_cua(tu)\nwhile not robo.co_tuong(\"phai\"):\n    robo.di_phai()\ns = robo.doc_bang()\ndem = 0\nfor j in range(len(s) - len(tu) + 1):\n    if s[j:j + len(tu)] == tu:\n        dem += 1\nrobo.mo_cua(dem)\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Bảng 1: mã ASCII của từng chữ viết liền nhau. Giải ra từ gốc để mở cửa 1.\n    // Bảng 2 (cuối hành lang): đếm số lần từ gốc xuất hiện.\n    robo.di_phai();\n    string ma = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Dùng một biến vị trí i, bắt đầu từ 0, chạy trong khi i còn nhỏ hơn `ma.size()`. Ký tự `ma[i]` là `'9'` thì mã gồm 2 chữ số, là `'1'` thì gồm 3 chữ số. Lấy đoạn đó bằng `ma.substr(i, độ dài)`, đổi thành số bằng `stoi(...)`, đổi số ra chữ bằng `char(...)`, rồi tăng i thêm 2 hoặc 3.",
+        "Mở cửa 1 bằng từ gốc, rồi đi sang phải tới khi bên phải là tường: lúc đó Robo đứng trên bảng 2.",
+        "Đếm: xét mọi vị trí bắt đầu j sao cho j + độ dài từ không vượt quá độ dài chuỗi. Nếu `s.substr(j, tu.size())` giống hệt từ gốc thì đếm thêm 1."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    string ma = robo.doc_bang();\n    string tu = \"\";\n    int i = 0;\n    while (i < ma.size()) {\n        if (ma[i] == '9') {\n            tu += char(stoi(ma.substr(i, 2)));\n            i += 2;\n        } else {\n            tu += char(stoi(ma.substr(i, 3)));\n            i += 3;\n        }\n    }\n    robo.mo_cua(tu);\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n    }\n    string s = robo.doc_bang();\n    int dem = 0;\n    for (int j = 0; j + tu.size() <= s.size(); j++) {\n        if (s.substr(j, tu.size()) == tu) {\n            dem++;\n        }\n    }\n    robo.mo_cua(dem);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    // Bảng 1: mã ASCII của từng chữ viết liền nhau. Giải ra từ gốc để mở cửa 1.\n    // Bảng 2 (cuối hành lang): đếm số lần từ gốc xuất hiện.\n    robo.di_phai();\n    char *ma = robo.doc_chu();\n    return 0;\n}\n",
+      "goiY": [
+        "Dùng một biến vị trí i, bắt đầu từ 0, chạy trong khi i còn nhỏ hơn độ dài chuỗi. Ký tự ở vị trí i là `'9'` thì mã gồm 2 chữ số, là `'1'` thì gồm 3 chữ số. Ghép các chữ số đó thành số (mỗi chữ số là `ma[i] - '0'`), đặt số đó vào từ gốc như một ký tự, rồi tăng i thêm 2 hoặc 3.",
+        "Mở cửa 1 bằng từ gốc, rồi đi sang phải tới khi bên phải là tường: lúc đó Robo đứng trên bảng 2.",
+        "Đếm: xét mọi vị trí bắt đầu j sao cho j + (độ dài từ) không vượt độ dài chuỗi. `strncmp(s + j, tu, n) == 0` nghĩa là n ký tự bắt đầu ở j giống hệt từ gốc: đếm thêm 1."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    robo.di_phai();\n    char *ma = robo.doc_chu();\n    char tu[50] = \"\";\n    int n = 0;\n    int i = 0;\n    while (i < strlen(ma)) {\n        if (ma[i] == '9') {\n            tu[n] = (ma[i] - '0') * 10 + (ma[i + 1] - '0');\n            i += 2;\n        } else {\n            tu[n] = (ma[i] - '0') * 100 + (ma[i + 1] - '0') * 10 + (ma[i + 2] - '0');\n            i += 3;\n        }\n        n++;\n    }\n    robo.mo_cua(tu);\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n    }\n    char *s = robo.doc_chu();\n    int dem = 0;\n    for (int j = 0; j + n <= strlen(s); j++) {\n        if (strncmp(s + j, tu, n) == 0) {\n            dem++;\n        }\n    }\n    robo.mo_cua(dem);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: mã ASCII của từng chữ viết liền nhau. Giải ra từ gốc để mở cửa 1.\n        // Bảng 2 (cuối hành lang): đếm số lần từ gốc xuất hiện.\n        robo.di_phai();\n        String ma = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Dùng một biến vị trí i, bắt đầu từ 0, chạy trong khi `i < ma.length()`. Ký tự `ma.charAt(i)` là '9' thì mã gồm 2 chữ số, là '1' thì gồm 3 chữ số. Lấy đủ các chữ số đó bằng `ma.substring(...)`, đổi ra số bằng `Integer.parseInt`, đổi số ra chữ bằng `(char)`, rồi tăng i thêm 2 hoặc 3.",
+        "Mở cửa 1 bằng từ gốc, rồi đi sang phải tới khi bên phải là tường: lúc đó Robo đứng trên bảng 2.",
+        "Đếm: xét mọi vị trí bắt đầu j từ 0 tới (độ dài chuỗi − độ dài từ). Nếu đoạn con dài bằng từ, bắt đầu ở j, giống hệt từ gốc thì đếm thêm 1. So sánh hai chuỗi bằng `.equals`, không dùng `==`."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        String ma = robo.doc_bang();\n        String tu = \"\";\n        int i = 0;\n        while (i < ma.length()) {\n            if (ma.charAt(i) == '9') {\n                tu += (char) Integer.parseInt(ma.substring(i, i + 2));\n                i += 2;\n            } else {\n                tu += (char) Integer.parseInt(ma.substring(i, i + 3));\n                i += 3;\n            }\n        }\n        robo.mo_cua(tu);\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n        }\n        String s = robo.doc_bang();\n        int dem = 0;\n        for (int j = 0; j <= s.length() - tu.length(); j++) {\n            if (s.substring(j, j + tu.length()).equals(tu)) {\n                dem++;\n            }\n        }\n        robo.mo_cua(dem);\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: mã ASCII của từng chữ viết liền nhau. Giải ra từ gốc để mở cửa 1.\n// Bảng 2 (cuối hành lang): đếm số lần từ gốc xuất hiện.\nrobo.di_phai();\nlet ma = robo.doc_bang();\n",
+      "goiY": [
+        "Dùng một biến vị trí i, bắt đầu từ 0, chạy trong khi `i < ma.length`. Ký tự ở vị trí i là \"9\" thì mã gồm 2 chữ số, là \"1\" thì gồm 3 chữ số. Lấy đủ các chữ số đó bằng `ma.substring(...)`, đổi ra số bằng `Number(...)`, đổi số ra chữ bằng `String.fromCharCode(...)`, rồi tăng i thêm 2 hoặc 3.",
+        "Mở cửa 1 bằng từ gốc, rồi đi sang phải tới khi bên phải là tường: lúc đó Robo đứng trên bảng 2.",
+        "Đếm: xét mọi vị trí bắt đầu j từ 0 tới (độ dài chuỗi − độ dài từ). Nếu đoạn con dài bằng từ, bắt đầu ở j, giống hệt từ gốc thì đếm thêm 1."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "robo.di_phai();\nlet ma = robo.doc_bang();\nlet tu = \"\";\nlet i = 0;\nwhile (i < ma.length) {\n  if (ma[i] == \"9\") {\n    tu += String.fromCharCode(Number(ma.substring(i, i + 2)));\n    i += 2;\n  } else {\n    tu += String.fromCharCode(Number(ma.substring(i, i + 3)));\n    i += 3;\n  }\n}\nrobo.mo_cua(tu);\nwhile (!robo.co_tuong(\"phai\")) {\n  robo.di_phai();\n}\nlet s = robo.doc_bang();\nlet dem = 0;\nfor (let j = 0; j <= s.length - tu.length; j++) {\n  if (s.substring(j, j + tu.length) == tu) {\n    dem++;\n  }\n}\nrobo.mo_cua(dem);\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: mã ASCII của từng chữ viết liền nhau. Giải ra từ gốc để mở cửa 1.\n// Bảng 2 (cuối hành lang): đếm số lần từ gốc xuất hiện.\nrobo.di_phai();\nstring ma = robo.doc_bang();\n",
+      "goiY": [
+        "Dùng một biến vị trí i, bắt đầu từ 0, chạy trong khi i còn nhỏ hơn `ma.Length`. Ký tự ở vị trí i là '9' thì mã gồm 2 chữ số, là '1' thì gồm 3 chữ số. Cắt đủ các chữ số đó bằng `Substring(vị trí, độ dài)`, đổi thành số bằng `int.Parse(...)`, đổi số ra chữ bằng `(char)`, rồi tăng i thêm 2 hoặc 3.",
+        "Mở cửa 1 bằng từ gốc, rồi đi sang phải tới khi bên phải là tường: lúc đó Robo đứng trên bảng 2.",
+        "Đếm: xét mọi vị trí bắt đầu j từ 0 tới (độ dài chuỗi − độ dài từ). Nếu đoạn con dài bằng từ, bắt đầu ở j, giống hệt từ gốc thì đếm thêm 1."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nstring ma = robo.doc_bang();\nstring tu = \"\";\nint i = 0;\nwhile (i < ma.Length)\n{\n    if (ma[i] == '9')\n    {\n        tu += (char)int.Parse(ma.Substring(i, 2));\n        i += 2;\n    }\n    else\n    {\n        tu += (char)int.Parse(ma.Substring(i, 3));\n        i += 3;\n    }\n}\nrobo.mo_cua(tu);\nwhile (!robo.co_tuong(\"phai\"))\n{\n    robo.di_phai();\n}\nstring s = robo.doc_bang();\nint dem = 0;\nfor (int j = 0; j <= s.Length - tu.Length; j++)\n{\n    if (s.Substring(j, tu.Length) == tu)\n    {\n        dem++;\n    }\n}\nrobo.mo_cua(dem);\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: mã ASCII của từng chữ viết liền nhau. Giải ra từ gốc để mở cửa 1.\n\t// Bảng 2 (cuối hành lang): đếm số lần từ gốc xuất hiện.\n\trobo.di_phai()\n\tma := robo.doc_bang().Chu()\n\t_ = ma // Go báo lỗi nếu biến chưa dùng: dùng ma rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Dùng một biến vị trí i, bắt đầu từ 0, chạy trong khi i còn nhỏ hơn độ dài chuỗi (`for i < len(ma) {`). Ký tự ở vị trí i là `'9'` thì mã gồm 2 chữ số, là `'1'` thì gồm 3 chữ số. Cắt đủ các chữ số đó (`ma[i : i+2]`), đổi thành số bằng `so, _ := strconv.Atoi(...)` (nhớ `import \"strconv\"`), đổi số ra chữ bằng `string(rune(so))`, rồi tăng i thêm 2 hoặc 3.",
+        "Mở cửa 1 bằng từ gốc, rồi đi sang phải tới khi bên phải là tường: lúc đó Robo đứng trên bảng 2.",
+        "Đếm: xét mọi vị trí bắt đầu j từ 0 tới (độ dài chuỗi − độ dài từ). Nếu đoạn con dài bằng từ, bắt đầu ở j, giống hệt từ gốc thì đếm thêm 1."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "package main\n\nimport \"strconv\"\n\nfunc main() {\n\trobo.di_phai()\n\tma := robo.doc_bang().Chu()\n\ttu := \"\"\n\ti := 0\n\tfor i < len(ma) {\n\t\tdai := 3\n\t\tif ma[i] == '9' {\n\t\t\tdai = 2\n\t\t}\n\t\tso, _ := strconv.Atoi(ma[i : i+dai])\n\t\ttu += string(rune(so))\n\t\ti += dai\n\t}\n\trobo.mo_cua(tu)\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t}\n\ts := robo.doc_bang().Chu()\n\tdem := 0\n\tfor j := 0; j <= len(s)-len(tu); j++ {\n\t\tif s[j:j+len(tu)] == tu {\n\t\t\tdem++\n\t\t}\n\t}\n\trobo.mo_cua(dem)\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

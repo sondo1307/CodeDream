@@ -1,0 +1,286 @@
+{
+  "id": "bs10-3",
+  "thuTu": 2203,
+  "ten": "Cân đo dãy đá",
+  "khaiNiem": "Stack: đóng góp của từng phần tử",
+  "moTa": "Màn cuối của khoá Basic! Trước mỗi cửa có bảng ghi khối lượng một dãy viên đá.\n\n**Trọng số** của một đoạn đá liền nhau là viên nặng nhất trừ viên nhẹ nhất trong đoạn (đoạn chỉ có một viên thì trọng số là 0). Mã cửa là **tổng trọng số của mọi đoạn** liền nhau.\n\nVí dụ [1, 3, 2]: các đoạn [1], [3], [2] có trọng số 0; [1, 3] là 2; [3, 2] là 1; [1, 3, 2] là 2. Mã là 0 + 0 + 0 + 2 + 1 + 2 = **5**.\n\nDọc đường có đá quý và bẫy.\n\n**Kiến thức:** như bài *Trọng số dãy*: tổng trọng số = (tổng max mọi đoạn) - (tổng min mọi đoạn); dùng **stack** đếm xem mỗi viên đá là max (hay min) của bao nhiêu đoạn.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 26
+  },
+  "banDo": [
+    {
+      "o": [
+        "##################",
+        "#R.BD*.^.BD.*BD.C#",
+        "##################"
+      ],
+      "bang": {
+        "1,3": [
+          1,
+          3,
+          2
+        ],
+        "1,9": [
+          4,
+          1,
+          7,
+          3,
+          3,
+          9,
+          2,
+          6
+        ],
+        "1,13": [
+          10,
+          2,
+          8,
+          2,
+          5,
+          11,
+          1,
+          7,
+          4,
+          3,
+          6,
+          9
+        ]
+      },
+      "maCua": {
+        "1,4": 5,
+        "1,10": 173,
+        "1,14": 538
+      },
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "##############",
+        "#R*BD.^.BD.*C#",
+        "##############"
+      ],
+      "bang": {
+        "1,3": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "1,8": [
+          12,
+          1,
+          15,
+          3,
+          9,
+          20,
+          2,
+          14,
+          6,
+          6,
+          18,
+          4,
+          11
+        ]
+      },
+      "maCua": {
+        "1,4": 0,
+        "1,9": 1233
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "######################",
+        "#RBD.*^.BD.BD*.^.BD.C#",
+        "######################"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "1,8": [
+          9,
+          2,
+          9,
+          2,
+          9,
+          2,
+          9,
+          2
+        ],
+        "1,11": [
+          30,
+          7,
+          22,
+          15,
+          1,
+          40,
+          18,
+          18,
+          3,
+          27
+        ],
+        "1,17": [
+          6,
+          1
+        ]
+      },
+      "maCua": {
+        "1,3": 165,
+        "1,9": 196,
+        "1,12": 1386,
+        "1,18": 5
+      },
+      "buocToiDa": 25
+    },
+    {
+      "o": [
+        "##############",
+        "#R.BD^.*BD.*C#",
+        "##############"
+      ],
+      "bang": {
+        "1,3": [
+          8,
+          3,
+          6,
+          1,
+          9,
+          4,
+          7,
+          2,
+          5,
+          10,
+          3
+        ],
+        "1,8": [
+          50,
+          1,
+          49,
+          2,
+          48,
+          3,
+          47,
+          4,
+          46,
+          5,
+          45,
+          6,
+          44,
+          7
+        ]
+      },
+      "maCua": {
+        "1,4": 395,
+        "1,9": 4095
+      },
+      "buocToiDa": 15
+    }
+  ],
+  "codeMau": "# Trước mỗi cửa: khối lượng một dãy viên đá.\n# Mã cửa: tổng (viên nặng nhất - viên nhẹ nhất) của mọi đoạn liền nhau.\nwhile not robo.den_dich():\n    robo.di_phai()\n",
+  "goiY": [
+    "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+    "Cách chắc ăn: với mỗi điểm đầu i, kéo dài đoạn sang phải từng viên, vừa kéo vừa cập nhật viên nặng nhất, viên nhẹ nhất của đoạn, rồi cộng hiệu của chúng vào kết quả. Dữ liệu ở đây đủ nhỏ để cách này chạy nhanh.",
+    "Cách của dân chuyên: viên i là max của bao nhiêu đoạn? Đếm số viên liền bên trái nhẹ hơn nó (L) và liền bên phải không nặng hơn nó (R) bằng stack: viên i là max của (L + 1) × (R + 1) đoạn. Làm tương tự cho min rồi lấy hiệu."
+  ],
+  "loiGiaiMau": "def tong_max(a):\n    n = len(a)\n    trai = [0] * n\n    phai = [0] * n\n    st = []\n    for i in range(n):\n        while st and a[st[-1]] < a[i]:\n            st.pop()\n        trai[i] = i - (st[-1] if st else -1)\n        st.append(i)\n    st = []\n    for i in range(n - 1, -1, -1):\n        while st and a[st[-1]] <= a[i]:\n            st.pop()\n        phai[i] = (st[-1] if st else n) - i\n        st.append(i)\n    return sum(a[i] * trai[i] * phai[i] for i in range(n))\n\nwhile not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        a = robo.doc_bang()\n        robo.mo_cua(tong_max(a) + tong_max([-x for x in a]))\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <stack>\nusing namespace std;\n\nint main() {\n    // Trước mỗi cửa: khối lượng một dãy viên đá.\n    // Mã cửa: tổng (viên nặng nhất - viên nhẹ nhất) của mọi đoạn liền nhau.\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Cách chắc ăn: với mỗi điểm đầu i, kéo dài đoạn sang phải từng viên, vừa kéo vừa cập nhật viên nặng nhất, viên nhẹ nhất của đoạn, rồi cộng hiệu của chúng vào kết quả. Dữ liệu ở đây đủ nhỏ để cách này chạy nhanh.",
+        "Cách của dân chuyên: viên i là max của bao nhiêu đoạn? Đếm số viên liền bên trái nhẹ hơn nó (L) và liền bên phải không nặng hơn nó (R) bằng `stack<int>`: viên i là max của (L + 1) × (R + 1) đoạn. Làm tương tự cho min (hoặc đổi dấu cả dãy rồi tính max) rồi lấy hiệu. Tổng có thể lớn: dùng `long long`."
+      ],
+      "gon": 31,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <stack>\nusing namespace std;\n\nlong long tong_max(vector<int> a) {\n    int n = a.size();\n    vector<long long> trai(n), phai(n);\n    stack<int> st;\n    for (int i = 0; i < n; i++) {\n        while (!st.empty() && a[st.top()] < a[i]) {\n            st.pop();\n        }\n        trai[i] = i - (st.empty() ? -1 : st.top());\n        st.push(i);\n    }\n    st = stack<int>();\n    for (int i = n - 1; i >= 0; i--) {\n        while (!st.empty() && a[st.top()] <= a[i]) {\n            st.pop();\n        }\n        phai[i] = (st.empty() ? n : st.top()) - i;\n        st.push(i);\n    }\n    long long s = 0;\n    for (int i = 0; i < n; i++) {\n        s += a[i] * trai[i] * phai[i];\n    }\n    return s;\n}\n\nint main() {\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            vector<int> a = robo.doc_bang();\n            vector<int> b;\n            for (int x : a) {\n                b.push_back(-x);\n            }\n            robo.mo_cua(tong_max(a) + tong_max(b));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Trước mỗi cửa: khối lượng một dãy viên đá.\n    // Mã cửa: tổng (viên nặng nhất - viên nhẹ nhất) của mọi đoạn liền nhau.\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Cách chắc ăn: với mỗi điểm đầu i, kéo dài đoạn sang phải từng viên, vừa kéo vừa cập nhật viên nặng nhất, viên nhẹ nhất của đoạn, rồi cộng hiệu của chúng vào kết quả. Dữ liệu ở đây đủ nhỏ để cách này chạy nhanh.",
+        "Cách của dân chuyên: viên i là max của bao nhiêu đoạn? Đếm số viên liền bên trái nhẹ hơn nó (L) và liền bên phải không nặng hơn nó (R) bằng stack (một mảng và biến đếm số phần tử): viên i là max của (L + 1) × (R + 1) đoạn. Làm tương tự cho min (đổi dấu cả dãy rồi tính max) rồi lấy hiệu."
+      ],
+      "gon": 30,
+      "loiGiaiMau": "#include <stdio.h>\n\nint tong_max(int a[], int n) {\n    int trai[100], phai[100], st[100];\n    int k = 0;\n    for (int i = 0; i < n; i++) {\n        while (k > 0 && a[st[k - 1]] < a[i]) {\n            k--;\n        }\n        trai[i] = i - (k > 0 ? st[k - 1] : -1);\n        st[k++] = i;\n    }\n    k = 0;\n    for (int i = n - 1; i >= 0; i--) {\n        while (k > 0 && a[st[k - 1]] <= a[i]) {\n            k--;\n        }\n        phai[i] = (k > 0 ? st[k - 1] : n) - i;\n        st[k++] = i;\n    }\n    int s = 0;\n    for (int i = 0; i < n; i++) {\n        s += a[i] * trai[i] * phai[i];\n    }\n    return s;\n}\n\nint main(void) {\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int a[100], b[100];\n            int n = robo.doc_day(a);\n            for (int i = 0; i < n; i++) {\n                b[i] = -a[i];\n            }\n            robo.mo_cua(tong_max(a, n) + tong_max(b, n));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Trước mỗi cửa: khối lượng một dãy viên đá.\n        // Mã cửa: tổng (viên nặng nhất - viên nhẹ nhất) của mọi đoạn liền nhau.\n        while (!robo.den_dich()) {\n            robo.di_phai();\n        }\n    }\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Cách chắc ăn: với mỗi điểm đầu i, kéo dài đoạn sang phải từng viên, vừa kéo vừa cập nhật viên nặng nhất, viên nhẹ nhất của đoạn (`Math.max`, `Math.min`), rồi cộng hiệu của chúng vào kết quả. Dữ liệu ở đây đủ nhỏ để cách này chạy nhanh.",
+        "Cách của dân chuyên: viên i là max của bao nhiêu đoạn? Đếm số viên liền bên trái nhẹ hơn nó (L) và liền bên phải không nặng hơn nó (R) bằng stack (`Deque<Integer>`): viên i là max của (L + 1) × (R + 1) đoạn. Làm tương tự cho min rồi lấy hiệu."
+      ],
+      "gon": 32,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static int tong_max(int[] a) {\n        int n = a.length;\n        int[] trai = new int[n];\n        int[] phai = new int[n];\n        Deque<Integer> st = new ArrayDeque<>();\n        for (int i = 0; i < n; i++) {\n            while (!st.isEmpty() && a[st.peek()] < a[i]) {\n                st.pop();\n            }\n            trai[i] = i - (st.isEmpty() ? -1 : st.peek());\n            st.push(i);\n        }\n        st.clear();\n        for (int i = n - 1; i >= 0; i--) {\n            while (!st.isEmpty() && a[st.peek()] <= a[i]) {\n                st.pop();\n            }\n            phai[i] = (st.isEmpty() ? n : st.peek()) - i;\n            st.push(i);\n        }\n        int s = 0;\n        for (int i = 0; i < n; i++) {\n            s += a[i] * trai[i] * phai[i];\n        }\n        return s;\n    }\n\n    public static void main(String[] args) {\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int[] a = robo.doc_bang();\n                int[] am = new int[a.length];\n                for (int i = 0; i < a.length; i++) {\n                    am[i] = -a[i];\n                }\n                robo.mo_cua(tong_max(a) + tong_max(am));\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Trước mỗi cửa: khối lượng một dãy viên đá.\n// Mã cửa: tổng (viên nặng nhất - viên nhẹ nhất) của mọi đoạn liền nhau.\nwhile (!robo.den_dich()) {\n  robo.di_phai();\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Cách chắc ăn: với mỗi điểm đầu i, kéo dài đoạn sang phải từng viên, vừa kéo vừa cập nhật viên nặng nhất, viên nhẹ nhất của đoạn, rồi cộng hiệu của chúng vào kết quả. Dữ liệu ở đây đủ nhỏ để cách này chạy nhanh.",
+        "Cách của dân chuyên: viên i là max của bao nhiêu đoạn? Đếm số viên liền bên trái nhẹ hơn nó (L) và liền bên phải không nặng hơn nó (R) bằng stack: viên i là max của (L + 1) × (R + 1) đoạn. Làm tương tự cho min rồi lấy hiệu."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "function tong_max(a) {\n  let n = a.length;\n  let trai = new Array(n).fill(0);\n  let phai = new Array(n).fill(0);\n  let st = [];\n  for (let i = 0; i < n; i++) {\n    while (st.length > 0 && a[st.at(-1)] < a[i]) {\n      st.pop();\n    }\n    trai[i] = i - (st.length > 0 ? st.at(-1) : -1);\n    st.push(i);\n  }\n  st = [];\n  for (let i = n - 1; i >= 0; i--) {\n    while (st.length > 0 && a[st.at(-1)] <= a[i]) {\n      st.pop();\n    }\n    phai[i] = (st.length > 0 ? st.at(-1) : n) - i;\n    st.push(i);\n  }\n  let s = 0;\n  for (let i = 0; i < n; i++) {\n    s += a[i] * trai[i] * phai[i];\n  }\n  return s;\n}\n\nwhile (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let a = robo.doc_bang();\n    robo.mo_cua(tong_max(a) + tong_max(a.map((x) => -x)));\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Trước mỗi cửa: khối lượng một dãy viên đá.\n// Mã cửa: tổng (viên nặng nhất - viên nhẹ nhất) của mọi đoạn liền nhau.\nwhile (!robo.den_dich())\n{\n    robo.di_phai();\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Cách chắc ăn: với mỗi điểm đầu i, kéo dài đoạn sang phải từng viên, vừa kéo vừa cập nhật viên nặng nhất, viên nhẹ nhất của đoạn, rồi cộng hiệu của chúng vào kết quả. Dữ liệu ở đây đủ nhỏ để cách này chạy nhanh.",
+        "Cách của dân chuyên: viên i là max của bao nhiêu đoạn? Đếm số viên liền bên trái nhẹ hơn nó (L) và liền bên phải không nặng hơn nó (R) bằng `Stack<int>`: viên i là max của (L + 1) × (R + 1) đoạn. Làm tương tự cho min rồi lấy hiệu."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "var robo = new Robo();\n\nlong tong_max(int[] a)\n{\n    int n = a.Length;\n    long[] trai = new long[n];\n    long[] phai = new long[n];\n    Stack<int> st = new Stack<int>();\n    for (int i = 0; i < n; i++)\n    {\n        while (st.Count > 0 && a[st.Peek()] < a[i])\n        {\n            st.Pop();\n        }\n        trai[i] = i - (st.Count > 0 ? st.Peek() : -1);\n        st.Push(i);\n    }\n    st.Clear();\n    for (int i = n - 1; i >= 0; i--)\n    {\n        while (st.Count > 0 && a[st.Peek()] <= a[i])\n        {\n            st.Pop();\n        }\n        phai[i] = (st.Count > 0 ? st.Peek() : n) - i;\n        st.Push(i);\n    }\n    long s = 0;\n    for (int i = 0; i < n; i++)\n    {\n        s += a[i] * trai[i] * phai[i];\n    }\n    return s;\n}\n\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int[] a = robo.doc_bang();\n        robo.mo_cua(tong_max(a) + tong_max(a.Select(x => -x).ToArray()));\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Trước mỗi cửa: khối lượng một dãy viên đá.\n\t// Mã cửa: tổng (viên nặng nhất - viên nhẹ nhất) của mọi đoạn liền nhau.\n\tfor !robo.den_dich() {\n\t\trobo.di_phai()\n\t}\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp `for !robo.den_dich() {`; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Cách chắc ăn: với mỗi điểm đầu i, kéo dài đoạn sang phải từng viên, vừa kéo vừa cập nhật viên nặng nhất, viên nhẹ nhất của đoạn, rồi cộng hiệu của chúng vào kết quả. Dữ liệu ở đây đủ nhỏ để cách này chạy nhanh.",
+        "Cách của dân chuyên: viên i là max của bao nhiêu đoạn? Đếm số viên liền bên trái nhẹ hơn nó (L) và liền bên phải không nặng hơn nó (R) bằng stack (một slice `[]int`): viên i là max của (L + 1) × (R + 1) đoạn. Làm tương tự cho min (đổi dấu mọi số rồi tính tổng max) rồi lấy hiệu."
+      ],
+      "gon": 37,
+      "loiGiaiMau": "package main\n\nfunc tongMax(a []int) int {\n\tn := len(a)\n\ttrai := make([]int, n)\n\tphai := make([]int, n)\n\tst := []int{}\n\tfor i, x := range a {\n\t\tfor len(st) > 0 && a[st[len(st)-1]] < x {\n\t\t\tst = st[:len(st)-1]\n\t\t}\n\t\ttrai[i] = i + 1\n\t\tif len(st) > 0 {\n\t\t\ttrai[i] = i - st[len(st)-1]\n\t\t}\n\t\tst = append(st, i)\n\t}\n\tst = []int{}\n\tfor i := n - 1; i >= 0; i-- {\n\t\tx := a[i]\n\t\tfor len(st) > 0 && a[st[len(st)-1]] <= x {\n\t\t\tst = st[:len(st)-1]\n\t\t}\n\t\tphai[i] = n - i\n\t\tif len(st) > 0 {\n\t\t\tphai[i] = st[len(st)-1] - i\n\t\t}\n\t\tst = append(st, i)\n\t}\n\ttong := 0\n\tfor i := 0; i < n; i++ {\n\t\ttong += a[i] * trai[i] * phai[i]\n\t}\n\treturn tong\n}\n\nfunc main() {\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\ta := robo.doc_bang().Day()\n\t\t\tam := make([]int, len(a))\n\t\t\tfor i, x := range a {\n\t\t\t\tam[i] = -x\n\t\t\t}\n\t\t\trobo.mo_cua(tongMax(a) + tongMax(am))\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

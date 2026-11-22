@@ -1,0 +1,278 @@
+{
+  "id": "bs3-3",
+  "thuTu": 2063,
+  "ten": "Nhà máy sữa trên đồi",
+  "khaiNiem": "Tham lam: mua rẻ trước",
+  "moTa": "Nhà máy sữa trên đồi cần mua đúng **N lít sữa** mỗi ngày. Bảng đầu tiên, ngay cạnh Robo, ghi số **N**.\n\nĐường lên nhà máy là các bậc thang: hết đường bên phải thì Robo bước xuống bậc dưới. Trước mỗi cửa là bảng ghi danh sách nông dân, mỗi người là một cặp `[giá 1 lít, số lít có]`, ví dụ `[[5, 4], [3, 3], [8, 10], [4, 2]]`.\n\nMã cửa là **số tiền ít nhất** để mua đủ N lít. Với N = 10 và danh sách trên: mua 3 lít giá 3, 2 lít giá 4, 4 lít giá 5, còn 1 lít giá 8: 9 + 8 + 20 + 8 = **45**.\n\n**Kiến thức:** tham lam như bài *Thu mua sữa bò*: sắp xếp nông dân theo giá tăng dần, mua của người rẻ nhất càng nhiều càng tốt rồi mới sang người tiếp theo.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 14
+  },
+  "banDo": [
+    {
+      "o": [
+        "###########",
+        "#RB..######",
+        "####.######",
+        "####...BDC#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 10,
+        "3,7": [
+          [
+            5,
+            4
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "maCua": 45,
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "###############",
+        "#RB....########",
+        "######.########",
+        "######..BD..###",
+        "###########.###",
+        "###########BDC#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": 12,
+        "3,8": [
+          [
+            7,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "5,11": [
+          [
+            3,
+            10
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "maCua": {
+        "3,9": 55,
+        "5,12": 30
+      },
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "#############",
+        "#RB......BDC#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 25,
+        "1,9": [
+          [
+            4,
+            10
+          ],
+          [
+            6,
+            30
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      },
+      "maCua": 107,
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "############",
+        "#RB.########",
+        "###.########",
+        "###..#######",
+        "####.#######",
+        "####.BD..###",
+        "########.###",
+        "########BDC#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 7,
+        "5,5": [
+          [
+            9,
+            3
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            12,
+            9
+          ]
+        ],
+        "7,8": [
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ]
+        ]
+      },
+      "maCua": {
+        "5,6": 52,
+        "7,9": 33
+      },
+      "buocToiDa": 17
+    }
+  ],
+  "codeMau": "# Bảng đầu tiên: số lít cần mua. Mỗi bảng trước cửa: danh sách [giá, số lít].\n# Hết đường bên phải mà bên dưới còn đường thì bước xuống bậc dưới.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải là tường mà bên dưới trống thì đi xuống; còn lại (phải và dưới đều chắn) thì Robo đang đứng trên bảng cạnh cửa: tính mã và mở.",
+    "Sắp xếp danh sách nông dân theo giá tăng dần (sắp xếp danh sách cặp thì so số đầu tiên trước). Giữ một biến `con` = số lít còn thiếu, ban đầu bằng N.",
+    "Với mỗi nông dân (giá `g`, có `l` lít): mua số nhỏ hơn giữa `con` và `l`, cộng thêm số lít mua × `g` vào tiền, rồi trừ số lít đó khỏi `con`."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nwhile not robo.den_dich():\n    if not robo.co_tuong(\"phai\"):\n        robo.di_phai()\n    elif not robo.co_tuong(\"xuong\"):\n        robo.di_xuong()\n    else:\n        con = n\n        tien = 0\n        for g, l in sorted(robo.doc_bang()):\n            mua = min(con, l)\n            tien += mua * g\n            con -= mua\n        robo.mo_cua(tien)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng đầu tiên: số lít cần mua. Mỗi bảng trước cửa: danh sách {giá, số lít}.\n    // Hết đường bên phải mà bên dưới còn đường thì bước xuống bậc dưới.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải là tường mà bên dưới trống thì đi xuống; còn lại (phải và dưới đều chắn) thì Robo đang đứng trên bảng cạnh cửa: tính mã và mở.",
+        "Đọc danh sách vào `vector<vector<int>>` rồi sắp xếp theo giá tăng dần: `sort` một danh sách cặp thì so số đầu tiên trước. Giữ một biến `con` = số lít còn thiếu, ban đầu bằng N.",
+        "Với mỗi nông dân (giá `p[0]`, có `p[1]` lít): mua số nhỏ hơn giữa `con` và `p[1]`, cộng thêm số lít mua × giá vào tiền, rồi trừ số lít đó khỏi `con`."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n        } else if (!robo.co_tuong(\"xuong\")) {\n            robo.di_xuong();\n        } else {\n            vector<vector<int>> ds = robo.doc_bang();\n            sort(ds.begin(), ds.end());\n            int con = n, tien = 0;\n            for (vector<int> p : ds) {\n                int mua = min(con, p[1]);\n                tien += mua * p[0];\n                con -= mua;\n            }\n            robo.mo_cua(tien);\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    // Bảng đầu tiên: số lít cần mua. Mỗi bảng trước cửa: danh sách [giá, số lít].\n    // Hết đường bên phải mà bên dưới còn đường thì bước xuống bậc dưới.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải là tường mà bên dưới trống thì đi xuống; còn lại (phải và dưới đều chắn) thì Robo đang đứng trên bảng cạnh cửa: tính mã và mở.",
+        "Bảng là danh sách cặp: `int ds[100][2], h, c;` rồi `robo.doc_ma_tran(ds, &h, &c);` (`ds[i][0]` là giá, `ds[i][1]` là số lít). Sắp xếp theo giá tăng dần: `qsort(ds, h, sizeof ds[0], so_sanh);` với hàm so sánh số đầu của hai cặp. Giữ một biến `con` = số lít còn thiếu, ban đầu bằng N.",
+        "Với mỗi nông dân (giá `g`, có `l` lít): mua số nhỏ hơn giữa `con` và `l`, cộng thêm số lít mua × `g` vào tiền, rồi trừ số lít đó khỏi `con`."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint so_sanh(const void *x, const void *y) {\n    return *(const int *)x - *(const int *)y;\n}\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n        } else if (!robo.co_tuong(\"xuong\")) {\n            robo.di_xuong();\n        } else {\n            int ds[100][2], h, c;\n            robo.doc_ma_tran(ds, &h, &c);\n            qsort(ds, h, sizeof ds[0], so_sanh);\n            int con = n;\n            int tien = 0;\n            for (int i = 0; i < h; i++) {\n                int mua = ds[i][1];\n                if (con < mua) {\n                    mua = con;\n                }\n                tien += mua * ds[i][0];\n                con -= mua;\n            }\n            robo.mo_cua(tien);\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu tiên: số lít cần mua. Mỗi bảng trước cửa: danh sách {giá, số lít}.\n        // Hết đường bên phải mà bên dưới còn đường thì bước xuống bậc dưới.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải là tường mà bên dưới trống thì đi xuống; còn lại (phải và dưới đều chắn) thì Robo đang đứng trên bảng cạnh cửa: tính mã và mở.",
+        "Đọc danh sách vào `int[][] ds`, mỗi nông dân là `ds[i][0]` (giá) và `ds[i][1]` (số lít). Sắp xếp theo giá tăng dần: `Arrays.sort(ds, (x, y) -> x[0] - y[0]);`. Giữ một biến `con` = số lít còn thiếu, ban đầu bằng N.",
+        "Với mỗi nông dân (giá `g`, có `l` lít): mua số nhỏ hơn giữa `con` và `l` (`Math.min`), cộng thêm số lít mua × `g` vào tiền, rồi trừ số lít đó khỏi `con`."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (!robo.co_tuong(\"phai\")) {\n                robo.di_phai();\n            } else if (!robo.co_tuong(\"xuong\")) {\n                robo.di_xuong();\n            } else {\n                int[][] ds = robo.doc_bang();\n                Arrays.sort(ds, (x, y) -> x[0] - y[0]);\n                int con = n;\n                int tien = 0;\n                for (int[] p : ds) {\n                    int mua = Math.min(con, p[1]);\n                    tien += mua * p[0];\n                    con -= mua;\n                }\n                robo.mo_cua(tien);\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu tiên: số lít cần mua. Mỗi bảng trước cửa: danh sách [giá, số lít].\n// Hết đường bên phải mà bên dưới còn đường thì bước xuống bậc dưới.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải là tường mà bên dưới trống thì đi xuống; còn lại (phải và dưới đều chắn) thì Robo đang đứng trên bảng cạnh cửa: tính mã và mở.",
+        "Sắp xếp danh sách nông dân theo giá tăng dần: so số đầu tiên của mỗi cặp, `sort((x, y) => x[0] - y[0])`. Giữ một biến `con` = số lít còn thiếu, ban đầu bằng N.",
+        "Với mỗi nông dân (giá `g`, có `l` lít): mua số nhỏ hơn giữa `con` và `l`, cộng thêm số lít mua × `g` vào tiền, rồi trừ số lít đó khỏi `con`."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (!robo.co_tuong(\"phai\")) {\n    robo.di_phai();\n  } else if (!robo.co_tuong(\"xuong\")) {\n    robo.di_xuong();\n  } else {\n    let con = n;\n    let tien = 0;\n    for (const [g, l] of robo.doc_bang().sort((x, y) => x[0] - y[0])) {\n      let mua = Math.min(con, l);\n      tien += mua * g;\n      con -= mua;\n    }\n    robo.mo_cua(tien);\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu tiên: số lít cần mua. Mỗi bảng trước cửa: danh sách { giá, số lít }.\n// Hết đường bên phải mà bên dưới còn đường thì bước xuống bậc dưới.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải là tường mà bên dưới trống thì đi xuống; còn lại (phải và dưới đều chắn) thì Robo đang đứng trên bảng cạnh cửa: tính mã và mở.",
+        "Đọc danh sách bằng `int[][] ds = robo.doc_bang();` rồi sắp xếp theo giá tăng dần: `Array.Sort(ds, (u, v) => u[0] - v[0]);`. Giữ một biến `con` = số lít còn thiếu, ban đầu bằng N.",
+        "Với mỗi nông dân `p` (giá `p[0]`, có `p[1]` lít): mua số nhỏ hơn giữa `con` và `p[1]` (`Math.Min`), cộng thêm số lít mua × giá vào tiền, rồi trừ số lít đó khỏi `con`."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (!robo.co_tuong(\"phai\"))\n    {\n        robo.di_phai();\n    }\n    else if (!robo.co_tuong(\"xuong\"))\n    {\n        robo.di_xuong();\n    }\n    else\n    {\n        int[][] ds = robo.doc_bang();\n        Array.Sort(ds, (u, v) => u[0] - v[0]);\n        int con = n;\n        int tien = 0;\n        foreach (int[] p in ds)\n        {\n            int mua = Math.Min(con, p[1]);\n            tien += mua * p[0];\n            con -= mua;\n        }\n        robo.mo_cua(tien);\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu tiên: số lít cần mua. Mỗi bảng trước cửa: danh sách [giá, số lít].\n\t// Hết đường bên phải mà bên dưới còn đường thì bước xuống bậc dưới.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Mỗi lượt của vòng lặp tới cờ: bên phải trống thì đi phải; bên phải là tường mà bên dưới trống thì đi xuống; còn lại (phải và dưới đều chắn) thì Robo đang đứng trên bảng cạnh cửa: tính mã và mở.",
+        "Đọc danh sách bằng `.MaTran()`, sắp xếp nông dân theo giá tăng dần: `sort.Slice(ds, func(i, j int) bool { return ds[i][0] < ds[j][0] })` (nhớ `import \"sort\"`). Giữ một biến `con` = số lít còn thiếu, ban đầu bằng N.",
+        "Với mỗi nông dân `p` (giá `p[0]`, có `p[1]` lít): mua `min(con, p[1])` lít, cộng thêm số lít mua × giá vào tiền, rồi trừ số lít đó khỏi `con`."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "package main\n\nimport \"sort\"\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tfor !robo.den_dich() {\n\t\tif !robo.co_tuong(\"phai\") {\n\t\t\trobo.di_phai()\n\t\t} else if !robo.co_tuong(\"xuong\") {\n\t\t\trobo.di_xuong()\n\t\t} else {\n\t\t\tds := robo.doc_bang().MaTran()\n\t\t\tsort.Slice(ds, func(i, j int) bool { return ds[i][0] < ds[j][0] })\n\t\t\tcon := n\n\t\t\ttien := 0\n\t\t\tfor _, p := range ds {\n\t\t\t\tmua := min(con, p[1])\n\t\t\t\ttien += mua * p[0]\n\t\t\t\tcon -= mua\n\t\t\t}\n\t\t\trobo.mo_cua(tien)\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

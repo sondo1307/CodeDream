@@ -1,0 +1,351 @@
+{
+  "id": "nb3-8",
+  "thuTu": 1068,
+  "ten": "Khung tranh của hoạ sĩ",
+  "khaiNiem": "Vẽ hình chữ nhật rỗng, tổng chữ số",
+  "moTa": "Hoạ sĩ Robo được mời vẽ một **khung tranh hình chữ nhật rỗng** lên sàn phòng tranh: chỉ tô viền, bên trong để trống. Ba bảng trước khung ghi **chiều rộng w**, **chiều cao h** của khung, và một **số bí mật N**.\n\n**Nhiệm vụ:**\n\n1. Tính **tổng các chữ số** của N. Ví dụ N = 4735 thì tổng là 4 + 7 + 3 + 5 = 19.\n2. Từ góc trên bên trái (ô ngay sau bảng thứ ba), đi vòng viền: sang phải, xuống, sang trái, lên, và tô từng ô bằng `robo.to_mau(màu)`. **Bốn góc tô màu vàng** (`\"vang\"`). Các ô viền khác: tổng chữ số **chẵn** thì tô đỏ (`\"do\"`), **lẻ** thì tô lam (`\"lam\"`).\n3. Về lại góc trên bên trái, phía trên là cửa. Mã cửa là tổng chữ số của N. Mở cửa rồi đi lên tới cờ.\n\nTô thừa ra ngoài viền hay tô sai màu là tranh chưa đẹp đâu nhé!\n\n**Kiến thức:** vòng lặp đi theo viền hình chữ nhật (như bài Vẽ hình chữ nhật rỗng); vòng lặp `while` tách từng chữ số (chia lấy dư cho 10, rồi chia lấy nguyên cho 10).",
+  "mucTieu": {
+    "denDich": true,
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "to_mau"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 36
+  },
+  "banDo": [
+    {
+      "o": [
+        "###############",
+        "#####C#########",
+        "#####D#########",
+        "#RBBB.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "###############"
+      ],
+      "bang": {
+        "3,2": 5,
+        "3,3": 4,
+        "3,4": 4735
+      },
+      "maCua": 19,
+      "tranh": {
+        "3,5": "vang",
+        "3,6": "lam",
+        "3,7": "lam",
+        "3,8": "lam",
+        "3,9": "vang",
+        "4,5": "lam",
+        "4,9": "lam",
+        "5,5": "lam",
+        "5,9": "lam",
+        "6,5": "vang",
+        "6,6": "lam",
+        "6,7": "lam",
+        "6,8": "lam",
+        "6,9": "vang"
+      },
+      "buocToiDa": 35
+    },
+    {
+      "o": [
+        "###############",
+        "#####C#########",
+        "#####D#########",
+        "#RBBB.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "###############"
+      ],
+      "bang": {
+        "3,2": 8,
+        "3,3": 6,
+        "3,4": 908172
+      },
+      "maCua": 27,
+      "tranh": {
+        "3,5": "vang",
+        "3,6": "lam",
+        "3,7": "lam",
+        "3,8": "lam",
+        "3,9": "lam",
+        "3,10": "lam",
+        "3,11": "lam",
+        "3,12": "vang",
+        "4,5": "lam",
+        "4,12": "lam",
+        "5,5": "lam",
+        "5,12": "lam",
+        "6,5": "lam",
+        "6,12": "lam",
+        "7,5": "lam",
+        "7,12": "lam",
+        "8,5": "vang",
+        "8,6": "lam",
+        "8,7": "lam",
+        "8,8": "lam",
+        "8,9": "lam",
+        "8,10": "lam",
+        "8,11": "lam",
+        "8,12": "vang"
+      },
+      "buocToiDa": 55
+    },
+    {
+      "o": [
+        "###############",
+        "#####C#########",
+        "#####D#########",
+        "#RBBB.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "###############"
+      ],
+      "bang": {
+        "3,2": 3,
+        "3,3": 7,
+        "3,4": 55554
+      },
+      "maCua": 24,
+      "tranh": {
+        "3,5": "vang",
+        "3,6": "do",
+        "3,7": "vang",
+        "4,5": "do",
+        "4,7": "do",
+        "5,5": "do",
+        "5,7": "do",
+        "6,5": "do",
+        "6,7": "do",
+        "7,5": "do",
+        "7,7": "do",
+        "8,5": "do",
+        "8,7": "do",
+        "9,5": "vang",
+        "9,6": "do",
+        "9,7": "vang"
+      },
+      "buocToiDa": 39
+    },
+    {
+      "o": [
+        "###############",
+        "#####C#########",
+        "#####D#########",
+        "#RBBB.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "###############"
+      ],
+      "bang": {
+        "3,2": 7,
+        "3,3": 3,
+        "3,4": 12345678
+      },
+      "maCua": 36,
+      "tranh": {
+        "3,5": "vang",
+        "3,6": "do",
+        "3,7": "do",
+        "3,8": "do",
+        "3,9": "do",
+        "3,10": "do",
+        "3,11": "vang",
+        "4,5": "do",
+        "4,11": "do",
+        "5,5": "vang",
+        "5,6": "do",
+        "5,7": "do",
+        "5,8": "do",
+        "5,9": "do",
+        "5,10": "do",
+        "5,11": "vang"
+      },
+      "buocToiDa": 39
+    },
+    {
+      "o": [
+        "###############",
+        "#####C#########",
+        "#####D#########",
+        "#RBBB.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "###############"
+      ],
+      "bang": {
+        "3,2": 4,
+        "3,3": 5,
+        "3,4": 60
+      },
+      "maCua": 6,
+      "tranh": {
+        "3,5": "vang",
+        "3,6": "do",
+        "3,7": "do",
+        "3,8": "vang",
+        "4,5": "do",
+        "4,8": "do",
+        "5,5": "do",
+        "5,8": "do",
+        "6,5": "do",
+        "6,8": "do",
+        "7,5": "vang",
+        "7,6": "do",
+        "7,7": "do",
+        "7,8": "vang"
+      },
+      "buocToiDa": 35
+    },
+    {
+      "o": [
+        "###############",
+        "#####C#########",
+        "#####D#########",
+        "#RBBB.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "#####.........#",
+        "###############"
+      ],
+      "bang": {
+        "3,2": 9,
+        "3,3": 2,
+        "3,4": 7
+      },
+      "maCua": 7,
+      "tranh": {
+        "3,5": "vang",
+        "3,6": "lam",
+        "3,7": "lam",
+        "3,8": "lam",
+        "3,9": "lam",
+        "3,10": "lam",
+        "3,11": "lam",
+        "3,12": "lam",
+        "3,13": "vang",
+        "4,5": "vang",
+        "4,6": "lam",
+        "4,7": "lam",
+        "4,8": "lam",
+        "4,9": "lam",
+        "4,10": "lam",
+        "4,11": "lam",
+        "4,12": "lam",
+        "4,13": "vang"
+      },
+      "buocToiDa": 43
+    }
+  ],
+  "codeMau": "# Bảng 1: chiều rộng w. Bảng 2: chiều cao h. Bảng 3: số N.\n# Góc tô \"vang\". Viền: tổng chữ số của N chẵn thì \"do\", lẻ thì \"lam\". Cửa: tổng chữ số.\nrobo.di_phai()\nw = robo.doc_bang()\n",
+  "goiY": [
+    "Tính tổng chữ số trước: chừng nào N còn lớn hơn 0, cộng chữ số cuối (N chia dư cho 10) vào tổng, rồi bỏ chữ số cuối đi (N chia lấy nguyên cho 10). Rồi dùng if để chọn màu viền.",
+    "Mỗi cạnh ngang có w ô, cạnh dọc có h ô, nhưng góc là chung. Mỗi cạnh: tô góc màu vàng, bước 1 ô, rồi lặp w − 2 (hoặc h − 2) lần: tô màu viền, bước 1 ô. Bốn cạnh là bốn đoạn như vậy.",
+    "Đi hết bốn cạnh thì Robo về đúng góc trên bên trái, cửa ở ngay phía trên, cờ ở trên cửa."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nw = robo.doc_bang()\nrobo.di_phai()\nh = robo.doc_bang()\nrobo.di_phai()\nso = robo.doc_bang()\nrobo.di_phai()\ntong = 0\nwhile so > 0:\n    tong = tong + so % 10\n    so = so // 10\nif tong % 2 == 0:\n    mau = \"do\"\nelse:\n    mau = \"lam\"\nrobo.to_mau(\"vang\")\nrobo.di_phai()\nfor i in range(w - 2):\n    robo.to_mau(mau)\n    robo.di_phai()\nrobo.to_mau(\"vang\")\nrobo.di_xuong()\nfor i in range(h - 2):\n    robo.to_mau(mau)\n    robo.di_xuong()\nrobo.to_mau(\"vang\")\nrobo.di_trai()\nfor i in range(w - 2):\n    robo.to_mau(mau)\n    robo.di_trai()\nrobo.to_mau(\"vang\")\nrobo.di_len()\nfor i in range(h - 2):\n    robo.to_mau(mau)\n    robo.di_len()\nrobo.mo_cua(tong)\nrobo.di_len(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Bảng 1: chiều rộng w. Bảng 2: chiều cao h. Bảng 3: số N.\n    // Góc tô \"vang\". Viền: tổng chữ số của N chẵn thì \"do\", lẻ thì \"lam\". Cửa: tổng chữ số.\n    robo.di_phai();\n    int w = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Tính tổng chữ số trước: chừng nào N còn lớn hơn 0, cộng chữ số cuối (`N % 10`) vào tổng, rồi bỏ chữ số cuối đi (`N / 10`). Rồi dùng if để chọn màu viền, cất vào một biến `string`.",
+        "Mỗi cạnh ngang có w ô, cạnh dọc có h ô, nhưng góc là chung. Mỗi cạnh: tô góc màu vàng, bước 1 ô, rồi lặp w − 2 (hoặc h − 2) lần: tô màu viền, bước 1 ô. Bốn cạnh là bốn đoạn như vậy.",
+        "Đi hết bốn cạnh thì Robo về đúng góc trên bên trái, cửa ở ngay phía trên, cờ ở trên cửa."
+      ],
+      "gon": 37,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int w = robo.doc_bang();\n    robo.di_phai();\n    int h = robo.doc_bang();\n    robo.di_phai();\n    long long so = robo.doc_bang();\n    robo.di_phai();\n    int tong = 0;\n    while (so > 0) {\n        tong = tong + so % 10;\n        so = so / 10;\n    }\n    string mau;\n    if (tong % 2 == 0) {\n        mau = \"do\";\n    } else {\n        mau = \"lam\";\n    }\n    robo.to_mau(\"vang\");\n    robo.di_phai();\n    for (int i = 0; i < w - 2; i++) {\n        robo.to_mau(mau);\n        robo.di_phai();\n    }\n    robo.to_mau(\"vang\");\n    robo.di_xuong();\n    for (int i = 0; i < h - 2; i++) {\n        robo.to_mau(mau);\n        robo.di_xuong();\n    }\n    robo.to_mau(\"vang\");\n    robo.di_trai();\n    for (int i = 0; i < w - 2; i++) {\n        robo.to_mau(mau);\n        robo.di_trai();\n    }\n    robo.to_mau(\"vang\");\n    robo.di_len();\n    for (int i = 0; i < h - 2; i++) {\n        robo.to_mau(mau);\n        robo.di_len();\n    }\n    robo.mo_cua(tong);\n    robo.di_len(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: chiều rộng w. Bảng 2: chiều cao h. Bảng 3: số N.\n    // Góc tô \"vang\". Viền: tổng chữ số của N chẵn thì \"do\", lẻ thì \"lam\". Cửa: tổng chữ số.\n    robo.di_phai();\n    int w = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Tính tổng chữ số trước: chừng nào N còn lớn hơn 0, cộng chữ số cuối (`N % 10`) vào tổng, rồi bỏ chữ số cuối đi (`N / 10`). Rồi dùng `if` để chọn màu viền, cất vào biến `char *mau;`.",
+        "Mỗi cạnh ngang có w ô, cạnh dọc có h ô, nhưng góc là chung. Mỗi cạnh: tô góc màu vàng, bước 1 ô, rồi lặp w − 2 (hoặc h − 2) lần: tô màu viền, bước 1 ô. Bốn cạnh là bốn đoạn như vậy.",
+        "Đi hết bốn cạnh thì Robo về đúng góc trên bên trái, cửa ở ngay phía trên, cờ ở trên cửa."
+      ],
+      "gon": 37,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int w = robo.doc_bang();\n    robo.di_phai();\n    int h = robo.doc_bang();\n    robo.di_phai();\n    int so = robo.doc_bang();\n    robo.di_phai();\n    int tong = 0;\n    while (so > 0) {\n        tong = tong + so % 10;\n        so = so / 10;\n    }\n    char *mau;\n    if (tong % 2 == 0) {\n        mau = \"do\";\n    } else {\n        mau = \"lam\";\n    }\n    robo.to_mau(\"vang\");\n    robo.di_phai();\n    for (int i = 0; i < w - 2; i++) {\n        robo.to_mau(mau);\n        robo.di_phai();\n    }\n    robo.to_mau(\"vang\");\n    robo.di_xuong();\n    for (int i = 0; i < h - 2; i++) {\n        robo.to_mau(mau);\n        robo.di_xuong();\n    }\n    robo.to_mau(\"vang\");\n    robo.di_trai();\n    for (int i = 0; i < w - 2; i++) {\n        robo.to_mau(mau);\n        robo.di_trai();\n    }\n    robo.to_mau(\"vang\");\n    robo.di_len();\n    for (int i = 0; i < h - 2; i++) {\n        robo.to_mau(mau);\n        robo.di_len();\n    }\n    robo.mo_cua(tong);\n    robo.di_len(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: chiều rộng w. Bảng 2: chiều cao h. Bảng 3: số N.\n        // Góc tô \"vang\". Viền: tổng chữ số của N chẵn thì \"do\", lẻ thì \"lam\". Cửa: tổng chữ số.\n        robo.di_phai();\n        int w = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Tính tổng chữ số trước: chừng nào N còn lớn hơn 0, cộng chữ số cuối (N chia dư cho 10) vào tổng, rồi bỏ chữ số cuối đi (`so = so / 10;`, Java bỏ phần dư). Rồi dùng if để chọn màu viền, cất vào biến `String mau`.",
+        "Mỗi cạnh ngang có w ô, cạnh dọc có h ô, nhưng góc là chung. Mỗi cạnh: tô góc màu vàng, bước 1 ô, rồi lặp w − 2 (hoặc h − 2) lần: tô màu viền, bước 1 ô. Bốn cạnh là bốn đoạn như vậy.",
+        "Đi hết bốn cạnh thì Robo về đúng góc trên bên trái, cửa ở ngay phía trên, cờ ở trên cửa."
+      ],
+      "gon": 37,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int w = robo.doc_bang();\n        robo.di_phai();\n        int h = robo.doc_bang();\n        robo.di_phai();\n        int so = robo.doc_bang();\n        robo.di_phai();\n        int tong = 0;\n        while (so > 0) {\n            tong = tong + so % 10;\n            so = so / 10;\n        }\n        String mau;\n        if (tong % 2 == 0) {\n            mau = \"do\";\n        } else {\n            mau = \"lam\";\n        }\n        robo.to_mau(\"vang\");\n        robo.di_phai();\n        for (int i = 0; i < w - 2; i++) {\n            robo.to_mau(mau);\n            robo.di_phai();\n        }\n        robo.to_mau(\"vang\");\n        robo.di_xuong();\n        for (int i = 0; i < h - 2; i++) {\n            robo.to_mau(mau);\n            robo.di_xuong();\n        }\n        robo.to_mau(\"vang\");\n        robo.di_trai();\n        for (int i = 0; i < w - 2; i++) {\n            robo.to_mau(mau);\n            robo.di_trai();\n        }\n        robo.to_mau(\"vang\");\n        robo.di_len();\n        for (int i = 0; i < h - 2; i++) {\n            robo.to_mau(mau);\n            robo.di_len();\n        }\n        robo.mo_cua(tong);\n        robo.di_len(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: chiều rộng w. Bảng 2: chiều cao h. Bảng 3: số N.\n// Góc tô \"vang\". Viền: tổng chữ số của N chẵn thì \"do\", lẻ thì \"lam\". Cửa: tổng chữ số.\nrobo.di_phai();\nlet w = robo.doc_bang();\n",
+      "goiY": [
+        "Tính tổng chữ số trước: chừng nào N còn lớn hơn 0, cộng chữ số cuối (N chia dư cho 10) vào tổng, rồi bỏ chữ số cuối đi (`Math.floor(N / 10)`). Rồi dùng if để chọn màu viền.",
+        "Mỗi cạnh ngang có w ô, cạnh dọc có h ô, nhưng góc là chung. Mỗi cạnh: tô góc màu vàng, bước 1 ô, rồi lặp w − 2 (hoặc h − 2) lần: tô màu viền, bước 1 ô. Bốn cạnh là bốn đoạn như vậy.",
+        "Đi hết bốn cạnh thì Robo về đúng góc trên bên trái, cửa ở ngay phía trên, cờ ở trên cửa."
+      ],
+      "gon": 37,
+      "loiGiaiMau": "robo.di_phai();\nlet w = robo.doc_bang();\nrobo.di_phai();\nlet h = robo.doc_bang();\nrobo.di_phai();\nlet so = robo.doc_bang();\nrobo.di_phai();\nlet tong = 0;\nwhile (so > 0) {\n  tong = tong + so % 10;\n  so = Math.floor(so / 10);\n}\nlet mau;\nif (tong % 2 == 0) {\n  mau = \"do\";\n} else {\n  mau = \"lam\";\n}\nrobo.to_mau(\"vang\");\nrobo.di_phai();\nfor (let i = 0; i < w - 2; i++) {\n  robo.to_mau(mau);\n  robo.di_phai();\n}\nrobo.to_mau(\"vang\");\nrobo.di_xuong();\nfor (let i = 0; i < h - 2; i++) {\n  robo.to_mau(mau);\n  robo.di_xuong();\n}\nrobo.to_mau(\"vang\");\nrobo.di_trai();\nfor (let i = 0; i < w - 2; i++) {\n  robo.to_mau(mau);\n  robo.di_trai();\n}\nrobo.to_mau(\"vang\");\nrobo.di_len();\nfor (let i = 0; i < h - 2; i++) {\n  robo.to_mau(mau);\n  robo.di_len();\n}\nrobo.mo_cua(tong);\nrobo.di_len(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: chiều rộng w. Bảng 2: chiều cao h. Bảng 3: số N.\n// Góc tô \"vang\". Viền: tổng chữ số của N chẵn thì \"do\", lẻ thì \"lam\". Cửa: tổng chữ số.\nrobo.di_phai();\nint w = robo.doc_bang();\n",
+      "goiY": [
+        "Tính tổng chữ số trước: chừng nào N còn lớn hơn 0, cộng chữ số cuối (N chia dư cho 10) vào tổng, rồi bỏ chữ số cuối đi (N chia lấy nguyên cho 10). Rồi dùng if để chọn màu viền.",
+        "Mỗi cạnh ngang có w ô, cạnh dọc có h ô, nhưng góc là chung. Mỗi cạnh: tô góc màu vàng, bước 1 ô, rồi lặp w − 2 (hoặc h − 2) lần: tô màu viền, bước 1 ô. Bốn cạnh là bốn đoạn như vậy.",
+        "Đi hết bốn cạnh thì Robo về đúng góc trên bên trái, cửa ở ngay phía trên, cờ ở trên cửa."
+      ],
+      "gon": 37,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint w = robo.doc_bang();\nrobo.di_phai();\nint h = robo.doc_bang();\nrobo.di_phai();\nint so = robo.doc_bang();\nrobo.di_phai();\nint tong = 0;\nwhile (so > 0)\n{\n    tong = tong + so % 10;\n    so = so / 10;\n}\nstring mau;\nif (tong % 2 == 0)\n{\n    mau = \"do\";\n}\nelse\n{\n    mau = \"lam\";\n}\nrobo.to_mau(\"vang\");\nrobo.di_phai();\nfor (int i = 0; i < w - 2; i++)\n{\n    robo.to_mau(mau);\n    robo.di_phai();\n}\nrobo.to_mau(\"vang\");\nrobo.di_xuong();\nfor (int i = 0; i < h - 2; i++)\n{\n    robo.to_mau(mau);\n    robo.di_xuong();\n}\nrobo.to_mau(\"vang\");\nrobo.di_trai();\nfor (int i = 0; i < w - 2; i++)\n{\n    robo.to_mau(mau);\n    robo.di_trai();\n}\nrobo.to_mau(\"vang\");\nrobo.di_len();\nfor (int i = 0; i < h - 2; i++)\n{\n    robo.to_mau(mau);\n    robo.di_len();\n}\nrobo.mo_cua(tong);\nrobo.di_len(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: chiều rộng w. Bảng 2: chiều cao h. Bảng 3: số N.\n\t// Góc tô \"vang\". Viền: tổng chữ số của N chẵn thì \"do\", lẻ thì \"lam\". Cửa: tổng chữ số.\n\trobo.di_phai()\n\tw := robo.doc_bang().So()\n\t_ = w // Go báo lỗi nếu biến chưa dùng: dùng w rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Tính tổng chữ số trước: chừng nào N còn lớn hơn 0, cộng chữ số cuối (N chia dư cho 10) vào tổng, rồi bỏ chữ số cuối đi (N chia cho 10, số nguyên chia nhau bằng `/` là ra phần nguyên). Rồi dùng if để chọn màu viền, cất vào biến `var mau string`.",
+        "Mỗi cạnh ngang có w ô, cạnh dọc có h ô, nhưng góc là chung. Mỗi cạnh: tô góc màu vàng, bước 1 ô, rồi lặp w − 2 (hoặc h − 2) lần: tô màu viền, bước 1 ô. Bốn cạnh là bốn đoạn như vậy.",
+        "Đi hết bốn cạnh thì Robo về đúng góc trên bên trái, cửa ở ngay phía trên, cờ ở trên cửa."
+      ],
+      "gon": 37,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tw := robo.doc_bang().So()\n\trobo.di_phai()\n\th := robo.doc_bang().So()\n\trobo.di_phai()\n\tso := robo.doc_bang().So()\n\trobo.di_phai()\n\ttong := 0\n\tfor so > 0 {\n\t\ttong = tong + so%10\n\t\tso = so / 10\n\t}\n\tvar mau string\n\tif tong%2 == 0 {\n\t\tmau = \"do\"\n\t} else {\n\t\tmau = \"lam\"\n\t}\n\trobo.to_mau(\"vang\")\n\trobo.di_phai()\n\tfor i := 0; i < w-2; i++ {\n\t\trobo.to_mau(mau)\n\t\trobo.di_phai()\n\t}\n\trobo.to_mau(\"vang\")\n\trobo.di_xuong()\n\tfor i := 0; i < h-2; i++ {\n\t\trobo.to_mau(mau)\n\t\trobo.di_xuong()\n\t}\n\trobo.to_mau(\"vang\")\n\trobo.di_trai()\n\tfor i := 0; i < w-2; i++ {\n\t\trobo.to_mau(mau)\n\t\trobo.di_trai()\n\t}\n\trobo.to_mau(\"vang\")\n\trobo.di_len()\n\tfor i := 0; i < h-2; i++ {\n\t\trobo.to_mau(mau)\n\t\trobo.di_len()\n\t}\n\trobo.mo_cua(tong)\n\trobo.di_len(2)\n}\n"
+    }
+  }
+}

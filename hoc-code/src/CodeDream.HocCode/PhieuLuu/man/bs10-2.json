@@ -1,0 +1,357 @@
+{
+  "id": "bs10-2",
+  "thuTu": 2202,
+  "ten": "Ống nhòm trượt",
+  "khaiNiem": "Deque: max đoạn trượt",
+  "moTa": "Robo có một chiếc ống nhòm chỉ nhìn được **k ngọn núi liền nhau** một lúc. Bảng đầu tiên, ngay bên phải Robo, ghi **độ cao** của dãy núi. Trước mỗi cửa có bảng ghi số **k**.\n\nRobo đặt ống nhòm ở đầu dãy rồi trượt dần sang phải, mỗi lần một núi, tới khi chạm cuối dãy. Mã cửa là **dãy độ cao lớn nhất** Robo thấy ở từng lần nhìn.\n\nVí dụ độ cao [1, 3, 2, 5, 4] và k = 3: ba lần nhìn thấy [1, 3, 2], [3, 2, 5], [2, 5, 4], nên mã là **[3, 5, 5]**.\n\nDọc đường có đá quý và bẫy.\n\n**Kiến thức:** **deque** (hàng đợi hai đầu) tìm max đoạn trượt như bài *Chênh lệch*, *Trọng số dãy*.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 21
+  },
+  "banDo": [
+    {
+      "o": [
+        "################",
+        "#RB.*BD.^.BD*.C#",
+        "################"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          3,
+          2,
+          5,
+          4,
+          1,
+          6,
+          2,
+          2,
+          7,
+          3
+        ],
+        "1,5": 3,
+        "1,10": 5
+      },
+      "maCua": {
+        "1,6": [
+          3,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          7,
+          7
+        ],
+        "1,11": [
+          5,
+          5,
+          6,
+          6,
+          6,
+          7,
+          7
+        ]
+      },
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "#######################",
+        "#RB*BD.^.*BD.BD^.*BD.C#",
+        "#######################"
+      ],
+      "bang": {
+        "1,2": [
+          8,
+          1,
+          9,
+          3,
+          7,
+          2,
+          2,
+          6,
+          10,
+          4,
+          5,
+          1,
+          3,
+          11,
+          2
+        ],
+        "1,4": 4,
+        "1,10": 1,
+        "1,13": 2,
+        "1,18": 6
+      },
+      "maCua": {
+        "1,5": [
+          9,
+          9,
+          9,
+          7,
+          7,
+          10,
+          10,
+          10,
+          10,
+          5,
+          11,
+          11
+        ],
+        "1,11": [
+          8,
+          1,
+          9,
+          3,
+          7,
+          2,
+          2,
+          6,
+          10,
+          4,
+          5,
+          1,
+          3,
+          11,
+          2
+        ],
+        "1,14": [
+          8,
+          9,
+          9,
+          7,
+          7,
+          2,
+          6,
+          10,
+          10,
+          5,
+          5,
+          3,
+          11,
+          11
+        ],
+        "1,19": [
+          9,
+          9,
+          9,
+          10,
+          10,
+          10,
+          10,
+          10,
+          11,
+          11
+        ]
+      },
+      "buocToiDa": 27
+    },
+    {
+      "o": [
+        "###############",
+        "#RB.^*BD.*BD.C#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "1,6": 3,
+        "1,10": 7
+      },
+      "maCua": {
+        "1,7": [
+          5,
+          4,
+          3,
+          9,
+          9,
+          9,
+          8,
+          7,
+          6,
+          5
+        ],
+        "1,11": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ]
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "###################",
+        "#RB.BD^.*BD.*.BD*C#",
+        "###################"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          9,
+          2,
+          9,
+          2,
+          9,
+          1,
+          1,
+          1,
+          1,
+          8,
+          3,
+          4,
+          12
+        ],
+        "1,4": 2,
+        "1,9": 5,
+        "1,14": 10
+      },
+      "maCua": {
+        "1,5": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          1,
+          1,
+          1,
+          8,
+          8,
+          4,
+          12
+        ],
+        "1,10": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          8,
+          8,
+          8,
+          12
+        ],
+        "1,15": [
+          9,
+          9,
+          9,
+          9,
+          12
+        ]
+      },
+      "buocToiDa": 22
+    }
+  ],
+  "codeMau": "# Bảng đầu (ngay bên phải Robo): độ cao dãy núi. Trước mỗi cửa: số k.\n# Mã cửa: dãy số lớn nhất của từng đoạn k núi liền nhau.\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Đọc dãy núi ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+    "Dùng một deque chứa **vị trí** các núi, độ cao giảm dần từ đầu tới cuối deque: đầu deque luôn là núi cao nhất của đoạn đang nhìn.",
+    "Thêm núi i: bỏ ở cuối deque những núi thấp hơn hoặc bằng núi i (chúng không bao giờ là cao nhất nữa), rồi thêm i vào cuối. Đầu deque nằm ngoài đoạn (vị trí nhỏ hơn hoặc bằng i - k) thì bỏ đi. Từ núi thứ k trở đi, mỗi lần ghi độ cao núi ở đầu deque."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        k = robo.doc_bang()\n        dq = []\n        kq = []\n        for i in range(len(a)):\n            while dq and a[dq[-1]] <= a[i]:\n                dq.pop()\n            dq.append(i)\n            if dq[0] <= i - k:\n                dq.pop(0)\n            if i >= k - 1:\n                kq.append(a[dq[0]])\n        robo.mo_cua(kq)\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <deque>\nusing namespace std;\n\nint main() {\n    // Bảng đầu (ngay bên phải Robo): độ cao dãy núi. Trước mỗi cửa: số k.\n    // Mã cửa: dãy số lớn nhất của từng đoạn k núi liền nhau.\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc dãy núi ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Dùng một `deque<int>` chứa **vị trí** các núi, độ cao giảm dần từ đầu tới cuối deque: đầu deque (`front()`) luôn là núi cao nhất của đoạn đang nhìn.",
+        "Thêm núi i: bỏ ở cuối deque (`pop_back()`) những núi thấp hơn hoặc bằng núi i (chúng không bao giờ là cao nhất nữa), rồi `push_back(i)`. Đầu deque nằm ngoài đoạn (vị trí nhỏ hơn hoặc bằng i - k) thì `pop_front()`. Từ núi thứ k trở đi, mỗi lần ghi độ cao núi ở đầu deque."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <deque>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            deque<int> dq;\n            vector<int> kq;\n            for (int i = 0; i < a.size(); i++) {\n                while (!dq.empty() && a[dq.back()] <= a[i]) {\n                    dq.pop_back();\n                }\n                dq.push_back(i);\n                if (dq.front() <= i - k) {\n                    dq.pop_front();\n                }\n                if (i >= k - 1) {\n                    kq.push_back(a[dq.front()]);\n                }\n            }\n            robo.mo_cua(kq);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu (ngay bên phải Robo): độ cao dãy núi. Trước mỗi cửa: số k.\n    // Mã cửa: dãy số lớn nhất của từng đoạn k núi liền nhau.\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc dãy núi ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "C không có sẵn deque: dùng một mảng `dq` với hai chỉ số `dau` (phần tử đầu) và `cuoi` (chỗ trống ngay sau phần tử cuối). Deque chứa **vị trí** các núi, độ cao giảm dần từ đầu tới cuối deque: đầu deque luôn là núi cao nhất của đoạn đang nhìn.",
+        "Thêm núi i: bỏ ở cuối deque những núi thấp hơn hoặc bằng núi i (chúng không bao giờ là cao nhất nữa), rồi thêm i vào cuối. Đầu deque nằm ngoài đoạn (vị trí nhỏ hơn hoặc bằng i - k) thì bỏ đi (`dau++`). Từ núi thứ k trở đi, mỗi lần ghi độ cao núi ở đầu deque."
+      ],
+      "gon": 25,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            int dq[100];\n            int dau = 0;\n            int cuoi = 0;\n            int kq[100];\n            int m = 0;\n            for (int i = 0; i < n; i++) {\n                while (cuoi > dau && a[dq[cuoi - 1]] <= a[i]) {\n                    cuoi--;\n                }\n                dq[cuoi++] = i;\n                if (dq[dau] <= i - k) {\n                    dau++;\n                }\n                if (i >= k - 1) {\n                    kq[m++] = a[dq[dau]];\n                }\n            }\n            robo.mo_cua_day(kq, m);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu (ngay bên phải Robo): độ cao dãy núi. Trước mỗi cửa: số k.\n        // Mã cửa: dãy số lớn nhất của từng đoạn k núi liền nhau.\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đọc dãy núi ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Dùng một deque `Deque<Integer> dq = new ArrayDeque<>();` chứa **vị trí** các núi, độ cao giảm dần từ đầu tới cuối deque: đầu deque (`dq.peekFirst()`) luôn là núi cao nhất của đoạn đang nhìn.",
+        "Thêm núi i: bỏ ở cuối deque (`dq.pollLast()`) những núi thấp hơn hoặc bằng núi i (chúng không bao giờ là cao nhất nữa), rồi thêm i vào cuối (`dq.addLast(i)`). Đầu deque nằm ngoài đoạn (vị trí nhỏ hơn hoặc bằng i - k) thì bỏ đi (`dq.pollFirst()`). Từ núi thứ k trở đi, mỗi lần ghi độ cao núi ở đầu deque vào một `List<Integer>`."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int k = robo.doc_bang();\n                Deque<Integer> dq = new ArrayDeque<>();\n                List<Integer> kq = new ArrayList<>();\n                for (int i = 0; i < a.length; i++) {\n                    while (!dq.isEmpty() && a[dq.peekLast()] <= a[i]) {\n                        dq.pollLast();\n                    }\n                    dq.addLast(i);\n                    if (dq.peekFirst() <= i - k) {\n                        dq.pollFirst();\n                    }\n                    if (i >= k - 1) {\n                        kq.add(a[dq.peekFirst()]);\n                    }\n                }\n                robo.mo_cua(kq);\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu (ngay bên phải Robo): độ cao dãy núi. Trước mỗi cửa: số k.\n// Mã cửa: dãy số lớn nhất của từng đoạn k núi liền nhau.\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc dãy núi ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Dùng một deque chứa **vị trí** các núi, độ cao giảm dần từ đầu tới cuối deque: đầu deque luôn là núi cao nhất của đoạn đang nhìn. JavaScript dùng mảng làm deque: thêm cuối `push`, bỏ cuối `pop`, bỏ đầu `shift`.",
+        "Thêm núi i: bỏ ở cuối deque những núi thấp hơn hoặc bằng núi i (chúng không bao giờ là cao nhất nữa), rồi thêm i vào cuối. Đầu deque nằm ngoài đoạn (vị trí nhỏ hơn hoặc bằng i - k) thì bỏ đi. Từ núi thứ k trở đi, mỗi lần ghi độ cao núi ở đầu deque."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let k = robo.doc_bang();\n    let dq = [];\n    let kq = [];\n    for (let i = 0; i < a.length; i++) {\n      while (dq.length > 0 && a[dq.at(-1)] <= a[i]) {\n        dq.pop();\n      }\n      dq.push(i);\n      if (dq[0] <= i - k) {\n        dq.shift();\n      }\n      if (i >= k - 1) {\n        kq.push(a[dq[0]]);\n      }\n    }\n    robo.mo_cua(kq);\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu (ngay bên phải Robo): độ cao dãy núi. Trước mỗi cửa: số k.\n// Mã cửa: dãy số lớn nhất của từng đoạn k núi liền nhau.\nrobo.di_phai();\nint[] a = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc dãy núi ở bảng đầu. Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Dùng một deque chứa **vị trí** các núi, độ cao giảm dần từ đầu tới cuối deque: đầu deque luôn là núi cao nhất của đoạn đang nhìn. C# không có kiểu deque riêng, dùng `LinkedList<int>`: `First.Value`, `Last.Value`, `AddLast`, `RemoveFirst`, `RemoveLast`.",
+        "Thêm núi i: bỏ ở cuối deque những núi thấp hơn hoặc bằng núi i (chúng không bao giờ là cao nhất nữa), rồi thêm i vào cuối. Đầu deque nằm ngoài đoạn (vị trí nhỏ hơn hoặc bằng i - k) thì bỏ đi. Từ núi thứ k trở đi, mỗi lần ghi độ cao núi ở đầu deque."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[] a = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int k = robo.doc_bang();\n        LinkedList<int> dq = new LinkedList<int>();\n        List<int> kq = new List<int>();\n        for (int i = 0; i < a.Length; i++)\n        {\n            while (dq.Count > 0 && a[dq.Last.Value] <= a[i])\n            {\n                dq.RemoveLast();\n            }\n            dq.AddLast(i);\n            if (dq.First.Value <= i - k)\n            {\n                dq.RemoveFirst();\n            }\n            if (i >= k - 1)\n            {\n                kq.Add(a[dq.First.Value]);\n            }\n        }\n        robo.mo_cua(kq);\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu (ngay bên phải Robo): độ cao dãy núi. Trước mỗi cửa: số k.\n\t// Mã cửa: dãy số lớn nhất của từng đoạn k núi liền nhau.\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đọc dãy núi ở bảng đầu. Khung quen thuộc: vòng lặp `for !robo.den_dich() {`; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Dùng một slice `dq := []int{}` làm deque chứa **vị trí** các núi, độ cao giảm dần từ đầu tới cuối deque: đầu deque `dq[0]` luôn là núi cao nhất của đoạn đang nhìn.",
+        "Thêm núi i: bỏ ở cuối deque những núi thấp hơn hoặc bằng núi i (chúng không bao giờ là cao nhất nữa), rồi thêm i vào cuối. Đầu deque nằm ngoài đoạn (vị trí nhỏ hơn hoặc bằng i - k) thì bỏ đi (`dq = dq[1:]`). Từ núi thứ k trở đi, mỗi lần ghi độ cao núi ở đầu deque."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tk := robo.doc_bang().So()\n\t\t\tdq := []int{}\n\t\t\tkq := []int{}\n\t\t\tfor i, x := range a {\n\t\t\t\tfor len(dq) > 0 && a[dq[len(dq)-1]] <= x {\n\t\t\t\t\tdq = dq[:len(dq)-1]\n\t\t\t\t}\n\t\t\t\tdq = append(dq, i)\n\t\t\t\tif dq[0] <= i-k {\n\t\t\t\t\tdq = dq[1:]\n\t\t\t\t}\n\t\t\t\tif i >= k-1 {\n\t\t\t\t\tkq = append(kq, a[dq[0]])\n\t\t\t\t}\n\t\t\t}\n\t\t\trobo.mo_cua(kq)\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

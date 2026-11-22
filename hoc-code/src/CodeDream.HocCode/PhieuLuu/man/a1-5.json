@@ -1,0 +1,159 @@
+{
+  "id": "a1-5",
+  "thuTu": 5,
+  "ten": "Số ghép bí ẩn",
+  "khaiNiem": "Thêm chữ số vào bên phải",
+  "moTa": "Thử thách cuối chương: viết thêm một chữ số vào bên phải **số bí ẩn** thì được **số mới**. Bảng trên ghi tổng của số mới và số bí ẩn, bảng dưới ghi chữ số được viết thêm.\n\nSố bí ẩn là số ô Robo đi sang phải **từ bảng dưới** tới viên đá quý, còn mã cửa bên dưới viên đá là **số mới**. Em tìm số bí ẩn bằng phép toán, không đoán mò được đâu!",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 9
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#RB#######",
+        "##B.....*#",
+        "########D#",
+        "########C#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 69,
+        "2,2": 3
+      },
+      "maCua": 63,
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "########",
+        "#RB#####",
+        "##B...*#",
+        "######D#",
+        "######C#",
+        "########"
+      ],
+      "bang": {
+        "1,2": 51,
+        "2,2": 7
+      },
+      "maCua": 47,
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "############",
+        "#RB#########",
+        "##B.......*#",
+        "##########D#",
+        "##########C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 93,
+        "2,2": 5
+      },
+      "maCua": 85,
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "#######",
+        "#RB####",
+        "##B..*#",
+        "#####D#",
+        "#####C#",
+        "#######"
+      ],
+      "bang": {
+        "1,2": 42,
+        "2,2": 9
+      },
+      "maCua": 39,
+      "buocToiDa": 9
+    }
+  ],
+  "codeMau": "# Viết thêm chữ số x vào bên phải số a thì được a * 10 + x.\n# Bảng trên: tổng số mới + số bí ẩn. Bảng dưới: chữ số x.\n\n",
+  "goiY": [
+    "Gọi số bí ẩn là `a`. Số mới là `a * 10 + x`, nên tổng là `a * 10 + x + a`, tức là 11 lần `a` cộng thêm `x`.",
+    "Lấy tổng trừ `x` rồi chia nguyên cho 11 là ra số bí ẩn. Cất vào biến để vừa dùng đi đường, vừa dùng tính mã cửa.",
+    "Cửa nằm ngay dưới viên đá quý: nhặt đá xong thì Robo đã đứng sát cửa. Mở cửa xong đi xuống 2 ô là tới cờ."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nt = robo.doc_bang()\nrobo.di_xuong()\nx = robo.doc_bang()\na = (t - x) // 11\nrobo.di_phai(a)\nrobo.nhat()\nrobo.mo_cua(a * 10 + x)\nrobo.di_xuong(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Viết thêm chữ số x vào bên phải số a thì được a * 10 + x.\n    // Bảng trên: tổng số mới + số bí ẩn. Bảng dưới: chữ số x.\n    return 0;\n}\n",
+      "goiY": [
+        "Gọi số bí ẩn là `a`. Số mới là `a * 10 + x`, nên tổng là `a * 10 + x + a`, tức là 11 lần `a` cộng thêm `x`.",
+        "Lấy tổng trừ `x` rồi chia nguyên cho 11 là ra số bí ẩn. Cất vào biến để vừa dùng đi đường, vừa dùng tính mã cửa.",
+        "Cửa nằm ngay dưới viên đá quý: nhặt đá xong thì Robo đã đứng sát cửa. Mở cửa xong đi xuống 2 ô là tới cờ."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int t = robo.doc_bang();\n    robo.di_xuong();\n    int x = robo.doc_bang();\n    int a = (t - x) / 11;\n    robo.di_phai(a);\n    robo.nhat();\n    robo.mo_cua(a * 10 + x);\n    robo.di_xuong(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Viết thêm chữ số x vào bên phải số a thì được a * 10 + x.\n    // Bảng trên: tổng số mới + số bí ẩn. Bảng dưới: chữ số x.\n    return 0;\n}\n",
+      "goiY": [
+        "Gọi số bí ẩn là `a`. Số mới là `a * 10 + x`, nên tổng là `a * 10 + x + a`, tức là 11 lần `a` cộng thêm `x`.",
+        "Lấy tổng trừ `x` rồi chia nguyên cho 11 là ra số bí ẩn. Cất vào biến để vừa dùng đi đường, vừa dùng tính mã cửa.",
+        "Cửa nằm ngay dưới viên đá quý: nhặt đá xong thì Robo đã đứng sát cửa. Mở cửa xong đi xuống 2 ô là tới cờ."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int t = robo.doc_bang();\n    robo.di_xuong();\n    int x = robo.doc_bang();\n    int a = (t - x) / 11;\n    robo.di_phai(a);\n    robo.nhat();\n    robo.mo_cua(a * 10 + x);\n    robo.di_xuong(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Viết thêm chữ số x vào bên phải số a thì được a * 10 + x.\n        // Bảng trên: tổng số mới + số bí ẩn. Bảng dưới: chữ số x.\n    }\n}\n",
+      "goiY": [
+        "Gọi số bí ẩn là `a`. Số mới là `a * 10 + x`, nên tổng là `a * 10 + x + a`, tức là 11 lần `a` cộng thêm `x`.",
+        "Lấy tổng trừ `x` rồi chia nguyên cho 11 là ra số bí ẩn. Cất vào biến để vừa dùng đi đường, vừa dùng tính mã cửa.",
+        "Cửa nằm ngay dưới viên đá quý: nhặt đá xong thì Robo đã đứng sát cửa. Mở cửa xong đi xuống 2 ô là tới cờ."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int t = robo.doc_bang();\n        robo.di_xuong();\n        int x = robo.doc_bang();\n        int a = (t - x) / 11;\n        robo.di_phai(a);\n        robo.nhat();\n        robo.mo_cua(a * 10 + x);\n        robo.di_xuong(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Viết thêm chữ số x vào bên phải số a thì được a * 10 + x.\n// Bảng trên: tổng số mới + số bí ẩn. Bảng dưới: chữ số x.\n\n",
+      "goiY": [
+        "Gọi số bí ẩn là `a`. Số mới là `a * 10 + x`, nên tổng là `a * 10 + x + a`, tức là 11 lần `a` cộng thêm `x`.",
+        "Lấy tổng trừ `x` rồi chia cho 11 (luôn chia hết) là ra số bí ẩn. Cất vào biến để vừa dùng đi đường, vừa dùng tính mã cửa.",
+        "Cửa nằm ngay dưới viên đá quý: nhặt đá xong thì Robo đã đứng sát cửa. Mở cửa xong đi xuống 2 ô là tới cờ."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "robo.di_phai();\nlet t = robo.doc_bang();\nrobo.di_xuong();\nlet x = robo.doc_bang();\nlet a = (t - x) / 11;\nrobo.di_phai(a);\nrobo.nhat();\nrobo.mo_cua(a * 10 + x);\nrobo.di_xuong(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Viết thêm chữ số x vào bên phải số a thì được a * 10 + x.\n// Bảng trên: tổng số mới + số bí ẩn. Bảng dưới: chữ số x.\n",
+      "goiY": [
+        "Gọi số bí ẩn là `a`. Số mới là `a * 10 + x`, nên tổng là `a * 10 + x + a`, tức là 11 lần `a` cộng thêm `x`.",
+        "Lấy tổng trừ `x` rồi chia nguyên cho 11 là ra số bí ẩn. Cất vào biến để vừa dùng đi đường, vừa dùng tính mã cửa.",
+        "Cửa nằm ngay dưới viên đá quý: nhặt đá xong thì Robo đã đứng sát cửa. Mở cửa xong đi xuống 2 ô là tới cờ."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint t = robo.doc_bang();\nrobo.di_xuong();\nint x = robo.doc_bang();\nint a = (t - x) / 11;\nrobo.di_phai(a);\nrobo.nhat();\nrobo.mo_cua(a * 10 + x);\nrobo.di_xuong(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Viết thêm chữ số x vào bên phải số a thì được a * 10 + x.\n\t// Bảng trên: tổng số mới + số bí ẩn. Bảng dưới: chữ số x.\n}\n",
+      "goiY": [
+        "Gọi số bí ẩn là `a`. Số mới là `a * 10 + x`, nên tổng là `a * 10 + x + a`, tức là 11 lần `a` cộng thêm `x`.",
+        "Lấy tổng trừ `x` rồi chia cho 11 (hai số nguyên chia nhau bằng `/` là ra số nguyên) là ra số bí ẩn. Cất vào biến để vừa dùng đi đường, vừa dùng tính mã cửa.",
+        "Cửa nằm ngay dưới viên đá quý: nhặt đá xong thì Robo đã đứng sát cửa. Mở cửa xong đi xuống 2 ô là tới cờ."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tt := robo.doc_bang().So()\n\trobo.di_xuong()\n\tx := robo.doc_bang().So()\n\ta := (t - x) / 11\n\trobo.di_phai(a)\n\trobo.nhat()\n\trobo.mo_cua(a*10 + x)\n\trobo.di_xuong(2)\n}\n"
+    }
+  }
+}

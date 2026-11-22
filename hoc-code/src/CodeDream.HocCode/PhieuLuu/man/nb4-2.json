@@ -1,0 +1,283 @@
+{
+  "id": "nb4-2",
+  "thuTu": 1082,
+  "ten": "Bức tranh nén",
+  "khaiNiem": "Giải nén chuỗi",
+  "moTa": "Hoạ sĩ Blue gửi cho Robo một bức tranh **pixel**, nhưng để gửi cho nhanh, tranh đã bị **nén** thành một chuỗi trên bảng. Robo có **Cọ vẽ**: `robo.to_mau(\"do\")` tô màu ô Robo đang đứng (1 bước).\n\n| Ký tự | Nghĩa |\n| --- | --- |\n| `d` | đỏ (`\"do\"`) |\n| `v` | vàng (`\"vang\"`) |\n| `x` | xanh lá (`\"xanh\"`) |\n| `l` | xanh lam (`\"lam\"`) |\n| `.` | ô để trống, không tô |\n| `/` | hết một hàng tranh, sang hàng dưới |\n\nSố đứng trước chữ là **số ô liền nhau** cùng màu, và số có thể có **nhiều chữ số**. Ví dụ `\"2d1.3v/6l\"` là hai hàng: hàng trên 2 ô đỏ, 1 ô trống, 3 ô vàng; hàng dưới 6 ô lam.\n\n**Nhiệm vụ:** bước lên bảng (bên phải Robo) đọc chuỗi. Góc trái trên của tranh là ô **ngay dưới bảng**. Vẽ đúng từng ô: tô sai màu hay tô vào ô phải để trống là hỏng tranh! Bên phải tranh luôn có một cột trống để Robo đứng.\n\nKiến thức: giống bài **Giải nén xâu**: gặp chữ số thì ghép vào số đang đọc (số cũ nhân 10 rồi cộng chữ số mới), gặp chữ thì làm việc đó đúng bấy nhiêu lần rồi cho số về 0.",
+  "mucTieu": {
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "to_mau",
+    "mau_o"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 24
+  },
+  "banDo": [
+    {
+      "o": [
+        "#########",
+        "#RB######",
+        "##......#",
+        "##......#",
+        "##......#",
+        "##......#",
+        "#########"
+      ],
+      "bang": {
+        "1,2": "1.3d1./2d1v2d/2.1v2./1.3v1."
+      },
+      "tranh": {
+        "2,3": "do",
+        "2,4": "do",
+        "2,5": "do",
+        "3,2": "do",
+        "3,3": "do",
+        "3,4": "vang",
+        "3,5": "do",
+        "3,6": "do",
+        "4,4": "vang",
+        "5,3": "vang",
+        "5,4": "vang",
+        "5,5": "vang"
+      },
+      "buocToiDa": 52
+    },
+    {
+      "o": [
+        "##########",
+        "#RB#######",
+        "##.......#",
+        "##.......#",
+        "##.......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": "6d/2d2v2d/6d"
+      },
+      "tranh": {
+        "2,2": "do",
+        "2,3": "do",
+        "2,4": "do",
+        "2,5": "do",
+        "2,6": "do",
+        "2,7": "do",
+        "3,2": "do",
+        "3,3": "do",
+        "3,4": "vang",
+        "3,5": "vang",
+        "3,6": "do",
+        "3,7": "do",
+        "4,2": "do",
+        "4,3": "do",
+        "4,4": "do",
+        "4,5": "do",
+        "4,6": "do",
+        "4,7": "do"
+      },
+      "buocToiDa": 52
+    },
+    {
+      "o": [
+        "###########",
+        "#RB########",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "##........#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": "3.1d3./2.3d2./1.5d1./1.2v1l2v1./1.2v1l2v1."
+      },
+      "tranh": {
+        "2,5": "do",
+        "3,4": "do",
+        "3,5": "do",
+        "3,6": "do",
+        "4,3": "do",
+        "4,4": "do",
+        "4,5": "do",
+        "4,6": "do",
+        "4,7": "do",
+        "5,3": "vang",
+        "5,4": "vang",
+        "5,5": "lam",
+        "5,6": "vang",
+        "5,7": "vang",
+        "6,3": "vang",
+        "6,4": "vang",
+        "6,5": "lam",
+        "6,6": "vang",
+        "6,7": "vang"
+      },
+      "buocToiDa": 88
+    },
+    {
+      "o": [
+        "##############",
+        "#RB###########",
+        "##...........#",
+        "##...........#",
+        "##...........#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": "10l/3l4x3l/10x"
+      },
+      "tranh": {
+        "2,2": "lam",
+        "2,3": "lam",
+        "2,4": "lam",
+        "2,5": "lam",
+        "2,6": "lam",
+        "2,7": "lam",
+        "2,8": "lam",
+        "2,9": "lam",
+        "2,10": "lam",
+        "2,11": "lam",
+        "3,2": "lam",
+        "3,3": "lam",
+        "3,4": "lam",
+        "3,5": "xanh",
+        "3,6": "xanh",
+        "3,7": "xanh",
+        "3,8": "xanh",
+        "3,9": "lam",
+        "3,10": "lam",
+        "3,11": "lam",
+        "4,2": "xanh",
+        "4,3": "xanh",
+        "4,4": "xanh",
+        "4,5": "xanh",
+        "4,6": "xanh",
+        "4,7": "xanh",
+        "4,8": "xanh",
+        "4,9": "xanh",
+        "4,10": "xanh",
+        "4,11": "xanh"
+      },
+      "buocToiDa": 84
+    },
+    {
+      "o": [
+        "#################",
+        "#RB##############",
+        "##..............#",
+        "##..............#",
+        "##..............#",
+        "#################"
+      ],
+      "bang": {
+        "1,2": "12.1x/1x11.1x/13x"
+      },
+      "tranh": {
+        "2,14": "xanh",
+        "3,2": "xanh",
+        "3,14": "xanh",
+        "4,2": "xanh",
+        "4,3": "xanh",
+        "4,4": "xanh",
+        "4,5": "xanh",
+        "4,6": "xanh",
+        "4,7": "xanh",
+        "4,8": "xanh",
+        "4,9": "xanh",
+        "4,10": "xanh",
+        "4,11": "xanh",
+        "4,12": "xanh",
+        "4,13": "xanh",
+        "4,14": "xanh"
+      },
+      "buocToiDa": 85
+    }
+  ],
+  "codeMau": "# Đọc chuỗi tranh nén rồi xét từng ký tự.\n# Chữ số: ghép vào số đang đọc. Chữ màu hay \".\": tô (hoặc bỏ qua) bấy nhiêu ô. \"/\": sang hàng dưới.\nrobo.di_phai()\ntranh = robo.doc_bang()\nrobo.di_xuong()\n",
+  "goiY": [
+    "Dùng một biến số, lúc đầu bằng 0. Gặp chữ số thì số mới = số cũ × 10 + chữ số đó, như \"1\" rồi \"2\" thành 12.",
+    "Gặp chữ màu thì lặp đúng số lần đó: mỗi lần tô ô đang đứng (ô \".\" thì không tô) rồi bước sang phải. Nhớ đếm xem hàng này Robo đã đi sang phải bao nhiêu ô.",
+    "Gặp \"/\": đi sang trái đúng số ô đã đi ở hàng vừa vẽ, xuống 1 ô, rồi bắt đầu đếm lại từ 0."
+  ],
+  "loiGiaiMau": "robo.di_phai()\ns = robo.doc_bang()\nrobo.di_xuong()\nso = 0\ndai = 0\nfor ch in s:\n    if \"0\" <= ch <= \"9\":\n        so = so * 10 + ord(ch) - ord(\"0\")\n    elif ch == \"/\":\n        robo.di_trai(dai)\n        robo.di_xuong()\n        dai = 0\n    else:\n        for i in range(so):\n            if ch == \"d\":\n                robo.to_mau(\"do\")\n            elif ch == \"v\":\n                robo.to_mau(\"vang\")\n            elif ch == \"x\":\n                robo.to_mau(\"xanh\")\n            elif ch == \"l\":\n                robo.to_mau(\"lam\")\n            robo.di_phai()\n        dai = dai + so\n        so = 0\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Đọc chuỗi tranh nén rồi xét từng ký tự.\n    // Chữ số: ghép vào số đang đọc. Chữ màu hay '.': tô (hoặc bỏ qua) bấy nhiêu ô. '/': sang hàng dưới.\n    robo.di_phai();\n    string tranh = robo.doc_bang();\n    robo.di_xuong();\n    return 0;\n}\n",
+      "goiY": [
+        "Dùng một biến số, lúc đầu bằng 0. Gặp chữ số thì số mới = số cũ × 10 + chữ số đó (chữ số `ch` đổi ra số bằng `ch - '0'`), như '1' rồi '2' thành 12.",
+        "Gặp chữ màu thì lặp đúng số lần đó: mỗi lần tô ô đang đứng (ô '.' thì không tô) rồi bước sang phải. Nhớ đếm xem hàng này Robo đã đi sang phải bao nhiêu ô.",
+        "Gặp '/': đi sang trái đúng số ô đã đi ở hàng vừa vẽ, xuống 1 ô, rồi bắt đầu đếm lại từ 0."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    string s = robo.doc_bang();\n    robo.di_xuong();\n    int so = 0;\n    int dai = 0;\n    for (char ch : s) {\n        if (ch >= '0' && ch <= '9') {\n            so = so * 10 + (ch - '0');\n        } else if (ch == '/') {\n            robo.di_trai(dai);\n            robo.di_xuong();\n            dai = 0;\n        } else {\n            for (int i = 0; i < so; i++) {\n                if (ch == 'd') {\n                    robo.to_mau(\"do\");\n                } else if (ch == 'v') {\n                    robo.to_mau(\"vang\");\n                } else if (ch == 'x') {\n                    robo.to_mau(\"xanh\");\n                } else if (ch == 'l') {\n                    robo.to_mau(\"lam\");\n                }\n                robo.di_phai();\n            }\n            dai = dai + so;\n            so = 0;\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đọc chuỗi tranh nén rồi xét từng ký tự.\n    // Chữ số: ghép vào số đang đọc. Chữ màu hay \".\": tô (hoặc bỏ qua) bấy nhiêu ô. \"/\": sang hàng dưới.\n    robo.di_phai();\n    char *tranh = robo.doc_chu();\n    robo.di_xuong();\n    return 0;\n}\n",
+      "goiY": [
+        "Dùng một biến số, lúc đầu bằng 0. Gặp chữ số `ch` (tức `ch >= '0' && ch <= '9'`) thì số mới = số cũ × 10 + `ch - '0'`, như '1' rồi '2' thành 12.",
+        "Gặp chữ màu thì lặp đúng số lần đó: mỗi lần tô ô đang đứng (ô '.' thì không tô) rồi bước sang phải. Nhớ đếm xem hàng này Robo đã đi sang phải bao nhiêu ô.",
+        "Gặp '/': đi sang trái đúng số ô đã đi ở hàng vừa vẽ, xuống 1 ô, rồi bắt đầu đếm lại từ 0."
+      ],
+      "gon": 25,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    char *s = robo.doc_chu();\n    robo.di_xuong();\n    int so = 0;\n    int dai = 0;\n    for (int i = 0; i < strlen(s); i++) {\n        char ch = s[i];\n        if (ch >= '0' && ch <= '9') {\n            so = so * 10 + ch - '0';\n        } else if (ch == '/') {\n            robo.di_trai(dai);\n            robo.di_xuong();\n            dai = 0;\n        } else {\n            for (int j = 0; j < so; j++) {\n                if (ch == 'd') {\n                    robo.to_mau(\"do\");\n                } else if (ch == 'v') {\n                    robo.to_mau(\"vang\");\n                } else if (ch == 'x') {\n                    robo.to_mau(\"xanh\");\n                } else if (ch == 'l') {\n                    robo.to_mau(\"lam\");\n                }\n                robo.di_phai();\n            }\n            dai = dai + so;\n            so = 0;\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đọc chuỗi tranh nén rồi xét từng ký tự.\n        // Chữ số: ghép vào số đang đọc. Chữ màu hay \".\": tô (hoặc bỏ qua) bấy nhiêu ô. \"/\": sang hàng dưới.\n        robo.di_phai();\n        String tranh = robo.doc_bang();\n        robo.di_xuong();\n    }\n}\n",
+      "goiY": [
+        "Dùng một biến số, lúc đầu bằng 0. Gặp chữ số thì số mới = số cũ × 10 + chữ số đó, như '1' rồi '2' thành 12. Với `char ch`, chữ số đó là `ch - '0'`.",
+        "Gặp chữ màu thì lặp đúng số lần đó: mỗi lần tô ô đang đứng (ô '.' thì không tô) rồi bước sang phải. Nhớ đếm xem hàng này Robo đã đi sang phải bao nhiêu ô.",
+        "Gặp '/': đi sang trái đúng số ô đã đi ở hàng vừa vẽ, xuống 1 ô, rồi bắt đầu đếm lại từ 0."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        String s = robo.doc_bang();\n        robo.di_xuong();\n        int so = 0;\n        int dai = 0;\n        for (char ch : s.toCharArray()) {\n            if (ch >= '0' && ch <= '9') {\n                so = so * 10 + ch - '0';\n            } else if (ch == '/') {\n                robo.di_trai(dai);\n                robo.di_xuong();\n                dai = 0;\n            } else {\n                for (int i = 0; i < so; i++) {\n                    if (ch == 'd') {\n                        robo.to_mau(\"do\");\n                    } else if (ch == 'v') {\n                        robo.to_mau(\"vang\");\n                    } else if (ch == 'x') {\n                        robo.to_mau(\"xanh\");\n                    } else if (ch == 'l') {\n                        robo.to_mau(\"lam\");\n                    }\n                    robo.di_phai();\n                }\n                dai = dai + so;\n                so = 0;\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đọc chuỗi tranh nén rồi xét từng ký tự.\n// Chữ số: ghép vào số đang đọc. Chữ màu hay \".\": tô (hoặc bỏ qua) bấy nhiêu ô. \"/\": sang hàng dưới.\nrobo.di_phai();\nlet tranh = robo.doc_bang();\nrobo.di_xuong();\n",
+      "goiY": [
+        "Dùng một biến số, lúc đầu bằng 0. Gặp chữ số thì số mới = số cũ × 10 + chữ số đó (`Number(ch)` đổi chữ số thành số), như \"1\" rồi \"2\" thành 12.",
+        "Gặp chữ màu thì lặp đúng số lần đó: mỗi lần tô ô đang đứng (ô \".\" thì không tô) rồi bước sang phải. Nhớ đếm xem hàng này Robo đã đi sang phải bao nhiêu ô.",
+        "Gặp \"/\": đi sang trái đúng số ô đã đi ở hàng vừa vẽ, xuống 1 ô, rồi bắt đầu đếm lại từ 0."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "robo.di_phai();\nlet s = robo.doc_bang();\nrobo.di_xuong();\nlet so = 0;\nlet dai = 0;\nfor (const ch of s) {\n  if (ch >= \"0\" && ch <= \"9\") {\n    so = so * 10 + Number(ch);\n  } else if (ch == \"/\") {\n    robo.di_trai(dai);\n    robo.di_xuong();\n    dai = 0;\n  } else {\n    for (let i = 0; i < so; i++) {\n      if (ch == \"d\") {\n        robo.to_mau(\"do\");\n      } else if (ch == \"v\") {\n        robo.to_mau(\"vang\");\n      } else if (ch == \"x\") {\n        robo.to_mau(\"xanh\");\n      } else if (ch == \"l\") {\n        robo.to_mau(\"lam\");\n      }\n      robo.di_phai();\n    }\n    dai = dai + so;\n    so = 0;\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đọc chuỗi tranh nén rồi xét từng ký tự.\n// Chữ số: ghép vào số đang đọc. Chữ màu hay \".\": tô (hoặc bỏ qua) bấy nhiêu ô. \"/\": sang hàng dưới.\nrobo.di_phai();\nstring tranh = robo.doc_bang();\nrobo.di_xuong();\n",
+      "goiY": [
+        "Dùng một biến số, lúc đầu bằng 0. Gặp chữ số thì số mới = số cũ × 10 + chữ số đó, như \"1\" rồi \"2\" thành 12. Với `char ch`, giá trị của chữ số là `ch - '0'`.",
+        "Gặp chữ màu thì lặp đúng số lần đó: mỗi lần tô ô đang đứng (ô \".\" thì không tô) rồi bước sang phải. Nhớ đếm xem hàng này Robo đã đi sang phải bao nhiêu ô.",
+        "Gặp \"/\": đi sang trái đúng số ô đã đi ở hàng vừa vẽ, xuống 1 ô, rồi bắt đầu đếm lại từ 0."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nstring s = robo.doc_bang();\nrobo.di_xuong();\nint so = 0;\nint dai = 0;\nforeach (char ch in s)\n{\n    if (ch >= '0' && ch <= '9')\n    {\n        so = so * 10 + ch - '0';\n    }\n    else if (ch == '/')\n    {\n        robo.di_trai(dai);\n        robo.di_xuong();\n        dai = 0;\n    }\n    else\n    {\n        for (int i = 0; i < so; i++)\n        {\n            if (ch == 'd')\n            {\n                robo.to_mau(\"do\");\n            }\n            else if (ch == 'v')\n            {\n                robo.to_mau(\"vang\");\n            }\n            else if (ch == 'x')\n            {\n                robo.to_mau(\"xanh\");\n            }\n            else if (ch == 'l')\n            {\n                robo.to_mau(\"lam\");\n            }\n            robo.di_phai();\n        }\n        dai = dai + so;\n        so = 0;\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đọc chuỗi tranh nén rồi xét từng ký tự.\n\t// Chữ số: ghép vào số đang đọc. Chữ màu hay \".\": tô (hoặc bỏ qua) bấy nhiêu ô. \"/\": sang hàng dưới.\n\trobo.di_phai()\n\ttranh := robo.doc_bang().Chu()\n\trobo.di_xuong()\n\t_ = tranh // Go báo lỗi nếu biến chưa dùng: dùng tranh rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Dùng một biến số, lúc đầu bằng 0. Gặp chữ số thì số mới = số cũ × 10 + chữ số đó, như \"1\" rồi \"2\" thành 12. Trong Go, chữ số `ch` (kiểu rune) đổi ra số bằng `int(ch - '0')`.",
+        "Gặp chữ màu thì lặp đúng số lần đó: mỗi lần tô ô đang đứng (ô \".\" thì không tô) rồi bước sang phải. Nhớ đếm xem hàng này Robo đã đi sang phải bao nhiêu ô.",
+        "Gặp `'/'`: đi sang trái đúng số ô đã đi ở hàng vừa vẽ, xuống 1 ô, rồi bắt đầu đếm lại từ 0."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ts := robo.doc_bang().Chu()\n\trobo.di_xuong()\n\tso := 0\n\tdai := 0\n\tfor _, ch := range s {\n\t\tif '0' <= ch && ch <= '9' {\n\t\t\tso = so*10 + int(ch-'0')\n\t\t} else if ch == '/' {\n\t\t\trobo.di_trai(dai)\n\t\t\trobo.di_xuong()\n\t\t\tdai = 0\n\t\t} else {\n\t\t\tfor i := 0; i < so; i++ {\n\t\t\t\tif ch == 'd' {\n\t\t\t\t\trobo.to_mau(\"do\")\n\t\t\t\t} else if ch == 'v' {\n\t\t\t\t\trobo.to_mau(\"vang\")\n\t\t\t\t} else if ch == 'x' {\n\t\t\t\t\trobo.to_mau(\"xanh\")\n\t\t\t\t} else if ch == 'l' {\n\t\t\t\t\trobo.to_mau(\"lam\")\n\t\t\t\t}\n\t\t\t\trobo.di_phai()\n\t\t\t}\n\t\t\tdai = dai + so\n\t\t\tso = 0\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

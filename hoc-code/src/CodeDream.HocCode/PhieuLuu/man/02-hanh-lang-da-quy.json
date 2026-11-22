@@ -1,0 +1,105 @@
+{
+  "id": "hanh-lang-da-quy",
+  "thuTu": 21,
+  "ten": "Hành lang đá quý",
+  "khaiNiem": "Vòng lặp for",
+  "moTa": "Hành lang này ô nào cũng có một viên đá quý! Robo phải nhặt hết rồi mới ra được cờ.\n\nViết 13 lệnh thì mỏi tay lắm. Em vừa nhận **Sách Vòng Lặp For** và **Sách Vòng Lặp While**: dùng `for` để lặp lại những lệnh giống nhau.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 4
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#R******C#",
+        "##########"
+      ],
+      "buocToiDa": 13
+    }
+  ],
+  "codeMau": "# Nhặt hết 6 viên đá quý rồi tới cờ.\n# for i in range(3):  → các dòng lùi vào 4 dấu cách bên dưới chạy 3 lần\n\n",
+  "goiY": [
+    "Hai lệnh `robo.di_phai()` rồi `robo.nhat()` lặp lại 6 lần, xong thì đi thêm 1 ô tới cờ.",
+    "`for i in range(6):` lặp các dòng lùi vào bên dưới đúng 6 lần. Dòng đi tới cờ thì không lùi vào, để nó chỉ chạy một lần."
+  ],
+  "loiGiaiMau": "for i in range(6):\n    robo.di_phai()\n    robo.nhat()\nrobo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Nhặt hết 6 viên đá quý rồi tới cờ.\n    // for (int i = 0; i < 3; i++) { ... }  → các lệnh trong ngoặc nhọn chạy 3 lần\n    return 0;\n}\n",
+      "goiY": [
+        "Hai lệnh `robo.di_phai();` rồi `robo.nhat();` lặp lại 6 lần, xong thì đi thêm 1 ô tới cờ.",
+        "`for (int i = 0; i < 6; i++) { ... }` lặp các lệnh trong ngoặc nhọn đúng 6 lần. Lệnh đi tới cờ thì đặt sau dấu `}`, để nó chỉ chạy một lần."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 0; i < 6; i++) {\n        robo.di_phai();\n        robo.nhat();\n    }\n    robo.di_phai();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Nhặt hết 6 viên đá quý rồi tới cờ.\n    // for (int i = 0; i < 3; i++) { ... }  → các lệnh trong ngoặc nhọn chạy 3 lần\n    return 0;\n}\n",
+      "goiY": [
+        "Hai lệnh `robo.di_phai();` rồi `robo.nhat();` lặp lại 6 lần, xong thì đi thêm 1 ô tới cờ.",
+        "`for (int i = 0; i < 6; i++) { ... }` lặp các lệnh trong ngoặc nhọn đúng 6 lần. Lệnh đi tới cờ thì đặt sau dấu `}`, để nó chỉ chạy một lần."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 6; i++) {\n        robo.di_phai();\n        robo.nhat();\n    }\n    robo.di_phai();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Nhặt hết 6 viên đá quý rồi tới cờ.\n        // for (int i = 0; i < 3; i++) { ... }  → các lệnh trong ngoặc nhọn chạy 3 lần\n    }\n}\n",
+      "goiY": [
+        "Hai lệnh `robo.di_phai();` rồi `robo.nhat();` lặp lại 6 lần, xong thì đi thêm 1 ô tới cờ.",
+        "`for (int i = 0; i < 6; i++) { ... }` lặp các lệnh trong ngoặc nhọn đúng 6 lần. Lệnh đi tới cờ thì đặt sau dấu `}`, để nó chỉ chạy một lần."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        for (int i = 0; i < 6; i++) {\n            robo.di_phai();\n            robo.nhat();\n        }\n        robo.di_phai();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Nhặt hết 6 viên đá quý rồi tới cờ.\n// for (let i = 0; i < 3; i++) { ... }  → các lệnh trong ngoặc nhọn chạy 3 lần\n\n",
+      "goiY": [
+        "Hai lệnh `robo.di_phai();` rồi `robo.nhat();` lặp lại 6 lần, xong thì đi thêm 1 ô tới cờ.",
+        "`for (let i = 0; i < 6; i++) { ... }` lặp các lệnh trong ngoặc nhọn đúng 6 lần. Lệnh đi tới cờ thì viết sau dấu `}`, để nó chỉ chạy một lần."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "for (let i = 0; i < 6; i++) {\n  robo.di_phai();\n  robo.nhat();\n}\nrobo.di_phai();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Nhặt hết 6 viên đá quý rồi tới cờ.\n// for (int i = 0; i < 3; i++) { ... }  → các lệnh trong ngoặc nhọn chạy 3 lần\n",
+      "goiY": [
+        "Hai lệnh `robo.di_phai();` rồi `robo.nhat();` lặp lại 6 lần, xong thì đi thêm 1 ô tới cờ.",
+        "`for (int i = 0; i < 6; i++) { ... }` lặp các lệnh trong ngoặc nhọn đúng 6 lần. Lệnh đi tới cờ thì đặt sau dấu `}`, để nó chỉ chạy một lần."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "var robo = new Robo();\n\nfor (int i = 0; i < 6; i++)\n{\n    robo.di_phai();\n    robo.nhat();\n}\nrobo.di_phai();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Nhặt hết 6 viên đá quý rồi tới cờ.\n\t// for i := 0; i < 3; i++ { ... }  → các lệnh trong ngoặc nhọn chạy 3 lần\n}\n",
+      "goiY": [
+        "Hai lệnh `robo.di_phai()` rồi `robo.nhat()` lặp lại 6 lần, xong thì đi thêm 1 ô tới cờ.",
+        "`for i := 0; i < 6; i++ {` lặp các lệnh trong ngoặc nhọn `{ }` đúng 6 lần. Lệnh đi tới cờ thì viết sau dấu `}`, để nó chỉ chạy một lần."
+      ],
+      "gon": 4,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\tfor i := 0; i < 6; i++ {\n\t\trobo.di_phai()\n\t\trobo.nhat()\n\t}\n\trobo.di_phai()\n}\n"
+    }
+  }
+}

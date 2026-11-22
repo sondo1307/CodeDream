@@ -1,0 +1,427 @@
+{
+  "id": "b6-3",
+  "thuTu": 34,
+  "ten": "Tranh ma trận",
+  "khaiNiem": "Danh sách hai chiều",
+  "moTa": "Bảo tàng nhờ Robo vẽ lại những bức tranh điểm ảnh. Hai bảng ở đầu phòng ghi:\n\n- **Bảng màu** `p`: danh sách tên màu, ví dụ `[\"do\", \"vang\"]`.\n- **Ma trận** `m`: danh sách hai chiều, mỗi hàng là một hàng của bức tranh, ví dụ `[[1, 0], [2, 1]]`. Số `0` là để trống, số `k` từ 1 trở lên là màu thứ `k` trong bảng màu (nhớ trừ 1 vì đếm từ 0).\n\nÔ trên cùng bên trái của bức tranh nằm ngay dưới bảng ma trận. Robo tô bằng `robo.to_mau(...)`, tô thừa hay sai màu là chưa xong. Mỗi phòng tranh một hình, một bảng màu, kích thước cũng khác!",
+  "mucTieu": {
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "to_mau",
+    "mau_o"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 11
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#RBB######",
+        "###......#",
+        "###......#",
+        "###......#",
+        "###......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          "do",
+          "vang"
+        ],
+        "1,3": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            2,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "tranh": {
+        "2,3": "do",
+        "2,4": "do",
+        "2,5": "do",
+        "2,6": "do",
+        "2,7": "do",
+        "3,3": "do",
+        "3,4": "do",
+        "3,5": "vang",
+        "3,6": "do",
+        "3,7": "do",
+        "4,3": "do",
+        "4,4": "vang",
+        "4,5": "vang",
+        "4,6": "vang",
+        "4,7": "do",
+        "5,3": "do",
+        "5,4": "do",
+        "5,5": "do",
+        "5,6": "do",
+        "5,7": "do"
+      },
+      "buocToiDa": 66
+    },
+    {
+      "o": [
+        "##########",
+        "#RBB######",
+        "###......#",
+        "###......#",
+        "###......#",
+        "###......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          "xanh",
+          "nau",
+          "do"
+        ],
+        "1,3": [
+          [
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            3,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      },
+      "tranh": {
+        "2,4": "xanh",
+        "2,5": "xanh",
+        "2,6": "xanh",
+        "3,3": "xanh",
+        "3,4": "do",
+        "3,5": "xanh",
+        "3,6": "xanh",
+        "3,7": "xanh",
+        "4,4": "xanh",
+        "4,5": "xanh",
+        "4,6": "do",
+        "5,5": "nau"
+      },
+      "buocToiDa": 58
+    },
+    {
+      "o": [
+        "##########",
+        "#RBB######",
+        "###......#",
+        "###......#",
+        "###......#",
+        "###......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          "lam",
+          "trang"
+        ],
+        "1,3": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            2,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "tranh": {
+        "2,3": "lam",
+        "2,4": "lam",
+        "2,5": "lam",
+        "2,6": "lam",
+        "2,7": "lam",
+        "3,3": "lam",
+        "3,4": "lam",
+        "3,5": "trang",
+        "3,6": "lam",
+        "3,7": "lam",
+        "4,3": "lam",
+        "4,4": "trang",
+        "4,5": "trang",
+        "4,6": "trang",
+        "4,7": "lam",
+        "5,3": "lam",
+        "5,4": "lam",
+        "5,5": "lam",
+        "5,6": "lam",
+        "5,7": "lam"
+      },
+      "buocToiDa": 66
+    },
+    {
+      "o": [
+        "#########",
+        "#RBB#####",
+        "###.....#",
+        "###.....#",
+        "###.....#",
+        "###.....#",
+        "###.....#",
+        "#########"
+      ],
+      "bang": {
+        "1,2": [
+          "vang",
+          "cam",
+          "den"
+        ],
+        "1,3": [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            3,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ]
+      },
+      "tranh": {
+        "2,4": "vang",
+        "2,5": "vang",
+        "3,3": "vang",
+        "3,4": "den",
+        "3,5": "den",
+        "3,6": "vang",
+        "4,3": "vang",
+        "4,4": "vang",
+        "4,5": "vang",
+        "4,6": "vang",
+        "5,3": "cam",
+        "5,6": "cam",
+        "6,3": "cam",
+        "6,4": "cam",
+        "6,5": "cam",
+        "6,6": "cam"
+      },
+      "buocToiDa": 63
+    },
+    {
+      "o": [
+        "###########",
+        "#RBB#######",
+        "###.......#",
+        "###.......#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": [
+          "tim",
+          "hong",
+          "xanh",
+          "lam"
+        ],
+        "1,3": [
+          [
+            1,
+            2,
+            3,
+            4,
+            3,
+            2
+          ],
+          [
+            0,
+            0,
+            4,
+            4,
+            0,
+            0
+          ]
+        ]
+      },
+      "tranh": {
+        "2,3": "tim",
+        "2,4": "hong",
+        "2,5": "xanh",
+        "2,6": "lam",
+        "2,7": "xanh",
+        "2,8": "hong",
+        "3,5": "lam",
+        "3,6": "lam"
+      },
+      "buocToiDa": 36
+    }
+  ],
+  "codeMau": "# p: bảng màu, m: ma trận (0 = để trống, k = màu p[k - 1]).\nrobo.di_phai()\np = robo.doc_bang()\nrobo.di_phai()\nm = robo.doc_bang()\n",
+  "goiY": [
+    "Hai vòng lặp lồng nhau: vòng ngoài lấy từng hàng của `m` (mỗi hàng đi xuống 1 ô), vòng trong lấy từng số trong hàng.",
+    "Số `x` lớn hơn 0 thì tô màu `p[x - 1]`, rồi mới đi sang phải. Tô hết hàng thì quay về cột đầu bằng `robo.di_trai(len(hang))`.",
+    "Có phòng cùng ma trận với phòng mẫu nhưng khác bảng màu: đừng viết cứng tên màu!"
+  ],
+  "loiGiaiMau": "robo.di_phai()\np = robo.doc_bang()\nrobo.di_phai()\nm = robo.doc_bang()\nfor hang in m:\n    robo.di_xuong()\n    for x in hang:\n        if x > 0:\n            robo.to_mau(p[x - 1])\n        robo.di_phai()\n    robo.di_trai(len(hang))\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // p: bảng màu, m: ma trận (0 = để trống, k = màu p[k - 1]).\n    robo.di_phai();\n    vector<string> p = robo.doc_bang();\n    robo.di_phai();\n    vector<vector<int>> m = robo.doc_bang();\n    return 0;\n}\n",
+      "moTa": "Bảo tàng nhờ Robo vẽ lại những bức tranh điểm ảnh. Hai bảng ở đầu phòng ghi:\n\n- **Bảng màu** `p`: danh sách tên màu, đọc bằng `vector<string> p = robo.doc_bang();`, ví dụ `{\"do\", \"vang\"}`.\n- **Ma trận** `m`: danh sách hai chiều, đọc bằng `vector<vector<int>> m = robo.doc_bang();`. Mỗi hàng là một hàng của bức tranh, ví dụ `{{1, 0}, {2, 1}}`. Số `0` là để trống, số `k` từ 1 trở lên là màu thứ `k` trong bảng màu (nhớ trừ 1 vì đếm từ 0).\n\nÔ trên cùng bên trái của bức tranh nằm ngay dưới bảng ma trận. Robo tô bằng `robo.to_mau(...)`, tô thừa hay sai màu là chưa xong. Mỗi phòng tranh một hình, một bảng màu, kích thước cũng khác!",
+      "goiY": [
+        "Hai vòng lặp lồng nhau: vòng ngoài lấy từng hàng của `m` (mỗi hàng đi xuống 1 ô), vòng trong lấy từng số trong hàng.",
+        "Số `x` lớn hơn 0 thì tô màu `p[x - 1]`, rồi mới đi sang phải. Tô hết hàng thì quay về cột đầu bằng `robo.di_trai(hang.size());`.",
+        "Có phòng cùng ma trận với phòng mẫu nhưng khác bảng màu: đừng viết cứng tên màu!"
+      ],
+      "gon": 11,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<string> p = robo.doc_bang();\n    robo.di_phai();\n    vector<vector<int>> m = robo.doc_bang();\n    for (vector<int> hang : m) {\n        robo.di_xuong();\n        for (int x : hang) {\n            if (x > 0) {\n                robo.to_mau(p[x - 1]);\n            }\n            robo.di_phai();\n        }\n        robo.di_trai(hang.size());\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // p: bảng màu, m: ma trận h hàng, c cột (0 = để trống, k = màu p[k - 1]).\n    robo.di_phai();\n    char *p[20];\n    robo.doc_day_chu(p);\n    robo.di_phai();\n    int m[20][20], h, c;\n    robo.doc_ma_tran(m, &h, &c);\n    return 0;\n}\n",
+      "goiY": [
+        "Hai vòng lặp lồng nhau: vòng ngoài đi qua từng hàng `i` của `m` (mỗi hàng đi xuống 1 ô), vòng trong đi qua từng số `m[i][j]` trong hàng.",
+        "Số `m[i][j]` lớn hơn 0 thì tô màu `p[m[i][j] - 1]`, rồi mới đi sang phải. Tô hết hàng thì quay về cột đầu bằng `robo.di_trai(c);`.",
+        "Có phòng cùng ma trận với phòng mẫu nhưng khác bảng màu: đừng viết cứng tên màu!"
+      ],
+      "gon": 13,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    char *p[20];\n    robo.doc_day_chu(p);\n    robo.di_phai();\n    int m[20][20], h, c;\n    robo.doc_ma_tran(m, &h, &c);\n    for (int i = 0; i < h; i++) {\n        robo.di_xuong();\n        for (int j = 0; j < c; j++) {\n            if (m[i][j] > 0) {\n                robo.to_mau(p[m[i][j] - 1]);\n            }\n            robo.di_phai();\n        }\n        robo.di_trai(c);\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // p: bảng màu, m: ma trận (0 = để trống, k = màu p[k - 1]).\n        robo.di_phai();\n        String[] p = robo.doc_bang();\n        robo.di_phai();\n        int[][] m = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Hai vòng lặp lồng nhau: vòng ngoài lấy từng hàng của `m` (`for (int[] hang : m)`, mỗi hàng đi xuống 1 ô), vòng trong lấy từng số trong hàng.",
+        "Số `x` lớn hơn 0 thì tô màu `p[x - 1]`, rồi mới đi sang phải. Tô hết hàng thì quay về cột đầu bằng `robo.di_trai(hang.length);`.",
+        "Có phòng cùng ma trận với phòng mẫu nhưng khác bảng màu: đừng viết cứng tên màu!"
+      ],
+      "gon": 11,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        String[] p = robo.doc_bang();\n        robo.di_phai();\n        int[][] m = robo.doc_bang();\n        for (int[] hang : m) {\n            robo.di_xuong();\n            for (int x : hang) {\n                if (x > 0) {\n                    robo.to_mau(p[x - 1]);\n                }\n                robo.di_phai();\n            }\n            robo.di_trai(hang.length);\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// p: bảng màu, m: ma trận (0 = để trống, k = màu p[k - 1]).\nrobo.di_phai();\nlet p = robo.doc_bang();\nrobo.di_phai();\nlet m = robo.doc_bang();\n",
+      "goiY": [
+        "Hai vòng lặp lồng nhau: vòng ngoài lấy từng hàng của `m` (mỗi hàng đi xuống 1 ô), vòng trong lấy từng số trong hàng.",
+        "Số `x` lớn hơn 0 thì tô màu `p[x - 1]`, rồi mới đi sang phải. Tô hết hàng thì quay về cột đầu bằng `robo.di_trai(hang.length);`.",
+        "Có phòng cùng ma trận với phòng mẫu nhưng khác bảng màu: đừng viết cứng tên màu!"
+      ],
+      "gon": 11,
+      "loiGiaiMau": "robo.di_phai();\nlet p = robo.doc_bang();\nrobo.di_phai();\nlet m = robo.doc_bang();\nfor (const hang of m) {\n  robo.di_xuong();\n  for (const x of hang) {\n    if (x > 0) {\n      robo.to_mau(p[x - 1]);\n    }\n    robo.di_phai();\n  }\n  robo.di_trai(hang.length);\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// p: bảng màu, m: ma trận (0 = để trống, k = màu p[k - 1]).\nrobo.di_phai();\nstring[] p = robo.doc_bang();\nrobo.di_phai();\nint[][] m = robo.doc_bang();\n",
+      "moTa": "Bảo tàng nhờ Robo vẽ lại những bức tranh điểm ảnh. Hai bảng ở đầu phòng ghi:\n\n- **Bảng màu** `p`: mảng tên màu `string[]`, ví dụ `{ \"do\", \"vang\" }`.\n- **Ma trận** `m`: mảng hai chiều `int[][]`, mỗi hàng là một hàng của bức tranh, ví dụ `{ { 1, 0 }, { 2, 1 } }`. Số `0` là để trống, số `k` từ 1 trở lên là màu thứ `k` trong bảng màu (nhớ trừ 1 vì đếm từ 0).\n\nÔ trên cùng bên trái của bức tranh nằm ngay dưới bảng ma trận. Robo tô bằng `robo.to_mau(...)`, tô thừa hay sai màu là chưa xong. Mỗi phòng tranh một hình, một bảng màu, kích thước cũng khác!",
+      "goiY": [
+        "Hai vòng lặp lồng nhau: vòng ngoài `foreach (int[] hang in m)` lấy từng hàng (mỗi hàng đi xuống 1 ô), vòng trong lấy từng số trong hàng.",
+        "Số `x` lớn hơn 0 thì tô màu `p[x - 1]`, rồi mới đi sang phải. Tô hết hàng thì quay về cột đầu bằng `robo.di_trai(hang.Length);`.",
+        "Có phòng cùng ma trận với phòng mẫu nhưng khác bảng màu: đừng viết cứng tên màu!"
+      ],
+      "gon": 11,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nstring[] p = robo.doc_bang();\nrobo.di_phai();\nint[][] m = robo.doc_bang();\nforeach (int[] hang in m)\n{\n    robo.di_xuong();\n    foreach (int x in hang)\n    {\n        if (x > 0)\n        {\n            robo.to_mau(p[x - 1]);\n        }\n        robo.di_phai();\n    }\n    robo.di_trai(hang.Length);\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// p: bảng màu, m: ma trận (0 = để trống, k = màu p[k-1]).\n\trobo.di_phai()\n\tp := robo.doc_bang().DayChu()\n\trobo.di_phai()\n\tm := robo.doc_bang().MaTran()\n\t_, _ = p, m // Go báo lỗi nếu biến chưa dùng: dùng p, m rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Hai vòng lặp lồng nhau: vòng ngoài lấy từng hàng của `m` (mỗi hàng đi xuống 1 ô), vòng trong lấy từng số trong hàng, ví dụ `for _, hang := range m {`.",
+        "Số `x` lớn hơn 0 thì tô màu `p[x-1]`, rồi mới đi sang phải. Tô hết hàng thì quay về cột đầu bằng `robo.di_trai(len(hang))`.",
+        "Có phòng cùng ma trận với phòng mẫu nhưng khác bảng màu: đừng viết cứng tên màu!"
+      ],
+      "gon": 11,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tp := robo.doc_bang().DayChu()\n\trobo.di_phai()\n\tm := robo.doc_bang().MaTran()\n\tfor _, hang := range m {\n\t\trobo.di_xuong()\n\t\tfor _, x := range hang {\n\t\t\tif x > 0 {\n\t\t\t\trobo.to_mau(p[x-1])\n\t\t\t}\n\t\t\trobo.di_phai()\n\t\t}\n\t\trobo.di_trai(len(hang))\n\t}\n}\n"
+    }
+  }
+}

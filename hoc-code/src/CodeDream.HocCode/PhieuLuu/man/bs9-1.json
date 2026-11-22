@@ -1,0 +1,329 @@
+{
+  "id": "bs9-1",
+  "thuTu": 2181,
+  "ten": "Cầu thang gãy",
+  "khaiNiem": "Quy hoạch động: đếm số cách",
+  "moTa": "Robo leo lên tháp cổ. Trước mỗi cửa có một bảng ghi **tình trạng các bậc thang** phía sau cửa: một dãy số 0 và 1, số thứ i là bậc thứ i, **1 là bậc gãy**. Bậc đầu và bậc cuối luôn chắc chắn.\n\nRobo đứng ở bậc đầu. Mỗi lần Robo nhảy lên **1 bậc hoặc 2 bậc**, không được đặt chân lên bậc gãy. Mã cửa là **số cách** khác nhau để Robo lên tới bậc cuối.\n\nVí dụ dãy [0, 0, 1, 0]: bậc 3 gãy, nên chỉ có **1** cách: bậc 1 → bậc 2 → bậc 4.\n\nDọc đường có đá quý (nhặt hết) và bẫy (nhảy qua).\n\n**Kiến thức:** quy hoạch động như bài *Nhảy bậc thang*: tính số cách tới từng bậc, từ dưới lên, dùng lại kết quả của các bậc đã tính.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 14
+  },
+  "banDo": [
+    {
+      "o": [
+        "#################",
+        "#R..*BD.^.*BD*.C#",
+        "#################"
+      ],
+      "bang": {
+        "1,5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "1,11": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "maCua": {
+        "1,6": 2,
+        "1,12": 3
+      },
+      "buocToiDa": 19
+    },
+    {
+      "o": [
+        "#####################",
+        "#R*.BD^.*.BD.*^.BD.C#",
+        "#####################"
+      ],
+      "bang": {
+        "1,4": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "1,10": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "1,16": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "maCua": {
+        "1,5": 12,
+        "1,11": 0,
+        "1,17": 6765
+      },
+      "buocToiDa": 24
+    },
+    {
+      "o": [
+        "###############",
+        "#RBD.*.^*BD*.C#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "1,9": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "maCua": {
+        "1,3": 20,
+        "1,10": 30
+      },
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "####################",
+        "#R..BD*^.BD.*BD^.*C#",
+        "####################"
+      ],
+      "bang": {
+        "1,4": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "1,9": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "1,13": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "maCua": {
+        "1,5": 25,
+        "1,10": 377,
+        "1,14": 117
+      },
+      "buocToiDa": 23
+    }
+  ],
+  "codeMau": "# Trước mỗi cửa: bảng ghi dãy 0/1 các bậc thang (1 là bậc gãy).\n# Mã cửa: số cách nhảy từ bậc đầu tới bậc cuối, mỗi lần 1 hoặc 2 bậc.\nwhile not robo.den_dich():\n    robo.di_phai()\n",
+  "goiY": [
+    "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+    "Gọi f[i] là số cách tới bậc i. Bậc đầu có f = 1. Tới bậc i chỉ có thể từ bậc i - 1 hoặc bậc i - 2, nên số cách tới bậc i bằng tổng số cách tới hai bậc đó.",
+    "Bậc gãy thì f = 0 (không được đứng đó). Bậc thứ hai chỉ tới được từ bậc đầu. Tính f lần lượt từ bậc đầu tới bậc cuối; mã là f của bậc cuối."
+  ],
+  "loiGiaiMau": "while not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        hong = robo.doc_bang()\n        f = [1, 1 - hong[1]]\n        for i in range(2, len(hong)):\n            if hong[i] == 1:\n                f.append(0)\n            else:\n                f.append(f[i - 1] + f[i - 2])\n        robo.mo_cua(f[-1])\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Trước mỗi cửa: bảng ghi dãy 0/1 các bậc thang (1 là bậc gãy).\n    // Mã cửa: số cách nhảy từ bậc đầu tới bậc cuối, mỗi lần 1 hoặc 2 bậc.\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[i] là số cách tới bậc i. Bậc đầu có f = 1. Tới bậc i chỉ có thể từ bậc i - 1 hoặc bậc i - 2, nên số cách tới bậc i bằng tổng số cách tới hai bậc đó.",
+        "Bậc gãy thì f = 0 (không được đứng đó). Bậc thứ hai chỉ tới được từ bậc đầu. Tính f lần lượt từ bậc đầu tới bậc cuối (`vector<int>` và `push_back`); mã là f của bậc cuối."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            vector<int> hong = robo.doc_bang();\n            vector<int> f = {1, 1 - hong[1]};\n            for (int i = 2; i < hong.size(); i++) {\n                if (hong[i] == 1) {\n                    f.push_back(0);\n                } else {\n                    f.push_back(f[i - 1] + f[i - 2]);\n                }\n            }\n            robo.mo_cua(f.back());\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Trước mỗi cửa: bảng ghi dãy 0/1 các bậc thang (1 là bậc gãy).\n    // Mã cửa: số cách nhảy từ bậc đầu tới bậc cuối, mỗi lần 1 hoặc 2 bậc.\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[i] là số cách tới bậc i. Bậc đầu có f = 1. Tới bậc i chỉ có thể từ bậc i - 1 hoặc bậc i - 2, nên số cách tới bậc i bằng tổng số cách tới hai bậc đó.",
+        "Bậc gãy thì f = 0 (không được đứng đó). Bậc thứ hai chỉ tới được từ bậc đầu. Tính f lần lượt từ bậc đầu tới bậc cuối; mã là f của bậc cuối (`f[n - 1]`)."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int hong[100];\n            int n = robo.doc_day(hong);\n            int f[100];\n            f[0] = 1;\n            f[1] = 1 - hong[1];\n            for (int i = 2; i < n; i++) {\n                if (hong[i] == 1) {\n                    f[i] = 0;\n                } else {\n                    f[i] = f[i - 1] + f[i - 2];\n                }\n            }\n            robo.mo_cua(f[n - 1]);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Trước mỗi cửa: bảng ghi dãy 0/1 các bậc thang (1 là bậc gãy).\n        // Mã cửa: số cách nhảy từ bậc đầu tới bậc cuối, mỗi lần 1 hoặc 2 bậc.\n        while (!robo.den_dich()) {\n            robo.di_phai();\n        }\n    }\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[i] là số cách tới bậc i (mảng `int[] f = new int[n];`). Bậc đầu có f = 1. Tới bậc i chỉ có thể từ bậc i - 1 hoặc bậc i - 2, nên số cách tới bậc i bằng tổng số cách tới hai bậc đó.",
+        "Bậc gãy thì f = 0 (không được đứng đó). Bậc thứ hai chỉ tới được từ bậc đầu. Tính f lần lượt từ bậc đầu tới bậc cuối; mã là f của bậc cuối (`f[n - 1]`, vì Java đếm từ 0)."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int[] hong = robo.doc_bang();\n                int n = hong.length;\n                int[] f = new int[n];\n                f[0] = 1;\n                f[1] = 1 - hong[1];\n                for (int i = 2; i < n; i++) {\n                    if (hong[i] == 1) {\n                        f[i] = 0;\n                    } else {\n                        f[i] = f[i - 1] + f[i - 2];\n                    }\n                }\n                robo.mo_cua(f[n - 1]);\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Trước mỗi cửa: bảng ghi dãy 0/1 các bậc thang (1 là bậc gãy).\n// Mã cửa: số cách nhảy từ bậc đầu tới bậc cuối, mỗi lần 1 hoặc 2 bậc.\nwhile (!robo.den_dich()) {\n  robo.di_phai();\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[i] là số cách tới bậc i. Bậc đầu có f = 1. Tới bậc i chỉ có thể từ bậc i - 1 hoặc bậc i - 2, nên số cách tới bậc i bằng tổng số cách tới hai bậc đó.",
+        "Bậc gãy thì f = 0 (không được đứng đó). Bậc thứ hai chỉ tới được từ bậc đầu. Tính f lần lượt từ bậc đầu tới bậc cuối; mã là f của bậc cuối."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "while (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let hong = robo.doc_bang();\n    let f = [1, 1 - hong[1]];\n    for (let i = 2; i < hong.length; i++) {\n      if (hong[i] == 1) {\n        f.push(0);\n      } else {\n        f.push(f[i - 1] + f[i - 2]);\n      }\n    }\n    robo.mo_cua(f.at(-1));\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Trước mỗi cửa: bảng ghi dãy 0/1 các bậc thang (1 là bậc gãy).\n// Mã cửa: số cách nhảy từ bậc đầu tới bậc cuối, mỗi lần 1 hoặc 2 bậc.\nwhile (!robo.den_dich())\n{\n    robo.di_phai();\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[i] là số cách tới bậc i. Bậc đầu có f = 1. Tới bậc i chỉ có thể từ bậc i - 1 hoặc bậc i - 2, nên số cách tới bậc i bằng tổng số cách tới hai bậc đó.",
+        "Bậc gãy thì f = 0 (không được đứng đó). Bậc thứ hai chỉ tới được từ bậc đầu. Tính f lần lượt từ bậc đầu tới bậc cuối; mã là f của bậc cuối."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "var robo = new Robo();\n\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int[] hong = robo.doc_bang();\n        List<int> f = new List<int> { 1, 1 - hong[1] };\n        for (int i = 2; i < hong.Length; i++)\n        {\n            if (hong[i] == 1)\n            {\n                f.Add(0);\n            }\n            else\n            {\n                f.Add(f[i - 1] + f[i - 2]);\n            }\n        }\n        robo.mo_cua(f[f.Count - 1]);\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Trước mỗi cửa: bảng ghi dãy 0/1 các bậc thang (1 là bậc gãy).\n\t// Mã cửa: số cách nhảy từ bậc đầu tới bậc cuối, mỗi lần 1 hoặc 2 bậc.\n\tfor !robo.den_dich() {\n\t\trobo.di_phai()\n\t}\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp `for !robo.den_dich() {`; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Gọi f[i] là số cách tới bậc i. Bậc đầu có f = 1. Tới bậc i chỉ có thể từ bậc i - 1 hoặc bậc i - 2, nên số cách tới bậc i bằng tổng số cách tới hai bậc đó.",
+        "Bậc gãy thì f = 0 (không được đứng đó). Bậc thứ hai chỉ tới được từ bậc đầu. Tính f lần lượt từ bậc đầu tới bậc cuối (`append` vào slice f); mã là f của bậc cuối, `f[len(f)-1]`."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\thong := robo.doc_bang().Day()\n\t\t\tf := []int{1, 1 - hong[1]}\n\t\t\tfor i := 2; i < len(hong); i++ {\n\t\t\t\tif hong[i] == 1 {\n\t\t\t\t\tf = append(f, 0)\n\t\t\t\t} else {\n\t\t\t\t\tf = append(f, f[i-1]+f[i-2])\n\t\t\t\t}\n\t\t\t}\n\t\t\trobo.mo_cua(f[len(f)-1])\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "id": "bs6-3",
+  "thuTu": 2123,
+  "ten": "Đèn lồng nhấp nháy",
+  "khaiNiem": "Bội chung nhỏ nhất với số lớn",
+  "moTa": "Thử thách cuối chương! Con phố đêm hội treo đầy đèn lồng. Ở thời điểm 0 mọi đèn cùng tắt; đèn có chu kỳ t lóe sáng ở các thời điểm t, 2t, 3t, …\n\nTrước mỗi cửa là một bảng ghi **danh sách chu kỳ** của vài chiếc đèn (mỗi số không quá 100). Mã cửa là **thời điểm đầu tiên (lớn hơn 0) mà mọi đèn Robo đã gặp từ đầu đường tới giờ cùng lóe sáng**, tức là **bội chung nhỏ nhất** của tất cả các chu kỳ đã đọc. Số này rất lớn, nên mã là **chuỗi** chữ số.\n\nVí dụ bảng đầu [4, 6] thì mã cửa đầu là \"12\"; bảng sau [5] thì mã cửa sau là \"60\".\n\nMẹo: phân tích mỗi chu kỳ ra **thừa số nguyên tố**, nhớ số mũ lớn nhất của từng số nguyên tố, rồi nhân các lũy thừa lại bằng phép **nhân số lớn với số nhỏ**. Gặp bẫy thì nhảy qua!\n\n**Kiến thức:** ước bội chung, nhân số lớn với số nhỏ (như bài *Đèn nhấp nháy*).",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 10
+  },
+  "banDo": [
+    {
+      "o": [
+        "#################",
+        "#R.BD^.BD..^.BDC#",
+        "#################"
+      ],
+      "bang": {
+        "1,3": [
+          12,
+          18,
+          25,
+          49
+        ],
+        "1,7": [
+          11,
+          13,
+          34,
+          38,
+          27
+        ],
+        "1,13": [
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67,
+          71,
+          73,
+          79,
+          83,
+          89,
+          97
+        ]
+      },
+      "maCua": {
+        "1,4": "44100",
+        "1,8": "6110804700",
+        "1,14": "1452507817285676607594454352819006324100"
+      },
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "####################",
+        "#R^.BD.BD^.^.BD.BDC#",
+        "####################"
+      ],
+      "bang": {
+        "1,4": [
+          60,
+          56,
+          9
+        ],
+        "1,7": [
+          53,
+          59,
+          17,
+          19
+        ],
+        "1,13": [
+          16,
+          23,
+          29,
+          31
+        ],
+        "1,16": [
+          37,
+          41,
+          43,
+          47,
+          25
+        ]
+      },
+      "maCua": {
+        "1,5": "2520",
+        "1,8": "2545252920",
+        "1,14": "105256389253680",
+        "1,17": "1613505188940598018800"
+      },
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "############",
+        "#R..BD.^BDC#",
+        "############"
+      ],
+      "bang": {
+        "1,4": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23
+        ],
+        "1,8": [
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          32,
+          27,
+          59,
+          61,
+          67,
+          71,
+          73,
+          79,
+          83,
+          89,
+          97,
+          25
+        ]
+      },
+      "maCua": {
+        "1,5": "223092870",
+        "1,9": "1660008934040773265822233546078864370400"
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "###############",
+        "#RBD.^.BD.^BDC#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": [
+          44,
+          45,
+          52,
+          49
+        ],
+        "1,7": [
+          51,
+          57,
+          46,
+          58
+        ],
+        "1,11": [
+          59,
+          53,
+          47,
+          43,
+          41,
+          37,
+          31,
+          32,
+          61,
+          67,
+          71,
+          73,
+          79,
+          83,
+          89,
+          97
+        ]
+      },
+      "maCua": {
+        "1,3": "1261260",
+        "1,8": "271727115660",
+        "1,12": "774670835885694190717042321503470039520"
+      },
+      "buocToiDa": 15
+    }
+  ],
+  "codeMau": "# Trước mỗi cửa: danh sách chu kỳ của vài đèn.\n# Mã cửa: bội chung nhỏ nhất của MỌI chu kỳ đã đọc từ đầu tới giờ, dạng chuỗi.\nrobo.di_phai()\n",
+  "goiY": [
+    "Vòng lặp tới cờ: gặp bẫy thì nhảy, gặp cửa thì đọc danh sách, cập nhật bội chung, mở cửa bằng chuỗi của nó; còn lại thì đi sang phải. Bội chung giữ suốt đường đi, không làm lại từ đầu ở mỗi cửa.",
+    "Giữ một mảng mu: mu[p] là số mũ lớn nhất của số nguyên tố p trong các chu kỳ đã đọc. Phân tích t bằng cách thử chia cho p = 2, 3, 4, ... chừng nào còn chia hết.",
+    "Bội chung là tích mọi p lũy thừa mu[p]. Lưu số lớn dạng mảng chữ số, nhân với p từng lần một: đi từ chữ số cuối, mỗi chữ số nhân p cộng số nhớ, giữ chữ số hàng đơn vị, phần còn lại là số nhớ."
+  ],
+  "loiGiaiMau": "import math\nl = 1\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        for t in robo.doc_bang():\n            l = l * t // math.gcd(l, t)\n        robo.mo_cua(str(l))\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Trước mỗi cửa: danh sách chu kỳ của vài đèn.\n    // Mã cửa: bội chung nhỏ nhất của MỌI chu kỳ đã đọc từ đầu tới giờ, dạng chuỗi.\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: gặp bẫy thì nhảy, gặp cửa thì đọc danh sách, cập nhật bội chung, mở cửa bằng chuỗi của nó; còn lại thì đi sang phải. Bội chung giữ suốt đường đi, không làm lại từ đầu ở mỗi cửa.",
+        "Giữ một mảng `int mu[101]`: mu[p] là số mũ lớn nhất của số nguyên tố p trong các chu kỳ đã đọc. Phân tích t bằng cách thử chia cho p = 2, 3, 4, ... chừng nào còn chia hết.",
+        "Bội chung là tích mọi p lũy thừa mu[p]. Lưu số lớn dạng `vector<int>` chữ số (hàng đơn vị đứng đầu), nhân với p từng lần một: mỗi chữ số nhân p cộng số nhớ, giữ chữ số hàng đơn vị, phần còn lại là số nhớ; hết chữ số mà còn nhớ thì thêm chữ số mới. Cuối cùng ghép các chữ số từ cuối về đầu thành chuỗi."
+      ],
+      "gon": 31,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nvoid nhan(vector<int>& so, int p) {\n    int nho = 0;\n    for (int i = 0; i < so.size(); i++) {\n        int x = so[i] * p + nho;\n        so[i] = x % 10;\n        nho = x / 10;\n    }\n    while (nho > 0) {\n        so.push_back(nho % 10);\n        nho /= 10;\n    }\n}\n\nint main() {\n    int mu[101] = {0};\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            vector<int> ds = robo.doc_bang();\n            for (int t : ds) {\n                for (int p = 2; p <= t; p++) {\n                    int e = 0;\n                    while (t % p == 0) {\n                        t /= p;\n                        e++;\n                    }\n                    mu[p] = max(mu[p], e);\n                }\n            }\n            vector<int> so = {1};\n            for (int p = 2; p <= 100; p++) {\n                for (int e = 0; e < mu[p]; e++) {\n                    nhan(so, p);\n                }\n            }\n            string s = \"\";\n            for (int i = so.size() - 1; i >= 0; i--) {\n                s += char('0' + so[i]);\n            }\n            robo.mo_cua(s);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Trước mỗi cửa: danh sách chu kỳ của vài đèn.\n    // Mã cửa: bội chung nhỏ nhất của MỌI chu kỳ đã đọc từ đầu tới giờ, dạng chuỗi.\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: gặp bẫy thì nhảy, gặp cửa thì đọc danh sách, cập nhật bội chung, mở cửa bằng chuỗi của nó; còn lại thì đi sang phải. Bội chung giữ suốt đường đi, không làm lại từ đầu ở mỗi cửa: khai báo mảng số mũ ở ngoài vòng lặp.",
+        "Giữ một mảng `int mu[101] = {0};`: mu[p] là số mũ lớn nhất của số nguyên tố p trong các chu kỳ đã đọc. Phân tích t bằng cách thử chia cho p = 2, 3, 4, ... chừng nào còn chia hết.",
+        "Bội chung là tích mọi p lũy thừa mu[p]. Lưu số lớn dạng mảng chữ số (chữ số hàng đơn vị ở ô 0), nhân với p từng lần một: đi từ hàng đơn vị lên, mỗi chữ số nhân p cộng số nhớ, giữ chữ số hàng đơn vị, phần còn lại là số nhớ. Cuối cùng chép các chữ số theo thứ tự ngược vào chuỗi `char s[101]` (`'0' + chữ số`)."
+      ],
+      "gon": 34,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    int mu[101] = {0};\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int a[100];\n            int k = robo.doc_day(a);\n            for (int i = 0; i < k; i++) {\n                int t = a[i];\n                for (int p = 2; p <= t; p++) {\n                    int e = 0;\n                    while (t % p == 0) {\n                        t /= p;\n                        e++;\n                    }\n                    if (e > mu[p]) {\n                        mu[p] = e;\n                    }\n                }\n            }\n            int so[100] = {1};\n            int dai = 1;\n            for (int p = 2; p <= 100; p++) {\n                for (int j = 0; j < mu[p]; j++) {\n                    int nho = 0;\n                    for (int i = 0; i < dai; i++) {\n                        int x = so[i] * p + nho;\n                        so[i] = x % 10;\n                        nho = x / 10;\n                    }\n                    while (nho > 0) {\n                        so[dai++] = nho % 10;\n                        nho /= 10;\n                    }\n                }\n            }\n            char s[101];\n            for (int i = 0; i < dai; i++) {\n                s[i] = '0' + so[dai - 1 - i];\n            }\n            s[dai] = 0;\n            robo.mo_cua(s);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.math.BigInteger;\nimport java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Trước mỗi cửa: danh sách chu kỳ của vài đèn.\n        // Mã cửa: bội chung nhỏ nhất của MỌI chu kỳ đã đọc từ đầu tới giờ, dạng chuỗi.\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: gặp bẫy thì nhảy, gặp cửa thì đọc danh sách, cập nhật bội chung, mở cửa bằng chuỗi của nó; còn lại thì đi sang phải. Bội chung giữ suốt đường đi (khai báo ngoài vòng lặp), không làm lại từ đầu ở mỗi cửa.",
+        "Cách 1: giữ một mảng mu: mu[p] là số mũ lớn nhất của số nguyên tố p trong các chu kỳ đã đọc. Phân tích t bằng cách thử chia cho p = 2, 3, 4, ... chừng nào còn chia hết. Cách 2: dùng `BigInteger` (đã có dòng import): BCNN(x, t) = x × t / UCLN(x, t), và `x.gcd(y)` cho UCLN.",
+        "Cách 1: bội chung là tích mọi p lũy thừa mu[p]. Lưu số lớn dạng mảng chữ số, nhân với p từng lần một: đi từ chữ số cuối, mỗi chữ số nhân p cộng số nhớ, giữ chữ số hàng đơn vị, phần còn lại là số nhớ. Mã cửa là chuỗi: `BigInteger` có `.toString()`."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "import java.math.BigInteger;\nimport java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        BigInteger l = BigInteger.ONE;\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int[] ds = robo.doc_bang();\n                for (int t : ds) {\n                    BigInteger b = BigInteger.valueOf(t);\n                    l = l.multiply(b).divide(l.gcd(b));\n                }\n                robo.mo_cua(l.toString());\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Trước mỗi cửa: danh sách chu kỳ của vài đèn.\n// Mã cửa: bội chung nhỏ nhất của MỌI chu kỳ đã đọc từ đầu tới giờ, dạng chuỗi.\nrobo.di_phai();\n",
+      "goiY": [
+        "Vòng lặp tới cờ: gặp bẫy thì nhảy, gặp cửa thì đọc danh sách, cập nhật bội chung, mở cửa bằng chuỗi của nó; còn lại thì đi sang phải. Bội chung giữ suốt đường đi, không làm lại từ đầu ở mỗi cửa.",
+        "Giữ một mảng mu: mu[p] là số mũ lớn nhất của số nguyên tố p trong các chu kỳ đã đọc. Phân tích t bằng cách thử chia cho p = 2, 3, 4, ... chừng nào còn chia hết.",
+        "Bội chung là tích mọi p lũy thừa mu[p]. Lưu số lớn dạng mảng chữ số, nhân với p từng lần một: đi từ chữ số cuối, mỗi chữ số nhân p cộng số nhớ, giữ chữ số hàng đơn vị, phần còn lại là số nhớ. (Hoặc dùng kiểu số nguyên lớn `BigInt` của JavaScript: `1n`, `BigInt(t)`, rồi `String(...)` để ra chuỗi.)"
+      ],
+      "gon": 13,
+      "loiGiaiMau": "function ucln(a, b) {\n  while (b != 0n) {\n    [a, b] = [b, a % b];\n  }\n  return a;\n}\n\nlet l = 1n;\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    for (const t of robo.doc_bang()) {\n      l = (l * BigInt(t)) / ucln(l, BigInt(t));\n    }\n    robo.mo_cua(String(l));\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Trước mỗi cửa: danh sách chu kỳ của vài đèn.\n// Mã cửa: bội chung nhỏ nhất của MỌI chu kỳ đã đọc từ đầu tới giờ, dạng chuỗi.\nrobo.di_phai();\n",
+      "goiY": [
+        "Vòng lặp tới cờ: gặp bẫy thì nhảy, gặp cửa thì đọc danh sách, cập nhật bội chung, mở cửa bằng chuỗi của nó (`.ToString()`); còn lại thì đi sang phải. Bội chung giữ suốt đường đi, không làm lại từ đầu ở mỗi cửa.",
+        "Giữ một mảng mu: mu[p] là số mũ lớn nhất của số nguyên tố p trong các chu kỳ đã đọc. Phân tích t bằng cách thử chia cho p = 2, 3, 4, ... chừng nào còn chia hết.",
+        "Bội chung là tích mọi p lũy thừa mu[p]. Lưu số lớn dạng mảng chữ số, nhân với p từng lần một: đi từ chữ số cuối, mỗi chữ số nhân p cộng số nhớ, giữ chữ số hàng đơn vị, phần còn lại là số nhớ. (C# có sẵn kiểu số không giới hạn `System.Numerics.BigInteger`, cũng dùng được.)"
+      ],
+      "gon": 9,
+      "loiGiaiMau": "var robo = new Robo();\n\nSystem.Numerics.BigInteger l = 1;\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        foreach (int t in robo.doc_bang())\n        {\n            l = l * t / System.Numerics.BigInteger.GreatestCommonDivisor(l, t);\n        }\n        robo.mo_cua(l.ToString());\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Trước mỗi cửa: danh sách chu kỳ của vài đèn.\n\t// Mã cửa: bội chung nhỏ nhất của MỌI chu kỳ đã đọc từ đầu tới giờ, dạng chuỗi.\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: gặp bẫy thì nhảy, gặp cửa thì đọc danh sách, cập nhật bội chung, mở cửa bằng chuỗi của nó; còn lại thì đi sang phải. Bội chung giữ suốt đường đi, không làm lại từ đầu ở mỗi cửa.",
+        "Giữ một mảng `mu := make([]int, 101)` ngoài vòng lặp: mu[p] là số mũ lớn nhất của số nguyên tố p trong các chu kỳ đã đọc. Phân tích t bằng cách thử chia cho p = 2, 3, 4, ... chừng nào còn chia hết.",
+        "Bội chung là tích mọi p lũy thừa mu[p]. Lưu số lớn dạng mảng chữ số `[]int`, nhân với p từng lần một: đi từ chữ số hàng đơn vị, mỗi chữ số nhân p cộng số nhớ, giữ chữ số hàng đơn vị, phần còn lại là số nhớ. Cuối cùng ghép các chữ số thành chuỗi (`strconv.Itoa`)."
+      ],
+      "gon": 31,
+      "loiGiaiMau": "package main\n\nimport \"strconv\"\n\nfunc nhan(so []int, p int) []int {\n\tnho := 0\n\tfor i := range so {\n\t\tx := so[i]*p + nho\n\t\tso[i] = x % 10\n\t\tnho = x / 10\n\t}\n\tfor nho > 0 {\n\t\tso = append(so, nho%10)\n\t\tnho /= 10\n\t}\n\treturn so\n}\n\nfunc main() {\n\tmu := make([]int, 101)\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tfor _, t := range robo.doc_bang().Day() {\n\t\t\t\tfor p := 2; p <= t; p++ {\n\t\t\t\t\te := 0\n\t\t\t\t\tfor t%p == 0 {\n\t\t\t\t\t\tt /= p\n\t\t\t\t\t\te++\n\t\t\t\t\t}\n\t\t\t\t\tmu[p] = max(mu[p], e)\n\t\t\t\t}\n\t\t\t}\n\t\t\tso := []int{1}\n\t\t\tfor p := 2; p <= 100; p++ {\n\t\t\t\tfor i := 0; i < mu[p]; i++ {\n\t\t\t\t\tso = nhan(so, p)\n\t\t\t\t}\n\t\t\t}\n\t\t\ts := \"\"\n\t\t\tfor _, c := range so {\n\t\t\t\ts = strconv.Itoa(c) + s\n\t\t\t}\n\t\t\trobo.mo_cua(s)\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

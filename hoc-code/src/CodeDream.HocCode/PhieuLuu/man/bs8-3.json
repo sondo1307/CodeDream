@@ -1,0 +1,253 @@
+{
+  "id": "bs8-3",
+  "thuTu": 2163,
+  "ten": "Bức tường số may mắn",
+  "khaiNiem": "Đệ quy sinh số",
+  "moTa": "Ở Xứ sở số may mắn, người ta chỉ thích những số **chỉ gồm chữ số 4 và 7**, như 4, 7, 44, 47, 74... Robo được nhờ vẽ lên bức tường dưới chân một bức tranh gồm **mọi số may mắn không quá N** (N ghi trên bảng).\n\n- Mỗi số một hàng, **từ nhỏ đến lớn**, từ trên xuống dưới. Hàng đầu tiên nằm ngay dưới bảng.\n- Chữ số đầu tiên ở cột của bảng, các chữ số sau lần lượt sang phải.\n- Chữ số 4 tô **vàng**, chữ số 7 tô **tím**: `robo.to_mau(\"vang\")`, `robo.to_mau(\"tim\")`.\n\nVí dụ N = 50: các số 4, 7, 44, 47. Hàng 1 tô vàng; hàng 2 tô tím; hàng 3 tô vàng, vàng; hàng 4 tô vàng, tím.\n\n**Kiến thức:** **đệ quy sinh số**: từ số x, sinh tiếp x·10 + 4 và x·10 + 7, dừng khi vượt quá N (như bài *Số may mắn*, *Sinh dãy nhị phân*). Sinh xong nhớ sắp xếp tăng dần.",
+  "mucTieu": {
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "to_mau",
+    "mau_o"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 23
+  },
+  "banDo": [
+    {
+      "o": [
+        "######",
+        "#RB###",
+        "##..##",
+        "##..##",
+        "##..##",
+        "##..##",
+        "##..##",
+        "######"
+      ],
+      "bang": {
+        "1,2": 75
+      },
+      "tranh": {
+        "2,2": "vang",
+        "3,2": "tim",
+        "4,2": "vang",
+        "4,3": "vang",
+        "5,2": "vang",
+        "5,3": "tim",
+        "6,2": "tim",
+        "6,3": "vang"
+      },
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "#######",
+        "#RB####",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "#######"
+      ],
+      "bang": {
+        "1,2": 480
+      },
+      "tranh": {
+        "2,2": "vang",
+        "3,2": "tim",
+        "4,2": "vang",
+        "4,3": "vang",
+        "5,2": "vang",
+        "5,3": "tim",
+        "6,2": "tim",
+        "6,3": "vang",
+        "7,2": "tim",
+        "7,3": "tim",
+        "8,2": "vang",
+        "8,3": "vang",
+        "8,4": "vang",
+        "9,2": "vang",
+        "9,3": "vang",
+        "9,4": "tim",
+        "10,2": "vang",
+        "10,3": "tim",
+        "10,4": "vang",
+        "11,2": "vang",
+        "11,3": "tim",
+        "11,4": "tim"
+      },
+      "buocToiDa": 57
+    },
+    {
+      "o": [
+        "######",
+        "#RB###",
+        "##..##",
+        "##..##",
+        "##..##",
+        "##..##",
+        "######"
+      ],
+      "bang": {
+        "1,2": 50
+      },
+      "tranh": {
+        "2,2": "vang",
+        "3,2": "tim",
+        "4,2": "vang",
+        "4,3": "vang",
+        "5,2": "vang",
+        "5,3": "tim"
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "#######",
+        "#RB####",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "##...##",
+        "#######"
+      ],
+      "bang": {
+        "1,2": 760
+      },
+      "tranh": {
+        "2,2": "vang",
+        "3,2": "tim",
+        "4,2": "vang",
+        "4,3": "vang",
+        "5,2": "vang",
+        "5,3": "tim",
+        "6,2": "tim",
+        "6,3": "vang",
+        "7,2": "tim",
+        "7,3": "tim",
+        "8,2": "vang",
+        "8,3": "vang",
+        "8,4": "vang",
+        "9,2": "vang",
+        "9,3": "vang",
+        "9,4": "tim",
+        "10,2": "vang",
+        "10,3": "tim",
+        "10,4": "vang",
+        "11,2": "vang",
+        "11,3": "tim",
+        "11,4": "tim",
+        "12,2": "tim",
+        "12,3": "vang",
+        "12,4": "vang",
+        "13,2": "tim",
+        "13,3": "vang",
+        "13,4": "tim"
+      },
+      "buocToiDa": 73
+    }
+  ],
+  "codeMau": "# Bảng: số N. Vẽ mọi số chỉ gồm chữ số 4, 7 mà không quá N, mỗi số một hàng.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Làm hai việc riêng: trước hết sinh danh sách các số may mắn không quá N rồi sắp xếp; sau đó mới vẽ từng số.",
+    "Hàm sinh(x): nếu x > N thì dừng; nếu x > 0 thì thêm x vào danh sách; rồi gọi sinh(x * 10 + 4) và sinh(x * 10 + 7). Bắt đầu từ sinh(0).",
+    "Vẽ một số: đi xuống 1 hàng, đổi số thành chuỗi, tô từng chữ số rồi sang phải; tô xong thì quay về cột đầu."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nds = []\n\n\ndef sinh(x):\n    if x > n:\n        return\n    if x > 0:\n        ds.append(x)\n    sinh(x * 10 + 4)\n    sinh(x * 10 + 7)\n\n\nsinh(0)\nds.sort()\nfor x in ds:\n    robo.di_xuong()\n    s = str(x)\n    for j in range(len(s)):\n        if s[j] == \"4\":\n            robo.to_mau(\"vang\")\n        else:\n            robo.to_mau(\"tim\")\n        if j < len(s) - 1:\n            robo.di_phai()\n    if len(s) > 1:\n        robo.di_trai(len(s) - 1)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng: số N. Vẽ mọi số chỉ gồm chữ số 4, 7 mà không quá N, mỗi số một hàng.\n    robo.di_phai();\n    long long n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Làm hai việc riêng: trước hết sinh danh sách các số may mắn không quá N rồi sắp xếp; sau đó mới vẽ từng số. Hàm đệ quy cần dùng N và danh sách, nên khai báo hai biến đó ngoài mọi hàm.",
+        "Hàm `void sinh_so(long long x)`: nếu x > N thì `return;`; nếu x > 0 thì thêm x vào danh sách; rồi gọi `sinh_so(x * 10 + 4)` và `sinh_so(x * 10 + 7)`. Bắt đầu từ `sinh_so(0)`.",
+        "Vẽ một số: đi xuống 1 hàng, đổi số thành chuỗi (`to_string(x)`), tô từng chữ số rồi sang phải; tô xong thì quay về cột đầu."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nlong long n;\nvector<long long> ds;\n\nvoid sinh_so(long long x) {\n    if (x > n) {\n        return;\n    }\n    if (x > 0) {\n        ds.push_back(x);\n    }\n    sinh_so(x * 10 + 4);\n    sinh_so(x * 10 + 7);\n}\n\nint main() {\n    robo.di_phai();\n    n = robo.doc_bang();\n    sinh_so(0);\n    sort(ds.begin(), ds.end());\n    for (long long x : ds) {\n        robo.di_xuong();\n        string s = to_string(x);\n        for (int j = 0; j < (int)s.size(); j++) {\n            if (s[j] == '4') {\n                robo.to_mau(\"vang\");\n            } else {\n                robo.to_mau(\"tim\");\n            }\n            if (j < (int)s.size() - 1) {\n                robo.di_phai();\n            }\n        }\n        if (s.size() > 1) {\n            robo.di_trai(s.size() - 1);\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng: số N. Vẽ mọi số chỉ gồm chữ số 4, 7 mà không quá N, mỗi số một hàng.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Làm hai việc riêng: trước hết sinh danh sách các số may mắn không quá N (mảng `ds` và số phần tử `m` khai báo ngoài hàm) rồi sắp xếp; sau đó mới vẽ từng số. C không có sẵn lệnh sắp xếp: dùng hai vòng lặp lồng nhau, đổi chỗ hai số cạnh nhau khi số trước lớn hơn.",
+        "Hàm `void sinh_so(int x)` (đừng đặt tên `sinh`: C có sẵn một hàm toán học tên `sinh` rồi): nếu x > N thì dừng; nếu x > 0 thì thêm x vào danh sách; rồi gọi `sinh_so(x * 10 + 4)` và `sinh_so(x * 10 + 7)`. Bắt đầu từ `sinh_so(0)`.",
+        "Vẽ một số: đi xuống 1 hàng, đổi số thành chuỗi (`sprintf(s, \"%d\", x);` với `char s[20];`), tô từng chữ số rồi sang phải; tô xong thì quay về cột đầu."
+      ],
+      "gon": 33,
+      "loiGiaiMau": "#include <stdio.h>\n\nint n;\nint ds[100];\nint m = 0;\n\nvoid sinh_so(int x) {\n    if (x > n) {\n        return;\n    }\n    if (x > 0) {\n        ds[m] = x;\n        m++;\n    }\n    sinh_so(x * 10 + 4);\n    sinh_so(x * 10 + 7);\n}\n\nint main(void) {\n    robo.di_phai();\n    n = robo.doc_bang();\n    sinh_so(0);\n    for (int i = 0; i < m; i++) {\n        for (int j = 0; j + 1 < m - i; j++) {\n            if (ds[j] > ds[j + 1]) {\n                int tam = ds[j];\n                ds[j] = ds[j + 1];\n                ds[j + 1] = tam;\n            }\n        }\n    }\n    for (int i = 0; i < m; i++) {\n        robo.di_xuong();\n        char s[20];\n        sprintf(s, \"%d\", ds[i]);\n        int k = strlen(s);\n        for (int j = 0; j < k; j++) {\n            if (s[j] == '4') {\n                robo.to_mau(\"vang\");\n            } else {\n                robo.to_mau(\"tim\");\n            }\n            if (j < k - 1) {\n                robo.di_phai();\n            }\n        }\n        if (k > 1) {\n            robo.di_trai(k - 1);\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng: số N. Vẽ mọi số chỉ gồm chữ số 4, 7 mà không quá N, mỗi số một hàng.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Làm hai việc riêng: trước hết sinh danh sách các số may mắn không quá N rồi sắp xếp; sau đó mới vẽ từng số. N và danh sách để ở ngoài `main` (`static int n;`, `static List<Integer> ds`) cho hàm sinh dùng được.",
+        "Hàm `static void sinh(int x)`: nếu x > N thì `return;`; nếu x > 0 thì thêm x vào danh sách; rồi gọi `sinh(x * 10 + 4)` và `sinh(x * 10 + 7)`. Bắt đầu từ `sinh(0)`.",
+        "Vẽ một số: đi xuống 1 hàng, đổi số thành chuỗi (`String.valueOf(x)`), tô từng chữ số rồi sang phải; tô xong thì quay về cột đầu."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static int n;\n    static List<Integer> ds = new ArrayList<>();\n\n    static void sinh(int x) {\n        if (x > n) {\n            return;\n        }\n        if (x > 0) {\n            ds.add(x);\n        }\n        sinh(x * 10 + 4);\n        sinh(x * 10 + 7);\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        n = robo.doc_bang();\n        sinh(0);\n        Collections.sort(ds);\n        for (int x : ds) {\n            robo.di_xuong();\n            String s = String.valueOf(x);\n            for (int j = 0; j < s.length(); j++) {\n                if (s.charAt(j) == '4') {\n                    robo.to_mau(\"vang\");\n                } else {\n                    robo.to_mau(\"tim\");\n                }\n                if (j < s.length() - 1) {\n                    robo.di_phai();\n                }\n            }\n            if (s.length() > 1) {\n                robo.di_trai(s.length() - 1);\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng: số N. Vẽ mọi số chỉ gồm chữ số 4, 7 mà không quá N, mỗi số một hàng.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Làm hai việc riêng: trước hết sinh mảng các số may mắn không quá N rồi sắp xếp (`sort((x, y) => x - y)`, vì `sort()` trống xếp số như xếp chữ); sau đó mới vẽ từng số.",
+        "Hàm `sinh(x)`: nếu x > N thì dừng; nếu x > 0 thì thêm x vào mảng; rồi gọi `sinh(x * 10 + 4)` và `sinh(x * 10 + 7)`. Bắt đầu từ `sinh(0)`.",
+        "Vẽ một số: đi xuống 1 hàng, đổi số thành chuỗi bằng `String(x)`, tô từng chữ số rồi sang phải; tô xong thì quay về cột đầu."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nlet ds = [];\n\nfunction sinh(x) {\n  if (x > n) {\n    return;\n  }\n  if (x > 0) {\n    ds.push(x);\n  }\n  sinh(x * 10 + 4);\n  sinh(x * 10 + 7);\n}\n\nsinh(0);\nds.sort((x, y) => x - y);\nfor (const x of ds) {\n  robo.di_xuong();\n  let s = String(x);\n  for (let j = 0; j < s.length; j++) {\n    if (s[j] == \"4\") {\n      robo.to_mau(\"vang\");\n    } else {\n      robo.to_mau(\"tim\");\n    }\n    if (j < s.length - 1) {\n      robo.di_phai();\n    }\n  }\n  if (s.length > 1) {\n    robo.di_trai(s.length - 1);\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng: số N. Vẽ mọi số chỉ gồm chữ số 4, 7 mà không quá N, mỗi số một hàng.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Làm hai việc riêng: trước hết sinh danh sách các số may mắn không quá N rồi sắp xếp; sau đó mới vẽ từng số.",
+        "Hàm `void sinh(int x)`: nếu x > N thì dừng; nếu x > 0 thì thêm x vào danh sách; rồi gọi sinh(x * 10 + 4) và sinh(x * 10 + 7). Bắt đầu từ sinh(0).",
+        "Vẽ một số: đi xuống 1 hàng, đổi số thành chuỗi (`x.ToString()`), tô từng chữ số rồi sang phải; tô xong thì quay về cột đầu."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nList<int> ds = new List<int>();\n\nvoid sinh(int x)\n{\n    if (x > n)\n    {\n        return;\n    }\n    if (x > 0)\n    {\n        ds.Add(x);\n    }\n    sinh(x * 10 + 4);\n    sinh(x * 10 + 7);\n}\n\nsinh(0);\nds.Sort();\nforeach (int x in ds)\n{\n    robo.di_xuong();\n    string s = x.ToString();\n    for (int j = 0; j < s.Length; j++)\n    {\n        if (s[j] == '4')\n        {\n            robo.to_mau(\"vang\");\n        }\n        else\n        {\n            robo.to_mau(\"tim\");\n        }\n        if (j < s.Length - 1)\n        {\n            robo.di_phai();\n        }\n    }\n    if (s.Length > 1)\n    {\n        robo.di_trai(s.Length - 1);\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng: số N. Vẽ mọi số chỉ gồm chữ số 4, 7 mà không quá N, mỗi số một hàng.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Làm hai việc riêng: trước hết sinh danh sách các số may mắn không quá N rồi sắp xếp (`slices.Sort`, nhớ `import \"slices\"`); sau đó mới vẽ từng số.",
+        "Hàm `sinh(x)`: nếu x > N thì dừng; nếu x > 0 thì thêm x vào danh sách; rồi gọi `sinh(x*10 + 4)` và `sinh(x*10 + 7)`. Bắt đầu từ `sinh(0)`. N và danh sách khai báo bên ngoài hàm (`var n int`, `var ds []int`) để hàm dùng được.",
+        "Vẽ một số: đi xuống 1 hàng, đổi số thành chuỗi (`strconv.Itoa(x)`, nhớ `import \"strconv\"`), tô từng chữ số rồi sang phải; tô xong thì quay về cột đầu."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "package main\n\nimport (\n\t\"slices\"\n\t\"strconv\"\n)\n\nvar n int\nvar ds []int\n\nfunc sinh(x int) {\n\tif x > n {\n\t\treturn\n\t}\n\tif x > 0 {\n\t\tds = append(ds, x)\n\t}\n\tsinh(x*10 + 4)\n\tsinh(x*10 + 7)\n}\n\nfunc main() {\n\trobo.di_phai()\n\tn = robo.doc_bang().So()\n\tsinh(0)\n\tslices.Sort(ds)\n\tfor _, x := range ds {\n\t\trobo.di_xuong()\n\t\ts := strconv.Itoa(x)\n\t\tfor j := 0; j < len(s); j++ {\n\t\t\tif s[j] == '4' {\n\t\t\t\trobo.to_mau(\"vang\")\n\t\t\t} else {\n\t\t\t\trobo.to_mau(\"tim\")\n\t\t\t}\n\t\t\tif j < len(s)-1 {\n\t\t\t\trobo.di_phai()\n\t\t\t}\n\t\t}\n\t\tif len(s) > 1 {\n\t\t\trobo.di_trai(len(s) - 1)\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

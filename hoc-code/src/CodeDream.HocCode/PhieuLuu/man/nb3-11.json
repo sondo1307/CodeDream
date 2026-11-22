@@ -1,0 +1,205 @@
+{
+  "id": "nb3-11",
+  "thuTu": 1071,
+  "ten": "Mảnh đất đa giác",
+  "khaiNiem": "Diện tích đa giác",
+  "moTa": "Vua Robo thưởng cho em một mảnh đất hình **đa giác lồi**. Muốn nhận đất, em phải tính đúng **diện tích** của nó!\n\nBảng đầu ghi **n**: số đỉnh. Các bảng sau ghi toạ độ từng đỉnh theo thứ tự: x₁, y₁, x₂, y₂, …, xₙ, yₙ (mỗi bảng một số).\n\nDiện tích tính theo **công thức dây giày**: S = |x₁y₂ − x₂y₁ + x₂y₃ − x₃y₂ + … + xₙy₁ − x₁yₙ| / 2. Cặp cuối nối đỉnh n với đỉnh 1. Ở màn này diện tích luôn là số nguyên, đó chính là **mã cửa**.\n\nSau cửa là đường hầm có bẫy, mỗi lần một kiểu: dùng `robo.co_bay(\"phai\")` để biết khi nào phải nhảy, đi tới khi `robo.den_dich()`.\n\n**Kiến thức:** vòng lặp đọc từng đỉnh, nhớ đỉnh trước và đỉnh đầu tiên (như bài Diện tích đa giác); vòng lặp với cảm biến.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 24
+  },
+  "banDo": [
+    {
+      "o": [
+        "#####################",
+        "#RBBBBBBBBBD.^..^..C#",
+        "#####################"
+      ],
+      "bang": {
+        "1,2": 4,
+        "1,3": 0,
+        "1,4": 0,
+        "1,5": 6,
+        "1,6": 0,
+        "1,7": 4,
+        "1,8": 4,
+        "1,9": 1,
+        "1,10": 3
+      },
+      "maCua": 16,
+      "buocToiDa": 19
+    },
+    {
+      "o": [
+        "######################",
+        "#RBBBBBBBD..^.^...^.C#",
+        "######################"
+      ],
+      "bang": {
+        "1,2": 3,
+        "1,3": 1,
+        "1,4": 1,
+        "1,5": 7,
+        "1,6": 3,
+        "1,7": 3,
+        "1,8": 7
+      },
+      "maCua": 16,
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "######################",
+        "#RBBBBBBBBBBBD^.^.^.C#",
+        "######################"
+      ],
+      "bang": {
+        "1,2": 5,
+        "1,3": 2,
+        "1,4": 0,
+        "1,5": 6,
+        "1,6": 1,
+        "1,7": 8,
+        "1,8": 5,
+        "1,9": 4,
+        "1,10": 8,
+        "1,11": 0,
+        "1,12": 4
+      },
+      "maCua": 38,
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "######################",
+        "#RBBBBBBBBBD...^..^.C#",
+        "######################"
+      ],
+      "bang": {
+        "1,2": 4,
+        "1,3": 0,
+        "1,4": 0,
+        "1,5": 10,
+        "1,6": 0,
+        "1,7": 10,
+        "1,8": 6,
+        "1,9": 0,
+        "1,10": 6
+      },
+      "maCua": 60,
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "##########################",
+        "#RBBBBBBBBBBBD.^...^.^..C#",
+        "##########################"
+      ],
+      "bang": {
+        "1,2": 5,
+        "1,3": 3,
+        "1,4": 1,
+        "1,5": 9,
+        "1,6": 2,
+        "1,7": 11,
+        "1,8": 7,
+        "1,9": 5,
+        "1,10": 10,
+        "1,11": 1,
+        "1,12": 6
+      },
+      "maCua": 58,
+      "buocToiDa": 24
+    }
+  ],
+  "codeMau": "# Bảng đầu: n là số đỉnh. Sau đó lần lượt x1, y1, x2, y2, ... mỗi bảng một số.\n# Mã cửa: diện tích theo công thức dây giày.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Đọc đỉnh 1 và nhớ riêng (cần dùng ở cuối). Rồi lặp n − 1 lần: đọc đỉnh mới (x, y), cộng thêm (x đỉnh trước) × y − x × (y đỉnh trước), sau đó đỉnh mới trở thành đỉnh trước.",
+    "Hết vòng lặp, cộng thêm cặp nối đỉnh cuối với đỉnh 1. Lấy giá trị tuyệt đối rồi chia 2 là diện tích.",
+    "Đường hầm: chừng nào chưa tới cờ, phía phải có bẫy thì nhảy sang phải, không thì đi sang phải 1 ô."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nrobo.di_phai()\nx0 = robo.doc_bang()\nrobo.di_phai()\ny0 = robo.doc_bang()\npx = x0\npy = y0\ns = 0\nfor i in range(n - 1):\n    robo.di_phai()\n    x = robo.doc_bang()\n    robo.di_phai()\n    y = robo.doc_bang()\n    s = s + px * y - x * py\n    px = x\n    py = y\ns = s + px * y0 - x0 * py\nrobo.mo_cua(abs(s) // 2)\nrobo.di_phai()\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <cstdlib>\nusing namespace std;\n\nint main() {\n    // Bảng đầu: n là số đỉnh. Sau đó lần lượt x1, y1, x2, y2, ... mỗi bảng một số.\n    // Mã cửa: diện tích theo công thức dây giày.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc đỉnh 1 và nhớ riêng (cần dùng ở cuối). Rồi lặp n − 1 lần: đọc đỉnh mới (x, y), cộng thêm (x đỉnh trước) × y − x × (y đỉnh trước), sau đó đỉnh mới trở thành đỉnh trước.",
+        "Hết vòng lặp, cộng thêm cặp nối đỉnh cuối với đỉnh 1. Lấy giá trị tuyệt đối bằng `abs(...)` (cần `#include <cstdlib>`) rồi chia 2 là diện tích.",
+        "Đường hầm: chừng nào chưa tới cờ, phía phải có bẫy thì nhảy sang phải, không thì đi sang phải 1 ô."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "#include <iostream>\n#include <cstdlib>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    int x0 = robo.doc_bang();\n    robo.di_phai();\n    int y0 = robo.doc_bang();\n    int px = x0;\n    int py = y0;\n    int s = 0;\n    for (int i = 0; i < n - 1; i++) {\n        robo.di_phai();\n        int x = robo.doc_bang();\n        robo.di_phai();\n        int y = robo.doc_bang();\n        s = s + px * y - x * py;\n        px = x;\n        py = y;\n    }\n    s = s + px * y0 - x0 * py;\n    robo.mo_cua(abs(s) / 2);\n    robo.di_phai();\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    // Bảng đầu: n là số đỉnh. Sau đó lần lượt x1, y1, x2, y2, ... mỗi bảng một số.\n    // Mã cửa: diện tích theo công thức dây giày.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc đỉnh 1 và nhớ riêng (cần dùng ở cuối). Rồi lặp n − 1 lần: đọc đỉnh mới (x, y), cộng thêm (x đỉnh trước) × y − x × (y đỉnh trước), sau đó đỉnh mới trở thành đỉnh trước.",
+        "Hết vòng lặp, cộng thêm cặp nối đỉnh cuối với đỉnh 1. Lấy giá trị tuyệt đối (`abs` trong `stdlib.h`) rồi chia 2 là diện tích.",
+        "Đường hầm: chừng nào chưa tới cờ (`!robo.den_dich()`), phía phải có bẫy thì nhảy sang phải, không thì đi sang phải 1 ô."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    int x0 = robo.doc_bang();\n    robo.di_phai();\n    int y0 = robo.doc_bang();\n    int px = x0;\n    int py = y0;\n    int s = 0;\n    for (int i = 0; i < n - 1; i++) {\n        robo.di_phai();\n        int x = robo.doc_bang();\n        robo.di_phai();\n        int y = robo.doc_bang();\n        s += px * y - x * py;\n        px = x;\n        py = y;\n    }\n    s += px * y0 - x0 * py;\n    robo.mo_cua(abs(s) / 2);\n    robo.di_phai();\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu: n là số đỉnh. Sau đó lần lượt x1, y1, x2, y2, ... mỗi bảng một số.\n        // Mã cửa: diện tích theo công thức dây giày.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đọc đỉnh 1 và nhớ riêng (cần dùng ở cuối). Rồi lặp n − 1 lần: đọc đỉnh mới (x, y), cộng thêm (x đỉnh trước) × y − x × (y đỉnh trước), sau đó đỉnh mới trở thành đỉnh trước.",
+        "Hết vòng lặp, cộng thêm cặp nối đỉnh cuối với đỉnh 1. Lấy giá trị tuyệt đối bằng `Math.abs(...)` rồi chia 2 là diện tích.",
+        "Đường hầm: `while (!robo.den_dich())`, phía phải có bẫy thì nhảy sang phải, không thì đi sang phải 1 ô."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        robo.di_phai();\n        int x0 = robo.doc_bang();\n        robo.di_phai();\n        int y0 = robo.doc_bang();\n        int px = x0;\n        int py = y0;\n        int s = 0;\n        for (int i = 0; i < n - 1; i++) {\n            robo.di_phai();\n            int x = robo.doc_bang();\n            robo.di_phai();\n            int y = robo.doc_bang();\n            s = s + px * y - x * py;\n            px = x;\n            py = y;\n        }\n        s = s + px * y0 - x0 * py;\n        robo.mo_cua(Math.abs(s) / 2);\n        robo.di_phai();\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu: n là số đỉnh. Sau đó lần lượt x1, y1, x2, y2, ... mỗi bảng một số.\n// Mã cửa: diện tích theo công thức dây giày.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc đỉnh 1 và nhớ riêng (cần dùng ở cuối). Rồi lặp n − 1 lần: đọc đỉnh mới (x, y), cộng thêm (x đỉnh trước) × y − x × (y đỉnh trước), sau đó đỉnh mới trở thành đỉnh trước.",
+        "Hết vòng lặp, cộng thêm cặp nối đỉnh cuối với đỉnh 1. Lấy giá trị tuyệt đối bằng `Math.abs(...)` rồi chia 2 là diện tích.",
+        "Đường hầm: chừng nào chưa tới cờ (`while (!robo.den_dich())`), phía phải có bẫy thì nhảy sang phải, không thì đi sang phải 1 ô."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nrobo.di_phai();\nlet x0 = robo.doc_bang();\nrobo.di_phai();\nlet y0 = robo.doc_bang();\nlet px = x0;\nlet py = y0;\nlet s = 0;\nfor (let i = 0; i < n - 1; i++) {\n  robo.di_phai();\n  let x = robo.doc_bang();\n  robo.di_phai();\n  let y = robo.doc_bang();\n  s = s + px * y - x * py;\n  px = x;\n  py = y;\n}\ns = s + px * y0 - x0 * py;\nrobo.mo_cua(Math.abs(s) / 2);\nrobo.di_phai();\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu: n là số đỉnh. Sau đó lần lượt x1, y1, x2, y2, ... mỗi bảng một số.\n// Mã cửa: diện tích theo công thức dây giày.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc đỉnh 1 và nhớ riêng (cần dùng ở cuối). Rồi lặp n − 1 lần: đọc đỉnh mới (x, y), cộng thêm (x đỉnh trước) × y − x × (y đỉnh trước), sau đó đỉnh mới trở thành đỉnh trước.",
+        "Hết vòng lặp, cộng thêm cặp nối đỉnh cuối với đỉnh 1. Lấy giá trị tuyệt đối bằng `Math.Abs(...)` rồi chia 2 là diện tích.",
+        "Đường hầm: `while (!robo.den_dich())`, phía phải có bẫy thì nhảy sang phải, không thì đi sang phải 1 ô."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nrobo.di_phai();\nint x0 = robo.doc_bang();\nrobo.di_phai();\nint y0 = robo.doc_bang();\nint px = x0;\nint py = y0;\nint s = 0;\nfor (int i = 0; i < n - 1; i++)\n{\n    robo.di_phai();\n    int x = robo.doc_bang();\n    robo.di_phai();\n    int y = robo.doc_bang();\n    s += px * y - x * py;\n    px = x;\n    py = y;\n}\ns += px * y0 - x0 * py;\nrobo.mo_cua(Math.Abs(s) / 2);\nrobo.di_phai();\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu: n là số đỉnh. Sau đó lần lượt x1, y1, x2, y2, ... mỗi bảng một số.\n\t// Mã cửa: diện tích theo công thức dây giày.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đọc đỉnh 1 và nhớ riêng (cần dùng ở cuối). Rồi lặp n − 1 lần: đọc đỉnh mới (x, y), cộng thêm (x đỉnh trước) × y − x × (y đỉnh trước), sau đó đỉnh mới trở thành đỉnh trước.",
+        "Hết vòng lặp, cộng thêm cặp nối đỉnh cuối với đỉnh 1. Lấy giá trị tuyệt đối rồi chia 2 là diện tích. Go không có hàm trị tuyệt đối cho `int`: số âm thì đổi dấu bằng một câu `if`.",
+        "Đường hầm: chừng nào chưa tới cờ (`for !robo.den_dich() {`), phía phải có bẫy thì nhảy sang phải, không thì đi sang phải 1 ô."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\trobo.di_phai()\n\tx0 := robo.doc_bang().So()\n\trobo.di_phai()\n\ty0 := robo.doc_bang().So()\n\tpx := x0\n\tpy := y0\n\ts := 0\n\tfor i := 0; i < n-1; i++ {\n\t\trobo.di_phai()\n\t\tx := robo.doc_bang().So()\n\t\trobo.di_phai()\n\t\ty := robo.doc_bang().So()\n\t\ts += px*y - x*py\n\t\tpx = x\n\t\tpy = y\n\t}\n\ts += px*y0 - x0*py\n\tif s < 0 {\n\t\ts = -s\n\t}\n\trobo.mo_cua(s / 2)\n\trobo.di_phai()\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

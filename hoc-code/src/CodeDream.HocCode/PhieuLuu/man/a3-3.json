@@ -1,0 +1,171 @@
+{
+  "id": "a3-3",
+  "thuTu": 11,
+  "ten": "Đường chim bay",
+  "khaiNiem": "Đường chéo hình chữ nhật",
+  "moTa": "Robo phải đi vòng qua chân toà lâu đài hình chữ nhật: lên hết cạnh thứ nhất rồi sang phải hết cạnh thứ hai. Hai bảng ở chỗ xuất phát ghi độ dài hai cạnh đó. Cửa tháp canh chỉ mở bằng độ dài **đường chéo**, tức là đường chim bay thẳng từ chỗ xuất phát tới góc đối diện.\n\nĐường chéo của hình chữ nhật cạnh a, b là `(a * a + b * b) ** 0.5`. Kết quả thường là số thực, nên mã cửa là **phần nguyên** của nó (bỏ hết phần sau dấu phẩy, không làm tròn): dùng `int(...)`.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 8
+  },
+  "banDo": [
+    {
+      "o": [
+        "#########",
+        "###.....#",
+        "###.###D#",
+        "###.###C#",
+        "#RBB#####",
+        "#########"
+      ],
+      "bang": {
+        "4,2": 3,
+        "4,3": 4
+      },
+      "maCua": 5,
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "#############",
+        "###.........#",
+        "###.#######D#",
+        "###.#######C#",
+        "###.#########",
+        "###.#########",
+        "###.#########",
+        "#RBB#########",
+        "#############"
+      ],
+      "bang": {
+        "7,2": 6,
+        "7,3": 8
+      },
+      "maCua": 10,
+      "buocToiDa": 19
+    },
+    {
+      "o": [
+        "################",
+        "###............#",
+        "###.##########D#",
+        "###.##########C#",
+        "###.############",
+        "###.############",
+        "#RBB############",
+        "################"
+      ],
+      "bang": {
+        "6,2": 5,
+        "6,3": 11
+      },
+      "maCua": 12,
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "###########",
+        "###.......#",
+        "###.#####D#",
+        "###.#####C#",
+        "###.#######",
+        "###.#######",
+        "#RBB#######",
+        "###########"
+      ],
+      "bang": {
+        "6,2": 5,
+        "6,3": 6
+      },
+      "maCua": 7,
+      "buocToiDa": 16
+    }
+  ],
+  "codeMau": "# Bảng 1: cạnh đi lên. Bảng 2: cạnh đi sang phải.\n# Cửa tháp canh nằm ngay dưới góc trên bên phải.\n",
+  "goiY": [
+    "Đọc hai bảng: bảng thứ nhất là số ô đi lên, bảng thứ hai là số ô đi sang phải. Robo đọc xong bảng thứ hai thì đi lên luôn từ chỗ đó.",
+    "Tới góc trên bên phải, cửa nằm ngay dưới Robo, cờ ở dưới cửa.",
+    "Mã cửa: `int((a * a + b * b) ** 0.5)`. Ví dụ a = 3, b = 4 thì đường chéo là 5; còn nếu đường chéo là 7.81 thì mã là 7, không phải 8."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\nrobo.di_phai()\nb = robo.doc_bang()\nrobo.di_len(a)\nrobo.di_phai(b)\nrobo.mo_cua(int((a * a + b * b) ** 0.5))\nrobo.di_xuong(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    // Bảng 1: cạnh đi lên. Bảng 2: cạnh đi sang phải.\n    // Cửa tháp canh nằm ngay dưới góc trên bên phải.\n    return 0;\n}\n",
+      "moTa": "Robo phải đi vòng qua chân toà lâu đài hình chữ nhật: lên hết cạnh thứ nhất rồi sang phải hết cạnh thứ hai. Hai bảng ở chỗ xuất phát ghi độ dài hai cạnh đó. Cửa tháp canh chỉ mở bằng độ dài **đường chéo**, tức là đường chim bay thẳng từ chỗ xuất phát tới góc đối diện.\n\nĐường chéo của hình chữ nhật cạnh a, b là `sqrt(a * a + b * b)` (căn bậc hai, cần `#include <cmath>`). Kết quả thường là số thực, nên mã cửa là **phần nguyên** của nó (bỏ hết phần sau dấu phẩy, không làm tròn): dùng `(int)`.",
+      "goiY": [
+        "Đọc hai bảng: bảng thứ nhất là số ô đi lên, bảng thứ hai là số ô đi sang phải. Robo đọc xong bảng thứ hai thì đi lên luôn từ chỗ đó.",
+        "Tới góc trên bên phải, cửa nằm ngay dưới Robo, cờ ở dưới cửa.",
+        "Mã cửa: `(int)sqrt(a * a + b * b)`. Ví dụ a = 3, b = 4 thì đường chéo là 5; còn nếu đường chéo là 7.81 thì mã là 7, không phải 8."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_len(a);\n    robo.di_phai(b);\n    robo.mo_cua((int)sqrt(a * a + b * b));\n    robo.di_xuong(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: cạnh đi lên. Bảng 2: cạnh đi sang phải.\n    // Cửa tháp canh nằm ngay dưới góc trên bên phải.\n    return 0;\n}\n",
+      "moTa": "Robo phải đi vòng qua chân toà lâu đài hình chữ nhật: lên hết cạnh thứ nhất rồi sang phải hết cạnh thứ hai. Hai bảng ở chỗ xuất phát ghi độ dài hai cạnh đó. Cửa tháp canh chỉ mở bằng độ dài **đường chéo**, tức là đường chim bay thẳng từ chỗ xuất phát tới góc đối diện.\n\nĐường chéo của hình chữ nhật cạnh a, b là `sqrt(a * a + b * b)` (căn bậc hai, có sẵn trong `math.h`). Kết quả thường là số thực, nên mã cửa là **phần nguyên** của nó (bỏ hết phần sau dấu phẩy, không làm tròn): dùng `(int)`.",
+      "goiY": [
+        "Đọc hai bảng: bảng thứ nhất là số ô đi lên, bảng thứ hai là số ô đi sang phải. Robo đọc xong bảng thứ hai thì đi lên luôn từ chỗ đó.",
+        "Tới góc trên bên phải, cửa nằm ngay dưới Robo, cờ ở dưới cửa.",
+        "Mã cửa: `(int)sqrt(a * a + b * b)`. Ví dụ a = 3, b = 4 thì đường chéo là 5; còn nếu đường chéo là 7.81 thì mã là 7, không phải 8."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_len(a);\n    robo.di_phai(b);\n    robo.mo_cua((int)sqrt(a * a + b * b));\n    robo.di_xuong(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: cạnh đi lên. Bảng 2: cạnh đi sang phải.\n        // Cửa tháp canh nằm ngay dưới góc trên bên phải.\n    }\n}\n",
+      "moTa": "Robo phải đi vòng qua chân toà lâu đài hình chữ nhật: lên hết cạnh thứ nhất rồi sang phải hết cạnh thứ hai. Hai bảng ở chỗ xuất phát ghi độ dài hai cạnh đó. Cửa tháp canh chỉ mở bằng độ dài **đường chéo**, tức là đường chim bay thẳng từ chỗ xuất phát tới góc đối diện.\n\nĐường chéo của hình chữ nhật cạnh a, b là `Math.sqrt(a * a + b * b)` (căn bậc hai). Kết quả là số thực (`double`), nên mã cửa là **phần nguyên** của nó (bỏ hết phần sau dấu phẩy, không làm tròn): dùng `(int)`.",
+      "goiY": [
+        "Đọc hai bảng: bảng thứ nhất là số ô đi lên, bảng thứ hai là số ô đi sang phải. Robo đọc xong bảng thứ hai thì đi lên luôn từ chỗ đó.",
+        "Tới góc trên bên phải, cửa nằm ngay dưới Robo, cờ ở dưới cửa.",
+        "Mã cửa: `(int) Math.sqrt(a * a + b * b)`. Ví dụ a = 3, b = 4 thì đường chéo là 5; còn nếu đường chéo là 7.81 thì mã là 7, không phải 8."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int a = robo.doc_bang();\n        robo.di_phai();\n        int b = robo.doc_bang();\n        robo.di_len(a);\n        robo.di_phai(b);\n        robo.mo_cua((int) Math.sqrt(a * a + b * b));\n        robo.di_xuong(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: cạnh đi lên. Bảng 2: cạnh đi sang phải.\n// Cửa tháp canh nằm ngay dưới góc trên bên phải.\n",
+      "moTa": "Robo phải đi vòng qua chân toà lâu đài hình chữ nhật: lên hết cạnh thứ nhất rồi sang phải hết cạnh thứ hai. Hai bảng ở chỗ xuất phát ghi độ dài hai cạnh đó. Cửa tháp canh chỉ mở bằng độ dài **đường chéo**, tức là đường chim bay thẳng từ chỗ xuất phát tới góc đối diện.\n\nĐường chéo của hình chữ nhật cạnh a, b là `Math.sqrt(a * a + b * b)` (căn bậc hai). Kết quả thường là số thực, nên mã cửa là **phần nguyên** của nó (bỏ hết phần sau dấu phẩy, không làm tròn): dùng `Math.floor(...)`.",
+      "goiY": [
+        "Đọc hai bảng: bảng thứ nhất là số ô đi lên, bảng thứ hai là số ô đi sang phải. Robo đọc xong bảng thứ hai thì đi lên luôn từ chỗ đó.",
+        "Tới góc trên bên phải, cửa nằm ngay dưới Robo, cờ ở dưới cửa.",
+        "Mã cửa: `Math.floor(Math.sqrt(a * a + b * b))`. Ví dụ a = 3, b = 4 thì đường chéo là 5; còn nếu đường chéo là 7.81 thì mã là 7, không phải 8."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nrobo.di_phai();\nlet b = robo.doc_bang();\nrobo.di_len(a);\nrobo.di_phai(b);\nrobo.mo_cua(Math.floor(Math.sqrt(a * a + b * b)));\nrobo.di_xuong(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: cạnh đi lên. Bảng 2: cạnh đi sang phải.\n// Cửa tháp canh nằm ngay dưới góc trên bên phải.\n",
+      "moTa": "Robo phải đi vòng qua chân toà lâu đài hình chữ nhật: lên hết cạnh thứ nhất rồi sang phải hết cạnh thứ hai. Hai bảng ở chỗ xuất phát ghi độ dài hai cạnh đó. Cửa tháp canh chỉ mở bằng độ dài **đường chéo**, tức là đường chim bay thẳng từ chỗ xuất phát tới góc đối diện.\n\nĐường chéo của hình chữ nhật cạnh a, b là `Math.Sqrt(a * a + b * b)` (căn bậc hai). Kết quả thường là số thực, nên mã cửa là **phần nguyên** của nó (bỏ hết phần sau dấu phẩy, không làm tròn): dùng `(int)`.",
+      "goiY": [
+        "Đọc hai bảng: bảng thứ nhất là số ô đi lên, bảng thứ hai là số ô đi sang phải. Robo đọc xong bảng thứ hai thì đi lên luôn từ chỗ đó.",
+        "Tới góc trên bên phải, cửa nằm ngay dưới Robo, cờ ở dưới cửa.",
+        "Mã cửa: `(int)Math.Sqrt(a * a + b * b)`. Ví dụ a = 3, b = 4 thì đường chéo là 5; còn nếu đường chéo là 7.81 thì mã là 7, không phải 8."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint a = robo.doc_bang();\nrobo.di_phai();\nint b = robo.doc_bang();\nrobo.di_len(a);\nrobo.di_phai(b);\nrobo.mo_cua((int)Math.Sqrt(a * a + b * b));\nrobo.di_xuong(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: cạnh đi lên. Bảng 2: cạnh đi sang phải.\n\t// Cửa tháp canh nằm ngay dưới góc trên bên phải.\n}\n",
+      "moTa": "Robo phải đi vòng qua chân toà lâu đài hình chữ nhật: lên hết cạnh thứ nhất rồi sang phải hết cạnh thứ hai. Hai bảng ở chỗ xuất phát ghi độ dài hai cạnh đó. Cửa tháp canh chỉ mở bằng độ dài **đường chéo**, tức là đường chim bay thẳng từ chỗ xuất phát tới góc đối diện.\n\nĐường chéo của hình chữ nhật cạnh a, b là căn bậc hai của `a*a + b*b`; trong Go viết `math.Sqrt(float64(a*a + b*b))` (cần `import \"math\"`). Kết quả thường là số thực, nên mã cửa là **phần nguyên** của nó (bỏ hết phần sau dấu phẩy, không làm tròn): dùng `int(...)`.",
+      "goiY": [
+        "Đọc hai bảng: bảng thứ nhất là số ô đi lên, bảng thứ hai là số ô đi sang phải. Robo đọc xong bảng thứ hai thì đi lên luôn từ chỗ đó.",
+        "Tới góc trên bên phải, cửa nằm ngay dưới Robo, cờ ở dưới cửa.",
+        "Mã cửa: `int(math.Sqrt(float64(a*a + b*b)))`, nhớ `import \"math\"`. Ví dụ a = 3, b = 4 thì đường chéo là 5; còn nếu đường chéo là 7.81 thì mã là 7, không phải 8."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "package main\n\nimport \"math\"\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\trobo.di_phai()\n\tb := robo.doc_bang().So()\n\trobo.di_len(a)\n\trobo.di_phai(b)\n\trobo.mo_cua(int(math.Sqrt(float64(a*a + b*b))))\n\trobo.di_xuong(2)\n}\n"
+    }
+  }
+}

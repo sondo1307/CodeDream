@@ -1,0 +1,164 @@
+{
+  "id": "nb4-3",
+  "thuTu": 1083,
+  "ten": "Lá thư bị phá",
+  "khaiNiem": "Lọc ký tự, mã hoá chữ thành số",
+  "moTa": "Blue gửi Robo một lá thư toàn chữ thường, nhưng Orange nghịch ngợm đã **chèn bừa chữ số và chữ in hoa** vào thư!\n\n- **Cửa 1** (ngay bên phải bảng): mã là lá thư gốc, tức là chuỗi trên bảng sau khi **xoá hết chữ số và chữ in hoa**. Ví dụ `\"rO3bo8T\"` thành `\"robo\"`.\n- **Cửa 2** (cuối hành lang, dài ngắn tuỳ bản đồ): mã là **tổng các số** khi đổi từng chữ của thư gốc theo quy tắc a → 1, b → 2, …, z → 26. Với `\"robo\"`: 18 + 15 + 2 + 15 = 50.\n- Qua cửa 2, đi sang phải 2 ô là tới cờ.\n\nKiến thức: bài **Xoá số #1**, **Xoá chữ hoa** (giữ lại ký tự từ `a` tới `z`) và **Mã hoá #1** (số thứ tự của chữ = mã ASCII của chữ − mã ASCII của `a` + 1). Đi dọc hành lang thì dùng `robo.co_tuong(\"phai\")`: cửa đang khoá cũng tính là tường.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": false
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 13
+  },
+  "banDo": [
+    {
+      "o": [
+        "###########",
+        "#RBD....DC#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": "rO3obo8Tth9IicH5h"
+      },
+      "maCua": {
+        "1,3": "robothich",
+        "1,8": 98
+      },
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "##############",
+        "#RBD.......DC#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": "A1kh2oB3baCu7"
+      },
+      "maCua": {
+        "1,3": "khobau",
+        "1,11": 58
+      },
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "#########",
+        "#RBD..DC#",
+        "#########"
+      ],
+      "bang": {
+        "1,2": "cXo9dZe00dRrE4eWa2m"
+      },
+      "maCua": {
+        "1,3": "codedream",
+        "1,6": 68
+      },
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "################",
+        "#RBD.........DC#",
+        "################"
+      ],
+      "bang": {
+        "1,2": "hQ1Q1oc8c8OoDde"
+      },
+      "maCua": {
+        "1,3": "hoccode",
+        "1,13": 53
+      },
+      "buocToiDa": 15
+    }
+  ],
+  "codeMau": "# Đọc lá thư, chỉ giữ lại các chữ in thường.\n# Cửa 1: thư gốc. Cửa 2: tổng số thứ tự trong bảng chữ cái của từng chữ.\nrobo.di_phai()\nthu = robo.doc_bang()\n",
+  "goiY": [
+    "Bắt đầu với chuỗi rỗng và tổng bằng 0. Đi qua từng ký tự của thư: chỉ những ký tự nằm trong khoảng từ \"a\" tới \"z\" mới là chữ của thư gốc.",
+    "Mỗi chữ giữ lại: ghép nó vào cuối chuỗi thư gốc, và cộng vào tổng số thứ tự của nó: mã ASCII của chữ trừ mã ASCII của \"a\" rồi cộng 1.",
+    "Mở cửa 1 bằng chuỗi thư gốc. Sau đó: trong khi bên phải chưa phải tường thì robo.di_phai(). Dừng lại là đứng sát cửa 2: mở bằng tổng, rồi robo.di_phai(2)."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nthu = robo.doc_bang()\ngoc = \"\"\ntong = 0\nfor ch in thu:\n    if \"a\" <= ch <= \"z\":\n        goc += ch\n        tong += ord(ch) - ord(\"a\") + 1\nrobo.mo_cua(goc)\nwhile not robo.co_tuong(\"phai\"):\n    robo.di_phai()\nrobo.mo_cua(tong)\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Đọc lá thư, chỉ giữ lại các chữ in thường.\n    // Cửa 1: thư gốc. Cửa 2: tổng số thứ tự trong bảng chữ cái của từng chữ.\n    robo.di_phai();\n    string thu = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Bắt đầu với chuỗi rỗng và tổng bằng 0. Đi qua từng ký tự của thư: chỉ những ký tự nằm trong khoảng từ `'a'` tới `'z'` mới là chữ của thư gốc.",
+        "Mỗi chữ giữ lại: ghép nó vào cuối chuỗi thư gốc (dùng `+=`), và cộng vào tổng số thứ tự của nó: `ch - 'a' + 1`.",
+        "Mở cửa 1 bằng chuỗi thư gốc. Sau đó: trong khi bên phải chưa phải tường thì đi sang phải. Dừng lại là đứng sát cửa 2: mở bằng tổng, rồi đi 2 ô tới cờ."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    string thu = robo.doc_bang();\n    string goc = \"\";\n    int tong = 0;\n    for (char ch : thu) {\n        if (ch >= 'a' && ch <= 'z') {\n            goc += ch;\n            tong += ch - 'a' + 1;\n        }\n    }\n    robo.mo_cua(goc);\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n    }\n    robo.mo_cua(tong);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    // Đọc lá thư, chỉ giữ lại các chữ in thường.\n    // Cửa 1: thư gốc. Cửa 2: tổng số thứ tự trong bảng chữ cái của từng chữ.\n    robo.di_phai();\n    char *thu = robo.doc_chu();\n    return 0;\n}\n",
+      "goiY": [
+        "Bắt đầu với chuỗi rỗng `char goc[100] = \"\";` và tổng bằng 0. Đi qua từng ký tự của thư: chỉ những ký tự nằm trong khoảng từ `'a'` tới `'z'` mới là chữ của thư gốc.",
+        "Mỗi chữ giữ lại: ghép nó vào cuối chuỗi thư gốc (`strncat(goc, &thu[i], 1);` ghép 1 ký tự), và cộng vào tổng số thứ tự của nó: `thu[i] - 'a' + 1`.",
+        "Mở cửa 1 bằng chuỗi thư gốc. Sau đó: trong khi bên phải chưa phải tường thì `robo.di_phai();`. Dừng lại là đứng sát cửa 2: mở bằng tổng, rồi `robo.di_phai(2);`."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    robo.di_phai();\n    char *thu = robo.doc_chu();\n    char goc[100] = \"\";\n    int tong = 0;\n    for (int i = 0; i < strlen(thu); i++) {\n        if (thu[i] >= 'a' && thu[i] <= 'z') {\n            strncat(goc, &thu[i], 1);\n            tong += thu[i] - 'a' + 1;\n        }\n    }\n    robo.mo_cua(goc);\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n    }\n    robo.mo_cua(tong);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đọc lá thư, chỉ giữ lại các chữ in thường.\n        // Cửa 1: thư gốc. Cửa 2: tổng số thứ tự trong bảng chữ cái của từng chữ.\n        robo.di_phai();\n        String thu = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Bắt đầu với `String goc = \"\";` và tổng bằng 0. Đi qua từng ký tự của thư: chỉ những ký tự nằm trong khoảng từ 'a' tới 'z' mới là chữ của thư gốc.",
+        "Mỗi chữ giữ lại: ghép nó vào cuối chuỗi thư gốc (`goc += ch;`), và cộng vào tổng số thứ tự của nó: `ch - 'a' + 1`.",
+        "Mở cửa 1 bằng chuỗi thư gốc. Sau đó: `while (!robo.co_tuong(\"phai\"))` thì `robo.di_phai();`. Dừng lại là đứng sát cửa 2: mở bằng tổng, rồi `robo.di_phai(2);`."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        String thu = robo.doc_bang();\n        String goc = \"\";\n        int tong = 0;\n        for (char ch : thu.toCharArray()) {\n            if (ch >= 'a' && ch <= 'z') {\n                goc += ch;\n                tong += ch - 'a' + 1;\n            }\n        }\n        robo.mo_cua(goc);\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n        }\n        robo.mo_cua(tong);\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đọc lá thư, chỉ giữ lại các chữ in thường.\n// Cửa 1: thư gốc. Cửa 2: tổng số thứ tự trong bảng chữ cái của từng chữ.\nrobo.di_phai();\nlet thu = robo.doc_bang();\n",
+      "goiY": [
+        "Bắt đầu với chuỗi rỗng và tổng bằng 0. Đi qua từng ký tự của thư: chỉ những ký tự nằm trong khoảng từ \"a\" tới \"z\" (`ch >= \"a\" && ch <= \"z\"`) mới là chữ của thư gốc.",
+        "Mỗi chữ giữ lại: ghép nó vào cuối chuỗi thư gốc, và cộng vào tổng số thứ tự của nó: mã ASCII của chữ (`ch.charCodeAt(0)`) trừ mã ASCII của \"a\" rồi cộng 1.",
+        "Mở cửa 1 bằng chuỗi thư gốc. Sau đó: trong khi bên phải chưa phải tường thì `robo.di_phai();`. Dừng lại là đứng sát cửa 2: mở bằng tổng, rồi `robo.di_phai(2);`."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "robo.di_phai();\nlet thu = robo.doc_bang();\nlet goc = \"\";\nlet tong = 0;\nfor (const ch of thu) {\n  if (ch >= \"a\" && ch <= \"z\") {\n    goc += ch;\n    tong += ch.charCodeAt(0) - \"a\".charCodeAt(0) + 1;\n  }\n}\nrobo.mo_cua(goc);\nwhile (!robo.co_tuong(\"phai\")) {\n  robo.di_phai();\n}\nrobo.mo_cua(tong);\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đọc lá thư, chỉ giữ lại các chữ in thường.\n// Cửa 1: thư gốc. Cửa 2: tổng số thứ tự trong bảng chữ cái của từng chữ.\nrobo.di_phai();\nstring thu = robo.doc_bang();\n",
+      "goiY": [
+        "Bắt đầu với chuỗi rỗng `\"\"` và tổng bằng 0. Đi qua từng ký tự của thư: chỉ những ký tự nằm trong khoảng từ 'a' tới 'z' mới là chữ của thư gốc.",
+        "Mỗi chữ giữ lại: ghép nó vào cuối chuỗi thư gốc, và cộng vào tổng số thứ tự của nó: `ch - 'a' + 1` (trong C#, trừ hai `char` cho ra số).",
+        "Mở cửa 1 bằng chuỗi thư gốc. Sau đó: trong khi bên phải chưa phải tường thì `robo.di_phai();`. Dừng lại là đứng sát cửa 2: mở bằng tổng, rồi `robo.di_phai(2);`."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nstring thu = robo.doc_bang();\nstring goc = \"\";\nint tong = 0;\nforeach (char ch in thu)\n{\n    if (ch >= 'a' && ch <= 'z')\n    {\n        goc += ch;\n        tong += ch - 'a' + 1;\n    }\n}\nrobo.mo_cua(goc);\nwhile (!robo.co_tuong(\"phai\"))\n{\n    robo.di_phai();\n}\nrobo.mo_cua(tong);\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đọc lá thư, chỉ giữ lại các chữ in thường.\n\t// Cửa 1: thư gốc. Cửa 2: tổng số thứ tự trong bảng chữ cái của từng chữ.\n\trobo.di_phai()\n\tthu := robo.doc_bang().Chu()\n\t_ = thu // Go báo lỗi nếu biến chưa dùng: dùng thu rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Bắt đầu với chuỗi rỗng và tổng bằng 0. Đi qua từng ký tự của thư (`for _, ch := range thu {`): chỉ những ký tự nằm trong khoảng từ `'a'` tới `'z'` mới là chữ của thư gốc.",
+        "Mỗi chữ giữ lại: ghép nó vào cuối chuỗi thư gốc (`string(ch)` đổi ký tự thành chuỗi), và cộng vào tổng số thứ tự của nó: mã ASCII của chữ trừ mã ASCII của `'a'` rồi cộng 1.",
+        "Mở cửa 1 bằng chuỗi thư gốc. Sau đó: trong khi bên phải chưa phải tường thì robo.di_phai(). Dừng lại là đứng sát cửa 2: mở bằng tổng, rồi robo.di_phai(2)."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tthu := robo.doc_bang().Chu()\n\tgoc := \"\"\n\ttong := 0\n\tfor _, ch := range thu {\n\t\tif 'a' <= ch && ch <= 'z' {\n\t\t\tgoc += string(ch)\n\t\t\ttong += int(ch-'a') + 1\n\t\t}\n\t}\n\trobo.mo_cua(goc)\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t}\n\trobo.mo_cua(tong)\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

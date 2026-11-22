@@ -1,0 +1,291 @@
+{
+  "id": "bs2-1",
+  "thuTu": 2041,
+  "ten": "Cây cầu đan dấu",
+  "khaiNiem": "Đoạn con liên tiếp dài nhất",
+  "moTa": "Robo phải qua **Cây Cầu Dãy Số**. Sương mù dày đặc, Robo không thấy bảng tiếp theo ở đâu: phải tính!\n\n- **Bảng 1** (ngay cạnh Robo) ghi một dãy số. Tìm độ dài **đoạn liên tiếp không giảm dài nhất** (như bài Dãy không giảm). Đi sang phải đúng chừng ấy ô là tới bảng 2. Ví dụ `[3, 5, 5, 2, 4, 6, 7, 1]` có đoạn 2, 4, 6, 7 dài 4: đi 4 ô. Hành lang còn dài hơn thế, mà ô nào trông cũng giống nhau, nên đi tới tường là lố mất!\n- **Bảng 2** ghi một dãy có số âm, số dương. **Cửa 1** nằm ngay dưới bảng 2: mở xong thì đi xuống 2 ô để vào đường hầm phía dưới. Mã cửa 1 là độ dài **đoạn liên tiếp dài nhất mà âm, dương xen kẽ** (như bài Dãy đan dấu).\n- **Bảng 3** nằm cuối đường hầm, ngay trước cửa 2. Bảng ghi một dãy số dương. Chia dãy thành **nhiều đoạn liên tiếp nhất** có tổng bằng nhau; mã cửa 2 là số đoạn đó (như bài Dãy tổng bằng nhau). Ví dụ `[3, 1, 2, 2, 4]`: 3+1 | 2+2 | 4, mã là 3.\n\nĐứng sai chỗ mà đọc bảng là Robo không đọc được gì đâu nhé! Qua cửa 1 rồi thì nhặt hết đá quý trên đường.\n\n**Kiến thức:** duyệt mảng, đếm độ dài đoạn hiện tại và giữ độ dài lớn nhất; thử số đoạn từ lớn tới nhỏ.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 41
+  },
+  "banDo": [
+    {
+      "o": [
+        "################",
+        "#RB...B........#",
+        "######D#########",
+        "######..*.BD.*C#",
+        "################"
+      ],
+      "bang": {
+        "1,2": [
+          3,
+          5,
+          5,
+          2,
+          4,
+          6,
+          7,
+          1,
+          8
+        ],
+        "1,6": [
+          5,
+          -2,
+          3,
+          -1,
+          -4,
+          6,
+          -7,
+          2,
+          -3,
+          8
+        ],
+        "3,10": [
+          3,
+          1,
+          2,
+          2,
+          4,
+          1,
+          3
+        ]
+      },
+      "maCua": {
+        "2,6": 6,
+        "3,11": 4
+      },
+      "buocToiDa": 19
+    },
+    {
+      "o": [
+        "###################",
+        "#RB.....B.........#",
+        "########D##########",
+        "########.*..*BD*.C#",
+        "###################"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          0,
+          9
+        ],
+        "1,8": [
+          -1,
+          2,
+          -3,
+          4,
+          5,
+          -6,
+          7,
+          -8
+        ],
+        "3,13": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2
+        ]
+      },
+      "maCua": {
+        "2,8": 4,
+        "3,14": 6
+      },
+      "buocToiDa": 23
+    },
+    {
+      "o": [
+        "#################",
+        "#RB.B...........#",
+        "####D############",
+        "####.*.BD..*.*.C#",
+        "#################"
+      ],
+      "bang": {
+        "1,2": [
+          4,
+          3,
+          8,
+          2,
+          1,
+          0
+        ],
+        "1,4": [
+          3,
+          -3,
+          3,
+          -3,
+          3,
+          -3,
+          3,
+          3,
+          -1
+        ],
+        "3,7": [
+          6,
+          3,
+          3,
+          2,
+          4,
+          6,
+          1,
+          5
+        ]
+      },
+      "maCua": {
+        "2,4": 7,
+        "3,8": 5
+      },
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "#################",
+        "#RB....B........#",
+        "#######D#########",
+        "#######..*.BD.*C#",
+        "#################"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          3
+        ],
+        "1,7": [
+          -5,
+          -4,
+          3,
+          -2,
+          1,
+          -9,
+          9,
+          9,
+          -9
+        ],
+        "3,11": [
+          4,
+          4,
+          1,
+          3,
+          4,
+          2,
+          2,
+          4
+        ]
+      },
+      "maCua": {
+        "2,7": 6,
+        "3,12": 6
+      },
+      "buocToiDa": 20
+    }
+  ],
+  "codeMau": "# Bảng 1: độ dài đoạn không giảm dài nhất = số ô phải đi tới bảng 2.\n# Bảng 2: đoạn âm dương xen kẽ dài nhất. Bảng 3: số đoạn tổng bằng nhau nhiều nhất.\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Giữ hai biến: `dai` là độ dài đoạn đang xét (kết thúc ở phần tử i), `tot` là lớn nhất đã gặp. Phần tử i nối tiếp được đoạn (không nhỏ hơn phần tử trước) thì `dai` tăng 1, không thì `dai` về 1.",
+    "Hai số khác dấu khi tích của chúng nhỏ hơn 0. Cùng cách làm như bảng 1, chỉ đổi điều kiện nối đoạn.",
+    "Bảng 3: gọi S là tổng dãy. Thử k từ n giảm dần: S chia hết cho k thì cộng dồn từ đầu, mỗi lần tổng bằng S/k thì đếm 1 đoạn và cộng lại từ 0. Đếm đủ k đoạn là được."
+  ],
+  "loiGiaiMau": "def di():\n    while not robo.co_tuong(\"phai\"):\n        robo.di_phai()\n        if robo.thay_da_quy():\n            robo.nhat()\n\nrobo.di_phai()\na = robo.doc_bang()\ndai = 1\ntot = 1\nfor i in range(1, len(a)):\n    if a[i] >= a[i - 1]:\n        dai += 1\n    else:\n        dai = 1\n    tot = max(tot, dai)\nrobo.di_phai(tot)\na = robo.doc_bang()\ndai = 1\ntot = 1\nfor i in range(1, len(a)):\n    if a[i] * a[i - 1] < 0:\n        dai += 1\n    else:\n        dai = 1\n    tot = max(tot, dai)\nrobo.mo_cua(tot)\nrobo.di_xuong(2)\ndi()\na = robo.doc_bang()\nk = len(a)\nwhile k > 1:\n    t = 0\n    dem = 0\n    for x in a:\n        t += x\n        if t * k == sum(a):\n            t = 0\n            dem += 1\n    if dem == k:\n        break\n    k -= 1\nrobo.mo_cua(k)\ndi()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng 1: độ dài đoạn không giảm dài nhất = số ô phải đi tới bảng 2.\n    // Bảng 2: đoạn âm dương xen kẽ dài nhất. Bảng 3: số đoạn tổng bằng nhau nhiều nhất.\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Giữ hai biến: `dai` là độ dài đoạn đang xét (kết thúc ở phần tử i), `tot` là lớn nhất đã gặp. Phần tử i nối tiếp được đoạn (không nhỏ hơn phần tử trước) thì `dai` tăng 1, không thì `dai` về 1.",
+        "Hai số khác dấu khi tích của chúng nhỏ hơn 0. Cùng cách làm như bảng 1, chỉ đổi điều kiện nối đoạn.",
+        "Bảng 3: gọi S là tổng dãy. Thử k từ n giảm dần: S chia hết cho k thì cộng dồn từ đầu, mỗi lần tổng bằng S/k thì đếm 1 đoạn và cộng lại từ 0. Đếm đủ k đoạn là được (`break` để thoát vòng lặp)."
+      ],
+      "gon": 42,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nvoid di() {\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n}\n\nint main() {\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    int dai = 1, tot = 1;\n    for (int i = 1; i < a.size(); i++) {\n        if (a[i] >= a[i - 1]) {\n            dai++;\n        } else {\n            dai = 1;\n        }\n        tot = max(tot, dai);\n    }\n    robo.di_phai(tot);\n    a = robo.doc_bang();\n    dai = 1;\n    tot = 1;\n    for (int i = 1; i < a.size(); i++) {\n        if (a[i] * a[i - 1] < 0) {\n            dai++;\n        } else {\n            dai = 1;\n        }\n        tot = max(tot, dai);\n    }\n    robo.mo_cua(tot);\n    robo.di_xuong(2);\n    di();\n    a = robo.doc_bang();\n    int tong = 0;\n    for (int x : a) {\n        tong += x;\n    }\n    int k = a.size();\n    while (k > 1) {\n        int t = 0, dem = 0;\n        for (int x : a) {\n            t += x;\n            if (t * k == tong) {\n                t = 0;\n                dem++;\n            }\n        }\n        if (dem == k) {\n            break;\n        }\n        k--;\n    }\n    robo.mo_cua(k);\n    di();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: độ dài đoạn không giảm dài nhất = số ô phải đi tới bảng 2.\n    // Bảng 2: đoạn âm dương xen kẽ dài nhất. Bảng 3: số đoạn tổng bằng nhau nhiều nhất.\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    return 0;\n}\n",
+      "goiY": [
+        "Giữ hai biến: `dai` là độ dài đoạn đang xét (kết thúc ở phần tử i), `tot` là lớn nhất đã gặp. Phần tử i nối tiếp được đoạn (không nhỏ hơn phần tử trước) thì `dai` tăng 1, không thì `dai` về 1.",
+        "Hai số khác dấu khi tích của chúng nhỏ hơn 0. Cùng cách làm như bảng 1, chỉ đổi điều kiện nối đoạn.",
+        "Bảng 3: gọi S là tổng dãy. Thử k từ n giảm dần: S chia hết cho k thì cộng dồn từ đầu, mỗi lần tổng bằng S/k thì đếm 1 đoạn và cộng lại từ 0. Đếm đủ k đoạn là được (`break;` để thoát vòng lặp)."
+      ],
+      "gon": 47,
+      "loiGiaiMau": "#include <stdio.h>\n\nvoid di(void) {\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n}\n\nint main(void) {\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    int dai = 1;\n    int tot = 1;\n    for (int i = 1; i < n; i++) {\n        if (a[i] >= a[i - 1]) {\n            dai++;\n        } else {\n            dai = 1;\n        }\n        if (dai > tot) {\n            tot = dai;\n        }\n    }\n    robo.di_phai(tot);\n    n = robo.doc_day(a);\n    dai = 1;\n    tot = 1;\n    for (int i = 1; i < n; i++) {\n        if (a[i] * a[i - 1] < 0) {\n            dai++;\n        } else {\n            dai = 1;\n        }\n        if (dai > tot) {\n            tot = dai;\n        }\n    }\n    robo.mo_cua(tot);\n    robo.di_xuong(2);\n    di();\n    n = robo.doc_day(a);\n    int tong = 0;\n    for (int i = 0; i < n; i++) {\n        tong += a[i];\n    }\n    int k = n;\n    while (k > 1) {\n        int t = 0;\n        int dem = 0;\n        for (int i = 0; i < n; i++) {\n            t += a[i];\n            if (t * k == tong) {\n                t = 0;\n                dem++;\n            }\n        }\n        if (dem == k) {\n            break;\n        }\n        k--;\n    }\n    robo.mo_cua(k);\n    di();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: độ dài đoạn không giảm dài nhất = số ô phải đi tới bảng 2.\n        // Bảng 2: đoạn âm dương xen kẽ dài nhất. Bảng 3: số đoạn tổng bằng nhau nhiều nhất.\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Giữ hai biến: `dai` là độ dài đoạn đang xét (kết thúc ở phần tử i), `tot` là lớn nhất đã gặp (`Math.max`). Phần tử `a[i]` nối tiếp được đoạn (không nhỏ hơn `a[i - 1]`) thì `dai` tăng 1, không thì `dai` về 1.",
+        "Hai số khác dấu khi tích của chúng nhỏ hơn 0. Cùng cách làm như bảng 1, chỉ đổi điều kiện nối đoạn.",
+        "Bảng 3: gọi S là tổng dãy. Thử k từ n giảm dần: S chia hết cho k thì cộng dồn từ đầu, mỗi lần tổng bằng S/k thì đếm 1 đoạn và cộng lại từ 0. Đếm đủ k đoạn là được (`break` để thoát vòng lặp)."
+      ],
+      "gon": 44,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static void di() {\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n        int dai = 1;\n        int tot = 1;\n        for (int i = 1; i < a.length; i++) {\n            if (a[i] >= a[i - 1]) {\n                dai++;\n            } else {\n                dai = 1;\n            }\n            tot = Math.max(tot, dai);\n        }\n        robo.di_phai(tot);\n        a = robo.doc_bang();\n        dai = 1;\n        tot = 1;\n        for (int i = 1; i < a.length; i++) {\n            if (a[i] * a[i - 1] < 0) {\n                dai++;\n            } else {\n                dai = 1;\n            }\n            tot = Math.max(tot, dai);\n        }\n        robo.mo_cua(tot);\n        robo.di_xuong(2);\n        di();\n        a = robo.doc_bang();\n        int s = 0;\n        for (int x : a) {\n            s += x;\n        }\n        int k = a.length;\n        while (k > 1) {\n            int t = 0;\n            int dem = 0;\n            for (int x : a) {\n                t += x;\n                if (t * k == s) {\n                    t = 0;\n                    dem++;\n                }\n            }\n            if (dem == k) {\n                break;\n            }\n            k--;\n        }\n        robo.mo_cua(k);\n        di();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: độ dài đoạn không giảm dài nhất = số ô phải đi tới bảng 2.\n// Bảng 2: đoạn âm dương xen kẽ dài nhất. Bảng 3: số đoạn tổng bằng nhau nhiều nhất.\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "goiY": [
+        "Giữ hai biến: `dai` là độ dài đoạn đang xét (kết thúc ở phần tử i), `tot` là lớn nhất đã gặp. Phần tử i nối tiếp được đoạn (không nhỏ hơn phần tử trước) thì `dai` tăng 1, không thì `dai` về 1.",
+        "Hai số khác dấu khi tích của chúng nhỏ hơn 0. Cùng cách làm như bảng 1, chỉ đổi điều kiện nối đoạn.",
+        "Bảng 3: gọi S là tổng dãy. Thử k từ n giảm dần: S chia hết cho k thì cộng dồn từ đầu, mỗi lần tổng bằng S/k thì đếm 1 đoạn và cộng lại từ 0. Đếm đủ k đoạn là được."
+      ],
+      "gon": 44,
+      "loiGiaiMau": "function di() {\n  while (!robo.co_tuong(\"phai\")) {\n    robo.di_phai();\n    if (robo.thay_da_quy()) {\n      robo.nhat();\n    }\n  }\n}\n\nrobo.di_phai();\nlet a = robo.doc_bang();\nlet dai = 1;\nlet tot = 1;\nfor (let i = 1; i < a.length; i++) {\n  if (a[i] >= a[i - 1]) {\n    dai++;\n  } else {\n    dai = 1;\n  }\n  tot = Math.max(tot, dai);\n}\nrobo.di_phai(tot);\na = robo.doc_bang();\ndai = 1;\ntot = 1;\nfor (let i = 1; i < a.length; i++) {\n  if (a[i] * a[i - 1] < 0) {\n    dai++;\n  } else {\n    dai = 1;\n  }\n  tot = Math.max(tot, dai);\n}\nrobo.mo_cua(tot);\nrobo.di_xuong(2);\ndi();\na = robo.doc_bang();\nlet tong = 0;\nfor (const x of a) {\n  tong += x;\n}\nlet k = a.length;\nwhile (k > 1) {\n  let t = 0;\n  let dem = 0;\n  for (const x of a) {\n    t += x;\n    if (t * k == tong) {\n      t = 0;\n      dem++;\n    }\n  }\n  if (dem == k) {\n    break;\n  }\n  k--;\n}\nrobo.mo_cua(k);\ndi();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: độ dài đoạn không giảm dài nhất = số ô phải đi tới bảng 2.\n// Bảng 2: đoạn âm dương xen kẽ dài nhất. Bảng 3: số đoạn tổng bằng nhau nhiều nhất.\nrobo.di_phai();\nint[] a = robo.doc_bang();\n",
+      "goiY": [
+        "Giữ hai biến: `dai` là độ dài đoạn đang xét (kết thúc ở phần tử i), `tot` là lớn nhất đã gặp. Phần tử i nối tiếp được đoạn (không nhỏ hơn phần tử trước) thì `dai` tăng 1, không thì `dai` về 1.",
+        "Hai số khác dấu khi tích của chúng nhỏ hơn 0. Cùng cách làm như bảng 1, chỉ đổi điều kiện nối đoạn.",
+        "Bảng 3: gọi S là tổng dãy (`a.Sum()`). Thử k từ n giảm dần: S chia hết cho k thì cộng dồn từ đầu, mỗi lần tổng bằng S/k thì đếm 1 đoạn và cộng lại từ 0. Đếm đủ k đoạn là được."
+      ],
+      "gon": 41,
+      "loiGiaiMau": "var robo = new Robo();\n\nvoid di()\n{\n    while (!robo.co_tuong(\"phai\"))\n    {\n        robo.di_phai();\n        if (robo.thay_da_quy())\n        {\n            robo.nhat();\n        }\n    }\n}\n\nrobo.di_phai();\nint[] a = robo.doc_bang();\nint dai = 1;\nint tot = 1;\nfor (int i = 1; i < a.Length; i++)\n{\n    if (a[i] >= a[i - 1])\n    {\n        dai++;\n    }\n    else\n    {\n        dai = 1;\n    }\n    tot = Math.Max(tot, dai);\n}\nrobo.di_phai(tot);\na = robo.doc_bang();\ndai = 1;\ntot = 1;\nfor (int i = 1; i < a.Length; i++)\n{\n    if (a[i] * a[i - 1] < 0)\n    {\n        dai++;\n    }\n    else\n    {\n        dai = 1;\n    }\n    tot = Math.Max(tot, dai);\n}\nrobo.mo_cua(tot);\nrobo.di_xuong(2);\ndi();\na = robo.doc_bang();\nint k = a.Length;\nwhile (k > 1)\n{\n    int t = 0;\n    int dem = 0;\n    foreach (int x in a)\n    {\n        t += x;\n        if (t * k == a.Sum())\n        {\n            t = 0;\n            dem++;\n        }\n    }\n    if (dem == k)\n    {\n        break;\n    }\n    k--;\n}\nrobo.mo_cua(k);\ndi();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: độ dài đoạn không giảm dài nhất = số ô phải đi tới bảng 2.\n\t// Bảng 2: đoạn âm dương xen kẽ dài nhất. Bảng 3: số đoạn tổng bằng nhau nhiều nhất.\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Giữ hai biến: `dai` là độ dài đoạn đang xét (kết thúc ở phần tử i), `tot` là lớn nhất đã gặp. Phần tử i nối tiếp được đoạn (không nhỏ hơn phần tử trước) thì `dai++`, không thì `dai = 1`. Cập nhật `tot = max(tot, dai)`.",
+        "Hai số khác dấu khi tích của chúng nhỏ hơn 0. Cùng cách làm như bảng 1, chỉ đổi điều kiện nối đoạn.",
+        "Bảng 3: gọi S là tổng dãy (Go không có sẵn hàm tính tổng: cộng bằng một vòng lặp). Thử k từ n giảm dần: S chia hết cho k thì cộng dồn từ đầu, mỗi lần tổng bằng S/k thì đếm 1 đoạn và cộng lại từ 0. Đếm đủ k đoạn là được (`break`)."
+      ],
+      "gon": 44,
+      "loiGiaiMau": "package main\n\nfunc di() {\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t}\n}\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\tdai := 1\n\ttot := 1\n\tfor i := 1; i < len(a); i++ {\n\t\tif a[i] >= a[i-1] {\n\t\t\tdai++\n\t\t} else {\n\t\t\tdai = 1\n\t\t}\n\t\ttot = max(tot, dai)\n\t}\n\trobo.di_phai(tot)\n\ta = robo.doc_bang().Day()\n\tdai = 1\n\ttot = 1\n\tfor i := 1; i < len(a); i++ {\n\t\tif a[i]*a[i-1] < 0 {\n\t\t\tdai++\n\t\t} else {\n\t\t\tdai = 1\n\t\t}\n\t\ttot = max(tot, dai)\n\t}\n\trobo.mo_cua(tot)\n\trobo.di_xuong(2)\n\tdi()\n\ta = robo.doc_bang().Day()\n\ttong := 0\n\tfor _, x := range a {\n\t\ttong += x\n\t}\n\tk := len(a)\n\tfor k > 1 {\n\t\tt := 0\n\t\tdem := 0\n\t\tfor _, x := range a {\n\t\t\tt += x\n\t\t\tif t*k == tong {\n\t\t\t\tt = 0\n\t\t\t\tdem++\n\t\t\t}\n\t\t}\n\t\tif dem == k {\n\t\t\tbreak\n\t\t}\n\t\tk--\n\t}\n\trobo.mo_cua(k)\n\tdi()\n}\n"
+    }
+  }
+}

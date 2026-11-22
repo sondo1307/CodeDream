@@ -1,0 +1,197 @@
+{
+  "id": "nb2-5",
+  "thuTu": 1045,
+  "ten": "Quả bóng và đường hầm",
+  "khaiNiem": "Vị trí tương đối, điều kiện và",
+  "moTa": "Robo đẩy một quả bóng tròn bán kính **r**. Ba bảng ghi **r**, rồi chiều rộng **a** và chiều cao **b** của đường hầm hình chữ nhật.\n\n- Nếu quả bóng **lọt** đường hầm (đường kính 2 × r không lớn hơn a, và cũng không lớn hơn b): mở cửa hầm bằng chuỗi **\"YES\"** rồi đi thẳng tới cờ. Khi đó lối vòng phía trên bị tường chặn.\n- Nếu **không lọt**: cửa hầm kẹt cứng, mở là thua! Robo đi **lối vòng** phía trên: lên 2 ô, nhảy qua bẫy, đi tiếp rồi xuống tới cờ.\n\n**Kiến thức:** điều kiện ghép **và**, mã cửa là chuỗi.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if"
+  ],
+  "sao": {
+    "gon": 15
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "#####.^..###",
+        "#####.######",
+        "#RBBB.D...C#",
+        "############"
+      ],
+      "bang": {
+        "3,2": 3,
+        "3,3": 8,
+        "3,4": 10
+      },
+      "maCua": "YES",
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "############",
+        "#####.^..###",
+        "#####.##.###",
+        "#RBBB.D...C#",
+        "############"
+      ],
+      "bang": {
+        "3,2": 5,
+        "3,3": 8,
+        "3,4": 12
+      },
+      "maCua": "kẹt",
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "############",
+        "#####.^..###",
+        "#####.######",
+        "#RBBB.D...C#",
+        "############"
+      ],
+      "bang": {
+        "3,2": 4,
+        "3,3": 8,
+        "3,4": 11
+      },
+      "maCua": "YES",
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "############",
+        "#####.^..###",
+        "#####.##.###",
+        "#RBBB.D...C#",
+        "############"
+      ],
+      "bang": {
+        "3,2": 6,
+        "3,3": 20,
+        "3,4": 11
+      },
+      "maCua": "kẹt",
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "############",
+        "#####.^..###",
+        "#####.######",
+        "#RBBB.D...C#",
+        "############"
+      ],
+      "bang": {
+        "3,2": 3,
+        "3,3": 7,
+        "3,4": 6
+      },
+      "maCua": "YES",
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "############",
+        "#####.^..###",
+        "#####.##.###",
+        "#RBBB.D...C#",
+        "############"
+      ],
+      "bang": {
+        "3,2": 7,
+        "3,3": 13,
+        "3,4": 40
+      },
+      "maCua": "kẹt",
+      "buocToiDa": 13
+    }
+  ],
+  "codeMau": "# Bóng lọt hầm khi 2 * r <= a và 2 * r <= b.\nrobo.di_phai()\nr = robo.doc_bang()\n",
+  "goiY": [
+    "Đọc đủ ba bảng rồi đi thêm 1 ô: ô đó vừa sát cửa hầm, vừa là chân lối vòng.",
+    "Hai điều kiện phải đúng cùng lúc thì bóng mới lọt, nối chúng bằng **và**. Mã cửa là chuỗi \"YES\" (có dấu ngoặc kép).",
+    "Lối vòng: lên 2 ô, robo.nhay(\"phai\"), sang phải 1 ô, xuống 2 ô, sang phải 2 ô. Lối hầm: mở cửa rồi sang phải 5 ô."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nr = robo.doc_bang()\nrobo.di_phai()\na = robo.doc_bang()\nrobo.di_phai()\nb = robo.doc_bang()\nrobo.di_phai()\nif 2 * r <= a and 2 * r <= b:\n    robo.mo_cua(\"YES\")\n    robo.di_phai(5)\nelse:\n    robo.di_len(2)\n    robo.nhay(\"phai\")\n    robo.di_phai()\n    robo.di_xuong(2)\n    robo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bóng lọt hầm khi 2 * r <= a và 2 * r <= b.\n    robo.di_phai();\n    int r = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc đủ ba bảng rồi đi thêm 1 ô: ô đó vừa sát cửa hầm, vừa là chân lối vòng.",
+        "Hai điều kiện phải đúng cùng lúc thì bóng mới lọt, nối chúng bằng **và**: trong C++ là `&&`. Mã cửa là chuỗi \"YES\" (có dấu ngoặc kép).",
+        "Lối vòng: lên 2 ô, `robo.nhay(\"phai\");`, sang phải 1 ô, xuống 2 ô, sang phải 2 ô. Lối hầm: mở cửa rồi sang phải 5 ô."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int r = robo.doc_bang();\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_phai();\n    if (2 * r <= a && 2 * r <= b) {\n        robo.mo_cua(\"YES\");\n        robo.di_phai(5);\n    } else {\n        robo.di_len(2);\n        robo.nhay(\"phai\");\n        robo.di_phai();\n        robo.di_xuong(2);\n        robo.di_phai(2);\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bóng lọt hầm khi 2 * r <= a và 2 * r <= b.\n    robo.di_phai();\n    int r = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc đủ ba bảng rồi đi thêm 1 ô: ô đó vừa sát cửa hầm, vừa là chân lối vòng.",
+        "Hai điều kiện phải đúng cùng lúc thì bóng mới lọt, nối chúng bằng `&&` (và). Mã cửa là chuỗi `\"YES\"` (ngoặc kép).",
+        "Lối vòng: lên 2 ô, `robo.nhay(\"phai\");`, sang phải 1 ô, xuống 2 ô, sang phải 2 ô. Lối hầm: mở cửa rồi sang phải 5 ô."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int r = robo.doc_bang();\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_phai();\n    if (2 * r <= a && 2 * r <= b) {\n        robo.mo_cua(\"YES\");\n        robo.di_phai(5);\n    } else {\n        robo.di_len(2);\n        robo.nhay(\"phai\");\n        robo.di_phai();\n        robo.di_xuong(2);\n        robo.di_phai(2);\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bóng lọt hầm khi 2 * r <= a và 2 * r <= b.\n        robo.di_phai();\n        int r = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đọc đủ ba bảng rồi đi thêm 1 ô: ô đó vừa sát cửa hầm, vừa là chân lối vòng.",
+        "Hai điều kiện phải đúng cùng lúc thì bóng mới lọt, nối chúng bằng **và** (`&&` trong Java). Mã cửa là chuỗi \"YES\" (có dấu ngoặc kép).",
+        "Lối vòng: lên 2 ô, `robo.nhay(\"phai\");`, sang phải 1 ô, xuống 2 ô, sang phải 2 ô. Lối hầm: mở cửa rồi sang phải 5 ô."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int r = robo.doc_bang();\n        robo.di_phai();\n        int a = robo.doc_bang();\n        robo.di_phai();\n        int b = robo.doc_bang();\n        robo.di_phai();\n        if (2 * r <= a && 2 * r <= b) {\n            robo.mo_cua(\"YES\");\n            robo.di_phai(5);\n        } else {\n            robo.di_len(2);\n            robo.nhay(\"phai\");\n            robo.di_phai();\n            robo.di_xuong(2);\n            robo.di_phai(2);\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bóng lọt hầm khi 2 * r <= a và 2 * r <= b.\nrobo.di_phai();\nlet r = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc đủ ba bảng rồi đi thêm 1 ô: ô đó vừa sát cửa hầm, vừa là chân lối vòng.",
+        "Hai điều kiện phải đúng cùng lúc thì bóng mới lọt, nối chúng bằng **và** (`&&`). Mã cửa là chuỗi `\"YES\"` (có dấu ngoặc kép).",
+        "Lối vòng: lên 2 ô, `robo.nhay(\"phai\");`, sang phải 1 ô, xuống 2 ô, sang phải 2 ô. Lối hầm: mở cửa rồi sang phải 5 ô."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "robo.di_phai();\nlet r = robo.doc_bang();\nrobo.di_phai();\nlet a = robo.doc_bang();\nrobo.di_phai();\nlet b = robo.doc_bang();\nrobo.di_phai();\nif (2 * r <= a && 2 * r <= b) {\n  robo.mo_cua(\"YES\");\n  robo.di_phai(5);\n} else {\n  robo.di_len(2);\n  robo.nhay(\"phai\");\n  robo.di_phai();\n  robo.di_xuong(2);\n  robo.di_phai(2);\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bóng lọt hầm khi 2 * r <= a và 2 * r <= b.\nrobo.di_phai();\nint r = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc đủ ba bảng rồi đi thêm 1 ô: ô đó vừa sát cửa hầm, vừa là chân lối vòng.",
+        "Hai điều kiện phải đúng cùng lúc thì bóng mới lọt, nối chúng bằng **và** (`&&` trong C#). Mã cửa là chuỗi \"YES\" (có dấu ngoặc kép).",
+        "Lối vòng: lên 2 ô, `robo.nhay(\"phai\");`, sang phải 1 ô, xuống 2 ô, sang phải 2 ô. Lối hầm: mở cửa rồi sang phải 5 ô."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint r = robo.doc_bang();\nrobo.di_phai();\nint a = robo.doc_bang();\nrobo.di_phai();\nint b = robo.doc_bang();\nrobo.di_phai();\nif (2 * r <= a && 2 * r <= b)\n{\n    robo.mo_cua(\"YES\");\n    robo.di_phai(5);\n}\nelse\n{\n    robo.di_len(2);\n    robo.nhay(\"phai\");\n    robo.di_phai();\n    robo.di_xuong(2);\n    robo.di_phai(2);\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bóng lọt hầm khi 2*r <= a và 2*r <= b.\n\trobo.di_phai()\n\tr := robo.doc_bang().So()\n\t_ = r // Go báo lỗi nếu biến chưa dùng: dùng r rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đọc đủ ba bảng rồi đi thêm 1 ô: ô đó vừa sát cửa hầm, vừa là chân lối vòng.",
+        "Hai điều kiện phải đúng cùng lúc thì bóng mới lọt, nối chúng bằng **và** (`&&` trong Go). Mã cửa là chuỗi \"YES\" (có dấu ngoặc kép).",
+        "Lối vòng: lên 2 ô, robo.nhay(\"phai\"), sang phải 1 ô, xuống 2 ô, sang phải 2 ô. Lối hầm: mở cửa rồi sang phải 5 ô."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tr := robo.doc_bang().So()\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\trobo.di_phai()\n\tb := robo.doc_bang().So()\n\trobo.di_phai()\n\tif 2*r <= a && 2*r <= b {\n\t\trobo.mo_cua(\"YES\")\n\t\trobo.di_phai(5)\n\t} else {\n\t\trobo.di_len(2)\n\t\trobo.nhay(\"phai\")\n\t\trobo.di_phai()\n\t\trobo.di_xuong(2)\n\t\trobo.di_phai(2)\n\t}\n}\n"
+    }
+  }
+}

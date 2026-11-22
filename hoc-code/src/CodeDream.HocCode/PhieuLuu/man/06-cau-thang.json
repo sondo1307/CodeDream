@@ -1,0 +1,134 @@
+{
+  "id": "cau-thang",
+  "thuTu": 25,
+  "ten": "Cầu thang đá quý",
+  "khaiNiem": "Tổng hợp",
+  "moTa": "Cầu thang đá dẫn xuống kho báu, đá quý nằm trên các bậc. Bậc thang chỉ đi sang phải hoặc đi xuống, nhưng mỗi bản đồ cầu thang một kiểu.\n\nDùng hết những gì em đã học: `while`, `if/else` và Kính dò đường. Em vừa nhận **Sách Phép Thuật Def**: muốn thì tự đặt hàm cho gọn.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 6
+  },
+  "banDo": [
+    {
+      "o": [
+        "#########",
+        "#R..#####",
+        "###*#####",
+        "###..*.##",
+        "######.*#",
+        "#######C#",
+        "#########"
+      ],
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "##########",
+        "#R########",
+        "#*########",
+        "#..*..####",
+        "#####..*C#",
+        "##########"
+      ],
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "#########",
+        "#R..*.###",
+        "#####.*##",
+        "######.C#",
+        "#########"
+      ],
+      "buocToiDa": 10
+    }
+  ],
+  "codeMau": "# Thử thách cuối: cầu thang mỗi bản đồ một kiểu.\n# Nhớ lại: robo.co_tuong(\"phai\"), robo.thay_da_quy(), robo.den_dich()\n\n",
+  "goiY": [
+    "Phía phải còn đường thì đi sang phải, có tường thì đi xuống. Đi xong mỗi bước thì xem chân có đá quý không.",
+    "Mỗi lượt trong `while not robo.den_dich():` gồm hai việc: chọn hướng bằng `if robo.co_tuong(\"phai\"):` ... `else:` ..., rồi `if robo.thay_da_quy():` để nhặt."
+  ],
+  "loiGiaiMau": "while not robo.den_dich():\n    if robo.co_tuong(\"phai\"):\n        robo.di_xuong()\n    else:\n        robo.di_phai()\n    if robo.thay_da_quy():\n        robo.nhat()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Thử thách cuối: cầu thang mỗi bản đồ một kiểu.\n    // Nhớ lại: robo.co_tuong(\"phai\"), robo.thay_da_quy(), robo.den_dich()\n    return 0;\n}\n",
+      "goiY": [
+        "Phía phải còn đường thì đi sang phải, có tường thì đi xuống. Đi xong mỗi bước thì xem chân có đá quý không.",
+        "Mỗi lượt trong `while (!robo.den_dich())` gồm hai việc: chọn hướng bằng `if (robo.co_tuong(\"phai\"))` ... `else` ..., rồi `if (robo.thay_da_quy())` để nhặt."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    while (!robo.den_dich()) {\n        if (robo.co_tuong(\"phai\")) {\n            robo.di_xuong();\n        } else {\n            robo.di_phai();\n        }\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Thử thách cuối: cầu thang mỗi bản đồ một kiểu.\n    // Nhớ lại: robo.co_tuong(\"phai\"), robo.thay_da_quy(), robo.den_dich()\n    return 0;\n}\n",
+      "goiY": [
+        "Phía phải còn đường thì đi sang phải, có tường thì đi xuống. Đi xong mỗi bước thì xem chân có đá quý không.",
+        "Mỗi lượt trong `while (!robo.den_dich())` gồm hai việc: chọn hướng bằng `if (robo.co_tuong(\"phai\"))` ... `else` ..., rồi `if (robo.thay_da_quy())` để nhặt."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    while (!robo.den_dich()) {\n        if (robo.co_tuong(\"phai\")) {\n            robo.di_xuong();\n        } else {\n            robo.di_phai();\n        }\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Thử thách cuối: cầu thang mỗi bản đồ một kiểu.\n        // Nhớ lại: robo.co_tuong(\"phai\"), robo.thay_da_quy(), robo.den_dich()\n    }\n}\n",
+      "goiY": [
+        "Phía phải còn đường thì đi sang phải, có tường thì đi xuống. Đi xong mỗi bước thì xem chân có đá quý không.",
+        "Mỗi lượt trong `while (!robo.den_dich())` gồm hai việc: chọn hướng bằng `if (robo.co_tuong(\"phai\"))` ... `else` ..., rồi `if (robo.thay_da_quy())` để nhặt."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        while (!robo.den_dich()) {\n            if (robo.co_tuong(\"phai\")) {\n                robo.di_xuong();\n            } else {\n                robo.di_phai();\n            }\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Thử thách cuối: cầu thang mỗi bản đồ một kiểu.\n// Nhớ lại: robo.co_tuong(\"phai\"), robo.thay_da_quy(), robo.den_dich()\n\n",
+      "moTa": "Cầu thang đá dẫn xuống kho báu, đá quý nằm trên các bậc. Bậc thang chỉ đi sang phải hoặc đi xuống, nhưng mỗi bản đồ cầu thang một kiểu.\n\nDùng hết những gì em đã học: `while`, `if/else` và Kính dò đường. Em vừa nhận **Sách Phép Thuật Def**: muốn thì tự viết hàm bằng `function` cho gọn.",
+      "goiY": [
+        "Phía phải còn đường thì đi sang phải, có tường thì đi xuống. Đi xong mỗi bước thì xem chân có đá quý không.",
+        "Mỗi lượt trong `while (!robo.den_dich())` gồm hai việc: chọn hướng bằng `if (robo.co_tuong(\"phai\"))` ... `else` ..., rồi `if (robo.thay_da_quy())` để nhặt."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "while (!robo.den_dich()) {\n  if (robo.co_tuong(\"phai\")) {\n    robo.di_xuong();\n  } else {\n    robo.di_phai();\n  }\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Thử thách cuối: cầu thang mỗi bản đồ một kiểu.\n// Nhớ lại: robo.co_tuong(\"phai\"), robo.thay_da_quy(), robo.den_dich()\n",
+      "moTa": "Cầu thang đá dẫn xuống kho báu, đá quý nằm trên các bậc. Bậc thang chỉ đi sang phải hoặc đi xuống, nhưng mỗi bản đồ cầu thang một kiểu.\n\nDùng hết những gì em đã học: `while`, `if/else` và Kính dò đường. Em vừa nhận **Sách Phép Thuật Def**: muốn thì tự viết hàm cho gọn.",
+      "goiY": [
+        "Phía phải còn đường thì đi sang phải, có tường thì đi xuống. Đi xong mỗi bước thì xem chân có đá quý không.",
+        "Mỗi lượt trong `while (!robo.den_dich())` gồm hai việc: chọn hướng bằng `if (robo.co_tuong(\"phai\"))` ... `else` ..., rồi `if (robo.thay_da_quy())` để nhặt."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "var robo = new Robo();\n\nwhile (!robo.den_dich())\n{\n    if (robo.co_tuong(\"phai\"))\n    {\n        robo.di_xuong();\n    }\n    else\n    {\n        robo.di_phai();\n    }\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Thử thách cuối: cầu thang mỗi bản đồ một kiểu.\n\t// Nhớ lại: robo.co_tuong(\"phai\"), robo.thay_da_quy(), robo.den_dich()\n}\n",
+      "moTa": "Cầu thang đá dẫn xuống kho báu, đá quý nằm trên các bậc. Bậc thang chỉ đi sang phải hoặc đi xuống, nhưng mỗi bản đồ cầu thang một kiểu.\n\nDùng hết những gì em đã học: vòng lặp `for`, `if/else` và Kính dò đường. Em vừa nhận **Sách Phép Thuật Def**: muốn thì tự viết hàm bằng `func` cho gọn.",
+      "goiY": [
+        "Phía phải còn đường thì đi sang phải, có tường thì đi xuống. Đi xong mỗi bước thì xem chân có đá quý không.",
+        "Mỗi lượt trong `for !robo.den_dich() {` gồm hai việc: chọn hướng bằng `if robo.co_tuong(\"phai\") {` ... `} else {` ..., rồi `if robo.thay_da_quy() {` để nhặt."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\tfor !robo.den_dich() {\n\t\tif robo.co_tuong(\"phai\") {\n\t\t\trobo.di_xuong()\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

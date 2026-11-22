@@ -1,0 +1,199 @@
+{
+  "id": "nb3-9",
+  "thuTu": 1069,
+  "ten": "Tam giác đá quý",
+  "khaiNiem": "Vẽ tam giác vuông rỗng",
+  "moTa": "Đá quý được xếp thành viền một **tam giác vuông cân rỗng**. Đỉnh trên của tam giác là ô bảng, bảng ghi **n**: độ dài mỗi cạnh góc vuông (tính cả hai đầu).\n\n- Cạnh trái: đi thẳng xuống từ ô bảng.\n- Cạnh đáy: đi sang phải ở hàng dưới cùng.\n- Cạnh huyền: đường chéo từ góc dưới bên phải về đỉnh trên. Robo không đi chéo được nên mỗi bậc phải **đi lên 1 ô rồi sang trái 1 ô**, giống bậc cầu thang.\n\nCờ nằm ngay bên phải ô bảng. **Nhiệm vụ:** nhặt hết đá trên ba cạnh rồi tới cờ.\n\n**Kiến thức:** vòng lặp đi theo hình (như các bài vẽ tam giác); đếm đúng số bước của mỗi cạnh theo n.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 13
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "#RBC.......#",
+        "#.**.......#",
+        "#.*.*......#",
+        "#.*..*.....#",
+        "#.*****....#",
+        "#..........#",
+        "#..........#",
+        "#..........#",
+        "#..........#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 5
+      },
+      "buocToiDa": 27
+    },
+    {
+      "o": [
+        "############",
+        "#RBC.......#",
+        "#.**.......#",
+        "#.*.*......#",
+        "#.*..*.....#",
+        "#.*...*....#",
+        "#.*....*...#",
+        "#.*******..#",
+        "#..........#",
+        "#..........#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 7
+      },
+      "buocToiDa": 41
+    },
+    {
+      "o": [
+        "############",
+        "#RBC.......#",
+        "#.**.......#",
+        "#.*.*......#",
+        "#.****.....#",
+        "#..........#",
+        "#..........#",
+        "#..........#",
+        "#..........#",
+        "#..........#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 4
+      },
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "############",
+        "#RBC.......#",
+        "#.**.......#",
+        "#.*.*......#",
+        "#.*..*.....#",
+        "#.*...*....#",
+        "#.*....*...#",
+        "#.*.....*..#",
+        "#.*......*.#",
+        "#.*********#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 9
+      },
+      "buocToiDa": 55
+    },
+    {
+      "o": [
+        "############",
+        "#RBC.......#",
+        "#.**.......#",
+        "#.*.*......#",
+        "#.*..*.....#",
+        "#.*...*....#",
+        "#.******...#",
+        "#..........#",
+        "#..........#",
+        "#..........#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 6
+      },
+      "buocToiDa": 34
+    }
+  ],
+  "codeMau": "# Bảng ghi n: độ dài cạnh góc vuông của tam giác.\n# Cạnh trái đi xuống, cạnh đáy sang phải, cạnh huyền đi bậc thang: lên 1, trái 1.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Cạnh trái có n − 1 viên đá bên dưới ô bảng, cạnh đáy có n − 1 viên bên phải góc dưới. Đi 1 ô rồi nhặt, lặp lại n − 1 lần.",
+    "Cạnh huyền: mỗi bậc là đi lên 1 ô, sang trái 1 ô, rồi nhặt. Đếm thử với n = 5 xem cần mấy bậc thì tới ô ngay dưới cờ (đá ở đỉnh không có, vì đỉnh là ô bảng).",
+    "Bậc cuối xong, Robo đứng ngay dưới cờ: đi lên 1 ô nữa là thắng."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nfor i in range(n - 1):\n    robo.di_xuong()\n    robo.nhat()\nfor i in range(n - 1):\n    robo.di_phai()\n    robo.nhat()\nfor i in range(n - 2):\n    robo.di_len()\n    robo.di_trai()\n    robo.nhat()\nrobo.di_len()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bảng ghi n: độ dài cạnh góc vuông của tam giác.\n    // Cạnh trái đi xuống, cạnh đáy sang phải, cạnh huyền đi bậc thang: lên 1, trái 1.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Cạnh trái có n − 1 viên đá bên dưới ô bảng, cạnh đáy có n − 1 viên bên phải góc dưới. Đi 1 ô rồi nhặt, lặp lại n − 1 lần.",
+        "Cạnh huyền: mỗi bậc là đi lên 1 ô, sang trái 1 ô, rồi nhặt. Đếm thử với n = 5 xem cần mấy bậc thì tới ô ngay dưới cờ (đá ở đỉnh không có, vì đỉnh là ô bảng).",
+        "Bậc cuối xong, Robo đứng ngay dưới cờ: đi lên 1 ô nữa là thắng."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    for (int i = 0; i < n - 1; i++) {\n        robo.di_xuong();\n        robo.nhat();\n    }\n    for (int i = 0; i < n - 1; i++) {\n        robo.di_phai();\n        robo.nhat();\n    }\n    for (int i = 0; i < n - 2; i++) {\n        robo.di_len();\n        robo.di_trai();\n        robo.nhat();\n    }\n    robo.di_len();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng ghi n: độ dài cạnh góc vuông của tam giác.\n    // Cạnh trái đi xuống, cạnh đáy sang phải, cạnh huyền đi bậc thang: lên 1, trái 1.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Cạnh trái có n − 1 viên đá bên dưới ô bảng, cạnh đáy có n − 1 viên bên phải góc dưới. Đi 1 ô rồi nhặt, lặp lại n − 1 lần.",
+        "Cạnh huyền: mỗi bậc là đi lên 1 ô, sang trái 1 ô, rồi nhặt. Đếm thử với n = 5 xem cần mấy bậc thì tới ô ngay dưới cờ (đá ở đỉnh không có, vì đỉnh là ô bảng).",
+        "Bậc cuối xong, Robo đứng ngay dưới cờ: đi lên 1 ô nữa là thắng."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    for (int i = 0; i < n - 1; i++) {\n        robo.di_xuong();\n        robo.nhat();\n    }\n    for (int i = 0; i < n - 1; i++) {\n        robo.di_phai();\n        robo.nhat();\n    }\n    for (int i = 0; i < n - 2; i++) {\n        robo.di_len();\n        robo.di_trai();\n        robo.nhat();\n    }\n    robo.di_len();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng ghi n: độ dài cạnh góc vuông của tam giác.\n        // Cạnh trái đi xuống, cạnh đáy sang phải, cạnh huyền đi bậc thang: lên 1, trái 1.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Cạnh trái có n − 1 viên đá bên dưới ô bảng, cạnh đáy có n − 1 viên bên phải góc dưới. Đi 1 ô rồi nhặt, lặp lại n − 1 lần: `for (int i = 0; i < n - 1; i++)`.",
+        "Cạnh huyền: mỗi bậc là đi lên 1 ô, sang trái 1 ô, rồi nhặt. Đếm thử với n = 5 xem cần mấy bậc thì tới ô ngay dưới cờ (đá ở đỉnh không có, vì đỉnh là ô bảng).",
+        "Bậc cuối xong, Robo đứng ngay dưới cờ: đi lên 1 ô nữa là thắng."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        for (int i = 0; i < n - 1; i++) {\n            robo.di_xuong();\n            robo.nhat();\n        }\n        for (int i = 0; i < n - 1; i++) {\n            robo.di_phai();\n            robo.nhat();\n        }\n        for (int i = 0; i < n - 2; i++) {\n            robo.di_len();\n            robo.di_trai();\n            robo.nhat();\n        }\n        robo.di_len();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng ghi n: độ dài cạnh góc vuông của tam giác.\n// Cạnh trái đi xuống, cạnh đáy sang phải, cạnh huyền đi bậc thang: lên 1, trái 1.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Cạnh trái có n − 1 viên đá bên dưới ô bảng, cạnh đáy có n − 1 viên bên phải góc dưới. Đi 1 ô rồi nhặt, lặp lại n − 1 lần.",
+        "Cạnh huyền: mỗi bậc là đi lên 1 ô, sang trái 1 ô, rồi nhặt. Đếm thử với n = 5 xem cần mấy bậc thì tới ô ngay dưới cờ (đá ở đỉnh không có, vì đỉnh là ô bảng).",
+        "Bậc cuối xong, Robo đứng ngay dưới cờ: đi lên 1 ô nữa là thắng."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nfor (let i = 0; i < n - 1; i++) {\n  robo.di_xuong();\n  robo.nhat();\n}\nfor (let i = 0; i < n - 1; i++) {\n  robo.di_phai();\n  robo.nhat();\n}\nfor (let i = 0; i < n - 2; i++) {\n  robo.di_len();\n  robo.di_trai();\n  robo.nhat();\n}\nrobo.di_len();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng ghi n: độ dài cạnh góc vuông của tam giác.\n// Cạnh trái đi xuống, cạnh đáy sang phải, cạnh huyền đi bậc thang: lên 1, trái 1.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Cạnh trái có n − 1 viên đá bên dưới ô bảng, cạnh đáy có n − 1 viên bên phải góc dưới. Đi 1 ô rồi nhặt, lặp lại n − 1 lần.",
+        "Cạnh huyền: mỗi bậc là đi lên 1 ô, sang trái 1 ô, rồi nhặt. Đếm thử với n = 5 xem cần mấy bậc thì tới ô ngay dưới cờ (đá ở đỉnh không có, vì đỉnh là ô bảng).",
+        "Bậc cuối xong, Robo đứng ngay dưới cờ: đi lên 1 ô nữa là thắng."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nfor (int i = 0; i < n - 1; i++)\n{\n    robo.di_xuong();\n    robo.nhat();\n}\nfor (int i = 0; i < n - 1; i++)\n{\n    robo.di_phai();\n    robo.nhat();\n}\nfor (int i = 0; i < n - 2; i++)\n{\n    robo.di_len();\n    robo.di_trai();\n    robo.nhat();\n}\nrobo.di_len();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng ghi n: độ dài cạnh góc vuông của tam giác.\n\t// Cạnh trái đi xuống, cạnh đáy sang phải, cạnh huyền đi bậc thang: lên 1, trái 1.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Cạnh trái có n − 1 viên đá bên dưới ô bảng, cạnh đáy có n − 1 viên bên phải góc dưới. Đi 1 ô rồi nhặt, lặp lại n − 1 lần (`for i := 0; i < n-1; i++ {`).",
+        "Cạnh huyền: mỗi bậc là đi lên 1 ô, sang trái 1 ô, rồi nhặt. Đếm thử với n = 5 xem cần mấy bậc thì tới ô ngay dưới cờ (đá ở đỉnh không có, vì đỉnh là ô bảng).",
+        "Bậc cuối xong, Robo đứng ngay dưới cờ: đi lên 1 ô nữa là thắng."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tfor i := 0; i < n-1; i++ {\n\t\trobo.di_xuong()\n\t\trobo.nhat()\n\t}\n\tfor i := 0; i < n-1; i++ {\n\t\trobo.di_phai()\n\t\trobo.nhat()\n\t}\n\tfor i := 0; i < n-2; i++ {\n\t\trobo.di_len()\n\t\trobo.di_trai()\n\t\trobo.nhat()\n\t}\n\trobo.di_len()\n}\n"
+    }
+  }
+}

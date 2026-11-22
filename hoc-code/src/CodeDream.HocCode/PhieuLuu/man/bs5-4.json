@@ -1,0 +1,313 @@
+{
+  "id": "bs5-4",
+  "thuTu": 2104,
+  "ten": "Thợ sơn hàng rào",
+  "khaiNiem": "Mảng hiệu",
+  "moTa": "Bác thợ sơn nhờ Robo sơn hàng rào màu! Ba bảng liền nhau bên phải Robo:\n\n1. số **n**: hàng rào có n tấm ván (tấm 1 tới tấm n), nằm ngay sau bảng thứ ba;\n2. danh sách **lệnh sơn**, mỗi lệnh **[l, r, x]**: thêm x lớp sơn cho mọi tấm từ l tới r;\n3. **bảng màu**: tấm có k lớp sơn thì tô màu ở vị trí k của bảng màu (vị trí 0 là `\"\"`: tấm 0 lớp để trống, **không tô**).\n\nVí dụ n = 4, lệnh [1, 3, 2] và [2, 4, 1], bảng màu `[\"\", \"vang\", \"cam\", \"do\"]`: các tấm có 2, 3, 3, 1 lớp, nên tô cam, đỏ, đỏ, vàng. Tô đúng cả hàng rào là thắng (tô thừa hay sai màu là chưa xong).\n\nLệnh mới (Cọ vẽ): `robo.to_mau(\"do\")` tô ô Robo đang đứng.\n\nĐừng cộng từng tấm cho mỗi lệnh: dùng **mảng hiệu** d. Lệnh [l, r, x] chỉ cần d[l] cộng x và d[r+1] trừ x. Đi dọc hàng rào, cộng dồn d là biết ngay số lớp của tấm đang đứng.\n\n**Kiến thức:** mảng hiệu (như bài *Mảng hiệu cơ bản*).",
+  "mucTieu": {
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "to_mau",
+    "mau_o"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 15
+  },
+  "banDo": [
+    {
+      "o": [
+        "##############",
+        "#RBBB........#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": 8,
+        "1,3": [
+          [
+            1,
+            4,
+            1
+          ],
+          [
+            3,
+            6,
+            2
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            8,
+            8,
+            1
+          ]
+        ],
+        "1,4": [
+          "",
+          "vang",
+          "cam",
+          "do",
+          "tim"
+        ]
+      },
+      "tranh": {
+        "1,5": "vang",
+        "1,6": "cam",
+        "1,7": "tim",
+        "1,8": "do",
+        "1,9": "cam",
+        "1,10": "cam",
+        "1,12": "vang"
+      },
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "################",
+        "#RBBB..........#",
+        "################"
+      ],
+      "bang": {
+        "1,2": 10,
+        "1,3": [
+          [
+            2,
+            6,
+            1
+          ],
+          [
+            4,
+            9,
+            1
+          ],
+          [
+            5,
+            5,
+            2
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            9,
+            10,
+            2
+          ]
+        ],
+        "1,4": [
+          "",
+          "xanh",
+          "lam",
+          "tim",
+          "hong"
+        ]
+      },
+      "tranh": {
+        "1,5": "xanh",
+        "1,6": "xanh",
+        "1,7": "xanh",
+        "1,8": "lam",
+        "1,9": "hong",
+        "1,10": "lam",
+        "1,11": "xanh",
+        "1,12": "xanh",
+        "1,13": "tim",
+        "1,14": "lam"
+      },
+      "buocToiDa": 23
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBB.......#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 7,
+        "1,3": [
+          [
+            1,
+            7,
+            2
+          ],
+          [
+            3,
+            5,
+            1
+          ],
+          [
+            6,
+            7,
+            1
+          ]
+        ],
+        "1,4": [
+          "",
+          "nau",
+          "cam",
+          "do"
+        ]
+      },
+      "tranh": {
+        "1,5": "cam",
+        "1,6": "cam",
+        "1,7": "do",
+        "1,8": "do",
+        "1,9": "do",
+        "1,10": "do",
+        "1,11": "do"
+      },
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "##################",
+        "#RBBB............#",
+        "##################"
+      ],
+      "bang": {
+        "1,2": 12,
+        "1,3": [
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            6,
+            11,
+            1
+          ],
+          [
+            8,
+            9,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            10,
+            12,
+            1
+          ]
+        ],
+        "1,4": [
+          "",
+          "trang",
+          "vang",
+          "cam",
+          "do"
+        ]
+      },
+      "tranh": {
+        "1,5": "cam",
+        "1,6": "cam",
+        "1,7": "trang",
+        "1,8": "trang",
+        "1,10": "trang",
+        "1,11": "trang",
+        "1,12": "cam",
+        "1,13": "cam",
+        "1,14": "vang",
+        "1,15": "vang",
+        "1,16": "trang"
+      },
+      "buocToiDa": 26
+    }
+  ],
+  "codeMau": "# Ba bảng: n, danh sách lệnh [l, r, x], bảng màu. Hàng rào n tấm ngay sau bảng thứ ba.\nrobo.di_phai()\nn = robo.doc_bang()\nrobo.di_phai()\nlenh = robo.doc_bang()\nrobo.di_phai()\nmau = robo.doc_bang()\n",
+  "goiY": [
+    "Đọc xong ba bảng thì Robo đứng ngay trước tấm ván 1: mỗi lần `robo.di_phai()` là sang tấm tiếp theo.",
+    "Mảng hiệu d có n + 2 số 0. Mỗi lệnh [l, r, x]: d[l] cộng x, d[r + 1] trừ x.",
+    "Đi i từ 1 tới n: cộng dồn s += d[i], bước sang tấm i, rồi tô màu mau[s] nếu s lớn hơn 0."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nrobo.di_phai()\nd = [0] * (n + 2)\nfor q in robo.doc_bang():\n    d[q[0]] += q[2]\n    d[q[1] + 1] -= q[2]\nrobo.di_phai()\nmau = robo.doc_bang()\ns = 0\nfor i in range(1, n + 1):\n    s += d[i]\n    robo.di_phai()\n    if s > 0:\n        robo.to_mau(mau[s])\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Ba bảng: n, danh sách lệnh [l, r, x], bảng màu. Hàng rào n tấm ngay sau bảng thứ ba.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    vector<vector<int>> lenh = robo.doc_bang();\n    robo.di_phai();\n    vector<string> mau = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc xong ba bảng thì Robo đứng ngay trước tấm ván 1: mỗi lần `robo.di_phai();` là sang tấm tiếp theo.",
+        "Mảng hiệu `vector<int> d(n + 2, 0);` có n + 2 số 0. Mỗi lệnh [l, r, x]: d[l] cộng x, d[r + 1] trừ x.",
+        "Đi i từ 1 tới n: cộng dồn `s += d[i];`, bước sang tấm i, rồi tô màu `mau[s]` nếu s lớn hơn 0."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    vector<int> d(n + 2, 0);\n    vector<vector<int>> lenh = robo.doc_bang();\n    for (vector<int> q : lenh) {\n        d[q[0]] += q[2];\n        d[q[1] + 1] -= q[2];\n    }\n    robo.di_phai();\n    vector<string> mau = robo.doc_bang();\n    int s = 0;\n    for (int i = 1; i <= n; i++) {\n        s += d[i];\n        robo.di_phai();\n        if (s > 0) {\n            robo.to_mau(mau[s]);\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Ba bảng: n, danh sách lệnh [l, r, x], bảng màu. Hàng rào n tấm ngay sau bảng thứ ba.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    int lenh[100][3], h, c;\n    robo.doc_ma_tran(lenh, &h, &c);\n    robo.di_phai();\n    char *mau[20];\n    robo.doc_day_chu(mau);\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc xong ba bảng thì Robo đứng ngay trước tấm ván 1: mỗi lần `robo.di_phai();` là sang tấm tiếp theo. Danh sách lệnh là bảng số nhiều hàng: `robo.doc_ma_tran(q, &h, &c);` (h lệnh), bảng màu là dãy chữ: `robo.doc_day_chu(mau);`.",
+        "Mảng hiệu d toàn số 0 (`int d[100] = {0};`). Mỗi lệnh `q[i]` = [l, r, x]: `d[l]` cộng x, `d[r + 1]` trừ x.",
+        "Đi i từ 1 tới n: cộng dồn `s += d[i];`, bước sang tấm i, rồi tô màu `mau[s]` nếu s lớn hơn 0."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    int q[100][3], h, c;\n    robo.doc_ma_tran(q, &h, &c);\n    int d[100] = {0};\n    for (int i = 0; i < h; i++) {\n        d[q[i][0]] += q[i][2];\n        d[q[i][1] + 1] -= q[i][2];\n    }\n    robo.di_phai();\n    char *mau[20];\n    robo.doc_day_chu(mau);\n    int s = 0;\n    for (int i = 1; i <= n; i++) {\n        s += d[i];\n        robo.di_phai();\n        if (s > 0) {\n            robo.to_mau(mau[s]);\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Ba bảng: n, danh sách lệnh [l, r, x], bảng màu. Hàng rào n tấm ngay sau bảng thứ ba.\n        robo.di_phai();\n        int n = robo.doc_bang();\n        robo.di_phai();\n        int[][] lenh = robo.doc_bang();\n        robo.di_phai();\n        String[] mau = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đọc xong ba bảng thì Robo đứng ngay trước tấm ván 1: mỗi lần `robo.di_phai();` là sang tấm tiếp theo.",
+        "Mảng hiệu `int[] d = new int[n + 2];` (Java tự cho toàn số 0). Mỗi lệnh `q` = [l, r, x] (đọc bằng `int[][] lenh`): `d[q[0]] += q[2];`, `d[q[1] + 1] -= q[2];`.",
+        "Đi i từ 1 tới n: cộng dồn `s += d[i];`, bước sang tấm i, rồi tô màu `mau[s]` nếu s lớn hơn 0."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        robo.di_phai();\n        int[] d = new int[n + 2];\n        int[][] lenh = robo.doc_bang();\n        for (int[] q : lenh) {\n            d[q[0]] += q[2];\n            d[q[1] + 1] -= q[2];\n        }\n        robo.di_phai();\n        String[] mau = robo.doc_bang();\n        int s = 0;\n        for (int i = 1; i <= n; i++) {\n            s += d[i];\n            robo.di_phai();\n            if (s > 0) {\n                robo.to_mau(mau[s]);\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Ba bảng: n, danh sách lệnh [l, r, x], bảng màu. Hàng rào n tấm ngay sau bảng thứ ba.\nrobo.di_phai();\nlet n = robo.doc_bang();\nrobo.di_phai();\nlet lenh = robo.doc_bang();\nrobo.di_phai();\nlet mau = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc xong ba bảng thì Robo đứng ngay trước tấm ván 1: mỗi lần `robo.di_phai();` là sang tấm tiếp theo.",
+        "Mảng hiệu d có n + 2 số 0 (`new Array(n + 2).fill(0)`). Mỗi lệnh [l, r, x]: d[l] cộng x, d[r + 1] trừ x.",
+        "Đi i từ 1 tới n: cộng dồn s += d[i], bước sang tấm i, rồi tô màu mau[s] nếu s lớn hơn 0."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nrobo.di_phai();\nlet d = new Array(n + 2).fill(0);\nfor (const q of robo.doc_bang()) {\n  d[q[0]] += q[2];\n  d[q[1] + 1] -= q[2];\n}\nrobo.di_phai();\nlet mau = robo.doc_bang();\nlet s = 0;\nfor (let i = 1; i <= n; i++) {\n  s += d[i];\n  robo.di_phai();\n  if (s > 0) {\n    robo.to_mau(mau[s]);\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Ba bảng: n, danh sách lệnh [l, r, x], bảng màu. Hàng rào n tấm ngay sau bảng thứ ba.\nrobo.di_phai();\nint n = robo.doc_bang();\nrobo.di_phai();\nint[][] lenh = robo.doc_bang();\nrobo.di_phai();\nstring[] mau = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc xong ba bảng thì Robo đứng ngay trước tấm ván 1: mỗi lần `robo.di_phai();` là sang tấm tiếp theo.",
+        "Mảng hiệu `int[] d = new int[n + 2];` (toàn số 0). Mỗi lệnh [l, r, x]: d[l] cộng x, d[r + 1] trừ x.",
+        "Đi i từ 1 tới n: cộng dồn s += d[i], bước sang tấm i, rồi tô màu mau[s] nếu s lớn hơn 0."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nrobo.di_phai();\nint[] d = new int[n + 2];\nforeach (int[] q in robo.doc_bang())\n{\n    d[q[0]] += q[2];\n    d[q[1] + 1] -= q[2];\n}\nrobo.di_phai();\nstring[] mau = robo.doc_bang();\nint s = 0;\nfor (int i = 1; i <= n; i++)\n{\n    s += d[i];\n    robo.di_phai();\n    if (s > 0)\n    {\n        robo.to_mau(mau[s]);\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Ba bảng: n, danh sách lệnh [l, r, x], bảng màu. Hàng rào n tấm ngay sau bảng thứ ba.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\trobo.di_phai()\n\tlenh := robo.doc_bang().MaTran()\n\trobo.di_phai()\n\tmau := robo.doc_bang().DayChu()\n\t_, _, _ = n, lenh, mau // Go báo lỗi nếu biến chưa dùng: dùng rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đọc xong ba bảng thì Robo đứng ngay trước tấm ván 1: mỗi lần `robo.di_phai()` là sang tấm tiếp theo.",
+        "Mảng hiệu d có n + 2 số 0: `d := make([]int, n+2)`. Mỗi lệnh [l, r, x] (đọc cả danh sách bằng `.MaTran()`): d[l] cộng x, d[r + 1] trừ x.",
+        "Đi i từ 1 tới n: cộng dồn `s += d[i]`, bước sang tấm i, rồi tô màu `mau[s]` nếu s lớn hơn 0."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\trobo.di_phai()\n\td := make([]int, n+2)\n\tfor _, q := range robo.doc_bang().MaTran() {\n\t\td[q[0]] += q[2]\n\t\td[q[1]+1] -= q[2]\n\t}\n\trobo.di_phai()\n\tmau := robo.doc_bang().DayChu()\n\ts := 0\n\tfor i := 1; i <= n; i++ {\n\t\ts += d[i]\n\t\trobo.di_phai()\n\t\tif s > 0 {\n\t\t\trobo.to_mau(mau[s])\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

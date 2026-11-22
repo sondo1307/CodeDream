@@ -1,0 +1,194 @@
+{
+  "id": "bs4-4",
+  "thuTu": 2084,
+  "ten": "Bán vé chung kết",
+  "khaiNiem": "Hàng đợi ưu tiên: lấy số lớn nhất",
+  "moTa": "Sân bóng của trại hè sắp đá trận chung kết! Bảng đầu tiên, ngay cạnh Robo, ghi **số người mua vé n**.\n\nTrước mỗi cửa là bảng ghi **số ghế trống** của từng hàng ghế, ví dụ `[3, 5, 2]`. Mỗi người mua 1 vé; giá vé bằng **số ghế còn trống** của hàng được xếp lúc đó. Mã cửa là **số tiền nhiều nhất** bán được cho n người.\n\nVí dụ n = 4, ghế `[3, 5, 2]`: bán ở hàng 5 ghế (5 đồng, còn 4), rồi 4, rồi hàng 3 ghế hoặc hàng còn 3 ghế (3), rồi 3: tổng **15**.\n\nDọc đường có bẫy (nhảy qua) và đá quý (nhặt hết)!\n\n**Kiến thức:** hàng đợi ưu tiên **lấy số lớn nhất trước**, như bài *Giải bóng trại hè*: mỗi người lấy hàng nhiều ghế trống nhất, cộng tiền, rồi trả hàng đó vào hàng đợi với số ghế bớt 1.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 18
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "#RB.*.BD^.C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 4,
+        "1,6": [
+          3,
+          5,
+          2
+        ]
+      },
+      "maCua": 15,
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "##################",
+        "#RB^.*BD.*.^.BD*C#",
+        "##################"
+      ],
+      "bang": {
+        "1,2": 7,
+        "1,6": [
+          6,
+          1,
+          6,
+          2
+        ],
+        "1,13": [
+          10,
+          3
+        ]
+      },
+      "maCua": {
+        "1,7": 33,
+        "1,14": 49
+      },
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "#################",
+        "#RB*BD^.*.^.BD.C#",
+        "#################"
+      ],
+      "bang": {
+        "1,2": 10,
+        "1,4": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "1,12": [
+          9,
+          2,
+          7,
+          1,
+          5
+        ]
+      },
+      "maCua": {
+        "1,5": 32,
+        "1,13": 62
+      },
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "#############",
+        "#RB.^.*.BD*C#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 12,
+        "1,8": [
+          8,
+          3,
+          5,
+          6,
+          1
+        ]
+      },
+      "maCua": 60,
+      "buocToiDa": 13
+    }
+  ],
+  "codeMau": "# Bảng đầu tiên: số người mua vé. Mỗi bảng trước cửa: số ghế trống từng hàng.\n# Mã cửa: tiền nhiều nhất. Mỗi người lấy hàng còn nhiều ghế trống nhất!\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+    "Cho số ghế các hàng vào hàng đợi ưu tiên lấy **lớn nhất** trước (C++: `priority_queue<int>` mặc định đã như vậy). Lặp n lần, mỗi lần là một người mua vé.",
+    "Mỗi lần: lấy ra số lớn nhất `x`, cộng `x` vào tiền, rồi cho `x - 1` trở lại hàng đợi (hàng đó vừa bớt một ghế)."
+  ],
+  "loiGiaiMau": "import heapq\n\nrobo.di_phai()\nn = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        h = [-x for x in robo.doc_bang()]\n        heapq.heapify(h)\n        tien = 0\n        for i in range(n):\n            x = -heapq.heappop(h)\n            tien += x\n            heapq.heappush(h, 1 - x)\n        robo.mo_cua(tien)\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <queue>\nusing namespace std;\n\nint main() {\n    // Bảng đầu tiên: số người mua vé. Mỗi bảng trước cửa: số ghế trống từng hàng.\n    // Mã cửa: tiền nhiều nhất. Mỗi người lấy hàng còn nhiều ghế trống nhất!\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+        "Cho số ghế các hàng vào hàng đợi ưu tiên lấy **lớn nhất** trước (C++: `priority_queue<int>` mặc định đã như vậy). Lặp n lần, mỗi lần là một người mua vé.",
+        "Mỗi lần: lấy ra số lớn nhất `x` (`top()` rồi `pop()`), cộng `x` vào tiền, rồi cho `x - 1` trở lại hàng đợi (hàng đó vừa bớt một ghế)."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <queue>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            vector<int> a = robo.doc_bang();\n            priority_queue<int> h(a.begin(), a.end());\n            int tien = 0;\n            for (int i = 0; i < n; i++) {\n                int x = h.top();\n                h.pop();\n                tien += x;\n                h.push(x - 1);\n            }\n            robo.mo_cua(tien);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu tiên: số người mua vé. Mỗi bảng trước cửa: số ghế trống từng hàng.\n    // Mã cửa: tiền nhiều nhất. Mỗi người lấy hàng còn nhiều ghế trống nhất!\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+        "Đọc số ghế các hàng vào mảng (`int a[100];` rồi `int k = robo.doc_day(a);`). C không có sẵn hàng đợi ưu tiên, nhưng ở đây ít hàng ghế: mỗi lần chỉ cần tìm hàng có nhiều ghế trống nhất trong mảng. Lặp n lần, mỗi lần là một người mua vé.",
+        "Mỗi lần: tìm vị trí `j` của số lớn nhất, cộng `a[j]` vào tiền, rồi giảm `a[j]` đi 1 (hàng đó vừa bớt một ghế)."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int a[100];\n            int k = robo.doc_day(a);\n            int tien = 0;\n            for (int i = 0; i < n; i++) {\n                int j = 0;\n                for (int t = 1; t < k; t++) {\n                    if (a[t] > a[j]) {\n                        j = t;\n                    }\n                }\n                tien += a[j];\n                a[j]--;\n            }\n            robo.mo_cua(tien);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu tiên: số người mua vé. Mỗi bảng trước cửa: số ghế trống từng hàng.\n        // Mã cửa: tiền nhiều nhất. Mỗi người lấy hàng còn nhiều ghế trống nhất!\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+        "Cho số ghế các hàng vào hàng đợi ưu tiên lấy **lớn nhất** trước: `new PriorityQueue<Integer>(Collections.reverseOrder())` (không có `reverseOrder()` thì Java lấy số nhỏ nhất trước). Lặp n lần, mỗi lần là một người mua vé.",
+        "Mỗi lần: lấy ra số lớn nhất `x` (`h.poll()`), cộng `x` vào tiền, rồi cho `x - 1` trở lại hàng đợi (hàng đó vừa bớt một ghế)."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int[] a = robo.doc_bang();\n                PriorityQueue<Integer> h = new PriorityQueue<>(Collections.reverseOrder());\n                for (int x : a) {\n                    h.add(x);\n                }\n                int tien = 0;\n                for (int i = 0; i < n; i++) {\n                    int x = h.poll();\n                    tien += x;\n                    h.add(x - 1);\n                }\n                robo.mo_cua(tien);\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu tiên: số người mua vé. Mỗi bảng trước cửa: số ghế trống từng hàng.\n// Mã cửa: tiền nhiều nhất. Mỗi người lấy hàng còn nhiều ghế trống nhất!\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+        "Mỗi người mua vé phải lấy hàng **nhiều ghế trống nhất**. JavaScript không có sẵn hàng đợi ưu tiên, nhưng số hàng ghế ở đây ít: mỗi lần tìm vị trí số lớn nhất bằng `h.indexOf(Math.max(...h))` cũng được. Lặp n lần, mỗi lần là một người mua vé.",
+        "Mỗi lần: lấy số lớn nhất `x`, cộng `x` vào tiền, rồi giảm hàng đó đi 1 ghế (hàng đó vừa bớt một ghế trống)."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let h = robo.doc_bang();\n    let tien = 0;\n    for (let i = 0; i < n; i++) {\n      let j = h.indexOf(Math.max(...h));\n      tien += h[j];\n      h[j]--;\n    }\n    robo.mo_cua(tien);\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu tiên: số người mua vé. Mỗi bảng trước cửa: số ghế trống từng hàng.\n// Mã cửa: tiền nhiều nhất. Mỗi người lấy hàng còn nhiều ghế trống nhất!\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+        "Cho số ghế các hàng vào hàng đợi ưu tiên lấy **lớn nhất** trước. `PriorityQueue<int, int>` của C# lấy độ ưu tiên **nhỏ nhất** trước, nên cho độ ưu tiên là số âm: `h.Enqueue(g, -g)`. Lặp n lần, mỗi lần là một người mua vé.",
+        "Mỗi lần: lấy ra số lớn nhất `x` bằng `h.Dequeue()`, cộng `x` vào tiền, rồi cho `x - 1` trở lại hàng đợi (hàng đó vừa bớt một ghế; nhớ độ ưu tiên cũng là số âm)."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        PriorityQueue<int, int> h = new PriorityQueue<int, int>();\n        foreach (int g in robo.doc_bang())\n        {\n            h.Enqueue(g, -g);\n        }\n        int tien = 0;\n        for (int i = 0; i < n; i++)\n        {\n            int x = h.Dequeue();\n            tien += x;\n            h.Enqueue(x - 1, 1 - x);\n        }\n        robo.mo_cua(tien);\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu tiên: số người mua vé. Mỗi bảng trước cửa: số ghế trống từng hàng.\n\t// Mã cửa: tiền nhiều nhất. Mỗi người lấy hàng còn nhiều ghế trống nhất!\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+        "Go không có `priority_queue` sẵn như C++. Số hàng ghế ít, nên mỗi lần chỉ cần `slices.Sort(h)`: hàng nhiều ghế trống nhất nằm ở cuối `h[len(h)-1]`. Lặp n lần, mỗi lần là một người mua vé.",
+        "Mỗi lần: lấy số lớn nhất `x`, cộng `x` vào tiền, rồi ghi `x - 1` vào đúng chỗ đó (hàng đó vừa bớt một ghế)."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\th := robo.doc_bang().Day()\n\t\t\ttien := 0\n\t\t\tfor i := 0; i < n; i++ {\n\t\t\t\tslices.Sort(h)\n\t\t\t\tx := h[len(h)-1]\n\t\t\t\ttien += x\n\t\t\t\th[len(h)-1] = x - 1\n\t\t\t}\n\t\t\trobo.mo_cua(tien)\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

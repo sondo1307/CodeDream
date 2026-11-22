@@ -1,0 +1,240 @@
+{
+  "id": "bs2-2",
+  "thuTu": 2042,
+  "ten": "Ruộng sau cơn mưa",
+  "khaiNiem": "Đếm tần số",
+  "moTa": "Bác Tư nhờ Robo hái **dưa chín**. Ruộng là một dãy luống đánh số 1, 2, 3… từ trái sang phải. Mỗi cây dưa cần **ít nhất 3 lần nước** mới chín.\n\nSổ của bác ghi trên bảng là một dãy số: mỗi số là **một lần bác tưới** luống đó. Ví dụ `[2, 5, 2, 1, 2]`: luống 2 được tưới 3 lần, luống 1 và luống 5 mỗi luống 1 lần. Bác chỉ tưới luống **có cây**, nên luống **không có tên trong sổ** là đất trống.\n\nHôm nay Robo chỉ mang **kéo hái**, không mang bình tưới. Robo phải `robo.thu_hoach()` **mọi cây đã chín** (được tưới từ 3 lần trở lên). Cẩn thận: hái **dưa non** là hỏng cây (thua), luống trống thì chẳng có gì để hái (lỗi)! Mỗi ruộng một khác: số luống và sổ tưới đều đổi.\n\n**Kiến thức:** đếm tần số bằng mảng đếm (như bài *Tần số*): `dem[x]` là số lần x xuất hiện trong dãy. Chỉ biết luống \"có tên trong sổ\" là chưa đủ: luống được tưới 1, 2 lần vẫn còn non.",
+  "mucTieu": {
+    "thuHoach": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "thu_hoach"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 10
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#RBGGGGGG#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          5,
+          2,
+          1,
+          5,
+          2,
+          6,
+          1,
+          5
+        ]
+      },
+      "dat": {
+        "1,3": 1,
+        "1,4": 0,
+        "1,7": 0,
+        "1,8": 2
+      },
+      "canThu": 2,
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "#############",
+        "#RBGGGGGGGGG#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": [
+          3,
+          8,
+          3,
+          1,
+          3,
+          6,
+          8,
+          3,
+          2,
+          8,
+          6,
+          9,
+          9,
+          9,
+          1,
+          1
+        ]
+      },
+      "dat": {
+        "1,3": 0,
+        "1,4": 2,
+        "1,5": 0,
+        "1,8": 1,
+        "1,10": 0,
+        "1,11": 0
+      },
+      "canThu": 4,
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "###########",
+        "#RBGGGGGGG#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": [
+          7,
+          1,
+          4,
+          4,
+          1,
+          4,
+          2,
+          2,
+          2,
+          2,
+          7,
+          6
+        ]
+      },
+      "dat": {
+        "1,3": 1,
+        "1,4": 0,
+        "1,6": 0,
+        "1,8": 2,
+        "1,9": 1
+      },
+      "canThu": 2,
+      "buocToiDa": 7
+    },
+    {
+      "o": [
+        "###############",
+        "#RBGGGGGGGGGGG#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": [
+          5,
+          9,
+          10,
+          5,
+          9,
+          1,
+          9,
+          5,
+          3,
+          10,
+          3,
+          11,
+          5,
+          3,
+          9,
+          2
+        ]
+      },
+      "dat": {
+        "1,3": 2,
+        "1,4": 2,
+        "1,5": 0,
+        "1,7": 0,
+        "1,11": 0,
+        "1,12": 1,
+        "1,13": 2
+      },
+      "canThu": 3,
+      "buocToiDa": 13
+    }
+  ],
+  "codeMau": "# Đọc sổ tưới, đếm mỗi luống đã được tưới mấy lần.\n# Chỉ hái luống được tưới từ 3 lần trở lên.\nrobo.di_phai()\nso = robo.doc_bang()\nrobo.di_phai()\nrobo.thu_hoach()\n",
+  "goiY": [
+    "Tạo mảng đếm toàn số 0 (ruộng không quá 15 luống), duyệt sổ tưới: gặp số x thì tăng ô x thêm 1.",
+    "Luống thứ i cách bảng đúng i ô. Đếm được 0 lần là đất trống, 1 hoặc 2 lần là dưa non, từ 3 lần là dưa chín.",
+    "Muốn đi ít bước: đi từ luống 1 trở đi, chỉ dừng lại hái ở luống chín, nhớ mình đang đứng ở luống mấy để biết còn phải đi bao nhiêu ô. Hái xong luống chín cuối cùng là đủ, khỏi đi tiếp."
+  ],
+  "loiGiaiMau": "robo.di_phai()\ndem = [0] * 20\nfor x in robo.doc_bang():\n    dem[x] += 1\no = 0\nfor i in range(20):\n    if dem[i] >= 3:\n        robo.di_phai(i - o)\n        robo.thu_hoach()\n        o = i\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Đọc sổ tưới, đếm mỗi luống đã được tưới mấy lần.\n    // Chỉ hái luống được tưới từ 3 lần trở lên.\n    robo.di_phai();\n    vector<int> so = robo.doc_bang();\n    robo.di_phai();\n    robo.thu_hoach();\n    return 0;\n}\n",
+      "goiY": [
+        "Tạo mảng đếm toàn số 0 (ruộng không quá 15 luống), ví dụ `vector<int> dem(20, 0);`, duyệt sổ tưới: gặp số x thì tăng ô x thêm 1.",
+        "Luống thứ i cách bảng đúng i ô. Đếm được 0 lần là đất trống, 1 hoặc 2 lần là dưa non, từ 3 lần là dưa chín.",
+        "Muốn đi ít bước: đi từ luống 1 trở đi, chỉ dừng lại hái ở luống chín, nhớ mình đang đứng ở luống mấy để biết còn phải đi bao nhiêu ô. Hái xong luống chín cuối cùng là đủ, khỏi đi tiếp."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<int> dem(20, 0);\n    for (int x : robo.doc_bang()) {\n        dem[x]++;\n    }\n    int o = 0;\n    for (int i = 0; i < 20; i++) {\n        if (dem[i] >= 3) {\n            robo.di_phai(i - o);\n            robo.thu_hoach();\n            o = i;\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đọc sổ tưới, đếm mỗi luống đã được tưới mấy lần.\n    // Chỉ hái luống được tưới từ 3 lần trở lên.\n    robo.di_phai();\n    int so[100];\n    int n = robo.doc_day(so);\n    robo.di_phai();\n    robo.thu_hoach();\n    return 0;\n}\n",
+      "goiY": [
+        "Tạo mảng đếm toàn số 0 (ruộng không quá 15 luống): `int dem[20] = {0};`. Duyệt sổ tưới: gặp số x thì `dem[x]++;`.",
+        "Luống thứ i cách bảng đúng i ô. Đếm được 0 lần là đất trống, 1 hoặc 2 lần là dưa non, từ 3 lần là dưa chín.",
+        "Muốn đi ít bước: đi từ luống 1 trở đi, chỉ dừng lại hái ở luống chín, nhớ mình đang đứng ở luống mấy để biết còn phải đi bao nhiêu ô. Hái xong luống chín cuối cùng là đủ, khỏi đi tiếp."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int dem[20] = {0};\n    int a[100];\n    int n = robo.doc_day(a);\n    for (int i = 0; i < n; i++) {\n        dem[a[i]]++;\n    }\n    int o = 0;\n    for (int i = 0; i < 20; i++) {\n        if (dem[i] >= 3) {\n            robo.di_phai(i - o);\n            robo.thu_hoach();\n            o = i;\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đọc sổ tưới, đếm mỗi luống đã được tưới mấy lần.\n        // Chỉ hái luống được tưới từ 3 lần trở lên.\n        robo.di_phai();\n        int[] so = robo.doc_bang();\n        robo.di_phai();\n        robo.thu_hoach();\n    }\n}\n",
+      "goiY": [
+        "Tạo mảng đếm toàn số 0 (`int[] dem = new int[20];`, ruộng không quá 15 luống), duyệt sổ tưới: gặp số x thì tăng `dem[x]` thêm 1.",
+        "Luống thứ i cách bảng đúng i ô. Đếm được 0 lần là đất trống, 1 hoặc 2 lần là dưa non, từ 3 lần là dưa chín.",
+        "Muốn đi ít bước: đi từ luống 1 trở đi, chỉ dừng lại hái ở luống chín, nhớ mình đang đứng ở luống mấy để biết còn phải đi bao nhiêu ô. Hái xong luống chín cuối cùng là đủ, khỏi đi tiếp."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] dem = new int[20];\n        int[] so = robo.doc_bang();\n        for (int x : so) {\n            dem[x] += 1;\n        }\n        int o = 0;\n        for (int i = 0; i < 20; i++) {\n            if (dem[i] >= 3) {\n                robo.di_phai(i - o);\n                robo.thu_hoach();\n                o = i;\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đọc sổ tưới, đếm mỗi luống đã được tưới mấy lần.\n// Chỉ hái luống được tưới từ 3 lần trở lên.\nrobo.di_phai();\nlet so = robo.doc_bang();\nrobo.di_phai();\nrobo.thu_hoach();\n",
+      "goiY": [
+        "Tạo mảng đếm toàn số 0 (ruộng không quá 15 luống), ví dụ `new Array(20).fill(0)`, duyệt sổ tưới: gặp số x thì tăng ô x thêm 1.",
+        "Luống thứ i cách bảng đúng i ô. Đếm được 0 lần là đất trống, 1 hoặc 2 lần là dưa non, từ 3 lần là dưa chín.",
+        "Muốn đi ít bước: đi từ luống 1 trở đi, chỉ dừng lại hái ở luống chín, nhớ mình đang đứng ở luống mấy để biết còn phải đi bao nhiêu ô. Hái xong luống chín cuối cùng là đủ, khỏi đi tiếp."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "robo.di_phai();\nlet dem = new Array(20).fill(0);\nfor (const x of robo.doc_bang()) {\n  dem[x]++;\n}\nlet o = 0;\nfor (let i = 0; i < 20; i++) {\n  if (dem[i] >= 3) {\n    robo.di_phai(i - o);\n    robo.thu_hoach();\n    o = i;\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đọc sổ tưới, đếm mỗi luống đã được tưới mấy lần.\n// Chỉ hái luống được tưới từ 3 lần trở lên.\nrobo.di_phai();\nint[] so = robo.doc_bang();\nrobo.di_phai();\nrobo.thu_hoach();\n",
+      "goiY": [
+        "Tạo mảng đếm toàn số 0 (`new int[20]`, ruộng không quá 15 luống), duyệt sổ tưới: gặp số x thì tăng ô x thêm 1.",
+        "Luống thứ i cách bảng đúng i ô. Đếm được 0 lần là đất trống, 1 hoặc 2 lần là dưa non, từ 3 lần là dưa chín.",
+        "Muốn đi ít bước: đi từ luống 1 trở đi, chỉ dừng lại hái ở luống chín, nhớ mình đang đứng ở luống mấy để biết còn phải đi bao nhiêu ô. Hái xong luống chín cuối cùng là đủ, khỏi đi tiếp."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[] dem = new int[20];\nforeach (int x in robo.doc_bang())\n{\n    dem[x] += 1;\n}\nint o = 0;\nfor (int i = 0; i < 20; i++)\n{\n    if (dem[i] >= 3)\n    {\n        robo.di_phai(i - o);\n        robo.thu_hoach();\n        o = i;\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đọc sổ tưới, đếm mỗi luống đã được tưới mấy lần.\n\t// Chỉ hái luống được tưới từ 3 lần trở lên.\n\trobo.di_phai()\n\tso := robo.doc_bang().Day()\n\t_ = so // Go báo lỗi nếu biến chưa dùng: dùng so rồi thì xoá dòng này.\n\trobo.di_phai()\n\trobo.thu_hoach()\n}\n",
+      "goiY": [
+        "Tạo mảng đếm toàn số 0 (ruộng không quá 15 luống), ví dụ `dem := make([]int, 20)`, duyệt sổ tưới: gặp số x thì tăng ô x thêm 1.",
+        "Luống thứ i cách bảng đúng i ô. Đếm được 0 lần là đất trống, 1 hoặc 2 lần là dưa non, từ 3 lần là dưa chín.",
+        "Muốn đi ít bước: đi từ luống 1 trở đi, chỉ dừng lại hái ở luống chín, nhớ mình đang đứng ở luống mấy để biết còn phải đi bao nhiêu ô. Hái xong luống chín cuối cùng là đủ, khỏi đi tiếp."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tdem := make([]int, 20)\n\tfor _, x := range robo.doc_bang().Day() {\n\t\tdem[x]++\n\t}\n\to := 0\n\tfor i := 0; i < 20; i++ {\n\t\tif dem[i] >= 3 {\n\t\t\trobo.di_phai(i - o)\n\t\t\trobo.thu_hoach()\n\t\t\to = i\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

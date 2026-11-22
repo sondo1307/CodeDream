@@ -1,0 +1,177 @@
+{
+  "id": "b5-4",
+  "thuTu": 30,
+  "ten": "Lính gác mật khẩu",
+  "khaiNiem": "Hàm xử lý chuỗi",
+  "moTa": "Đường tới phòng điều khiển có nhiều cửa, trước mỗi cửa là một bảng ghi một mật khẩu. Lính gác chỉ mở cửa khi Robo nói đúng **loại** của mật khẩu đó, như bài Mật khẩu: `\"Invalid\"` nếu có dấu cách hoặc ít hơn 5 ký tự; `\"Strong\"` nếu có đủ chữ in thường, chữ in hoa, chữ số và dài ít nhất 8 ký tự; còn lại là `\"Weak\"`.\n\nViết hàm `loai(s)` trả về loại mật khẩu, rồi dẫn Robo đi sang phải tới cờ. Trên đường còn bẫy: nhìn trước khi bước!",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 20
+  },
+  "banDo": [
+    {
+      "o": [
+        "#############",
+        "#R.^.BD.BD.C#",
+        "#############"
+      ],
+      "bang": {
+        "1,5": "Robo2024x",
+        "1,8": "hello world"
+      },
+      "maCua": {
+        "1,6": "Strong",
+        "1,9": "Invalid"
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "################",
+        "#R.BD^.BD.^.BDC#",
+        "################"
+      ],
+      "bang": {
+        "1,3": "abc",
+        "1,7": "MatKhau9",
+        "1,12": "matkhau123"
+      },
+      "maCua": {
+        "1,4": "Invalid",
+        "1,8": "Strong",
+        "1,13": "Weak"
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "################",
+        "#R^.BD^.BD.^BDC#",
+        "################"
+      ],
+      "bang": {
+        "1,4": "Ab1 cdefgh",
+        "1,8": "ABCdef12",
+        "1,12": "Abc1234"
+      },
+      "maCua": {
+        "1,5": "Invalid",
+        "1,9": "Strong",
+        "1,13": "Weak"
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "############",
+        "#RBD.^.BD.C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": "ROBOT2025",
+        "1,7": "XYZabc789"
+      },
+      "maCua": {
+        "1,3": "Weak",
+        "1,8": "Strong"
+      },
+      "buocToiDa": 11
+    }
+  ],
+  "codeMau": "# Mỗi bảng một mật khẩu, cửa ngay bên phải bảng.\n# Mã cửa là \"Invalid\", \"Weak\" hoặc \"Strong\".\n\ndef loai(s):\n    # trả về loại của mật khẩu s\n    return \"Weak\"\n",
+  "goiY": [
+    "Kiểm `\"Invalid\"` trước: `if \" \" in s or len(s) < 5:` thì `return \"Invalid\"`. Chưa phải Invalid thì mới xét Strong, không thì là Weak.",
+    "Giống bài Đếm ký tự: đếm số chữ hoa, chữ thường, chữ số bằng `for c in s:` với `c.isupper()`, `c.islower()`, `c.isdigit()`. Strong khi cả ba số đếm đều lớn hơn 0 và `len(s) >= 8`.",
+    "Đi đường: trong `while not robo.den_dich():` xét lần lượt `robo.co_bay(\"phai\")` (nhảy), `robo.co_tuong(\"phai\")` (đang đứng ở bảng, trước cửa khoá: mở bằng `loai(robo.doc_bang())`), còn lại thì đi sang phải."
+  ],
+  "loiGiaiMau": "def loai(s):\n    if \" \" in s or len(s) < 5:\n        return \"Invalid\"\n    hoa = thuong = so = 0\n    for c in s:\n        if c.isupper():\n            hoa += 1\n        elif c.islower():\n            thuong += 1\n        elif c.isdigit():\n            so += 1\n    if hoa > 0 and thuong > 0 and so > 0 and len(s) >= 8:\n        return \"Strong\"\n    return \"Weak\"\n\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        robo.mo_cua(loai(robo.doc_bang()))\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <cctype>\nusing namespace std;\n\n// Mỗi bảng một mật khẩu, cửa ngay bên phải bảng.\n// Mã cửa là \"Invalid\", \"Weak\" hoặc \"Strong\".\n\nstring loai(string s) {\n    // trả về loại của mật khẩu s\n    return \"Weak\";\n}\n\nint main() {\n\n    return 0;\n}\n",
+      "moTa": "Đường tới phòng điều khiển có nhiều cửa, trước mỗi cửa là một bảng ghi một mật khẩu. Lính gác chỉ mở cửa khi Robo nói đúng **loại** của mật khẩu đó, như bài Mật khẩu: `\"Invalid\"` nếu có dấu cách hoặc ít hơn 5 ký tự; `\"Strong\"` nếu có đủ chữ in thường, chữ in hoa, chữ số và dài ít nhất 8 ký tự; còn lại là `\"Weak\"`.\n\nViết hàm `string loai(string s)` trả về loại mật khẩu, rồi dẫn Robo đi sang phải tới cờ. Trên đường còn bẫy: nhìn trước khi bước!",
+      "goiY": [
+        "Kiểm `\"Invalid\"` trước: `if (s.find(' ') != string::npos || s.size() < 5)` thì `return \"Invalid\";`. Chưa phải Invalid thì mới xét Strong, không thì là Weak.",
+        "Giống bài Đếm ký tự: đếm số chữ hoa, chữ thường, chữ số bằng `for (char c : s)` với `isupper(c)`, `islower(c)`, `isdigit(c)`. Strong khi cả ba số đếm đều lớn hơn 0 và `s.size() >= 8`.",
+        "Đi đường: trong `while (!robo.den_dich())` xét lần lượt `robo.co_bay(\"phai\")` (nhảy), `robo.co_tuong(\"phai\")` (đang đứng ở bảng, trước cửa khoá: mở bằng `loai(robo.doc_bang())`), còn lại thì đi sang phải."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <cctype>\nusing namespace std;\n\nstring loai(string s) {\n    if (s.find(' ') != string::npos || s.size() < 5) {\n        return \"Invalid\";\n    }\n    int hoa = 0, thuong = 0, so = 0;\n    for (char c : s) {\n        if (isupper(c)) {\n            hoa++;\n        } else if (islower(c)) {\n            thuong++;\n        } else if (isdigit(c)) {\n            so++;\n        }\n    }\n    if (hoa > 0 && thuong > 0 && so > 0 && s.size() >= 8) {\n        return \"Strong\";\n    }\n    return \"Weak\";\n}\n\nint main() {\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            robo.mo_cua(loai(robo.doc_bang()));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <ctype.h>\n\n// Mỗi bảng một mật khẩu, cửa ngay bên phải bảng.\n// Mã cửa là \"Invalid\", \"Weak\" hoặc \"Strong\".\n\nconst char *loai(char *s) {\n    // trả về loại của mật khẩu s\n    return \"Weak\";\n}\n\nint main(void) {\n\n    return 0;\n}\n",
+      "moTa": "Đường tới phòng điều khiển có nhiều cửa, trước mỗi cửa là một bảng ghi một mật khẩu. Lính gác chỉ mở cửa khi Robo nói đúng **loại** của mật khẩu đó, như bài Mật khẩu: `\"Invalid\"` nếu có dấu cách hoặc ít hơn 5 ký tự; `\"Strong\"` nếu có đủ chữ in thường, chữ in hoa, chữ số và dài ít nhất 8 ký tự; còn lại là `\"Weak\"`.\n\nViết hàm `const char *loai(char *s)` trả về loại mật khẩu, rồi dẫn Robo đi sang phải tới cờ. Trên đường còn bẫy: nhìn trước khi bước!",
+      "goiY": [
+        "Kiểm `\"Invalid\"` trước: `if (strchr(s, ' ') != NULL || strlen(s) < 5)` thì `return \"Invalid\";` (`strchr` tìm dấu cách trong `s`). Chưa phải Invalid thì mới xét Strong, không thì là Weak.",
+        "Giống bài Đếm ký tự: duyệt từng chữ `s[i]`, đếm số chữ hoa, chữ thường, chữ số bằng `isupper`, `islower`, `isdigit`. Strong khi cả ba số đếm đều lớn hơn 0 và `strlen(s) >= 8`.",
+        "Đi đường: trong `while (!robo.den_dich())` xét lần lượt `robo.co_bay(\"phai\")` (nhảy), `robo.co_tuong(\"phai\")` (đang đứng ở bảng, trước cửa khoá: mở bằng `loai(robo.doc_chu())`), còn lại thì đi sang phải."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <stdio.h>\n#include <ctype.h>\n\nconst char *loai(char *s) {\n    if (strchr(s, ' ') != NULL || strlen(s) < 5) {\n        return \"Invalid\";\n    }\n    int hoa = 0, thuong = 0, so = 0;\n    for (int i = 0; i < strlen(s); i++) {\n        if (isupper(s[i])) {\n            hoa++;\n        } else if (islower(s[i])) {\n            thuong++;\n        } else if (isdigit(s[i])) {\n            so++;\n        }\n    }\n    if (hoa > 0 && thuong > 0 && so > 0 && strlen(s) >= 8) {\n        return \"Strong\";\n    }\n    return \"Weak\";\n}\n\nint main(void) {\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            robo.mo_cua(loai(robo.doc_chu()));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    // Mỗi bảng một mật khẩu, cửa ngay bên phải bảng.\n    // Mã cửa là \"Invalid\", \"Weak\" hoặc \"Strong\".\n\n    static String loai(String s) {\n        // trả về loại của mật khẩu s\n        return \"Weak\";\n    }\n\n    public static void main(String[] args) {\n    }\n}\n",
+      "moTa": "Đường tới phòng điều khiển có nhiều cửa, trước mỗi cửa là một bảng ghi một mật khẩu. Lính gác chỉ mở cửa khi Robo nói đúng **loại** của mật khẩu đó, như bài Mật khẩu: `\"Invalid\"` nếu có dấu cách hoặc ít hơn 5 ký tự; `\"Strong\"` nếu có đủ chữ in thường, chữ in hoa, chữ số và dài ít nhất 8 ký tự; còn lại là `\"Weak\"`.\n\nViết hàm `static String loai(String s)` trả về loại mật khẩu, rồi dẫn Robo đi sang phải tới cờ. Trên đường còn bẫy: nhìn trước khi bước!",
+      "goiY": [
+        "Kiểm `\"Invalid\"` trước: `if (s.contains(\" \") || s.length() < 5)` thì `return \"Invalid\";`. Chưa phải Invalid thì mới xét Strong, không thì là Weak.",
+        "Giống bài Đếm ký tự: đếm số chữ hoa, chữ thường, chữ số bằng `for (char c : s.toCharArray())` với `Character.isUpperCase(c)`, `Character.isLowerCase(c)`, `Character.isDigit(c)`. Strong khi cả ba số đếm đều lớn hơn 0 và `s.length() >= 8`.",
+        "Đi đường: trong `while (!robo.den_dich())` xét lần lượt `robo.co_bay(\"phai\")` (nhảy), `robo.co_tuong(\"phai\")` (đang đứng ở bảng, trước cửa khoá: mở bằng `loai(robo.doc_bang())`), còn lại thì đi sang phải."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static String loai(String s) {\n        if (s.contains(\" \") || s.length() < 5) {\n            return \"Invalid\";\n        }\n        int hoa = 0, thuong = 0, so = 0;\n        for (char c : s.toCharArray()) {\n            if (Character.isUpperCase(c)) {\n                hoa++;\n            } else if (Character.isLowerCase(c)) {\n                thuong++;\n            } else if (Character.isDigit(c)) {\n                so++;\n            }\n        }\n        if (hoa > 0 && thuong > 0 && so > 0 && s.length() >= 8) {\n            return \"Strong\";\n        }\n        return \"Weak\";\n    }\n\n    public static void main(String[] args) {\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                robo.mo_cua(loai(robo.doc_bang()));\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Mỗi bảng một mật khẩu, cửa ngay bên phải bảng.\n// Mã cửa là \"Invalid\", \"Weak\" hoặc \"Strong\".\n\nfunction loai(s) {\n  // trả về loại của mật khẩu s\n  return \"Weak\";\n}\n",
+      "moTa": "Đường tới phòng điều khiển có nhiều cửa, trước mỗi cửa là một bảng ghi một mật khẩu. Lính gác chỉ mở cửa khi Robo nói đúng **loại** của mật khẩu đó, như bài Mật khẩu: `\"Invalid\"` nếu có dấu cách hoặc ít hơn 5 ký tự; `\"Strong\"` nếu có đủ chữ in thường, chữ in hoa, chữ số và dài ít nhất 8 ký tự; còn lại là `\"Weak\"`.\n\nViết hàm `function loai(s)` trả về loại mật khẩu, rồi dẫn Robo đi sang phải tới cờ. Trên đường còn bẫy: nhìn trước khi bước!",
+      "goiY": [
+        "Kiểm `\"Invalid\"` trước: `if (s.includes(\" \") || s.length < 5)` thì `return \"Invalid\";`. Chưa phải Invalid thì mới xét Strong, không thì là Weak.",
+        "Giống bài Đếm ký tự: đếm số chữ hoa, chữ thường, chữ số bằng `for (const c of s)` với `c >= \"A\" && c <= \"Z\"`, `c >= \"a\" && c <= \"z\"`, `c >= \"0\" && c <= \"9\"`. Strong khi cả ba số đếm đều lớn hơn 0 và `s.length >= 8`.",
+        "Đi đường: trong `while (!robo.den_dich())` xét lần lượt `robo.co_bay(\"phai\")` (nhảy), `robo.co_tuong(\"phai\")` (đang đứng ở bảng, trước cửa khoá: mở bằng `loai(robo.doc_bang())`), còn lại thì đi sang phải."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "function loai(s) {\n  if (s.includes(\" \") || s.length < 5) {\n    return \"Invalid\";\n  }\n  let hoa = 0, thuong = 0, so = 0;\n  for (const c of s) {\n    if (c >= \"A\" && c <= \"Z\") {\n      hoa++;\n    } else if (c >= \"a\" && c <= \"z\") {\n      thuong++;\n    } else if (c >= \"0\" && c <= \"9\") {\n      so++;\n    }\n  }\n  if (hoa > 0 && thuong > 0 && so > 0 && s.length >= 8) {\n    return \"Strong\";\n  }\n  return \"Weak\";\n}\n\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    robo.mo_cua(loai(robo.doc_bang()));\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Mỗi bảng một mật khẩu, cửa ngay bên phải bảng.\n// Mã cửa là \"Invalid\", \"Weak\" hoặc \"Strong\".\n\nstring loai(string s)\n{\n    // trả về loại của mật khẩu s\n    return \"Weak\";\n}\n",
+      "moTa": "Đường tới phòng điều khiển có nhiều cửa, trước mỗi cửa là một bảng ghi một mật khẩu. Lính gác chỉ mở cửa khi Robo nói đúng **loại** của mật khẩu đó, như bài Mật khẩu: `\"Invalid\"` nếu có dấu cách hoặc ít hơn 5 ký tự; `\"Strong\"` nếu có đủ chữ in thường, chữ in hoa, chữ số và dài ít nhất 8 ký tự; còn lại là `\"Weak\"`.\n\nViết hàm `string loai(string s)` trả về loại mật khẩu, rồi dẫn Robo đi sang phải tới cờ. Trên đường còn bẫy: nhìn trước khi bước!",
+      "goiY": [
+        "Kiểm `\"Invalid\"` trước: `if (s.Contains(' ') || s.Length < 5)` thì `return \"Invalid\";`. Chưa phải Invalid thì mới xét Strong, không thì là Weak.",
+        "Giống bài Đếm ký tự: đếm số chữ hoa, chữ thường, chữ số bằng `foreach (char c in s)` với `char.IsUpper(c)`, `char.IsLower(c)`, `char.IsDigit(c)`. Strong khi cả ba số đếm đều lớn hơn 0 và `s.Length >= 8`.",
+        "Đi đường: trong `while (!robo.den_dich())` xét lần lượt `robo.co_bay(\"phai\")` (nhảy), `robo.co_tuong(\"phai\")` (đang đứng ở bảng, trước cửa khoá: mở bằng `loai(robo.doc_bang())`), còn lại thì đi sang phải."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "var robo = new Robo();\n\nstring loai(string s)\n{\n    if (s.Contains(' ') || s.Length < 5)\n    {\n        return \"Invalid\";\n    }\n    int hoa = 0, thuong = 0, so = 0;\n    foreach (char c in s)\n    {\n        if (char.IsUpper(c))\n        {\n            hoa++;\n        }\n        else if (char.IsLower(c))\n        {\n            thuong++;\n        }\n        else if (char.IsDigit(c))\n        {\n            so++;\n        }\n    }\n    if (hoa > 0 && thuong > 0 && so > 0 && s.Length >= 8)\n    {\n        return \"Strong\";\n    }\n    return \"Weak\";\n}\n\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        robo.mo_cua(loai(robo.doc_bang()));\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\n// Mỗi bảng một mật khẩu, cửa ngay bên phải bảng.\n// Mã cửa là \"Invalid\", \"Weak\" hoặc \"Strong\".\n\nfunc loai(s string) string {\n\t// trả về loại của mật khẩu s\n\treturn \"Weak\"\n}\n\nfunc main() {\n}\n",
+      "goiY": [
+        "Kiểm `\"Invalid\"` trước: `if strings.Contains(s, \" \") || len(s) < 5 {` thì `return \"Invalid\"` (nhớ `import \"strings\"`). Chưa phải Invalid thì mới xét Strong, không thì là Weak.",
+        "Giống bài Đếm ký tự: đếm số chữ hoa, chữ thường, chữ số bằng `for _, c := range s {` với `unicode.IsUpper(c)`, `unicode.IsLower(c)`, `unicode.IsDigit(c)` (nhớ `import \"unicode\"`). Strong khi cả ba số đếm đều lớn hơn 0 và `len(s) >= 8`.",
+        "Đi đường: trong `for !robo.den_dich() {` xét lần lượt `robo.co_bay(\"phai\")` (nhảy), `robo.co_tuong(\"phai\")` (đang đứng ở bảng, trước cửa khoá: mở bằng `loai(robo.doc_bang().Chu())`), còn lại thì đi sang phải."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "package main\n\nimport (\n\t\"strings\"\n\t\"unicode\"\n)\n\nfunc loai(s string) string {\n\tif strings.Contains(s, \" \") || len(s) < 5 {\n\t\treturn \"Invalid\"\n\t}\n\thoa, thuong, so := 0, 0, 0\n\tfor _, c := range s {\n\t\tif unicode.IsUpper(c) {\n\t\t\thoa++\n\t\t} else if unicode.IsLower(c) {\n\t\t\tthuong++\n\t\t} else if unicode.IsDigit(c) {\n\t\t\tso++\n\t\t}\n\t}\n\tif hoa > 0 && thuong > 0 && so > 0 && len(s) >= 8 {\n\t\treturn \"Strong\"\n\t}\n\treturn \"Weak\"\n}\n\nfunc main() {\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\trobo.mo_cua(loai(robo.doc_bang().Chu()))\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

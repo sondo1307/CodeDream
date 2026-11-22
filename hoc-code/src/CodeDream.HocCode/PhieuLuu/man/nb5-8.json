@@ -1,0 +1,296 @@
+{
+  "id": "nb5-8",
+  "thuTu": 1108,
+  "ten": "Đỉnh núi Pascal",
+  "khaiNiem": "Tam giác Pascal, hình vuông đồng tâm",
+  "moTa": "Chặng cuối của chương mảng! Robo leo núi Pascal: đường đầy **đá quý** (phải nhặt hết) và **bẫy**.\n\n- Cửa 1: bảng đầu đường ghi số n. Mã là **hàng thứ n của tam giác Pascal** (một dãy số). Hàng 1 là `[1]`, hàng 2 là `[1, 1]`; mỗi hàng sau bắt đầu và kết thúc bằng 1, mỗi số ở giữa bằng tổng hai số đứng trên nó ở hàng trước, ví dụ hàng 4 là `[1, 3, 3, 1]` (như bài *Tam giác Pascal*).\n- Cửa 2: bảng ngay trước cửa là một **bảng số vuông** n hàng n cột. Mã là dãy **tổng các hình vuông đồng tâm** với bảng, xếp theo cạnh từ nhỏ đến lớn (như bài *Hình vuông đồng tâm*). Ví dụ bảng 3 hàng 3 cột thì có hai hình vuông cạnh 1 và cạnh 3; bảng 4 hàng 4 cột thì có hình vuông cạnh 2 và cạnh 4.\n\nKiến thức: tạo hàng mới từ hàng cũ; tính tổng một vùng hình vuông của mảng hai chiều.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 31
+  },
+  "banDo": [
+    {
+      "o": [
+        "#######################",
+        "#RB.*.^..D.*..^*.BD..C#",
+        "#######################"
+      ],
+      "bang": {
+        "1,2": 6,
+        "1,17": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            7,
+            8,
+            9
+          ]
+        ]
+      },
+      "maCua": {
+        "1,9": [
+          1,
+          5,
+          10,
+          10,
+          5,
+          1
+        ],
+        "1,18": [
+          5,
+          45
+        ]
+      },
+      "buocToiDa": 25
+    },
+    {
+      "o": [
+        "##########################",
+        "#RB..^.*.^.D.*..*.^.BD*.C#",
+        "##########################"
+      ],
+      "bang": {
+        "1,2": 9,
+        "1,20": [
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            4,
+            2,
+            0
+          ],
+          [
+            3,
+            1,
+            5,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            4
+          ]
+        ]
+      },
+      "maCua": {
+        "1,11": [
+          1,
+          8,
+          28,
+          56,
+          70,
+          56,
+          28,
+          8,
+          1
+        ],
+        "1,21": [
+          12,
+          31
+        ]
+      },
+      "buocToiDa": 29
+    },
+    {
+      "o": [
+        "##############",
+        "#RB*D.^.*BD.C#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": 4,
+        "1,9": [
+          [
+            7
+          ]
+        ]
+      },
+      "maCua": {
+        "1,4": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "1,10": [
+          7
+        ]
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "######################",
+        "#RB^.*.^*D*.^..*BD^.C#",
+        "######################"
+      ],
+      "bang": {
+        "1,2": 10,
+        "1,16": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            2,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            2,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "maCua": {
+        "1,9": [
+          1,
+          9,
+          36,
+          84,
+          126,
+          126,
+          84,
+          36,
+          9,
+          1
+        ],
+        "1,17": [
+          3,
+          19,
+          35
+        ]
+      },
+      "buocToiDa": 25
+    }
+  ],
+  "codeMau": "# Bảng đầu đường ghi số n.\nrobo.di_phai()\nn = robo.doc_bang()\n# Tạo hàng thứ n của tam giác Pascal...\n",
+  "goiY": [
+    "Bắt đầu từ hàng `[1]`. Mỗi lần tạo hàng mới: số 1, rồi tổng từng cặp hai số kề nhau của hàng cũ, rồi số 1. Lặp n - 1 lần.",
+    "Hình vuông đồng tâm cạnh c của bảng n hàng n cột bắt đầu ở hàng d, cột d với d = (n - c) / 2, gồm các hàng, cột từ d đến d + c - 1. Cạnh nhỏ nhất là 1 nếu n lẻ, là 2 nếu n chẵn; mỗi lần tăng cạnh thêm 2.",
+    "Đi sang phải tới cờ. Mỗi bước: đứng trên đá quý thì nhặt; phải có bẫy thì nhảy; bị chắn thì là cửa (cửa 2 thì đọc bảng dưới chân); còn lại đi 1 ô. Nhảy qua bẫy thì nhớ xem chỗ đáp có đá quý không."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nhang = [1]\nfor k in range(n - 1):\n    moi = [1]\n    for i in range(len(hang) - 1):\n        moi.append(hang[i] + hang[i + 1])\n    moi.append(1)\n    hang = moi\nso_cua = 0\nwhile not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        if so_cua == 0:\n            robo.mo_cua(hang)\n        else:\n            m = robo.doc_bang()\n            s = len(m)\n            tong = []\n            for canh in range(2 - s % 2, s + 1, 2):\n                d = (s - canh) // 2\n                t = 0\n                for i in range(d, d + canh):\n                    for j in range(d, d + canh):\n                        t = t + m[i][j]\n                tong.append(t)\n            robo.mo_cua(tong)\n        so_cua = so_cua + 1\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Bảng đầu đường ghi số n.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    // Tạo hàng thứ n của tam giác Pascal...\n    return 0;\n}\n",
+      "moTa": "Chặng cuối của chương mảng! Robo leo núi Pascal: đường đầy **đá quý** (phải nhặt hết) và **bẫy**.\n\n- Cửa 1: bảng đầu đường ghi số n. Mã là **hàng thứ n của tam giác Pascal** (một dãy số `vector<int>`). Hàng 1 là `{1}`, hàng 2 là `{1, 1}`; mỗi hàng sau bắt đầu và kết thúc bằng 1, mỗi số ở giữa bằng tổng hai số đứng trên nó ở hàng trước, ví dụ hàng 4 là `{1, 3, 3, 1}` (như bài *Tam giác Pascal*).\n- Cửa 2: bảng ngay trước cửa là một **bảng số vuông** n hàng n cột (`vector<vector<int>>`). Mã là dãy **tổng các hình vuông đồng tâm** với bảng, xếp theo cạnh từ nhỏ đến lớn (như bài *Hình vuông đồng tâm*). Ví dụ bảng 3 hàng 3 cột thì có hai hình vuông cạnh 1 và cạnh 3; bảng 4 hàng 4 cột thì có hình vuông cạnh 2 và cạnh 4.\n\nKiến thức: tạo hàng mới từ hàng cũ; tính tổng một vùng hình vuông của mảng hai chiều.",
+      "goiY": [
+        "Bắt đầu từ hàng `vector<int> hang = {1};`. Mỗi lần tạo hàng mới: số 1, rồi tổng từng cặp hai số kề nhau của hàng cũ, rồi số 1 (thêm vào cuối bằng `push_back`). Lặp n - 1 lần.",
+        "Hình vuông đồng tâm cạnh c của bảng n hàng n cột bắt đầu ở hàng d, cột d với d = (n - c) / 2, gồm các hàng, cột từ d đến d + c - 1. Cạnh nhỏ nhất là 1 nếu n lẻ, là 2 nếu n chẵn; mỗi lần tăng cạnh thêm 2.",
+        "Đi sang phải tới cờ. Mỗi bước: đứng trên đá quý thì nhặt; phải có bẫy thì nhảy; bị chắn thì là cửa (cửa 2 thì đọc bảng dưới chân); còn lại đi 1 ô. Nhảy qua bẫy thì nhớ xem chỗ đáp có đá quý không."
+      ],
+      "gon": 31,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    vector<int> hang = {1};\n    for (int k = 0; k < n - 1; k++) {\n        vector<int> moi = {1};\n        for (int i = 0; i < hang.size() - 1; i++) {\n            moi.push_back(hang[i] + hang[i + 1]);\n        }\n        moi.push_back(1);\n        hang = moi;\n    }\n    int so_cua = 0;\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            if (so_cua == 0) {\n                robo.mo_cua(hang);\n            } else {\n                vector<vector<int>> m = robo.doc_bang();\n                int s = m.size();\n                vector<int> tong;\n                for (int canh = 2 - s % 2; canh <= s; canh += 2) {\n                    int d = (s - canh) / 2;\n                    int t = 0;\n                    for (int i = d; i < d + canh; i++) {\n                        for (int j = d; j < d + canh; j++) {\n                            t = t + m[i][j];\n                        }\n                    }\n                    tong.push_back(t);\n                }\n                robo.mo_cua(tong);\n            }\n            so_cua = so_cua + 1;\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    // Bảng đầu đường ghi số n.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    // Tạo hàng thứ n của tam giác Pascal...\n    return 0;\n}\n",
+      "goiY": [
+        "Bắt đầu từ hàng `[1]`: mảng `hang` với `dai = 1`. Mỗi lần tạo hàng mới `moi`: số 1, rồi tổng từng cặp hai số kề nhau của hàng cũ, rồi số 1; hàng mới dài hơn hàng cũ 1 số. Chép hàng mới vào `hang` (`memcpy`) và lặp n - 1 lần.",
+        "Hình vuông đồng tâm cạnh c của bảng n hàng n cột bắt đầu ở hàng d, cột d với d = (n - c) / 2, gồm các hàng, cột từ d đến d + c - 1. Cạnh nhỏ nhất là 1 nếu n lẻ, là 2 nếu n chẵn; mỗi lần tăng cạnh thêm 2.",
+        "Đi sang phải tới cờ. Mỗi bước: đứng trên đá quý thì nhặt; phải có bẫy thì nhảy; bị chắn thì là cửa (cửa 2 thì đọc bảng dưới chân bằng `robo.doc_ma_tran`); còn lại đi 1 ô. Nhảy qua bẫy thì nhớ xem chỗ đáp có đá quý không."
+      ],
+      "gon": 37,
+      "loiGiaiMau": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int hang[30];\n    int dai = 1;\n    hang[0] = 1;\n    for (int k = 0; k < n - 1; k++) {\n        int moi[30];\n        moi[0] = 1;\n        for (int i = 0; i < dai - 1; i++) {\n            moi[i + 1] = hang[i] + hang[i + 1];\n        }\n        moi[dai] = 1;\n        dai++;\n        memcpy(hang, moi, sizeof(moi));\n    }\n    int so_cua = 0;\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            if (so_cua == 0) {\n                robo.mo_cua_day(hang, dai);\n            } else {\n                int m[20][20], s, c;\n                robo.doc_ma_tran(m, &s, &c);\n                int tong[20];\n                int dem = 0;\n                for (int canh = 2 - s % 2; canh <= s; canh += 2) {\n                    int d = (s - canh) / 2;\n                    int t = 0;\n                    for (int i = d; i < d + canh; i++) {\n                        for (int j = d; j < d + canh; j++) {\n                            t += m[i][j];\n                        }\n                    }\n                    tong[dem] = t;\n                    dem++;\n                }\n                robo.mo_cua_day(tong, dem);\n            }\n            so_cua++;\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu đường ghi số n.\n        robo.di_phai();\n        int n = robo.doc_bang();\n        // Tạo hàng thứ n của tam giác Pascal...\n    }\n}\n",
+      "goiY": [
+        "Bắt đầu từ hàng chỉ có số 1: `List<Integer> hang = List.of(1);`. Mỗi lần tạo hàng mới `new ArrayList<>(List.of(1))`: số 1, rồi `add` tổng từng cặp hai số kề nhau của hàng cũ (`hang.get(i) + hang.get(i + 1)`), rồi số 1. Lặp n - 1 lần.",
+        "Hình vuông đồng tâm cạnh c của bảng n hàng n cột bắt đầu ở hàng d, cột d với `d = (n - c) / 2`, gồm các hàng, cột từ d đến d + c - 1. Cạnh nhỏ nhất là 1 nếu n lẻ, là 2 nếu n chẵn; mỗi lần tăng cạnh thêm 2.",
+        "Đi sang phải tới cờ. Mỗi bước: đứng trên đá quý thì nhặt; phải có bẫy thì nhảy; bị chắn thì là cửa (cửa 2 thì đọc `int[][]` từ bảng dưới chân); còn lại đi 1 ô. Nhảy qua bẫy thì nhớ xem chỗ đáp có đá quý không."
+      ],
+      "gon": 31,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        List<Integer> hang = List.of(1);\n        for (int k = 0; k < n - 1; k++) {\n            List<Integer> moi = new ArrayList<>(List.of(1));\n            for (int i = 0; i < hang.size() - 1; i++) {\n                moi.add(hang.get(i) + hang.get(i + 1));\n            }\n            moi.add(1);\n            hang = moi;\n        }\n        int so_cua = 0;\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                if (so_cua == 0) {\n                    robo.mo_cua(hang);\n                } else {\n                    int[][] m = robo.doc_bang();\n                    int s = m.length;\n                    List<Integer> tong = new ArrayList<>();\n                    for (int canh = 2 - s % 2; canh <= s; canh += 2) {\n                        int d = (s - canh) / 2;\n                        int t = 0;\n                        for (int i = d; i < d + canh; i++) {\n                            for (int j = d; j < d + canh; j++) {\n                                t = t + m[i][j];\n                            }\n                        }\n                        tong.add(t);\n                    }\n                    robo.mo_cua(tong);\n                }\n                so_cua = so_cua + 1;\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu đường ghi số n.\nrobo.di_phai();\nlet n = robo.doc_bang();\n// Tạo hàng thứ n của tam giác Pascal...\n",
+      "goiY": [
+        "Bắt đầu từ hàng `[1]`. Mỗi lần tạo hàng mới: số 1, rồi tổng từng cặp hai số kề nhau của hàng cũ, rồi số 1 (thêm vào cuối bằng `push`). Lặp n - 1 lần.",
+        "Hình vuông đồng tâm cạnh c của bảng n hàng n cột bắt đầu ở hàng d, cột d với d = (n - c) / 2, gồm các hàng, cột từ d đến d + c - 1. Cạnh nhỏ nhất là 1 nếu n lẻ, là 2 nếu n chẵn; mỗi lần tăng cạnh thêm 2.",
+        "Đi sang phải tới cờ. Mỗi bước: đứng trên đá quý thì nhặt; phải có bẫy thì nhảy; bị chắn thì là cửa (cửa 2 thì đọc bảng dưới chân); còn lại đi 1 ô. Nhảy qua bẫy thì nhớ xem chỗ đáp có đá quý không."
+      ],
+      "gon": 31,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nlet hang = [1];\nfor (let k = 0; k < n - 1; k++) {\n  let moi = [1];\n  for (let i = 0; i < hang.length - 1; i++) {\n    moi.push(hang[i] + hang[i + 1]);\n  }\n  moi.push(1);\n  hang = moi;\n}\nlet so_cua = 0;\nwhile (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    if (so_cua == 0) {\n      robo.mo_cua(hang);\n    } else {\n      let m = robo.doc_bang();\n      let s = m.length;\n      let tong = [];\n      for (let canh = 2 - s % 2; canh <= s; canh += 2) {\n        let d = (s - canh) / 2;\n        let t = 0;\n        for (let i = d; i < d + canh; i++) {\n          for (let j = d; j < d + canh; j++) {\n            t = t + m[i][j];\n          }\n        }\n        tong.push(t);\n      }\n      robo.mo_cua(tong);\n    }\n    so_cua = so_cua + 1;\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu đường ghi số n.\nrobo.di_phai();\nint n = robo.doc_bang();\n// Tạo hàng thứ n của tam giác Pascal...\n",
+      "goiY": [
+        "Bắt đầu từ hàng chỉ có một số 1 (một `List<int>`). Mỗi lần tạo hàng mới: số 1, rồi tổng từng cặp hai số kề nhau của hàng cũ, rồi số 1. Lặp n - 1 lần.",
+        "Hình vuông đồng tâm cạnh c của bảng n hàng n cột bắt đầu ở hàng d, cột d với d = (n - c) / 2, gồm các hàng, cột từ d đến d + c - 1. Cạnh nhỏ nhất là 1 nếu n lẻ, là 2 nếu n chẵn; mỗi lần tăng cạnh thêm 2.",
+        "Đi sang phải tới cờ. Mỗi bước: đứng trên đá quý thì nhặt; phải có bẫy thì nhảy; bị chắn thì là cửa (cửa 2 thì đọc bảng dưới chân vào `int[][]`); còn lại đi 1 ô. Nhảy qua bẫy thì nhớ xem chỗ đáp có đá quý không."
+      ],
+      "gon": 31,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nList<int> hang = new List<int> { 1 };\nfor (int k = 0; k < n - 1; k++)\n{\n    List<int> moi = new List<int> { 1 };\n    for (int i = 0; i < hang.Count - 1; i++)\n    {\n        moi.Add(hang[i] + hang[i + 1]);\n    }\n    moi.Add(1);\n    hang = moi;\n}\nint so_cua = 0;\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        if (so_cua == 0)\n        {\n            robo.mo_cua(hang);\n        }\n        else\n        {\n            int[][] m = robo.doc_bang();\n            int s = m.Length;\n            List<int> tong = new List<int>();\n            for (int canh = 2 - s % 2; canh <= s; canh += 2)\n            {\n                int d = (s - canh) / 2;\n                int t = 0;\n                for (int i = d; i < d + canh; i++)\n                {\n                    for (int j = d; j < d + canh; j++)\n                    {\n                        t += m[i][j];\n                    }\n                }\n                tong.Add(t);\n            }\n            robo.mo_cua(tong);\n        }\n        so_cua++;\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu đường ghi số n.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n\t// Tạo hàng thứ n của tam giác Pascal...\n}\n",
+      "moTa": "Chặng cuối của chương mảng! Robo leo núi Pascal: đường đầy **đá quý** (phải nhặt hết) và **bẫy**.\n\n- Cửa 1: bảng đầu đường ghi số n. Mã là **hàng thứ n của tam giác Pascal** (một dãy số). Hàng 1 là `[]int{1}`, hàng 2 là `[]int{1, 1}`; mỗi hàng sau bắt đầu và kết thúc bằng 1, mỗi số ở giữa bằng tổng hai số đứng trên nó ở hàng trước, ví dụ hàng 4 là `[]int{1, 3, 3, 1}` (như bài *Tam giác Pascal*).\n- Cửa 2: bảng ngay trước cửa là một **bảng số vuông** n hàng n cột (đọc bằng `robo.doc_bang().MaTran()`). Mã là dãy **tổng các hình vuông đồng tâm** với bảng, xếp theo cạnh từ nhỏ đến lớn (như bài *Hình vuông đồng tâm*). Ví dụ bảng 3 hàng 3 cột thì có hai hình vuông cạnh 1 và cạnh 3; bảng 4 hàng 4 cột thì có hình vuông cạnh 2 và cạnh 4.\n\nKiến thức: tạo hàng mới từ hàng cũ; tính tổng một vùng hình vuông của mảng hai chiều.",
+      "goiY": [
+        "Bắt đầu từ hàng `[]int{1}`. Mỗi lần tạo hàng mới: số 1, rồi tổng từng cặp hai số kề nhau của hàng cũ, rồi số 1 (thêm vào cuối bằng `append`). Lặp n - 1 lần.",
+        "Hình vuông đồng tâm cạnh c của bảng n hàng n cột bắt đầu ở hàng d, cột d với d = (n - c) / 2, gồm các hàng, cột từ d đến d + c - 1. Cạnh nhỏ nhất là 1 nếu n lẻ, là 2 nếu n chẵn; mỗi lần tăng cạnh thêm 2 (`canh += 2`).",
+        "Đi sang phải tới cờ. Mỗi bước: đứng trên đá quý thì nhặt; phải có bẫy thì nhảy; bị chắn thì là cửa (cửa 2 thì đọc bảng dưới chân bằng `.MaTran()`); còn lại đi 1 ô. Nhảy qua bẫy thì nhớ xem chỗ đáp có đá quý không."
+      ],
+      "gon": 31,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\thang := []int{1}\n\tfor k := 0; k < n-1; k++ {\n\t\tmoi := []int{1}\n\t\tfor i := 0; i < len(hang)-1; i++ {\n\t\t\tmoi = append(moi, hang[i]+hang[i+1])\n\t\t}\n\t\tmoi = append(moi, 1)\n\t\thang = moi\n\t}\n\tsoCua := 0\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tif soCua == 0 {\n\t\t\t\trobo.mo_cua(hang)\n\t\t\t} else {\n\t\t\t\tm := robo.doc_bang().MaTran()\n\t\t\t\ts := len(m)\n\t\t\t\ttong := []int{}\n\t\t\t\tfor canh := 2 - s%2; canh <= s; canh += 2 {\n\t\t\t\t\td := (s - canh) / 2\n\t\t\t\t\tt := 0\n\t\t\t\t\tfor i := d; i < d+canh; i++ {\n\t\t\t\t\t\tfor j := d; j < d+canh; j++ {\n\t\t\t\t\t\t\tt += m[i][j]\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\ttong = append(tong, t)\n\t\t\t\t}\n\t\t\t\trobo.mo_cua(tong)\n\t\t\t}\n\t\t\tsoCua++\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

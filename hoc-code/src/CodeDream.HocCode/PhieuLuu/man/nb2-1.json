@@ -1,0 +1,259 @@
+{
+  "id": "nb2-1",
+  "thuTu": 1041,
+  "ten": "Hành lang lũ quái",
+  "khaiNiem": "if / else, chia lấy dư",
+  "moTa": "Robo phải băng qua hành lang có **ba con quái** đang đi tuần! Mỗi con đi lên đi xuống trong rãnh riêng, cắt ngang đường của Robo. **Cứ mỗi bước Robo làm** (đi 1 ô, mở cửa, đứng chờ…) thì mỗi con quái đi 1 ô, tới cuối rãnh thì quay đầu. Robo đụng quái là bị bắt!\n\n- Tấm bảng cạnh Robo ghi số nguyên dương **n**. Cửa mở bằng **n chia 2** nếu **n chẵn**, bằng **3 × n + 1** nếu **n lẻ**.\n- Qua cửa, trước mỗi rãnh quái, Robo nhìn ô ngay bên phải bằng `robo.co_quai(\"phai\")`. **Nếu có quái** ở đó thì đứng chờ 1 bước bằng `robo.doi()`: quái sẽ đi ra xa. **Nếu không có** thì đi luôn: chờ thừa là quái quay lại tóm đấy!\n- Mỗi lần qua rãnh, Robo đi sang phải 2 ô là đứng trước rãnh tiếp theo. Qua rãnh thứ ba là tới cờ.\n\n**Kiến thức:** câu lệnh `if` / `else`, số chẵn là số chia 2 dư 0.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "doi",
+    "co_quai"
+  ],
+  "cuPhap": [
+    "if"
+  ],
+  "sao": {
+    "gon": 15
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "#####.###.##",
+        "#####.###.##",
+        "#RBD......C#",
+        "#######.####",
+        "#######.####",
+        "############"
+      ],
+      "bang": {
+        "3,2": 14
+      },
+      "maCua": 7,
+      "quai": [
+        {
+          "o": [
+            3,
+            5
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            4,
+            7
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            2,
+            9
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "############",
+        "#######.#.##",
+        "#######.#.##",
+        "#RBD......C#",
+        "#####.######",
+        "#####.######",
+        "############"
+      ],
+      "bang": {
+        "3,2": 9
+      },
+      "maCua": 28,
+      "quai": [
+        {
+          "o": [
+            5,
+            5
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            1,
+            7
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            2,
+            9
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "############",
+        "#####.#.####",
+        "#####.#.####",
+        "#RBD......C#",
+        "#########.##",
+        "#########.##",
+        "############"
+      ],
+      "bang": {
+        "3,2": 20
+      },
+      "maCua": 10,
+      "quai": [
+        {
+          "o": [
+            3,
+            5
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            2,
+            7
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            3,
+            9
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "############",
+        "#########.##",
+        "#########.##",
+        "#RBD......C#",
+        "#####.#.####",
+        "#####.#.####",
+        "############"
+      ],
+      "bang": {
+        "3,2": 7
+      },
+      "maCua": 22,
+      "quai": [
+        {
+          "o": [
+            3,
+            5
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            5,
+            7
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            3,
+            9
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 11
+    }
+  ],
+  "codeMau": "# n chẵn khi n chia 2 dư 0.\n# Trước mỗi rãnh: có quái bên phải thì robo.doi(), không thì đi luôn.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Kiểm tra n chẵn bằng phép chia lấy dư: n % 2 bằng 0 là chẵn. Mỗi nhánh mở cửa bằng mã của nó. Mở cửa xong, Robo đi sang phải 2 ô là đứng trước rãnh thứ nhất.",
+    "Trước mỗi rãnh chỉ cần một câu `if`: nếu `robo.co_quai(\"phai\")` đúng thì `robo.doi()`. Sau câu `if` (dù có chờ hay không), đi sang phải 2 ô.",
+    "Ba rãnh làm giống hệt nhau. Đừng chờ khi không có quái: con quái ở cuối rãnh đang quay lại đấy!"
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nif n % 2 == 0:\n    robo.mo_cua(n // 2)\nelse:\n    robo.mo_cua(3 * n + 1)\nrobo.di_phai(2)\nif robo.co_quai(\"phai\"):\n    robo.doi()\nrobo.di_phai(2)\nif robo.co_quai(\"phai\"):\n    robo.doi()\nrobo.di_phai(2)\nif robo.co_quai(\"phai\"):\n    robo.doi()\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // n chẵn khi n chia 2 dư 0.\n    // Trước mỗi rãnh: có quái bên phải thì robo.doi(), không thì đi luôn.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Kiểm tra n chẵn bằng phép chia lấy dư: `n % 2` bằng 0 là chẵn. Mỗi nhánh mở cửa bằng mã của nó. Mở cửa xong, Robo đi sang phải 2 ô là đứng trước rãnh thứ nhất.",
+        "Trước mỗi rãnh chỉ cần một câu `if`: nếu `robo.co_quai(\"phai\")` đúng thì `robo.doi();`. Sau câu `if` (dù có chờ hay không), đi sang phải 2 ô.",
+        "Ba rãnh làm giống hệt nhau. Đừng chờ khi không có quái: con quái ở cuối rãnh đang quay lại đấy!"
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    if (n % 2 == 0) {\n        robo.mo_cua(n / 2);\n    } else {\n        robo.mo_cua(3 * n + 1);\n    }\n    robo.di_phai(2);\n    if (robo.co_quai(\"phai\")) {\n        robo.doi();\n    }\n    robo.di_phai(2);\n    if (robo.co_quai(\"phai\")) {\n        robo.doi();\n    }\n    robo.di_phai(2);\n    if (robo.co_quai(\"phai\")) {\n        robo.doi();\n    }\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // n chẵn khi n chia 2 dư 0.\n    // Trước mỗi rãnh: có quái bên phải thì robo.doi(), không thì đi luôn.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Kiểm tra n chẵn bằng phép chia lấy dư: `n % 2` bằng 0 là chẵn. Mỗi nhánh mở cửa bằng mã của nó. Mở cửa xong, Robo đi sang phải 2 ô là đứng trước rãnh thứ nhất.",
+        "Trước mỗi rãnh chỉ cần một câu `if`: nếu `robo.co_quai(\"phai\")` đúng thì `robo.doi();`. Sau câu `if` (dù có chờ hay không), đi sang phải 2 ô.",
+        "Ba rãnh làm giống hệt nhau. Đừng chờ khi không có quái: con quái ở cuối rãnh đang quay lại đấy!"
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    if (n % 2 == 0) {\n        robo.mo_cua(n / 2);\n    } else {\n        robo.mo_cua(3 * n + 1);\n    }\n    robo.di_phai(2);\n    if (robo.co_quai(\"phai\")) {\n        robo.doi();\n    }\n    robo.di_phai(2);\n    if (robo.co_quai(\"phai\")) {\n        robo.doi();\n    }\n    robo.di_phai(2);\n    if (robo.co_quai(\"phai\")) {\n        robo.doi();\n    }\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // n chẵn khi n chia 2 dư 0.\n        // Trước mỗi rãnh: có quái bên phải thì robo.doi(), không thì đi luôn.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Kiểm tra n chẵn bằng phép chia lấy dư: `n % 2 == 0` là chẵn. Mỗi nhánh mở cửa bằng mã của nó. Mở cửa xong, Robo đi sang phải 2 ô là đứng trước rãnh thứ nhất.",
+        "Trước mỗi rãnh chỉ cần một câu `if`: nếu `robo.co_quai(\"phai\")` đúng thì `robo.doi();`. Sau câu `if` (dù có chờ hay không), đi sang phải 2 ô.",
+        "Ba rãnh làm giống hệt nhau. Đừng chờ khi không có quái: con quái ở cuối rãnh đang quay lại đấy!"
+      ],
+      "gon": 15,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        if (n % 2 == 0) {\n            robo.mo_cua(n / 2);\n        } else {\n            robo.mo_cua(3 * n + 1);\n        }\n        robo.di_phai(2);\n        if (robo.co_quai(\"phai\")) {\n            robo.doi();\n        }\n        robo.di_phai(2);\n        if (robo.co_quai(\"phai\")) {\n            robo.doi();\n        }\n        robo.di_phai(2);\n        if (robo.co_quai(\"phai\")) {\n            robo.doi();\n        }\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// n chẵn khi n chia 2 dư 0.\n// Trước mỗi rãnh: có quái bên phải thì robo.doi(), không thì đi luôn.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Kiểm tra n chẵn bằng phép chia lấy dư: n % 2 bằng 0 là chẵn. Mỗi nhánh mở cửa bằng mã của nó. Mở cửa xong, Robo đi sang phải 2 ô là đứng trước rãnh thứ nhất.",
+        "Trước mỗi rãnh chỉ cần một câu `if`: nếu `robo.co_quai(\"phai\")` đúng thì `robo.doi();`. Sau câu `if` (dù có chờ hay không), đi sang phải 2 ô.",
+        "Ba rãnh làm giống hệt nhau. Đừng chờ khi không có quái: con quái ở cuối rãnh đang quay lại đấy!"
+      ],
+      "gon": 15,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nif (n % 2 == 0) {\n  robo.mo_cua(n / 2);\n} else {\n  robo.mo_cua(3 * n + 1);\n}\nrobo.di_phai(2);\nif (robo.co_quai(\"phai\")) {\n  robo.doi();\n}\nrobo.di_phai(2);\nif (robo.co_quai(\"phai\")) {\n  robo.doi();\n}\nrobo.di_phai(2);\nif (robo.co_quai(\"phai\")) {\n  robo.doi();\n}\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// n chẵn khi n chia 2 dư 0.\n// Trước mỗi rãnh: có quái bên phải thì robo.doi(), không thì đi luôn.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Kiểm tra n chẵn bằng phép chia lấy dư: n % 2 bằng 0 là chẵn. Mỗi nhánh mở cửa bằng mã của nó. Mở cửa xong, Robo đi sang phải 2 ô là đứng trước rãnh thứ nhất.",
+        "Trước mỗi rãnh chỉ cần một câu `if`: nếu `robo.co_quai(\"phai\")` đúng thì `robo.doi();`. Sau câu `if` (dù có chờ hay không), đi sang phải 2 ô.",
+        "Ba rãnh làm giống hệt nhau. Đừng chờ khi không có quái: con quái ở cuối rãnh đang quay lại đấy!"
+      ],
+      "gon": 15,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nif (n % 2 == 0)\n{\n    robo.mo_cua(n / 2);\n}\nelse\n{\n    robo.mo_cua(3 * n + 1);\n}\nrobo.di_phai(2);\nif (robo.co_quai(\"phai\"))\n{\n    robo.doi();\n}\nrobo.di_phai(2);\nif (robo.co_quai(\"phai\"))\n{\n    robo.doi();\n}\nrobo.di_phai(2);\nif (robo.co_quai(\"phai\"))\n{\n    robo.doi();\n}\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// n chẵn khi n chia 2 dư 0.\n\t// Trước mỗi rãnh: có quái bên phải thì robo.doi(), không thì đi luôn.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Kiểm tra n chẵn bằng phép chia lấy dư: `n%2 == 0` là chẵn. Mỗi nhánh mở cửa bằng mã của nó. Mở cửa xong, Robo đi sang phải 2 ô là đứng trước rãnh thứ nhất.",
+        "Trước mỗi rãnh chỉ cần một câu `if`: `if robo.co_quai(\"phai\") {` thì `robo.doi()`. Sau câu `if` (dù có chờ hay không), đi sang phải 2 ô.",
+        "Ba rãnh làm giống hệt nhau. Đừng chờ khi không có quái: con quái ở cuối rãnh đang quay lại đấy!"
+      ],
+      "gon": 15,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tif n%2 == 0 {\n\t\trobo.mo_cua(n / 2)\n\t} else {\n\t\trobo.mo_cua(3*n + 1)\n\t}\n\trobo.di_phai(2)\n\tif robo.co_quai(\"phai\") {\n\t\trobo.doi()\n\t}\n\trobo.di_phai(2)\n\tif robo.co_quai(\"phai\") {\n\t\trobo.doi()\n\t}\n\trobo.di_phai(2)\n\tif robo.co_quai(\"phai\") {\n\t\trobo.doi()\n\t}\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

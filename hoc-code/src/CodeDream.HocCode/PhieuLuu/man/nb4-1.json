@@ -1,0 +1,177 @@
+{
+  "id": "nb4-1",
+  "thuTu": 1081,
+  "ten": "Mật khẩu viết tắt",
+  "khaiNiem": "Đếm từ, chữ in hoa",
+  "moTa": "Robo tới hang Chữ Cái. Trên bảng có một câu, các từ cách nhau bởi **một hoặc nhiều dấu cách** (đầu và cuối câu cũng có thể có dấu cách thừa).\n\n- Câu có bao nhiêu từ thì Robo **đi xuống bấy nhiêu ô**: cửa hang nằm ngay bên phải chỗ đó.\n- Mã cửa là **chữ cái đầu của mỗi từ, viết in hoa, ghép liền nhau**: câu `\"  robo   thich hoc code \"` có 4 từ, mã là `\"RTHC\"`.\n- Qua cửa, đi sang phải 2 ô là tới cờ.\n\nKiến thức: duyệt từng ký tự của chuỗi như bài **Đếm số từ**. Một từ bắt đầu ở ký tự không phải dấu cách mà ký tự đứng trước nó là dấu cách (hoặc nó đứng đầu câu). Đổi chữ thường thành chữ hoa như bài **Capitalization**.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": false
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 13
+  },
+  "banDo": [
+    {
+      "o": [
+        "######",
+        "#RB###",
+        "##.###",
+        "##.###",
+        "##.###",
+        "##.DC#",
+        "##.###",
+        "##.###",
+        "######"
+      ],
+      "bang": {
+        "1,2": "  robo   thich hoc code "
+      },
+      "maCua": "RTHC",
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "######",
+        "#RB###",
+        "##.###",
+        "##.###",
+        "##.###",
+        "##.###",
+        "##.###",
+        "##.DC#",
+        "##.###",
+        "##.###",
+        "######"
+      ],
+      "bang": {
+        "1,2": "di  tim kho   bau  tren dao"
+      },
+      "maCua": "DTKBTD",
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "######",
+        "#RB###",
+        "##.###",
+        "##.DC#",
+        "##.###",
+        "##.###",
+        "######"
+      ],
+      "bang": {
+        "1,2": "  xin chao"
+      },
+      "maCua": "XC",
+      "buocToiDa": 6
+    },
+    {
+      "o": [
+        "######",
+        "#RB###",
+        "##.###",
+        "##.###",
+        "##.###",
+        "##.###",
+        "##.DC#",
+        "##.###",
+        "##.###",
+        "######"
+      ],
+      "bang": {
+        "1,2": "code   dream la so mot "
+      },
+      "maCua": "CDLSM",
+      "buocToiDa": 9
+    }
+  ],
+  "codeMau": "# Đọc câu trên bảng, đếm số từ và ghép chữ cái đầu của từng từ (viết hoa).\n# Mẹo: nhớ ký tự đứng trước để biết chỗ nào bắt đầu một từ mới.\nrobo.di_phai()\ns = robo.doc_bang()\n",
+  "goiY": [
+    "Đi qua từng ký tự của câu. Dùng một biến nhớ ký tự đứng trước, lúc đầu cho nó là dấu cách. Ký tự đang xét không phải dấu cách mà ký tự trước là dấu cách thì đó là chữ đầu của một từ mới.",
+    "Mỗi lần gặp chữ đầu của một từ: tăng biến đếm thêm 1 và ghép chữ đó (đã đổi sang in hoa) vào cuối chuỗi mã. Nhớ cập nhật biến \"ký tự trước\" sau mỗi vòng.",
+    "Đếm xong thì gọi robo.di_xuong(số từ), rồi robo.mo_cua(mã), cuối cùng robo.di_phai(2)."
+  ],
+  "loiGiaiMau": "robo.di_phai()\ns = robo.doc_bang()\ndem = 0\nma = \"\"\ntruoc = \" \"\nfor ch in s:\n    if ch != \" \" and truoc == \" \":\n        dem += 1\n        ma += ch.upper()\n    truoc = ch\nrobo.di_xuong(dem)\nrobo.mo_cua(ma)\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    // Đọc câu trên bảng, đếm số từ và ghép chữ cái đầu của từng từ (viết hoa).\n    // Mẹo: nhớ ký tự đứng trước để biết chỗ nào bắt đầu một từ mới.\n    robo.di_phai();\n    string s = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đi qua từng ký tự của câu: `for (char ch : s)`. Dùng một biến `char` nhớ ký tự đứng trước, lúc đầu cho nó là dấu cách `' '`. Ký tự đang xét không phải dấu cách mà ký tự trước là dấu cách thì đó là chữ đầu của một từ mới.",
+        "Mỗi lần gặp chữ đầu của một từ: tăng biến đếm thêm 1 và ghép chữ đó, đổi sang in hoa bằng `toupper(ch)` (cần `#include <cctype>`), vào cuối chuỗi mã. Nhớ cập nhật biến \"ký tự trước\" sau mỗi vòng.",
+        "Đếm xong thì đi xuống đúng số từ, mở cửa bằng chuỗi mã, cuối cùng `robo.di_phai(2);`."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    string s = robo.doc_bang();\n    int dem = 0;\n    string ma = \"\";\n    char truoc = ' ';\n    for (char ch : s) {\n        if (ch != ' ' && truoc == ' ') {\n            dem++;\n            ma += toupper(ch);\n        }\n        truoc = ch;\n    }\n    robo.di_xuong(dem);\n    robo.mo_cua(ma);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    // Đọc câu trên bảng, đếm số từ và ghép chữ cái đầu của từng từ (viết hoa).\n    // Mẹo: nhớ ký tự đứng trước để biết chỗ nào bắt đầu một từ mới.\n    robo.di_phai();\n    char *s = robo.doc_chu();\n    return 0;\n}\n",
+      "goiY": [
+        "Đi qua từng ký tự `s[i]` của câu. Dùng một biến `char` nhớ ký tự đứng trước, lúc đầu cho nó là dấu cách `' '`. Ký tự đang xét không phải dấu cách mà ký tự trước là dấu cách thì đó là chữ đầu của một từ mới.",
+        "Mã cửa là mảng `char ma[100] = \"\";` (toàn `'\\0'`). Mỗi lần gặp chữ đầu của một từ: đặt chữ đó (đã đổi sang in hoa bằng `toupper`, cần `ctype.h`) vào `ma[dem]` rồi tăng biến đếm thêm 1. Nhớ cập nhật biến \"ký tự trước\" sau mỗi vòng.",
+        "Đếm xong thì gọi `robo.di_xuong(dem);`, rồi `robo.mo_cua(ma);`, cuối cùng `robo.di_phai(2);`."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    robo.di_phai();\n    char *s = robo.doc_chu();\n    int dem = 0;\n    char ma[100] = \"\";\n    char truoc = ' ';\n    for (int i = 0; i < strlen(s); i++) {\n        if (s[i] != ' ' && truoc == ' ') {\n            ma[dem] = toupper(s[i]);\n            dem++;\n        }\n        truoc = s[i];\n    }\n    robo.di_xuong(dem);\n    robo.mo_cua(ma);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đọc câu trên bảng, đếm số từ và ghép chữ cái đầu của từng từ (viết hoa).\n        // Mẹo: nhớ ký tự đứng trước để biết chỗ nào bắt đầu một từ mới.\n        robo.di_phai();\n        String s = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đi qua từng ký tự của câu: `for (char ch : s.toCharArray())`. Dùng một biến `char truoc` nhớ ký tự đứng trước, lúc đầu cho nó là dấu cách `' '`. Ký tự đang xét không phải dấu cách mà ký tự trước là dấu cách thì đó là chữ đầu của một từ mới.",
+        "Mỗi lần gặp chữ đầu của một từ: tăng biến đếm thêm 1 và ghép chữ đó (đã đổi sang in hoa bằng `Character.toUpperCase(ch)`) vào cuối chuỗi mã. Nhớ cập nhật biến \"ký tự trước\" sau mỗi vòng.",
+        "Đếm xong thì gọi `robo.di_xuong(số từ);`, rồi `robo.mo_cua(mã);`, cuối cùng `robo.di_phai(2);`."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        String s = robo.doc_bang();\n        int dem = 0;\n        String ma = \"\";\n        char truoc = ' ';\n        for (char ch : s.toCharArray()) {\n            if (ch != ' ' && truoc == ' ') {\n                dem++;\n                ma += Character.toUpperCase(ch);\n            }\n            truoc = ch;\n        }\n        robo.di_xuong(dem);\n        robo.mo_cua(ma);\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đọc câu trên bảng, đếm số từ và ghép chữ cái đầu của từng từ (viết hoa).\n// Mẹo: nhớ ký tự đứng trước để biết chỗ nào bắt đầu một từ mới.\nrobo.di_phai();\nlet s = robo.doc_bang();\n",
+      "goiY": [
+        "Đi qua từng ký tự của câu bằng `for (const ch of s)`. Dùng một biến nhớ ký tự đứng trước, lúc đầu cho nó là dấu cách. Ký tự đang xét không phải dấu cách mà ký tự trước là dấu cách thì đó là chữ đầu của một từ mới.",
+        "Mỗi lần gặp chữ đầu của một từ: tăng biến đếm thêm 1 và ghép chữ đó (đã đổi sang in hoa bằng `ch.toUpperCase()`) vào cuối chuỗi mã. Nhớ cập nhật biến \"ký tự trước\" sau mỗi vòng.",
+        "Đếm xong thì gọi `robo.di_xuong(số từ);`, rồi `robo.mo_cua(mã);`, cuối cùng `robo.di_phai(2);`."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "robo.di_phai();\nlet s = robo.doc_bang();\nlet dem = 0;\nlet ma = \"\";\nlet truoc = \" \";\nfor (const ch of s) {\n  if (ch != \" \" && truoc == \" \") {\n    dem++;\n    ma += ch.toUpperCase();\n  }\n  truoc = ch;\n}\nrobo.di_xuong(dem);\nrobo.mo_cua(ma);\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đọc câu trên bảng, đếm số từ và ghép chữ cái đầu của từng từ (viết hoa).\n// Mẹo: nhớ ký tự đứng trước để biết chỗ nào bắt đầu một từ mới.\nrobo.di_phai();\nstring s = robo.doc_bang();\n",
+      "goiY": [
+        "Đi qua từng ký tự của câu bằng `foreach (char ch in s)`. Dùng một biến `char` nhớ ký tự đứng trước, lúc đầu cho nó là dấu cách `' '`. Ký tự đang xét không phải dấu cách mà ký tự trước là dấu cách thì đó là chữ đầu của một từ mới.",
+        "Mỗi lần gặp chữ đầu của một từ: tăng biến đếm thêm 1 và ghép chữ đó (đã đổi sang in hoa bằng `char.ToUpper(...)`) vào cuối chuỗi mã. Nhớ cập nhật biến \"ký tự trước\" sau mỗi vòng.",
+        "Đếm xong thì gọi `robo.di_xuong(số từ);`, rồi `robo.mo_cua(mã);`, cuối cùng `robo.di_phai(2);`."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nstring s = robo.doc_bang();\nint dem = 0;\nstring ma = \"\";\nchar truoc = ' ';\nforeach (char ch in s)\n{\n    if (ch != ' ' && truoc == ' ')\n    {\n        dem++;\n        ma += char.ToUpper(ch);\n    }\n    truoc = ch;\n}\nrobo.di_xuong(dem);\nrobo.mo_cua(ma);\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đọc câu trên bảng, đếm số từ và ghép chữ cái đầu của từng từ (viết hoa).\n\t// Mẹo: nhớ ký tự đứng trước để biết chỗ nào bắt đầu một từ mới.\n\trobo.di_phai()\n\ts := robo.doc_bang().Chu()\n\t_ = s // Go báo lỗi nếu biến chưa dùng: dùng s rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đi qua từng ký tự của câu bằng `for _, ch := range s {` (mỗi `ch` là một ký tự, viết trong dấu nháy đơn như `' '`). Dùng một biến nhớ ký tự đứng trước, lúc đầu cho nó là dấu cách. Ký tự đang xét không phải dấu cách mà ký tự trước là dấu cách thì đó là chữ đầu của một từ mới.",
+        "Mỗi lần gặp chữ đầu của một từ: tăng biến đếm thêm 1 và ghép chữ đó (đã đổi sang in hoa bằng `strings.ToUpper(string(ch))`, nhớ `import \"strings\"`) vào cuối chuỗi mã. Nhớ cập nhật biến \"ký tự trước\" sau mỗi vòng.",
+        "Đếm xong thì gọi robo.di_xuong(số từ), rồi robo.mo_cua(mã), cuối cùng robo.di_phai(2)."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "package main\n\nimport \"strings\"\n\nfunc main() {\n\trobo.di_phai()\n\ts := robo.doc_bang().Chu()\n\tdem := 0\n\tma := \"\"\n\ttruoc := ' '\n\tfor _, ch := range s {\n\t\tif ch != ' ' && truoc == ' ' {\n\t\t\tdem++\n\t\t\tma += strings.ToUpper(string(ch))\n\t\t}\n\t\ttruoc = ch\n\t}\n\trobo.di_xuong(dem)\n\trobo.mo_cua(ma)\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

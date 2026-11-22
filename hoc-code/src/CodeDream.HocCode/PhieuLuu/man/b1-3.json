@@ -1,0 +1,176 @@
+{
+  "id": "b1-3",
+  "thuTu": 15,
+  "ten": "Tháp đồng hồ",
+  "khaiNiem": "Đổi giây ra giờ, phút, giây",
+  "moTa": "Tháp đồng hồ bị khoá bởi ba cánh cửa. Bảng ở chân tháp ghi một số giây; cửa thứ nhất mở bằng **số giờ**, cửa thứ hai bằng **số phút**, cửa thứ ba bằng **số giây** còn lại, đúng như khi em viết số giây đó dưới dạng `giờ:phút:giây`.\n\nVí dụ 3725 giây là 1:02:05 nên ba mã là 1, 2, 5. Sai một mã là tháp khoá luôn, nên hãy `print()` ra kiểm tra trước nhé!",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [],
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "#RB.D..#####",
+        "######.#####",
+        "######D#####",
+        "######..D.C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 7384
+      },
+      "maCua": {
+        "1,4": 2,
+        "3,6": 3,
+        "4,8": 4
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "############",
+        "#RB.D..#####",
+        "######.#####",
+        "######D#####",
+        "######..D.C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 45296
+      },
+      "maCua": {
+        "1,4": 12,
+        "3,6": 34,
+        "4,8": 56
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "############",
+        "#RB.D..#####",
+        "######.#####",
+        "######D#####",
+        "######..D.C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 3599
+      },
+      "maCua": {
+        "1,4": 0,
+        "3,6": 59,
+        "4,8": 59
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "############",
+        "#RB.D..#####",
+        "######.#####",
+        "######D#####",
+        "######..D.C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 5000
+      },
+      "maCua": {
+        "1,4": 1,
+        "3,6": 23,
+        "4,8": 20
+      },
+      "buocToiDa": 15
+    }
+  ],
+  "codeMau": "# 1 giờ = 3600 giây, 1 phút = 60 giây.\n# Đọc số giây ở bảng, tính giờ, phút, giây rồi lần lượt mở 3 cửa.\n# print(gio, phut, giay) để xem mã trước khi mở.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Số giờ là số lần 3600 giây nằm trọn trong n. Số giây lẻ ra (không đủ 1 phút) là phần dư khi chia n cho 60. Có bản đồ số giờ bằng 0, khi đó mã cửa cũng là 0.",
+    "Đường đi: bước lên bảng, sang phải 1 ô là sát cửa thứ nhất; qua cửa đi sang phải tới chỗ rẽ, xuống 1 ô là sát cửa thứ hai; qua cửa xuống tiếp rồi sang phải tới sát cửa thứ ba.",
+    "Số phút khó nhất: `n // 60` là tổng số phút, trong đó có những phút đã gom thành giờ. Bỏ phần đó đi bằng `% 60`. Với 7384 giây: 2 giờ, 3 phút, 4 giây."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nrobo.di_phai()\nrobo.mo_cua(n // 3600)\nrobo.di_phai(3)\nrobo.di_xuong()\nrobo.mo_cua(n // 60 % 60)\nrobo.di_xuong(2)\nrobo.di_phai()\nrobo.mo_cua(n % 60)\nrobo.di_phai(3)\n",
+  "sao": {
+    "gon": 11
+  },
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 1 giờ = 3600 giây, 1 phút = 60 giây.\n    // Đọc số giây ở bảng, tính giờ, phút, giây rồi lần lượt mở 3 cửa.\n    // cout << gio << \" \" << phut << \" \" << giay << endl; để xem mã trước khi mở.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Tháp đồng hồ bị khoá bởi ba cánh cửa. Bảng ở chân tháp ghi một số giây; cửa thứ nhất mở bằng **số giờ**, cửa thứ hai bằng **số phút**, cửa thứ ba bằng **số giây** còn lại, đúng như khi em viết số giây đó dưới dạng giờ:phút:giây.\n\nVí dụ 3725 giây là 1:02:05 nên ba mã là 1, 2, 5. Sai một mã là tháp khoá luôn, nên hãy in ra bằng `cout` để kiểm tra trước nhé!",
+      "goiY": [
+        "Số giờ là số lần 3600 giây nằm trọn trong n. Số giây lẻ ra (không đủ 1 phút) là phần dư khi chia n cho 60. Có bản đồ số giờ bằng 0, khi đó mã cửa cũng là 0.",
+        "Đường đi: bước lên bảng, sang phải 1 ô là sát cửa thứ nhất; qua cửa đi sang phải tới chỗ rẽ, xuống 1 ô là sát cửa thứ hai; qua cửa xuống tiếp rồi sang phải tới sát cửa thứ ba.",
+        "Số phút khó nhất: `n / 60` là tổng số phút, trong đó có những phút đã gom thành giờ. Bỏ phần đó đi bằng `% 60`. Với 7384 giây: 2 giờ, 3 phút, 4 giây."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    robo.mo_cua(n / 3600);\n    robo.di_phai(3);\n    robo.di_xuong();\n    robo.mo_cua(n / 60 % 60);\n    robo.di_xuong(2);\n    robo.di_phai();\n    robo.mo_cua(n % 60);\n    robo.di_phai(3);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // 1 giờ = 3600 giây, 1 phút = 60 giây.\n    // Đọc số giây ở bảng, tính giờ, phút, giây rồi lần lượt mở 3 cửa.\n    // printf(\"%d %d %d\\n\", gio, phut, giay); để xem mã trước khi mở.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Tháp đồng hồ bị khoá bởi ba cánh cửa. Bảng ở chân tháp ghi một số giây; cửa thứ nhất mở bằng **số giờ**, cửa thứ hai bằng **số phút**, cửa thứ ba bằng **số giây** còn lại, đúng như khi em viết số giây đó dưới dạng giờ:phút:giây.\n\nVí dụ 3725 giây là 1:02:05 nên ba mã là 1, 2, 5. Sai một mã là tháp khoá luôn, nên hãy in ra bằng `printf` để kiểm tra trước nhé!",
+      "goiY": [
+        "Số giờ là số lần 3600 giây nằm trọn trong n. Số giây lẻ ra (không đủ 1 phút) là phần dư khi chia n cho 60. Có bản đồ số giờ bằng 0, khi đó mã cửa cũng là 0.",
+        "Đường đi: bước lên bảng, sang phải 1 ô là sát cửa thứ nhất; qua cửa đi sang phải tới chỗ rẽ, xuống 1 ô là sát cửa thứ hai; qua cửa xuống tiếp rồi sang phải tới sát cửa thứ ba.",
+        "Số phút khó nhất: `n / 60` là tổng số phút, trong đó có những phút đã gom thành giờ. Bỏ phần đó đi bằng `% 60`. Với 7384 giây: 2 giờ, 3 phút, 4 giây."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_phai();\n    robo.mo_cua(n / 3600);\n    robo.di_phai(3);\n    robo.di_xuong();\n    robo.mo_cua(n / 60 % 60);\n    robo.di_xuong(2);\n    robo.di_phai();\n    robo.mo_cua(n % 60);\n    robo.di_phai(3);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // 1 giờ = 3600 giây, 1 phút = 60 giây.\n        // Đọc số giây ở bảng, tính giờ, phút, giây rồi lần lượt mở 3 cửa.\n        // System.out.println(gio + \" \" + phut + \" \" + giay); để xem mã trước khi mở.\n\n        robo.di_phai();\n    }\n}\n",
+      "moTa": "Tháp đồng hồ bị khoá bởi ba cánh cửa. Bảng ở chân tháp ghi một số giây; cửa thứ nhất mở bằng **số giờ**, cửa thứ hai bằng **số phút**, cửa thứ ba bằng **số giây** còn lại, đúng như khi em viết số giây đó dưới dạng giờ:phút:giây.\n\nVí dụ 3725 giây là 1:02:05 nên ba mã là 1, 2, 5. Sai một mã là tháp khoá luôn, nên hãy in ra bằng `System.out.println` để kiểm tra trước nhé!",
+      "goiY": [
+        "Số giờ là số lần 3600 giây nằm trọn trong n. Số giây lẻ ra (không đủ 1 phút) là phần dư khi chia n cho 60. Có bản đồ số giờ bằng 0, khi đó mã cửa cũng là 0.",
+        "Đường đi: bước lên bảng, sang phải 1 ô là sát cửa thứ nhất; qua cửa đi sang phải tới chỗ rẽ, xuống 1 ô là sát cửa thứ hai; qua cửa xuống tiếp rồi sang phải tới sát cửa thứ ba.",
+        "Số phút khó nhất: `n / 60` là tổng số phút, trong đó có những phút đã gom thành giờ. Bỏ phần đó đi bằng `% 60`. Với 7384 giây: 2 giờ, 3 phút, 4 giây."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        robo.di_phai();\n        robo.mo_cua(n / 3600);\n        robo.di_phai(3);\n        robo.di_xuong();\n        robo.mo_cua(n / 60 % 60);\n        robo.di_xuong(2);\n        robo.di_phai();\n        robo.mo_cua(n % 60);\n        robo.di_phai(3);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// 1 giờ = 3600 giây, 1 phút = 60 giây.\n// Đọc số giây ở bảng, tính giờ, phút, giây rồi lần lượt mở 3 cửa.\n// console.log(gio, phut, giay); để xem mã trước khi mở.\n\nrobo.di_phai();\n",
+      "moTa": "Tháp đồng hồ bị khoá bởi ba cánh cửa. Bảng ở chân tháp ghi một số giây; cửa thứ nhất mở bằng **số giờ**, cửa thứ hai bằng **số phút**, cửa thứ ba bằng **số giây** còn lại, đúng như khi em viết số giây đó dưới dạng `giờ:phút:giây`.\n\nVí dụ 3725 giây là 1:02:05 nên ba mã là 1, 2, 5. Sai một mã là tháp khoá luôn, nên hãy `console.log()` ra kiểm tra trước nhé!",
+      "goiY": [
+        "Số giờ là số lần 3600 giây nằm trọn trong n. Số giây lẻ ra (không đủ 1 phút) là phần dư khi chia n cho 60. Có bản đồ số giờ bằng 0, khi đó mã cửa cũng là 0.",
+        "Đường đi: bước lên bảng, sang phải 1 ô là sát cửa thứ nhất; qua cửa đi sang phải tới chỗ rẽ, xuống 1 ô là sát cửa thứ hai; qua cửa xuống tiếp rồi sang phải tới sát cửa thứ ba.",
+        "Số phút khó nhất: `Math.floor(n / 60)` là tổng số phút, trong đó có những phút đã gom thành giờ. Bỏ phần đó đi bằng `% 60`. Với 7384 giây: 2 giờ, 3 phút, 4 giây."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nrobo.di_phai();\nrobo.mo_cua(Math.floor(n / 3600));\nrobo.di_phai(3);\nrobo.di_xuong();\nrobo.mo_cua(Math.floor(n / 60) % 60);\nrobo.di_xuong(2);\nrobo.di_phai();\nrobo.mo_cua(n % 60);\nrobo.di_phai(3);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// 1 giờ = 3600 giây, 1 phút = 60 giây.\n// Đọc số giây ở bảng, tính giờ, phút, giây rồi lần lượt mở 3 cửa.\n// Console.WriteLine(gio + \" \" + phut + \" \" + giay); để xem mã trước khi mở.\n\nrobo.di_phai();\n",
+      "moTa": "Tháp đồng hồ bị khoá bởi ba cánh cửa. Bảng ở chân tháp ghi một số giây; cửa thứ nhất mở bằng **số giờ**, cửa thứ hai bằng **số phút**, cửa thứ ba bằng **số giây** còn lại, đúng như khi em viết số giây đó dưới dạng giờ:phút:giây.\n\nVí dụ 3725 giây là 1:02:05 nên ba mã là 1, 2, 5. Sai một mã là tháp khoá luôn, nên hãy in ra bằng `Console.WriteLine()` để kiểm tra trước nhé!",
+      "goiY": [
+        "Số giờ là số lần 3600 giây nằm trọn trong n. Số giây lẻ ra (không đủ 1 phút) là phần dư khi chia n cho 60. Có bản đồ số giờ bằng 0, khi đó mã cửa cũng là 0.",
+        "Đường đi: bước lên bảng, sang phải 1 ô là sát cửa thứ nhất; qua cửa đi sang phải tới chỗ rẽ, xuống 1 ô là sát cửa thứ hai; qua cửa xuống tiếp rồi sang phải tới sát cửa thứ ba.",
+        "Số phút khó nhất: `n / 60` là tổng số phút, trong đó có những phút đã gom thành giờ. Bỏ phần đó đi bằng `% 60`. Với 7384 giây: 2 giờ, 3 phút, 4 giây."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nrobo.di_phai();\nrobo.mo_cua(n / 3600);\nrobo.di_phai(3);\nrobo.di_xuong();\nrobo.mo_cua(n / 60 % 60);\nrobo.di_xuong(2);\nrobo.di_phai();\nrobo.mo_cua(n % 60);\nrobo.di_phai(3);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// 1 giờ = 3600 giây, 1 phút = 60 giây.\n\t// Đọc số giây ở bảng, tính giờ, phút, giây rồi lần lượt mở 3 cửa.\n\t// fmt.Println(gio, phut, giay) để xem mã trước khi mở (nhớ import \"fmt\").\n\n\trobo.di_phai()\n}\n",
+      "moTa": "Tháp đồng hồ bị khoá bởi ba cánh cửa. Bảng ở chân tháp ghi một số giây; cửa thứ nhất mở bằng **số giờ**, cửa thứ hai bằng **số phút**, cửa thứ ba bằng **số giây** còn lại, đúng như khi em viết số giây đó dưới dạng `giờ:phút:giây`.\n\nVí dụ 3725 giây là 1:02:05 nên ba mã là 1, 2, 5. Sai một mã là tháp khoá luôn, nên hãy `fmt.Println()` ra kiểm tra trước nhé!",
+      "goiY": [
+        "Số giờ là số lần 3600 giây nằm trọn trong n. Số giây lẻ ra (không đủ 1 phút) là phần dư khi chia n cho 60. Có bản đồ số giờ bằng 0, khi đó mã cửa cũng là 0.",
+        "Đường đi: bước lên bảng, sang phải 1 ô là sát cửa thứ nhất; qua cửa đi sang phải tới chỗ rẽ, xuống 1 ô là sát cửa thứ hai; qua cửa xuống tiếp rồi sang phải tới sát cửa thứ ba.",
+        "Số phút khó nhất: `n / 60` là tổng số phút, trong đó có những phút đã gom thành giờ. Bỏ phần đó đi bằng `% 60`. Với 7384 giây: 2 giờ, 3 phút, 4 giây."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\trobo.di_phai()\n\trobo.mo_cua(n / 3600)\n\trobo.di_phai(3)\n\trobo.di_xuong()\n\trobo.mo_cua(n / 60 % 60)\n\trobo.di_xuong(2)\n\trobo.di_phai()\n\trobo.mo_cua(n % 60)\n\trobo.di_phai(3)\n}\n"
+    }
+  }
+}

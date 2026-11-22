@@ -1,0 +1,162 @@
+{
+  "id": "b5-1",
+  "thuTu": 27,
+  "ten": "Cửa bảng chữ cái",
+  "khaiNiem": "ord() và chr()",
+  "moTa": "Cửa vào thư viện chữ cái có hai bảng, mỗi bảng một chữ cái in thường. Mã cửa là **mọi chữ cái từ chữ ở bảng thứ nhất tới chữ ở bảng thứ hai**, viết liền nhau, không dấu cách: bảng ghi `\"c\"` và `\"g\"` thì mã là `\"cdefg\"`.\n\nNhớ lại bài In bảng chữ cái: `ord(\"c\")` cho số hiệu ASCII của chữ, `chr(99)` đổi số hiệu về chữ, chuỗi cộng nhau bằng `+`. Qua cửa, hành lang dài ngắn tuỳ bản đồ, đi tới cờ là xong!",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 10
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#RBBD...C#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": "c",
+        "1,3": "g"
+      },
+      "maCua": "cdefg",
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "############",
+        "#RBBD.....C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": "m",
+        "1,3": "t"
+      },
+      "maCua": "mnopqrst",
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "########",
+        "#RBBD.C#",
+        "########"
+      ],
+      "bang": {
+        "1,2": "a",
+        "1,3": "d"
+      },
+      "maCua": "abcd",
+      "buocToiDa": 6
+    },
+    {
+      "o": [
+        "##############",
+        "#RBBD.......C#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": "p",
+        "1,3": "z"
+      },
+      "maCua": "pqrstuvwxyz",
+      "buocToiDa": 12
+    }
+  ],
+  "codeMau": "# Hai bảng đứng cạnh nhau, cửa ngay sau bảng thứ hai.\n# Đi từ số ord(chữ đầu) tới ord(chữ cuối), mỗi số đổi về chữ bằng chr() rồi ghép vào chuỗi.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Đọc hai bảng vào hai biến, ví dụ `a` và `b`. Mã cửa là một chuỗi, bắt đầu từ chuỗi rỗng `ma = \"\"`.",
+    "`for i in range(ord(a), ord(b) + 1):` chạy qua số hiệu của từng chữ; mỗi vòng ghép `chr(i)` vào `ma`. Đừng quên `+ 1`, không thì thiếu chữ cuối.",
+    "Mở cửa bằng `robo.mo_cua(ma)` khi đứng ở bảng thứ hai. Hành lang sau cửa mỗi bản đồ dài khác nhau: dùng `while not robo.den_dich():`."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\nrobo.di_phai()\nb = robo.doc_bang()\nma = \"\"\nfor i in range(ord(a), ord(b) + 1):\n    ma += chr(i)\nrobo.mo_cua(ma)\nwhile not robo.den_dich():\n    robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Hai bảng đứng cạnh nhau, cửa ngay sau bảng thứ hai.\n    // Đi từ chữ đầu tới chữ cuối (char cũng là số: c++ là sang chữ kế tiếp), ghép từng chữ vào chuỗi.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Cửa vào thư viện chữ cái có hai bảng, mỗi bảng một chữ cái in thường. Mã cửa là **mọi chữ cái từ chữ ở bảng thứ nhất tới chữ ở bảng thứ hai**, viết liền nhau, không dấu cách: bảng ghi `\"c\"` và `\"g\"` thì mã là `\"cdefg\"`.\n\nNhớ lại bài In bảng chữ cái: trong C++ mỗi `char` là một số hiệu ASCII, nên `c++` cho chữ kế tiếp và so sánh `c <= b` được; chuỗi `string` ghép thêm chữ bằng `+=`. Qua cửa, hành lang dài ngắn tuỳ bản đồ, đi tới cờ là xong!",
+      "goiY": [
+        "Đọc hai bảng vào hai biến kiểu `char`, ví dụ `a` và `b`. Mã cửa là một chuỗi, bắt đầu từ chuỗi rỗng `string ma = \"\";`.",
+        "`for (char c = a; c <= b; c++)` chạy qua từng chữ từ `a` tới `b`; mỗi vòng ghép `c` vào `ma` bằng `+=`. Đừng quên dấu `<=`, không thì thiếu chữ cuối.",
+        "Mở cửa bằng `robo.mo_cua(ma);` khi đứng ở bảng thứ hai. Hành lang sau cửa mỗi bản đồ dài khác nhau: dùng `while (!robo.den_dich())`."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    char a = robo.doc_bang();\n    robo.di_phai();\n    char b = robo.doc_bang();\n    string ma = \"\";\n    for (char c = a; c <= b; c++) {\n        ma += c;\n    }\n    robo.mo_cua(ma);\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Hai bảng đứng cạnh nhau, cửa ngay sau bảng thứ hai.\n    // Đi từ chữ đầu tới chữ cuối (char cũng là số: 'c' + 1 là 'd'), cất từng chữ vào mảng chữ.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Cửa vào thư viện chữ cái có hai bảng, mỗi bảng một chữ cái in thường. Mã cửa là **mọi chữ cái từ chữ ở bảng thứ nhất tới chữ ở bảng thứ hai**, viết liền nhau, không dấu cách: bảng ghi `\"c\"` và `\"g\"` thì mã là `\"cdefg\"`.\n\nNhớ lại bài In bảng chữ cái: trong C mỗi `char` là một số hiệu ASCII, nên `'c' + 1` là `'d'` và so sánh `c <= 'g'` được; chuỗi là mảng `char`, cất từng chữ vào một ô của mảng. Qua cửa, hành lang dài ngắn tuỳ bản đồ, đi tới cờ là xong!",
+      "goiY": [
+        "Bảng ghi chữ: đọc bằng `char *a = robo.doc_chu();`, chữ cái nằm ở `a[0]`. Mã cửa là một chuỗi, bắt đầu từ mảng chữ rỗng `char ma[30] = \"\";`.",
+        "Chữ thứ `i` của mã là `a[0] + i` (vì `char` cũng là số). Lặp `i` từ 0 tới `b[0] - a[0]`, mỗi vòng cất chữ đó vào `ma[i]`. Đừng quên dấu `<=`, không thì thiếu chữ cuối.",
+        "Mở cửa bằng `robo.mo_cua(ma);` khi đứng ở bảng thứ hai. Hành lang sau cửa mỗi bản đồ dài khác nhau: dùng `while (!robo.den_dich())`."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    char *a = robo.doc_chu();\n    robo.di_phai();\n    char *b = robo.doc_chu();\n    char ma[30] = \"\";\n    for (int i = 0; i <= b[0] - a[0]; i++) {\n        ma[i] = a[0] + i;\n    }\n    robo.mo_cua(ma);\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Hai bảng đứng cạnh nhau, cửa ngay sau bảng thứ hai.\n        // Đi từ chữ đầu tới chữ cuối (char cũng là số: c++ là sang chữ kế tiếp), ghép từng chữ vào chuỗi.\n\n        robo.di_phai();\n    }\n}\n",
+      "moTa": "Cửa vào thư viện chữ cái có hai bảng, mỗi bảng một chữ cái in thường. Mã cửa là **mọi chữ cái từ chữ ở bảng thứ nhất tới chữ ở bảng thứ hai**, viết liền nhau, không dấu cách: bảng ghi `\"c\"` và `\"g\"` thì mã là `\"cdefg\"`.\n\nNhớ lại bài In bảng chữ cái: trong Java mỗi `char` là một số hiệu ASCII, nên `c++` cho chữ kế tiếp và so sánh `c <= 'g'` được; chuỗi `String` ghép thêm chữ bằng `+=`. Qua cửa, hành lang dài ngắn tuỳ bản đồ, đi tới cờ là xong!",
+      "goiY": [
+        "Đọc hai bảng vào hai biến `String`, ví dụ `a` và `b`; chữ cái là `a.charAt(0)`. Mã cửa là một chuỗi, bắt đầu từ chuỗi rỗng `String ma = \"\";`.",
+        "`for (char c = a.charAt(0); c <= b.charAt(0); c++)` chạy qua từng chữ từ chữ đầu tới chữ cuối; mỗi vòng ghép `c` vào `ma` bằng `+=`. Đừng quên dấu `<=`, không thì thiếu chữ cuối.",
+        "Mở cửa bằng `robo.mo_cua(ma);` khi đứng ở bảng thứ hai. Hành lang sau cửa mỗi bản đồ dài khác nhau: dùng `while (!robo.den_dich())`."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        String a = robo.doc_bang();\n        robo.di_phai();\n        String b = robo.doc_bang();\n        String ma = \"\";\n        for (char c = a.charAt(0); c <= b.charAt(0); c++) {\n            ma += c;\n        }\n        robo.mo_cua(ma);\n        while (!robo.den_dich()) {\n            robo.di_phai();\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Hai bảng đứng cạnh nhau, cửa ngay sau bảng thứ hai.\n// Đi từ số a.charCodeAt(0) tới b.charCodeAt(0), mỗi số đổi về chữ bằng String.fromCharCode() rồi ghép vào chuỗi.\n\nrobo.di_phai();\n",
+      "moTa": "Cửa vào thư viện chữ cái có hai bảng, mỗi bảng một chữ cái in thường. Mã cửa là **mọi chữ cái từ chữ ở bảng thứ nhất tới chữ ở bảng thứ hai**, viết liền nhau, không dấu cách: bảng ghi `\"c\"` và `\"g\"` thì mã là `\"cdefg\"`.\n\nNhớ lại bài In bảng chữ cái: `\"c\".charCodeAt(0)` cho số hiệu ASCII của chữ, `String.fromCharCode(99)` đổi số hiệu về chữ, chuỗi cộng nhau bằng `+`. Qua cửa, hành lang dài ngắn tuỳ bản đồ, đi tới cờ là xong!",
+      "goiY": [
+        "Đọc hai bảng vào hai biến, ví dụ `a` và `b`. Mã cửa là một chuỗi, bắt đầu từ chuỗi rỗng `let ma = \"\";`.",
+        "`for (let i = a.charCodeAt(0); i <= b.charCodeAt(0); i++)` chạy qua số hiệu của từng chữ; mỗi vòng ghép `String.fromCharCode(i)` vào `ma`. Nhớ dùng `<=`, không thì thiếu chữ cuối.",
+        "Mở cửa bằng `robo.mo_cua(ma);` khi đứng ở bảng thứ hai. Hành lang sau cửa mỗi bản đồ dài khác nhau: dùng `while (!robo.den_dich())`."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nrobo.di_phai();\nlet b = robo.doc_bang();\nlet ma = \"\";\nfor (let i = a.charCodeAt(0); i <= b.charCodeAt(0); i++) {\n  ma += String.fromCharCode(i);\n}\nrobo.mo_cua(ma);\nwhile (!robo.den_dich()) {\n  robo.di_phai();\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Hai bảng đứng cạnh nhau, cửa ngay sau bảng thứ hai.\n// Đi từ chữ đầu tới chữ cuối (char cũng là số: c++ là sang chữ kế tiếp), ghép từng chữ vào chuỗi.\n\nrobo.di_phai();\n",
+      "moTa": "Cửa vào thư viện chữ cái có hai bảng, mỗi bảng một chữ cái in thường. Mã cửa là **mọi chữ cái từ chữ ở bảng thứ nhất tới chữ ở bảng thứ hai**, viết liền nhau, không dấu cách: bảng ghi `\"c\"` và `\"g\"` thì mã là `\"cdefg\"`.\n\nNhớ lại bài In bảng chữ cái: trong C# mỗi `char` có một số hiệu ASCII (`(int)'c'` là 99, `(char)99` là `'c'`), nên `c++` cho chữ kế tiếp và so sánh `c <= b` được; chuỗi `string` ghép thêm chữ bằng `+=`. Qua cửa, hành lang dài ngắn tuỳ bản đồ, đi tới cờ là xong!",
+      "goiY": [
+        "Đọc hai bảng vào hai biến kiểu `char`, ví dụ `a` và `b`. Mã cửa là một chuỗi, bắt đầu từ chuỗi rỗng `string ma = \"\";`.",
+        "`for (char c = a; c <= b; c++)` chạy qua từng chữ từ `a` tới `b`; mỗi vòng ghép `c` vào `ma` bằng `+=`. Đừng quên dấu `<=`, không thì thiếu chữ cuối.",
+        "Mở cửa bằng `robo.mo_cua(ma);` khi đứng ở bảng thứ hai. Hành lang sau cửa mỗi bản đồ dài khác nhau: dùng `while (!robo.den_dich())`."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nchar a = robo.doc_bang();\nrobo.di_phai();\nchar b = robo.doc_bang();\nstring ma = \"\";\nfor (char c = a; c <= b; c++)\n{\n    ma += c;\n}\nrobo.mo_cua(ma);\nwhile (!robo.den_dich())\n{\n    robo.di_phai();\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Hai bảng đứng cạnh nhau, cửa ngay sau bảng thứ hai.\n\t// Đi từ số hiệu ASCII của chữ đầu tới chữ cuối, mỗi số đổi về chữ bằng string(...) rồi ghép vào chuỗi.\n\n\trobo.di_phai()\n}\n",
+      "moTa": "Cửa vào thư viện chữ cái có hai bảng, mỗi bảng một chữ cái in thường. Mã cửa là **mọi chữ cái từ chữ ở bảng thứ nhất tới chữ ở bảng thứ hai**, viết liền nhau, không dấu cách: bảng ghi `\"c\"` và `\"g\"` thì mã là `\"cdefg\"`.\n\nNhớ lại bài In bảng chữ cái: trong Go, `a[0]` cho số hiệu ASCII của chữ đầu tiên trong chuỗi `a` (`\"c\"[0]` là 99), `string(c)` đổi số hiệu `c` (kiểu `byte`) về chữ, chuỗi cộng nhau bằng `+`. Qua cửa, hành lang dài ngắn tuỳ bản đồ, đi tới cờ là xong!",
+      "goiY": [
+        "Đọc hai bảng vào hai biến chuỗi, ví dụ `a := robo.doc_bang().Chu()`. Mã cửa là một chuỗi, bắt đầu từ chuỗi rỗng `ma := \"\"`.",
+        "`a[0]` là số hiệu ASCII của chữ đầu tiên trong chuỗi `a` (kiểu `byte`). `for c := a[0]; c <= b[0]; c++ {` chạy qua số hiệu của từng chữ; mỗi vòng ghép `string(c)` vào `ma`. Nhớ dùng `<=`, không thì thiếu chữ cuối.",
+        "Mở cửa bằng `robo.mo_cua(ma)` khi đứng ở bảng thứ hai. Hành lang sau cửa mỗi bản đồ dài khác nhau: dùng `for !robo.den_dich() {`."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().Chu()\n\trobo.di_phai()\n\tb := robo.doc_bang().Chu()\n\tma := \"\"\n\tfor c := a[0]; c <= b[0]; c++ {\n\t\tma += string(c)\n\t}\n\trobo.mo_cua(ma)\n\tfor !robo.den_dich() {\n\t\trobo.di_phai()\n\t}\n}\n"
+    }
+  }
+}

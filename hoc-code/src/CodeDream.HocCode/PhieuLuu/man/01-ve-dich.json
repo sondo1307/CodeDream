@@ -1,0 +1,100 @@
+{
+  "id": "ve-dich",
+  "thuTu": 1,
+  "ten": "Về đích",
+  "khaiNiem": "Lệnh tuần tự",
+  "moTa": "Robo vừa tỉnh dậy trong một hang đá tối. Lá cờ ở cuối hang là lối ra. Em viết lệnh đưa Robo tới cờ nhé!\n\nMỗi lệnh là một dòng, Python chạy lần lượt từ trên xuống dưới.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 3
+  },
+  "banDo": [
+    {
+      "o": [
+        "#########",
+        "#R...####",
+        "####.####",
+        "####...C#",
+        "#########"
+      ],
+      "buocToiDa": 8
+    }
+  ],
+  "codeMau": "# Đưa Robo tới lá cờ.\n# Mỗi lệnh đi 1 ô. Bấm ▶ Chạy để xem Robo đi.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Đếm số ô: Robo cần đi sang phải 3 ô, xuống 2 ô, rồi sang phải 3 ô nữa.",
+    "Thêm số vào trong ngoặc để đi nhiều ô một lần, ví dụ `robo.di_xuong(2)` đi xuống 2 ô. Như vậy cả bài chỉ cần 3 dòng (sao Gọn)."
+  ],
+  "loiGiaiMau": "robo.di_phai(3)\nrobo.di_xuong(2)\nrobo.di_phai(3)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Đưa Robo tới lá cờ.\n    // Mỗi lệnh đi 1 ô. Bấm ▶ Chạy để xem Robo đi.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Robo vừa tỉnh dậy trong một hang đá tối. Lá cờ ở cuối hang là lối ra. Em viết lệnh đưa Robo tới cờ nhé!\n\nMỗi lệnh viết trên một dòng và kết thúc bằng dấu chấm phẩy `;`. Máy chạy lần lượt từ trên xuống dưới.",
+      "goiY": [
+        "Đếm số ô: Robo cần đi sang phải 3 ô, xuống 2 ô, rồi sang phải 3 ô nữa.",
+        "Thêm số vào trong ngoặc để đi nhiều ô một lần, ví dụ `robo.di_xuong(2);` đi xuống 2 ô. Như vậy cả bài chỉ cần 3 lệnh (sao Gọn)."
+      ],
+      "gon": 3,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai(3);\n    robo.di_xuong(2);\n    robo.di_phai(3);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đưa Robo tới lá cờ.\n    // Mỗi lệnh đi 1 ô. Bấm ▶ Chạy để xem Robo đi.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Robo vừa tỉnh dậy trong một hang đá tối. Lá cờ ở cuối hang là lối ra. Em viết lệnh đưa Robo tới cờ nhé!\n\nMỗi lệnh viết trên một dòng và kết thúc bằng dấu chấm phẩy `;`. Máy chạy lần lượt từ trên xuống dưới.",
+      "goiY": [
+        "Đếm số ô: Robo cần đi sang phải 3 ô, xuống 2 ô, rồi sang phải 3 ô nữa.",
+        "Thêm số vào trong ngoặc để đi nhiều ô một lần, ví dụ `robo.di_xuong(2);` đi xuống 2 ô. Như vậy cả bài chỉ cần 3 lệnh (sao Gọn)."
+      ],
+      "gon": 3,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai(3);\n    robo.di_xuong(2);\n    robo.di_phai(3);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đưa Robo tới lá cờ.\n        // Mỗi lệnh đi 1 ô. Bấm ▶ Chạy để xem Robo đi.\n\n        robo.di_phai();\n    }\n}\n",
+      "moTa": "Robo vừa tỉnh dậy trong một hang đá tối. Lá cờ ở cuối hang là lối ra. Em viết lệnh đưa Robo tới cờ nhé!\n\nMỗi lệnh viết trên một dòng và kết thúc bằng dấu chấm phẩy `;`. Máy chạy lần lượt từ trên xuống dưới.",
+      "goiY": [
+        "Đếm số ô: Robo cần đi sang phải 3 ô, xuống 2 ô, rồi sang phải 3 ô nữa.",
+        "Thêm số vào trong ngoặc để đi nhiều ô một lần, ví dụ `robo.di_xuong(2);` đi xuống 2 ô. Như vậy cả bài chỉ cần 3 lệnh (sao Gọn)."
+      ],
+      "gon": 3,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai(3);\n        robo.di_xuong(2);\n        robo.di_phai(3);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đưa Robo tới lá cờ.\n// Mỗi lệnh đi 1 ô. Bấm ▶ Chạy để xem Robo đi.\n\nrobo.di_phai();\n",
+      "moTa": "Robo vừa tỉnh dậy trong một hang đá tối. Lá cờ ở cuối hang là lối ra. Em viết lệnh đưa Robo tới cờ nhé!\n\nMỗi lệnh là một dòng, kết thúc bằng dấu `;`. Máy chạy lần lượt từ trên xuống dưới.",
+      "goiY": [
+        "Đếm số ô: Robo cần đi sang phải 3 ô, xuống 2 ô, rồi sang phải 3 ô nữa.",
+        "Thêm số vào trong ngoặc để đi nhiều ô một lần, ví dụ `robo.di_xuong(2);` đi xuống 2 ô. Như vậy cả bài chỉ cần 3 dòng (sao Gọn)."
+      ],
+      "gon": 3,
+      "loiGiaiMau": "robo.di_phai(3);\nrobo.di_xuong(2);\nrobo.di_phai(3);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đưa Robo tới lá cờ.\n// Mỗi lệnh đi 1 ô. Bấm ▶ Chạy để xem Robo đi.\n\nrobo.di_phai();\n",
+      "moTa": "Robo vừa tỉnh dậy trong một hang đá tối. Lá cờ ở cuối hang là lối ra. Em viết lệnh đưa Robo tới cờ nhé!\n\nMỗi lệnh viết trên một dòng và kết thúc bằng dấu chấm phẩy `;`. Máy chạy lần lượt từ trên xuống dưới.",
+      "goiY": [
+        "Đếm số ô: Robo cần đi sang phải 3 ô, xuống 2 ô, rồi sang phải 3 ô nữa.",
+        "Thêm số vào trong ngoặc để đi nhiều ô một lần, ví dụ `robo.di_xuong(2);` đi xuống 2 ô. Như vậy cả bài chỉ cần 3 lệnh (sao Gọn)."
+      ],
+      "gon": 3,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai(3);\nrobo.di_xuong(2);\nrobo.di_phai(3);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đưa Robo tới lá cờ.\n\t// Mỗi lệnh đi 1 ô. Bấm ▶ Chạy để xem Robo đi.\n\n\trobo.di_phai()\n}\n",
+      "moTa": "Robo vừa tỉnh dậy trong một hang đá tối. Lá cờ ở cuối hang là lối ra. Em viết lệnh đưa Robo tới cờ nhé!\n\nMỗi lệnh viết trên một dòng, không cần dấu chấm phẩy. Các lệnh nằm giữa hai ngoặc nhọn `{ }` của `func main()`, máy chạy lần lượt từ trên xuống dưới.",
+      "goiY": [
+        "Đếm số ô: Robo cần đi sang phải 3 ô, xuống 2 ô, rồi sang phải 3 ô nữa.",
+        "Thêm số vào trong ngoặc để đi nhiều ô một lần, ví dụ `robo.di_xuong(2)` đi xuống 2 ô. Như vậy cả bài chỉ cần 3 lệnh (sao Gọn)."
+      ],
+      "gon": 3,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai(3)\n\trobo.di_xuong(2)\n\trobo.di_phai(3)\n}\n"
+    }
+  }
+}

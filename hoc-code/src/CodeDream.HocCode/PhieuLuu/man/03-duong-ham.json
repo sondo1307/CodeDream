@@ -1,0 +1,121 @@
+{
+  "id": "duong-ham",
+  "thuTu": 22,
+  "ten": "Đường hầm dài ngắn",
+  "khaiNiem": "Vòng lặp while",
+  "moTa": "Đường hầm dẫn ra cửa hang, nhưng mỗi lần đi nó lại dài ngắn khác nhau! Bấm **Nộp** thì code chạy trên 3 đường hầm.\n\nKhông đếm trước được số bước thì dùng `while`: lặp lại cho tới khi điều kiện không còn đúng. Kính dò đường cho Robo hỏi `robo.den_dich()` (đã đứng trên cờ chưa?).",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 2
+  },
+  "banDo": [
+    {
+      "o": [
+        "#########",
+        "#R.....C#",
+        "#########"
+      ],
+      "buocToiDa": 6
+    },
+    {
+      "o": [
+        "######",
+        "#R..C#",
+        "######"
+      ],
+      "buocToiDa": 3
+    },
+    {
+      "o": [
+        "##############",
+        "#R..........C#",
+        "##############"
+      ],
+      "buocToiDa": 11
+    }
+  ],
+  "codeMau": "# Đường hầm mỗi bản đồ dài một khác.\n# Thử bấm ▶ Chạy, rồi bấm ☁ Nộp xem sao!\n\nrobo.di_phai(6)\n",
+  "goiY": [
+    "`robo.di_phai(6)` qua được bản đồ mẫu, nhưng đường hầm khác dài 3 ô hoặc 11 ô. Em cần lặp cho tới khi tới cờ, không đếm trước.",
+    "`while not robo.den_dich():` lặp các dòng lùi vào bên dưới cho tới khi Robo đứng trên cờ."
+  ],
+  "loiGiaiMau": "while not robo.den_dich():\n    robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Đường hầm mỗi bản đồ dài một khác.\n    // Thử bấm ▶ Chạy, rồi bấm ☁ Nộp xem sao!\n\n    robo.di_phai(6);\n    return 0;\n}\n",
+      "goiY": [
+        "`robo.di_phai(6);` qua được bản đồ mẫu, nhưng đường hầm khác dài 3 ô hoặc 11 ô. Em cần lặp cho tới khi tới cờ, không đếm trước.",
+        "`while (!robo.den_dich()) { ... }` lặp các lệnh trong ngoặc nhọn cho tới khi Robo đứng trên cờ. Dấu `!` nghĩa là \"không\"."
+      ],
+      "gon": 2,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đường hầm mỗi bản đồ dài một khác.\n    // Thử bấm ▶ Chạy, rồi bấm ☁ Nộp xem sao!\n\n    robo.di_phai(6);\n    return 0;\n}\n",
+      "goiY": [
+        "`robo.di_phai(6);` qua được bản đồ mẫu, nhưng đường hầm khác dài 3 ô hoặc 11 ô. Em cần lặp cho tới khi tới cờ, không đếm trước.",
+        "`while (!robo.den_dich()) { ... }` lặp các lệnh trong ngoặc nhọn cho tới khi Robo đứng trên cờ. Dấu `!` nghĩa là \"không\"."
+      ],
+      "gon": 2,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đường hầm mỗi bản đồ dài một khác.\n        // Thử bấm ▶ Chạy, rồi bấm ☁ Nộp xem sao!\n\n        robo.di_phai(6);\n    }\n}\n",
+      "goiY": [
+        "`robo.di_phai(6);` qua được bản đồ mẫu, nhưng đường hầm khác dài 3 ô hoặc 11 ô. Em cần lặp cho tới khi tới cờ, không đếm trước.",
+        "`while (!robo.den_dich()) { ... }` lặp các lệnh trong ngoặc nhọn cho tới khi Robo đứng trên cờ. Dấu `!` nghĩa là \"không\"."
+      ],
+      "gon": 2,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        while (!robo.den_dich()) {\n            robo.di_phai();\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đường hầm mỗi bản đồ dài một khác.\n// Thử bấm ▶ Chạy, rồi bấm ☁ Nộp xem sao!\n\nrobo.di_phai(6);\n",
+      "goiY": [
+        "`robo.di_phai(6);` qua được bản đồ mẫu, nhưng đường hầm khác dài 3 ô hoặc 11 ô. Em cần lặp cho tới khi tới cờ, không đếm trước.",
+        "`while (!robo.den_dich()) { ... }` lặp các lệnh trong ngoặc nhọn cho tới khi Robo đứng trên cờ. Dấu `!` nghĩa là \"không\"."
+      ],
+      "gon": 2,
+      "loiGiaiMau": "while (!robo.den_dich()) {\n  robo.di_phai();\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đường hầm mỗi bản đồ dài một khác.\n// Thử bấm ▶ Chạy, rồi bấm ☁ Nộp xem sao!\n\nrobo.di_phai(6);\n",
+      "goiY": [
+        "`robo.di_phai(6);` qua được bản đồ mẫu, nhưng đường hầm khác dài 3 ô hoặc 11 ô. Em cần lặp cho tới khi tới cờ, không đếm trước.",
+        "`while (!robo.den_dich()) { ... }` lặp các lệnh trong ngoặc nhọn cho tới khi Robo đứng trên cờ. Dấu `!` nghĩa là \"không\"."
+      ],
+      "gon": 2,
+      "loiGiaiMau": "var robo = new Robo();\n\nwhile (!robo.den_dich())\n{\n    robo.di_phai();\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đường hầm mỗi bản đồ dài một khác.\n\t// Thử bấm ▶ Chạy, rồi bấm ☁ Nộp xem sao!\n\n\trobo.di_phai(6)\n}\n",
+      "moTa": "Đường hầm dẫn ra cửa hang, nhưng mỗi lần đi nó lại dài ngắn khác nhau! Bấm **Nộp** thì code chạy trên 3 đường hầm.\n\nKhông đếm trước được số bước thì dùng vòng lặp có điều kiện: lặp lại cho tới khi điều kiện không còn đúng. Go không có `while`, vòng này cũng viết bằng `for`: `for điều_kiện { ... }`. Kính dò đường cho Robo hỏi `robo.den_dich()` (đã đứng trên cờ chưa?).",
+      "goiY": [
+        "`robo.di_phai(6)` qua được bản đồ mẫu, nhưng đường hầm khác dài 3 ô hoặc 11 ô. Em cần lặp cho tới khi tới cờ, không đếm trước.",
+        "Go không có `while`: viết `for !robo.den_dich() {` là lặp các lệnh trong ngoặc nhọn cho tới khi Robo đứng trên cờ. Dấu `!` nghĩa là \"không\"."
+      ],
+      "gon": 2,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\tfor !robo.den_dich() {\n\t\trobo.di_phai()\n\t}\n}\n"
+    }
+  }
+}

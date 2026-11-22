@@ -1,0 +1,304 @@
+{
+  "id": "bay-doi-cho",
+  "thuTu": 24,
+  "ten": "Hang quái tuần tra",
+  "khaiNiem": "if / else",
+  "moTa": "Hành lang dẫn tới cờ đi ngang qua nhiều **hang quái**. Mỗi hang là một đường hầm cụt, trong đó một con quái đi lên đi xuống không nghỉ: mỗi bước của Robo (đi 1 ô, chờ...) thì quái cũng đi 1 ô, đụng tường thì quay đầu. Quái chạm Robo là thua! Ngay sau mỗi cửa hang lại có một **hố bẫy**, nên phải đứng ở cửa hang mà nhảy qua bằng `robo.nhay(\"phai\")`.\n\nRobo vừa nhận **Đồng hồ cát**: `robo.doi()` đứng yên chờ 1 bước. **Kính dò đường** có thêm `robo.co_quai(\"phai\")`: đúng khi quái đứng ngay ô bên phải.\n\nBí quyết: khi quái vừa thò ra **cửa hang ngay trước mặt**, bước sau nó chắc chắn quay vào trong hang. Lúc đó chờ 1 bước, bước vào cửa hang rồi nhảy qua hố là an toàn. Còn không thấy quái ở cửa hang thì cứ đứng chờ. Mỗi bản đồ số hang, độ sâu và chỗ quái một khác: dùng vòng lặp tới cờ và `if / else` để chọn chờ hay chạy.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "doi",
+    "co_quai"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 6
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "########.###",
+        "##.#####.###",
+        "##.#####.###",
+        "#R.^..^..^C#",
+        "#####.######",
+        "#####.######",
+        "#####.######",
+        "############"
+      ],
+      "quai": [
+        {
+          "o": [
+            4,
+            2
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            4,
+            5
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            2,
+            8
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "###############",
+        "#####.#########",
+        "#####.#####.###",
+        "#####.#####.###",
+        "#R.^..^..^..^C#",
+        "##.#####.######",
+        "##.#####.######",
+        "###############",
+        "###############"
+      ],
+      "quai": [
+        {
+          "o": [
+            4,
+            2
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            3,
+            5
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            4,
+            8
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            3,
+            11
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "#########",
+        "##.######",
+        "##.######",
+        "##.######",
+        "#R.^..^C#",
+        "#####.###",
+        "#####.###",
+        "#########",
+        "#########"
+      ],
+      "quai": [
+        {
+          "o": [
+            4,
+            2
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            4,
+            5
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "##################",
+        "########.#########",
+        "#####.##.#####.###",
+        "#####.##.#####.###",
+        "#R.^..^..^..^..^C#",
+        "##.########.######",
+        "##.########.######",
+        "##.###############",
+        "##################"
+      ],
+      "quai": [
+        {
+          "o": [
+            5,
+            2
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            4,
+            5
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            2,
+            8
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            5,
+            11
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            4,
+            14
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 36
+    },
+    {
+      "o": [
+        "############",
+        "############",
+        "##.##.######",
+        "##.##.######",
+        "#R.^..^..^C#",
+        "########.###",
+        "########.###",
+        "########.###",
+        "############"
+      ],
+      "quai": [
+        {
+          "o": [
+            3,
+            2
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            4,
+            5
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            6,
+            8
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 18
+    }
+  ],
+  "codeMau": "# Quái chỉ đi lên đi xuống trong hang của nó.\n# Sau mỗi cửa hang là hố bẫy: đứng ở cửa hang rồi nhảy qua.\nwhile not robo.den_dich():\n    robo.di_phai()\n    robo.nhay(\"phai\")\n",
+  "goiY": [
+    "Đi một mạch là bị bắt: Robo bước vào cửa hang đúng lúc quái chui ra. Quái đã thò ra cửa hang thì bước sau nó chắc chắn quay vào trong, đó mới là lúc an toàn.",
+    "Không thấy quái chưa chắc đã an toàn: có khi nó đang ở ngay sát cửa hang, sắp chui ra. Không thấy thì cứ đứng chờ bằng `robo.doi()`.",
+    "Trong `while not robo.den_dich():`, hỏi `if robo.co_quai(\"phai\"):`. Đúng thì chờ 1 bước, bước vào cửa hang, rồi nhảy qua hố bẫy là tới ô trước hang sau."
+  ],
+  "loiGiaiMau": "while not robo.den_dich():\n    if robo.co_quai(\"phai\"):\n        robo.doi()\n        robo.di_phai()\n        robo.nhay(\"phai\")\n    else:\n        robo.doi()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Quái chỉ đi lên đi xuống trong hang của nó.\n    // Sau mỗi cửa hang là hố bẫy: đứng ở cửa hang rồi nhảy qua.\n    while (!robo.den_dich()) {\n        robo.di_phai();\n        robo.nhay(\"phai\");\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Đi một mạch là bị bắt: Robo bước vào cửa hang đúng lúc quái chui ra. Quái đã thò ra cửa hang thì bước sau nó chắc chắn quay vào trong, đó mới là lúc an toàn.",
+        "Không thấy quái chưa chắc đã an toàn: có khi nó đang ở ngay sát cửa hang, sắp chui ra. Không thấy thì cứ đứng chờ bằng `robo.doi();`.",
+        "Trong `while (!robo.den_dich())`, hỏi `if (robo.co_quai(\"phai\"))`. Đúng thì chờ 1 bước, bước vào cửa hang, rồi nhảy qua hố bẫy là tới ô trước hang sau."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    while (!robo.den_dich()) {\n        if (robo.co_quai(\"phai\")) {\n            robo.doi();\n            robo.di_phai();\n            robo.nhay(\"phai\");\n        } else {\n            robo.doi();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Quái chỉ đi lên đi xuống trong hang của nó.\n    // Sau mỗi cửa hang là hố bẫy: đứng ở cửa hang rồi nhảy qua.\n    while (!robo.den_dich()) {\n        robo.di_phai();\n        robo.nhay(\"phai\");\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Đi một mạch là bị bắt: Robo bước vào cửa hang đúng lúc quái chui ra. Quái đã thò ra cửa hang thì bước sau nó chắc chắn quay vào trong, đó mới là lúc an toàn.",
+        "Không thấy quái chưa chắc đã an toàn: có khi nó đang ở ngay sát cửa hang, sắp chui ra. Không thấy thì cứ đứng chờ bằng `robo.doi();`.",
+        "Trong `while (!robo.den_dich())`, hỏi `if (robo.co_quai(\"phai\"))`. Đúng thì chờ 1 bước, bước vào cửa hang, rồi nhảy qua hố bẫy là tới ô trước hang sau."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    while (!robo.den_dich()) {\n        if (robo.co_quai(\"phai\")) {\n            robo.doi();\n            robo.di_phai();\n            robo.nhay(\"phai\");\n        } else {\n            robo.doi();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Quái chỉ đi lên đi xuống trong hang của nó.\n        // Sau mỗi cửa hang là hố bẫy: đứng ở cửa hang rồi nhảy qua.\n        while (!robo.den_dich()) {\n            robo.di_phai();\n            robo.nhay(\"phai\");\n        }\n    }\n}\n",
+      "goiY": [
+        "Đi một mạch là bị bắt: Robo bước vào cửa hang đúng lúc quái chui ra. Quái đã thò ra cửa hang thì bước sau nó chắc chắn quay vào trong, đó mới là lúc an toàn.",
+        "Không thấy quái chưa chắc đã an toàn: có khi nó đang ở ngay sát cửa hang, sắp chui ra. Không thấy thì cứ đứng chờ bằng `robo.doi();`.",
+        "Trong `while (!robo.den_dich())`, hỏi `if (robo.co_quai(\"phai\"))`. Đúng thì chờ 1 bước, bước vào cửa hang, rồi nhảy qua hố bẫy là tới ô trước hang sau."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        while (!robo.den_dich()) {\n            if (robo.co_quai(\"phai\")) {\n                robo.doi();\n                robo.di_phai();\n                robo.nhay(\"phai\");\n            } else {\n                robo.doi();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Quái chỉ đi lên đi xuống trong hang của nó.\n// Sau mỗi cửa hang là hố bẫy: đứng ở cửa hang rồi nhảy qua.\nwhile (!robo.den_dich()) {\n  robo.di_phai();\n  robo.nhay(\"phai\");\n}\n",
+      "goiY": [
+        "Đi một mạch là bị bắt: Robo bước vào cửa hang đúng lúc quái chui ra. Quái đã thò ra cửa hang thì bước sau nó chắc chắn quay vào trong, đó mới là lúc an toàn.",
+        "Không thấy quái chưa chắc đã an toàn: có khi nó đang ở ngay sát cửa hang, sắp chui ra. Không thấy thì cứ đứng chờ bằng `robo.doi();`.",
+        "Trong `while (!robo.den_dich())`, hỏi `if (robo.co_quai(\"phai\"))`. Đúng thì chờ 1 bước, bước vào cửa hang, rồi nhảy qua hố bẫy là tới ô trước hang sau."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "while (!robo.den_dich()) {\n  if (robo.co_quai(\"phai\")) {\n    robo.doi();\n    robo.di_phai();\n    robo.nhay(\"phai\");\n  } else {\n    robo.doi();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Quái chỉ đi lên đi xuống trong hang của nó.\n// Sau mỗi cửa hang là hố bẫy: đứng ở cửa hang rồi nhảy qua.\nwhile (!robo.den_dich())\n{\n    robo.di_phai();\n    robo.nhay(\"phai\");\n}\n",
+      "goiY": [
+        "Đi một mạch là bị bắt: Robo bước vào cửa hang đúng lúc quái chui ra. Quái đã thò ra cửa hang thì bước sau nó chắc chắn quay vào trong, đó mới là lúc an toàn.",
+        "Không thấy quái chưa chắc đã an toàn: có khi nó đang ở ngay sát cửa hang, sắp chui ra. Không thấy thì cứ đứng chờ bằng `robo.doi();`.",
+        "Trong `while (!robo.den_dich())`, hỏi `if (robo.co_quai(\"phai\"))`. Đúng thì chờ 1 bước, bước vào cửa hang, rồi nhảy qua hố bẫy là tới ô trước hang sau."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "var robo = new Robo();\n\nwhile (!robo.den_dich())\n{\n    if (robo.co_quai(\"phai\"))\n    {\n        robo.doi();\n        robo.di_phai();\n        robo.nhay(\"phai\");\n    }\n    else\n    {\n        robo.doi();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Quái chỉ đi lên đi xuống trong hang của nó.\n\t// Sau mỗi cửa hang là hố bẫy: đứng ở cửa hang rồi nhảy qua.\n\tfor !robo.den_dich() {\n\t\trobo.di_phai()\n\t\trobo.nhay(\"phai\")\n\t}\n}\n",
+      "goiY": [
+        "Đi một mạch là bị bắt: Robo bước vào cửa hang đúng lúc quái chui ra. Quái đã thò ra cửa hang thì bước sau nó chắc chắn quay vào trong, đó mới là lúc an toàn.",
+        "Không thấy quái chưa chắc đã an toàn: có khi nó đang ở ngay sát cửa hang, sắp chui ra. Không thấy thì cứ đứng chờ bằng `robo.doi()`.",
+        "Trong `for !robo.den_dich() {`, hỏi `if robo.co_quai(\"phai\") {`. Đúng thì chờ 1 bước, bước vào cửa hang, rồi nhảy qua hố bẫy là tới ô trước hang sau."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\tfor !robo.den_dich() {\n\t\tif robo.co_quai(\"phai\") {\n\t\t\trobo.doi()\n\t\t\trobo.di_phai()\n\t\t\trobo.nhay(\"phai\")\n\t\t} else {\n\t\t\trobo.doi()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

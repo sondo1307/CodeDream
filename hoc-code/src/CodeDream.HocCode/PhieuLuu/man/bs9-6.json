@@ -1,0 +1,175 @@
+{
+  "id": "bs9-6",
+  "thuTu": 2186,
+  "ten": "Thần chú đối xứng",
+  "khaiNiem": "Quy hoạch động trên chuỗi",
+  "moTa": "Các cửa của đền cổ chỉ mở bằng **thần chú đối xứng**: đọc xuôi hay đọc ngược đều giống nhau. Trước mỗi cửa có bảng ghi một chuỗi chữ cái. Robo được **xoá bớt** một số chữ (không được đổi chỗ, không thêm chữ) để phần còn lại là chuỗi đối xứng.\n\nMã cửa là **số chữ ít nhất phải xoá**.\n\nVí dụ \"IOICAMP\": xoá C, A, M, P còn \"IOI\". Không có cách nào xoá ít hơn, nên mã là **4**.\n\nDọc đường có đá quý và bẫy. Đây là màn cuối chương: cố lên!\n\n**Kiến thức:** quy hoạch động trên chuỗi như bài *Chuỗi đối xứng*, *Dãy con chung dài nhất*.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 17
+  },
+  "banDo": [
+    {
+      "o": [
+        "##################",
+        "#R.BD*.^.BD.*BD.C#",
+        "##################"
+      ],
+      "bang": {
+        "1,3": "IOICAMP",
+        "1,9": "ROBOTICS",
+        "1,13": "ABACDCXBA"
+      },
+      "maCua": {
+        "1,4": 4,
+        "1,10": 5,
+        "1,14": 2
+      },
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "##############",
+        "#R*BD.^.BD.*C#",
+        "##############"
+      ],
+      "bang": {
+        "1,3": "CODEDREAMEDOC",
+        "1,8": "NGUYENTOANHOC"
+      },
+      "maCua": {
+        "1,4": 4,
+        "1,9": 10
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "######################",
+        "#RBD.*^.BD.BD*.^.BD.C#",
+        "######################"
+      ],
+      "bang": {
+        "1,2": "XAYZBYAX",
+        "1,8": "PALINDROME",
+        "1,11": "MADAMIMADAM",
+        "1,17": "QWERTYTREWQXX"
+      },
+      "maCua": {
+        "1,3": 1,
+        "1,9": 9,
+        "1,12": 0,
+        "1,18": 2
+      },
+      "buocToiDa": 25
+    },
+    {
+      "o": [
+        "##############",
+        "#R.BD^.*BD.*C#",
+        "##############"
+      ],
+      "bang": {
+        "1,3": "BANANAS",
+        "1,8": "ABCDEFGHGFEDQBA"
+      },
+      "maCua": {
+        "1,4": 2,
+        "1,9": 2
+      },
+      "buocToiDa": 15
+    }
+  ],
+  "codeMau": "# Trước mỗi cửa: một chuỗi chữ cái.\n# Mã cửa: số chữ ít nhất phải xoá để phần còn lại đọc xuôi, đọc ngược như nhau.\nwhile not robo.den_dich():\n    robo.di_phai()\n",
+  "goiY": [
+    "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+    "Xoá ít nhất nghĩa là giữ lại được chuỗi đối xứng dài nhất. Chuỗi đối xứng giữ lại vừa là dãy con của s, vừa là dãy con của s đọc ngược: tìm **dãy con chung dài nhất** của s và s đảo ngược.",
+    "Gọi f[i][j] là độ dài dãy con chung dài nhất của i chữ đầu của s và j chữ đầu của t (t là s đảo ngược). Chữ thứ i của s bằng chữ thứ j của t thì f[i][j] = f[i-1][j-1] + 1, khác thì lấy số lớn hơn giữa f[i-1][j] và f[i][j-1]. Mã là độ dài s trừ f[n][n]."
+  ],
+  "loiGiaiMau": "while not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        s = robo.doc_bang()\n        t = s[::-1]\n        n = len(s)\n        f = [[0] * (n + 1) for i in range(n + 1)]\n        for i in range(n):\n            for j in range(n):\n                if s[i] == t[j]:\n                    f[i + 1][j + 1] = f[i][j] + 1\n                else:\n                    f[i + 1][j + 1] = max(f[i][j + 1], f[i + 1][j])\n        robo.mo_cua(n - f[n][n])\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Trước mỗi cửa: một chuỗi chữ cái.\n    // Mã cửa: số chữ ít nhất phải xoá để phần còn lại đọc xuôi, đọc ngược như nhau.\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Xoá ít nhất nghĩa là giữ lại được chuỗi đối xứng dài nhất. Chuỗi đối xứng giữ lại vừa là dãy con của s, vừa là dãy con của s đọc ngược (`string t(s.rbegin(), s.rend());`): tìm **dãy con chung dài nhất** của s và t.",
+        "Gọi f[i][j] là độ dài dãy con chung dài nhất của i chữ đầu của s và j chữ đầu của t. Chữ thứ i của s bằng chữ thứ j của t thì f[i][j] = f[i-1][j-1] + 1, khác thì lấy số lớn hơn giữa f[i-1][j] và f[i][j-1]. Mã là độ dài s trừ f[n][n]."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            string s = robo.doc_bang();\n            string t(s.rbegin(), s.rend());\n            int n = s.size();\n            vector<vector<int>> f(n + 1, vector<int>(n + 1, 0));\n            for (int i = 0; i < n; i++) {\n                for (int j = 0; j < n; j++) {\n                    if (s[i] == t[j]) {\n                        f[i + 1][j + 1] = f[i][j] + 1;\n                    } else {\n                        f[i + 1][j + 1] = max(f[i][j + 1], f[i + 1][j]);\n                    }\n                }\n            }\n            robo.mo_cua(n - f[n][n]);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Trước mỗi cửa: một chuỗi chữ cái.\n    // Mã cửa: số chữ ít nhất phải xoá để phần còn lại đọc xuôi, đọc ngược như nhau.\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng (`char *s = robo.doc_chu();`), tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Xoá ít nhất nghĩa là giữ lại được chuỗi đối xứng dài nhất. Chuỗi đối xứng giữ lại vừa là dãy con của s, vừa là dãy con của s đọc ngược: tìm **dãy con chung dài nhất** của s và s đảo ngược (chữ thứ j của s đảo ngược là `s[n - 1 - j]`).",
+        "Gọi f[i][j] là độ dài dãy con chung dài nhất của i chữ đầu của s và j chữ đầu của t (t là s đảo ngược). Chữ thứ i của s bằng chữ thứ j của t thì f[i][j] = f[i-1][j-1] + 1, khác thì lấy số lớn hơn giữa f[i-1][j] và f[i][j-1]. Mã là độ dài s trừ f[n][n]."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            char *s = robo.doc_chu();\n            int n = strlen(s);\n            int f[100][100] = {0};\n            for (int i = 0; i < n; i++) {\n                for (int j = 0; j < n; j++) {\n                    if (s[i] == s[n - 1 - j]) {\n                        f[i + 1][j + 1] = f[i][j] + 1;\n                    } else if (f[i][j + 1] > f[i + 1][j]) {\n                        f[i + 1][j + 1] = f[i][j + 1];\n                    } else {\n                        f[i + 1][j + 1] = f[i + 1][j];\n                    }\n                }\n            }\n            robo.mo_cua(n - f[n][n]);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Trước mỗi cửa: một chuỗi chữ cái.\n        // Mã cửa: số chữ ít nhất phải xoá để phần còn lại đọc xuôi, đọc ngược như nhau.\n        while (!robo.den_dich()) {\n            robo.di_phai();\n        }\n    }\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Xoá ít nhất nghĩa là giữ lại được chuỗi đối xứng dài nhất. Chuỗi đối xứng giữ lại vừa là dãy con của s, vừa là dãy con của s đọc ngược (`new StringBuilder(s).reverse().toString()`): tìm **dãy con chung dài nhất** của s và s đảo ngược.",
+        "Gọi f[i][j] là độ dài dãy con chung dài nhất của i chữ đầu của s và j chữ đầu của t (t là s đảo ngược). Chữ thứ i của s bằng chữ thứ j của t (so `s.charAt(...)` với `t.charAt(...)`) thì f[i][j] = f[i-1][j-1] + 1, khác thì lấy số lớn hơn giữa f[i-1][j] và f[i][j-1]. Mã là độ dài s trừ f[n][n]."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                String s = robo.doc_bang();\n                String t = new StringBuilder(s).reverse().toString();\n                int n = s.length();\n                int[][] f = new int[n + 1][n + 1];\n                for (int i = 0; i < n; i++) {\n                    for (int j = 0; j < n; j++) {\n                        if (s.charAt(i) == t.charAt(j)) {\n                            f[i + 1][j + 1] = f[i][j] + 1;\n                        } else {\n                            f[i + 1][j + 1] = Math.max(f[i][j + 1], f[i + 1][j]);\n                        }\n                    }\n                }\n                robo.mo_cua(n - f[n][n]);\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Trước mỗi cửa: một chuỗi chữ cái.\n// Mã cửa: số chữ ít nhất phải xoá để phần còn lại đọc xuôi, đọc ngược như nhau.\nwhile (!robo.den_dich()) {\n  robo.di_phai();\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Xoá ít nhất nghĩa là giữ lại được chuỗi đối xứng dài nhất. Chuỗi đối xứng giữ lại vừa là dãy con của s, vừa là dãy con của s đọc ngược (`s.split(\"\").reverse().join(\"\")`): tìm **dãy con chung dài nhất** của s và s đảo ngược.",
+        "Gọi f[i][j] là độ dài dãy con chung dài nhất của i chữ đầu của s và j chữ đầu của t (t là s đảo ngược). Chữ thứ i của s bằng chữ thứ j của t thì f[i][j] = f[i-1][j-1] + 1, khác thì lấy số lớn hơn giữa f[i-1][j] và f[i][j-1]. Mã là độ dài s trừ f[n][n]."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "while (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let s = robo.doc_bang();\n    let t = s.split(\"\").reverse().join(\"\");\n    let n = s.length;\n    let f = Array.from({ length: n + 1 }, () => new Array(n + 1).fill(0));\n    for (let i = 0; i < n; i++) {\n      for (let j = 0; j < n; j++) {\n        if (s[i] == t[j]) {\n          f[i + 1][j + 1] = f[i][j] + 1;\n        } else {\n          f[i + 1][j + 1] = Math.max(f[i][j + 1], f[i + 1][j]);\n        }\n      }\n    }\n    robo.mo_cua(n - f[n][n]);\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Trước mỗi cửa: một chuỗi chữ cái.\n// Mã cửa: số chữ ít nhất phải xoá để phần còn lại đọc xuôi, đọc ngược như nhau.\nwhile (!robo.den_dich())\n{\n    robo.di_phai();\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Xoá ít nhất nghĩa là giữ lại được chuỗi đối xứng dài nhất. Chuỗi đối xứng giữ lại vừa là dãy con của s, vừa là dãy con của s đọc ngược (`new string(s.Reverse().ToArray())`): tìm **dãy con chung dài nhất** của s và s đảo ngược.",
+        "Gọi f[i, j] là độ dài dãy con chung dài nhất của i chữ đầu của s và j chữ đầu của t (t là s đảo ngược). Chữ thứ i của s bằng chữ thứ j của t thì f[i, j] = f[i-1, j-1] + 1, khác thì lấy số lớn hơn giữa f[i-1, j] và f[i, j-1]. Mã là độ dài s trừ f[n, n]."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "var robo = new Robo();\n\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        string s = robo.doc_bang();\n        string t = new string(s.Reverse().ToArray());\n        int n = s.Length;\n        int[,] f = new int[n + 1, n + 1];\n        for (int i = 0; i < n; i++)\n        {\n            for (int j = 0; j < n; j++)\n            {\n                if (s[i] == t[j])\n                {\n                    f[i + 1, j + 1] = f[i, j] + 1;\n                }\n                else\n                {\n                    f[i + 1, j + 1] = Math.Max(f[i, j + 1], f[i + 1, j]);\n                }\n            }\n        }\n        robo.mo_cua(n - f[n, n]);\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Trước mỗi cửa: một chuỗi chữ cái.\n\t// Mã cửa: số chữ ít nhất phải xoá để phần còn lại đọc xuôi, đọc ngược như nhau.\n\tfor !robo.den_dich() {\n\t\trobo.di_phai()\n\t}\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp `for !robo.den_dich() {`; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Xoá ít nhất nghĩa là giữ lại được chuỗi đối xứng dài nhất. Chuỗi đối xứng giữ lại vừa là dãy con của s, vừa là dãy con của s đọc ngược (`t := []byte(s)` rồi `slices.Reverse(t)`): tìm **dãy con chung dài nhất** của s và t.",
+        "Gọi f[i][j] là độ dài dãy con chung dài nhất của i chữ đầu của s và j chữ đầu của t. Chữ thứ i của s bằng chữ thứ j của t thì f[i][j] = f[i-1][j-1] + 1, khác thì lấy số lớn hơn giữa f[i-1][j] và f[i][j-1]. Mã là độ dài s trừ f[n][n]."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc main() {\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\ts := robo.doc_bang().Chu()\n\t\t\tt := []byte(s)\n\t\t\tslices.Reverse(t)\n\t\t\tn := len(s)\n\t\t\tf := make([][]int, n+1)\n\t\t\tfor i := range f {\n\t\t\t\tf[i] = make([]int, n+1)\n\t\t\t}\n\t\t\tfor i, c := range []byte(s) {\n\t\t\t\tfor j, d := range t {\n\t\t\t\t\tif c == d {\n\t\t\t\t\t\tf[i+1][j+1] = f[i][j] + 1\n\t\t\t\t\t} else {\n\t\t\t\t\t\tf[i+1][j+1] = max(f[i][j+1], f[i+1][j])\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\trobo.mo_cua(n - f[n][n])\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

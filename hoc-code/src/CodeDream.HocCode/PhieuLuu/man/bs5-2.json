@@ -1,0 +1,354 @@
+{
+  "id": "bs5-2",
+  "thuTu": 2102,
+  "ten": "Giếng mỏ vàng",
+  "khaiNiem": "Ma trận cộng dồn",
+  "moTa": "Robo chui xuống giếng mỏ vàng! Bảng đầu tiên, ngay dưới Robo, ghi một số **K**. Trên đường đi xuống có **đá quý** (phải nhặt hết) và **bẫy** (nhảy qua).\n\nBảng ngay trên cửa là **bản đồ mỏ**: một ma trận số, mỗi ô là lượng vàng của mảnh đất đó (số âm là đất đá, đào tốn công). Robo được đào **một hình vuông K × K**. Mã cửa là **tổng lớn nhất** của một hình vuông con K × K trong ma trận.\n\nVí dụ K = 2 và ma trận\n\n```\n1  2 -1\n3  4  0\n```\nthì hình vuông tốt nhất là 1, 2, 3, 4: mã **10**.\n\nDùng **ma trận cộng dồn**: p[i][j] là tổng hình chữ nhật từ ô (1, 1) tới ô (i, j). Khi đó tổng hình vuông có góc dưới phải ở (i, j) là p[i][j] - p[i-K][j] - p[i][j-K] + p[i-K][j-K].\n\n**Kiến thức:** mảng cộng dồn hai chiều (như bài *Hình vuông con lớn nhất*).",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 21
+  },
+  "banDo": [
+    {
+      "o": [
+        "###",
+        "#R#",
+        "#B#",
+        "#.#",
+        "#*#",
+        "#^#",
+        "#.#",
+        "#*#",
+        "#.#",
+        "#B#",
+        "#D#",
+        "#C#",
+        "###"
+      ],
+      "bang": {
+        "2,1": 2,
+        "9,1": [
+          [
+            1,
+            -2,
+            3,
+            0,
+            4
+          ],
+          [
+            -1,
+            5,
+            2,
+            -3,
+            1
+          ],
+          [
+            2,
+            0,
+            -4,
+            6,
+            2
+          ],
+          [
+            3,
+            1,
+            1,
+            -2,
+            5
+          ],
+          [
+            -5,
+            2,
+            0,
+            3,
+            -1
+          ]
+        ]
+      },
+      "maCua": 11,
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "###",
+        "#R#",
+        "#B#",
+        "#*#",
+        "#^#",
+        "#.#",
+        "#*#",
+        "#.#",
+        "#^#",
+        "#.#",
+        "#*#",
+        "#B#",
+        "#D#",
+        "#.#",
+        "#C#",
+        "###"
+      ],
+      "bang": {
+        "2,1": 3,
+        "11,1": [
+          [
+            2,
+            -1,
+            0,
+            4,
+            -3,
+            1
+          ],
+          [
+            1,
+            3,
+            -2,
+            2,
+            5,
+            -1
+          ],
+          [
+            -4,
+            2,
+            6,
+            -1,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            -2,
+            4
+          ],
+          [
+            5,
+            -3,
+            1,
+            0,
+            2,
+            2
+          ],
+          [
+            -1,
+            4,
+            -2,
+            1,
+            3,
+            0
+          ]
+        ]
+      },
+      "maCua": 16,
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "###",
+        "#R#",
+        "#B#",
+        "#.#",
+        "#.#",
+        "#*#",
+        "#.#",
+        "#B#",
+        "#D#",
+        "#^#",
+        "#.#",
+        "#C#",
+        "###"
+      ],
+      "bang": {
+        "2,1": 2,
+        "7,1": [
+          [
+            4,
+            -6,
+            1,
+            2,
+            0,
+            3
+          ],
+          [
+            -2,
+            5,
+            -1,
+            7,
+            -3,
+            1
+          ],
+          [
+            3,
+            0,
+            2,
+            -5,
+            6,
+            2
+          ],
+          [
+            1,
+            -1,
+            4,
+            0,
+            2,
+            -4
+          ]
+        ]
+      },
+      "maCua": 9,
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "###",
+        "#R#",
+        "#B#",
+        "#^#",
+        "#.#",
+        "#*#",
+        "#*#",
+        "#^#",
+        "#.#",
+        "#B#",
+        "#D#",
+        "#C#",
+        "###"
+      ],
+      "bang": {
+        "2,1": 4,
+        "9,1": [
+          [
+            1,
+            2,
+            -1,
+            0,
+            3
+          ],
+          [
+            2,
+            -3,
+            4,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            -2,
+            5
+          ],
+          [
+            3,
+            1,
+            -1,
+            2,
+            0
+          ],
+          [
+            -2,
+            4,
+            1,
+            3,
+            2
+          ]
+        ]
+      },
+      "maCua": 21,
+      "buocToiDa": 13
+    }
+  ],
+  "codeMau": "# Giếng mỏ đi XUỐNG. Bảng ngay dưới Robo ghi K.\n# Bảng trên cửa là ma trận: mã là tổng lớn nhất của một hình vuông K x K.\nrobo.di_xuong()\nk = robo.doc_bang()\n",
+  "goiY": [
+    "Vòng lặp đi xuống tới cờ: mỗi lượt, chân có đá quý thì nhặt; phía dưới là bẫy thì `robo.nhay(\"xuong\")`, là cửa (`robo.co_tuong(\"xuong\")`) thì đọc ma trận, tính mã và mở cửa; còn lại thì `robo.di_xuong()`.",
+    "Ma trận cộng dồn p có (n + 1) hàng, (m + 1) cột, hàng 0 và cột 0 toàn số 0. p[i + 1][j + 1] = a[i][j] + p[i][j + 1] + p[i + 1][j] - p[i][j] (a đánh số từ 0).",
+    "Xét mọi góc trên trái (i, j) với i từ 0 tới n - K, j từ 0 tới m - K: tổng hình vuông là p[i + K][j + K] - p[i][j + K] - p[i + K][j] + p[i][j]. Lấy số lớn nhất."
+  ],
+  "loiGiaiMau": "robo.di_xuong()\nk = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"xuong\"):\n        robo.nhay(\"xuong\")\n    elif robo.co_tuong(\"xuong\"):\n        a = robo.doc_bang()\n        n = len(a)\n        m = len(a[0])\n        p = [[0] * (m + 1) for i in range(n + 1)]\n        for i in range(n):\n            for j in range(m):\n                p[i + 1][j + 1] = a[i][j] + p[i][j + 1] + p[i + 1][j] - p[i][j]\n        tot = p[k][k]\n        for i in range(n - k + 1):\n            for j in range(m - k + 1):\n                tot = max(tot, p[i + k][j + k] - p[i][j + k] - p[i + k][j] + p[i][j])\n        robo.mo_cua(tot)\n    else:\n        robo.di_xuong()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Giếng mỏ đi XUỐNG. Bảng ngay dưới Robo ghi K.\n    // Bảng trên cửa là ma trận: mã là tổng lớn nhất của một hình vuông K x K.\n    robo.di_xuong();\n    int k = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp đi xuống tới cờ: mỗi lượt, chân có đá quý thì nhặt; phía dưới là bẫy thì `robo.nhay(\"xuong\")`, là cửa (`robo.co_tuong(\"xuong\")`) thì đọc ma trận (`vector<vector<int>>`), tính mã và mở cửa; còn lại thì `robo.di_xuong()`.",
+        "Ma trận cộng dồn p có (n + 1) hàng, (m + 1) cột, hàng 0 và cột 0 toàn số 0: `vector<vector<int>> p(n + 1, vector<int>(m + 1, 0));`. Rồi p[i + 1][j + 1] = a[i][j] + p[i][j + 1] + p[i + 1][j] - p[i][j] (a đánh số từ 0).",
+        "Xét mọi góc trên trái (i, j) với i từ 0 tới n - K, j từ 0 tới m - K: tổng hình vuông là p[i + K][j + K] - p[i][j + K] - p[i + K][j] + p[i][j]. Lấy số lớn nhất."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    robo.di_xuong();\n    int k = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"xuong\")) {\n            robo.nhay(\"xuong\");\n        } else if (robo.co_tuong(\"xuong\")) {\n            vector<vector<int>> a = robo.doc_bang();\n            int n = a.size(), m = a[0].size();\n            vector<vector<int>> p(n + 1, vector<int>(m + 1, 0));\n            for (int i = 0; i < n; i++) {\n                for (int j = 0; j < m; j++) {\n                    p[i + 1][j + 1] = a[i][j] + p[i][j + 1] + p[i + 1][j] - p[i][j];\n                }\n            }\n            int tot = p[k][k];\n            for (int i = 0; i + k <= n; i++) {\n                for (int j = 0; j + k <= m; j++) {\n                    tot = max(tot, p[i + k][j + k] - p[i][j + k] - p[i + k][j] + p[i][j]);\n                }\n            }\n            robo.mo_cua(tot);\n        } else {\n            robo.di_xuong();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Giếng mỏ đi XUỐNG. Bảng ngay dưới Robo ghi K.\n    // Bảng trên cửa là ma trận: mã là tổng lớn nhất của một hình vuông K x K.\n    robo.di_xuong();\n    int k = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp đi xuống tới cờ: mỗi lượt, chân có đá quý thì nhặt; phía dưới là bẫy thì `robo.nhay(\"xuong\");`, là cửa (`robo.co_tuong(\"xuong\")`) thì đọc ma trận (`int a[20][20], n, m;` rồi `robo.doc_ma_tran(a, &n, &m);`), tính mã và mở cửa; còn lại thì `robo.di_xuong();`.",
+        "Ma trận cộng dồn p có (n + 1) hàng, (m + 1) cột, hàng 0 và cột 0 toàn số 0 (`int p[21][21] = {0};`). p[i + 1][j + 1] = a[i][j] + p[i][j + 1] + p[i + 1][j] - p[i][j] (a đánh số từ 0).",
+        "Xét mọi góc trên trái (i, j) với i từ 0 tới n - K, j từ 0 tới m - K: tổng hình vuông là p[i + K][j + K] - p[i][j + K] - p[i + K][j] + p[i][j]. Lấy số lớn nhất."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_xuong();\n    int k = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"xuong\")) {\n            robo.nhay(\"xuong\");\n        } else if (robo.co_tuong(\"xuong\")) {\n            int a[20][20], n, m;\n            robo.doc_ma_tran(a, &n, &m);\n            int p[21][21] = {0};\n            for (int i = 0; i < n; i++) {\n                for (int j = 0; j < m; j++) {\n                    p[i + 1][j + 1] = a[i][j] + p[i][j + 1] + p[i + 1][j] - p[i][j];\n                }\n            }\n            int tot = p[k][k];\n            for (int i = 0; i <= n - k; i++) {\n                for (int j = 0; j <= m - k; j++) {\n                    int s = p[i + k][j + k] - p[i][j + k] - p[i + k][j] + p[i][j];\n                    if (s > tot) {\n                        tot = s;\n                    }\n                }\n            }\n            robo.mo_cua(tot);\n        } else {\n            robo.di_xuong();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Giếng mỏ đi XUỐNG. Bảng ngay dưới Robo ghi K.\n        // Bảng trên cửa là ma trận: mã là tổng lớn nhất của một hình vuông K x K.\n        robo.di_xuong();\n        int k = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Vòng lặp đi xuống tới cờ: mỗi lượt, chân có đá quý thì nhặt; phía dưới là bẫy thì `robo.nhay(\"xuong\");`, là cửa (`robo.co_tuong(\"xuong\")`) thì đọc ma trận (`int[][] a = robo.doc_bang();`), tính mã và mở cửa; còn lại thì `robo.di_xuong();`.",
+        "Ma trận cộng dồn `int[][] p = new int[n + 1][m + 1];` (n = `a.length` hàng, m = `a[0].length` cột; Java cho sẵn toàn số 0). p[i + 1][j + 1] = a[i][j] + p[i][j + 1] + p[i + 1][j] - p[i][j].",
+        "Xét mọi góc trên trái (i, j) với i từ 0 tới n - K, j từ 0 tới m - K: tổng hình vuông là p[i + K][j + K] - p[i][j + K] - p[i + K][j] + p[i][j]. Lấy số lớn nhất (`Math.max`)."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_xuong();\n        int k = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"xuong\")) {\n                robo.nhay(\"xuong\");\n            } else if (robo.co_tuong(\"xuong\")) {\n                int[][] a = robo.doc_bang();\n                int n = a.length;\n                int m = a[0].length;\n                int[][] p = new int[n + 1][m + 1];\n                for (int i = 0; i < n; i++) {\n                    for (int j = 0; j < m; j++) {\n                        p[i + 1][j + 1] = a[i][j] + p[i][j + 1] + p[i + 1][j] - p[i][j];\n                    }\n                }\n                int tot = p[k][k];\n                for (int i = 0; i <= n - k; i++) {\n                    for (int j = 0; j <= m - k; j++) {\n                        tot = Math.max(tot, p[i + k][j + k] - p[i][j + k] - p[i + k][j] + p[i][j]);\n                    }\n                }\n                robo.mo_cua(tot);\n            } else {\n                robo.di_xuong();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Giếng mỏ đi XUỐNG. Bảng ngay dưới Robo ghi K.\n// Bảng trên cửa là ma trận: mã là tổng lớn nhất của một hình vuông K x K.\nrobo.di_xuong();\nlet k = robo.doc_bang();\n",
+      "goiY": [
+        "Vòng lặp đi xuống tới cờ: mỗi lượt, chân có đá quý thì nhặt; phía dưới là bẫy thì `robo.nhay(\"xuong\")`, là cửa (`robo.co_tuong(\"xuong\")`) thì đọc ma trận, tính mã và mở cửa; còn lại thì `robo.di_xuong()`.",
+        "Ma trận cộng dồn p có (n + 1) hàng, (m + 1) cột, hàng 0 và cột 0 toàn số 0 (tạo bằng `Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0))`). p[i + 1][j + 1] = a[i][j] + p[i][j + 1] + p[i + 1][j] - p[i][j] (a đánh số từ 0).",
+        "Xét mọi góc trên trái (i, j) với i từ 0 tới n - K, j từ 0 tới m - K: tổng hình vuông là p[i + K][j + K] - p[i][j + K] - p[i + K][j] + p[i][j]. Lấy số lớn nhất."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "robo.di_xuong();\nlet k = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"xuong\")) {\n    robo.nhay(\"xuong\");\n  } else if (robo.co_tuong(\"xuong\")) {\n    let a = robo.doc_bang();\n    let n = a.length;\n    let m = a[0].length;\n    let p = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));\n    for (let i = 0; i < n; i++) {\n      for (let j = 0; j < m; j++) {\n        p[i + 1][j + 1] = a[i][j] + p[i][j + 1] + p[i + 1][j] - p[i][j];\n      }\n    }\n    let tot = p[k][k];\n    for (let i = 0; i + k <= n; i++) {\n      for (let j = 0; j + k <= m; j++) {\n        tot = Math.max(tot, p[i + k][j + k] - p[i][j + k] - p[i + k][j] + p[i][j]);\n      }\n    }\n    robo.mo_cua(tot);\n  } else {\n    robo.di_xuong();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Giếng mỏ đi XUỐNG. Bảng ngay dưới Robo ghi K.\n// Bảng trên cửa là ma trận: mã là tổng lớn nhất của một hình vuông K x K.\nrobo.di_xuong();\nint k = robo.doc_bang();\n",
+      "goiY": [
+        "Vòng lặp đi xuống tới cờ: mỗi lượt, chân có đá quý thì nhặt; phía dưới là bẫy thì `robo.nhay(\"xuong\")`, là cửa (`robo.co_tuong(\"xuong\")`) thì đọc ma trận, tính mã và mở cửa; còn lại thì `robo.di_xuong()`.",
+        "Ma trận cộng dồn `int[,] p = new int[n + 1, m + 1];` (C# tự cho mọi ô bằng 0). p[i + 1, j + 1] = a[i][j] + p[i, j + 1] + p[i + 1, j] - p[i, j] (a đánh số từ 0).",
+        "Xét mọi góc trên trái (i, j) với i từ 0 tới n - K, j từ 0 tới m - K: tổng hình vuông là p[i + K, j + K] - p[i, j + K] - p[i + K, j] + p[i, j]. Lấy số lớn nhất."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_xuong();\nint k = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"xuong\"))\n    {\n        robo.nhay(\"xuong\");\n    }\n    else if (robo.co_tuong(\"xuong\"))\n    {\n        int[][] a = robo.doc_bang();\n        int n = a.Length;\n        int m = a[0].Length;\n        int[,] p = new int[n + 1, m + 1];\n        for (int i = 0; i < n; i++)\n        {\n            for (int j = 0; j < m; j++)\n            {\n                p[i + 1, j + 1] = a[i][j] + p[i, j + 1] + p[i + 1, j] - p[i, j];\n            }\n        }\n        int tot = p[k, k];\n        for (int i = 0; i + k <= n; i++)\n        {\n            for (int j = 0; j + k <= m; j++)\n            {\n                tot = Math.Max(tot, p[i + k, j + k] - p[i, j + k] - p[i + k, j] + p[i, j]);\n            }\n        }\n        robo.mo_cua(tot);\n    }\n    else\n    {\n        robo.di_xuong();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Giếng mỏ đi XUỐNG. Bảng ngay dưới Robo ghi K.\n\t// Bảng trên cửa là ma trận: mã là tổng lớn nhất của một hình vuông K x K.\n\trobo.di_xuong()\n\tk := robo.doc_bang().So()\n\t_ = k // Go báo lỗi nếu biến chưa dùng: dùng k rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Vòng lặp đi xuống tới cờ: mỗi lượt, chân có đá quý thì nhặt; phía dưới là bẫy thì `robo.nhay(\"xuong\")`, là cửa (`robo.co_tuong(\"xuong\")`) thì đọc ma trận (`.MaTran()`), tính mã và mở cửa; còn lại thì `robo.di_xuong()`.",
+        "Ma trận cộng dồn p có (n + 1) hàng, (m + 1) cột, hàng 0 và cột 0 toàn số 0: `p := make([][]int, n+1)` rồi mỗi hàng `p[i] = make([]int, m+1)`. `p[i+1][j+1] = a[i][j] + p[i][j+1] + p[i+1][j] - p[i][j]` (a đánh số từ 0).",
+        "Xét mọi góc trên trái (i, j) với i từ 0 tới n - K, j từ 0 tới m - K: tổng hình vuông là `p[i+k][j+k] - p[i][j+k] - p[i+k][j] + p[i][j]`. Lấy số lớn nhất."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_xuong()\n\tk := robo.doc_bang().So()\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"xuong\") {\n\t\t\trobo.nhay(\"xuong\")\n\t\t} else if robo.co_tuong(\"xuong\") {\n\t\t\ta := robo.doc_bang().MaTran()\n\t\t\tn := len(a)\n\t\t\tm := len(a[0])\n\t\t\tp := make([][]int, n+1)\n\t\t\tfor i := range p {\n\t\t\t\tp[i] = make([]int, m+1)\n\t\t\t}\n\t\t\tfor i := 0; i < n; i++ {\n\t\t\t\tfor j := 0; j < m; j++ {\n\t\t\t\t\tp[i+1][j+1] = a[i][j] + p[i][j+1] + p[i+1][j] - p[i][j]\n\t\t\t\t}\n\t\t\t}\n\t\t\ttot := p[k][k]\n\t\t\tfor i := 0; i+k <= n; i++ {\n\t\t\t\tfor j := 0; j+k <= m; j++ {\n\t\t\t\t\ttot = max(tot, p[i+k][j+k]-p[i][j+k]-p[i+k][j]+p[i][j])\n\t\t\t\t}\n\t\t\t}\n\t\t\trobo.mo_cua(tot)\n\t\t} else {\n\t\t\trobo.di_xuong()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

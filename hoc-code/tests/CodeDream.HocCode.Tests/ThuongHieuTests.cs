@@ -64,7 +64,7 @@ public class ThuongHieuTests
         Assert.DoesNotContain("{{THUONG_HIEU}}", html);
         Assert.Contains("<b>DeepCode</b>", html);
         Assert.Contains("<title>Làm bài · DeepCode</title>", html);
-        Assert.Contains("window.THUONG_HIEU = {\"ten\":\"DeepCode\",\"coSql\":false};", html);
+        Assert.Contains("window.THUONG_HIEU = {\"ten\":\"DeepCode\",\"coSql\":false,\"coPhieuLuu\":true};", html);
         Assert.True(html.IndexOf("THUONG_HIEU", StringComparison.Ordinal) < html.IndexOf("</head>", StringComparison.Ordinal));
     }
 

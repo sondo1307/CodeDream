@@ -1,0 +1,194 @@
+{
+  "id": "bs7-3",
+  "thuTu": 2143,
+  "ten": "Băng rôn không trùng màu",
+  "khaiNiem": "Hai con trỏ trên chuỗi",
+  "moTa": "Lớp em treo một **băng rôn** dài cho ngày hội. Bảng đầu băng rôn ghi một **chuỗi**: mỗi chữ là màu dự kiến của một ô, theo thứ tự từ trái sang phải. Nhưng cô giáo dặn: chỉ tô **một đoạn liên tiếp dài nhất mà không có hai ô cùng màu**. Có nhiều đoạn dài bằng nhau thì chọn đoạn **bên trái nhất**. Các ô khác để trống.\n\nChữ và màu: `d` đỏ, `c` cam, `v` vàng, `x` xanh, `l` lam, `t` tím, `h` hồng, `n` nâu. Ô đầu tiên của băng rôn ở ngay bên phải bảng; Robo tô ô đang đứng bằng `robo.to_mau(\"do\")` (1 bước).\n\nVí dụ `\"dvdxl\"`: đoạn dài nhất không trùng màu là `\"vdxl\"` (từ ô thứ 2 tới ô thứ 5), nên tô 4 ô vàng, đỏ, xanh, lam.\n\nTô thừa hay tô sai màu thì bức tranh chưa đạt đâu!\n\n**Kiến thức:** **hai con trỏ** (cửa sổ trượt) trên chuỗi: con trỏ phải đi dần sang phải, con trỏ trái nhảy qua chỗ bị trùng.",
+  "mucTieu": {
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "to_mau",
+    "mau_o"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 19
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "#RB........#",
+        "############"
+      ],
+      "bang": {
+        "1,2": "dvdxlvdh"
+      },
+      "tranh": {
+        "1,6": "xanh",
+        "1,7": "lam",
+        "1,8": "vang",
+        "1,9": "do",
+        "1,10": "hong"
+      },
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "###############",
+        "#RB...........#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": "lxlvhdlnxtc"
+      },
+      "tranh": {
+        "1,6": "vang",
+        "1,7": "hong",
+        "1,8": "do",
+        "1,9": "lam",
+        "1,10": "nau",
+        "1,11": "xanh",
+        "1,12": "tim",
+        "1,13": "cam"
+      },
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "###########",
+        "#RB.......#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": "vvdlhvc"
+      },
+      "tranh": {
+        "1,5": "do",
+        "1,6": "lam",
+        "1,7": "hong",
+        "1,8": "vang",
+        "1,9": "cam"
+      },
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "################",
+        "#RB............#",
+        "################"
+      ],
+      "bang": {
+        "1,2": "hdhxtcvlnxhd"
+      },
+      "tranh": {
+        "1,4": "do",
+        "1,5": "hong",
+        "1,6": "xanh",
+        "1,7": "tim",
+        "1,8": "cam",
+        "1,9": "vang",
+        "1,10": "lam",
+        "1,11": "nau"
+      },
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "############",
+        "#RB........#",
+        "############"
+      ],
+      "bang": {
+        "1,2": "cdcdcdvl"
+      },
+      "tranh": {
+        "1,7": "cam",
+        "1,8": "do",
+        "1,9": "vang",
+        "1,10": "lam"
+      },
+      "buocToiDa": 13
+    }
+  ],
+  "codeMau": "# Bảng: chuỗi màu dự kiến của băng rôn. Ô đầu băng rôn ở ngay bên phải bảng.\nmau = {\"d\": \"do\", \"c\": \"cam\", \"v\": \"vang\", \"x\": \"xanh\", \"l\": \"lam\", \"t\": \"tim\", \"h\": \"hong\", \"n\": \"nau\"}\nrobo.di_phai()\ns = robo.doc_bang()\n",
+  "goiY": [
+    "Tìm đoạn trước, tô sau. Em cần hai số: ô bắt đầu của đoạn và độ dài đoạn. Đứng trên bảng thì ô thứ i (tính từ 0) cách Robo i + 1 ô.",
+    "Cho con trỏ phải r chạy từ đầu tới cuối chuỗi. Nhớ chỗ gặp mỗi màu lần cuối; nếu màu s[r] đã gặp ở trong đoạn hiện tại thì con trỏ trái nhảy tới ngay sau chỗ đó. Đoạn mới dài hơn hẳn đoạn tốt nhất thì ghi lại."
+  ],
+  "loiGiaiMau": "mau = {\"d\": \"do\", \"c\": \"cam\", \"v\": \"vang\", \"x\": \"xanh\", \"l\": \"lam\", \"t\": \"tim\", \"h\": \"hong\", \"n\": \"nau\"}\nrobo.di_phai()\ns = robo.doc_bang()\nvt = {}\nl = 0\nbl = 0\nbd = 0\nfor r in range(len(s)):\n    if s[r] in vt and vt[s[r]] >= l:\n        l = vt[s[r]] + 1\n    vt[s[r]] = r\n    if r - l + 1 > bd:\n        bd = r - l + 1\n        bl = l\nrobo.di_phai(bl + 1)\nfor i in range(bl, bl + bd):\n    robo.to_mau(mau[s[i]])\n    if i < bl + bd - 1:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    // Bảng: chuỗi màu dự kiến của băng rôn. Ô đầu băng rôn ở ngay bên phải bảng.\n    map<char, string> mau = {{'d', \"do\"}, {'c', \"cam\"}, {'v', \"vang\"}, {'x', \"xanh\"}, {'l', \"lam\"}, {'t', \"tim\"}, {'h', \"hong\"}, {'n', \"nau\"}};\n    robo.di_phai();\n    string s = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Tìm đoạn trước, tô sau. Em cần hai số: ô bắt đầu của đoạn và độ dài đoạn. Đứng trên bảng thì ô thứ i (tính từ 0) cách Robo i + 1 ô.",
+        "Cho con trỏ phải r chạy từ đầu tới cuối chuỗi. Nhớ chỗ gặp mỗi màu lần cuối (một `map<char, int>`); nếu màu s[r] đã gặp ở trong đoạn hiện tại thì con trỏ trái nhảy tới ngay sau chỗ đó. Đoạn mới dài hơn hẳn đoạn tốt nhất thì ghi lại."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    map<char, string> mau = {{'d', \"do\"}, {'c', \"cam\"}, {'v', \"vang\"}, {'x', \"xanh\"}, {'l', \"lam\"}, {'t', \"tim\"}, {'h', \"hong\"}, {'n', \"nau\"}};\n    robo.di_phai();\n    string s = robo.doc_bang();\n    map<char, int> vt;\n    int l = 0;\n    int bl = 0;\n    int bd = 0;\n    for (int r = 0; r < (int)s.size(); r++) {\n        if (vt.count(s[r]) && vt[s[r]] >= l) {\n            l = vt[s[r]] + 1;\n        }\n        vt[s[r]] = r;\n        if (r - l + 1 > bd) {\n            bd = r - l + 1;\n            bl = l;\n        }\n    }\n    robo.di_phai(bl + 1);\n    for (int i = bl; i < bl + bd; i++) {\n        robo.to_mau(mau[s[i]]);\n        if (i < bl + bd - 1) {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng: chuỗi màu dự kiến của băng rôn. Ô đầu băng rôn ở ngay bên phải bảng.\n    // mau['d'] là \"do\", mau['c'] là \"cam\"...\n    char *mau[128] = {['d'] = \"do\", ['c'] = \"cam\", ['v'] = \"vang\", ['x'] = \"xanh\",\n                      ['l'] = \"lam\", ['t'] = \"tim\", ['h'] = \"hong\", ['n'] = \"nau\"};\n    robo.di_phai();\n    char *s = robo.doc_chu();\n    return 0;\n}\n",
+      "goiY": [
+        "Tìm đoạn trước, tô sau. Em cần hai số: ô bắt đầu của đoạn và độ dài đoạn. Đứng trên bảng thì ô thứ i (tính từ 0) cách Robo i + 1 ô.",
+        "Cho con trỏ phải r chạy từ đầu tới cuối chuỗi. Nhớ chỗ gặp mỗi màu lần cuối trong mảng `vt` (chỉ số là chính chữ cái, lúc đầu toàn -1); nếu màu `s[r]` đã gặp ở trong đoạn hiện tại (`vt[s[r]] >= l`) thì con trỏ trái nhảy tới ngay sau chỗ đó. Đoạn mới dài hơn hẳn đoạn tốt nhất thì ghi lại."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    char *mau[128] = {['d'] = \"do\", ['c'] = \"cam\", ['v'] = \"vang\", ['x'] = \"xanh\",\n                      ['l'] = \"lam\", ['t'] = \"tim\", ['h'] = \"hong\", ['n'] = \"nau\"};\n    robo.di_phai();\n    char *s = robo.doc_chu();\n    int vt[128];\n    for (int i = 0; i < 128; i++) {\n        vt[i] = -1;\n    }\n    int l = 0;\n    int bl = 0;\n    int bd = 0;\n    for (int r = 0; r < strlen(s); r++) {\n        if (vt[s[r]] >= l) {\n            l = vt[s[r]] + 1;\n        }\n        vt[s[r]] = r;\n        if (r - l + 1 > bd) {\n            bd = r - l + 1;\n            bl = l;\n        }\n    }\n    robo.di_phai(bl + 1);\n    for (int i = bl; i < bl + bd; i++) {\n        robo.to_mau(mau[s[i]]);\n        if (i < bl + bd - 1) {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng: chuỗi màu dự kiến của băng rôn. Ô đầu băng rôn ở ngay bên phải bảng.\n        Map<Character, String> mau = Map.of('d', \"do\", 'c', \"cam\", 'v', \"vang\", 'x', \"xanh\",\n                'l', \"lam\", 't', \"tim\", 'h', \"hong\", 'n', \"nau\");\n        robo.di_phai();\n        String s = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Tìm đoạn trước, tô sau. Em cần hai số: ô bắt đầu của đoạn và độ dài đoạn. Đứng trên bảng thì ô thứ i (tính từ 0) cách Robo i + 1 ô.",
+        "Cho con trỏ phải r chạy từ đầu tới cuối chuỗi. Nhớ chỗ gặp mỗi màu lần cuối (một `Map<Character, Integer>`); nếu màu `s.charAt(r)` đã gặp ở trong đoạn hiện tại thì con trỏ trái nhảy tới ngay sau chỗ đó. Đoạn mới dài hơn hẳn đoạn tốt nhất thì ghi lại."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        Map<Character, String> mau = Map.of('d', \"do\", 'c', \"cam\", 'v', \"vang\", 'x', \"xanh\",\n                'l', \"lam\", 't', \"tim\", 'h', \"hong\", 'n', \"nau\");\n        robo.di_phai();\n        String s = robo.doc_bang();\n        Map<Character, Integer> vt = new HashMap<>();\n        int l = 0;\n        int bl = 0;\n        int bd = 0;\n        for (int r = 0; r < s.length(); r++) {\n            if (vt.containsKey(s.charAt(r)) && vt.get(s.charAt(r)) >= l) {\n                l = vt.get(s.charAt(r)) + 1;\n            }\n            vt.put(s.charAt(r), r);\n            if (r - l + 1 > bd) {\n                bd = r - l + 1;\n                bl = l;\n            }\n        }\n        robo.di_phai(bl + 1);\n        for (int i = bl; i < bl + bd; i++) {\n            robo.to_mau(mau.get(s.charAt(i)));\n            if (i < bl + bd - 1) {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng: chuỗi màu dự kiến của băng rôn. Ô đầu băng rôn ở ngay bên phải bảng.\nlet mau = {\"d\": \"do\", \"c\": \"cam\", \"v\": \"vang\", \"x\": \"xanh\", \"l\": \"lam\", \"t\": \"tim\", \"h\": \"hong\", \"n\": \"nau\"};\nrobo.di_phai();\nlet s = robo.doc_bang();\n",
+      "goiY": [
+        "Tìm đoạn trước, tô sau. Em cần hai số: ô bắt đầu của đoạn và độ dài đoạn. Đứng trên bảng thì ô thứ i (tính từ 0) cách Robo i + 1 ô.",
+        "Cho con trỏ phải r chạy từ đầu tới cuối chuỗi. Nhớ chỗ gặp mỗi màu lần cuối (một object `vt`, hỏi bằng `s[r] in vt`); nếu màu s[r] đã gặp ở trong đoạn hiện tại thì con trỏ trái nhảy tới ngay sau chỗ đó. Đoạn mới dài hơn hẳn đoạn tốt nhất thì ghi lại."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "let mau = {\"d\": \"do\", \"c\": \"cam\", \"v\": \"vang\", \"x\": \"xanh\", \"l\": \"lam\", \"t\": \"tim\", \"h\": \"hong\", \"n\": \"nau\"};\nrobo.di_phai();\nlet s = robo.doc_bang();\nlet vt = {};\nlet l = 0;\nlet bl = 0;\nlet bd = 0;\nfor (let r = 0; r < s.length; r++) {\n  if (s[r] in vt && vt[s[r]] >= l) {\n    l = vt[s[r]] + 1;\n  }\n  vt[s[r]] = r;\n  if (r - l + 1 > bd) {\n    bd = r - l + 1;\n    bl = l;\n  }\n}\nrobo.di_phai(bl + 1);\nfor (let i = bl; i < bl + bd; i++) {\n  robo.to_mau(mau[s[i]]);\n  if (i < bl + bd - 1) {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng: chuỗi màu dự kiến của băng rôn. Ô đầu băng rôn ở ngay bên phải bảng.\nDictionary<char, string> mau = new Dictionary<char, string>\n{\n    { 'd', \"do\" }, { 'c', \"cam\" }, { 'v', \"vang\" }, { 'x', \"xanh\" },\n    { 'l', \"lam\" }, { 't', \"tim\" }, { 'h', \"hong\" }, { 'n', \"nau\" }\n};\nrobo.di_phai();\nstring s = robo.doc_bang();\n",
+      "goiY": [
+        "Tìm đoạn trước, tô sau. Em cần hai số: ô bắt đầu của đoạn và độ dài đoạn. Đứng trên bảng thì ô thứ i (tính từ 0) cách Robo i + 1 ô.",
+        "Cho con trỏ phải r chạy từ đầu tới cuối chuỗi. Nhớ chỗ gặp mỗi màu lần cuối (một `Dictionary<char, int>`); nếu màu s[r] đã gặp ở trong đoạn hiện tại thì con trỏ trái nhảy tới ngay sau chỗ đó. Đoạn mới dài hơn hẳn đoạn tốt nhất thì ghi lại."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "var robo = new Robo();\n\nDictionary<char, string> mau = new Dictionary<char, string>\n{\n    { 'd', \"do\" }, { 'c', \"cam\" }, { 'v', \"vang\" }, { 'x', \"xanh\" },\n    { 'l', \"lam\" }, { 't', \"tim\" }, { 'h', \"hong\" }, { 'n', \"nau\" }\n};\nrobo.di_phai();\nstring s = robo.doc_bang();\nDictionary<char, int> vt = new Dictionary<char, int>();\nint l = 0;\nint bl = 0;\nint bd = 0;\nfor (int r = 0; r < s.Length; r++)\n{\n    if (vt.ContainsKey(s[r]) && vt[s[r]] >= l)\n    {\n        l = vt[s[r]] + 1;\n    }\n    vt[s[r]] = r;\n    if (r - l + 1 > bd)\n    {\n        bd = r - l + 1;\n        bl = l;\n    }\n}\nrobo.di_phai(bl + 1);\nfor (int i = bl; i < bl + bd; i++)\n{\n    robo.to_mau(mau[s[i]]);\n    if (i < bl + bd - 1)\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng: chuỗi màu dự kiến của băng rôn. Ô đầu băng rôn ở ngay bên phải bảng.\n\tmau := map[byte]string{'d': \"do\", 'c': \"cam\", 'v': \"vang\", 'x': \"xanh\", 'l': \"lam\", 't': \"tim\", 'h': \"hong\", 'n': \"nau\"}\n\trobo.di_phai()\n\ts := robo.doc_bang().Chu()\n\t_, _ = mau, s // Go báo lỗi nếu biến chưa dùng: dùng rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Tìm đoạn trước, tô sau. Em cần hai số: ô bắt đầu của đoạn và độ dài đoạn. Đứng trên bảng thì ô thứ i (tính từ 0) cách Robo i + 1 ô.",
+        "Cho con trỏ phải r chạy từ đầu tới cuối chuỗi. Nhớ chỗ gặp mỗi màu lần cuối trong một `map[byte]int`; nếu màu `s[r]` đã gặp ở trong đoạn hiện tại thì con trỏ trái nhảy tới ngay sau chỗ đó. Đoạn mới dài hơn hẳn đoạn tốt nhất thì ghi lại."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\tmau := map[byte]string{'d': \"do\", 'c': \"cam\", 'v': \"vang\", 'x': \"xanh\", 'l': \"lam\", 't': \"tim\", 'h': \"hong\", 'n': \"nau\"}\n\trobo.di_phai()\n\ts := robo.doc_bang().Chu()\n\tvt := map[byte]int{}\n\tl := 0\n\tbl := 0\n\tbd := 0\n\tfor r := 0; r < len(s); r++ {\n\t\tif j, co := vt[s[r]]; co && j >= l {\n\t\t\tl = j + 1\n\t\t}\n\t\tvt[s[r]] = r\n\t\tif r-l+1 > bd {\n\t\t\tbd = r - l + 1\n\t\t\tbl = l\n\t\t}\n\t}\n\trobo.di_phai(bl + 1)\n\tfor i := bl; i < bl+bd; i++ {\n\t\trobo.to_mau(mau[s[i]])\n\t\tif i < bl+bd-1 {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

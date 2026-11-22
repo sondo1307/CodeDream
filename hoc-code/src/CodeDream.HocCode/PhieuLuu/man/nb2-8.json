@@ -1,0 +1,233 @@
+{
+  "id": "nb2-8",
+  "thuTu": 1048,
+  "ten": "Pháo đài số thứ k",
+  "khaiNiem": "Tổng hợp rẽ nhánh",
+  "moTa": "Trùm cuối chương! Pháo đài có hai cửa và một ngã ba bí ẩn.\n\n**Cửa 1:** năm bảng ghi năm số. Mã cửa là số **xuất hiện nhiều lần nhất**. Nếu có nhiều số cùng xuất hiện nhiều nhất thì lấy số **lớn nhất** trong chúng. Ví dụ 4, 7, 4, 7, 2: số 4 và số 7 đều xuất hiện 2 lần, mã là 7.\n\n**Cửa 2:** bảng ghi số **k**. Viết dãy số tự nhiên thành từng nhóm 3 số: nhóm thứ nhất tăng dần, nhóm thứ hai giảm dần, nhóm thứ ba tăng dần, cứ thế: 1 2 3 6 5 4 7 8 9 12 11 10 … Mã cửa là số đứng thứ **k** trong dãy.\n\n**Ngã ba:** sau cửa 2, một trong hai lối (lên hoặc xuống) bị tường bịt. Dùng `robo.co_tuong(\"len\")` để biết đi lối nào, vòng sang phải 2 ô rồi về cờ.\n\n**Kiến thức:** đếm bằng so sánh, chia lấy nguyên và chia lấy dư, `if` lồng nhau, cảm biến.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if"
+  ],
+  "sao": {
+    "gon": 43
+  },
+  "banDo": [
+    {
+      "o": [
+        "###############",
+        "###########...#",
+        "#RBBBBBD.BD.#C#",
+        "############..#",
+        "###############"
+      ],
+      "bang": {
+        "2,2": 4,
+        "2,3": 7,
+        "2,4": 4,
+        "2,5": 7,
+        "2,6": 2,
+        "2,9": 4
+      },
+      "maCua": {
+        "2,7": 7,
+        "2,10": 6
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "###############",
+        "############..#",
+        "#RBBBBBD.BD.#C#",
+        "###########...#",
+        "###############"
+      ],
+      "bang": {
+        "2,2": 5,
+        "2,3": 3,
+        "2,4": 5,
+        "2,5": 9,
+        "2,6": 5,
+        "2,9": 10
+      },
+      "maCua": {
+        "2,7": 5,
+        "2,10": 12
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "###############",
+        "############..#",
+        "#RBBBBBD.BD.#C#",
+        "###########...#",
+        "###############"
+      ],
+      "bang": {
+        "2,2": 8,
+        "2,3": 1,
+        "2,4": 6,
+        "2,5": 1,
+        "2,6": 8,
+        "2,9": 16
+      },
+      "maCua": {
+        "2,7": 8,
+        "2,10": 18
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "###############",
+        "###########...#",
+        "#RBBBBBD.BD.#C#",
+        "############..#",
+        "###############"
+      ],
+      "bang": {
+        "2,2": 6,
+        "2,3": 9,
+        "2,4": 6,
+        "2,5": 9,
+        "2,6": 6,
+        "2,9": 3
+      },
+      "maCua": {
+        "2,7": 6,
+        "2,10": 3
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "###############",
+        "###########...#",
+        "#RBBBBBD.BD.#C#",
+        "############..#",
+        "###############"
+      ],
+      "bang": {
+        "2,2": 9,
+        "2,3": 4,
+        "2,4": 6,
+        "2,5": 2,
+        "2,6": 7,
+        "2,9": 6
+      },
+      "maCua": {
+        "2,7": 9,
+        "2,10": 4
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "###############",
+        "############..#",
+        "#RBBBBBD.BD.#C#",
+        "###########...#",
+        "###############"
+      ],
+      "bang": {
+        "2,2": 6,
+        "2,3": 6,
+        "2,4": 1,
+        "2,5": 1,
+        "2,6": 5,
+        "2,9": 22
+      },
+      "maCua": {
+        "2,7": 6,
+        "2,10": 24
+      },
+      "buocToiDa": 16
+    }
+  ],
+  "codeMau": "# Đếm số lần a xuất hiện: so a với từng số còn lại, mỗi lần bằng nhau thì cộng 1.\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Cửa 1: với mỗi số, đếm xem nó bằng bao nhiêu số trong năm số. Nhớ số tốt nhất và số lần của nó; số mới tốt hơn khi đếm được nhiều hơn, hoặc đếm bằng mà lớn hơn.",
+    "Cửa 2: số thứ k nằm ở nhóm q = (k − 1) chia 3 (lấy phần nguyên), vị trí r = (k − 1) chia 3 lấy dư. Nhóm q có các số 3q + 1, 3q + 2, 3q + 3. Nhóm chẵn đi xuôi, nhóm lẻ đi ngược.",
+    "Đứng trên bảng thứ năm là sát cửa 1; mở xong đi 3 ô tới bảng k, đứng đó là sát cửa 2. Mở xong đi 2 ô tới ngã ba. Lối lên bị bịt thì xuống 1, sang phải 2, lên 1; ngược lại thì lên, sang phải 2, xuống."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\nrobo.di_phai()\nb = robo.doc_bang()\nrobo.di_phai()\nc = robo.doc_bang()\nrobo.di_phai()\nd = robo.doc_bang()\nrobo.di_phai()\ne = robo.doc_bang()\nso = a\ndem = (a == b) + (a == c) + (a == d) + (a == e)\nt = (b == a) + (b == c) + (b == d) + (b == e)\nif t > dem or (t == dem and b > so):\n    so = b\n    dem = t\nt = (c == a) + (c == b) + (c == d) + (c == e)\nif t > dem or (t == dem and c > so):\n    so = c\n    dem = t\nt = (d == a) + (d == b) + (d == c) + (d == e)\nif t > dem or (t == dem and d > so):\n    so = d\n    dem = t\nt = (e == a) + (e == b) + (e == c) + (e == d)\nif t > dem or (t == dem and e > so):\n    so = e\nrobo.mo_cua(so)\nrobo.di_phai(3)\nk = robo.doc_bang()\nq = (k - 1) // 3\nr = (k - 1) % 3\nif q % 2 == 0:\n    robo.mo_cua(3 * q + 1 + r)\nelse:\n    robo.mo_cua(3 * q + 3 - r)\nrobo.di_phai(2)\nif robo.co_tuong(\"len\"):\n    robo.di_xuong()\n    robo.di_phai(2)\n    robo.di_len()\nelse:\n    robo.di_len()\n    robo.di_phai(2)\n    robo.di_xuong()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Đếm số lần a xuất hiện: so a với từng số còn lại, mỗi lần bằng nhau thì cộng 1.\n    // Mẹo C++: (a == b) là 1 nếu đúng, 0 nếu sai, nên cộng được.\n    robo.di_phai();\n    int a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Cửa 1: với mỗi số, đếm xem nó bằng bao nhiêu số trong năm số. Nhớ số tốt nhất và số lần của nó; số mới tốt hơn khi đếm được nhiều hơn, hoặc đếm bằng mà lớn hơn.",
+        "Cửa 2: số thứ k nằm ở nhóm q = (k − 1) chia 3 (lấy phần nguyên), vị trí r = (k − 1) chia 3 lấy dư. Nhóm q có các số 3q + 1, 3q + 2, 3q + 3. Nhóm chẵn đi xuôi, nhóm lẻ đi ngược.",
+        "Đứng trên bảng thứ năm là sát cửa 1; mở xong đi 3 ô tới bảng k, đứng đó là sát cửa 2. Mở xong đi 2 ô tới ngã ba. Lối lên bị bịt thì xuống 1, sang phải 2, lên 1; ngược lại thì lên, sang phải 2, xuống."
+      ],
+      "gon": 43,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_phai();\n    int c = robo.doc_bang();\n    robo.di_phai();\n    int d = robo.doc_bang();\n    robo.di_phai();\n    int e = robo.doc_bang();\n    int so = a;\n    int dem = (a == b) + (a == c) + (a == d) + (a == e);\n    int t = (b == a) + (b == c) + (b == d) + (b == e);\n    if (t > dem || (t == dem && b > so)) {\n        so = b;\n        dem = t;\n    }\n    t = (c == a) + (c == b) + (c == d) + (c == e);\n    if (t > dem || (t == dem && c > so)) {\n        so = c;\n        dem = t;\n    }\n    t = (d == a) + (d == b) + (d == c) + (d == e);\n    if (t > dem || (t == dem && d > so)) {\n        so = d;\n        dem = t;\n    }\n    t = (e == a) + (e == b) + (e == c) + (e == d);\n    if (t > dem || (t == dem && e > so)) {\n        so = e;\n    }\n    robo.mo_cua(so);\n    robo.di_phai(3);\n    int k = robo.doc_bang();\n    int q = (k - 1) / 3;\n    int r = (k - 1) % 3;\n    if (q % 2 == 0) {\n        robo.mo_cua(3 * q + 1 + r);\n    } else {\n        robo.mo_cua(3 * q + 3 - r);\n    }\n    robo.di_phai(2);\n    if (robo.co_tuong(\"len\")) {\n        robo.di_xuong();\n        robo.di_phai(2);\n        robo.di_len();\n    } else {\n        robo.di_len();\n        robo.di_phai(2);\n        robo.di_xuong();\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đếm số lần a xuất hiện: so a với từng số còn lại, mỗi lần bằng nhau thì cộng 1.\n    robo.di_phai();\n    int a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Cửa 1: với mỗi số, đếm xem nó bằng bao nhiêu số trong năm số (trong C, `(a == b)` bằng 1 nếu đúng, 0 nếu sai, cộng được). Nhớ số tốt nhất và số lần của nó; số mới tốt hơn khi đếm được nhiều hơn, hoặc đếm bằng mà lớn hơn.",
+        "Cửa 2: số thứ k nằm ở nhóm q = (k − 1) / 3, vị trí r = (k − 1) % 3. Nhóm q có các số 3q + 1, 3q + 2, 3q + 3. Nhóm chẵn đi xuôi, nhóm lẻ đi ngược.",
+        "Đứng trên bảng thứ năm là sát cửa 1; mở xong đi 3 ô tới bảng k, đứng đó là sát cửa 2. Mở xong đi 2 ô tới ngã ba. Lối lên bị bịt thì xuống 1, sang phải 2, lên 1; ngược lại thì lên, sang phải 2, xuống."
+      ],
+      "gon": 43,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_phai();\n    int c = robo.doc_bang();\n    robo.di_phai();\n    int d = robo.doc_bang();\n    robo.di_phai();\n    int e = robo.doc_bang();\n    int so = a;\n    int dem = (a == b) + (a == c) + (a == d) + (a == e);\n    int t = (b == a) + (b == c) + (b == d) + (b == e);\n    if (t > dem || (t == dem && b > so)) {\n        so = b;\n        dem = t;\n    }\n    t = (c == a) + (c == b) + (c == d) + (c == e);\n    if (t > dem || (t == dem && c > so)) {\n        so = c;\n        dem = t;\n    }\n    t = (d == a) + (d == b) + (d == c) + (d == e);\n    if (t > dem || (t == dem && d > so)) {\n        so = d;\n        dem = t;\n    }\n    t = (e == a) + (e == b) + (e == c) + (e == d);\n    if (t > dem || (t == dem && e > so)) {\n        so = e;\n    }\n    robo.mo_cua(so);\n    robo.di_phai(3);\n    int k = robo.doc_bang();\n    int q = (k - 1) / 3;\n    int r = (k - 1) % 3;\n    if (q % 2 == 0) {\n        robo.mo_cua(3 * q + 1 + r);\n    } else {\n        robo.mo_cua(3 * q + 3 - r);\n    }\n    robo.di_phai(2);\n    if (robo.co_tuong(\"len\")) {\n        robo.di_xuong();\n        robo.di_phai(2);\n        robo.di_len();\n    } else {\n        robo.di_len();\n        robo.di_phai(2);\n        robo.di_xuong();\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đếm số lần a xuất hiện: so a với từng số còn lại, mỗi lần bằng nhau thì cộng 1.\n        robo.di_phai();\n        int a = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Cửa 1: với mỗi số, đếm xem nó bằng bao nhiêu số trong năm số. Java không cộng được `true`/`false`, nên đổi mỗi phép so sánh ra 0 hoặc 1: `(a == b ? 1 : 0)`. Nhớ số tốt nhất và số lần của nó; số mới tốt hơn khi đếm được nhiều hơn, hoặc đếm bằng mà lớn hơn.",
+        "Cửa 2: số thứ k nằm ở nhóm `q = (k - 1) / 3`, vị trí `r = (k - 1) % 3`. Nhóm q có các số 3q + 1, 3q + 2, 3q + 3. Nhóm chẵn đi xuôi, nhóm lẻ đi ngược.",
+        "Đứng trên bảng thứ năm là sát cửa 1; mở xong đi 3 ô tới bảng k, đứng đó là sát cửa 2. Mở xong đi 2 ô tới ngã ba. Lối lên bị bịt thì xuống 1, sang phải 2, lên 1; ngược lại thì lên, sang phải 2, xuống."
+      ],
+      "gon": 43,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int a = robo.doc_bang();\n        robo.di_phai();\n        int b = robo.doc_bang();\n        robo.di_phai();\n        int c = robo.doc_bang();\n        robo.di_phai();\n        int d = robo.doc_bang();\n        robo.di_phai();\n        int e = robo.doc_bang();\n        int so = a;\n        int dem = (a == b ? 1 : 0) + (a == c ? 1 : 0) + (a == d ? 1 : 0) + (a == e ? 1 : 0);\n        int t = (b == a ? 1 : 0) + (b == c ? 1 : 0) + (b == d ? 1 : 0) + (b == e ? 1 : 0);\n        if (t > dem || (t == dem && b > so)) {\n            so = b;\n            dem = t;\n        }\n        t = (c == a ? 1 : 0) + (c == b ? 1 : 0) + (c == d ? 1 : 0) + (c == e ? 1 : 0);\n        if (t > dem || (t == dem && c > so)) {\n            so = c;\n            dem = t;\n        }\n        t = (d == a ? 1 : 0) + (d == b ? 1 : 0) + (d == c ? 1 : 0) + (d == e ? 1 : 0);\n        if (t > dem || (t == dem && d > so)) {\n            so = d;\n            dem = t;\n        }\n        t = (e == a ? 1 : 0) + (e == b ? 1 : 0) + (e == c ? 1 : 0) + (e == d ? 1 : 0);\n        if (t > dem || (t == dem && e > so)) {\n            so = e;\n        }\n        robo.mo_cua(so);\n        robo.di_phai(3);\n        int k = robo.doc_bang();\n        int q = (k - 1) / 3;\n        int r = (k - 1) % 3;\n        if (q % 2 == 0) {\n            robo.mo_cua(3 * q + 1 + r);\n        } else {\n            robo.mo_cua(3 * q + 3 - r);\n        }\n        robo.di_phai(2);\n        if (robo.co_tuong(\"len\")) {\n            robo.di_xuong();\n            robo.di_phai(2);\n            robo.di_len();\n        } else {\n            robo.di_len();\n            robo.di_phai(2);\n            robo.di_xuong();\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đếm số lần a xuất hiện: so a với từng số còn lại, mỗi lần bằng nhau thì cộng 1.\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "goiY": [
+        "Cửa 1: với mỗi số, đếm xem nó bằng bao nhiêu số trong năm số (trong JavaScript, `(a == b) + (a == c)` cộng được: đúng là 1, sai là 0). Nhớ số tốt nhất và số lần của nó; số mới tốt hơn khi đếm được nhiều hơn, hoặc đếm bằng mà lớn hơn.",
+        "Cửa 2: số thứ k nằm ở nhóm `q = Math.floor((k - 1) / 3)`, vị trí `r = (k - 1) % 3`. Nhóm q có các số 3q + 1, 3q + 2, 3q + 3. Nhóm chẵn đi xuôi, nhóm lẻ đi ngược.",
+        "Đứng trên bảng thứ năm là sát cửa 1; mở xong đi 3 ô tới bảng k, đứng đó là sát cửa 2. Mở xong đi 2 ô tới ngã ba. Lối lên bị bịt thì xuống 1, sang phải 2, lên 1; ngược lại thì lên, sang phải 2, xuống."
+      ],
+      "gon": 43,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nrobo.di_phai();\nlet b = robo.doc_bang();\nrobo.di_phai();\nlet c = robo.doc_bang();\nrobo.di_phai();\nlet d = robo.doc_bang();\nrobo.di_phai();\nlet e = robo.doc_bang();\nlet so = a;\nlet dem = (a == b) + (a == c) + (a == d) + (a == e);\nlet t = (b == a) + (b == c) + (b == d) + (b == e);\nif (t > dem || (t == dem && b > so)) {\n  so = b;\n  dem = t;\n}\nt = (c == a) + (c == b) + (c == d) + (c == e);\nif (t > dem || (t == dem && c > so)) {\n  so = c;\n  dem = t;\n}\nt = (d == a) + (d == b) + (d == c) + (d == e);\nif (t > dem || (t == dem && d > so)) {\n  so = d;\n  dem = t;\n}\nt = (e == a) + (e == b) + (e == c) + (e == d);\nif (t > dem || (t == dem && e > so)) {\n  so = e;\n}\nrobo.mo_cua(so);\nrobo.di_phai(3);\nlet k = robo.doc_bang();\nlet q = Math.floor((k - 1) / 3);\nlet r = (k - 1) % 3;\nif (q % 2 == 0) {\n  robo.mo_cua(3 * q + 1 + r);\n} else {\n  robo.mo_cua(3 * q + 3 - r);\n}\nrobo.di_phai(2);\nif (robo.co_tuong(\"len\")) {\n  robo.di_xuong();\n  robo.di_phai(2);\n  robo.di_len();\n} else {\n  robo.di_len();\n  robo.di_phai(2);\n  robo.di_xuong();\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đếm số lần a xuất hiện: so a với từng số còn lại, mỗi lần bằng nhau thì cộng 1.\nrobo.di_phai();\nint a = robo.doc_bang();\n",
+      "goiY": [
+        "Cửa 1: với mỗi số, đếm xem nó bằng bao nhiêu số trong năm số. Mẹo C#: `(a == b ? 1 : 0)` bằng 1 khi hai số bằng nhau, bằng 0 khi khác nhau, cộng các mẹo đó lại là ra số lần. Nhớ số tốt nhất và số lần của nó; số mới tốt hơn khi đếm được nhiều hơn, hoặc đếm bằng mà lớn hơn.",
+        "Cửa 2: số thứ k nằm ở nhóm q = `(k - 1) / 3`, vị trí r = `(k - 1) % 3`. Nhóm q có các số 3q + 1, 3q + 2, 3q + 3. Nhóm chẵn đi xuôi, nhóm lẻ đi ngược.",
+        "Đứng trên bảng thứ năm là sát cửa 1; mở xong đi 3 ô tới bảng k, đứng đó là sát cửa 2. Mở xong đi 2 ô tới ngã ba. Lối lên bị bịt thì xuống 1, sang phải 2, lên 1; ngược lại thì lên, sang phải 2, xuống."
+      ],
+      "gon": 43,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint a = robo.doc_bang();\nrobo.di_phai();\nint b = robo.doc_bang();\nrobo.di_phai();\nint c = robo.doc_bang();\nrobo.di_phai();\nint d = robo.doc_bang();\nrobo.di_phai();\nint e = robo.doc_bang();\nint so = a;\nint dem = (a == b ? 1 : 0) + (a == c ? 1 : 0) + (a == d ? 1 : 0) + (a == e ? 1 : 0);\nint t = (b == a ? 1 : 0) + (b == c ? 1 : 0) + (b == d ? 1 : 0) + (b == e ? 1 : 0);\nif (t > dem || (t == dem && b > so))\n{\n    so = b;\n    dem = t;\n}\nt = (c == a ? 1 : 0) + (c == b ? 1 : 0) + (c == d ? 1 : 0) + (c == e ? 1 : 0);\nif (t > dem || (t == dem && c > so))\n{\n    so = c;\n    dem = t;\n}\nt = (d == a ? 1 : 0) + (d == b ? 1 : 0) + (d == c ? 1 : 0) + (d == e ? 1 : 0);\nif (t > dem || (t == dem && d > so))\n{\n    so = d;\n    dem = t;\n}\nt = (e == a ? 1 : 0) + (e == b ? 1 : 0) + (e == c ? 1 : 0) + (e == d ? 1 : 0);\nif (t > dem || (t == dem && e > so))\n{\n    so = e;\n}\nrobo.mo_cua(so);\nrobo.di_phai(3);\nint k = robo.doc_bang();\nint q = (k - 1) / 3;\nint r = (k - 1) % 3;\nif (q % 2 == 0)\n{\n    robo.mo_cua(3 * q + 1 + r);\n}\nelse\n{\n    robo.mo_cua(3 * q + 3 - r);\n}\nrobo.di_phai(2);\nif (robo.co_tuong(\"len\"))\n{\n    robo.di_xuong();\n    robo.di_phai(2);\n    robo.di_len();\n}\nelse\n{\n    robo.di_len();\n    robo.di_phai(2);\n    robo.di_xuong();\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đếm số lần a xuất hiện: so a với từng số còn lại, mỗi lần bằng nhau thì cộng 1.\n\t// Trong Go có thể đếm bằng map: dem := map[int]int{} rồi dem[a]++.\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Cửa 1: với mỗi số, đếm xem nó xuất hiện bao nhiêu lần trong năm số. Trong Go, `dem := map[int]int{}` rồi `dem[a]++` cho từng số là `dem[x]` cho biết số lần của x. Nhớ số tốt nhất; số mới tốt hơn khi đếm được nhiều hơn, hoặc đếm bằng mà lớn hơn.",
+        "Cửa 2: số thứ k nằm ở nhóm q = `(k - 1) / 3`, vị trí r = `(k - 1) % 3`. Nhóm q có các số 3q + 1, 3q + 2, 3q + 3. Nhóm chẵn đi xuôi, nhóm lẻ đi ngược.",
+        "Đứng trên bảng thứ năm là sát cửa 1; mở xong đi 3 ô tới bảng k, đứng đó là sát cửa 2. Mở xong đi 2 ô tới ngã ba. Lối lên bị bịt thì xuống 1, sang phải 2, lên 1; ngược lại thì lên, sang phải 2, xuống."
+      ],
+      "gon": 41,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\trobo.di_phai()\n\tb := robo.doc_bang().So()\n\trobo.di_phai()\n\tc := robo.doc_bang().So()\n\trobo.di_phai()\n\td := robo.doc_bang().So()\n\trobo.di_phai()\n\te := robo.doc_bang().So()\n\tdem := map[int]int{}\n\tdem[a]++\n\tdem[b]++\n\tdem[c]++\n\tdem[d]++\n\tdem[e]++\n\tso := a\n\tif dem[b] > dem[so] || (dem[b] == dem[so] && b > so) {\n\t\tso = b\n\t}\n\tif dem[c] > dem[so] || (dem[c] == dem[so] && c > so) {\n\t\tso = c\n\t}\n\tif dem[d] > dem[so] || (dem[d] == dem[so] && d > so) {\n\t\tso = d\n\t}\n\tif dem[e] > dem[so] || (dem[e] == dem[so] && e > so) {\n\t\tso = e\n\t}\n\trobo.mo_cua(so)\n\trobo.di_phai(3)\n\tk := robo.doc_bang().So()\n\tq := (k - 1) / 3\n\tr := (k - 1) % 3\n\tif q%2 == 0 {\n\t\trobo.mo_cua(3*q + 1 + r)\n\t} else {\n\t\trobo.mo_cua(3*q + 3 - r)\n\t}\n\trobo.di_phai(2)\n\tif robo.co_tuong(\"len\") {\n\t\trobo.di_xuong()\n\t\trobo.di_phai(2)\n\t\trobo.di_len()\n\t} else {\n\t\trobo.di_len()\n\t\trobo.di_phai(2)\n\t\trobo.di_xuong()\n\t}\n}\n"
+    }
+  }
+}

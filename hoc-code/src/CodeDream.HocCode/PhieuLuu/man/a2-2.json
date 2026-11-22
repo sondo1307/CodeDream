@@ -1,0 +1,277 @@
+{
+  "id": "a2-2",
+  "thuTu": 7,
+  "ten": "Kệ hàng cách đều",
+  "khaiNiem": "Dãy số cách đều",
+  "moTa": "Kho hàng của Robo có một dãy kệ đặt **cách đều** nhau. Ô ngay sau bảng thứ ba là ô số 1, rồi ô số 2, ô số 3... Bảng thứ nhất ghi số ô của kệ thứ nhất, bảng thứ hai ghi số ô của kệ thứ hai, bảng thứ ba ghi số **n**.\n\nHộp trên cùng của **kệ thứ n** bị xếp nhầm chỗ! Em dùng **Tay nâng**: tới kệ thứ n, `robo.nhac_hop()` nhấc hộp trên cùng, mang sang **kệ ngay sau nó** (kệ thứ n + 1) rồi `robo.dat_hop()` đặt lên trên cùng.\n\nSố ô của các kệ là một dãy số cách đều: từ hai số đầu em tìm được khoảng cách, rồi dùng công thức số hạng thứ n như các bài Dãy số.",
+  "mucTieu": {
+    "xepHop": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop",
+    "xem_hop"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 11
+  },
+  "banDo": [
+    {
+      "o": [
+        "#####################",
+        "#RBBB...............#",
+        "#####################"
+      ],
+      "bang": {
+        "1,2": 2,
+        "1,3": 5,
+        "1,4": 3
+      },
+      "hop": {
+        "1,6": [
+          4
+        ],
+        "1,9": [
+          7,
+          1,
+          9
+        ],
+        "1,12": [
+          3,
+          8
+        ],
+        "1,15": [
+          2
+        ],
+        "1,18": [
+          6,
+          5,
+          10
+        ]
+      },
+      "dichHop": {
+        "1,12": [
+          3
+        ],
+        "1,15": [
+          2,
+          8
+        ]
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "####################",
+        "#RBBB..............#",
+        "####################"
+      ],
+      "bang": {
+        "1,2": 3,
+        "1,3": 5,
+        "1,4": 4
+      },
+      "hop": {
+        "1,7": [
+          8,
+          2
+        ],
+        "1,9": [
+          5
+        ],
+        "1,11": [
+          1,
+          7,
+          3
+        ],
+        "1,13": [
+          9,
+          6
+        ],
+        "1,15": [
+          4
+        ],
+        "1,17": [
+          11,
+          10,
+          12
+        ]
+      },
+      "dichHop": {
+        "1,13": [
+          9
+        ],
+        "1,15": [
+          4,
+          6
+        ]
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "####################",
+        "#RBBB..............#",
+        "####################"
+      ],
+      "bang": {
+        "1,2": 1,
+        "1,3": 4,
+        "1,4": 4
+      },
+      "hop": {
+        "1,5": [
+          6,
+          3
+        ],
+        "1,8": [
+          9
+        ],
+        "1,11": [
+          2,
+          8,
+          1
+        ],
+        "1,14": [
+          5,
+          7
+        ],
+        "1,17": [
+          4
+        ]
+      },
+      "dichHop": {
+        "1,14": [
+          5
+        ],
+        "1,17": [
+          4,
+          7
+        ]
+      },
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "###################",
+        "#RBBB.............#",
+        "###################"
+      ],
+      "bang": {
+        "1,2": 4,
+        "1,3": 6,
+        "1,4": 2
+      },
+      "hop": {
+        "1,8": [
+          5,
+          9,
+          2
+        ],
+        "1,10": [
+          7,
+          1
+        ],
+        "1,12": [
+          8
+        ],
+        "1,14": [
+          3,
+          6,
+          4
+        ],
+        "1,16": [
+          10,
+          11
+        ]
+      },
+      "dichHop": {
+        "1,10": [
+          7
+        ],
+        "1,12": [
+          8,
+          1
+        ]
+      },
+      "buocToiDa": 13
+    }
+  ],
+  "codeMau": "# Bảng 1: số ô của kệ thứ nhất. Bảng 2: số ô của kệ thứ hai. Bảng 3: n.\n# Đứng ở bảng thứ ba, đi sang phải x ô là tới ô số x.\n# robo.xem_hop() cho biết số trên hộp trên cùng chỗ Robo đứng.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Khoảng cách giữa hai kệ liền nhau là hiệu của hai số trên hai bảng đầu.",
+    "Số hạng thứ n của dãy cách đều = số hạng đầu + (n − 1) × khoảng cách. Đó là số ô của kệ thứ n.",
+    "Từ kệ thứ n sang kệ thứ n + 1 chỉ cần đi thêm đúng một khoảng cách."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\nrobo.di_phai()\nb = robo.doc_bang()\nrobo.di_phai()\nn = robo.doc_bang()\ncuoi = a + (n - 1) * (b - a)\nrobo.di_phai(cuoi)\nrobo.nhac_hop()\nrobo.di_phai(b - a)\nrobo.dat_hop()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bảng 1: số ô của kệ thứ nhất. Bảng 2: số ô của kệ thứ hai. Bảng 3: n.\n    // Đứng ở bảng thứ ba, đi sang phải x ô là tới ô số x.\n    // robo.xem_hop() cho biết số trên hộp trên cùng chỗ Robo đứng.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Khoảng cách giữa hai kệ liền nhau là hiệu của hai số trên hai bảng đầu.",
+        "Số hạng thứ n của dãy cách đều = số hạng đầu + (n − 1) × khoảng cách. Đó là số ô của kệ thứ n.",
+        "Từ kệ thứ n sang kệ thứ n + 1 chỉ cần đi thêm đúng một khoảng cách."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int cuoi = a + (n - 1) * (b - a);\n    robo.di_phai(cuoi);\n    robo.nhac_hop();\n    robo.di_phai(b - a);\n    robo.dat_hop();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: số ô của kệ thứ nhất. Bảng 2: số ô của kệ thứ hai. Bảng 3: n.\n    // Đứng ở bảng thứ ba, đi sang phải x ô là tới ô số x.\n    // robo.xem_hop() cho biết số trên hộp trên cùng chỗ Robo đứng.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Khoảng cách giữa hai kệ liền nhau là hiệu của hai số trên hai bảng đầu.",
+        "Số hạng thứ n của dãy cách đều = số hạng đầu + (n − 1) × khoảng cách. Đó là số ô của kệ thứ n.",
+        "Từ kệ thứ n sang kệ thứ n + 1 chỉ cần đi thêm đúng một khoảng cách."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int cuoi = a + (n - 1) * (b - a);\n    robo.di_phai(cuoi);\n    robo.nhac_hop();\n    robo.di_phai(b - a);\n    robo.dat_hop();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: số ô của kệ thứ nhất. Bảng 2: số ô của kệ thứ hai. Bảng 3: n.\n        // Đứng ở bảng thứ ba, đi sang phải x ô là tới ô số x.\n        // robo.xem_hop() cho biết số trên hộp trên cùng chỗ Robo đứng.\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Khoảng cách giữa hai kệ liền nhau là hiệu của hai số trên hai bảng đầu.",
+        "Số hạng thứ n của dãy cách đều = số hạng đầu + (n − 1) × khoảng cách. Đó là số ô của kệ thứ n.",
+        "Từ kệ thứ n sang kệ thứ n + 1 chỉ cần đi thêm đúng một khoảng cách."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int a = robo.doc_bang();\n        robo.di_phai();\n        int b = robo.doc_bang();\n        robo.di_phai();\n        int n = robo.doc_bang();\n        int cuoi = a + (n - 1) * (b - a);\n        robo.di_phai(cuoi);\n        robo.nhac_hop();\n        robo.di_phai(b - a);\n        robo.dat_hop();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: số ô của kệ thứ nhất. Bảng 2: số ô của kệ thứ hai. Bảng 3: n.\n// Đứng ở bảng thứ ba, đi sang phải x ô là tới ô số x.\n// robo.xem_hop() cho biết số trên hộp trên cùng chỗ Robo đứng.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Khoảng cách giữa hai kệ liền nhau là hiệu của hai số trên hai bảng đầu.",
+        "Số hạng thứ n của dãy cách đều = số hạng đầu + (n − 1) × khoảng cách. Đó là số ô của kệ thứ n.",
+        "Từ kệ thứ n sang kệ thứ n + 1 chỉ cần đi thêm đúng một khoảng cách."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nrobo.di_phai();\nlet b = robo.doc_bang();\nrobo.di_phai();\nlet n = robo.doc_bang();\nlet cuoi = a + (n - 1) * (b - a);\nrobo.di_phai(cuoi);\nrobo.nhac_hop();\nrobo.di_phai(b - a);\nrobo.dat_hop();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: số ô của kệ thứ nhất. Bảng 2: số ô của kệ thứ hai. Bảng 3: n.\n// Đứng ở bảng thứ ba, đi sang phải x ô là tới ô số x.\n// robo.xem_hop() cho biết số trên hộp trên cùng chỗ Robo đứng.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Khoảng cách giữa hai kệ liền nhau là hiệu của hai số trên hai bảng đầu.",
+        "Số hạng thứ n của dãy cách đều = số hạng đầu + (n − 1) × khoảng cách. Đó là số ô của kệ thứ n.",
+        "Từ kệ thứ n sang kệ thứ n + 1 chỉ cần đi thêm đúng một khoảng cách."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint a = robo.doc_bang();\nrobo.di_phai();\nint b = robo.doc_bang();\nrobo.di_phai();\nint n = robo.doc_bang();\nint cuoi = a + (n - 1) * (b - a);\nrobo.di_phai(cuoi);\nrobo.nhac_hop();\nrobo.di_phai(b - a);\nrobo.dat_hop();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: số ô của kệ thứ nhất. Bảng 2: số ô của kệ thứ hai. Bảng 3: n.\n\t// Đứng ở bảng thứ ba, đi sang phải x ô là tới ô số x.\n\t// robo.xem_hop() cho biết số trên hộp trên cùng chỗ Robo đứng.\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Khoảng cách giữa hai kệ liền nhau là hiệu của hai số trên hai bảng đầu.",
+        "Số hạng thứ n của dãy cách đều = số hạng đầu + (n − 1) × khoảng cách. Đó là số ô của kệ thứ n, ví dụ `a + (n-1)*(b-a)`.",
+        "Từ kệ thứ n sang kệ thứ n + 1 chỉ cần đi thêm đúng một khoảng cách."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\trobo.di_phai()\n\tb := robo.doc_bang().So()\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tcuoi := a + (n-1)*(b-a)\n\trobo.di_phai(cuoi)\n\trobo.nhac_hop()\n\trobo.di_phai(b - a)\n\trobo.dat_hop()\n}\n"
+    }
+  }
+}

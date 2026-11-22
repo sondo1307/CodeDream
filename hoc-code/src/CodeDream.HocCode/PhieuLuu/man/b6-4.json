@@ -1,0 +1,201 @@
+{
+  "id": "b6-4",
+  "thuTu": 35,
+  "ten": "Ma trận thủ thư",
+  "khaiNiem": "Tổng từng cột",
+  "moTa": "Đường hầm của bác thủ thư có bẫy và nhiều cửa. Trước mỗi cửa là một bảng ghi **chuỗi** số, ví dụ `\"7 2 9\"`: đó là một hàng của ma trận bí mật (các hàng trong một hầm dài bằng nhau).\n\nRobo gom các hàng đã đọc thành danh sách hai chiều. Mã mỗi cửa là **danh sách tổng từng cột** của mọi hàng đã gom tới lúc đó: hai hàng `\"7 2 9\"` và `\"5 1 4\"` cho mã `[12, 3, 13]`. Gặp bẫy thì nhảy qua, tới cờ là thắng!",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 8
+  },
+  "banDo": [
+    {
+      "o": [
+        "##############",
+        "#R.^.BD.^.BDC#",
+        "##############"
+      ],
+      "bang": {
+        "1,5": "7 2 9",
+        "1,10": "5 1 4"
+      },
+      "maCua": {
+        "1,6": [
+          7,
+          2,
+          9
+        ],
+        "1,11": [
+          12,
+          3,
+          13
+        ]
+      },
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "################",
+        "#R^.BD^.BD^BD.C#",
+        "################"
+      ],
+      "bang": {
+        "1,4": "3 8",
+        "1,8": "6 1",
+        "1,11": "1 4"
+      },
+      "maCua": {
+        "1,5": [
+          3,
+          8
+        ],
+        "1,9": [
+          9,
+          9
+        ],
+        "1,12": [
+          10,
+          13
+        ]
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "##########",
+        "#R..BD^.C#",
+        "##########"
+      ],
+      "bang": {
+        "1,4": "10 4 7 1"
+      },
+      "maCua": {
+        "1,5": [
+          10,
+          4,
+          7,
+          1
+        ]
+      },
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "##############",
+        "#R.BD^.^.BD.C#",
+        "##############"
+      ],
+      "bang": {
+        "1,3": "9 9 3",
+        "1,9": "12 5 2"
+      },
+      "maCua": {
+        "1,4": [
+          9,
+          9,
+          3
+        ],
+        "1,10": [
+          21,
+          14,
+          5
+        ]
+      },
+      "buocToiDa": 13
+    }
+  ],
+  "codeMau": "# Mỗi bảng là một hàng của ma trận, ví dụ \"7 2 9\".\n# Mã cửa: tổng từng cột của mọi hàng đã đọc, ví dụ [12, 3, 13].\nm = []\n",
+  "goiY": [
+    "Đi tới cờ bằng `while`; mỗi lượt xét: phía trước là bẫy thì nhảy, là cửa (`robo.co_tuong(\"phai\")`) thì đọc bảng và mở, còn lại thì đi.",
+    "`s.split()` cắt chuỗi thành các số dạng chuỗi; đổi sang số bằng `int(x)` rồi thêm cả hàng vào ma trận bằng `m.append(...)`.",
+    "Tổng cột `j` là `sum(h[j] for h in m)`. Làm vậy với mọi `j` trong `range(len(m[0]))` là được danh sách mã."
+  ],
+  "loiGiaiMau": "m = []\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        m.append([int(x) for x in robo.doc_bang().split()])\n        robo.mo_cua([sum(h[j] for h in m) for j in range(len(m[0]))])\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <sstream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Mỗi bảng là một hàng của ma trận, ví dụ \"7 2 9\".\n    // Mã cửa: tổng từng cột của mọi hàng đã đọc, ví dụ {12, 3, 13}.\n    vector<vector<int>> m;\n    return 0;\n}\n",
+      "goiY": [
+        "Đi tới cờ bằng `while`; mỗi lượt xét: phía trước là bẫy thì nhảy, là cửa (`robo.co_tuong(\"phai\")`) thì đọc bảng và mở, còn lại thì đi.",
+        "Cắt chuỗi thành số: `stringstream ss(s);` rồi `while (ss >> x)` lấy lần lượt từng số (cần `#include <sstream>`). Gom các số vào một `vector<int>` rồi thêm cả hàng vào ma trận bằng `m.push_back(...)`.",
+        "Tổng cột `j` là tổng của `m[i][j]` với mọi hàng `i`. Làm vậy với mọi `j` từ 0 tới số cột trừ 1 là được danh sách mã `vector<int>`."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <sstream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<vector<int>> m;\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            string s = robo.doc_bang();\n            stringstream ss(s);\n            vector<int> hang;\n            int x;\n            while (ss >> x) {\n                hang.push_back(x);\n            }\n            m.push_back(hang);\n            vector<int> ma(hang.size(), 0);\n            for (int j = 0; j < hang.size(); j++) {\n                for (int i = 0; i < m.size(); i++) {\n                    ma[j] += m[i][j];\n                }\n            }\n            robo.mo_cua(ma);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Mỗi bảng là một hàng của ma trận, ví dụ \"7 2 9\".\n    // Mã cửa: tổng từng cột của mọi hàng đã đọc, ví dụ [12, 3, 13].\n    int tong[20] = {0};\n    return 0;\n}\n",
+      "goiY": [
+        "Đi tới cờ bằng `while`; mỗi lượt xét: phía trước là bẫy thì nhảy, là cửa (`robo.co_tuong(\"phai\")`) thì đọc bảng và mở, còn lại thì đi.",
+        "Cắt chuỗi thành số: `strtok(s, \" \")` cho số đầu tiên (vẫn là chữ), `strtok(NULL, \" \")` cho số tiếp theo, hết thì trả `NULL`; `atoi(...)` đổi chữ thành số.",
+        "Tổng cột `j` là tổng các số thứ `j` của mọi hàng đã đọc. Giữ sẵn mảng `tong` (ban đầu toàn 0): đọc hàng mới thì cộng số thứ `j` vào `tong[j]`, rồi mở cửa bằng `robo.mo_cua_day(tong, n);` với `n` là số cột."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    int tong[20] = {0};\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            char *s = robo.doc_chu();\n            int n = 0;\n            for (char *so = strtok(s, \" \"); so != NULL; so = strtok(NULL, \" \")) {\n                tong[n] += atoi(so);\n                n++;\n            }\n            robo.mo_cua_day(tong, n);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Mỗi bảng là một hàng của ma trận, ví dụ \"7 2 9\".\n        // Mã cửa: tổng từng cột của mọi hàng đã đọc, ví dụ {12, 3, 13}.\n        List<int[]> m = new ArrayList<>();\n    }\n}\n",
+      "moTa": "Đường hầm của bác thủ thư có bẫy và nhiều cửa. Trước mỗi cửa là một bảng ghi **chuỗi** số, ví dụ `\"7 2 9\"`: đó là một hàng của ma trận bí mật (các hàng trong một hầm dài bằng nhau).\n\nRobo gom các hàng đã đọc thành danh sách hai chiều `List<int[]>`. Mã mỗi cửa là **mảng tổng từng cột** của mọi hàng đã gom tới lúc đó: hai hàng `\"7 2 9\"` và `\"5 1 4\"` cho mã `{12, 3, 13}`. Gặp bẫy thì nhảy qua, tới cờ là thắng!",
+      "goiY": [
+        "Đi tới cờ bằng `while`; mỗi lượt xét: phía trước là bẫy thì nhảy, là cửa (`robo.co_tuong(\"phai\")`) thì đọc bảng và mở, còn lại thì đi.",
+        "`s.split(\" \")` cắt chuỗi thành mảng `String[]` các số dạng chuỗi; đổi từng số sang `int` bằng `Integer.parseInt(...)` cho vào một mảng `int[] hang`, rồi thêm cả hàng vào ma trận bằng `m.add(hang);`.",
+        "Tổng cột `j` là tổng của `h[j]` với mọi hàng `h` trong `m`. Làm vậy với mọi `j` từ 0 tới số cột trừ 1 là được mảng mã `int[]`."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        List<int[]> m = new ArrayList<>();\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                String s = robo.doc_bang();\n                String[] chu = s.split(\" \");\n                int[] hang = new int[chu.length];\n                for (int i = 0; i < chu.length; i++) {\n                    hang[i] = Integer.parseInt(chu[i]);\n                }\n                m.add(hang);\n                int[] ma = new int[hang.length];\n                for (int j = 0; j < ma.length; j++) {\n                    for (int[] h : m) {\n                        ma[j] += h[j];\n                    }\n                }\n                robo.mo_cua(ma);\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Mỗi bảng là một hàng của ma trận, ví dụ \"7 2 9\".\n// Mã cửa: tổng từng cột của mọi hàng đã đọc, ví dụ [12, 3, 13].\nlet m = [];\n",
+      "goiY": [
+        "Đi tới cờ bằng `while`; mỗi lượt xét: phía trước là bẫy thì nhảy, là cửa (`robo.co_tuong(\"phai\")`) thì đọc bảng và mở, còn lại thì đi.",
+        "`s.split(\" \")` cắt chuỗi thành các số dạng chuỗi; thêm `.map(Number)` để đổi tất cả sang số, rồi thêm cả hàng vào ma trận bằng `m.push(...)`.",
+        "Tổng cột `j`: bắt đầu `let t = 0;` rồi cộng `h[j]` của mọi hàng `h` trong `m`. Làm vậy với mọi `j` từ 0 tới `m[0].length - 1`, đẩy từng tổng vào một mảng mới là được mã."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "let m = [];\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    m.push(robo.doc_bang().split(\" \").map(Number));\n    let tong = [];\n    for (let j = 0; j < m[0].length; j++) {\n      let t = 0;\n      for (const h of m) {\n        t += h[j];\n      }\n      tong.push(t);\n    }\n    robo.mo_cua(tong);\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Mỗi bảng là một hàng của ma trận, ví dụ \"7 2 9\".\n// Mã cửa: tổng từng cột của mọi hàng đã đọc, ví dụ { 12, 3, 13 }.\nList<int[]> m = new List<int[]>();\n",
+      "moTa": "Đường hầm của bác thủ thư có bẫy và nhiều cửa. Trước mỗi cửa là một bảng ghi **chuỗi** số, ví dụ `\"7 2 9\"`: đó là một hàng của ma trận bí mật (các hàng trong một hầm dài bằng nhau).\n\nRobo gom các hàng đã đọc thành danh sách hai chiều `List<int[]>`. Mã mỗi cửa là **mảng tổng từng cột** của mọi hàng đã gom tới lúc đó: hai hàng `\"7 2 9\"` và `\"5 1 4\"` cho mã `{ 12, 3, 13 }`. Gặp bẫy thì nhảy qua, tới cờ là thắng!",
+      "goiY": [
+        "Đi tới cờ bằng `while`; mỗi lượt xét: phía trước là bẫy thì nhảy, là cửa (`robo.co_tuong(\"phai\")`) thì đọc bảng và mở, còn lại thì đi.",
+        "`s.Split(' ')` cắt chuỗi thành các số dạng chuỗi; `Array.ConvertAll(..., int.Parse)` đổi cả mảng sang số `int[]`. Thêm cả hàng vào ma trận bằng `m.Add(...)`.",
+        "Tổng cột `j` là tổng của `h[j]` với mọi hàng `h` trong `m`. Làm vậy với mọi `j` từ 0 tới số cột trừ 1 là được mảng mã `int[]`."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "var robo = new Robo();\n\nList<int[]> m = new List<int[]>();\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        string s = robo.doc_bang();\n        m.Add(Array.ConvertAll(s.Split(' '), int.Parse));\n        int[] ma = new int[m[0].Length];\n        for (int j = 0; j < ma.Length; j++)\n        {\n            foreach (int[] h in m)\n            {\n                ma[j] += h[j];\n            }\n        }\n        robo.mo_cua(ma);\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Mỗi bảng là một hàng của ma trận, ví dụ \"7 2 9\".\n\t// Mã cửa: tổng từng cột của mọi hàng đã đọc, ví dụ []int{12, 3, 13}.\n\tm := [][]int{}\n\t_ = m // Go báo lỗi nếu biến chưa dùng: dùng m rồi thì xoá dòng này.\n}\n",
+      "moTa": "Đường hầm của bác thủ thư có bẫy và nhiều cửa. Trước mỗi cửa là một bảng ghi **chuỗi** số, ví dụ `\"7 2 9\"`: đó là một hàng của ma trận bí mật (các hàng trong một hầm dài bằng nhau).\n\nRobo gom các hàng đã đọc thành danh sách hai chiều. Mã mỗi cửa là **danh sách tổng từng cột** của mọi hàng đã gom tới lúc đó: hai hàng `\"7 2 9\"` và `\"5 1 4\"` cho mã `[]int{12, 3, 13}`. Gặp bẫy thì nhảy qua, tới cờ là thắng!",
+      "goiY": [
+        "Đi tới cờ bằng `for !robo.den_dich() {`; mỗi lượt xét: phía trước là bẫy thì nhảy, là cửa (`robo.co_tuong(\"phai\")`) thì đọc bảng và mở, còn lại thì đi.",
+        "`strings.Fields(s)` cắt chuỗi thành các số dạng chuỗi; đổi sang số bằng `so, _ := strconv.Atoi(x)` (nhớ `import` cả `\"strings\"` và `\"strconv\"`). Gom các số thành một hàng `[]int`, rồi thêm cả hàng vào ma trận bằng `m = append(m, hang)`.",
+        "Tổng cột: tạo `tong := make([]int, len(m[0]))` (toàn số 0), rồi với mỗi hàng `h` trong `m` và mỗi cột `j`, cộng `h[j]` vào `tong[j]`. Khi đó `tong` chính là danh sách mã."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "package main\n\nimport (\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc main() {\n\tm := [][]int{}\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\thang := []int{}\n\t\t\tfor _, x := range strings.Fields(robo.doc_bang().Chu()) {\n\t\t\t\tso, _ := strconv.Atoi(x)\n\t\t\t\thang = append(hang, so)\n\t\t\t}\n\t\t\tm = append(m, hang)\n\t\t\ttong := make([]int, len(m[0]))\n\t\t\tfor _, h := range m {\n\t\t\t\tfor j := range tong {\n\t\t\t\t\ttong[j] += h[j]\n\t\t\t\t}\n\t\t\t}\n\t\t\trobo.mo_cua(tong)\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

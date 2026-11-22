@@ -1,0 +1,184 @@
+{
+  "id": "b4-2",
+  "thuTu": 26,
+  "ten": "Vườn rau phép thuật",
+  "khaiNiem": "Hàm có tham số",
+  "moTa": "Robo nhận làm vườn cho bà Tiên! Vườn có nhiều **luống**, mỗi luống là một hàng ô đất nằm ngay bên phải một bảng; bảng ghi **số ô đất** của luống. Bảng đầu tiên, cạnh chỗ Robo đứng, ghi **số lần phải tưới** để hạt chín.\n\nRobo vừa nhận **Bộ làm vườn**: trên ô đất, `robo.gieo()` gieo hạt, `robo.tuoi()` tưới một lần, `robo.thu_hoach()` hái cây đã chín (hái cây chưa chín là hỏng, thua!). Mỗi việc tốn 1 bước.\n\nViệc ở luống nào cũng giống nhau, chỉ khác số ô: viết một **hàm có tham số** chăm cả một luống (gieo, tưới đủ lần, hái từng ô rồi quay về bảng), rồi gọi nó cho từng luống. Thu hoạch hết cả vườn là thắng! Mỗi vườn số luống, độ dài luống và số lần tưới một khác.",
+  "mucTieu": {
+    "thuHoach": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "gieo",
+    "tuoi",
+    "thu_hoach",
+    "xem_dat"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 13
+  },
+  "banDo": [
+    {
+      "o": [
+        "########",
+        "#RB#####",
+        "##BGGG##",
+        "##BGG###",
+        "##BGGGG#",
+        "########"
+      ],
+      "bang": {
+        "1,2": 2,
+        "2,2": 3,
+        "3,2": 2,
+        "4,2": 4
+      },
+      "soLanTuoi": 2,
+      "canThu": 9,
+      "buocToiDa": 58
+    },
+    {
+      "o": [
+        "########",
+        "#RB#####",
+        "##BGG###",
+        "##BGGGG#",
+        "########"
+      ],
+      "bang": {
+        "1,2": 3,
+        "2,2": 2,
+        "3,2": 4
+      },
+      "soLanTuoi": 3,
+      "canThu": 6,
+      "buocToiDa": 45
+    },
+    {
+      "o": [
+        "########",
+        "#RB#####",
+        "##BGGGG#",
+        "##BG####",
+        "##BGGG##",
+        "##BGG###",
+        "########"
+      ],
+      "bang": {
+        "1,2": 1,
+        "2,2": 4,
+        "3,2": 1,
+        "4,2": 3,
+        "5,2": 2
+      },
+      "soLanTuoi": 1,
+      "canThu": 10,
+      "buocToiDa": 55
+    },
+    {
+      "o": [
+        "#########",
+        "#RB######",
+        "##BGGGGG#",
+        "##BGGG###",
+        "##BG#####",
+        "#########"
+      ],
+      "bang": {
+        "1,2": 2,
+        "2,2": 5,
+        "3,2": 3,
+        "4,2": 1
+      },
+      "soLanTuoi": 2,
+      "canThu": 9,
+      "buocToiDa": 58
+    }
+  ],
+  "codeMau": "# Bảng đầu: số lần tưới. Bảng đầu mỗi luống: số ô đất của luống.\n# def cham_luong(n, k): ... rồi gọi cho từng luống.\nrobo.di_phai()\nk = robo.doc_bang()\n",
+  "goiY": [
+    "Ở một ô đất: `robo.gieo()`, tưới `k` lần bằng một vòng `for`, rồi `robo.thu_hoach()`. Một luống `n` ô thì lặp việc đó `n` lần, mỗi lần đi sang phải 1 ô trước.",
+    "Viết `def cham_luong(n, k):` chăm hết luống rồi quay về bảng của luống. Ngoài hàm: đi xuống bảng của luống, đọc số ô rồi gọi hàm.",
+    "Số luống mỗi vườn một khác: lặp tới khi bên dưới Robo là tường (dưới luống cuối là tường)."
+  ],
+  "loiGiaiMau": "def cham_luong(n, k):\n    for i in range(n):\n        robo.di_phai()\n        robo.gieo()\n        for j in range(k):\n            robo.tuoi()\n        robo.thu_hoach()\n    robo.di_trai(n)\n\nrobo.di_phai()\nk = robo.doc_bang()\nwhile not robo.co_tuong(\"xuong\"):\n    robo.di_xuong()\n    cham_luong(robo.doc_bang(), k)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\n// Bảng đầu: số lần tưới. Bảng đầu mỗi luống: số ô đất của luống.\n// void cham_luong(int n, int k) { ... } rồi gọi cho từng luống.\n\nint main() {\n    robo.di_phai();\n    int k = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Ở một ô đất: `robo.gieo();`, tưới `k` lần bằng một vòng `for`, rồi `robo.thu_hoach();`. Một luống `n` ô thì lặp việc đó `n` lần, mỗi lần đi sang phải 1 ô trước.",
+        "Viết hàm `void cham_luong(int n, int k)` (đặt trên `main`) chăm hết luống rồi quay về bảng của luống. Trong `main`: đi xuống bảng của luống, đọc số ô rồi gọi hàm.",
+        "Số luống mỗi vườn một khác: lặp tới khi bên dưới Robo là tường (dưới luống cuối là tường)."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nvoid cham_luong(int n, int k) {\n    for (int i = 0; i < n; i++) {\n        robo.di_phai();\n        robo.gieo();\n        for (int j = 0; j < k; j++) {\n            robo.tuoi();\n        }\n        robo.thu_hoach();\n    }\n    robo.di_trai(n);\n}\n\nint main() {\n    robo.di_phai();\n    int k = robo.doc_bang();\n    while (!robo.co_tuong(\"xuong\")) {\n        robo.di_xuong();\n        cham_luong(robo.doc_bang(), k);\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu: số lần tưới. Bảng đầu mỗi luống: số ô đất của luống.\n    // void cham_luong(int n, int k) { ... } rồi gọi cho từng luống.\n    robo.di_phai();\n    int k = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Ở một ô đất: `robo.gieo();`, tưới `k` lần bằng một vòng `for`, rồi `robo.thu_hoach();`. Một luống `n` ô thì lặp việc đó `n` lần, mỗi lần đi sang phải 1 ô trước.",
+        "Viết `void cham_luong(int n, int k)` (đặt trước `main`) chăm hết luống rồi quay về bảng của luống. Trong `main`: đi xuống bảng của luống, đọc số ô rồi gọi hàm.",
+        "Số luống mỗi vườn một khác: lặp tới khi bên dưới Robo là tường (dưới luống cuối là tường)."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "#include <stdio.h>\n\nvoid cham_luong(int n, int k) {\n    for (int i = 0; i < n; i++) {\n        robo.di_phai();\n        robo.gieo();\n        for (int j = 0; j < k; j++) {\n            robo.tuoi();\n        }\n        robo.thu_hoach();\n    }\n    robo.di_trai(n);\n}\n\nint main(void) {\n    robo.di_phai();\n    int k = robo.doc_bang();\n    while (!robo.co_tuong(\"xuong\")) {\n        robo.di_xuong();\n        cham_luong(robo.doc_bang(), k);\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu: số lần tưới. Bảng đầu mỗi luống: số ô đất của luống.\n        // static void cham_luong(int n, int k) { ... } rồi gọi cho từng luống.\n        robo.di_phai();\n        int k = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Ở một ô đất: `robo.gieo();`, tưới `k` lần bằng một vòng `for`, rồi `robo.thu_hoach();`. Một luống `n` ô thì lặp việc đó `n` lần, mỗi lần đi sang phải 1 ô trước.",
+        "Viết `static void cham_luong(int n, int k)` (đặt ngoài `main`, trong lớp `Main`) chăm hết luống rồi quay về bảng của luống. Trong `main`: đi xuống bảng của luống, đọc số ô rồi gọi hàm.",
+        "Số luống mỗi vườn một khác: lặp tới khi bên dưới Robo là tường (dưới luống cuối là tường)."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static void cham_luong(int n, int k) {\n        for (int i = 0; i < n; i++) {\n            robo.di_phai();\n            robo.gieo();\n            for (int j = 0; j < k; j++) {\n                robo.tuoi();\n            }\n            robo.thu_hoach();\n        }\n        robo.di_trai(n);\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int k = robo.doc_bang();\n        while (!robo.co_tuong(\"xuong\")) {\n            robo.di_xuong();\n            int n = robo.doc_bang();\n            cham_luong(n, k);\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu: số lần tưới. Bảng đầu mỗi luống: số ô đất của luống.\n// function cham_luong(n, k) { ... } rồi gọi cho từng luống.\nrobo.di_phai();\nlet k = robo.doc_bang();\n",
+      "goiY": [
+        "Ở một ô đất: `robo.gieo();`, tưới `k` lần bằng một vòng `for`, rồi `robo.thu_hoach();`. Một luống `n` ô thì lặp việc đó `n` lần, mỗi lần đi sang phải 1 ô trước.",
+        "Viết `function cham_luong(n, k) { ... }` chăm hết luống rồi quay về bảng của luống. Ngoài hàm: đi xuống bảng của luống, đọc số ô rồi gọi hàm.",
+        "Số luống mỗi vườn một khác: lặp tới khi bên dưới Robo là tường (dưới luống cuối là tường)."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "function cham_luong(n, k) {\n  for (let i = 0; i < n; i++) {\n    robo.di_phai();\n    robo.gieo();\n    for (let j = 0; j < k; j++) {\n      robo.tuoi();\n    }\n    robo.thu_hoach();\n  }\n  robo.di_trai(n);\n}\n\nrobo.di_phai();\nlet k = robo.doc_bang();\nwhile (!robo.co_tuong(\"xuong\")) {\n  robo.di_xuong();\n  cham_luong(robo.doc_bang(), k);\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu: số lần tưới. Bảng đầu mỗi luống: số ô đất của luống.\n// void cham_luong(int n, int k) { ... } rồi gọi cho từng luống.\nrobo.di_phai();\nint k = robo.doc_bang();\n",
+      "goiY": [
+        "Ở một ô đất: `robo.gieo();`, tưới `k` lần bằng một vòng `for`, rồi `robo.thu_hoach();`. Một luống `n` ô thì lặp việc đó `n` lần, mỗi lần đi sang phải 1 ô trước.",
+        "Viết `void cham_luong(int n, int k)` chăm hết luống rồi quay về bảng của luống. Ngoài hàm: đi xuống bảng của luống, đọc số ô rồi gọi hàm.",
+        "Số luống mỗi vườn một khác: lặp tới khi bên dưới Robo là tường (dưới luống cuối là tường)."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "var robo = new Robo();\n\nvoid cham_luong(int n, int k)\n{\n    for (int i = 0; i < n; i++)\n    {\n        robo.di_phai();\n        robo.gieo();\n        for (int j = 0; j < k; j++)\n        {\n            robo.tuoi();\n        }\n        robo.thu_hoach();\n    }\n    robo.di_trai(n);\n}\n\nrobo.di_phai();\nint k = robo.doc_bang();\nwhile (!robo.co_tuong(\"xuong\"))\n{\n    robo.di_xuong();\n    cham_luong(robo.doc_bang(), k);\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu: số lần tưới. Bảng đầu mỗi luống: số ô đất của luống.\n\t// func cham_luong(n int, k int) { ... } (viết bên ngoài func main) rồi gọi cho từng luống.\n\trobo.di_phai()\n\tk := robo.doc_bang().So()\n\t_ = k // Go báo lỗi nếu biến chưa dùng: dùng k rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Ở một ô đất: `robo.gieo()`, tưới `k` lần bằng một vòng `for`, rồi `robo.thu_hoach()`. Một luống `n` ô thì lặp việc đó `n` lần, mỗi lần đi sang phải 1 ô trước.",
+        "Viết `func cham_luong(n int, k int) {` (bên ngoài `func main()`) chăm hết luống rồi quay về bảng của luống. Trong `main`: đi xuống bảng của luống, đọc số ô rồi gọi hàm.",
+        "Số luống mỗi vườn một khác: lặp tới khi bên dưới Robo là tường (dưới luống cuối là tường), `for !robo.co_tuong(\"xuong\") {`."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "package main\n\nfunc cham_luong(n int, k int) {\n\tfor i := 0; i < n; i++ {\n\t\trobo.di_phai()\n\t\trobo.gieo()\n\t\tfor j := 0; j < k; j++ {\n\t\t\trobo.tuoi()\n\t\t}\n\t\trobo.thu_hoach()\n\t}\n\trobo.di_trai(n)\n}\n\nfunc main() {\n\trobo.di_phai()\n\tk := robo.doc_bang().So()\n\tfor !robo.co_tuong(\"xuong\") {\n\t\trobo.di_xuong()\n\t\tcham_luong(robo.doc_bang().So(), k)\n\t}\n}\n"
+    }
+  }
+}

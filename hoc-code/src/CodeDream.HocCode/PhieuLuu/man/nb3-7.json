@@ -1,0 +1,188 @@
+{
+  "id": "nb3-7",
+  "thuTu": 1067,
+  "ten": "Thung lũng nguyên tố",
+  "khaiNiem": "Số nguyên tố",
+  "moTa": "Thung lũng này chỉ mở cửa cho ai hiểu **số nguyên tố**: số lớn hơn 1 và chỉ có đúng hai ước là 1 và chính nó (2, 3, 5, 7, 11…). Số 1 không phải số nguyên tố.\n\n- Bảng đầu ghi **n**, n bảng sau ghi n số. **Cửa 1:** mã là **số lượng số nguyên tố** trong n số đó.\n- Sau cửa 1 là bảng ghi **m**. **Cửa 2:** mã là **số nguyên tố lớn nhất không vượt quá m**. Ví dụ m = 20 thì mã là 19.\n\nTrước cửa 2 có một cái bẫy, nhớ nhảy qua!\n\n**Kiến thức:** kiểm tra số nguyên tố bằng vòng lặp đếm ước, đặt vòng lặp bên trong vòng lặp.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 26
+  },
+  "banDo": [
+    {
+      "o": [
+        "###############",
+        "#RBBBBBBDB^.DC#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": 5,
+        "1,3": 7,
+        "1,4": 9,
+        "1,5": 2,
+        "1,6": 15,
+        "1,7": 13,
+        "1,9": 20
+      },
+      "maCua": {
+        "1,8": 3,
+        "1,12": 19
+      },
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "#################",
+        "#RBBBBBBBBDB^.DC#",
+        "#################"
+      ],
+      "bang": {
+        "1,2": 7,
+        "1,3": 1,
+        "1,4": 4,
+        "1,5": 17,
+        "1,6": 23,
+        "1,7": 51,
+        "1,8": 29,
+        "1,9": 97,
+        "1,11": 50
+      },
+      "maCua": {
+        "1,10": 4,
+        "1,14": 47
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBBBDB^.DC#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 3,
+        "1,3": 11,
+        "1,4": 33,
+        "1,5": 3,
+        "1,7": 98
+      },
+      "maCua": {
+        "1,6": 2,
+        "1,10": 97
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "################",
+        "#RBBBBBBBDB^.DC#",
+        "################"
+      ],
+      "bang": {
+        "1,2": 6,
+        "1,3": 2,
+        "1,4": 49,
+        "1,5": 91,
+        "1,6": 61,
+        "1,7": 8,
+        "1,8": 1,
+        "1,10": 73
+      },
+      "maCua": {
+        "1,9": 2,
+        "1,13": 73
+      },
+      "buocToiDa": 15
+    }
+  ],
+  "codeMau": "# Số nguyên tố: lớn hơn 1, chỉ chia hết cho 1 và chính nó.\n# Cửa 1: đếm số nguyên tố trong dãy. Cửa 2: số nguyên tố lớn nhất không quá m.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Muốn biết x có phải số nguyên tố: đếm xem có bao nhiêu số d từ 1 đến x mà x chia d dư 0. Đếm được đúng 2 thì x là số nguyên tố.",
+    "Cửa 2: thử từng số p từ 2 tới m, số nào là số nguyên tố thì nhớ lại. Số nhớ cuối cùng là số cần tìm (hoặc thử từ m lùi xuống, gặp số nguyên tố đầu tiên thì dừng).",
+    "Đường đi: đọc xong n số thì Robo sát cửa 1. Sau đó đi 2 ô tới bảng m, nhảy qua bẫy, mở cửa 2, đi 2 ô tới cờ."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\ndem = 0\nfor i in range(n):\n    robo.di_phai()\n    x = robo.doc_bang()\n    uoc = 0\n    for d in range(1, x + 1):\n        if x % d == 0:\n            uoc = uoc + 1\n    if uoc == 2:\n        dem = dem + 1\nrobo.mo_cua(dem)\nrobo.di_phai(2)\nm = robo.doc_bang()\nlon_nhat = 2\nfor p in range(2, m + 1):\n    uoc = 0\n    for d in range(1, p + 1):\n        if p % d == 0:\n            uoc = uoc + 1\n    if uoc == 2:\n        lon_nhat = p\nrobo.nhay(\"phai\")\nrobo.mo_cua(lon_nhat)\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Số nguyên tố: lớn hơn 1, chỉ chia hết cho 1 và chính nó.\n    // Cửa 1: đếm số nguyên tố trong dãy. Cửa 2: số nguyên tố lớn nhất không quá m.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Muốn biết x có phải số nguyên tố: đếm xem có bao nhiêu số d từ 1 đến x mà x chia d dư 0. Đếm được đúng 2 thì x là số nguyên tố.",
+        "Cửa 2: thử từng số p từ 2 tới m, số nào là số nguyên tố thì nhớ lại. Số nhớ cuối cùng là số cần tìm (hoặc thử từ m lùi xuống, gặp số nguyên tố đầu tiên thì dừng).",
+        "Đường đi: đọc xong n số thì Robo sát cửa 1. Sau đó đi 2 ô tới bảng m, nhảy qua bẫy, mở cửa 2, đi 2 ô tới cờ."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int dem = 0;\n    for (int i = 0; i < n; i++) {\n        robo.di_phai();\n        int x = robo.doc_bang();\n        int uoc = 0;\n        for (int d = 1; d <= x; d++) {\n            if (x % d == 0) {\n                uoc = uoc + 1;\n            }\n        }\n        if (uoc == 2) {\n            dem = dem + 1;\n        }\n    }\n    robo.mo_cua(dem);\n    robo.di_phai(2);\n    int m = robo.doc_bang();\n    int lon_nhat = 2;\n    for (int p = 2; p <= m; p++) {\n        int uoc = 0;\n        for (int d = 1; d <= p; d++) {\n            if (p % d == 0) {\n                uoc = uoc + 1;\n            }\n        }\n        if (uoc == 2) {\n            lon_nhat = p;\n        }\n    }\n    robo.nhay(\"phai\");\n    robo.mo_cua(lon_nhat);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Số nguyên tố: lớn hơn 1, chỉ chia hết cho 1 và chính nó.\n    // Cửa 1: đếm số nguyên tố trong dãy. Cửa 2: số nguyên tố lớn nhất không quá m.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Muốn biết x có phải số nguyên tố: đếm xem có bao nhiêu số d từ 1 đến x mà `x % d == 0`. Đếm được đúng 2 thì x là số nguyên tố.",
+        "Cửa 2: thử từng số p từ 2 tới m, số nào là số nguyên tố thì nhớ lại. Số nhớ cuối cùng là số cần tìm (hoặc thử từ m lùi xuống, gặp số nguyên tố đầu tiên thì `break`).",
+        "Đường đi: đọc xong n số thì Robo sát cửa 1. Sau đó đi 2 ô tới bảng m, nhảy qua bẫy, mở cửa 2, đi 2 ô tới cờ."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int dem = 0;\n    for (int i = 0; i < n; i++) {\n        robo.di_phai();\n        int x = robo.doc_bang();\n        int uoc = 0;\n        for (int d = 1; d <= x; d++) {\n            if (x % d == 0) {\n                uoc++;\n            }\n        }\n        if (uoc == 2) {\n            dem++;\n        }\n    }\n    robo.mo_cua(dem);\n    robo.di_phai(2);\n    int m = robo.doc_bang();\n    int lon_nhat = 2;\n    for (int p = 2; p <= m; p++) {\n        int uoc = 0;\n        for (int d = 1; d <= p; d++) {\n            if (p % d == 0) {\n                uoc++;\n            }\n        }\n        if (uoc == 2) {\n            lon_nhat = p;\n        }\n    }\n    robo.nhay(\"phai\");\n    robo.mo_cua(lon_nhat);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Số nguyên tố: lớn hơn 1, chỉ chia hết cho 1 và chính nó.\n        // Cửa 1: đếm số nguyên tố trong dãy. Cửa 2: số nguyên tố lớn nhất không quá m.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Muốn biết x có phải số nguyên tố: đếm xem có bao nhiêu số d từ 1 đến x mà `x % d == 0`. Đếm được đúng 2 thì x là số nguyên tố.",
+        "Cửa 2: thử từng số p từ 2 tới m, số nào là số nguyên tố thì nhớ lại. Số nhớ cuối cùng là số cần tìm (hoặc thử từ m lùi xuống, gặp số nguyên tố đầu tiên thì dừng bằng `break`).",
+        "Đường đi: đọc xong n số thì Robo sát cửa 1. Sau đó đi 2 ô tới bảng m, nhảy qua bẫy, mở cửa 2, đi 2 ô tới cờ."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        int dem = 0;\n        for (int i = 0; i < n; i++) {\n            robo.di_phai();\n            int x = robo.doc_bang();\n            int uoc = 0;\n            for (int d = 1; d <= x; d++) {\n                if (x % d == 0) {\n                    uoc = uoc + 1;\n                }\n            }\n            if (uoc == 2) {\n                dem = dem + 1;\n            }\n        }\n        robo.mo_cua(dem);\n        robo.di_phai(2);\n        int m = robo.doc_bang();\n        int lon_nhat = 2;\n        for (int p = 2; p <= m; p++) {\n            int uoc = 0;\n            for (int d = 1; d <= p; d++) {\n                if (p % d == 0) {\n                    uoc = uoc + 1;\n                }\n            }\n            if (uoc == 2) {\n                lon_nhat = p;\n            }\n        }\n        robo.nhay(\"phai\");\n        robo.mo_cua(lon_nhat);\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Số nguyên tố: lớn hơn 1, chỉ chia hết cho 1 và chính nó.\n// Cửa 1: đếm số nguyên tố trong dãy. Cửa 2: số nguyên tố lớn nhất không quá m.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Muốn biết x có phải số nguyên tố: đếm xem có bao nhiêu số d từ 1 đến x mà `x % d == 0`. Đếm được đúng 2 thì x là số nguyên tố.",
+        "Cửa 2: thử từng số p từ 2 tới m, số nào là số nguyên tố thì nhớ lại. Số nhớ cuối cùng là số cần tìm (hoặc thử từ m lùi xuống, gặp số nguyên tố đầu tiên thì dừng bằng `break`).",
+        "Đường đi: đọc xong n số thì Robo sát cửa 1. Sau đó đi 2 ô tới bảng m, nhảy qua bẫy, mở cửa 2, đi 2 ô tới cờ."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nlet dem = 0;\nfor (let i = 0; i < n; i++) {\n  robo.di_phai();\n  let x = robo.doc_bang();\n  let uoc = 0;\n  for (let d = 1; d <= x; d++) {\n    if (x % d == 0) {\n      uoc = uoc + 1;\n    }\n  }\n  if (uoc == 2) {\n    dem = dem + 1;\n  }\n}\nrobo.mo_cua(dem);\nrobo.di_phai(2);\nlet m = robo.doc_bang();\nlet lon_nhat = 2;\nfor (let p = 2; p <= m; p++) {\n  let uoc = 0;\n  for (let d = 1; d <= p; d++) {\n    if (p % d == 0) {\n      uoc = uoc + 1;\n    }\n  }\n  if (uoc == 2) {\n    lon_nhat = p;\n  }\n}\nrobo.nhay(\"phai\");\nrobo.mo_cua(lon_nhat);\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Số nguyên tố: lớn hơn 1, chỉ chia hết cho 1 và chính nó.\n// Cửa 1: đếm số nguyên tố trong dãy. Cửa 2: số nguyên tố lớn nhất không quá m.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Muốn biết x có phải số nguyên tố: đếm xem có bao nhiêu số d từ 1 đến x mà `x % d == 0`. Đếm được đúng 2 thì x là số nguyên tố.",
+        "Cửa 2: thử từng số p từ 2 tới m, số nào là số nguyên tố thì nhớ lại. Số nhớ cuối cùng là số cần tìm (hoặc thử từ m lùi xuống, gặp số nguyên tố đầu tiên thì dừng).",
+        "Đường đi: đọc xong n số thì Robo sát cửa 1. Sau đó đi 2 ô tới bảng m, nhảy qua bẫy, mở cửa 2, đi 2 ô tới cờ."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nint dem = 0;\nfor (int i = 0; i < n; i++)\n{\n    robo.di_phai();\n    int x = robo.doc_bang();\n    int uoc = 0;\n    for (int d = 1; d <= x; d++)\n    {\n        if (x % d == 0)\n        {\n            uoc++;\n        }\n    }\n    if (uoc == 2)\n    {\n        dem++;\n    }\n}\nrobo.mo_cua(dem);\nrobo.di_phai(2);\nint m = robo.doc_bang();\nint lon_nhat = 2;\nfor (int p = 2; p <= m; p++)\n{\n    int uoc = 0;\n    for (int d = 1; d <= p; d++)\n    {\n        if (p % d == 0)\n        {\n            uoc++;\n        }\n    }\n    if (uoc == 2)\n    {\n        lon_nhat = p;\n    }\n}\nrobo.nhay(\"phai\");\nrobo.mo_cua(lon_nhat);\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Số nguyên tố: lớn hơn 1, chỉ chia hết cho 1 và chính nó.\n\t// Cửa 1: đếm số nguyên tố trong dãy. Cửa 2: số nguyên tố lớn nhất không quá m.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Muốn biết x có phải số nguyên tố: đếm xem có bao nhiêu số d từ 1 đến x mà `x%d == 0`. Đếm được đúng 2 thì x là số nguyên tố.",
+        "Cửa 2: thử từng số p từ 2 tới m, số nào là số nguyên tố thì nhớ lại. Số nhớ cuối cùng là số cần tìm (hoặc thử từ m lùi xuống, gặp số nguyên tố đầu tiên thì dừng bằng `break`).",
+        "Đường đi: đọc xong n số thì Robo sát cửa 1. Sau đó đi 2 ô tới bảng m, nhảy qua bẫy, mở cửa 2, đi 2 ô tới cờ."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tdem := 0\n\tfor i := 0; i < n; i++ {\n\t\trobo.di_phai()\n\t\tx := robo.doc_bang().So()\n\t\tuoc := 0\n\t\tfor d := 1; d <= x; d++ {\n\t\t\tif x%d == 0 {\n\t\t\t\tuoc++\n\t\t\t}\n\t\t}\n\t\tif uoc == 2 {\n\t\t\tdem++\n\t\t}\n\t}\n\trobo.mo_cua(dem)\n\trobo.di_phai(2)\n\tm := robo.doc_bang().So()\n\tlonNhat := 2\n\tfor p := 2; p <= m; p++ {\n\t\tuoc := 0\n\t\tfor d := 1; d <= p; d++ {\n\t\t\tif p%d == 0 {\n\t\t\t\tuoc++\n\t\t\t}\n\t\t}\n\t\tif uoc == 2 {\n\t\t\tlonNhat = p\n\t\t}\n\t}\n\trobo.nhay(\"phai\")\n\trobo.mo_cua(lonNhat)\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

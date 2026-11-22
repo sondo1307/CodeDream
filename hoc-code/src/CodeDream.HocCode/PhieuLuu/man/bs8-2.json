@@ -1,0 +1,420 @@
+{
+  "id": "bs8-2",
+  "thuTu": 2162,
+  "ten": "Học viện ghép phép",
+  "khaiNiem": "Quay lui, hoán vị",
+  "moTa": "Robo tới Học Viện Phép Thuật. Mỗi cửa có một **bảng vuông** n × n: số ở hàng i, cột j là điểm khi phù thuỷ i học phép j. Phải chọn ra **n số**, mỗi hàng đúng một số và mỗi cột đúng một số (mỗi phù thuỷ học một phép, không ai trùng phép). Mã cửa là **tổng lớn nhất** chọn được.\n\nVí dụ [[1, 5], [4, 2]]: chọn 5 và 4 được **9** (chọn 1 và 2 chỉ được 3).\n\nĐường đi là cầu thang có bẫy: phía phải có bẫy thì nhảy; phía phải bị chắn mà phía dưới trống thì đi xuống; cả phía phải và phía dưới đều bị chắn là đã tới cửa, Robo đang đứng trên bảng của cửa.\n\nMẹo: **quay lui** theo từng hàng. Ở hàng i, thử mọi cột chưa ai dùng: đánh dấu cột đó, làm tiếp hàng i + 1, xong thì bỏ đánh dấu để thử cột khác. Chọn xong mọi hàng thì so tổng với kết quả tốt nhất.\n\n**Kiến thức:** quay lui, hoán vị (như bài *Chọn số #1*, *Hoán vị xâu*).",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 19
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "#R.^..######",
+        "#####.######",
+        "#####BD.^..#",
+        "##########.#",
+        "##########.#",
+        "##########BD",
+        "###########C"
+      ],
+      "bang": {
+        "3,5": [
+          [
+            7,
+            3,
+            9,
+            2
+          ],
+          [
+            4,
+            8,
+            1,
+            6
+          ],
+          [
+            5,
+            2,
+            7,
+            9
+          ],
+          [
+            3,
+            6,
+            4,
+            8
+          ]
+        ],
+        "6,10": [
+          [
+            12,
+            5,
+            18,
+            7,
+            9
+          ],
+          [
+            6,
+            14,
+            3,
+            11,
+            20
+          ],
+          [
+            15,
+            8,
+            10,
+            4,
+            13
+          ],
+          [
+            9,
+            17,
+            6,
+            16,
+            2
+          ],
+          [
+            11,
+            3,
+            19,
+            8,
+            14
+          ]
+        ]
+      },
+      "maCua": {
+        "3,6": 30,
+        "6,11": 78
+      },
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "##############",
+        "#R..^..#######",
+        "######.#######",
+        "######BD.^..##",
+        "###########.##",
+        "###########BD#",
+        "############.#",
+        "############BD",
+        "#############C"
+      ],
+      "bang": {
+        "3,6": [
+          [
+            19,
+            20,
+            26
+          ],
+          [
+            6,
+            5,
+            19
+          ],
+          [
+            17,
+            7,
+            14
+          ]
+        ],
+        "5,11": [
+          [
+            20,
+            11,
+            15,
+            20,
+            8
+          ],
+          [
+            22,
+            23,
+            3,
+            18,
+            13
+          ],
+          [
+            2,
+            7,
+            21,
+            30,
+            6
+          ],
+          [
+            2,
+            21,
+            18,
+            30,
+            27
+          ],
+          [
+            2,
+            15,
+            28,
+            25,
+            21
+          ]
+        ],
+        "7,12": [
+          [
+            7,
+            16,
+            23,
+            22
+          ],
+          [
+            29,
+            1,
+            5,
+            21
+          ],
+          [
+            17,
+            7,
+            26,
+            29
+          ],
+          [
+            17,
+            29,
+            5,
+            6
+          ]
+        ]
+      },
+      "maCua": {
+        "3,7": 56,
+        "5,12": 128,
+        "7,13": 110
+      },
+      "buocToiDa": 22
+    },
+    {
+      "o": [
+        "##########",
+        "#R.^.^..##",
+        "#######.##",
+        "#######.##",
+        "#######BDC"
+      ],
+      "bang": {
+        "4,7": [
+          [
+            22,
+            28,
+            6,
+            13,
+            9
+          ],
+          [
+            14,
+            18,
+            14,
+            28,
+            3
+          ],
+          [
+            13,
+            10,
+            6,
+            12,
+            6
+          ],
+          [
+            9,
+            15,
+            16,
+            25,
+            27
+          ],
+          [
+            14,
+            10,
+            15,
+            6,
+            11
+          ]
+        ]
+      },
+      "maCua": {
+        "4,8": 111
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "###########",
+        "#R..#######",
+        "###.#######",
+        "###BD^.####",
+        "######...##",
+        "########BD#",
+        "#########C#"
+      ],
+      "bang": {
+        "3,3": [
+          [
+            17,
+            16,
+            15,
+            4
+          ],
+          [
+            17,
+            26,
+            17,
+            26
+          ],
+          [
+            9,
+            27,
+            4,
+            28
+          ],
+          [
+            7,
+            8,
+            1,
+            3
+          ]
+        ],
+        "5,8": [
+          [
+            29,
+            15,
+            21,
+            11,
+            14
+          ],
+          [
+            18,
+            26,
+            27,
+            28,
+            28
+          ],
+          [
+            22,
+            6,
+            1,
+            12,
+            28
+          ],
+          [
+            6,
+            12,
+            18,
+            22,
+            19
+          ],
+          [
+            26,
+            18,
+            7,
+            4,
+            20
+          ]
+        ]
+      },
+      "maCua": {
+        "3,4": 76,
+        "5,9": 124
+      },
+      "buocToiDa": 15
+    }
+  ],
+  "codeMau": "# Mỗi cửa có một bảng vuông n x n ngay trước nó.\n# Mã cửa = tổng lớn nhất khi chọn mỗi hàng một số, mỗi cột một số.\nrobo.di_phai()\n",
+  "goiY": [
+    "Lặp cho tới cờ: có bẫy bên phải thì nhảy; phía phải bị chắn thì xem phía dưới: trống thì đi xuống, bị chắn thì là cửa: đọc bảng vuông, tính mã, mở cửa.",
+    "Viết hàm đệ quy thu(hang) với một mảng đánh dấu dung[cot]. Hàm trả về tổng lớn nhất khi chọn tiếp từ hàng hang tới hàng cuối.",
+    "Trong thu(hang): nếu hang = n thì trả về 0. Ngược lại, với mỗi cột c chưa dùng: đánh dấu c, lấy a[hang][c] + thu(hang + 1), giữ số lớn nhất, rồi bỏ đánh dấu c."
+  ],
+  "loiGiaiMau": "def thu(a, hang, dung):\n    if hang == len(a):\n        return 0\n    tot = -1\n    for c in range(len(a)):\n        if not dung[c]:\n            dung[c] = True\n            tot = max(tot, a[hang][c] + thu(a, hang + 1, dung))\n            dung[c] = False\n    return tot\n\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        if robo.co_tuong(\"xuong\"):\n            a = robo.doc_bang()\n            robo.mo_cua(thu(a, 0, [False] * len(a)))\n        else:\n            robo.di_xuong()\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Mỗi cửa có một bảng vuông n x n ngay trước nó.\n    // Mã cửa = tổng lớn nhất khi chọn mỗi hàng một số, mỗi cột một số.\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Lặp cho tới cờ: có bẫy bên phải thì nhảy; phía phải bị chắn thì xem phía dưới: trống thì đi xuống, bị chắn thì là cửa: đọc bảng vuông, tính mã, mở cửa.",
+        "Viết hàm đệ quy `int thu(vector<vector<int>>& a, int hang, vector<bool>& dung)` với mảng đánh dấu dung[cot] (truyền bằng `&` để mọi lần gọi dùng chung). Hàm trả về tổng lớn nhất khi chọn tiếp từ hàng hang tới hàng cuối.",
+        "Trong thu: nếu hang = n thì trả về 0. Ngược lại, với mỗi cột c chưa dùng: đánh dấu c, lấy a[hang][c] + thu(a, hang + 1, dung), giữ số lớn nhất, rồi bỏ đánh dấu c."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint thu(vector<vector<int>>& a, int hang, vector<bool>& dung) {\n    if (hang == a.size()) {\n        return 0;\n    }\n    int tot = -1;\n    for (int c = 0; c < a.size(); c++) {\n        if (!dung[c]) {\n            dung[c] = true;\n            tot = max(tot, a[hang][c] + thu(a, hang + 1, dung));\n            dung[c] = false;\n        }\n    }\n    return tot;\n}\n\nint main() {\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            if (robo.co_tuong(\"xuong\")) {\n                vector<vector<int>> a = robo.doc_bang();\n                vector<bool> dung(a.size(), false);\n                robo.mo_cua(thu(a, 0, dung));\n            } else {\n                robo.di_xuong();\n            }\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Mỗi cửa có một bảng vuông n x n ngay trước nó.\n    // Mã cửa = tổng lớn nhất khi chọn mỗi hàng một số, mỗi cột một số.\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Lặp cho tới cờ: có bẫy bên phải thì nhảy; phía phải bị chắn thì xem phía dưới: trống thì đi xuống, bị chắn thì là cửa: đọc bảng vuông (`int a[20][20], n, m;` rồi `robo.doc_ma_tran(a, &n, &m);`), tính mã, mở cửa.",
+        "Viết hàm đệ quy thu(hang) với một mảng đánh dấu `bool dung[20]`. Hàm trả về tổng lớn nhất khi chọn tiếp từ hàng hang tới hàng cuối. Truyền cả bảng a và n vào hàm (`int thu(int a[][20], int n, int hang, bool dung[])`).",
+        "Trong thu(hang): nếu hang = n thì trả về 0. Ngược lại, với mỗi cột c chưa dùng: đánh dấu c, lấy a[hang][c] + thu(hang + 1), giữ số lớn nhất, rồi bỏ đánh dấu c."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "#include <stdio.h>\n\nint thu(int a[][20], int n, int hang, bool dung[]) {\n    if (hang == n) {\n        return 0;\n    }\n    int tot = -1;\n    for (int c = 0; c < n; c++) {\n        if (!dung[c]) {\n            dung[c] = true;\n            int s = a[hang][c] + thu(a, n, hang + 1, dung);\n            if (s > tot) {\n                tot = s;\n            }\n            dung[c] = false;\n        }\n    }\n    return tot;\n}\n\nint main(void) {\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            if (robo.co_tuong(\"xuong\")) {\n                int a[20][20], n, m;\n                robo.doc_ma_tran(a, &n, &m);\n                bool dung[20] = {false};\n                robo.mo_cua(thu(a, n, 0, dung));\n            } else {\n                robo.di_xuong();\n            }\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Mỗi cửa có một bảng vuông n x n ngay trước nó.\n        // Mã cửa = tổng lớn nhất khi chọn mỗi hàng một số, mỗi cột một số.\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Lặp cho tới cờ: có bẫy bên phải thì nhảy; phía phải bị chắn thì xem phía dưới: trống thì đi xuống, bị chắn thì là cửa: đọc bảng vuông (`int[][] a = robo.doc_bang();`), tính mã, mở cửa.",
+        "Viết hàm đệ quy thu(a, hang, dung) với một mảng đánh dấu `boolean[] dung` (`new boolean[n]` cho sẵn toàn `false`). Hàm trả về tổng lớn nhất khi chọn tiếp từ hàng hang tới hàng cuối.",
+        "Trong thu: nếu hang = n thì trả về 0. Ngược lại, với mỗi cột c chưa dùng: đánh dấu c, lấy a[hang][c] + thu(a, hang + 1, dung), giữ số lớn nhất, rồi bỏ đánh dấu c."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static int thu(int[][] a, int hang, boolean[] dung) {\n        if (hang == a.length) {\n            return 0;\n        }\n        int tot = -1;\n        for (int c = 0; c < a.length; c++) {\n            if (!dung[c]) {\n                dung[c] = true;\n                tot = Math.max(tot, a[hang][c] + thu(a, hang + 1, dung));\n                dung[c] = false;\n            }\n        }\n        return tot;\n    }\n\n    public static void main(String[] args) {\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                if (robo.co_tuong(\"xuong\")) {\n                    int[][] a = robo.doc_bang();\n                    robo.mo_cua(thu(a, 0, new boolean[a.length]));\n                } else {\n                    robo.di_xuong();\n                }\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Mỗi cửa có một bảng vuông n x n ngay trước nó.\n// Mã cửa = tổng lớn nhất khi chọn mỗi hàng một số, mỗi cột một số.\nrobo.di_phai();\n",
+      "goiY": [
+        "Lặp cho tới cờ: có bẫy bên phải thì nhảy; phía phải bị chắn thì xem phía dưới: trống thì đi xuống, bị chắn thì là cửa: đọc bảng vuông, tính mã, mở cửa.",
+        "Viết hàm đệ quy thu(hang) với một mảng đánh dấu dung[cot]. Hàm trả về tổng lớn nhất khi chọn tiếp từ hàng hang tới hàng cuối.",
+        "Trong thu(hang): nếu hang = n thì trả về 0. Ngược lại, với mỗi cột c chưa dùng: đánh dấu c, lấy a[hang][c] + thu(hang + 1), giữ số lớn nhất, rồi bỏ đánh dấu c."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "function thu(a, hang, dung) {\n  if (hang == a.length) {\n    return 0;\n  }\n  let tot = -1;\n  for (let c = 0; c < a.length; c++) {\n    if (!dung[c]) {\n      dung[c] = true;\n      tot = Math.max(tot, a[hang][c] + thu(a, hang + 1, dung));\n      dung[c] = false;\n    }\n  }\n  return tot;\n}\n\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    if (robo.co_tuong(\"xuong\")) {\n      let a = robo.doc_bang();\n      robo.mo_cua(thu(a, 0, new Array(a.length).fill(false)));\n    } else {\n      robo.di_xuong();\n    }\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Mỗi cửa có một bảng vuông n x n ngay trước nó.\n// Mã cửa = tổng lớn nhất khi chọn mỗi hàng một số, mỗi cột một số.\nrobo.di_phai();\n",
+      "goiY": [
+        "Lặp cho tới cờ: có bẫy bên phải thì nhảy; phía phải bị chắn thì xem phía dưới: trống thì đi xuống, bị chắn thì là cửa: đọc bảng vuông (`int[][]`), tính mã, mở cửa.",
+        "Viết hàm đệ quy thu(hang) với một mảng đánh dấu `bool[] dung` (`new bool[n]` cho sẵn mọi ô là `false`). Hàm trả về tổng lớn nhất khi chọn tiếp từ hàng hang tới hàng cuối.",
+        "Trong thu(hang): nếu hang = n thì trả về 0. Ngược lại, với mỗi cột c chưa dùng: đánh dấu c, lấy a[hang][c] + thu(hang + 1), giữ số lớn nhất, rồi bỏ đánh dấu c."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "var robo = new Robo();\n\nint thu(int[][] a, int hang, bool[] dung)\n{\n    if (hang == a.Length)\n    {\n        return 0;\n    }\n    int tot = -1;\n    for (int c = 0; c < a.Length; c++)\n    {\n        if (!dung[c])\n        {\n            dung[c] = true;\n            tot = Math.Max(tot, a[hang][c] + thu(a, hang + 1, dung));\n            dung[c] = false;\n        }\n    }\n    return tot;\n}\n\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        if (robo.co_tuong(\"xuong\"))\n        {\n            int[][] a = robo.doc_bang();\n            robo.mo_cua(thu(a, 0, new bool[a.Length]));\n        }\n        else\n        {\n            robo.di_xuong();\n        }\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Mỗi cửa có một bảng vuông n x n ngay trước nó.\n\t// Mã cửa = tổng lớn nhất khi chọn mỗi hàng một số, mỗi cột một số.\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Lặp cho tới cờ: có bẫy bên phải thì nhảy; phía phải bị chắn thì xem phía dưới: trống thì đi xuống, bị chắn thì là cửa: đọc bảng vuông (`.MaTran()`), tính mã, mở cửa.",
+        "Viết hàm đệ quy `thu(a, hang, dung)` với một mảng đánh dấu `dung := make([]bool, n)` theo cột. Hàm trả về tổng lớn nhất khi chọn tiếp từ hàng hang tới hàng cuối.",
+        "Trong thu: nếu hang = n thì trả về 0. Ngược lại, với mỗi cột c chưa dùng: đánh dấu c, lấy a[hang][c] + thu(hang + 1), giữ số lớn nhất, rồi bỏ đánh dấu c."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "package main\n\nfunc thu(a [][]int, hang int, dung []bool) int {\n\tif hang == len(a) {\n\t\treturn 0\n\t}\n\ttot := -1\n\tfor c, daDung := range dung {\n\t\tif !daDung {\n\t\t\tdung[c] = true\n\t\t\ttot = max(tot, a[hang][c]+thu(a, hang+1, dung))\n\t\t\tdung[c] = false\n\t\t}\n\t}\n\treturn tot\n}\n\nfunc main() {\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tif robo.co_tuong(\"xuong\") {\n\t\t\t\ta := robo.doc_bang().MaTran()\n\t\t\t\trobo.mo_cua(thu(a, 0, make([]bool, len(a))))\n\t\t\t} else {\n\t\t\t\trobo.di_xuong()\n\t\t\t}\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

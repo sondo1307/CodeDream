@@ -1,0 +1,189 @@
+{
+  "id": "nb3-12",
+  "thuTu": 1072,
+  "ten": "Thư viện cổ",
+  "khaiNiem": "Đánh số trang, ước thứ k",
+  "moTa": "Robo vào thư viện cổ để tìm cuốn sách phép thuật.\n\n- **Cửa 1:** bảng ghi **n**, số trang của cuốn sách. Thủ thư đánh số trang từ 1 đến n. Mã cửa là **tổng số chữ số** đã viết. Ví dụ n = 12: trang 1 tới 9 mỗi trang 1 chữ số, trang 10, 11, 12 mỗi trang 2 chữ số, tổng 9 + 6 = 15.\n- **Cửa 2:** hai bảng ghi **a** và **k**. Mã là **ước thứ k** của a (xếp các ước từ nhỏ đến lớn). Ví dụ a = 12, k = 4: các ước 1, 2, 3, 4, 6, 12, ước thứ 4 là 4.\n\nGiữa hai cửa là hành lang dài ngắn khác nhau, có đá quý nằm rải rác: **nhặt hết** rồi mới tới cờ.\n\n**Kiến thức:** vòng lặp lồng nhau (đếm chữ số của từng số), đếm ước, vòng lặp với cảm biến.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 26
+  },
+  "banDo": [
+    {
+      "o": [
+        "###############",
+        "#RBDBB.*..*.DC#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": 12,
+        "1,4": 12,
+        "1,5": 4
+      },
+      "maCua": {
+        "1,3": 15,
+        "1,12": 4
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "##################",
+        "#RBDBB*..**...*DC#",
+        "##################"
+      ],
+      "bang": {
+        "1,2": 105,
+        "1,4": 60,
+        "1,5": 9
+      },
+      "maCua": {
+        "1,3": 207,
+        "1,15": 15
+      },
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "############",
+        "#RBDBB..*DC#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 9,
+        "1,4": 100,
+        "1,5": 5
+      },
+      "maCua": {
+        "1,3": 9,
+        "1,9": 10
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "###################",
+        "#RBDBB.*.*.*.*.*DC#",
+        "###################"
+      ],
+      "bang": {
+        "1,2": 150,
+        "1,4": 96,
+        "1,5": 7
+      },
+      "maCua": {
+        "1,3": 342,
+        "1,16": 12
+      },
+      "buocToiDa": 23
+    },
+    {
+      "o": [
+        "################",
+        "#RBDBB....*..DC#",
+        "################"
+      ],
+      "bang": {
+        "1,2": 47,
+        "1,4": 49,
+        "1,5": 3
+      },
+      "maCua": {
+        "1,3": 85,
+        "1,13": 49
+      },
+      "buocToiDa": 16
+    }
+  ],
+  "codeMau": "# Cửa 1: tổng số chữ số khi đánh số trang 1, 2, ..., n.\n# Cửa 2: ước thứ k của a. Hành lang có đá quý rải rác.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Đánh số trang: với mỗi số i từ 1 đến n, đếm số chữ số của i bằng cách chia lấy nguyên cho 10 tới khi bằng 0, mỗi lần chia thì tăng tổng thêm 1.",
+    "Ước thứ k: duyệt d từ 1 đến a, gặp ước thì tăng biến đếm; khi biến đếm vừa bằng k thì d chính là ước cần tìm.",
+    "Hành lang: chừng nào phía phải chưa có tường (cửa khoá tính là tường), đi 1 ô rồi xem dưới chân có đá quý không."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\ntong = 0\nfor i in range(1, n + 1):\n    x = i\n    while x > 0:\n        tong = tong + 1\n        x = x // 10\nrobo.mo_cua(tong)\nrobo.di_phai(2)\na = robo.doc_bang()\nrobo.di_phai()\nk = robo.doc_bang()\ndem = 0\nuoc = 0\nfor d in range(1, a + 1):\n    if a % d == 0:\n        dem = dem + 1\n        if dem == k:\n            uoc = d\nwhile not robo.co_tuong(\"phai\"):\n    robo.di_phai()\n    if robo.thay_da_quy():\n        robo.nhat()\nrobo.mo_cua(uoc)\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Cửa 1: tổng số chữ số khi đánh số trang 1, 2, ..., n.\n    // Cửa 2: ước thứ k của a. Hành lang có đá quý rải rác.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đánh số trang: với mỗi số i từ 1 đến n, đếm số chữ số của i bằng cách chia lấy nguyên cho 10 tới khi bằng 0, mỗi lần chia thì tăng tổng thêm 1.",
+        "Ước thứ k: duyệt d từ 1 đến a, gặp ước thì tăng biến đếm; khi biến đếm vừa bằng k thì d chính là ước cần tìm.",
+        "Hành lang: chừng nào phía phải chưa có tường (cửa khoá tính là tường), đi 1 ô rồi xem dưới chân có đá quý không."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int tong = 0;\n    for (int i = 1; i <= n; i++) {\n        int x = i;\n        while (x > 0) {\n            tong = tong + 1;\n            x = x / 10;\n        }\n    }\n    robo.mo_cua(tong);\n    robo.di_phai(2);\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int k = robo.doc_bang();\n    int dem = 0;\n    int uoc = 0;\n    for (int d = 1; d <= a; d++) {\n        if (a % d == 0) {\n            dem = dem + 1;\n            if (dem == k) {\n                uoc = d;\n            }\n        }\n    }\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n    robo.mo_cua(uoc);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Cửa 1: tổng số chữ số khi đánh số trang 1, 2, ..., n.\n    // Cửa 2: ước thứ k của a. Hành lang có đá quý rải rác.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đánh số trang: với mỗi số i từ 1 đến n, đếm số chữ số của i bằng cách chia lấy nguyên cho 10 tới khi bằng 0, mỗi lần chia thì tăng tổng thêm 1. Chép i sang một biến khác rồi mới chia, đừng sửa biến của vòng `for`.",
+        "Ước thứ k: duyệt d từ 1 đến a, gặp ước thì tăng biến đếm; khi biến đếm vừa bằng k thì d chính là ước cần tìm.",
+        "Hành lang: chừng nào phía phải chưa có tường (cửa khoá tính là tường), đi 1 ô rồi xem dưới chân có đá quý không (`robo.thay_da_quy()`)."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int tong = 0;\n    for (int i = 1; i <= n; i++) {\n        int x = i;\n        while (x > 0) {\n            tong++;\n            x = x / 10;\n        }\n    }\n    robo.mo_cua(tong);\n    robo.di_phai(2);\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int k = robo.doc_bang();\n    int dem = 0;\n    int uoc = 0;\n    for (int d = 1; d <= a; d++) {\n        if (a % d == 0) {\n            dem++;\n            if (dem == k) {\n                uoc = d;\n            }\n        }\n    }\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n    robo.mo_cua(uoc);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Cửa 1: tổng số chữ số khi đánh số trang 1, 2, ..., n.\n        // Cửa 2: ước thứ k của a. Hành lang có đá quý rải rác.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đánh số trang: với mỗi số i từ 1 đến n, đếm số chữ số của i bằng cách chia lấy nguyên cho 10 tới khi bằng 0, mỗi lần chia thì tăng tổng thêm 1. Chép i ra một biến khác rồi mới chia, đừng sửa biến của vòng `for`.",
+        "Ước thứ k: duyệt d từ 1 đến a, gặp ước thì tăng biến đếm; khi biến đếm vừa bằng k thì d chính là ước cần tìm.",
+        "Hành lang: `while (!robo.co_tuong(\"phai\"))` (cửa khoá tính là tường), đi 1 ô rồi xem dưới chân có đá quý không."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        int tong = 0;\n        for (int i = 1; i <= n; i++) {\n            int x = i;\n            while (x > 0) {\n                tong = tong + 1;\n                x = x / 10;\n            }\n        }\n        robo.mo_cua(tong);\n        robo.di_phai(2);\n        int a = robo.doc_bang();\n        robo.di_phai();\n        int k = robo.doc_bang();\n        int dem = 0;\n        int uoc = 0;\n        for (int d = 1; d <= a; d++) {\n            if (a % d == 0) {\n                dem = dem + 1;\n                if (dem == k) {\n                    uoc = d;\n                }\n            }\n        }\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n        }\n        robo.mo_cua(uoc);\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Cửa 1: tổng số chữ số khi đánh số trang 1, 2, ..., n.\n// Cửa 2: ước thứ k của a. Hành lang có đá quý rải rác.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Đánh số trang: với mỗi số i từ 1 đến n, đếm số chữ số của i bằng cách chia lấy nguyên cho 10 (`Math.floor(x / 10)`) tới khi bằng 0, mỗi lần chia thì tăng tổng thêm 1.",
+        "Ước thứ k: duyệt d từ 1 đến a, gặp ước thì tăng biến đếm; khi biến đếm vừa bằng k thì d chính là ước cần tìm.",
+        "Hành lang: chừng nào phía phải chưa có tường (cửa khoá tính là tường), đi 1 ô rồi xem dưới chân có đá quý không (`robo.thay_da_quy()`)."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nlet tong = 0;\nfor (let i = 1; i <= n; i++) {\n  let x = i;\n  while (x > 0) {\n    tong = tong + 1;\n    x = Math.floor(x / 10);\n  }\n}\nrobo.mo_cua(tong);\nrobo.di_phai(2);\nlet a = robo.doc_bang();\nrobo.di_phai();\nlet k = robo.doc_bang();\nlet dem = 0;\nlet uoc = 0;\nfor (let d = 1; d <= a; d++) {\n  if (a % d == 0) {\n    dem = dem + 1;\n    if (dem == k) {\n      uoc = d;\n    }\n  }\n}\nwhile (!robo.co_tuong(\"phai\")) {\n  robo.di_phai();\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n}\nrobo.mo_cua(uoc);\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Cửa 1: tổng số chữ số khi đánh số trang 1, 2, ..., n.\n// Cửa 2: ước thứ k của a. Hành lang có đá quý rải rác.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Đánh số trang: với mỗi số i từ 1 đến n, chép i ra một biến khác rồi đếm số chữ số bằng cách chia lấy nguyên cho 10 tới khi bằng 0, mỗi lần chia thì tăng tổng thêm 1. (Đừng chia thẳng biến i của vòng `for`, vòng lặp sẽ rối!)",
+        "Ước thứ k: duyệt d từ 1 đến a, gặp ước thì tăng biến đếm; khi biến đếm vừa bằng k thì d chính là ước cần tìm.",
+        "Hành lang: chừng nào phía phải chưa có tường (cửa khoá tính là tường), đi 1 ô rồi xem dưới chân có đá quý không (`robo.thay_da_quy()`)."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nint tong = 0;\nfor (int i = 1; i <= n; i++)\n{\n    int x = i;\n    while (x > 0)\n    {\n        tong++;\n        x /= 10;\n    }\n}\nrobo.mo_cua(tong);\nrobo.di_phai(2);\nint a = robo.doc_bang();\nrobo.di_phai();\nint k = robo.doc_bang();\nint dem = 0;\nint uoc = 0;\nfor (int d = 1; d <= a; d++)\n{\n    if (a % d == 0)\n    {\n        dem++;\n        if (dem == k)\n        {\n            uoc = d;\n        }\n    }\n}\nwhile (!robo.co_tuong(\"phai\"))\n{\n    robo.di_phai();\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n}\nrobo.mo_cua(uoc);\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Cửa 1: tổng số chữ số khi đánh số trang 1, 2, ..., n.\n\t// Cửa 2: ước thứ k của a. Hành lang có đá quý rải rác.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đánh số trang: với mỗi số i từ 1 đến n, đếm số chữ số của i bằng cách chia lấy nguyên cho 10 tới khi bằng 0, mỗi lần chia thì tăng tổng thêm 1. Nhớ chép i sang một biến khác rồi mới chia, đừng chia chính i của vòng `for`.",
+        "Ước thứ k: duyệt d từ 1 đến a, gặp ước thì tăng biến đếm; khi biến đếm vừa bằng k thì d chính là ước cần tìm.",
+        "Hành lang: chừng nào phía phải chưa có tường (cửa khoá tính là tường), đi 1 ô rồi xem dưới chân có đá quý không (`robo.thay_da_quy()`)."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\ttong := 0\n\tfor i := 1; i <= n; i++ {\n\t\tx := i\n\t\tfor x > 0 {\n\t\t\ttong++\n\t\t\tx /= 10\n\t\t}\n\t}\n\trobo.mo_cua(tong)\n\trobo.di_phai(2)\n\ta := robo.doc_bang().So()\n\trobo.di_phai()\n\tk := robo.doc_bang().So()\n\tdem := 0\n\tuoc := 0\n\tfor d := 1; d <= a; d++ {\n\t\tif a%d == 0 {\n\t\t\tdem++\n\t\t\tif dem == k {\n\t\t\t\tuoc = d\n\t\t\t}\n\t\t}\n\t}\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t}\n\trobo.mo_cua(uoc)\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

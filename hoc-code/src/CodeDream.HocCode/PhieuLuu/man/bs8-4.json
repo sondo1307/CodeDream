@@ -1,0 +1,313 @@
+{
+  "id": "bs8-4",
+  "thuTu": 2164,
+  "ten": "Khoang vàng tàu hải tặc",
+  "khaiNiem": "Quay lui, cái túi",
+  "moTa": "Trận cuối của chương: Robo lẻn lên một **tàu hải tặc** bỏ hoang, khoang tàu chất đầy vàng! Bảng đầu tiên ghi các cục vàng, mỗi cục là một cặp **[nặng, giá trị]**. Trước mỗi cửa có bảng ghi sức chứa **W** của một chiếc túi.\n\nMã cửa là **tổng giá trị lớn nhất** của các cục vàng bỏ vừa túi: tổng nặng không quá W, mỗi cục lấy nhiều nhất một lần.\n\nVí dụ [[3, 5], [2, 3], [4, 6]] và W = 5: lấy cục 1 và cục 2 (nặng 3 + 2 = 5) được **8**; lấy cục 3 chỉ được 6.\n\nTrên boong tàu còn có **đá quý** rải rác: nhặt hết rồi mới tới cờ! Gặp bẫy thì nhảy qua.\n\nMẹo: **quay lui**. Xét lần lượt từng cục: thử **không lấy**, rồi thử **lấy** (nếu túi còn đủ chỗ), đi tiếp cục sau. Xét hết các cục thì so tổng giá trị với kết quả tốt nhất.\n\n**Kiến thức:** quay lui, cái túi (như bài *Bài toán cái túi*, *34 đồng xu*).",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 19
+  },
+  "banDo": [
+    {
+      "o": [
+        "####################",
+        "#RB*.^.BD.*.BD^.*.C#",
+        "####################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            5,
+            12
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            8,
+            20
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            9,
+            21
+          ]
+        ],
+        "1,7": 15,
+        "1,12": 26
+      },
+      "maCua": {
+        "1,8": 36,
+        "1,13": 62
+      },
+      "buocToiDa": 22
+    },
+    {
+      "o": [
+        "#######################",
+        "#RB.*BD^.*.BD.*^.BD*.C#",
+        "#######################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            6,
+            20
+          ],
+          [
+            11,
+            26
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            6,
+            21
+          ],
+          [
+            6,
+            24
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            3,
+            28
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            8,
+            8
+          ]
+        ],
+        "1,5": 12,
+        "1,11": 23,
+        "1,17": 31
+      },
+      "maCua": {
+        "1,6": 52,
+        "1,12": 94,
+        "1,18": 120
+      },
+      "buocToiDa": 27
+    },
+    {
+      "o": [
+        "##############",
+        "#RB*^.*..BD*C#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            3,
+            24
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            7,
+            26
+          ],
+          [
+            4,
+            23
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            6,
+            21
+          ],
+          [
+            3,
+            12
+          ]
+        ],
+        "1,9": 20
+      },
+      "maCua": {
+        "1,10": 112
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "#################",
+        "#RBBD*.^.*BD.*.C#",
+        "#################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            7,
+            8
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            8,
+            30
+          ],
+          [
+            6,
+            16
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "1,3": 9,
+        "1,10": 28
+      },
+      "maCua": {
+        "1,4": 30,
+        "1,11": 85
+      },
+      "buocToiDa": 19
+    }
+  ],
+  "codeMau": "# Bảng đầu tiên: các cục vàng [nặng, giá trị].\n# Trước mỗi cửa: sức chứa W. Mã cửa = tổng giá trị lớn nhất bỏ vừa túi.\n# Nhớ nhặt hết đá quý!\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Có đá quý: mỗi vòng lặp hỏi robo.thay_da_quy() trước, thấy thì robo.nhat(). Sau đó xét bẫy, cửa, đi tiếp như mọi khi.",
+    "Viết hàm đệ quy tot(i, con) = giá trị lớn nhất lấy được từ cục thứ i tới cục cuối khi túi còn chứa được con. Xét hết các cục (i = n) thì trả về 0.",
+    "tot(i, con) là số lớn hơn giữa tot(i + 1, con) (không lấy cục i) và, nếu cục i nặng không quá con, giá trị cục i + tot(i + 1, con − nặng cục i). Đáp án là tot(0, W)."
+  ],
+  "loiGiaiMau": "def tui(vang, i, con):\n    if i == len(vang):\n        return 0\n    tot = tui(vang, i + 1, con)\n    nang, gia = vang[i]\n    if nang <= con:\n        tot = max(tot, gia + tui(vang, i + 1, con - nang))\n    return tot\n\nrobo.di_phai()\na = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        k = robo.doc_bang()\n        robo.mo_cua(tui(a, 0, k))\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng đầu tiên: các cục vàng {nặng, giá trị}.\n    // Trước mỗi cửa: sức chứa W. Mã cửa = tổng giá trị lớn nhất bỏ vừa túi.\n    // Nhớ nhặt hết đá quý!\n    robo.di_phai();\n    vector<vector<int>> a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Có đá quý: mỗi vòng lặp hỏi robo.thay_da_quy() trước, thấy thì robo.nhat(). Sau đó xét bẫy, cửa, đi tiếp như mọi khi.",
+        "Viết hàm đệ quy `int tui(vector<vector<int>>& vang, int i, int con)` = giá trị lớn nhất lấy được từ cục thứ i tới cục cuối khi túi còn chứa được con. Xét hết các cục (i = n) thì trả về 0.",
+        "tui(i, con) là số lớn hơn giữa tui(i + 1, con) (không lấy cục i) và, nếu cục i nặng không quá con, giá trị cục i + tui(i + 1, con − nặng cục i). Đáp án là tui(0, W)."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint tui(vector<vector<int>>& vang, int i, int con) {\n    if (i == vang.size()) {\n        return 0;\n    }\n    int tot = tui(vang, i + 1, con);\n    if (vang[i][0] <= con) {\n        tot = max(tot, vang[i][1] + tui(vang, i + 1, con - vang[i][0]));\n    }\n    return tot;\n}\n\nint main() {\n    robo.di_phai();\n    vector<vector<int>> a = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            robo.mo_cua(tui(a, 0, k));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu tiên: các cục vàng [nặng, giá trị].\n    // Trước mỗi cửa: sức chứa W. Mã cửa = tổng giá trị lớn nhất bỏ vừa túi.\n    // Nhớ nhặt hết đá quý!\n    robo.di_phai();\n    int a[100][2], n, c;\n    robo.doc_ma_tran(a, &n, &c);\n    return 0;\n}\n",
+      "goiY": [
+        "Có đá quý: mỗi vòng lặp hỏi `robo.thay_da_quy()` trước, thấy thì `robo.nhat();`. Sau đó xét bẫy, cửa, đi tiếp như mọi khi.",
+        "Viết hàm đệ quy tot(i, con) = giá trị lớn nhất lấy được từ cục thứ i tới cục cuối khi túi còn chứa được con. Xét hết các cục (i = n) thì trả về 0. Cục thứ i nặng `vang[i][0]`, giá trị `vang[i][1]`.",
+        "tot(i, con) là số lớn hơn giữa tot(i + 1, con) (không lấy cục i) và, nếu cục i nặng không quá con, giá trị cục i + tot(i + 1, con − nặng cục i). Đáp án là tot(0, W)."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "#include <stdio.h>\n\nint tui(int vang[][2], int n, int i, int con) {\n    if (i == n) {\n        return 0;\n    }\n    int tot = tui(vang, n, i + 1, con);\n    if (vang[i][0] <= con) {\n        int s = vang[i][1] + tui(vang, n, i + 1, con - vang[i][0]);\n        if (s > tot) {\n            tot = s;\n        }\n    }\n    return tot;\n}\n\nint main(void) {\n    robo.di_phai();\n    int a[100][2], n, c;\n    robo.doc_ma_tran(a, &n, &c);\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            robo.mo_cua(tui(a, n, 0, k));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu tiên: các cục vàng {nặng, giá trị}.\n        // Trước mỗi cửa: sức chứa W. Mã cửa = tổng giá trị lớn nhất bỏ vừa túi.\n        // Nhớ nhặt hết đá quý!\n        robo.di_phai();\n        int[][] a = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Có đá quý: mỗi vòng lặp hỏi `robo.thay_da_quy()` trước, thấy thì `robo.nhat();`. Sau đó xét bẫy, cửa, đi tiếp như mọi khi.",
+        "Viết hàm đệ quy tot(i, con) = giá trị lớn nhất lấy được từ cục thứ i tới cục cuối khi túi còn chứa được con (trong Java truyền thêm mảng vàng làm tham số; cục i nặng `vang[i][0]`, giá `vang[i][1]`). Xét hết các cục (i = n) thì trả về 0.",
+        "tot(i, con) là số lớn hơn giữa tot(i + 1, con) (không lấy cục i) và, nếu cục i nặng không quá con, giá trị cục i + tot(i + 1, con − nặng cục i). Đáp án là tot(0, W)."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static int tui(int[][] vang, int i, int con) {\n        if (i == vang.length) {\n            return 0;\n        }\n        int tot = tui(vang, i + 1, con);\n        int nang = vang[i][0];\n        int gia = vang[i][1];\n        if (nang <= con) {\n            tot = Math.max(tot, gia + tui(vang, i + 1, con - nang));\n        }\n        return tot;\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[][] a = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int k = robo.doc_bang();\n                robo.mo_cua(tui(a, 0, k));\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu tiên: các cục vàng [nặng, giá trị].\n// Trước mỗi cửa: sức chứa W. Mã cửa = tổng giá trị lớn nhất bỏ vừa túi.\n// Nhớ nhặt hết đá quý!\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "goiY": [
+        "Có đá quý: mỗi vòng lặp hỏi robo.thay_da_quy() trước, thấy thì robo.nhat(). Sau đó xét bẫy, cửa, đi tiếp như mọi khi.",
+        "Viết hàm đệ quy tot(i, con) = giá trị lớn nhất lấy được từ cục thứ i tới cục cuối khi túi còn chứa được con. Xét hết các cục (i = n) thì trả về 0.",
+        "tot(i, con) là số lớn hơn giữa tot(i + 1, con) (không lấy cục i) và, nếu cục i nặng không quá con, giá trị cục i + tot(i + 1, con − nặng cục i). Đáp án là tot(0, W)."
+      ],
+      "gon": 19,
+      "loiGiaiMau": "function tui(vang, i, con) {\n  if (i == vang.length) {\n    return 0;\n  }\n  let tot = tui(vang, i + 1, con);\n  let [nang, gia] = vang[i];\n  if (nang <= con) {\n    tot = Math.max(tot, gia + tui(vang, i + 1, con - nang));\n  }\n  return tot;\n}\n\nrobo.di_phai();\nlet a = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let k = robo.doc_bang();\n    robo.mo_cua(tui(a, 0, k));\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu tiên: các cục vàng { nặng, giá trị }.\n// Trước mỗi cửa: sức chứa W. Mã cửa = tổng giá trị lớn nhất bỏ vừa túi.\n// Nhớ nhặt hết đá quý!\nrobo.di_phai();\nint[][] a = robo.doc_bang();\n",
+      "goiY": [
+        "Có đá quý: mỗi vòng lặp hỏi `robo.thay_da_quy()` trước, thấy thì `robo.nhat()`. Sau đó xét bẫy, cửa, đi tiếp như mọi khi.",
+        "Viết hàm đệ quy tot(i, con) = giá trị lớn nhất lấy được từ cục thứ i tới cục cuối khi túi còn chứa được con. Xét hết các cục (i = n) thì trả về 0. Cục i là `vang[i]`: nặng `vang[i][0]`, giá trị `vang[i][1]`.",
+        "tot(i, con) là số lớn hơn giữa tot(i + 1, con) (không lấy cục i) và, nếu cục i nặng không quá con, giá trị cục i + tot(i + 1, con − nặng cục i). Đáp án là tot(0, W)."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "var robo = new Robo();\n\nint tui(int[][] vang, int i, int con)\n{\n    if (i == vang.Length)\n    {\n        return 0;\n    }\n    int tot = tui(vang, i + 1, con);\n    if (vang[i][0] <= con)\n    {\n        tot = Math.Max(tot, vang[i][1] + tui(vang, i + 1, con - vang[i][0]));\n    }\n    return tot;\n}\n\nrobo.di_phai();\nint[][] a = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int k = robo.doc_bang();\n        robo.mo_cua(tui(a, 0, k));\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu tiên: các cục vàng [nặng, giá trị].\n\t// Trước mỗi cửa: sức chứa W. Mã cửa = tổng giá trị lớn nhất bỏ vừa túi.\n\t// Nhớ nhặt hết đá quý!\n\trobo.di_phai()\n\ta := robo.doc_bang().MaTran()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Có đá quý: mỗi vòng lặp hỏi robo.thay_da_quy() trước, thấy thì robo.nhat(). Sau đó xét bẫy, cửa, đi tiếp như mọi khi. Các cục vàng đọc bằng `.MaTran()`.",
+        "Viết hàm đệ quy tot(i, con) = giá trị lớn nhất lấy được từ cục thứ i tới cục cuối khi túi còn chứa được con. Xét hết các cục (i = n) thì trả về 0.",
+        "tot(i, con) là số lớn hơn giữa tot(i + 1, con) (không lấy cục i) và, nếu cục i nặng không quá con, giá trị cục i + tot(i + 1, con − nặng cục i). Đáp án là tot(0, W)."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "package main\n\nfunc tui(vang [][]int, i, con int) int {\n\tif i == len(vang) {\n\t\treturn 0\n\t}\n\ttot := tui(vang, i+1, con)\n\tnang := vang[i][0]\n\tgia := vang[i][1]\n\tif nang <= con {\n\t\ttot = max(tot, gia+tui(vang, i+1, con-nang))\n\t}\n\treturn tot\n}\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().MaTran()\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tk := robo.doc_bang().So()\n\t\t\trobo.mo_cua(tui(a, 0, k))\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

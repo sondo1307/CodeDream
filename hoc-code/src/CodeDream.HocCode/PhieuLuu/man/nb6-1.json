@@ -1,0 +1,241 @@
+{
+  "id": "nb6-1",
+  "thuTu": 1121,
+  "ten": "Biểu đồ siêu nguyên tố",
+  "khaiNiem": "Hàm tự viết, hàm gọi hàm",
+  "moTa": "Robo được giao vẽ một **biểu đồ** trên sàn hầm. Hàng trên cùng là một dãy bảng, mỗi bảng ghi một số; dưới mỗi bảng là một cột ô trống.\n\n**Số siêu nguyên tố** là số nguyên tố mà bỏ bao nhiêu chữ số cuối đi thì vẫn là số nguyên tố. Ví dụ 373 là siêu nguyên tố vì 373, 37, 3 đều là số nguyên tố; 13 thì không vì 1 không phải số nguyên tố.\n\nVới mỗi bảng, từ trái sang phải:\n\n- Số **siêu nguyên tố**: tô cột ngay dưới bảng thành **cột xanh** (`robo.to_mau(\"xanh\")`) cao bằng **số chữ số** của nó: 373 thì tô 3 ô.\n- Số **không** siêu nguyên tố: tô **một ô đỏ** ngay dưới bảng.\n\nTô thừa hay sai màu là hỏng biểu đồ. Số bảng mỗi hầm một khác (bảng cuối nằm sát tường).\n\nKiến thức: viết **nhiều hàm** và cho **hàm gọi hàm** như bài **Số siêu nguyên tố**: hàm kiểm tra số nguyên tố, hàm kiểm tra siêu nguyên tố gọi lại hàm đó; thêm một hàm vẽ cột cao h ô màu bất kỳ, dùng cho cả cột xanh lẫn ô đỏ.",
+  "mucTieu": {
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "to_mau",
+    "mau_o"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 26
+  },
+  "banDo": [
+    {
+      "o": [
+        "#########",
+        "#RBBBBBB#",
+        "##......#",
+        "##......#",
+        "##......#",
+        "##......#",
+        "#########"
+      ],
+      "bang": {
+        "1,2": 23,
+        "1,3": 13,
+        "1,4": 373,
+        "1,5": 41,
+        "1,6": 7,
+        "1,7": 29
+      },
+      "tranh": {
+        "2,2": "xanh",
+        "3,2": "xanh",
+        "2,3": "do",
+        "2,4": "xanh",
+        "3,4": "xanh",
+        "4,4": "xanh",
+        "2,5": "do",
+        "2,6": "xanh",
+        "2,7": "xanh",
+        "3,7": "xanh"
+      },
+      "buocToiDa": 36
+    },
+    {
+      "o": [
+        "#########",
+        "#RBBBBBB#",
+        "##......#",
+        "##......#",
+        "##......#",
+        "##......#",
+        "#########"
+      ],
+      "bang": {
+        "1,2": 59,
+        "1,3": 19,
+        "1,4": 233,
+        "1,5": 4,
+        "1,6": 2399,
+        "1,7": 31
+      },
+      "tranh": {
+        "2,2": "xanh",
+        "3,2": "xanh",
+        "2,3": "do",
+        "2,4": "xanh",
+        "3,4": "xanh",
+        "4,4": "xanh",
+        "2,5": "do",
+        "2,6": "xanh",
+        "3,6": "xanh",
+        "4,6": "xanh",
+        "5,6": "xanh",
+        "2,7": "xanh",
+        "3,7": "xanh"
+      },
+      "buocToiDa": 45
+    },
+    {
+      "o": [
+        "########",
+        "#RBBBBB#",
+        "##.....#",
+        "##.....#",
+        "##.....#",
+        "##.....#",
+        "########"
+      ],
+      "bang": {
+        "1,2": 37,
+        "1,3": 1,
+        "1,4": 53,
+        "1,5": 797,
+        "1,6": 22
+      },
+      "tranh": {
+        "2,2": "xanh",
+        "3,2": "xanh",
+        "2,3": "do",
+        "2,4": "xanh",
+        "3,4": "xanh",
+        "2,5": "xanh",
+        "3,5": "xanh",
+        "4,5": "xanh",
+        "2,6": "do"
+      },
+      "buocToiDa": 32
+    },
+    {
+      "o": [
+        "##########",
+        "#RBBBBBBB#",
+        "##.......#",
+        "##.......#",
+        "##.......#",
+        "##.......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 2,
+        "1,3": 3797,
+        "1,4": 10,
+        "1,5": 71,
+        "1,6": 311,
+        "1,7": 9,
+        "1,8": 739
+      },
+      "tranh": {
+        "2,2": "xanh",
+        "2,3": "xanh",
+        "3,3": "xanh",
+        "4,3": "xanh",
+        "5,3": "xanh",
+        "2,4": "do",
+        "2,5": "xanh",
+        "3,5": "xanh",
+        "2,6": "xanh",
+        "3,6": "xanh",
+        "4,6": "xanh",
+        "2,7": "do",
+        "2,8": "xanh",
+        "3,8": "xanh",
+        "4,8": "xanh"
+      },
+      "buocToiDa": 52
+    }
+  ],
+  "codeMau": "# Viết hàm kiểm tra số nguyên tố, hàm kiểm tra siêu nguyên tố (gọi hàm trước),\n# và hàm vẽ một cột cao h ô màu mau ngay dưới chỗ Robo đứng.\nwhile not robo.co_tuong(\"phai\"):\n    robo.di_phai()\n    x = robo.doc_bang()\n",
+  "goiY": [
+    "Hàm nguyên tố: số nhỏ hơn 2 thì không phải; thử chia cho i = 2, 3, ... chừng nào i × i ≤ n, chia hết là không phải.",
+    "Hàm siêu nguyên tố: trong khi n > 0, n không nguyên tố thì trả về sai, không thì bỏ chữ số cuối (n chia nguyên cho 10).",
+    "Hàm vẽ cột nhận chiều cao và màu: lặp h lần đi xuống rồi tô, xong đi lên h ô về lại bảng. Ô đỏ chính là cột cao 1."
+  ],
+  "loiGiaiMau": "def nguyen_to(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n\n\ndef sieu_nguyen_to(n):\n    while n > 0:\n        if not nguyen_to(n):\n            return False\n        n = n // 10\n    return True\n\n\ndef ve_cot(h, mau):\n    for i in range(h):\n        robo.di_xuong()\n        robo.to_mau(mau)\n    robo.di_len(h)\n\n\nwhile not robo.co_tuong(\"phai\"):\n    robo.di_phai()\n    x = robo.doc_bang()\n    if sieu_nguyen_to(x):\n        ve_cot(len(str(x)), \"xanh\")\n    else:\n        ve_cot(1, \"do\")\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Viết hàm kiểm tra số nguyên tố, hàm kiểm tra siêu nguyên tố (gọi hàm trước),\n// và hàm vẽ một cột cao h ô màu mau ngay dưới chỗ Robo đứng.\n\nint main() {\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        int x = robo.doc_bang();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Hàm nguyên tố `bool nguyen_to(int n)`: số nhỏ hơn 2 thì không phải; thử chia cho i = 2, 3, ... chừng nào i × i ≤ n, chia hết là không phải.",
+        "Hàm siêu nguyên tố: trong khi n > 0, n không nguyên tố thì `return false;`, không thì bỏ chữ số cuối (`n / 10`).",
+        "Hàm vẽ cột nhận chiều cao và màu (`int h, string mau`): lặp h lần đi xuống rồi tô, xong đi lên h ô về lại bảng. Ô đỏ chính là cột cao 1. Số chữ số của x là `to_string(x).size()`."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nbool nguyen_to(int n) {\n    if (n < 2) {\n        return false;\n    }\n    int i = 2;\n    while (i * i <= n) {\n        if (n % i == 0) {\n            return false;\n        }\n        i++;\n    }\n    return true;\n}\n\nbool sieu_nguyen_to(int n) {\n    while (n > 0) {\n        if (!nguyen_to(n)) {\n            return false;\n        }\n        n = n / 10;\n    }\n    return true;\n}\n\nvoid ve_cot(int h, string mau) {\n    for (int i = 0; i < h; i++) {\n        robo.di_xuong();\n        robo.to_mau(mau);\n    }\n    robo.di_len(h);\n}\n\nint main() {\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        int x = robo.doc_bang();\n        if (sieu_nguyen_to(x)) {\n            ve_cot(to_string(x).size(), \"xanh\");\n        } else {\n            ve_cot(1, \"do\");\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Viết hàm kiểm tra số nguyên tố, hàm kiểm tra siêu nguyên tố (gọi hàm trước),\n    // và hàm vẽ một cột cao h ô màu mau ngay dưới chỗ Robo đứng.\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        int x = robo.doc_bang();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Hàm `bool nguyen_to(int n)`: số nhỏ hơn 2 thì không phải; thử chia cho i = 2, 3, ... chừng nào `i * i <= n`, chia hết là không phải.",
+        "Hàm siêu nguyên tố: trong khi n > 0, n không nguyên tố thì trả về `false`, không thì bỏ chữ số cuối (`n = n / 10;`). Số chữ số của x: `sprintf(s, \"%d\", x);` (với `char s[20];`) rồi `strlen(s)`.",
+        "Hàm `void ve_cot(int h, char *mau)`: lặp h lần đi xuống rồi tô, xong đi lên h ô về lại bảng. Ô đỏ chính là cột cao 1. Các hàm đặt trước `main`."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "#include <stdio.h>\n\nbool nguyen_to(int n) {\n    if (n < 2) {\n        return false;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return false;\n        }\n    }\n    return true;\n}\n\nbool sieu_nguyen_to(int n) {\n    while (n > 0) {\n        if (!nguyen_to(n)) {\n            return false;\n        }\n        n = n / 10;\n    }\n    return true;\n}\n\nvoid ve_cot(int h, char *mau) {\n    for (int i = 0; i < h; i++) {\n        robo.di_xuong();\n        robo.to_mau(mau);\n    }\n    robo.di_len(h);\n}\n\nint main(void) {\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n        int x = robo.doc_bang();\n        if (sieu_nguyen_to(x)) {\n            char s[20];\n            sprintf(s, \"%d\", x);\n            ve_cot(strlen(s), \"xanh\");\n        } else {\n            ve_cot(1, \"do\");\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Viết hàm kiểm tra số nguyên tố, hàm kiểm tra siêu nguyên tố (gọi hàm trước),\n        // và hàm vẽ một cột cao h ô màu mau ngay dưới chỗ Robo đứng.\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n            int x = robo.doc_bang();\n        }\n    }\n}\n",
+      "goiY": [
+        "Hàm `static boolean nguyen_to(int n)`: số nhỏ hơn 2 thì không phải; thử chia cho i = 2, 3, ... chừng nào i × i ≤ n, chia hết là không phải.",
+        "Hàm siêu nguyên tố: trong khi n > 0, n không nguyên tố thì `return false;`, không thì bỏ chữ số cuối (`n = n / 10;`).",
+        "Hàm `static void ve_cot(int h, String mau)`: lặp h lần đi xuống rồi tô, xong đi lên h ô về lại bảng. Ô đỏ chính là cột cao 1. Số chữ số của x là `String.valueOf(x).length()`."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static boolean nguyen_to(int n) {\n        if (n < 2) {\n            return false;\n        }\n        int i = 2;\n        while (i * i <= n) {\n            if (n % i == 0) {\n                return false;\n            }\n            i++;\n        }\n        return true;\n    }\n\n    static boolean sieu_nguyen_to(int n) {\n        while (n > 0) {\n            if (!nguyen_to(n)) {\n                return false;\n            }\n            n = n / 10;\n        }\n        return true;\n    }\n\n    static void ve_cot(int h, String mau) {\n        for (int i = 0; i < h; i++) {\n            robo.di_xuong();\n            robo.to_mau(mau);\n        }\n        robo.di_len(h);\n    }\n\n    public static void main(String[] args) {\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n            int x = robo.doc_bang();\n            if (sieu_nguyen_to(x)) {\n                ve_cot(String.valueOf(x).length(), \"xanh\");\n            } else {\n                ve_cot(1, \"do\");\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Viết hàm kiểm tra số nguyên tố, hàm kiểm tra siêu nguyên tố (gọi hàm trước),\n// và hàm vẽ một cột cao h ô màu mau ngay dưới chỗ Robo đứng.\nwhile (!robo.co_tuong(\"phai\")) {\n  robo.di_phai();\n  let x = robo.doc_bang();\n}\n",
+      "goiY": [
+        "Hàm nguyên tố: số nhỏ hơn 2 thì không phải; thử chia cho i = 2, 3, ... chừng nào i × i ≤ n, chia hết là không phải.",
+        "Hàm siêu nguyên tố: trong khi n > 0, n không nguyên tố thì trả về `false`, không thì bỏ chữ số cuối (`Math.floor(n / 10)`).",
+        "Hàm vẽ cột nhận chiều cao và màu: lặp h lần đi xuống rồi tô, xong đi lên h ô về lại bảng. Ô đỏ chính là cột cao 1. Số chữ số của x là `String(x).length`."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "function nguyen_to(n) {\n  if (n < 2) {\n    return false;\n  }\n  let i = 2;\n  while (i * i <= n) {\n    if (n % i == 0) {\n      return false;\n    }\n    i++;\n  }\n  return true;\n}\n\nfunction sieu_nguyen_to(n) {\n  while (n > 0) {\n    if (!nguyen_to(n)) {\n      return false;\n    }\n    n = Math.floor(n / 10);\n  }\n  return true;\n}\n\nfunction ve_cot(h, mau) {\n  for (let i = 0; i < h; i++) {\n    robo.di_xuong();\n    robo.to_mau(mau);\n  }\n  robo.di_len(h);\n}\n\nwhile (!robo.co_tuong(\"phai\")) {\n  robo.di_phai();\n  let x = robo.doc_bang();\n  if (sieu_nguyen_to(x)) {\n    ve_cot(String(x).length, \"xanh\");\n  } else {\n    ve_cot(1, \"do\");\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Viết hàm kiểm tra số nguyên tố, hàm kiểm tra siêu nguyên tố (gọi hàm trước),\n// và hàm vẽ một cột cao h ô màu mau ngay dưới chỗ Robo đứng.\nwhile (!robo.co_tuong(\"phai\"))\n{\n    robo.di_phai();\n    int x = robo.doc_bang();\n}\n",
+      "goiY": [
+        "Hàm nguyên tố: số nhỏ hơn 2 thì không phải; thử chia cho i = 2, 3, ... chừng nào i × i ≤ n, chia hết là không phải.",
+        "Hàm siêu nguyên tố: trong khi n > 0, n không nguyên tố thì trả về `false`, không thì bỏ chữ số cuối (n chia nguyên cho 10).",
+        "Hàm vẽ cột nhận chiều cao và màu: lặp h lần đi xuống rồi tô, xong đi lên h ô về lại bảng. Ô đỏ chính là cột cao 1. Số chữ số của x là `x.ToString().Length`."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "var robo = new Robo();\n\nbool nguyen_to(int n)\n{\n    if (n < 2)\n    {\n        return false;\n    }\n    int i = 2;\n    while (i * i <= n)\n    {\n        if (n % i == 0)\n        {\n            return false;\n        }\n        i += 1;\n    }\n    return true;\n}\n\nbool sieu_nguyen_to(int n)\n{\n    while (n > 0)\n    {\n        if (!nguyen_to(n))\n        {\n            return false;\n        }\n        n = n / 10;\n    }\n    return true;\n}\n\nvoid ve_cot(int h, string mau)\n{\n    for (int i = 0; i < h; i++)\n    {\n        robo.di_xuong();\n        robo.to_mau(mau);\n    }\n    robo.di_len(h);\n}\n\nwhile (!robo.co_tuong(\"phai\"))\n{\n    robo.di_phai();\n    int x = robo.doc_bang();\n    if (sieu_nguyen_to(x))\n    {\n        ve_cot(x.ToString().Length, \"xanh\");\n    }\n    else\n    {\n        ve_cot(1, \"do\");\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\n// Viết hàm kiểm tra số nguyên tố, hàm kiểm tra siêu nguyên tố (gọi hàm trước),\n// và hàm vẽ một cột cao h ô màu mau ngay dưới chỗ Robo đứng (viết bên ngoài func main).\n\nfunc main() {\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t\tx := robo.doc_bang().So()\n\t\t_ = x // Go báo lỗi nếu biến chưa dùng: dùng x rồi thì xoá dòng này.\n\t}\n}\n",
+      "goiY": [
+        "Hàm nguyên tố `func nguyen_to(n int) bool`: số nhỏ hơn 2 thì không phải; thử chia cho i = 2, 3, ... chừng nào `i*i <= n`, chia hết là không phải.",
+        "Hàm siêu nguyên tố: trong khi n > 0, n không nguyên tố thì trả về `false`, không thì bỏ chữ số cuối (n chia cho 10).",
+        "Hàm vẽ cột nhận chiều cao và màu: lặp h lần đi xuống rồi tô, xong đi lên h ô về lại bảng. Ô đỏ chính là cột cao 1. Số chữ số của x là `len(strconv.Itoa(x))` (nhớ `import \"strconv\"`)."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "package main\n\nimport \"strconv\"\n\nfunc nguyen_to(n int) bool {\n\tif n < 2 {\n\t\treturn false\n\t}\n\ti := 2\n\tfor i*i <= n {\n\t\tif n%i == 0 {\n\t\t\treturn false\n\t\t}\n\t\ti++\n\t}\n\treturn true\n}\n\nfunc sieu_nguyen_to(n int) bool {\n\tfor n > 0 {\n\t\tif !nguyen_to(n) {\n\t\t\treturn false\n\t\t}\n\t\tn = n / 10\n\t}\n\treturn true\n}\n\nfunc ve_cot(h int, mau string) {\n\tfor i := 0; i < h; i++ {\n\t\trobo.di_xuong()\n\t\trobo.to_mau(mau)\n\t}\n\trobo.di_len(h)\n}\n\nfunc main() {\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t\tx := robo.doc_bang().So()\n\t\tif sieu_nguyen_to(x) {\n\t\t\tve_cot(len(strconv.Itoa(x)), \"xanh\")\n\t\t} else {\n\t\t\tve_cot(1, \"do\")\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

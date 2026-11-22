@@ -1,0 +1,188 @@
+{
+  "id": "b5-3",
+  "thuTu": 29,
+  "ten": "Hai ổ khoá chữ",
+  "khaiNiem": "Chữ hoa, chữ thường",
+  "moTa": "Kho sách cổ có hai cửa, cả hai dùng chung câu thần chú ghi trên bảng (có chữ hoa, chữ thường, dấu cách). Cửa thứ nhất ngay bên phải bảng, mã là **câu thần chú viết toàn chữ in hoa**. Cửa thứ hai ở cuối đường hầm, mã là **số chữ cái in thường** trong câu thần chú.\n\nGiống bài Capitalization: `s.upper()` cho chuỗi in hoa, `ch.islower()` cho biết `ch` có phải chữ in thường không. Qua cửa một, đi sang phải hết hành lang rồi đi xuống tới cửa hai; mỗi bản đồ dài ngắn khác nhau.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 13
+  },
+  "banDo": [
+    {
+      "o": [
+        "########",
+        "#RBD...#",
+        "######.#",
+        "######.#",
+        "######D#",
+        "######C#",
+        "########"
+      ],
+      "bang": {
+        "1,2": "Robo Thich Doc Sach"
+      },
+      "maCua": {
+        "1,3": "ROBO THICH DOC SACH",
+        "4,6": 12
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "###########",
+        "#RBD......#",
+        "#########.#",
+        "#########.#",
+        "#########.#",
+        "#########.#",
+        "#########D#",
+        "#########C#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": "CodeDream VUI ghe"
+      },
+      "maCua": {
+        "1,3": "CODEDREAM VUI GHE",
+        "6,9": 10
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "######",
+        "#RBD.#",
+        "####.#",
+        "####D#",
+        "####C#",
+        "######"
+      ],
+      "bang": {
+        "1,2": "aBcDeFg HIJ"
+      },
+      "maCua": {
+        "1,3": "ABCDEFG HIJ",
+        "3,4": 4
+      },
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "##############",
+        "#RBD.........#",
+        "############.#",
+        "############.#",
+        "############.#",
+        "############D#",
+        "############C#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": "Python That La Hay"
+      },
+      "maCua": {
+        "1,3": "PYTHON THAT LA HAY",
+        "5,12": 11
+      },
+      "buocToiDa": 18
+    }
+  ],
+  "codeMau": "# Đọc câu thần chú ở bảng.\n# Cửa 1: câu thần chú viết hoa hết. Cửa 2: đếm số chữ in thường.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Đọc câu thần chú vào biến `s` một lần, dùng cho cả hai cửa. Cửa thứ nhất: `robo.mo_cua(s.upper())`.",
+    "Đếm chữ in thường: `dem = 0`, rồi `for ch in s:` mỗi khi `ch.islower()` thì cộng thêm 1. Dấu cách và chữ hoa không tính.",
+    "Sau cửa một: `while not robo.co_tuong(\"phai\"):` đi sang phải, rồi `while not robo.co_tuong(\"xuong\"):` đi xuống. Lúc đó cửa hai ở ngay bên dưới, cờ ở dưới cửa."
+  ],
+  "loiGiaiMau": "robo.di_phai()\ns = robo.doc_bang()\ndem = 0\nfor ch in s:\n    if ch.islower():\n        dem += 1\nrobo.mo_cua(s.upper())\nwhile not robo.co_tuong(\"phai\"):\n    robo.di_phai()\nwhile not robo.co_tuong(\"xuong\"):\n    robo.di_xuong()\nrobo.mo_cua(dem)\nrobo.di_xuong(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    // Đọc câu thần chú ở bảng.\n    // Cửa 1: câu thần chú viết hoa hết. Cửa 2: đếm số chữ in thường.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Kho sách cổ có hai cửa, cả hai dùng chung câu thần chú ghi trên bảng (có chữ hoa, chữ thường, dấu cách). Cửa thứ nhất ngay bên phải bảng, mã là **câu thần chú viết toàn chữ in hoa**. Cửa thứ hai ở cuối đường hầm, mã là **số chữ cái in thường** trong câu thần chú.\n\nGiống bài Capitalization: `toupper(ch)` cho chữ in hoa của `ch`, `islower(ch)` cho biết `ch` có phải chữ in thường không (cần `#include <cctype>`). Qua cửa một, đi sang phải hết hành lang rồi đi xuống tới cửa hai; mỗi bản đồ dài ngắn khác nhau.",
+      "goiY": [
+        "Đọc câu thần chú vào biến `string s` một lần, dùng cho cả hai cửa. C++ không có sẵn lệnh viết hoa cả chuỗi: em tự ghép chuỗi `hoa` từ `toupper(ch)` của từng chữ.",
+        "Đếm chữ in thường: `int dem = 0;`, rồi `for (char ch : s)` mỗi khi `islower(ch)` thì cộng thêm 1. Dấu cách và chữ hoa không tính. Cùng vòng lặp đó ghép luôn chữ in hoa.",
+        "Sau cửa một: `while (!robo.co_tuong(\"phai\"))` đi sang phải, rồi `while (!robo.co_tuong(\"xuong\"))` đi xuống. Lúc đó cửa hai ở ngay bên dưới, cờ ở dưới cửa."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    string s = robo.doc_bang();\n    string hoa = \"\";\n    int dem = 0;\n    for (char ch : s) {\n        if (islower(ch)) {\n            dem++;\n        }\n        hoa += toupper(ch);\n    }\n    robo.mo_cua(hoa);\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n    }\n    while (!robo.co_tuong(\"xuong\")) {\n        robo.di_xuong();\n    }\n    robo.mo_cua(dem);\n    robo.di_xuong(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    // Đọc câu thần chú ở bảng.\n    // Cửa 1: câu thần chú viết hoa hết. Cửa 2: đếm số chữ in thường.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Kho sách cổ có hai cửa, cả hai dùng chung câu thần chú ghi trên bảng (có chữ hoa, chữ thường, dấu cách). Cửa thứ nhất ngay bên phải bảng, mã là **câu thần chú viết toàn chữ in hoa**. Cửa thứ hai ở cuối đường hầm, mã là **số chữ cái in thường** trong câu thần chú.\n\nGiống bài Capitalization: `toupper(ch)` cho chữ in hoa của `ch`, `islower(ch)` cho biết `ch` có phải chữ in thường không (cần `#include <ctype.h>`). Qua cửa một, đi sang phải hết hành lang rồi đi xuống tới cửa hai; mỗi bản đồ dài ngắn khác nhau.",
+      "goiY": [
+        "Đọc câu thần chú bằng `char *s = robo.doc_chu();` một lần, dùng cho cả hai cửa. C không có sẵn lệnh viết hoa cả chuỗi: em tự đổi từng chữ, `s[i] = toupper(s[i]);`.",
+        "Đếm chữ in thường: `int dem = 0;`, rồi duyệt từng chữ `s[i]`, mỗi khi `islower(s[i])` thì cộng thêm 1. Dấu cách và chữ hoa không tính. Đếm xong chữ nào thì đổi luôn chữ đó sang in hoa, trong cùng vòng lặp.",
+        "Sau cửa một: `while (!robo.co_tuong(\"phai\"))` đi sang phải, rồi `while (!robo.co_tuong(\"xuong\"))` đi xuống. Lúc đó cửa hai ở ngay bên dưới, cờ ở dưới cửa."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    robo.di_phai();\n    char *s = robo.doc_chu();\n    int dem = 0;\n    for (int i = 0; i < strlen(s); i++) {\n        if (islower(s[i])) {\n            dem++;\n        }\n        s[i] = toupper(s[i]);\n    }\n    robo.mo_cua(s);\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n    }\n    while (!robo.co_tuong(\"xuong\")) {\n        robo.di_xuong();\n    }\n    robo.mo_cua(dem);\n    robo.di_xuong(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đọc câu thần chú ở bảng.\n        // Cửa 1: câu thần chú viết hoa hết. Cửa 2: đếm số chữ in thường.\n\n        robo.di_phai();\n    }\n}\n",
+      "moTa": "Kho sách cổ có hai cửa, cả hai dùng chung câu thần chú ghi trên bảng (có chữ hoa, chữ thường, dấu cách). Cửa thứ nhất ngay bên phải bảng, mã là **câu thần chú viết toàn chữ in hoa**. Cửa thứ hai ở cuối đường hầm, mã là **số chữ cái in thường** trong câu thần chú.\n\nGiống bài Capitalization: `s.toUpperCase()` cho chuỗi in hoa, `Character.isLowerCase(ch)` cho biết `ch` có phải chữ in thường không. Qua cửa một, đi sang phải hết hành lang rồi đi xuống tới cửa hai; mỗi bản đồ dài ngắn khác nhau.",
+      "goiY": [
+        "Đọc câu thần chú vào biến `String s` một lần, dùng cho cả hai cửa. Cửa thứ nhất: `robo.mo_cua(s.toUpperCase());`.",
+        "Đếm chữ in thường: `int dem = 0;`, rồi `for (char ch : s.toCharArray())` mỗi khi `Character.isLowerCase(ch)` thì cộng thêm 1. Dấu cách và chữ hoa không tính.",
+        "Sau cửa một: `while (!robo.co_tuong(\"phai\"))` đi sang phải, rồi `while (!robo.co_tuong(\"xuong\"))` đi xuống. Lúc đó cửa hai ở ngay bên dưới, cờ ở dưới cửa."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        String s = robo.doc_bang();\n        int dem = 0;\n        for (char ch : s.toCharArray()) {\n            if (Character.isLowerCase(ch)) {\n                dem++;\n            }\n        }\n        robo.mo_cua(s.toUpperCase());\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n        }\n        while (!robo.co_tuong(\"xuong\")) {\n            robo.di_xuong();\n        }\n        robo.mo_cua(dem);\n        robo.di_xuong(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đọc câu thần chú ở bảng.\n// Cửa 1: câu thần chú viết hoa hết. Cửa 2: đếm số chữ in thường.\n\nrobo.di_phai();\n",
+      "moTa": "Kho sách cổ có hai cửa, cả hai dùng chung câu thần chú ghi trên bảng (có chữ hoa, chữ thường, dấu cách). Cửa thứ nhất ngay bên phải bảng, mã là **câu thần chú viết toàn chữ in hoa**. Cửa thứ hai ở cuối đường hầm, mã là **số chữ cái in thường** trong câu thần chú.\n\nGiống bài Capitalization: `s.toUpperCase()` cho chuỗi in hoa, còn `ch >= \"a\" && ch <= \"z\"` cho biết `ch` có phải chữ in thường không. Qua cửa một, đi sang phải hết hành lang rồi đi xuống tới cửa hai; mỗi bản đồ dài ngắn khác nhau.",
+      "goiY": [
+        "Đọc câu thần chú vào biến `s` một lần, dùng cho cả hai cửa. Cửa thứ nhất: `robo.mo_cua(s.toUpperCase());`.",
+        "Đếm chữ in thường: `let dem = 0;`, rồi `for (const ch of s)` mỗi khi `ch >= \"a\" && ch <= \"z\"` thì cộng thêm 1. Dấu cách và chữ hoa không tính.",
+        "Sau cửa một: `while (!robo.co_tuong(\"phai\"))` đi sang phải, rồi `while (!robo.co_tuong(\"xuong\"))` đi xuống. Lúc đó cửa hai ở ngay bên dưới, cờ ở dưới cửa."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "robo.di_phai();\nlet s = robo.doc_bang();\nlet dem = 0;\nfor (const ch of s) {\n  if (ch >= \"a\" && ch <= \"z\") {\n    dem++;\n  }\n}\nrobo.mo_cua(s.toUpperCase());\nwhile (!robo.co_tuong(\"phai\")) {\n  robo.di_phai();\n}\nwhile (!robo.co_tuong(\"xuong\")) {\n  robo.di_xuong();\n}\nrobo.mo_cua(dem);\nrobo.di_xuong(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đọc câu thần chú ở bảng.\n// Cửa 1: câu thần chú viết hoa hết. Cửa 2: đếm số chữ in thường.\n\nrobo.di_phai();\n",
+      "moTa": "Kho sách cổ có hai cửa, cả hai dùng chung câu thần chú ghi trên bảng (có chữ hoa, chữ thường, dấu cách). Cửa thứ nhất ngay bên phải bảng, mã là **câu thần chú viết toàn chữ in hoa**. Cửa thứ hai ở cuối đường hầm, mã là **số chữ cái in thường** trong câu thần chú.\n\nGiống bài Capitalization: `s.ToUpper()` cho chuỗi in hoa, `char.IsLower(ch)` cho biết `ch` có phải chữ in thường không. Qua cửa một, đi sang phải hết hành lang rồi đi xuống tới cửa hai; mỗi bản đồ dài ngắn khác nhau.",
+      "goiY": [
+        "Đọc câu thần chú vào biến `string s` một lần, dùng cho cả hai cửa. Cửa thứ nhất: `robo.mo_cua(s.ToUpper());`.",
+        "Đếm chữ in thường: `int dem = 0;`, rồi `foreach (char ch in s)` mỗi khi `char.IsLower(ch)` thì cộng thêm 1. Dấu cách và chữ hoa không tính.",
+        "Sau cửa một: `while (!robo.co_tuong(\"phai\"))` đi sang phải, rồi `while (!robo.co_tuong(\"xuong\"))` đi xuống. Lúc đó cửa hai ở ngay bên dưới, cờ ở dưới cửa."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nstring s = robo.doc_bang();\nint dem = 0;\nforeach (char ch in s)\n{\n    if (char.IsLower(ch))\n    {\n        dem++;\n    }\n}\nrobo.mo_cua(s.ToUpper());\nwhile (!robo.co_tuong(\"phai\"))\n{\n    robo.di_phai();\n}\nwhile (!robo.co_tuong(\"xuong\"))\n{\n    robo.di_xuong();\n}\nrobo.mo_cua(dem);\nrobo.di_xuong(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đọc câu thần chú ở bảng.\n\t// Cửa 1: câu thần chú viết hoa hết. Cửa 2: đếm số chữ in thường.\n\n\trobo.di_phai()\n}\n",
+      "moTa": "Kho sách cổ có hai cửa, cả hai dùng chung câu thần chú ghi trên bảng (có chữ hoa, chữ thường, dấu cách). Cửa thứ nhất ngay bên phải bảng, mã là **câu thần chú viết toàn chữ in hoa**. Cửa thứ hai ở cuối đường hầm, mã là **số chữ cái in thường** trong câu thần chú.\n\nGiống bài Capitalization: `strings.ToUpper(s)` cho chuỗi in hoa, `unicode.IsLower(ch)` cho biết `ch` có phải chữ in thường không. Qua cửa một, đi sang phải hết hành lang rồi đi xuống tới cửa hai; mỗi bản đồ dài ngắn khác nhau.",
+      "goiY": [
+        "Đọc câu thần chú vào biến `s` một lần (`s := robo.doc_bang().Chu()`), dùng cho cả hai cửa. Cửa thứ nhất: `robo.mo_cua(strings.ToUpper(s))`, nhớ `import \"strings\"`.",
+        "Đếm chữ in thường: `dem := 0`, rồi `for _, ch := range s {` mỗi khi `unicode.IsLower(ch)` thì cộng thêm 1 (nhớ `import \"unicode\"`). Dấu cách và chữ hoa không tính.",
+        "Sau cửa một: `for !robo.co_tuong(\"phai\") {` đi sang phải, rồi `for !robo.co_tuong(\"xuong\") {` đi xuống. Lúc đó cửa hai ở ngay bên dưới, cờ ở dưới cửa."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "package main\n\nimport (\n\t\"strings\"\n\t\"unicode\"\n)\n\nfunc main() {\n\trobo.di_phai()\n\ts := robo.doc_bang().Chu()\n\tdem := 0\n\tfor _, ch := range s {\n\t\tif unicode.IsLower(ch) {\n\t\t\tdem++\n\t\t}\n\t}\n\trobo.mo_cua(strings.ToUpper(s))\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t}\n\tfor !robo.co_tuong(\"xuong\") {\n\t\trobo.di_xuong()\n\t}\n\trobo.mo_cua(dem)\n\trobo.di_xuong(2)\n}\n"
+    }
+  }
+}

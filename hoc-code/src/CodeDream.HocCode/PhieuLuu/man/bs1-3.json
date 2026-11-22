@@ -1,0 +1,189 @@
+{
+  "id": "bs1-3",
+  "thuTu": 2023,
+  "ten": "Ba cổng thập lục phân",
+  "khaiNiem": "Hệ 16, UCLN, ước của giai thừa",
+  "moTa": "Robo tới **Thành Phố Hexa**, nơi biển số nhà viết bằng 0–9 và A–F. Phải qua ba cổng mới tới cờ:\n\n- **Cổng 1:** bảng ghi một số hệ 16 dạng chuỗi, ví dụ `\"2F7\"`. Mã là giá trị của nó trong hệ 10: 2·256 + 15·16 + 7 = **759** (A = 10, B = 11, …, F = 15).\n- **Cổng 2:** bảng ghi số `n`. Chia n thành hai số nguyên dương a + b = n sao cho **UCLN(a, b) lớn nhất**; mã là UCLN lớn nhất đó (như bài Ước chung lớn nhất). Ví dụ n = 91 thì a = 13, b = 78, mã là 13.\n- **Cổng 3:** bảng ghi `[N, P]` với P là số nguyên tố. Mã là số M lớn nhất để P mũ M là ước của N! (như bài Tìm số #1). Ví dụ `[10, 2]`: 10! = 3628800 = 2⁸ · 14175, mã là 8.\n\nĐường có cả bẫy lẫn đá quý: nhảy qua bẫy, nhặt hết đá.\n\n**Kiến thức:** hệ 16, ước số và UCLN, đếm số mũ của P trong N!.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 26
+  },
+  "banDo": [
+    {
+      "o": [
+        "#######################",
+        "#R.*.BD.^.*BD..^.*BD.C#",
+        "#######################"
+      ],
+      "bang": {
+        "1,5": "2F7",
+        "1,11": 91,
+        "1,18": [
+          10,
+          2
+        ]
+      },
+      "maCua": {
+        "1,6": 759,
+        "1,12": 13,
+        "1,19": 8
+      },
+      "buocToiDa": 26
+    },
+    {
+      "o": [
+        "##########################",
+        "#R..^.BD*.^..BD.*.^.BD.*C#",
+        "##########################"
+      ],
+      "bang": {
+        "1,6": "1A3C",
+        "1,13": 221,
+        "1,20": [
+          25,
+          5
+        ]
+      },
+      "maCua": {
+        "1,7": 6716,
+        "1,14": 17,
+        "1,21": 6
+      },
+      "buocToiDa": 29
+    },
+    {
+      "o": [
+        "######################",
+        "#R*.BD..^.BD^.*.BD^.C#",
+        "######################"
+      ],
+      "bang": {
+        "1,4": "FF",
+        "1,10": 97,
+        "1,16": [
+          30,
+          3
+        ]
+      },
+      "maCua": {
+        "1,5": 255,
+        "1,11": 1,
+        "1,17": 14
+      },
+      "buocToiDa": 24
+    },
+    {
+      "o": [
+        "######################",
+        "#R.^.*BD.*.BD.^.BD*.C#",
+        "######################"
+      ],
+      "bang": {
+        "1,6": "BEEF",
+        "1,11": 256,
+        "1,16": [
+          50,
+          7
+        ]
+      },
+      "maCua": {
+        "1,7": 48879,
+        "1,12": 128,
+        "1,17": 8
+      },
+      "buocToiDa": 25
+    }
+  ],
+  "codeMau": "# Hàm đi: gặp bẫy thì nhảy, đứng trên đá thì nhặt, phía trước là tường thì dừng.\n# Ba cổng theo thứ tự: hệ 16, UCLN lớn nhất, số mũ của P trong N!.\nrobo.di_phai()\n",
+  "goiY": [
+    "Đổi hệ 16: đi qua từng ký tự, kết quả nhân 16 rồi cộng giá trị ký tự ('0'–'9' là 0–9, 'A'–'F' là 10–15).",
+    "UCLN(a, b) chia hết cả n = a + b, và nhỏ hơn n. Nên đáp án là ước lớn nhất của n mà nhỏ hơn n: lấy n chia cho ước nhỏ nhất lớn hơn 1 của n (n nguyên tố thì mã là 1).",
+    "Số mũ của P trong N! bằng N/P + N/P² + N/P³ + … (chia lấy nguyên). Cứ chia nguyên N cho P rồi cộng dồn, tới khi N về 0."
+  ],
+  "loiGiaiMau": "def di():\n    while not robo.co_tuong(\"phai\"):\n        if robo.co_bay(\"phai\"):\n            robo.nhay(\"phai\")\n        else:\n            robo.di_phai()\n        if robo.thay_da_quy():\n            robo.nhat()\n\ndi()\nv = 0\nfor ch in robo.doc_bang():\n    v = v * 16 + \"0123456789ABCDEF\".index(ch)\nrobo.mo_cua(v)\ndi()\nn = robo.doc_bang()\nd = 2\nwhile n % d != 0:\n    d += 1\nrobo.mo_cua(n // d)\ndi()\nN, P = robo.doc_bang()\nm = 0\nwhile N > 0:\n    N //= P\n    m += N\nrobo.mo_cua(m)\ndi()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Hàm đi: gặp bẫy thì nhảy, đứng trên đá thì nhặt, phía trước là tường thì dừng.\n    // Ba cổng theo thứ tự: hệ 16, UCLN lớn nhất, số mũ của P trong N!.\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Đổi hệ 16: đi qua từng ký tự, kết quả nhân 16 rồi cộng giá trị ký tự ('0'–'9' là 0–9, 'A'–'F' là 10–15). Mẹo: vị trí của ký tự trong chuỗi `\"0123456789ABCDEF\"` (dùng `.find(ch)`) chính là giá trị của nó.",
+        "UCLN(a, b) chia hết cả n = a + b, và nhỏ hơn n. Nên đáp án là ước lớn nhất của n mà nhỏ hơn n: lấy n chia cho ước nhỏ nhất lớn hơn 1 của n (n nguyên tố thì mã là 1).",
+        "Số mũ của P trong N! bằng N/P + N/P² + N/P³ + … (chia lấy nguyên). Cứ chia nguyên N cho P rồi cộng dồn, tới khi N về 0."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nvoid di() {\n    while (!robo.co_tuong(\"phai\")) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n}\n\nint main() {\n    di();\n    string h = robo.doc_bang();\n    string chu = \"0123456789ABCDEF\";\n    int v = 0;\n    for (char ch : h) {\n        v = v * 16 + chu.find(ch);\n    }\n    robo.mo_cua(v);\n    di();\n    int n = robo.doc_bang();\n    int d = 2;\n    while (n % d != 0) {\n        d++;\n    }\n    robo.mo_cua(n / d);\n    di();\n    vector<int> q = robo.doc_bang();\n    int N = q[0];\n    int m = 0;\n    while (N > 0) {\n        N /= q[1];\n        m += N;\n    }\n    robo.mo_cua(m);\n    di();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Hàm đi: gặp bẫy thì nhảy, đứng trên đá thì nhặt, phía trước là tường thì dừng.\n    // Ba cổng theo thứ tự: hệ 16, UCLN lớn nhất, số mũ của P trong N!.\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Đổi hệ 16: đọc bằng `char *s = robo.doc_chu();`, đi qua từng ký tự, kết quả nhân 16 rồi cộng giá trị ký tự: '0'–'9' là `s[i] - '0'`, 'A'–'F' là `s[i] - 'A' + 10`.",
+        "UCLN(a, b) chia hết cả n = a + b, và nhỏ hơn n. Nên đáp án là ước lớn nhất của n mà nhỏ hơn n: lấy n chia cho ước nhỏ nhất lớn hơn 1 của n (n nguyên tố thì mã là 1).",
+        "Bảng 3 là dãy hai số: `int q[2];` rồi `robo.doc_day(q);`, N là `q[0]`, P là `q[1]`. Số mũ của P trong N! bằng N/P + N/P² + N/P³ + … (chia lấy nguyên). Cứ chia nguyên N cho P rồi cộng dồn, tới khi N về 0."
+      ],
+      "gon": 30,
+      "loiGiaiMau": "#include <stdio.h>\n\nvoid di(void) {\n    while (!robo.co_tuong(\"phai\")) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n}\n\nint main(void) {\n    di();\n    char *s = robo.doc_chu();\n    int v = 0;\n    for (int i = 0; i < strlen(s); i++) {\n        if (s[i] <= '9') {\n            v = v * 16 + (s[i] - '0');\n        } else {\n            v = v * 16 + (s[i] - 'A' + 10);\n        }\n    }\n    robo.mo_cua(v);\n    di();\n    int n = robo.doc_bang();\n    int d = 2;\n    while (n % d != 0) {\n        d++;\n    }\n    robo.mo_cua(n / d);\n    di();\n    int q[2];\n    robo.doc_day(q);\n    int m = 0;\n    while (q[0] > 0) {\n        q[0] /= q[1];\n        m += q[0];\n    }\n    robo.mo_cua(m);\n    di();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Hàm đi: gặp bẫy thì nhảy, đứng trên đá thì nhặt, phía trước là tường thì dừng.\n        // Ba cổng theo thứ tự: hệ 16, UCLN lớn nhất, số mũ của P trong N!.\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Đổi hệ 16: đi qua từng ký tự (`for (char ch : h.toCharArray())`), kết quả nhân 16 rồi cộng giá trị ký tự ('0'–'9' là 0–9, 'A'–'F' là 10–15). Mẹo: vị trí của ký tự trong chuỗi `\"0123456789ABCDEF\"` chính là giá trị của nó.",
+        "UCLN(a, b) chia hết cả n = a + b, và nhỏ hơn n. Nên đáp án là ước lớn nhất của n mà nhỏ hơn n: lấy n chia cho ước nhỏ nhất lớn hơn 1 của n (n nguyên tố thì mã là 1).",
+        "Số mũ của P trong N! bằng N/P + N/P² + N/P³ + … (chia lấy nguyên). Cứ chia nguyên N cho P rồi cộng dồn, tới khi N về 0."
+      ],
+      "gon": 28,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static void di() {\n        while (!robo.co_tuong(\"phai\")) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else {\n                robo.di_phai();\n            }\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        di();\n        String h = robo.doc_bang();\n        int v = 0;\n        for (char ch : h.toCharArray()) {\n            v = v * 16 + \"0123456789ABCDEF\".indexOf(ch);\n        }\n        robo.mo_cua(v);\n        di();\n        int n = robo.doc_bang();\n        int d = 2;\n        while (n % d != 0) {\n            d++;\n        }\n        robo.mo_cua(n / d);\n        di();\n        int[] np = robo.doc_bang();\n        int N = np[0];\n        int m = 0;\n        while (N > 0) {\n            N /= np[1];\n            m += N;\n        }\n        robo.mo_cua(m);\n        di();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Hàm đi: gặp bẫy thì nhảy, đứng trên đá thì nhặt, phía trước là tường thì dừng.\n// Ba cổng theo thứ tự: hệ 16, UCLN lớn nhất, số mũ của P trong N!.\nrobo.di_phai();\n",
+      "goiY": [
+        "Đổi hệ 16: đi qua từng ký tự, kết quả nhân 16 rồi cộng giá trị ký tự ('0'–'9' là 0–9, 'A'–'F' là 10–15).",
+        "UCLN(a, b) chia hết cả n = a + b, và nhỏ hơn n. Nên đáp án là ước lớn nhất của n mà nhỏ hơn n: lấy n chia cho ước nhỏ nhất lớn hơn 1 của n (n nguyên tố thì mã là 1).",
+        "Số mũ của P trong N! bằng N/P + N/P² + N/P³ + … (chia lấy nguyên). Cứ chia nguyên N cho P rồi cộng dồn, tới khi N về 0."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "function di() {\n  while (!robo.co_tuong(\"phai\")) {\n    if (robo.co_bay(\"phai\")) {\n      robo.nhay(\"phai\");\n    } else {\n      robo.di_phai();\n    }\n    if (robo.thay_da_quy()) {\n      robo.nhat();\n    }\n  }\n}\n\ndi();\nlet v = 0;\nfor (const ch of robo.doc_bang()) {\n  v = v * 16 + \"0123456789ABCDEF\".indexOf(ch);\n}\nrobo.mo_cua(v);\ndi();\nlet n = robo.doc_bang();\nlet d = 2;\nwhile (n % d != 0) {\n  d++;\n}\nrobo.mo_cua(n / d);\ndi();\nlet [N, P] = robo.doc_bang();\nlet m = 0;\nwhile (N > 0) {\n  N = Math.floor(N / P);\n  m += N;\n}\nrobo.mo_cua(m);\ndi();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Hàm đi: gặp bẫy thì nhảy, đứng trên đá thì nhặt, phía trước là tường thì dừng.\n// Ba cổng theo thứ tự: hệ 16, UCLN lớn nhất, số mũ của P trong N!.\nrobo.di_phai();\n",
+      "goiY": [
+        "Đổi hệ 16: đi qua từng ký tự, kết quả nhân 16 rồi cộng giá trị ký tự ('0'–'9' là 0–9, 'A'–'F' là 10–15). Mẹo: `\"0123456789ABCDEF\".IndexOf(ch)` cho đúng giá trị đó.",
+        "UCLN(a, b) chia hết cả n = a + b, và nhỏ hơn n. Nên đáp án là ước lớn nhất của n mà nhỏ hơn n: lấy n chia cho ước nhỏ nhất lớn hơn 1 của n (n nguyên tố thì mã là 1).",
+        "Số mũ của P trong N! bằng N/P + N/P² + N/P³ + … (chia lấy nguyên). Cứ `N /= P` rồi cộng dồn N, tới khi N về 0."
+      ],
+      "gon": 27,
+      "loiGiaiMau": "var robo = new Robo();\n\nvoid di()\n{\n    while (!robo.co_tuong(\"phai\"))\n    {\n        if (robo.co_bay(\"phai\"))\n        {\n            robo.nhay(\"phai\");\n        }\n        else\n        {\n            robo.di_phai();\n        }\n        if (robo.thay_da_quy())\n        {\n            robo.nhat();\n        }\n    }\n}\n\ndi();\nstring h = robo.doc_bang();\nint v = 0;\nforeach (char ch in h)\n{\n    v = v * 16 + \"0123456789ABCDEF\".IndexOf(ch);\n}\nrobo.mo_cua(v);\ndi();\nint n = robo.doc_bang();\nint d = 2;\nwhile (n % d != 0)\n{\n    d++;\n}\nrobo.mo_cua(n / d);\ndi();\n(int N, int P) = robo.doc_bang();\nint m = 0;\nwhile (N > 0)\n{\n    N /= P;\n    m += N;\n}\nrobo.mo_cua(m);\ndi();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Hàm đi: gặp bẫy thì nhảy, đứng trên đá thì nhặt, phía trước là tường thì dừng.\n\t// Ba cổng theo thứ tự: hệ 16, UCLN lớn nhất, số mũ của P trong N!.\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Đổi hệ 16: đi qua từng ký tự, kết quả nhân 16 rồi cộng giá trị ký tự ('0'–'9' là 0–9, 'A'–'F' là 10–15). Mẹo: `strings.IndexRune(\"0123456789ABCDEF\", ch)` cho đúng giá trị đó.",
+        "UCLN(a, b) chia hết cả n = a + b, và nhỏ hơn n. Nên đáp án là ước lớn nhất của n mà nhỏ hơn n: lấy n chia cho ước nhỏ nhất lớn hơn 1 của n (n nguyên tố thì mã là 1).",
+        "Số mũ của P trong N! bằng N/P + N/P² + N/P³ + … (chia lấy nguyên, trong Go `/` với hai số `int` đã là chia lấy nguyên). Cứ chia nguyên N cho P rồi cộng dồn, tới khi N về 0."
+      ],
+      "gon": 27,
+      "loiGiaiMau": "package main\n\nimport \"strings\"\n\nfunc di() {\n\tfor !robo.co_tuong(\"phai\") {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t}\n}\n\nfunc main() {\n\tdi()\n\tv := 0\n\tfor _, ch := range robo.doc_bang().Chu() {\n\t\tv = v*16 + strings.IndexRune(\"0123456789ABCDEF\", ch)\n\t}\n\trobo.mo_cua(v)\n\tdi()\n\tn := robo.doc_bang().So()\n\td := 2\n\tfor n%d != 0 {\n\t\td++\n\t}\n\trobo.mo_cua(n / d)\n\tdi()\n\tnp := robo.doc_bang().Day()\n\tn = np[0]\n\tm := 0\n\tfor n > 0 {\n\t\tn /= np[1]\n\t\tm += n\n\t}\n\trobo.mo_cua(m)\n\tdi()\n}\n"
+    }
+  }
+}

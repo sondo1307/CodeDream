@@ -57,9 +57,10 @@
     $("nut-thanh-ben").onclick = () => document.body.classList.toggle(hep() ? "mo-thanh-ben" : "thu-thanh-ben");
     $("man-che").onclick = () => document.body.classList.remove("mo-thanh-ben");
 
-    let ds, dsChuong, tienDo;
+    let ds, dsChuong, tienDo, dsGame;
     try {
-      [ds, dsChuong, tienDo] = await Promise.all([layJson("/api/bai-hoc"), layJson("/api/chuong"), layJson("/api/tien-do").catch(() => ({}))]);
+      [ds, dsChuong, tienDo, dsGame] = await Promise.all([layJson("/api/bai-hoc"), layJson("/api/chuong"), layJson("/api/tien-do").catch(() => ({})),
+        window.THUONG_HIEU?.coPhieuLuu ? layJson("/api/phieu-luu/man").catch(() => []) : []]);
     } catch (e) {
       // vd. 503 khi máy chủ quản lý đang bận: báo rõ và dừng, không vẽ trang trống như "chưa có bài".
       $("ds-bai").innerHTML = `<div class="khung" style="padding:28px 24px; text-align:center"><p style="margin:0">${escapeHtml(e.message)}</p></div>`;
@@ -95,8 +96,26 @@
           ${b.maGoc ? `<span class="ma-bai">${escapeHtml(b.maGoc)}</span>` : ""}</td>
         <td class="cot-kho">${sao(b.doKho)}</td>
       </tr>`;
+    // Màn Robo phiêu lưu chèn ngay sau bài "sau" của chương; khoá tới khi làm đúng hết bài phía trên (máy chủ tính).
+    const gameSau = new Map();
+    for (const g of dsGame ?? []) if (g.chuong && g.sau) {
+      const k = `${g.chuong}|${g.sau}`;
+      gameSau.set(k, [...(gameSau.get(k) ?? []), g]);
+    }
+    const dongGame = g => {
+      const khoa = g.trangThai === "khoa", xong = g.trangThai === "xong";
+      const ten = `🎮 Robo phiêu lưu · ${escapeHtml(g.ten)}`;
+      const lyDo = g.conThieu > 0 ? `Làm đúng thêm ${g.conThieu} bài phía trên để mở` : "Qua màn game phía trên để mở";
+      return `<tr class="dong-bai dong-game${khoa ? " khoa" : ""}" data-tt="${xong ? "dung" : "chua"}" data-tim="${escapeHtml(`robo phiêu lưu game ${g.ten} ${g.khaiNiem}`.toLowerCase())}"
+          ${khoa ? `title="${lyDo}"` : `onclick="location.href=this.querySelector('a').href"`}>
+        <td class="cot-tt">${xong ? `<span class="o-tt dung" title="Đã qua màn">✓</span>` : khoa ? `<span class="o-tt khoa" title="${lyDo}">🔒</span>` : `<span class="o-tt game" title="Đã mở, chơi được">▶</span>`}</td>
+        <td>${khoa ? `<span class="ten-game">${ten}</span> <small class="ly-do-khoa">${lyDo}</small>` : `<a href="phieu-luu.html?man=${encodeURIComponent(g.id)}">${ten}</a>`}
+          <span class="ma-bai">${escapeHtml(g.khaiNiem)}</span></td>
+        <td class="cot-kho">${g.sao.some(Boolean) ? `<span class="sao" title="Sao Robo phiêu lưu: Qua màn, Gọn, Nhanh">${g.sao.map(s => s ? "★" : `<span class="sao-mo">★</span>`).join("")}</span>` : ""}</td>
+      </tr>`;
+    };
     const bang = dsB => `<table class="bang-bai"><thead><tr><th class="cot-tt">Trạng thái</th><th>Bài</th><th class="cot-kho">Độ khó</th></tr></thead>
-      <tbody>${dsB.map(dong).join("")}</tbody></table>`;
+      <tbody>${dsB.map(b => dong(b) + (gameSau.get(`${b.chuong}|${b.id}`) ?? []).map(dongGame).join("")).join("")}</tbody></table>`;
     const tienDoChuong = bc => {
       const x = dem(bc, "dung"), p = bc.length ? Math.round(x * 100 / bc.length) : 0;
       return `<span class="tien-do" title="${x}/${bc.length} bài hoàn thành"><span class="vach"><span style="width:${p}%"></span></span><span class="so">${x}/${bc.length}</span></span>`;
@@ -129,7 +148,8 @@
     $("menu-ben").innerHTML = `<div class="nhom-ben">Học tập</div>
       <a class="muc-ben chon" href="#tong-quan">${icon("grid")}<span>Tổng quan</span></a>
       <a class="muc-ben" href="#ds-bai">${icon("book-open")}<span>Tất cả bài</span><span class="dem-ben">${tong}</span></a>
-      ${window.THUONG_HIEU?.coSql === false ? "" : `<a class="muc-ben" href="sql.html">${icon("grid")}<span>Sân chơi SQL</span></a>`}` +
+      ${window.THUONG_HIEU?.coSql === false ? "" : `<a class="muc-ben" href="sql.html">${icon("grid")}<span>Sân chơi SQL</span></a>`}
+      ${window.THUONG_HIEU?.coPhieuLuu ? `<a class="muc-ben" href="phieu-luu.html">${icon("bot")}<span>Robo phiêu lưu</span></a>` : ""}` +
       dsChuong.map(c => {
         const nhom = nhomCua(c.ten), dau = nhom !== nhomTruoc ? `<div class="nhom-ben">${nhom}</div>` : "";
         nhomTruoc = nhom; const bc = baiCua(c);
@@ -148,8 +168,9 @@
     let locTT = "tat-ca";
     const apDung = () => {
       const q = $("tim").value.trim().toLowerCase(), dangLoc = locTT !== "tat-ca" || q;
+      // Số trên nút lọc chỉ đếm bài code: lọc theo trạng thái thì ẩn dòng game; "Tất cả" và tìm theo tên vẫn thấy.
       document.querySelectorAll(".dong-bai").forEach(r =>
-        r.hidden = (locTT !== "tat-ca" && r.dataset.tt !== locTT) || (q && !r.dataset.tim.includes(q)));
+        r.hidden = (locTT !== "tat-ca" && (r.classList.contains("dong-game") || r.dataset.tt !== locTT)) || (q && !r.dataset.tim.includes(q)));
       let con = 0;
       document.querySelectorAll("details.chuong").forEach((d, i) => {
         const n = [...d.querySelectorAll(".dong-bai")].filter(r => !r.hidden).length; con += n;
@@ -165,6 +186,15 @@
       apDung();
     };
     $("tim").oninput = apDung;
+    // Quay về từ màn game (/#ch-<chương>): mở đúng chương đó và cuộn tới.
+    const moChuongTheoHash = () => {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      const d = id.startsWith("ch-") && document.getElementById(id);
+      if (d) { d.open = true; d.scrollIntoView({ block: "start" }); }
+    };
+    moChuongTheoHash();
+    addEventListener("hashchange", moChuongTheoHash);
     addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== $("tim")) { e.preventDefault(); $("tim").focus(); } });
   </script>
 </body>

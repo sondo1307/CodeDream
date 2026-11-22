@@ -1,0 +1,172 @@
+{
+  "id": "nb4-6",
+  "thuTu": 1086,
+  "ten": "Két sắt nén và xoá",
+  "khaiNiem": "Nén chuỗi, xoá chữ số",
+  "moTa": "Thử thách cuối chương, phần 2! Két sắt cuối cùng có hai lớp cửa.\n\n- **Cửa 1** (ngay sau bảng 1): mã là chuỗi bảng 1 sau khi **nén** như bài **Nén chuỗi**: mỗi nhóm chữ giống nhau đứng cạnh nhau viết thành *số lượng + chữ*, nhóm chỉ có 1 chữ thì không ghi số. `\"ccccoddeee\"` nén thành `\"4co2d3e\"`.\n- Cuối hành lang có **bảng 2** ghi số `k`, rồi **bảng 3** ngay sát **cửa 2**, ghi một số rất dài (dạng chuỗi, không có chữ số 0). Mã cửa 2 là **số nhỏ nhất** có được khi xoá đúng `k` chữ số, giữ nguyên thứ tự các chữ số còn lại (như bài **Xoá số #3**). Mã là **chuỗi**: `\"1432219\"` xoá 3 chữ số thành `\"1219\"`.\n- Qua cửa 2, đi sang phải 2 ô là tới cờ.\n\nMẹo xoá số: đọc từng chữ số từ trái sang phải, ghép vào kết quả. Trước khi ghép, nếu còn được xoá và chữ số cuối của kết quả **lớn hơn** chữ số mới thì xoá chữ số cuối đó đi (lặp lại tới khi hết xoá được).",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": false
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 27
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "#RBD...BBDC#",
+        "############"
+      ],
+      "bang": {
+        "1,2": "ccccoddeeedream",
+        "1,7": 3,
+        "1,8": "1432219"
+      },
+      "maCua": {
+        "1,3": "4co2d3edream",
+        "1,9": "1219"
+      },
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "###############",
+        "#RBD......BBDC#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": "aabbbbbbcddddda",
+        "1,10": 4,
+        "1,11": "7254983618"
+      },
+      "maCua": {
+        "1,3": "2a6bc5da",
+        "1,12": "243618"
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "##########",
+        "#RBD.BBDC#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": "robooooottt",
+        "1,5": 2,
+        "1,6": "98765123"
+      },
+      "maCua": {
+        "1,3": "rob5o3t",
+        "1,7": "765123"
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "#################",
+        "#RBD........BBDC#",
+        "#################"
+      ],
+      "bang": {
+        "1,2": "zzzzzzzzzyxxy",
+        "1,12": 5,
+        "1,13": "31415926535897"
+      },
+      "maCua": {
+        "1,3": "9zy2xy",
+        "1,14": "112535897"
+      },
+      "buocToiDa": 18
+    }
+  ],
+  "codeMau": "# Cửa 1: nén chuỗi bảng 1. Cửa 2: xoá k chữ số để được số nhỏ nhất.\nrobo.di_phai()\ns = robo.doc_bang()\n",
+  "goiY": [
+    "Nén: dùng vị trí i. Từ i, tìm j xa nhất mà các ký tự từ i tới trước j đều giống ký tự ở i. Số lượng là j − i: lớn hơn 1 mới ghi số, sau đó ghi chữ. Rồi cho i nhảy tới j.",
+    "Tới cuối hành lang Robo đứng trên bảng 3 (sát cửa 2). Muốn đọc k thì lùi sang trái 1 ô đọc bảng 2, rồi quay lại.",
+    "Xoá số: kết quả bắt đầu là chuỗi rỗng. Với mỗi chữ số mới: trong khi k > 0, kết quả chưa rỗng và chữ số cuối của kết quả lớn hơn chữ số mới thì bỏ chữ số cuối, giảm k. Xong vòng mà k vẫn còn thì bỏ thêm k chữ số ở cuối."
+  ],
+  "loiGiaiMau": "robo.di_phai()\ns = robo.doc_bang()\nnen = \"\"\ni = 0\nwhile i < len(s):\n    j = i\n    while j < len(s) and s[j] == s[i]:\n        j += 1\n    if j - i > 1:\n        nen += str(j - i)\n    nen += s[i]\n    i = j\nrobo.mo_cua(nen)\nwhile not robo.co_tuong(\"phai\"):\n    robo.di_phai()\nso = robo.doc_bang()\nrobo.di_trai()\nk = robo.doc_bang()\nrobo.di_phai()\nkq = \"\"\nfor ch in so:\n    while k > 0 and kq != \"\" and kq[-1] > ch:\n        kq = kq[:-1]\n        k -= 1\n    kq += ch\nrobo.mo_cua(kq[:len(kq) - k])\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Cửa 1: nén chuỗi bảng 1. Cửa 2: xoá k chữ số để được số nhỏ nhất.\n    robo.di_phai();\n    string s = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Nén: dùng vị trí i. Từ i, tìm j xa nhất mà các ký tự từ i tới trước j đều giống ký tự ở i. Số lượng là j − i: lớn hơn 1 mới ghi số (đổi số ra chuỗi bằng `to_string`), sau đó ghi chữ. Rồi cho i nhảy tới j.",
+        "Tới cuối hành lang Robo đứng trên bảng 3 (sát cửa 2). Muốn đọc k thì lùi sang trái 1 ô đọc bảng 2, rồi quay lại.",
+        "Xoá số: kết quả bắt đầu là chuỗi rỗng. Với mỗi chữ số mới: trong khi k > 0, kết quả chưa rỗng và chữ số cuối của kết quả (`kq.back()`) lớn hơn chữ số mới thì bỏ chữ số cuối (`kq.pop_back()`), giảm k. Xong vòng mà k vẫn còn thì bỏ thêm k chữ số ở cuối (`substr`)."
+      ],
+      "gon": 27,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    string s = robo.doc_bang();\n    string nen = \"\";\n    int i = 0;\n    while (i < s.size()) {\n        int j = i;\n        while (j < s.size() && s[j] == s[i]) {\n            j++;\n        }\n        if (j - i > 1) {\n            nen += to_string(j - i);\n        }\n        nen += s[i];\n        i = j;\n    }\n    robo.mo_cua(nen);\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n    }\n    string so = robo.doc_bang();\n    robo.di_trai();\n    int k = robo.doc_bang();\n    robo.di_phai();\n    string kq = \"\";\n    for (char ch : so) {\n        while (k > 0 && kq != \"\" && kq.back() > ch) {\n            kq.pop_back();\n            k--;\n        }\n        kq += ch;\n    }\n    robo.mo_cua(kq.substr(0, kq.size() - k));\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    // Cửa 1: nén chuỗi bảng 1. Cửa 2: xoá k chữ số để được số nhỏ nhất.\n    robo.di_phai();\n    char *s = robo.doc_chu();\n    return 0;\n}\n",
+      "goiY": [
+        "Nén: dùng vị trí i. Từ i, tìm j xa nhất mà các ký tự từ i tới trước j đều giống ký tự ở i. Số lượng là j − i: lớn hơn 1 mới ghi số (`sprintf(nen + strlen(nen), \"%d\", j - i);` ghi số vào cuối chuỗi), sau đó ghi chữ. Rồi cho i nhảy tới j.",
+        "Tới cuối hành lang Robo đứng trên bảng 3 (sát cửa 2): đọc bằng `robo.doc_chu()`. Muốn đọc k thì lùi sang trái 1 ô đọc bảng 2 (`robo.doc_bang()`), rồi quay lại.",
+        "Xoá số: kết quả là mảng `char` với n chữ số, lúc đầu n = 0. Với mỗi chữ số mới: trong khi k > 0, n > 0 và chữ số cuối của kết quả lớn hơn chữ số mới thì bỏ chữ số cuối (giảm n), giảm k. Rồi ghép chữ số mới. Xong vòng mà k vẫn còn thì bỏ thêm k chữ số ở cuối, nhớ đặt `'\\0'` kết thúc chuỗi."
+      ],
+      "gon": 30,
+      "loiGiaiMau": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    robo.di_phai();\n    char *s = robo.doc_chu();\n    char nen[100] = \"\";\n    int i = 0;\n    while (i < strlen(s)) {\n        int j = i;\n        while (j < strlen(s) && s[j] == s[i]) {\n            j++;\n        }\n        if (j - i > 1) {\n            sprintf(nen + strlen(nen), \"%d\", j - i);\n        }\n        strncat(nen, &s[i], 1);\n        i = j;\n    }\n    robo.mo_cua(nen);\n    while (!robo.co_tuong(\"phai\")) {\n        robo.di_phai();\n    }\n    char *so = robo.doc_chu();\n    robo.di_trai();\n    int k = robo.doc_bang();\n    robo.di_phai();\n    char kq[100] = \"\";\n    int n = 0;\n    for (i = 0; i < strlen(so); i++) {\n        while (k > 0 && n > 0 && kq[n - 1] > so[i]) {\n            n--;\n            k--;\n        }\n        kq[n] = so[i];\n        n++;\n    }\n    kq[n - k] = '\\0';\n    robo.mo_cua(kq);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Cửa 1: nén chuỗi bảng 1. Cửa 2: xoá k chữ số để được số nhỏ nhất.\n        robo.di_phai();\n        String s = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Nén: dùng vị trí i. Từ i, tìm j xa nhất mà các ký tự từ i tới trước j đều giống `s.charAt(i)`. Số lượng là j − i: lớn hơn 1 mới ghi số, sau đó ghi chữ. Rồi cho i nhảy tới j.",
+        "Tới cuối hành lang Robo đứng trên bảng 3 (sát cửa 2), đọc vào biến `String`. Muốn đọc k thì lùi sang trái 1 ô đọc bảng 2 (là số `int`), rồi quay lại.",
+        "Xoá số: kết quả bắt đầu là chuỗi rỗng. Với mỗi chữ số mới: trong khi k > 0, kết quả chưa rỗng và chữ số cuối của kết quả lớn hơn chữ số mới thì bỏ chữ số cuối (`kq.substring(0, kq.length() - 1)`), giảm k. Xong vòng mà k vẫn còn thì bỏ thêm k chữ số ở cuối."
+      ],
+      "gon": 27,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        String s = robo.doc_bang();\n        String nen = \"\";\n        int i = 0;\n        while (i < s.length()) {\n            int j = i;\n            while (j < s.length() && s.charAt(j) == s.charAt(i)) {\n                j++;\n            }\n            if (j - i > 1) {\n                nen += j - i;\n            }\n            nen += s.charAt(i);\n            i = j;\n        }\n        robo.mo_cua(nen);\n        while (!robo.co_tuong(\"phai\")) {\n            robo.di_phai();\n        }\n        String so = robo.doc_bang();\n        robo.di_trai();\n        int k = robo.doc_bang();\n        robo.di_phai();\n        String kq = \"\";\n        for (char ch : so.toCharArray()) {\n            while (k > 0 && !kq.isEmpty() && kq.charAt(kq.length() - 1) > ch) {\n                kq = kq.substring(0, kq.length() - 1);\n                k--;\n            }\n            kq += ch;\n        }\n        robo.mo_cua(kq.substring(0, kq.length() - k));\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Cửa 1: nén chuỗi bảng 1. Cửa 2: xoá k chữ số để được số nhỏ nhất.\nrobo.di_phai();\nlet s = robo.doc_bang();\n",
+      "goiY": [
+        "Nén: dùng vị trí i. Từ i, tìm j xa nhất mà các ký tự từ i tới trước j đều giống ký tự ở i. Số lượng là j − i: lớn hơn 1 mới ghi số (`String(j - i)`), sau đó ghi chữ. Rồi cho i nhảy tới j.",
+        "Tới cuối hành lang Robo đứng trên bảng 3 (sát cửa 2). Muốn đọc k thì lùi sang trái 1 ô đọc bảng 2, rồi quay lại.",
+        "Xoá số: kết quả bắt đầu là chuỗi rỗng. Với mỗi chữ số mới: trong khi k > 0, kết quả chưa rỗng và chữ số cuối của kết quả (`kq[kq.length - 1]`) lớn hơn chữ số mới thì bỏ chữ số cuối, giảm k. Xong vòng mà k vẫn còn thì bỏ thêm k chữ số ở cuối."
+      ],
+      "gon": 27,
+      "loiGiaiMau": "robo.di_phai();\nlet s = robo.doc_bang();\nlet nen = \"\";\nlet i = 0;\nwhile (i < s.length) {\n  let j = i;\n  while (j < s.length && s[j] == s[i]) {\n    j++;\n  }\n  if (j - i > 1) {\n    nen += String(j - i);\n  }\n  nen += s[i];\n  i = j;\n}\nrobo.mo_cua(nen);\nwhile (!robo.co_tuong(\"phai\")) {\n  robo.di_phai();\n}\nlet so = robo.doc_bang();\nrobo.di_trai();\nlet k = robo.doc_bang();\nrobo.di_phai();\nlet kq = \"\";\nfor (const ch of so) {\n  while (k > 0 && kq != \"\" && kq[kq.length - 1] > ch) {\n    kq = kq.slice(0, -1);\n    k--;\n  }\n  kq += ch;\n}\nrobo.mo_cua(kq.slice(0, kq.length - k));\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Cửa 1: nén chuỗi bảng 1. Cửa 2: xoá k chữ số để được số nhỏ nhất.\nrobo.di_phai();\nstring s = robo.doc_bang();\n",
+      "goiY": [
+        "Nén: dùng vị trí i. Từ i, tìm j xa nhất mà các ký tự từ i tới trước j đều giống ký tự ở i. Số lượng là j − i: lớn hơn 1 mới ghi số (chuỗi cộng số thì C# tự đổi số ra chữ), sau đó ghi chữ. Rồi cho i nhảy tới j.",
+        "Tới cuối hành lang Robo đứng trên bảng 3 (sát cửa 2). Bảng 3 là chuỗi, đọc vào biến `string`. Muốn đọc k thì lùi sang trái 1 ô đọc bảng 2, rồi quay lại.",
+        "Xoá số: kết quả bắt đầu là chuỗi rỗng. Với mỗi chữ số mới: trong khi k > 0, kết quả chưa rỗng và chữ số cuối của kết quả (`kq[kq.Length - 1]`) lớn hơn chữ số mới thì bỏ chữ số cuối, giảm k. Xong vòng mà k vẫn còn thì bỏ thêm k chữ số ở cuối (dùng `Substring`)."
+      ],
+      "gon": 27,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nstring s = robo.doc_bang();\nstring nen = \"\";\nint i = 0;\nwhile (i < s.Length)\n{\n    int j = i;\n    while (j < s.Length && s[j] == s[i])\n    {\n        j++;\n    }\n    if (j - i > 1)\n    {\n        nen += j - i;\n    }\n    nen += s[i];\n    i = j;\n}\nrobo.mo_cua(nen);\nwhile (!robo.co_tuong(\"phai\"))\n{\n    robo.di_phai();\n}\nstring so = robo.doc_bang();\nrobo.di_trai();\nint k = robo.doc_bang();\nrobo.di_phai();\nstring kq = \"\";\nforeach (char ch in so)\n{\n    while (k > 0 && kq != \"\" && kq[kq.Length - 1] > ch)\n    {\n        kq = kq.Substring(0, kq.Length - 1);\n        k--;\n    }\n    kq += ch;\n}\nrobo.mo_cua(kq.Substring(0, kq.Length - k));\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Cửa 1: nén chuỗi bảng 1. Cửa 2: xoá k chữ số để được số nhỏ nhất.\n\trobo.di_phai()\n\ts := robo.doc_bang().Chu()\n\t_ = s // Go báo lỗi nếu biến chưa dùng: dùng s rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Nén: dùng vị trí i. Từ i, tìm j xa nhất mà các ký tự từ i tới trước j đều giống ký tự ở i. Số lượng là j − i: lớn hơn 1 mới ghi số (đổi số ra chuỗi bằng `strconv.Itoa`, nhớ `import \"strconv\"`), sau đó ghi chữ. Rồi cho i nhảy tới j.",
+        "Tới cuối hành lang Robo đứng trên bảng 3 (sát cửa 2). Muốn đọc k thì lùi sang trái 1 ô đọc bảng 2 (`.So()`), rồi quay lại.",
+        "Xoá số: kết quả bắt đầu là chuỗi rỗng. Với mỗi chữ số mới: trong khi k > 0, kết quả chưa rỗng và chữ số cuối của kết quả (`kq[len(kq)-1]`) lớn hơn chữ số mới thì bỏ chữ số cuối (`kq[:len(kq)-1]`), giảm k. Xong vòng mà k vẫn còn thì bỏ thêm k chữ số ở cuối."
+      ],
+      "gon": 27,
+      "loiGiaiMau": "package main\n\nimport \"strconv\"\n\nfunc main() {\n\trobo.di_phai()\n\ts := robo.doc_bang().Chu()\n\tnen := \"\"\n\ti := 0\n\tfor i < len(s) {\n\t\tj := i\n\t\tfor j < len(s) && s[j] == s[i] {\n\t\t\tj++\n\t\t}\n\t\tif j-i > 1 {\n\t\t\tnen += strconv.Itoa(j - i)\n\t\t}\n\t\tnen += string(s[i])\n\t\ti = j\n\t}\n\trobo.mo_cua(nen)\n\tfor !robo.co_tuong(\"phai\") {\n\t\trobo.di_phai()\n\t}\n\tso := robo.doc_bang().Chu()\n\trobo.di_trai()\n\tk := robo.doc_bang().So()\n\trobo.di_phai()\n\tkq := \"\"\n\tfor _, ch := range so {\n\t\tfor k > 0 && kq != \"\" && kq[len(kq)-1] > byte(ch) {\n\t\t\tkq = kq[:len(kq)-1]\n\t\t\tk--\n\t\t}\n\t\tkq += string(ch)\n\t}\n\trobo.mo_cua(kq[:len(kq)-k])\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

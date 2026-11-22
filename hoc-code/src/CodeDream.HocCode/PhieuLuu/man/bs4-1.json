@@ -1,0 +1,267 @@
+{
+  "id": "bs4-1",
+  "thuTu": 2081,
+  "ten": "Kho hộp ngoặc",
+  "khaiNiem": "Ngăn xếp: dãy ngoặc đúng",
+  "moTa": "Kho Ngoặc nhờ Robo dọn một **chồng hộp ngoặc**. Mỗi hộp mang số của một ngoặc:\n\n| Ngoặc | `(` | `[` | `{` | `)` | `]` | `}` |\n| --- | --- | --- | --- | --- | --- | --- |\n| Số hộp | 1 | 2 | 3 | 4 | 5 | 6 |\n\nRobo đứng ở ô **Vào** (chồng hộp, hộp trên cùng là ngoặc đầu tiên). Bên trái là ô **Hỏng**, bên phải là ô **Ngăn xếp**, xa hơn nữa là ô **Cặp đôi**. Lần lượt nhấc từng hộp ở ô Vào:\n\n- **Ngoặc mở** (1, 2, 3): đặt lên ô Ngăn xếp.\n- **Ngoặc đóng** mà hộp trên cùng của Ngăn xếp là ngoặc mở **cùng loại** (số đóng = số mở + 3): đặt ngoặc đóng lên ô Cặp đôi, rồi nhấc ngoặc mở trên cùng của Ngăn xếp đặt lên ô Cặp đôi.\n- **Ngoặc đóng** không ghép được (Ngăn xếp trống hoặc trên cùng khác loại): đặt sang ô Hỏng.\n\nVí dụ chồng `( [ ] )`: `(` và `[` lên Ngăn xếp; `]` gặp `[` nên ô Cặp đôi có 5, 2; `)` gặp `(` nên Cặp đôi thêm 4, 1. Hết hộp ở ô Vào, mọi chồng phải đúng như vậy thì thắng.\n\nLệnh mới (Tay nâng): `robo.nhac_hop()` nhấc hộp trên cùng của ô đang đứng, `robo.dat_hop()` đặt hộp đang cầm xuống, `robo.dang_cam()` cho số hộp đang cầm, `robo.xem_hop()` số hộp trên cùng ô đang đứng, `robo.so_hop()` số hộp của chồng.\n\n**Kiến thức:** ngăn xếp (stack) như bài *Dãy ngoặc đúng #2*: ngoặc mở vào đỉnh stack, ngoặc đóng chỉ ghép với ngoặc mở ở **đỉnh** stack. Chồng hộp chính là một stack: chỉ lấy được hộp trên cùng! Em giữ thêm một danh sách trong code để nhớ Ngăn xếp đang có gì thì khỏi phải chạy sang xem.",
+  "mucTieu": {
+    "xepHop": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop",
+    "xem_hop",
+    "so_hop",
+    "dang_cam"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 21
+  },
+  "banDo": [
+    {
+      "o": [
+        "######",
+        "#.R..#",
+        "######"
+      ],
+      "hop": {
+        "1,2": [
+          1,
+          6,
+          4,
+          3,
+          5,
+          2,
+          1
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          4
+        ],
+        "1,2": [],
+        "1,3": [
+          1,
+          1
+        ],
+        "1,4": [
+          5,
+          2,
+          6,
+          3
+        ]
+      },
+      "buocToiDa": 40
+    },
+    {
+      "o": [
+        "######",
+        "#.R..#",
+        "######"
+      ],
+      "hop": {
+        "1,2": [
+          4,
+          1,
+          5,
+          6,
+          4,
+          5,
+          1,
+          2,
+          3
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          5,
+          6
+        ],
+        "1,2": [],
+        "1,3": [
+          3
+        ],
+        "1,4": [
+          4,
+          1,
+          5,
+          2,
+          4,
+          1
+        ]
+      },
+      "buocToiDa": 54
+    },
+    {
+      "o": [
+        "######",
+        "#.R..#",
+        "######"
+      ],
+      "hop": {
+        "1,2": [
+          4,
+          6,
+          1,
+          3,
+          5,
+          6,
+          3,
+          2,
+          1,
+          4
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          4,
+          6
+        ],
+        "1,2": [],
+        "1,3": [
+          1,
+          3
+        ],
+        "1,4": [
+          6,
+          3,
+          5,
+          2,
+          4,
+          1
+        ]
+      },
+      "buocToiDa": 58
+    },
+    {
+      "o": [
+        "######",
+        "#.R..#",
+        "######"
+      ],
+      "hop": {
+        "1,2": [
+          4,
+          2,
+          6,
+          1,
+          5,
+          5,
+          6,
+          4,
+          1,
+          3,
+          2
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          5,
+          6,
+          4
+        ],
+        "1,2": [],
+        "1,3": [
+          1,
+          2
+        ],
+        "1,4": [
+          4,
+          1,
+          6,
+          3,
+          5,
+          2
+        ]
+      },
+      "buocToiDa": 62
+    }
+  ],
+  "codeMau": "# Ô Vào (Robo đứng), bên trái: ô Hỏng, bên phải: Ngăn xếp, rồi Cặp đôi.\n# Hộp 1, 2, 3 là ( [ {   hộp 4, 5, 6 là ) ] }\nwhile robo.so_hop() > 0:\n    robo.nhac_hop()\n    x = robo.dang_cam()\n    # ngoặc mở: mang sang Ngăn xếp\n    robo.di_phai()\n    robo.dat_hop()\n    robo.di_trai()\n",
+  "goiY": [
+    "Dùng một danh sách `st` trong code làm bản sao của ô Ngăn xếp: đặt ngoặc mở lên ô đó thì cũng thêm vào cuối `st`.",
+    "Nhấc hộp xong, `x = robo.dang_cam()`. Ngoặc đóng ghép được khi `st` khác rỗng và phần tử cuối của `st` bằng `x - 3`.",
+    "Ghép được: mang ngoặc đóng sang ô Cặp đôi (đi phải 2 ô), quay lại ô Ngăn xếp nhấc ngoặc mở, mang sang Cặp đôi, nhớ bỏ phần tử cuối của `st`. Không ghép được: đặt sang ô Hỏng bên trái. Xong mỗi hộp thì quay về ô Vào."
+  ],
+  "loiGiaiMau": "st = []\nwhile robo.so_hop() > 0:\n    robo.nhac_hop()\n    x = robo.dang_cam()\n    if x <= 3:\n        robo.di_phai()\n        robo.dat_hop()\n        robo.di_trai()\n        st.append(x)\n    elif st and st[-1] == x - 3:\n        st.pop()\n        robo.di_phai(2)\n        robo.dat_hop()\n        robo.di_trai()\n        robo.nhac_hop()\n        robo.di_phai()\n        robo.dat_hop()\n        robo.di_trai(2)\n    else:\n        robo.di_trai()\n        robo.dat_hop()\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Ô Vào (Robo đứng), bên trái: ô Hỏng, bên phải: Ngăn xếp, rồi Cặp đôi.\n    // Hộp 1, 2, 3 là ( [ {   hộp 4, 5, 6 là ) ] }\n    while (robo.so_hop() > 0) {\n        robo.nhac_hop();\n        int x = robo.dang_cam();\n        // ngoặc mở: mang sang Ngăn xếp\n        robo.di_phai();\n        robo.dat_hop();\n        robo.di_trai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Dùng một `vector<int> st` trong code làm bản sao của ô Ngăn xếp: đặt ngoặc mở lên ô đó thì cũng `st.push_back(x);`.",
+        "Nhấc hộp xong, `int x = robo.dang_cam();`. Ngoặc đóng ghép được khi `st` khác rỗng (`!st.empty()`) và phần tử cuối `st.back()` bằng `x - 3`.",
+        "Ghép được: mang ngoặc đóng sang ô Cặp đôi (đi phải 2 ô), quay lại ô Ngăn xếp nhấc ngoặc mở, mang sang Cặp đôi, nhớ `st.pop_back();`. Không ghép được: đặt sang ô Hỏng bên trái. Xong mỗi hộp thì quay về ô Vào."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> st;\n    while (robo.so_hop() > 0) {\n        robo.nhac_hop();\n        int x = robo.dang_cam();\n        if (x <= 3) {\n            robo.di_phai();\n            robo.dat_hop();\n            robo.di_trai();\n            st.push_back(x);\n        } else if (!st.empty() && st.back() == x - 3) {\n            st.pop_back();\n            robo.di_phai(2);\n            robo.dat_hop();\n            robo.di_trai();\n            robo.nhac_hop();\n            robo.di_phai();\n            robo.dat_hop();\n            robo.di_trai(2);\n        } else {\n            robo.di_trai();\n            robo.dat_hop();\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Ô Vào (Robo đứng), bên trái: ô Hỏng, bên phải: Ngăn xếp, rồi Cặp đôi.\n    // Hộp 1, 2, 3 là ( [ {   hộp 4, 5, 6 là ) ] }\n    while (robo.so_hop() > 0) {\n        robo.nhac_hop();\n        int x = robo.dang_cam();\n        // ngoặc mở: mang sang Ngăn xếp\n        robo.di_phai();\n        robo.dat_hop();\n        robo.di_trai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Dùng một mảng `st` trong code làm bản sao của ô Ngăn xếp, cùng biến `m` là số phần tử: đặt ngoặc mở lên ô đó thì cũng `st[m] = x; m++;`.",
+        "Nhấc hộp xong, `int x = robo.dang_cam();`. Ngoặc đóng ghép được khi `m > 0` và phần tử trên cùng `st[m - 1]` bằng `x - 3`.",
+        "Ghép được: mang ngoặc đóng sang ô Cặp đôi (đi phải 2 ô), quay lại ô Ngăn xếp nhấc ngoặc mở, mang sang Cặp đôi, nhớ `m--;`. Không ghép được: đặt sang ô Hỏng bên trái. Xong mỗi hộp thì quay về ô Vào."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    int st[100];\n    int m = 0;\n    while (robo.so_hop() > 0) {\n        robo.nhac_hop();\n        int x = robo.dang_cam();\n        if (x <= 3) {\n            robo.di_phai();\n            robo.dat_hop();\n            robo.di_trai();\n            st[m] = x;\n            m++;\n        } else if (m > 0 && st[m - 1] == x - 3) {\n            m--;\n            robo.di_phai(2);\n            robo.dat_hop();\n            robo.di_trai();\n            robo.nhac_hop();\n            robo.di_phai();\n            robo.dat_hop();\n            robo.di_trai(2);\n        } else {\n            robo.di_trai();\n            robo.dat_hop();\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Ô Vào (Robo đứng), bên trái: ô Hỏng, bên phải: Ngăn xếp, rồi Cặp đôi.\n        // Hộp 1, 2, 3 là ( [ {   hộp 4, 5, 6 là ) ] }\n        while (robo.so_hop() > 0) {\n            robo.nhac_hop();\n            int x = robo.dang_cam();\n            // ngoặc mở: mang sang Ngăn xếp\n            robo.di_phai();\n            robo.dat_hop();\n            robo.di_trai();\n        }\n    }\n}\n",
+      "goiY": [
+        "Dùng một `List<Integer> st` trong code làm bản sao của ô Ngăn xếp: đặt ngoặc mở lên ô đó thì cũng `st.add(x);`.",
+        "Nhấc hộp xong, `int x = robo.dang_cam();`. Ngoặc đóng ghép được khi `st` khác rỗng (`!st.isEmpty()`) và phần tử cuối `st.get(st.size() - 1)` bằng `x - 3`.",
+        "Ghép được: mang ngoặc đóng sang ô Cặp đôi (đi phải 2 ô), quay lại ô Ngăn xếp nhấc ngoặc mở, mang sang Cặp đôi, nhớ bỏ phần tử cuối của `st` (`st.remove(st.size() - 1);`). Không ghép được: đặt sang ô Hỏng bên trái. Xong mỗi hộp thì quay về ô Vào."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        List<Integer> st = new ArrayList<>();\n        while (robo.so_hop() > 0) {\n            robo.nhac_hop();\n            int x = robo.dang_cam();\n            if (x <= 3) {\n                robo.di_phai();\n                robo.dat_hop();\n                robo.di_trai();\n                st.add(x);\n            } else if (!st.isEmpty() && st.get(st.size() - 1) == x - 3) {\n                st.remove(st.size() - 1);\n                robo.di_phai(2);\n                robo.dat_hop();\n                robo.di_trai();\n                robo.nhac_hop();\n                robo.di_phai();\n                robo.dat_hop();\n                robo.di_trai(2);\n            } else {\n                robo.di_trai();\n                robo.dat_hop();\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Ô Vào (Robo đứng), bên trái: ô Hỏng, bên phải: Ngăn xếp, rồi Cặp đôi.\n// Hộp 1, 2, 3 là ( [ {   hộp 4, 5, 6 là ) ] }\nwhile (robo.so_hop() > 0) {\n  robo.nhac_hop();\n  let x = robo.dang_cam();\n  // ngoặc mở: mang sang Ngăn xếp\n  robo.di_phai();\n  robo.dat_hop();\n  robo.di_trai();\n}\n",
+      "goiY": [
+        "Dùng một mảng `st` trong code làm bản sao của ô Ngăn xếp: đặt ngoặc mở lên ô đó thì cũng `st.push(x)`.",
+        "Nhấc hộp xong, `let x = robo.dang_cam();`. Ngoặc đóng ghép được khi `st` khác rỗng và phần tử cuối của `st` (`st.at(-1)`) bằng `x - 3`.",
+        "Ghép được: mang ngoặc đóng sang ô Cặp đôi (đi phải 2 ô), quay lại ô Ngăn xếp nhấc ngoặc mở, mang sang Cặp đôi, nhớ `st.pop()`. Không ghép được: đặt sang ô Hỏng bên trái. Xong mỗi hộp thì quay về ô Vào."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "let st = [];\nwhile (robo.so_hop() > 0) {\n  robo.nhac_hop();\n  let x = robo.dang_cam();\n  if (x <= 3) {\n    robo.di_phai();\n    robo.dat_hop();\n    robo.di_trai();\n    st.push(x);\n  } else if (st.length > 0 && st.at(-1) == x - 3) {\n    st.pop();\n    robo.di_phai(2);\n    robo.dat_hop();\n    robo.di_trai();\n    robo.nhac_hop();\n    robo.di_phai();\n    robo.dat_hop();\n    robo.di_trai(2);\n  } else {\n    robo.di_trai();\n    robo.dat_hop();\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Ô Vào (Robo đứng), bên trái: ô Hỏng, bên phải: Ngăn xếp, rồi Cặp đôi.\n// Hộp 1, 2, 3 là ( [ {   hộp 4, 5, 6 là ) ] }\nwhile (robo.so_hop() > 0)\n{\n    robo.nhac_hop();\n    int x = robo.dang_cam();\n    // ngoặc mở: mang sang Ngăn xếp\n    robo.di_phai();\n    robo.dat_hop();\n    robo.di_trai();\n}\n",
+      "goiY": [
+        "Dùng một `Stack<int> st` trong code làm bản sao của ô Ngăn xếp: đặt ngoặc mở lên ô đó thì cũng `st.Push(x);`.",
+        "Nhấc hộp xong, `int x = robo.dang_cam();`. Ngoặc đóng ghép được khi `st.Count > 0` và `st.Peek()` (hộp trên cùng) bằng `x - 3`.",
+        "Ghép được: mang ngoặc đóng sang ô Cặp đôi (đi phải 2 ô), quay lại ô Ngăn xếp nhấc ngoặc mở, mang sang Cặp đôi, nhớ `st.Pop();`. Không ghép được: đặt sang ô Hỏng bên trái. Xong mỗi hộp thì quay về ô Vào."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "var robo = new Robo();\n\nStack<int> st = new Stack<int>();\nwhile (robo.so_hop() > 0)\n{\n    robo.nhac_hop();\n    int x = robo.dang_cam();\n    if (x <= 3)\n    {\n        robo.di_phai();\n        robo.dat_hop();\n        robo.di_trai();\n        st.Push(x);\n    }\n    else if (st.Count > 0 && st.Peek() == x - 3)\n    {\n        st.Pop();\n        robo.di_phai(2);\n        robo.dat_hop();\n        robo.di_trai();\n        robo.nhac_hop();\n        robo.di_phai();\n        robo.dat_hop();\n        robo.di_trai(2);\n    }\n    else\n    {\n        robo.di_trai();\n        robo.dat_hop();\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Ô Vào (Robo đứng), bên trái: ô Hỏng, bên phải: Ngăn xếp, rồi Cặp đôi.\n\t// Hộp 1, 2, 3 là ( [ {   hộp 4, 5, 6 là ) ] }\n\tfor robo.so_hop() > 0 {\n\t\trobo.nhac_hop()\n\t\tx := robo.dang_cam()\n\t\t_ = x // Go báo lỗi nếu biến chưa dùng: dùng x rồi thì xoá dòng này.\n\t\t// ngoặc mở: mang sang Ngăn xếp\n\t\trobo.di_phai()\n\t\trobo.dat_hop()\n\t\trobo.di_trai()\n\t}\n}\n",
+      "goiY": [
+        "Dùng một slice `st := []int{}` trong code làm bản sao của ô Ngăn xếp: đặt ngoặc mở lên ô đó thì cũng `st = append(st, x)`.",
+        "Nhấc hộp xong, `x := robo.dang_cam()`. Ngoặc đóng ghép được khi `len(st) > 0` và phần tử cuối `st[len(st)-1]` bằng `x-3`.",
+        "Ghép được: mang ngoặc đóng sang ô Cặp đôi (đi phải 2 ô), quay lại ô Ngăn xếp nhấc ngoặc mở, mang sang Cặp đôi, nhớ bỏ phần tử cuối của `st` (`st = st[:len(st)-1]`). Không ghép được: đặt sang ô Hỏng bên trái. Xong mỗi hộp thì quay về ô Vào."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\tst := []int{}\n\tfor robo.so_hop() > 0 {\n\t\trobo.nhac_hop()\n\t\tx := robo.dang_cam()\n\t\tif x <= 3 {\n\t\t\trobo.di_phai()\n\t\t\trobo.dat_hop()\n\t\t\trobo.di_trai()\n\t\t\tst = append(st, x)\n\t\t} else if len(st) > 0 && st[len(st)-1] == x-3 {\n\t\t\tst = st[:len(st)-1]\n\t\t\trobo.di_phai(2)\n\t\t\trobo.dat_hop()\n\t\t\trobo.di_trai()\n\t\t\trobo.nhac_hop()\n\t\t\trobo.di_phai()\n\t\t\trobo.dat_hop()\n\t\t\trobo.di_trai(2)\n\t\t} else {\n\t\t\trobo.di_trai()\n\t\t\trobo.dat_hop()\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

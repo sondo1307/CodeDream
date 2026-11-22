@@ -1,0 +1,281 @@
+{
+  "id": "bs5-5",
+  "thuTu": 2105,
+  "ten": "Trung tâm siêu máy tính",
+  "khaiNiem": "Mảng hiệu, đếm phủ",
+  "moTa": "Thử thách cuối chương! Robo trông phòng siêu máy tính. Bảng đầu tiên ghi số **T**: phiên làm việc gồm các thời điểm 0, 1, 2, …, T. Trên đường có **đá quý** (nhặt hết) và **bẫy** (nhảy qua).\n\nBảng ngay trước cửa là danh sách các chương trình, mỗi chương trình là **[A, B]**: chạy ở mọi thời điểm từ A tới B (tính cả A và B). Mã cửa là danh sách **hai số**:\n\n1. số chương trình **chạy cùng lúc nhiều nhất** ở một thời điểm;\n2. số thời điểm (trong 0..T) **không có chương trình nào** chạy.\n\nVí dụ T = 6, chương trình [1, 3] và [2, 4]: thời điểm 2, 3 có 2 chương trình; thời điểm 0, 5, 6 trống. Mã **[2, 3]**.\n\n**Kiến thức:** mảng hiệu để đếm số đoạn phủ mỗi điểm (như bài *Máy bay*, *Chương trình*).",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 22
+  },
+  "banDo": [
+    {
+      "o": [
+        "###############",
+        "#RB.*^.*.BD.*C#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": 20,
+        "1,9": [
+          [
+            0,
+            4
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            14,
+            14
+          ]
+        ]
+      },
+      "maCua": [
+        2,
+        5
+      ],
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "####################",
+        "#RB*.^.*..^*BD*.^.C#",
+        "####################"
+      ],
+      "bang": {
+        "1,2": 30,
+        "1,12": [
+          [
+            2,
+            10
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            20,
+            25
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            10,
+            16
+          ]
+        ]
+      },
+      "maCua": [
+        4,
+        5
+      ],
+      "buocToiDa": 22
+    },
+    {
+      "o": [
+        "#############",
+        "#RB^.*BD^.*C#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 25,
+        "1,6": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            20
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            18,
+            22
+          ]
+        ]
+      },
+      "maCua": [
+        4,
+        5
+      ],
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "################",
+        "#RB.**.^.BD*^.C#",
+        "################"
+      ],
+      "bang": {
+        "1,2": 36,
+        "1,9": [
+          [
+            0,
+            36
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            15,
+            25
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            30,
+            33
+          ],
+          [
+            19,
+            31
+          ],
+          [
+            33,
+            36
+          ]
+        ]
+      },
+      "maCua": [
+        5,
+        0
+      ],
+      "buocToiDa": 17
+    }
+  ],
+  "codeMau": "# Bảng đầu: T (các thời điểm 0..T). Bảng trước cửa: danh sách [A, B].\n# Mã: [số chương trình chạy cùng lúc nhiều nhất, số thời điểm trống].\nrobo.di_phai()\nt = robo.doc_bang()\n",
+  "goiY": [
+    "Vòng lặp đi tới cờ: chân có đá quý thì nhặt; phía trước là bẫy thì nhảy; là cửa thì đọc danh sách, tính mã, mở cửa; còn lại thì đi sang phải.",
+    "Mảng hiệu d có T + 2 số 0. Chương trình [A, B]: d[A] cộng 1, d[B + 1] trừ 1. Cộng dồn d từ thời điểm 0 tới T thì được số chương trình đang chạy ở từng thời điểm.",
+    "Trong lúc cộng dồn, nhớ số lớn nhất đã gặp, và đếm số thời điểm có tổng cộng dồn bằng 0."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nt = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        d = [0] * (t + 2)\n        for c in robo.doc_bang():\n            d[c[0]] += 1\n            d[c[1] + 1] -= 1\n        s = 0\n        lon = 0\n        trong = 0\n        for i in range(t + 1):\n            s += d[i]\n            lon = max(lon, s)\n            if s == 0:\n                trong += 1\n        robo.mo_cua([lon, trong])\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng đầu: T (các thời điểm 0..T). Bảng trước cửa: danh sách {A, B}.\n    // Mã: {số chương trình chạy cùng lúc nhiều nhất, số thời điểm trống}.\n    robo.di_phai();\n    int t = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp đi tới cờ: chân có đá quý thì nhặt; phía trước là bẫy thì nhảy; là cửa thì đọc danh sách, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Mảng hiệu d có T + 2 số 0. Chương trình {A, B}: d[A] cộng 1, d[B + 1] trừ 1. Cộng dồn d từ thời điểm 0 tới T thì được số chương trình đang chạy ở từng thời điểm.",
+        "Trong lúc cộng dồn, nhớ số lớn nhất đã gặp, và đếm số thời điểm có tổng cộng dồn bằng 0. Mở cửa bằng hai số: `robo.mo_cua({lon, trong});`."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int t = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            vector<vector<int>> ds = robo.doc_bang();\n            vector<int> d(t + 2, 0);\n            for (vector<int> c : ds) {\n                d[c[0]]++;\n                d[c[1] + 1]--;\n            }\n            int s = 0, lon = 0, trong = 0;\n            for (int i = 0; i <= t; i++) {\n                s += d[i];\n                lon = max(lon, s);\n                if (s == 0) {\n                    trong++;\n                }\n            }\n            robo.mo_cua({lon, trong});\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu: T (các thời điểm 0..T). Bảng trước cửa: danh sách [A, B].\n    // Mã: [số chương trình chạy cùng lúc nhiều nhất, số thời điểm trống].\n    robo.di_phai();\n    int t = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp đi tới cờ: chân có đá quý thì nhặt; phía trước là bẫy thì nhảy; là cửa thì đọc danh sách (`int c[100][2], h, k;` rồi `robo.doc_ma_tran(c, &h, &k);`), tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Mảng hiệu d có T + 2 số 0. Chương trình [A, B]: d[A] cộng 1, d[B + 1] trừ 1. Cộng dồn d từ thời điểm 0 tới T thì được số chương trình đang chạy ở từng thời điểm.",
+        "Trong lúc cộng dồn, nhớ số lớn nhất đã gặp, và đếm số thời điểm có tổng cộng dồn bằng 0. Mã là dãy hai số: `int ma[2] = {lon, trong};` rồi `robo.mo_cua_day(ma, 2);`."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int t = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int c[100][2], h, k;\n            robo.doc_ma_tran(c, &h, &k);\n            int d[100] = {0};\n            for (int i = 0; i < h; i++) {\n                d[c[i][0]]++;\n                d[c[i][1] + 1]--;\n            }\n            int s = 0;\n            int lon = 0;\n            int trong = 0;\n            for (int i = 0; i <= t; i++) {\n                s += d[i];\n                if (s > lon) {\n                    lon = s;\n                }\n                if (s == 0) {\n                    trong++;\n                }\n            }\n            int ma[2] = {lon, trong};\n            robo.mo_cua_day(ma, 2);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu: T (các thời điểm 0..T). Bảng trước cửa: danh sách {A, B}.\n        // Mã: {số chương trình chạy cùng lúc nhiều nhất, số thời điểm trống}.\n        robo.di_phai();\n        int t = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Vòng lặp đi tới cờ: chân có đá quý thì nhặt; phía trước là bẫy thì nhảy; là cửa thì đọc danh sách (`int[][] ds = robo.doc_bang();`), tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Mảng hiệu `int[] d = new int[t + 2];`. Chương trình {A, B}: d[A] cộng 1, d[B + 1] trừ 1. Cộng dồn d từ thời điểm 0 tới T thì được số chương trình đang chạy ở từng thời điểm.",
+        "Trong lúc cộng dồn, nhớ số lớn nhất đã gặp, và đếm số thời điểm có tổng cộng dồn bằng 0. Mã là mảng hai số: `new int[] {lon, trong}`."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int t = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int[][] ds = robo.doc_bang();\n                int[] d = new int[t + 2];\n                for (int[] c : ds) {\n                    d[c[0]] += 1;\n                    d[c[1] + 1] -= 1;\n                }\n                int s = 0;\n                int lon = 0;\n                int trong = 0;\n                for (int i = 0; i <= t; i++) {\n                    s += d[i];\n                    lon = Math.max(lon, s);\n                    if (s == 0) {\n                        trong++;\n                    }\n                }\n                robo.mo_cua(new int[] {lon, trong});\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu: T (các thời điểm 0..T). Bảng trước cửa: danh sách [A, B].\n// Mã: [số chương trình chạy cùng lúc nhiều nhất, số thời điểm trống].\nrobo.di_phai();\nlet t = robo.doc_bang();\n",
+      "goiY": [
+        "Vòng lặp đi tới cờ: chân có đá quý thì nhặt; phía trước là bẫy thì nhảy; là cửa thì đọc danh sách, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Mảng hiệu d có T + 2 số 0 (`new Array(t + 2).fill(0)`). Chương trình [A, B]: d[A] cộng 1, d[B + 1] trừ 1. Cộng dồn d từ thời điểm 0 tới T thì được số chương trình đang chạy ở từng thời điểm.",
+        "Trong lúc cộng dồn, nhớ số lớn nhất đã gặp, và đếm số thời điểm có tổng cộng dồn bằng 0."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "robo.di_phai();\nlet t = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let d = new Array(t + 2).fill(0);\n    for (const [a, b] of robo.doc_bang()) {\n      d[a]++;\n      d[b + 1]--;\n    }\n    let s = 0;\n    let lon = 0;\n    let trong = 0;\n    for (let i = 0; i <= t; i++) {\n      s += d[i];\n      lon = Math.max(lon, s);\n      if (s == 0) {\n        trong++;\n      }\n    }\n    robo.mo_cua([lon, trong]);\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu: T (các thời điểm 0..T). Bảng trước cửa: danh sách { A, B }.\n// Mã: { số chương trình chạy cùng lúc nhiều nhất, số thời điểm trống }.\nrobo.di_phai();\nint t = robo.doc_bang();\n",
+      "goiY": [
+        "Vòng lặp đi tới cờ: chân có đá quý thì nhặt; phía trước là bẫy thì nhảy; là cửa thì đọc danh sách (`int[][]`), tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Mảng hiệu `int[] d = new int[t + 2];`. Chương trình { A, B }: d[A] cộng 1, d[B + 1] trừ 1. Cộng dồn d từ thời điểm 0 tới T thì được số chương trình đang chạy ở từng thời điểm.",
+        "Trong lúc cộng dồn, nhớ số lớn nhất đã gặp, và đếm số thời điểm có tổng cộng dồn bằng 0. Mở cửa bằng mảng hai số `new int[] { ..., ... }`."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint t = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int[] d = new int[t + 2];\n        int[][] ds = robo.doc_bang();\n        foreach (int[] c in ds)\n        {\n            d[c[0]]++;\n            d[c[1] + 1]--;\n        }\n        int s = 0;\n        int lon = 0;\n        int trong = 0;\n        for (int i = 0; i <= t; i++)\n        {\n            s += d[i];\n            lon = Math.Max(lon, s);\n            if (s == 0)\n            {\n                trong++;\n            }\n        }\n        robo.mo_cua(new int[] { lon, trong });\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu: T (các thời điểm 0..T). Bảng trước cửa: danh sách [A, B].\n\t// Mã: [số chương trình chạy cùng lúc nhiều nhất, số thời điểm trống].\n\trobo.di_phai()\n\tt := robo.doc_bang().So()\n\t_ = t // Go báo lỗi nếu biến chưa dùng: dùng t rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Vòng lặp đi tới cờ: chân có đá quý thì nhặt; phía trước là bẫy thì nhảy; là cửa thì đọc danh sách (`.MaTran()`), tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Mảng hiệu d có T + 2 số 0 (`make([]int, t+2)`). Chương trình [A, B]: d[A] cộng 1, d[B + 1] trừ 1. Cộng dồn d từ thời điểm 0 tới T thì được số chương trình đang chạy ở từng thời điểm.",
+        "Trong lúc cộng dồn, nhớ số lớn nhất đã gặp, và đếm số thời điểm có tổng cộng dồn bằng 0. Mã cửa là `[]int{lon, trong}`."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tt := robo.doc_bang().So()\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\td := make([]int, t+2)\n\t\t\tfor _, c := range robo.doc_bang().MaTran() {\n\t\t\t\td[c[0]]++\n\t\t\t\td[c[1]+1]--\n\t\t\t}\n\t\t\ts := 0\n\t\t\tlon := 0\n\t\t\ttrong := 0\n\t\t\tfor i := 0; i <= t; i++ {\n\t\t\t\ts += d[i]\n\t\t\t\tlon = max(lon, s)\n\t\t\t\tif s == 0 {\n\t\t\t\t\ttrong++\n\t\t\t\t}\n\t\t\t}\n\t\t\trobo.mo_cua([]int{lon, trong})\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_ghiChu": "Cách biên dịch và chạy code Robo phiêu lưu của từng ngôn ngữ (máy chủ PhieuLuuEndpoints và PhieuLuu/chay_thu.py cùng đọc). tep: file thư viện chép vào cạnh code (tên trong thư mục thu-vien → tên khi biên dịch). noiVao: file thư viện nối vào cuối code (C# chỉ biên dịch một file). giay: thời gian chạy cả màn (mọi bản đồ). Python không có ở đây: chạy bằng luat_choi.py như cũ.",
+  "cpp": {
+    "code": "main.cpp",
+    "tep": {"robo.h": "robo.h"},
+    "bienDich": ["g++", "-std=c++17", "-O2", "-fsanitize=undefined", "-fno-sanitize-recover=all", "-include", "robo.h", "-o", "main", "main.cpp"],
+    "chay": ["./main"],
+    "giay": 3
+  },
+  "c": {
+    "code": "main.c",
+    "tep": {"robo_c.h": "robo.h"},
+    "bienDich": ["gcc", "-std=c11", "-O2", "-fsanitize=undefined", "-fno-sanitize-recover=all", "-Werror=int-conversion", "-Werror=incompatible-pointer-types", "-Werror=implicit-function-declaration", "-include", "robo.h", "-o", "main", "main.c", "-lm"],
+    "chay": ["./main"],
+    "giay": 3
+  },
+  "java": {
+    "code": "Main.java",
+    "tep": {"Robo.java": "Robo.java"},
+    "bienDich": ["javac", "-encoding", "UTF-8", "Main.java", "Robo.java"],
+    "chay": ["java", "-Dfile.encoding=UTF-8", "-Xss64m", "-Xmx256m", "-XX:-UsePerfData", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "Main"],
+    "giay": 8
+  },
+  "javascript": {
+    "code": "main.js",
+    "tep": {"robo.js": "robo.js"},
+    "bienDich": ["node", "--check", "main.js"],
+    "chay": ["node", "--disallow-code-generation-from-strings", "-r", "./robo.js", "main.js"],
+    "giay": 4
+  },
+  "csharp": {
+    "code": "main.cs",
+    "noiVao": "Robo.cs",
+    "bienDich": ["dotnet", "build", "main.cs", "-o", "out", "--nologo", "-v", "q", "--disable-build-servers", "-p:PublishAot=false", "-p:NuGetAudit=false"],
+    "chay": ["./out/main"],
+    "giay": 6,
+    "giayBienDich": 90
+  },
+  "go": {
+    "code": "main.go",
+    "tep": {"robo.go": "robo.go"},
+    "bienDich": ["go", "build", "-o", "main", "main.go", "robo.go"],
+    "chay": ["./main"],
+    "giay": 3,
+    "giayBienDich": 60
+  }
+}

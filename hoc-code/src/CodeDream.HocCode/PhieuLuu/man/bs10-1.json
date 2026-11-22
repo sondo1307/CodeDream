@@ -1,0 +1,261 @@
+{
+  "id": "bs10-1",
+  "thuTu": 2201,
+  "ten": "Đường ray xếp toa",
+  "khaiNiem": "Stack: phần tử lớn hơn kế tiếp",
+  "moTa": "Ga hàng có ba chỗ xếp hộp liền nhau bên phải Robo: **chỗ ĐẾN** (sát Robo), **chỗ CHỜ** ở giữa, **chỗ ĐI** ở cuối. Một chồng hộp mang số 1, 2, ..., n đã tới chỗ ĐẾN, xếp lộn xộn. Robo phải dồn hết sang chỗ ĐI thành chồng **1 ở dưới cùng, rồi 2, 3, ..., n ở trên cùng**.\n\nLuật ga:\n\n- Tay nâng chỉ cầm **1 hộp**, chỉ nhấc được hộp **trên cùng** của một chồng (`robo.nhac_hop()`, `robo.dat_hop()`).\n- Cảm biến: `robo.so_hop()`, `robo.xem_hop()` (số hộp trên cùng của ô đang đứng), `robo.dang_cam()` (số hộp đang cầm).\n\nĐề bài luôn xếp được. Xong khi chỗ ĐI đúng thứ tự, hai chỗ kia trống và tay Robo không cầm gì.\n\n**Kiến thức:** chỗ CHỜ chính là một **stack** (vào sau ra trước, như bài *Stack cơ bản*, *Xếp hàng*). Em có thể giữ một stack trong code giống hệt chồng CHỜ để biết hộp trên cùng mà khỏi đi sang xem.",
+  "mucTieu": {
+    "xepHop": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop",
+    "xem_hop",
+    "so_hop",
+    "dang_cam"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 27
+  },
+  "banDo": [
+    {
+      "o": [
+        "######",
+        "#R...#",
+        "######"
+      ],
+      "hop": {
+        "1,2": [
+          5,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "dichHop": {
+        "1,2": [],
+        "1,3": [],
+        "1,4": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "buocToiDa": 35
+    },
+    {
+      "o": [
+        "######",
+        "#R...#",
+        "######"
+      ],
+      "hop": {
+        "1,2": [
+          6,
+          5,
+          4,
+          1,
+          2,
+          3
+        ]
+      },
+      "dichHop": {
+        "1,2": [],
+        "1,3": [],
+        "1,4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "buocToiDa": 39
+    },
+    {
+      "o": [
+        "######",
+        "#R...#",
+        "######"
+      ],
+      "hop": {
+        "1,2": [
+          3,
+          4,
+          1,
+          2,
+          5,
+          6,
+          7
+        ]
+      },
+      "dichHop": {
+        "1,2": [],
+        "1,3": [],
+        "1,4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "buocToiDa": 51
+    },
+    {
+      "o": [
+        "######",
+        "#R...#",
+        "######"
+      ],
+      "hop": {
+        "1,2": [
+          6,
+          7,
+          4,
+          2,
+          3,
+          1,
+          5
+        ]
+      },
+      "dichHop": {
+        "1,2": [],
+        "1,3": [],
+        "1,4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "buocToiDa": 47
+    },
+    {
+      "o": [
+        "######",
+        "#R...#",
+        "######"
+      ],
+      "hop": {
+        "1,2": [
+          5,
+          3,
+          2,
+          1,
+          4,
+          6
+        ]
+      },
+      "dichHop": {
+        "1,2": [],
+        "1,3": [],
+        "1,4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "buocToiDa": 39
+    }
+  ],
+  "codeMau": "# Chỗ ĐẾN ở cột 2, chỗ CHỜ ở cột 3, chỗ ĐI ở cột 4. Robo đang ở cột 1.\nrobo.di_phai()\nn = robo.so_hop()\n",
+  "goiY": [
+    "Luôn nghĩ: hộp cần đưa lên chỗ ĐI tiếp theo là số mấy (lúc đầu là 1)?",
+    "Nếu hộp trên cùng của chỗ CHỜ đúng là hộp cần thì chuyển nó sang chỗ ĐI. Nếu không thì nhấc một hộp ở chỗ ĐẾN: đúng hộp cần thì mang sang chỗ ĐI, không thì cất vào chỗ CHỜ.",
+    "Viết hàm đưa Robo tới cột x (nhớ cột hiện tại trong một biến), và một danh sách làm stack: đặt hộp vào chỗ CHỜ thì thêm vào cuối danh sách, nhấc ra thì bỏ phần tử cuối."
+  ],
+  "loiGiaiMau": "cot = 2\n\n\ndef den(x):\n    global cot\n    if x > cot:\n        robo.di_phai(x - cot)\n    elif x < cot:\n        robo.di_trai(cot - x)\n    cot = x\n\n\nrobo.di_phai()\nn = robo.so_hop()\ncan = 1\ncho = []\nwhile can <= n:\n    if cho and cho[-1] == can:\n        den(3)\n        robo.nhac_hop()\n        cho.pop()\n    else:\n        den(2)\n        robo.nhac_hop()\n        if robo.dang_cam() != can:\n            cho.append(robo.dang_cam())\n            den(3)\n            robo.dat_hop()\n            continue\n    den(4)\n    robo.dat_hop()\n    can += 1\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Chỗ ĐẾN ở cột 2, chỗ CHỜ ở cột 3, chỗ ĐI ở cột 4. Robo đang ở cột 1.\n    robo.di_phai();\n    int n = robo.so_hop();\n    return 0;\n}\n",
+      "goiY": [
+        "Luôn nghĩ: hộp cần đưa lên chỗ ĐI tiếp theo là số mấy (lúc đầu là 1)?",
+        "Nếu hộp trên cùng của chỗ CHỜ đúng là hộp cần thì chuyển nó sang chỗ ĐI. Nếu không thì nhấc một hộp ở chỗ ĐẾN: đúng hộp cần thì mang sang chỗ ĐI, không thì cất vào chỗ CHỜ.",
+        "Viết hàm đưa Robo tới cột x (nhớ cột hiện tại trong một biến toàn cục), và một `vector<int>` làm stack: đặt hộp vào chỗ CHỜ thì `push_back`, nhấc ra thì `pop_back`, hộp trên cùng là `back()`."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint cot = 2;\n\nvoid den(int x) {\n    if (x > cot) {\n        robo.di_phai(x - cot);\n    } else if (x < cot) {\n        robo.di_trai(cot - x);\n    }\n    cot = x;\n}\n\nint main() {\n    robo.di_phai();\n    int n = robo.so_hop();\n    int can = 1;\n    vector<int> cho;\n    while (can <= n) {\n        if (!cho.empty() && cho.back() == can) {\n            den(3);\n            robo.nhac_hop();\n            cho.pop_back();\n        } else {\n            den(2);\n            robo.nhac_hop();\n            if (robo.dang_cam() != can) {\n                cho.push_back(robo.dang_cam());\n                den(3);\n                robo.dat_hop();\n                continue;\n            }\n        }\n        den(4);\n        robo.dat_hop();\n        can++;\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Chỗ ĐẾN ở cột 2, chỗ CHỜ ở cột 3, chỗ ĐI ở cột 4. Robo đang ở cột 1.\n    robo.di_phai();\n    int n = robo.so_hop();\n    return 0;\n}\n",
+      "goiY": [
+        "Luôn nghĩ: hộp cần đưa lên chỗ ĐI tiếp theo là số mấy (lúc đầu là 1)?",
+        "Nếu hộp trên cùng của chỗ CHỜ đúng là hộp cần thì chuyển nó sang chỗ ĐI. Nếu không thì nhấc một hộp ở chỗ ĐẾN: đúng hộp cần thì mang sang chỗ ĐI, không thì cất vào chỗ CHỜ.",
+        "Viết hàm đưa Robo tới cột x (nhớ cột hiện tại trong một biến khai báo ngoài hàm), và một mảng làm stack cùng biến `m` đếm số phần tử: đặt hộp vào chỗ CHỜ thì `cho[m] = ...; m++;`, nhấc ra thì `m--;`. Phần tử trên cùng là `cho[m - 1]`."
+      ],
+      "gon": 28,
+      "loiGiaiMau": "#include <stdio.h>\n\nint cot = 2;\n\nvoid den(int x) {\n    if (x > cot) {\n        robo.di_phai(x - cot);\n    } else if (x < cot) {\n        robo.di_trai(cot - x);\n    }\n    cot = x;\n}\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.so_hop();\n    int can = 1;\n    int cho[100];\n    int m = 0;\n    while (can <= n) {\n        if (m > 0 && cho[m - 1] == can) {\n            den(3);\n            robo.nhac_hop();\n            m--;\n        } else {\n            den(2);\n            robo.nhac_hop();\n            if (robo.dang_cam() != can) {\n                cho[m] = robo.dang_cam();\n                m++;\n                den(3);\n                robo.dat_hop();\n                continue;\n            }\n        }\n        den(4);\n        robo.dat_hop();\n        can++;\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Chỗ ĐẾN ở cột 2, chỗ CHỜ ở cột 3, chỗ ĐI ở cột 4. Robo đang ở cột 1.\n        robo.di_phai();\n        int n = robo.so_hop();\n    }\n}\n",
+      "goiY": [
+        "Luôn nghĩ: hộp cần đưa lên chỗ ĐI tiếp theo là số mấy (lúc đầu là 1)?",
+        "Nếu hộp trên cùng của chỗ CHỜ đúng là hộp cần thì chuyển nó sang chỗ ĐI. Nếu không thì nhấc một hộp ở chỗ ĐẾN: đúng hộp cần thì mang sang chỗ ĐI, không thì cất vào chỗ CHỜ.",
+        "Viết hàm `static void den(int x)` đưa Robo tới cột x (nhớ cột hiện tại trong biến `static int cot`), và một `List<Integer>` làm stack: đặt hộp vào chỗ CHỜ thì `add` vào cuối, nhấc ra thì `remove(cho.size() - 1)`."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static int cot = 2;\n\n    static void den(int x) {\n        if (x > cot) {\n            robo.di_phai(x - cot);\n        } else if (x < cot) {\n            robo.di_trai(cot - x);\n        }\n        cot = x;\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.so_hop();\n        int can = 1;\n        List<Integer> cho = new ArrayList<>();\n        while (can <= n) {\n            if (!cho.isEmpty() && cho.get(cho.size() - 1) == can) {\n                den(3);\n                robo.nhac_hop();\n                cho.remove(cho.size() - 1);\n            } else {\n                den(2);\n                robo.nhac_hop();\n                if (robo.dang_cam() != can) {\n                    cho.add(robo.dang_cam());\n                    den(3);\n                    robo.dat_hop();\n                    continue;\n                }\n            }\n            den(4);\n            robo.dat_hop();\n            can += 1;\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Chỗ ĐẾN ở cột 2, chỗ CHỜ ở cột 3, chỗ ĐI ở cột 4. Robo đang ở cột 1.\nrobo.di_phai();\nlet n = robo.so_hop();\n",
+      "goiY": [
+        "Luôn nghĩ: hộp cần đưa lên chỗ ĐI tiếp theo là số mấy (lúc đầu là 1)?",
+        "Nếu hộp trên cùng của chỗ CHỜ đúng là hộp cần thì chuyển nó sang chỗ ĐI. Nếu không thì nhấc một hộp ở chỗ ĐẾN: đúng hộp cần thì mang sang chỗ ĐI, không thì cất vào chỗ CHỜ.",
+        "Viết hàm đưa Robo tới cột x (nhớ cột hiện tại trong một biến), và một mảng làm stack: đặt hộp vào chỗ CHỜ thì `push` vào cuối mảng, nhấc ra thì `pop` phần tử cuối."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "let cot = 2;\n\nfunction den(x) {\n  if (x > cot) {\n    robo.di_phai(x - cot);\n  } else if (x < cot) {\n    robo.di_trai(cot - x);\n  }\n  cot = x;\n}\n\nrobo.di_phai();\nlet n = robo.so_hop();\nlet can = 1;\nlet cho = [];\nwhile (can <= n) {\n  if (cho.length > 0 && cho.at(-1) == can) {\n    den(3);\n    robo.nhac_hop();\n    cho.pop();\n  } else {\n    den(2);\n    robo.nhac_hop();\n    if (robo.dang_cam() != can) {\n      cho.push(robo.dang_cam());\n      den(3);\n      robo.dat_hop();\n      continue;\n    }\n  }\n  den(4);\n  robo.dat_hop();\n  can++;\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Chỗ ĐẾN ở cột 2, chỗ CHỜ ở cột 3, chỗ ĐI ở cột 4. Robo đang ở cột 1.\nrobo.di_phai();\nint n = robo.so_hop();\n",
+      "goiY": [
+        "Luôn nghĩ: hộp cần đưa lên chỗ ĐI tiếp theo là số mấy (lúc đầu là 1)?",
+        "Nếu hộp trên cùng của chỗ CHỜ đúng là hộp cần thì chuyển nó sang chỗ ĐI. Nếu không thì nhấc một hộp ở chỗ ĐẾN: đúng hộp cần thì mang sang chỗ ĐI, không thì cất vào chỗ CHỜ.",
+        "Viết hàm đưa Robo tới cột x (nhớ cột hiện tại trong một biến), và một `Stack<int>` giống hệt chỗ CHỜ: đặt hộp vào chỗ CHỜ thì `Push`, nhấc ra thì `Pop`, `Peek()` cho biết hộp trên cùng."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "var robo = new Robo();\n\nint cot = 2;\n\nvoid den(int x)\n{\n    if (x > cot)\n    {\n        robo.di_phai(x - cot);\n    }\n    else if (x < cot)\n    {\n        robo.di_trai(cot - x);\n    }\n    cot = x;\n}\n\nrobo.di_phai();\nint n = robo.so_hop();\nint can = 1;\nStack<int> cho = new Stack<int>();\nwhile (can <= n)\n{\n    if (cho.Count > 0 && cho.Peek() == can)\n    {\n        den(3);\n        robo.nhac_hop();\n        cho.Pop();\n    }\n    else\n    {\n        den(2);\n        robo.nhac_hop();\n        if (robo.dang_cam() != can)\n        {\n            cho.Push(robo.dang_cam());\n            den(3);\n            robo.dat_hop();\n            continue;\n        }\n    }\n    den(4);\n    robo.dat_hop();\n    can += 1;\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Chỗ ĐẾN ở cột 2, chỗ CHỜ ở cột 3, chỗ ĐI ở cột 4. Robo đang ở cột 1.\n\trobo.di_phai()\n\tn := robo.so_hop()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Luôn nghĩ: hộp cần đưa lên chỗ ĐI tiếp theo là số mấy (lúc đầu là 1)?",
+        "Nếu hộp trên cùng của chỗ CHỜ đúng là hộp cần thì chuyển nó sang chỗ ĐI. Nếu không thì nhấc một hộp ở chỗ ĐẾN: đúng hộp cần thì mang sang chỗ ĐI, không thì cất vào chỗ CHỜ.",
+        "Viết hàm đưa Robo tới cột x (nhớ cột hiện tại trong một biến khai báo bên ngoài hàm, `var cot = 2`), và một slice làm stack: đặt hộp vào chỗ CHỜ thì `cho = append(cho, ...)`, nhấc ra thì bỏ phần tử cuối `cho = cho[:len(cho)-1]`."
+      ],
+      "gon": 26,
+      "loiGiaiMau": "package main\n\nvar cot = 2\n\nfunc den(x int) {\n\tif x > cot {\n\t\trobo.di_phai(x - cot)\n\t} else if x < cot {\n\t\trobo.di_trai(cot - x)\n\t}\n\tcot = x\n}\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.so_hop()\n\tcan := 1\n\tcho := []int{}\n\tfor can <= n {\n\t\tif len(cho) > 0 && cho[len(cho)-1] == can {\n\t\t\tden(3)\n\t\t\trobo.nhac_hop()\n\t\t\tcho = cho[:len(cho)-1]\n\t\t} else {\n\t\t\tden(2)\n\t\t\trobo.nhac_hop()\n\t\t\tif robo.dang_cam() != can {\n\t\t\t\tcho = append(cho, robo.dang_cam())\n\t\t\t\tden(3)\n\t\t\t\trobo.dat_hop()\n\t\t\t\tcontinue\n\t\t\t}\n\t\t}\n\t\tden(4)\n\t\trobo.dat_hop()\n\t\tcan++\n\t}\n}\n"
+    }
+  }
+}

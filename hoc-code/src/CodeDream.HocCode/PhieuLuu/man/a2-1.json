@@ -1,0 +1,142 @@
+{
+  "id": "a2-1",
+  "thuTu": 6,
+  "ten": "Hàng cột đèn",
+  "khaiNiem": "Bài toán trồng cây",
+  "moTa": "Con đường tới kho báu có một hàng cột đèn: cột đầu tiên dựng ngay ở ô bảng, cột cuối cùng đứng sát cửa, mỗi ô một cột. Bảng ở hàng trên cho biết có **n** cột, bảng ngay bên dưới cho biết hai cột liền nhau cách nhau **y** mét.\n\nCửa chỉ mở khi Robo nói đúng con đường dài bao nhiêu mét (nhớ bài toán trồng cây: n cột thì có mấy khoảng?). Đọc hai bảng bằng `n = robo.doc_bang()`, rồi dùng chính `n` để đi: `robo.di_phai(...)` nhận cả phép tính.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 8
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#RB....DC#",
+        "##B#######",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 5,
+        "2,2": 4
+      },
+      "maCua": 16,
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "##############",
+        "#RB........DC#",
+        "##B###########",
+        "##############"
+      ],
+      "bang": {
+        "1,2": 9,
+        "2,2": 3
+      },
+      "maCua": 24,
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "########",
+        "#RB..DC#",
+        "##B#####",
+        "########"
+      ],
+      "bang": {
+        "1,2": 3,
+        "2,2": 11
+      },
+      "maCua": 22,
+      "buocToiDa": 8
+    }
+  ],
+  "codeMau": "# Bảng trên: số cột đèn n. Bảng dưới: khoảng cách y mét.\n# Đứng lên bảng rồi mới đọc được nhé.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Hai đầu đường đều có cột nên số khoảng ít hơn số cột 1. Từ cột đầu tới cột cuối, Robo đi đúng bấy nhiêu ô.",
+    "Đọc xong bảng dưới thì quay lên hàng cột đèn. `robo.di_phai(...)` nhận được cả phép tính có biến `n`.",
+    "Con đường dài bằng số khoảng nhân với khoảng cách y. Tính ngay trong ngoặc của `robo.mo_cua(...)`, mở xong đi 2 ô là tới cờ."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nrobo.di_xuong()\ny = robo.doc_bang()\nrobo.di_len()\nrobo.di_phai(n - 1)\nrobo.mo_cua((n - 1) * y)\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bảng trên: số cột đèn n. Bảng dưới: khoảng cách y mét.\n    // Đứng lên bảng rồi mới đọc được nhé.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Con đường tới kho báu có một hàng cột đèn: cột đầu tiên dựng ngay ở ô bảng, cột cuối cùng đứng sát cửa, mỗi ô một cột. Bảng ở hàng trên cho biết có **n** cột, bảng ngay bên dưới cho biết hai cột liền nhau cách nhau **y** mét.\n\nCửa chỉ mở khi Robo nói đúng con đường dài bao nhiêu mét (nhớ bài toán trồng cây: n cột thì có mấy khoảng?). Đọc hai bảng bằng `int n = robo.doc_bang();`, rồi dùng chính `n` để đi: `robo.di_phai(...)` nhận cả phép tính.",
+      "goiY": [
+        "Hai đầu đường đều có cột nên số khoảng ít hơn số cột 1. Từ cột đầu tới cột cuối, Robo đi đúng bấy nhiêu ô.",
+        "Đọc xong bảng dưới thì quay lên hàng cột đèn. `robo.di_phai(...)` nhận được cả phép tính có biến `n`.",
+        "Con đường dài bằng số khoảng nhân với khoảng cách y. Tính ngay trong ngoặc của `robo.mo_cua(...)`, mở xong đi 2 ô là tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_xuong();\n    int y = robo.doc_bang();\n    robo.di_len();\n    robo.di_phai(n - 1);\n    robo.mo_cua((n - 1) * y);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng trên: số cột đèn n. Bảng dưới: khoảng cách y mét.\n    // Đứng lên bảng rồi mới đọc được nhé.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Con đường tới kho báu có một hàng cột đèn: cột đầu tiên dựng ngay ở ô bảng, cột cuối cùng đứng sát cửa, mỗi ô một cột. Bảng ở hàng trên cho biết có **n** cột, bảng ngay bên dưới cho biết hai cột liền nhau cách nhau **y** mét.\n\nCửa chỉ mở khi Robo nói đúng con đường dài bao nhiêu mét (nhớ bài toán trồng cây: n cột thì có mấy khoảng?). Đọc hai bảng bằng `int n = robo.doc_bang();`, rồi dùng chính `n` để đi: `robo.di_phai(...)` nhận cả phép tính.",
+      "goiY": [
+        "Hai đầu đường đều có cột nên số khoảng ít hơn số cột 1. Từ cột đầu tới cột cuối, Robo đi đúng bấy nhiêu ô.",
+        "Đọc xong bảng dưới thì quay lên hàng cột đèn. `robo.di_phai(...)` nhận được cả phép tính có biến `n`.",
+        "Con đường dài bằng số khoảng nhân với khoảng cách y. Tính ngay trong ngoặc của `robo.mo_cua(...)`, mở xong đi 2 ô là tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    robo.di_xuong();\n    int y = robo.doc_bang();\n    robo.di_len();\n    robo.di_phai(n - 1);\n    robo.mo_cua((n - 1) * y);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng trên: số cột đèn n. Bảng dưới: khoảng cách y mét.\n        // Đứng lên bảng rồi mới đọc được nhé.\n\n        robo.di_phai();\n    }\n}\n",
+      "moTa": "Con đường tới kho báu có một hàng cột đèn: cột đầu tiên dựng ngay ở ô bảng, cột cuối cùng đứng sát cửa, mỗi ô một cột. Bảng ở hàng trên cho biết có **n** cột, bảng ngay bên dưới cho biết hai cột liền nhau cách nhau **y** mét.\n\nCửa chỉ mở khi Robo nói đúng con đường dài bao nhiêu mét (nhớ bài toán trồng cây: n cột thì có mấy khoảng?). Đọc hai bảng bằng `int n = robo.doc_bang();`, rồi dùng chính `n` để đi: `robo.di_phai(...)` nhận cả phép tính.",
+      "goiY": [
+        "Hai đầu đường đều có cột nên số khoảng ít hơn số cột 1. Từ cột đầu tới cột cuối, Robo đi đúng bấy nhiêu ô.",
+        "Đọc xong bảng dưới thì quay lên hàng cột đèn. `robo.di_phai(...)` nhận được cả phép tính có biến `n`.",
+        "Con đường dài bằng số khoảng nhân với khoảng cách y. Tính ngay trong ngoặc của `robo.mo_cua(...)`, mở xong đi 2 ô là tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        robo.di_xuong();\n        int y = robo.doc_bang();\n        robo.di_len();\n        robo.di_phai(n - 1);\n        robo.mo_cua((n - 1) * y);\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng trên: số cột đèn n. Bảng dưới: khoảng cách y mét.\n// Đứng lên bảng rồi mới đọc được nhé.\n\nrobo.di_phai();\n",
+      "moTa": "Con đường tới kho báu có một hàng cột đèn: cột đầu tiên dựng ngay ở ô bảng, cột cuối cùng đứng sát cửa, mỗi ô một cột. Bảng ở hàng trên cho biết có **n** cột, bảng ngay bên dưới cho biết hai cột liền nhau cách nhau **y** mét.\n\nCửa chỉ mở khi Robo nói đúng con đường dài bao nhiêu mét (nhớ bài toán trồng cây: n cột thì có mấy khoảng?). Đọc hai bảng bằng `let n = robo.doc_bang();`, rồi dùng chính `n` để đi: `robo.di_phai(...)` nhận cả phép tính.",
+      "goiY": [
+        "Hai đầu đường đều có cột nên số khoảng ít hơn số cột 1. Từ cột đầu tới cột cuối, Robo đi đúng bấy nhiêu ô.",
+        "Đọc xong bảng dưới thì quay lên hàng cột đèn. `robo.di_phai(...)` nhận được cả phép tính có biến `n`.",
+        "Con đường dài bằng số khoảng nhân với khoảng cách y. Tính ngay trong ngoặc của `robo.mo_cua(...)`, mở xong đi 2 ô là tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nrobo.di_xuong();\nlet y = robo.doc_bang();\nrobo.di_len();\nrobo.di_phai(n - 1);\nrobo.mo_cua((n - 1) * y);\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng trên: số cột đèn n. Bảng dưới: khoảng cách y mét.\n// Đứng lên bảng rồi mới đọc được nhé.\n\nrobo.di_phai();\n",
+      "moTa": "Con đường tới kho báu có một hàng cột đèn: cột đầu tiên dựng ngay ở ô bảng, cột cuối cùng đứng sát cửa, mỗi ô một cột. Bảng ở hàng trên cho biết có **n** cột, bảng ngay bên dưới cho biết hai cột liền nhau cách nhau **y** mét.\n\nCửa chỉ mở khi Robo nói đúng con đường dài bao nhiêu mét (nhớ bài toán trồng cây: n cột thì có mấy khoảng?). Đọc hai bảng bằng `int n = robo.doc_bang();`, rồi dùng chính `n` để đi: `robo.di_phai(...)` nhận cả phép tính.",
+      "goiY": [
+        "Hai đầu đường đều có cột nên số khoảng ít hơn số cột 1. Từ cột đầu tới cột cuối, Robo đi đúng bấy nhiêu ô.",
+        "Đọc xong bảng dưới thì quay lên hàng cột đèn. `robo.di_phai(...)` nhận được cả phép tính có biến `n`.",
+        "Con đường dài bằng số khoảng nhân với khoảng cách y. Tính ngay trong ngoặc của `robo.mo_cua(...)`, mở xong đi 2 ô là tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nrobo.di_xuong();\nint y = robo.doc_bang();\nrobo.di_len();\nrobo.di_phai(n - 1);\nrobo.mo_cua((n - 1) * y);\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng trên: số cột đèn n. Bảng dưới: khoảng cách y mét.\n\t// Đứng lên bảng rồi mới đọc được nhé.\n\n\trobo.di_phai()\n}\n",
+      "moTa": "Con đường tới kho báu có một hàng cột đèn: cột đầu tiên dựng ngay ở ô bảng, cột cuối cùng đứng sát cửa, mỗi ô một cột. Bảng ở hàng trên cho biết có **n** cột, bảng ngay bên dưới cho biết hai cột liền nhau cách nhau **y** mét.\n\nCửa chỉ mở khi Robo nói đúng con đường dài bao nhiêu mét (nhớ bài toán trồng cây: n cột thì có mấy khoảng?). Đọc hai bảng bằng `n := robo.doc_bang().So()`, rồi dùng chính `n` để đi: `robo.di_phai(...)` nhận cả phép tính.",
+      "goiY": [
+        "Hai đầu đường đều có cột nên số khoảng ít hơn số cột 1. Từ cột đầu tới cột cuối, Robo đi đúng bấy nhiêu ô.",
+        "Đọc xong bảng dưới thì quay lên hàng cột đèn. `robo.di_phai(...)` nhận được cả phép tính có biến `n`.",
+        "Con đường dài bằng số khoảng nhân với khoảng cách y. Tính ngay trong ngoặc của `robo.mo_cua(...)`, mở xong đi 2 ô là tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\trobo.di_xuong()\n\ty := robo.doc_bang().So()\n\trobo.di_len()\n\trobo.di_phai(n - 1)\n\trobo.mo_cua((n - 1) * y)\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

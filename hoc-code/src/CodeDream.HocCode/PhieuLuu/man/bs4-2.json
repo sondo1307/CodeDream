@@ -1,0 +1,277 @@
+{
+  "id": "bs4-2",
+  "thuTu": 2082,
+  "ten": "Bảng xếp hạng gọn",
+  "khaiNiem": "Nén số bằng set và map",
+  "moTa": "Thư viện số khổng lồ ghi điểm của các đội bằng những số rất to, khó nhớ. Trước mỗi cửa là bảng ghi một **dãy số**, ví dụ `[100, 5, 37, 5, 2000]`.\n\nMã cửa là **dãy đã nén**: thay mỗi số bằng **thứ hạng** của nó trong các giá trị khác nhau (số nhỏ nhất hạng 1, số bằng nhau cùng hạng). Ví dụ trên: các giá trị khác nhau xếp tăng là 5, 37, 100, 2000, nên mã là `[3, 1, 2, 1, 4]`.\n\nDọc đường có đá quý: nhặt hết rồi tới cờ!\n\n**Kiến thức:** như bài *Nén mảng*: cho các số vào **set** để bỏ trùng và có thứ tự tăng dần, rồi dùng **map** ghi thứ hạng của từng giá trị; đổi từng số của dãy theo map.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 10
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "#R.*.BD*BDC#",
+        "############"
+      ],
+      "bang": {
+        "1,5": [
+          100,
+          5,
+          37,
+          5,
+          2000
+        ],
+        "1,8": [
+          8,
+          -3,
+          8,
+          0,
+          -3,
+          15
+        ]
+      },
+      "maCua": {
+        "1,6": [
+          3,
+          1,
+          2,
+          1,
+          4
+        ],
+        "1,9": [
+          3,
+          1,
+          3,
+          2,
+          1,
+          4
+        ]
+      },
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "################",
+        "#R*BD.*.*BD.BDC#",
+        "################"
+      ],
+      "bang": {
+        "1,3": [
+          7,
+          7,
+          7
+        ],
+        "1,9": [
+          1000000000,
+          -1000000000,
+          0,
+          999,
+          0
+        ],
+        "1,12": [
+          42,
+          17,
+          99,
+          17,
+          42,
+          3,
+          64
+        ]
+      },
+      "maCua": {
+        "1,4": [
+          1,
+          1,
+          1
+        ],
+        "1,10": [
+          4,
+          1,
+          2,
+          3,
+          2
+        ],
+        "1,13": [
+          3,
+          2,
+          5,
+          2,
+          3,
+          1,
+          4
+        ]
+      },
+      "buocToiDa": 19
+    },
+    {
+      "o": [
+        "##########",
+        "#R.*BD*.C#",
+        "##########"
+      ],
+      "bang": {
+        "1,4": [
+          -5,
+          12,
+          -5,
+          30,
+          12,
+          -100,
+          7,
+          30
+        ]
+      },
+      "maCua": [
+        2,
+        4,
+        2,
+        5,
+        4,
+        1,
+        3,
+        5
+      ],
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "#############",
+        "#R*.BD*.BD*C#",
+        "#############"
+      ],
+      "bang": {
+        "1,4": [
+          9,
+          1,
+          5,
+          1,
+          9,
+          2
+        ],
+        "1,8": [
+          300,
+          200,
+          100,
+          200,
+          300,
+          400,
+          50
+        ]
+      },
+      "maCua": {
+        "1,5": [
+          4,
+          1,
+          3,
+          1,
+          4,
+          2
+        ],
+        "1,9": [
+          4,
+          3,
+          2,
+          3,
+          4,
+          5,
+          1
+        ]
+      },
+      "buocToiDa": 15
+    }
+  ],
+  "codeMau": "# Mỗi bảng trước cửa: một dãy số. Mã cửa: dãy thứ hạng (số nhỏ nhất hạng 1, bằng nhau cùng hạng).\n# Nhặt hết đá quý dọc đường rồi tới cờ.\nwhile not robo.den_dich():\n    robo.di_phai()\n",
+  "goiY": [
+    "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi phía phải là cửa thì đọc bảng và mở, còn lại thì đi.",
+    "Cho các số của dãy vào một set rồi sắp xếp tăng dần: được các giá trị khác nhau. Giá trị đứng đầu có hạng 1, giá trị thứ hai hạng 2...",
+    "Lưu thứ hạng vào một map (từ điển) `hang[giá trị] = thứ hạng`. Mã cửa là dãy mới: lần lượt lấy `hang` của từng số trong dãy cũ, giữ đúng thứ tự cũ."
+  ],
+  "loiGiaiMau": "while not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_tuong(\"phai\"):\n        a = robo.doc_bang()\n        hang = {}\n        for x in sorted(set(a)):\n            hang[x] = len(hang) + 1\n        robo.mo_cua([hang[x] for x in a])\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <set>\n#include <map>\nusing namespace std;\n\nint main() {\n    // Mỗi bảng trước cửa: một dãy số. Mã cửa: dãy thứ hạng (số nhỏ nhất hạng 1, bằng nhau cùng hạng).\n    // Nhặt hết đá quý dọc đường rồi tới cờ.\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi phía phải là cửa thì đọc bảng và mở, còn lại thì đi.",
+        "Cho các số của dãy vào một `set<int>`: set tự bỏ trùng và giữ các giá trị tăng dần. Giá trị đứng đầu có hạng 1, giá trị thứ hai hạng 2...",
+        "Lưu thứ hạng vào `map<int, int> hang`: `hang[giá trị] = thứ hạng`. Mã cửa là dãy mới (`vector<int>`): lần lượt lấy `hang` của từng số trong dãy cũ, giữ đúng thứ tự cũ."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <set>\n#include <map>\nusing namespace std;\n\nint main() {\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_tuong(\"phai\")) {\n            vector<int> a = robo.doc_bang();\n            set<int> s(a.begin(), a.end());\n            map<int, int> hang;\n            int h = 0;\n            for (int x : s) {\n                h++;\n                hang[x] = h;\n            }\n            vector<int> kq;\n            for (int x : a) {\n                kq.push_back(hang[x]);\n            }\n            robo.mo_cua(kq);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    // Mỗi bảng trước cửa: một dãy số. Mã cửa: dãy thứ hạng (số nhỏ nhất hạng 1, bằng nhau cùng hạng).\n    // Nhặt hết đá quý dọc đường rồi tới cờ.\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi phía phải là cửa thì đọc bảng và mở, còn lại thì đi.",
+        "C không có set: chép dãy sang mảng `b`, sắp xếp `b` tăng dần bằng `qsort`, rồi bỏ số trùng (chỉ giữ `b[i]` khác số đứng trước nó). Được các giá trị khác nhau: giá trị đứng đầu có hạng 1, giá trị thứ hai hạng 2... Cẩn thận: số tới 1000000000, hàm so sánh trừ hai số cho nhau sẽ tràn `int`, nên so sánh bằng `<`, `>`.",
+        "Mã cửa là dãy mới: với từng số của dãy cũ (giữ đúng thứ tự cũ), tìm vị trí `j` của nó trong `b`, hạng là `j + 1`. Mở cửa bằng `robo.mo_cua_day(hang, n);`."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint so_sanh(const void *x, const void *y) {\n    int a = *(const int *)x;\n    int b = *(const int *)y;\n    return (a > b) - (a < b);\n}\n\nint main(void) {\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_tuong(\"phai\")) {\n            int a[100], b[100];\n            int n = robo.doc_day(a);\n            memcpy(b, a, sizeof a);\n            qsort(b, n, sizeof b[0], so_sanh);\n            int m = 0;\n            for (int i = 0; i < n; i++) {\n                if (i == 0 || b[i] != b[i - 1]) {\n                    b[m++] = b[i];\n                }\n            }\n            int hang[100];\n            for (int i = 0; i < n; i++) {\n                int j = 0;\n                while (b[j] != a[i]) {\n                    j++;\n                }\n                hang[i] = j + 1;\n            }\n            robo.mo_cua_day(hang, n);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Mỗi bảng trước cửa: một dãy số. Mã cửa: dãy thứ hạng (số nhỏ nhất hạng 1, bằng nhau cùng hạng).\n        // Nhặt hết đá quý dọc đường rồi tới cờ.\n        while (!robo.den_dich()) {\n            robo.di_phai();\n        }\n    }\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi phía phải là cửa thì đọc bảng và mở, còn lại thì đi.",
+        "Cho các số của dãy vào một `TreeSet<Integer>`: set bỏ số trùng và tự xếp tăng dần, nên được các giá trị khác nhau theo thứ tự. Giá trị đứng đầu có hạng 1, giá trị thứ hai hạng 2...",
+        "Lưu thứ hạng vào một `Map<Integer, Integer> hang`: `hang.put(giá trị, thứ hạng)`. Mã cửa là mảng mới cùng độ dài: lần lượt lấy `hang.get(...)` của từng số trong dãy cũ, giữ đúng thứ tự cũ."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_tuong(\"phai\")) {\n                int[] a = robo.doc_bang();\n                TreeSet<Integer> tap = new TreeSet<>();\n                for (int x : a) {\n                    tap.add(x);\n                }\n                Map<Integer, Integer> hang = new HashMap<>();\n                for (int x : tap) {\n                    hang.put(x, hang.size() + 1);\n                }\n                int[] ma = new int[a.length];\n                for (int i = 0; i < a.length; i++) {\n                    ma[i] = hang.get(a[i]);\n                }\n                robo.mo_cua(ma);\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Mỗi bảng trước cửa: một dãy số. Mã cửa: dãy thứ hạng (số nhỏ nhất hạng 1, bằng nhau cùng hạng).\n// Nhặt hết đá quý dọc đường rồi tới cờ.\nwhile (!robo.den_dich()) {\n  robo.di_phai();\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi phía phải là cửa thì đọc bảng và mở, còn lại thì đi.",
+        "Cho các số của dãy vào một set (`new Set(a)`), đổi lại thành mảng rồi sắp xếp tăng dần bằng `sort((x, y) => x - y)`: được các giá trị khác nhau. Giá trị đứng đầu có hạng 1, giá trị thứ hai hạng 2...",
+        "Lưu thứ hạng vào một map (`new Map()`, ghi bằng `hang.set(giá trị, thứ hạng)`). Mã cửa là dãy mới: lần lượt lấy `hang.get(...)` của từng số trong dãy cũ, giữ đúng thứ tự cũ."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "while (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_tuong(\"phai\")) {\n    let a = robo.doc_bang();\n    let hang = new Map();\n    for (const x of [...new Set(a)].sort((x, y) => x - y)) {\n      hang.set(x, hang.size + 1);\n    }\n    robo.mo_cua(a.map((x) => hang.get(x)));\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Mỗi bảng trước cửa: một dãy số. Mã cửa: dãy thứ hạng (số nhỏ nhất hạng 1, bằng nhau cùng hạng).\n// Nhặt hết đá quý dọc đường rồi tới cờ.\nwhile (!robo.den_dich())\n{\n    robo.di_phai();\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi phía phải là cửa thì đọc bảng và mở, còn lại thì đi.",
+        "Cho các số của dãy vào một `SortedSet<int>`: được các giá trị khác nhau, xếp sẵn tăng dần. Giá trị đứng đầu có hạng 1, giá trị thứ hai hạng 2...",
+        "Lưu thứ hạng vào một `Dictionary<int, int>`: `hang[giá trị] = thứ hạng`. Mã cửa là dãy mới: lần lượt lấy `hang` của từng số trong dãy cũ, giữ đúng thứ tự cũ."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "var robo = new Robo();\n\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_tuong(\"phai\"))\n    {\n        int[] a = robo.doc_bang();\n        Dictionary<int, int> hang = new Dictionary<int, int>();\n        foreach (int x in new SortedSet<int>(a))\n        {\n            hang[x] = hang.Count + 1;\n        }\n        List<int> kq = new List<int>();\n        foreach (int x in a)\n        {\n            kq.Add(hang[x]);\n        }\n        robo.mo_cua(kq);\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Mỗi bảng trước cửa: một dãy số. Mã cửa: dãy thứ hạng (số nhỏ nhất hạng 1, bằng nhau cùng hạng).\n\t// Nhặt hết đá quý dọc đường rồi tới cờ.\n\tfor !robo.den_dich() {\n\t\trobo.di_phai()\n\t}\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi phía phải là cửa thì đọc bảng và mở, còn lại thì đi.",
+        "Chép dãy ra một bản (`slices.Clone`), sắp xếp tăng dần (`slices.Sort`) rồi bỏ số trùng đứng cạnh nhau (`slices.Compact`): được các giá trị khác nhau. Giá trị đứng đầu có hạng 1, giá trị thứ hai hạng 2...",
+        "Lưu thứ hạng vào một map `hang := map[int]int{}` với `hang[giá trị] = thứ hạng`. Mã cửa là dãy mới `[]int`: lần lượt lấy `hang` của từng số trong dãy cũ, giữ đúng thứ tự cũ."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc main() {\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_tuong(\"phai\") {\n\t\t\ta := robo.doc_bang().Day()\n\t\t\tb := slices.Clone(a)\n\t\t\tslices.Sort(b)\n\t\t\tb = slices.Compact(b)\n\t\t\thang := map[int]int{}\n\t\t\tfor i, x := range b {\n\t\t\t\thang[x] = i + 1\n\t\t\t}\n\t\t\tkq := make([]int, len(a))\n\t\t\tfor i, x := range a {\n\t\t\t\tkq[i] = hang[x]\n\t\t\t}\n\t\t\trobo.mo_cua(kq)\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

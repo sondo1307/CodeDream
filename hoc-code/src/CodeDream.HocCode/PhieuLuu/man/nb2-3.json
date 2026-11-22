@@ -1,0 +1,198 @@
+{
+  "id": "nb2-3",
+  "thuTu": 1043,
+  "ten": "Trạm taxi năm nhuận",
+  "khaiNiem": "Điều kiện ghép, tính tiền theo bậc",
+  "moTa": "Robo muốn bắt taxi về căn cứ, nhưng phải qua hai cửa.\n\n**Cửa 1:** bảng đầu ghi một **năm**. Mã cửa là số ngày của tháng Hai năm đó: **29** nếu là năm nhuận, **28** nếu không. Năm nhuận là năm chia hết cho 400, hoặc chia hết cho 4 mà không chia hết cho 100.\n\n**Cửa 2:** bảng thứ hai ghi số **km** Robo đi taxi. Mã cửa là **tiền taxi** (nghìn đồng):\n\n- km đầu tiên: 10 nghìn;\n- từ km thứ 2 tới km thứ 5: 8 nghìn mỗi km;\n- từ km thứ 6 trở đi: 6 nghìn mỗi km.\n\nVí dụ đi 7 km: 10 + 4 × 8 + 2 × 6 = 54. Giữa đường có một cái **bẫy**: dùng `robo.nhay(\"phai\")` để nhảy qua.\n\n**Kiến thức:** điều kiện ghép bằng **và** / **hoặc**, tính tiền theo bậc.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if"
+  ],
+  "sao": {
+    "gon": 15
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "#RBD.B.^.DC#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 2024,
+        "1,5": 7
+      },
+      "maCua": {
+        "1,3": 29,
+        "1,9": 54
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "############",
+        "#RBD.B.^.DC#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 1900,
+        "1,5": 3
+      },
+      "maCua": {
+        "1,3": 28,
+        "1,9": 26
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "############",
+        "#RBD.B.^.DC#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 2000,
+        "1,5": 1
+      },
+      "maCua": {
+        "1,3": 29,
+        "1,9": 10
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "############",
+        "#RBD.B.^.DC#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 2023,
+        "1,5": 12
+      },
+      "maCua": {
+        "1,3": 28,
+        "1,9": 84
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "############",
+        "#RBD.B.^.DC#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 2100,
+        "1,5": 5
+      },
+      "maCua": {
+        "1,3": 28,
+        "1,9": 42
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "############",
+        "#RBD.B.^.DC#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 2016,
+        "1,5": 6
+      },
+      "maCua": {
+        "1,3": 29,
+        "1,9": 48
+      },
+      "buocToiDa": 11
+    }
+  ],
+  "codeMau": "# Năm nhuận: chia hết cho 400, hoặc (chia hết cho 4 và không chia hết cho 100).\nrobo.di_phai()\nnam = robo.doc_bang()\n",
+  "goiY": [
+    "Cửa 1 ở ngay sau bảng năm. Đứng trên bảng là sát cửa rồi: chọn mã 29 hoặc 28 bằng if / else.",
+    "Tới bảng km thì đi tiếp 1 ô, nhảy qua bẫy là đứng sát cửa 2. Nhảy tốn 2 bước nhưng an toàn.",
+    "Tiền taxi chia ba trường hợp: đi 1 km; đi từ 2 tới 5 km (10 cộng 8 nhân với số km sau km đầu); từ 6 km trở lên (10 + 4 × 8 = 42, cộng 6 nhân số km từ km thứ 6)."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nnam = robo.doc_bang()\nif (nam % 4 == 0 and nam % 100 != 0) or nam % 400 == 0:\n    robo.mo_cua(29)\nelse:\n    robo.mo_cua(28)\nrobo.di_phai(3)\nkm = robo.doc_bang()\nrobo.di_phai()\nrobo.nhay(\"phai\")\nif km == 1:\n    robo.mo_cua(10)\nelif km <= 5:\n    robo.mo_cua(10 + (km - 1) * 8)\nelse:\n    robo.mo_cua(42 + (km - 5) * 6)\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Năm nhuận: chia hết cho 400, hoặc (chia hết cho 4 và không chia hết cho 100).\n    // Trong C++: \"và\" là &&, \"hoặc\" là ||.\n    robo.di_phai();\n    int nam = robo.doc_bang();\n    return 0;\n}\n",
+      "moTa": "Robo muốn bắt taxi về căn cứ, nhưng phải qua hai cửa.\n\n**Cửa 1:** bảng đầu ghi một **năm**. Mã cửa là số ngày của tháng Hai năm đó: **29** nếu là năm nhuận, **28** nếu không. Năm nhuận là năm chia hết cho 400, hoặc chia hết cho 4 mà không chia hết cho 100.\n\n**Cửa 2:** bảng thứ hai ghi số **km** Robo đi taxi. Mã cửa là **tiền taxi** (nghìn đồng):\n\n- km đầu tiên: 10 nghìn;\n- từ km thứ 2 tới km thứ 5: 8 nghìn mỗi km;\n- từ km thứ 6 trở đi: 6 nghìn mỗi km.\n\nVí dụ đi 7 km: 10 + 4 × 8 + 2 × 6 = 54. Giữa đường có một cái **bẫy**: dùng `robo.nhay(\"phai\");` để nhảy qua.\n\n**Kiến thức:** điều kiện ghép bằng **và** (`&&`) / **hoặc** (`||`), tính tiền theo bậc.",
+      "goiY": [
+        "Cửa 1 ở ngay sau bảng năm. Đứng trên bảng là sát cửa rồi: chọn mã 29 hoặc 28 bằng if / else.",
+        "Tới bảng km thì đi tiếp 1 ô, nhảy qua bẫy là đứng sát cửa 2. Nhảy tốn 2 bước nhưng an toàn.",
+        "Tiền taxi chia ba trường hợp: đi 1 km; đi từ 2 tới 5 km (10 cộng 8 nhân với số km sau km đầu); từ 6 km trở lên (10 + 4 × 8 = 42, cộng 6 nhân số km từ km thứ 6)."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int nam = robo.doc_bang();\n    if ((nam % 4 == 0 && nam % 100 != 0) || nam % 400 == 0) {\n        robo.mo_cua(29);\n    } else {\n        robo.mo_cua(28);\n    }\n    robo.di_phai(3);\n    int km = robo.doc_bang();\n    robo.di_phai();\n    robo.nhay(\"phai\");\n    if (km == 1) {\n        robo.mo_cua(10);\n    } else if (km <= 5) {\n        robo.mo_cua(10 + (km - 1) * 8);\n    } else {\n        robo.mo_cua(42 + (km - 5) * 6);\n    }\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Năm nhuận: chia hết cho 400, hoặc (chia hết cho 4 và không chia hết cho 100).\n    robo.di_phai();\n    int nam = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Cửa 1 ở ngay sau bảng năm. Đứng trên bảng là sát cửa rồi: chọn mã 29 hoặc 28 bằng if / else. Trong C, **và** viết là `&&`, **hoặc** viết là `||`.",
+        "Tới bảng km thì đi tiếp 1 ô, nhảy qua bẫy là đứng sát cửa 2. Nhảy tốn 2 bước nhưng an toàn.",
+        "Tiền taxi chia ba trường hợp: đi 1 km; đi từ 2 tới 5 km (10 cộng 8 nhân với số km sau km đầu); từ 6 km trở lên (10 + 4 × 8 = 42, cộng 6 nhân số km từ km thứ 6)."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int nam = robo.doc_bang();\n    if ((nam % 4 == 0 && nam % 100 != 0) || nam % 400 == 0) {\n        robo.mo_cua(29);\n    } else {\n        robo.mo_cua(28);\n    }\n    robo.di_phai(3);\n    int km = robo.doc_bang();\n    robo.di_phai();\n    robo.nhay(\"phai\");\n    if (km == 1) {\n        robo.mo_cua(10);\n    } else if (km <= 5) {\n        robo.mo_cua(10 + (km - 1) * 8);\n    } else {\n        robo.mo_cua(42 + (km - 5) * 6);\n    }\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Năm nhuận: chia hết cho 400, hoặc (chia hết cho 4 và không chia hết cho 100).\n        robo.di_phai();\n        int nam = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Cửa 1 ở ngay sau bảng năm. Đứng trên bảng là sát cửa rồi: chọn mã 29 hoặc 28 bằng if / else. Trong Java, **và** viết là `&&`, **hoặc** viết là `||`.",
+        "Tới bảng km thì đi tiếp 1 ô, `robo.nhay(\"phai\");` qua bẫy là đứng sát cửa 2. Nhảy tốn 2 bước nhưng an toàn.",
+        "Tiền taxi chia ba trường hợp: đi 1 km; đi từ 2 tới 5 km (10 cộng 8 nhân với số km sau km đầu); từ 6 km trở lên (10 + 4 × 8 = 42, cộng 6 nhân số km từ km thứ 6)."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int nam = robo.doc_bang();\n        if ((nam % 4 == 0 && nam % 100 != 0) || nam % 400 == 0) {\n            robo.mo_cua(29);\n        } else {\n            robo.mo_cua(28);\n        }\n        robo.di_phai(3);\n        int km = robo.doc_bang();\n        robo.di_phai();\n        robo.nhay(\"phai\");\n        if (km == 1) {\n            robo.mo_cua(10);\n        } else if (km <= 5) {\n            robo.mo_cua(10 + (km - 1) * 8);\n        } else {\n            robo.mo_cua(42 + (km - 5) * 6);\n        }\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Năm nhuận: chia hết cho 400, hoặc (chia hết cho 4 và không chia hết cho 100).\nrobo.di_phai();\nlet nam = robo.doc_bang();\n",
+      "goiY": [
+        "Cửa 1 ở ngay sau bảng năm. Đứng trên bảng là sát cửa rồi: chọn mã 29 hoặc 28 bằng if / else. Trong JavaScript, **và** viết là `&&`, **hoặc** viết là `||`.",
+        "Tới bảng km thì đi tiếp 1 ô, nhảy qua bẫy là đứng sát cửa 2. Nhảy tốn 2 bước nhưng an toàn.",
+        "Tiền taxi chia ba trường hợp: đi 1 km; đi từ 2 tới 5 km (10 cộng 8 nhân với số km sau km đầu); từ 6 km trở lên (10 + 4 × 8 = 42, cộng 6 nhân số km từ km thứ 6)."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "robo.di_phai();\nlet nam = robo.doc_bang();\nif ((nam % 4 == 0 && nam % 100 != 0) || nam % 400 == 0) {\n  robo.mo_cua(29);\n} else {\n  robo.mo_cua(28);\n}\nrobo.di_phai(3);\nlet km = robo.doc_bang();\nrobo.di_phai();\nrobo.nhay(\"phai\");\nif (km == 1) {\n  robo.mo_cua(10);\n} else if (km <= 5) {\n  robo.mo_cua(10 + (km - 1) * 8);\n} else {\n  robo.mo_cua(42 + (km - 5) * 6);\n}\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Năm nhuận: chia hết cho 400, hoặc (chia hết cho 4 và không chia hết cho 100).\nrobo.di_phai();\nint nam = robo.doc_bang();\n",
+      "goiY": [
+        "Cửa 1 ở ngay sau bảng năm. Đứng trên bảng là sát cửa rồi: chọn mã 29 hoặc 28 bằng if / else. Trong C#, **và** viết là `&&`, **hoặc** viết là `||`.",
+        "Tới bảng km thì đi tiếp 1 ô, nhảy qua bẫy là đứng sát cửa 2. Nhảy tốn 2 bước nhưng an toàn.",
+        "Tiền taxi chia ba trường hợp: đi 1 km; đi từ 2 tới 5 km (10 cộng 8 nhân với số km sau km đầu); từ 6 km trở lên (10 + 4 × 8 = 42, cộng 6 nhân số km từ km thứ 6)."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint nam = robo.doc_bang();\nif ((nam % 4 == 0 && nam % 100 != 0) || nam % 400 == 0)\n{\n    robo.mo_cua(29);\n}\nelse\n{\n    robo.mo_cua(28);\n}\nrobo.di_phai(3);\nint km = robo.doc_bang();\nrobo.di_phai();\nrobo.nhay(\"phai\");\nif (km == 1)\n{\n    robo.mo_cua(10);\n}\nelse if (km <= 5)\n{\n    robo.mo_cua(10 + (km - 1) * 8);\n}\nelse\n{\n    robo.mo_cua(42 + (km - 5) * 6);\n}\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Năm nhuận: chia hết cho 400, hoặc (chia hết cho 4 và không chia hết cho 100).\n\trobo.di_phai()\n\tnam := robo.doc_bang().So()\n\t_ = nam // Go báo lỗi nếu biến chưa dùng: dùng nam rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Cửa 1 ở ngay sau bảng năm. Đứng trên bảng là sát cửa rồi: chọn mã 29 hoặc 28 bằng `if ... { } else { }`. Trong Go, **và** viết là `&&`, **hoặc** viết là `||`.",
+        "Tới bảng km thì đi tiếp 1 ô, nhảy qua bẫy là đứng sát cửa 2. Nhảy tốn 2 bước nhưng an toàn.",
+        "Tiền taxi chia ba trường hợp: đi 1 km; đi từ 2 tới 5 km (10 cộng 8 nhân với số km sau km đầu); từ 6 km trở lên (10 + 4 × 8 = 42, cộng 6 nhân số km từ km thứ 6)."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tnam := robo.doc_bang().So()\n\tif (nam%4 == 0 && nam%100 != 0) || nam%400 == 0 {\n\t\trobo.mo_cua(29)\n\t} else {\n\t\trobo.mo_cua(28)\n\t}\n\trobo.di_phai(3)\n\tkm := robo.doc_bang().So()\n\trobo.di_phai()\n\trobo.nhay(\"phai\")\n\tif km == 1 {\n\t\trobo.mo_cua(10)\n\t} else if km <= 5 {\n\t\trobo.mo_cua(10 + (km-1)*8)\n\t} else {\n\t\trobo.mo_cua(42 + (km-5)*6)\n\t}\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

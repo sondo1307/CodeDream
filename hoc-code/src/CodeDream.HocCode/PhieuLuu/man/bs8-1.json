@@ -1,0 +1,228 @@
+{
+  "id": "bs8-1",
+  "thuTu": 2161,
+  "ten": "Tháp hộp Hà Nội",
+  "khaiNiem": "Đệ quy, phân tích số",
+  "moTa": "Kho hàng có **3 chỗ xếp hộp**, gọi là chỗ 1, 2, 3 (từ trái sang phải, cách nhau 1 ô). Một **tháp hộp** đang ở một chỗ: hộp số to ở dưới, hộp số nhỏ ở trên. Robo phải chuyển cả tháp sang chỗ khác.\n\nLuật kho:\n\n- Tay nâng mỗi lần chỉ cầm **1 hộp**: `robo.nhac_hop()` nhấc hộp trên cùng, `robo.dat_hop()` đặt lên chồng ở ô đang đứng.\n- **Không bao giờ được đặt hộp số to lên hộp số nhỏ hơn**, kẻo hộp nhỏ bẹp dí!\n\nBảng ghi **[a, b]**: chuyển tháp từ chỗ a sang chỗ b. Số hộp của tháp thì em đứng ở chỗ a rồi hỏi `robo.so_hop()`.\n\n**Kiến thức:** đây là bài **tháp Hà Nội** nổi tiếng. Muốn chuyển n hộp từ a sang b: chuyển n − 1 hộp trên sang chỗ còn lại, chuyển hộp to nhất sang b, rồi chuyển n − 1 hộp kia từ chỗ còn lại lên b. Chuyển n − 1 hộp lại là bài toán nhỏ hơn: dùng **đệ quy** (như bài *Đệ quy*, *Phân tích số*: chia bài to thành bài nhỏ).",
+  "mucTieu": {
+    "xepHop": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop",
+    "xem_hop",
+    "so_hop",
+    "dang_cam"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 21
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#RB......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          3
+        ]
+      },
+      "hop": {
+        "1,4": [
+          3,
+          2,
+          1
+        ]
+      },
+      "dichHop": {
+        "1,4": [],
+        "1,6": [],
+        "1,8": [
+          3,
+          2,
+          1
+        ]
+      },
+      "haNoi": true,
+      "buocToiDa": 53
+    },
+    {
+      "o": [
+        "##########",
+        "#RB......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          1
+        ]
+      },
+      "hop": {
+        "1,6": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "dichHop": {
+        "1,4": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "1,6": [],
+        "1,8": []
+      },
+      "haNoi": true,
+      "buocToiDa": 113
+    },
+    {
+      "o": [
+        "##########",
+        "#RB......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          3,
+          2
+        ]
+      },
+      "hop": {
+        "1,8": [
+          2,
+          1
+        ]
+      },
+      "dichHop": {
+        "1,4": [],
+        "1,6": [
+          2,
+          1
+        ],
+        "1,8": []
+      },
+      "haNoi": true,
+      "buocToiDa": 27
+    },
+    {
+      "o": [
+        "##########",
+        "#RB......#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          2
+        ]
+      },
+      "hop": {
+        "1,4": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "dichHop": {
+        "1,4": [],
+        "1,6": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "1,8": []
+      },
+      "haNoi": true,
+      "buocToiDa": 111
+    }
+  ],
+  "codeMau": "# Bảng: [a, b] = chuyển tháp từ chỗ a sang chỗ b. Chỗ 1, 2, 3 ở cột 4, 6, 8; bảng ở cột 2.\nrobo.di_phai()\na, b = robo.doc_bang()\n",
+  "goiY": [
+    "Viết một hàm đưa Robo tới cột x bất kỳ: nhớ Robo đang ở cột nào (một biến dùng chung), rồi đi sang phải hay sang trái cho đủ số ô. Chỗ k nằm ở cột 2 + 2k.",
+    "Hàm đệ quy chuyen(n, a, b, c): chuyển n hộp từ a sang b, dùng c làm chỗ tạm. n = 0 thì không làm gì. Chỗ tạm thì tính bằng 6 − a − b."
+  ],
+  "loiGiaiMau": "cot = 2\n\n\ndef den(x):\n    global cot\n    if x > cot:\n        robo.di_phai(x - cot)\n    elif x < cot:\n        robo.di_trai(cot - x)\n    cot = x\n\n\ndef chuyen(n, a, b, c):\n    if n == 0:\n        return\n    chuyen(n - 1, a, c, b)\n    den(2 + 2 * a)\n    robo.nhac_hop()\n    den(2 + 2 * b)\n    robo.dat_hop()\n    chuyen(n - 1, c, b, a)\n\n\nrobo.di_phai()\na, b = robo.doc_bang()\nden(2 + 2 * a)\nchuyen(robo.so_hop(), a, b, 6 - a - b)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Bảng: [a, b] = chuyển tháp từ chỗ a sang chỗ b. Chỗ 1, 2, 3 ở cột 4, 6, 8; bảng ở cột 2.\n    robo.di_phai();\n    vector<int> ab = robo.doc_bang();\n    int a = ab[0], b = ab[1];\n    return 0;\n}\n",
+      "goiY": [
+        "Viết một hàm đưa Robo tới cột x bất kỳ: nhớ Robo đang ở cột nào (một biến toàn cục, khai báo ngoài mọi hàm), rồi đi sang phải hay sang trái cho đủ số ô. Chỗ k nằm ở cột 2 + 2k.",
+        "Hàm đệ quy `void chuyen(int n, int a, int b, int c)`: chuyển n hộp từ a sang b, dùng c làm chỗ tạm. n = 0 thì `return;` luôn. Chỗ tạm thì tính bằng 6 − a − b."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint cot = 2;\n\nvoid den(int x) {\n    if (x > cot) {\n        robo.di_phai(x - cot);\n    } else if (x < cot) {\n        robo.di_trai(cot - x);\n    }\n    cot = x;\n}\n\nvoid chuyen(int n, int a, int b, int c) {\n    if (n == 0) {\n        return;\n    }\n    chuyen(n - 1, a, c, b);\n    den(2 + 2 * a);\n    robo.nhac_hop();\n    den(2 + 2 * b);\n    robo.dat_hop();\n    chuyen(n - 1, c, b, a);\n}\n\nint main() {\n    robo.di_phai();\n    vector<int> ab = robo.doc_bang();\n    int a = ab[0], b = ab[1];\n    den(2 + 2 * a);\n    chuyen(robo.so_hop(), a, b, 6 - a - b);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng: [a, b] = chuyển tháp từ chỗ a sang chỗ b. Chỗ 1, 2, 3 ở cột 4, 6, 8; bảng ở cột 2.\n    robo.di_phai();\n    int ab[2];\n    robo.doc_day(ab);\n    return 0;\n}\n",
+      "goiY": [
+        "Viết một hàm đưa Robo tới cột x bất kỳ: nhớ Robo đang ở cột nào (một biến khai báo ngoài hàm, dùng chung), rồi đi sang phải hay sang trái cho đủ số ô. Chỗ k nằm ở cột 2 + 2k.",
+        "Hàm đệ quy `void chuyen(int n, int a, int b, int c)`: chuyển n hộp từ a sang b, dùng c làm chỗ tạm. n = 0 thì không làm gì. Chỗ tạm thì tính bằng 6 − a − b."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "#include <stdio.h>\n\nint cot = 2;\n\nvoid den(int x) {\n    if (x > cot) {\n        robo.di_phai(x - cot);\n    } else if (x < cot) {\n        robo.di_trai(cot - x);\n    }\n    cot = x;\n}\n\nvoid chuyen(int n, int a, int b, int c) {\n    if (n == 0) {\n        return;\n    }\n    chuyen(n - 1, a, c, b);\n    den(2 + 2 * a);\n    robo.nhac_hop();\n    den(2 + 2 * b);\n    robo.dat_hop();\n    chuyen(n - 1, c, b, a);\n}\n\nint main(void) {\n    robo.di_phai();\n    int ab[2];\n    robo.doc_day(ab);\n    den(2 + 2 * ab[0]);\n    chuyen(robo.so_hop(), ab[0], ab[1], 6 - ab[0] - ab[1]);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng: [a, b] = chuyển tháp từ chỗ a sang chỗ b. Chỗ 1, 2, 3 ở cột 4, 6, 8; bảng ở cột 2.\n        robo.di_phai();\n        int[] ab = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Viết hàm `static void den(int x)` đưa Robo tới cột x bất kỳ: nhớ Robo đang ở cột nào (biến `static int cot` dùng chung), rồi đi sang phải hay sang trái cho đủ số ô. Chỗ k nằm ở cột 2 + 2k.",
+        "Hàm đệ quy `static void chuyen(int n, int a, int b, int c)`: chuyển n hộp từ a sang b, dùng c làm chỗ tạm. n = 0 thì `return;` luôn. Chỗ tạm thì tính bằng 6 − a − b."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static int cot = 2;\n\n    static void den(int x) {\n        if (x > cot) {\n            robo.di_phai(x - cot);\n        } else if (x < cot) {\n            robo.di_trai(cot - x);\n        }\n        cot = x;\n    }\n\n    static void chuyen(int n, int a, int b, int c) {\n        if (n == 0) {\n            return;\n        }\n        chuyen(n - 1, a, c, b);\n        den(2 + 2 * a);\n        robo.nhac_hop();\n        den(2 + 2 * b);\n        robo.dat_hop();\n        chuyen(n - 1, c, b, a);\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] ab = robo.doc_bang();\n        int a = ab[0];\n        int b = ab[1];\n        den(2 + 2 * a);\n        chuyen(robo.so_hop(), a, b, 6 - a - b);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng: [a, b] = chuyển tháp từ chỗ a sang chỗ b. Chỗ 1, 2, 3 ở cột 4, 6, 8; bảng ở cột 2.\nrobo.di_phai();\nlet [a, b] = robo.doc_bang();\n",
+      "goiY": [
+        "Viết một hàm đưa Robo tới cột x bất kỳ: nhớ Robo đang ở cột nào (một biến `let` khai báo ngoài hàm), rồi đi sang phải hay sang trái cho đủ số ô. Chỗ k nằm ở cột 2 + 2k.",
+        "Hàm đệ quy `chuyen(n, a, b, c)`: chuyển n hộp từ a sang b, dùng c làm chỗ tạm. n = 0 thì không làm gì. Chỗ tạm thì tính bằng 6 − a − b."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "let cot = 2;\n\nfunction den(x) {\n  if (x > cot) {\n    robo.di_phai(x - cot);\n  } else if (x < cot) {\n    robo.di_trai(cot - x);\n  }\n  cot = x;\n}\n\nfunction chuyen(n, a, b, c) {\n  if (n == 0) {\n    return;\n  }\n  chuyen(n - 1, a, c, b);\n  den(2 + 2 * a);\n  robo.nhac_hop();\n  den(2 + 2 * b);\n  robo.dat_hop();\n  chuyen(n - 1, c, b, a);\n}\n\nrobo.di_phai();\nlet [a, b] = robo.doc_bang();\nden(2 + 2 * a);\nchuyen(robo.so_hop(), a, b, 6 - a - b);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng: [a, b] = chuyển tháp từ chỗ a sang chỗ b. Chỗ 1, 2, 3 ở cột 4, 6, 8; bảng ở cột 2.\nrobo.di_phai();\n(int a, int b) = robo.doc_bang();\n",
+      "goiY": [
+        "Viết một hàm đưa Robo tới cột x bất kỳ: nhớ Robo đang ở cột nào (một biến dùng chung, khai báo trước hàm), rồi đi sang phải hay sang trái cho đủ số ô. Chỗ k nằm ở cột 2 + 2k.",
+        "Hàm đệ quy `void chuyen(int n, int a, int b, int c)`: chuyển n hộp từ a sang b, dùng c làm chỗ tạm. n = 0 thì không làm gì. Chỗ tạm thì tính bằng 6 − a − b."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "var robo = new Robo();\n\nint cot = 2;\n\nvoid den(int x)\n{\n    if (x > cot)\n    {\n        robo.di_phai(x - cot);\n    }\n    else if (x < cot)\n    {\n        robo.di_trai(cot - x);\n    }\n    cot = x;\n}\n\nvoid chuyen(int n, int a, int b, int c)\n{\n    if (n == 0)\n    {\n        return;\n    }\n    chuyen(n - 1, a, c, b);\n    den(2 + 2 * a);\n    robo.nhac_hop();\n    den(2 + 2 * b);\n    robo.dat_hop();\n    chuyen(n - 1, c, b, a);\n}\n\nrobo.di_phai();\n(int a, int b) = robo.doc_bang();\nden(2 + 2 * a);\nchuyen(robo.so_hop(), a, b, 6 - a - b);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng: [a, b] = chuyển tháp từ chỗ a sang chỗ b. Chỗ 1, 2, 3 ở cột 4, 6, 8; bảng ở cột 2.\n\trobo.di_phai()\n\tab := robo.doc_bang().Day()\n\ta, b := ab[0], ab[1]\n\t_, _ = a, b // Go báo lỗi nếu biến chưa dùng: dùng rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Viết một hàm đưa Robo tới cột x bất kỳ: nhớ Robo đang ở cột nào (một biến dùng chung, khai báo bên ngoài hàm: `var cot = 2`), rồi đi sang phải hay sang trái cho đủ số ô. Chỗ k nằm ở cột 2 + 2k.",
+        "Hàm đệ quy `func chuyen(n int, a int, b int, c int)`: chuyển n hộp từ a sang b, dùng c làm chỗ tạm. n = 0 thì không làm gì. Chỗ tạm thì tính bằng 6 − a − b."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "package main\n\nvar cot = 2\n\nfunc den(x int) {\n\tif x > cot {\n\t\trobo.di_phai(x - cot)\n\t} else if x < cot {\n\t\trobo.di_trai(cot - x)\n\t}\n\tcot = x\n}\n\nfunc chuyen(n int, a int, b int, c int) {\n\tif n == 0 {\n\t\treturn\n\t}\n\tchuyen(n-1, a, c, b)\n\tden(2 + 2*a)\n\trobo.nhac_hop()\n\tden(2 + 2*b)\n\trobo.dat_hop()\n\tchuyen(n-1, c, b, a)\n}\n\nfunc main() {\n\trobo.di_phai()\n\tab := robo.doc_bang().Day()\n\ta, b := ab[0], ab[1]\n\tden(2 + 2*a)\n\tchuyen(robo.so_hop(), a, b, 6-a-b)\n}\n"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "khung": "#include <iostream>\nusing namespace std;\n\nint main() {\n    {{CODE}}\n    return 0;\n}\n",
+  "lenh": {
+    "di_len": "robo.di_len();",
+    "di_xuong": "robo.di_xuong();",
+    "di_trai": "robo.di_trai();",
+    "di_phai": "robo.di_phai();",
+    "nhat": "robo.nhat();",
+    "nhay": "robo.nhay(\"phai\");",
+    "co_tuong": "robo.co_tuong(\"phai\")",
+    "co_bay": "robo.co_bay(\"phai\")",
+    "thay_da_quy": "robo.thay_da_quy()",
+    "den_dich": "robo.den_dich()",
+    "doc_bang": "int x = robo.doc_bang();",
+    "mo_cua": "robo.mo_cua(ma);"
+  },
+  "docBang": "`robo.doc_bang()` trả về giá trị trên bảng. Em cất vào biến **đúng kiểu** của bảng:\n\n- Số nguyên: `int n = robo.doc_bang();`\n- Chuỗi: `string s = robo.doc_bang();` (một chữ cái thì dùng được cả `char c = robo.doc_bang();`)\n- Danh sách số: `vector<int> a = robo.doc_bang();` rồi dùng `a[0]`, `a.size()`\n- Danh sách hai chiều: `vector<vector<int>> m = robo.doc_bang();` rồi dùng `m[i][j]`\n- Danh sách chuỗi: `vector<string> ds = robo.doc_bang();`\n\nMuốn tính ngay, ví dụ nhân với số khác, thì cất vào biến trước rồi mới tính: `int k = robo.doc_bang(); int dai = rong * k;`.\n\nMở cửa bằng số, chuỗi hay danh sách đều được: `robo.mo_cua(n * 2);`, `robo.mo_cua(\"YES\");`, `robo.mo_cua(s);`, `robo.mo_cua(a);` với `a` là `vector<int>`. Hai số `int` chia nhau bằng `/` thì C++ bỏ phần dư (7 / 2 là 3).",
+  "ghiChu": "Máy chủ tự thêm thư viện robo, em không cần `#include \"robo.h\"`: cứ dùng `robo.` trong `main` (hoặc trong hàm em tự viết). Mỗi lệnh kết thúc bằng dấu chấm phẩy `;`."
+}

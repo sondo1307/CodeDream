@@ -1,0 +1,229 @@
+{
+  "id": "bs5-3",
+  "thuTu": 2103,
+  "ten": "Đoạn đường may mắn",
+  "khaiNiem": "Đếm đoạn con tổng bằng K",
+  "moTa": "Con đường may mắn có nhiều cửa. Bảng đầu tiên, ngay bên phải Robo, ghi một **dãy số** (có cả số âm và số 0). Trước mỗi cửa có một bảng ghi số **K**. Mã cửa là **số đoạn con liên tiếp** của dãy có **tổng đúng bằng K**.\n\nVí dụ dãy [1, 2, -1, 2] và K = 3: các đoạn [1, 2], [2, -1, 2] và [1, 2, -1, 2]... khoan, đoạn cuối có tổng 4! Đếm cẩn thận thì có **2** đoạn: [1, 2] và [2, -1, 2].\n\nMẹo của dân chuyên: đoạn từ l tới r có tổng p[r] - p[l-1] (p là mảng cộng dồn). Tổng bằng K nghĩa là p[l-1] = p[r] - K. Đi một lượt qua dãy, nhớ **mỗi giá trị cộng dồn đã gặp bao nhiêu lần** là đếm được ngay!\n\n**Kiến thức:** mảng cộng dồn + đếm (như bài *Đoạn con có tổng bằng K*).",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 16
+  },
+  "banDo": [
+    {
+      "o": [
+        "#################",
+        "#RB..BD.^.BD.BDC#",
+        "#################"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          2,
+          -1,
+          2,
+          0,
+          3,
+          -3,
+          1,
+          2,
+          -2,
+          4,
+          1
+        ],
+        "1,5": 3,
+        "1,10": 0,
+        "1,13": 5
+      },
+      "maCua": {
+        "1,6": 13,
+        "1,11": 5,
+        "1,14": 9
+      },
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "#####################",
+        "#RB.^.BD.BD^.BD.^BDC#",
+        "#####################"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          -1,
+          3,
+          0,
+          1,
+          -2,
+          4,
+          2,
+          -3,
+          1,
+          0,
+          2,
+          -1,
+          3
+        ],
+        "1,6": 2,
+        "1,9": 4,
+        "1,13": -1,
+        "1,17": 0
+      },
+      "maCua": {
+        "1,7": 16,
+        "1,10": 14,
+        "1,14": 6,
+        "1,18": 5
+      },
+      "buocToiDa": 22
+    },
+    {
+      "o": [
+        "#############",
+        "#RB.^.BD.BDC#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": [
+          5,
+          -5,
+          5,
+          -5,
+          2,
+          3,
+          0,
+          -2,
+          7,
+          1
+        ],
+        "1,6": 5,
+        "1,9": 0
+      },
+      "maCua": {
+        "1,7": 13,
+        "1,10": 9
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "################",
+        "#RB...BD^.BD..C#",
+        "################"
+      ],
+      "bang": {
+        "1,2": [
+          0,
+          0,
+          1,
+          -1,
+          2,
+          0,
+          -2,
+          3,
+          1,
+          -1,
+          0
+        ],
+        "1,6": 1,
+        "1,10": 0
+      },
+      "maCua": {
+        "1,7": 12,
+        "1,11": 14
+      },
+      "buocToiDa": 15
+    }
+  ],
+  "codeMau": "# Bảng đầu tiên ở ngay bên phải Robo: một dãy số.\n# Trước mỗi cửa là số K: mã là số đoạn con liên tiếp có tổng bằng K.\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Khung giống màn *Hành lang truy vấn*: vòng lặp đi tới cờ, gặp bẫy thì nhảy, gặp cửa thì đọc K, tính mã, mở cửa.",
+    "Cách dễ: thử mọi đoạn [l, r] và cộng dồn tổng khi kéo dài r. Cách nhanh: đi qua dãy, cộng dồn s; mỗi bước cộng vào đáp án số lần giá trị s - K đã xuất hiện trước đó.",
+    "Dùng một bảng đếm (map) cho các giá trị cộng dồn, ban đầu đã có giá trị 0 xuất hiện 1 lần (đoạn bắt đầu từ đầu dãy). Mỗi bước: cộng số x vào s, thêm số lần của s - K vào đáp án, rồi tăng số lần của s."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        k = robo.doc_bang()\n        dem = {0: 1}\n        s = 0\n        kq = 0\n        for x in a:\n            s += x\n            kq += dem.get(s - k, 0)\n            dem[s] = dem.get(s, 0) + 1\n        robo.mo_cua(kq)\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <map>\nusing namespace std;\n\nint main() {\n    // Bảng đầu tiên ở ngay bên phải Robo: một dãy số.\n    // Trước mỗi cửa là số K: mã là số đoạn con liên tiếp có tổng bằng K.\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Khung giống màn *Hành lang truy vấn*: vòng lặp đi tới cờ, gặp bẫy thì nhảy, gặp cửa thì đọc K, tính mã, mở cửa.",
+        "Cách dễ: thử mọi đoạn [l, r] và cộng dồn tổng khi kéo dài r. Cách nhanh: đi qua dãy, cộng dồn s; mỗi bước cộng vào đáp án số lần giá trị s - K đã xuất hiện trước đó.",
+        "Dùng một bảng đếm `map<int, int>` cho các giá trị cộng dồn, ban đầu đã có giá trị 0 xuất hiện 1 lần (đoạn bắt đầu từ đầu dãy). Mỗi bước: cộng số x vào s, thêm số lần của s - K vào đáp án, rồi tăng số lần của s. Với `map`, hỏi một giá trị chưa có thì được 0."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <map>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            map<int, int> dem = {{0, 1}};\n            int s = 0, kq = 0;\n            for (int x : a) {\n                s += x;\n                kq += dem[s - k];\n                dem[s]++;\n            }\n            robo.mo_cua(kq);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu tiên ở ngay bên phải Robo: một dãy số.\n    // Trước mỗi cửa là số K: mã là số đoạn con liên tiếp có tổng bằng K.\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    return 0;\n}\n",
+      "goiY": [
+        "Khung giống màn *Hành lang truy vấn*: vòng lặp đi tới cờ, gặp bẫy thì nhảy, gặp cửa thì đọc K, tính mã, mở cửa.",
+        "Cách dễ: thử mọi đoạn [l, r] và cộng dồn tổng khi kéo dài r. Cách nhanh: đi qua dãy, cộng dồn s; mỗi bước cộng vào đáp án số lần giá trị s - K đã xuất hiện trước đó.",
+        "C không có map, nhưng tổng cộng dồn ở đây nhỏ (từ -100 tới 100): dùng mảng đếm `int dem[201] = {0};`, giá trị s đếm ở ô `dem[s + 100]` (cộng 100 vì s có thể âm). Ban đầu giá trị 0 đã xuất hiện 1 lần (đoạn bắt đầu từ đầu dãy). Mỗi bước: cộng số x vào s, thêm số lần của s - K vào đáp án, rồi tăng số lần của s."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            int dem[201] = {0};\n            dem[100] = 1;\n            int s = 0;\n            int kq = 0;\n            for (int i = 0; i < n; i++) {\n                s += a[i];\n                kq += dem[s - k + 100];\n                dem[s + 100]++;\n            }\n            robo.mo_cua(kq);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu tiên ở ngay bên phải Robo: một dãy số.\n        // Trước mỗi cửa là số K: mã là số đoạn con liên tiếp có tổng bằng K.\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Khung giống màn *Hành lang truy vấn*: vòng lặp đi tới cờ, gặp bẫy thì nhảy, gặp cửa thì đọc K, tính mã, mở cửa.",
+        "Cách dễ: thử mọi đoạn [l, r] và cộng dồn tổng khi kéo dài r. Cách nhanh: đi qua dãy, cộng dồn s; mỗi bước cộng vào đáp án số lần giá trị s - K đã xuất hiện trước đó.",
+        "Dùng một bảng đếm `Map<Integer, Integer> dem = new HashMap<>();` cho các giá trị cộng dồn, ban đầu đã có giá trị 0 xuất hiện 1 lần (`dem.put(0, 1);`: đoạn bắt đầu từ đầu dãy). Mỗi bước: cộng số x vào s, thêm số lần của s - K vào đáp án (`dem.getOrDefault(s - k, 0)`), rồi tăng số lần của s."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int k = robo.doc_bang();\n                Map<Integer, Integer> dem = new HashMap<>();\n                dem.put(0, 1);\n                int s = 0;\n                int kq = 0;\n                for (int x : a) {\n                    s += x;\n                    kq += dem.getOrDefault(s - k, 0);\n                    dem.put(s, dem.getOrDefault(s, 0) + 1);\n                }\n                robo.mo_cua(kq);\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu tiên ở ngay bên phải Robo: một dãy số.\n// Trước mỗi cửa là số K: mã là số đoạn con liên tiếp có tổng bằng K.\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "goiY": [
+        "Khung giống màn *Hành lang truy vấn*: vòng lặp đi tới cờ, gặp bẫy thì nhảy, gặp cửa thì đọc K, tính mã, mở cửa.",
+        "Cách dễ: thử mọi đoạn [l, r] và cộng dồn tổng khi kéo dài r. Cách nhanh: đi qua dãy, cộng dồn s; mỗi bước cộng vào đáp án số lần giá trị s - K đã xuất hiện trước đó.",
+        "Dùng một bảng đếm `new Map()` cho các giá trị cộng dồn, ban đầu đã có giá trị 0 xuất hiện 1 lần (đoạn bắt đầu từ đầu dãy). Giá trị chưa gặp thì `get` trả về `undefined`: viết `dem.get(...) || 0`. Mỗi bước: cộng số x vào s, thêm số lần của s - K vào đáp án, rồi tăng số lần của s."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let k = robo.doc_bang();\n    let dem = new Map([[0, 1]]);\n    let s = 0;\n    let kq = 0;\n    for (const x of a) {\n      s += x;\n      kq += dem.get(s - k) || 0;\n      dem.set(s, (dem.get(s) || 0) + 1);\n    }\n    robo.mo_cua(kq);\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu tiên ở ngay bên phải Robo: một dãy số.\n// Trước mỗi cửa là số K: mã là số đoạn con liên tiếp có tổng bằng K.\nrobo.di_phai();\nint[] a = robo.doc_bang();\n",
+      "goiY": [
+        "Khung giống màn *Hành lang truy vấn*: vòng lặp đi tới cờ, gặp bẫy thì nhảy, gặp cửa thì đọc K, tính mã, mở cửa.",
+        "Cách dễ: thử mọi đoạn [l, r] và cộng dồn tổng khi kéo dài r. Cách nhanh: đi qua dãy, cộng dồn s; mỗi bước cộng vào đáp án số lần giá trị s - K đã xuất hiện trước đó.",
+        "Dùng một `Dictionary<int, int>` đếm các giá trị cộng dồn, ban đầu đã có giá trị 0 xuất hiện 1 lần (đoạn bắt đầu từ đầu dãy). `dem.GetValueOrDefault(x)` cho 0 khi x chưa có. Mỗi bước: cộng số x vào s, thêm số lần của s - K vào đáp án, rồi tăng số lần của s."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[] a = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int k = robo.doc_bang();\n        Dictionary<int, int> dem = new Dictionary<int, int> { [0] = 1 };\n        int s = 0;\n        int kq = 0;\n        foreach (int x in a)\n        {\n            s += x;\n            kq += dem.GetValueOrDefault(s - k);\n            dem[s] = dem.GetValueOrDefault(s) + 1;\n        }\n        robo.mo_cua(kq);\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu tiên ở ngay bên phải Robo: một dãy số.\n\t// Trước mỗi cửa là số K: mã là số đoạn con liên tiếp có tổng bằng K.\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Khung giống màn *Hành lang truy vấn*: vòng lặp đi tới cờ, gặp bẫy thì nhảy, gặp cửa thì đọc K, tính mã, mở cửa.",
+        "Cách dễ: thử mọi đoạn [l, r] và cộng dồn tổng khi kéo dài r. Cách nhanh: đi qua dãy, cộng dồn s; mỗi bước cộng vào đáp án số lần giá trị s - K đã xuất hiện trước đó.",
+        "Dùng một map đếm các giá trị cộng dồn, ban đầu đã có giá trị 0 xuất hiện 1 lần: `dem := map[int]int{0: 1}` (đoạn bắt đầu từ đầu dãy). Mỗi bước: cộng số x vào s, thêm `dem[s-k]` vào đáp án (khoá chưa có thì map trả 0), rồi `dem[s]++`."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tk := robo.doc_bang().So()\n\t\t\tdem := map[int]int{0: 1}\n\t\t\ts := 0\n\t\t\tkq := 0\n\t\t\tfor _, x := range a {\n\t\t\t\ts += x\n\t\t\t\tkq += dem[s-k]\n\t\t\t\tdem[s]++\n\t\t\t}\n\t\t\trobo.mo_cua(kq)\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

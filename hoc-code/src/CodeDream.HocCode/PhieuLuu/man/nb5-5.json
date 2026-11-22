@@ -1,0 +1,234 @@
+{
+  "id": "nb5-5",
+  "thuTu": 1105,
+  "ten": "Thư viện từ khoá",
+  "khaiNiem": "Cặp nghịch thế, tìm theo mã số",
+  "moTa": "Robo lạc vào thư viện của Green, nơi các từ khoá lập trình được dán lên những mảnh giấy có mã số. Hai bảng đầu tiên:\n\n- Bảng 1 là **dãy từ khoá** (dãy chữ), ví dụ `[\"if\", \"for\", \"while\"]`.\n- Bảng 2 là **dãy mã số** cùng độ dài: từ khoá thứ i có mã số thứ i, ví dụ `[12, 7, 30]`.\n\nCửa đầu tiên: mã là **số cặp nghịch thế** của dãy mã số: số cặp vị trí i < j mà số ở i lớn hơn số ở j (như bài *Đếm cặp nghịch thế*).\n\nCác cửa sau: bảng ngay trước cửa ghi một mã số; mã cửa là **từ khoá** có mã số đó (như bài *Tìm chuỗi*), ví dụ `robo.mo_cua(\"while\")`. Trên đường có bẫy, nhảy qua nhé!\n\nKiến thức: hai vòng lặp lồng nhau để xét mọi cặp; tìm vị trí của một số trong mảng.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 23
+  },
+  "banDo": [
+    {
+      "o": [
+        "#####################",
+        "#RBB.^.D..BD.^..BD.C#",
+        "#####################"
+      ],
+      "bang": {
+        "1,2": [
+          "if",
+          "for",
+          "while",
+          "int",
+          "cout"
+        ],
+        "1,3": [
+          12,
+          7,
+          30,
+          3,
+          18
+        ],
+        "1,10": 30,
+        "1,16": 3
+      },
+      "maCua": {
+        "1,7": 5,
+        "1,11": "while",
+        "1,17": "int"
+      },
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "###########################",
+        "#RBB..^.D.^.BD..BD.^.BD..C#",
+        "###########################"
+      ],
+      "bang": {
+        "1,2": [
+          "main",
+          "return",
+          "else",
+          "break",
+          "string",
+          "vector"
+        ],
+        "1,3": [
+          44,
+          9,
+          27,
+          61,
+          2,
+          15
+        ],
+        "1,12": 2,
+        "1,16": 61,
+        "1,21": 9
+      },
+      "maCua": {
+        "1,8": 9,
+        "1,13": "string",
+        "1,17": "break",
+        "1,22": "return"
+      },
+      "buocToiDa": 28
+    },
+    {
+      "o": [
+        "##################",
+        "#RBB.D.^..^..BD.C#",
+        "##################"
+      ],
+      "bang": {
+        "1,2": [
+          "switch",
+          "case",
+          "do"
+        ],
+        "1,3": [
+          5,
+          1,
+          3
+        ],
+        "1,13": 1
+      },
+      "maCua": {
+        "1,5": 2,
+        "1,14": "case"
+      },
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "##########################",
+        "#RBB^.^.D.BD^.BD.BD.^.BDC#",
+        "##########################"
+      ],
+      "bang": {
+        "1,2": [
+          "bool",
+          "char",
+          "true",
+          "false",
+          "void",
+          "long",
+          "auto"
+        ],
+        "1,3": [
+          8,
+          20,
+          3,
+          14,
+          11,
+          0,
+          25
+        ],
+        "1,10": 11,
+        "1,14": 0,
+        "1,17": 8,
+        "1,22": 25
+      },
+      "maCua": {
+        "1,8": 10,
+        "1,11": "void",
+        "1,15": "long",
+        "1,18": "bool",
+        "1,23": "auto"
+      },
+      "buocToiDa": 28
+    }
+  ],
+  "codeMau": "# Bảng 1: dãy từ khoá. Bảng 2: dãy mã số.\nrobo.di_phai()\ntu = robo.doc_bang()\n",
+  "goiY": [
+    "Cặp nghịch thế: với mỗi i, xét mọi j lớn hơn i; số ở i lớn hơn số ở j thì đếm thêm 1.",
+    "Đi sang phải tới cờ: phía phải có bẫy thì nhảy, bị chắn thì là cửa, còn lại đi 1 ô. Đếm số cửa đã mở để biết cửa nào là cửa đầu tiên.",
+    "Cửa sau: đọc mã số dưới chân, duyệt dãy mã số tìm vị trí k có số đó, rồi mở cửa bằng từ khoá ở vị trí k của dãy từ khoá."
+  ],
+  "loiGiaiMau": "robo.di_phai()\ntu = robo.doc_bang()\nrobo.di_phai()\nma = robo.doc_bang()\nn = len(ma)\nnghich = 0\nfor i in range(n):\n    for j in range(i + 1, n):\n        if ma[i] > ma[j]:\n            nghich = nghich + 1\nso_cua = 0\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        if so_cua == 0:\n            robo.mo_cua(nghich)\n        else:\n            x = robo.doc_bang()\n            for k in range(n):\n                if ma[k] == x:\n                    robo.mo_cua(tu[k])\n        so_cua = so_cua + 1\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Bảng 1: dãy từ khoá. Bảng 2: dãy mã số.\n    robo.di_phai();\n    vector<string> tu = robo.doc_bang();\n    return 0;\n}\n",
+      "moTa": "Robo lạc vào thư viện của Green, nơi các từ khoá lập trình được dán lên những mảnh giấy có mã số. Hai bảng đầu tiên:\n\n- Bảng 1 là **dãy từ khoá** (dãy chữ `vector<string>`), ví dụ `{\"if\", \"for\", \"while\"}`.\n- Bảng 2 là **dãy mã số** (`vector<int>`) cùng độ dài: từ khoá thứ i có mã số thứ i, ví dụ `{12, 7, 30}`.\n\nCửa đầu tiên: mã là **số cặp nghịch thế** của dãy mã số: số cặp vị trí i < j mà số ở i lớn hơn số ở j (như bài *Đếm cặp nghịch thế*).\n\nCác cửa sau: bảng ngay trước cửa ghi một mã số; mã cửa là **từ khoá** có mã số đó (như bài *Tìm chuỗi*), ví dụ `robo.mo_cua(\"while\");`. Trên đường có bẫy, nhảy qua nhé!\n\nKiến thức: hai vòng lặp lồng nhau để xét mọi cặp; tìm vị trí của một số trong mảng.",
+      "goiY": [
+        "Cặp nghịch thế: với mỗi i, xét mọi j lớn hơn i; số ở i lớn hơn số ở j thì đếm thêm 1.",
+        "Đi sang phải tới cờ: phía phải có bẫy thì nhảy, bị chắn thì là cửa, còn lại đi 1 ô. Đếm số cửa đã mở để biết cửa nào là cửa đầu tiên.",
+        "Cửa sau: đọc mã số dưới chân, duyệt dãy mã số tìm vị trí k có số đó, rồi mở cửa bằng từ khoá ở vị trí k của dãy từ khoá."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<string> tu = robo.doc_bang();\n    robo.di_phai();\n    vector<int> ma = robo.doc_bang();\n    int n = ma.size();\n    int nghich = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            if (ma[i] > ma[j]) {\n                nghich = nghich + 1;\n            }\n        }\n    }\n    int so_cua = 0;\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            if (so_cua == 0) {\n                robo.mo_cua(nghich);\n            } else {\n                int x = robo.doc_bang();\n                for (int k = 0; k < n; k++) {\n                    if (ma[k] == x) {\n                        robo.mo_cua(tu[k]);\n                    }\n                }\n            }\n            so_cua = so_cua + 1;\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: dãy từ khoá. Bảng 2: dãy mã số.\n    robo.di_phai();\n    char *tu[100];\n    robo.doc_day_chu(tu);\n    return 0;\n}\n",
+      "goiY": [
+        "Cặp nghịch thế: với mỗi i, xét mọi j lớn hơn i; `ma[i] > ma[j]` thì đếm thêm 1.",
+        "Đi sang phải tới cờ: phía phải có bẫy thì nhảy, bị chắn thì là cửa, còn lại đi 1 ô. Đếm số cửa đã mở để biết cửa nào là cửa đầu tiên.",
+        "Cửa sau: đọc mã số dưới chân (`robo.doc_bang()`), duyệt dãy mã số tìm vị trí k có số đó, rồi mở cửa bằng từ khoá ở vị trí k của dãy từ khoá: `robo.mo_cua(tu[k]);`."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    char *tu[100];\n    robo.doc_day_chu(tu);\n    robo.di_phai();\n    int ma[100];\n    int n = robo.doc_day(ma);\n    int nghich = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            if (ma[i] > ma[j]) {\n                nghich++;\n            }\n        }\n    }\n    int so_cua = 0;\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            if (so_cua == 0) {\n                robo.mo_cua(nghich);\n            } else {\n                int x = robo.doc_bang();\n                for (int k = 0; k < n; k++) {\n                    if (ma[k] == x) {\n                        robo.mo_cua(tu[k]);\n                    }\n                }\n            }\n            so_cua++;\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: dãy từ khoá. Bảng 2: dãy mã số.\n        robo.di_phai();\n        String[] tu = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Bảng 1 đọc vào `String[] tu`, bảng 2 vào `int[] ma`. Cặp nghịch thế: với mỗi i, xét mọi j lớn hơn i; `ma[i] > ma[j]` thì đếm thêm 1.",
+        "Đi sang phải tới cờ: phía phải có bẫy thì nhảy, bị chắn thì là cửa, còn lại đi 1 ô. Đếm số cửa đã mở để biết cửa nào là cửa đầu tiên.",
+        "Cửa sau: đọc mã số dưới chân, duyệt dãy mã số tìm vị trí k có số đó, rồi mở cửa bằng từ khoá `tu[k]`."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        String[] tu = robo.doc_bang();\n        robo.di_phai();\n        int[] ma = robo.doc_bang();\n        int n = ma.length;\n        int nghich = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                if (ma[i] > ma[j]) {\n                    nghich = nghich + 1;\n                }\n            }\n        }\n        int so_cua = 0;\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                if (so_cua == 0) {\n                    robo.mo_cua(nghich);\n                } else {\n                    int x = robo.doc_bang();\n                    for (int k = 0; k < n; k++) {\n                        if (ma[k] == x) {\n                            robo.mo_cua(tu[k]);\n                        }\n                    }\n                }\n                so_cua = so_cua + 1;\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: dãy từ khoá. Bảng 2: dãy mã số.\nrobo.di_phai();\nlet tu = robo.doc_bang();\n",
+      "goiY": [
+        "Cặp nghịch thế: với mỗi i, xét mọi j lớn hơn i (`for (let j = i + 1; j < n; j++)`); số ở i lớn hơn số ở j thì đếm thêm 1.",
+        "Đi sang phải tới cờ: phía phải có bẫy thì nhảy, bị chắn thì là cửa, còn lại đi 1 ô. Đếm số cửa đã mở để biết cửa nào là cửa đầu tiên.",
+        "Cửa sau: đọc mã số dưới chân, duyệt dãy mã số tìm vị trí k có số đó, rồi mở cửa bằng từ khoá ở vị trí k của dãy từ khoá."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "robo.di_phai();\nlet tu = robo.doc_bang();\nrobo.di_phai();\nlet ma = robo.doc_bang();\nlet n = ma.length;\nlet nghich = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = i + 1; j < n; j++) {\n    if (ma[i] > ma[j]) {\n      nghich = nghich + 1;\n    }\n  }\n}\nlet so_cua = 0;\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    if (so_cua == 0) {\n      robo.mo_cua(nghich);\n    } else {\n      let x = robo.doc_bang();\n      for (let k = 0; k < n; k++) {\n        if (ma[k] == x) {\n          robo.mo_cua(tu[k]);\n        }\n      }\n    }\n    so_cua = so_cua + 1;\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: dãy từ khoá. Bảng 2: dãy mã số.\nrobo.di_phai();\nstring[] tu = robo.doc_bang();\n",
+      "goiY": [
+        "Dãy từ khoá đọc vào `string[]`, dãy mã số đọc vào `int[]`. Cặp nghịch thế: với mỗi i, xét mọi j lớn hơn i; số ở i lớn hơn số ở j thì đếm thêm 1.",
+        "Đi sang phải tới cờ: phía phải có bẫy thì nhảy, bị chắn thì là cửa, còn lại đi 1 ô. Đếm số cửa đã mở để biết cửa nào là cửa đầu tiên.",
+        "Cửa sau: đọc mã số dưới chân, duyệt dãy mã số tìm vị trí k có số đó, rồi mở cửa bằng từ khoá ở vị trí k của dãy từ khoá."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nstring[] tu = robo.doc_bang();\nrobo.di_phai();\nint[] ma = robo.doc_bang();\nint n = ma.Length;\nint nghich = 0;\nfor (int i = 0; i < n; i++)\n{\n    for (int j = i + 1; j < n; j++)\n    {\n        if (ma[i] > ma[j])\n        {\n            nghich++;\n        }\n    }\n}\nint so_cua = 0;\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        if (so_cua == 0)\n        {\n            robo.mo_cua(nghich);\n        }\n        else\n        {\n            int x = robo.doc_bang();\n            for (int k = 0; k < n; k++)\n            {\n                if (ma[k] == x)\n                {\n                    robo.mo_cua(tu[k]);\n                }\n            }\n        }\n        so_cua++;\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: dãy từ khoá. Bảng 2: dãy mã số.\n\trobo.di_phai()\n\ttu := robo.doc_bang().DayChu()\n\t_ = tu // Go báo lỗi nếu biến chưa dùng: dùng tu rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Dãy từ khoá đọc bằng `.DayChu()` (kiểu `[]string`), dãy mã số bằng `.Day()`. Cặp nghịch thế: với mỗi i, xét mọi j lớn hơn i; số ở i lớn hơn số ở j thì đếm thêm 1.",
+        "Đi sang phải tới cờ: phía phải có bẫy thì nhảy, bị chắn thì là cửa, còn lại đi 1 ô. Đếm số cửa đã mở để biết cửa nào là cửa đầu tiên.",
+        "Cửa sau: đọc mã số dưới chân, duyệt dãy mã số tìm vị trí k có số đó, rồi mở cửa bằng từ khoá ở vị trí k của dãy từ khoá."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ttu := robo.doc_bang().DayChu()\n\trobo.di_phai()\n\tma := robo.doc_bang().Day()\n\tn := len(ma)\n\tnghich := 0\n\tfor i := 0; i < n; i++ {\n\t\tfor j := i + 1; j < n; j++ {\n\t\t\tif ma[i] > ma[j] {\n\t\t\t\tnghich++\n\t\t\t}\n\t\t}\n\t}\n\tsoCua := 0\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tif soCua == 0 {\n\t\t\t\trobo.mo_cua(nghich)\n\t\t\t} else {\n\t\t\t\tx := robo.doc_bang().So()\n\t\t\t\tfor k := 0; k < n; k++ {\n\t\t\t\t\tif ma[k] == x {\n\t\t\t\t\t\trobo.mo_cua(tu[k])\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tsoCua++\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "id": "b6-2",
+  "thuTu": 33,
+  "ten": "Bản đồ viết ngược",
+  "khaiNiem": "Đảo ngược danh sách",
+  "moTa": "Cướp biển Mắt Lé ghi đường tới kho báu nhưng ghi **ngược**: chặng cuối viết đầu tiên! Bảng là danh sách số ô của từng chặng, theo đúng thứ tự thật thì chặng đầu đi sang phải, chặng sau đi xuống, cứ thế đổi lượt.\n\nĐảo ngược danh sách (`a[::-1]`) rồi duyệt từng chặng để tới cờ. Hang đầy bẫy và ngã rẽ: đếm sai một ô là lạc đường hoặc rơi bẫy, nên phải đi đúng số ô ghi trên bảng!",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 6
+  },
+  "banDo": [
+    {
+      "o": [
+        "################",
+        "#RB...^.^.....^#",
+        "#.........^....#",
+        "#.^.......^....#",
+        "#......^^....^.#",
+        "#........C...^.#",
+        "#......^^^.....#",
+        "#^^.^........^.#",
+        "################"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          4,
+          2,
+          3
+        ]
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "################",
+        "#RB...^........#",
+        "#..............#",
+        "#...^^.........#",
+        "#..............#",
+        "#^..^.......C^.#",
+        "#......^.....^^#",
+        "#..^.....^..^.^#",
+        "################"
+      ],
+      "bang": {
+        "1,2": [
+          5,
+          3,
+          3,
+          1,
+          2
+        ]
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "################",
+        "#RB............#",
+        "#...^.....^....#",
+        "#........^^....#",
+        "#..........^...#",
+        "#^^^......C^..^#",
+        "#.......^......#",
+        "#..^....^......#",
+        "################"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          4,
+          6
+        ]
+      },
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "################",
+        "#RB.^^......^..#",
+        "#^^..^...^....^#",
+        "#............^.#",
+        "#..^....^^.....#",
+        "#..............#",
+        "#....^.........#",
+        "#^.....C.......#",
+        "################"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      "buocToiDa": 12
+    }
+  ],
+  "codeMau": "# Bảng ghi số ô của các chặng, nhưng từ chặng CUỐI về chặng ĐẦU.\n# Chặng đầu tiên (theo đúng thứ tự) đi sang phải, rồi xuống, rồi phải...\nrobo.di_phai()\n",
+  "goiY": [
+    "Đọc bảng rồi `print(a)`: số đầu tiên trong danh sách là chặng cuối cùng. Đảo lại bằng `a[::-1]` hoặc `a.reverse()`.",
+    "Duyệt `for i in range(len(a)):`. Chặng thứ `i` chẵn (0, 2, 4…) đi sang phải `a[i]` ô, chặng lẻ đi xuống."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()[::-1]\nfor i in range(len(a)):\n    if i % 2 == 0:\n        robo.di_phai(a[i])\n    else:\n        robo.di_xuong(a[i])\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng ghi số ô của các chặng, nhưng từ chặng CUỐI về chặng ĐẦU.\n    // Chặng đầu tiên (theo đúng thứ tự) đi sang phải, rồi xuống, rồi phải...\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Cướp biển Mắt Lé ghi đường tới kho báu nhưng ghi **ngược**: chặng cuối viết đầu tiên! Bảng là danh sách số ô của từng chặng, theo đúng thứ tự thật thì chặng đầu đi sang phải, chặng sau đi xuống, cứ thế đổi lượt.\n\nĐảo ngược danh sách (`reverse(a.begin(), a.end());`) rồi duyệt từng chặng để tới cờ. Hang đầy bẫy và ngã rẽ: đếm sai một ô là lạc đường hoặc rơi bẫy, nên phải đi đúng số ô ghi trên bảng!",
+      "goiY": [
+        "Đọc bảng vào `vector<int> a` rồi in thử: số đầu tiên trong danh sách là chặng cuối cùng. Đảo lại bằng `reverse(a.begin(), a.end());` (cần `#include <algorithm>`).",
+        "Duyệt `for (int i = 0; i < a.size(); i++)`. Chặng thứ `i` chẵn (0, 2, 4…) đi sang phải `a[i]` ô, chặng lẻ đi xuống."
+      ],
+      "gon": 7,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    reverse(a.begin(), a.end());\n    for (int i = 0; i < a.size(); i++) {\n        if (i % 2 == 0) {\n            robo.di_phai(a[i]);\n        } else {\n            robo.di_xuong(a[i]);\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng ghi số ô của các chặng, nhưng từ chặng CUỐI về chặng ĐẦU.\n    // Chặng đầu tiên (theo đúng thứ tự) đi sang phải, rồi xuống, rồi phải...\n    robo.di_phai();\n    return 0;\n}\n",
+      "moTa": "Cướp biển Mắt Lé ghi đường tới kho báu nhưng ghi **ngược**: chặng cuối viết đầu tiên! Bảng là danh sách số ô của từng chặng, theo đúng thứ tự thật thì chặng đầu đi sang phải, chặng sau đi xuống, cứ thế đổi lượt.\n\nĐọc danh sách vào mảng (`int n = robo.doc_day(a);`) rồi duyệt từ phần tử cuối về phần tử đầu để tới cờ. Hang đầy bẫy và ngã rẽ: đếm sai một ô là lạc đường hoặc rơi bẫy, nên phải đi đúng số ô ghi trên bảng!",
+      "goiY": [
+        "Đọc bảng bằng `int n = robo.doc_day(a);` rồi in thử: số đầu tiên trong danh sách là chặng cuối cùng. Chặng thật thứ `i` (đếm từ 0) là `a[n - 1 - i]`.",
+        "Duyệt `for (int i = 0; i < n; i++)`. Chặng thứ `i` chẵn (0, 2, 4…) đi sang phải, chặng lẻ đi xuống, số ô là `a[n - 1 - i]`."
+      ],
+      "gon": 7,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    for (int i = 0; i < n; i++) {\n        if (i % 2 == 0) {\n            robo.di_phai(a[n - 1 - i]);\n        } else {\n            robo.di_xuong(a[n - 1 - i]);\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng ghi số ô của các chặng, nhưng từ chặng CUỐI về chặng ĐẦU.\n        // Chặng đầu tiên (theo đúng thứ tự) đi sang phải, rồi xuống, rồi phải...\n        robo.di_phai();\n    }\n}\n",
+      "moTa": "Cướp biển Mắt Lé ghi đường tới kho báu nhưng ghi **ngược**: chặng cuối viết đầu tiên! Bảng là danh sách số ô của từng chặng, theo đúng thứ tự thật thì chặng đầu đi sang phải, chặng sau đi xuống, cứ thế đổi lượt.\n\nĐọc mảng từ cuối lên (`a[n - 1 - i]` với `n = a.length`) rồi duyệt từng chặng để tới cờ. Hang đầy bẫy và ngã rẽ: đếm sai một ô là lạc đường hoặc rơi bẫy, nên phải đi đúng số ô ghi trên bảng!",
+      "goiY": [
+        "Đọc bảng vào `int[] a` rồi in thử bằng `System.out.println(Arrays.toString(a));`: số đầu tiên trong mảng là chặng cuối cùng. Với `n = a.length`, chặng thứ `i` theo đúng thứ tự là `a[n - 1 - i]` (đọc mảng từ cuối lên).",
+        "Duyệt `for (int i = 0; i < n; i++)`. Chặng thứ `i` chẵn (0, 2, 4…) đi sang phải `a[n - 1 - i]` ô, chặng lẻ đi xuống."
+      ],
+      "gon": 7,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n        int n = a.length;\n        for (int i = 0; i < n; i++) {\n            if (i % 2 == 0) {\n                robo.di_phai(a[n - 1 - i]);\n            } else {\n                robo.di_xuong(a[n - 1 - i]);\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng ghi số ô của các chặng, nhưng từ chặng CUỐI về chặng ĐẦU.\n// Chặng đầu tiên (theo đúng thứ tự) đi sang phải, rồi xuống, rồi phải...\nrobo.di_phai();\n",
+      "moTa": "Cướp biển Mắt Lé ghi đường tới kho báu nhưng ghi **ngược**: chặng cuối viết đầu tiên! Bảng là mảng số ô của từng chặng, theo đúng thứ tự thật thì chặng đầu đi sang phải, chặng sau đi xuống, cứ thế đổi lượt.\n\nĐảo ngược mảng (`a.reverse()`) rồi duyệt từng chặng để tới cờ. Hang đầy bẫy và ngã rẽ: đếm sai một ô là lạc đường hoặc rơi bẫy, nên phải đi đúng số ô ghi trên bảng!",
+      "goiY": [
+        "Đọc bảng rồi `console.log(a);`: số đầu tiên trong mảng là chặng cuối cùng. Đảo lại bằng `a.reverse()`.",
+        "Duyệt `for (let i = 0; i < a.length; i++)`. Chặng thứ `i` chẵn (0, 2, 4…) đi sang phải `a[i]` ô, chặng lẻ đi xuống."
+      ],
+      "gon": 6,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang().reverse();\nfor (let i = 0; i < a.length; i++) {\n  if (i % 2 == 0) {\n    robo.di_phai(a[i]);\n  } else {\n    robo.di_xuong(a[i]);\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng ghi số ô của các chặng, nhưng từ chặng CUỐI về chặng ĐẦU.\n// Chặng đầu tiên (theo đúng thứ tự) đi sang phải, rồi xuống, rồi phải...\nrobo.di_phai();\n",
+      "moTa": "Cướp biển Mắt Lé ghi đường tới kho báu nhưng ghi **ngược**: chặng cuối viết đầu tiên! Bảng là danh sách số ô của từng chặng, theo đúng thứ tự thật thì chặng đầu đi sang phải, chặng sau đi xuống, cứ thế đổi lượt.\n\nĐảo ngược mảng (`Array.Reverse(a);`) rồi duyệt từng chặng để tới cờ. Hang đầy bẫy và ngã rẽ: đếm sai một ô là lạc đường hoặc rơi bẫy, nên phải đi đúng số ô ghi trên bảng!",
+      "goiY": [
+        "Đọc bảng vào `int[] a` rồi in thử: số đầu tiên trong mảng là chặng cuối cùng. Đảo lại bằng `Array.Reverse(a);`.",
+        "Duyệt `for (int i = 0; i < a.Length; i++)`. Chặng thứ `i` chẵn (0, 2, 4…) đi sang phải `a[i]` ô, chặng lẻ đi xuống."
+      ],
+      "gon": 7,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[] a = robo.doc_bang();\nArray.Reverse(a);\nfor (int i = 0; i < a.Length; i++)\n{\n    if (i % 2 == 0)\n    {\n        robo.di_phai(a[i]);\n    }\n    else\n    {\n        robo.di_xuong(a[i]);\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng ghi số ô của các chặng, nhưng từ chặng CUỐI về chặng ĐẦU.\n\t// Chặng đầu tiên (theo đúng thứ tự) đi sang phải, rồi xuống, rồi phải...\n\trobo.di_phai()\n}\n",
+      "moTa": "Cướp biển Mắt Lé ghi đường tới kho báu nhưng ghi **ngược**: chặng cuối viết đầu tiên! Bảng là danh sách số ô của từng chặng, theo đúng thứ tự thật thì chặng đầu đi sang phải, chặng sau đi xuống, cứ thế đổi lượt.\n\nĐảo ngược danh sách (`slices.Reverse(a)`) rồi duyệt từng chặng để tới cờ. Hang đầy bẫy và ngã rẽ: đếm sai một ô là lạc đường hoặc rơi bẫy, nên phải đi đúng số ô ghi trên bảng!",
+      "goiY": [
+        "Đọc bảng bằng `a := robo.doc_bang().Day()` rồi `fmt.Println(a)`: số đầu tiên trong danh sách là chặng cuối cùng. Đảo lại bằng `slices.Reverse(a)` (nhớ `import \"slices\"`).",
+        "Duyệt `for i := 0; i < len(a); i++ {`. Chặng thứ `i` chẵn (0, 2, 4…) đi sang phải `a[i]` ô, chặng lẻ đi xuống."
+      ],
+      "gon": 7,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\tslices.Reverse(a)\n\tfor i := 0; i < len(a); i++ {\n\t\tif i%2 == 0 {\n\t\t\trobo.di_phai(a[i])\n\t\t} else {\n\t\t\trobo.di_xuong(a[i])\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

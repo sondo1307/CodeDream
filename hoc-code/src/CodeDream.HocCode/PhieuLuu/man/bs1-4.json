@@ -1,0 +1,336 @@
+{
+  "id": "bs1-4",
+  "thuTu": 2024,
+  "ten": "Giếng quái tuần hoàn",
+  "khaiNiem": "Chia hết, số thập phân tuần hoàn",
+  "moTa": "Đường tới cờ đi ngang qua mấy **miệng giếng**. Dưới mỗi giếng có một con **quái** cứ leo lên, tụt xuống mãi không nghỉ, đều như một số thập phân **tuần hoàn**. Ngay sau miệng giếng là một cái **bẫy**: Robo phải bước vào miệng giếng rồi `robo.nhay(\"phai\")` qua bẫy.\n\nRobo không nhìn thấy quái, nhưng trước mỗi giếng có một bảng ghi `[a, P]`: quái lên tới miệng giếng đúng vào lúc Robo làm xong bước thứ **a**, **a + P**, **a + 2P**, … (tức các bước có số chia cho P dư a). Mỗi lần đi 1 ô, chờ `robo.doi()` là 1 bước, nhảy là 2 bước; đọc bảng không tốn bước.\n\nNếu Robo bước vào miệng giếng ở bước thứ **s**, Robo an toàn khi cả **s - 1** lẫn **s** đều **không** chia P dư a (không đâm vào quái, quái cũng không leo lên trúng Robo). Chưa an toàn thì đứng trên bảng chờ. Mỗi đường hầm một khác: số giếng và các số trên bảng đều đổi.\n\n**Kiến thức:** chia lấy dư, chu kỳ lặp lại. Em cần một biến **đếm số bước** Robo đã làm.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "doi"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 10
+  },
+  "banDo": [
+    {
+      "o": [
+        "#############",
+        "#RB.^B.^B.^C#",
+        "###.##.##.###",
+        "###.##.##.###",
+        "######.######",
+        "#############"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          4
+        ],
+        "1,5": [
+          0,
+          6
+        ],
+        "1,8": [
+          1,
+          4
+        ]
+      },
+      "quai": [
+        {
+          "o": [
+            3,
+            3
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            1,
+            6
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            2,
+            9
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "################",
+        "#RB.^B.^B.^B.^C#",
+        "###.##.##.##.###",
+        "###.##.##.##.###",
+        "###.#####.##.###",
+        "###.########.###",
+        "############.###",
+        "################"
+      ],
+      "bang": {
+        "1,2": [
+          5,
+          8
+        ],
+        "1,5": [
+          3,
+          4
+        ],
+        "1,8": [
+          3,
+          6
+        ],
+        "1,11": [
+          1,
+          10
+        ]
+      },
+      "quai": [
+        {
+          "o": [
+            4,
+            3
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            2,
+            6
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            4,
+            9
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            2,
+            12
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "#############",
+        "#RB.^B.^B.^C#",
+        "###.##.##.###",
+        "###.##.##.###",
+        "###.##.######",
+        "######.######",
+        "######.######",
+        "#############"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          6
+        ],
+        "1,5": [
+          7,
+          10
+        ],
+        "1,8": [
+          0,
+          4
+        ]
+      },
+      "quai": [
+        {
+          "o": [
+            2,
+            3
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            4,
+            6
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            1,
+            9
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "###################",
+        "#RB.^B.^B.^B.^B.^C#",
+        "###.##.##.##.##.###",
+        "###.##.##.##.##.###",
+        "###.##.#####.######",
+        "###.##.############",
+        "###.###############",
+        "###################"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          10
+        ],
+        "1,5": [
+          0,
+          8
+        ],
+        "1,8": [
+          2,
+          4
+        ],
+        "1,11": [
+          5,
+          6
+        ],
+        "1,14": [
+          0,
+          4
+        ]
+      },
+      "quai": [
+        {
+          "o": [
+            3,
+            3
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            1,
+            6
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            3,
+            9
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            2,
+            12
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            1,
+            15
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 20
+    }
+  ],
+  "codeMau": "# Đếm số bước Robo đã làm trong biến t.\n# Trên mỗi bảng [a, P]: chờ robo.doi() tới khi bước vào miệng giếng an toàn.\nrobo.di_phai()\nt = 1\nwhile not robo.den_dich():\n    robo.di_phai()\n    robo.nhay(\"phai\")\n    t += 3\n",
+  "goiY": [
+    "Đứng trên bảng sau t bước thì bước vào miệng giếng sẽ là bước thứ t + 1. Chưa an toàn khi t hoặc t + 1 chia P dư a.",
+    "Dùng một vòng lặp `while` chừng nào chưa an toàn: `robo.doi()` và tăng t thêm 1. Đi 1 ô cộng 1, nhảy cộng 2.",
+    "Ví dụ bảng `[2, 4]` mà Robo đứng trên bảng sau 1 bước: bước 2 là lúc quái ở miệng giếng, nên phải chờ tới khi t = 3 (bước vào ở bước 4, mà 3 và 4 chia 4 dư 3 và 0, khác 2)."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nt = 1\nwhile not robo.den_dich():\n    a, p = robo.doc_bang()\n    while t % p == a or (t + 1) % p == a:\n        robo.doi()\n        t += 1\n    robo.di_phai()\n    robo.nhay(\"phai\")\n    t += 3\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Đếm số bước Robo đã làm trong biến t.\n    // Trên mỗi bảng [a, P]: chờ robo.doi() tới khi bước vào miệng giếng an toàn.\n    robo.di_phai();\n    int t = 1;\n    while (!robo.den_dich()) {\n        robo.di_phai();\n        robo.nhay(\"phai\");\n        t += 3;\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Đứng trên bảng sau t bước thì bước vào miệng giếng sẽ là bước thứ t + 1. Chưa an toàn khi t hoặc t + 1 chia P dư a.",
+        "Đọc bảng vào `vector<int> b = robo.doc_bang();` (a là `b[0]`, P là `b[1]`). Dùng một vòng lặp `while` chừng nào chưa an toàn: `robo.doi();` và tăng t thêm 1. Đi 1 ô cộng 1, nhảy cộng 2.",
+        "Ví dụ bảng `[2, 4]` mà Robo đứng trên bảng sau 1 bước: bước 2 là lúc quái ở miệng giếng, nên phải chờ tới khi t = 3 (bước vào ở bước 4, mà 3 và 4 chia 4 dư 3 và 0, khác 2)."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int t = 1;\n    while (!robo.den_dich()) {\n        vector<int> b = robo.doc_bang();\n        int a = b[0], p = b[1];\n        while (t % p == a || (t + 1) % p == a) {\n            robo.doi();\n            t++;\n        }\n        robo.di_phai();\n        robo.nhay(\"phai\");\n        t += 3;\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Đếm số bước Robo đã làm trong biến t.\n    // Trên mỗi bảng [a, P]: chờ robo.doi() tới khi bước vào miệng giếng an toàn.\n    robo.di_phai();\n    int t = 1;\n    while (!robo.den_dich()) {\n        robo.di_phai();\n        robo.nhay(\"phai\");\n        t += 3;\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Đứng trên bảng sau t bước thì bước vào miệng giếng sẽ là bước thứ t + 1. Chưa an toàn khi t hoặc t + 1 chia P dư a. Bảng ghi hai số: `int q[2];` rồi `robo.doc_day(q);`.",
+        "Dùng một vòng lặp `while` chừng nào chưa an toàn: `robo.doi();` và tăng t thêm 1. Đi 1 ô cộng 1, nhảy cộng 2.",
+        "Ví dụ bảng `[2, 4]` mà Robo đứng trên bảng sau 1 bước: bước 2 là lúc quái ở miệng giếng, nên phải chờ tới khi t = 3 (bước vào ở bước 4, mà 3 và 4 chia 4 dư 3 và 0, khác 2)."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int t = 1;\n    while (!robo.den_dich()) {\n        int q[2];\n        robo.doc_day(q);\n        int a = q[0], p = q[1];\n        while (t % p == a || (t + 1) % p == a) {\n            robo.doi();\n            t++;\n        }\n        robo.di_phai();\n        robo.nhay(\"phai\");\n        t += 3;\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Đếm số bước Robo đã làm trong biến t.\n        // Trên mỗi bảng [a, P]: chờ robo.doi() tới khi bước vào miệng giếng an toàn.\n        robo.di_phai();\n        int t = 1;\n        while (!robo.den_dich()) {\n            robo.di_phai();\n            robo.nhay(\"phai\");\n            t += 3;\n        }\n    }\n}\n",
+      "goiY": [
+        "Đứng trên bảng sau t bước thì bước vào miệng giếng sẽ là bước thứ t + 1. Chưa an toàn khi t hoặc t + 1 chia P dư a. Bảng là mảng: `int[] b = robo.doc_bang();` rồi a = `b[0]`, P = `b[1]`.",
+        "Dùng một vòng lặp `while` chừng nào chưa an toàn: `robo.doi();` và tăng t thêm 1. Đi 1 ô cộng 1, nhảy cộng 2.",
+        "Ví dụ bảng `[2, 4]` mà Robo đứng trên bảng sau 1 bước: bước 2 là lúc quái ở miệng giếng, nên phải chờ tới khi t = 3 (bước vào ở bước 4, mà 3 và 4 chia 4 dư 3 và 0, khác 2)."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int t = 1;\n        while (!robo.den_dich()) {\n            int[] b = robo.doc_bang();\n            int a = b[0];\n            int p = b[1];\n            while (t % p == a || (t + 1) % p == a) {\n                robo.doi();\n                t += 1;\n            }\n            robo.di_phai();\n            robo.nhay(\"phai\");\n            t += 3;\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Đếm số bước Robo đã làm trong biến t.\n// Trên mỗi bảng [a, P]: chờ robo.doi() tới khi bước vào miệng giếng an toàn.\nrobo.di_phai();\nlet t = 1;\nwhile (!robo.den_dich()) {\n  robo.di_phai();\n  robo.nhay(\"phai\");\n  t += 3;\n}\n",
+      "goiY": [
+        "Đứng trên bảng sau t bước thì bước vào miệng giếng sẽ là bước thứ t + 1. Chưa an toàn khi t hoặc t + 1 chia P dư a. Đọc bảng bằng `let [a, p] = robo.doc_bang();`.",
+        "Dùng một vòng lặp `while` chừng nào chưa an toàn: `robo.doi();` và tăng t thêm 1. Đi 1 ô cộng 1, nhảy cộng 2.",
+        "Ví dụ bảng `[2, 4]` mà Robo đứng trên bảng sau 1 bước: bước 2 là lúc quái ở miệng giếng, nên phải chờ tới khi t = 3 (bước vào ở bước 4, mà 3 và 4 chia 4 dư 3 và 0, khác 2)."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "robo.di_phai();\nlet t = 1;\nwhile (!robo.den_dich()) {\n  let [a, p] = robo.doc_bang();\n  while (t % p == a || (t + 1) % p == a) {\n    robo.doi();\n    t++;\n  }\n  robo.di_phai();\n  robo.nhay(\"phai\");\n  t += 3;\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Đếm số bước Robo đã làm trong biến t.\n// Trên mỗi bảng [a, P]: chờ robo.doi() tới khi bước vào miệng giếng an toàn.\nrobo.di_phai();\nint t = 1;\nwhile (!robo.den_dich())\n{\n    robo.di_phai();\n    robo.nhay(\"phai\");\n    t += 3;\n}\n",
+      "goiY": [
+        "Đứng trên bảng sau t bước thì bước vào miệng giếng sẽ là bước thứ t + 1. Chưa an toàn khi t hoặc t + 1 chia P dư a. Đọc bảng bằng `(int a, int p) = robo.doc_bang();`.",
+        "Dùng một vòng lặp `while` chừng nào chưa an toàn: `robo.doi();` và tăng t thêm 1. Đi 1 ô cộng 1, nhảy cộng 2.",
+        "Ví dụ bảng `[2, 4]` mà Robo đứng trên bảng sau 1 bước: bước 2 là lúc quái ở miệng giếng, nên phải chờ tới khi t = 3 (bước vào ở bước 4, mà 3 và 4 chia 4 dư 3 và 0, khác 2)."
+      ],
+      "gon": 10,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint t = 1;\nwhile (!robo.den_dich())\n{\n    (int a, int p) = robo.doc_bang();\n    while (t % p == a || (t + 1) % p == a)\n    {\n        robo.doi();\n        t += 1;\n    }\n    robo.di_phai();\n    robo.nhay(\"phai\");\n    t += 3;\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Đếm số bước Robo đã làm trong biến t.\n\t// Trên mỗi bảng [a, P]: chờ robo.doi() tới khi bước vào miệng giếng an toàn.\n\trobo.di_phai()\n\tt := 1\n\tfor !robo.den_dich() {\n\t\trobo.di_phai()\n\t\trobo.nhay(\"phai\")\n\t\tt += 3\n\t}\n\t_ = t // Go báo lỗi nếu biến chưa dùng: dùng t rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đứng trên bảng sau t bước thì bước vào miệng giếng sẽ là bước thứ t + 1. Chưa an toàn khi t hoặc t + 1 chia P dư a. Đọc bảng bằng `robo.doc_bang().Day()`: phần tử 0 là a, phần tử 1 là P.",
+        "Dùng một vòng lặp `for` chừng nào chưa an toàn (`for t%p == a || (t+1)%p == a {`): `robo.doi()` và tăng t thêm 1. Đi 1 ô cộng 1, nhảy cộng 2.",
+        "Ví dụ bảng `[2, 4]` mà Robo đứng trên bảng sau 1 bước: bước 2 là lúc quái ở miệng giếng, nên phải chờ tới khi t = 3 (bước vào ở bước 4, mà 3 và 4 chia 4 dư 3 và 0, khác 2)."
+      ],
+      "gon": 11,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tt := 1\n\tfor !robo.den_dich() {\n\t\tbang := robo.doc_bang().Day()\n\t\ta, p := bang[0], bang[1]\n\t\tfor t%p == a || (t+1)%p == a {\n\t\t\trobo.doi()\n\t\t\tt++\n\t\t}\n\t\trobo.di_phai()\n\t\trobo.nhay(\"phai\")\n\t\tt += 3\n\t}\n}\n"
+    }
+  }
+}

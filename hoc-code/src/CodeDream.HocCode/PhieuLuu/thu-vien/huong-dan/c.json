@@ -1,0 +1,32 @@
+{
+  "khung": "#include <stdio.h>\n\nint main(void) {\n    {{CODE}}\n    return 0;\n}\n",
+  "lenh": {
+    "di_len": "robo.di_len();",
+    "di_xuong": "robo.di_xuong();",
+    "di_trai": "robo.di_trai();",
+    "di_phai": "robo.di_phai(2);",
+    "nhat": "robo.nhat();",
+    "nhay": "robo.nhay(\"phai\");",
+    "co_tuong": "robo.co_tuong(\"phai\")",
+    "co_bay": "robo.co_bay(\"phai\")",
+    "thay_da_quy": "robo.thay_da_quy()",
+    "den_dich": "robo.den_dich()",
+    "doc_bang": "int x = robo.doc_bang();",
+    "mo_cua": "robo.mo_cua(x * 2);",
+    "to_mau": "robo.to_mau(\"do\");",
+    "mau_o": "char *m = robo.mau_o();",
+    "nhac_hop": "robo.nhac_hop();",
+    "dat_hop": "robo.dat_hop();",
+    "xem_hop": "int h = robo.xem_hop();",
+    "so_hop": "int n = robo.so_hop();",
+    "dang_cam": "int c = robo.dang_cam();",
+    "doi": "robo.doi();",
+    "co_quai": "robo.co_quai(\"phai\")",
+    "gieo": "robo.gieo();",
+    "tuoi": "robo.tuoi();",
+    "thu_hoach": "robo.thu_hoach();",
+    "xem_dat": "int k = robo.xem_dat();"
+  },
+  "docBang": "C không có biến \"gì cũng chứa được\" như Python. Vì vậy mỗi kiểu bảng có một lệnh đọc riêng. Lệnh nào cũng là **đọc bảng**.\n\n| Bảng ghi | Cách đọc |\n|---|---|\n| số, ví dụ `17` | `int n = robo.doc_bang();` |\n| chữ, ví dụ `\"+\"` | `char *s = robo.doc_chu();` rồi dùng `s[0]`, `strlen(s)` |\n| dãy số, ví dụ `[2, 1]` | `int a[100];` rồi `int n = robo.doc_day(a);` (`n` là số phần tử) |\n| bảng số nhiều hàng, ví dụ `[[4, 7], [9, 2]]` | `int m[20][20], h, c;` rồi `robo.doc_ma_tran(m, &h, &c);` (`h` hàng, `c` cột) |\n| dãy chữ, ví dụ `[\"len\", \"phai\"]` | `char *ds[100];` rồi `int n = robo.doc_day_chu(ds);` |\n\nĐọc sai kiểu (ví dụ bảng ghi chữ mà em dùng `robo.doc_bang()`) thì Robo báo lỗi và chỉ lệnh đúng. Mảng phải đủ lớn để chứa hết bảng.\n\nMở cửa:\n\n```c\nrobo.mo_cua(n / a);          // mã là số\nrobo.mo_cua(\"YES\");          // mã là chữ: dùng ngoặc kép\nrobo.mo_cua(s);              // s là char *\nrobo.mo_cua_day(a, n);       // mã là dãy số: n phần tử đầu của mảng a\nrobo.mo_cua(m[x - 1][y - 1]); // một số trong bảng nhiều hàng\n```\n\nLưu ý: `'A'` (ngoặc đơn) trong C là số 65, mã chữ thì viết `\"A\"`. Hai số `int` chia nhau bằng `/` thì C bỏ phần dư (7 / 2 là 3).\n\nLệnh hỏi của vẽ tranh, kho hộp, quái và nông trại:\n\n- `char *m = robo.mau_o();` cho màu ô đang đứng (`\"\"` nếu chưa tô). So màu bằng `strcmp(m, \"do\") == 0`, đừng dùng `==`.\n- `robo.xem_hop()`, `robo.so_hop()`, `robo.dang_cam()`, `robo.xem_dat()` trả về `int` (không có hộp thì là `0`).\n- `robo.co_quai(\"phai\")` trả về `bool`: dùng luôn trong `if` hay `while`.",
+  "ghiChu": "Máy chủ tự thêm thư viện robo, em không cần `#include` gì cho Robo (đã có sẵn `stdio.h`, `string.h`, `stdlib.h`, `stdbool.h`). `robo.di_phai()` đi 1 ô, `robo.di_phai(3)` đi 3 ô. Mỗi lệnh kết thúc bằng dấu chấm phẩy `;`."
+}

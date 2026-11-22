@@ -39,6 +39,11 @@ public sealed class ThuongHieuOptions
     public bool BoQuaMucHocCode { get; set; }
     /// <summary>Hiện lối vào "Sân chơi SQL" trên trang chủ.</summary>
     public bool CoSql { get; set; } = true;
+    /// <summary>
+    /// Hiện lối vào "Robo phiêu lưu" (bản thử, PhieuLuu/) trên trang chủ. Máy chủ build từ trước khi có trang này không gửi
+    /// cờ nên link tự ẩn: web thương hiệu khác chạy chung wwwroot mà chưa khởi động lại thì không lộ link hỏng.
+    /// </summary>
+    public bool CoPhieuLuu { get; set; } = true;
 
     public bool LaMacDinh => Ten == TenMacDinh;
 }
@@ -119,7 +124,7 @@ public sealed class TrangTheoThuongHieu(IFileProvider web, ThuongHieuOptions th)
 
     public static string DoiTen(string html, ThuongHieuOptions th)
     {
-        var cauHinh = JsonSerializer.Serialize(new { ten = th.Ten, coSql = th.CoSql });
+        var cauHinh = JsonSerializer.Serialize(new { ten = th.Ten, coSql = th.CoSql, coPhieuLuu = th.CoPhieuLuu });
         html = html.Replace(ThuongHieuOptions.Moc, System.Net.WebUtility.HtmlEncode(th.Ten));
         var i = html.IndexOf("</head>", StringComparison.OrdinalIgnoreCase);
         var chen = $"<script>window.THUONG_HIEU = {cauHinh};</script>\n";

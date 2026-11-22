@@ -1,0 +1,195 @@
+{
+  "id": "bs7-4",
+  "thuTu": 2144,
+  "ten": "Thợ cắt dây",
+  "khaiNiem": "Chặt nhị phân đáp án",
+  "moTa": "Robo cần những sợi dây **dài bằng nhau** để bắc cầu qua vực. Bảng đầu tiên ghi **độ dài các cuộn dây** (cm). Trước mỗi cửa có bảng ghi số **k**: cần cắt được **ít nhất k đoạn** dài bằng nhau, độ dài là số nguyên. Phần thừa của mỗi cuộn thì bỏ đi, không được nối dây. Mã cửa là **độ dài lớn nhất** có thể của mỗi đoạn.\n\nVí dụ dây [10, 7] và k = 3: cắt đoạn dài 5 được 2 + 1 = 3 đoạn, đủ; dài 6 chỉ được 1 + 1 = 2 đoạn. Mã là **5**.\n\nMẹo: đoạn càng dài thì cắt được càng ít. Vậy hãy **tìm kiếm nhị phân trên đáp án**: đoán độ dài L, đếm số đoạn cắt được, đủ k thì thử dài hơn, thiếu thì thử ngắn hơn. Gặp bẫy thì nhảy qua.\n\n**Kiến thức:** chặt nhị phân đáp án (như bài *Cắt dây*, *Hamburgers*).",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 21
+  },
+  "banDo": [
+    {
+      "o": [
+        "##################",
+        "#RB..^.BD...BD^.C#",
+        "##################"
+      ],
+      "bang": {
+        "1,2": [
+          802,
+          743,
+          457,
+          539
+        ],
+        "1,7": 11,
+        "1,12": 25
+      },
+      "maCua": {
+        "1,8": 200,
+        "1,13": 92
+      },
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "###################",
+        "#RB.BD^.BD..BD.^.C#",
+        "###################"
+      ],
+      "bang": {
+        "1,2": [
+          615,
+          388,
+          940,
+          271,
+          734
+        ],
+        "1,4": 7,
+        "1,8": 19,
+        "1,12": 33
+      },
+      "maCua": {
+        "1,5": 313,
+        "1,9": 135,
+        "1,13": 85
+      },
+      "buocToiDa": 19
+    },
+    {
+      "o": [
+        "###########",
+        "#RB^...BDC#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": [
+          512,
+          877,
+          333,
+          694,
+          205,
+          451
+        ],
+        "1,7": 14
+      },
+      "maCua": {
+        "1,8": 175
+      },
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "#################",
+        "#RB...BD.^..BD.C#",
+        "#################"
+      ],
+      "bang": {
+        "1,2": [
+          968,
+          129,
+          557,
+          803
+        ],
+        "1,6": 4,
+        "1,12": 40
+      },
+      "maCua": {
+        "1,7": 484,
+        "1,13": 60
+      },
+      "buocToiDa": 16
+    }
+  ],
+  "codeMau": "# Bảng đầu tiên: độ dài các cuộn dây.\n# Trước mỗi cửa: số k. Mã cửa = độ dài lớn nhất để cắt được ít nhất k đoạn bằng nhau.\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Khung quen thuộc: đọc danh sách dây ở bảng đầu, lặp cho tới cờ; có bẫy thì nhảy, gặp cửa thì đọc k, tính mã, mở cửa.",
+    "Với độ dài L, mỗi cuộn dài x cắt được x / L đoạn (chia lấy phần nguyên). Cộng lại là số đoạn. Đáp án nằm giữa 1 và cuộn dài nhất.",
+    "Tìm kiếm nhị phân: lo = 1, hi = cuộn dài nhất. Lấy g = (lo + hi + 1) / 2 (chia nguyên): cắt dài g mà đủ k đoạn thì lo = g, không đủ thì hi = g − 1. Lặp tới khi lo = hi."
+  ],
+  "loiGiaiMau": "def cat(a, k):\n    lo = 1\n    hi = max(a)\n    while lo < hi:\n        g = (lo + hi + 1) // 2\n        so = 0\n        for x in a:\n            so += x // g\n        if so >= k:\n            lo = g\n        else:\n            hi = g - 1\n    return lo\n\nrobo.di_phai()\na = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        k = robo.doc_bang()\n        robo.mo_cua(cat(a, k))\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng đầu tiên: độ dài các cuộn dây.\n    // Trước mỗi cửa: số k. Mã cửa = độ dài lớn nhất để cắt được ít nhất k đoạn bằng nhau.\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Khung quen thuộc: đọc danh sách dây ở bảng đầu, lặp cho tới cờ; có bẫy thì nhảy, gặp cửa thì đọc k, tính mã, mở cửa.",
+        "Với độ dài L, mỗi cuộn dài x cắt được x / L đoạn (hai số `int` chia nhau thì C++ bỏ phần dư). Cộng lại là số đoạn. Đáp án nằm giữa 1 và cuộn dài nhất (`*max_element(a.begin(), a.end())`).",
+        "Tìm kiếm nhị phân: lo = 1, hi = cuộn dài nhất. Lấy g = (lo + hi + 1) / 2: cắt dài g mà đủ k đoạn thì lo = g, không đủ thì hi = g − 1. Lặp tới khi lo = hi."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint cat(vector<int> a, int k) {\n    int lo = 1, hi = *max_element(a.begin(), a.end());\n    while (lo < hi) {\n        int g = (lo + hi + 1) / 2;\n        int so = 0;\n        for (int x : a) {\n            so += x / g;\n        }\n        if (so >= k) {\n            lo = g;\n        } else {\n            hi = g - 1;\n        }\n    }\n    return lo;\n}\n\nint main() {\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            robo.mo_cua(cat(a, k));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu tiên: độ dài các cuộn dây.\n    // Trước mỗi cửa: số k. Mã cửa = độ dài lớn nhất để cắt được ít nhất k đoạn bằng nhau.\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    return 0;\n}\n",
+      "goiY": [
+        "Khung quen thuộc: đọc danh sách dây ở bảng đầu, lặp cho tới cờ; có bẫy thì nhảy, gặp cửa thì đọc k, tính mã, mở cửa.",
+        "Với độ dài L, mỗi cuộn dài x cắt được x / L đoạn (hai số `int` chia nhau thì C bỏ phần dư). Cộng lại là số đoạn. Đáp án nằm giữa 1 và cuộn dài nhất.",
+        "Tìm kiếm nhị phân: lo = 1, hi = cuộn dài nhất. Lấy g = (lo + hi + 1) / 2: cắt dài g mà đủ k đoạn thì lo = g, không đủ thì hi = g − 1. Lặp tới khi lo = hi."
+      ],
+      "gon": 25,
+      "loiGiaiMau": "#include <stdio.h>\n\nint cat(int a[], int n, int k) {\n    int lo = 1;\n    int hi = a[0];\n    for (int i = 1; i < n; i++) {\n        if (a[i] > hi) {\n            hi = a[i];\n        }\n    }\n    while (lo < hi) {\n        int g = (lo + hi + 1) / 2;\n        int so = 0;\n        for (int i = 0; i < n; i++) {\n            so += a[i] / g;\n        }\n        if (so >= k) {\n            lo = g;\n        } else {\n            hi = g - 1;\n        }\n    }\n    return lo;\n}\n\nint main(void) {\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            robo.mo_cua(cat(a, n, k));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu tiên: độ dài các cuộn dây.\n        // Trước mỗi cửa: số k. Mã cửa = độ dài lớn nhất để cắt được ít nhất k đoạn bằng nhau.\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Khung quen thuộc: đọc danh sách dây ở bảng đầu, lặp cho tới cờ; có bẫy thì nhảy, gặp cửa thì đọc k, tính mã, mở cửa.",
+        "Với độ dài L, mỗi cuộn dài x cắt được `x / L` đoạn (hai số `int` chia nhau thì Java bỏ phần dư). Cộng lại là số đoạn. Đáp án nằm giữa 1 và cuộn dài nhất.",
+        "Tìm kiếm nhị phân: lo = 1, hi = cuộn dài nhất. Lấy g = (lo + hi + 1) / 2: cắt dài g mà đủ k đoạn thì lo = g, không đủ thì hi = g − 1. Lặp tới khi lo = hi."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static int cat(int[] a, int k) {\n        int lo = 1;\n        int hi = 0;\n        for (int x : a) {\n            hi = Math.max(hi, x);\n        }\n        while (lo < hi) {\n            int g = (lo + hi + 1) / 2;\n            int so = 0;\n            for (int x : a) {\n                so += x / g;\n            }\n            if (so >= k) {\n                lo = g;\n            } else {\n                hi = g - 1;\n            }\n        }\n        return lo;\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int k = robo.doc_bang();\n                robo.mo_cua(cat(a, k));\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu tiên: độ dài các cuộn dây.\n// Trước mỗi cửa: số k. Mã cửa = độ dài lớn nhất để cắt được ít nhất k đoạn bằng nhau.\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "goiY": [
+        "Khung quen thuộc: đọc danh sách dây ở bảng đầu, lặp cho tới cờ; có bẫy thì nhảy, gặp cửa thì đọc k, tính mã, mở cửa.",
+        "Với độ dài L, mỗi cuộn dài x cắt được `Math.floor(x / L)` đoạn (chia lấy phần nguyên). Cộng lại là số đoạn. Đáp án nằm giữa 1 và cuộn dài nhất.",
+        "Tìm kiếm nhị phân: lo = 1, hi = cuộn dài nhất (`Math.max(...a)`). Lấy g = (lo + hi + 1) / 2 (chia nguyên): cắt dài g mà đủ k đoạn thì lo = g, không đủ thì hi = g − 1. Lặp tới khi lo = hi."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "function cat(a, k) {\n  let lo = 1;\n  let hi = Math.max(...a);\n  while (lo < hi) {\n    let g = Math.floor((lo + hi + 1) / 2);\n    let so = 0;\n    for (const x of a) {\n      so += Math.floor(x / g);\n    }\n    if (so >= k) {\n      lo = g;\n    } else {\n      hi = g - 1;\n    }\n  }\n  return lo;\n}\n\nrobo.di_phai();\nlet a = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let k = robo.doc_bang();\n    robo.mo_cua(cat(a, k));\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu tiên: độ dài các cuộn dây.\n// Trước mỗi cửa: số k. Mã cửa = độ dài lớn nhất để cắt được ít nhất k đoạn bằng nhau.\nrobo.di_phai();\nint[] a = robo.doc_bang();\n",
+      "goiY": [
+        "Khung quen thuộc: đọc danh sách dây ở bảng đầu, lặp cho tới cờ; có bẫy thì nhảy, gặp cửa thì đọc k, tính mã, mở cửa.",
+        "Với độ dài L, mỗi cuộn dài x cắt được `x / L` đoạn (hai số nguyên chia nhau thì C# lấy phần nguyên). Cộng lại là số đoạn. Đáp án nằm giữa 1 và cuộn dài nhất (`a.Max()`).",
+        "Tìm kiếm nhị phân: lo = 1, hi = cuộn dài nhất. Lấy g = (lo + hi + 1) / 2: cắt dài g mà đủ k đoạn thì lo = g, không đủ thì hi = g − 1. Lặp tới khi lo = hi."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "var robo = new Robo();\n\nint cat(int[] a, int k)\n{\n    int lo = 1;\n    int hi = a.Max();\n    while (lo < hi)\n    {\n        int g = (lo + hi + 1) / 2;\n        int so = 0;\n        foreach (int x in a)\n        {\n            so += x / g;\n        }\n        if (so >= k)\n        {\n            lo = g;\n        }\n        else\n        {\n            hi = g - 1;\n        }\n    }\n    return lo;\n}\n\nrobo.di_phai();\nint[] a = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int k = robo.doc_bang();\n        robo.mo_cua(cat(a, k));\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu tiên: độ dài các cuộn dây.\n\t// Trước mỗi cửa: số k. Mã cửa = độ dài lớn nhất để cắt được ít nhất k đoạn bằng nhau.\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Khung quen thuộc: đọc danh sách dây ở bảng đầu, lặp cho tới cờ; có bẫy thì nhảy, gặp cửa thì đọc k, tính mã, mở cửa.",
+        "Với độ dài L, mỗi cuộn dài x cắt được `x / L` đoạn (hai số `int` chia nhau là lấy phần nguyên). Cộng lại là số đoạn. Đáp án nằm giữa 1 và cuộn dài nhất (`slices.Max(a)`).",
+        "Tìm kiếm nhị phân: lo = 1, hi = cuộn dài nhất. Lấy `g := (lo + hi + 1) / 2`: cắt dài g mà đủ k đoạn thì lo = g, không đủ thì hi = g − 1. Lặp tới khi lo = hi."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc cat(a []int, k int) int {\n\tlo := 1\n\thi := slices.Max(a)\n\tfor lo < hi {\n\t\tg := (lo + hi + 1) / 2\n\t\tso := 0\n\t\tfor _, x := range a {\n\t\t\tso += x / g\n\t\t}\n\t\tif so >= k {\n\t\t\tlo = g\n\t\t} else {\n\t\t\thi = g - 1\n\t\t}\n\t}\n\treturn lo\n}\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tk := robo.doc_bang().So()\n\t\t\trobo.mo_cua(cat(a, k))\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

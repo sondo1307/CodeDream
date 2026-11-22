@@ -36,6 +36,14 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["scripts/codedream.py", "hoc", "--thuong-hieu", "deepcode"],
       "port": 4100
+    },
+    {
+      "name": "hoc-code-thu",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "hoc-code/src/CodeDream.HocCode", "--no-launch-profile", "--artifacts-path", "bin/hoc-code-thu",
+        "--", "--environment", "Development", "--urls", "http://localhost:3200",
+        "--ThuongHieu:ThuMucDuLieu=bin/du-lieu-thu", "--Sql:BatTat=false"],
+      "port": 3200
     }
   ]
 }

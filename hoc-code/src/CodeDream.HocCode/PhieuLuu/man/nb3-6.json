@@ -1,0 +1,291 @@
+{
+  "id": "nb3-6",
+  "thuTu": 1066,
+  "ten": "Hành lang quái gác",
+  "khaiNiem": "Lặp tới khi gặp điều kiện",
+  "moTa": "Hành lang vào hang có những **giếng quái**: mỗi con quái leo lên leo xuống trong giếng của nó, đi qua ngã tư giữa hành lang. Quái đi 1 ô sau **mỗi bước** của Robo (đi, chờ...), chạm đáy hay đỉnh giếng thì quay đầu. Robo đụng quái là bị bắt!\n\n- Robo đứng trên một bảng. Bảng ghi **d**: đi sang phải d ô là tới **ô sát ngã tư** tiếp theo. Ngay sau ngã tư lại có một bảng.\n- **Bảng ghi 0** là bảng cuối: cờ ở ngay bên phải nó. Không ai biết trước có bao nhiêu ngã tư!\n- `robo.co_quai(\"phai\")` cho biết ô bên phải có quái không (không tốn bước). `robo.doi()` đứng yên chờ 1 bước.\n\nĐứng sát ngã tư, Robo không nhìn thấy trong giếng. Mẹo của thợ săn quái: **chờ tới khi thấy quái ở ngã tư**, nó sắp leo lên giếng, nhân lúc đó mà chạy qua. Mọi giếng đều sâu ít nhất 2 ô.\n\n**Kiến thức:** vòng lặp `while` chạy tới khi gặp điều kiện: đọc bảng tới khi gặp số 0, chờ tới khi thấy quái.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "doi",
+    "co_quai"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 10
+  },
+  "banDo": [
+    {
+      "o": [
+        "##############",
+        "##########.###",
+        "#####.####.###",
+        "#####.####.###",
+        "#RB...B....BC#",
+        "##############"
+      ],
+      "bang": {
+        "4,2": 2,
+        "4,6": 3,
+        "4,11": 0
+      },
+      "quai": [
+        {
+          "o": [
+            2,
+            5
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            2,
+            10
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "##################",
+        "##############.###",
+        "####.#########.###",
+        "####.###.#####.###",
+        "####.###.#####.###",
+        "#RB..B...B.....BC#",
+        "##################"
+      ],
+      "bang": {
+        "5,2": 1,
+        "5,5": 2,
+        "5,9": 4,
+        "5,15": 0
+      },
+      "quai": [
+        {
+          "o": [
+            2,
+            4
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            4,
+            8
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            3,
+            14
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 22
+    },
+    {
+      "o": [
+        "####################",
+        "#########.##########",
+        "######.##.###.##.###",
+        "######.##.###.##.###",
+        "#RB....B..B...B..BC#",
+        "####################"
+      ],
+      "bang": {
+        "4,2": 3,
+        "4,7": 1,
+        "4,10": 2,
+        "4,14": 1,
+        "4,17": 0
+      },
+      "quai": [
+        {
+          "o": [
+            4,
+            6
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            3,
+            9
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            3,
+            13
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            2,
+            16
+          ],
+          "huong": "xuong"
+        }
+      ],
+      "buocToiDa": 30
+    },
+    {
+      "o": [
+        "############",
+        "########.###",
+        "########.###",
+        "########.###",
+        "########.###",
+        "#RB......BC#",
+        "############"
+      ],
+      "bang": {
+        "5,2": 5,
+        "5,9": 0
+      },
+      "quai": [
+        {
+          "o": [
+            4,
+            8
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "##############",
+        "#######.######",
+        "####.##.##.###",
+        "####.##.##.###",
+        "#RB..B..B..BC#",
+        "##############"
+      ],
+      "bang": {
+        "4,2": 1,
+        "4,5": 1,
+        "4,8": 1,
+        "4,11": 0
+      },
+      "quai": [
+        {
+          "o": [
+            3,
+            4
+          ],
+          "huong": "xuong"
+        },
+        {
+          "o": [
+            2,
+            7
+          ],
+          "huong": "len"
+        },
+        {
+          "o": [
+            3,
+            10
+          ],
+          "huong": "len"
+        }
+      ],
+      "buocToiDa": 19
+    }
+  ],
+  "codeMau": "# Bảng ghi d: đi d ô là tới ô sát ngã tư. Bảng ghi 0 thì cờ ở ngay bên phải.\n# robo.co_quai(\"phai\"): ô bên phải có quái không? robo.doi(): chờ 1 bước.\nrobo.di_phai()\nd = robo.doc_bang()\n",
+  "goiY": [
+    "Vòng lặp ngoài: chừng nào số trên bảng còn khác 0 thì đi tới ô sát ngã tư, vượt ngã tư, rồi đọc bảng mới. Gặp số 0 thì chỉ còn 1 ô nữa tới cờ.",
+    "Ở ô sát ngã tư: chừng nào chưa thấy quái ở bên phải thì chờ. Thấy quái rồi thì chờ thêm đúng 1 bước để nó leo lên giếng.",
+    "Giếng sâu ít nhất 2 ô, nên quái rời ngã tư thì phải 4 bước sau mới quay lại được. Chờ 1 bước cho nó leo lên, rồi đi 2 ô (qua ngã tư, lên bảng phía sau) là vừa kịp!"
+  ],
+  "loiGiaiMau": "robo.di_phai()\nd = robo.doc_bang()\nwhile d != 0:\n    robo.di_phai(d)\n    while not robo.co_quai(\"phai\"):\n        robo.doi()\n    robo.doi()\n    robo.di_phai(2)\n    d = robo.doc_bang()\nrobo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bảng ghi d: đi d ô là tới ô sát ngã tư. Bảng ghi 0 thì cờ ở ngay bên phải.\n    // robo.co_quai(\"phai\"): ô bên phải có quái không? robo.doi(): chờ 1 bước.\n    robo.di_phai();\n    int d = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp ngoài: chừng nào số trên bảng còn khác 0 thì đi tới ô sát ngã tư, vượt ngã tư, rồi đọc bảng mới. Gặp số 0 thì chỉ còn 1 ô nữa tới cờ.",
+        "Ở ô sát ngã tư: chừng nào chưa thấy quái ở bên phải thì chờ. Thấy quái rồi thì chờ thêm đúng 1 bước để nó leo lên giếng.",
+        "Giếng sâu ít nhất 2 ô, nên quái rời ngã tư thì phải 4 bước sau mới quay lại được. Chờ 1 bước cho nó leo lên, rồi đi 2 ô (qua ngã tư, lên bảng phía sau) là vừa kịp!"
+      ],
+      "gon": 10,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int d = robo.doc_bang();\n    while (d != 0) {\n        robo.di_phai(d);\n        while (!robo.co_quai(\"phai\")) {\n            robo.doi();\n        }\n        robo.doi();\n        robo.di_phai(2);\n        d = robo.doc_bang();\n    }\n    robo.di_phai();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng ghi d: đi d ô là tới ô sát ngã tư. Bảng ghi 0 thì cờ ở ngay bên phải.\n    // robo.co_quai(\"phai\"): ô bên phải có quái không? robo.doi(): chờ 1 bước.\n    robo.di_phai();\n    int d = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp ngoài: chừng nào số trên bảng còn khác 0 thì đi tới ô sát ngã tư, vượt ngã tư, rồi đọc bảng mới. Gặp số 0 thì chỉ còn 1 ô nữa tới cờ.",
+        "Ở ô sát ngã tư: chừng nào chưa thấy quái ở bên phải thì chờ. Thấy quái rồi thì chờ thêm đúng 1 bước để nó leo lên giếng.",
+        "Giếng sâu ít nhất 2 ô, nên quái rời ngã tư thì phải 4 bước sau mới quay lại được. Chờ 1 bước cho nó leo lên, rồi đi 2 ô (qua ngã tư, lên bảng phía sau) là vừa kịp!"
+      ],
+      "gon": 10,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int d = robo.doc_bang();\n    while (d != 0) {\n        robo.di_phai(d);\n        while (!robo.co_quai(\"phai\")) {\n            robo.doi();\n        }\n        robo.doi();\n        robo.di_phai(2);\n        d = robo.doc_bang();\n    }\n    robo.di_phai();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng ghi d: đi d ô là tới ô sát ngã tư. Bảng ghi 0 thì cờ ở ngay bên phải.\n        // robo.co_quai(\"phai\"): ô bên phải có quái không? robo.doi(): chờ 1 bước.\n        robo.di_phai();\n        int d = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Vòng lặp ngoài: chừng nào số trên bảng còn khác 0 (`while (d != 0)`) thì đi tới ô sát ngã tư, vượt ngã tư, rồi đọc bảng mới. Gặp số 0 thì chỉ còn 1 ô nữa tới cờ.",
+        "Ở ô sát ngã tư: chừng nào chưa thấy quái ở bên phải thì chờ. Thấy quái rồi thì chờ thêm đúng 1 bước để nó leo lên giếng.",
+        "Giếng sâu ít nhất 2 ô, nên quái rời ngã tư thì phải 4 bước sau mới quay lại được. Chờ 1 bước cho nó leo lên, rồi đi 2 ô (qua ngã tư, lên bảng phía sau) là vừa kịp!"
+      ],
+      "gon": 10,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int d = robo.doc_bang();\n        while (d != 0) {\n            robo.di_phai(d);\n            while (!robo.co_quai(\"phai\")) {\n                robo.doi();\n            }\n            robo.doi();\n            robo.di_phai(2);\n            d = robo.doc_bang();\n        }\n        robo.di_phai();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng ghi d: đi d ô là tới ô sát ngã tư. Bảng ghi 0 thì cờ ở ngay bên phải.\n// robo.co_quai(\"phai\"): ô bên phải có quái không? robo.doi(): chờ 1 bước.\nrobo.di_phai();\nlet d = robo.doc_bang();\n",
+      "goiY": [
+        "Vòng lặp ngoài: chừng nào số trên bảng còn khác 0 thì đi tới ô sát ngã tư, vượt ngã tư, rồi đọc bảng mới. Gặp số 0 thì chỉ còn 1 ô nữa tới cờ.",
+        "Ở ô sát ngã tư: chừng nào chưa thấy quái ở bên phải thì chờ. Thấy quái rồi thì chờ thêm đúng 1 bước để nó leo lên giếng.",
+        "Giếng sâu ít nhất 2 ô, nên quái rời ngã tư thì phải 4 bước sau mới quay lại được. Chờ 1 bước cho nó leo lên, rồi đi 2 ô (qua ngã tư, lên bảng phía sau) là vừa kịp!"
+      ],
+      "gon": 10,
+      "loiGiaiMau": "robo.di_phai();\nlet d = robo.doc_bang();\nwhile (d != 0) {\n  robo.di_phai(d);\n  while (!robo.co_quai(\"phai\")) {\n    robo.doi();\n  }\n  robo.doi();\n  robo.di_phai(2);\n  d = robo.doc_bang();\n}\nrobo.di_phai();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng ghi d: đi d ô là tới ô sát ngã tư. Bảng ghi 0 thì cờ ở ngay bên phải.\n// robo.co_quai(\"phai\"): ô bên phải có quái không? robo.doi(): chờ 1 bước.\nrobo.di_phai();\nint d = robo.doc_bang();\n",
+      "goiY": [
+        "Vòng lặp ngoài: chừng nào số trên bảng còn khác 0 thì đi tới ô sát ngã tư, vượt ngã tư, rồi đọc bảng mới. Gặp số 0 thì chỉ còn 1 ô nữa tới cờ.",
+        "Ở ô sát ngã tư: chừng nào chưa thấy quái ở bên phải thì chờ. Thấy quái rồi thì chờ thêm đúng 1 bước để nó leo lên giếng.",
+        "Giếng sâu ít nhất 2 ô, nên quái rời ngã tư thì phải 4 bước sau mới quay lại được. Chờ 1 bước cho nó leo lên, rồi đi 2 ô (qua ngã tư, lên bảng phía sau) là vừa kịp!"
+      ],
+      "gon": 10,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint d = robo.doc_bang();\nwhile (d != 0)\n{\n    robo.di_phai(d);\n    while (!robo.co_quai(\"phai\"))\n    {\n        robo.doi();\n    }\n    robo.doi();\n    robo.di_phai(2);\n    d = robo.doc_bang();\n}\nrobo.di_phai();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng ghi d: đi d ô là tới ô sát ngã tư. Bảng ghi 0 thì cờ ở ngay bên phải.\n\t// robo.co_quai(\"phai\"): ô bên phải có quái không? robo.doi(): chờ 1 bước.\n\trobo.di_phai()\n\td := robo.doc_bang().So()\n\t_ = d // Go báo lỗi nếu biến chưa dùng: dùng d rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Vòng lặp ngoài: chừng nào số trên bảng còn khác 0 (`for d != 0 {`) thì đi tới ô sát ngã tư, vượt ngã tư, rồi đọc bảng mới. Gặp số 0 thì chỉ còn 1 ô nữa tới cờ.",
+        "Ở ô sát ngã tư: chừng nào chưa thấy quái ở bên phải thì chờ. Thấy quái rồi thì chờ thêm đúng 1 bước để nó leo lên giếng.",
+        "Giếng sâu ít nhất 2 ô, nên quái rời ngã tư thì phải 4 bước sau mới quay lại được. Chờ 1 bước cho nó leo lên, rồi đi 2 ô (qua ngã tư, lên bảng phía sau) là vừa kịp!"
+      ],
+      "gon": 10,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\td := robo.doc_bang().So()\n\tfor d != 0 {\n\t\trobo.di_phai(d)\n\t\tfor !robo.co_quai(\"phai\") {\n\t\t\trobo.doi()\n\t\t}\n\t\trobo.doi()\n\t\trobo.di_phai(2)\n\t\td = robo.doc_bang().So()\n\t}\n\trobo.di_phai()\n}\n"
+    }
+  }
+}

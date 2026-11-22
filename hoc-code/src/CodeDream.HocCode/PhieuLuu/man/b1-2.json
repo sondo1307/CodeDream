@@ -1,0 +1,352 @@
+{
+  "id": "b1-2",
+  "thuTu": 14,
+  "ten": "Kho hàng mật thư",
+  "khaiNiem": "Tách chữ số",
+  "moTa": "Robo làm thủ kho! Bảng ở cửa kho ghi một **mật thư 3 chữ số**. Kho có một dãy kệ bên phải bảng (kệ số 1 là ô sát bảng, rồi kệ số 2, 3...) và một dãy kệ bên dưới bảng, đánh số y như vậy.\n\nDùng **Tay nâng**: đi tới kệ bên phải có số bằng chữ số **hàng trăm**, `robo.nhac_hop()` nhấc hộp trên cùng, mang về kệ bên dưới có số bằng chữ số **hàng chục** rồi `robo.dat_hop()`. Cạnh kệ đó, bên trái là cửa hầm, mã cửa là chữ số **hàng đơn vị**; qua cửa thêm một ô là tới cờ.\n\nMỗi bản đồ một mật thư, em dùng phép chia lấy phần nguyên và chia lấy dư để tách từng chữ số nhé.",
+  "mucTieu": {
+    "xepHop": true,
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop",
+    "xem_hop"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 9
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "###R########",
+        "###B.......#",
+        "###.########",
+        "###.########",
+        "###.########",
+        "###.########",
+        "#CD.########",
+        "###.########",
+        "############"
+      ],
+      "bang": {
+        "2,3": 352
+      },
+      "maCua": 2,
+      "hop": {
+        "2,4": [
+          4
+        ],
+        "2,5": [
+          9,
+          2
+        ],
+        "2,6": [
+          7,
+          5
+        ],
+        "2,7": [
+          1
+        ],
+        "2,8": [
+          8,
+          3
+        ],
+        "2,9": [
+          6
+        ],
+        "2,10": [
+          10
+        ],
+        "3,3": [
+          11
+        ],
+        "5,3": [
+          12,
+          13
+        ],
+        "7,3": [
+          14
+        ]
+      },
+      "dichHop": {
+        "2,6": [
+          7
+        ],
+        "7,3": [
+          14,
+          5
+        ]
+      },
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "############",
+        "###R########",
+        "###B.......#",
+        "###.########",
+        "###.########",
+        "###.########",
+        "###.########",
+        "###.########",
+        "#CD.########",
+        "############"
+      ],
+      "bang": {
+        "2,3": 263
+      },
+      "maCua": 3,
+      "hop": {
+        "2,4": [
+          5,
+          1
+        ],
+        "2,5": [
+          8
+        ],
+        "2,6": [
+          3
+        ],
+        "2,7": [
+          9,
+          6
+        ],
+        "2,8": [
+          2
+        ],
+        "2,9": [
+          7,
+          4
+        ],
+        "4,3": [
+          10
+        ],
+        "5,3": [
+          11
+        ],
+        "6,3": [
+          12,
+          15
+        ],
+        "8,3": [
+          13
+        ]
+      },
+      "dichHop": {
+        "2,5": [],
+        "8,3": [
+          13,
+          8
+        ]
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "############",
+        "###R########",
+        "###B.......#",
+        "###.########",
+        "#CD.########",
+        "###.########",
+        "###.########",
+        "###.########",
+        "###.########",
+        "############"
+      ],
+      "bang": {
+        "2,3": 527
+      },
+      "maCua": 7,
+      "hop": {
+        "2,4": [
+          2
+        ],
+        "2,5": [
+          6,
+          4
+        ],
+        "2,6": [
+          9
+        ],
+        "2,7": [
+          1,
+          7
+        ],
+        "2,8": [
+          3,
+          8
+        ],
+        "2,9": [
+          5
+        ],
+        "2,10": [
+          10
+        ],
+        "3,3": [
+          12
+        ],
+        "5,3": [
+          14
+        ],
+        "7,3": [
+          11
+        ],
+        "8,3": [
+          13
+        ]
+      },
+      "dichHop": {
+        "2,8": [
+          3
+        ],
+        "4,3": [
+          8
+        ]
+      },
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "############",
+        "###R########",
+        "###B.......#",
+        "###.########",
+        "###.########",
+        "###.########",
+        "#CD.########",
+        "###.########",
+        "###.########",
+        "############"
+      ],
+      "bang": {
+        "2,3": 441
+      },
+      "maCua": 1,
+      "hop": {
+        "2,4": [
+          7
+        ],
+        "2,5": [
+          3
+        ],
+        "2,6": [
+          6,
+          2
+        ],
+        "2,7": [
+          8,
+          5
+        ],
+        "2,8": [
+          1
+        ],
+        "2,9": [
+          4,
+          9
+        ],
+        "2,10": [
+          11
+        ],
+        "4,3": [
+          12
+        ],
+        "5,3": [
+          10
+        ],
+        "6,3": [
+          13
+        ]
+      },
+      "dichHop": {
+        "2,7": [
+          8
+        ],
+        "6,3": [
+          13,
+          5
+        ]
+      },
+      "buocToiDa": 18
+    }
+  ],
+  "codeMau": "# Bảng: một số có 3 chữ số. Tách ra hàng trăm, hàng chục, hàng đơn vị.\n# Kệ bên phải và kệ bên dưới đều đánh số từ ô sát bảng: số 1, 2, 3...\n\nrobo.di_xuong()\n",
+  "goiY": [
+    "Chữ số hàng trăm của x là `x // 100`, hàng đơn vị là `x % 10`. Hàng chục thì sao: bỏ hàng đơn vị đi trước, rồi lấy chữ số cuối?",
+    "Nhấc hộp xong phải quay về đúng ô bảng rồi mới đi xuống: đi sang trái đúng bằng số ô vừa đi sang phải.",
+    "Đặt hộp xong mới mở cửa, rồi qua cửa thêm một ô là tới cờ."
+  ],
+  "loiGiaiMau": "robo.di_xuong()\nx = robo.doc_bang()\nrobo.di_phai(x // 100)\nrobo.nhac_hop()\nrobo.di_trai(x // 100)\nrobo.di_xuong(x // 10 % 10)\nrobo.dat_hop()\nrobo.mo_cua(x % 10)\nrobo.di_trai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bảng: một số có 3 chữ số. Tách ra hàng trăm, hàng chục, hàng đơn vị.\n    // Kệ bên phải và kệ bên dưới đều đánh số từ ô sát bảng: số 1, 2, 3...\n\n    robo.di_xuong();\n    return 0;\n}\n",
+      "goiY": [
+        "Chữ số hàng trăm của `int x` là `x / 100`, hàng đơn vị là `x % 10`. Hàng chục thì sao: bỏ hàng đơn vị đi trước, rồi lấy chữ số cuối?",
+        "Nhấc hộp xong phải quay về đúng ô bảng rồi mới đi xuống: đi sang trái đúng bằng số ô vừa đi sang phải.",
+        "Đặt hộp xong mới mở cửa, rồi qua cửa thêm một ô là tới cờ."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_xuong();\n    int x = robo.doc_bang();\n    robo.di_phai(x / 100);\n    robo.nhac_hop();\n    robo.di_trai(x / 100);\n    robo.di_xuong(x / 10 % 10);\n    robo.dat_hop();\n    robo.mo_cua(x % 10);\n    robo.di_trai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng: một số có 3 chữ số. Tách ra hàng trăm, hàng chục, hàng đơn vị.\n    // Kệ bên phải và kệ bên dưới đều đánh số từ ô sát bảng: số 1, 2, 3...\n\n    robo.di_xuong();\n    return 0;\n}\n",
+      "goiY": [
+        "Chữ số hàng trăm của x là `x / 100` (hai số `int` chia nhau là chia lấy phần nguyên), hàng đơn vị là `x % 10`. Hàng chục thì sao: bỏ hàng đơn vị đi trước, rồi lấy chữ số cuối?",
+        "Nhấc hộp xong phải quay về đúng ô bảng rồi mới đi xuống: đi sang trái đúng bằng số ô vừa đi sang phải.",
+        "Đặt hộp xong mới mở cửa, rồi qua cửa thêm một ô là tới cờ."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_xuong();\n    int x = robo.doc_bang();\n    robo.di_phai(x / 100);\n    robo.nhac_hop();\n    robo.di_trai(x / 100);\n    robo.di_xuong(x / 10 % 10);\n    robo.dat_hop();\n    robo.mo_cua(x % 10);\n    robo.di_trai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng: một số có 3 chữ số. Tách ra hàng trăm, hàng chục, hàng đơn vị.\n        // Kệ bên phải và kệ bên dưới đều đánh số từ ô sát bảng: số 1, 2, 3...\n\n        robo.di_xuong();\n    }\n}\n",
+      "goiY": [
+        "Chữ số hàng trăm của x là `x / 100` (hai số `int` chia nhau thì Java bỏ phần dư), hàng đơn vị là `x % 10`. Hàng chục thì sao: bỏ hàng đơn vị đi trước, rồi lấy chữ số cuối?",
+        "Nhấc hộp xong phải quay về đúng ô bảng rồi mới đi xuống: đi sang trái đúng bằng số ô vừa đi sang phải.",
+        "Đặt hộp xong mới mở cửa, rồi qua cửa thêm một ô là tới cờ."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_xuong();\n        int x = robo.doc_bang();\n        robo.di_phai(x / 100);\n        robo.nhac_hop();\n        robo.di_trai(x / 100);\n        robo.di_xuong(x / 10 % 10);\n        robo.dat_hop();\n        robo.mo_cua(x % 10);\n        robo.di_trai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng: một số có 3 chữ số. Tách ra hàng trăm, hàng chục, hàng đơn vị.\n// Kệ bên phải và kệ bên dưới đều đánh số từ ô sát bảng: số 1, 2, 3...\n\nrobo.di_xuong();\n",
+      "goiY": [
+        "Chữ số hàng trăm của x là `Math.floor(x / 100)`, hàng đơn vị là `x % 10`. Hàng chục thì sao: bỏ hàng đơn vị đi trước, rồi lấy chữ số cuối?",
+        "Nhấc hộp xong phải quay về đúng ô bảng rồi mới đi xuống: đi sang trái đúng bằng số ô vừa đi sang phải.",
+        "Đặt hộp xong mới mở cửa, rồi qua cửa thêm một ô là tới cờ."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "robo.di_xuong();\nlet x = robo.doc_bang();\nrobo.di_phai(Math.floor(x / 100));\nrobo.nhac_hop();\nrobo.di_trai(Math.floor(x / 100));\nrobo.di_xuong(Math.floor(x / 10) % 10);\nrobo.dat_hop();\nrobo.mo_cua(x % 10);\nrobo.di_trai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng: một số có 3 chữ số. Tách ra hàng trăm, hàng chục, hàng đơn vị.\n// Kệ bên phải và kệ bên dưới đều đánh số từ ô sát bảng: số 1, 2, 3...\n\nrobo.di_xuong();\n",
+      "goiY": [
+        "Với `int x`, chữ số hàng trăm là `x / 100` (chia lấy phần nguyên), hàng đơn vị là `x % 10`. Hàng chục thì sao: bỏ hàng đơn vị đi trước, rồi lấy chữ số cuối?",
+        "Nhấc hộp xong phải quay về đúng ô bảng rồi mới đi xuống: đi sang trái đúng bằng số ô vừa đi sang phải.",
+        "Đặt hộp xong mới mở cửa, rồi qua cửa thêm một ô là tới cờ."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_xuong();\nint x = robo.doc_bang();\nrobo.di_phai(x / 100);\nrobo.nhac_hop();\nrobo.di_trai(x / 100);\nrobo.di_xuong(x / 10 % 10);\nrobo.dat_hop();\nrobo.mo_cua(x % 10);\nrobo.di_trai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng: một số có 3 chữ số. Tách ra hàng trăm, hàng chục, hàng đơn vị.\n\t// Kệ bên phải và kệ bên dưới đều đánh số từ ô sát bảng: số 1, 2, 3...\n\n\trobo.di_xuong()\n}\n",
+      "goiY": [
+        "Chữ số hàng trăm của x là `x / 100`, hàng đơn vị là `x % 10`. Hàng chục thì sao: bỏ hàng đơn vị đi trước, rồi lấy chữ số cuối?",
+        "Nhấc hộp xong phải quay về đúng ô bảng rồi mới đi xuống: đi sang trái đúng bằng số ô vừa đi sang phải.",
+        "Đặt hộp xong mới mở cửa, rồi qua cửa thêm một ô là tới cờ."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_xuong()\n\tx := robo.doc_bang().So()\n\trobo.di_phai(x / 100)\n\trobo.nhac_hop()\n\trobo.di_trai(x / 100)\n\trobo.di_xuong(x / 10 % 10)\n\trobo.dat_hop()\n\trobo.mo_cua(x % 10)\n\trobo.di_trai(2)\n}\n"
+    }
+  }
+}

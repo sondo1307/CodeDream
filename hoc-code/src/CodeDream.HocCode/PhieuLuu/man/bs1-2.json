@@ -1,0 +1,180 @@
+{
+  "id": "bs1-2",
+  "thuTu": 2022,
+  "ten": "Hầm nguyên tố",
+  "khaiNiem": "Số nguyên tố",
+  "moTa": "Hầm mỏ của Vua Số Học đầy **bẫy**, và hai cửa ở đây chỉ mở bằng số nguyên tố.\n\n- **Cửa 1:** bảng ghi hai số `[L, R]`. Mã là **số lượng số nguyên tố** trong đoạn từ L tới R (ví dụ `[10, 20]`: 11, 13, 17, 19 nên mã là 4).\n- **Cửa 2:** bảng ghi số `N` (không có chữ số 0). Xét **mọi đoạn chữ số liên tiếp** của N, mỗi đoạn là một số; mã là số đoạn là số nguyên tố (như bài Đếm số nguyên tố, đoạn trùng nhau vẫn đếm riêng). Ví dụ `373`: các đoạn 3, 7, 3, 37, 73, 373 đều nguyên tố, mã là 6.\n\nTrên đường có bẫy: thấy bẫy phía trước (`robo.co_bay(\"phai\")`) thì nhảy qua bằng `robo.nhay(\"phai\")`.\n\n**Kiến thức:** kiểm tra số nguyên tố (thử chia tới căn bậc hai), tách đoạn chữ số của một số.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 30
+  },
+  "banDo": [
+    {
+      "o": [
+        "######################",
+        "#R.^..BD.^.^..BD..^.C#",
+        "######################"
+      ],
+      "bang": {
+        "1,6": [
+          10,
+          40
+        ],
+        "1,14": 3797
+      },
+      "maCua": {
+        "1,7": 8,
+        "1,15": 9
+      },
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "########################",
+        "#R..^.^.BD.^..^.BD.^..C#",
+        "########################"
+      ],
+      "bang": {
+        "1,8": [
+          50,
+          120
+        ],
+        "1,16": 12379
+      },
+      "maCua": {
+        "1,9": 15,
+        "1,17": 9
+      },
+      "buocToiDa": 23
+    },
+    {
+      "o": [
+        "####################",
+        "#R^.BD^.^.BD...^.^C#",
+        "####################"
+      ],
+      "bang": {
+        "1,4": [
+          100,
+          199
+        ],
+        "1,10": 6173
+      },
+      "maCua": {
+        "1,5": 21,
+        "1,11": 8
+      },
+      "buocToiDa": 19
+    },
+    {
+      "o": [
+        "#################",
+        "#R.^.BD.^..BD^.C#",
+        "#################"
+      ],
+      "bang": {
+        "1,5": [
+          2,
+          30
+        ],
+        "1,11": 11317
+      },
+      "maCua": {
+        "1,6": 10,
+        "1,12": 10
+      },
+      "buocToiDa": 16
+    }
+  ],
+  "codeMau": "# Viết hàm kiểm tra số nguyên tố trước: thử chia cho 2, 3, 4... tới căn bậc hai.\n# Đường đi: gặp bẫy thì nhảy, gặp tường thì dừng (đang đứng trên bảng).\nrobo.di_phai()\n",
+  "goiY": [
+    "Số n là nguyên tố khi n ≥ 2 và không chia hết cho số nào từ 2 tới căn bậc hai của n (thử khi i * i ≤ n). Thử chia tới tận n cũng đúng nhưng chậm hơn nhiều.",
+    "Cửa 2: đổi N thành chuỗi chữ số. Hai vòng lặp lồng nhau chọn điểm đầu i và điểm cuối j, lấy đoạn từ i tới j đổi lại thành số rồi kiểm tra nguyên tố.",
+    "Hàm đi: lặp khi phía phải chưa là tường; có bẫy thì `robo.nhay(\"phai\")`, không thì `robo.di_phai()`. Gọi hàm 3 lần: tới cửa 1, tới cửa 2, tới cờ."
+  ],
+  "loiGiaiMau": "def nt(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n\ndef di():\n    while not robo.co_tuong(\"phai\"):\n        if robo.co_bay(\"phai\"):\n            robo.nhay(\"phai\")\n        else:\n            robo.di_phai()\n\ndi()\nL, R = robo.doc_bang()\ndem = 0\nfor x in range(L, R + 1):\n    if nt(x):\n        dem += 1\nrobo.mo_cua(dem)\ndi()\ns = str(robo.doc_bang())\ndem = 0\nfor i in range(len(s)):\n    for j in range(i + 1, len(s) + 1):\n        if nt(int(s[i:j])):\n            dem += 1\nrobo.mo_cua(dem)\ndi()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Viết hàm kiểm tra số nguyên tố trước: thử chia cho 2, 3, 4... tới căn bậc hai.\n    // Đường đi: gặp bẫy thì nhảy, gặp tường thì dừng (đang đứng trên bảng).\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Số n là nguyên tố khi n ≥ 2 và không chia hết cho số nào từ 2 tới căn bậc hai của n (thử khi `i * i <= n`). Thử chia tới tận n cũng đúng nhưng chậm hơn nhiều. Viết thành hàm `bool nt(int n)`.",
+        "Cửa 2: đổi N thành chuỗi chữ số bằng `to_string(n)`. Hai vòng lặp lồng nhau chọn điểm đầu i và điểm cuối j, lấy đoạn từ i tới j (`s.substr(i, j - i)`) đổi lại thành số bằng `stoi(...)` rồi kiểm tra nguyên tố.",
+        "Hàm đi: lặp khi phía phải chưa là tường; có bẫy thì `robo.nhay(\"phai\")`, không thì `robo.di_phai()`. Gọi hàm 3 lần: tới cửa 1, tới cửa 2, tới cờ."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nbool nt(int n) {\n    if (n < 2) {\n        return false;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return false;\n        }\n    }\n    return true;\n}\n\nvoid di() {\n    while (!robo.co_tuong(\"phai\")) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n    }\n}\n\nint main() {\n    di();\n    vector<int> lr = robo.doc_bang();\n    int dem = 0;\n    for (int x = lr[0]; x <= lr[1]; x++) {\n        if (nt(x)) {\n            dem++;\n        }\n    }\n    robo.mo_cua(dem);\n    di();\n    int n = robo.doc_bang();\n    string s = to_string(n);\n    dem = 0;\n    for (int i = 0; i < s.size(); i++) {\n        for (int j = i + 1; j <= s.size(); j++) {\n            if (nt(stoi(s.substr(i, j - i)))) {\n                dem++;\n            }\n        }\n    }\n    robo.mo_cua(dem);\n    di();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Viết hàm kiểm tra số nguyên tố trước: thử chia cho 2, 3, 4... tới căn bậc hai.\n    // Đường đi: gặp bẫy thì nhảy, gặp tường thì dừng (đang đứng trên bảng).\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Số n là nguyên tố khi n ≥ 2 và không chia hết cho số nào từ 2 tới căn bậc hai của n (thử khi `i * i <= n`). Viết hàm `bool nt(int n)` đặt trước `main`. Thử chia tới tận n cũng đúng nhưng chậm hơn nhiều.",
+        "Cửa 2: đổi N thành chuỗi chữ số bằng `sprintf(s, \"%d\", N);` (`char s[20];`). Hai vòng lặp lồng nhau chọn điểm đầu i và điểm cuối j; khi kéo dài j, số của đoạn là số cũ nhân 10 cộng `s[j] - '0'`. Kiểm tra nguyên tố từng số đó.",
+        "Hàm đi: lặp khi phía phải chưa là tường; có bẫy thì `robo.nhay(\"phai\");`, không thì `robo.di_phai();`. Gọi hàm 3 lần: tới cửa 1, tới cửa 2, tới cờ."
+      ],
+      "gon": 32,
+      "loiGiaiMau": "#include <stdio.h>\n\nbool nt(int n) {\n    if (n < 2) {\n        return false;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return false;\n        }\n    }\n    return true;\n}\n\nvoid di(void) {\n    while (!robo.co_tuong(\"phai\")) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n    }\n}\n\nint main(void) {\n    di();\n    int lr[2];\n    robo.doc_day(lr);\n    int dem = 0;\n    for (int x = lr[0]; x <= lr[1]; x++) {\n        if (nt(x)) {\n            dem++;\n        }\n    }\n    robo.mo_cua(dem);\n    di();\n    char s[20];\n    sprintf(s, \"%d\", robo.doc_bang());\n    dem = 0;\n    for (int i = 0; i < strlen(s); i++) {\n        int x = 0;\n        for (int j = i; j < strlen(s); j++) {\n            x = x * 10 + (s[j] - '0');\n            if (nt(x)) {\n                dem++;\n            }\n        }\n    }\n    robo.mo_cua(dem);\n    di();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Viết hàm kiểm tra số nguyên tố trước: thử chia cho 2, 3, 4... tới căn bậc hai.\n        // Đường đi: gặp bẫy thì nhảy, gặp tường thì dừng (đang đứng trên bảng).\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Số n là nguyên tố khi n ≥ 2 và không chia hết cho số nào từ 2 tới căn bậc hai của n (thử khi `i * i <= n`). Viết thành hàm `static boolean nt(int n)`. Thử chia tới tận n cũng đúng nhưng chậm hơn nhiều.",
+        "Cửa 2: đổi N thành chuỗi chữ số bằng `String.valueOf(n)`. Hai vòng lặp lồng nhau chọn điểm đầu i và điểm cuối j, lấy đoạn `s.substring(i, j)` đổi lại thành số bằng `Integer.parseInt(...)` rồi kiểm tra nguyên tố.",
+        "Hàm đi: lặp khi phía phải chưa là tường; có bẫy thì `robo.nhay(\"phai\");`, không thì `robo.di_phai();`. Gọi hàm 3 lần: tới cửa 1, tới cửa 2, tới cờ."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static boolean nt(int n) {\n        if (n < 2) {\n            return false;\n        }\n        for (int i = 2; i * i <= n; i++) {\n            if (n % i == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n\n    static void di() {\n        while (!robo.co_tuong(\"phai\")) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        di();\n        int[] lr = robo.doc_bang();\n        int dem = 0;\n        for (int x = lr[0]; x <= lr[1]; x++) {\n            if (nt(x)) {\n                dem++;\n            }\n        }\n        robo.mo_cua(dem);\n        di();\n        int n = robo.doc_bang();\n        String s = String.valueOf(n);\n        dem = 0;\n        for (int i = 0; i < s.length(); i++) {\n            for (int j = i + 1; j <= s.length(); j++) {\n                if (nt(Integer.parseInt(s.substring(i, j)))) {\n                    dem++;\n                }\n            }\n        }\n        robo.mo_cua(dem);\n        di();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Viết hàm kiểm tra số nguyên tố trước: thử chia cho 2, 3, 4... tới căn bậc hai.\n// Đường đi: gặp bẫy thì nhảy, gặp tường thì dừng (đang đứng trên bảng).\nrobo.di_phai();\n",
+      "goiY": [
+        "Số n là nguyên tố khi n ≥ 2 và không chia hết cho số nào từ 2 tới căn bậc hai của n (thử khi i * i ≤ n). Thử chia tới tận n cũng đúng nhưng chậm hơn nhiều.",
+        "Cửa 2: đổi N thành chuỗi chữ số bằng `String(n)`. Hai vòng lặp lồng nhau chọn điểm đầu i và điểm cuối j, lấy đoạn `s.slice(i, j)` đổi lại thành số bằng `Number(...)` rồi kiểm tra nguyên tố.",
+        "Hàm đi: lặp khi phía phải chưa là tường; có bẫy thì `robo.nhay(\"phai\")`, không thì `robo.di_phai()`. Gọi hàm 3 lần: tới cửa 1, tới cửa 2, tới cờ."
+      ],
+      "gon": 28,
+      "loiGiaiMau": "function nt(n) {\n  if (n < 2) {\n    return false;\n  }\n  for (let i = 2; i * i <= n; i++) {\n    if (n % i == 0) {\n      return false;\n    }\n  }\n  return true;\n}\n\nfunction di() {\n  while (!robo.co_tuong(\"phai\")) {\n    if (robo.co_bay(\"phai\")) {\n      robo.nhay(\"phai\");\n    } else {\n      robo.di_phai();\n    }\n  }\n}\n\ndi();\nlet [L, R] = robo.doc_bang();\nlet dem = 0;\nfor (let x = L; x <= R; x++) {\n  if (nt(x)) {\n    dem++;\n  }\n}\nrobo.mo_cua(dem);\ndi();\nlet s = String(robo.doc_bang());\ndem = 0;\nfor (let i = 0; i < s.length; i++) {\n  for (let j = i + 1; j <= s.length; j++) {\n    if (nt(Number(s.slice(i, j)))) {\n      dem++;\n    }\n  }\n}\nrobo.mo_cua(dem);\ndi();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Viết hàm kiểm tra số nguyên tố trước: thử chia cho 2, 3, 4... tới căn bậc hai.\n// Đường đi: gặp bẫy thì nhảy, gặp tường thì dừng (đang đứng trên bảng).\nrobo.di_phai();\n",
+      "goiY": [
+        "Số n là nguyên tố khi n ≥ 2 và không chia hết cho số nào từ 2 tới căn bậc hai của n (thử khi `i * i <= n`). Thử chia tới tận n cũng đúng nhưng chậm hơn nhiều.",
+        "Cửa 2: đổi N thành chuỗi chữ số bằng `n.ToString()`. Hai vòng lặp lồng nhau chọn điểm đầu i và điểm cuối j, lấy đoạn `s.Substring(i, j - i)` đổi lại thành số bằng `int.Parse(...)` rồi kiểm tra nguyên tố.",
+        "Hàm đi: lặp khi phía phải chưa là tường; có bẫy thì `robo.nhay(\"phai\")`, không thì `robo.di_phai()`. Gọi hàm 3 lần: tới cửa 1, tới cửa 2, tới cờ."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "var robo = new Robo();\n\nbool nt(int n)\n{\n    if (n < 2)\n    {\n        return false;\n    }\n    for (int i = 2; i * i <= n; i++)\n    {\n        if (n % i == 0)\n        {\n            return false;\n        }\n    }\n    return true;\n}\n\nvoid di()\n{\n    while (!robo.co_tuong(\"phai\"))\n    {\n        if (robo.co_bay(\"phai\"))\n        {\n            robo.nhay(\"phai\");\n        }\n        else\n        {\n            robo.di_phai();\n        }\n    }\n}\n\ndi();\n(int L, int R) = robo.doc_bang();\nint dem = 0;\nfor (int x = L; x <= R; x++)\n{\n    if (nt(x))\n    {\n        dem++;\n    }\n}\nrobo.mo_cua(dem);\ndi();\nint n = robo.doc_bang();\nstring s = n.ToString();\ndem = 0;\nfor (int i = 0; i < s.Length; i++)\n{\n    for (int j = i + 1; j <= s.Length; j++)\n    {\n        if (nt(int.Parse(s.Substring(i, j - i))))\n        {\n            dem++;\n        }\n    }\n}\nrobo.mo_cua(dem);\ndi();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Viết hàm kiểm tra số nguyên tố trước: thử chia cho 2, 3, 4... tới căn bậc hai.\n\t// Đường đi: gặp bẫy thì nhảy, gặp tường thì dừng (đang đứng trên bảng).\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Số n là nguyên tố khi n ≥ 2 và không chia hết cho số nào từ 2 tới căn bậc hai của n (thử khi `i*i <= n`). Thử chia tới tận n cũng đúng nhưng chậm hơn nhiều. Viết thành hàm `func nt(n int) bool {`.",
+        "Cửa 2: đổi N thành chuỗi chữ số bằng `strconv.Itoa(n)` (nhớ `import \"strconv\"`). Hai vòng lặp lồng nhau chọn điểm đầu i và điểm cuối j, lấy đoạn `s[i:j]` đổi lại thành số bằng `x, _ := strconv.Atoi(s[i:j])` rồi kiểm tra nguyên tố.",
+        "Hàm đi: lặp khi phía phải chưa là tường; có bẫy thì `robo.nhay(\"phai\")`, không thì `robo.di_phai()`. Gọi hàm 3 lần: tới cửa 1, tới cửa 2, tới cờ."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "package main\n\nimport \"strconv\"\n\nfunc nt(n int) bool {\n\tif n < 2 {\n\t\treturn false\n\t}\n\tfor i := 2; i*i <= n; i++ {\n\t\tif n%i == 0 {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n\nfunc di() {\n\tfor !robo.co_tuong(\"phai\") {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n\nfunc main() {\n\tdi()\n\tlr := robo.doc_bang().Day()\n\tdem := 0\n\tfor x := lr[0]; x <= lr[1]; x++ {\n\t\tif nt(x) {\n\t\t\tdem++\n\t\t}\n\t}\n\trobo.mo_cua(dem)\n\tdi()\n\ts := strconv.Itoa(robo.doc_bang().So())\n\tdem = 0\n\tfor i := 0; i < len(s); i++ {\n\t\tfor j := i + 1; j <= len(s); j++ {\n\t\t\tx, _ := strconv.Atoi(s[i:j])\n\t\t\tif nt(x) {\n\t\t\t\tdem++\n\t\t\t}\n\t\t}\n\t}\n\trobo.mo_cua(dem)\n\tdi()\n}\n"
+    }
+  }
+}

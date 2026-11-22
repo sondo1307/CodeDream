@@ -1,0 +1,573 @@
+{
+  "id": "nb3-5",
+  "thuTu": 1065,
+  "ten": "Cân bằng kho hàng",
+  "khaiNiem": "Nhỏ nhất, lớn nhất",
+  "moTa": "Kho hàng của Robo có một dãy chồng hộp, chồng cao chồng thấp, trông chênh vênh quá! Bảng đầu dãy ghi **n**: số chỗ để hộp, đánh số từ 1 đến n (từ trái sang phải). Có chỗ còn trống trơn.\n\n**Nhiệm vụ:** nhấc **hộp trên cùng** của chồng **cao nhất** đặt lên chồng **thấp nhất**, rồi tới cờ.\n\n- Có nhiều chồng cao bằng nhau thì lấy chồng **đứng đầu tiên** (bên trái nhất). Chồng thấp nhất cũng vậy.\n- `robo.so_hop()` cho biết chồng dưới chân Robo có mấy hộp (không tốn bước).\n- `robo.nhac_hop()` nhấc hộp trên cùng, `robo.dat_hop()` đặt hộp đang cầm xuống chồng dưới chân (mỗi lệnh 1 bước, tay nâng chỉ cầm được 1 hộp).\n\nVí dụ chiều cao các chồng là 3, 5, 2, 5, 4: chồng cao nhất là chồng số 2, chồng thấp nhất là chồng số 3.\n\n**Kiến thức:** tìm số lớn nhất, nhỏ nhất của dãy bằng vòng lặp, nhớ thêm **vị trí** của chúng.",
+  "mucTieu": {
+    "denDich": true,
+    "xepHop": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop",
+    "so_hop"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 23
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#RB.....C#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 5
+      },
+      "hop": {
+        "1,3": [
+          3,
+          2,
+          5
+        ],
+        "1,4": [
+          2,
+          8,
+          8,
+          8,
+          7
+        ],
+        "1,5": [
+          4,
+          2
+        ],
+        "1,6": [
+          8,
+          1,
+          7,
+          7,
+          1
+        ],
+        "1,7": [
+          8,
+          5,
+          4,
+          2
+        ]
+      },
+      "dichHop": {
+        "1,3": [
+          3,
+          2,
+          5
+        ],
+        "1,4": [
+          2,
+          8,
+          8,
+          8
+        ],
+        "1,5": [
+          4,
+          2,
+          7
+        ],
+        "1,6": [
+          8,
+          1,
+          7,
+          7,
+          1
+        ],
+        "1,7": [
+          8,
+          5,
+          4,
+          2
+        ]
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "############",
+        "#RB.......C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 7
+      },
+      "hop": {
+        "1,3": [
+          1,
+          2,
+          2,
+          6
+        ],
+        "1,4": [
+          3
+        ],
+        "1,5": [
+          5,
+          5,
+          4,
+          1,
+          3,
+          7
+        ],
+        "1,6": [
+          7,
+          9
+        ],
+        "1,7": [
+          6,
+          9,
+          8,
+          9,
+          5,
+          1
+        ],
+        "1,8": [
+          1
+        ],
+        "1,9": [
+          6,
+          8,
+          6
+        ]
+      },
+      "dichHop": {
+        "1,3": [
+          1,
+          2,
+          2,
+          6
+        ],
+        "1,4": [
+          3,
+          7
+        ],
+        "1,5": [
+          5,
+          5,
+          4,
+          1,
+          3
+        ],
+        "1,6": [
+          7,
+          9
+        ],
+        "1,7": [
+          6,
+          9,
+          8,
+          9,
+          5,
+          1
+        ],
+        "1,8": [
+          1
+        ],
+        "1,9": [
+          6,
+          8,
+          6
+        ]
+      },
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "########",
+        "#RB...C#",
+        "########"
+      ],
+      "bang": {
+        "1,2": 3
+      },
+      "hop": {
+        "1,3": [
+          4,
+          9
+        ],
+        "1,5": [
+          3,
+          6,
+          8
+        ]
+      },
+      "dichHop": {
+        "1,3": [
+          4,
+          9
+        ],
+        "1,4": [
+          8
+        ],
+        "1,5": [
+          3,
+          6
+        ]
+      },
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "#############",
+        "#RB........C#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 8
+      },
+      "hop": {
+        "1,3": [
+          4,
+          5,
+          2,
+          7,
+          8,
+          3
+        ],
+        "1,4": [
+          2,
+          2,
+          1
+        ],
+        "1,5": [
+          7,
+          9,
+          5
+        ],
+        "1,6": [
+          1,
+          4,
+          9,
+          9,
+          6
+        ],
+        "1,7": [
+          5,
+          3
+        ],
+        "1,8": [
+          2,
+          5,
+          4,
+          1,
+          5,
+          5
+        ],
+        "1,9": [
+          4,
+          3
+        ],
+        "1,10": [
+          5,
+          5,
+          6,
+          2
+        ]
+      },
+      "dichHop": {
+        "1,3": [
+          4,
+          5,
+          2,
+          7,
+          8
+        ],
+        "1,4": [
+          2,
+          2,
+          1
+        ],
+        "1,5": [
+          7,
+          9,
+          5
+        ],
+        "1,6": [
+          1,
+          4,
+          9,
+          9,
+          6
+        ],
+        "1,7": [
+          5,
+          3,
+          3
+        ],
+        "1,8": [
+          2,
+          5,
+          4,
+          1,
+          5,
+          5
+        ],
+        "1,9": [
+          4,
+          3
+        ],
+        "1,10": [
+          5,
+          5,
+          6,
+          2
+        ]
+      },
+      "buocToiDa": 26
+    },
+    {
+      "o": [
+        "###########",
+        "#RB......C#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 6
+      },
+      "hop": {
+        "1,3": [
+          5
+        ],
+        "1,4": [
+          6,
+          9,
+          1,
+          8
+        ],
+        "1,5": [
+          4,
+          1
+        ],
+        "1,6": [
+          3,
+          2,
+          6,
+          8
+        ],
+        "1,7": [
+          4,
+          7,
+          9,
+          2,
+          4,
+          1
+        ],
+        "1,8": [
+          4,
+          7,
+          5
+        ]
+      },
+      "dichHop": {
+        "1,3": [
+          5,
+          1
+        ],
+        "1,4": [
+          6,
+          9,
+          1,
+          8
+        ],
+        "1,5": [
+          4,
+          1
+        ],
+        "1,6": [
+          3,
+          2,
+          6,
+          8
+        ],
+        "1,7": [
+          4,
+          7,
+          9,
+          2,
+          4
+        ],
+        "1,8": [
+          4,
+          7,
+          5
+        ]
+      },
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "###########",
+        "#RB......C#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 6
+      },
+      "hop": {
+        "1,3": [
+          2,
+          8
+        ],
+        "1,4": [
+          5,
+          1,
+          1
+        ],
+        "1,5": [
+          3,
+          8,
+          6,
+          6
+        ],
+        "1,6": [
+          1,
+          5,
+          8,
+          4,
+          7
+        ],
+        "1,7": [
+          9,
+          9,
+          2,
+          4,
+          9,
+          5
+        ],
+        "1,8": [
+          2
+        ]
+      },
+      "dichHop": {
+        "1,3": [
+          2,
+          8
+        ],
+        "1,4": [
+          5,
+          1,
+          1
+        ],
+        "1,5": [
+          3,
+          8,
+          6,
+          6
+        ],
+        "1,6": [
+          1,
+          5,
+          8,
+          4,
+          7
+        ],
+        "1,7": [
+          9,
+          9,
+          2,
+          4,
+          9
+        ],
+        "1,8": [
+          2,
+          5
+        ]
+      },
+      "buocToiDa": 12
+    }
+  ],
+  "codeMau": "# Bảng ghi n: số chỗ để hộp. robo.so_hop() cho biết chồng dưới chân có mấy hộp.\n# Nhấc hộp trên cùng của chồng cao nhất, đặt lên chồng thấp nhất, rồi tới cờ.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Đi qua lần lượt n chồng, ở mỗi chồng đọc chiều cao bằng robo.so_hop(). Nhớ chiều cao lớn nhất đã gặp và vị trí của nó; chỉ đổi khi gặp chồng **cao hơn hẳn**, như vậy giữ được chồng đứng đầu tiên. Làm y như vậy với chồng thấp nhất.",
+    "Đi hết dãy, Robo đang đứng ở chồng số n. Muốn tới chồng số k (k nhỏ hơn n) thì đi sang trái n − k ô. Cẩn thận: Robo không đi được 0 ô, nên cần if khi k bằng n.",
+    "Đặt hộp xong, cờ nằm ngay sau chồng số n: tính xem từ chồng đang đứng phải đi sang phải mấy ô."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\ncao = 0\nvt_cao = 0\nthap = 1000\nvt_thap = 0\nfor i in range(1, n + 1):\n    robo.di_phai()\n    h = robo.so_hop()\n    if h > cao:\n        cao = h\n        vt_cao = i\n    if h < thap:\n        thap = h\n        vt_thap = i\nif vt_cao < n:\n    robo.di_trai(n - vt_cao)\nrobo.nhac_hop()\nif vt_thap < vt_cao:\n    robo.di_trai(vt_cao - vt_thap)\nelse:\n    robo.di_phai(vt_thap - vt_cao)\nrobo.dat_hop()\nrobo.di_phai(n + 1 - vt_thap)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bảng ghi n: số chỗ để hộp. robo.so_hop() cho biết chồng dưới chân có mấy hộp.\n    // Nhấc hộp trên cùng của chồng cao nhất, đặt lên chồng thấp nhất, rồi tới cờ.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đi qua lần lượt n chồng, ở mỗi chồng đọc chiều cao bằng `robo.so_hop()`. Nhớ chiều cao lớn nhất đã gặp và vị trí của nó; chỉ đổi khi gặp chồng **cao hơn hẳn**, như vậy giữ được chồng đứng đầu tiên. Làm y như vậy với chồng thấp nhất.",
+        "Đi hết dãy, Robo đang đứng ở chồng số n. Muốn tới chồng số k (k nhỏ hơn n) thì đi sang trái n − k ô. Cẩn thận: Robo không đi được 0 ô, nên cần if khi k bằng n.",
+        "Đặt hộp xong, cờ nằm ngay sau chồng số n: tính xem từ chồng đang đứng phải đi sang phải mấy ô."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int cao = 0;\n    int vt_cao = 0;\n    int thap = 1000;\n    int vt_thap = 0;\n    for (int i = 1; i <= n; i++) {\n        robo.di_phai();\n        int h = robo.so_hop();\n        if (h > cao) {\n            cao = h;\n            vt_cao = i;\n        }\n        if (h < thap) {\n            thap = h;\n            vt_thap = i;\n        }\n    }\n    if (vt_cao < n) {\n        robo.di_trai(n - vt_cao);\n    }\n    robo.nhac_hop();\n    if (vt_thap < vt_cao) {\n        robo.di_trai(vt_cao - vt_thap);\n    } else {\n        robo.di_phai(vt_thap - vt_cao);\n    }\n    robo.dat_hop();\n    robo.di_phai(n + 1 - vt_thap);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng ghi n: số chỗ để hộp. robo.so_hop() cho biết chồng dưới chân có mấy hộp.\n    // Nhấc hộp trên cùng của chồng cao nhất, đặt lên chồng thấp nhất, rồi tới cờ.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đi qua lần lượt n chồng, ở mỗi chồng đọc chiều cao bằng `robo.so_hop()`. Nhớ chiều cao lớn nhất đã gặp và vị trí của nó; chỉ đổi khi gặp chồng **cao hơn hẳn**, như vậy giữ được chồng đứng đầu tiên. Làm y như vậy với chồng thấp nhất.",
+        "Đi hết dãy, Robo đang đứng ở chồng số n. Muốn tới chồng số k (k nhỏ hơn n) thì đi sang trái n − k ô. Cẩn thận: Robo không đi được 0 ô, nên cần `if` khi k bằng n.",
+        "Đặt hộp xong, cờ nằm ngay sau chồng số n: tính xem từ chồng đang đứng phải đi sang phải mấy ô."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int cao = 0;\n    int vt_cao = 0;\n    int thap = 1000;\n    int vt_thap = 0;\n    for (int i = 1; i <= n; i++) {\n        robo.di_phai();\n        int h = robo.so_hop();\n        if (h > cao) {\n            cao = h;\n            vt_cao = i;\n        }\n        if (h < thap) {\n            thap = h;\n            vt_thap = i;\n        }\n    }\n    if (vt_cao < n) {\n        robo.di_trai(n - vt_cao);\n    }\n    robo.nhac_hop();\n    if (vt_thap < vt_cao) {\n        robo.di_trai(vt_cao - vt_thap);\n    } else {\n        robo.di_phai(vt_thap - vt_cao);\n    }\n    robo.dat_hop();\n    robo.di_phai(n + 1 - vt_thap);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng ghi n: số chỗ để hộp. robo.so_hop() cho biết chồng dưới chân có mấy hộp.\n        // Nhấc hộp trên cùng của chồng cao nhất, đặt lên chồng thấp nhất, rồi tới cờ.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đi qua lần lượt n chồng, ở mỗi chồng đọc chiều cao bằng `robo.so_hop()`. Nhớ chiều cao lớn nhất đã gặp và vị trí của nó; chỉ đổi khi gặp chồng **cao hơn hẳn**, như vậy giữ được chồng đứng đầu tiên. Làm y như vậy với chồng thấp nhất.",
+        "Đi hết dãy, Robo đang đứng ở chồng số n. Muốn tới chồng số k (k nhỏ hơn n) thì đi sang trái n − k ô. Cẩn thận: Robo không đi được 0 ô, nên cần if khi k bằng n.",
+        "Đặt hộp xong, cờ nằm ngay sau chồng số n: tính xem từ chồng đang đứng phải đi sang phải mấy ô."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        int cao = 0;\n        int vt_cao = 0;\n        int thap = 1000;\n        int vt_thap = 0;\n        for (int i = 1; i <= n; i++) {\n            robo.di_phai();\n            int h = robo.so_hop();\n            if (h > cao) {\n                cao = h;\n                vt_cao = i;\n            }\n            if (h < thap) {\n                thap = h;\n                vt_thap = i;\n            }\n        }\n        if (vt_cao < n) {\n            robo.di_trai(n - vt_cao);\n        }\n        robo.nhac_hop();\n        if (vt_thap < vt_cao) {\n            robo.di_trai(vt_cao - vt_thap);\n        } else {\n            robo.di_phai(vt_thap - vt_cao);\n        }\n        robo.dat_hop();\n        robo.di_phai(n + 1 - vt_thap);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng ghi n: số chỗ để hộp. robo.so_hop() cho biết chồng dưới chân có mấy hộp.\n// Nhấc hộp trên cùng của chồng cao nhất, đặt lên chồng thấp nhất, rồi tới cờ.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Đi qua lần lượt n chồng, ở mỗi chồng đọc chiều cao bằng robo.so_hop(). Nhớ chiều cao lớn nhất đã gặp và vị trí của nó; chỉ đổi khi gặp chồng **cao hơn hẳn**, như vậy giữ được chồng đứng đầu tiên. Làm y như vậy với chồng thấp nhất.",
+        "Đi hết dãy, Robo đang đứng ở chồng số n. Muốn tới chồng số k (k nhỏ hơn n) thì đi sang trái n − k ô. Cẩn thận: Robo không đi được 0 ô, nên cần if khi k bằng n.",
+        "Đặt hộp xong, cờ nằm ngay sau chồng số n: tính xem từ chồng đang đứng phải đi sang phải mấy ô."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nlet cao = 0;\nlet vt_cao = 0;\nlet thap = 1000;\nlet vt_thap = 0;\nfor (let i = 1; i <= n; i++) {\n  robo.di_phai();\n  let h = robo.so_hop();\n  if (h > cao) {\n    cao = h;\n    vt_cao = i;\n  }\n  if (h < thap) {\n    thap = h;\n    vt_thap = i;\n  }\n}\nif (vt_cao < n) {\n  robo.di_trai(n - vt_cao);\n}\nrobo.nhac_hop();\nif (vt_thap < vt_cao) {\n  robo.di_trai(vt_cao - vt_thap);\n} else {\n  robo.di_phai(vt_thap - vt_cao);\n}\nrobo.dat_hop();\nrobo.di_phai(n + 1 - vt_thap);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng ghi n: số chỗ để hộp. robo.so_hop() cho biết chồng dưới chân có mấy hộp.\n// Nhấc hộp trên cùng của chồng cao nhất, đặt lên chồng thấp nhất, rồi tới cờ.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Đi qua lần lượt n chồng, ở mỗi chồng đọc chiều cao bằng robo.so_hop(). Nhớ chiều cao lớn nhất đã gặp và vị trí của nó; chỉ đổi khi gặp chồng **cao hơn hẳn**, như vậy giữ được chồng đứng đầu tiên. Làm y như vậy với chồng thấp nhất.",
+        "Đi hết dãy, Robo đang đứng ở chồng số n. Muốn tới chồng số k (k nhỏ hơn n) thì đi sang trái n − k ô. Cẩn thận: Robo không đi được 0 ô, nên cần if khi k bằng n.",
+        "Đặt hộp xong, cờ nằm ngay sau chồng số n: tính xem từ chồng đang đứng phải đi sang phải mấy ô."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nint cao = 0;\nint vt_cao = 0;\nint thap = 1000;\nint vt_thap = 0;\nfor (int i = 1; i <= n; i++)\n{\n    robo.di_phai();\n    int h = robo.so_hop();\n    if (h > cao)\n    {\n        cao = h;\n        vt_cao = i;\n    }\n    if (h < thap)\n    {\n        thap = h;\n        vt_thap = i;\n    }\n}\nif (vt_cao < n)\n{\n    robo.di_trai(n - vt_cao);\n}\nrobo.nhac_hop();\nif (vt_thap < vt_cao)\n{\n    robo.di_trai(vt_cao - vt_thap);\n}\nelse\n{\n    robo.di_phai(vt_thap - vt_cao);\n}\nrobo.dat_hop();\nrobo.di_phai(n + 1 - vt_thap);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng ghi n: số chỗ để hộp. robo.so_hop() cho biết chồng dưới chân có mấy hộp.\n\t// Nhấc hộp trên cùng của chồng cao nhất, đặt lên chồng thấp nhất, rồi tới cờ.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đi qua lần lượt n chồng (`for i := 1; i <= n; i++ {`), ở mỗi chồng đọc chiều cao bằng robo.so_hop(). Nhớ chiều cao lớn nhất đã gặp và vị trí của nó; chỉ đổi khi gặp chồng **cao hơn hẳn**, như vậy giữ được chồng đứng đầu tiên. Làm y như vậy với chồng thấp nhất.",
+        "Đi hết dãy, Robo đang đứng ở chồng số n. Muốn tới chồng số k (k nhỏ hơn n) thì đi sang trái n − k ô. Cẩn thận: Robo không đi được 0 ô, nên cần if khi k bằng n.",
+        "Đặt hộp xong, cờ nằm ngay sau chồng số n: tính xem từ chồng đang đứng phải đi sang phải mấy ô."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tcao := 0\n\tvt_cao := 0\n\tthap := 1000\n\tvt_thap := 0\n\tfor i := 1; i <= n; i++ {\n\t\trobo.di_phai()\n\t\th := robo.so_hop()\n\t\tif h > cao {\n\t\t\tcao = h\n\t\t\tvt_cao = i\n\t\t}\n\t\tif h < thap {\n\t\t\tthap = h\n\t\t\tvt_thap = i\n\t\t}\n\t}\n\tif vt_cao < n {\n\t\trobo.di_trai(n - vt_cao)\n\t}\n\trobo.nhac_hop()\n\tif vt_thap < vt_cao {\n\t\trobo.di_trai(vt_cao - vt_thap)\n\t} else {\n\t\trobo.di_phai(vt_thap - vt_cao)\n\t}\n\trobo.dat_hop()\n\trobo.di_phai(n + 1 - vt_thap)\n}\n"
+    }
+  }
+}

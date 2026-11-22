@@ -1,0 +1,276 @@
+{
+  "id": "nb5-7",
+  "thuTu": 1107,
+  "ten": "Mỏ vàng theo cột",
+  "khaiNiem": "Tổng từng cột, cột tăng dần",
+  "moTa": "Robo tìm tới một mỏ vàng. Bảng ở đầu đường là một **bảng số nhiều hàng** (mảng hai chiều): mỗi cột là một mạch vàng, mỗi số là lượng vàng ở một tầng, tính từ trên xuống.\n\n- Cửa 1: mã là dãy hai số `[tổng lớn nhất của một cột, số hiệu cột đó]` (cột đánh số từ 1). Nhiều cột cùng tổng lớn nhất thì lấy cột có **số hiệu lớn nhất** (như bài *Cột max*).\n- Cửa 2: mã là **số cột không giảm** từ trên xuống: mỗi số không nhỏ hơn số ngay trên nó (như bài *Cột tăng dần*).\n\nĐường hầm có bẫy, nhảy qua nhé. Mỗi mỏ một khác. Kiến thức: duyệt mảng hai chiều **theo cột** (vòng ngoài là cột, vòng trong là hàng).",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 29
+  },
+  "banDo": [
+    {
+      "o": [
+        "#####################",
+        "#RB..^..D..^.^..D..C#",
+        "#####################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            3,
+            9,
+            2,
+            5
+          ],
+          [
+            4,
+            1,
+            6,
+            5
+          ],
+          [
+            8,
+            2,
+            7,
+            1
+          ]
+        ]
+      },
+      "maCua": {
+        "1,8": [
+          15,
+          3
+        ],
+        "1,16": 2
+      },
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "########################",
+        "#RB.^.^...D...^...D.^.C#",
+        "########################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            1,
+            5,
+            2,
+            0,
+            4
+          ],
+          [
+            2,
+            5,
+            1,
+            3,
+            4
+          ],
+          [
+            6,
+            4,
+            3,
+            3,
+            9
+          ],
+          [
+            6,
+            8,
+            0,
+            7,
+            1
+          ]
+        ]
+      },
+      "maCua": {
+        "1,10": [
+          22,
+          2
+        ],
+        "1,18": 2
+      },
+      "buocToiDa": 23
+    },
+    {
+      "o": [
+        "################",
+        "#RB....D.^..D.C#",
+        "################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            10,
+            3,
+            7
+          ],
+          [
+            2,
+            11,
+            5
+          ],
+          [
+            3,
+            9,
+            7
+          ],
+          [
+            8,
+            1,
+            4
+          ],
+          [
+            9,
+            0,
+            12
+          ]
+        ]
+      },
+      "maCua": {
+        "1,7": [
+          35,
+          3
+        ],
+        "1,12": 0
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "##################",
+        "#RB^.^.^.D.^.D..C#",
+        "##################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            5,
+            1,
+            7,
+            4,
+            2,
+            6
+          ],
+          [
+            5,
+            2,
+            3,
+            9,
+            8,
+            6
+          ],
+          [
+            1,
+            3,
+            9,
+            2,
+            8,
+            6
+          ]
+        ]
+      },
+      "maCua": {
+        "1,9": [
+          19,
+          3
+        ],
+        "1,13": 3
+      },
+      "buocToiDa": 17
+    }
+  ],
+  "codeMau": "# Bảng đầu đường là mảng hai chiều.\nrobo.di_phai()\nm = robo.doc_bang()\n",
+  "goiY": [
+    "Duyệt theo cột: vòng ngoài chạy qua từng cột j, vòng trong chạy qua từng hàng i, cộng m[i][j]. Giữ tổng lớn nhất và số hiệu cột; tổng mới **lớn hơn hoặc bằng** tổng lớn nhất thì cập nhật, như vậy cột sau thắng khi bằng nhau.",
+    "Cột không giảm: giả sử cột đó đạt, gặp một hàng i mà số ở hàng i lớn hơn số ở hàng i + 1 thì cột không đạt.",
+    "Đi sang phải tới cờ: bẫy thì nhảy, bị chắn thì là cửa; dùng một biến đếm số cửa đã mở để chọn mã."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nm = robo.doc_bang()\nso_hang = len(m)\nso_cot = len(m[0])\nlon_nhat = -1\nvi_tri = 0\ntang = 0\nfor j in range(so_cot):\n    t = 0\n    dat = True\n    for i in range(so_hang):\n        t = t + m[i][j]\n        if i > 0 and m[i - 1][j] > m[i][j]:\n            dat = False\n    if t >= lon_nhat:\n        lon_nhat = t\n        vi_tri = j + 1\n    if dat:\n        tang = tang + 1\nso_cua = 0\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        if so_cua == 0:\n            robo.mo_cua([lon_nhat, vi_tri])\n        else:\n            robo.mo_cua(tang)\n        so_cua = so_cua + 1\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Bảng đầu đường là mảng hai chiều.\n    robo.di_phai();\n    vector<vector<int>> m = robo.doc_bang();\n    return 0;\n}\n",
+      "moTa": "Robo tìm tới một mỏ vàng. Bảng ở đầu đường là một **bảng số nhiều hàng** (mảng hai chiều `vector<vector<int>>`): mỗi cột là một mạch vàng, mỗi số là lượng vàng ở một tầng, tính từ trên xuống.\n\n- Cửa 1: mã là dãy hai số `{tổng lớn nhất của một cột, số hiệu cột đó}` (cột đánh số từ 1). Nhiều cột cùng tổng lớn nhất thì lấy cột có **số hiệu lớn nhất** (như bài *Cột max*).\n- Cửa 2: mã là **số cột không giảm** từ trên xuống: mỗi số không nhỏ hơn số ngay trên nó (như bài *Cột tăng dần*).\n\nĐường hầm có bẫy, nhảy qua nhé. Mỗi mỏ một khác. Kiến thức: duyệt mảng hai chiều **theo cột** (vòng ngoài là cột, vòng trong là hàng).",
+      "goiY": [
+        "Duyệt theo cột: vòng ngoài chạy qua từng cột j, vòng trong chạy qua từng hàng i, cộng m[i][j]. Giữ tổng lớn nhất và số hiệu cột; tổng mới **lớn hơn hoặc bằng** tổng lớn nhất thì cập nhật, như vậy cột sau thắng khi bằng nhau.",
+        "Cột không giảm: giả sử cột đó đạt, gặp một hàng i mà số ở hàng i lớn hơn số ở hàng i + 1 thì cột không đạt.",
+        "Đi sang phải tới cờ: bẫy thì nhảy, bị chắn thì là cửa; dùng một biến đếm số cửa đã mở để chọn mã."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<vector<int>> m = robo.doc_bang();\n    int so_hang = m.size();\n    int so_cot = m[0].size();\n    int lon_nhat = -1;\n    int vi_tri = 0;\n    int tang = 0;\n    for (int j = 0; j < so_cot; j++) {\n        int t = 0;\n        bool dat = true;\n        for (int i = 0; i < so_hang; i++) {\n            t = t + m[i][j];\n            if (i > 0 && m[i - 1][j] > m[i][j]) {\n                dat = false;\n            }\n        }\n        if (t >= lon_nhat) {\n            lon_nhat = t;\n            vi_tri = j + 1;\n        }\n        if (dat) {\n            tang = tang + 1;\n        }\n    }\n    int so_cua = 0;\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            if (so_cua == 0) {\n                robo.mo_cua({lon_nhat, vi_tri});\n            } else {\n                robo.mo_cua(tang);\n            }\n            so_cua = so_cua + 1;\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n    // Bảng đầu đường là mảng hai chiều.\n    robo.di_phai();\n    int m[20][20], so_hang, so_cot;\n    robo.doc_ma_tran(m, &so_hang, &so_cot);\n    return 0;\n}\n",
+      "goiY": [
+        "Duyệt theo cột: vòng ngoài chạy qua từng cột j, vòng trong chạy qua từng hàng i, cộng `m[i][j]`. Giữ tổng lớn nhất và số hiệu cột; tổng mới **lớn hơn hoặc bằng** (`>=`) tổng lớn nhất thì cập nhật, như vậy cột sau thắng khi bằng nhau.",
+        "Cột không giảm: giả sử cột đó đạt (`bool dat = true;`), gặp một hàng i mà số ở hàng i lớn hơn số ở hàng i + 1 thì cột không đạt.",
+        "Đi sang phải tới cờ: bẫy thì nhảy, bị chắn thì là cửa; dùng một biến đếm số cửa đã mở để chọn mã. Mã cửa 1 là mảng hai số, mở bằng `robo.mo_cua_day`."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n    robo.di_phai();\n    int m[20][20], so_hang, so_cot;\n    robo.doc_ma_tran(m, &so_hang, &so_cot);\n    int lon_nhat = -1;\n    int vi_tri = 0;\n    int tang = 0;\n    for (int j = 0; j < so_cot; j++) {\n        int t = 0;\n        bool dat = true;\n        for (int i = 0; i < so_hang; i++) {\n            t += m[i][j];\n            if (i > 0 && m[i - 1][j] > m[i][j]) {\n                dat = false;\n            }\n        }\n        if (t >= lon_nhat) {\n            lon_nhat = t;\n            vi_tri = j + 1;\n        }\n        if (dat) {\n            tang++;\n        }\n    }\n    int so_cua = 0;\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            if (so_cua == 0) {\n                int kq[2] = {lon_nhat, vi_tri};\n                robo.mo_cua_day(kq, 2);\n            } else {\n                robo.mo_cua(tang);\n            }\n            so_cua++;\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu đường là mảng hai chiều.\n        robo.di_phai();\n        int[][] m = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Số hàng là `m.length`, số cột là `m[0].length`. Duyệt theo cột: vòng ngoài chạy qua từng cột j, vòng trong chạy qua từng hàng i, cộng `m[i][j]`. Giữ tổng lớn nhất và số hiệu cột; tổng mới **lớn hơn hoặc bằng** tổng lớn nhất thì cập nhật, như vậy cột sau thắng khi bằng nhau.",
+        "Cột không giảm: dùng một biến `boolean dat = true;` cho mỗi cột, gặp một hàng i mà số ở hàng i lớn hơn số ở hàng i + 1 thì cột không đạt.",
+        "Đi sang phải tới cờ: bẫy thì nhảy, bị chắn thì là cửa; dùng một biến đếm số cửa đã mở để chọn mã. Cửa 1 mở bằng mảng `new int[] {tổng, cột}`."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[][] m = robo.doc_bang();\n        int so_hang = m.length;\n        int so_cot = m[0].length;\n        int lon_nhat = -1;\n        int vi_tri = 0;\n        int tang = 0;\n        for (int j = 0; j < so_cot; j++) {\n            int t = 0;\n            boolean dat = true;\n            for (int i = 0; i < so_hang; i++) {\n                t = t + m[i][j];\n                if (i > 0 && m[i - 1][j] > m[i][j]) {\n                    dat = false;\n                }\n            }\n            if (t >= lon_nhat) {\n                lon_nhat = t;\n                vi_tri = j + 1;\n            }\n            if (dat) {\n                tang = tang + 1;\n            }\n        }\n        int so_cua = 0;\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                if (so_cua == 0) {\n                    robo.mo_cua(new int[] {lon_nhat, vi_tri});\n                } else {\n                    robo.mo_cua(tang);\n                }\n                so_cua = so_cua + 1;\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu đường là mảng hai chiều.\nrobo.di_phai();\nlet m = robo.doc_bang();\n",
+      "goiY": [
+        "Duyệt theo cột: vòng ngoài chạy qua từng cột j, vòng trong chạy qua từng hàng i, cộng `m[i][j]`. Giữ tổng lớn nhất và số hiệu cột; tổng mới **lớn hơn hoặc bằng** (`>=`) tổng lớn nhất thì cập nhật, như vậy cột sau thắng khi bằng nhau.",
+        "Cột không giảm: giả sử cột đó đạt (`let dat = true;`), gặp một hàng i mà số ở hàng i lớn hơn số ở hàng i + 1 thì cột không đạt.",
+        "Đi sang phải tới cờ: bẫy thì nhảy, bị chắn thì là cửa; dùng một biến đếm số cửa đã mở để chọn mã."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "robo.di_phai();\nlet m = robo.doc_bang();\nlet so_hang = m.length;\nlet so_cot = m[0].length;\nlet lon_nhat = -1;\nlet vi_tri = 0;\nlet tang = 0;\nfor (let j = 0; j < so_cot; j++) {\n  let t = 0;\n  let dat = true;\n  for (let i = 0; i < so_hang; i++) {\n    t = t + m[i][j];\n    if (i > 0 && m[i - 1][j] > m[i][j]) {\n      dat = false;\n    }\n  }\n  if (t >= lon_nhat) {\n    lon_nhat = t;\n    vi_tri = j + 1;\n  }\n  if (dat) {\n    tang = tang + 1;\n  }\n}\nlet so_cua = 0;\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    if (so_cua == 0) {\n      robo.mo_cua([lon_nhat, vi_tri]);\n    } else {\n      robo.mo_cua(tang);\n    }\n    so_cua = so_cua + 1;\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu đường là mảng hai chiều.\nrobo.di_phai();\nint[][] m = robo.doc_bang();\n",
+      "goiY": [
+        "Duyệt theo cột: vòng ngoài chạy qua từng cột j, vòng trong chạy qua từng hàng i, cộng `m[i][j]`. Giữ tổng lớn nhất và số hiệu cột; tổng mới **lớn hơn hoặc bằng** tổng lớn nhất thì cập nhật, như vậy cột sau thắng khi bằng nhau.",
+        "Cột không giảm: giả sử cột đó đạt (`bool dat = true;`), gặp một hàng i mà số ở hàng i lớn hơn số ở hàng i + 1 thì cột không đạt.",
+        "Đi sang phải tới cờ: bẫy thì nhảy, bị chắn thì là cửa; dùng một biến đếm số cửa đã mở để chọn mã."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[][] m = robo.doc_bang();\nint so_hang = m.Length;\nint so_cot = m[0].Length;\nint lon_nhat = -1;\nint vi_tri = 0;\nint tang = 0;\nfor (int j = 0; j < so_cot; j++)\n{\n    int t = 0;\n    bool dat = true;\n    for (int i = 0; i < so_hang; i++)\n    {\n        t += m[i][j];\n        if (i > 0 && m[i - 1][j] > m[i][j])\n        {\n            dat = false;\n        }\n    }\n    if (t >= lon_nhat)\n    {\n        lon_nhat = t;\n        vi_tri = j + 1;\n    }\n    if (dat)\n    {\n        tang++;\n    }\n}\nint so_cua = 0;\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        if (so_cua == 0)\n        {\n            robo.mo_cua(new int[] { lon_nhat, vi_tri });\n        }\n        else\n        {\n            robo.mo_cua(tang);\n        }\n        so_cua++;\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu đường là mảng hai chiều.\n\trobo.di_phai()\n\tm := robo.doc_bang().MaTran()\n\t_ = m // Go báo lỗi nếu biến chưa dùng: dùng m rồi thì xoá dòng này.\n}\n",
+      "moTa": "Robo tìm tới một mỏ vàng. Bảng ở đầu đường là một **bảng số nhiều hàng** (mảng hai chiều, đọc bằng `robo.doc_bang().MaTran()`): mỗi cột là một mạch vàng, mỗi số là lượng vàng ở một tầng, tính từ trên xuống.\n\n- Cửa 1: mã là dãy hai số `[]int{tổng lớn nhất của một cột, số hiệu cột đó}` (cột đánh số từ 1). Nhiều cột cùng tổng lớn nhất thì lấy cột có **số hiệu lớn nhất** (như bài *Cột max*).\n- Cửa 2: mã là **số cột không giảm** từ trên xuống: mỗi số không nhỏ hơn số ngay trên nó (như bài *Cột tăng dần*).\n\nĐường hầm có bẫy, nhảy qua nhé. Mỗi mỏ một khác. Kiến thức: duyệt mảng hai chiều **theo cột** (vòng ngoài là cột, vòng trong là hàng).",
+      "goiY": [
+        "Duyệt theo cột: vòng ngoài chạy qua từng cột j (số cột là `len(m[0])`), vòng trong chạy qua từng hàng i, cộng `m[i][j]`. Giữ tổng lớn nhất và số hiệu cột; tổng mới **lớn hơn hoặc bằng** tổng lớn nhất thì cập nhật, như vậy cột sau thắng khi bằng nhau.",
+        "Cột không giảm: giả sử cột đó đạt (`dat := true`), gặp một hàng i mà số ở hàng i lớn hơn số ở hàng i + 1 thì cột không đạt.",
+        "Đi sang phải tới cờ: bẫy thì nhảy, bị chắn thì là cửa; dùng một biến đếm số cửa đã mở để chọn mã."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tm := robo.doc_bang().MaTran()\n\tsoHang := len(m)\n\tsoCot := len(m[0])\n\tlonNhat := -1\n\tviTri := 0\n\ttang := 0\n\tfor j := 0; j < soCot; j++ {\n\t\tt := 0\n\t\tdat := true\n\t\tfor i := 0; i < soHang; i++ {\n\t\t\tt += m[i][j]\n\t\t\tif i > 0 && m[i-1][j] > m[i][j] {\n\t\t\t\tdat = false\n\t\t\t}\n\t\t}\n\t\tif t >= lonNhat {\n\t\t\tlonNhat = t\n\t\t\tviTri = j + 1\n\t\t}\n\t\tif dat {\n\t\t\ttang++\n\t\t}\n\t}\n\tsoCua := 0\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tif soCua == 0 {\n\t\t\t\trobo.mo_cua([]int{lonNhat, viTri})\n\t\t\t} else {\n\t\t\t\trobo.mo_cua(tang)\n\t\t\t}\n\t\t\tsoCua++\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

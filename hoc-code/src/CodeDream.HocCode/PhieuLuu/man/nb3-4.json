@@ -1,0 +1,218 @@
+{
+  "id": "nb3-4",
+  "thuTu": 1064,
+  "ten": "Luống rau của bác Tư",
+  "khaiNiem": "Nhập dãy số, đếm và tính tổng",
+  "moTa": "Bác Tư nhờ Robo chăm hết luống rau trước cổng trang trại! Bảng đầu luống ghi **n**: số ô đất. Có ô đã có cây (còn phải tưới vài lần mới chín), có ô còn trống.\n\nVới **mỗi ô đất**, Robo phải:\n\n1. Nếu ô còn trống thì gieo hạt: `robo.gieo()`.\n2. Tưới tới khi cây chín: `robo.tuoi()`. Cảm biến `robo.xem_dat()` cho biết còn phải tưới mấy lần (0 là chín rồi, −1 là đất trống). Tưới thừa thì phí nước, phí bước!\n3. Hái cây: `robo.thu_hoach()`. Hái cây chưa chín là hỏng cây đấy!\n\nCuối luống có hai cửa liền nhau:\n\n- **Cửa 1:** mã là **số ô Robo đã gieo hạt**.\n- **Cửa 2:** mã là **tổng số lần Robo đã tưới**.\n\n**Kiến thức:** vòng lặp đi qua từng phần tử của dãy, vừa đi vừa **đếm** và **cộng dồn** (như bài Nhập dãy số #4).",
+  "mucTieu": {
+    "denDich": true,
+    "thuHoach": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "gieo",
+    "tuoi",
+    "thu_hoach",
+    "xem_dat"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 17
+  },
+  "banDo": [
+    {
+      "o": [
+        "############",
+        "#RBGGGGGDDC#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 5
+      },
+      "dat": {
+        "1,4": 1,
+        "1,5": 0,
+        "1,7": 2
+      },
+      "soLanTuoi": 2,
+      "canThu": 5,
+      "maCua": {
+        "1,8": 2,
+        "1,9": 7
+      },
+      "buocToiDa": 25
+    },
+    {
+      "o": [
+        "##############",
+        "#RBGGGGGGGDDC#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": 7
+      },
+      "dat": {
+        "1,3": 0,
+        "1,5": 3,
+        "1,6": 1,
+        "1,9": 2
+      },
+      "soLanTuoi": 3,
+      "canThu": 7,
+      "maCua": {
+        "1,10": 3,
+        "1,11": 15
+      },
+      "buocToiDa": 38
+    },
+    {
+      "o": [
+        "##########",
+        "#RBGGGDDC#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 3
+      },
+      "dat": {
+        "1,3": 2,
+        "1,5": 0
+      },
+      "soLanTuoi": 1,
+      "canThu": 3,
+      "maCua": {
+        "1,6": 1,
+        "1,7": 3
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "#############",
+        "#RBGGGGGGDDC#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 6
+      },
+      "dat": {},
+      "soLanTuoi": 2,
+      "canThu": 6,
+      "maCua": {
+        "1,9": 6,
+        "1,10": 12
+      },
+      "buocToiDa": 36
+    },
+    {
+      "o": [
+        "###############",
+        "#RBGGGGGGGGDDC#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": 8
+      },
+      "dat": {
+        "1,3": 1,
+        "1,4": 1,
+        "1,5": 0,
+        "1,6": 2,
+        "1,8": 0,
+        "1,9": 3,
+        "1,10": 1
+      },
+      "soLanTuoi": 2,
+      "canThu": 8,
+      "maCua": {
+        "1,11": 1,
+        "1,12": 10
+      },
+      "buocToiDa": 33
+    }
+  ],
+  "codeMau": "# Bảng đầu ghi n: số ô đất của luống.\n# Ô trống thì gieo, tưới tới khi chín rồi hái. Đếm số lần gieo và số lần tưới.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Lặp n lần: mỗi lần đi sang phải 1 ô (lên ô đất tiếp theo) rồi chăm ô đó. Dùng hai biến đếm bắt đầu từ 0: một biến đếm số lần gieo, một biến đếm số lần tưới.",
+    "Ô trống thì robo.xem_dat() trả −1. Sau khi gieo, cứ chừng nào robo.xem_dat() còn lớn hơn 0 thì tưới thêm một lần (và nhớ tăng biến đếm). Khi nó bằng 0 thì hái được rồi.",
+    "Chăm xong ô cuối, Robo đứng sát cửa 1. Mở cửa 1, bước vào ô cửa, mở cửa 2, rồi đi 2 ô tới cờ."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nso_gieo = 0\nso_tuoi = 0\nfor i in range(n):\n    robo.di_phai()\n    if robo.xem_dat() == -1:\n        robo.gieo()\n        so_gieo = so_gieo + 1\n    while robo.xem_dat() > 0:\n        robo.tuoi()\n        so_tuoi = so_tuoi + 1\n    robo.thu_hoach()\nrobo.mo_cua(so_gieo)\nrobo.di_phai()\nrobo.mo_cua(so_tuoi)\nrobo.di_phai(2)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bảng đầu ghi n: số ô đất của luống.\n    // Ô trống thì gieo, tưới tới khi chín rồi hái. Đếm số lần gieo và số lần tưới.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Lặp n lần: mỗi lần đi sang phải 1 ô (lên ô đất tiếp theo) rồi chăm ô đó. Dùng hai biến đếm bắt đầu từ 0: một biến đếm số lần gieo, một biến đếm số lần tưới.",
+        "Ô trống thì `robo.xem_dat()` trả −1. Sau khi gieo, cứ chừng nào `robo.xem_dat()` còn lớn hơn 0 thì tưới thêm một lần (và nhớ tăng biến đếm). Khi nó bằng 0 thì hái được rồi.",
+        "Chăm xong ô cuối, Robo đứng sát cửa 1. Mở cửa 1, bước vào ô cửa, mở cửa 2, rồi đi 2 ô tới cờ."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int so_gieo = 0;\n    int so_tuoi = 0;\n    for (int i = 0; i < n; i++) {\n        robo.di_phai();\n        if (robo.xem_dat() == -1) {\n            robo.gieo();\n            so_gieo = so_gieo + 1;\n        }\n        while (robo.xem_dat() > 0) {\n            robo.tuoi();\n            so_tuoi = so_tuoi + 1;\n        }\n        robo.thu_hoach();\n    }\n    robo.mo_cua(so_gieo);\n    robo.di_phai();\n    robo.mo_cua(so_tuoi);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng đầu ghi n: số ô đất của luống.\n    // Ô trống thì gieo, tưới tới khi chín rồi hái. Đếm số lần gieo và số lần tưới.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Lặp n lần: mỗi lần đi sang phải 1 ô (lên ô đất tiếp theo) rồi chăm ô đó. Dùng hai biến đếm bắt đầu từ 0: một biến đếm số lần gieo, một biến đếm số lần tưới.",
+        "Ô trống thì `robo.xem_dat()` trả −1. Sau khi gieo, cứ chừng nào `robo.xem_dat()` còn lớn hơn 0 thì tưới thêm một lần (và nhớ tăng biến đếm). Khi nó bằng 0 thì hái được rồi.",
+        "Chăm xong ô cuối, Robo đứng sát cửa 1. Mở cửa 1, bước vào ô cửa, mở cửa 2, rồi đi 2 ô tới cờ."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    int so_gieo = 0;\n    int so_tuoi = 0;\n    for (int i = 0; i < n; i++) {\n        robo.di_phai();\n        if (robo.xem_dat() == -1) {\n            robo.gieo();\n            so_gieo = so_gieo + 1;\n        }\n        while (robo.xem_dat() > 0) {\n            robo.tuoi();\n            so_tuoi = so_tuoi + 1;\n        }\n        robo.thu_hoach();\n    }\n    robo.mo_cua(so_gieo);\n    robo.di_phai();\n    robo.mo_cua(so_tuoi);\n    robo.di_phai(2);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu ghi n: số ô đất của luống.\n        // Ô trống thì gieo, tưới tới khi chín rồi hái. Đếm số lần gieo và số lần tưới.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Lặp n lần: mỗi lần đi sang phải 1 ô (lên ô đất tiếp theo) rồi chăm ô đó. Dùng hai biến đếm `int` bắt đầu từ 0: một biến đếm số lần gieo, một biến đếm số lần tưới.",
+        "Ô trống thì `robo.xem_dat()` trả −1. Sau khi gieo, cứ chừng nào `robo.xem_dat()` còn lớn hơn 0 thì tưới thêm một lần (và nhớ tăng biến đếm). Khi nó bằng 0 thì hái được rồi.",
+        "Chăm xong ô cuối, Robo đứng sát cửa 1. Mở cửa 1, bước vào ô cửa, mở cửa 2, rồi đi 2 ô tới cờ."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        int so_gieo = 0;\n        int so_tuoi = 0;\n        for (int i = 0; i < n; i++) {\n            robo.di_phai();\n            if (robo.xem_dat() == -1) {\n                robo.gieo();\n                so_gieo = so_gieo + 1;\n            }\n            while (robo.xem_dat() > 0) {\n                robo.tuoi();\n                so_tuoi = so_tuoi + 1;\n            }\n            robo.thu_hoach();\n        }\n        robo.mo_cua(so_gieo);\n        robo.di_phai();\n        robo.mo_cua(so_tuoi);\n        robo.di_phai(2);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu ghi n: số ô đất của luống.\n// Ô trống thì gieo, tưới tới khi chín rồi hái. Đếm số lần gieo và số lần tưới.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "goiY": [
+        "Lặp n lần: mỗi lần đi sang phải 1 ô (lên ô đất tiếp theo) rồi chăm ô đó. Dùng hai biến đếm bắt đầu từ 0: một biến đếm số lần gieo, một biến đếm số lần tưới.",
+        "Ô trống thì robo.xem_dat() trả −1. Sau khi gieo, cứ chừng nào robo.xem_dat() còn lớn hơn 0 thì tưới thêm một lần (và nhớ tăng biến đếm). Khi nó bằng 0 thì hái được rồi.",
+        "Chăm xong ô cuối, Robo đứng sát cửa 1. Mở cửa 1, bước vào ô cửa, mở cửa 2, rồi đi 2 ô tới cờ."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nlet so_gieo = 0;\nlet so_tuoi = 0;\nfor (let i = 0; i < n; i++) {\n  robo.di_phai();\n  if (robo.xem_dat() == -1) {\n    robo.gieo();\n    so_gieo = so_gieo + 1;\n  }\n  while (robo.xem_dat() > 0) {\n    robo.tuoi();\n    so_tuoi = so_tuoi + 1;\n  }\n  robo.thu_hoach();\n}\nrobo.mo_cua(so_gieo);\nrobo.di_phai();\nrobo.mo_cua(so_tuoi);\nrobo.di_phai(2);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu ghi n: số ô đất của luống.\n// Ô trống thì gieo, tưới tới khi chín rồi hái. Đếm số lần gieo và số lần tưới.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "goiY": [
+        "Lặp n lần: mỗi lần đi sang phải 1 ô (lên ô đất tiếp theo) rồi chăm ô đó. Dùng hai biến đếm bắt đầu từ 0: một biến đếm số lần gieo, một biến đếm số lần tưới.",
+        "Ô trống thì robo.xem_dat() trả −1. Sau khi gieo, cứ chừng nào robo.xem_dat() còn lớn hơn 0 thì tưới thêm một lần (và nhớ tăng biến đếm). Khi nó bằng 0 thì hái được rồi.",
+        "Chăm xong ô cuối, Robo đứng sát cửa 1. Mở cửa 1, bước vào ô cửa, mở cửa 2, rồi đi 2 ô tới cờ."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nint so_gieo = 0;\nint so_tuoi = 0;\nfor (int i = 0; i < n; i++)\n{\n    robo.di_phai();\n    if (robo.xem_dat() == -1)\n    {\n        robo.gieo();\n        so_gieo = so_gieo + 1;\n    }\n    while (robo.xem_dat() > 0)\n    {\n        robo.tuoi();\n        so_tuoi = so_tuoi + 1;\n    }\n    robo.thu_hoach();\n}\nrobo.mo_cua(so_gieo);\nrobo.di_phai();\nrobo.mo_cua(so_tuoi);\nrobo.di_phai(2);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu ghi n: số ô đất của luống.\n\t// Ô trống thì gieo, tưới tới khi chín rồi hái. Đếm số lần gieo và số lần tưới.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Lặp n lần: mỗi lần đi sang phải 1 ô (lên ô đất tiếp theo) rồi chăm ô đó. Dùng hai biến đếm bắt đầu từ 0: một biến đếm số lần gieo, một biến đếm số lần tưới.",
+        "Ô trống thì robo.xem_dat() trả −1. Sau khi gieo, cứ chừng nào robo.xem_dat() còn lớn hơn 0 thì tưới thêm một lần (và nhớ tăng biến đếm): `for robo.xem_dat() > 0 {`. Khi nó bằng 0 thì hái được rồi.",
+        "Chăm xong ô cuối, Robo đứng sát cửa 1. Mở cửa 1, bước vào ô cửa, mở cửa 2, rồi đi 2 ô tới cờ."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tso_gieo := 0\n\tso_tuoi := 0\n\tfor i := 0; i < n; i++ {\n\t\trobo.di_phai()\n\t\tif robo.xem_dat() == -1 {\n\t\t\trobo.gieo()\n\t\t\tso_gieo = so_gieo + 1\n\t\t}\n\t\tfor robo.xem_dat() > 0 {\n\t\t\trobo.tuoi()\n\t\t\tso_tuoi = so_tuoi + 1\n\t\t}\n\t\trobo.thu_hoach()\n\t}\n\trobo.mo_cua(so_gieo)\n\trobo.di_phai()\n\trobo.mo_cua(so_tuoi)\n\trobo.di_phai(2)\n}\n"
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "b2-2",
+  "thuTu": 17,
+  "ten": "Cổng máy tính",
+  "khaiNiem": "if / elif / else",
+  "moTa": "Cổng thành Toán Học không dùng chìa khoá mà dùng phép tính! Ba bảng trước cổng ghi số thứ nhất, một dấu phép tính (`\"+\"`, `\"-\"`, `\"*\"` hoặc `\"/\"`) và số thứ hai.\n\nĐọc cả ba bảng, dùng `if`, `elif`, `else` để biết phải làm phép tính nào, rồi mở cổng bằng kết quả và đi tới cờ. Mỗi bản đồ một dấu khác nhau đấy!",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if"
+  ],
+  "sao": {
+    "gon": 14
+  },
+  "banDo": [
+    {
+      "o": [
+        "##########",
+        "#RBBBD..C#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 7,
+        "1,3": "+",
+        "1,4": 5
+      },
+      "maCua": 12,
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "##########",
+        "#RBBBD..C#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 6,
+        "1,3": "*",
+        "1,4": 4
+      },
+      "maCua": 24,
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "##########",
+        "#RBBBD..C#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 15,
+        "1,3": "-",
+        "1,4": 9
+      },
+      "maCua": 6,
+      "buocToiDa": 8
+    },
+    {
+      "o": [
+        "##########",
+        "#RBBBD..C#",
+        "##########"
+      ],
+      "bang": {
+        "1,2": 18,
+        "1,3": "/",
+        "1,4": 3
+      },
+      "maCua": 6,
+      "buocToiDa": 8
+    }
+  ],
+  "codeMau": "# Bảng 1: số a, bảng 2: dấu phép tính, bảng 3: số b.\n# So sánh chuỗi: if p == \"+\":\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Dấu trên bảng là chuỗi, so sánh bằng `==` với `\"+\"`, `\"-\"`, `\"*\"`. Còn lại là phép chia.",
+    "Đứng trên bảng thứ ba (đọc xong b) là Robo đã sát cổng. Mỗi nhánh `if p == \"+\":`, `elif p == \"-\":`, `elif p == \"*\":`, `else:` chỉ cần một lệnh `robo.mo_cua(...)`.",
+    "Mở cổng xong thì cả bốn trường hợp đi giống nhau: viết lệnh đi tới cờ một lần, sau khối if (không lùi vào)."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\nrobo.di_phai()\np = robo.doc_bang()\nrobo.di_phai()\nb = robo.doc_bang()\nif p == \"+\":\n    robo.mo_cua(a + b)\nelif p == \"-\":\n    robo.mo_cua(a - b)\nelif p == \"*\":\n    robo.mo_cua(a * b)\nelse:\n    robo.mo_cua(a / b)\nrobo.di_phai(4)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Bảng 1: số a, bảng 2: dấu phép tính, bảng 3: số b.\n    // So sánh chuỗi: if (p == \"+\")\n    robo.di_phai();\n    int a = robo.doc_bang();\n    return 0;\n}\n",
+      "moTa": "Cổng thành Toán Học không dùng chìa khoá mà dùng phép tính! Ba bảng trước cổng ghi số thứ nhất, một dấu phép tính (`\"+\"`, `\"-\"`, `\"*\"` hoặc `\"/\"`) và số thứ hai.\n\nĐọc cả ba bảng, dùng `if`, `else if`, `else` để biết phải làm phép tính nào, rồi mở cổng bằng kết quả và đi tới cờ. Mỗi bản đồ một dấu khác nhau đấy!",
+      "goiY": [
+        "Dấu trên bảng là chuỗi: đọc vào biến `string p`, so sánh bằng `==` với `\"+\"`, `\"-\"`, `\"*\"`. Còn lại là phép chia.",
+        "Đứng trên bảng thứ ba (đọc xong b) là Robo đã sát cổng. Mỗi nhánh `if (p == \"+\")`, `else if (p == \"-\")`, `else if (p == \"*\")`, `else` chỉ cần một lệnh `robo.mo_cua(...);`.",
+        "Mở cổng xong thì cả bốn trường hợp đi giống nhau: viết lệnh đi tới cờ một lần, sau khối if (ngoài ngoặc nhọn)."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    string p = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    if (p == \"+\") {\n        robo.mo_cua(a + b);\n    } else if (p == \"-\") {\n        robo.mo_cua(a - b);\n    } else if (p == \"*\") {\n        robo.mo_cua(a * b);\n    } else {\n        robo.mo_cua(a / b);\n    }\n    robo.di_phai(4);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: số a, bảng 2: dấu phép tính, bảng 3: số b.\n    // So sánh chuỗi: if (strcmp(p, \"+\") == 0)\n    robo.di_phai();\n    int a = robo.doc_bang();\n    return 0;\n}\n",
+      "moTa": "Cổng thành Toán Học không dùng chìa khoá mà dùng phép tính! Ba bảng trước cổng ghi số thứ nhất, một dấu phép tính (`\"+\"`, `\"-\"`, `\"*\"` hoặc `\"/\"`) và số thứ hai.\n\nĐọc cả ba bảng (dấu là chữ: `char *p = robo.doc_chu();`), dùng `if`, `else if`, `else` để biết phải làm phép tính nào, rồi mở cổng bằng kết quả và đi tới cờ. Mỗi bản đồ một dấu khác nhau đấy!",
+      "goiY": [
+        "Dấu trên bảng là chữ: đọc bằng `char *p = robo.doc_chu();`. So sánh chuỗi trong C dùng `strcmp(p, \"+\") == 0` (bằng nhau thì `strcmp` trả 0), lần lượt với `\"+\"`, `\"-\"`, `\"*\"`. Còn lại là phép chia.",
+        "Đứng trên bảng thứ ba (đọc xong b) là Robo đã sát cổng. Mỗi nhánh `if`, `else if`, `else if`, `else` chỉ cần một lệnh `robo.mo_cua(...);`.",
+        "Mở cổng xong thì cả bốn trường hợp đi giống nhau: viết lệnh đi tới cờ một lần, sau khối if (ngoài ngoặc nhọn)."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    char *p = robo.doc_chu();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    if (strcmp(p, \"+\") == 0) {\n        robo.mo_cua(a + b);\n    } else if (strcmp(p, \"-\") == 0) {\n        robo.mo_cua(a - b);\n    } else if (strcmp(p, \"*\") == 0) {\n        robo.mo_cua(a * b);\n    } else {\n        robo.mo_cua(a / b);\n    }\n    robo.di_phai(4);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: số a, bảng 2: dấu phép tính, bảng 3: số b.\n        // So sánh chuỗi: if (p.equals(\"+\"))\n        robo.di_phai();\n        int a = robo.doc_bang();\n    }\n}\n",
+      "moTa": "Cổng thành Toán Học không dùng chìa khoá mà dùng phép tính! Ba bảng trước cổng ghi số thứ nhất, một dấu phép tính (`\"+\"`, `\"-\"`, `\"*\"` hoặc `\"/\"`) và số thứ hai.\n\nĐọc cả ba bảng, dùng `if`, `else if`, `else` để biết phải làm phép tính nào, rồi mở cổng bằng kết quả và đi tới cờ. Mỗi bản đồ một dấu khác nhau đấy!",
+      "goiY": [
+        "Dấu trên bảng là chuỗi: đọc vào biến `String p`, so sánh bằng `.equals` (không dùng `==`) với `\"+\"`, `\"-\"`, `\"*\"`. Còn lại là phép chia.",
+        "Đứng trên bảng thứ ba (đọc xong b) là Robo đã sát cổng. Mỗi nhánh `if (p.equals(\"+\"))`, `else if (p.equals(\"-\"))`, `else if (p.equals(\"*\"))`, `else` chỉ cần một lệnh `robo.mo_cua(...);`.",
+        "Mở cổng xong thì cả bốn trường hợp đi giống nhau: viết lệnh đi tới cờ một lần, sau khối if (ngoài ngoặc nhọn)."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int a = robo.doc_bang();\n        robo.di_phai();\n        String p = robo.doc_bang();\n        robo.di_phai();\n        int b = robo.doc_bang();\n        if (p.equals(\"+\")) {\n            robo.mo_cua(a + b);\n        } else if (p.equals(\"-\")) {\n            robo.mo_cua(a - b);\n        } else if (p.equals(\"*\")) {\n            robo.mo_cua(a * b);\n        } else {\n            robo.mo_cua(a / b);\n        }\n        robo.di_phai(4);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: số a, bảng 2: dấu phép tính, bảng 3: số b.\n// So sánh chuỗi: if (p == \"+\") { ... }\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "moTa": "Cổng thành Toán Học không dùng chìa khoá mà dùng phép tính! Ba bảng trước cổng ghi số thứ nhất, một dấu phép tính (`\"+\"`, `\"-\"`, `\"*\"` hoặc `\"/\"`) và số thứ hai.\n\nĐọc cả ba bảng, dùng `if`, `else if`, `else` để biết phải làm phép tính nào, rồi mở cổng bằng kết quả và đi tới cờ. Mỗi bản đồ một dấu khác nhau đấy!",
+      "goiY": [
+        "Dấu trên bảng là chuỗi, so sánh bằng `==` với `\"+\"`, `\"-\"`, `\"*\"`. Còn lại là phép chia.",
+        "Đứng trên bảng thứ ba (đọc xong b) là Robo đã sát cổng. Mỗi nhánh `if (p == \"+\")`, `else if (p == \"-\")`, `else if (p == \"*\")`, `else` chỉ cần một lệnh `robo.mo_cua(...);`.",
+        "Mở cổng xong thì cả bốn trường hợp đi giống nhau: viết lệnh đi tới cờ một lần, sau khối if (ngoài ngoặc nhọn)."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nrobo.di_phai();\nlet p = robo.doc_bang();\nrobo.di_phai();\nlet b = robo.doc_bang();\nif (p == \"+\") {\n  robo.mo_cua(a + b);\n} else if (p == \"-\") {\n  robo.mo_cua(a - b);\n} else if (p == \"*\") {\n  robo.mo_cua(a * b);\n} else {\n  robo.mo_cua(a / b);\n}\nrobo.di_phai(4);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: số a, bảng 2: dấu phép tính, bảng 3: số b.\n// So sánh chuỗi: if (p == \"+\")\nrobo.di_phai();\nint a = robo.doc_bang();\n",
+      "moTa": "Cổng thành Toán Học không dùng chìa khoá mà dùng phép tính! Ba bảng trước cổng ghi số thứ nhất, một dấu phép tính (`\"+\"`, `\"-\"`, `\"*\"` hoặc `\"/\"`) và số thứ hai.\n\nĐọc cả ba bảng, dùng `if`, `else if`, `else` để biết phải làm phép tính nào, rồi mở cổng bằng kết quả và đi tới cờ. Mỗi bản đồ một dấu khác nhau đấy!",
+      "goiY": [
+        "Dấu trên bảng là chuỗi: đọc vào biến `string p`, so sánh bằng `==` với `\"+\"`, `\"-\"`, `\"*\"`. Còn lại là phép chia.",
+        "Đứng trên bảng thứ ba (đọc xong b) là Robo đã sát cổng. Mỗi nhánh `if (p == \"+\")`, `else if (p == \"-\")`, `else if (p == \"*\")`, `else` chỉ cần một lệnh `robo.mo_cua(...);`.",
+        "Mở cổng xong thì cả bốn trường hợp đi giống nhau: viết lệnh đi tới cờ một lần, sau khối if (ngoài ngoặc nhọn)."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint a = robo.doc_bang();\nrobo.di_phai();\nstring p = robo.doc_bang();\nrobo.di_phai();\nint b = robo.doc_bang();\nif (p == \"+\")\n{\n    robo.mo_cua(a + b);\n}\nelse if (p == \"-\")\n{\n    robo.mo_cua(a - b);\n}\nelse if (p == \"*\")\n{\n    robo.mo_cua(a * b);\n}\nelse\n{\n    robo.mo_cua(a / b);\n}\nrobo.di_phai(4);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: số a, bảng 2: dấu phép tính, bảng 3: số b.\n\t// So sánh chuỗi: if p == \"+\" { ... }\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "moTa": "Cổng thành Toán Học không dùng chìa khoá mà dùng phép tính! Ba bảng trước cổng ghi số thứ nhất, một dấu phép tính (`\"+\"`, `\"-\"`, `\"*\"` hoặc `\"/\"`) và số thứ hai.\n\nĐọc cả ba bảng, dùng `if`, `else if`, `else` để biết phải làm phép tính nào, rồi mở cổng bằng kết quả và đi tới cờ. Mỗi bản đồ một dấu khác nhau đấy!",
+      "goiY": [
+        "Dấu trên bảng là chuỗi: đọc bằng `p := robo.doc_bang().Chu()`, so sánh bằng `==` với `\"+\"`, `\"-\"`, `\"*\"`. Còn lại là phép chia.",
+        "Đứng trên bảng thứ ba (đọc xong b) là Robo đã sát cổng. Mỗi nhánh `if p == \"+\" {`, `} else if p == \"-\" {`, `} else if p == \"*\" {`, `} else {` chỉ cần một lệnh `robo.mo_cua(...)`.",
+        "Mở cổng xong thì cả bốn trường hợp đi giống nhau: viết lệnh đi tới cờ một lần, sau khối if (sau dấu `}` cuối cùng)."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\trobo.di_phai()\n\tp := robo.doc_bang().Chu()\n\trobo.di_phai()\n\tb := robo.doc_bang().So()\n\tif p == \"+\" {\n\t\trobo.mo_cua(a + b)\n\t} else if p == \"-\" {\n\t\trobo.mo_cua(a - b)\n\t} else if p == \"*\" {\n\t\trobo.mo_cua(a * b)\n\t} else {\n\t\trobo.mo_cua(a / b)\n\t}\n\trobo.di_phai(4)\n}\n"
+    }
+  }
+}

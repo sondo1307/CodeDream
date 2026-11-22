@@ -1,0 +1,339 @@
+{
+  "id": "nb5-4",
+  "thuTu": 1104,
+  "ten": "Đường chéo phép thuật",
+  "khaiNiem": "Đường chéo ma trận, truy vấn tổng đoạn",
+  "moTa": "Kho phép thuật có một hàng cửa dài. Hai bảng đầu tiên:\n\n- Bảng 1 là một **bảng số vuông** n hàng n cột (mảng hai chiều).\n- Bảng 2 là một **dãy số** a.\n\nCửa đầu tiên: mã là **tổng các số trên hai đường chéo** của bảng vuông (đường chéo chính và đường chéo phụ). n lẻ thì ô chính giữa chỉ cộng **một lần** (như bài *Mảng hai chiều cơ bản #8*).\n\nCác cửa sau: ngay trước mỗi cửa có bảng ghi `[x, y]` (đánh số từ 1). Mã là **tổng các số của dãy a từ vị trí x đến vị trí y** (như bài *Truy vấn #2*). Mỗi kho số cửa một khác.\n\nKiến thức: chỉ số hàng, cột trên đường chéo; tính tổng một đoạn của mảng.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while"
+  ],
+  "sao": {
+    "gon": 22
+  },
+  "banDo": [
+    {
+      "o": [
+        "###################",
+        "#RBB.D..BD...BD..C#",
+        "###################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            2,
+            5,
+            1
+          ],
+          [
+            4,
+            3,
+            8
+          ],
+          [
+            6,
+            7,
+            9
+          ]
+        ],
+        "1,3": [
+          3,
+          1,
+          4,
+          1,
+          5,
+          9,
+          2,
+          6
+        ],
+        "1,8": [
+          2,
+          5
+        ],
+        "1,13": [
+          4,
+          8
+        ]
+      },
+      "maCua": {
+        "1,5": 21,
+        "1,9": 11,
+        "1,14": 23
+      },
+      "buocToiDa": 19
+    },
+    {
+      "o": [
+        "#####################",
+        "#RBB..D.BD.BD...BD.C#",
+        "#####################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            9,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "1,3": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60
+        ],
+        "1,8": [
+          1,
+          6
+        ],
+        "1,11": [
+          3,
+          3
+        ],
+        "1,16": [
+          2,
+          4
+        ]
+      },
+      "maCua": {
+        "1,6": 32,
+        "1,9": 210,
+        "1,12": 30,
+        "1,17": 90
+      },
+      "buocToiDa": 22
+    },
+    {
+      "o": [
+        "##################",
+        "#RBB...D.....BD.C#",
+        "##################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            8
+          ]
+        ],
+        "1,3": [
+          5,
+          -3,
+          8,
+          1,
+          -6,
+          4,
+          7
+        ],
+        "1,13": [
+          2,
+          6
+        ]
+      },
+      "maCua": {
+        "1,7": 18,
+        "1,14": 4
+      },
+      "buocToiDa": 17
+    },
+    {
+      "o": [
+        "#########################",
+        "#RBB.D.BD.BD.BD..BD.BD.C#",
+        "#########################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            3,
+            0,
+            4,
+            1,
+            2
+          ],
+          [
+            1,
+            5,
+            0,
+            6,
+            1
+          ],
+          [
+            2,
+            2,
+            9,
+            2,
+            2
+          ],
+          [
+            0,
+            7,
+            1,
+            8,
+            3
+          ],
+          [
+            6,
+            1,
+            4,
+            0,
+            5
+          ]
+        ],
+        "1,3": [
+          8,
+          1,
+          6,
+          3,
+          5,
+          7,
+          4,
+          9,
+          2
+        ],
+        "1,7": [
+          1,
+          9
+        ],
+        "1,10": [
+          5,
+          5
+        ],
+        "1,13": [
+          3,
+          7
+        ],
+        "1,17": [
+          2,
+          3
+        ],
+        "1,20": [
+          6,
+          9
+        ]
+      },
+      "maCua": {
+        "1,5": 51,
+        "1,8": 45,
+        "1,11": 5,
+        "1,14": 25,
+        "1,18": 7,
+        "1,21": 22
+      },
+      "buocToiDa": 28
+    }
+  ],
+  "codeMau": "# Bảng 1: bảng số vuông. Bảng 2: dãy số a.\nrobo.di_phai()\nm = robo.doc_bang()\n",
+  "goiY": [
+    "Ô ở hàng i, cột j (đếm từ 0) nằm trên đường chéo chính khi j = i, trên đường chéo phụ khi j = n - 1 - i. n lẻ thì ô giữa bị cộng hai lần: trừ bớt một lần.",
+    "Sau khi đọc hai bảng, đi sang phải cho tới cờ; phía phải bị chắn là gặp cửa. Đếm số cửa đã mở: cửa đầu dùng tổng đường chéo, các cửa sau đọc `[x, y]` từ bảng dưới chân.",
+    "Vị trí x, y đếm từ 1 còn chỉ số mảng đếm từ 0: cộng các phần tử có chỉ số từ x - 1 đến y - 1."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nm = robo.doc_bang()\nrobo.di_phai()\na = robo.doc_bang()\nn = len(m)\ncheo = 0\nfor i in range(n):\n    cheo = cheo + m[i][i] + m[i][n - 1 - i]\nif n % 2 == 1:\n    cheo = cheo - m[n // 2][n // 2]\nso_cua = 0\nwhile not robo.den_dich():\n    if robo.co_tuong(\"phai\"):\n        if so_cua == 0:\n            robo.mo_cua(cheo)\n        else:\n            q = robo.doc_bang()\n            t = 0\n            for i in range(q[0] - 1, q[1]):\n                t = t + a[i]\n            robo.mo_cua(t)\n        so_cua = so_cua + 1\n    robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Bảng 1: bảng số vuông. Bảng 2: dãy số a.\n    robo.di_phai();\n    vector<vector<int>> m = robo.doc_bang();\n    return 0;\n}\n",
+      "moTa": "Kho phép thuật có một hàng cửa dài. Hai bảng đầu tiên:\n\n- Bảng 1 là một **bảng số vuông** n hàng n cột (mảng hai chiều `vector<vector<int>>`).\n- Bảng 2 là một **dãy số** a (`vector<int>`).\n\nCửa đầu tiên: mã là **tổng các số trên hai đường chéo** của bảng vuông (đường chéo chính và đường chéo phụ). n lẻ thì ô chính giữa chỉ cộng **một lần** (như bài *Mảng hai chiều cơ bản #8*).\n\nCác cửa sau: ngay trước mỗi cửa có bảng ghi `{x, y}` (đánh số từ 1). Mã là **tổng các số của dãy a từ vị trí x đến vị trí y** (như bài *Truy vấn #2*). Mỗi kho số cửa một khác.\n\nKiến thức: chỉ số hàng, cột trên đường chéo; tính tổng một đoạn của mảng.",
+      "goiY": [
+        "Ô ở hàng i, cột j (đếm từ 0) nằm trên đường chéo chính khi j = i, trên đường chéo phụ khi j = n - 1 - i. n lẻ thì ô giữa bị cộng hai lần: trừ bớt một lần.",
+        "Sau khi đọc hai bảng, đi sang phải cho tới cờ; phía phải bị chắn là gặp cửa. Đếm số cửa đã mở: cửa đầu dùng tổng đường chéo, các cửa sau đọc `[x, y]` từ bảng dưới chân.",
+        "Vị trí x, y đếm từ 1 còn chỉ số mảng đếm từ 0: cộng các phần tử có chỉ số từ x - 1 đến y - 1."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<vector<int>> m = robo.doc_bang();\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    int n = m.size();\n    int cheo = 0;\n    for (int i = 0; i < n; i++) {\n        cheo = cheo + m[i][i] + m[i][n - 1 - i];\n    }\n    if (n % 2 == 1) {\n        cheo = cheo - m[n / 2][n / 2];\n    }\n    int so_cua = 0;\n    while (!robo.den_dich()) {\n        if (robo.co_tuong(\"phai\")) {\n            if (so_cua == 0) {\n                robo.mo_cua(cheo);\n            } else {\n                vector<int> q = robo.doc_bang();\n                int t = 0;\n                for (int i = q[0] - 1; i < q[1]; i++) {\n                    t = t + a[i];\n                }\n                robo.mo_cua(t);\n            }\n            so_cua = so_cua + 1;\n        }\n        robo.di_phai();\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: bảng số vuông. Bảng 2: dãy số a.\n    robo.di_phai();\n    int m[20][20], n, c;\n    robo.doc_ma_tran(m, &n, &c);\n    return 0;\n}\n",
+      "goiY": [
+        "Ô ở hàng i, cột j (đếm từ 0) nằm trên đường chéo chính khi j = i, trên đường chéo phụ khi j = n - 1 - i. n lẻ thì ô giữa bị cộng hai lần: trừ bớt một lần.",
+        "Sau khi đọc hai bảng, đi sang phải cho tới cờ; phía phải bị chắn là gặp cửa. Đếm số cửa đã mở: cửa đầu dùng tổng đường chéo, các cửa sau đọc `[x, y]` từ bảng dưới chân: `int q[2];` rồi `robo.doc_day(q);`.",
+        "Vị trí x, y đếm từ 1 còn chỉ số mảng đếm từ 0: cộng các phần tử có chỉ số từ x - 1 đến y - 1."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int m[20][20], n, c;\n    robo.doc_ma_tran(m, &n, &c);\n    robo.di_phai();\n    int a[100];\n    robo.doc_day(a);\n    int cheo = 0;\n    for (int i = 0; i < n; i++) {\n        cheo += m[i][i] + m[i][n - 1 - i];\n    }\n    if (n % 2 == 1) {\n        cheo -= m[n / 2][n / 2];\n    }\n    int so_cua = 0;\n    while (!robo.den_dich()) {\n        if (robo.co_tuong(\"phai\")) {\n            if (so_cua == 0) {\n                robo.mo_cua(cheo);\n            } else {\n                int q[2];\n                robo.doc_day(q);\n                int t = 0;\n                for (int i = q[0] - 1; i < q[1]; i++) {\n                    t += a[i];\n                }\n                robo.mo_cua(t);\n            }\n            so_cua++;\n        }\n        robo.di_phai();\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: bảng số vuông. Bảng 2: dãy số a.\n        robo.di_phai();\n        int[][] m = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Ô ở hàng i, cột j (đếm từ 0) nằm trên đường chéo chính khi j = i, trên đường chéo phụ khi j = n - 1 - i, với `n = m.length`. n lẻ thì ô giữa bị cộng hai lần: trừ bớt một lần.",
+        "Sau khi đọc hai bảng, đi sang phải cho tới cờ; phía phải bị chắn là gặp cửa. Đếm số cửa đã mở: cửa đầu dùng tổng đường chéo, các cửa sau đọc `int[] q = robo.doc_bang();` (là `{x, y}`) từ bảng dưới chân.",
+        "Vị trí x, y đếm từ 1 còn chỉ số mảng đếm từ 0: cộng các phần tử có chỉ số từ x - 1 đến y - 1."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[][] m = robo.doc_bang();\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n        int n = m.length;\n        int cheo = 0;\n        for (int i = 0; i < n; i++) {\n            cheo = cheo + m[i][i] + m[i][n - 1 - i];\n        }\n        if (n % 2 == 1) {\n            cheo = cheo - m[n / 2][n / 2];\n        }\n        int so_cua = 0;\n        while (!robo.den_dich()) {\n            if (robo.co_tuong(\"phai\")) {\n                if (so_cua == 0) {\n                    robo.mo_cua(cheo);\n                } else {\n                    int[] q = robo.doc_bang();\n                    int t = 0;\n                    for (int i = q[0] - 1; i < q[1]; i++) {\n                        t = t + a[i];\n                    }\n                    robo.mo_cua(t);\n                }\n                so_cua = so_cua + 1;\n            }\n            robo.di_phai();\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: bảng số vuông. Bảng 2: dãy số a.\nrobo.di_phai();\nlet m = robo.doc_bang();\n",
+      "goiY": [
+        "Ô ở hàng i, cột j (đếm từ 0) nằm trên đường chéo chính khi j = i, trên đường chéo phụ khi j = n - 1 - i. n lẻ thì ô giữa bị cộng hai lần: trừ bớt một lần (ô giữa ở hàng, cột `(n - 1) / 2`).",
+        "Sau khi đọc hai bảng, đi sang phải cho tới cờ; phía phải bị chắn là gặp cửa. Đếm số cửa đã mở: cửa đầu dùng tổng đường chéo, các cửa sau đọc `[x, y]` từ bảng dưới chân.",
+        "Vị trí x, y đếm từ 1 còn chỉ số mảng đếm từ 0: cộng các phần tử có chỉ số từ x - 1 đến y - 1."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "robo.di_phai();\nlet m = robo.doc_bang();\nrobo.di_phai();\nlet a = robo.doc_bang();\nlet n = m.length;\nlet cheo = 0;\nfor (let i = 0; i < n; i++) {\n  cheo = cheo + m[i][i] + m[i][n - 1 - i];\n}\nif (n % 2 == 1) {\n  cheo = cheo - m[(n - 1) / 2][(n - 1) / 2];\n}\nlet so_cua = 0;\nwhile (!robo.den_dich()) {\n  if (robo.co_tuong(\"phai\")) {\n    if (so_cua == 0) {\n      robo.mo_cua(cheo);\n    } else {\n      let q = robo.doc_bang();\n      let t = 0;\n      for (let i = q[0] - 1; i < q[1]; i++) {\n        t = t + a[i];\n      }\n      robo.mo_cua(t);\n    }\n    so_cua = so_cua + 1;\n  }\n  robo.di_phai();\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: bảng số vuông. Bảng 2: dãy số a.\nrobo.di_phai();\nint[][] m = robo.doc_bang();\n",
+      "goiY": [
+        "Ô ở hàng i, cột j (đếm từ 0) là `m[i][j]`: nằm trên đường chéo chính khi j = i, trên đường chéo phụ khi j = n - 1 - i. n lẻ thì ô giữa bị cộng hai lần: trừ bớt một lần.",
+        "Sau khi đọc hai bảng, đi sang phải cho tới cờ; phía phải bị chắn là gặp cửa. Đếm số cửa đã mở: cửa đầu dùng tổng đường chéo, các cửa sau đọc `int[] q` (dạng `[x, y]`) từ bảng dưới chân.",
+        "Vị trí x, y đếm từ 1 còn chỉ số mảng đếm từ 0: cộng các phần tử có chỉ số từ x - 1 đến y - 1."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[][] m = robo.doc_bang();\nrobo.di_phai();\nint[] a = robo.doc_bang();\nint n = m.Length;\nint cheo = 0;\nfor (int i = 0; i < n; i++)\n{\n    cheo += m[i][i] + m[i][n - 1 - i];\n}\nif (n % 2 == 1)\n{\n    cheo -= m[n / 2][n / 2];\n}\nint so_cua = 0;\nwhile (!robo.den_dich())\n{\n    if (robo.co_tuong(\"phai\"))\n    {\n        if (so_cua == 0)\n        {\n            robo.mo_cua(cheo);\n        }\n        else\n        {\n            int[] q = robo.doc_bang();\n            int t = 0;\n            for (int i = q[0] - 1; i < q[1]; i++)\n            {\n                t += a[i];\n            }\n            robo.mo_cua(t);\n        }\n        so_cua++;\n    }\n    robo.di_phai();\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: bảng số vuông. Bảng 2: dãy số a.\n\trobo.di_phai()\n\tm := robo.doc_bang().MaTran()\n\t_ = m // Go báo lỗi nếu biến chưa dùng: dùng m rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Bảng vuông đọc bằng `.MaTran()`, dãy a bằng `.Day()`. Ô ở hàng i, cột j (đếm từ 0) nằm trên đường chéo chính khi j = i, trên đường chéo phụ khi j = n - 1 - i. n lẻ thì ô giữa bị cộng hai lần: trừ bớt một lần.",
+        "Sau khi đọc hai bảng, đi sang phải cho tới cờ; phía phải bị chắn là gặp cửa. Đếm số cửa đã mở: cửa đầu dùng tổng đường chéo, các cửa sau đọc `[x, y]` từ bảng dưới chân bằng `.Day()`.",
+        "Vị trí x, y đếm từ 1 còn chỉ số mảng đếm từ 0: cộng các phần tử có chỉ số từ x - 1 đến y - 1."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tm := robo.doc_bang().MaTran()\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\tn := len(m)\n\tcheo := 0\n\tfor i := 0; i < n; i++ {\n\t\tcheo += m[i][i] + m[i][n-1-i]\n\t}\n\tif n%2 == 1 {\n\t\tcheo -= m[n/2][n/2]\n\t}\n\tsoCua := 0\n\tfor !robo.den_dich() {\n\t\tif robo.co_tuong(\"phai\") {\n\t\t\tif soCua == 0 {\n\t\t\t\trobo.mo_cua(cheo)\n\t\t\t} else {\n\t\t\t\tq := robo.doc_bang().Day()\n\t\t\t\tt := 0\n\t\t\t\tfor i := q[0] - 1; i < q[1]; i++ {\n\t\t\t\t\tt += a[i]\n\t\t\t\t}\n\t\t\t\trobo.mo_cua(t)\n\t\t\t}\n\t\t\tsoCua++\n\t\t}\n\t\trobo.di_phai()\n\t}\n}\n"
+    }
+  }
+}

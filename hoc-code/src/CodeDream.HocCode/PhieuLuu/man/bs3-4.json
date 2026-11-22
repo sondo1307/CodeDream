@@ -1,0 +1,371 @@
+{
+  "id": "bs3-4",
+  "thuTu": 2064,
+  "ten": "Cầu phao qua sông",
+  "khaiNiem": "Tham lam: phủ đoạn",
+  "moTa": "Thử thách cuối chương! Đội Robo phải bắc cầu phao phủ kín khúc sông từ mốc **P** tới mốc **Q**. Bảng đầu tiên, ngay cạnh Robo, ghi `[P, Q]`.\n\nTrước mỗi cửa là bảng ghi các tấm phao, mỗi tấm `[L, R]` phủ từ mốc L tới mốc R. Mã cửa là **số tấm phao ít nhất** phủ kín cả đoạn [P, Q] (hai tấm nối được khi tấm sau bắt đầu không xa hơn chỗ tấm trước đã phủ tới). Đề luôn phủ kín được.\n\nVí dụ `[0, 10]` với phao `[[0, 3], [2, 6], [1, 4], [5, 10], [6, 9], [3, 7]]`: chọn [0, 3], [3, 7], [5, 10]: mã là **3**.\n\nDọc đường có bẫy (nhảy qua) và đá quý (nhặt hết)!\n\n**Kiến thức:** tham lam như bài *Đoạn thẳng*: sắp xếp phao theo L tăng dần; đang phủ tới mốc `x`, trong các tấm có L ≤ x, chọn tấm vươn xa nhất (R lớn nhất); lặp tới khi phủ tới Q.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 21
+  },
+  "banDo": [
+    {
+      "o": [
+        "###############",
+        "#RB.*.BD^.*BDC#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": [
+          0,
+          10
+        ],
+        "1,6": [
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "1,11": [
+          [
+            0,
+            5
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            2,
+            9
+          ]
+        ]
+      },
+      "maCua": {
+        "1,7": 3,
+        "1,12": 3
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "###################",
+        "#RB^.*BD.^.BD*.BDC#",
+        "###################"
+      ],
+      "bang": {
+        "1,2": [
+          3,
+          15
+        ],
+        "1,6": [
+          [
+            1,
+            4
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            9,
+            16
+          ]
+        ],
+        "1,11": [
+          [
+            3,
+            15
+          ]
+        ],
+        "1,15": [
+          [
+            5,
+            7
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            12,
+            20
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            13,
+            15
+          ]
+        ]
+      },
+      "maCua": {
+        "1,7": 3,
+        "1,12": 1,
+        "1,16": 4
+      },
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "############",
+        "#RB*.^.BD.C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": [
+          2,
+          20
+        ],
+        "1,7": [
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            13,
+            19
+          ],
+          [
+            15,
+            21
+          ],
+          [
+            18,
+            22
+          ]
+        ]
+      },
+      "maCua": 4,
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "################",
+        "#RB.^*BD*BD.^.C#",
+        "################"
+      ],
+      "bang": {
+        "1,2": [
+          0,
+          12
+        ],
+        "1,6": [
+          [
+            6,
+            12
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "1,9": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            10,
+            12
+          ]
+        ]
+      },
+      "maCua": {
+        "1,7": 2,
+        "1,10": 2
+      },
+      "buocToiDa": 17
+    }
+  ],
+  "codeMau": "# Bảng đầu tiên: [P, Q]. Mỗi bảng trước cửa: danh sách phao [L, R].\n# Mã cửa: số phao ít nhất phủ kín đoạn [P, Q].\nrobo.di_phai()\npq = robo.doc_bang()\n",
+  "goiY": [
+    "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+    "Sắp xếp phao theo L tăng dần. Giữ `x` = chỗ đã phủ tới (ban đầu là P) và một chỉ số `i` chạy dần trên danh sách phao đã sắp xếp.",
+    "Mỗi lần chọn một tấm: chừng nào tấm thứ `i` có L ≤ `x` thì cập nhật `xa` = R lớn nhất gặp được và tăng `i`. Sau đó đếm thêm 1 tấm và gán `x` = `xa`. Lặp tới khi `x` ≥ Q."
+  ],
+  "loiGiaiMau": "robo.di_phai()\np, q = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        ds = sorted(robo.doc_bang())\n        x = p\n        i = 0\n        dem = 0\n        while x < q:\n            xa = x\n            while i < len(ds) and ds[i][0] <= x:\n                xa = max(xa, ds[i][1])\n                i += 1\n            dem += 1\n            x = xa\n        robo.mo_cua(dem)\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng đầu tiên: {P, Q}. Mỗi bảng trước cửa: danh sách phao {L, R}.\n    // Mã cửa: số phao ít nhất phủ kín đoạn [P, Q].\n    robo.di_phai();\n    vector<int> pq = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+        "Sắp xếp phao theo L tăng dần (`sort` trên `vector<vector<int>>`). Giữ `x` = chỗ đã phủ tới (ban đầu là P) và một chỉ số `i` chạy dần trên danh sách phao đã sắp xếp.",
+        "Mỗi lần chọn một tấm: chừng nào tấm thứ `i` có L ≤ `x` thì cập nhật `xa` = R lớn nhất gặp được và tăng `i`. Sau đó đếm thêm 1 tấm và gán `x` = `xa`. Lặp tới khi `x` ≥ Q."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<int> pq = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            vector<vector<int>> ds = robo.doc_bang();\n            sort(ds.begin(), ds.end());\n            int x = pq[0], i = 0, dem = 0;\n            while (x < pq[1]) {\n                int xa = x;\n                while (i < ds.size() && ds[i][0] <= x) {\n                    xa = max(xa, ds[i][1]);\n                    i++;\n                }\n                dem++;\n                x = xa;\n            }\n            robo.mo_cua(dem);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    // Bảng đầu tiên: [P, Q]. Mỗi bảng trước cửa: danh sách phao [L, R].\n    // Mã cửa: số phao ít nhất phủ kín đoạn [P, Q].\n    robo.di_phai();\n    int pq[2];\n    robo.doc_day(pq);\n    return 0;\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+        "Đọc danh sách phao bằng `int ds[100][2], h, c;` rồi `robo.doc_ma_tran(ds, &h, &c);`. Sắp xếp phao theo L tăng dần (`qsort` với hàm so sánh số đầu của hai cặp). Giữ `x` = chỗ đã phủ tới (ban đầu là P) và một chỉ số `i` chạy dần trên danh sách phao đã sắp xếp.",
+        "Mỗi lần chọn một tấm: chừng nào tấm thứ `i` có L ≤ `x` thì cập nhật `xa` = R lớn nhất gặp được và tăng `i`. Sau đó đếm thêm 1 tấm và gán `x` = `xa`. Lặp tới khi `x` ≥ Q."
+      ],
+      "gon": 27,
+      "loiGiaiMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint so_sanh(const void *x, const void *y) {\n    return *(const int *)x - *(const int *)y;\n}\n\nint main(void) {\n    robo.di_phai();\n    int pq[2];\n    robo.doc_day(pq);\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int ds[100][2], h, c;\n            robo.doc_ma_tran(ds, &h, &c);\n            qsort(ds, h, sizeof ds[0], so_sanh);\n            int x = pq[0];\n            int i = 0;\n            int dem = 0;\n            while (x < pq[1]) {\n                int xa = x;\n                while (i < h && ds[i][0] <= x) {\n                    if (ds[i][1] > xa) {\n                        xa = ds[i][1];\n                    }\n                    i++;\n                }\n                dem++;\n                x = xa;\n            }\n            robo.mo_cua(dem);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu tiên: {P, Q}. Mỗi bảng trước cửa: danh sách phao {L, R}.\n        // Mã cửa: số phao ít nhất phủ kín đoạn [P, Q].\n        robo.di_phai();\n        int[] pq = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+        "Đọc phao vào `int[][] ds` và sắp xếp theo L tăng dần: `Arrays.sort(ds, (u, v) -> u[0] - v[0]);`. Giữ `x` = chỗ đã phủ tới (ban đầu là P) và một chỉ số `i` chạy dần trên danh sách phao đã sắp xếp.",
+        "Mỗi lần chọn một tấm: chừng nào tấm thứ `i` có L ≤ `x` (nhớ kiểm `i < ds.length` trước) thì cập nhật `xa` = R lớn nhất gặp được và tăng `i`. Sau đó đếm thêm 1 tấm và gán `x` = `xa`. Lặp tới khi `x` ≥ Q."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] pq = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int[][] ds = robo.doc_bang();\n                Arrays.sort(ds, (u, v) -> u[0] - v[0]);\n                int x = pq[0];\n                int i = 0;\n                int dem = 0;\n                while (x < pq[1]) {\n                    int xa = x;\n                    while (i < ds.length && ds[i][0] <= x) {\n                        xa = Math.max(xa, ds[i][1]);\n                        i++;\n                    }\n                    dem++;\n                    x = xa;\n                }\n                robo.mo_cua(dem);\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu tiên: [P, Q]. Mỗi bảng trước cửa: danh sách phao [L, R].\n// Mã cửa: số phao ít nhất phủ kín đoạn [P, Q].\nrobo.di_phai();\nlet pq = robo.doc_bang();\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+        "Sắp xếp phao theo L tăng dần: `sort((x, y) => x[0] - y[0])`. Giữ `x` = chỗ đã phủ tới (ban đầu là P) và một chỉ số `i` chạy dần trên danh sách phao đã sắp xếp.",
+        "Mỗi lần chọn một tấm: chừng nào tấm thứ `i` có L ≤ `x` thì cập nhật `xa` = R lớn nhất gặp được và tăng `i`. Sau đó đếm thêm 1 tấm và gán `x` = `xa`. Lặp tới khi `x` ≥ Q."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "robo.di_phai();\nlet [p, q] = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let ds = robo.doc_bang().sort((x, y) => x[0] - y[0]);\n    let x = p;\n    let i = 0;\n    let dem = 0;\n    while (x < q) {\n      let xa = x;\n      while (i < ds.length && ds[i][0] <= x) {\n        xa = Math.max(xa, ds[i][1]);\n        i++;\n      }\n      dem++;\n      x = xa;\n    }\n    robo.mo_cua(dem);\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu tiên: { P, Q }. Mỗi bảng trước cửa: danh sách phao { L, R }.\n// Mã cửa: số phao ít nhất phủ kín đoạn [P, Q].\nrobo.di_phai();\nint[] pq = robo.doc_bang();\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+        "Sắp xếp phao theo L tăng dần: `Array.Sort(ds, (u, v) => u[0] - v[0]);`. Giữ `x` = chỗ đã phủ tới (ban đầu là P) và một chỉ số `i` chạy dần trên danh sách phao đã sắp xếp.",
+        "Mỗi lần chọn một tấm: chừng nào tấm thứ `i` có L ≤ `x` thì cập nhật `xa` = R lớn nhất gặp được và tăng `i`. Sau đó đếm thêm 1 tấm và gán `x` = `xa`. Lặp tới khi `x` ≥ Q."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\n(int p, int q) = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int[][] ds = robo.doc_bang();\n        Array.Sort(ds, (u, v) => u[0] - v[0]);\n        int x = p;\n        int i = 0;\n        int dem = 0;\n        while (x < q)\n        {\n            int xa = x;\n            while (i < ds.Length && ds[i][0] <= x)\n            {\n                xa = Math.Max(xa, ds[i][1]);\n                i++;\n            }\n            dem++;\n            x = xa;\n        }\n        robo.mo_cua(dem);\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu tiên: [P, Q]. Mỗi bảng trước cửa: danh sách phao [L, R].\n\t// Mã cửa: số phao ít nhất phủ kín đoạn [P, Q].\n\trobo.di_phai()\n\tpq := robo.doc_bang().Day()\n\t_ = pq // Go báo lỗi nếu biến chưa dùng: dùng pq rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Vòng lặp tới cờ: thấy đá quý thì nhặt (một câu `if` riêng); rồi xét phía phải: bẫy thì nhảy, cửa thì tính mã và mở, còn lại thì đi.",
+        "Sắp xếp phao theo L tăng dần (`sort.Slice` so `ds[i][0] < ds[j][0]`). Giữ `x` = chỗ đã phủ tới (ban đầu là P) và một chỉ số `i` chạy dần trên danh sách phao đã sắp xếp.",
+        "Mỗi lần chọn một tấm: chừng nào tấm thứ `i` có L ≤ `x` (`for i < len(ds) && ds[i][0] <= x {`) thì cập nhật `xa` = R lớn nhất gặp được và tăng `i`. Sau đó đếm thêm 1 tấm và gán `x = xa`. Lặp tới khi `x` ≥ Q."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "package main\n\nimport \"sort\"\n\nfunc main() {\n\trobo.di_phai()\n\tpq := robo.doc_bang().Day()\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tds := robo.doc_bang().MaTran()\n\t\t\tsort.Slice(ds, func(i, j int) bool { return ds[i][0] < ds[j][0] })\n\t\t\tx := pq[0]\n\t\t\ti := 0\n\t\t\tdem := 0\n\t\t\tfor pq[1] > x {\n\t\t\t\txa := x\n\t\t\t\tfor i < len(ds) && ds[i][0] <= x {\n\t\t\t\t\txa = max(xa, ds[i][1])\n\t\t\t\t\ti++\n\t\t\t\t}\n\t\t\t\tdem++\n\t\t\t\tx = xa\n\t\t\t}\n\t\t\trobo.mo_cua(dem)\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

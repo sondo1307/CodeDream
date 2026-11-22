@@ -1,0 +1,219 @@
+{
+  "id": "bs7-1",
+  "thuTu": 2141,
+  "ten": "Cầu treo song sinh",
+  "khaiNiem": "Hai con trỏ",
+  "moTa": "Ở Hẻm Núi Song Sinh, Robo phải chở đá phép qua cầu treo, **mỗi lần hai viên**. Bảng đầu tiên, ngay bên phải Robo, ghi **dãy sức nặng** của các viên đá (chưa sắp xếp). Trước mỗi cửa có một bảng ghi số **K**: cây cầu chỉ chịu được nặng K.\n\nMã cửa là **số cặp đá** (hai viên khác nhau, không kể thứ tự) có tổng sức nặng **không vượt quá K**.\n\nVí dụ dãy [5, 1, 4, 2] và K = 6: các cặp (5, 1), (1, 4), (1, 2), (4, 2) đều được, nên mã là **4**.\n\nMẹo của dân chuyên: sắp xếp dãy tăng dần, đặt một con trỏ ở đầu, một con trỏ ở cuối. Nếu hai số ở hai đầu cộng lại không quá K thì số ở đầu ghép được với **mọi** số từ nó tới con trỏ cuối! Gặp bẫy thì nhảy qua.\n\n**Kiến thức:** sắp xếp + hai con trỏ (như bài *Tìm kiếm nhị phân cơ bản #3*, *Đếm bộ ba điểm*).",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 20
+  },
+  "banDo": [
+    {
+      "o": [
+        "###################",
+        "#RB.^..BD..^.BD..C#",
+        "###################"
+      ],
+      "bang": {
+        "1,2": [
+          12,
+          3,
+          25,
+          8,
+          17,
+          30,
+          5,
+          21,
+          14,
+          9,
+          27,
+          2
+        ],
+        "1,7": 20,
+        "1,13": 33
+      },
+      "maCua": {
+        "1,8": 19,
+        "1,14": 43
+      },
+      "buocToiDa": 18
+    },
+    {
+      "o": [
+        "###################",
+        "#RB..BD.^.BD^.BD.C#",
+        "###################"
+      ],
+      "bang": {
+        "1,2": [
+          41,
+          7,
+          19,
+          33,
+          2,
+          26,
+          14,
+          38,
+          11,
+          30,
+          5,
+          22,
+          17
+        ],
+        "1,5": 25,
+        "1,10": 40,
+        "1,14": 52
+      },
+      "maCua": {
+        "1,6": 16,
+        "1,11": 39,
+        "1,15": 60
+      },
+      "buocToiDa": 19
+    },
+    {
+      "o": [
+        "#############",
+        "#RB...^..BDC#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": [
+          9,
+          44,
+          16,
+          3,
+          28,
+          35,
+          12,
+          21,
+          6,
+          40,
+          18
+        ],
+        "1,9": 37
+      },
+      "maCua": {
+        "1,10": 23
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "#################",
+        "#RB^.BD..^..BD.C#",
+        "#################"
+      ],
+      "bang": {
+        "1,2": [
+          15,
+          48,
+          6,
+          29,
+          37,
+          11,
+          24,
+          3,
+          42,
+          19,
+          33,
+          8,
+          27,
+          13
+        ],
+        "1,5": 30,
+        "1,12": 45
+      },
+      "maCua": {
+        "1,6": 22,
+        "1,13": 48
+      },
+      "buocToiDa": 16
+    }
+  ],
+  "codeMau": "# Bảng đầu tiên: dãy sức nặng các viên đá.\n# Trước mỗi cửa: số K. Mã cửa = số cặp đá có tổng <= K.\nrobo.di_phai()\na = robo.doc_bang()\n",
+  "goiY": [
+    "Khung giống các màn trước: đọc dãy ở bảng đầu, rồi lặp cho tới cờ. Phía phải có bẫy thì robo.nhay(\"phai\"); phía phải bị chắn là gặp cửa: đọc K ở bảng Robo đang đứng, tính mã rồi robo.mo_cua(mã).",
+    "Cách dễ: thử mọi cặp i < j rồi đếm. Cách nhanh: sắp xếp tăng dần, i ở đầu, j ở cuối. Nếu a[i] + a[j] ≤ K thì a[i] ghép được với cả j − i số a[i+1] … a[j]: cộng j − i vào đáp án rồi tăng i. Ngược lại thì giảm j. Dừng khi i gặp j."
+  ],
+  "loiGiaiMau": "def dem(a, k):\n    b = sorted(a)\n    i = 0\n    j = len(b) - 1\n    kq = 0\n    while i < j:\n        if b[i] + b[j] <= k:\n            kq += j - i\n            i += 1\n        else:\n            j -= 1\n    return kq\n\nrobo.di_phai()\na = robo.doc_bang()\nwhile not robo.den_dich():\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        k = robo.doc_bang()\n        robo.mo_cua(dem(a, k))\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Bảng đầu tiên: dãy sức nặng các viên đá.\n    // Trước mỗi cửa: số K. Mã cửa = số cặp đá có tổng <= K.\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Khung giống các màn trước: đọc dãy ở bảng đầu, rồi lặp cho tới cờ. Phía phải có bẫy thì robo.nhay(\"phai\"); phía phải bị chắn là gặp cửa: đọc K ở bảng Robo đang đứng, tính mã rồi robo.mo_cua(mã).",
+        "Cách dễ: thử mọi cặp i < j rồi đếm. Cách nhanh: viết hàm `int dem(vector<int> b, int k)`, `sort` b tăng dần, i ở đầu, j ở cuối. Nếu b[i] + b[j] ≤ K thì b[i] ghép được với cả j − i số b[i+1] … b[j]: cộng j − i vào đáp án rồi tăng i. Ngược lại thì giảm j. Dừng khi i gặp j."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint dem(vector<int> b, int k) {\n    sort(b.begin(), b.end());\n    int i = 0, j = b.size() - 1, kq = 0;\n    while (i < j) {\n        if (b[i] + b[j] <= k) {\n            kq += j - i;\n            i++;\n        } else {\n            j--;\n        }\n    }\n    return kq;\n}\n\nint main() {\n    robo.di_phai();\n    vector<int> a = robo.doc_bang();\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            robo.mo_cua(dem(a, k));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    // Bảng đầu tiên: dãy sức nặng các viên đá.\n    // Trước mỗi cửa: số K. Mã cửa = số cặp đá có tổng <= K.\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    return 0;\n}\n",
+      "goiY": [
+        "Khung giống các màn trước: đọc dãy ở bảng đầu, rồi lặp cho tới cờ. Phía phải có bẫy thì `robo.nhay(\"phai\");`; phía phải bị chắn là gặp cửa: đọc K ở bảng Robo đang đứng, tính mã rồi `robo.mo_cua(mã);`.",
+        "Cách dễ: thử mọi cặp i < j rồi đếm. Cách nhanh: sắp xếp tăng dần (`qsort`), i ở đầu, j ở cuối. Nếu a[i] + a[j] ≤ K thì a[i] ghép được với cả j − i số a[i+1] … a[j]: cộng j − i vào đáp án rồi tăng i. Ngược lại thì giảm j. Dừng khi i gặp j."
+      ],
+      "gon": 23,
+      "loiGiaiMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint so_sanh(const void *x, const void *y) {\n    return *(const int *)x - *(const int *)y;\n}\n\nint dem(int b[], int n, int k) {\n    qsort(b, n, sizeof b[0], so_sanh);\n    int i = 0;\n    int j = n - 1;\n    int kq = 0;\n    while (i < j) {\n        if (b[i] + b[j] <= k) {\n            kq += j - i;\n            i++;\n        } else {\n            j--;\n        }\n    }\n    return kq;\n}\n\nint main(void) {\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n\n    while (!robo.den_dich()) {\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int k = robo.doc_bang();\n            robo.mo_cua(dem(a, n, k));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu tiên: dãy sức nặng các viên đá.\n        // Trước mỗi cửa: số K. Mã cửa = số cặp đá có tổng <= K.\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Khung giống các màn trước: đọc dãy ở bảng đầu, rồi lặp cho tới cờ. Phía phải có bẫy thì `robo.nhay(\"phai\");`; phía phải bị chắn là gặp cửa: đọc K ở bảng Robo đang đứng, tính mã rồi `robo.mo_cua(mã);`.",
+        "Cách dễ: thử mọi cặp i < j rồi đếm. Cách nhanh: sắp xếp tăng dần (`Arrays.sort`, nhớ sắp trên bản sao `a.clone()` nếu không muốn đổi dãy gốc), i ở đầu, j ở cuối. Nếu a[i] + a[j] ≤ K thì a[i] ghép được với cả j − i số a[i+1] … a[j]: cộng j − i vào đáp án rồi tăng i. Ngược lại thì giảm j. Dừng khi i gặp j."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static int dem(int[] a, int k) {\n        int[] b = a.clone();\n        Arrays.sort(b);\n        int i = 0;\n        int j = b.length - 1;\n        int kq = 0;\n        while (i < j) {\n            if (b[i] + b[j] <= k) {\n                kq += j - i;\n                i++;\n            } else {\n                j--;\n            }\n        }\n        return kq;\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] a = robo.doc_bang();\n        while (!robo.den_dich()) {\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int k = robo.doc_bang();\n                robo.mo_cua(dem(a, k));\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu tiên: dãy sức nặng các viên đá.\n// Trước mỗi cửa: số K. Mã cửa = số cặp đá có tổng <= K.\nrobo.di_phai();\nlet a = robo.doc_bang();\n",
+      "goiY": [
+        "Khung giống các màn trước: đọc dãy ở bảng đầu, rồi lặp cho tới cờ. Phía phải có bẫy thì robo.nhay(\"phai\"); phía phải bị chắn là gặp cửa: đọc K ở bảng Robo đang đứng, tính mã rồi robo.mo_cua(mã).",
+        "Cách dễ: thử mọi cặp i < j rồi đếm. Cách nhanh: sắp xếp tăng dần (`sort((x, y) => x - y)`), i ở đầu, j ở cuối. Nếu a[i] + a[j] ≤ K thì a[i] ghép được với cả j − i số a[i+1] … a[j]: cộng j − i vào đáp án rồi tăng i. Ngược lại thì giảm j. Dừng khi i gặp j."
+      ],
+      "gon": 20,
+      "loiGiaiMau": "function dem(a, k) {\n  let b = [...a].sort((x, y) => x - y);\n  let i = 0;\n  let j = b.length - 1;\n  let kq = 0;\n  while (i < j) {\n    if (b[i] + b[j] <= k) {\n      kq += j - i;\n      i++;\n    } else {\n      j--;\n    }\n  }\n  return kq;\n}\n\nrobo.di_phai();\nlet a = robo.doc_bang();\nwhile (!robo.den_dich()) {\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let k = robo.doc_bang();\n    robo.mo_cua(dem(a, k));\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu tiên: dãy sức nặng các viên đá.\n// Trước mỗi cửa: số K. Mã cửa = số cặp đá có tổng <= K.\nrobo.di_phai();\nint[] a = robo.doc_bang();\n",
+      "goiY": [
+        "Khung giống các màn trước: đọc dãy ở bảng đầu, rồi lặp cho tới cờ. Phía phải có bẫy thì `robo.nhay(\"phai\")`; phía phải bị chắn là gặp cửa: đọc K ở bảng Robo đang đứng, tính mã rồi `robo.mo_cua(mã)`.",
+        "Cách dễ: thử mọi cặp i < j rồi đếm. Cách nhanh: sắp xếp tăng dần (chép ra `List<int>` rồi `Sort()`), i ở đầu, j ở cuối. Nếu a[i] + a[j] ≤ K thì a[i] ghép được với cả j − i số a[i+1] … a[j]: cộng j − i vào đáp án rồi tăng i. Ngược lại thì giảm j. Dừng khi i gặp j."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "var robo = new Robo();\n\nint dem(int[] a, int k)\n{\n    List<int> b = new List<int>(a);\n    b.Sort();\n    int i = 0;\n    int j = b.Count - 1;\n    int kq = 0;\n    while (i < j)\n    {\n        if (b[i] + b[j] <= k)\n        {\n            kq += j - i;\n            i++;\n        }\n        else\n        {\n            j--;\n        }\n    }\n    return kq;\n}\n\nrobo.di_phai();\nint[] a = robo.doc_bang();\nwhile (!robo.den_dich())\n{\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int k = robo.doc_bang();\n        robo.mo_cua(dem(a, k));\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu tiên: dãy sức nặng các viên đá.\n\t// Trước mỗi cửa: số K. Mã cửa = số cặp đá có tổng <= K.\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\t_ = a // Go báo lỗi nếu biến chưa dùng: dùng a rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Khung giống các màn trước: đọc dãy ở bảng đầu, rồi lặp cho tới cờ. Phía phải có bẫy thì robo.nhay(\"phai\"); phía phải bị chắn là gặp cửa: đọc K ở bảng Robo đang đứng, tính mã rồi robo.mo_cua(mã).",
+        "Cách dễ: thử mọi cặp i < j rồi đếm. Cách nhanh: sắp xếp tăng dần (`slices.Sort` trên một bản chép `slices.Clone(a)`), i ở đầu, j ở cuối. Nếu a[i] + a[j] ≤ K thì a[i] ghép được với cả j − i số a[i+1] … a[j]: cộng j − i vào đáp án rồi tăng i. Ngược lại thì giảm j. Dừng khi i gặp j."
+      ],
+      "gon": 21,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc dem(a []int, k int) int {\n\tb := slices.Clone(a)\n\tslices.Sort(b)\n\ti := 0\n\tj := len(b) - 1\n\tkq := 0\n\tfor i < j {\n\t\tif b[i]+b[j] <= k {\n\t\t\tkq += j - i\n\t\t\ti++\n\t\t} else {\n\t\t\tj--\n\t\t}\n\t}\n\treturn kq\n}\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().Day()\n\tfor !robo.den_dich() {\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\tk := robo.doc_bang().So()\n\t\t\trobo.mo_cua(dem(a, k))\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

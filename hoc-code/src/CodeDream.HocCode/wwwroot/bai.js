@@ -354,7 +354,14 @@ async function taiBaiNop() {
 }
 function ghiBaiNop(loai) {
   taiBaiNop();   // máy chủ đã lưu lần nộp này lúc chấm
-  if (loai === "AC") themTin("robo", markdown("🎉 Giỏi quá! Em làm đúng hết các test rồi."));
+  if (loai === "AC") { themTin("robo", markdown("🎉 Giỏi quá! Em làm đúng hết các test rồi.")); baoGameMo(); }
+}
+// Làm đúng bài mà trong chương có màn Robo phiêu lưu đang mở (em chưa qua) thì Robo rủ em chơi.
+async function baoGameMo() {
+  if (!window.THUONG_HIEU?.coPhieuLuu || !bai.chuong) return;
+  const ds = await layJson("/api/phieu-luu/man").catch(() => []);
+  const g = ds.find(m => m.chuong === bai.chuong && m.trangThai === "mo");
+  if (g) themTin("robo", `<p>🎮 Màn <b>Robo phiêu lưu · ${escapeHtml(g.ten)}</b> đang mở chờ em! <a href="phieu-luu.html?man=${encodeURIComponent(g.id)}">Chơi ngay →</a></p>`);
 }
 taiBaiNop();
 

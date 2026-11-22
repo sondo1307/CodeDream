@@ -1,0 +1,180 @@
+{
+  "id": "nb1-3",
+  "thuTu": 1023,
+  "ten": "Phân số rối",
+  "khaiNiem": "Ước chung lớn nhất, tối giản, lấy chữ số",
+  "moTa": "Kho báu bị khoá bằng một **phân số rối**! Hai bảng đầu ghi tử số **a** và mẫu số **b** của phân số a/b.\n\n- Rút gọn phân số: chia cả a và b cho **ước chung lớn nhất** của chúng.\n- Cửa 1 mở bằng **tử số** sau khi rút gọn, cửa 2 (ngay sau cửa 1) mở bằng **mẫu số** sau khi rút gọn. Ví dụ 12/18 rút gọn thành 2/3.\n- Sau hai cửa là bảng ghi một **số có 3 chữ số**. Robo đi xuống đúng **chữ số hàng trăm** ô, rồi sang phải đúng **chữ số hàng đơn vị** ô là tới cờ.\n\nLấy chữ số: chia lấy phần nguyên cho 100 được hàng trăm, chia lấy dư cho 10 được hàng đơn vị. Chữ số hàng chục chỉ để đánh lừa thôi!",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 13
+  },
+  "banDo": [
+    {
+      "o": [
+        "#############",
+        "#RBBDDB######",
+        "######.######",
+        "######.######",
+        "######....C^#",
+        "######^######",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 12,
+        "1,3": 18,
+        "1,6": 314
+      },
+      "maCua": {
+        "1,4": 2,
+        "1,5": 3
+      },
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "################",
+        "#RBBDDB#########",
+        "######.#########",
+        "######.#########",
+        "######.#########",
+        "######.#########",
+        "######.......C^#",
+        "######^#########",
+        "################"
+      ],
+      "bang": {
+        "1,2": 28,
+        "1,3": 49,
+        "1,6": 527
+      },
+      "maCua": {
+        "1,4": 4,
+        "1,5": 7
+      },
+      "buocToiDa": 19
+    },
+    {
+      "o": [
+        "###############",
+        "#RBBDDB########",
+        "######.########",
+        "######......C^#",
+        "######^########",
+        "###############"
+      ],
+      "bang": {
+        "1,2": 45,
+        "1,3": 75,
+        "1,6": 236
+      },
+      "maCua": {
+        "1,4": 3,
+        "1,5": 5
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "###########",
+        "#RBBDDB####",
+        "######.####",
+        "######.####",
+        "######.####",
+        "######..C^#",
+        "######^####",
+        "###########"
+      ],
+      "bang": {
+        "1,2": 40,
+        "1,3": 64,
+        "1,6": 462
+      },
+      "maCua": {
+        "1,4": 5,
+        "1,5": 8
+      },
+      "buocToiDa": 13
+    }
+  ],
+  "codeMau": "# Bảng 1: tử số a. Bảng 2: mẫu số b. Bảng 3: số có 3 chữ số.\n# Ước chung lớn nhất: Python có math.gcd, C++ có __gcd.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Tính ước chung lớn nhất g của a và b (dùng hàm có sẵn, ví dụ `math.gcd` của Python hay `__gcd` của C++). Tử số mới là a chia g, mẫu số mới là b chia g.",
+    "Mở cửa 1 khi đứng ở bảng b, rồi bước vào ô cửa 1 để đứng sát cửa 2. Mở cửa 2 xong đi sang phải 2 ô là tới bảng số có 3 chữ số.",
+    "Số 527: hàng trăm là 527 chia lấy phần nguyên cho 100 = 5, hàng đơn vị là 527 chia lấy dư cho 10 = 7. Đi xuống 5 ô, sang phải 7 ô."
+  ],
+  "loiGiaiMau": "import math\nrobo.di_phai()\na = robo.doc_bang()\nrobo.di_phai()\nb = robo.doc_bang()\ng = math.gcd(a, b)\nrobo.mo_cua(a // g)\nrobo.di_phai()\nrobo.mo_cua(b // g)\nrobo.di_phai(2)\nn = robo.doc_bang()\nrobo.di_xuong(n // 100)\nrobo.di_phai(n % 10)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <numeric>\nusing namespace std;\n\nint main() {\n    // Bảng 1: tử số a. Bảng 2: mẫu số b. Bảng 3: số có 3 chữ số.\n    // Ước chung lớn nhất: C++ có hàm gcd(a, b) (cần #include <numeric>).\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Tính ước chung lớn nhất g của a và b bằng hàm có sẵn `gcd(a, b)` của C++ (cần `#include <numeric>`). Tử số mới là a chia g, mẫu số mới là b chia g.",
+        "Mở cửa 1 khi đứng ở bảng b, rồi bước vào ô cửa 1 để đứng sát cửa 2. Mở cửa 2 xong đi sang phải 2 ô là tới bảng số có 3 chữ số.",
+        "Số 527: hàng trăm là 527 chia lấy phần nguyên cho 100 = 5, hàng đơn vị là 527 chia lấy dư cho 10 = 7. Đi xuống 5 ô, sang phải 7 ô."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "#include <iostream>\n#include <numeric>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    int g = gcd(a, b);\n    robo.mo_cua(a / g);\n    robo.di_phai();\n    robo.mo_cua(b / g);\n    robo.di_phai(2);\n    int n = robo.doc_bang();\n    robo.di_xuong(n / 100);\n    robo.di_phai(n % 10);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: tử số a. Bảng 2: mẫu số b. Bảng 3: số có 3 chữ số.\n    // C không có sẵn hàm ước chung lớn nhất: em tự tính bằng thuật toán Euclid.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "C không có sẵn hàm ước chung lớn nhất, em tự tính bằng thuật toán Euclid: x chia dư cho y, rồi y chia dư cho x, cứ luân phiên tới khi một số bằng 0. Số còn lại là ước chung lớn nhất g. Tử số mới là a / g, mẫu số mới là b / g.",
+        "Chưa học vòng lặp thì viết phép chia dư lặp lại nhiều lần (với số tới 100, 10 lần là đủ). Chia cho 0 là lỗi! Trong C, `(y == 0)` bằng 1 khi y là 0, bằng 0 khi y khác 0: khi y là 0, hãy cho x chia cho x + 1 để x giữ nguyên. Cuối cùng một số là 0, nên g = x + y.",
+        "Mở cửa 1 khi đứng ở bảng b, rồi bước vào ô cửa 1 để đứng sát cửa 2. Mở cửa 2 xong đi sang phải 2 ô là tới bảng số có 3 chữ số. Số 527: hàng trăm là 527 / 100 = 5, hàng đơn vị là 527 % 10 = 7. Đi xuống 5 ô, sang phải 7 ô."
+      ],
+      "gon": 24,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    // Euclid: chia dư luân phiên. Số chia bằng 0 thì chia cho số lớn hơn để giữ nguyên.\n    int x = a;\n    int y = b;\n    x = x % (y + (y == 0) * (x + 1));\n    y = y % (x + (x == 0) * (y + 1));\n    x = x % (y + (y == 0) * (x + 1));\n    y = y % (x + (x == 0) * (y + 1));\n    x = x % (y + (y == 0) * (x + 1));\n    y = y % (x + (x == 0) * (y + 1));\n    x = x % (y + (y == 0) * (x + 1));\n    y = y % (x + (x == 0) * (y + 1));\n    x = x % (y + (y == 0) * (x + 1));\n    y = y % (x + (x == 0) * (y + 1));\n    int g = x + y;\n    robo.mo_cua(a / g);\n    robo.di_phai();\n    robo.mo_cua(b / g);\n    robo.di_phai(2);\n    int n = robo.doc_bang();\n    robo.di_xuong(n / 100);\n    robo.di_phai(n % 10);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\nimport java.math.BigInteger;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: tử số a. Bảng 2: mẫu số b. Bảng 3: số có 3 chữ số.\n        // Ước chung lớn nhất: Java có BigInteger.valueOf(a).gcd(BigInteger.valueOf(b)).intValue()\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Tính ước chung lớn nhất g của a và b bằng hàm có sẵn: `BigInteger.valueOf(a).gcd(BigInteger.valueOf(b)).intValue()` (cần dòng `import java.math.BigInteger;` ở đầu file). Tử số mới là a chia g, mẫu số mới là b chia g.",
+        "Mở cửa 1 khi đứng ở bảng b, rồi bước vào ô cửa 1 để đứng sát cửa 2. Mở cửa 2 xong đi sang phải 2 ô là tới bảng số có 3 chữ số.",
+        "Số 527: hàng trăm là `527 / 100` = 5, hàng đơn vị là `527 % 10` = 7. Đi xuống 5 ô, sang phải 7 ô."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "import java.util.*;\nimport java.math.BigInteger;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int a = robo.doc_bang();\n        robo.di_phai();\n        int b = robo.doc_bang();\n        int g = BigInteger.valueOf(a).gcd(BigInteger.valueOf(b)).intValue();\n        robo.mo_cua(a / g);\n        robo.di_phai();\n        robo.mo_cua(b / g);\n        robo.di_phai(2);\n        int n = robo.doc_bang();\n        robo.di_xuong(n / 100);\n        robo.di_phai(n % 10);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: tử số a. Bảng 2: mẫu số b. Bảng 3: số có 3 chữ số.\n// JavaScript chưa có sẵn hàm ước chung lớn nhất: xem gợi ý 1.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "JavaScript không có hàm UCLN có sẵn, mà chương này chưa học vòng lặp. Câu thần chú: viết a chữ x, một dấu cách, b chữ x, rồi tìm nhóm x dài nhất lặp lại vừa khít cả hai phần: `(\"x\".repeat(a) + \" \" + \"x\".repeat(b)).match(/^(x+)\\1* \\1+$/)[1].length` chính là UCLN g. Tử số mới là a chia g, mẫu số mới là b chia g.",
+        "Mở cửa 1 khi đứng ở bảng b, rồi bước vào ô cửa 1 để đứng sát cửa 2. Mở cửa 2 xong đi sang phải 2 ô là tới bảng số có 3 chữ số.",
+        "Số 527: hàng trăm là `Math.floor(527 / 100)` = 5, hàng đơn vị là `527 % 10` = 7. Đi xuống 5 ô, sang phải 7 ô."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nrobo.di_phai();\nlet b = robo.doc_bang();\nlet g = (\"x\".repeat(a) + \" \" + \"x\".repeat(b)).match(/^(x+)\\1* \\1+$/)[1].length;\nrobo.mo_cua(a / g);\nrobo.di_phai();\nrobo.mo_cua(b / g);\nrobo.di_phai(2);\nlet n = robo.doc_bang();\nrobo.di_xuong(Math.floor(n / 100));\nrobo.di_phai(n % 10);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: tử số a. Bảng 2: mẫu số b. Bảng 3: số có 3 chữ số.\n// Ước chung lớn nhất: C# có System.Numerics.BigInteger.GreatestCommonDivisor(a, b).\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Tính ước chung lớn nhất g của a và b bằng hàm có sẵn `System.Numerics.BigInteger.GreatestCommonDivisor(a, b)`. Hàm này trả về kiểu số lớn, nên viết thêm `(int)` ở trước để đổi về `int`. Tử số mới là a chia g, mẫu số mới là b chia g.",
+        "Mở cửa 1 khi đứng ở bảng b, rồi bước vào ô cửa 1 để đứng sát cửa 2. Mở cửa 2 xong đi sang phải 2 ô là tới bảng số có 3 chữ số.",
+        "Số 527: hàng trăm là `527 / 100` = 5, hàng đơn vị là `527 % 10` = 7. Đi xuống 5 ô, sang phải 7 ô."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint a = robo.doc_bang();\nrobo.di_phai();\nint b = robo.doc_bang();\nint g = (int)System.Numerics.BigInteger.GreatestCommonDivisor(a, b);\nrobo.mo_cua(a / g);\nrobo.di_phai();\nrobo.mo_cua(b / g);\nrobo.di_phai(2);\nint n = robo.doc_bang();\nrobo.di_xuong(n / 100);\nrobo.di_phai(n % 10);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: tử số a. Bảng 2: mẫu số b. Bảng 3: số có 3 chữ số.\n\t// Ước chung lớn nhất: Go có hàm GCD trong gói math/big (xem gợi ý 1).\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Tính ước chung lớn nhất g của a và b. Go không có hàm UCLN cho `int`, nhưng gói `math/big` có hàm `GCD`: `int(new(big.Int).GCD(nil, nil, big.NewInt(int64(a)), big.NewInt(int64(b))).Int64())` (nhớ `import \"math/big\"`). Tử số mới là a chia g, mẫu số mới là b chia g.",
+        "Mở cửa 1 khi đứng ở bảng b, rồi bước vào ô cửa 1 để đứng sát cửa 2. Mở cửa 2 xong đi sang phải 2 ô là tới bảng số có 3 chữ số.",
+        "Số 527: hàng trăm là `527 / 100` = 5 (Go chia hai số nguyên ra phần nguyên), hàng đơn vị là `527 % 10` = 7. Đi xuống 5 ô, sang phải 7 ô."
+      ],
+      "gon": 12,
+      "loiGiaiMau": "package main\n\nimport \"math/big\"\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\trobo.di_phai()\n\tb := robo.doc_bang().So()\n\tg := int(new(big.Int).GCD(nil, nil, big.NewInt(int64(a)), big.NewInt(int64(b))).Int64())\n\trobo.mo_cua(a / g)\n\trobo.di_phai()\n\trobo.mo_cua(b / g)\n\trobo.di_phai(2)\n\tn := robo.doc_bang().So()\n\trobo.di_xuong(n / 100)\n\trobo.di_phai(n % 10)\n}\n"
+    }
+  }
+}

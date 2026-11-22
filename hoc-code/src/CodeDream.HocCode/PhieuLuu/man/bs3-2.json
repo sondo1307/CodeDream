@@ -1,0 +1,199 @@
+{
+  "id": "bs3-2",
+  "thuTu": 2062,
+  "ten": "Ví tiền ít tờ",
+  "khaiNiem": "Tham lam: đổi tiền",
+  "moTa": "Chợ phiên Robo dùng tiền giấy kỳ lạ. Bảng đầu tiên, ngay cạnh Robo, ghi **các mệnh giá** của chợ (luôn có tờ 1, mỗi loại có vô số tờ), ví dụ `[1, 2, 5, 10, 20, 50]`.\n\nTrước mỗi cửa là bảng ghi **số tiền** cần trả. Mã cửa là **số tờ ít nhất** để trả đúng số tiền đó: 87 = 50 + 20 + 10 + 5 + 2, nên mã là **5**.\n\nDọc đường có đá quý: nhặt **hết** rồi tới cờ nhé!\n\n**Kiến thức:** tham lam như bài *Đổi tiền*: luôn lấy tờ **lớn nhất** còn dùng được, lấy được bao nhiêu tờ thì lấy (phép chia lấy nguyên), phần dư để cho tờ nhỏ hơn. Mệnh giá ở chợ này được chọn sao cho cách tham lam luôn đúng.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 13
+  },
+  "banDo": [
+    {
+      "o": [
+        "##############",
+        "#RB.*.BD*.BDC#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "1,6": 87,
+        "1,10": 64
+      },
+      "maCua": {
+        "1,7": 5,
+        "1,11": 4
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "###################",
+        "#RB*..BD.*.*BD.BDC#",
+        "###################"
+      ],
+      "bang": {
+        "1,2": [
+          1,
+          3,
+          9,
+          27,
+          81
+        ],
+        "1,6": 100,
+        "1,12": 53,
+        "1,15": 80
+      },
+      "maCua": {
+        "1,7": 4,
+        "1,13": 7,
+        "1,16": 8
+      },
+      "buocToiDa": 22
+    },
+    {
+      "o": [
+        "###########",
+        "#RB.BD**.C#",
+        "###########"
+      ],
+      "bang": {
+        "1,2": [
+          25,
+          1,
+          10,
+          5
+        ],
+        "1,4": 99
+      },
+      "maCua": 9,
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "##############",
+        "#RB*BD..*BD*C#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": [
+          500,
+          200,
+          100,
+          50,
+          20,
+          10,
+          5,
+          2,
+          1
+        ],
+        "1,4": 999,
+        "1,9": 388
+      },
+      "maCua": {
+        "1,5": 9,
+        "1,10": 8
+      },
+      "buocToiDa": 16
+    }
+  ],
+  "codeMau": "# Bảng đầu tiên: các mệnh giá. Mỗi bảng trước cửa: số tiền.\n# Mã cửa: số tờ ít nhất. Lấy tờ lớn nhất trước!\nrobo.di_phai()\nmenh_gia = robo.doc_bang()\n",
+  "goiY": [
+    "Đọc bảng mệnh giá trước, rồi sắp xếp **giảm dần** (bảng có thể ghi lộn xộn). Sau đó vòng lặp tới cờ: thấy đá quý (`robo.thay_da_quy()`) thì nhặt; phía phải là cửa thì đọc số tiền và mở; còn lại thì đi.",
+    "Với số tiền `s`, duyệt từng mệnh giá `m` từ lớn tới nhỏ: số tờ loại đó là thương nguyên của `s` chia `m`, cộng vào biến đếm; phần còn lại là số dư của `s` chia `m`.",
+    "Ví dụ 64 với mệnh giá 50, 20, 10, 5, 2, 1: 1 tờ 50 (dư 14), 0 tờ 20, 1 tờ 10 (dư 4), 0 tờ 5, 2 tờ 2 (dư 0): mã là 4."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nmenh_gia = sorted(robo.doc_bang(), reverse=True)\nwhile not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_tuong(\"phai\"):\n        s = robo.doc_bang()\n        dem = 0\n        for m in menh_gia:\n            dem += s // m\n            s = s % m\n        robo.mo_cua(dem)\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // Bảng đầu tiên: các mệnh giá. Mỗi bảng trước cửa: số tiền.\n    // Mã cửa: số tờ ít nhất. Lấy tờ lớn nhất trước!\n    robo.di_phai();\n    vector<int> menh_gia = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc bảng mệnh giá trước, rồi sắp xếp **giảm dần** (bảng có thể ghi lộn xộn): `sort(a.begin(), a.end(), greater<int>())`. Sau đó vòng lặp tới cờ: thấy đá quý (`robo.thay_da_quy()`) thì nhặt; phía phải là cửa thì đọc số tiền và mở; còn lại thì đi.",
+        "Với số tiền `s`, duyệt từng mệnh giá `m` từ lớn tới nhỏ: số tờ loại đó là `s / m` (chia lấy nguyên), cộng vào biến đếm; phần còn lại là `s % m`.",
+        "Ví dụ 64 với mệnh giá 50, 20, 10, 5, 2, 1: 1 tờ 50 (dư 14), 0 tờ 20, 1 tờ 10 (dư 4), 0 tờ 5, 2 tờ 2 (dư 0): mã là 4."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <functional>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    vector<int> menh_gia = robo.doc_bang();\n    sort(menh_gia.begin(), menh_gia.end(), greater<int>());\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_tuong(\"phai\")) {\n            int s = robo.doc_bang();\n            int dem = 0;\n            for (int m : menh_gia) {\n                dem += s / m;\n                s %= m;\n            }\n            robo.mo_cua(dem);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    // Bảng đầu tiên: các mệnh giá. Mỗi bảng trước cửa: số tiền.\n    // Mã cửa: số tờ ít nhất. Lấy tờ lớn nhất trước!\n    robo.di_phai();\n    int menh_gia[100];\n    int k = robo.doc_day(menh_gia);\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc bảng mệnh giá trước, rồi sắp xếp **giảm dần** (bảng có thể ghi lộn xộn): `qsort` với hàm so sánh trả về `*(const int *)y - *(const int *)x` (đổi chỗ x, y là giảm dần). Sau đó vòng lặp tới cờ: thấy đá quý (`robo.thay_da_quy()`) thì nhặt; phía phải là cửa thì đọc số tiền và mở; còn lại thì đi.",
+        "Với số tiền `s`, duyệt từng mệnh giá `m` từ lớn tới nhỏ: số tờ loại đó là `s / m` (hai số `int` chia nhau thì C bỏ phần dư), cộng vào biến đếm; phần còn lại là `s % m`.",
+        "Ví dụ 64 với mệnh giá 50, 20, 10, 5, 2, 1: 1 tờ 50 (dư 14), 0 tờ 20, 1 tờ 10 (dư 4), 0 tờ 5, 2 tờ 2 (dư 0): mã là 4."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint giam_dan(const void *x, const void *y) {\n    return *(const int *)y - *(const int *)x;\n}\n\nint main(void) {\n    robo.di_phai();\n    int menh_gia[100];\n    int k = robo.doc_day(menh_gia);\n    qsort(menh_gia, k, sizeof menh_gia[0], giam_dan);\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_tuong(\"phai\")) {\n            int s = robo.doc_bang();\n            int dem = 0;\n            for (int i = 0; i < k; i++) {\n                dem += s / menh_gia[i];\n                s = s % menh_gia[i];\n            }\n            robo.mo_cua(dem);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng đầu tiên: các mệnh giá. Mỗi bảng trước cửa: số tiền.\n        // Mã cửa: số tờ ít nhất. Lấy tờ lớn nhất trước!\n        robo.di_phai();\n        int[] menh_gia = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "Đọc bảng mệnh giá trước, rồi sắp xếp bằng `Arrays.sort(menh_gia);` (bảng có thể ghi lộn xộn): mảng tăng dần, nên tờ lớn nhất ở cuối. Sau đó vòng lặp tới cờ: thấy đá quý (`robo.thay_da_quy()`) thì nhặt; phía phải là cửa thì đọc số tiền và mở; còn lại thì đi.",
+        "Với số tiền `s`, duyệt từng mệnh giá `m` từ lớn tới nhỏ (vòng `for` chạy ngược từ cuối mảng): số tờ loại đó là `s / m`, cộng vào biến đếm; phần còn lại là `s % m`.",
+        "Ví dụ 64 với mệnh giá 50, 20, 10, 5, 2, 1: 1 tờ 50 (dư 14), 0 tờ 20, 1 tờ 10 (dư 4), 0 tờ 5, 2 tờ 2 (dư 0): mã là 4."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] menh_gia = robo.doc_bang();\n        Arrays.sort(menh_gia);\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_tuong(\"phai\")) {\n                int s = robo.doc_bang();\n                int dem = 0;\n                for (int i = menh_gia.length - 1; i >= 0; i--) {\n                    dem += s / menh_gia[i];\n                    s = s % menh_gia[i];\n                }\n                robo.mo_cua(dem);\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng đầu tiên: các mệnh giá. Mỗi bảng trước cửa: số tiền.\n// Mã cửa: số tờ ít nhất. Lấy tờ lớn nhất trước!\nrobo.di_phai();\nlet menh_gia = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc bảng mệnh giá trước, rồi sắp xếp **giảm dần** (bảng có thể ghi lộn xộn): `sort((x, y) => y - x)`. Sau đó vòng lặp tới cờ: thấy đá quý (`robo.thay_da_quy()`) thì nhặt; phía phải là cửa thì đọc số tiền và mở; còn lại thì đi.",
+        "Với số tiền `s`, duyệt từng mệnh giá `m` từ lớn tới nhỏ: số tờ loại đó là thương nguyên của `s` chia `m`, cộng vào biến đếm; phần còn lại là số dư của `s` chia `m`.",
+        "Ví dụ 64 với mệnh giá 50, 20, 10, 5, 2, 1: 1 tờ 50 (dư 14), 0 tờ 20, 1 tờ 10 (dư 4), 0 tờ 5, 2 tờ 2 (dư 0): mã là 4."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "robo.di_phai();\nlet menh_gia = robo.doc_bang().sort((x, y) => y - x);\nwhile (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_tuong(\"phai\")) {\n    let s = robo.doc_bang();\n    let dem = 0;\n    for (const m of menh_gia) {\n      dem += Math.floor(s / m);\n      s = s % m;\n    }\n    robo.mo_cua(dem);\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng đầu tiên: các mệnh giá. Mỗi bảng trước cửa: số tiền.\n// Mã cửa: số tờ ít nhất. Lấy tờ lớn nhất trước!\nrobo.di_phai();\nint[] menh_gia = robo.doc_bang();\n",
+      "goiY": [
+        "Đọc bảng mệnh giá trước, rồi sắp xếp **giảm dần** (bảng có thể ghi lộn xộn): `Array.Sort` xếp tăng dần, `Array.Reverse` đảo ngược lại. Sau đó vòng lặp tới cờ: thấy đá quý (`robo.thay_da_quy()`) thì nhặt; phía phải là cửa thì đọc số tiền và mở; còn lại thì đi.",
+        "Với số tiền `s`, duyệt từng mệnh giá `m` từ lớn tới nhỏ: số tờ loại đó là `s / m`, cộng vào biến đếm; phần còn lại là `s % m`.",
+        "Ví dụ 64 với mệnh giá 50, 20, 10, 5, 2, 1: 1 tờ 50 (dư 14), 0 tờ 20, 1 tờ 10 (dư 4), 0 tờ 5, 2 tờ 2 (dư 0): mã là 4."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint[] menh_gia = robo.doc_bang();\nArray.Sort(menh_gia);\nArray.Reverse(menh_gia);\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_tuong(\"phai\"))\n    {\n        int s = robo.doc_bang();\n        int dem = 0;\n        foreach (int m in menh_gia)\n        {\n            dem += s / m;\n            s %= m;\n        }\n        robo.mo_cua(dem);\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng đầu tiên: các mệnh giá. Mỗi bảng trước cửa: số tiền.\n\t// Mã cửa: số tờ ít nhất. Lấy tờ lớn nhất trước!\n\trobo.di_phai()\n\tmenh_gia := robo.doc_bang().Day()\n\t_ = menh_gia // Go báo lỗi nếu biến chưa dùng: dùng menh_gia rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "Đọc bảng mệnh giá trước, rồi sắp xếp **giảm dần** (bảng có thể ghi lộn xộn): `slices.Sort` rồi `slices.Reverse`. Sau đó vòng lặp tới cờ: thấy đá quý (`robo.thay_da_quy()`) thì nhặt; phía phải là cửa thì đọc số tiền và mở; còn lại thì đi.",
+        "Với số tiền `s`, duyệt từng mệnh giá `m` từ lớn tới nhỏ: số tờ loại đó là `s / m` (chia lấy nguyên), cộng vào biến đếm; phần còn lại là `s % m`.",
+        "Ví dụ 64 với mệnh giá 50, 20, 10, 5, 2, 1: 1 tờ 50 (dư 14), 0 tờ 20, 1 tờ 10 (dư 4), 0 tờ 5, 2 tờ 2 (dư 0): mã là 4."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "package main\n\nimport \"slices\"\n\nfunc main() {\n\trobo.di_phai()\n\tmenh_gia := robo.doc_bang().Day()\n\tslices.Sort(menh_gia)\n\tslices.Reverse(menh_gia)\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_tuong(\"phai\") {\n\t\t\ts := robo.doc_bang().So()\n\t\t\tdem := 0\n\t\t\tfor _, m := range menh_gia {\n\t\t\t\tdem += s / m\n\t\t\t\ts = s % m\n\t\t\t}\n\t\t\trobo.mo_cua(dem)\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

@@ -1,0 +1,583 @@
+{
+  "id": "bs9-5",
+  "thuTu": 2185,
+  "ten": "Hộp quà lồng nhau",
+  "khaiNiem": "Dãy con tăng dài nhất",
+  "moTa": "Kho quà của ông già Noel có rất nhiều hộp. Trước mỗi cửa có bảng ghi danh sách hộp, mỗi hộp là cặp [chiều rộng, chiều cao].\n\nHộp A bỏ lọt vào hộp B khi A **hẹp hơn hẳn** và **thấp hơn hẳn** B. Mã cửa là **số hộp nhiều nhất** lồng được vào nhau thành một chồng (hộp nhỏ trong hộp to hơn, hộp đó lại trong hộp to hơn nữa...). Các hộp xếp theo thứ tự nào cũng được.\n\nVí dụ [[5, 4], [2, 3], [6, 7], [3, 3]]: [2, 3] trong [5, 4] trong [6, 7] được **3** hộp. ([3, 3] không bỏ vào [2, 3] được, cũng không chứa [2, 3] được vì cao bằng nhau.)\n\nDọc đường có đá quý và bẫy.\n\n**Kiến thức:** dãy con tăng dài nhất như bài *Dãy hình chữ nhật*, *Dãy tam giác*.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 14
+  },
+  "banDo": [
+    {
+      "o": [
+        "###############",
+        "#R.BD*.^.BD.*C#",
+        "###############"
+      ],
+      "bang": {
+        "1,3": [
+          [
+            5,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            1,
+            9
+          ]
+        ],
+        "1,9": [
+          [
+            3,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            8
+          ]
+        ]
+      },
+      "maCua": {
+        "1,4": 4,
+        "1,10": 6
+      },
+      "buocToiDa": 16
+    },
+    {
+      "o": [
+        "###################",
+        "#R*BD.^.BD.*.^BD.C#",
+        "###################"
+      ],
+      "bang": {
+        "1,3": [
+          [
+            10,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "1,8": [
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            9,
+            8
+          ]
+        ],
+        "1,14": [
+          [
+            12,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      },
+      "maCua": {
+        "1,4": 1,
+        "1,9": 7,
+        "1,15": 8
+      },
+      "buocToiDa": 21
+    },
+    {
+      "o": [
+        "##############",
+        "#R.BD.^*.BD*C#",
+        "##############"
+      ],
+      "bang": {
+        "1,3": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        "1,9": [
+          [
+            2,
+            5
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            6
+          ]
+        ]
+      },
+      "maCua": {
+        "1,4": 3,
+        "1,10": 6
+      },
+      "buocToiDa": 15
+    },
+    {
+      "o": [
+        "#################",
+        "#RBD.*^.BD*.BD.C#",
+        "#################"
+      ],
+      "bang": {
+        "1,2": [
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "1,8": [
+          [
+            5,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "1,12": [
+          [
+            11,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            8,
+            7
+          ]
+        ]
+      },
+      "maCua": {
+        "1,3": 5,
+        "1,9": 6,
+        "1,13": 7
+      },
+      "buocToiDa": 19
+    }
+  ],
+  "codeMau": "# Trước mỗi cửa: danh sách hộp [rộng, cao].\n# Mã cửa: số hộp nhiều nhất lồng được vào nhau (hộp trong hẹp hơn hẳn và thấp hơn hẳn).\nwhile not robo.den_dich():\n    robo.di_phai()\n",
+  "goiY": [
+    "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+    "Sắp xếp các hộp theo chiều rộng tăng dần (rộng bằng nhau thì theo chiều cao). Khi đó hộp đứng trong chồng luôn đứng trước hộp chứa nó, giống tìm dãy con tăng dài nhất.",
+    "Gọi f[i] là số hộp nhiều nhất của một chồng có hộp i to nhất (ngoài cùng). f[i] bắt đầu bằng 1; với mỗi hộp j đứng trước i mà hẹp hơn hẳn và thấp hơn hẳn hộp i, f[i] có thể là f[j] + 1. Mã là f lớn nhất."
+  ],
+  "loiGiaiMau": "while not robo.den_dich():\n    if robo.thay_da_quy():\n        robo.nhat()\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    elif robo.co_tuong(\"phai\"):\n        h = sorted(robo.doc_bang())\n        f = [1] * len(h)\n        for i in range(len(h)):\n            for j in range(i):\n                if h[j][0] < h[i][0] and h[j][1] < h[i][1]:\n                    f[i] = max(f[i], f[j] + 1)\n        robo.mo_cua(max(f))\n    else:\n        robo.di_phai()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Trước mỗi cửa: danh sách hộp {rộng, cao}.\n    // Mã cửa: số hộp nhiều nhất lồng được vào nhau (hộp trong hẹp hơn hẳn và thấp hơn hẳn).\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Sắp xếp các hộp theo chiều rộng tăng dần, rộng bằng nhau thì theo chiều cao (`sort` trên `vector<vector<int>>` làm đúng như vậy). Khi đó hộp đứng trong chồng luôn đứng trước hộp chứa nó, giống tìm dãy con tăng dài nhất.",
+        "Gọi f[i] là số hộp nhiều nhất của một chồng có hộp i to nhất (ngoài cùng). f[i] bắt đầu bằng 1; với mỗi hộp j đứng trước i mà hẹp hơn hẳn và thấp hơn hẳn hộp i, f[i] có thể là f[j] + 1. Mã là f lớn nhất."
+      ],
+      "gon": 15,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            vector<vector<int>> h = robo.doc_bang();\n            sort(h.begin(), h.end());\n            vector<int> f(h.size(), 1);\n            for (int i = 0; i < h.size(); i++) {\n                for (int j = 0; j < i; j++) {\n                    if (h[j][0] < h[i][0] && h[j][1] < h[i][1]) {\n                        f[i] = max(f[i], f[j] + 1);\n                    }\n                }\n            }\n            robo.mo_cua(*max_element(f.begin(), f.end()));\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    // Trước mỗi cửa: danh sách hộp [rộng, cao].\n    // Mã cửa: số hộp nhiều nhất lồng được vào nhau (hộp trong hẹp hơn hẳn và thấp hơn hẳn).\n    while (!robo.den_dich()) {\n        robo.di_phai();\n    }\n    return 0;\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng (`int h[100][2], n, c;` rồi `robo.doc_ma_tran(h, &n, &c);`), tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Sắp xếp các hộp theo chiều rộng tăng dần (`qsort(h, n, sizeof h[0], so_sanh);` với hàm so sánh số đầu của hai cặp). Khi đó hộp đứng trong chồng luôn đứng trước hộp chứa nó, giống tìm dãy con tăng dài nhất.",
+        "Gọi f[i] là số hộp nhiều nhất của một chồng có hộp i to nhất (ngoài cùng). f[i] bắt đầu bằng 1; với mỗi hộp j đứng trước i mà hẹp hơn hẳn và thấp hơn hẳn hộp i, f[i] có thể là f[j] + 1. Mã là f lớn nhất."
+      ],
+      "gon": 22,
+      "loiGiaiMau": "#include <stdio.h>\n#include <stdlib.h>\n\nint so_sanh(const void *x, const void *y) {\n    return *(const int *)x - *(const int *)y;\n}\n\nint main(void) {\n    while (!robo.den_dich()) {\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else if (robo.co_tuong(\"phai\")) {\n            int h[100][2], n, c;\n            robo.doc_ma_tran(h, &n, &c);\n            qsort(h, n, sizeof h[0], so_sanh);\n            int f[100];\n            int tot = 0;\n            for (int i = 0; i < n; i++) {\n                f[i] = 1;\n                for (int j = 0; j < i; j++) {\n                    if (h[j][0] < h[i][0] && h[j][1] < h[i][1] && f[j] + 1 > f[i]) {\n                        f[i] = f[j] + 1;\n                    }\n                }\n                if (f[i] > tot) {\n                    tot = f[i];\n                }\n            }\n            robo.mo_cua(tot);\n        } else {\n            robo.di_phai();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Trước mỗi cửa: danh sách hộp {rộng, cao}.\n        // Mã cửa: số hộp nhiều nhất lồng được vào nhau (hộp trong hẹp hơn hẳn và thấp hơn hẳn).\n        while (!robo.den_dich()) {\n            robo.di_phai();\n        }\n    }\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Sắp xếp các hộp theo chiều rộng tăng dần: `Arrays.sort(h, (x, y) -> x[0] - y[0]);` (rộng bằng nhau thì thứ tự nào cũng được, vì hộp trong phải hẹp hơn hẳn). Khi đó hộp đứng trong chồng luôn đứng trước hộp chứa nó, giống tìm dãy con tăng dài nhất.",
+        "Gọi f[i] là số hộp nhiều nhất của một chồng có hộp i to nhất (ngoài cùng). f[i] bắt đầu bằng 1; với mỗi hộp j đứng trước i mà hẹp hơn hẳn và thấp hơn hẳn hộp i, f[i] có thể là f[j] + 1. Mã là f lớn nhất."
+      ],
+      "gon": 18,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        while (!robo.den_dich()) {\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else if (robo.co_tuong(\"phai\")) {\n                int[][] h = robo.doc_bang();\n                Arrays.sort(h, (x, y) -> x[0] - y[0]);\n                int[] f = new int[h.length];\n                int tot = 0;\n                for (int i = 0; i < h.length; i++) {\n                    f[i] = 1;\n                    for (int j = 0; j < i; j++) {\n                        if (h[j][0] < h[i][0] && h[j][1] < h[i][1]) {\n                            f[i] = Math.max(f[i], f[j] + 1);\n                        }\n                    }\n                    tot = Math.max(tot, f[i]);\n                }\n                robo.mo_cua(tot);\n            } else {\n                robo.di_phai();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Trước mỗi cửa: danh sách hộp [rộng, cao].\n// Mã cửa: số hộp nhiều nhất lồng được vào nhau (hộp trong hẹp hơn hẳn và thấp hơn hẳn).\nwhile (!robo.den_dich()) {\n  robo.di_phai();\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Sắp xếp các hộp theo chiều rộng tăng dần, rộng bằng nhau thì theo chiều cao: `sort((x, y) => x[0] - y[0] || x[1] - y[1])`. Khi đó hộp đứng trong chồng luôn đứng trước hộp chứa nó, giống tìm dãy con tăng dài nhất.",
+        "Gọi f[i] là số hộp nhiều nhất của một chồng có hộp i to nhất (ngoài cùng). f[i] bắt đầu bằng 1; với mỗi hộp j đứng trước i mà hẹp hơn hẳn và thấp hơn hẳn hộp i, f[i] có thể là f[j] + 1. Mã là f lớn nhất."
+      ],
+      "gon": 14,
+      "loiGiaiMau": "while (!robo.den_dich()) {\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else if (robo.co_tuong(\"phai\")) {\n    let h = robo.doc_bang().sort((x, y) => x[0] - y[0] || x[1] - y[1]);\n    let f = new Array(h.length).fill(1);\n    for (let i = 0; i < h.length; i++) {\n      for (let j = 0; j < i; j++) {\n        if (h[j][0] < h[i][0] && h[j][1] < h[i][1]) {\n          f[i] = Math.max(f[i], f[j] + 1);\n        }\n      }\n    }\n    robo.mo_cua(Math.max(...f));\n  } else {\n    robo.di_phai();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Trước mỗi cửa: danh sách hộp { rộng, cao }.\n// Mã cửa: số hộp nhiều nhất lồng được vào nhau (hộp trong hẹp hơn hẳn và thấp hơn hẳn).\nwhile (!robo.den_dich())\n{\n    robo.di_phai();\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp tới cờ; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Sắp xếp các hộp theo chiều rộng tăng dần: `Array.Sort(h, (u, v) => u[0] - v[0]);`. Khi đó hộp đứng trong chồng luôn đứng trước hộp chứa nó, giống tìm dãy con tăng dài nhất.",
+        "Gọi f[i] là số hộp nhiều nhất của một chồng có hộp i to nhất (ngoài cùng). f[i] bắt đầu bằng 1; với mỗi hộp j đứng trước i mà hẹp hơn hẳn và thấp hơn hẳn hộp i, f[i] có thể là f[j] + 1. Mã là f lớn nhất (`f.Max()`)."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "var robo = new Robo();\n\nwhile (!robo.den_dich())\n{\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else if (robo.co_tuong(\"phai\"))\n    {\n        int[][] h = robo.doc_bang();\n        Array.Sort(h, (u, v) => u[0] - v[0]);\n        int[] f = new int[h.Length];\n        for (int i = 0; i < h.Length; i++)\n        {\n            f[i] = 1;\n            for (int j = 0; j < i; j++)\n            {\n                if (h[j][0] < h[i][0] && h[j][1] < h[i][1])\n                {\n                    f[i] = Math.Max(f[i], f[j] + 1);\n                }\n            }\n        }\n        robo.mo_cua(f.Max());\n    }\n    else\n    {\n        robo.di_phai();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Trước mỗi cửa: danh sách hộp [rộng, cao].\n\t// Mã cửa: số hộp nhiều nhất lồng được vào nhau (hộp trong hẹp hơn hẳn và thấp hơn hẳn).\n\tfor !robo.den_dich() {\n\t\trobo.di_phai()\n\t}\n}\n",
+      "goiY": [
+        "Khung quen thuộc: vòng lặp `for !robo.den_dich() {`; đứng trên đá quý thì nhặt; phía phải là bẫy thì nhảy qua; phía phải là cửa thì đọc bảng, tính mã, mở cửa; còn lại thì đi sang phải.",
+        "Sắp xếp các hộp theo chiều rộng tăng dần: `sort.Slice(h, func(i, j int) bool { return h[i][0] < h[j][0] })`. Khi đó hộp đứng trong chồng luôn đứng trước hộp chứa nó, giống tìm dãy con tăng dài nhất.",
+        "Gọi f[i] là số hộp nhiều nhất của một chồng có hộp i to nhất (ngoài cùng). f[i] bắt đầu bằng 1; với mỗi hộp j đứng trước i mà hẹp hơn hẳn và thấp hơn hẳn hộp i, f[i] có thể là f[j] + 1. Mã là f lớn nhất (`slices.Max(f)`)."
+      ],
+      "gon": 17,
+      "loiGiaiMau": "package main\n\nimport (\n\t\"slices\"\n\t\"sort\"\n)\n\nfunc main() {\n\tfor !robo.den_dich() {\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else if robo.co_tuong(\"phai\") {\n\t\t\th := robo.doc_bang().MaTran()\n\t\t\tsort.Slice(h, func(i, j int) bool { return h[i][0] < h[j][0] })\n\t\t\tf := make([]int, len(h))\n\t\t\tfor i := range h {\n\t\t\t\tf[i] = 1\n\t\t\t\trong, cao := h[i][0], h[i][1]\n\t\t\t\tfor j := 0; j < i; j++ {\n\t\t\t\t\tif h[j][0] < rong && h[j][1] < cao {\n\t\t\t\t\t\tf[i] = max(f[i], f[j]+1)\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\trobo.mo_cua(slices.Max(f))\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

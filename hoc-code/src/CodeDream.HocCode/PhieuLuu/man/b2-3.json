@@ -1,0 +1,217 @@
+{
+  "id": "b2-3",
+  "thuTu": 18,
+  "ten": "Ô gạch ba màu",
+  "khaiNiem": "Chia lấy dư và elif",
+  "moTa": "Sân trường lát gạch màu theo thứ tự **đỏ, vàng, lam, đỏ, vàng, lam...**: viên thứ 1 đỏ, viên thứ 2 vàng, viên thứ 3 lam, viên thứ 4 lại đỏ. Mưa làm trôi mất màu của **viên gạch thứ `n`**: đó là 4 ô vuông nhỏ ngay sau bảng (2 ô hàng trên, 2 ô hàng dưới). Bảng ghi số `n`, mỗi lần một số khác.\n\nRobo vừa nhận **Cọ vẽ**: `robo.to_mau(\"do\")` tô ô Robo đang đứng (tốn 1 bước). Các màu: `\"do\"`, `\"vang\"`, `\"lam\"`... Đọc `n`, dùng phép **chia lấy dư** `n % 3` và `if / elif / else` để biết màu đúng, rồi tô cả 4 ô. Tô sai màu hay tô thừa ô là bức tranh chưa xong!",
+  "mucTieu": {
+    "veTranh": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "to_mau",
+    "mau_o"
+  ],
+  "cuPhap": [
+    "if"
+  ],
+  "sao": {
+    "gon": 15
+  },
+  "banDo": [
+    {
+      "o": [
+        "#######",
+        "#RB..##",
+        "###..##",
+        "#######"
+      ],
+      "bang": {
+        "1,2": 4
+      },
+      "tranh": {
+        "1,3": "do",
+        "1,4": "do",
+        "2,3": "do",
+        "2,4": "do"
+      },
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "#######",
+        "#RB..##",
+        "###..##",
+        "#######"
+      ],
+      "bang": {
+        "1,2": 8
+      },
+      "tranh": {
+        "1,3": "vang",
+        "1,4": "vang",
+        "2,3": "vang",
+        "2,4": "vang"
+      },
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "#######",
+        "#RB..##",
+        "###..##",
+        "#######"
+      ],
+      "bang": {
+        "1,2": 9
+      },
+      "tranh": {
+        "1,3": "lam",
+        "1,4": "lam",
+        "2,3": "lam",
+        "2,4": "lam"
+      },
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "#######",
+        "#RB..##",
+        "###..##",
+        "#######"
+      ],
+      "bang": {
+        "1,2": 13
+      },
+      "tranh": {
+        "1,3": "do",
+        "1,4": "do",
+        "2,3": "do",
+        "2,4": "do"
+      },
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "#######",
+        "#RB..##",
+        "###..##",
+        "#######"
+      ],
+      "bang": {
+        "1,2": 2
+      },
+      "tranh": {
+        "1,3": "vang",
+        "1,4": "vang",
+        "2,3": "vang",
+        "2,4": "vang"
+      },
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "#######",
+        "#RB..##",
+        "###..##",
+        "#######"
+      ],
+      "bang": {
+        "1,2": 15
+      },
+      "tranh": {
+        "1,3": "lam",
+        "1,4": "lam",
+        "2,3": "lam",
+        "2,4": "lam"
+      },
+      "buocToiDa": 9
+    }
+  ],
+  "codeMau": "# Viên 1 đỏ, viên 2 vàng, viên 3 lam, viên 4 lại đỏ...\n# Tô 4 ô: hai ô sau bảng và hai ô ngay dưới chúng.\nrobo.di_phai()\nn = robo.doc_bang()\n",
+  "goiY": [
+    "Thử vài số: viên 1, 4, 7 màu đỏ; viên 2, 5, 8 màu vàng; viên 3, 6, 9 màu lam. Số dư của `n` khi chia cho 3 cho biết màu.",
+    "Đừng viết 4 lần tô cho mỗi nhánh: trong `if / elif / else` chỉ cần gán tên màu vào một biến, ví dụ `mau = \"vang\"`.",
+    "Sau khối if, đi qua 4 ô theo hình vuông (phải, phải, xuống, trái) và ở mỗi ô gọi `robo.to_mau(mau)`."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nn = robo.doc_bang()\nif n % 3 == 1:\n    mau = \"do\"\nelif n % 3 == 2:\n    mau = \"vang\"\nelse:\n    mau = \"lam\"\nrobo.di_phai()\nrobo.to_mau(mau)\nrobo.di_phai()\nrobo.to_mau(mau)\nrobo.di_xuong()\nrobo.to_mau(mau)\nrobo.di_trai()\nrobo.to_mau(mau)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Viên 1 đỏ, viên 2 vàng, viên 3 lam, viên 4 lại đỏ...\n    // Tô 4 ô: hai ô sau bảng và hai ô ngay dưới chúng.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "moTa": "Sân trường lát gạch màu theo thứ tự **đỏ, vàng, lam, đỏ, vàng, lam...**: viên thứ 1 đỏ, viên thứ 2 vàng, viên thứ 3 lam, viên thứ 4 lại đỏ. Mưa làm trôi mất màu của **viên gạch thứ `n`**: đó là 4 ô vuông nhỏ ngay sau bảng (2 ô hàng trên, 2 ô hàng dưới). Bảng ghi số `n`, mỗi lần một số khác.\n\nRobo vừa nhận **Cọ vẽ**: `robo.to_mau(\"do\");` tô ô Robo đang đứng (tốn 1 bước). Các màu: `\"do\"`, `\"vang\"`, `\"lam\"`... Đọc `n`, dùng phép **chia lấy dư** `n % 3` và `if / else if / else` để biết màu đúng, rồi tô cả 4 ô. Tô sai màu hay tô thừa ô là bức tranh chưa xong!",
+      "goiY": [
+        "Thử vài số: viên 1, 4, 7 màu đỏ; viên 2, 5, 8 màu vàng; viên 3, 6, 9 màu lam. Số dư của `n` khi chia cho 3 cho biết màu.",
+        "Đừng viết 4 lần tô cho mỗi nhánh: khai báo `string mau;` trước, trong `if / else if / else` chỉ cần gán tên màu, ví dụ `mau = \"vang\";`.",
+        "Sau khối if, đi qua 4 ô theo hình vuông (phải, phải, xuống, trái) và ở mỗi ô gọi `robo.to_mau(mau);`."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    string mau;\n    if (n % 3 == 1) {\n        mau = \"do\";\n    } else if (n % 3 == 2) {\n        mau = \"vang\";\n    } else {\n        mau = \"lam\";\n    }\n    robo.di_phai();\n    robo.to_mau(mau);\n    robo.di_phai();\n    robo.to_mau(mau);\n    robo.di_xuong();\n    robo.to_mau(mau);\n    robo.di_trai();\n    robo.to_mau(mau);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Viên 1 đỏ, viên 2 vàng, viên 3 lam, viên 4 lại đỏ...\n    // Tô 4 ô: hai ô sau bảng và hai ô ngay dưới chúng.\n    robo.di_phai();\n    int n = robo.doc_bang();\n    return 0;\n}\n",
+      "moTa": "Sân trường lát gạch màu theo thứ tự **đỏ, vàng, lam, đỏ, vàng, lam...**: viên thứ 1 đỏ, viên thứ 2 vàng, viên thứ 3 lam, viên thứ 4 lại đỏ. Mưa làm trôi mất màu của **viên gạch thứ `n`**: đó là 4 ô vuông nhỏ ngay sau bảng (2 ô hàng trên, 2 ô hàng dưới). Bảng ghi số `n`, mỗi lần một số khác.\n\nRobo vừa nhận **Cọ vẽ**: `robo.to_mau(\"do\");` tô ô Robo đang đứng (tốn 1 bước). Các màu: `\"do\"`, `\"vang\"`, `\"lam\"`... Đọc `n`, dùng phép **chia lấy dư** `n % 3` và `if / else if / else` để biết màu đúng, rồi tô cả 4 ô. Tô sai màu hay tô thừa ô là bức tranh chưa xong!",
+      "goiY": [
+        "Thử vài số: viên 1, 4, 7 màu đỏ; viên 2, 5, 8 màu vàng; viên 3, 6, 9 màu lam. Số dư của `n` khi chia cho 3 cho biết màu.",
+        "Đừng viết 4 lần tô cho mỗi nhánh: khai báo một biến chuỗi `char *mau;`, trong `if / else if / else` chỉ cần gán tên màu vào nó, ví dụ `mau = \"vang\";`.",
+        "Sau khối if, đi qua 4 ô theo hình vuông (phải, phải, xuống, trái) và ở mỗi ô gọi `robo.to_mau(mau);`."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int n = robo.doc_bang();\n    char *mau;\n    if (n % 3 == 1) {\n        mau = \"do\";\n    } else if (n % 3 == 2) {\n        mau = \"vang\";\n    } else {\n        mau = \"lam\";\n    }\n    robo.di_phai();\n    robo.to_mau(mau);\n    robo.di_phai();\n    robo.to_mau(mau);\n    robo.di_xuong();\n    robo.to_mau(mau);\n    robo.di_trai();\n    robo.to_mau(mau);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Viên 1 đỏ, viên 2 vàng, viên 3 lam, viên 4 lại đỏ...\n        // Tô 4 ô: hai ô sau bảng và hai ô ngay dưới chúng.\n        robo.di_phai();\n        int n = robo.doc_bang();\n    }\n}\n",
+      "moTa": "Sân trường lát gạch màu theo thứ tự **đỏ, vàng, lam, đỏ, vàng, lam...**: viên thứ 1 đỏ, viên thứ 2 vàng, viên thứ 3 lam, viên thứ 4 lại đỏ. Mưa làm trôi mất màu của **viên gạch thứ `n`**: đó là 4 ô vuông nhỏ ngay sau bảng (2 ô hàng trên, 2 ô hàng dưới). Bảng ghi số `n`, mỗi lần một số khác.\n\nRobo vừa nhận **Cọ vẽ**: `robo.to_mau(\"do\")` tô ô Robo đang đứng (tốn 1 bước). Các màu: `\"do\"`, `\"vang\"`, `\"lam\"`... Đọc `n`, dùng phép **chia lấy dư** `n % 3` và `if / else if / else` để biết màu đúng, rồi tô cả 4 ô. Tô sai màu hay tô thừa ô là bức tranh chưa xong!",
+      "goiY": [
+        "Thử vài số: viên 1, 4, 7 màu đỏ; viên 2, 5, 8 màu vàng; viên 3, 6, 9 màu lam. Số dư của `n` khi chia cho 3 cho biết màu.",
+        "Đừng viết 4 lần tô cho mỗi nhánh: khai báo `String mau;` trước, trong `if / else if / else` chỉ cần gán tên màu vào biến đó, ví dụ `mau = \"vang\";`.",
+        "Sau khối if, đi qua 4 ô theo hình vuông (phải, phải, xuống, trái) và ở mỗi ô gọi `robo.to_mau(mau);`."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int n = robo.doc_bang();\n        String mau;\n        if (n % 3 == 1) {\n            mau = \"do\";\n        } else if (n % 3 == 2) {\n            mau = \"vang\";\n        } else {\n            mau = \"lam\";\n        }\n        robo.di_phai();\n        robo.to_mau(mau);\n        robo.di_phai();\n        robo.to_mau(mau);\n        robo.di_xuong();\n        robo.to_mau(mau);\n        robo.di_trai();\n        robo.to_mau(mau);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Viên 1 đỏ, viên 2 vàng, viên 3 lam, viên 4 lại đỏ...\n// Tô 4 ô: hai ô sau bảng và hai ô ngay dưới chúng.\nrobo.di_phai();\nlet n = robo.doc_bang();\n",
+      "moTa": "Sân trường lát gạch màu theo thứ tự **đỏ, vàng, lam, đỏ, vàng, lam...**: viên thứ 1 đỏ, viên thứ 2 vàng, viên thứ 3 lam, viên thứ 4 lại đỏ. Mưa làm trôi mất màu của **viên gạch thứ `n`**: đó là 4 ô vuông nhỏ ngay sau bảng (2 ô hàng trên, 2 ô hàng dưới). Bảng ghi số `n`, mỗi lần một số khác.\n\nRobo vừa nhận **Cọ vẽ**: `robo.to_mau(\"do\")` tô ô Robo đang đứng (tốn 1 bước). Các màu: `\"do\"`, `\"vang\"`, `\"lam\"`... Đọc `n`, dùng phép **chia lấy dư** `n % 3` và `if / else if / else` để biết màu đúng, rồi tô cả 4 ô. Tô sai màu hay tô thừa ô là bức tranh chưa xong!",
+      "goiY": [
+        "Thử vài số: viên 1, 4, 7 màu đỏ; viên 2, 5, 8 màu vàng; viên 3, 6, 9 màu lam. Số dư của `n` khi chia cho 3 cho biết màu.",
+        "Đừng viết 4 lần tô cho mỗi nhánh: khai báo `let mau;` trước, rồi trong `if / else if / else` chỉ cần gán tên màu vào biến đó, ví dụ `mau = \"vang\";`.",
+        "Sau khối if, đi qua 4 ô theo hình vuông (phải, phải, xuống, trái) và ở mỗi ô gọi `robo.to_mau(mau);`."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "robo.di_phai();\nlet n = robo.doc_bang();\nlet mau;\nif (n % 3 == 1) {\n  mau = \"do\";\n} else if (n % 3 == 2) {\n  mau = \"vang\";\n} else {\n  mau = \"lam\";\n}\nrobo.di_phai();\nrobo.to_mau(mau);\nrobo.di_phai();\nrobo.to_mau(mau);\nrobo.di_xuong();\nrobo.to_mau(mau);\nrobo.di_trai();\nrobo.to_mau(mau);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Viên 1 đỏ, viên 2 vàng, viên 3 lam, viên 4 lại đỏ...\n// Tô 4 ô: hai ô sau bảng và hai ô ngay dưới chúng.\nrobo.di_phai();\nint n = robo.doc_bang();\n",
+      "moTa": "Sân trường lát gạch màu theo thứ tự **đỏ, vàng, lam, đỏ, vàng, lam...**: viên thứ 1 đỏ, viên thứ 2 vàng, viên thứ 3 lam, viên thứ 4 lại đỏ. Mưa làm trôi mất màu của **viên gạch thứ `n`**: đó là 4 ô vuông nhỏ ngay sau bảng (2 ô hàng trên, 2 ô hàng dưới). Bảng ghi số `n`, mỗi lần một số khác.\n\nRobo vừa nhận **Cọ vẽ**: `robo.to_mau(\"do\");` tô ô Robo đang đứng (tốn 1 bước). Các màu: `\"do\"`, `\"vang\"`, `\"lam\"`... Đọc `n`, dùng phép **chia lấy dư** `n % 3` và `if / else if / else` để biết màu đúng, rồi tô cả 4 ô. Tô sai màu hay tô thừa ô là bức tranh chưa xong!",
+      "goiY": [
+        "Thử vài số: viên 1, 4, 7 màu đỏ; viên 2, 5, 8 màu vàng; viên 3, 6, 9 màu lam. Số dư của `n` khi chia cho 3 cho biết màu.",
+        "Đừng viết 4 lần tô cho mỗi nhánh: khai báo `string mau;` trước, rồi trong `if / else if / else` chỉ cần gán tên màu, ví dụ `mau = \"vang\";`.",
+        "Sau khối if, đi qua 4 ô theo hình vuông (phải, phải, xuống, trái) và ở mỗi ô gọi `robo.to_mau(mau);`."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint n = robo.doc_bang();\nstring mau;\nif (n % 3 == 1)\n{\n    mau = \"do\";\n}\nelse if (n % 3 == 2)\n{\n    mau = \"vang\";\n}\nelse\n{\n    mau = \"lam\";\n}\nrobo.di_phai();\nrobo.to_mau(mau);\nrobo.di_phai();\nrobo.to_mau(mau);\nrobo.di_xuong();\nrobo.to_mau(mau);\nrobo.di_trai();\nrobo.to_mau(mau);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Viên 1 đỏ, viên 2 vàng, viên 3 lam, viên 4 lại đỏ...\n\t// Tô 4 ô: hai ô sau bảng và hai ô ngay dưới chúng.\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\t_ = n // Go báo lỗi nếu biến chưa dùng: dùng n rồi thì xoá dòng này.\n}\n",
+      "moTa": "Sân trường lát gạch màu theo thứ tự **đỏ, vàng, lam, đỏ, vàng, lam...**: viên thứ 1 đỏ, viên thứ 2 vàng, viên thứ 3 lam, viên thứ 4 lại đỏ. Mưa làm trôi mất màu của **viên gạch thứ `n`**: đó là 4 ô vuông nhỏ ngay sau bảng (2 ô hàng trên, 2 ô hàng dưới). Bảng ghi số `n`, mỗi lần một số khác.\n\nRobo vừa nhận **Cọ vẽ**: `robo.to_mau(\"do\")` tô ô Robo đang đứng (tốn 1 bước). Các màu: `\"do\"`, `\"vang\"`, `\"lam\"`... Đọc `n`, dùng phép **chia lấy dư** `n % 3` và `if / else if / else` để biết màu đúng, rồi tô cả 4 ô. Tô sai màu hay tô thừa ô là bức tranh chưa xong!",
+      "goiY": [
+        "Thử vài số: viên 1, 4, 7 màu đỏ; viên 2, 5, 8 màu vàng; viên 3, 6, 9 màu lam. Số dư của `n` khi chia cho 3 cho biết màu.",
+        "Đừng viết 4 lần tô cho mỗi nhánh: khai báo `var mau string` trước, rồi trong `if / else if / else` chỉ cần gán tên màu vào biến đó, ví dụ `mau = \"vang\"`.",
+        "Sau khối if, đi qua 4 ô theo hình vuông (phải, phải, xuống, trái) và ở mỗi ô gọi `robo.to_mau(mau)`."
+      ],
+      "gon": 16,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tn := robo.doc_bang().So()\n\tvar mau string\n\tif n%3 == 1 {\n\t\tmau = \"do\"\n\t} else if n%3 == 2 {\n\t\tmau = \"vang\"\n\t} else {\n\t\tmau = \"lam\"\n\t}\n\trobo.di_phai()\n\trobo.to_mau(mau)\n\trobo.di_phai()\n\trobo.to_mau(mau)\n\trobo.di_xuong()\n\trobo.to_mau(mau)\n\trobo.di_trai()\n\trobo.to_mau(mau)\n}\n"
+    }
+  }
+}

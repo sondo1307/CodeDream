@@ -1,0 +1,32 @@
+{
+  "khung": "var robo = new Robo();\n\n{{CODE}}\n",
+  "lenh": {
+    "di_len": "robo.di_len();",
+    "di_xuong": "robo.di_xuong();",
+    "di_trai": "robo.di_trai();",
+    "di_phai": "robo.di_phai();",
+    "nhat": "robo.nhat();",
+    "nhay": "robo.nhay(\"phai\");",
+    "co_tuong": "robo.co_tuong(\"phai\")",
+    "co_bay": "robo.co_bay(\"phai\")",
+    "thay_da_quy": "robo.thay_da_quy()",
+    "den_dich": "robo.den_dich()",
+    "doc_bang": "int x = robo.doc_bang();",
+    "mo_cua": "robo.mo_cua(ma);",
+    "to_mau": "robo.to_mau(\"do\");",
+    "mau_o": "string m = robo.mau_o();",
+    "nhac_hop": "robo.nhac_hop();",
+    "dat_hop": "robo.dat_hop();",
+    "xem_hop": "int x = robo.xem_hop();",
+    "so_hop": "int n = robo.so_hop();",
+    "dang_cam": "int c = robo.dang_cam();",
+    "doi": "robo.doi();",
+    "co_quai": "robo.co_quai(\"phai\")",
+    "gieo": "robo.gieo();",
+    "tuoi": "robo.tuoi();",
+    "thu_hoach": "robo.thu_hoach();",
+    "xem_dat": "int k = robo.xem_dat();"
+  },
+  "docBang": "Robo đọc bảng bằng `robo.doc_bang()`. Em **gán vào biến đúng kiểu** với thứ ghi trên bảng:\n\n| Bảng ghi | Ví dụ bảng | Cách đọc |\n| --- | --- | --- |\n| số | `17` | `int n = robo.doc_bang();` |\n| chuỗi | `\"+\"` | `string p = robo.doc_bang();` |\n| mảng số | `[2, 1]` | `int[] a = robo.doc_bang();` |\n| mảng 2 chiều | `[[4, 7], [9, 2]]` | `int[][] m = robo.doc_bang();` rồi `m[0][1]` |\n| mảng chuỗi | `[\"len\", \"phai\"]` | `string[] h = robo.doc_bang();` |\n\n```csharp\nvar robo = new Robo();\nrobo.di_phai();\nint n = robo.doc_bang();        // bảng ghi số\nstring p = robo.doc_bang();     // bảng ghi chữ\nint[][] m = robo.doc_bang();    // bảng ghi mảng 2 chiều\nConsole.WriteLine(m[1][0]);\n```\n\nGán sai kiểu (bảng ghi chữ mà em gán vào `int`) thì chương trình dừng và báo lỗi. Muốn dùng `List` thì viết `List<int> a = robo.doc_bang();`.\n\nMở cửa bằng `robo.mo_cua(mã)`. Mã có thể là:\n\n```csharp\nrobo.mo_cua(n * 2);              // số\nrobo.mo_cua(\"ABC\");              // chuỗi\nrobo.mo_cua(s.ToUpper());        // chuỗi đã đổi\nrobo.mo_cua(new int[] { 3, 8 }); // mảng số (List<int> cũng được)\n```\n\nBảng ghi chuỗi số như `\"7 2 9\"` thì tách ra: `int[] a = Array.ConvertAll(s.Split(' '), int.Parse);`\n\nCác lệnh xem của Robo trả về đúng kiểu, em gán thẳng vào biến:\n\n- `string m = robo.mau_o();` màu của ô đang đứng (`\"\"` nếu chưa tô), so sánh bằng `m == \"do\"`.\n- `int x = robo.xem_hop();`, `int n = robo.so_hop();`, `int c = robo.dang_cam();` là số nguyên (`0` nghĩa là không có hộp).\n- `int k = robo.xem_dat();` là số nguyên: `-2` không phải đất, `-1` đất trống, `0` cây đã chín.\n- `robo.co_quai(\"phai\")` trả `bool`, dùng thẳng trong `if (...)` hay `while (...)`.",
+  "ghiChu": "Máy chủ tự thêm thư viện Robo khi biên dịch, em không cần `using` gì thêm. Dòng `var robo = new Robo();` phải ở đầu code. Mỗi câu lệnh kết thúc bằng dấu `;`."
+}

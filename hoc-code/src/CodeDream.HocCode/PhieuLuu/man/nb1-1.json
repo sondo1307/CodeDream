@@ -1,0 +1,340 @@
+{
+  "id": "nb1-1",
+  "thuTu": 1021,
+  "ten": "Kho hộp kẹo",
+  "khaiNiem": "Chia lấy phần nguyên và chia lấy dư",
+  "moTa": "Robo làm thủ kho ở Nhà máy kẹo! Bảng thứ nhất ghi **số kẹo**, bảng thứ hai ghi **số bạn** đang chờ. Chia đều kẹo cho các bạn, mỗi bạn được nhiều nhất có thể.\n\n- Hàng kệ trên cùng có 8 kệ, đánh số **1, 2, 3…** từ ô ngay bên phải bảng thứ hai. Robo tới kệ có số bằng **số kẹo mỗi bạn nhận được** (chia lấy phần nguyên) và nhấc hộp trên cùng bằng `robo.nhac_hop()`.\n- Rồi Robo đi xuống đúng **số kẹo còn thừa** ô (chia lấy dư) và đặt hộp xuống bằng `robo.dat_hop()`.\n\nTay nâng của Robo mỗi lần chỉ cầm được **một hộp**. Mỗi bản đồ số kẹo khác nhau, nên em phải **tính**, đừng đếm sẵn nhé!",
+  "mucTieu": {
+    "xepHop": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 8
+  },
+  "banDo": [
+    {
+      "o": [
+        "#############",
+        "#RBB........#",
+        "####........#",
+        "####........#",
+        "####........#",
+        "####........#",
+        "####........#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 17,
+        "1,3": 5
+      },
+      "hop": {
+        "1,4": [
+          2
+        ],
+        "1,5": [
+          5,
+          3
+        ],
+        "1,6": [
+          9,
+          4,
+          7
+        ],
+        "1,7": [
+          1
+        ],
+        "1,8": [
+          8,
+          6
+        ],
+        "1,9": [
+          11
+        ],
+        "1,10": [
+          16,
+          10
+        ],
+        "1,11": [
+          12
+        ],
+        "3,6": [
+          13
+        ],
+        "4,9": [
+          14
+        ],
+        "2,4": [
+          15
+        ]
+      },
+      "dichHop": {
+        "3,6": [
+          13,
+          7
+        ]
+      },
+      "buocToiDa": 9
+    },
+    {
+      "o": [
+        "#############",
+        "#RBB........#",
+        "####........#",
+        "####........#",
+        "####........#",
+        "####........#",
+        "####........#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 23,
+        "1,3": 4
+      },
+      "hop": {
+        "1,4": [
+          4,
+          1
+        ],
+        "1,5": [
+          6
+        ],
+        "1,6": [
+          2,
+          9
+        ],
+        "1,7": [
+          11,
+          3
+        ],
+        "1,8": [
+          7,
+          12,
+          5
+        ],
+        "1,9": [
+          10
+        ],
+        "1,10": [
+          8
+        ],
+        "1,11": [
+          13,
+          15
+        ],
+        "4,8": [
+          14,
+          16
+        ],
+        "3,5": [
+          17
+        ]
+      },
+      "dichHop": {
+        "4,8": [
+          14,
+          16,
+          5
+        ]
+      },
+      "buocToiDa": 12
+    },
+    {
+      "o": [
+        "#############",
+        "#RBB........#",
+        "####........#",
+        "####........#",
+        "####........#",
+        "####........#",
+        "####........#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 26,
+        "1,3": 3
+      },
+      "hop": {
+        "1,4": [
+          3
+        ],
+        "1,5": [
+          7,
+          1
+        ],
+        "1,6": [
+          5
+        ],
+        "1,7": [
+          9,
+          2
+        ],
+        "1,8": [
+          6
+        ],
+        "1,9": [
+          12,
+          4
+        ],
+        "1,10": [
+          10
+        ],
+        "1,11": [
+          8,
+          11,
+          13
+        ],
+        "3,11": [
+          14
+        ],
+        "2,8": [
+          15
+        ]
+      },
+      "dichHop": {
+        "3,11": [
+          14,
+          13
+        ]
+      },
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "#############",
+        "#RBB........#",
+        "####........#",
+        "####........#",
+        "####........#",
+        "####........#",
+        "####........#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 19,
+        "1,3": 7
+      },
+      "hop": {
+        "1,4": [
+          6
+        ],
+        "1,5": [
+          4,
+          8
+        ],
+        "1,6": [
+          1,
+          2
+        ],
+        "1,7": [
+          13
+        ],
+        "1,8": [
+          5
+        ],
+        "1,9": [
+          9,
+          3
+        ],
+        "1,10": [
+          7
+        ],
+        "1,11": [
+          11
+        ],
+        "6,5": [
+          10
+        ],
+        "6,6": [
+          12
+        ]
+      },
+      "dichHop": {
+        "6,5": [
+          10,
+          8
+        ]
+      },
+      "buocToiDa": 11
+    }
+  ],
+  "codeMau": "# Bảng 1: số kẹo. Bảng 2: số bạn.\n# Kệ số 1 ở ngay bên phải bảng 2.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Đọc hai bảng, cất vào hai biến: số kẹo và số bạn. Hai bảng nằm sát nhau.",
+    "Số kẹo mỗi bạn là phép chia lấy phần nguyên, số kẹo thừa là phép chia lấy dư (dấu `%`). Từ bảng thứ hai, đi sang phải đúng số kẹo mỗi bạn là tới đúng kệ.",
+    "Nhấc hộp xong thì đi xuống, đừng đi ngang nữa. Đặt hộp xuống rồi là xong, Robo không cần tới cờ."
+  ],
+  "loiGiaiMau": "robo.di_phai()\nkeo = robo.doc_bang()\nrobo.di_phai()\nban = robo.doc_bang()\nrobo.di_phai(keo // ban)\nrobo.nhac_hop()\nrobo.di_xuong(keo % ban)\nrobo.dat_hop()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Bảng 1: số kẹo. Bảng 2: số bạn.\n    // Kệ số 1 ở ngay bên phải bảng 2.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc hai bảng, cất vào hai biến `int`: số kẹo và số bạn. Hai bảng nằm sát nhau.",
+        "Số kẹo mỗi bạn là phép chia lấy phần nguyên (hai số `int` chia nhau bằng `/`), số kẹo thừa là phép chia lấy dư (dấu `%`). Từ bảng thứ hai, đi sang phải đúng số kẹo mỗi bạn là tới đúng kệ.",
+        "Nhấc hộp xong thì đi xuống, đừng đi ngang nữa. Đặt hộp xuống rồi là xong, Robo không cần tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int keo = robo.doc_bang();\n    robo.di_phai();\n    int ban = robo.doc_bang();\n    robo.di_phai(keo / ban);\n    robo.nhac_hop();\n    robo.di_xuong(keo % ban);\n    robo.dat_hop();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Bảng 1: số kẹo. Bảng 2: số bạn.\n    // Kệ số 1 ở ngay bên phải bảng 2.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc hai bảng, cất vào hai biến `int`: số kẹo và số bạn. Hai bảng nằm sát nhau.",
+        "Số kẹo mỗi bạn là phép chia lấy phần nguyên (trong C, hai số `int` chia nhau bằng `/` là ra phần nguyên), số kẹo thừa là phép chia lấy dư (dấu `%`). Từ bảng thứ hai, đi sang phải đúng số kẹo mỗi bạn là tới đúng kệ.",
+        "Nhấc hộp xong thì đi xuống, đừng đi ngang nữa. Đặt hộp xuống rồi là xong, Robo không cần tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.di_phai();\n    int keo = robo.doc_bang();\n    robo.di_phai();\n    int ban = robo.doc_bang();\n    robo.di_phai(keo / ban);\n    robo.nhac_hop();\n    robo.di_xuong(keo % ban);\n    robo.dat_hop();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: số kẹo. Bảng 2: số bạn.\n        // Kệ số 1 ở ngay bên phải bảng 2.\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Đọc hai bảng, cất vào hai biến `int`: số kẹo và số bạn. Hai bảng nằm sát nhau.",
+        "Số kẹo mỗi bạn là phép chia lấy phần nguyên (hai số `int` chia nhau bằng `/` thì Java bỏ phần dư), số kẹo thừa là phép chia lấy dư (dấu `%`). Từ bảng thứ hai, đi sang phải đúng số kẹo mỗi bạn là tới đúng kệ.",
+        "Nhấc hộp xong thì đi xuống, đừng đi ngang nữa. Đặt hộp xuống rồi là xong, Robo không cần tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int keo = robo.doc_bang();\n        robo.di_phai();\n        int ban = robo.doc_bang();\n        robo.di_phai(keo / ban);\n        robo.nhac_hop();\n        robo.di_xuong(keo % ban);\n        robo.dat_hop();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: số kẹo. Bảng 2: số bạn.\n// Kệ số 1 ở ngay bên phải bảng 2.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Đọc hai bảng, cất vào hai biến: số kẹo và số bạn. Hai bảng nằm sát nhau.",
+        "Số kẹo mỗi bạn là phép chia lấy phần nguyên (`Math.floor(a / b)`), số kẹo thừa là phép chia lấy dư (dấu `%`). Từ bảng thứ hai, đi sang phải đúng số kẹo mỗi bạn là tới đúng kệ.",
+        "Nhấc hộp xong thì đi xuống, đừng đi ngang nữa. Đặt hộp xuống rồi là xong, Robo không cần tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "robo.di_phai();\nlet keo = robo.doc_bang();\nrobo.di_phai();\nlet ban = robo.doc_bang();\nrobo.di_phai(Math.floor(keo / ban));\nrobo.nhac_hop();\nrobo.di_xuong(keo % ban);\nrobo.dat_hop();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: số kẹo. Bảng 2: số bạn.\n// Kệ số 1 ở ngay bên phải bảng 2.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Đọc hai bảng, cất vào hai biến `int`: số kẹo và số bạn. Hai bảng nằm sát nhau.",
+        "Số kẹo mỗi bạn là phép chia lấy phần nguyên (hai số `int` chia nhau bằng `/`), số kẹo thừa là phép chia lấy dư (dấu `%`). Từ bảng thứ hai, đi sang phải đúng số kẹo mỗi bạn là tới đúng kệ.",
+        "Nhấc hộp xong thì đi xuống, đừng đi ngang nữa. Đặt hộp xuống rồi là xong, Robo không cần tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint keo = robo.doc_bang();\nrobo.di_phai();\nint ban = robo.doc_bang();\nrobo.di_phai(keo / ban);\nrobo.nhac_hop();\nrobo.di_xuong(keo % ban);\nrobo.dat_hop();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: số kẹo. Bảng 2: số bạn.\n\t// Kệ số 1 ở ngay bên phải bảng 2.\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Đọc hai bảng, cất vào hai biến: số kẹo và số bạn, ví dụ `keo := robo.doc_bang().So()`. Hai bảng nằm sát nhau.",
+        "Số kẹo mỗi bạn là phép chia lấy phần nguyên (hai số nguyên chia nhau bằng `/`), số kẹo thừa là phép chia lấy dư (dấu `%`). Từ bảng thứ hai, đi sang phải đúng số kẹo mỗi bạn là tới đúng kệ.",
+        "Nhấc hộp xong thì đi xuống, đừng đi ngang nữa. Đặt hộp xuống rồi là xong, Robo không cần tới cờ."
+      ],
+      "gon": 8,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.di_phai()\n\tkeo := robo.doc_bang().So()\n\trobo.di_phai()\n\tban := robo.doc_bang().So()\n\trobo.di_phai(keo / ban)\n\trobo.nhac_hop()\n\trobo.di_xuong(keo % ban)\n\trobo.dat_hop()\n}\n"
+    }
+  }
+}

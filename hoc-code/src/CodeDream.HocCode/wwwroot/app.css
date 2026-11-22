@@ -328,6 +328,15 @@ details.chuong > summary::-webkit-details-marker { display: none; }
 .o-tt.dung { background: var(--xanh); border-color: var(--xanh); color: #fff; }
 .o-tt.sai { border-color: var(--do); color: var(--do); }
 .sao-mo { opacity: .22; }
+/* Dòng màn Robo phiêu lưu chèn giữa các bài (trang chủ): khoá thì mờ, không bấm được. */
+.dong-game td { background: var(--tim-nhat); }
+.dong-game .o-tt.game { border-color: var(--tim); color: var(--tim); font-size: 10px; }
+.dong-game .o-tt.khoa { border: 0; font-size: 13px; }
+.dong-game.khoa { cursor: default; }
+.dong-game.khoa td { background: var(--the-2); }
+.dong-game.khoa .ten-game { color: var(--chu-phu); font-weight: 500; }
+.dong-game.khoa:hover td { background: var(--the-2); }
+.dong-game .ly-do-khoa { color: var(--chu-phu); font-size: 12.5px; margin-left: 6px; }
 .dau-tich { color: var(--xanh); margin-left: 6px; font-size: .8em; vertical-align: middle; }
 @media (max-width: 600px) {
   .bang-bai .cot-tt { width: 52px; } .bang-bai .cot-kho { width: 84px; }

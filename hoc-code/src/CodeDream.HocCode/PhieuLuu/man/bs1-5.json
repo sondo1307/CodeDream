@@ -1,0 +1,255 @@
+{
+  "id": "bs1-5",
+  "thuTu": 2025,
+  "ten": "Đường hầm tích số",
+  "khaiNiem": "Tổng hợp: UCLN, tích và chia lấy dư",
+  "moTa": "Thử thách cuối chương Toán học! **Đường hầm Tích Số** rất dài, mỗi lần đi một khác: em không biết trước có bao nhiêu cửa, bẫy và đá quý ở đâu.\n\n- **Cửa đầu tiên:** có hai bảng liền nhau, mỗi bảng ghi một dãy số (dãy A rồi dãy B). Mã là **UCLN của tích các số trong A và tích các số trong B** (như bài Ước chung hai dãy). Ví dụ A = `[4, 9]`, B = `[6, 10]`: UCLN(36, 60) = 12.\n- **Mọi cửa sau:** bảng ngay trước cửa ghi `[a, b, m]`. Mã là tích a · (a+1) · … · b **chia lấy dư cho m** (tích rất lớn: nhân tới đâu lấy dư tới đó). Ví dụ `[3, 5, 7]`: 3 · 4 · 5 = 60, dư 4.\n\nNhảy qua bẫy, nhặt hết đá quý rồi về cờ.\n\n**Kiến thức:** UCLN (thuật toán Euclid), tính chất (x · y) mod m = ((x mod m) · y) mod m, vòng lặp tới khi tới đích.",
+  "mucTieu": {
+    "denDich": true,
+    "nhatHet": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [
+    "if",
+    "for",
+    "while",
+    "def"
+  ],
+  "sao": {
+    "gon": 25
+  },
+  "banDo": [
+    {
+      "o": [
+        "#######################",
+        "#RBBD.*.^.BD..*^.*BD.C#",
+        "#######################"
+      ],
+      "bang": {
+        "1,2": [
+          12,
+          18,
+          7
+        ],
+        "1,3": [
+          30,
+          14,
+          9
+        ],
+        "1,10": [
+          3,
+          12,
+          101
+        ],
+        "1,18": [
+          10,
+          30,
+          997
+        ]
+      },
+      "maCua": {
+        "1,4": 756,
+        "1,11": 5,
+        "1,19": 666
+      },
+      "buocToiDa": 26
+    },
+    {
+      "o": [
+        "##########################",
+        "#RBBD.^.BD*.^.*BD.*.BD^.C#",
+        "##########################"
+      ],
+      "bang": {
+        "1,2": [
+          8,
+          15,
+          21
+        ],
+        "1,3": [
+          6,
+          35,
+          4
+        ],
+        "1,8": [
+          5,
+          20,
+          1009
+        ],
+        "1,15": [
+          1,
+          25,
+          9973
+        ],
+        "1,20": [
+          7,
+          14,
+          50
+        ]
+      },
+      "maCua": {
+        "1,4": 840,
+        "1,9": 994,
+        "1,16": 5664,
+        "1,21": 10
+      },
+      "buocToiDa": 30
+    },
+    {
+      "o": [
+        "##################",
+        "#RBBD..*.^.*BD*.C#",
+        "##################"
+      ],
+      "bang": {
+        "1,2": [
+          24,
+          25
+        ],
+        "1,3": [
+          40,
+          45
+        ],
+        "1,12": [
+          11,
+          40,
+          1013
+        ]
+      },
+      "maCua": {
+        "1,4": 600,
+        "1,13": 580
+      },
+      "buocToiDa": 20
+    },
+    {
+      "o": [
+        "###########################",
+        "#RBBD*.BD.^.BD*.BD.^*.BD.C#",
+        "###########################"
+      ],
+      "bang": {
+        "1,2": [
+          16,
+          27,
+          5
+        ],
+        "1,3": [
+          12,
+          45,
+          2
+        ],
+        "1,7": [
+          2,
+          10,
+          13
+        ],
+        "1,12": [
+          20,
+          50,
+          10007
+        ],
+        "1,16": [
+          1,
+          12,
+          1000
+        ],
+        "1,22": [
+          33,
+          66,
+          977
+        ]
+      },
+      "maCua": {
+        "1,4": 1080,
+        "1,8": 6,
+        "1,13": 720,
+        "1,17": 600,
+        "1,23": 93
+      },
+      "buocToiDa": 32
+    }
+  ],
+  "codeMau": "# Cửa đầu: hai bảng là hai dãy A, B. Mã = UCLN(tích A, tích B).\n# Sau đó lặp tới cờ: phía trước là tường thì đang đứng trên bảng [a, b, m] cạnh cửa.\nrobo.di_phai()\nA = robo.doc_bang()\n",
+  "goiY": [
+    "UCLN theo Euclid: khi b còn khác 0 thì thay (a, b) bằng (b, a chia lấy dư b); xong thì a là UCLN. Tích mỗi dãy ở đây đủ nhỏ để vừa kiểu số nguyên 64 bit.",
+    "Tích a tới b chia dư m: bắt đầu t = 1, nhân lần lượt từng số rồi lấy dư m ngay, để t không bao giờ quá lớn.",
+    "Sau cửa đầu, lặp tới khi `robo.den_dich()`: phía phải là tường thì đọc bảng, mở cửa; rồi có bẫy thì nhảy, không thì đi; đứng trên đá thì nhặt."
+  ],
+  "loiGiaiMau": "def ucln(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\nrobo.di_phai()\nx = 1\nfor v in robo.doc_bang():\n    x *= v\nrobo.di_phai()\ny = 1\nfor v in robo.doc_bang():\n    y *= v\nrobo.mo_cua(ucln(x, y))\nwhile not robo.den_dich():\n    if robo.co_tuong(\"phai\"):\n        a, b, m = robo.doc_bang()\n        t = 1\n        for i in range(a, b + 1):\n            t = t * i % m\n        robo.mo_cua(t)\n    if robo.co_bay(\"phai\"):\n        robo.nhay(\"phai\")\n    else:\n        robo.di_phai()\n    if robo.thay_da_quy():\n        robo.nhat()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Cửa đầu: hai bảng là hai dãy A, B. Mã = UCLN(tích A, tích B).\n    // Sau đó lặp tới cờ: phía trước là tường thì đang đứng trên bảng [a, b, m] cạnh cửa.\n    robo.di_phai();\n    vector<int> A = robo.doc_bang();\n    return 0;\n}\n",
+      "goiY": [
+        "UCLN theo Euclid: khi b còn khác 0 thì thay (a, b) bằng (b, a % b); xong thì a là UCLN. Tích mỗi dãy ở đây đủ nhỏ để vừa kiểu `long long`.",
+        "Tích a tới b chia dư m: bắt đầu t = 1, nhân lần lượt từng số rồi lấy dư m ngay (`t = t * i % m`), để t không bao giờ quá lớn.",
+        "Sau cửa đầu, lặp tới khi `robo.den_dich()`: phía phải là tường thì đọc bảng, mở cửa; rồi có bẫy thì nhảy, không thì đi; đứng trên đá thì nhặt."
+      ],
+      "gon": 27,
+      "loiGiaiMau": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nlong long ucln(long long a, long long b) {\n    while (b != 0) {\n        long long r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nint main() {\n    robo.di_phai();\n    long long x = 1;\n    for (int v : robo.doc_bang()) {\n        x *= v;\n    }\n    robo.di_phai();\n    long long y = 1;\n    for (int v : robo.doc_bang()) {\n        y *= v;\n    }\n    robo.mo_cua(ucln(x, y));\n    while (!robo.den_dich()) {\n        if (robo.co_tuong(\"phai\")) {\n            vector<int> q = robo.doc_bang();\n            long long t = 1;\n            for (int i = q[0]; i <= q[1]; i++) {\n                t = t * i % q[2];\n            }\n            robo.mo_cua(t);\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Cửa đầu: hai bảng là hai dãy A, B. Mã = UCLN(tích A, tích B).\n    // Sau đó lặp tới cờ: phía trước là tường thì đang đứng trên bảng [a, b, m] cạnh cửa.\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    return 0;\n}\n",
+      "goiY": [
+        "UCLN theo Euclid: khi b còn khác 0 thì thay (a, b) bằng (b, a % b); xong thì a là UCLN. Tích mỗi dãy ở đây đủ nhỏ để vừa kiểu `long long`.",
+        "Tích a tới b chia dư m: bắt đầu t = 1, nhân lần lượt từng số rồi lấy dư m ngay (`t = t * i % m;`), để t không bao giờ quá lớn.",
+        "Sau cửa đầu, lặp tới khi `robo.den_dich()`: phía phải là tường thì đọc bảng (`int q[3];` rồi `robo.doc_day(q);`), mở cửa; rồi có bẫy thì nhảy, không thì đi; đứng trên đá thì nhặt."
+      ],
+      "gon": 31,
+      "loiGiaiMau": "#include <stdio.h>\n\nlong long ucln(long long a, long long b) {\n    while (b != 0) {\n        long long r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nint main(void) {\n    robo.di_phai();\n    int a[100];\n    int n = robo.doc_day(a);\n    long long x = 1;\n    for (int i = 0; i < n; i++) {\n        x *= a[i];\n    }\n    robo.di_phai();\n    n = robo.doc_day(a);\n    long long y = 1;\n    for (int i = 0; i < n; i++) {\n        y *= a[i];\n    }\n    robo.mo_cua(ucln(x, y));\n    while (!robo.den_dich()) {\n        if (robo.co_tuong(\"phai\")) {\n            int q[3];\n            robo.doc_day(q);\n            int t = 1;\n            for (int i = q[0]; i <= q[1]; i++) {\n                t = t * i % q[2];\n            }\n            robo.mo_cua(t);\n        }\n        if (robo.co_bay(\"phai\")) {\n            robo.nhay(\"phai\");\n        } else {\n            robo.di_phai();\n        }\n        if (robo.thay_da_quy()) {\n            robo.nhat();\n        }\n    }\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Cửa đầu: hai bảng là hai dãy A, B. Mã = UCLN(tích A, tích B).\n        // Sau đó lặp tới cờ: phía trước là tường thì đang đứng trên bảng {a, b, m} cạnh cửa.\n        robo.di_phai();\n        int[] A = robo.doc_bang();\n    }\n}\n",
+      "goiY": [
+        "UCLN theo Euclid: khi b còn khác 0 thì thay (a, b) bằng (b, a % b) (cần một biến tạm); xong thì a là UCLN. Tích mỗi dãy ở đây đủ nhỏ để vừa kiểu `long`.",
+        "Tích a tới b chia dư m: bắt đầu t = 1, nhân lần lượt từng số rồi lấy dư m ngay (`t = t * i % m`), để t không bao giờ quá lớn.",
+        "Sau cửa đầu, lặp tới khi `robo.den_dich()`: phía phải là tường thì đọc bảng, mở cửa; rồi có bẫy thì nhảy, không thì đi; đứng trên đá thì nhặt."
+      ],
+      "gon": 29,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    static long ucln(long a, long b) {\n        while (b != 0) {\n            long r = a % b;\n            a = b;\n            b = r;\n        }\n        return a;\n    }\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int[] A = robo.doc_bang();\n        long x = 1;\n        for (int v : A) {\n            x *= v;\n        }\n        robo.di_phai();\n        int[] B = robo.doc_bang();\n        long y = 1;\n        for (int v : B) {\n            y *= v;\n        }\n        robo.mo_cua(ucln(x, y));\n        while (!robo.den_dich()) {\n            if (robo.co_tuong(\"phai\")) {\n                int[] c = robo.doc_bang();\n                int t = 1;\n                for (int i = c[0]; i <= c[1]; i++) {\n                    t = t * i % c[2];\n                }\n                robo.mo_cua(t);\n            }\n            if (robo.co_bay(\"phai\")) {\n                robo.nhay(\"phai\");\n            } else {\n                robo.di_phai();\n            }\n            if (robo.thay_da_quy()) {\n                robo.nhat();\n            }\n        }\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Cửa đầu: hai bảng là hai dãy A, B. Mã = UCLN(tích A, tích B).\n// Sau đó lặp tới cờ: phía trước là tường thì đang đứng trên bảng [a, b, m] cạnh cửa.\nrobo.di_phai();\nlet A = robo.doc_bang();\n",
+      "goiY": [
+        "UCLN theo Euclid: khi b còn khác 0 thì thay (a, b) bằng (b, a chia lấy dư b); xong thì a là UCLN. Tích mỗi dãy ở đây đủ nhỏ để số của JavaScript tính đúng (dưới 2⁵³).",
+        "Tích a tới b chia dư m: bắt đầu t = 1, nhân lần lượt từng số rồi lấy dư m ngay, để t không bao giờ quá lớn.",
+        "Sau cửa đầu, lặp tới khi `robo.den_dich()`: phía phải là tường thì đọc bảng, mở cửa; rồi có bẫy thì nhảy, không thì đi; đứng trên đá thì nhặt."
+      ],
+      "gon": 25,
+      "loiGiaiMau": "function ucln(a, b) {\n  while (b != 0) {\n    [a, b] = [b, a % b];\n  }\n  return a;\n}\n\nrobo.di_phai();\nlet x = 1;\nfor (const v of robo.doc_bang()) {\n  x *= v;\n}\nrobo.di_phai();\nlet y = 1;\nfor (const v of robo.doc_bang()) {\n  y *= v;\n}\nrobo.mo_cua(ucln(x, y));\nwhile (!robo.den_dich()) {\n  if (robo.co_tuong(\"phai\")) {\n    let [a, b, m] = robo.doc_bang();\n    let t = 1;\n    for (let i = a; i <= b; i++) {\n      t = (t * i) % m;\n    }\n    robo.mo_cua(t);\n  }\n  if (robo.co_bay(\"phai\")) {\n    robo.nhay(\"phai\");\n  } else {\n    robo.di_phai();\n  }\n  if (robo.thay_da_quy()) {\n    robo.nhat();\n  }\n}\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Cửa đầu: hai bảng là hai dãy A, B. Mã = UCLN(tích A, tích B).\n// Sau đó lặp tới cờ: phía trước là tường thì đang đứng trên bảng { a, b, m } cạnh cửa.\nrobo.di_phai();\nint[] A = robo.doc_bang();\n",
+      "goiY": [
+        "UCLN theo Euclid: khi b còn khác 0 thì thay (a, b) bằng (b, a % b); xong thì a là UCLN. Tích mỗi dãy ở đây đủ nhỏ để vừa kiểu `long`.",
+        "Tích a tới b chia dư m: bắt đầu t = 1, nhân lần lượt từng số rồi lấy dư m ngay (`t = t * i % m`), để t không bao giờ quá lớn.",
+        "Sau cửa đầu, lặp tới khi `robo.den_dich()`: phía phải là tường thì đọc bảng, mở cửa; rồi có bẫy thì nhảy, không thì đi; đứng trên đá thì nhặt."
+      ],
+      "gon": 27,
+      "loiGiaiMau": "var robo = new Robo();\n\nlong ucln(long a, long b)\n{\n    while (b != 0)\n    {\n        long r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nrobo.di_phai();\nlong x = 1;\nforeach (int v in robo.doc_bang())\n{\n    x *= v;\n}\nrobo.di_phai();\nlong y = 1;\nforeach (int v in robo.doc_bang())\n{\n    y *= v;\n}\nrobo.mo_cua(ucln(x, y));\nwhile (!robo.den_dich())\n{\n    if (robo.co_tuong(\"phai\"))\n    {\n        (int a, int b, int m) = robo.doc_bang();\n        long t = 1;\n        for (int i = a; i <= b; i++)\n        {\n            t = t * i % m;\n        }\n        robo.mo_cua(t);\n    }\n    if (robo.co_bay(\"phai\"))\n    {\n        robo.nhay(\"phai\");\n    }\n    else\n    {\n        robo.di_phai();\n    }\n    if (robo.thay_da_quy())\n    {\n        robo.nhat();\n    }\n}\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Cửa đầu: hai bảng là hai dãy A, B. Mã = UCLN(tích A, tích B).\n\t// Sau đó lặp tới cờ: phía trước là tường thì đang đứng trên bảng [a, b, m] cạnh cửa.\n\trobo.di_phai()\n\tA := robo.doc_bang().Day()\n\t_ = A // Go báo lỗi nếu biến chưa dùng: dùng A rồi thì xoá dòng này.\n}\n",
+      "goiY": [
+        "UCLN theo Euclid: khi b còn khác 0 thì thay (a, b) bằng (b, a chia lấy dư b): Go viết gọn `a, b = b, a%b`; xong thì a là UCLN. Tích mỗi dãy ở đây đủ nhỏ để vừa kiểu `int` 64 bit.",
+        "Tích a tới b chia dư m: bắt đầu `t := 1`, nhân lần lượt từng số rồi lấy dư m ngay (`t = t * i % m`), để t không bao giờ quá lớn.",
+        "Sau cửa đầu, lặp `for !robo.den_dich() {`: phía phải là tường thì đọc bảng (`.Day()`), mở cửa; rồi có bẫy thì nhảy, không thì đi; đứng trên đá thì nhặt."
+      ],
+      "gon": 25,
+      "loiGiaiMau": "package main\n\nfunc ucln(a, b int) int {\n\tfor b != 0 {\n\t\ta, b = b, a%b\n\t}\n\treturn a\n}\n\nfunc main() {\n\trobo.di_phai()\n\tx := 1\n\tfor _, v := range robo.doc_bang().Day() {\n\t\tx *= v\n\t}\n\trobo.di_phai()\n\ty := 1\n\tfor _, v := range robo.doc_bang().Day() {\n\t\ty *= v\n\t}\n\trobo.mo_cua(ucln(x, y))\n\tfor !robo.den_dich() {\n\t\tif robo.co_tuong(\"phai\") {\n\t\t\tq := robo.doc_bang().Day()\n\t\t\tt := 1\n\t\t\tfor i := q[0]; i <= q[1]; i++ {\n\t\t\t\tt = t * i % q[2]\n\t\t\t}\n\t\t\trobo.mo_cua(t)\n\t\t}\n\t\tif robo.co_bay(\"phai\") {\n\t\t\trobo.nhay(\"phai\")\n\t\t} else {\n\t\t\trobo.di_phai()\n\t\t}\n\t\tif robo.thay_da_quy() {\n\t\t\trobo.nhat()\n\t\t}\n\t}\n}\n"
+    }
+  }
+}

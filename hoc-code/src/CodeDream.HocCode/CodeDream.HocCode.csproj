@@ -16,9 +16,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Update="Data\**\*.json;DataDeepCode\**\*.json;KiemThu\**\*.json" CopyToOutputDirectory="PreserveNewest" />
-    <!-- Test ẩn nén và chương trình kiểm tra bài nhiều đáp án -->
-    <None Update="Data\**\*.gz;Data\**\*.py;DataDeepCode\**\*.gz;DataDeepCode\**\*.py" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="Data\**\*.json;DataDeepCode\**\*.json;KiemThu\**\*.json;PhieuLuu\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Test ẩn nén, chương trình kiểm tra bài nhiều đáp án, luật chơi Robo phiêu lưu -->
+    <None Update="Data\**\*.gz;Data\**\*.py;DataDeepCode\**\*.gz;DataDeepCode\**\*.py;PhieuLuu\**\*.py" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Thư viện robo cho từng ngôn ngữ (Robo phiêu lưu): chép ra cạnh code học sinh khi biên dịch, không biên dịch vào web -->
+    <Compile Remove="PhieuLuu\thu-vien\**;PhieuLuu\ngon-ngu-tam\**" />
+    <Content Remove="PhieuLuu\ngon-ngu-tam\**" />
+    <None Remove="PhieuLuu\ngon-ngu-tam\**" />
+    <Content Remove="PhieuLuu\thu-vien\**" />
+    <None Remove="PhieuLuu\thu-vien\**" />
+    <None Include="PhieuLuu\thu-vien\**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

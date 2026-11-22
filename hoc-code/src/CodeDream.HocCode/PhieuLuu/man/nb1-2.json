@@ -1,0 +1,162 @@
+{
+  "id": "nb1-2",
+  "thuTu": 1022,
+  "ten": "Tháp luỹ thừa",
+  "khaiNiem": "Luỹ thừa, chia dư không âm",
+  "moTa": "Robo leo lên Tháp luỹ thừa có hai cửa đá. Hai bảng đầu ghi hai số **a** và **b**.\n\n- Cửa 1 mở bằng **a mũ b** (a nhân với chính nó b lần, ví dụ 2 mũ 3 = 8).\n- Sau cửa 1 có bảng ghi số **m**. Cửa 2 mở bằng **phần dư không âm của (a − b) khi chia cho m**: luôn là số từ 0 tới m − 1. Ví dụ (2 − 5) chia 7: −3 thêm 7 thành 4, nên mã là 4.\n- Qua cửa 2, Robo đi sang phải đúng **m** ô là tới cờ.\n\nCẩn thận: a − b có thể âm! Nếu ngôn ngữ của em cho phần dư âm, hãy cộng thêm m rồi chia dư cho m lần nữa.",
+  "mucTieu": {
+    "denDich": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "doc_bang",
+    "mo_cua"
+  ],
+  "cuPhap": [],
+  "sao": {
+    "gon": 9
+  },
+  "banDo": [
+    {
+      "o": [
+        "###############",
+        "#RBBD.BD.....C#",
+        "###############"
+      ],
+      "bang": {
+        "1,2": 2,
+        "1,3": 5,
+        "1,6": 7
+      },
+      "maCua": {
+        "1,4": 32,
+        "1,7": 4
+      },
+      "buocToiDa": 14
+    },
+    {
+      "o": [
+        "##############",
+        "#RBBD.BD....C#",
+        "##############"
+      ],
+      "bang": {
+        "1,2": 3,
+        "1,3": 4,
+        "1,6": 6
+      },
+      "maCua": {
+        "1,4": 81,
+        "1,7": 5
+      },
+      "buocToiDa": 13
+    },
+    {
+      "o": [
+        "############",
+        "#RBBD.BD..C#",
+        "############"
+      ],
+      "bang": {
+        "1,2": 5,
+        "1,3": 3,
+        "1,6": 4
+      },
+      "maCua": {
+        "1,4": 125,
+        "1,7": 2
+      },
+      "buocToiDa": 11
+    },
+    {
+      "o": [
+        "#############",
+        "#RBBD.BD...C#",
+        "#############"
+      ],
+      "bang": {
+        "1,2": 4,
+        "1,3": 6,
+        "1,6": 5
+      },
+      "maCua": {
+        "1,4": 4096,
+        "1,7": 3
+      },
+      "buocToiDa": 12
+    }
+  ],
+  "codeMau": "# Bảng 1: a. Bảng 2: b. Bảng 3 (sau cửa 1): m.\n\nrobo.di_phai()\n",
+  "goiY": [
+    "Đọc a và b ở hai bảng đầu. Cửa 1 ở ngay bên phải bảng thứ hai. Luỹ thừa: dùng phép mũ hoặc hàm luỹ thừa của ngôn ngữ em học (nhớ đổi ra số nguyên).",
+    "Sau khi mở cửa 1, đi sang phải 3 ô là tới bảng m, cửa 2 nằm ngay bên phải bảng đó.",
+    "Mã cửa 2: tính (a − b) chia dư cho m. Ra số âm thì cộng m rồi lại chia dư cho m. Mở xong thì đi sang phải m ô."
+  ],
+  "loiGiaiMau": "robo.di_phai()\na = robo.doc_bang()\nrobo.di_phai()\nb = robo.doc_bang()\nrobo.mo_cua(a ** b)\nrobo.di_phai(3)\nm = robo.doc_bang()\nrobo.mo_cua((a - b) % m)\nrobo.di_phai(m)\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    // Bảng 1: a. Bảng 2: b. Bảng 3 (sau cửa 1): m.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc a và b ở hai bảng đầu. Cửa 1 ở ngay bên phải bảng thứ hai. Luỹ thừa: dùng hàm `pow` (cần `#include <cmath>`). `pow` trả về số thực, nhớ đổi ra số nguyên bằng `(int)`.",
+        "Sau khi mở cửa 1, đi sang phải 3 ô là tới bảng m, cửa 2 nằm ngay bên phải bảng đó.",
+        "Mã cửa 2: tính (a − b) chia dư cho m. Trong C++, `%` với số âm cho phần dư âm (−3 % 7 là −3), nên cộng thêm m rồi lại chia dư cho m. Mở xong thì đi sang phải m ô."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.mo_cua((int)pow(a, b));\n    robo.di_phai(3);\n    int m = robo.doc_bang();\n    robo.mo_cua(((a - b) % m + m) % m);\n    robo.di_phai(m);\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    // Bảng 1: a. Bảng 2: b. Bảng 3 (sau cửa 1): m.\n\n    robo.di_phai();\n    return 0;\n}\n",
+      "goiY": [
+        "Đọc a và b ở hai bảng đầu. Cửa 1 ở ngay bên phải bảng thứ hai. Luỹ thừa: dùng hàm `pow(a, b)` (trong `math.h`), nhớ đổi ra số nguyên bằng `(int)`.",
+        "Sau khi mở cửa 1, đi sang phải 3 ô là tới bảng m, cửa 2 nằm ngay bên phải bảng đó.",
+        "Mã cửa 2: tính (a − b) chia dư cho m. Trong C, `(a - b) % m` ra số âm khi a − b âm (−3 % 7 là −3), nên cộng m rồi lại chia dư cho m. Mở xong thì đi sang phải m ô."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    robo.di_phai();\n    int a = robo.doc_bang();\n    robo.di_phai();\n    int b = robo.doc_bang();\n    robo.mo_cua((int)pow(a, b));\n    robo.di_phai(3);\n    int m = robo.doc_bang();\n    robo.mo_cua(((a - b) % m + m) % m);\n    robo.di_phai(m);\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Bảng 1: a. Bảng 2: b. Bảng 3 (sau cửa 1): m.\n\n        robo.di_phai();\n    }\n}\n",
+      "goiY": [
+        "Đọc a và b ở hai bảng đầu. Cửa 1 ở ngay bên phải bảng thứ hai. Luỹ thừa: dùng `Math.pow(a, b)`, hàm này trả về số thực nên nhớ đổi ra số nguyên bằng `(int)`.",
+        "Sau khi mở cửa 1, đi sang phải 3 ô là tới bảng m, cửa 2 nằm ngay bên phải bảng đó.",
+        "Mã cửa 2: tính (a − b) chia dư cho m. Trong Java, `-3 % 7` ra −3 (số âm!), nên cộng thêm m rồi lại chia dư cho m. Mở xong thì đi sang phải m ô."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.di_phai();\n        int a = robo.doc_bang();\n        robo.di_phai();\n        int b = robo.doc_bang();\n        robo.mo_cua((int) Math.pow(a, b));\n        robo.di_phai(3);\n        int m = robo.doc_bang();\n        robo.mo_cua(((a - b) % m + m) % m);\n        robo.di_phai(m);\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Bảng 1: a. Bảng 2: b. Bảng 3 (sau cửa 1): m.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Đọc a và b ở hai bảng đầu. Cửa 1 ở ngay bên phải bảng thứ hai. Luỹ thừa trong JavaScript viết bằng `**`: `2 ** 3` là 8.",
+        "Sau khi mở cửa 1, đi sang phải 3 ô là tới bảng m, cửa 2 nằm ngay bên phải bảng đó.",
+        "Mã cửa 2: tính (a − b) chia dư cho m. Trong JavaScript, `-3 % 7` ra −3 (số âm!), nên cộng thêm m rồi lại chia dư cho m. Mở xong thì đi sang phải m ô."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "robo.di_phai();\nlet a = robo.doc_bang();\nrobo.di_phai();\nlet b = robo.doc_bang();\nrobo.mo_cua(a ** b);\nrobo.di_phai(3);\nlet m = robo.doc_bang();\nrobo.mo_cua(((a - b) % m + m) % m);\nrobo.di_phai(m);\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Bảng 1: a. Bảng 2: b. Bảng 3 (sau cửa 1): m.\n\nrobo.di_phai();\n",
+      "goiY": [
+        "Đọc a và b ở hai bảng đầu. Cửa 1 ở ngay bên phải bảng thứ hai. Luỹ thừa: C# có `Math.Pow(a, b)`, nhưng nó trả về số thực `double`, nhớ đổi ra số nguyên bằng `(int)`.",
+        "Sau khi mở cửa 1, đi sang phải 3 ô là tới bảng m, cửa 2 nằm ngay bên phải bảng đó.",
+        "Mã cửa 2: tính (a − b) % m. Trong C#, (−3) % 7 ra −3 (số âm!), nên cộng thêm m rồi lại chia dư cho m. Mở xong thì đi sang phải m ô."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.di_phai();\nint a = robo.doc_bang();\nrobo.di_phai();\nint b = robo.doc_bang();\nrobo.mo_cua((int)Math.Pow(a, b));\nrobo.di_phai(3);\nint m = robo.doc_bang();\nrobo.mo_cua(((a - b) % m + m) % m);\nrobo.di_phai(m);\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Bảng 1: a. Bảng 2: b. Bảng 3 (sau cửa 1): m.\n\n\trobo.di_phai()\n}\n",
+      "goiY": [
+        "Đọc a và b ở hai bảng đầu. Cửa 1 ở ngay bên phải bảng thứ hai. Go không có phép mũ: dùng `math.Pow` (nhớ `import \"math\"`). Hàm này nhận và trả về số thực `float64`, nên đổi a, b bằng `float64(...)` rồi đổi kết quả về số nguyên bằng `int(...)`.",
+        "Sau khi mở cửa 1, đi sang phải 3 ô là tới bảng m, cửa 2 nằm ngay bên phải bảng đó.",
+        "Mã cửa 2: tính (a − b) chia dư cho m. Trong Go, `%` của số âm ra số âm (ví dụ `-3 % 7` là `-3`), nên cộng thêm m rồi lại chia dư cho m. Mở xong thì đi sang phải m ô."
+      ],
+      "gon": 9,
+      "loiGiaiMau": "package main\n\nimport \"math\"\n\nfunc main() {\n\trobo.di_phai()\n\ta := robo.doc_bang().So()\n\trobo.di_phai()\n\tb := robo.doc_bang().So()\n\trobo.mo_cua(int(math.Pow(float64(a), float64(b))))\n\trobo.di_phai(3)\n\tm := robo.doc_bang().So()\n\trobo.mo_cua(((a-b)%m + m) % m)\n\trobo.di_phai(m)\n}\n"
+    }
+  }
+}

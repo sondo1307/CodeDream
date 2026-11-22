@@ -1,0 +1,236 @@
+{
+  "id": "b2-1",
+  "thuTu": 16,
+  "ten": "Kệ chẵn, kệ lẻ",
+  "khaiNiem": "if / else",
+  "moTa": "Kho đồ chơi của bác Gấu bị lộn xộn! Dưới chân Robo là một chồng **2 hộp** mang số. Luật của kho: hộp số **chẵn** xếp lên **kệ trái**, hộp số **lẻ** xếp lên **kệ phải** (hai kệ cách Robo 2 ô). Mỗi lần soạn kho, các hộp mang số khác nhau.\n\nRobo vừa nhận **Tay nâng**: `robo.nhac_hop()` nhấc hộp trên cùng của chồng dưới chân (tay chỉ cầm được 1 hộp), `robo.dat_hop()` đặt hộp đang cầm lên chồng ở ô đang đứng, `robo.dang_cam()` cho biết số của hộp đang cầm. Cùng **Sách Điều Kiện If**, em dùng `if / else` để chọn kệ cho từng hộp.\n\nRobo còn được tặng **Kính dò đường** (`robo.co_tuong(\"phai\")`, `robo.co_bay(\"phai\")`...) và **Giày lò xo** (`robo.nhay(\"phai\")`) cho những màn sau.",
+  "mucTieu": {
+    "xepHop": true
+  },
+  "lenh": [
+    "di_len",
+    "di_xuong",
+    "di_trai",
+    "di_phai",
+    "nhat",
+    "nhay",
+    "co_tuong",
+    "co_bay",
+    "thay_da_quy",
+    "den_dich",
+    "doc_bang",
+    "mo_cua",
+    "nhac_hop",
+    "dat_hop",
+    "dang_cam",
+    "xem_hop"
+  ],
+  "cuPhap": [
+    "if"
+  ],
+  "sao": {
+    "gon": 13
+  },
+  "banDo": [
+    {
+      "o": [
+        "#######",
+        "#..R..#",
+        "#######"
+      ],
+      "hop": {
+        "1,3": [
+          4,
+          7
+        ],
+        "1,1": [
+          2
+        ],
+        "1,5": [
+          1
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          2,
+          4
+        ],
+        "1,5": [
+          1,
+          7
+        ],
+        "1,3": []
+      },
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "#######",
+        "#..R..#",
+        "#######"
+      ],
+      "hop": {
+        "1,3": [
+          3,
+          6
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          6
+        ],
+        "1,5": [
+          3
+        ],
+        "1,3": []
+      },
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "#######",
+        "#..R..#",
+        "#######"
+      ],
+      "hop": {
+        "1,3": [
+          8,
+          2
+        ],
+        "1,5": [
+          5
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          2,
+          8
+        ],
+        "1,5": [
+          5
+        ],
+        "1,3": []
+      },
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "#######",
+        "#..R..#",
+        "#######"
+      ],
+      "hop": {
+        "1,3": [
+          5,
+          9
+        ],
+        "1,1": [
+          6
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          6
+        ],
+        "1,5": [
+          9,
+          5
+        ],
+        "1,3": []
+      },
+      "buocToiDa": 10
+    },
+    {
+      "o": [
+        "#######",
+        "#..R..#",
+        "#######"
+      ],
+      "hop": {
+        "1,3": [
+          1,
+          10
+        ]
+      },
+      "dichHop": {
+        "1,1": [
+          10
+        ],
+        "1,5": [
+          1
+        ],
+        "1,3": []
+      },
+      "buocToiDa": 10
+    }
+  ],
+  "codeMau": "# Chẵn lên kệ trái (sang trái 2 ô), lẻ lên kệ phải (sang phải 2 ô).\n# Số chẵn là số chia 2 dư 0.\nrobo.nhac_hop()\n",
+  "goiY": [
+    "Nhấc hộp lên trước, rồi hỏi `robo.dang_cam()` để biết số của hộp. `n % 2 == 0` nghĩa là `n` chẵn.",
+    "Mỗi hộp một khối `if ... else`: chẵn thì sang trái 2 ô, không thì sang phải 2 ô, rồi `robo.dat_hop()`. Đặt xong hộp thứ nhất nhớ quay về chồng cũ lấy hộp thứ hai.",
+    "Hộp thứ hai không cần quay về nữa. Lệnh giống nhau ở cả hai nhánh thì viết một lần sau khối if."
+  ],
+  "loiGiaiMau": "robo.nhac_hop()\nif robo.dang_cam() % 2 == 0:\n    robo.di_trai(2)\n    robo.dat_hop()\n    robo.di_phai(2)\nelse:\n    robo.di_phai(2)\n    robo.dat_hop()\n    robo.di_trai(2)\nrobo.nhac_hop()\nif robo.dang_cam() % 2 == 0:\n    robo.di_trai(2)\nelse:\n    robo.di_phai(2)\nrobo.dat_hop()\n",
+  "theoNgonNgu": {
+    "cpp": {
+      "codeMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Chẵn lên kệ trái (sang trái 2 ô), lẻ lên kệ phải (sang phải 2 ô).\n    // Số chẵn là số chia 2 dư 0.\n    robo.nhac_hop();\n    return 0;\n}\n",
+      "goiY": [
+        "Nhấc hộp lên trước, rồi hỏi `robo.dang_cam()` để biết số của hộp. `n % 2 == 0` nghĩa là `n` chẵn.",
+        "Mỗi hộp một khối `if (...) { ... } else { ... }`: chẵn thì sang trái 2 ô, không thì sang phải 2 ô, rồi `robo.dat_hop();`. Đặt xong hộp thứ nhất nhớ quay về chồng cũ lấy hộp thứ hai.",
+        "Hộp thứ hai không cần quay về nữa. Lệnh giống nhau ở cả hai nhánh thì viết một lần sau khối if."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "#include <iostream>\nusing namespace std;\n\nint main() {\n    robo.nhac_hop();\n    if (robo.dang_cam() % 2 == 0) {\n        robo.di_trai(2);\n        robo.dat_hop();\n        robo.di_phai(2);\n    } else {\n        robo.di_phai(2);\n        robo.dat_hop();\n        robo.di_trai(2);\n    }\n    robo.nhac_hop();\n    if (robo.dang_cam() % 2 == 0) {\n        robo.di_trai(2);\n    } else {\n        robo.di_phai(2);\n    }\n    robo.dat_hop();\n    return 0;\n}\n"
+    },
+    "c": {
+      "codeMau": "#include <stdio.h>\n\nint main(void) {\n    // Chẵn lên kệ trái (sang trái 2 ô), lẻ lên kệ phải (sang phải 2 ô).\n    // Số chẵn là số chia 2 dư 0.\n    robo.nhac_hop();\n    return 0;\n}\n",
+      "goiY": [
+        "Nhấc hộp lên trước, rồi hỏi `robo.dang_cam()` để biết số của hộp. `n % 2 == 0` nghĩa là `n` chẵn.",
+        "Mỗi hộp một khối `if ... else`: chẵn thì sang trái 2 ô, không thì sang phải 2 ô, rồi `robo.dat_hop();`. Đặt xong hộp thứ nhất nhớ quay về chồng cũ lấy hộp thứ hai.",
+        "Hộp thứ hai không cần quay về nữa. Lệnh giống nhau ở cả hai nhánh thì viết một lần sau khối if."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "#include <stdio.h>\n\nint main(void) {\n    robo.nhac_hop();\n    if (robo.dang_cam() % 2 == 0) {\n        robo.di_trai(2);\n        robo.dat_hop();\n        robo.di_phai(2);\n    } else {\n        robo.di_phai(2);\n        robo.dat_hop();\n        robo.di_trai(2);\n    }\n    robo.nhac_hop();\n    if (robo.dang_cam() % 2 == 0) {\n        robo.di_trai(2);\n    } else {\n        robo.di_phai(2);\n    }\n    robo.dat_hop();\n    return 0;\n}\n"
+    },
+    "java": {
+      "codeMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        // Chẵn lên kệ trái (sang trái 2 ô), lẻ lên kệ phải (sang phải 2 ô).\n        // Số chẵn là số chia 2 dư 0.\n        robo.nhac_hop();\n    }\n}\n",
+      "goiY": [
+        "Nhấc hộp lên trước, rồi hỏi `robo.dang_cam()` để biết số của hộp. `n % 2 == 0` nghĩa là `n` chẵn.",
+        "Mỗi hộp một khối `if (...) { ... } else { ... }`: chẵn thì sang trái 2 ô, không thì sang phải 2 ô, rồi `robo.dat_hop();`. Đặt xong hộp thứ nhất nhớ quay về chồng cũ lấy hộp thứ hai.",
+        "Hộp thứ hai không cần quay về nữa. Lệnh giống nhau ở cả hai nhánh thì viết một lần sau khối if."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "import java.util.*;\n\npublic class Main {\n    static Robo robo = new Robo();\n\n    public static void main(String[] args) {\n        robo.nhac_hop();\n        if (robo.dang_cam() % 2 == 0) {\n            robo.di_trai(2);\n            robo.dat_hop();\n            robo.di_phai(2);\n        } else {\n            robo.di_phai(2);\n            robo.dat_hop();\n            robo.di_trai(2);\n        }\n        robo.nhac_hop();\n        if (robo.dang_cam() % 2 == 0) {\n            robo.di_trai(2);\n        } else {\n            robo.di_phai(2);\n        }\n        robo.dat_hop();\n    }\n}\n"
+    },
+    "javascript": {
+      "codeMau": "// Viết lệnh cho Robo ở dưới đây. Máy chủ tự thêm thư viện robo, em không cần require.\n// Chẵn lên kệ trái (sang trái 2 ô), lẻ lên kệ phải (sang phải 2 ô).\n// Số chẵn là số chia 2 dư 0.\nrobo.nhac_hop();\n",
+      "goiY": [
+        "Nhấc hộp lên trước, rồi hỏi `robo.dang_cam()` để biết số của hộp. `n % 2 == 0` nghĩa là `n` chẵn.",
+        "Mỗi hộp một khối `if ... else`: chẵn thì sang trái 2 ô, không thì sang phải 2 ô, rồi `robo.dat_hop();`. Đặt xong hộp thứ nhất nhớ quay về chồng cũ lấy hộp thứ hai.",
+        "Hộp thứ hai không cần quay về nữa. Lệnh giống nhau ở cả hai nhánh thì viết một lần sau khối if."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "robo.nhac_hop();\nif (robo.dang_cam() % 2 == 0) {\n  robo.di_trai(2);\n  robo.dat_hop();\n  robo.di_phai(2);\n} else {\n  robo.di_phai(2);\n  robo.dat_hop();\n  robo.di_trai(2);\n}\nrobo.nhac_hop();\nif (robo.dang_cam() % 2 == 0) {\n  robo.di_trai(2);\n} else {\n  robo.di_phai(2);\n}\nrobo.dat_hop();\n"
+    },
+    "csharp": {
+      "codeMau": "var robo = new Robo();\n\n// Chẵn lên kệ trái (sang trái 2 ô), lẻ lên kệ phải (sang phải 2 ô).\n// Số chẵn là số chia 2 dư 0.\nrobo.nhac_hop();\n",
+      "goiY": [
+        "Nhấc hộp lên trước, rồi hỏi `robo.dang_cam()` để biết số của hộp. `n % 2 == 0` nghĩa là `n` chẵn.",
+        "Mỗi hộp một khối `if ... else`: chẵn thì sang trái 2 ô, không thì sang phải 2 ô, rồi `robo.dat_hop();`. Đặt xong hộp thứ nhất nhớ quay về chồng cũ lấy hộp thứ hai.",
+        "Hộp thứ hai không cần quay về nữa. Lệnh giống nhau ở cả hai nhánh thì viết một lần sau khối if."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "var robo = new Robo();\n\nrobo.nhac_hop();\nif (robo.dang_cam() % 2 == 0)\n{\n    robo.di_trai(2);\n    robo.dat_hop();\n    robo.di_phai(2);\n}\nelse\n{\n    robo.di_phai(2);\n    robo.dat_hop();\n    robo.di_trai(2);\n}\nrobo.nhac_hop();\nif (robo.dang_cam() % 2 == 0)\n{\n    robo.di_trai(2);\n}\nelse\n{\n    robo.di_phai(2);\n}\nrobo.dat_hop();\n"
+    },
+    "go": {
+      "codeMau": "package main\n\nfunc main() {\n\t// Chẵn lên kệ trái (sang trái 2 ô), lẻ lên kệ phải (sang phải 2 ô).\n\t// Số chẵn là số chia 2 dư 0.\n\trobo.nhac_hop()\n}\n",
+      "goiY": [
+        "Nhấc hộp lên trước, rồi hỏi `robo.dang_cam()` để biết số của hộp. `n%2 == 0` nghĩa là `n` chẵn.",
+        "Mỗi hộp một khối `if ... else`: chẵn thì sang trái 2 ô, không thì sang phải 2 ô, rồi `robo.dat_hop()`. Đặt xong hộp thứ nhất nhớ quay về chồng cũ lấy hộp thứ hai.",
+        "Hộp thứ hai không cần quay về nữa. Lệnh giống nhau ở cả hai nhánh thì viết một lần sau khối if."
+      ],
+      "gon": 13,
+      "loiGiaiMau": "package main\n\nfunc main() {\n\trobo.nhac_hop()\n\tif robo.dang_cam()%2 == 0 {\n\t\trobo.di_trai(2)\n\t\trobo.dat_hop()\n\t\trobo.di_phai(2)\n\t} else {\n\t\trobo.di_phai(2)\n\t\trobo.dat_hop()\n\t\trobo.di_trai(2)\n\t}\n\trobo.nhac_hop()\n\tif robo.dang_cam()%2 == 0 {\n\t\trobo.di_trai(2)\n\t} else {\n\t\trobo.di_phai(2)\n\t}\n\trobo.dat_hop()\n}\n"
+    }
+  }
+}
