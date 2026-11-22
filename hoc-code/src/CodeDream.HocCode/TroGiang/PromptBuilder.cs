@@ -32,6 +32,7 @@ public static partial class PromptBuilder
         - Ngắn gọn: tối đa khoảng 120 chữ, kết thúc bằng một câu hỏi hoặc một việc cụ thể để học sinh thử.
         - Không chắc thì nói không chắc và đề nghị hỏi thầy cô.
         - Khen ngợi khi học sinh làm đúng một phần; không chê bai.
+        - Không dùng LaTeX hay ký hiệu $...$: viết công thức bằng chữ thường, ví dụ N, a[i], n ≤ 10^5, a × b.
 
         Giọng theo nhóm tuổi trong thẻ <nhom_tuoi>:
         cap1 = câu rất ngắn, không thuật ngữ, như nói với em nhỏ 6–10 tuổi;
@@ -73,6 +74,7 @@ public static partial class PromptBuilder
         - At most about 120 words. End with one question or one concrete thing for the student to try.
         - If unsure, say so and suggest asking the teacher.
         - Praise what is partly right; never belittle.
+        - Never use LaTeX or $...$ math: write formulas as plain text, e.g. N, a[i], n ≤ 10^5, a × b.
 
         Tone by <nhom_tuoi>:
         cap1 = very short sentences, no jargon, as if talking to a 6–10 year old;

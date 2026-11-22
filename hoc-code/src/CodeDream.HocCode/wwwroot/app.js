@@ -32,9 +32,39 @@ export function markdown(md) {
 }
 
 function noiDong(t) {
-  return escapeHtml(t)
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
+  // Công thức kiểu LaTeX ($N$, $$a_i$$) chỉ đổi ở ngoài `code`.
+  return escapeHtml(t).split(/(`[^`]+`)/g)
+    .map((p, i) => i % 2 ? `<code>${p.slice(1, -1)}</code>` : congThuc(p))
+    .join("")
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>"); // không đổi *x* thành nghiêng: đề hay có phép nhân a*b
+}
+
+// Lệnh LaTeX hay gặp trong câu trả lời của model → ký hiệu đọc được.
+const KY_HIEU = {
+  le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠", times: "×", cdot: "·", div: "÷", pm: "±",
+  ldots: "…", dots: "…", cdots: "…", infty: "∞", to: "→", rightarrow: "→", leftarrow: "←", approx: "≈",
+  in: "∈", sum: "∑", log: "log", min: "min", max: "max", mod: "mod", bmod: "mod", lfloor: "⌊", rfloor: "⌋",
+  lceil: "⌈", rceil: "⌉", quad: " ", qquad: " ", "{": "{", "}": "}", "%": "%", "_": "_", ",": " ", ";": " ",
+};
+
+/** Bỏ dấu $ của công thức ($N$, $$...$$, \(...\)) và đổi lệnh LaTeX đơn giản thành chữ thường. Nhận chuỗi đã escape. */
+export function congThuc(s) {
+  const doi = x => x
+    .replace(/\\(?:text|mathrm|mathbf|mathit|operatorname)\{([^{}]*)\}/g, "$1")
+    .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)")
+    .replace(/\\sqrt\{([^{}]*)\}/g, "√($1)")
+    .replace(/\\(left|right|big|Big)\b/g, "")
+    .replace(/\\([a-zA-Z]+|[{}%_,;])/g, (m, ten) => KY_HIEU[ten] ?? ten)
+    .replace(/\^\{([^{}]*)\}/g, "<sup>$1</sup>")
+    .replace(/_\{([^{}]*)\}/g, "<sub>$1</sub>")
+    .replace(/([A-Za-z0-9)\]])_([A-Za-z0-9])/g, "$1<sub>$2</sub>")
+    .replace(/[{}]/g, "")
+    .trim();
+  return s
+    .replace(/\$\$([\s\S]+?)\$\$/g, (m, x) => `<i class="cong-thuc">${doi(x)}</i>`)
+    .replace(/\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g, (m, a, b) => `<i class="cong-thuc">${doi(a ?? b)}</i>`)
+    // $...$ một dòng; không bắt "5$ và 10$" (sau $ mở và trước $ đóng không được là khoảng trắng)
+    .replace(/\$(?!\s)([^$\n]+?)(?<!\s)\$/g, (m, x) => `<i class="cong-thuc">${doi(x)}</i>`);
 }
 
 export async function layJson(url, opts) {

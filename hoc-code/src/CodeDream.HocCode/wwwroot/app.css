@@ -521,3 +521,15 @@ body.co-thanh-ben .thanh-tren { flex-wrap: nowrap; }
   .san-choi { display: flex; flex-direction: column; height: auto; }
   .san-choi-giua { grid-template-rows: 380px auto; }
 }
+
+/* Công thức trong câu trả lời của Robo / đề bài ($N$ → N nghiêng). */
+.cong-thuc { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; white-space: nowrap; }
+.cong-thuc sub, .cong-thuc sup { font-size: .75em; }
+
+/* Đánh dấu bài (★) và bản code đã lưu. */
+.nut-sao { background: none; border: 0; cursor: pointer; font-size: .8em; color: var(--chu-phu, #888); margin-left: 8px; vertical-align: middle; padding: 0 4px; line-height: 1; }
+.nut-sao:hover { color: #f5b301; }
+.nut-sao.bat { color: #f5b301; }
+.sao-danh-dau { color: #f5b301; margin-right: 6px; }
+#ds-ban-luu .ma-dong { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+#ds-ban-luu .phai-o { text-align: right; white-space: nowrap; }

@@ -57,10 +57,11 @@
     $("nut-thanh-ben").onclick = () => document.body.classList.toggle(hep() ? "mo-thanh-ben" : "thu-thanh-ben");
     $("man-che").onclick = () => document.body.classList.remove("mo-thanh-ben");
 
-    let ds, dsChuong, tienDo, dsGame;
+    let ds, dsChuong, tienDo, dsGame, danhDau;
     try {
-      [ds, dsChuong, tienDo, dsGame] = await Promise.all([layJson("/api/bai-hoc"), layJson("/api/chuong"), layJson("/api/tien-do").catch(() => ({})),
-        window.THUONG_HIEU?.coPhieuLuu ? layJson("/api/phieu-luu/man").catch(() => []) : []]);
+      [ds, dsChuong, tienDo, dsGame, danhDau] = await Promise.all([layJson("/api/bai-hoc"), layJson("/api/chuong"), layJson("/api/tien-do").catch(() => ({})),
+        window.THUONG_HIEU?.coPhieuLuu ? layJson("/api/phieu-luu/man").catch(() => []) : [],
+        layJson("/api/danh-dau").then(x => new Set(x)).catch(() => new Set())]);
     } catch (e) {
       // vd. 503 khi máy chủ quản lý đang bận: báo rõ và dừng, không vẽ trang trống như "chưa có bài".
       $("ds-bai").innerHTML = `<div class="khung" style="padding:28px 24px; text-align:center"><p style="margin:0">${escapeHtml(e.message)}</p></div>`;
@@ -90,9 +91,9 @@
     };
     const sao = n => n ? `<span class="sao" title="Độ khó ${n}/5">${"★".repeat(n)}<span class="sao-mo">${"★".repeat(Math.max(0, 5 - n))}</span></span>` : "";
     const dong = b => `
-      <tr class="dong-bai" data-tt="${tt(b.id)}" data-tim="${escapeHtml(`${b.tieuDe} ${b.maGoc ?? ""}`.toLowerCase())}" onclick="location.href=this.querySelector('a').href">
+      <tr class="dong-bai" data-tt="${tt(b.id)}" ${danhDau.has(b.id) ? "data-sao" : ""} data-tim="${escapeHtml(`${b.tieuDe} ${b.maGoc ?? ""}`.toLowerCase())}" onclick="location.href=this.querySelector('a').href">
         <td class="cot-tt">${oTT(b)}</td>
-        <td><a href="bai.html?id=${encodeURIComponent(b.id)}">${(b.soHienThi || b.thuTu) ? (b.soHienThi || b.thuTu) + ". " : ""}${escapeHtml(b.tieuDe)}</a>
+        <td>${danhDau.has(b.id) ? `<span class="sao-danh-dau" title="Bài em đã đánh dấu">★</span>` : ""}<a href="bai.html?id=${encodeURIComponent(b.id)}">${(b.soHienThi || b.thuTu) ? (b.soHienThi || b.thuTu) + ". " : ""}${escapeHtml(b.tieuDe)}</a>
           ${b.maGoc ? `<span class="ma-bai">${escapeHtml(b.maGoc)}</span>` : ""}</td>
         <td class="cot-kho">${sao(b.doKho)}</td>
       </tr>`;
@@ -125,7 +126,7 @@
     const nhomDs = [];
     dsChuong.forEach(c => { const n = nhomCua(c.ten), cuoi = nhomDs[nhomDs.length - 1]; cuoi && cuoi[0] === n ? cuoi[1].push(c) : nhomDs.push([n, [c]]); });
     $("ds-bai").innerHTML =
-      `<div class="loc-tt" id="loc-tt">${[["tat-ca", "Tất cả", tong], ["chua", "Chưa làm", chua], ["sai", "Làm sai", sai], ["dung", "Hoàn thành", xong]]
+      `<div class="loc-tt" id="loc-tt">${[["tat-ca", "Tất cả", tong], ["chua", "Chưa làm", chua], ["sai", "Làm sai", sai], ["dung", "Hoàn thành", xong], ...(danhDau.size ? [["sao", "★ Đánh dấu", ds.filter(b => danhDau.has(b.id)).length]] : [])]
         .map(([k, ten, n], i) => `<button class="nut ${i === 0 ? "chon" : ""}" data-loc="${k}">${ten} <span>${n}</span></button>`).join("")}</div>` +
       (le.length ? `<details class="khung chuong" open><summary class="dau-khung">${icon("folder")}<b>Bài làm quen</b>${tienDoChuong(le)}</summary>${bang(le)}</details>` : "") +
       nhomDs.map(([nhom, cs]) => {
@@ -170,7 +171,8 @@
       const q = $("tim").value.trim().toLowerCase(), dangLoc = locTT !== "tat-ca" || q;
       // Số trên nút lọc chỉ đếm bài code: lọc theo trạng thái thì ẩn dòng game; "Tất cả" và tìm theo tên vẫn thấy.
       document.querySelectorAll(".dong-bai").forEach(r =>
-        r.hidden = (locTT !== "tat-ca" && (r.classList.contains("dong-game") || r.dataset.tt !== locTT)) || (q && !r.dataset.tim.includes(q)));
+        r.hidden = (locTT === "sao" ? !("sao" in r.dataset)
+          : locTT !== "tat-ca" && (r.classList.contains("dong-game") || r.dataset.tt !== locTT)) || (q && !r.dataset.tim.includes(q)));
       let con = 0;
       document.querySelectorAll("details.chuong").forEach((d, i) => {
         const n = [...d.querySelectorAll(".dong-bai")].filter(r => !r.hidden).length; con += n;
