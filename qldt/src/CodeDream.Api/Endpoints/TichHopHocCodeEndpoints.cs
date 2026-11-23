@@ -3,6 +3,7 @@ using System.Text;
 using CodeDream.Api.Data;
 using CodeDream.Api.Infrastructure;
 using CodeDream.Api.Services;
+using CodeDream.Shared.Dtos;
 using CodeDream.Shared.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -88,6 +89,27 @@ public static class TichHopHocCodeEndpoints
                 .Where(l => l.TrangThai != LopStatus.HoanThanh)
                 .Where(l => laAdmin || l.GiaoVienId == userId || l.TroGiangId == userId || l.QuanLyId == userId)
                 .Select(l => l.Id).ToListAsync();
+            // Lớp có buổi người này dạy thay / là người dạy của buổi, từ hôm qua tới hết ngày mai (lớp học online cho vào bằng quyền người dạy).
+            // day_thay_buoi: đúng những buổi đó (hoc-online chỉ cho điều khiển lớp trong các buổi này).
+            var buoiDayThay = new Dictionary<Guid, List<Guid>>();
+            if (!laAdmin)
+            {
+                var tu = Vn.DauNgay(Vn.Now).AddDays(-1);
+                var den = tu.AddDays(3);
+                var dsBuoi = await db.BuoiHocs.AsNoTracking()
+                    .Where(b => b.TrangThai != BuoiStatus.Huy && b.NgayGio >= tu && b.NgayGio < den)
+                    .Where(b => b.GiaoVienThayId == userId || db.BuoiHocGiaoViens.Any(g => g.BuoiHocId == b.Id && g.NguoiDungId == userId))
+                    .OrderBy(b => b.NgayGio).Select(b => new { b.Id, b.LopHocId }).ToListAsync();
+                foreach (var b in dsBuoi)
+                {
+                    if (!buoiDayThay.TryGetValue(b.LopHocId, out var ds)) buoiDayThay[b.LopHocId] = ds = [];
+                    ds.Add(b.Id);
+                }
+                var lopDayThay = buoiDayThay.Keys.ToList();
+                lopIds.AddRange(await db.LopHocs.AsNoTracking()
+                    .Where(l => lopDayThay.Contains(l.Id) && l.TrangThai != LopStatus.HoanThanh && !lopIds.Contains(l.Id))
+                    .Select(l => l.Id).ToListAsync());
+            }
             var lop = await TomTatLop(db, lopIds);
 
             var ghiDanh = await db.GhiDanhs.AsNoTracking()
@@ -99,7 +121,9 @@ public static class TichHopHocCodeEndpoints
 
             return Api.Ok(lop.Select(l => new
             {
-                l.Id, l.Ten, l.MaLop, l.TrangThai, l.KhoaHoc, l.GiaoVien, l.TroGiang, l.QuanLy,
+                l.Id, l.Ten, l.MaLop, l.TrangThai, l.KhoaHoc, l.GiaoVien, l.TroGiang, l.QuanLy, l.HinhThuc,
+                day_thay = !laAdmin && l.GiaoVien?.Id != userId && l.TroGiang?.Id != userId && l.QuanLy?.Id != userId,
+                day_thay_buoi = buoiDayThay.TryGetValue(l.Id, out var dtb) ? dtb : [],
                 hoc_vien = ghiDanh.Where(g => g.LopHocId == l.Id && hocVien.ContainsKey(g.HocVienId))
                     .Select(g => hocVien[g.HocVienId]).OrderBy(h => h.HoTen).ToList(),
             }));
@@ -128,6 +152,60 @@ public static class TichHopHocCodeEndpoints
             return Api.Ok(new { tai_khoan = await svc.TimTaiKhoanHocSinh(input.HoTen, input.SdtPhuHuynh) });
         });
 
+        // Lớp học online (hoc-online/docs/thiet-ke.md A1): buổi của lớp trong khoảng [tu, den], kể cả buổi hủy (dien_ra = false).
+        th.MapGet("/lop/{id}/buoi", async (HttpContext c, AppDb db) =>
+        {
+            var lopId = c.RouteId();
+            DateTimeOffset Moc(string ten, DateTimeOffset macDinh)
+            {
+                var s = c.Q(ten);
+                if (string.IsNullOrEmpty(s)) return macDinh;
+                return DiemDanhOnline.DocGio(s) ?? throw ApiException.BadRequest($"{ten} phải là mốc giờ ISO 8601 có độ lệch múi giờ");
+            }
+            var bayGio = Vn.Now;
+            var tu = Moc("tu", bayGio.AddDays(-1));
+            var den = Moc("den", bayGio.AddDays(14));
+            if (den < tu || den - tu > TimeSpan.FromDays(62)) throw ApiException.BadRequest("Khoảng thời gian không hợp lệ (tối đa 62 ngày)");
+            var lop = await db.LopHocs.AsNoTracking().FirstOrDefaultAsync(l => l.Id == lopId)
+                ?? throw ApiException.NotFound("Không có lớp này");
+            var buoi = await db.BuoiHocs.AsNoTracking()
+                .Where(b => b.LopHocId == lopId && b.NgayGio >= tu && b.NgayGio <= den)
+                .OrderBy(b => b.NgayGio).ThenBy(b => b.Id).ToListAsync();
+            return Api.Ok(new { lop_id = lopId, bay_gio = bayGio, buoi = await BuoiTichHop(db, lop, buoi) });
+        });
+
+        // Lớp học online (A2): buổi + học viên đang học + điểm danh + đơn báo nghỉ của buổi.
+        th.MapGet("/buoi/{id}/diem-danh", async (HttpContext c, AppDb db, DiemDanhService svc) =>
+        {
+            var buoiId = c.RouteId();
+            var b = await db.BuoiHocs.AsNoTracking().FirstOrDefaultAsync(x => x.Id == buoiId)
+                ?? throw ApiException.NotFound("Không tìm thấy buổi học");
+            var lop = await db.LopHocs.AsNoTracking().FirstOrDefaultAsync(l => l.Id == b.LopHocId)
+                ?? throw ApiException.NotFound("Không tìm thấy buổi học");
+            var hvIds = await db.GhiDanhs.AsNoTracking()
+                .Where(g => g.LopHocId == lop.Id && g.TrangThai == GhiDanhStatus.DangHoc).Select(g => g.HocVienId).ToListAsync();
+            var hocVien = await db.HocViens.AsNoTracking().Where(h => hvIds.Contains(h.Id))
+                .OrderBy(h => h.HoTen).ThenBy(h => h.Id).Select(h => new { h.Id, h.HoTen }).ToListAsync();
+            var don = await db.DonBaoNghis.AsNoTracking().Where(d => d.BuoiHocId == buoiId)
+                .OrderBy(d => d.CreatedAt).Select(d => new { d.HocVienId, d.TrangThai }).ToListAsync();
+            var buoi = (await BuoiTichHop(db, lop, [b]))[0];
+            return Api.Ok(new
+            {
+                buoi = buoi with { LopId = lop.Id },
+                hoc_vien = hocVien,
+                diem_danh = await svc.DanhSachTichHop(buoiId),
+                don_bao_nghi = don,
+            });
+        });
+
+        // Lớp học online (A3) ghi điểm danh: luật ở DiemDanhOnline.QuyetDinh, không đè dòng do người ghi.
+        th.MapPost("/buoi/{id}/diem-danh-online", async (HttpContext c, DiemDanhService svc) =>
+        {
+            var buoiId = c.RouteId();
+            var input = await c.Body<DiemDanhOnlineInput>();
+            return Api.Ok(await svc.DiemDanhOnlineBuoi(buoiId, input));
+        });
+
         // Thông báo trong QLĐT (chuông thông báo) khi có câu hỏi mới cho thầy cô.
         th.MapPost("/thong-bao", async (HttpContext c, ThongBaoService svc) =>
         {
@@ -148,10 +226,41 @@ public static class TichHopHocCodeEndpoints
         var nguoi = await db.NguoiDungs.AsNoTracking().Where(u => nguoiIds.Contains(u.Id)).ToDictionaryAsync(u => u.Id, u => u.HoTen);
         NguoiTomTat? Ten(Guid? id) => id is { } x && nguoi.TryGetValue(x, out var t) ? new NguoiTomTat(x, t) : null;
         return lop.Select(l => new LopTomTat(l.Id, l.Ten, l.MaLop, l.TrangThai, khoa.GetValueOrDefault(l.KhoaHocId),
-            Ten(l.GiaoVienId), Ten(l.TroGiangId), Ten(l.QuanLyId))).ToList();
+            Ten(l.GiaoVienId), Ten(l.TroGiangId), Ten(l.QuanLyId), l.HinhThuc)).ToList();
+    }
+
+    /// <summary>Buổi học cho lớp học online (BuoiTichHop, hoc-online/docs/thiet-ke.md A1); mốc giờ +07:00.</summary>
+    static async Task<List<BuoiTichHopDto>> BuoiTichHop(AppDb db, LopHoc lop, List<BuoiHoc> buoi)
+    {
+        var ids = buoi.Select(b => b.Id).ToList();
+        var gv = await db.BuoiHocGiaoViens.AsNoTracking().Where(g => ids.Contains(g.BuoiHocId)).ToListAsync();
+        var nguoiDay = buoi.ToDictionary(b => b.Id, b => b.NguoiDay(lop, gv.Where(g => g.BuoiHocId == b.Id)));
+        var nguoiIds = nguoiDay.Values.SelectMany(x => x).Concat(buoi.Select(b => b.GiaoVienThayId).OfType<Guid>()).Distinct().ToList();
+        var ten = await db.NguoiDungs.IgnoreQueryFilters().AsNoTracking().Where(u => nguoiIds.Contains(u.Id))
+            .ToDictionaryAsync(u => u.Id, u => u.HoTen);
+        NguoiTomTat Nguoi(Guid id) => new(id, ten.GetValueOrDefault(id) ?? "");
+        return buoi.Select(b =>
+        {
+            var tinhTrang = TinhTrangBuoi.Hieu(b);
+            var batDau = b.NgayGio.ToOffset(Vn.Offset);
+            var thoiLuong = b.ThoiLuong ?? 90;
+            return new BuoiTichHopDto(b.Id, batDau, thoiLuong, batDau.AddMinutes(thoiLuong), b.TrangThai, tinhTrang,
+                b.TrangThai != BuoiStatus.Huy && !TinhTrangBuoi.LaNghi(tinhTrang),
+                string.IsNullOrWhiteSpace(b.LinkHoc) ? null : b.LinkHoc,
+                b.GiaoVienThayId is { } t ? Nguoi(t) : null,
+                nguoiDay[b.Id].Select(Nguoi).ToList());
+        }).ToList();
+    }
+
+    sealed record BuoiTichHopDto(Guid Id, DateTimeOffset NgayGio, int ThoiLuong, DateTimeOffset KetThuc, string TrangThai,
+        string TinhTrang, bool DienRa, string? LinkHoc, NguoiTomTat? GiaoVienThay, List<NguoiTomTat> NguoiDay)
+    {
+        /// <summary>Chỉ có ở A2 (bỏ qua khi null).</summary>
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        public Guid? LopId { get; init; }
     }
 
     sealed record NguoiTomTat(Guid Id, string HoTen);
     sealed record LopTomTat(Guid Id, string Ten, string? MaLop, string TrangThai, string? KhoaHoc,
-        NguoiTomTat? GiaoVien, NguoiTomTat? TroGiang, NguoiTomTat? QuanLy);
+        NguoiTomTat? GiaoVien, NguoiTomTat? TroGiang, NguoiTomTat? QuanLy, string HinhThuc);
 }

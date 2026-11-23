@@ -39,6 +39,15 @@ public static class LopHocEndpoints
             return Api.Created(lop);
         }).Can(Modules.LopLich, Actions.Create);
 
+        // Admin: thay link học của mọi lớp online bằng link web học online (sao lưu link cũ trước). Không tự chạy lúc khởi động.
+        lh.MapPost("/gan-link-hoc-online", async (LopHocService svc) =>
+        {
+            var kq = await svc.GanLinkHocOnline();
+            return Api.OkMsg(kq.SoLopOnline == 0 ? "Chưa có lớp online nào"
+                : kq.SoLopDoi == 0 ? $"Cả {kq.SoLopOnline} lớp online đã có link học online, không có gì phải đổi"
+                : $"Đã gán link học online cho {kq.SoLopDoi}/{kq.SoLopOnline} lớp online ({kq.SoBuoiDoi} buổi chưa dạy đổi theo). Link cũ sao lưu ở du-lieu/sao-luu/{kq.FileSaoLuu}", kq);
+        }).RequireRole(Roles.Admin);
+
         // GV chỉ xem lớp mình dạy; người dạy thay vài buổi vẫn mở được lớp (chỉ thấy buổi của mình).
         lh.MapGet("/{id}", async (HttpContext c, LopHocService svc, AppDb db) =>
         {

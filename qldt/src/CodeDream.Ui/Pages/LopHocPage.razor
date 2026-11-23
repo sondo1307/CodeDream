@@ -1,4 +1,5 @@
 @page "/lop-hoc"
+@inject IJSRuntime JS
 
 <div>
     <PageHeader Title="Lớp học" Subtitle="Nhấp vào một khóa để xem các lớp.">
@@ -8,8 +9,20 @@
                 <Button OnClick="() => _mo = true"><Icon Name="plus" /> @(_tab == "thu" ? "Mở lớp học thử" : "Mở lớp")</Button>
                 <Button Variant="secondary" OnClick="() => _moNhap = true"><Icon Name="nhap_bang" /> Import Excel</Button>
             }
+            @if (Auth.CoVaiTro(Roles.Admin))
+            {
+                <Button Variant="secondary" Disabled="_dangGanLink" OnClick="GanLinkHocOnline">@(_dangGanLink ? "Đang gán link..." : "Gán link học online")</Button>
+            }
         </Actions>
     </PageHeader>
+
+    @if (_thongBao != "")
+    {
+        <div class="alert alert-info alert-dismissible mb-3">
+            @_thongBao
+            <button type="button" class="btn-close" aria-label="Đóng" @onclick='() => _thongBao = ""'></button>
+        </div>
+    }
 
     <BoLoc T="LopHoc" Items="DsTab" Cots="Cots" Values="_loc" OnChange="() => { }">
         <Truoc>
@@ -247,6 +260,32 @@
         {
             _loading = false;
         }
+    }
+
+    private string _thongBao = "";
+    private bool _dangGanLink;
+
+    /// <summary>Admin: thay link học của mọi lớp online bằng link lớp trên web học online (API sao lưu link cũ trước).</summary>
+    private async Task GanLinkHocOnline()
+    {
+        if (!await JS.InvokeAsync<bool>("confirm",
+                "Gán link học online cho tất cả lớp online?\n\nLink học hiện tại của các lớp online (và của các buổi chưa dạy đang dùng đúng link đó) " +
+                "sẽ được THAY bằng link lớp trên web học online của trung tâm. Link cũ được sao lưu ra file trên máy chủ để khôi phục khi cần. " +
+                "Lớp offline không bị đổi."))
+            return;
+        _thongBao = "";
+        _dangGanLink = true;
+        try
+        {
+            var r = await Api.Post<KetQuaGanLinkHocOnline>("/lop-hoc/gan-link-hoc-online");
+            _thongBao = r.Message ?? "Đã gán link học online.";
+            if (r.Data is { SoLopDoi: > 0 }) await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _thongBao = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally { _dangGanLink = false; }
     }
 
     // Lọc chạy trên toàn bộ lớp nên tải hết các trang của API (tối đa 200 dòng/trang).

@@ -120,7 +120,8 @@
             <div class="col-12 col-sm-6">
                 @if (_hinhThuc == "online")
                 {
-                    <Input Label="Link học" @bind-Value="_linkHoc" Placeholder="https://meet.google.com/..." />
+                    <Input Label="Link học" @bind-Value="_linkHoc" Placeholder="Để trống = link lớp học online" />
+                    <div class="form-hint">Để trống để hệ thống tự tạo link lớp học online riêng cho lớp (khi máy chủ đã bật web học online). Muốn dùng Meet/Zoom thì dán link vào đây.</div>
                 }
                 else
                 {

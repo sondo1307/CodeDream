@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CodeDream.Api.Services;
 
-public partial class LopHocService(AppDb db)
+public partial class LopHocService(AppDb db, AppConfig cfg)
 {
     private const string KhongThay = "Không tìm thấy lớp học";
     private const string LoiDanhSach = "Không lấy được danh sách";
@@ -35,9 +35,72 @@ public partial class LopHocService(AppDb db)
         if (!string.IsNullOrEmpty(input.GvRaDeId)) lop.GvRaDeId = await db.NguoiHopLe(input.GvRaDeId, "gv_ra_de_id");
         // Kiểm tra khóa tồn tại.
         if (!await db.KhoaHocs.AnyAsync(k => k.Id == lop.KhoaHocId)) throw ApiException.BadRequest("khóa học không tồn tại");
+        DienLinkHocOnline(lop);
         db.LopHocs.Add(lop);
         await db.Luu(ApiException.BadRequest);
         return await LayTheoId(lop.Id);
+    }
+
+    /// <summary>Lớp online chưa có link học thì điền link lớp trên web học online (khi đã cấu hình HOC_ONLINE_URL).</summary>
+    private void DienLinkHocOnline(LopHoc lop)
+    {
+        if (lop.HinhThuc == HinhThuc.Online && string.IsNullOrWhiteSpace(lop.LinkHoc) && cfg.LinkHocOnline(lop.Id) is { } link)
+            lop.LinkHoc = link;
+    }
+
+    /// <summary>
+    /// Thay link học của mọi lớp online bằng link web học online. Trước khi đổi, sao lưu link cũ của lớp và của các buổi
+    /// chưa dạy đang dùng đúng link cũ đó ra du-lieu/sao-luu/link-hoc-{thời điểm}.json. Lớp đã đúng link thì bỏ qua,
+    /// nên chạy lại không đổi gì và không sinh file.
+    /// </summary>
+    public async Task<KetQuaGanLinkHocOnline> GanLinkHocOnline()
+    {
+        if (cfg.HocOnlineUrl == "")
+            throw ApiException.BadRequest("Chưa cấu hình HOC_ONLINE_URL cho API (địa chỉ công khai của web lớp học online) nên chưa gán được link");
+
+        var lops = await db.LopHocs.Where(l => l.HinhThuc == HinhThuc.Online).OrderBy(l => l.Ten).ToListAsync();
+        var canDoi = lops.Where(l => l.LinkHoc != cfg.LinkHocOnline(l.Id)).ToList();
+        var kq = new KetQuaGanLinkHocOnline { SoLopOnline = lops.Count };
+        if (canDoi.Count == 0) return kq;
+
+        // Buổi chưa dạy (theo kế hoạch, từ hôm nay) ghi riêng đúng link cũ của lớp thì đổi theo; buổi để trống dùng link lớp.
+        var ids = canDoi.Select(l => l.Id).ToList();
+        var homNay = Vn.DauNgay(Vn.Now);
+        var buois = await db.BuoiHocs
+            .Where(b => ids.Contains(b.LopHocId) && b.TrangThai == BuoiStatus.TheoKeHoach && b.NgayGio >= homNay
+                        && b.LinkHoc != null && b.LinkHoc != "")
+            .ToListAsync();
+
+        var saoLuu = new List<object>();
+        foreach (var lop in canDoi)
+        {
+            var linkCu = lop.LinkHoc ?? "";
+            var buoiDoi = linkCu == "" ? [] : buois.Where(b => b.LopHocId == lop.Id && b.LinkHoc == linkCu).OrderBy(b => b.NgayGio).ToList();
+            saoLuu.Add(new
+            {
+                lop.Id, lop.Ten, LinkCu = linkCu, LinkMoi = cfg.LinkHocOnline(lop.Id),
+                Buoi = buoiDoi.Select(b => new { b.Id, b.NgayGio, LinkCu = b.LinkHoc }).ToList(),
+            });
+            foreach (var b in buoiDoi) b.LinkHoc = cfg.LinkHocOnline(lop.Id);
+            lop.LinkHoc = cfg.LinkHocOnline(lop.Id);
+            lop.UpdatedAt = Vn.Now;
+            kq.SoLopDoi++;
+            kq.SoBuoiDoi += buoiDoi.Count;
+        }
+
+        var thuMuc = Path.GetFullPath(Path.Combine("du-lieu", "sao-luu"));
+        Directory.CreateDirectory(thuMuc);
+        var ten = $"link-hoc-{Vn.Now:yyyyMMdd-HHmmss}.json";
+        for (var i = 2; File.Exists(Path.Combine(thuMuc, ten)); i++) ten = $"link-hoc-{Vn.Now:yyyyMMdd-HHmmss}-{i}.json";
+        var noiDung = System.Text.Json.JsonSerializer.Serialize(
+            new { ThoiDiem = Vn.Now, HocOnlineUrl = cfg.HocOnlineUrl, Lop = saoLuu },
+            new System.Text.Json.JsonSerializerOptions(CodeDream.Shared.Json.Options) { WriteIndented = true });
+        await File.WriteAllTextAsync(Path.Combine(thuMuc, ten), noiDung);
+        kq.FileSaoLuu = ten;
+
+        // Một lần SaveChanges = một giao dịch; đi qua change tracker nên từng lớp/buổi đổi đều có trong nhật ký thao tác.
+        await db.Luu(ApiException.BadRequest);
+        return kq;
     }
 
     private async Task<Guid> CoSoHopLe(string s)
@@ -142,6 +205,7 @@ public partial class LopHocService(AppDb db)
         if (input.NgayKetThuc is not null) lop.NgayKetThuc = input.NgayKetThuc;
         if (input.TrangThai is not null) lop.TrangThai = input.TrangThai;
         if (input.Lich is not null) lop.Lich = input.Lich;
+        DienLinkHocOnline(lop);
         lop.UpdatedAt = Vn.Now;
         await db.Luu(ApiException.BadRequest);
         return await LayTheoId(id);

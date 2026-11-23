@@ -78,7 +78,7 @@ public static class SeedDemo
         {
             _db = db;
             var tb = new ThongBaoService(db);
-            _lopSvc = new LopHocService(db);
+            _lopSvc = new LopHocService(db, new AppConfig()); // không tự điền link học online cho dữ liệu mẫu
             _ghiSvc = new GhiDanhService(db);
             _ddSvc = new DiemDanhService(db, tb);
             _tcSvc = new TaiChinhService(db, tb);

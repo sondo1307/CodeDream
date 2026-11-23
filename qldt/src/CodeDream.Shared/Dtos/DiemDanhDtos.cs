@@ -33,3 +33,20 @@ public class ThongKeChuyenCan
     [JsonPropertyName("ty_le_chuyen_can")]
     public double TyLe { get; set; }
 }
+
+/// <summary>Một dòng điểm danh do lớp học online gửi (API tích hợp, hoc-online/docs/thiet-ke.md A3).</summary>
+public class DiemDanhOnlineItem
+{
+    public string? HocVienId { get; set; }
+    /// <summary>co_mat | tre | co_phep | bo_co_phep.</summary>
+    public string? TrangThai { get; set; }
+    /// <summary>ISO 8601 có độ lệch; đọc dạng chuỗi để bắt buộc có độ lệch.</summary>
+    public string? GioVao { get; set; }
+}
+
+/// <summary>Yêu cầu ghi điểm danh online; <see cref="KetThuc"/> = chốt buổi (ghi vắng cho em chưa có dòng).</summary>
+public class DiemDanhOnlineInput
+{
+    public List<DiemDanhOnlineItem>? Items { get; set; }
+    public bool KetThuc { get; set; }
+}

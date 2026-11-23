@@ -11,6 +11,31 @@ public static class DiemDanhStatus
     public const string CoPhep = "co_phep"; // vắng có phép (báo nghỉ)
 }
 
+/// <summary>
+/// Ghi chú chuẩn của dòng điểm danh do lớp học online (hoc-online) ghi qua API tích hợp.
+/// Ghi chú khớp đúng mẫu của trạng thái là dấu nhận biết dòng "của lớp online"; người sửa trạng thái/ghi chú thì dòng thành "do người ghi".
+/// </summary>
+public static class GhiChuLopOnline
+{
+    public const string CoMat = "Có mặt (lớp online)";
+    public const string Vang = "Không vào lớp (lớp online)";
+    public const string CoPhep = "Có phép (lớp online)";
+
+    public static string Muon(int phut) => $"Muộn {phut} phút (lớp online)";
+
+    private static readonly System.Text.RegularExpressions.Regex MauMuon = new(@"^Muộn [0-9]+ phút \(lớp online\)$");
+
+    /// <summary>Dòng (trạng thái, ghi chú) có phải do lớp online ghi.</summary>
+    public static bool La(string? trangThai, string? ghiChu) => trangThai switch
+    {
+        DiemDanhStatus.CoMat => ghiChu == CoMat,
+        DiemDanhStatus.Tre => ghiChu is not null && MauMuon.IsMatch(ghiChu),
+        DiemDanhStatus.Vang => ghiChu == Vang,
+        DiemDanhStatus.CoPhep => ghiChu == CoPhep,
+        _ => false,
+    };
+}
+
 /// <summary>Điểm danh một học viên trong một buổi (SRS mục 6).</summary>
 public class DiemDanh : Base
 {

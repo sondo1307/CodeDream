@@ -163,6 +163,16 @@ public class KetQuaSinhLich
     public List<BuoiHoc>? Buois { get; set; }
 }
 
+/// <summary>Kết quả thao tác "Gán link học online cho các lớp online" (admin).</summary>
+public class KetQuaGanLinkHocOnline
+{
+    public int SoLopOnline { get; set; }
+    public int SoLopDoi { get; set; }
+    public int SoBuoiDoi { get; set; }
+    /// <summary>Tên file sao lưu link cũ trong du-lieu/sao-luu của API; null = không có gì phải đổi.</summary>
+    public string? FileSaoLuu { get; set; }
+}
+
 public class XungDotLich
 {
     public DateTimeOffset NgayGio { get; set; }

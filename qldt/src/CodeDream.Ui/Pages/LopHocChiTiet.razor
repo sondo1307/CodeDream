@@ -36,6 +36,7 @@ else
                             {
                                 @(" · ")
                                 <a href="@lop.LinkHoc" target="_blank" rel="noreferrer">Link học ↗</a>
+                                <button type="button" class="btn btn-link btn-sm p-0 ms-1 align-baseline" title="@lop.LinkHoc" @onclick="() => ChepLink(lop.LinkHoc)">Chép link</button>
                             }
                         }
                         else
@@ -227,7 +228,7 @@ else
         }
         @if (_diemDanhBuoi is not null)
         {
-            <LopDiemDanhModal Buoi="_diemDanhBuoi" GhiDanhs="_ghiDanhs" OnClose="() => _diemDanhBuoi = null" OnDone="SauDiemDanh" />
+            <LopDiemDanhModal Buoi="_diemDanhBuoi" GhiDanhs="_ghiDanhs" Online="@(_lop?.HinhThuc == HinhThuc.Online)" OnClose="() => _diemDanhBuoi = null" OnDone="SauDiemDanh" />
         }
         @if (_danhGiaBuoi is not null)
         {
@@ -451,6 +452,19 @@ else
             _thongBao = e is ApiError ? e.Message : "Lỗi kết nối";
         }
         finally { _dangChuyen = false; }
+    }
+
+    private async Task ChepLink(string? link)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", link);
+            _thongBao = "Đã chép link học: " + link;
+        }
+        catch (JSException)
+        {
+            _thongBao = "Không chép được, hãy chép tay: " + link;
+        }
     }
 
     private async Task DaDongLop(string tb)

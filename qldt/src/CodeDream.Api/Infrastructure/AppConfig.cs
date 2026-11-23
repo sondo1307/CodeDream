@@ -26,6 +26,15 @@ public class AppConfig
     /// <summary>Dung lượng tối đa mỗi file tải lên (LUU_TRU_TOI_DA_MB, mặc định 1024 MB = 1 GB).</summary>
     public long LuuTruToiDaByte { get; private init; } = 1024L * 1024 * 1024;
 
+    /// <summary>
+    /// Địa chỉ web lớp học online (HOC_ONLINE_URL, vd https://hoc-online.hoccode.uk), không có dấu / cuối.
+    /// Trống = tắt tự tạo link lớp online.
+    /// </summary>
+    public string HocOnlineUrl { get; init; } = "";
+
+    /// <summary>Link cố định của lớp trên web học online; null khi chưa cấu hình HOC_ONLINE_URL.</summary>
+    public string? LinkHocOnline(Guid lopId) => HocOnlineUrl == "" ? null : $"{HocOnlineUrl}/lop/{lopId}";
+
     public bool IsProduction => AppEnv == "production";
 
     /// <summary>Đọc file .env (nếu có) rồi trả về cấu hình. Production dùng biến môi trường thật.</summary>
@@ -47,6 +56,7 @@ public class AppConfig
             CorsOrigins = Env("CORS_ORIGINS", "*"),
             PublicApiUrl = Env("PUBLIC_API_URL", "").TrimEnd('/'),
             LuuTruDir = Path.GetFullPath(Env("LUU_TRU_DIR", Path.Combine("du-lieu", "luu-tru"))),
+            HocOnlineUrl = Env("HOC_ONLINE_URL", "").Trim().TrimEnd('/'),
             LuuTruToiDaByte = (long.TryParse(Environment.GetEnvironmentVariable("LUU_TRU_TOI_DA_MB"), out var mb) && mb > 0 ? mb : 1024) * 1024 * 1024,
         };
         // File .env chép thẳng từ .env.example còn ô mẫu dạng <...>: chuỗi đó công khai trên git, không dùng làm khoá.

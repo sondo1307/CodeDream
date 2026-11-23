@@ -74,6 +74,7 @@ public static class TenThaoTac
         ["POST /api/v1/lop-hoc/{id}/mo-lai"] = "Mở lại lớp",
         ["POST /api/v1/lop-hoc/{id}/chuyen-chinh-thuc"] = "Chuyển lớp thử sang chính thức",
         ["POST /api/v1/lop-hoc/{id}/sinh-lich"] = "Sinh lịch buổi học",
+        ["POST /api/v1/lop-hoc/gan-link-hoc-online"] = "Gán link học online cho các lớp online",
         ["PUT /api/v1/buoi-hoc/{id}"] = "Sửa buổi học",
         ["POST /api/v1/buoi-hoc/{id}/diem-danh"] = "Điểm danh",
         ["PUT /api/v1/buoi-hoc/{id}/danh-gia"] = "Đánh giá buổi học",
@@ -97,6 +98,7 @@ public static class TenThaoTac
         ["POST /api/v1/thanh-toan/hoan"] = "Hoàn học phí",
         ["POST /api/v1/cong-no/nhac-phi"] = "Nhắc phí",
         ["POST /api/v1/tich-hop/hoc-code/thong-bao"] = "Web học code gửi thông báo",
+        ["POST /api/v1/tich-hop/hoc-code/buoi/{id}/diem-danh-online"] = "Lớp học online ghi điểm danh",
         ["POST /api/v1/tich-hop/tuyen-sinh/lead"] = "Web tuyển sinh tạo lead",
         ["PUT /api/v1/tich-hop/tuyen-sinh/lead/{id}"] = "Web tuyển sinh cập nhật lead",
         ["PUT /api/v1/zalo/cau-hinh"] = "Cấu hình Zalo OA",
@@ -122,6 +124,7 @@ public static class TenThaoTac
     /// <summary>Nguồn cho các thao tác hệ thống khác gọi vào (không có người đăng nhập).</summary>
     private static string? Nguon(string path) =>
         path.StartsWith("/api/v1/tich-hop/tuyen-sinh") ? "Web tuyển sinh (tích hợp)"
+        : path.StartsWith("/api/v1/tich-hop/hoc-code/buoi/") ? "Lớp học online (tích hợp)"
         : path.StartsWith("/api/v1/tich-hop/hoc-code") ? "Web học code (tích hợp)"
         : path.StartsWith("/api/v1/zalo/webhook") ? "Zalo OA (webhook)"
         : null;

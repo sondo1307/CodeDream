@@ -73,6 +73,39 @@ API tự áp dụng migration khi khởi động. CSDL do backend Go cũ tạo �
 
 CRM, lead, báo cáo tuyển sinh và lương sale đang tắt bằng cờ `TinhNang.Sale` (`src/CodeDream.Shared/TinhNang.cs`). Dữ liệu vẫn giữ nguyên; đổi cờ thành `true` để bật lại.
 
+## Link lớp học online (hoc-online)
+
+Đặt `HOC_ONLINE_URL` trong `.env` của API (địa chỉ https công khai của web `hoc-online`; trống = tắt). Khi đã đặt:
+
+- Mở lớp **Online** hoặc sửa lớp sang Online mà để trống Link học → tự điền `{HOC_ONLINE_URL}/lop/{id lớp}`.
+- Admin bấm **"Gán link học online"** ở trang Lớp học (`POST /api/v1/lop-hoc/gan-link-hoc-online`): mọi lớp Online có link khác
+  link chuẩn được thay link mới, kèm các buổi chưa dạy ghi riêng đúng link cũ của lớp. Trước khi đổi, link cũ được sao lưu ra
+  `du-lieu/sao-luu/link-hoc-{yyyyMMdd-HHmmss}.json` (dưới thư mục chạy API). Chạy lại không đổi gì và không sinh file mới.
+  Không chạy khi `HOC_ONLINE_URL` còn là `localhost`.
+- Khôi phục từ file sao lưu (mỗi phần tử `lop[]` có `id`, `link_cu`, `buoi[]` có `id`, `link_cu`), ví dụ sinh lệnh SQL:
+
+  ```bash
+  jq -r 'def q: "\u0027" + gsub("\u0027"; "\u0027\u0027") + "\u0027";
+    .lop[] | "UPDATE lop_hoc SET link_hoc = \(.link_cu|q) WHERE id = \(.id|q);",
+    (.buoi[] | "UPDATE buoi_hoc SET link_hoc = \(.link_cu|q) WHERE id = \(.id|q);")' \
+    du-lieu/sao-luu/link-hoc-....json > khoi-phuc.sql
+  # xem lại khoi-phuc.sql rồi chạy trong psql của đúng CSDL (codedream_qldt / deepcode_qldt)
+  ```
+
+### Lịch và điểm danh từ lớp học online
+
+Hợp đồng đầy đủ: `hoc-online/docs/thiet-ke.md` mục 13. Cùng khoá `TICH_HOP_HOC_CODE_KEY` (header `X-Tich-Hop-Key`), không đổi lược đồ:
+
+- `GET /api/v1/tich-hop/hoc-code/lop/{id}/buoi?tu=&den=`: buổi của lớp (kể cả buổi hủy, `dien_ra = false`), giờ `+07:00`.
+- `GET /api/v1/tich-hop/hoc-code/buoi/{id}/diem-danh`: buổi, học viên đang học, điểm danh, đơn báo nghỉ.
+- `POST /api/v1/tich-hop/hoc-code/buoi/{id}/diem-danh-online {items, ket_thuc}`: lớp online ghi có mặt / muộn / có phép khi học sinh
+  vào lớp; `ket_thuc = true` thì em chưa có dòng thành vắng (có phép nếu đơn báo nghỉ đã duyệt), buổi thành đã dạy, báo phụ huynh một lần.
+  Dòng lớp online ghi có ghi chú chuẩn (`Có mặt (lớp online)`, `Muộn N phút (lớp online)`, `Không vào lớp (lớp online)`,
+  `Có phép (lớp online)`); người sửa trạng thái hoặc ghi chú trong QLĐT thì lớp online không bao giờ ghi đè dòng đó nữa.
+  Luật từng dòng: `Services/DiemDanhOnline.cs` (hàm thuần). Nhật ký ghi nguồn "Lớp học online (tích hợp)".
+- `/nguoi-day/{id}/lop` thêm lớp có buổi người đó dạy thay / là người dạy (hôm qua → ngày mai), cờ `day_thay`.
+- Hộp điểm danh hiện dấu `🖥 …` cho dòng do lớp online ghi; bấm "Lưu" mà không đổi trạng thái thì giữ nguyên ghi chú và giờ vào.
+
 ## API
 
 Prefix `/api/v1`, yêu cầu `Authorization: Bearer <token>` trừ `/health` và `/auth/login`; khai báo route & quyền ở `src/CodeDream.Api/Endpoints`. Response chuẩn: `{ success, message, data, phan_trang }`.

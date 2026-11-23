@@ -14,7 +14,14 @@
                 @foreach (var g in HocSinhs)
                 {
                     <div @key="g.Id" class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2">
-                        <span class="fw-medium">@g.HocVien?.HoTen</span>
+                        <div>
+                            <span class="fw-medium">@g.HocVien?.HoTen</span>
+                            @if (_daCo.TryGetValue(g.HocVienId, out var dd) && dd.TrangThai == TrangThaiCua(g)
+                                 && GhiChuLopOnline.La(dd.TrangThai, dd.GhiChu))
+                            {
+                                <div class="small text-secondary">@NhanOnline(dd)</div>
+                            }
+                        </div>
                         <div class="btn-list">
                             @foreach (var t in Trang)
                             {
@@ -27,6 +34,11 @@
                     </div>
                 }
             </div>
+            @if (Online)
+            {
+                <p class="small text-secondary mb-1">Lớp học online tự điểm danh khi học viên vào lớp (muộn ghi số phút; hết buổi chưa vào là vắng).
+                    Chỉ chọn cho học viên cần sửa, ví dụ nghỉ có phép; học viên chưa chọn sẽ không bị ghi.</p>
+            }
             <p class="small text-secondary mb-0">Học viên vắng sẽ tự động gửi thông báo cho phụ huynh.</p>
         }
         @if (_loi != "")
@@ -39,19 +51,26 @@
 @code {
     [Parameter, EditorRequired] public BuoiHoc Buoi { get; set; } = default!;
     [Parameter, EditorRequired] public List<GhiDanh> GhiDanhs { get; set; } = [];
+    /// <summary>Lớp học online: không tự điền "có mặt" cho học viên chưa có điểm danh (để lớp online tự ghi giờ vào / muộn / vắng).</summary>
+    [Parameter] public bool Online { get; set; }
     [Parameter] public EventCallback OnClose { get; set; }
     [Parameter] public EventCallback OnDone { get; set; }
 
     private static readonly string[] Trang = ["co_mat", "tre", "vang", "co_phep"];
 
     private Dictionary<Guid, string> _trangThai = [];
+    // Dòng điểm danh đang có (để hiện dấu "… (lớp online)" do lớp học online ghi; đổi trạng thái thì dấu đó bị bỏ khi lưu).
+    private Dictionary<Guid, DiemDanh> _daCo = [];
     private string _loi = "";
     private bool _luu;
 
     private List<GhiDanh> HocSinhs => GhiDanhs.Where(g => g.TrangThai is "dang_hoc" or "bao_luu").ToList();
 
+    private static string NhanOnline(DiemDanh d) =>
+        "🖥 " + d.GhiChu + (d.GioVao is { } gv ? " · vào " + Format.Gio(gv.ToOffset(TimeSpan.FromHours(7))) : "");
+
     private string TrangThaiCua(GhiDanh g) =>
-        _trangThai.TryGetValue(g.HocVienId, out var t) && !string.IsNullOrEmpty(t) ? t : "co_mat";
+        _trangThai.TryGetValue(g.HocVienId, out var t) && !string.IsNullOrEmpty(t) ? t : Online ? "" : "co_mat";
 
     protected override async Task OnInitializedAsync()
     {
@@ -60,6 +79,7 @@
         var m = new Dictionary<Guid, string>();
         foreach (var d in ds) m[d.HocVienId] = d.TrangThai;
         _trangThai = m;
+        _daCo = ds.GroupBy(d => d.HocVienId).ToDictionary(x => x.Key, x => x.Last());
     }
 
     private async Task Submit()
@@ -68,7 +88,14 @@
         _luu = true;
         try
         {
-            var items = HocSinhs.Select(g => new { hoc_vien_id = g.HocVienId, trang_thai = TrangThaiCua(g) }).ToList();
+            // Lớp online: học viên chưa có dòng và chưa chọn thì không gửi (không thành "có mặt" do người ghi).
+            var items = HocSinhs.Where(g => TrangThaiCua(g) != "")
+                .Select(g => new { hoc_vien_id = g.HocVienId, trang_thai = TrangThaiCua(g) }).ToList();
+            if (items.Count == 0)
+            {
+                _loi = "Chưa chọn trạng thái cho học viên nào.";
+                return;
+            }
             await Api.Post($"/buoi-hoc/{Buoi.Id}/diem-danh", new { items });
             await OnClose.InvokeAsync();
             await OnDone.InvokeAsync();
