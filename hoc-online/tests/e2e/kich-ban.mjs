@@ -1,0 +1,1580 @@
+// Các kịch bản thử hoc-online bằng Chrome thật (mỗi người một browser context riêng).
+// Chạy qua chay.mjs (tự bật QLĐT giả + máy chủ), hoặc: HOC_ONLINE_URL=http://localhost:3391 node chay.mjs
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const LOP = '40000000-0000-0000-0000-000000000001';
+const MAT_KHAU = 'matkhau1';
+// POST /api gọi thẳng (không qua api() của trang) phải có header này, như api() trong chung.js (chống CSRF).
+const CHONG_CSRF = { 'X-Requested-With': 'hoc-online' };
+const HS = {
+  hs1: { ten: 'Trần Bé An', danhTinh: 'hv-30000000000000000000000000000001' },
+  hs2: { ten: 'Lê Minh Bình', danhTinh: 'hv-30000000000000000000000000000002' },
+  hs3: { ten: 'Phạm Thu Chi', danhTinh: 'hv-30000000000000000000000000000003' },
+};
+const GUONG = 'matrix(-1, 0, 0, 1, 0, 0)';
+const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+
+const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
+function chac(dk, loi) { if (!dk) throw new Error(loi); }
+
+export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hienTrinhDuyet = false, chi = null, khoiDongLai = null }) {
+  const log = (...a) => console.log('  ·', ...a);
+  fs.mkdirSync(thuMucKetQua, { recursive: true });
+  const browser = await chromium.launch({
+    executablePath: CHROME,
+    headless: !hienTrinhDuyet,
+    args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream',
+      '--auto-select-desktop-capture-source=Entire screen', '--autoplay-policy=no-user-gesture-required'],
+  });
+
+  // ---------- Lỗi trang / console ----------
+  const loiTrang = [];                       // { trang, noiDung }
+  let choPhep = [/\/api\/toi\b.*\b401\b|\b401\b.*\/api\/toi\b/];   // lỗi được phép (thêm tạm trong từng kịch bản)
+  const trangs = [];
+  let traLoiPrompt = null;   // chữ trả lời hộp prompt() (bảng trắng: công cụ Chữ)
+
+  async function moTrang(ten) {
+    const ctx = await browser.newContext({ permissions: ['camera', 'microphone'], viewport: { width: 1400, height: 900 }, baseURL: base });
+    await ctx.addInitScript(() => {
+      window.__dem = { gdm: 0, gum: 0 };
+      const md = navigator.mediaDevices;
+      if (!md) return;
+      const g = md.getDisplayMedia?.bind(md), u = md.getUserMedia.bind(md);
+      if (g) md.getDisplayMedia = (...a) => { window.__dem.gdm++; return g(...a); };
+      md.getUserMedia = (...a) => { window.__dem.gum++; return u(...a); };
+    });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => loiTrang.push({ trang: ten, noiDung: 'pageerror: ' + e.message }));
+    page.on('console', (m) => {
+      if (m.type() !== 'error') return;
+      const noiDung = `${m.text()} @ ${m.location()?.url || ''}`;
+      if (choPhep.some((re) => re.test(noiDung))) return;
+      loiTrang.push({ trang: ten, noiDung });
+    });
+    page.on('dialog', (d) => (d.type() === 'prompt' ? d.accept(traLoiPrompt ?? '') : d.accept()).catch(() => {}));
+    const t = { ten, ctx, page };
+    trangs.push(t);
+    return t;
+  }
+
+  async function dangNhap(page, taiKhoan, { ghiNho = true, matKhau = MAT_KHAU } = {}) {
+    await page.waitForSelector('#f-dn');
+    await page.fill('#tai-khoan', taiKhoan);
+    await page.fill('#mat-khau', matKhau);
+    await page.setChecked('#f-dn [name=ghiNho]', ghiNho);
+    await page.click('#nut-dn');
+  }
+  const cookieDn = async (ctx) => (await ctx.cookies()).find((c) => c.name.startsWith('hoc-online-'));
+
+  // Thẻ học sinh trên trang giáo viên.
+  const the = (page, ten) => page.locator('.the-hv', { has: page.locator('header b', { hasText: new RegExp(`^${ten}$`) }) });
+  const nutThe = (page, ten, chu) => the(page, ten).locator('button', { hasText: chu });
+
+  async function vaoLopHocSinh(page) {
+    await page.waitForSelector('#nut-cam:not([disabled])');
+    await page.click('#nut-cam');
+    await page.waitForSelector('#nut-cam.xong');
+    await page.click('#nut-man');
+    await page.waitForSelector('#nut-man.xong', { timeout: 10000 });
+    await page.click('#nut-vao');
+    await page.waitForSelector('#lop:not([hidden])', { timeout: 20000 });
+    await page.waitForFunction(() => room?.state === 'connected'
+      && !!room.localParticipant.getTrackPublication('screen_share')?.track
+      && !!room.localParticipant.getTrackPublication('camera')?.track, null, { timeout: 20000 });
+  }
+
+  // Byte màn hình học sinh đã gửi (cộng mọi outbound-rtp của sender màn hình).
+  const byteMan = (page) => page.evaluate(async () => {
+    const t = room?.localParticipant.getTrackPublication('screen_share')?.track;
+    if (!t?.sender) return 0;
+    let b = 0;
+    (await t.sender.getStats()).forEach((r) => { if (r.type === 'outbound-rtp') b += r.bytesSent || 0; });
+    return b;
+  });
+  async function tocDoMan(page, giay = 3) {
+    const a = await byteMan(page); await ngu(giay * 1000); const b = await byteMan(page);
+    return (b - a) / giay / 1024;   // KB/s
+  }
+
+  // Thẻ học sinh trên trang giáo viên có đủ Cam + Màn hình (đang phát, không tắt tiếng). Hỏng thì in trạng thái track hai bên.
+  async function theDuCamMan(k, ms = 15000) {
+    try {
+      for (const nguon of ['Cam', 'Màn hình'])
+        await the(gv.page, HS[k].ten).locator('.huy-hieu .ok', { hasText: new RegExp(`^${nguon}$`) }).waitFor({ timeout: ms });
+    } catch (e) {
+      const ben = await gv.page.evaluate((d) => [...phongs.values()].map((ph) => {
+        const p = ph.room.remoteParticipants.get(d);
+        return p ? `${ph.key}(${p.sid}): ` + [...p.trackPublications.values()].map((x) => x.source + (x.isMuted ? '(tắt)' : '')).join(',') : null;
+      }).filter(Boolean).join(' | ') || 'không có mặt', HS[k].danhTinh);
+      const hsTrang = { hs1, hs2, hs3 }[k]?.page;
+      const minh = hsTrang ? await hsTrang.evaluate(async () => {
+        const ds = [];
+        for (const x of room?.localParticipant.trackPublications.values() || []) {
+          const se = x.track?.sender;
+          let by = 0;
+          if (se) (await se.getStats()).forEach((v) => { if (v.type === 'outbound-rtp') by += v.bytesSent || 0; });
+          ds.push(`${x.source}${x.isMuted ? '(tắt)' : ''}[sid=${x.trackSid} act=${se ? se.getParameters().encodings.map((e) => e.active).join('/') : '-'} byte=${by} ${x.track?.mediaStreamTrack.readyState}]`);
+        }
+        return `${room?.name} ${room?.state} sid=${room?.localParticipant.sid} nhom=${phien?.nhomSo} ` + ds.join(',');
+      }).catch((e) => '? ' + e.message) : '?';
+      throw new Error(`thẻ ${k} thiếu Cam/Màn hình: giáo viên thấy [${ben}], học sinh phát [${minh}]`);
+    }
+  }
+
+  const transform = (page, sel) => page.$eval(sel, (e) => getComputedStyle(e).transform);
+
+  // ---------- Chạy từng kịch bản ----------
+  const ketQua = [];
+  async function kichBan(so, ten, fn) {
+    if (chi && !chi.includes(String(so))) return;
+    const dau = loiTrang.length;
+    console.log(`\n[${so}] ${ten}`);
+    const t0 = Date.now();
+    try {
+      await fn();
+      ketQua.push({ so, ten, ok: true, giay: (Date.now() - t0) / 1000 });
+      console.log(`  ✔ ĐẠT (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+    } catch (e) {
+      ketQua.push({ so, ten, ok: false, loi: e.message.split('\n')[0], giay: (Date.now() - t0) / 1000 });
+      console.log(`  ✘ HỎNG: ${e.message.split('\n').slice(0, 3).join(' | ')}`);
+      for (const t of trangs) await t.page.screenshot({ path: path.join(thuMucKetQua, `${so}-${t.ten}.png`) }).catch(() => {});
+    }
+    for (const l of loiTrang.slice(dau)) console.log(`  ! [${l.trang}] ${l.noiDung}`);
+  }
+
+  const urlLop = `/lop/${LOP}`;
+  let hs1, hs2, hs3, gv;
+  const idManHs = {};   // id MediaStreamTrack màn hình lúc vào lớp
+
+  // 1. Đăng nhập
+  await kichBan(1, 'Đăng nhập, ghi nhớ, vai trò khác, quay lại lớp sau khi đăng nhập', async () => {
+    choPhep.push(/dang-nhap.*\b(401|403)\b|\b(401|403)\b.*dang-nhap/);
+    const thu = await moTrang('thu-dn');
+    // Sai mật khẩu
+    await thu.page.goto('/dang-nhap.html');
+    await dangNhap(thu.page, 'hs1', { matKhau: 'sai-mat-khau' });
+    await thu.page.waitForFunction(() => /Sai tài khoản hoặc mật khẩu/.test(document.querySelector('#loi').textContent));
+    chac(!(await cookieDn(thu.ctx)), 'sai mật khẩu mà vẫn có cookie');
+    log('sai mật khẩu → báo lỗi, không có cookie');
+    // Không ghi nhớ → cookie phiên
+    await dangNhap(thu.page, 'hs1', { ghiNho: false });
+    await thu.page.waitForURL((u) => u.pathname === '/');
+    let c = await cookieDn(thu.ctx);
+    chac(c && c.expires === -1, `không ghi nhớ mà cookie có hạn: ${c?.expires}`);
+    chac(c.httpOnly && c.sameSite === 'Lax', `cookie thiếu HttpOnly/SameSite=Lax: ${JSON.stringify(c)}`);
+    log('không ghi nhớ → cookie phiên, HttpOnly, SameSite=Lax');
+    // Đợi trang "Lớp của tôi" gọi xong /api/lop + /lich rồi mới xoá cookie (không thì /lich đang chạy nhận 401).
+    await thu.page.waitForLoadState('networkidle').catch(() => {});
+    await thu.ctx.clearCookies();
+    // Phụ huynh → 403
+    await thu.page.goto('/dang-nhap.html');
+    await dangNhap(thu.page, 'ph1');
+    await thu.page.waitForFunction(() => /không dùng cho lớp học online/.test(document.querySelector('#loi').textContent));
+    chac(!(await cookieDn(thu.ctx)), 'phụ huynh vẫn có cookie');
+    const r403 = await thu.ctx.request.post('/api/dang-nhap', { data: { taiKhoan: 'ph1', matKhau: MAT_KHAU, ghiNho: true }, headers: CHONG_CSRF });
+    chac(r403.status() === 403, `phụ huynh: mong 403, nhận ${r403.status()}`);
+    log('phụ huynh → 403 "Tài khoản này không dùng cho lớp học online"');
+    // API chưa đăng nhập → 401 JSON
+    const r401 = await thu.ctx.request.post(`/api/lop/${LOP}/vao`);
+    chac(r401.status() === 401, `API chưa đăng nhập: mong 401, nhận ${r401.status()}`);
+    await thu.ctx.close();
+    trangs.splice(trangs.indexOf(thu), 1);
+
+    // hs1: mở link lớp khi chưa đăng nhập → trang đăng nhập → đăng nhập (ghi nhớ) → về đúng lớp
+    hs1 = await moTrang('hs1');
+    await hs1.page.goto(urlLop);
+    await hs1.page.waitForURL(/\/dang-nhap\.html\?tiep=/);
+    chac(decodeURIComponent(new URL(hs1.page.url()).search).includes(urlLop), 'tiep= không chứa link lớp: ' + hs1.page.url());
+    await dangNhap(hs1.page, 'hs1', { ghiNho: true });
+    await hs1.page.waitForURL((u) => u.pathname === '/hoc-vien.html' && u.searchParams.get('lop') === LOP);
+    c = await cookieDn(hs1.ctx);
+    const ngay = (c.expires - Date.now() / 1000) / 86400;
+    chac(ngay > 29 && ngay < 31, `ghi nhớ: cookie phải hạn ~30 ngày, đang ${ngay.toFixed(2)} ngày`);
+    log(`ghi nhớ → cookie bền ${ngay.toFixed(1)} ngày; /lop/{id} → đăng nhập → ${new URL(hs1.page.url()).pathname}`);
+    choPhep.pop();
+  });
+
+  // 2. Tên lấy từ QLĐT
+  await kichBan(2, 'Tên học sinh lấy từ QLĐT, không sửa được', async () => {
+    const p = hs1.page;
+    await p.waitForFunction((t) => document.querySelector('#ban-la')?.textContent === 'Bạn: ' + t, HS.hs1.ten);
+    const oNhap = await p.$$eval('input, textarea, [contenteditable]', (ds) => ds.filter((e) => e.id !== 'o-nhap').map((e) => e.id || e.name || e.tagName));
+    chac(oNhap.length === 0, 'trang học sinh có ô nhập: ' + oNhap.join(','));
+    const toi = await (await hs1.ctx.request.get('/api/toi')).json();
+    chac(toi.hoTen === HS.hs1.ten, 'api/toi hoTen = ' + toi.hoTen);
+    log(`phòng chờ: "Bạn: ${HS.hs1.ten}" (hồ sơ học viên, không phải tên tài khoản), không có ô nhập tên`);
+  });
+
+  // 3. Phòng chờ
+  await kichBan(3, 'Phòng chờ: phải bật cam + toàn màn hình mới vào được', async () => {
+    const p = hs1.page;
+    await p.waitForSelector('#nut-cam:not([disabled])');
+    chac(await p.isDisabled('#nut-vao'), 'chưa bật gì mà Vào lớp đã bấm được');
+    await p.click('#nut-cam');
+    await p.waitForSelector('#nut-cam.xong');
+    chac(await p.isDisabled('#nut-vao'), 'mới bật cam mà Vào lớp đã bấm được');
+    await p.click('#nut-man');
+    await p.waitForSelector('#nut-man.xong', { timeout: 10000 });
+    const mat = await p.evaluate(() => manTrack.mediaStreamTrack.getSettings().displaySurface);
+    chac(mat === 'monitor', 'displaySurface = ' + mat);
+    chac(!(await p.isDisabled('#nut-vao')), 'đã bật cả hai mà Vào lớp vẫn khoá');
+    // 14 (một phần): xem trước ở phòng chờ như gương
+    chac((await transform(p, '#xem-cam')) === GUONG, 'ô xem trước cam ở phòng chờ không lật gương: ' + await transform(p, '#xem-cam'));
+    chac((await transform(p, '#xem-man')) === 'none', 'ô xem trước màn hình bị lật');
+    await p.click('#nut-vao');
+    await p.waitForSelector('#lop:not([hidden])', { timeout: 20000 });
+    await p.waitForFunction(() => room?.state === 'connected' && !!room.localParticipant.getTrackPublication('screen_share')?.track);
+    idManHs.hs1 = await p.evaluate(() => manTrack.mediaStreamTrack.id);
+    log('khoá Vào lớp cho tới khi có cam + toàn màn hình (displaySurface=monitor); đã vào phòng', await p.evaluate(() => room.name));
+  });
+
+  // 4. Giáo viên vào, danh sách học sinh
+  await kichBan(4, 'Giáo viên vào lớp; thẻ đủ 3 học sinh, "Chưa vào lớp"; thẻ cập nhật khi vào', async () => {
+    gv = await moTrang('gv1');
+    await gv.page.goto(urlLop);
+    await gv.page.waitForURL(/dang-nhap/);
+    await dangNhap(gv.page, 'gv1');
+    await gv.page.waitForURL((u) => u.pathname === '/giao-vien.html');
+    await gv.page.waitForSelector('#lop:not([hidden])', { timeout: 20000 });
+    await gv.page.waitForFunction(() => document.querySelectorAll('.the-hv').length === 3);
+    await gv.page.waitForFunction(() => document.querySelectorAll('.the-hv.vang').length === 2);
+    for (const k of ['hs2', 'hs3']) chac((await the(gv.page, HS[k].ten).textContent()).includes('Chưa vào lớp'), `${k} không hiện "Chưa vào lớp"`);
+    await the(gv.page, HS.hs1.ten).locator('.huy-hieu .ok', { hasText: 'Màn hình' }).waitFor();
+    chac((await gv.page.textContent('#dem')).startsWith('1/3'), 'đếm: ' + await gv.page.textContent('#dem'));
+    log('3 thẻ; hs2, hs3 "Chưa vào lớp"; hs1 có Cam + Màn hình;', await gv.page.textContent('#dem'));
+
+    hs2 = await moTrang('hs2');
+    await hs2.page.goto(urlLop);
+    await dangNhap(hs2.page, 'hs2');
+    await hs2.page.waitForURL((u) => u.pathname === '/hoc-vien.html');
+    await vaoLopHocSinh(hs2.page);
+    idManHs.hs2 = await hs2.page.evaluate(() => manTrack.mediaStreamTrack.id);
+    await the(gv.page, HS.hs2.ten).locator('.huy-hieu .ok', { hasText: 'Màn hình' }).waitFor({ timeout: 15000 });
+    await the(gv.page, HS.hs2.ten).locator('.huy-hieu .ok', { hasText: 'Cam' }).waitFor();
+    chac(!(await the(gv.page, HS.hs2.ten).textContent()).includes('Chưa vào lớp'), 'thẻ hs2 vẫn "Chưa vào lớp"');
+    hs3 = await moTrang('hs3');
+    await hs3.page.goto(urlLop);
+    await dangNhap(hs3.page, 'hs3');
+    await hs3.page.waitForURL((u) => u.pathname === '/hoc-vien.html');
+    await vaoLopHocSinh(hs3.page);
+    idManHs.hs3 = await hs3.page.evaluate(() => manTrack.mediaStreamTrack.id);
+    await the(gv.page, HS.hs3.ten).locator('.huy-hieu .ok', { hasText: 'Màn hình' }).waitFor({ timeout: 15000 });
+    await gv.page.waitForFunction(() => document.querySelector('#dem').textContent.startsWith('3/3'));
+    log('hs2, hs3 vào → thẻ chuyển sang có mặt;', await gv.page.textContent('#dem'));
+  });
+
+  // 2 (tiếp): giáo viên thấy đúng tên; học sinh không tự đổi tên được
+  await kichBan('2b', 'Giáo viên thấy đúng tên QLĐT; học sinh tự đổi tên LiveKit bị chặn', async () => {
+    chac((await the(gv.page, HS.hs1.ten).count()) === 1, 'không có thẻ tên ' + HS.hs1.ten);
+    const tenLk = await gv.page.evaluate((d) => viTri(d)?.p.name, HS.hs1.danhTinh);
+    chac(tenLk === HS.hs1.ten, 'tên LiveKit giáo viên thấy: ' + tenLk);
+    choPhep.push(/permission|denied|not allowed|UpdateParticipant|metadata|timeout/i);
+    const kq = await hs1.page.evaluate(async () => {
+      try { await Promise.race([room.localParticipant.setName('Tên giả'), new Promise((_, l) => setTimeout(() => l(new Error('timeout')), 6000))]); return 'ok'; }
+      catch (e) { return 'loi: ' + e.message; }
+    });
+    await ngu(1500);
+    choPhep.pop();
+    const sau = await gv.page.evaluate((d) => viTri(d)?.p.name, HS.hs1.danhTinh);
+    chac(sau === HS.hs1.ten, `học sinh tự đổi được tên thành "${sau}"`);
+    log(`setName("Tên giả") → ${kq}; giáo viên vẫn thấy "${sau}"`);
+  });
+
+  // 5. Kiểm tra đột xuất
+  await kichBan(5, 'Kiểm tra cả lớp (ảnh), xem trực tiếp màn hình, dynacast dừng gửi khi đóng', async () => {
+    const p = gv.page;
+    // LiveKit chỉ báo "không ai nhận" sau ~10 giây kể từ lúc phát, nên đợi tối đa 20 giây.
+    let truoc = Infinity;
+    for (const het = Date.now() + 20000; Date.now() < het;) { truoc = await tocDoMan(hs1.page, 2); if (truoc < 2) break; }
+    log(`hs1 gửi màn hình khi không ai xem: ${truoc.toFixed(2)} KB/s`);
+    chac(truoc < 2, `không ai xem mà học sinh vẫn gửi màn hình ${truoc.toFixed(1)} KB/s`);
+    await p.click('#chup-ca-lop');
+    await p.waitForFunction(() => {
+      const anh = [...document.querySelectorAll('.the-hv .anh-chup img')];
+      return anh.length >= 6 && anh.every((i) => i.complete && i.naturalWidth > 0);
+    }, null, { timeout: 20000 });
+    const anh = await p.$$eval('.the-hv .anh-chup img', (ds) => ds.map((i) => `${i.alt}:${i.naturalWidth}x${i.naturalHeight}`));
+    log('ảnh chụp:', anh.join(', '));
+    await nutThe(p, HS.hs1.ten, '🖥 Xem').click();
+    await p.waitForFunction(() => { const v = document.querySelector('#noi-xem video'); return v && v.videoWidth > 0; }, null, { timeout: 20000 });
+    const kt = await p.$eval('#noi-xem video', (v) => `${v.videoWidth}x${v.videoHeight}`);
+    const dangXem = await tocDoMan(hs1.page);
+    log(`xem trực tiếp màn hình hs1: ${kt}; hs1 gửi ${dangXem.toFixed(1)} KB/s`);
+    chac(dangXem > 5, 'đang xem mà học sinh gần như không gửi màn hình');
+    await p.click('#dong-xem');
+    let sau = Infinity;
+    const het = Date.now() + 15000;
+    while (Date.now() < het) { sau = await tocDoMan(hs1.page, 2); if (sau < 2) break; }
+    log(`sau khi đóng xem: ${sau.toFixed(2)} KB/s`);
+    chac(sau < 2, `đóng xem 15 giây mà học sinh vẫn gửi màn hình ${sau.toFixed(1)} KB/s`);
+    for (const k of ['hs1', 'hs2', 'hs3']) await theDuCamMan(k);
+  });
+
+  // 14. Gương
+  await kichBan(14, 'Cam của mình như gương; giáo viên thấy cam học sinh đúng chiều', async () => {
+    chac((await transform(hs1.page, '#cam-minh')) === GUONG, 'ô "Bạn" của học sinh không lật: ' + await transform(hs1.page, '#cam-minh'));
+    chac((await transform(gv.page, '#cam-minh')) === GUONG, 'ô "Bạn" của giáo viên không lật');
+    await gv.page.waitForFunction(() => !!minh.cam, null, { timeout: 10000 });
+    await nutThe(gv.page, HS.hs1.ten, '📷 Cam').click();
+    await gv.page.waitForFunction(() => { const v = document.querySelector('#noi-xem video'); return v && v.videoWidth > 0; }, null, { timeout: 20000 });
+    chac((await transform(gv.page, '#noi-xem video')) === 'none', 'giáo viên thấy cam học sinh bị lật');
+    await gv.page.click('#dong-xem');
+    // Hiện cam cả lớp: video trong thẻ không lật
+    await gv.page.check('#hien-cam');
+    await gv.page.waitForFunction(() => { const v = document.querySelector('.the-hv video'); return v && v.videoWidth > 0; }, null, { timeout: 20000 });
+    chac((await gv.page.$eval('.the-hv video', (v) => getComputedStyle(v).transform)) === 'none', 'cam học sinh trong thẻ bị lật');
+    await gv.page.uncheck('#hien-cam');
+    // Học sinh thấy cam giáo viên đúng chiều
+    await hs1.page.waitForFunction(() => document.querySelector('#cam-gv')?.videoWidth > 0, null, { timeout: 15000 });
+    chac((await transform(hs1.page, '#cam-gv')) === 'none', 'học sinh thấy cam giáo viên bị lật');
+    log('phòng chờ + "Bạn" (hs, gv) lật gương; xem cam / thẻ / cam giáo viên không lật');
+  });
+
+  // 6. Riêng tư
+  await kichBan(6, 'Học sinh không xem được màn hình / cam của bạn ở lớp chính', async () => {
+    choPhep.push(/permission|not allowed|subscri/i);
+    const kq = await hs2.page.evaluate(async (d) => {
+      const p = room.remoteParticipants.get(d);
+      const ra = {};
+      for (const nguon of ['screen_share', 'camera']) {
+        const pub = p.getTrackPublication(nguon);
+        if (!pub) { ra[nguon] = 'không có'; continue; }
+        pub.setSubscribed(true);
+        await new Promise((r) => setTimeout(r, 3000));
+        ra[nguon] = { quyen: pub.permissionStatus, coTrack: !!pub.track, daNhan: pub.isSubscribed };
+        pub.setSubscribed(false);
+      }
+      const mic = [...room.remoteParticipants.values()].map((x) => x.identity);
+      return { ra, nguoi: mic };
+    }, HS.hs1.danhTinh);
+    choPhep.pop();
+    log(JSON.stringify(kq.ra));
+    for (const nguon of ['screen_share', 'camera']) {
+      const x = kq.ra[nguon];
+      chac(typeof x === 'object', `hs1 không phát ${nguon}`);
+      chac(x.quyen === 'not_allowed' && !x.coTrack, `hs2 nhận được ${nguon} của hs1: ${JSON.stringify(x)}`);
+    }
+  });
+
+  // 7. Mic
+  await kichBan(7, 'Mic: bật, giáo viên tắt, mời nói, khoá mic', async () => {
+    const p = gv.page, h = hs1.page;
+    await h.click('#nut-mic');
+    await the(p, HS.hs1.ten).getByText('🎤 Đang mở mic').waitFor({ timeout: 10000 });
+    log('hs1 bật mic → thẻ "Đang mở mic"');
+    await nutThe(p, HS.hs1.ten, '🔇 Tắt mic').click();
+    await h.waitForFunction(() => room.localParticipant.getTrackPublication('microphone')?.isMuted === true, null, { timeout: 10000 });
+    await h.waitForFunction(() => document.querySelector('#nut-mic').textContent.includes('Bật mic'));
+    await the(p, HS.hs1.ten).getByText('Mic tắt').waitFor();
+    log('giáo viên Tắt mic → mic hs1 bị tắt, nút về "Bật mic"');
+    await nutThe(p, HS.hs1.ten, '🎤 Mời nói').click();
+    await h.waitForSelector('#hop-moi-mic:not([hidden])', { timeout: 10000 });
+    await h.click('#nhan-mic');
+    await the(p, HS.hs1.ten).getByText('🎤 Đang mở mic').waitFor({ timeout: 10000 });
+    log('Mời nói → hs1 thấy hộp mời, nhận → mic mở');
+    await p.check('#khoa-mic');
+    await h.waitForFunction(() => { const n = document.querySelector('#nut-mic'); return n.disabled && n.textContent.includes('khoá'); }, null, { timeout: 10000 });
+    await h.waitForFunction(() => !room.localParticipant.isMicrophoneEnabled, null, { timeout: 10000 });
+    await the(p, HS.hs1.ten).getByText('Mic tắt').waitFor({ timeout: 10000 });
+    chac(await nutThe(p, HS.hs1.ten, '🎤 Mời nói').isDisabled(), 'khoá mic mà nút Mời nói vẫn bấm được');
+    log('Khoá mic → nút mic hs1 bị khoá, mic tắt');
+    await p.uncheck('#khoa-mic');
+    await h.waitForFunction(() => !document.querySelector('#nut-mic').disabled, null, { timeout: 10000 });
+    log('mở khoá → nút mic bấm lại được');
+    for (const k of ['hs1', 'hs2', 'hs3']) await theDuCamMan(k);
+  });
+
+  // 8. Chuyển tab + giơ tay
+  await kichBan(8, 'Chuyển tab, giơ tay hiện trên thẻ + nhật ký; Hạ tay', async () => {
+    const p = gv.page, h = hs1.page;
+    const nk = () => p.textContent('#nhat-ky');
+    await h.evaluate(() => api(apiLop('/trang-thai'), { method: 'POST', body: { tab: 'an' } }));
+    await the(p, HS.hs1.ten).getByText(/Ở tab khác/).waitFor({ timeout: 10000 });
+    chac(/canh/.test(await the(p, HS.hs1.ten).getAttribute('class')), 'thẻ không đổi màu cảnh báo');
+    await p.waitForFunction((t) => document.querySelector('#nhat-ky').textContent.includes(t + ' chuyển sang tab'), HS.hs1.ten);
+    await h.evaluate(() => api(apiLop('/trang-thai'), { method: 'POST', body: { tab: 'hien' } }));
+    await p.waitForFunction((t) => document.querySelector('#nhat-ky').textContent.includes(t + ' quay lại lớp'), HS.hs1.ten, { timeout: 10000 });
+    chac(!(await the(p, HS.hs1.ten).textContent()).includes('Ở tab khác'), 'quay lại mà thẻ vẫn "Ở tab khác"');
+    log('tab ẩn/hiện → thẻ + nhật ký');
+    await h.click('#nut-tay');
+    await the(p, HS.hs1.ten).locator('.tay').waitFor({ timeout: 10000 });
+    chac((await nk()).includes('✋ ' + HS.hs1.ten + ' giơ tay'), 'nhật ký không có giơ tay');
+    await nutThe(p, HS.hs1.ten, 'Hạ tay').click();
+    await the(p, HS.hs1.ten).locator('.tay').waitFor({ state: 'detached', timeout: 10000 });
+    await h.waitForFunction(() => document.querySelector('#nut-tay').textContent.includes('Giơ tay'), null, { timeout: 10000 });
+    log('giơ tay → ✋ trên thẻ + nhật ký; Hạ tay → hết, nút học sinh về "Giơ tay"');
+  });
+
+  // 9. Chat
+  await kichBan(9, 'Chat: cả lớp / chỉ giáo viên / riêng / tắt; không trùng; XSS', async () => {
+    try { await kiemChat(); } finally {
+      await gv.page.selectOption('#che-do-chat', 'ca-lop').catch(() => {});
+      await gv.page.selectOption('#gui-toi', '').catch(() => {});
+    }
+  });
+  async function kiemChat() {
+    const p = gv.page, a = hs1.page, b = hs2.page;
+    const guiHs = async (page, chu) => { await page.fill('#o-nhap', chu); await page.click('#nut-gui'); await page.waitForFunction(() => document.querySelector('#o-nhap').value === ''); };
+    const coTin = (page, chu, ms = 10000) => page.waitForFunction((c) => [...document.querySelectorAll('#ds-tin li p')].some((e) => e.textContent === c), chu, { timeout: ms });
+    const demTin = (page, chu) => page.$$eval('#ds-tin li p', (ds, c) => ds.filter((e) => e.textContent === c).length, chu);
+    const chonCheDo = async (v) => {
+      await p.selectOption('#che-do-chat', v);
+      await a.waitForFunction((x) => tt.cheDoChat === x, v, { timeout: 10000 });
+      await b.waitForFunction((x) => tt.cheDoChat === x, v, { timeout: 10000 });
+    };
+    // Cả lớp
+    await chonCheDo('ca-lop');
+    chac((await b.getAttribute('#o-nhap', 'placeholder')) === 'Gửi cả lớp', 'placeholder ca-lop');
+    const t1 = 'Chào cả lớp ' + Date.now();
+    await guiHs(a, t1);
+    await coTin(b, t1); await coTin(p, t1);
+    log('ca-lop: tin hs1 tới hs2 + giáo viên');
+    // XSS
+    const xss = `<img src=x onerror="window.__xss=1"><script>window.__xss=2</script> ${Date.now()}`;
+    await guiHs(a, xss);
+    await coTin(b, xss); await coTin(p, xss);
+    for (const pg of [a, b, p]) {
+      chac(!(await pg.evaluate(() => window.__xss)), 'XSS chạy được');
+      chac((await pg.$$('#ds-tin img, #ds-tin script')).length === 0, 'tin nhắn tạo thẻ HTML');
+    }
+    log('XSS hiện thành chữ');
+    // Chỉ giáo viên
+    await chonCheDo('chi-gv');
+    chac((await b.getAttribute('#o-nhap', 'placeholder')) === 'Gửi cho giáo viên', 'placeholder chi-gv: ' + await b.getAttribute('#o-nhap', 'placeholder'));
+    const t2 = 'Hỏi riêng thầy ' + Date.now();
+    await guiHs(a, t2);
+    await coTin(p, t2);
+    await ngu(2500);
+    chac((await demTin(b, t2)) === 0, 'chi-gv: hs2 vẫn thấy tin của hs1');
+    chac(await p.locator('#ds-tin li.rieng', { hasText: t2 }).count() === 1, 'tin chi-gv không đánh dấu riêng ở giáo viên');
+    log('chi-gv: chỉ giáo viên thấy, hs2 không; placeholder "Gửi cho giáo viên"');
+    // Giáo viên trả lời riêng hs1
+    await p.selectOption('#gui-toi', HS.hs1.danhTinh);
+    const t3 = 'Thầy trả lời riêng ' + Date.now();
+    await p.fill('#o-nhap', t3); await p.click('#nut-gui');
+    await coTin(a, t3);
+    await ngu(2500);
+    chac((await demTin(b, t3)) === 0, 'tin riêng giáo viên → hs1 lộ cho hs2');
+    chac(await a.locator('#ds-tin li.rieng', { hasText: t3 }).count() === 1, 'tin riêng không có nhãn ở hs1');
+    await p.selectOption('#gui-toi', '');
+    log('giáo viên nhắn riêng hs1: chỉ hs1 thấy');
+    // Tắt
+    await chonCheDo('tat');
+    chac(await b.isDisabled('#o-nhap') && await a.isDisabled('#nut-gui'), 'tắt chat mà ô nhập vẫn dùng được');
+    chac((await b.getAttribute('#o-nhap', 'placeholder')) === 'Giáo viên đã tắt chat', 'placeholder tat');
+    const r = await hs1.ctx.request.post(`/api/lop/${LOP}/chat`, { data: { noiDung: 'lén gửi' }, headers: CHONG_CSRF });
+    chac(r.status() === 403, 'tắt chat mà máy chủ nhận tin: ' + r.status());
+    const rCsrf = await hs1.ctx.request.post(`/api/lop/${LOP}/trang-thai`, { data: { tab: 'hien' } });
+    chac(rCsrf.status() === 403, 'POST /api thiếu X-Requested-With mà máy chủ vẫn nhận: ' + rCsrf.status());
+    log('tắt: ô nhập khoá, máy chủ trả 403');
+    // Không trùng
+    for (const [ten, pg] of [['hs1', a], ['hs2', b], ['gv', p]])
+      for (const t of [t1, xss]) chac((await demTin(pg, t)) === 1, `${ten}: tin "${t.slice(0, 20)}" hiện ${await demTin(pg, t)} lần`);
+    chac((await demTin(p, t2)) === 1 && (await demTin(a, t3)) === 1, 'tin riêng bị trùng');
+    await chonCheDo('ca-lop');
+    log('không có tin trùng');
+    for (const k of ['hs1', 'hs2', 'hs3']) await theDuCamMan(k);
+  }
+
+  // 10. Chia nhóm
+  await kichBan(10, 'Chia nhóm: chuyển phòng giữ track, xem cam bạn cùng nhóm, giáo viên đổi tab + kiểm tra ở phòng nhóm, kết thúc', async () => {
+    const p = gv.page;
+    const hsAll = { hs1, hs2, hs3 };
+    const gdmTruoc = {};
+    for (const [k, t] of Object.entries(hsAll)) gdmTruoc[k] = await t.page.evaluate(() => window.__dem.gdm);
+    await p.click('#nut-nhom');
+    await p.waitForSelector('#hop-nhom:not([hidden]) #so-nhom');
+    await p.selectOption(`select[aria-label="Nhóm của ${HS.hs1.ten}"]`, '1');
+    await p.selectOption(`select[aria-label="Nhóm của ${HS.hs2.ten}"]`, '1');
+    await p.selectOption(`select[aria-label="Nhóm của ${HS.hs3.ten}"]`, '2');
+    await p.fill('#phut-nhom', '1');
+    await p.locator('#hop-nhom button', { hasText: 'Bắt đầu chia nhóm' }).click();
+    const nhom = { hs1: 1, hs2: 1, hs3: 2 };
+    for (const [k, t] of Object.entries(hsAll)) {
+      await t.page.waitForFunction((so) => phien?.nhomSo === so && room?.state === 'connected' && room.name.endsWith('-n' + so)
+        && room.localParticipant.getTrackPublication('screen_share')?.track && room.localParticipant.getTrackPublication('camera')?.track,
+        nhom[k], { timeout: 20000 });
+      const x = await t.page.evaluate(() => ({
+        gdm: window.__dem.gdm, man: manTrack.mediaStreamTrack.id,
+        pub: room.localParticipant.getTrackPublication('screen_share').track.mediaStreamTrack.id,
+        song: manTrack.mediaStreamTrack.readyState, nhan: document.querySelector('#tt-nhom').textContent,
+      }));
+      chac(x.gdm === gdmTruoc[k], `${k}: chuyển phòng lại gọi getDisplayMedia (${gdmTruoc[k]} → ${x.gdm})`);
+      chac(x.man === idManHs[k] && x.pub === idManHs[k] && x.song === 'live', `${k}: track màn hình đổi / chết ${JSON.stringify(x)}`);
+      chac(/Nhóm \d · còn \d\d:\d\d/.test(x.nhan), `${k}: thanh trên không có nhóm + đếm ngược: "${x.nhan}"`);
+      log(`${k} → ${x.nhan}; cùng track màn hình, không hỏi lại quyền`);
+    }
+    // Cùng nhóm thấy cam nhau (không lật)
+    const camBan = (page, ten) => page.waitForFunction((t) => {
+      const o = [...document.querySelectorAll('#khung-chinh.luoi-nhom .o-xem')].find((x) => x.textContent.includes(t));
+      return o?.querySelector('video')?.videoWidth > 0;
+    }, ten, { timeout: 20000 });
+    for (const [k, ban] of [['hs1', 'hs2'], ['hs2', 'hs1']]) {
+      try { await camBan(hsAll[k].page, HS[ban].ten); }
+      catch (e) { await theDuCamMan(ban, 1000); throw new Error(`${k} không thấy cam ${ban}: ${e.message.split('\n')[0]}`); }
+    }
+    const tf = await hs1.page.evaluate((t) => getComputedStyle([...document.querySelectorAll('#khung-chinh .o-xem')].find((x) => x.textContent.includes(t)).querySelector('video')).transform, HS.hs2.ten);
+    chac(tf === 'none', 'cam bạn cùng nhóm bị lật');
+    await hs3.page.waitForFunction(() => document.querySelector('#khung-chinh').textContent.includes('Chưa có bạn nào khác'), null, { timeout: 10000 });
+    log('nhóm 1: hs1 ↔ hs2 thấy cam nhau; nhóm 2: hs3 một mình');
+    for (const k of ['hs1', 'hs2', 'hs3']) await theDuCamMan(k);
+    // Vẫn không xem được màn hình của bạn cùng nhóm
+    choPhep.push(/permission|not allowed|subscri/i);
+    const man = await hs2.page.evaluate(async (d) => {
+      const pub = room.remoteParticipants.get(d)?.getTrackPublication('screen_share');
+      if (!pub) return 'không có';
+      pub.setSubscribed(true); await new Promise((r) => setTimeout(r, 3000));
+      const kq = { quyen: pub.permissionStatus, coTrack: !!pub.track }; pub.setSubscribed(false); return kq;
+    }, HS.hs1.danhTinh);
+    choPhep.pop();
+    chac(man.quyen === 'not_allowed' && !man.coTrack, 'phòng nhóm: hs2 xem được màn hình hs1 ' + JSON.stringify(man));
+    // Giáo viên: tab phòng, đổi sang Nhóm 1
+    await p.waitForFunction(() => phongs.get('1')?.daNoi && phongs.get('2')?.daNoi, null, { timeout: 20000 });
+    await p.locator('#tab-phong button:not([disabled])', { hasText: /^Nhóm 1/ }).click();
+    await p.waitForFunction(() => phongDung === '1' && !!phongs.get('1').room.localParticipant.getTrackPublication('camera')
+      && !phongs.get('chinh').room.localParticipant.getTrackPublication('camera'), null, { timeout: 15000 });
+    await hs1.page.waitForFunction(() => document.querySelector('#khung-chinh .o-xem.gv video')?.videoWidth > 0, null, { timeout: 20000 });
+    log('giáo viên đứng ở Nhóm 1 → cam phát ở phòng nhóm 1, hs1 thấy giáo viên');
+    // Kiểm tra hs3 ở nhóm 2
+    const anhCu = await p.evaluate((d) => hv.get(d).anh['man-hinh']?.ten, HS.hs3.danhTinh);
+    await nutThe(p, HS.hs3.ten, '📸 Chụp').click();
+    await p.waitForFunction(([d, cu]) => { const a = hv.get(d).anh; return a['man-hinh']?.ten && a['man-hinh'].ten !== cu && a.cam; }, [HS.hs3.danhTinh, anhCu], { timeout: 20000 });
+    await nutThe(p, HS.hs3.ten, '🖥 Xem').click();
+    await p.waitForFunction(() => document.querySelector('#noi-xem video')?.videoWidth > 0, null, { timeout: 20000 });
+    log('chụp + xem trực tiếp màn hình hs3 (nhóm 2) được:', await p.$eval('#noi-xem video', (v) => `${v.videoWidth}x${v.videoHeight}`));
+    await p.click('#dong-xem');
+    // Kết thúc nhóm
+    await p.click('#nut-nhom');
+    await p.locator('#hop-nhom button', { hasText: 'Kết thúc chia nhóm' }).click();
+    for (const [k, t] of Object.entries(hsAll)) {
+      await t.page.waitForFunction(() => phien?.nhomSo == null && room?.state === 'connected' && !/-n\d+$/.test(room.name)
+        && room.localParticipant.getTrackPublication('screen_share')?.track, null, { timeout: 20000 });
+      const x = await t.page.evaluate(() => ({ gdm: window.__dem.gdm, man: manTrack.mediaStreamTrack.id }));
+      chac(x.gdm === gdmTruoc[k] && x.man === idManHs[k], `${k}: về lớp chính phải xin lại màn hình`);
+    }
+    await p.waitForFunction(() => phongDung === 'chinh' && !phongs.has('1') && !phongs.has('2')
+      && !!phongs.get('chinh').room.localParticipant.getTrackPublication('camera'), null, { timeout: 20000 });
+    await p.waitForFunction(() => document.querySelector('#dem').textContent.startsWith('3/3'), null, { timeout: 10000 });
+    for (const k of ['hs1', 'hs2', 'hs3']) await theDuCamMan(k);
+    log('kết thúc chia nhóm → cả 3 về lớp chính (không hỏi lại quyền), giáo viên về lớp chính');
+  });
+
+  // 10b. Hết giờ chia nhóm thì máy chủ tự gom về
+  await kichBan('10b', 'Chia nhóm 1 phút: hết giờ tự gom về lớp chính', async () => {
+    const p = gv.page;
+    await p.evaluate(([a, b]) => api(apiLop('/nhom'), { method: 'POST', body: { ds: [{ ten: 'Nhóm A', hocVien: [a] }, { ten: 'Nhóm B', hocVien: [b] }], phut: 1 } }),
+      [HS.hs1.danhTinh, HS.hs2.danhTinh]);
+    await hs1.page.waitForFunction(() => phien?.nhomSo === 1 && room?.state === 'connected', null, { timeout: 20000 });
+    await hs2.page.waitForFunction(() => phien?.nhomSo === 2 && room?.state === 'connected', null, { timeout: 20000 });
+    chac(/^Nhóm A · còn 0[01]:\d\d$/.test(await hs1.page.textContent('#tt-nhom')), 'tên nhóm / đếm ngược: ' + await hs1.page.textContent('#tt-nhom'));
+    chac(await hs3.page.evaluate(() => phien?.nhomSo == null && !/-n\d+$/.test(room.name)), 'hs3 không có trong ds mà bị chuyển phòng');
+    log('đã chia 2 nhóm 1 phút (hs3 ở lại lớp chính), đợi hết giờ…');
+    await ngu(35000);   // ở phòng nhóm lâu (quá thời gian dynacast tạm dừng) mà giáo viên vẫn thấy đủ cam / màn hình
+    for (const k of ['hs1', 'hs2', 'hs3']) await theDuCamMan(k, 3000);
+    log('sau 35 giây trong nhóm, thẻ giáo viên vẫn đủ Cam + Màn hình');
+    for (const t of [hs1, hs2])
+      await t.page.waitForFunction(() => phien?.nhomSo == null && room?.state === 'connected' && !/-n\d+$/.test(room.name), null, { timeout: 80000 });
+    await p.waitForFunction(() => !tt.nhom && phongDung === 'chinh' && document.querySelector('#tab-phong').hidden, null, { timeout: 15000 });
+    for (const k of ['hs1', 'hs2', 'hs3']) await theDuCamMan(k);
+    log('hết giờ → hs1, hs2 tự về lớp chính; giáo viên hết tab nhóm');
+  });
+
+  // 11. Ghi hình
+  await kichBan(11, 'Ghi hình: banner, dừng, file MP4 tải được, xoá file thử', async () => {
+    const p = gv.page;
+    const thuMucLop = path.join(thuMucGhiHinh, LOP.replaceAll('-', ''));
+    const coSan = fs.existsSync(thuMucLop) ? new Set(fs.readdirSync(thuMucLop)) : null;
+    const thuMucThuongHieuCoSan = fs.existsSync(thuMucGhiHinh);
+    await p.click('#nut-ghi');
+    for (const t of [hs1, hs2, hs3]) await t.page.waitForSelector('#tt-ghi:not([hidden])', { timeout: 20000 });
+    await p.waitForSelector('#tt-ghi:not([hidden])');
+    log('học sinh thấy "Đang ghi hình"');
+    await ngu(15000);
+    await p.click('#nut-ghi');
+    for (const t of [hs1, hs2, hs3]) await t.page.waitForSelector('#tt-ghi', { state: 'hidden', timeout: 20000 });
+    let file = null, coCu = -1;
+    const het = Date.now() + 90000;
+    while (Date.now() < het) {
+      const kq = await (await gv.ctx.request.get(`/api/lop/${LOP}/ghi-hinh`)).json();
+      const moi = (kq.files || []).filter((f) => !coSan?.has(f.ten));
+      if (!kq.dangGhi && moi.length) {
+        file = moi[0];
+        if (file.coByte > 100 * 1024 && file.coByte === coCu) break;
+        coCu = file.coByte;
+      }
+      await ngu(2000);
+    }
+    chac(file, 'không thấy file ghi hình mới');
+    chac(file.coByte > 100 * 1024, 'file ghi hình quá nhỏ: ' + file.coByte);
+    const r = await gv.ctx.request.get(`/api/lop/${LOP}/ghi-hinh/${encodeURIComponent(file.ten)}`);
+    const than = await r.body();
+    chac(r.status() === 200 && r.headers()['content-type'] === 'video/mp4', `tải file: ${r.status()} ${r.headers()['content-type']}`);
+    chac(than.length > 100 * 1024 && than.subarray(4, 8).toString() === 'ftyp', `file không phải MP4 hợp lệ (${than.length} byte)`);
+    const range = await gv.ctx.request.get(`/api/lop/${LOP}/ghi-hinh/${encodeURIComponent(file.ten)}`, { headers: { Range: 'bytes=0-99' } });
+    chac(range.status() === 206, 'không hỗ trợ Range: ' + range.status());
+    const rHs = await hs1.ctx.request.get(`/api/lop/${LOP}/ghi-hinh/${encodeURIComponent(file.ten)}`);
+    chac(rHs.status() === 403, 'học sinh tải được bản ghi: ' + rHs.status());
+    await p.click('#nut-ban-ghi');
+    await p.locator('#noi-ban-ghi li', { hasText: file.ten }).waitFor({ timeout: 10000 });
+    await p.locator('#hop-ban-ghi .dong-hop').click();
+    log(`file ${file.ten}: ${(than.length / 1024).toFixed(0)} KB video/mp4, Range 206, học sinh 403, có trong danh sách`);
+    // Xoá file thử. Egress ghi file kê khai EG_*.json sau cùng: đợi có nó (tối đa 30 giây) rồi mới xoá, xoá thêm lần nữa cho chắc.
+    const moi = () => (fs.existsSync(thuMucLop) ? fs.readdirSync(thuMucLop) : []).filter((ten) => !coSan?.has(ten));
+    for (const het = Date.now() + 30000; Date.now() < het && !moi().some((ten) => ten.endsWith('.json'));) await ngu(1000);
+    for (let lan = 0; lan < 2; lan++) {
+      for (const ten of moi()) fs.rmSync(path.join(thuMucLop, ten), { force: true });
+      await ngu(3000);
+    }
+    if (!coSan && fs.existsSync(thuMucLop) && fs.readdirSync(thuMucLop).length === 0) fs.rmdirSync(thuMucLop);
+    if (!thuMucThuongHieuCoSan && fs.existsSync(thuMucGhiHinh) && fs.readdirSync(thuMucGhiHinh).length === 0) fs.rmdirSync(thuMucGhiHinh);
+    chac(moi().length === 0, 'còn file ghi hình thử: ' + moi().join(', '));
+    log('đã xoá file ghi hình thử');
+  });
+
+  // 12. Mời ra / cho vào lại
+  await kichBan(12, 'Mời ra → không vào lại được; Cho vào lại → vào được', async () => {
+    const p = gv.page, h = hs3.page;
+    choPhep.push(/\/vao\b.*\b403\b|\b403\b.*\/vao\b/);
+    await nutThe(p, HS.hs3.ten, 'Mời ra').click();
+    await h.waitForSelector('#ket-thuc:not([hidden])', { timeout: 15000 });
+    const chu = await h.textContent('#ket-thuc-chu');
+    chac(/mời bạn ra/.test(chu), 'học sinh bị mời ra thấy: ' + chu);
+    log('hs3 thấy:', chu);
+    await the(p, HS.hs3.ten).getByText('Đã mời ra').waitFor({ timeout: 10000 });
+    await h.reload();
+    await h.waitForSelector('#nut-cam:not([disabled])');
+    await h.click('#nut-cam'); await h.waitForSelector('#nut-cam.xong');
+    await h.click('#nut-man'); await h.waitForSelector('#nut-man.xong');
+    await h.click('#nut-vao');
+    await h.waitForFunction(() => /mời bạn ra/.test(document.querySelector('#loi-cho').textContent), null, { timeout: 10000 });
+    chac(await h.isHidden('#lop'), 'bị mời ra mà vẫn vào được');
+    log('vào lại → bị chặn:', await h.textContent('#loi-cho'));
+    await nutThe(p, HS.hs3.ten, 'Cho vào lại').click();
+    await the(p, HS.hs3.ten).getByText('Chưa vào lớp').waitFor({ timeout: 10000 });
+    await h.waitForSelector('#nut-vao:not([disabled])');
+    await h.click('#nut-vao');
+    await h.waitForSelector('#lop:not([hidden])', { timeout: 20000 });
+    await the(p, HS.hs3.ten).locator('.huy-hieu .ok', { hasText: 'Màn hình' }).waitFor({ timeout: 15000 });
+    choPhep.pop();
+    log('Cho vào lại → hs3 vào lại được');
+  });
+
+  // 13. Kết thúc lớp
+  await kichBan(13, 'Kết thúc lớp: mọi học sinh bị ngắt, thấy thông báo kết thúc', async () => {
+    await gv.page.click('#dong-lop');
+    for (const t of [hs1, hs2, hs3]) {
+      await t.page.waitForSelector('#ket-thuc:not([hidden])', { timeout: 15000 });
+      const chu = await t.page.textContent('#ket-thuc-chu');
+      chac(chu === 'Lớp học đã kết thúc', `${t.ten}: "${chu}"`);
+      chac(await t.page.evaluate(() => room === null && camTrack.mediaStreamTrack.readyState === 'ended'), `${t.ten}: chưa ngắt / chưa tắt cam`);
+    }
+    await gv.page.waitForSelector('#ket-thuc:not([hidden])', { timeout: 10000 });
+    log('3 học sinh + giáo viên: "Lớp học đã kết thúc", cam đã tắt');
+  });
+
+  // 15. Lỗi trang
+  await kichBan(15, 'Không có lỗi trang / lỗi console (trừ 401 đầu tiên của /api/toi)', async () => {
+    chac(loiTrang.length === 0, `${loiTrang.length} lỗi: ` + loiTrang.map((l) => `[${l.trang}] ${l.noiDung}`).join(' || ').slice(0, 1500));
+  });
+
+  await chayKichBanV3();
+
+  // ======================================================================
+  // Bản 3 (docs/thiet-ke.md mục 20.3): lịch học, điểm danh, tự ghi hình, tự kết thúc, bảng trắng, sân khấu, trình chiếu, dạy thay.
+  // Mỗi kịch bản tự đặt buổi ở QLĐT giả (/_thu/buoi) rồi kết thúc lớp. Chạy được riêng (CHI=16,25…): tự đăng nhập.
+  // ======================================================================
+  async function chayKichBanV3() {
+    const KHOA_QLDT = { 'X-Tich-Hop-Key': 'khoa-gia', 'Content-Type': 'application/json' };
+    const GV2 = '10000000-0000-0000-0000-000000000004';
+    const hvId = (k) => HS[k].danhTinh.slice(3).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
+    const thuMucLop = path.join(thuMucGhiHinh, LOP.replaceAll('-', ''));
+    const fileGhi = () => (fs.existsSync(thuMucLop) ? fs.readdirSync(thuMucLop) : []);
+    const ghiCoSan = new Set(fileGhi());
+    const dauV3 = loiTrang.length;
+
+    async function qldtThu(method, duong, body) {
+      const r = await fetch(qldt + '/_thu' + duong, { method, headers: KHOA_QLDT, body: body ? JSON.stringify(body) : undefined });
+      const j = await r.json();
+      if (!r.ok) throw new Error(`QLĐT giả ${method} ${duong}: ${r.status} ${j.message}`);
+      return j.data;
+    }
+    const datBuoi = async (ds) => (await qldtThu('POST', '/buoi', { lop_id: LOP, buoi: ds })).buoi;
+    const ddQldt = (buoiId) => qldtThu('GET', '/diem-danh?buoi_id=' + buoiId);
+    const dongQldt = async (buoiId, k) => (await ddQldt(buoiId)).diem_danh.find((d) => d.hoc_vien_id === hvId(k)) || null;
+    async function doiQldt(buoiId, dk, moTa, ms = 15000) {
+      let kq;
+      for (const het = Date.now() + ms; Date.now() < het; await ngu(300)) { kq = await ddQldt(buoiId); if (dk(kq)) return kq; }
+      throw new Error(`QLĐT giả: hết ${ms / 1000} giây mà chưa ${moTa}: ${JSON.stringify(kq?.diem_danh)}`);
+    }
+
+    // Nhãn buổi tự tính từ ngay_gio / ket_thuc (giờ +07): "Thứ hai 23/11 · 19:30–21:00".
+    const THU = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+    const hai = (n) => String(n).padStart(2, '0');
+    const vn = (iso) => new Date(Date.parse(iso) + 7 * 3600e3);
+    const hhmm = (d) => `${hai(d.getUTCHours())}:${hai(d.getUTCMinutes())}`;
+    const nhanBuoi = (b) => { const s = vn(b.ngay_gio), e = vn(b.ket_thuc); return `${THU[s.getUTCDay()]} ${hai(s.getUTCDate())}/${hai(s.getUTCMonth() + 1)} · ${hhmm(s)}–${hhmm(e)}`; };
+    const ngayVn = (ms) => new Date(ms + 7 * 3600e3).toISOString().slice(0, 10);
+
+    // Trang đã đăng nhập (chạy riêng kịch bản bản 3 thì tự mở + đăng nhập).
+    async function trang(k) {
+      const cu = { gv, hs1, hs2, hs3 }[k];
+      if (cu && !cu.page.isClosed()) return cu;
+      const t = await moTrang(k === 'gv' ? 'gv1' : k);
+      await t.page.goto('/dang-nhap.html');
+      await dangNhap(t.page, k === 'gv' ? 'gv1' : k);
+      await t.page.waitForURL((u) => u.pathname === '/');
+      if (k === 'gv') gv = t; else if (k === 'hs1') hs1 = t; else if (k === 'hs2') hs2 = t; else hs3 = t;
+      return t;
+    }
+    async function chuanBi(...ds) { for (const k of ds) await trang(k); }
+    async function moTrangDangNhap(ten) {
+      const t = await moTrang(ten);
+      await t.page.goto('/dang-nhap.html');
+      await dangNhap(t.page, ten);
+      await t.page.waitForURL((u) => u.pathname === '/');
+      return t;
+    }
+    async function dongTrang(t) { trangs.splice(trangs.indexOf(t), 1); await t.ctx.close().catch(() => {}); }
+
+    async function gvVao(t = gv) {
+      await t.page.goto(urlLop);
+      await t.page.waitForSelector('#lop:not([hidden])', { timeout: 30000 });
+      await t.page.waitForFunction(() => phongs.get('chinh')?.daNoi && phongDung === 'chinh', null, { timeout: 20000 });
+    }
+    async function hsVao(t) {
+      await t.page.goto(urlLop);
+      await t.page.waitForURL((u) => u.pathname === '/hoc-vien.html');
+      await vaoLopHocSinh(t.page);
+    }
+    // Người dạy đã "tự dừng ghi" trong buổi → không tự ghi hình (để các kịch bản không phải về ghi hình khỏi tạo file).
+    async function khongTuGhi() {
+      await gv.ctx.request.get(`/api/lop/${LOP}/diem-danh`);   // đặt buổi hiện tại cho lớp
+      const r = await gv.ctx.request.delete(`/api/lop/${LOP}/ghi-hinh`, { headers: CHONG_CSRF });
+      chac(r.ok(), 'DELETE /ghi-hinh: ' + r.status());
+    }
+    async function moBenDiemDanh() {
+      await gv.page.click('.tab-ben button[data-ben="diem-danh"]');
+      await gv.page.waitForSelector('#ben-diem-danh:not([hidden])');
+    }
+    const dongDd = (k) => gv.page.locator(`#dd-ds li[data-danh-tinh="${HS[k].danhTinh}"]`);
+    // Bấm "Kết thúc lớp" ở trang người dạy; đợi mọi trang trong lớp thấy kết thúc. Trả diemDanh của /ket-thuc.
+    async function ketThucLopV3(hsTrong = [], tg = gv) {
+      const doiKq = tg.page.waitForResponse((r) => r.url().endsWith('/ket-thuc') && r.request().method() === 'POST', { timeout: 30000 });
+      await tg.page.click('#dong-lop');
+      const kq = await (await doiKq).json();
+      await tg.page.waitForSelector('#ket-thuc:not([hidden])', { timeout: 15000 });
+      for (const t of hsTrong) await t.page.waitForSelector('#ket-thuc:not([hidden])', { timeout: 15000 });
+      return kq.diemDanh;
+    }
+    // Xoá file ghi hình mới (đợi egress ghi xong file kê khai .json).
+    async function xoaFileGhiMoi(coSan, ms = 30000) {
+      const moi = () => fileGhi().filter((ten) => !coSan.has(ten));
+      for (const het = Date.now() + ms; Date.now() < het;) {
+        const ds = moi();
+        if (ds.filter((t) => t.endsWith('.json')).length >= ds.filter((t) => t.endsWith('.mp4')).length) break;
+        await ngu(1000);
+      }
+      for (let lan = 0; lan < 2; lan++) { for (const ten of moi()) fs.rmSync(path.join(thuMucLop, ten), { force: true }); await ngu(2000); }
+      return moi();
+    }
+    // File ghi hình mới đã ghi xong (kích thước không đổi), qua GET /ghi-hinh.
+    async function doiFileGhi(coSan, dk = () => true, ms = 90000) {
+      let file = null, coCu = -1;
+      for (const het = Date.now() + ms; Date.now() < het; await ngu(2000)) {
+        const kq = await (await gv.ctx.request.get(`/api/lop/${LOP}/ghi-hinh`)).json();
+        const moi = (kq.files || []).filter((f) => !coSan.has(f.ten) && dk(f));
+        if (!kq.dangGhi && moi.length) {
+          file = moi[0];
+          if (file.coByte > 100 * 1024 && file.coByte === coCu) return file;
+          coCu = file.coByte;
+        }
+      }
+      return file;
+    }
+    // Điểm ảnh của bảng trắng tại toạ độ chuẩn hoá (x, y) → [r, g, b, a] (null khi chưa có canvas).
+    const diemAnh = (page, sel, x, y) => page.evaluate(([sel, x, y]) => {
+      const c = document.querySelector(sel);
+      if (!c || !c.width) return null;
+      return [...c.getContext('2d').getImageData(Math.floor(x * c.width), Math.floor(y * c.height), 1, 1).data];
+    }, [sel, x, y]);
+    const BANG_HS = '#khung-chinh canvas.bang-canvas', BANG_GV = '#noi-san-khau canvas.bang-canvas';
+    const laMau = (p, mau) => !!p && p[3] > 150 && ({
+      do: p[0] > 180 && p[1] < 110 && p[2] < 110,
+      xanh: p[2] > 160 && p[0] < 110,
+    })[mau];
+    async function doiMau(page, sel, x, y, mau, ms = 10000) {
+      try {
+        await page.waitForFunction(([sel, x, y, mau]) => {
+          const c = document.querySelector(sel);
+          if (!c || !c.width) return false;
+          const p = c.getContext('2d').getImageData(Math.floor(x * c.width), Math.floor(y * c.height), 1, 1).data;
+          if (mau === 'trong') return p[3] < 30;
+          if (p[3] <= 150) return false;
+          return mau === 'do' ? p[0] > 180 && p[1] < 110 && p[2] < 110 : p[2] > 160 && p[0] < 110;
+        }, [sel, x, y, mau], { timeout: ms, polling: 200 });
+      } catch {
+        throw new Error(`${sel} tại (${x}, ${y}) không ${mau === 'trong' ? 'trống' : 'có màu ' + mau}: ${JSON.stringify(await diemAnh(page, sel, x, y))}`);
+      }
+    }
+    // Kéo chuột trên canvas từ (x0, y0) tới (x1, y1) (toạ độ chuẩn hoá).
+    async function ve(page, sel, x0, y0, x1, y1, buoc = 12) {
+      const h = await page.locator(sel).boundingBox();
+      chac(h && h.width > 50, `${sel} chưa có kích thước`);
+      await page.mouse.move(h.x + x0 * h.width, h.y + y0 * h.height);
+      await page.mouse.down();
+      for (let i = 1; i <= buoc; i++) await page.mouse.move(h.x + (x0 + ((x1 - x0) * i) / buoc) * h.width, h.y + (y0 + ((y1 - y0) * i) / buoc) * h.height);
+      await page.mouse.up();
+    }
+    const postBang = (page, body) => page.evaluate((b) => api(apiLop('/bang/net'), { method: 'POST', body: b }).then(() => 200, (e) => e.status), body);
+    // Video ở sân khấu đang phát đúng track (id MediaStreamTrack) không.
+    const videoSanKhau = (page, sel) => page.evaluate((sel) => {
+      const v = document.querySelector(sel + ' video');
+      return v ? { rong: v.videoWidth, id: v.srcObject?.getVideoTracks?.()[0]?.id || null, w: v.getBoundingClientRect().width } : null;
+    }, sel);
+
+    // ---------- 16. Khoá lớp ----------
+    await kichBan(16, 'Khoá lớp trước giờ mở (423, đếm ngược, tự mở); quản trị vào được ngoài giờ', async () => {
+      choPhep.push(/\b423\b/);
+      let ad = null;
+      try {
+        await chuanBi('gv', 'hs1');
+        const [b] = await datBuoi([{ bat_dau_sau_giay: 15 * 60 + 25, thoi_luong: 60 }]);
+        const moLuc = Date.parse(b.ngay_gio) - 15 * 60e3;
+        const r = await hs1.ctx.request.post(`/api/lop/${LOP}/vao`, { headers: CHONG_CSRF });
+        const j = await r.json();
+        chac(r.status() === 423 && j.lich?.moCua === 'chua-mo', `hs1 /vao: mong 423 chua-mo, nhận ${r.status()} ${JSON.stringify(j).slice(0, 200)}`);
+        const loi = `Lớp mở lúc ${hhmm(vn(new Date(moLuc).toISOString()))} ${hai(vn(b.ngay_gio).getUTCDate())}/${hai(vn(b.ngay_gio).getUTCMonth() + 1)} (15 phút trước giờ học).`;
+        chac(j.title === loi && j.lich.loi === loi, `lời khoá "${j.title}", mong "${loi}"`);
+        const rGv = await gv.ctx.request.post(`/api/lop/${LOP}/vao`, { headers: CHONG_CSRF });
+        chac(rGv.status() === 423, 'gv1 /vao trước giờ mở: ' + rGv.status());
+        log(`/vao → 423 cho hs1 và gv1: "${j.title}"`);
+        // Phòng chờ học sinh
+        const p = hs1.page;
+        await p.goto(urlLop);
+        await p.waitForSelector('#khoa-chu:not([hidden])');
+        chac((await p.textContent('#khoa-chu')) === loi, '#khoa-chu: ' + await p.textContent('#khoa-chu'));
+        chac((await p.textContent('#buoi-nhan')) === 'Buổi học: ' + nhanBuoi(b), '#buoi-nhan: ' + await p.textContent('#buoi-nhan'));
+        await p.waitForFunction(() => /^Lớp mở sau 00:\d\d$/.test(document.querySelector('#dem-mo').textContent));
+        const dem1 = await p.textContent('#dem-mo');
+        await p.click('#nut-cam'); await p.waitForSelector('#nut-cam.xong');
+        await p.click('#nut-man'); await p.waitForSelector('#nut-man.xong', { timeout: 10000 });
+        chac(await p.isDisabled('#nut-vao') && (await p.textContent('#nut-vao')) === 'Lớp chưa mở', 'đã bật cam + màn hình mà nút Vào lớp không khoá "Lớp chưa mở"');
+        await ngu(1200);
+        chac((await p.textContent('#dem-mo')) !== dem1, '#dem-mo không đếm ngược');
+        log(`phòng chờ: "${dem1}", nút "Lớp chưa mở" khoá cả khi đã bật cam + màn hình`);
+        // Giáo viên: trang khoá, đếm ngược
+        await gv.page.goto(urlLop);
+        await gv.page.waitForSelector('#dang-tai #khoa-lop:not([hidden]) #dem-mo:not([hidden])', { timeout: 15000 });
+        chac((await gv.page.textContent('#tieu-de-tai')) === 'Lớp chưa mở', 'trang giáo viên: ' + await gv.page.textContent('#tieu-de-tai'));
+        // Quản trị vào được trước giờ
+        ad = await moTrangDangNhap('admin1');
+        await gvVao(ad);
+        await ad.page.waitForFunction(() => document.querySelector('#tt-mo').textContent === 'Ngoài giờ học (quản trị)');
+        log('admin1 vào được trước giờ mở: "Ngoài giờ học (quản trị)"');
+        // Tới giờ mở: giáo viên tự vào, nút học sinh tự mở
+        const conMs = moLuc - Date.now();
+        await gv.page.waitForSelector('#lop:not([hidden])', { timeout: conMs + 20000 });
+        const vaoLuc = Date.now();
+        chac(vaoLuc >= moLuc - 2000, `giáo viên vào sớm ${(moLuc - vaoLuc) / 1000} giây trước giờ mở`);
+        await p.waitForSelector('#nut-vao:not([disabled])', { timeout: 15000 });
+        chac((await p.textContent('#nut-vao')) === 'Vào lớp', 'nút: ' + await p.textContent('#nut-vao'));
+        await p.waitForFunction(() => [...document.querySelectorAll('#thong-bao .tb')].some((e) => e.textContent === 'Lớp đã mở, bạn vào được rồi'), null, { timeout: 5000 });
+        log(`tới giờ mở (+${((vaoLuc - moLuc) / 1000).toFixed(1)} giây): gv1 tự vào lớp, nút của hs1 tự mở + thông báo`);
+        await p.click('#nut-vao');
+        await p.waitForSelector('#lop:not([hidden])', { timeout: 20000 });
+        await ad.page.waitForFunction(() => document.querySelector('#tt-buoi').textContent.startsWith('Buổi học: '), null, { timeout: 10000 });
+        await ketThucLopV3([hs1]);
+      } finally {
+        choPhep.pop();
+        if (ad) await dongTrang(ad);
+      }
+    });
+
+    // ---------- 17. Không có buổi / hết buổi ----------
+    await kichBan(17, 'Không có buổi hôm nay; buổi hôm nay đã hết → khoá với lời đúng ở cả hai trang', async () => {
+      choPhep.push(/\b423\b/);
+      try {
+        await chuanBi('gv', 'hs1');
+        const ds = await datBuoi([{ bat_dau_sau_giay: 86400 + 3600, thoi_luong: 90 }, { bat_dau_sau_giay: 1800, trang_thai: 'huy' }]);
+        const mai = ds.find((b) => b.trang_thai !== 'huy');
+        const mong = `Hôm nay lớp không có buổi học. Buổi tiếp theo: ${nhanBuoi(mai)}.`;
+        const kiem = async (mong) => {
+          await hs1.page.goto(urlLop);
+          await hs1.page.waitForSelector('#khoa-chu:not([hidden])');
+          chac((await hs1.page.textContent('#khoa-chu')) === mong, 'học sinh: ' + await hs1.page.textContent('#khoa-chu'));
+          chac(await hs1.page.isDisabled('#nut-vao') && await hs1.page.isHidden('#dem-mo'), 'nút Vào lớp phải khoá, không đếm ngược');
+          await gv.page.goto(urlLop);
+          await gv.page.waitForSelector('#dang-tai #khoa-chu:not([hidden])', { timeout: 15000 });
+          chac((await gv.page.textContent('#khoa-chu')) === mong, 'giáo viên: ' + await gv.page.textContent('#khoa-chu'));
+          chac((await gv.page.textContent('#tieu-de-tai')) === 'Lớp đang đóng', 'tiêu đề: ' + await gv.page.textContent('#tieu-de-tai'));
+        };
+        await kiem(mong);
+        log('chỉ có buổi ngày mai (+ một buổi hủy hôm nay):', mong);
+        const ds2 = await datBuoi([{ bat_dau_sau_giay: -300, thoi_luong: 2 }, { bat_dau_sau_giay: 86400 + 3600, thoi_luong: 90 }]);
+        if (ngayVn(Date.parse(ds2[0].ngay_gio)) !== ngayVn(Date.now())) { log('(vừa qua nửa đêm giờ VN: bỏ phần "đã hết buổi")'); return; }
+        const mong2 = `Buổi học hôm nay đã kết thúc. Buổi tiếp theo: ${nhanBuoi(ds2[1])}.`;
+        await kiem(mong2);
+        log('buổi hôm nay đã qua giờ tự kết thúc:', mong2);
+      } finally {
+        choPhep.pop();
+        for (const t of [gv, hs1]) await t.page.goto('/').catch(() => {});
+      }
+    });
+
+    // ---------- 17b. Chế độ thử (bỏ qua giờ học, thiet-ke.md mục 12.5) ----------
+    await kichBan('17b', 'Chế độ thử: chỉ quản trị bật / tắt; bật → vào lớp ngoài giờ, không ghi điểm danh, không tự kết thúc; tắt → khoá lại', async () => {
+      choPhep.push(/\b(403|423)\b/);
+      let ad = null;
+      const datThu = (t, bat, csrf = true) => t.ctx.request.put('/api/che-do-thu', { headers: csrf ? CHONG_CSRF : {}, data: { bat } });
+      const tongGhi = async () => (await (await fetch(qldt + '/_thu/tong-ghi', { headers: KHOA_QLDT })).json()).data.theo_lop[LOP] || 0;
+      const vao = (t) => t.ctx.request.post(`/api/lop/${LOP}/vao`, { headers: CHONG_CSRF });
+      try {
+        await chuanBi('gv', 'hs1');
+        // Hôm nay không có buổi (chỉ buổi ngày mai + một buổi hủy hôm nay).
+        await datBuoi([{ bat_dau_sau_giay: 86400 + 3600, thoi_luong: 90 }, { bat_dau_sau_giay: 1800, trang_thai: 'huy' }]);
+        const ghiTruoc = await tongGhi();
+        // Ai cũng đọc được; người không phải quản trị không đổi được (403); thiếu header chống CSRF cũng 403.
+        const tt0 = await (await hs1.ctx.request.get('/api/che-do-thu')).json();
+        chac(tt0.bat === false, 'chế độ thử phải tắt lúc đầu: ' + JSON.stringify(tt0));
+        for (const t of [gv, hs1]) {
+          const r1 = await datThu(t, true);
+          chac(r1.status() === 403, `${t.ten} PUT /api/che-do-thu → ${r1.status()}`);
+          const r2 = await t.ctx.request.post('/api/che-do-thu', { headers: CHONG_CSRF, data: { bat: true } });
+          chac(r2.status() === 403, `${t.ten} POST /api/che-do-thu → ${r2.status()}`);
+        }
+        ad = await moTrangDangNhap('admin1');
+        chac((await datThu(ad, true, false)).status() === 403, 'admin PUT thiếu X-Requested-With phải 403');
+        chac(!(await (await hs1.ctx.request.get('/api/che-do-thu')).json()).bat, 'người không phải quản trị đã bật được chế độ thử');
+        const rKhoa = await vao(hs1);
+        chac(rKhoa.status() === 423 && (await rKhoa.json()).lich?.moCua === 'khong-co-buoi', 'hs1 /vao khi chưa bật: ' + rKhoa.status());
+        log('gv1, hs1 PUT/POST → 403; admin thiếu CSRF → 403; chưa bật: hs1 /vao → 423 khong-co-buoi');
+
+        // Quản trị bật ở "Lớp của tôi" (học sinh / thầy cô không thấy công tắc).
+        chac(await gv.page.isHidden('#khung-che-do-thu') && await hs1.page.isHidden('#khung-che-do-thu'), 'người không phải quản trị thấy công tắc chế độ thử');
+        await ad.page.waitForSelector('#khung-che-do-thu:not([hidden])');
+        const doiPut = ad.page.waitForResponse((r) => r.url().endsWith('/api/che-do-thu') && r.request().method() === 'PUT');
+        await ad.page.check('#che-do-thu');
+        chac((await doiPut).ok(), 'admin bật chế độ thử lỗi');
+        await ad.page.waitForSelector('.bao-che-do-thu:not([hidden])');
+        chac((await ad.page.textContent('.bao-che-do-thu')) === 'Chế độ thử: bỏ qua giờ học', 'dải vàng ở Lớp của tôi');
+        log('admin1 bật "Chế độ thử" ở Lớp của tôi → dải vàng');
+
+        // Học sinh: phòng chờ có dải vàng, nút Vào lớp mở; vào lớp được.
+        await hs1.page.goto(urlLop);
+        await hs1.page.waitForURL((u) => u.pathname === '/hoc-vien.html');
+        await hs1.page.waitForSelector('#buoc-cho .bao-che-do-thu:not([hidden])');
+        await vaoLopHocSinh(hs1.page);
+        chac(await hs1.page.isVisible('#lop .bao-che-do-thu'), 'trong lớp học sinh không có dải "Chế độ thử"');
+        // Giáo viên: vào được, thanh trên "Ngoài giờ học (chế độ thử)", có dải vàng.
+        await gvVao();
+        await gv.page.waitForFunction(() => document.querySelector('#tt-mo').textContent === 'Ngoài giờ học (chế độ thử)', null, { timeout: 5000 });
+        chac(await gv.page.isVisible('#lop .bao-che-do-thu') && await gv.page.isHidden('#tt-buoi'), 'trang giáo viên: thiếu dải vàng / có "Buổi học"');
+        log('hs1 + gv1 vào lớp không có buổi hôm nay; gv1: "Ngoài giờ học (chế độ thử)"');
+
+        // Vài chu kỳ hẹn giờ (1 giây): không bị tự kết thúc, không có buổi → không điểm danh, không ghi sang QLĐT.
+        await ngu(5000);
+        chac(await hs1.page.isHidden('#ket-thuc') && await gv.page.isHidden('#ket-thuc'), 'lượt thử ngoài giờ bị tự kết thúc');
+        const dd = await (await gv.ctx.request.get(`/api/lop/${LOP}/diem-danh`)).json();
+        chac(dd.buoi === null && dd.lyDo === 'khong-co-buoi', 'điểm danh lúc thử: ' + JSON.stringify(dd).slice(0, 200));
+        const tt = await (await gv.ctx.request.get(`/api/lop/${LOP}/ghi-hinh`)).json();
+        chac(!tt.dangGhi, 'lượt thử ngoài giờ tự ghi hình');
+        chac((await tongGhi()) === ghiTruoc, `QLĐT nhận ${(await tongGhi()) - ghiTruoc} yêu cầu ghi điểm danh lúc thử`);
+        log('sau 5 giây: không tự kết thúc, điểm danh "khong-co-buoi", không tự ghi, QLĐT không nhận yêu cầu ghi nào');
+
+        // Kết thúc lượt thử → vào lại lượt mới được (dấu "đã kết thúc" không chặn trong chế độ thử ngoài giờ).
+        await ketThucLopV3([hs1]);
+        const rLai = await vao(hs1);
+        chac(rLai.ok(), 'hs1 vào lại sau khi kết thúc lượt thử: ' + rLai.status());
+        chac((await rLai.json()).lich?.cheDoThu === true, '/vao không báo lich.cheDoThu');
+        const rGv = await vao(gv);
+        chac(rGv.ok(), 'gv1 /vao lượt mới: ' + rGv.status());
+        const rKt = await gv.ctx.request.post(`/api/lop/${LOP}/ket-thuc`, { headers: CHONG_CSRF });
+        chac(rKt.ok(), 'kết thúc lượt thử thứ hai: ' + rKt.status());
+        log('kết thúc lượt thử → hs1, gv1 vào lại lượt mới được');
+
+        // Quản trị tắt → khoá lại như thường.
+        const doiTat = ad.page.waitForResponse((r) => r.url().endsWith('/api/che-do-thu') && r.request().method() === 'PUT');
+        await ad.page.uncheck('#che-do-thu');
+        chac((await doiTat).ok(), 'admin tắt chế độ thử lỗi');
+        await ad.page.waitForSelector('.bao-che-do-thu', { state: 'hidden' });
+        for (const t of [hs1, gv]) {
+          const r = await vao(t);
+          const j = await r.json();
+          chac(r.status() === 423 && j.lich?.moCua === 'khong-co-buoi' && j.lich?.cheDoThu === false, `${t.ten} /vao sau khi tắt: ${r.status()} ${JSON.stringify(j).slice(0, 160)}`);
+        }
+        await hs1.page.goto(urlLop);
+        await hs1.page.waitForSelector('#khoa-chu:not([hidden])');
+        chac(await hs1.page.isDisabled('#nut-vao') && await hs1.page.isHidden('#buoc-cho .bao-che-do-thu'), 'tắt rồi mà phòng chờ vẫn mở / còn dải vàng');
+        chac((await tongGhi()) === ghiTruoc, 'QLĐT nhận yêu cầu ghi điểm danh trong lúc thử');
+        log('admin1 tắt → hs1, gv1 /vao 423 khong-co-buoi; QLĐT không có yêu cầu ghi nào');
+      } finally {
+        choPhep.pop();
+        if (ad) { await datThu(ad, false).catch(() => {}); await dongTrang(ad); }
+        for (const t of [gv, hs1]) await t?.page.goto('/').catch(() => {});
+      }
+    });
+
+    // ---------- 18. Giờ học hiện rõ + có mặt đúng giờ ----------
+    let buoi18 = null;
+    await kichBan(18, 'Giờ học theo QLĐT ở phòng chờ + thanh trên; vào đúng giờ → co_mat sang QLĐT', async () => {
+      await chuanBi('gv', 'hs2');
+      [buoi18] = await datBuoi([{ bat_dau_sau_giay: 150, thoi_luong: 90 }]);
+      const nhan = nhanBuoi(buoi18);
+      await hs2.page.goto(urlLop);
+      await hs2.page.waitForSelector('#buoi-nhan:not([hidden])');
+      chac((await hs2.page.textContent('#buoi-nhan')) === 'Buổi học: ' + nhan, 'phòng chờ: ' + await hs2.page.textContent('#buoi-nhan'));
+      chac(await hs2.page.isHidden('#khoa-chu'), 'lớp đang mở mà phòng chờ vẫn hiện lời khoá');
+      await gvVao();
+      await gv.page.waitForFunction((n) => document.querySelector('#tt-buoi').textContent === 'Buổi học: ' + n, nhan, { timeout: 10000 });
+      chac(/^Còn \d\d:\d\d tới giờ học$/.test(await gv.page.textContent('#tt-mo')), '#tt-mo: ' + await gv.page.textContent('#tt-mo'));
+      await vaoLopHocSinh(hs2.page);
+      const vao = Date.now();
+      await hs2.page.waitForFunction((n) => document.querySelector('#tt-buoi').textContent === 'Buổi học: ' + n, nhan, { timeout: 10000 });
+      log(`"Buổi học: ${nhan}" ở phòng chờ, thanh trên học sinh + giáo viên; giáo viên: "${await gv.page.textContent('#tt-mo')}"`);
+      const kq = await doiQldt(buoi18.id, (d) => d.diem_danh.some((x) => x.hoc_vien_id === hvId('hs2')), 'có dòng của hs2');
+      const d = kq.diem_danh.find((x) => x.hoc_vien_id === hvId('hs2'));
+      chac(d.trang_thai === 'co_mat' && d.ghi_chu === 'Có mặt (lớp online)' && d.tu_lop_online, 'QLĐT: ' + JSON.stringify(d));
+      chac(Math.abs(Date.parse(d.gio_vao) - vao) < 20000, `gio_vao ${d.gio_vao} lệch lúc vào ${new Date(vao).toISOString()}`);
+      chac(kq.diem_danh.length === 1, 'QLĐT có dòng của em chưa vào: ' + JSON.stringify(kq.diem_danh));
+      await moBenDiemDanh();
+      await dongDd('hs2').and(gv.page.locator('[data-trang-thai="co-mat"]')).waitFor({ timeout: 10000 });
+      const chu = await dongDd('hs2').locator('.nhan-dd').textContent();
+      chac(chu === 'Có mặt ' + hhmm(vn(d.gio_vao)), 'bảng điểm danh: ' + chu);
+      log(`QLĐT: hs2 co_mat "${d.ghi_chu}" vào ${d.gio_vao}; bảng Điểm danh: "${chu}"`);
+      const dd = await ketThucLopV3([hs2]);
+      chac(dd && dd.daChot === false, 'kết thúc trước giờ học mà vẫn chốt: ' + JSON.stringify(dd));
+      chac((await ddQldt(buoi18.id)).diem_danh.length === 1, 'kết thúc trước giờ học mà QLĐT có thêm dòng vắng');
+    });
+
+    // ---------- 19. Vào muộn ----------
+    await kichBan(19, 'Vào muộn 3 phút → tre "Muộn 3 phút"; vào lại giữ giờ vào sớm nhất; bảng Điểm danh ✓', async () => {
+      await chuanBi('gv', 'hs1');
+      const [b] = await datBuoi([{ bat_dau_sau_giay: -185, thoi_luong: 60 }]);
+      await khongTuGhi();
+      await gvVao();
+      await moBenDiemDanh();
+      await hsVao(hs1);
+      const vao = Date.now();
+      const kq = await doiQldt(b.id, (d) => d.diem_danh.some((x) => x.hoc_vien_id === hvId('hs1')), 'có dòng của hs1');
+      const thay = Date.now();
+      const d = kq.diem_danh.find((x) => x.hoc_vien_id === hvId('hs1'));
+      chac(d.trang_thai === 'tre' && d.ghi_chu === 'Muộn 3 phút (lớp online)', 'QLĐT: ' + JSON.stringify(d));
+      chac(Math.abs(Date.parse(d.gio_vao) - vao) < 20000, `gio_vao ${d.gio_vao} lệch lúc vào`);
+      log(`QLĐT: tre "${d.ghi_chu}", gio_vao ${d.gio_vao}`);
+      await dongDd('hs1').and(gv.page.locator('[data-trang-thai="muon"]')).locator('.dong-bo', { hasText: '✓' }).waitFor({ timeout: 4000 });
+      const chu = await dongDd('hs1').locator('.nhan-dd').textContent();
+      chac(chu === `Muộn 3 phút (${hhmm(vn(d.gio_vao))})`, 'bảng điểm danh: ' + chu);
+      await the(gv.page, HS.hs1.ten).locator('.muon', { hasText: "Muộn 3'" }).waitFor({ timeout: 5000 });
+      log(`bảng Điểm danh: "${chu}" ✓ sau ${((Date.now() - thay) / 1000).toFixed(1)} giây; thẻ "Muộn 3'"`);
+      // Thoát rồi vào lại: giờ vào giữ nguyên, không có lần ghi đổi dòng nào thêm
+      const lan = kq.so_lan_ghi_online;
+      await hsVao(hs1);
+      await ngu(4000);
+      const sau = await ddQldt(b.id);
+      const d2 = sau.diem_danh.find((x) => x.hoc_vien_id === hvId('hs1'));
+      chac(d2.gio_vao === d.gio_vao && d2.ghi_chu === d.ghi_chu, `vào lại mà QLĐT đổi: ${JSON.stringify(d2)}`);
+      chac(sau.so_lan_ghi_online === lan, `vào lại mà QLĐT có thêm lần ghi đổi dòng (${lan} → ${sau.so_lan_ghi_online})`);
+      log('hs1 vào lại: giờ vào và ghi chú giữ nguyên, không ghi đổi gì thêm');
+      await ketThucLopV3([hs1]);
+    });
+
+    // ---------- 20. Có phép + chốt ----------
+    await kichBan(20, 'Có phép (tích / bỏ tích), có phép do người ghi giữ nguyên; kết thúc → vắng, báo vắng một lần, đã dạy', async () => {
+      await chuanBi('gv', 'hs1');
+      const [b] = await datBuoi([{ bat_dau_sau_giay: -60, thoi_luong: 60 }]);
+      await qldtThu('POST', '/diem-danh', { buoi_id: b.id, hoc_vien_id: hvId('hs3'), trang_thai: 'co_phep', ghi_chu: 'Phụ huynh xin nghỉ' });
+      await khongTuGhi();
+      await gvVao();
+      await moBenDiemDanh();
+      const d3 = dongDd('hs3');
+      await d3.and(gv.page.locator('[data-trang-thai="co-phep"]')).waitFor({ timeout: 10000 });
+      chac((await d3.locator('.nhan-dd').textContent()) === 'Có phép (QLĐT)', 'hs3: ' + await d3.locator('.nhan-dd').textContent());
+      chac(await d3.locator('input.co-phep').isDisabled(), 'ô Có phép của dòng QLĐT đã có không khoá');
+      log('hs3 có phép do người ghi: "Có phép (QLĐT)", ô khoá');
+      await hsVao(hs1);
+      await doiQldt(b.id, (d) => d.diem_danh.some((x) => x.hoc_vien_id === hvId('hs1')), 'có dòng của hs1');
+      const tich = async (coPhep) => {
+        await dongDd('hs2').locator('input.co-phep:not([disabled])').click();
+        if (coPhep) await doiQldt(b.id, (d) => d.diem_danh.some((x) => x.hoc_vien_id === hvId('hs2') && x.trang_thai === 'co_phep' && x.ghi_chu === 'Có phép (lớp online)'), 'hs2 co_phep');
+        else await doiQldt(b.id, (d) => !d.diem_danh.some((x) => x.hoc_vien_id === hvId('hs2')), 'xoá dòng hs2');
+        await dongDd('hs2').and(gv.page.locator(`[data-trang-thai="${coPhep ? 'co-phep' : 'chua-vao'}"]`)).waitFor({ timeout: 5000 });
+      };
+      await tich(true); log('tích Có phép hs2 → QLĐT co_phep "Có phép (lớp online)"');
+      await tich(false); log('bỏ tích → QLĐT xoá dòng');
+      await tich(true); await tich(false); log('tích lại rồi bỏ lần nữa (hs2 sẽ vắng)');
+      const dd = await ketThucLopV3([hs1]);
+      chac(dd?.daChot === true && !dd.loi, 'Kết thúc lớp: ' + JSON.stringify(dd));
+      const kq = await doiQldt(b.id, (d) => d.trang_thai_buoi === 'da_day', 'buổi da_day');
+      const theo = Object.fromEntries(kq.diem_danh.map((x) => [x.hoc_vien_id, x]));
+      chac(theo[hvId('hs2')]?.trang_thai === 'vang' && theo[hvId('hs2')].ghi_chu === 'Không vào lớp (lớp online)', 'hs2: ' + JSON.stringify(theo[hvId('hs2')]));
+      chac(theo[hvId('hs3')]?.trang_thai === 'co_phep' && theo[hvId('hs3')].ghi_chu === 'Phụ huynh xin nghỉ', 'hs3 (người ghi) bị đổi: ' + JSON.stringify(theo[hvId('hs3')]));
+      chac(['co_mat', 'tre'].includes(theo[hvId('hs1')]?.trang_thai), 'hs1: ' + JSON.stringify(theo[hvId('hs1')]));
+      chac(JSON.stringify(kq.bao_vang) === JSON.stringify({ [hvId('hs2')]: 1 }), 'báo vắng: ' + JSON.stringify(kq.bao_vang));
+      log(`chốt: hs2 vang "${theo[hvId('hs2')].ghi_chu}", hs3 giữ co_phep "${theo[hvId('hs3')].ghi_chu}", báo vắng ${JSON.stringify(kq.bao_vang)}, buổi da_day`);
+      // Mở lại rồi kết thúc lần nữa: chốt lại, không báo vắng thêm
+      await gvVao();
+      const dd2 = await ketThucLopV3();
+      const kq2 = await ddQldt(b.id);
+      chac(dd2?.daChot === true, 'chốt lần 2: ' + JSON.stringify(dd2));
+      chac(JSON.stringify(kq2.bao_vang) === JSON.stringify(kq.bao_vang) && JSON.stringify(kq2.diem_danh) === JSON.stringify(kq.diem_danh), 'chốt lại mà QLĐT đổi: ' + JSON.stringify(kq2));
+      log('mở lại + kết thúc lần nữa: QLĐT không đổi, không báo vắng thêm');
+    });
+
+    // ---------- 21. Thử lại ----------
+    await kichBan(21, 'QLĐT lỗi 503 → ⏳ rồi tự ✓; lỗi 409 → ⚠ lời QLĐT, "Ghi lại sang QLĐT" → ✓', async () => {
+      await chuanBi('gv', 'hs1');
+      const [b] = await datBuoi([{ bat_dau_sau_giay: -60, thoi_luong: 60 }]);
+      await khongTuGhi();
+      await gvVao();
+      await moBenDiemDanh();
+      await qldtThu('POST', '/loi', { duong: 'diem-danh-online', so_lan: 2, ma: 503 });
+      await hsVao(hs1);
+      await dongDd('hs1').locator('.dong-bo', { hasText: '⏳' }).waitFor({ timeout: 10000 });
+      const t0 = Date.now();
+      await dongDd('hs1').locator('.dong-bo', { hasText: '✓' }).waitFor({ timeout: 45000 });
+      chac(await dongQldt(b.id, 'hs1'), 'đã ✓ mà QLĐT chưa có dòng hs1');
+      log(`503 hai lần: ⏳ rồi tự ✓ sau ${((Date.now() - t0) / 1000).toFixed(0)} giây`);
+      await qldtThu('POST', '/loi', { duong: 'diem-danh-online', so_lan: 1, ma: 409 });
+      await dongDd('hs2').locator('input.co-phep:not([disabled])').click();
+      const canh = dongDd('hs2').locator('.dong-bo', { hasText: '⚠' });
+      await canh.waitFor({ timeout: 10000 });
+      const title = await canh.getAttribute('title');
+      chac(/Lỗi giả 409/.test(title || ''), '⚠ không mang lời QLĐT: ' + title);
+      chac(!(await dongQldt(b.id, 'hs2')), 'lỗi 409 mà QLĐT vẫn có dòng hs2');
+      await gv.page.waitForSelector('#dd-ghi-lai:not([hidden])', { timeout: 5000 });
+      await ngu(3000);
+      chac(!(await dongQldt(b.id, 'hs2')), 'lỗi 409 (cố định) mà máy chủ vẫn tự gửi lại');
+      log(`409: ⚠ "${title}", không tự gửi lại; hiện nút "Ghi lại sang QLĐT"`);
+      await gv.page.click('#dd-ghi-lai');
+      await dongDd('hs2').locator('.dong-bo', { hasText: '✓' }).waitFor({ timeout: 10000 });
+      chac((await dongQldt(b.id, 'hs2'))?.trang_thai === 'co_phep', 'Ghi lại xong mà QLĐT chưa có co_phep');
+      await gv.page.waitForSelector('#dd-ghi-lai', { state: 'hidden', timeout: 5000 });
+      log('bấm "Ghi lại sang QLĐT" → ✓, QLĐT co_phep');
+      await ketThucLopV3([hs1]);
+    });
+
+    // ---------- 22. Khởi động lại máy chủ ----------
+    await kichBan(22, 'Khởi động lại máy chủ: dòng chờ được gửi lại, giờ vào giữ nguyên; lớp đã kết thúc vẫn 410', async () => {
+      if (!khoiDongLai) throw new Error('không khởi động lại được máy chủ (đang dùng HOC_ONLINE_URL)');
+      await chuanBi('gv', 'hs1', 'hs2');
+      choPhep.push(/ERR_CONNECTION|ERR_EMPTY_RESPONSE|Failed to fetch|NetworkError|\b50[23]\b|net::/i);
+      try {
+        const [b] = await datBuoi([{ bat_dau_sau_giay: -60, thoi_luong: 60 }]);
+        await khongTuGhi();
+        await gvVao();
+        await moBenDiemDanh();
+        await hsVao(hs1);
+        const d1 = await doiQldt(b.id, (d) => d.diem_danh.some((x) => x.hoc_vien_id === hvId('hs1')), 'có dòng của hs1')
+          .then((d) => d.diem_danh.find((x) => x.hoc_vien_id === hvId('hs1')));
+        await qldtThu('POST', '/loi', { duong: 'diem-danh-online', so_lan: 100000, ma: 503 });
+        await hsVao(hs2);
+        await dongDd('hs2').locator('.dong-bo', { hasText: '⏳' }).waitFor({ timeout: 10000 });
+        await khoiDongLai();
+        log('hs2 đang chờ ghi (QLĐT 503) → đã khởi động lại máy chủ');
+        await qldtThu('POST', '/loi', { duong: 'diem-danh-online', so_lan: 0, ma: 503 });
+        const kq = await doiQldt(b.id, (d) => d.diem_danh.some((x) => x.hoc_vien_id === hvId('hs2')), 'gửi lại dòng hs2 sau khi khởi động lại', 45000);
+        const d1b = kq.diem_danh.find((x) => x.hoc_vien_id === hvId('hs1'));
+        chac(d1b.gio_vao === d1.gio_vao && d1b.ghi_chu === d1.ghi_chu, `giờ vào hs1 đổi sau khởi động lại: ${d1.gio_vao} → ${d1b.gio_vao}`);
+        log('sau khởi động lại: dòng hs2 được gửi lại, giờ vào hs1 giữ nguyên');
+        await ngu(2500);   // chu kỳ đầu dựng lại trạng thái lớp
+        const dd = await ketThucLopV3([hs1, hs2]);
+        chac(dd?.daChot === true, 'kết thúc lớp sau khởi động lại: ' + JSON.stringify(dd));
+        const chot = await doiQldt(b.id, (d) => d.trang_thai_buoi === 'da_day' && d.diem_danh.length === 3, 'chốt sau khởi động lại');
+        chac(chot.diem_danh.find((x) => x.hoc_vien_id === hvId('hs3'))?.trang_thai === 'vang', 'hs3 không vào mà chưa vắng');
+        await khoiDongLai();
+        const r = await hs1.ctx.request.post(`/api/lop/${LOP}/vao`, { headers: CHONG_CSRF });
+        chac(r.status() === 410, 'lớp đã kết thúc, khởi động lại máy chủ: hs1 /vao → ' + r.status());
+        log('kết thúc lớp, khởi động lại: hs1 /vao vẫn 410');
+      } finally {
+        choPhep.pop();
+        await qldtThu('POST', '/loi', { duong: 'diem-danh-online', so_lan: 0, ma: 503 }).catch(() => {});
+      }
+    });
+
+    // ---------- 23. Tự ghi hình ----------
+    await kichBan(23, 'Tự ghi hình lúc bắt đầu giờ học; người dạy dừng → không tự bật lại; tên file theo buổi', async () => {
+      await chuanBi('gv', 'hs1');
+      const coSan = new Set((await (await (await trang('gv')).ctx.request.get(`/api/lop/${LOP}/ghi-hinh`)).json()).files?.map((f) => f.ten) || []);
+      const coSanDia = new Set(fileGhi());
+      const [b] = await datBuoi([{ bat_dau_sau_giay: 25, thoi_luong: 60 }]);
+      const S = Date.parse(b.ngay_gio);
+      await gvVao();
+      await hsVao(hs1);
+      chac(Date.now() < S - 1500, 'vào lớp chậm quá, đã tới giờ học');
+      chac(!(await gv.page.evaluate(() => !!tt.ghiHinh)), 'chưa tới giờ học mà đã ghi hình');
+      await gv.page.waitForFunction(() => tt.ghiHinh && tt.ghiTuDong, null, { timeout: S - Date.now() + 20000, polling: 200 });
+      const batLuc = Date.now();
+      chac(batLuc >= S - 1000, `tự ghi sớm ${(S - batLuc) / 1000} giây trước giờ học`);
+      await hs1.page.waitForFunction(() => { const e = document.querySelector('#tt-ghi'); return !e.hidden && e.textContent === 'Đang ghi hình (tự động)'; }, null, { timeout: 10000 });
+      log(`tự ghi hình sau giờ học ${((batLuc - S) / 1000).toFixed(1)} giây; hs1 thấy "Đang ghi hình (tự động)"`);
+      await ngu(15000);
+      await gv.page.click('#nut-ghi');
+      await gv.page.waitForFunction(() => !tt.ghiHinh, null, { timeout: 15000 });
+      await ngu(4500);
+      chac(!(await gv.page.evaluate(() => !!tt.ghiHinh)), 'người dạy đã dừng mà lớp tự ghi lại');
+      log('gv1 dừng ghi → 4 chu kỳ sau vẫn không tự bật lại');
+      const s = vn(b.ngay_gio);
+      const tien = `buoi-${s.getUTCFullYear()}${hai(s.getUTCMonth() + 1)}${hai(s.getUTCDate())}-${hai(s.getUTCHours())}${hai(s.getUTCMinutes())}_`;
+      const file = await doiFileGhi(coSan, (f) => f.ten.startsWith(tien));
+      chac(file, `không thấy file ghi hình mới tên "${tien}…"`);
+      chac(file.coByte > 100 * 1024 && /\.mp4$/.test(file.ten), `file ${file.ten} ${file.coByte} byte`);
+      chac(file.buoiLuc && Date.parse(file.buoiLuc) === Math.floor(S / 60000) * 60000, 'buoiLuc (giờ bắt đầu buổi, tới phút): ' + file.buoiLuc);
+      log(`file ${file.ten} ${(file.coByte / 1024).toFixed(0)} KB, buoiLuc ${file.buoiLuc}`);
+      await ketThucLopV3([hs1]);
+      const con = await xoaFileGhiMoi(coSanDia);
+      chac(con.length === 0, 'còn file ghi hình thử: ' + con.join(', '));
+    });
+
+    await kichBan('23b', 'Người dạy vào sau giờ bắt đầu → tự ghi ngay; kết thúc lớp → dừng ghi', async () => {
+      await chuanBi('gv');
+      const coSanDia = new Set(fileGhi());
+      await datBuoi([{ bat_dau_sau_giay: -30, thoi_luong: 60 }]);
+      await gvVao();
+      const vao = Date.now();
+      await gv.page.waitForFunction(() => tt.ghiHinh && tt.ghiTuDong, null, { timeout: 10000, polling: 200 });
+      const sau = (Date.now() - vao) / 1000;
+      chac(sau <= 6, `tự ghi sau ${sau} giây`);
+      log(`gv1 vào sau giờ bắt đầu → tự ghi sau ${sau.toFixed(1)} giây`);
+      await ngu(6000);
+      await ketThucLopV3();
+      // Dừng ghi: file thôi lớn, egress ghi file kê khai .json
+      let kt = -1;
+      for (const het = Date.now() + 40000; Date.now() < het; await ngu(2000)) {
+        const moi = fileGhi().filter((t) => !coSanDia.has(t));
+        const mp4 = moi.find((t) => t.endsWith('.mp4'));
+        if (mp4 && moi.some((t) => t.endsWith('.json'))) { kt = fs.statSync(path.join(thuMucLop, mp4)).size; break; }
+      }
+      chac(kt > 0, 'kết thúc lớp mà egress chưa dừng / không có file');
+      log(`kết thúc lớp → egress dừng, file ${(kt / 1024).toFixed(0)} KB`);
+      const con = await xoaFileGhiMoi(coSanDia);
+      chac(con.length === 0, 'còn file ghi hình thử: ' + con.join(', '));
+    });
+
+    // ---------- 24. Tự kết thúc ----------
+    await kichBan(24, 'Hết giờ: báo sắp tự kết thúc, tự kết thúc "(hết giờ học)", chốt điểm danh, /vao → 423 het-buoi', async () => {
+      await chuanBi('gv', 'hs1');
+      const [b] = await datBuoi([{ bat_dau_sau_giay: -50, thoi_luong: 1 }]);
+      const D = Date.parse(b.ket_thuc) + 30000;
+      await khongTuGhi();
+      await gvVao();
+      await hsVao(hs1);
+      for (const t of [gv, hs1]) {
+        await t.page.waitForSelector('#bao-sap-ket-thuc:not([hidden])', { timeout: D - Date.now() + 5000 });
+        const chu = await t.page.textContent('#bao-sap-ket-thuc');
+        chac(new RegExp(`^Lớp sẽ tự kết thúc lúc ${hhmm(vn(new Date(D).toISOString()))} \\(còn 00:\\d\\d\\)$`).test(chu), `${t.ten}: "${chu}"`);
+      }
+      chac(Date.now() >= D - 17000, `báo sắp kết thúc sớm (${(D - Date.now()) / 1000} giây trước)`);
+      log('dải sắp tự kết thúc ở cả hai trang:', await hs1.page.textContent('#bao-sap-ket-thuc'));
+      for (const t of [hs1, gv]) {
+        await t.page.waitForSelector('#ket-thuc:not([hidden])', { timeout: D - Date.now() + 15000 });
+        chac((await t.page.textContent('#ket-thuc-chu')) === 'Lớp học đã kết thúc (hết giờ học)', `${t.ten}: "${await t.page.textContent('#ket-thuc-chu')}"`);
+      }
+      chac(Date.now() >= D - 1500, 'tự kết thúc trước giờ');
+      log(`tự kết thúc sau giờ tự kết thúc ${((Date.now() - D) / 1000).toFixed(1)} giây: "Lớp học đã kết thúc (hết giờ học)"`);
+      const kq = await doiQldt(b.id, (d) => d.trang_thai_buoi === 'da_day' && d.diem_danh.length === 3, 'chốt điểm danh');
+      const theo = Object.fromEntries(kq.diem_danh.map((x) => [x.hoc_vien_id, x.trang_thai]));
+      chac(['co_mat', 'tre'].includes(theo[hvId('hs1')]) && theo[hvId('hs2')] === 'vang' && theo[hvId('hs3')] === 'vang', 'chốt: ' + JSON.stringify(theo));
+      const r = await gv.ctx.request.post(`/api/lop/${LOP}/vao`, { headers: CHONG_CSRF });
+      const j = await r.json();
+      chac(r.status() === 423 && j.lich?.moCua === 'het-buoi', `gv1 /vao sau giờ: ${r.status()} ${JSON.stringify(j).slice(0, 200)}`);
+      log(`điểm danh đã chốt ${JSON.stringify(Object.values(theo))}; gv1 /vao → 423 "${j.title}"`);
+    });
+
+    // ---------- 25. Bảng trắng ----------
+    await kichBan(25, 'Bảng trắng: gv vẽ → hs thấy đúng toạ độ (khác cỡ màn hình), vào sau thấy đủ, quyền vẽ, hoàn tác, tẩy, xoá, chữ, 413', async () => {
+      await chuanBi('gv', 'hs1', 'hs2', 'hs3');
+      choPhep.push(/\b(403|413|429)\b/);
+      try {
+        await datBuoi([{ bat_dau_sau_giay: 150, thoi_luong: 60 }]);
+        await hs1.page.setViewportSize({ width: 1280, height: 720 });
+        await hs2.page.setViewportSize({ width: 800, height: 600 });
+        await gvVao();
+        await hsVao(hs1);
+        await hsVao(hs2);
+        const p = gv.page;
+        await p.click('#nut-bang');
+        await p.waitForSelector('#san-khau[data-noi-dung="bang"]:not([hidden]) canvas.bang-canvas');
+        for (const t of [hs1, hs2]) await t.page.waitForSelector('#khung-chinh[data-noi-dung="bang"] canvas.bang-canvas', { timeout: 10000 });
+        const kt = async (t, sel) => t.page.$eval(sel, (c) => `${c.width}x${c.height}`);
+        log(`bảng hiện ở sân khấu: gv ${await kt(gv, BANG_GV)}, hs1 ${await kt(hs1, BANG_HS)}, hs2 ${await kt(hs2, BANG_HS)} (điểm ảnh)`);
+        // Giáo viên vẽ nét đỏ ngang y = 0.3
+        await p.click('#thanh-bang .o-mau[data-mau="#e53935"]');
+        await p.click('#thanh-bang .co[data-co="16"]');
+        await ve(p, BANG_GV, 0.15, 0.3, 0.65, 0.3);
+        for (const t of [hs1, hs2]) { await doiMau(t.page, BANG_HS, 0.4, 0.3, 'do'); await doiMau(t.page, BANG_HS, 0.2, 0.3, 'do'); }
+        await doiMau(hs2.page, BANG_HS, 0.4, 0.5, 'trong');
+        log('nét đỏ của gv1 hiện ở hs1 (1280×720) và hs2 (800×600) tại cùng toạ độ chuẩn hoá');
+        // Vào sau thấy đủ
+        await hsVao(hs3);
+        await hs3.page.waitForSelector('#khung-chinh[data-noi-dung="bang"] canvas.bang-canvas', { timeout: 10000 });
+        await doiMau(hs3.page, BANG_HS, 0.4, 0.3, 'do');
+        log('hs3 vào sau thấy đủ nét');
+        // Học sinh chưa được vẽ
+        const net = { ma: 'hs1thu0001', loai: 'but', mau: '#1e88e5', co: 8, diem: [[0.5, 0.5], [0.6, 0.5]] };
+        chac((await postBang(hs1.page, net)) === 403, 'chưa cho vẽ mà học sinh POST nét được');
+        chac(await hs1.page.isHidden('#thanh-bang-hs-cho'), 'chưa cho vẽ mà học sinh có thanh công cụ');
+        await p.check('#cho-hs-ve');
+        await hs1.page.waitForSelector('#thanh-bang-hs-cho:not([hidden]) #thanh-bang-hs', { timeout: 10000 });
+        chac((await hs1.page.$$('#thanh-bang-hs [data-loai="tay"], #thanh-bang-hs [data-loai="chu"], #thanh-bang-hs .xoa-het')).length === 0, 'học sinh có Tẩy / Chữ / Xoá hết');
+        await hs1.page.click('#thanh-bang-hs .o-mau[data-mau="#1e88e5"]');
+        await hs1.page.click('#thanh-bang-hs .co[data-co="16"]');
+        await ve(hs1.page, BANG_HS, 0.15, 0.6, 0.65, 0.6);
+        await doiMau(p, BANG_GV, 0.4, 0.6, 'xanh');
+        await doiMau(hs2.page, BANG_HS, 0.4, 0.6, 'xanh');
+        log('bật "Cho học sinh vẽ": 403 → hs1 vẽ nét xanh, gv1 + hs2 thấy');
+        chac((await postBang(hs1.page, { ...net, ma: 'hs1thu0002', loai: 'tay', co: 20 })) === 403, 'học sinh dùng tẩy được');
+        chac((await postBang(hs1.page, { ma: 'hs1thu0003', loai: 'chu', mau: '#111111', co: 16, diem: [[0.5, 0.5]], chu: 'x' })) === 403, 'học sinh viết chữ được');
+        // Hoàn tác: chỉ nét của mình
+        await hs1.page.click('#thanh-bang-hs .hoan-tac');
+        await doiMau(hs2.page, BANG_HS, 0.4, 0.6, 'trong');
+        await doiMau(p, BANG_GV, 0.4, 0.6, 'trong');
+        await doiMau(hs2.page, BANG_HS, 0.4, 0.3, 'do', 2000);
+        log('hs1 Hoàn tác → nét xanh mất ở mọi người, nét đỏ của gv1 còn; học sinh gửi tẩy / chữ → 403');
+        // Tẩy của giáo viên
+        await p.click('#thanh-bang button[data-loai="tay"]');
+        await p.click('#thanh-bang .co[data-co="40"]');
+        await ve(p, BANG_GV, 0.35, 0.3, 0.45, 0.3, 6);
+        await doiMau(hs2.page, BANG_HS, 0.4, 0.3, 'trong');
+        await doiMau(hs2.page, BANG_HS, 0.2, 0.3, 'do', 2000);
+        log('gv1 tẩy giữa nét đỏ → hs2 thấy chỗ tẩy trống, phần còn lại vẫn đỏ');
+        // Xoá nét học sinh
+        await ve(hs1.page, BANG_HS, 0.15, 0.75, 0.65, 0.75);
+        await doiMau(hs2.page, BANG_HS, 0.4, 0.75, 'xanh');
+        await p.click('#thanh-bang .xoa-hs');
+        await doiMau(hs2.page, BANG_HS, 0.4, 0.75, 'trong');
+        await doiMau(hs1.page, BANG_HS, 0.4, 0.75, 'trong');
+        await doiMau(hs2.page, BANG_HS, 0.2, 0.3, 'do', 2000);
+        log('"Xoá nét học sinh" → nét hs1 mất, nét gv1 còn');
+        // Tắt "Cho học sinh vẽ": hs1 còn nét thì vẫn hoàn tác được (thanh chỉ còn nút Hoàn tác)
+        await ve(hs1.page, BANG_HS, 0.15, 0.7, 0.65, 0.7);
+        await doiMau(hs2.page, BANG_HS, 0.4, 0.7, 'xanh');
+        await p.uncheck('#cho-hs-ve');
+        await hs1.page.waitForSelector('#thanh-bang-hs-cho:not([hidden]) #thanh-bang-hs.chi-hoan-tac', { timeout: 10000 });
+        chac(await hs1.page.isVisible('#thanh-bang-hs .hoan-tac') && !(await hs1.page.isVisible('#thanh-bang-hs .o-mau')),
+          'tắt cho vẽ: thanh của hs1 không phải chỉ còn Hoàn tác');
+        await hs1.page.click('#thanh-bang-hs .hoan-tac');
+        await doiMau(hs2.page, BANG_HS, 0.4, 0.7, 'trong');
+        await p.check('#cho-hs-ve');
+        await hs1.page.waitForSelector('#thanh-bang-hs:not(.chi-hoan-tac) .o-mau', { state: 'visible', timeout: 10000 });
+        log('tắt "Cho học sinh vẽ" → hs1 chỉ còn nút Hoàn tác, hoàn tác được nét của mình; bật lại → đủ công cụ');
+        // Chữ có HTML hiện thành chữ
+        const chu = '<img src=x onerror="window.__xss=7">Chào cả lớp';
+        traLoiPrompt = chu;
+        await p.click('#thanh-bang button[data-loai="chu"]');
+        await p.click('#thanh-bang .o-mau[data-mau="#e53935"]');
+        await p.click('#thanh-bang button[data-loai="chu"]');
+        const h = await p.locator(BANG_GV).boundingBox();
+        await p.mouse.click(h.x + 0.1 * h.width, h.y + 0.85 * h.height);
+        traLoiPrompt = null;
+        let coChu = false;
+        for (const het = Date.now() + 10000; !coChu && Date.now() < het; await ngu(300))
+          coChu = (await (await gv.ctx.request.get(`/api/lop/${LOP}/bang`)).json()).net.some((n) => n.loai === 'chu' && n.chu === chu);
+        chac(coChu, 'máy chủ không có nét chữ');
+        await hs2.page.waitForFunction(() => bang && bang.soNet >= 2, null, { timeout: 10000 });
+        for (const t of [gv, hs1, hs2, hs3]) {
+          chac(!(await t.page.evaluate(() => window.__xss)), 'chữ trên bảng chạy được script');
+          chac((await t.page.$$('#khung-chinh img, #noi-san-khau img')).length === 0, `${t.ten}: chữ trên bảng tạo thẻ <img>`);
+        }
+        log('Chữ có <img onerror> → vẽ bằng fillText, không tạo thẻ, không chạy script');
+        // Xoá hết
+        await p.click('#thanh-bang .xoa-het');
+        for (const t of [hs1, hs2, hs3]) await doiMau(t.page, BANG_HS, 0.2, 0.3, 'trong');
+        const sau = await (await gv.ctx.request.get(`/api/lop/${LOP}/bang`)).json();
+        chac(sau.net.length === 0, 'Xoá hết mà máy chủ còn ' + sau.net.length + ' nét');
+        log('"Xoá hết" → bảng trống ở mọi người');
+        // Đầy bảng → 413 (bộ thử đặt BangTrang:NetToiDa = 40)
+        const ma413 = await p.evaluate(async () => {
+          for (let i = 0; i < 80; i++) {
+            const st = await api(apiLop('/bang/net'), { method: 'POST', body: { ma: 'day' + String(i).padStart(6, '0'), loai: 'but', mau: '#111111', co: 2, diem: [[0.01 * (i % 90), 0.95]] } })
+              .then(() => 200, (e) => ({ st: e.status, loi: e.message }));
+            if (st !== 200) return { i, ...st };
+            await new Promise((r) => setTimeout(r, 140));
+          }
+          return null;
+        });
+        chac(ma413?.st === 413 && /Bảng trắng đã đầy/.test(ma413.loi), 'không nhận 413 khi bảng đầy: ' + JSON.stringify(ma413));
+        log(`nét thứ ${ma413.i + 1} → 413 "${ma413.loi}"`);
+        await p.click('#thanh-bang .xoa-het');
+        // Tắt bảng → sân khấu học sinh về cam giáo viên
+        await p.uncheck('#cho-hs-ve');
+        await p.click('#nut-bang');
+        await p.waitForSelector('#san-khau', { state: 'hidden', timeout: 10000 });
+        for (const t of [hs1, hs2]) await t.page.waitForSelector('#khung-chinh[data-noi-dung="cam-gv"] video', { timeout: 15000 });
+        log('tắt bảng → sân khấu học sinh về cam-gv');
+        await ketThucLopV3([hs1, hs2, hs3]);
+      } finally {
+        choPhep.pop();
+        traLoiPrompt = null;
+        for (const t of [hs1, hs2]) await t?.page.setViewportSize({ width: 1400, height: 900 }).catch(() => {});
+      }
+    });
+
+    // ---------- 26. Sân khấu: màn hình người dạy ----------
+    await kichBan(26, 'Sân khấu: gv chia sẻ màn hình → video lớn ở học sinh (đúng track), cam gv ở dải bên; màn hình > bảng > cam', async () => {
+      await chuanBi('gv', 'hs1', 'hs2', 'hs3');
+      await datBuoi([{ bat_dau_sau_giay: 150, thoi_luong: 60 }]);
+      await gvVao();
+      for (const t of [hs1, hs2, hs3]) await hsVao(t);
+      const p = gv.page, h = hs1.page;
+      await h.waitForSelector('#khung-chinh[data-noi-dung="cam-gv"] video', { timeout: 15000 });
+      await p.click('#nut-man');
+      await p.waitForFunction(() => { const v = document.querySelector('#san-khau[data-noi-dung="man-hinh-gv"]:not([hidden]) video'); return v && v.videoWidth > 0; }, null, { timeout: 20000 });
+      chac((await p.textContent('#chu-san-khau')) === 'Bạn đang chia sẻ màn hình', '#chu-san-khau: ' + await p.textContent('#chu-san-khau'));
+      const idManGv = await p.evaluate(() => minh.man.find((t) => t.kind === 'video').mediaStreamTrack.id);
+      chac((await videoSanKhau(p, '#noi-san-khau')).id === idManGv, 'sân khấu giáo viên không phải màn hình của mình');
+      for (const t of [hs1, hs2]) {
+        await t.page.waitForFunction(() => document.querySelector('#khung-chinh[data-noi-dung="man-hinh-gv"] video')?.videoWidth > 0, null, { timeout: 20000 });
+        const v = await videoSanKhau(t.page, '#khung-chinh');
+        const nhan = await t.page.evaluate((gvId) => {
+          const p = [...room.remoteParticipants.values()].find((x) => x.identity.startsWith('gv-'));
+          return p?.getTrackPublication('screen_share')?.track?.mediaStreamTrack.id || null;
+        });
+        chac(v.id && v.id === nhan, `${t.ten}: video sân khấu (${v.id}) không phải track màn hình giáo viên (${nhan})`);
+        await t.page.waitForFunction(() => !document.querySelector('#o-cam-gv').hidden && document.querySelector('#cam-gv').videoWidth > 0, null, { timeout: 10000 });
+        const camW = await t.page.$eval('#cam-gv', (e) => e.getBoundingClientRect().width);
+        chac(v.w > camW * 1.5, `${t.ten}: sân khấu (${v.w}px) không lớn hơn ô cam (${camW}px)`);
+        chac((await t.page.$eval('#khung-chinh video', (e) => getComputedStyle(e).transform)) === 'none', 'màn hình giáo viên bị lật');
+      }
+      log(`hs1, hs2: sân khấu man-hinh-gv ${(await videoSanKhau(h, '#khung-chinh')).rong}px, đúng track màn hình gv1; cam gv1 ở dải bên`);
+      // Màn hình > bảng
+      await p.click('#nut-bang');
+      await p.waitForFunction(() => tt.bang?.hien);
+      await ngu(1500);
+      chac((await h.getAttribute('#khung-chinh', 'data-noi-dung')) === 'man-hinh-gv', 'bảng đè lên màn hình giáo viên: ' + await h.getAttribute('#khung-chinh', 'data-noi-dung'));
+      chac((await p.getAttribute('#san-khau', 'data-noi-dung')) === 'man-hinh-gv', 'sân khấu gv: bảng đè màn hình');
+      await p.click('#nut-man');
+      for (const t of [hs1, hs2]) await t.page.waitForSelector('#khung-chinh[data-noi-dung="bang"] canvas', { timeout: 15000 });
+      await p.waitForSelector('#san-khau[data-noi-dung="bang"]', { timeout: 10000 });
+      log('bảng bật + đang chia sẻ → vẫn màn hình; dừng chia sẻ → bảng');
+      await p.click('#nut-bang');
+      for (const t of [hs1, hs2]) await t.page.waitForSelector('#khung-chinh[data-noi-dung="cam-gv"] video', { timeout: 15000 });
+      chac(await h.isHidden('#o-cam-gv'), 'cam gv ở sân khấu mà ô cam bên vẫn hiện');
+      log('tắt bảng → cam-gv (ô cam bên ẩn)');
+    });
+
+    // ---------- 27. Trình chiếu màn hình học sinh ----------
+    await kichBan(27, 'Trình chiếu màn hình hs1 cho cả lớp, dừng → riêng tư lại; trình chiếu > màn hình gv; chia nhóm bỏ trình chiếu; 409', async () => {
+      choPhep.push(/permission|not allowed|subscri|\b409\b/i);
+      try {
+        const p = gv.page;
+        chac(await p.evaluate(() => !!phongs.get('chinh')?.daNoi), 'kịch bản 26 chưa để lớp mở');
+        await nutThe(p, HS.hs1.ten, '📽 Trình chiếu').click();
+        const idMan1 = await hs1.page.evaluate(() => manTrack.mediaStreamTrack.id);
+        await hs2.page.waitForFunction(() => document.querySelector('#khung-chinh[data-noi-dung="trinh-chieu"] video')?.videoWidth > 0, null, { timeout: 20000 });
+        const v2 = await videoSanKhau(hs2.page, '#khung-chinh');
+        const nhan2 = await hs2.page.evaluate((d) => room.remoteParticipants.get(d)?.getTrackPublication('screen_share')?.track?.mediaStreamTrack.id, HS.hs1.danhTinh);
+        chac(v2.id && v2.id === nhan2, 'sân khấu hs2 không phải màn hình hs1');
+        chac((await hs2.page.textContent('#tt-trinh-chieu')) === '📽 Đang trình chiếu: ' + HS.hs1.ten, '#tt-trinh-chieu: ' + await hs2.page.textContent('#tt-trinh-chieu'));
+        await hs1.page.waitForSelector('#dang-duoc-chieu:not([hidden])', { timeout: 10000 });
+        chac((await videoSanKhau(hs1.page, '#khung-chinh[data-noi-dung="trinh-chieu"]'))?.id === idMan1, 'hs1 không thấy màn hình của mình trên sân khấu');
+        await p.waitForFunction(() => document.querySelector('#san-khau[data-noi-dung="trinh-chieu"]:not([hidden]) video')?.videoWidth > 0, null, { timeout: 20000 });
+        chac(await p.isVisible('#dung-trinh-chieu'), 'không có nút Dừng trình chiếu');
+        await nutThe(p, HS.hs1.ten, '⏹ Dừng trình chiếu').waitFor({ timeout: 5000 });
+        log(`hs2 sân khấu trinh-chieu ${v2.rong}px = màn hình hs1; hs1 thấy dải "đang được chiếu"; gv1 sân khấu trinh-chieu`);
+        // Riêng tư phần còn lại
+        const thuNhan = (page, d, nguon) => page.evaluate(async ([d, nguon]) => {
+          const pub = room.remoteParticipants.get(d)?.getTrackPublication(nguon);
+          if (!pub) return 'không có';
+          pub.setSubscribed(true);
+          await new Promise((r) => setTimeout(r, 3000));
+          const kq = { quyen: pub.permissionStatus, coTrack: !!pub.track };
+          pub.setSubscribed(false);
+          return kq;
+        }, [d, nguon]);
+        for (const [d, nguon] of [[HS.hs1.danhTinh, 'camera'], [HS.hs3.danhTinh, 'screen_share']]) {
+          const x = await thuNhan(hs2.page, d, nguon);
+          chac(x.quyen === 'not_allowed' && !x.coTrack, `đang trình chiếu hs1: hs2 nhận được ${nguon} của ${d}: ${JSON.stringify(x)}`);
+        }
+        log('hs2 vẫn not_allowed với cam hs1 và màn hình hs3');
+        // Trình chiếu > màn hình giáo viên
+        await p.click('#nut-man');
+        await hs2.page.waitForFunction(() => [...room.remoteParticipants.values()].some((x) => x.identity.startsWith('gv-') && x.getTrackPublication('screen_share')), null, { timeout: 15000 });
+        await ngu(1500);
+        chac((await hs2.page.getAttribute('#khung-chinh', 'data-noi-dung')) === 'trinh-chieu', 'màn hình gv đè trình chiếu');
+        chac((await p.getAttribute('#san-khau', 'data-noi-dung')) === 'trinh-chieu', 'sân khấu gv: màn hình mình đè trình chiếu');
+        await p.click('#nut-man');
+        log('gv1 chia sẻ màn hình trong lúc trình chiếu → học sinh vẫn thấy trình chiếu');
+        // Dừng trình chiếu
+        await p.click('#dung-trinh-chieu');
+        await hs2.page.waitForSelector('#khung-chinh[data-noi-dung="cam-gv"]', { timeout: 15000 });
+        await hs1.page.waitForSelector('#dang-duoc-chieu', { state: 'hidden', timeout: 10000 });
+        await ngu(1000);
+        const sau = await thuNhan(hs2.page, HS.hs1.danhTinh, 'screen_share');
+        chac(sau.quyen === 'not_allowed' && !sau.coTrack, 'dừng trình chiếu mà hs2 vẫn nhận màn hình hs1: ' + JSON.stringify(sau));
+        log('Dừng trình chiếu → sân khấu hs2 về cam-gv, màn hình hs1 lại not_allowed');
+        // Chia nhóm bỏ trình chiếu
+        await nutThe(p, HS.hs1.ten, '📽 Trình chiếu').click();
+        await p.waitForFunction(() => tt.trinhChieu?.danhTinh, null, { timeout: 10000 });
+        await p.evaluate(([a, b]) => api(apiLop('/nhom'), { method: 'POST', body: { ds: [{ ten: 'Nhóm A', hocVien: [a] }, { ten: 'Nhóm B', hocVien: [b] }], phut: null } }), [HS.hs1.danhTinh, HS.hs2.danhTinh]);
+        await p.waitForFunction(() => tt.nhom && !tt.trinhChieu, null, { timeout: 10000 });
+        await hs1.page.waitForFunction(() => phien?.nhomSo === 1 && room?.state === 'connected', null, { timeout: 20000 });
+        chac(await hs1.page.isHidden('#dang-duoc-chieu'), 'chia nhóm rồi mà hs1 vẫn "đang được chiếu"');
+        await p.evaluate(() => api(apiLop('/nhom'), { method: 'DELETE' }));
+        for (const t of [hs1, hs2]) await t.page.waitForFunction(() => phien?.nhomSo == null && room?.state === 'connected' && !/-n\d+$/.test(room.name), null, { timeout: 20000 });
+        log('trình chiếu rồi chia nhóm → trinhChieu = null');
+        // Học sinh không chia sẻ màn hình ở lớp chính → 409
+        await hs3.page.click('#nut-roi');
+        let r409 = null;
+        for (const het = Date.now() + 10000; Date.now() < het; await ngu(700)) {
+          r409 = await p.evaluate((d) => api(apiLop('/trinh-chieu'), { method: 'POST', body: { danhTinh: d } }).then(() => ({ st: 200 }), (e) => ({ st: e.status, loi: e.message })), HS.hs3.danhTinh);
+          if (r409.st === 409) break;
+          await p.evaluate(() => api(apiLop('/trinh-chieu'), { method: 'DELETE' })).catch(() => {});
+        }
+        chac(r409?.st === 409 && r409.loi === 'Học sinh này chưa chia sẻ màn hình ở lớp chính', 'trình chiếu học sinh không ở lớp: ' + JSON.stringify(r409));
+        log('trình chiếu hs3 (đã rời lớp) → 409 "' + r409.loi + '"');
+        await ketThucLopV3([hs1, hs2]);
+      } finally { choPhep.pop(); }
+    });
+
+    // ---------- 28. Dạy thay ----------
+    await kichBan(28, 'Dạy thay: gv2 thấy lớp, vào bằng giao diện giáo viên, điều khiển lớp; bỏ dạy thay → 404', async () => {
+      await chuanBi('hs1');
+      const [b] = await datBuoi([{ bat_dau_sau_giay: 150, thoi_luong: 60, giao_vien_thay: GV2 }]);
+      const g2 = await moTrangDangNhap('gv2');
+      try {
+        const li = g2.page.locator(`#cac-lop li[data-lop="${LOP}"]`);
+        await li.waitFor({ timeout: 10000 });
+        await li.locator('.buoi', { hasText: 'Đang học · ' + nhanBuoi(b) }).waitFor({ timeout: 10000 });
+        log('"Lớp của tôi" của gv2 có lớp, dòng "' + await li.locator('.buoi').textContent() + '"');
+        await li.locator('a', { hasText: 'Vào lớp' }).click();
+        await g2.page.waitForURL((u) => u.pathname === '/giao-vien.html');
+        await g2.page.waitForSelector('#lop:not([hidden])', { timeout: 30000 });
+        await hsVao(hs1);
+        await the(g2.page, HS.hs1.ten).locator('.huy-hieu .ok', { hasText: 'Màn hình' }).waitFor({ timeout: 15000 });
+        await g2.page.check('#khoa-mic');
+        await hs1.page.waitForFunction(() => { const n = document.querySelector('#nut-mic'); return n.disabled && n.textContent.includes('khoá'); }, null, { timeout: 10000 });
+        await g2.page.uncheck('#khoa-mic');
+        await hs1.page.waitForFunction(() => !document.querySelector('#nut-mic').disabled, null, { timeout: 10000 });
+        log('gv2 vào lớp bằng giao diện giáo viên, khoá / mở mic → hs1 làm theo');
+        await ketThucLopV3([hs1], g2);
+        // Buổi đang mở không phải buổi gv2 dạy thay (gv2 chỉ dạy thay buổi tối nay): vẫn thấy lớp nhưng /vao → 403.
+        await datBuoi([{ bat_dau_sau_giay: 150, thoi_luong: 60 }, { bat_dau_sau_giay: 4 * 3600, thoi_luong: 60, giao_vien_thay: GV2 }]);
+        await ngu(3500);
+        const r403 = await g2.ctx.request.post(`/api/lop/${LOP}/vao`, { headers: CHONG_CSRF });
+        chac(r403.status() === 403, 'gv2 vào buổi mình không dạy thay → ' + r403.status());
+        log('gv2 vào buổi không phải buổi mình dạy thay → 403 "' + (await r403.json()).title + '"');
+        await datBuoi([{ bat_dau_sau_giay: 150, thoi_luong: 60 }]);
+        await ngu(3500);   // bộ thử: danh sách lớp giữ 3 giây
+        const ds = await (await g2.ctx.request.get('/api/lop')).json();
+        chac(!ds.some((l) => l.id === LOP), 'bỏ dạy thay mà gv2 vẫn thấy lớp');
+        const r = await g2.ctx.request.post(`/api/lop/${LOP}/vao`, { headers: CHONG_CSRF });
+        chac(r.status() === 404, 'bỏ dạy thay: gv2 /vao → ' + r.status());
+        log('bỏ dạy thay → gv2 không còn lớp, /vao 404');
+      } finally { await dongTrang(g2); }
+    });
+
+    // ---------- 29. Lỗi trang ----------
+    await kichBan(29, 'Bản 3: không có lỗi trang / lỗi console (trừ lỗi cố ý 423 / 409 / 403 / 413)', async () => {
+      const ds = loiTrang.slice(dauV3);
+      chac(ds.length === 0, `${ds.length} lỗi: ` + ds.map((l) => `[${l.trang}] ${l.noiDung}`).join(' || ').slice(0, 1500));
+    });
+
+    const con = await xoaFileGhiMoi(ghiCoSan, 5000);
+    if (con.length) console.log('  ! còn file ghi hình thử:', con.join(', '));
+  }
+
+  await browser.close();
+  return ketQua;
+}

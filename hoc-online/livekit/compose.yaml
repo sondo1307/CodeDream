@@ -1,0 +1,51 @@
+# LiveKit cho lớp học online: redis + livekit (máy chủ video) + egress (ghi hình).
+#   docker compose -f hoc-online/livekit/compose.yaml up -d
+# Cổng: 7880 tín hiệu (WebSocket + API), 7881 media qua TCP, 7882/udp media qua UDP.
+#   7880 chỉ mở ở 127.0.0.1 (LIVEKIT_BIND, mặc định 127.0.0.1); máy khác vào thử qua LAN thì đặt LIVEKIT_BIND=0.0.0.0.
+#   7881, 7882/udp mở mọi địa chỉ: trình duyệt ở máy khác gửi media (WebRTC) thẳng tới đây.
+# LIVEKIT_NODE_IP: địa chỉ IP trình duyệt dùng để gửi media tới (mặc định 127.0.0.1 = chỉ máy này).
+# Khoá API: LIVEKIT_API_KEY, LIVEKIT_API_SECRET (bí mật ≥ 32 ký tự) trong file .env cạnh file này (không đưa lên git),
+#   scripts/codedream.py tự sinh và chép sang LiveKit:ApiKey/ApiSecret của web (bi-mat*.json). Thiếu thì compose báo lỗi.
+name: hoc-online
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    # Không mở cổng ra máy: chỉ livekit và egress dùng (qua mạng của compose).
+
+  livekit:
+    image: livekit/livekit-server:v1.13.11
+    restart: unless-stopped
+    command: ["--config", "/etc/livekit.yaml", "--node-ip", "${LIVEKIT_NODE_IP:-127.0.0.1}"]
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY:?thiếu LIVEKIT_API_KEY trong hoc-online/livekit/.env}: ${LIVEKIT_API_SECRET:?thiếu LIVEKIT_API_SECRET trong hoc-online/livekit/.env}"
+    depends_on:
+      - redis
+    ports:
+      - "${LIVEKIT_BIND:-127.0.0.1}:7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+
+  egress:
+    image: livekit/egress:v1.14.1
+    restart: unless-stopped
+    # Dùng chung mạng với livekit: egress gọi ws://127.0.0.1:7880 và nhận media qua 127.0.0.1.
+    network_mode: service:livekit
+    depends_on:
+      - livekit
+    # Chrome trong egress cần SYS_ADMIN (theo tài liệu LiveKit Egress).
+    cap_add:
+      - SYS_ADMIN
+    shm_size: 1gb
+    environment:
+      EGRESS_CONFIG_FILE: /etc/egress.yaml
+      LIVEKIT_API_KEY: "${LIVEKIT_API_KEY:?thiếu LIVEKIT_API_KEY trong hoc-online/livekit/.env}"
+      LIVEKIT_API_SECRET: "${LIVEKIT_API_SECRET:?thiếu LIVEKIT_API_SECRET trong hoc-online/livekit/.env}"
+    volumes:
+      - ./egress.yaml:/etc/egress.yaml:ro
+      # File ghi hình: /out/<thương hiệu>/<lớp>/<thời điểm>.mp4 → hoc-online/livekit/ghi-hinh/...
+      - ./ghi-hinh:/out

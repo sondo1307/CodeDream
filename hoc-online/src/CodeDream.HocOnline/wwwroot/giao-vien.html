@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giáo viên – Lớp học online</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main id="dang-tai" class="the-giua">
+    <h1 id="tieu-de-tai">Đang vào lớp…</h1>
+    <p class="bao-che-do-thu" role="status" hidden>Chế độ thử: bỏ qua giờ học</p>
+    <div id="khoa-lop" class="khoa-lop" hidden>
+      <p id="buoi-nhan" class="buoi-nhan" hidden></p>
+      <p id="khoa-chu" class="khoa-chu" hidden></p>
+      <p id="dem-mo" class="dem-mo" hidden></p>
+      <p class="phu nho">Trang sẽ tự vào lớp khi tới giờ mở.</p>
+    </div>
+    <p id="loi-tai" class="loi" role="alert"></p>
+    <p><a href="/">← Lớp của tôi</a></p>
+  </main>
+
+  <div id="lop" class="lop-gv" hidden>
+    <header class="thanh">
+      <b id="tieu-de-lop"></b>
+      <span id="tt-buoi" class="tt-buoi" hidden></span>
+      <span id="tt-mo" class="tt-mo" hidden></span>
+      <span id="dem" class="phu"></span>
+      <span id="tt-ghi" class="dang-ghi" hidden>Đang ghi hình</span>
+      <span id="gv-khac" class="phu nho"></span>
+      <span class="gian"></span>
+      <span id="ten-minh" class="phu nho"></span>
+      <button id="bat-am-thanh" type="button" class="chinh" hidden>🔊 Bấm để bật âm thanh</button>
+      <button id="nut-cam" type="button">📷 Camera</button>
+      <button id="nut-mic" type="button">🎤 Mic</button>
+      <button id="nut-man" type="button">🖥 Chia sẻ màn hình</button>
+      <button id="nut-roi" type="button" class="nguy">Rời lớp</button>
+    </header>
+    <div class="thanh phu-thanh">
+      <button id="chup-ca-lop" type="button" class="chinh">📸 Kiểm tra cả lớp</button>
+      <label class="cong-tac"><input type="checkbox" id="hien-cam"> Hiện cam cả lớp</label>
+      <label class="cong-tac"><input type="checkbox" id="khoa-mic"> Khoá mic cả lớp</label>
+      <button id="tat-mic-ca-lop" type="button">🔇 Tắt mic cả lớp</button>
+      <button id="nut-nhom" type="button">👥 Chia nhóm</button>
+      <button id="nut-ghi" type="button" class="nut-ghi">⏺ Ghi hình</button>
+      <button id="nut-ban-ghi" type="button">Bản ghi</button>
+      <button id="nut-bang" type="button">🧑‍🏫 Bảng trắng</button>
+      <span class="gian"></span>
+      <button id="dong-lop" type="button" class="nguy">Kết thúc lớp</button>
+    </div>
+    <div class="bao-dai bao-che-do-thu" role="status" hidden>Chế độ thử: bỏ qua giờ học</div>
+    <div id="bao-sap-ket-thuc" class="bao-dai canh" role="status" hidden></div>
+    <nav id="tab-phong" class="tab-phong" hidden></nav>
+    <section class="noi-dung-gv">
+      <div class="cot-gv">
+        <section id="san-khau" class="san-khau-gv" data-noi-dung="" hidden>
+          <div class="dau-san-khau">
+            <span id="chu-san-khau"></span>
+            <span class="gian"></span>
+            <button id="dung-trinh-chieu" type="button" class="nguy" hidden>⏹ Dừng trình chiếu</button>
+          </div>
+          <div id="thanh-bang-cho" hidden></div>
+          <div id="noi-san-khau" class="noi-san-khau"></div>
+        </section>
+        <div id="luoi" class="luoi"><p class="phu trong">Đang tải danh sách học sinh…</p></div>
+      </div>
+      <aside class="ben-gv">
+        <div class="o-xem nho"><video id="cam-minh" class="guong" autoplay muted playsinline></video><span>Bạn</span></div>
+        <div class="tab-ben" role="tablist">
+          <button type="button" data-ben="chat" class="dang" role="tab">Chat <span id="chua-doc" class="dem-tin" hidden></span></button>
+          <button type="button" data-ben="diem-danh" role="tab">Điểm danh</button>
+          <button type="button" data-ben="nhat-ky" role="tab">Nhật ký</button>
+        </div>
+        <section id="ben-chat" class="khung-chat">
+          <label class="cong-tac">Học sinh được
+            <select id="che-do-chat">
+              <option value="ca-lop">Gửi cả lớp</option>
+              <option value="chi-gv">Chỉ gửi giáo viên</option>
+              <option value="tat">Tắt chat</option>
+            </select>
+          </label>
+          <ol id="ds-tin" class="ds-tin" aria-live="polite"></ol>
+          <form id="f-chat" class="o-chat co-chon">
+            <select id="gui-toi" title="Gửi tới"><option value="">Gửi cả lớp</option></select>
+            <input id="o-nhap" maxlength="1000" autocomplete="off" placeholder="Nhập tin nhắn…">
+            <button id="nut-gui" class="chinh">Gửi</button>
+          </form>
+        </section>
+        <section id="ben-diem-danh" class="ben-diem-danh" hidden>
+          <p id="dd-buoi" class="dd-buoi"></p>
+          <p id="dd-tom-tat" class="dd-tom-tat phu nho"></p>
+          <p id="dd-loi" class="loi nho" hidden></p>
+          <ol id="dd-ds" class="dd-ds"></ol>
+          <button id="dd-ghi-lai" type="button" hidden>Ghi lại sang QLĐT</button>
+        </section>
+        <section id="ben-nhat-ky" class="nhat-ky" hidden><ol id="nhat-ky"></ol></section>
+      </aside>
+    </section>
+    <div id="am-thanh" hidden></div>
+  </div>
+
+  <!-- Xem trực tiếp / xem ảnh -->
+  <div id="hop-xem" class="phu-kin" hidden>
+    <div class="hop-xem">
+      <header class="thanh"><b id="tieu-de-xem"></b><span class="gian"></span><button id="dong-xem" type="button">Đóng</button></header>
+      <div id="noi-xem" class="noi-xem"></div>
+    </div>
+  </div>
+
+  <!-- Chia nhóm -->
+  <div id="hop-nhom" class="phu-kin" hidden>
+    <div class="the-giua rong hop">
+      <header class="hang-nut"><h2>Chia nhóm</h2><span class="gian"></span><button type="button" class="dong-hop">Đóng</button></header>
+      <div id="noi-nhom"></div>
+    </div>
+  </div>
+
+  <!-- Bản ghi hình -->
+  <div id="hop-ban-ghi" class="phu-kin" hidden>
+    <div class="the-giua rong hop">
+      <header class="hang-nut"><h2>Bản ghi hình</h2><span class="gian"></span><button type="button" class="dong-hop">Đóng</button></header>
+      <p class="phu nho">Chỉ ghi phòng chính: hình của thầy cô, tiếng của cả lớp.</p>
+      <div id="noi-ban-ghi"></div>
+    </div>
+  </div>
+
+  <div id="ket-thuc" class="phu-kin" hidden>
+    <div class="the-giua"><h2 id="ket-thuc-chu">Đã rời lớp</h2><p id="ket-thuc-phu" class="phu"></p>
+      <div class="hang-nut"><button id="nut-vao-lai" type="button" class="chinh" hidden>Vào lại</button><a href="/">Về lớp của tôi</a></div>
+    </div>
+  </div>
+
+  <script src="/lib/livekit-client-2.23.0.umd.js"></script>
+  <script src="/chung.js"></script>
+  <script src="/bang-trang.js"></script>
+  <script src="/giao-vien.js"></script>
+</body>
+</html>

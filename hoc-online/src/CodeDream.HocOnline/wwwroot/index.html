@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lớp của tôi – Lớp học online</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="the-giua rong">
+    <div class="hang-dau">
+      <h1>Lớp của tôi</h1>
+      <span class="gian"></span>
+      <span id="ten-toi" class="phu"></span>
+      <button id="nut-dang-xuat" type="button">Đăng xuất</button>
+    </div>
+    <p class="bao-che-do-thu" role="status" hidden>Chế độ thử: bỏ qua giờ học</p>
+    <div id="khung-che-do-thu" class="khung-che-do-thu" hidden>
+      <label class="cong-tac"><input type="checkbox" id="che-do-thu"> <b>Chế độ thử</b> (bỏ qua giờ học)</label>
+      <p class="phu nho">Bật: học sinh và thầy cô vào được lớp bất cứ lúc nào để thử. Ngoài giờ học không điểm danh, không tự ghi hình, không tự kết thúc. Trong giờ học thật lớp chạy như thường.</p>
+      <p id="che-do-thu-phu" class="phu nho"></p>
+    </div>
+    <ul id="cac-lop" class="cac-lop"><li class="phu">Đang tải…</li></ul>
+  </main>
+  <script src="/chung.js"></script>
+  <script src="/index.js"></script>
+</body>
+</html>

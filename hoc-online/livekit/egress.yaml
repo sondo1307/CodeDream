@@ -1,0 +1,8 @@
+# Cấu hình LiveKit Egress (ghi hình). Chạy chung mạng với livekit (network_mode: service:livekit).
+log_level: info
+# api_key / api_secret: lấy từ biến LIVEKIT_API_KEY / LIVEKIT_API_SECRET (compose.yaml, giá trị trong hoc-online/livekit/.env).
+ws_url: ws://127.0.0.1:7880
+redis:
+  # Tên dịch vụ redis của compose, phân giải được trong mạng của livekit.
+  address: redis:6379
+# Mẫu giao diện RoomComposite có sẵn trong egress (máy chủ mẫu nội bộ ở cổng 7980), không cần template_base.

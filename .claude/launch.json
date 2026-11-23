@@ -44,6 +44,18 @@
         "--", "--environment", "Development", "--urls", "http://localhost:3200",
         "--ThuongHieu:ThuMucDuLieu=bin/du-lieu-thu", "--Sql:BatTat=false"],
       "port": 3200
+    },
+    {
+      "name": "hoc-online",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "hoc-online/src/CodeDream.HocOnline", "--no-launch-profile", "--", "--environment", "Development"],
+      "port": 3300
+    },
+    {
+      "name": "hoc-online-deepcode",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["scripts/codedream.py", "online", "--thuong-hieu", "deepcode"],
+      "port": 4300
     }
   ]
 }

@@ -1,0 +1,21 @@
+# Cấu hình LiveKit server (thay cho chế độ --dev của bản 1). node_ip đặt bằng --node-ip trong compose.yaml.
+port: 7880
+bind_addresses:
+  - 0.0.0.0
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  use_external_ip: false
+  # Ngoài node_ip còn báo cả IP nội bộ của container: egress (chung mạng với livekit) nhận media qua IP này;
+  # Chrome của egress không gửi được tới 127.0.0.1.
+  advertise_internal_ip: true
+redis:
+  # Egress nhận yêu cầu ghi hình qua redis này.
+  address: redis:6379
+# Khoá API không ghi ở đây: compose.yaml truyền qua biến LIVEKIT_KEYS ("khoá: bí mật") lấy từ hoc-online/livekit/.env
+# (scripts/codedream.py tự sinh, không đưa lên git).
+# Phòng chỉ do máy chủ web tạo (DamBaoPhong, kèm trạng thái lớp): mã vào phòng không tự tạo phòng mới.
+room:
+  auto_create: false
+logging:
+  level: info

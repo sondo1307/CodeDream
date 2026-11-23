@@ -4,8 +4,8 @@
 Dùng (ở thư mục gốc repo; Windows dùng `py` hoặc `python` thay cho `python3`):
     python3 scripts/codedream.py kiem-tra                 # chỉ báo máy còn thiếu gì, không sửa gì
     python3 scripts/codedream.py cai                      # kiểm tra máy, tạo file cấu hình còn thiếu, bật PostgreSQL, build
-    python3 scripts/codedream.py chay                     # cai, rồi bật API → web QLĐT → web học code (Ctrl+C để tắt cả)
-    python3 scripts/codedream.py api | web | hoc          # bật một server ở cửa sổ này (dùng cho .claude/launch.json)
+    python3 scripts/codedream.py chay                     # cai, rồi bật API → web QLĐT → web học code → lớp học online (Ctrl+C để tắt cả)
+    python3 scripts/codedream.py api | web | hoc | online # bật một server ở cửa sổ này (dùng cho .claude/launch.json)
 Tuỳ chọn:
     --thuong-hieu codedream|deepcode   (mặc định codedream)
     --goi <file.tar.gz>                khôi phục gói do hoc-code/trien-khai/dong-goi-tu-mac.sh tạo (chỉ dùng ở lần đầu)
@@ -17,6 +17,9 @@ File tạo ra (không nằm trong git, đã có thì giữ nguyên, chỉ báo c
     .env                                            PG_PORT, PG_PASSWORD cho PostgreSQL của compose.yaml
     qldt/src/CodeDream.Api/.env | .env.deepcode     cấu hình API QLĐT (khoá JWT, mật khẩu admin ngẫu nhiên)
     hoc-code/src/CodeDream.HocCode/api-keys.json | api-keys.deepcode.json
+    hoc-online/src/CodeDream.HocOnline/bi-mat.json | bi-mat.DeepCode.json   khoá tích hợp QLĐT, khoá LiveKit của lớp học online
+    hoc-online/livekit/.env                         LIVEKIT_API_KEY, LIVEKIT_API_SECRET (bí mật ngẫu nhiên) cho LiveKit + egress
+Lớp học online cần Docker (LiveKit + ghi hình: hoc-online/livekit/compose.yaml); không có Docker thì chay bỏ qua nó.
 Chỉ dùng thư viện chuẩn của Python. Chạy lại bao nhiêu lần cũng được.
 """
 import argparse
@@ -48,18 +51,25 @@ COMPOSE = os.path.join(GOC, 'compose.yaml')
 ENV_GOC = os.path.join(GOC, '.env')
 THU_MUC_LOG = os.path.join(GOC, 'log')
 DOCKERFILE_CHAM = os.path.join(HOC, 'trien-khai', 'docker')
+ONLINE = os.path.join(GOC, 'hoc-online')
+APP_ONLINE = os.path.join(ONLINE, 'src', 'CodeDream.HocOnline')
+COMPOSE_LIVEKIT = os.path.join(ONLINE, 'livekit', 'compose.yaml')
+THU_MUC_GHI_HINH = os.path.join(ONLINE, 'livekit', 'ghi-hinh')
+ENV_LIVEKIT = os.path.join(ONLINE, 'livekit', '.env')
 VOLUME_PG = 'codedream-pg'
 PG_PORT_MAC_DINH = '5433'
 WIN = os.name == 'nt'
 MAC = sys.platform == 'darwin'
 
 THUONG_HIEU = {
-    'codedream': dict(ten='CodeDream', hoc=3100, api=8080, web=3000, db='codedream_qldt', moi_truong='Development',
+    'codedream': dict(ten='CodeDream', hoc=3100, api=8080, web=3000, online=3300, db='codedream_qldt', moi_truong='Development',
                       env='.env', mau='.env.example', sql='codedream_qldt.sql', file_cau_hinh_hoc='appsettings.json',
-                      tham_so_hoc=[]),
-    'deepcode': dict(ten='DeepCode', hoc=4100, api=4080, web=4000, db='deepcode_qldt', moi_truong='DeepCode',
+                      tham_so_hoc=[], moi_truong_online='Development', bi_mat_online='bi-mat.json'),
+    'deepcode': dict(ten='DeepCode', hoc=4100, api=4080, web=4000, online=4300, db='deepcode_qldt', moi_truong='DeepCode',
                      env='.env.deepcode', mau='.env.deepcode.example', sql='deepcode_qldt.sql',
-                     file_cau_hinh_hoc='appsettings.DeepCode.json', tham_so_hoc=['--environment', 'DeepCode']),
+                     file_cau_hinh_hoc='appsettings.DeepCode.json', tham_so_hoc=['--environment', 'DeepCode'],
+                     # Web lớp học online đọc bi-mat.json rồi bi-mat.<môi trường>.json (ghi đè): DeepCode có khoá riêng.
+                     moi_truong_online='DeepCode', bi_mat_online='bi-mat.DeepCode.json'),
 }
 
 
@@ -167,6 +177,8 @@ class ThuongHieu:
         self.url_api = f'http://localhost:{self.api}'
         self.url_web = f'http://localhost:{self.web}'
         self.url_hoc = f'http://localhost:{self.hoc}'
+        self.url_online = f'http://localhost:{self.online}'
+        self.file_bi_mat_online = os.path.join(APP_ONLINE, self.bi_mat_online)
 
 
 # ---------------------------------------------------------------- kiểm tra phần mềm trên máy
@@ -269,6 +281,50 @@ def image_cham():
         return doc_json(os.path.join(APP_HOC, 'appsettings.json'))['ChayCode']['ImageDocker']
     except (OSError, ValueError, KeyError, TypeError):
         return 'codedream-cham:1'
+
+
+def lenh_compose_livekit(docker):
+    """docker compose của LiveKit (redis + livekit + egress ghi hình) cho lớp học online."""
+    if docker and chay_lenh([docker, 'compose', 'version']).returncode == 0:
+        return [docker, 'compose', '-f', COMPOSE_LIVEKIT]
+    dc = shutil.which('docker-compose')
+    return [dc, '-f', COMPOSE_LIVEKIT] if dc else None
+
+
+def bat_livekit(docker):
+    """Bật LiveKit + egress (ghi hình) bằng docker compose. Trả về False nếu không bật được."""
+    compose = lenh_compose_livekit(docker)
+    if not compose:
+        canh_bao('Không có docker compose nên không bật được LiveKit (lớp học online).')
+        return False
+    os.makedirs(THU_MUC_GHI_HINH, exist_ok=True)
+    if not WIN and not MAC:
+        # Linux: egress chạy bằng người dùng khác (uid 1001) nên cần quyền ghi vào thư mục ghi hình.
+        try:
+            os.chmod(THU_MUC_GHI_HINH, 0o777)
+        except OSError:
+            pass
+    khoa, bi_mat = khoa_livekit()
+    dong_bo_khoa_livekit(khoa, bi_mat)
+    env = dict(os.environ)
+    env.setdefault('LIVEKIT_NODE_IP', '127.0.0.1')
+    # Khoá lấy từ hoc-online/livekit/.env (compose cũng tự đọc file này); ghi rõ để biến cũ trong shell không ghi đè.
+    env['LIVEKIT_API_KEY'], env['LIVEKIT_API_SECRET'] = khoa, bi_mat
+    dang_chay = chay_lenh(compose + ['ps', '--status', 'running', '-q', 'livekit'], env=env).stdout.strip() and \
+        chay_lenh(compose + ['ps', '--status', 'running', '-q', 'egress'], env=env).stdout.strip()
+    # Đang chạy vẫn gọi up -d: compose chỉ tạo lại container khi cấu hình đổi (vd. lần đầu chuyển từ khoá thử sang khoá riêng).
+    print('    ' + ('Kiểm tra cấu hình LiveKit + ghi hình đang chạy' if dang_chay
+                    else 'Bật LiveKit + ghi hình bằng docker compose (lần đầu tải image khoảng 1 GB)') + ' ...')
+    if subprocess.run(compose + ['up', '-d'], env=env).returncode != 0:
+        canh_bao('Không bật được LiveKit (xem lỗi phía trên; cổng 7880, 7881, 7882/udp có bị chương trình khác giữ không?).')
+        return False
+    for _ in range(30):
+        if cong_mo(7880):
+            ok(f'LiveKit đã chạy (ws://localhost:7880, LIVEKIT_NODE_IP={env["LIVEKIT_NODE_IP"]}).')
+            return True
+        time.sleep(1)
+    canh_bao('LiveKit chưa mở cổng 7880 sau 30 giây: xem docker compose -f hoc-online/livekit/compose.yaml logs livekit')
+    return False
 
 
 # ---------------------------------------------------------------- file cấu hình
@@ -447,6 +503,97 @@ def dong_bo_khoa(th):
 
 def co_key_ai(k):
     return any(((k.get(b) or {}).get('ApiKey') or '').strip() for b in ('Gemini', 'Claude'))
+
+
+def khoa_livekit():
+    """(khoá, bí mật) LiveKit trong hoc-online/livekit/.env; chưa có hoặc bí mật ngắn hơn 32 ký tự thì sinh mới."""
+    g = doc_env(ENV_LIVEKIT)
+    khoa, bi_mat = g.get('LIVEKIT_API_KEY', ''), g.get('LIVEKIT_API_SECRET', '')
+    ten = os.path.relpath(ENV_LIVEKIT, GOC)
+    if khoa and len(bi_mat) >= 32:
+        return khoa, bi_mat
+    khoa = khoa or 'hoc-online'
+    bi_mat = secrets.token_hex(24)  # 48 ký tự hex: không có ký tự đặc biệt với YAML ("khoá: bí mật") hay .env
+    dat_env(ENV_LIVEKIT, {'LIVEKIT_API_KEY': khoa, 'LIVEKIT_API_SECRET': bi_mat},
+            None if os.path.exists(ENV_LIVEKIT) else
+            '# Tự sinh bởi scripts/codedream.py: khoá API của LiveKit + egress (hoc-online/livekit/compose.yaml). Không đưa lên git.\n'
+            '# Web lớp học online dùng cùng khoá (LiveKit:ApiKey/ApiSecret trong bi-mat*.json). Đổi khoá thì chạy lại script.')
+    ok(f'Đã tạo khoá LiveKit ngẫu nhiên trong {ten}.')
+    return khoa, bi_mat
+
+
+def dong_bo_khoa_livekit(khoa, bi_mat):
+    """Chép khoá LiveKit vào bi-mat*.json của web lớp học online (để chạy tay / Development dùng đúng khoá).
+    Ô trống hoặc còn khoá thử (secret) thì ghi; đã có khoá riêng khác thì chỉ báo (có thể đang dùng LiveKit khác)."""
+    files = [os.path.join(APP_ONLINE, 'bi-mat.json')]
+    for t in THUONG_HIEU.values():
+        f = os.path.join(APP_ONLINE, t['bi_mat_online'])
+        if f not in files and os.path.exists(f):
+            files.append(f)
+    for f in files:
+        ten = os.path.relpath(f, GOC)
+        k = {}
+        if os.path.exists(f):
+            try:
+                k = doc_json(f)
+            except ValueError:
+                loi(f'{ten} không phải JSON hợp lệ: sửa tay rồi chạy lại.')
+                continue
+            if not isinstance(k, dict):
+                loi(f'{ten} phải là một đối tượng JSON.')
+                continue
+        lk = k.get('LiveKit') if isinstance(k.get('LiveKit'), dict) else {}
+        co_khoa, co_bi_mat = lk.get('ApiKey') or '', lk.get('ApiSecret') or ''
+        if (co_khoa, co_bi_mat) == (khoa, bi_mat):
+            continue
+        if co_bi_mat and co_bi_mat != 'secret' and len(co_bi_mat) >= 32:
+            canh_bao(f'{ten}: LiveKit.ApiKey/ApiSecret khác khoá trong {os.path.relpath(ENV_LIVEKIT, GOC)} (script không tự ghi đè). '
+                     'Chạy bằng script thì khoá của script được dùng; chạy tay thì sửa cho giống.')
+            continue
+        lk['ApiKey'], lk['ApiSecret'] = khoa, bi_mat
+        k['LiveKit'] = lk
+        ghi_bi_mat(f, json.dumps(k, ensure_ascii=False, indent=2) + '\n')
+        ok(f'Đã ghi khoá LiveKit vào {ten}.')
+
+
+def khoa_qldt(th):
+    """TICH_HOP_HOC_CODE_KEY trong cấu hình API QLĐT của thương hiệu ('' nếu chưa có)."""
+    khoa = doc_env(th.file_env).get('TICH_HOP_HOC_CODE_KEY', '')
+    return '' if re.fullmatch(r'<.*>', khoa) else khoa
+
+
+def dong_bo_khoa_online(th):
+    """Khoá tích hợp QLĐT cho lớp học online (bi-mat*.json): tạo / điền chỗ trống theo QLĐT, lệch thì chỉ báo.
+    Khi chạy bằng script này khoá còn được truyền qua biến môi trường Qldt__KhoaTichHop, file là để chạy tay."""
+    khoa = khoa_qldt(th)
+    ten = os.path.relpath(th.file_bi_mat_online, GOC)
+    k = {}
+    if os.path.exists(th.file_bi_mat_online):
+        try:
+            k = doc_json(th.file_bi_mat_online)
+        except ValueError:
+            loi(f'{ten} không phải JSON hợp lệ: sửa tay rồi chạy lại.')
+            return False
+        if not isinstance(k, dict):
+            loi(f'{ten} phải là một đối tượng JSON.')
+            return False
+    co = ((k.get('Qldt') or {}).get('KhoaTichHop') or '') if isinstance(k.get('Qldt'), dict) else ''
+    if co and khoa and co != khoa:
+        loi(f'Khoá tích hợp lệch: Qldt.KhoaTichHop trong {ten} khác TICH_HOP_HOC_CODE_KEY trong {th.env}. '
+            'Chép giá trị của QLĐT sang (script không tự ghi đè).')
+        return False
+    if co:
+        ok(f'{ten}: khoá tích hợp QLĐT đã có' + (' và khớp.' if khoa else '.'))
+        return True
+    if not khoa:
+        canh_bao(f'Chưa có TICH_HOP_HOC_CODE_KEY trong {th.env} nên chưa điền được {ten}.')
+        return True
+    if not isinstance(k.get('Qldt'), dict):
+        k['Qldt'] = {}
+    k['Qldt']['KhoaTichHop'] = khoa
+    ghi_bi_mat(th.file_bi_mat_online, json.dumps(k, ensure_ascii=False, indent=2) + '\n')
+    ok(f'Đã ghi khoá tích hợp QLĐT vào {ten}.')
+    return True
 
 
 # ---------------------------------------------------------------- khôi phục gói từ máy cũ
@@ -683,8 +830,9 @@ def cai(th, a):
         if tam:
             shutil.rmtree(tam, ignore_errors=True)
 
-    buoc('4. Khoá tích hợp QLĐT ↔ web học code')
+    buoc('4. Khoá tích hợp QLĐT ↔ web học code, lớp học online')
     tot = dong_bo_khoa(th) and tot
+    tot = dong_bo_khoa_online(th) and tot
 
     buoc('5. Image chấm bài (Docker)')
     if tt_docker == 'chay':
@@ -713,6 +861,18 @@ def lenh_dich_vu(th, ten, dn, khong_build=False):
         # rồi bật Blazor với môi trường ấy → wwwroot/appsettings.<env>.json.
         return ([dn, 'run', '--project', WEB, '--no-launch-profile', *nb, '--', '--urls', th.url_web], WEB,
                 {'ASPNETCORE_ENVIRONMENT': th.moi_truong})
+    if ten == 'online':
+        # Khoá tích hợp và địa chỉ QLĐT truyền qua biến môi trường (ASP.NET đọc Qldt__...), ghi đè bi-mat*.json.
+        them = {'ASPNETCORE_ENVIRONMENT': th.moi_truong_online, 'Qldt__DiaChiApi': f'{th.url_api}/api/v1'}
+        khoa = khoa_qldt(th)
+        if khoa:
+            them['Qldt__KhoaTichHop'] = khoa
+        # Khoá LiveKit của compose (hoc-online/livekit/.env), cũng ghi đè bi-mat*.json.
+        lk = doc_env(ENV_LIVEKIT)
+        if lk.get('LIVEKIT_API_KEY') and len(lk.get('LIVEKIT_API_SECRET', '')) >= 32:
+            them['LiveKit__ApiKey'], them['LiveKit__ApiSecret'] = lk['LIVEKIT_API_KEY'], lk['LIVEKIT_API_SECRET']
+        return ([dn, 'run', '--project', APP_ONLINE, '--no-launch-profile', *nb, '--',
+                 '--environment', th.moi_truong_online, '--urls', f'http://0.0.0.0:{th.online}'], APP_ONLINE, them)
     lenh = [dn, 'run', '--project', APP_HOC, '--no-launch-profile', *nb]
     if th.tham_so_hoc:
         lenh += ['--', *th.tham_so_hoc]
@@ -746,6 +906,17 @@ def chay_mot(th, ten, a):
                 if not compose or not bat_postgres(compose):
                     dung('Không bật được PostgreSQL của compose (cần Docker đang chạy). Chạy: python3 scripts/codedream.py kiem-tra')
         dong_bo_khoa(th)
+    if ten == 'online':
+        dong_bo_khoa_livekit(*khoa_livekit())  # cả khi chưa có Docker: web ngoài Development không chạy với khoá thử
+        docker = tim_docker()
+        tt = trang_thai_docker(docker)
+        if tt == 'tat' and bat_docker(docker):
+            tt = 'chay'
+        if tt != 'chay' or not bat_livekit(docker):
+            canh_bao('LiveKit chưa chạy: web lớp học online vẫn bật nhưng chưa vào phòng / ghi hình được (cần Docker).')
+        if not os.path.exists(th.file_env):
+            canh_bao(f'Chưa có {th.env} của QLĐT nên chưa có khoá tích hợp: chạy python3 scripts/codedream.py cai trước.')
+        dong_bo_khoa_online(th)
     lenh, cwd, them = lenh_dich_vu(th, ten, dn)
     env = moi_truong_con(them)
     sys.stdout.flush()
@@ -810,8 +981,18 @@ def tat(ps):
 
 def chay_tat_ca(th, a):
     dn = cai(th, a)
-    buoc('7. Bật server (Ctrl+C để tắt tất cả)')
+    buoc('7. LiveKit (lớp học online)')
     dich_vu = [('api', 'API QLĐT', th.api), ('web', 'Web QLĐT', th.web), ('hoc', 'Web học code', th.hoc)]
+    docker = tim_docker()
+    if trang_thai_docker(docker) != 'chay':
+        canh_bao('Docker chưa chạy: bỏ qua lớp học online (cần LiveKit trong Docker).')
+    elif cong_mo(th.online):
+        canh_bao(f'Cổng {th.online} đang có chương trình khác giữ: bỏ qua lớp học online (có thể đang chạy sẵn).')
+    elif bat_livekit(docker):
+        dich_vu.append(('online', 'Lớp học online', th.online))
+    else:
+        canh_bao('Bỏ qua lớp học online, vẫn bật các server còn lại.')
+    buoc('8. Bật server (Ctrl+C để tắt tất cả)')
     dang_giu = [f'{c} ({nhan})' for _, nhan, c in dich_vu if cong_mo(c)]
     if dang_giu:
         dung(f'Cổng đang có chương trình khác giữ: {", ".join(dang_giu)}. Tắt nó trước (có thể là server {th.ten} đang chạy sẵn).')
@@ -855,6 +1036,8 @@ def chay_tat_ca(th, a):
         print(f'\n  {th.ten} đã chạy:')
         print(f'    Web QLĐT       {th.url_web}')
         print(f'    Web học code   {th.url_hoc}')
+        if any(t == 'online' for t, _, _ in dich_vu):
+            print(f'    Lớp học online {th.url_online}')
         print(f'    API QLĐT       {th.url_api}/api/v1')
         print(f'    Đăng nhập QLĐT lần đầu: {e.get("ADMIN_PHONE", "admin")} / {e.get("ADMIN_PASSWORD", "(xem ADMIN_PASSWORD trong " + th.env + ")")}'
               '  (đã đổi trên web thì dùng mật khẩu mới)')
@@ -928,6 +1111,22 @@ def kiem_tra(th):
             loi(f'{th.file_api_keys} không phải JSON hợp lệ.'); tot = False
     else:
         canh_bao(f'Chưa có {os.path.relpath(th.file_api_keys, GOC)} (lệnh cai sẽ tạo).')
+    ten_bi_mat = os.path.relpath(th.file_bi_mat_online, GOC)
+    if os.path.exists(th.file_bi_mat_online):
+        try:
+            k = doc_json(th.file_bi_mat_online)
+            khoa_on = ((k.get('Qldt') or {}).get('KhoaTichHop') or '') if isinstance(k, dict) else ''
+            khoa_ql = e.get('TICH_HOP_HOC_CODE_KEY', '')
+            if khoa_on and khoa_on == khoa_ql:
+                ok(f'{ten_bi_mat}: khoá tích hợp khớp QLĐT.')
+            elif khoa_on and khoa_ql and not re.fullmatch(r'<.*>', khoa_ql):
+                loi(f'{ten_bi_mat}: khoá tích hợp lệch với QLĐT.'); tot = False
+            else:
+                canh_bao(f'{ten_bi_mat}: khoá tích hợp còn trống (lệnh cai sẽ điền; chạy bằng script thì khoá truyền qua biến môi trường).')
+        except (ValueError, AttributeError):
+            loi(f'{ten_bi_mat} không phải JSON hợp lệ.'); tot = False
+    else:
+        canh_bao(f'Chưa có {ten_bi_mat} (lệnh cai sẽ tạo; chạy bằng script thì khoá truyền qua biến môi trường).')
 
     buoc('Dịch vụ')
     if e:
@@ -945,7 +1144,16 @@ def kiem_tra(th):
             ok(f'Image chấm bài {ten}')
         else:
             canh_bao(f'Chưa có image chấm bài {ten} (lệnh cai sẽ build).')
-    for c, nhan in ((th.api, 'API QLĐT'), (th.web, 'web QLĐT'), (th.hoc, 'web học code')):
+        compose_lk = lenh_compose_livekit(docker)
+        dang = chay_lenh(compose_lk + ['ps', '--status', 'running', '--services'],
+                         env=dict(os.environ, LIVEKIT_NODE_IP=os.environ.get('LIVEKIT_NODE_IP', '127.0.0.1'))).stdout.split() \
+            if compose_lk else []
+        if 'livekit' in dang and 'egress' in dang:
+            ok('LiveKit + ghi hình (compose hoc-online) đang chạy')
+        else:
+            canh_bao('LiveKit + ghi hình chưa chạy (lệnh chay / online sẽ bật)')
+    for c, nhan in ((th.api, 'API QLĐT'), (th.web, 'web QLĐT'), (th.hoc, 'web học code'), (th.online, 'lớp học online'),
+                    (7880, 'LiveKit')):
         print(f'  • Cổng {c} ({nhan}): {"đang có chương trình nghe" if cong_mo(c) else "trống"}')
     print('\n' + ('Máy sẵn sàng (mục ! sẽ được lệnh cai xử lý).' if tot else 'Có mục ✗ cần sửa.'))
     return 0 if tot else 1
@@ -959,9 +1167,9 @@ def main():
             s.reconfigure(encoding='utf-8', errors='replace', line_buffering=True)
         except (AttributeError, ValueError):
             pass
-    ap = argparse.ArgumentParser(prog='codedream.py', description='Cài và chạy QLĐT + web học code (CodeDream / DeepCode).')
-    ap.add_argument('lenh', choices=['cai', 'chay', 'api', 'web', 'hoc', 'kiem-tra'],
-                    help='cai: chuẩn bị máy; chay: cai rồi bật cả 3 server; api/web/hoc: bật một server; kiem-tra: chỉ báo tình trạng')
+    ap = argparse.ArgumentParser(prog='codedream.py', description='Cài và chạy QLĐT + web học code + lớp học online (CodeDream / DeepCode).')
+    ap.add_argument('lenh', choices=['cai', 'chay', 'api', 'web', 'hoc', 'online', 'kiem-tra'],
+                    help='cai: chuẩn bị máy; chay: cai rồi bật mọi server; api/web/hoc/online: bật một server; kiem-tra: chỉ báo tình trạng')
     ap.add_argument('--thuong-hieu', choices=list(THUONG_HIEU), default='codedream')
     ap.add_argument('--goi', help='file .tar.gz do hoc-code/trien-khai/dong-goi-tu-mac.sh tạo (chỉ cai/chay)')
     ap.add_argument('--db-ngoai', action='store_true', help='dùng PostgreSQL có sẵn thay cho compose (khi tạo file cấu hình mới)')
@@ -977,7 +1185,7 @@ def main():
         sys.exit(kiem_tra(th))
     if a.lenh == 'cai':
         cai(th, a)
-        print(f'\nXong. Bật cả 3 server: python3 scripts/codedream.py chay --thuong-hieu {th.ma}')
+        print(f'\nXong. Bật mọi server: python3 scripts/codedream.py chay --thuong-hieu {th.ma}')
     elif a.lenh == 'chay':
         chay_tat_ca(th, a)
     else:

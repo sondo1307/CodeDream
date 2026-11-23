@@ -1,10 +1,11 @@
 # CodeDream
 
-Một repo chứa hai phần mềm chạy cùng nhau:
+Một repo chứa các phần mềm chạy cùng nhau:
 
 | Thư mục | Phần mềm | Hướng dẫn riêng |
 | --- | --- | --- |
 | [`hoc-code/`](hoc-code/README.md) | Web học code cho học sinh, có trợ giảng AI "Robo" (ASP.NET Core) | [hoc-code/README.md](hoc-code/README.md) |
+| [`hoc-online/`](hoc-online/README.md) | Lớp học online (LiveKit) gắn với QLĐT: mỗi lớp một link, đăng nhập bằng tài khoản QLĐT, bắt bật cam + chia sẻ màn hình, chat, chia nhóm, ghi hình | [hoc-online/README.md](hoc-online/README.md) |
 | [`qldt/`](qldt/README.md) | Phần mềm Quản lý Đào tạo: API (PostgreSQL) + web Blazor WebAssembly + app di động | [qldt/README.md](qldt/README.md) |
 
 Hai thương hiệu **CodeDream** và **DeepCode** dùng chung một bộ code; khác nhau chỉ ở cấu hình (cổng, tên, thư mục dữ liệu, CSDL):

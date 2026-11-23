@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập – Lớp học online</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="the-giua">
+    <h1>Lớp học online</h1>
+    <p class="phu">Đăng nhập bằng tài khoản học code (học sinh) hoặc tài khoản QLĐT (thầy cô).</p>
+    <p id="da-dang-nhap" class="phu" hidden></p>
+    <form id="f-dn" class="form" method="post" action="#" novalidate>
+      <label>Tài khoản
+        <input name="taiKhoan" id="tai-khoan" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="100">
+      </label>
+      <label>Mật khẩu
+        <input name="matKhau" id="mat-khau" type="password" required autocomplete="current-password" maxlength="200">
+      </label>
+      <label class="cong-tac"><input type="checkbox" name="ghiNho" checked> Ghi nhớ đăng nhập</label>
+      <button id="nut-dn">Đăng nhập</button>
+      <p id="loi" class="loi" role="alert"></p>
+    </form>
+  </main>
+  <script src="/chung.js"></script>
+  <script src="/dang-nhap.js"></script>
+</body>
+</html>
