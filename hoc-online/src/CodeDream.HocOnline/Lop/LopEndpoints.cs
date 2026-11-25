@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using CodeDream.HocOnline.DangNhap;
 using CodeDream.HocOnline.LiveKit;
+using CodeDream.HocOnline.NhanDien;
 
 namespace CodeDream.HocOnline.Lop;
 
@@ -170,7 +171,8 @@ public static partial class LopEndpoints
 
         // ---------- Học sinh ----------
 
-        g.MapPost("/trang-thai", async (Guid id, YeuCauTrangThai yc, HttpContext ctx, QuyenLop quyen, KhoTrangThaiLop kho, QuanTriPhong qt) =>
+        g.MapPost("/trang-thai", async (Guid id, YeuCauTrangThai yc, HttpContext ctx, QuyenLop quyen, KhoTrangThaiLop kho, QuanTriPhong qt,
+            DieuPhoiAi ai) =>
         {
             var t = await quyen.KiemTra(ctx, id);
             var l = t.HocSinhDangHoc(kho);
@@ -179,6 +181,8 @@ public static partial class LopEndpoints
             if (Tab(yc.Tab) is { } tab) thuocTinh["tab"] = tab;
             if (yc.Tay is { } tay) thuocTinh["tay"] = tay ? "1" : "";
             if (thuocTinh.Count == 0) throw LoiApi.SaiDuLieu("Không có gì để cập nhật.");
+            // (v4) Tab ẩn / hiện cũng vào trạng thái AI (mục 28.1), trước khi gọi LiveKit.
+            if (thuocTinh.TryGetValue("tab", out var tabAi)) await ai.NhanTab(t, l, tabAi == "an");
             var phong = PhongHienTai(l, t.Nguoi.DanhTinh);
             // Chưa kết nối phòng (LiveKit 404): bỏ qua, không phải lỗi.
             var daCapNhat = await qt.DatThuocTinh(phong, t.Nguoi.DanhTinh, thuocTinh, ctx.RequestAborted);
@@ -221,9 +225,11 @@ public static partial class LopEndpoints
 
         // (v3) Học sinh báo đã kết nối phòng xong (mục 14.2): ghi nhận giờ vào lớp cho điểm danh.
         g.MapPost("/da-vao", async (Guid id, HttpContext ctx, QuyenLop quyen, KhoTrangThaiLop kho, QuanTriPhong qt,
-            DiemDanhLop diemDanh, TimeProvider gio) =>
+            DiemDanhLop diemDanh, VaoLopGv vaoLopGv, TimeProvider gio) =>
         {
             var t = await quyen.KiemTra(ctx, id);
+            // (v5) Người dạy báo đã kết nối phòng xong (mục 35.1): ghi giờ vào lớp gửi QLĐT.
+            if (t.Nguoi.LaNguoiDay) return Results.Ok(await NguoiDayDaVao(t, kho, qt, vaoLopGv, gio, ctx.RequestAborted));
             var l = t.HocSinhDangHoc(kho);
             var d = t.Nguoi.DanhTinh;
             if (!kho.ThuTrangThai(d)) throw new LoiApi(429, "Bạn thao tác nhanh quá, đợi vài giây nhé.");
@@ -480,6 +486,38 @@ public static partial class LopEndpoints
         bool duoc;
         lock (l.Khoa) duoc = l.NhanAnh(danhTinh, yc, loai, gio.GetUtcNow());
         if (!duoc) throw new LoiApi(409, "Không có yêu cầu kiểm tra nào đang chờ ảnh này (có thể đã hết hạn).");
+    }
+
+    /// <summary>(v5) /da-vao của người dạy: thấy mình trong phòng chính (không thấy thì mọi phòng của lớp) → ghi giờ vào lớp.</summary>
+    internal static async Task<object> NguoiDayDaVao(LopTruyCap t, KhoTrangThaiLop kho, QuanTriPhong qt, VaoLopGv vaoLopGv, TimeProvider gio,
+        CancellationToken ct)
+    {
+        var d = t.Nguoi.DanhTinh;
+        if (!kho.ThuTrangThai(d)) throw new LoiApi(429, "Bạn thao tác nhanh quá, đợi vài giây nhé.");
+        var l = kho.Tim(t.Lop.Id) ?? throw new LoiApi(409, "Bạn chưa vào phòng");
+        MocBuoi? b;
+        string chinh;
+        List<string> cacPhong;
+        lock (l.Khoa) { b = l.Buoi; chinh = l.PhongChinh; cacPhong = l.CacPhong(); }
+        if (b is null || gio.GetUtcNow() < b.M) return new { diemDanh = (object?)null, gvVaoLop = (GvVaoLopDto?)null };
+        async Task<NguoiTrongPhong?> Tim(string phong)
+        {
+            try { return (await qt.DanhSachNguoi(phong, ct)).FirstOrDefault(x => x.DanhTinh == d); }
+            catch (LoiLiveKit e) when (e.MaTrangThai == 404) { return null; }
+        }
+        var n = await Tim(chinh);
+        foreach (var p in cacPhong.Where(p => p != chinh))
+        {
+            if (n is not null) break;
+            n = await Tim(p);
+        }
+        if (n is null) throw new LoiApi(409, "Bạn chưa vào phòng");
+        var vao = vaoLopGv.GhiVao(t.Lop.Id, b, t.Nguoi.UserId, n.VaoLuc ?? gio.GetUtcNow());
+        // Báo "vào muộn" chỉ cho người dạy buổi này (nguoi_day của buổi; QLĐT cũ thiếu thì GV dạy thay ?? GV lớp, trợ giảng). Quản trị,
+        // quản lý vào xem, GV lớp trong buổi có người dạy thay vẫn được ghi (QLĐT xếp vai_tro = khac, không trừ lương) nhưng không nhận báo.
+        var nguoiDayBuoi = b.Buoi.NguoiDay ?? new[] { b.Buoi.GiaoVienThay ?? t.Lop.GiaoVien, t.Lop.TroGiang }.OfType<Qldt.NguoiQldt>().ToList();
+        if (!nguoiDayBuoi.Any(x => x.Id == t.Nguoi.UserId)) vao = null;
+        return new { diemDanh = (object?)null, gvVaoLop = vao };
     }
 
     static string PhongHienTai(LopDangHoc l, string danhTinh)

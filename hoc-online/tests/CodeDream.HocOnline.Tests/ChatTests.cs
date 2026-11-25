@@ -119,4 +119,65 @@ public class ChatTests
         gio.Luc = gio.Luc.AddSeconds(10);
         Assert.True(g.Thu("hv-1"));
     }
+
+    // ---------- (v6, mục 45) Tin Trợ lý AI chỉ người dạy thấy ----------
+
+    static TinNhan TinAi(string noiDung = "Bé An — Nhìn ra chỗ khác hơn 1 phút") =>
+        new("ai1", Luc.UtcDateTime, LuatChat.TroLyAi, noiDung, LuatChat.NguoiDay, null,
+            [new CanhBaoTrongTin("20261125-140000-000-abcdef", Hs1.DanhTinh, "An", "nhin-ngoai", "Nhìn ra chỗ khác hơn 1 phút")]);
+
+    [Fact]
+    public void Tin_nguoi_day_hoc_sinh_khong_xem_duoc_ke_ca_trung_danh_tinh()
+    {
+        var t = TinAi();
+        Assert.True(LuatChat.XemDuoc(t, Gv.DanhTinh, true));
+        Assert.True(LuatChat.XemDuoc(t, Gv2.DanhTinh, true));
+        Assert.False(LuatChat.XemDuoc(t, Hs1.DanhTinh, false));               // học sinh được nhắc trong tin
+        Assert.False(LuatChat.XemDuoc(t, "tro-ly-ai", false));                // trùng danh tính người gửi
+        Assert.False(LuatChat.XemDuoc(t with { Toi = new NguoiNhanTin(Hs2.DanhTinh, "Bình") }, Hs2.DanhTinh, false));
+    }
+
+    [Fact]
+    public void Tin_nguoi_day_nguoi_nhan_livekit_chi_nguoi_day_khong_bao_gio_null()
+    {
+        var ds = LuatChat.NguoiNhan(TinAi(), [Gv.DanhTinh, Gv2.DanhTinh, Hs1.DanhTinh]);
+        Assert.NotNull(ds);
+        Assert.Equal(new HashSet<string>([Gv.DanhTinh, Gv2.DanhTinh]), ds.ToHashSet());   // không có người gửi, không có học sinh
+        var rong = LuatChat.NguoiNhan(TinAi(), []);
+        Assert.NotNull(rong);
+        Assert.Empty(rong);                                                   // không có người dạy: không gửi cho ai (không phải cả phòng)
+    }
+
+    [Fact]
+    public void Nguoi_dung_gui_khong_bao_gio_ra_pham_nguoi_day()
+    {
+        foreach (var nd in new[] { Hs1, Gv, Gv2 })
+            foreach (var cheDo in new[] { CheDoChat.CaLop, CheDoChat.ChiGv })
+                Assert.NotEqual(LuatChat.NguoiDay, Gui(nd, cheDo, "x").Pham);
+    }
+
+    [Fact]
+    public void Lich_su_tin_ai_va_doc_lai_jsonl_cu_thieu_truong()
+    {
+        using var tam = new ThuMucTam();
+        var gio = new GioCoDinh(Luc);
+        var lop = Guid.NewGuid();
+        // Dòng jsonl cũ (trước v6) không có canhBao.
+        var dir = Directory.CreateDirectory(Path.Combine(tam.DuongDan, lop.ToString())).FullName;
+        File.WriteAllText(Path.Combine(dir, "2026-01-01.jsonl"),
+            """{"id":"a","luc":"2026-01-01T00:00:00Z","tu":{"danhTinh":"gv-1","ten":"Cô","vaiTro":"thay-co"},"noiDung":"chào","pham":"ca-lop","toi":null}""" + "\n");
+        var kho = new KhoChat(tam.DuongDan, gio);
+        var cu = Assert.Single(kho.LichSu(lop, Hs1.DanhTinh, false));
+        Assert.Null(cu.CanhBao);
+        kho.Them(lop, TinAi());
+        Assert.Single(kho.LichSu(lop, Hs1.DanhTinh, false));                  // học sinh vẫn chỉ thấy tin cũ
+        var gv = kho.LichSu(lop, Gv.DanhTinh, true);
+        Assert.Equal(2, gv.Count);
+        Assert.Equal("Bé An — Nhìn ra chỗ khác hơn 1 phút", gv[^1].NoiDung);
+        var moi = new KhoChat(tam.DuongDan, gio);                             // khởi động lại: đọc lại cả canhBao
+        var ai = moi.LichSu(lop, Gv.DanhTinh, true)[^1];
+        Assert.Equal(LuatChat.NguoiDay, ai.Pham);
+        Assert.Equal("nhin-ngoai", Assert.Single(ai.CanhBao!).Loai);
+        Assert.Single(moi.LichSu(lop, Hs2.DanhTinh, false));
+    }
 }

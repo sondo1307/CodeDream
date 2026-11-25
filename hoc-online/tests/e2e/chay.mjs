@@ -2,7 +2,10 @@
 //   node chay.mjs                                   # tự bật mọi thứ (cần LiveKit + egress đang chạy trong Docker)
 //   HOC_ONLINE_URL=http://localhost:3391 node chay.mjs   # dùng máy chủ đang chạy sẵn (đã trỏ vào QLĐT giả)
 // Biến môi trường: CONG (mặc định 3391), CONG_QLDT (18081), HIEN=1 (mở Chrome có giao diện), CHROME (đường dẫn Chrome),
-//   CHI=16,17,25 (chỉ chạy các kịch bản này; bản 3 tự đăng nhập nếu chưa), BUILD (thư mục --artifacts-path khi build máy chủ).
+//   CHI=16,17,25 (chỉ chạy các kịch bản này; bản 3 tự đăng nhập nếu chưa), BUILD (thư mục --artifacts-path khi build máy chủ),
+//   THAM_SO='--LiveKit:UrlTrinhDuyet=ws://localhost:7880' (tham số cấu hình thêm cho máy chủ thử, cách nhau bằng khoảng trắng).
+//   (v6) Giám sát AI chạy trong trình duyệt học sinh, không còn sidecar: kịch bản cần mô hình thật tự "BỎ QUA" nếu chưa tải
+//   (node hoc-online/nhan-dien-web/tai-mo-hinh.mjs).
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -28,6 +31,19 @@ const THAM_SO_LICH = ['--LichHoc:ChuKyGiay=1', '--LichHoc:GiuLichGiay=0', '--Lic
   // Danh sách lớp giữ 3 giây (kịch bản 28 bỏ dạy thay thấy ngay), bảng trắng đầy sau 40 nét (kịch bản 25 thử 413).
   '--Qldt:GiuBoNhoGiay=3', '--BangTrang:NetToiDa=40'];
 
+// (v6) Giám sát AI (thiet-ke.md mục 50.2): thông số rút ngắn cho bộ thử; mọi ngưỡng thời gian phía máy học sinh × HeSoMayYeu (nhiều
+// Chrome chạy cùng lúc trên một máy nên nới ngưỡng "máy chậm" để AI không tự hạ bậc giữa kịch bản).
+const THAM_SO_AI = ['--NhanDien:ChuKyManHinhGiay=3', '--NhanDien:ChuKyNheGiay=6', '--NhanDien:ChuKyCamGiay=3',
+  '--NhanDien:MauCamGiay=1', '--NhanDien:VangMatGiay=6', '--NhanDien:NhinNgoaiGiay=6', '--NhanDien:TabAnGiay=6',
+  '--NhanDien:MatTinHieuGiay=15', '--NhanDien:ChanLapPhut=0.2', '--NhanDien:HanAnhGiay=10', '--NhanDien:HeSoMayYeu=10',
+  '--NhanDien:ChatGomGiay=1', '--NhanDien:ChatToiDaMoiPhut=30'];
+// Mô hình màn hình + ORT web đã tải (wwwroot/lib, gitignore) thì chạy kịch bản cần mô hình thật (32, 45, 48 phần "nhẹ").
+const LIB = path.join(DU_AN, 'wwwroot', 'lib');
+const coMoHinh = fs.existsSync(path.join(LIB, 'onnxruntime-web-1.31.1', 'ort.wasm.min.mjs'))
+  && fs.existsSync(path.join(LIB, 'mo-hinh-man-hinh-1', 'mobileclip-s0', 'vision_model_fp16.onnx'))
+  && fs.existsSync(path.join(LIB, 'mo-hinh-man-hinh-1', 'ocr'));
+
+const THAM_SO_ENV = (process.env.THAM_SO || '').split(/\s+/).filter(Boolean);
 const conCho = [];
 const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -63,14 +79,17 @@ function tat(p) {
 function tatHet() { for (const { p } of conCho) tat(p); }
 
 let mayChu = null;
+let thamSoThem = [];
 function batMayChu() {
   mayChu = bat('hoc-online', 'dotnet', [DLL,
     '--environment', 'Development', '--contentRoot', DU_AN, '--urls', `http://localhost:${CONG}`,
     `--Qldt:DiaChiApi=http://localhost:${CONG_QLDT}/api/v1`, '--Qldt:KhoaTichHop=khoa-gia',
-    `--ThuMucDuLieu=${duLieu}`, ...THAM_SO_LICH], path.join(THU_MUC_KQ, 'may-chu.log'), DU_AN);
+    `--ThuMucDuLieu=${duLieu}`, ...THAM_SO_LICH, ...THAM_SO_AI, ...THAM_SO_ENV, ...thamSoThem], path.join(THU_MUC_KQ, 'may-chu.log'), DU_AN);
 }
 // (v3, kịch bản 22) Khởi động lại máy chủ của bộ thử: cùng cổng, cùng thư mục dữ liệu.
-async function khoiDongLai() {
+// (v4) them: tham số cấu hình thêm cho lần chạy này (vd ['--NhanDien:Bat=false']); [] = như cũ.
+async function khoiDongLai(them = []) {
+  thamSoThem = them;
   if (!mayChu) throw new Error('máy chủ không do chay.mjs bật (HOC_ONLINE_URL) nên không khởi động lại được');
   const cu = mayChu;
   const daTat = new Promise((ok) => (cu.exitCode != null ? ok() : cu.once('exit', ok)));
@@ -104,11 +123,12 @@ try {
     for (let i = 0; i < 40 && !(await congMo(CONG_QLDT)); i++) await ngu(250);
     await doi(base + '/dang-nhap.html', 120);
   }
-  console.log('Thử', base);
+  console.log('Thử', base, coMoHinh ? '(có mô hình AI màn hình)' : '(chưa tải mô hình AI màn hình: kịch bản cần mô hình sẽ BỎ QUA)');
   const qldt = process.env.QLDT_URL || `http://localhost:${CONG_QLDT}/api/v1`;
   const chi = process.env.CHI ? process.env.CHI.split(',').map((x) => x.trim()).filter(Boolean) : null;
   const ketQua = await chayKichBan({ base, qldt, thuMucGhiHinh: THU_MUC_GHI_HINH, thuMucKetQua: THU_MUC_KQ,
-    hienTrinhDuyet: process.env.HIEN === '1', chi, khoiDongLai: mayChu ? khoiDongLai : null });
+    hienTrinhDuyet: process.env.HIEN === '1', chi, khoiDongLai: mayChu ? khoiDongLai : null,
+    duLieu, coMoHinh });
   console.log('\n===== KẾT QUẢ =====');
   for (const k of ketQua) console.log(`${k.ok ? 'ĐẠT ' : 'HỎNG'}  ${String(k.so).padEnd(3)} ${k.ten}${k.ok ? '' : '\n        → ' + k.loi}`);
   const hong = ketQua.filter((k) => !k.ok).length;

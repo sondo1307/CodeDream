@@ -188,6 +188,7 @@ public class LichHocTests
         }
         public Task<DiemDanhBuoiQldt> DiemDanhBuoiAsync(Guid buoiId, CancellationToken ct = default) => throw new NotImplementedException();
         public Task<KetQuaDiemDanhOnline> GhiDiemDanhOnlineAsync(Guid buoiId, YeuCauDiemDanhOnline yc, CancellationToken ct = default) => throw new NotImplementedException();
+        public Task<KetQuaGvVaoLop> GhiGvVaoLopAsync(Guid buoiId, YeuCauGvVaoLop yc, CancellationToken ct = default) => throw new NotImplementedException();
     }
 
     [Fact]

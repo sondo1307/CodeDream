@@ -208,6 +208,12 @@ button.nut-ghi.dang { background: #d92d20; border-color: #d92d20; color: #fff; }
 .bao-dai { padding: .4rem .9rem; font-size: .9rem; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
 .bao-dai.canh { background: var(--canh-nen); color: var(--canh); border-bottom: 1px solid var(--canh); }
 .bao-dai.chieu { background: var(--chinh); color: var(--chinh-chu); }
+/* (v5) Người dạy vào lớp muộn: dải vàng nhẹ + nút "Đã hiểu". */
+.bao-dai.bao-vao-muon { display: flex; align-items: center; justify-content: center; gap: .7rem; flex-wrap: wrap;
+  background: #fef9c3; color: #713f12; border-bottom: 1px solid #facc15; }
+.bao-dai.bao-vao-muon[hidden] { display: none; }
+.bao-vao-muon button { padding: .2rem .7rem; font-size: .85rem; }
+@media (prefers-color-scheme: dark) { .bao-dai.bao-vao-muon { background: #3a3110; color: #fde68a; border-bottom-color: #a16207; } }
 
 /* Sân khấu học sinh: khung chính + thanh vẽ (khi được vẽ) */
 .cot-san-khau { display: flex; flex-direction: column; gap: .5rem; min-height: 0; min-width: 0; }
@@ -506,3 +512,73 @@ button.xong-luu { background: var(--ok-nen); border-color: var(--ok); color: var
 .o-anh figcaption b { color: var(--chu); font-weight: 600; }
 .o-anh .loai { position: absolute; left: 6px; top: 6px; font-size: .68rem; color: #fff; background: #000a; padding: 0 .35rem; border-radius: 4px; }
 .cac-lop .hang-nut a.nut { white-space: nowrap; }
+
+/* ---------- Bản 4 — v4 Giám sát AI (mục 30) ---------- */
+:root { --ai-hoc: #22a06b; --ai-khong-ro: #e2b203; --ai-choi: #e5484d; --ai-vang-mat: #9aa4b2; }
+
+/* Học sinh: thông báo ở phòng chờ, dải trong lớp, chấm khi thu nhỏ */
+.bao-ai { margin: .6rem 0; padding: .6rem .8rem; border: 1px solid var(--chinh); border-left-width: 4px; border-radius: 10px; background: var(--nen); }
+.bao-ai b { display: block; }
+.bao-ai p { margin: .25rem 0 0; font-size: .85rem; }
+.bao-dai.bao-ai-dai { display: flex; align-items: center; justify-content: center; gap: .6rem; background: var(--nen); color: var(--chu); border-bottom: 1px solid var(--chinh); }
+.bao-ai-dai .thu-dai { padding: 0 .45rem; font-size: .85rem; line-height: 1.5; background: transparent; }
+.cham-ai { flex: none; font-size: .66rem; font-weight: 700; padding: 0 .4rem; border-radius: 99px; background: var(--td-xanh, var(--chinh)); color: var(--td-xanh-chu, #fff); cursor: pointer; line-height: 1.35rem; }
+.cham-ai:focus-visible { outline: 2px solid var(--td-xanh, var(--chinh)); outline-offset: 2px; }
+
+/* Người dạy: huy hiệu trạng thái + dải 30 phút trên thẻ */
+.huy-hieu .ai-nhan { font-weight: 600; cursor: help; }
+.huy-hieu .ai-nhan[data-trang-thai="hoc"] { background: var(--ok-nen); color: var(--ok); }
+.huy-hieu .ai-nhan[data-trang-thai="khong-ro"] { background: var(--canh-nen); color: var(--canh); }
+.huy-hieu .ai-nhan[data-trang-thai="choi"] { background: var(--tat-nen); color: var(--tat); }
+.huy-hieu .ai-nhan[data-trang-thai="vang-mat"] { background: var(--nen); color: var(--phu); border: 1px dashed var(--vien); }
+.ai-dai { position: relative; height: 6px; width: 100%; border-radius: 3px; background: var(--nen); overflow: hidden; box-shadow: inset 0 0 0 1px var(--vien); }
+.ai-dai > span { position: absolute; top: 0; bottom: 0; }
+.ai-dai > span[data-trang-thai="hoc"] { background: var(--ai-hoc); }
+.ai-dai > span[data-trang-thai="khong-ro"] { background: var(--ai-khong-ro); }
+.ai-dai > span[data-trang-thai="choi"] { background: var(--ai-choi); }
+.ai-dai > span[data-trang-thai="vang-mat"] { background: var(--ai-vang-mat); }
+.the-hv.ai-choi { border-color: var(--ai-choi); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ai-choi) 45%, transparent) inset; }
+
+/* Bảng "Cảnh báo AI" */
+.ben-ai { display: flex; flex-direction: column; gap: .45rem; min-height: 0; flex: 1; overflow: auto; }
+.ben-ai > p { margin: 0; }
+.ai-tinh-trang { font-weight: 600; font-size: .88rem; padding: .3rem .55rem; border-radius: 8px; background: var(--nen); }
+.ai-tinh-trang[data-trang-thai="dang"] { background: var(--ok-nen); color: var(--ok); }
+.ai-ds { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.ai-canh-bao { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: .5rem; padding: .45rem; border-radius: 10px; background: var(--nen); border-left: 3px solid var(--ai-khong-ro); font-size: .85rem; }
+.ai-canh-bao[data-loai="man-hinh-choi"] { border-left-color: var(--ai-choi); }
+.ai-canh-bao .ai-anh { width: 96px; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; background: var(--toi); cursor: zoom-in; display: block; }
+.ai-canh-bao .ai-anh.trong { display: grid; place-items: center; font-size: .68rem; color: var(--phu); cursor: default; background: var(--mat); border: 1px dashed var(--vien); }
+.ai-noi-dung { display: grid; gap: .2rem; min-width: 0; }
+.ai-dau { display: flex; gap: .4rem; align-items: baseline; }
+.ai-dau b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ai-dau time { margin-left: auto; color: var(--phu); font-size: .72rem; font-variant-numeric: tabular-nums; }
+.ai-ly-do { line-height: 1.3; overflow-wrap: anywhere; }
+.ai-danh-gia { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.ai-danh-gia button { padding: .15rem .55rem; font-size: .8rem; }
+.ai-danh-gia select { width: auto; padding: .15rem .3rem; font-size: .8rem; }
+.ai-danh-gia .ai-dung:hover:not(:disabled) { border-color: var(--ok); color: var(--ok); }
+.ai-danh-gia .ai-sai:hover:not(:disabled) { border-color: var(--tat); color: var(--tat); }
+.ai-da-danh-gia { background: transparent; border-style: dashed; }
+.ai-da-danh-gia.dung { color: var(--ok); }
+.ai-da-danh-gia.sai { color: var(--tat); }
+.thanh-duoi [data-bieu-tuong="ai"] { --bt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2'/%3E%3Cpath d='M6 12s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4z'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='black'/%3E%3C/svg%3E"); }
+/* Bốn tab bên (thêm "Cảnh báo AI"): chữ nhỏ lại, thiếu chỗ thì xuống dòng thay vì tràn ra ngoài. */
+.tab-ben { flex-wrap: wrap; }
+.tab-ben:has(> [data-ben="ai"]:not([hidden])) button { flex: 1 1 auto; font-size: .85rem; padding: .3rem .4rem; }
+
+/* ---------- Bản 6 — AI trên máy học sinh + cảnh báo vào chat (mục 49) ---------- */
+/* Thẻ sức máy của học sinh (khác bậc đầy đủ) */
+.huy-hieu .ai-may { cursor: help; background: var(--nen); color: var(--phu); border: 1px dashed var(--vien); }
+.huy-hieu .ai-may[data-bac="tat"] { background: var(--canh-nen); color: var(--canh); border-color: var(--canh); }
+/* Ảnh bằng chứng đang tới từ máy học sinh */
+.ai-canh-bao .ai-anh.ai-cho-anh { color: var(--canh); border-color: var(--canh); }
+/* Bấm "Xem bằng chứng" trong chat → tô nổi cảnh báo 3 giây */
+.ai-canh-bao.ai-noi-bat { outline: 2px solid var(--chinh); outline-offset: 1px; animation: ai-noi-bat 1s ease-in-out 3; }
+@keyframes ai-noi-bat { 50% { background: color-mix(in srgb, var(--chinh) 16%, var(--nen)); } }
+@media (prefers-reduced-motion: reduce) { .ai-canh-bao.ai-noi-bat { animation: none; } }
+/* Tin "Trợ lý AI" trong chat (chỉ người dạy thấy) */
+.tin.tin-ai { border-left-color: var(--ai-choi); background: color-mix(in srgb, var(--ai-choi) 8%, var(--nen)); }
+.tin.tin-ai .nhan-rieng { background: var(--ai-choi); color: #fff; }
+.tin-ai-nut { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+.tin-ai-nut .mo-canh-bao { padding: .15rem .55rem; font-size: .78rem; }

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đánh giá phân loại màn hình trên trình duyệt</title>
+</head>
+<body>
+<p id="trang-thai">Đang chờ lệnh từ chay.mjs…</p>
+<script type="module">
+// Trang thử do danh-gia/chay.mjs mở (máy chủ tĩnh 127.0.0.1). Chạy đúng mã của trình duyệt học sinh (wwwroot/nhan-dien/phan-loai-web.mjs) trên luồng
+// chính (để CDP Emulation.setCPUThrottlingRate có tác dụng), wasm một luồng (không cross-origin isolation) trừ khi chay.mjs bật --coi.
+import { BoPhanLoaiWeb } from '/nhan-dien/phan-loai-web.mjs';
+
+let bo = null;
+let soByteTai = 0;
+const trangThai = (s) => { document.getElementById('trang-thai').textContent = s; };
+
+window.napBo = async (ch) => {
+  const t0 = performance.now();
+  const ort = await import(ch.webgpu ? '/ort/ort.webgpu.min.mjs' : '/ort/ort.wasm.min.mjs');
+  ort.env.wasm.wasmPaths = '/ort/';
+  ort.env.wasm.numThreads = ch.luong || 1;
+  ort.env.logLevel = 'error';
+  const cauHinh = await (await fetch('/nhan-dien/cau-hinh.json')).json();
+  delete cauHinh.cauMoTa; // trình duyệt không cần câu mô tả (vector đã tính sẵn)
+  const taiFile = async (d) => { const b = await (await fetch('/mo-hinh/' + d)).arrayBuffer(); soByteTai += b.byteLength; return b; };
+  const taiNhung = async (ten) => { const r = await fetch(ten === 'mobileclip-s0' ? '/nhan-dien/nhung-mobileclip-s0.json' : `/web/nhung/${ten}.json`); const t = await r.text(); soByteTai += t.length; return JSON.parse(t); };
+  const tuyChonPhien = { executionProviders: ch.webgpu ? ['webgpu', 'wasm'] : ['wasm'], graphOptimizationLevel: ch.toiUu || 'all', enableCpuMemArena: false, enableMemPattern: ch.memPattern !== '0' };
+  bo = await BoPhanLoaiWeb.tao(ort, {
+    taiFile, taiNhung, cauHinh, anh: ch.anh || null, ocr: ch.ocr || null, tuyChonPhien,
+    ocrTuyChon: { canhNho: ch.det || 736, hopToiDa: ch.hopToiDa || 400 }, rongOcr: ch.rong || null,
+  });
+  trangThai('Đã nạp');
+  return { napMs: Math.round(performance.now() - t0), soByteTai, coi: self.crossOriginIsolated, webgpu: 'gpu' in navigator };
+};
+
+// Mẫu chụp ở độ phân giải thật; thu về rộng RONG_KHUNG bằng ĐÚNG phép của trang học sinh (giam-sat-ai.js layKhungMan:
+// createImageBitmap(nguồn, {resizeWidth, resizeHeight, resizeQuality: 'medium'})), để OCR / mô hình ảnh được đo trên cùng loại ảnh.
+const RONG_KHUNG = 960;   // GET /ai/cau-hinh rongAnh mặc định
+const CHAT_LUONG_THU = new URLSearchParams(location.search).get('thu') || 'medium';
+async function giai(url) {
+  const blob = await (await fetch(url)).blob();
+  const goc = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const w0 = goc.width, h0 = goc.height;
+  let bm = goc;
+  if (w0 > RONG_KHUNG) {
+    bm = await createImageBitmap(goc, { resizeWidth: RONG_KHUNG, resizeHeight: Math.max(1, Math.round((h0 * RONG_KHUNG) / w0)), resizeQuality: CHAT_LUONG_THU });
+    goc.close();
+  }
+  const c = new OffscreenCanvas(bm.width, bm.height);
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(bm, 0, 0);
+  bm.close();
+  return g.getImageData(0, 0, c.width, c.height);
+}
+
+window.chayAnh = async (url, ocr = true) => {
+  const t0 = performance.now();
+  const anh = await giai(url);
+  const t1 = performance.now();
+  const kq = await bo.phanLoai(anh, { ocr });
+  kq.doTre.giaiMs = Math.round(t1 - t0);
+  const heap = performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : null;
+  return { ...kq, heapMB: heap };
+};
+</script>
+</body>
+</html>

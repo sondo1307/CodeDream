@@ -16,6 +16,10 @@ sealed class LiveKitGia : HttpMessageHandler
     public readonly ConcurrentQueue<(string PhuongThuc, JsonElement Than)> DaGoi = new();
     /// <summary>Trả lời ListEgress theo room_name (egress đang chạy), JSON items.</summary>
     public string? GhiDangChay;
+    /// <summary>Phương thức Twirp trả 503 (giả LiveKit lỗi).</summary>
+    public readonly ConcurrentDictionary<string, bool> Loi = new();
+    /// <summary>Chạy trước khi ghi nhận một SendData (theo topic): giả việc khác chen vào lúc máy chủ đang gửi.</summary>
+    public Func<string, Task>? TruocKhiGui;
 
     public IEnumerable<string> Topic => DaGoi.Where(g => g.PhuongThuc == "SendData").Select(g => g.Than.GetProperty("topic").GetString()!);
 
@@ -26,7 +30,10 @@ sealed class LiveKitGia : HttpMessageHandler
     {
         var phuongThuc = request.RequestUri!.Segments[^1];
         var than = JsonDocument.Parse(await request.Content!.ReadAsStringAsync(ct)).RootElement.Clone();
+        if (TruocKhiGui is { } truoc && phuongThuc == "SendData") await truoc(than.GetProperty("topic").GetString()!);
         DaGoi.Enqueue((phuongThuc, than));
+        if (Loi.ContainsKey(phuongThuc))
+            return new HttpResponseMessage(HttpStatusCode.ServiceUnavailable) { Content = new StringContent("{}", Encoding.UTF8, "application/json") };
         string tra = phuongThuc switch
         {
             "ListRooms" => JsonSerializer.Serialize(new
@@ -49,6 +56,9 @@ sealed class QldtGia : IQldtClient
     public List<BuoiQldt> Lich = [];
     public readonly ConcurrentQueue<YeuCauDiemDanhOnline> DaGhi = new();
     public Func<YeuCauDiemDanhOnline, KetQuaDiemDanhOnline>? Ghi;
+    /// <summary>(v5) A6 đã nhận; GhiGv: trả lời tuỳ chỉnh (ném QldtException để giả lỗi).</summary>
+    public readonly ConcurrentQueue<YeuCauGvVaoLop> DaGhiGv = new();
+    public Func<YeuCauGvVaoLop, KetQuaGvVaoLop>? GhiGv;
 
     public Task<DangNhapQldt> DangNhapAsync(string taiKhoan, string matKhau, CancellationToken ct = default) => throw new NotImplementedException();
     public Task<HocSinhQldt> HocSinhAsync(Guid userId, bool boQuaBoNho = false, CancellationToken ct = default) => throw new NotImplementedException();
@@ -61,6 +71,12 @@ sealed class QldtGia : IQldtClient
         DaGhi.Enqueue(yc);
         return Task.FromResult(Ghi?.Invoke(yc) ?? new KetQuaDiemDanhOnline(buoiId,
             [.. yc.Items.Select(i => new KetQuaMucDiemDanh(i.HocVienId, i.TrangThai, "da_ghi", null))], []));
+    }
+    public Task<KetQuaGvVaoLop> GhiGvVaoLopAsync(Guid buoiId, YeuCauGvVaoLop yc, CancellationToken ct = default)
+    {
+        DaGhiGv.Enqueue(yc);
+        return Task.FromResult(GhiGv?.Invoke(yc) ?? new KetQuaGvVaoLop(buoiId,
+            [.. yc.Items.Select(i => new KetQuaMucGvVaoLop(i.NguoiDungId, "da_ghi", null, i.GioVao, 0, "nguoi_day", null))]));
     }
 }
 
@@ -195,7 +211,7 @@ public sealed partial class V3Tests : IDisposable
         l.BangHien = true;
         l.TrinhChieu = new TrinhChieuDto(DanhTinhHv1, "Trần Bé An");
         var j = JsonDocument.Parse(l.Metadata()).RootElement;
-        Assert.Equal(["khoaMic", "cheDoChat", "ghiHinh", "nhom", "ghiTuDong", "buoi", "sapKetThuc", "bang", "trinhChieu"],
+        Assert.Equal(["khoaMic", "cheDoChat", "ghiHinh", "nhom", "ghiTuDong", "buoi", "sapKetThuc", "bang", "trinhChieu", "ai"],
             j.EnumerateObject().Select(p => p.Name));
         Assert.True(j.GetProperty("ghiTuDong").GetBoolean());
         var b = j.GetProperty("buoi");

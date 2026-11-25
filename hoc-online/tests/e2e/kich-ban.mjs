@@ -3,6 +3,8 @@
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
+import { randomBytes } from 'node:crypto';
+import { chupManHinhGia, manHinhCanvas } from './man-hinh-gia.mjs';
 
 const LOP = '40000000-0000-0000-0000-000000000001';
 const MAT_KHAU = 'matkhau1';
@@ -19,7 +21,8 @@ const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/M
 const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
 function chac(dk, loi) { if (!dk) throw new Error(loi); }
 
-export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hienTrinhDuyet = false, chi = null, khoiDongLai = null }) {
+export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hienTrinhDuyet = false, chi = null, khoiDongLai = null,
+  duLieu = null, coMoHinh = false }) {
   const log = (...a) => console.log('  ·', ...a);
   fs.mkdirSync(thuMucKetQua, { recursive: true });
   const browser = await chromium.launch({
@@ -35,7 +38,9 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
   const trangs = [];
   let traLoiPrompt = null;   // chữ trả lời hộp prompt() (bảng trắng: công cụ Chữ)
 
-  async function moTrang(ten) {
+  // (v4) manGia: màn hình chia sẻ là canvas vẽ trang giả (man-hinh-gia.mjs) thay cho "Entire screen" giả của Chrome;
+  // choPhepRieng: lỗi console được phép riêng trang này.
+  async function moTrang(ten, { manGia = false, choPhepRieng = [] } = {}) {
     const ctx = await browser.newContext({ permissions: ['camera', 'microphone'], viewport: { width: 1440, height: 900 }, baseURL: base });
     await ctx.addInitScript(() => {
       window.__dem = { gdm: 0, gum: 0 };
@@ -45,15 +50,27 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
       if (g) md.getDisplayMedia = (...a) => { window.__dem.gdm++; return g(...a); };
       md.getUserMedia = (...a) => { window.__dem.gum++; return u(...a); };
     });
+    if (manGia) await ctx.addInitScript(manHinhCanvas);
     const page = await ctx.newPage();
     page.on('pageerror', (e) => loiTrang.push({ trang: ten, noiDung: 'pageerror: ' + e.message }));
     page.on('console', (m) => {
       if (m.type() !== 'error') return;
       const noiDung = `${m.text()} @ ${m.location()?.url || ''}`;
-      if (choPhep.some((re) => re.test(noiDung))) return;
+      if (choPhep.some((re) => re.test(noiDung)) || choPhepRieng.some((re) => re.test(noiDung))) return;
       loiTrang.push({ trang: ten, noiDung });
     });
     page.on('dialog', (d) => (d.type() === 'prompt' ? d.accept(traLoiPrompt ?? '') : d.accept()).catch(() => {}));
+    // (v6) Không yêu cầu nào của trang / Worker được đi ra ngoài máy chủ thử + LiveKit (vd thống kê MediaPipe tới
+    // odml.pa.googleapis.com — đã chặn trong worker-cam.js): tính là lỗi trang (kịch bản 15, 29, 39, 49 bắt). LiveKit có thể ở máy khác
+    // (LiveKit:UrlTrinhDuyet, vd VPS): chỉ cho đường báo hiệu /rtc của nó.
+    ctx.on('request', (q) => {
+      let u;
+      try { u = new URL(q.url()); } catch { return; }
+      if (/^(https?|wss?):$/.test(u.protocol) && !['localhost', '127.0.0.1', '[::1]'].includes(u.hostname)
+        && !/^\/rtc(\/|$)/.test(u.pathname)) {
+        loiTrang.push({ trang: ten, noiDung: `yêu cầu ra ngoài máy: ${q.method()} ${u.origin}${u.pathname}` });
+      }
+    });
     const t = { ten, ctx, page };
     trangs.push(t);
     return t;
@@ -825,7 +842,8 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
   // 12. Mời ra / cho vào lại
   await kichBan(12, 'Mời ra → không vào lại được; Cho vào lại → vào được', async () => {
     const p = gv.page, h = hs3.page;
-    choPhep.push(/\/vao\b.*\b403\b|\b403\b.*\/vao\b/);
+    // (v4) Phòng chờ của học sinh bị mời ra cũng hỏi /ai/cau-hinh → 403 (mục 28.1).
+    choPhep.push(/\/(vao|ai\/cau-hinh)\b.*\b403\b|\b403\b.*\/(vao|ai\/cau-hinh)\b/);
     // Đang xem cam hs3 trong thẻ lúc hs3 rời lớp → bỏ xem; vào lại không tự phát video trong thẻ.
     await nutThe(p, HS.hs3.ten, '📷 Cam').click();
     await doiVideoThe(p, HS.hs3.danhTinh, 'camera');
@@ -1860,6 +1878,848 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
       const ds = loiTrang.slice(dauV3);
       chac(ds.length === 0, `${ds.length} lỗi: ` + ds.map((l) => `[${l.trang}] ${l.noiDung}`).join(' || ').slice(0, 1500));
     });
+
+    await chayKichBanV4();
+    await chayKichBanV5();
+
+    // ======================================================================
+    // Bản 4 + Bản 6 (docs/thiet-ke.md mục 32.4, 50.2): giám sát AI. Mọi mô hình chạy trong trình duyệt học sinh; máy chủ chỉ nhận
+    // nhãn + số (JSON) và xin MỘT ảnh bằng chứng khi đã tạo cảnh báo. Không còn sidecar.
+    // - hs1 chia sẻ "màn hình" là canvas vẽ trang giả (code / game / video, man-hinh-gia.mjs). Camera hs1 bị chặn thư viện MediaPipe
+    //   (tat = thieu-thu-vien, bỏ luật camera) để trạng thái chỉ theo màn hình.
+    // - Kịch bản cần nhãn có kiểm soát chặn /ai/man-hinh của trang (fulfill {xuLy:'bo-qua'}) rồi gửi mẫu JSON tay bằng cookie học sinh;
+    //   kịch bản 32, 45 (và phần "nhẹ" của 48) dùng mô hình thật trên trang (BỎ QUA nếu chưa tải wwwroot/lib).
+    // - hs2 dùng camera giả của Chrome (không có mặt) cho luật vắng mặt.
+    // ======================================================================
+    async function chayKichBanV4() {
+      const dauV4 = loiTrang.length;
+      const RE_MP = /mediapipe-tasks-vision/;
+      const RE_ORT = /onnxruntime-web/;
+      const coThuVienMp = fs.existsSync(path.join(path.dirname(new URL(import.meta.url).pathname), '../../src/CodeDream.HocOnline/wwwroot/lib/mediapipe-tasks-vision-1.2.2/vision_bundle.mjs'));
+      const THU_AI = duLieu ? path.join(duLieu, 'nhan-dien') : null;
+      const anhGia = {};                  // loai → data URL PNG
+      const apiAi = (duoi = '') => `/api/lop/${LOP}/ai${duoi}`;
+      const aiGv = async () => (await gv.ctx.request.get(apiAi())).json();
+      const dongAi = async (k) => (await aiGv()).hocVien?.find((d) => d.danhTinh === HS[k].danhTinh) || null;
+      let hsAi = null;                    // hs1 (trang màn hình giả)
+
+      // ----- Hợp đồng mẫu màn hình (mục 43.1) -----
+      const NHAN = ['code', 'hoc-code', 'tai-lieu', 'game', 'video', 'mang-xa-hoi', 'khac'];
+      const HOC = ['code', 'hoc-code', 'tai-lieu'];
+      const KHOA_MAU = ['maMau', 'tab', 'bac', 'lyDo', 'chuKyGiay', 'nhan', 'doTinCay', 'luat', 'xacSuat', 'tuKhoa', 'coOcr', 'doTre', 'moHinh'];
+      const KHOA_CAM = ['tu', 'den', 'soMau', 'coMat', 'nhieuMat', 'nhinNgoai', 'nhamMat', 'soMauDienThoai', 'dienThoai', 'msTrungVi', 'tat',
+        'bac', 'soMauMat', 'thieu'];
+      // Danh sách từ được phép (cau-hinh.json bản chuẩn duy nhất ở wwwroot/nhan-dien/): tuKhoa + giaoDien.
+      const TU_DUOC_PHEP = (() => {
+        const f = path.join(path.dirname(new URL(import.meta.url).pathname), '../../src/CodeDream.HocOnline/wwwroot/nhan-dien/cau-hinh.json');
+        try {
+          const c = JSON.parse(fs.readFileSync(f, 'utf8'));
+          return new Set([...Object.values(c.tuKhoa || {}), ...Object.values(c.giaoDien || {})].flat());
+        } catch { return null; }
+      })();
+      const maMauMoi = () => randomBytes(8).toString('hex');
+      // Mẫu JSON tay: nhãn `nhan` với độ tin `doTinCay`, xác suất còn lại chia đều (tổng = 1, 3 chữ số).
+      function mauJson(nhan, { tuKhoa = [], doTinCay = 0.93, luat = 'tu-khoa', tab = 'hien', bac = 'day-du', lyDo = null, chuKyGiay = 3 } = {}) {
+        const maMau = maMauMoi();
+        if (bac === 'tat') {
+          return { maMau, tab, bac, lyDo, chuKyGiay, nhan: null, doTinCay: null, luat: null, xacSuat: null, tuKhoa: [], coOcr: false,
+            doTre: { anhMs: 0, ocrMs: 0, tongMs: 0 }, moHinh: 'mobileclip-s0-fp16+ppocrv4-det544' };   // như giam-sat-ai.js thanMau
+        }
+        const conLai = Math.floor(((1 - doTinCay) / 6) * 1000) / 1000;
+        const xacSuat = Object.fromEntries(NHAN.map((n) => [n, n === nhan ? 0 : conLai]));
+        xacSuat[nhan] = Math.round((1 - conLai * 6) * 1000) / 1000;
+        return { maMau, tab, bac, lyDo, chuKyGiay, nhan, doTinCay, luat, xacSuat, tuKhoa, coOcr: tuKhoa.length > 0,
+          doTre: { anhMs: 800, ocrMs: tuKhoa.length ? 6000 : 0, tongMs: tuKhoa.length ? 6900 : 820 }, moHinh: 'mobileclip-s0-fp16+ppocrv4-det544' };
+      }
+      const MAU = {
+        code: (o) => mauJson('code', { tuKhoa: ['visualstudiocode'].filter((t) => !TU_DUOC_PHEP || TU_DUOC_PHEP.has(t)), luat: 'clip', ...o }),
+        game: (o) => mauJson('game', { tuKhoa: ['roblox'], ...o }),
+        video: (o) => mauJson('video', { tuKhoa: ['youtube'], ...o }),
+      };
+      // Gửi mẫu JSON tay bằng cookie của học sinh (cách mẫu trước ≥ 1,7 s: 429 khi sớm hơn 0,5 × ChuKyManHinhGiay = 1,5 s).
+      const lanGuiCuoi = new Map();
+      async function guiMau(t, mau) {
+        const cho = (lanGuiCuoi.get(t) || 0) + 1700 - Date.now();
+        if (cho > 0) await ngu(cho);
+        lanGuiCuoi.set(t, Date.now());
+        const r = await t.ctx.request.post(apiAi('/man-hinh'), { headers: { ...CHONG_CSRF, 'Content-Type': 'application/json' }, data: JSON.stringify(mau) });
+        let kq = null;
+        try { kq = await r.json(); } catch { /* không phải JSON */ }
+        return { ma: r.status(), kq, maMau: mau.maMau };
+      }
+      // Ảnh JPEG nhỏ vẽ bằng canvas (trên trang người dạy, không tải gì từ mạng).
+      async function jpegNho(rong = 320, cao = 180) {
+        const b64 = await gv.page.evaluate(async ([w, h]) => {
+          const c = new OffscreenCanvas(w, h), x = c.getContext('2d');
+          x.fillStyle = '#4aa8ff'; x.fillRect(0, 0, w, h); x.fillStyle = '#e53935'; x.fillRect(w / 4, h / 4, w / 2, h / 2);
+          const b = new Uint8Array(await (await c.convertToBlob({ type: 'image/jpeg', quality: 0.8 })).arrayBuffer());
+          let s = ''; for (const v of b) s += String.fromCharCode(v);
+          return btoa(s);
+        }, [rong, cao]);
+        return Buffer.from(b64, 'base64');
+      }
+      const guiAnh = (t, maMau, body) => t.ctx.request.post(apiAi(`/man-hinh/${maMau}/anh`),
+        { headers: { ...CHONG_CSRF, 'Content-Type': 'image/jpeg' }, data: body });
+
+      // Rộng ảnh JPEG (đọc đoạn SOF).
+      function rongJpeg(b) {
+        for (let i = 2; i + 9 < b.length;) {
+          if (b[i] !== 0xFF) return null;
+          const m = b[i + 1], dai = b.readUInt16BE(i + 2);
+          if (m >= 0xC0 && m <= 0xC3) return b.readUInt16BE(i + 7);
+          i += 2 + dai;
+        }
+        return null;
+      }
+
+      // ----- Chặn / ghi mẫu màn hình của trang học sinh -----
+      // cheDo theo trang: 'chan' (fulfill {xuLy:'bo-qua', canAnh:false}, máy chủ không nhận), 'qua' (gửi thật),
+      // 'sua' (gửi thật; mẫu có nhãn đầu tiên được sửa phản hồi thành canAnh:true rồi về 'qua').
+      const mauTrang = new Map();         // t → [{ luc, json, kieu, kichThuoc, ma, kq, canAnh }]
+      const anhTrang = new Map();         // t → [{ luc, maMau, kieu, rong, dau, kichThuoc }]
+      const cheDo = new Map();            // t → 'chan' | 'qua' | 'sua'
+      const dsMau = (t) => mauTrang.get(t) || [];
+      async function ghiManTrang(t, cd = 'chan') {
+        cheDo.set(t, cd);
+        if (mauTrang.has(t)) return;
+        mauTrang.set(t, []); anhTrang.set(t, []);
+        await t.ctx.route('**/ai/man-hinh', async (r) => {
+          if (r.request().method() !== 'POST') return r.continue();
+          const tho = r.request().postData() || '';
+          let json = null;
+          try { json = JSON.parse(tho); } catch { /* sai dạng: kiểm ở kịch bản */ }
+          const muc = { luc: Date.now(), json, kieu: r.request().headers()['content-type'] || '', kichThuoc: Buffer.byteLength(tho), ma: null, kq: null };
+          dsMau(t).push(muc);
+          const cd2 = cheDo.get(t);
+          if (cd2 === 'chan') {
+            muc.ma = 200; muc.kq = { xuLy: 'bo-qua', canAnh: false };
+            return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(muc.kq) });
+          }
+          try {
+            const tl = await r.fetch();
+            muc.ma = tl.status();
+            let kq = null;
+            try { kq = await tl.json(); } catch { /* không phải JSON */ }
+            if (cd2 === 'sua' && tl.status() === 200 && json?.bac !== 'tat' && json?.nhan) {
+              cheDo.set(t, 'qua');
+              muc.suaCanAnh = true;
+              kq = { ...(kq || { xuLy: 'da-nhan' }), canAnh: true };
+              muc.kq = kq;
+              return r.fulfill({ response: tl, body: JSON.stringify(kq), contentType: 'application/json' });
+            }
+            muc.kq = kq;
+            await r.fulfill({ response: tl });
+          } catch { await r.abort().catch(() => {}); }
+        });
+        await t.ctx.route('**/ai/man-hinh/*/anh', async (r) => {
+          const body = r.request().postDataBuffer() || Buffer.alloc(0);
+          const maMau = new URL(r.request().url()).pathname.split('/').at(-2);
+          anhTrang.get(t).push({ luc: Date.now(), maMau, kieu: r.request().headers()['content-type'] || '', rong: rongJpeg(body),
+            dau: body.subarray(0, 3).toString('hex'), kichThuoc: body.length });
+          // Ảnh xin bằng phản hồi bị sửa (kịch bản 45): máy chủ không chờ ảnh này → bộ thử tự trả 200 (tránh 404 trên console).
+          const sua = dsMau(t).some((m) => m.suaCanAnh && m.json?.maMau === maMau);
+          if (sua || cheDo.get(t) === 'chan') return r.fulfill({ status: 200, contentType: 'application/json', body: '{"canhBao":[]}' });
+          return r.continue();
+        });
+      }
+
+      async function datManHinh(loai) {
+        anhGia[loai] ??= await chupManHinhGia(browser, loai);
+        await hsAi.page.evaluate((u) => window.__manGia.dat(u), anhGia[loai]);
+      }
+      // hs1: context mới có màn hình giả; chặn thư viện MediaPipe (camera hs1 báo thieu-thu-vien).
+      async function moHsAi() {
+        if (hs1) await dongTrang(hs1);
+        hs1 = null;
+        const t = await moTrang('hs1', { manGia: true, choPhepRieng: [RE_MP, /Failed to fetch dynamically imported module/] });
+        await t.ctx.route('**/lib/mediapipe-tasks-vision-1.2.2/**', (r) => r.fulfill({ status: 404, body: 'không có (bộ thử)' }));
+        await ghiManTrang(t, 'chan');
+        await t.page.goto('/dang-nhap.html');
+        await dangNhap(t.page, 'hs1');
+        await t.page.waitForURL((u) => u.pathname === '/');
+        hs1 = hsAi = t;
+        return t;
+      }
+      async function doiDk(dk, moTa, ms = 30000, buoc = 500) {
+        let cuoi;
+        for (const het = Date.now() + ms; Date.now() < het; await ngu(buoc)) { cuoi = await dk(); if (cuoi) return cuoi; }
+        throw new Error(`hết ${ms / 1000} giây mà chưa ${moTa}`);
+      }
+      const huyHieu = (k) => the(gv.page, HS[k].ten).locator('.ai-nhan');
+      async function doiHuyHieu(k, trangThai, ms = 30000) {
+        try { await the(gv.page, HS[k].ten).locator(`.ai-nhan[data-trang-thai="${trangThai}"]`).waitFor({ timeout: ms }); }
+        catch {
+          const d = await dongAi(k).catch(() => null);
+          throw new Error(`thẻ ${k} không thành "${trangThai}" (huy hiệu: ${await huyHieu(k).getAttribute('data-trang-thai').catch(() => '-')}, `
+            + `GET /ai: ${JSON.stringify({ trangThai: d?.trangThai, manHinh: d?.manHinh, cam: d?.cam, may: d?.may })})`);
+        }
+      }
+      const canhBaoLi = (sel = '') => gv.page.locator(`#ai-ds li.ai-canh-bao${sel}`);
+      const tinAi = (sel = '') => gv.page.locator(`#ds-tin li.tin.tin-ai${sel}`);
+      async function moBenAi() {
+        await gv.page.click('.tab-ben button[data-ben="ai"]');
+        await gv.page.waitForSelector('#ben-ai:not([hidden])');
+      }
+      async function moBenChat() {
+        await gv.page.click('.tab-ben button[data-ben="chat"]');
+        await gv.page.waitForSelector('#ben-chat:not([hidden])');
+      }
+      async function datCongTac(id, bat) {
+        await moThem(gv.page);
+        const o = gv.page.locator('#' + id);
+        if ((await o.isChecked()) !== bat) {
+          const doiPut = gv.page.waitForResponse((r) => r.url().endsWith('/ai/cai-dat') && r.request().method() === 'PUT');
+          if (bat) await o.check(); else await o.uncheck();
+          chac((await doiPut).ok(), `PUT /ai/cai-dat ${id}=${bat} lỗi`);
+        }
+        await dongThem(gv.page);
+      }
+      // Gửi mẫu `loai` (JSON tay) của học sinh t tới khi có cảnh báo mới loại `loaiCb` của học sinh k. Trả { canhBao, mau: [kết quả guiMau] }.
+      async function taoCanhBao(t, k, { mau = MAU.game, loaiCb = 'man-hinh-choi', ms = 40000 } = {}) {
+        const truoc = new Set((await aiGv()).canhBao.map((c) => c.id));
+        const daGui = [];
+        for (const het = Date.now() + ms; Date.now() < het;) {
+          const g = await guiMau(t, mau());
+          daGui.push(g);
+          chac(g.ma === 200, `mẫu ${k} → ${g.ma} ${JSON.stringify(g.kq)}`);
+          const cb = (await aiGv()).canhBao.find((c) => !truoc.has(c.id) && c.danhTinh === HS[k].danhTinh && c.loai === loaiCb);
+          if (cb) return { canhBao: cb, mau: daGui };
+        }
+        throw new Error(`hết ${ms / 1000} giây mà ${k} chưa có cảnh báo ${loaiCb} (đã gửi ${daGui.length} mẫu)`);
+      }
+      const manifest = () => {
+        const f = path.join(THU_AI, 'nhan', 'manifest.jsonl');
+        return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((d) => JSON.parse(d)) : [];
+      };
+      const mauNhan = (nhan) => { const d = path.join(THU_AI, 'nhan', nhan); return fs.existsSync(d) ? fs.readdirSync(d) : []; };
+      // Mẫu trang gửi đúng hợp đồng 43.1: JSON ≤ 4096 B, khoá ⊆ danh sách, không có chữ OCR, tuKhoa ⊆ cau-hinh.json.
+      function kiemMauTrang(m) {
+        const j = m.json;
+        chac(j && /application\/json/.test(m.kieu), 'mẫu trang không phải JSON: ' + m.kieu);
+        chac(m.kichThuoc <= 4096, 'mẫu trang ' + m.kichThuoc + ' B > 4096');
+        const la = Object.keys(j).filter((k) => !KHOA_MAU.includes(k));
+        chac(la.length === 0, 'mẫu trang có trường lạ (có thể là chữ OCR): ' + la.join(', '));
+        chac(/^[0-9a-f]{16}$/.test(j.maMau), 'maMau sai dạng: ' + j.maMau);
+        chac(['day-du', 'nhe', 'tat'].includes(j.bac), 'bac: ' + j.bac);
+        chac(Array.isArray(j.tuKhoa) && j.tuKhoa.length <= 5, 'tuKhoa: ' + JSON.stringify(j.tuKhoa));
+        if (TU_DUOC_PHEP) chac(j.tuKhoa.every((x) => TU_DUOC_PHEP.has(x)), 'tuKhoa ngoài cau-hinh.json: ' + JSON.stringify(j.tuKhoa));
+      }
+      let canhBaoGame = null;
+      const tenHs = (k) => HS[k].ten;
+
+      // ---------- 30. Mặc định tắt ----------
+      await kichBan(30, 'Giám sát AI mặc định tắt: không thông báo, trang học sinh không gửi mẫu; POST tay → 409', async () => {
+        choPhep.push(/\b409\b/);
+        try {
+          log(coMoHinh ? 'có mô hình AI màn hình (wwwroot/lib)' : 'CHƯA tải mô hình AI màn hình: kịch bản 32, 45 sẽ BỎ QUA');
+          await moHsAi();
+          await chuanBi('gv', 'hs2');
+          await ghiManTrang(hs2, 'chan');
+          await datBuoi([{ bat_dau_sau_giay: 150, thoi_luong: 60 }]);
+          await gvVao();
+          await khongTuGhi();
+          await hsVao(hs1);
+          await datManHinh('code');   // sau khi vào trang lớp (canvas thuộc từng trang)
+          const ttAi = await hs1.page.evaluate(() => tt.ai);
+          chac(ttAi && ttAi.giamSat === false, 'tt.ai của học sinh: ' + JSON.stringify(ttAi));
+          chac(!('baoChat' in ttAi), 'metadata học sinh có baoChat: ' + JSON.stringify(ttAi));
+          chac(await hs1.page.isHidden('#dai-ai'), '#dai-ai hiện khi lớp chưa bật');
+          const ch = await (await hs1.ctx.request.get(apiAi('/cau-hinh'))).json();
+          chac(ch.bat === false, '/ai/cau-hinh: ' + JSON.stringify(ch));
+          await moThem(gv.page);
+          chac(await gv.page.isVisible('#ai-giam-sat') && !(await gv.page.isChecked('#ai-giam-sat')), 'menu gv: "Giám sát AI" phải hiện và chưa bật');
+          chac(await gv.page.isVisible('#ai-bao-chat') && await gv.page.isDisabled('#ai-bao-chat'), 'menu gv: "Báo cảnh báo AI vào chat" phải hiện và bị khoá khi chưa giám sát');
+          await dongThem(gv.page);
+          const dau = dsMau(hs1).length;
+          await ngu(7000);
+          chac(dsMau(hs1).length === dau, `lớp tắt mà trang hs1 vẫn gửi ${dsMau(hs1).length - dau} mẫu`);
+          const g = await guiMau(hs1, MAU.code());
+          chac(g.ma === 409, 'POST /ai/man-hinh (JSON) khi lớp tắt → ' + g.ma);
+          log('tt.ai.giamSat = false (không có baoChat), không #dai-ai, 7 giây không gửi mẫu, POST tay → 409');
+        } finally { choPhep.pop(); }
+      });
+
+      // ---------- 31. Bật → thông báo; mẫu JSON đúng hợp đồng ----------
+      await kichBan(31, 'Người dạy bật "Giám sát AI" → học sinh thấy thông báo mới (trong lớp + phòng chờ); trang gửi mẫu JSON (không chữ OCR)', async () => {
+        await datCongTac('ai-giam-sat', true);
+        await moThem(gv.page);
+        chac(await gv.page.isEnabled('#ai-bao-chat') && await gv.page.isChecked('#ai-bao-chat'), '#ai-bao-chat phải bật sẵn và mở khoá khi giám sát');
+        await dongThem(gv.page);
+        await hs1.page.waitForSelector('#dai-ai:not([hidden])', { timeout: 10000 });
+        const chuDai = await hs1.page.textContent('#dai-ai');
+        chac(/Lớp có bật giám sát AI \(camera và màn hình\)/.test(chuDai) && /AI chạy ngay trên máy của bạn/.test(chuDai), 'chữ #dai-ai sai: ' + chuDai);
+        await hs2.page.goto(urlLop);
+        await hs2.page.waitForURL((u) => u.pathname === '/hoc-vien.html');
+        await hs2.page.waitForSelector('#bao-ai:not([hidden])', { timeout: 10000 });
+        const chuBao = await hs2.page.textContent('#bao-ai');
+        chac(/Lớp có bật giám sát AI \(camera và màn hình\)/.test(chuBao), 'chữ #bao-ai sai: ' + chuBao);
+        chac(/AI chạy ngay trên máy của bạn/.test(chuBao) && /hình camera và màn hình không được gửi đi/.test(chuBao)
+          && /Thầy cô là người xem và quyết định/.test(chuBao), 'chữ #bao-ai thiếu lời riêng tư bản 6: ' + chuBao);
+        log('hs1 trong lớp thấy #dai-ai, hs2 ở phòng chờ thấy #bao-ai (chữ bản 6)');
+        const dau = dsMau(hs1).length;
+        // Lần đầu trang chờ ngẫu nhiên 0–30 s rồi mới tải; trong lúc tải gửi mẫu `tat / dang-tai` mỗi ChuKyNheGiay (6 s).
+        await doiDk(() => dsMau(hs1).length - dau >= 2, 'hs1 gửi 2 mẫu màn hình', 50000);
+        const ds = dsMau(hs1).slice(dau);
+        for (const m of ds) kiemMauTrang(m);
+        chac(!(await hs1.page.evaluate(() => performance.getEntriesByType('resource').some((r) => /\/ai\/man-hinh\/[^/]+\/anh/.test(r.name)))),
+          'trang hs1 đã gửi ảnh /anh khi máy chủ chưa xin');
+        log(`hs1 gửi ${ds.length} mẫu JSON (${ds.map((m) => `${m.json.bac}${m.json.lyDo ? '/' + m.json.lyDo : ''} ${m.json.nhan ?? '-'} ${m.kichThuoc} B`).join(', ')})`);
+      });
+
+      // ---------- 32. Mô hình thật trên trang: màn hình code → học, không ảnh ----------
+      await kichBan(32, 'Mô hình thật trên máy hs1: màn hình VS Code giả → nhãn học, thẻ "Đang học"; không gửi ảnh nào', async () => {
+        if (!coMoHinh) { log('BỎ QUA: chưa tải mô hình AI màn hình (node hoc-online/nhan-dien-web/tai-mo-hinh.mjs)'); return; }
+        await datManHinh('code');
+        cheDo.set(hs1, 'qua');
+        const dauAnh = anhTrang.get(hs1).length;
+        const t0 = Date.now();
+        const m = await doiDk(() => dsMau(hs1).find((x) => x.luc >= t0 && x.json?.bac !== 'tat' && x.json?.nhan && x.ma === 200),
+          'trang hs1 gửi mẫu có nhãn (mô hình đã nạp)', 120000, 1000);
+        kiemMauTrang(m);
+        chac(HOC.includes(m.json.nhan), 'màn hình code mà nhãn: ' + JSON.stringify({ nhan: m.json.nhan, luat: m.json.luat, xacSuat: m.json.xacSuat }));
+        log(`mẫu đầu có nhãn sau ${((m.luc - t0) / 1000).toFixed(1)} s: ${m.json.nhan} ${m.json.doTinCay} (${m.json.luat}, bậc ${m.json.bac}, ${m.json.moHinh}, ${m.json.doTre?.tongMs} ms)`);
+        await doiHuyHieu('hs1', 'hoc', 30000);
+        const d = await dongAi('hs1');
+        chac(HOC.includes(d.manHinh?.nhan), 'nhãn màn hình máy chủ: ' + JSON.stringify(d.manHinh));
+        await the(gv.page, tenHs('hs1')).locator('.ai-dai span[data-trang-thai="hoc"]').first().waitFor({ timeout: 5000 });
+        chac((await canhBaoLi('[data-loai="man-hinh-choi"]').count()) === 0, 'có cảnh báo chơi khi đang code');
+        chac(anhTrang.get(hs1).length === dauAnh, 'đang học mà trang hs1 gửi ảnh /anh');
+        log(`hs1 → hoc (máy chủ: ${d.manHinh.nhan} ${Math.round(d.manHinh.doTinCay * 100)}%), không có yêu cầu /anh`);
+      });
+
+      // ---------- 33. Hai mẫu game → cảnh báo, xin ảnh đúng mẫu thứ 2 ----------
+      await kichBan(33, '2 mẫu "game" → mẫu 2 canAnh; cảnh báo "Đang chờ ảnh…" rồi có ảnh; hs1 403; upload lần 2 / maMau lạ → 404', async () => {
+        choPhep.push(/\b403\b/);
+        try {
+          cheDo.set(hs1, 'chan');
+          await moBenAi();
+          await ngu(2500);   // mẫu trang đang bay (kịch bản 32 gửi thật) không làm mẫu tay bị 429
+          const truoc = new Set((await aiGv()).canhBao.map((c) => c.id));
+          const g1 = await guiMau(hs1, MAU.game());
+          const g2 = await guiMau(hs1, MAU.game());
+          chac(g1.ma === 200 && g2.ma === 200, `mẫu game → ${g1.ma}, ${g2.ma}`);
+          chac(g1.kq?.canAnh === false, 'mẫu 1 phải canAnh false: ' + JSON.stringify(g1.kq));
+          chac(g2.kq?.canAnh === true, 'mẫu 2 (bật cảnh báo) phải canAnh true: ' + JSON.stringify(g2.kq));
+          chac(!('nhan' in (g2.kq || {})), 'phản hồi trả nhãn cho học sinh: ' + JSON.stringify(g2.kq));
+          const li = canhBaoLi('[data-loai="man-hinh-choi"]').first();
+          await li.waitFor({ timeout: 5000 });
+          const id = await li.getAttribute('data-id');
+          chac(!truoc.has(id), 'cảnh báo không mới');
+          await li.locator('span.ai-cho-anh', { hasText: 'Đang chờ ảnh…' }).waitFor({ timeout: 3000 });
+          // Mẫu còn hiệu lực 2 × chuKyGiay (6 s): kiểm thẻ đỏ ngay.
+          await doiHuyHieu('hs1', 'choi', 4000);
+          chac(await the(gv.page, tenHs('hs1')).evaluate((e) => e.classList.contains('ai-choi')), 'thẻ hs1 không có lớp ai-choi');
+          const c0 = (await aiGv()).canhBao.find((c) => c.id === id);
+          chac(c0?.choAnh === true && c0.anh == null, 'cảnh báo trước khi có ảnh: ' + JSON.stringify(c0));
+          log(`cảnh báo "${await li.locator('.ai-ly-do').textContent()}" hiện ngay với "Đang chờ ảnh…"`);
+          const jpg = await jpegNho();
+          const rAnh = await guiAnh(hs1, g2.maMau, jpg);
+          chac(rAnh.status() === 200, 'upload ảnh bằng chứng → ' + rAnh.status());
+          const kqAnh = await rAnh.json();
+          chac(Array.isArray(kqAnh.canhBao) && kqAnh.canhBao.includes(id), 'phản hồi upload: ' + JSON.stringify(kqAnh));
+          await gv.page.waitForFunction((id) => document.querySelector(`li.ai-canh-bao[data-id="${id}"] img.ai-anh`)?.naturalWidth > 0, id, { timeout: 10000 });
+          canhBaoGame = (await aiGv()).canhBao.find((c) => c.id === id);
+          chac(canhBaoGame?.nhan === 'game' && canhBaoGame.anh && canhBaoGame.choAnh === false, 'cảnh báo sau ảnh: ' + JSON.stringify(canhBaoGame));
+          const rTai = await gv.ctx.request.get(apiAi('/anh/' + canhBaoGame.anh));
+          chac(rTai.status() === 200 && rTai.headers()['content-type'] === 'image/jpeg', 'gv tải ảnh: ' + rTai.status() + ' ' + rTai.headers()['content-type']);
+          if (THU_AI) chac(fs.existsSync(path.join(THU_AI, 'bang-chung', LOP.replaceAll('-', ''), canhBaoGame.anh)), 'không có file bằng chứng trên đĩa');
+          log('upload → 200 {canhBao:[id]}, thẻ cảnh báo thay "Đang chờ ảnh…" bằng ảnh (gv tải 200 image/jpeg)');
+          const r2 = await guiAnh(hs1, g2.maMau, jpg);
+          const r3 = await guiAnh(hs1, maMauMoi(), jpg);
+          const r4 = await guiAnh(hs1, g1.maMau, jpg);
+          chac(r2.status() === 404 && r3.status() === 404 && r4.status() === 404, `upload lần 2 ${r2.status()}, maMau lạ ${r3.status()}, mẫu không xin ${r4.status()} (phải 404)`);
+          for (const [duoi, ten] of [['/anh/' + canhBaoGame.anh, 'ảnh bằng chứng'], ['', 'GET /ai'], [`/canh-bao/${id}/danh-gia`, 'đánh giá']]) {
+            const r = duoi.includes('danh-gia')
+              ? await hs1.ctx.request.post(apiAi(duoi), { headers: CHONG_CSRF, data: { dung: true } })
+              : await hs1.ctx.request.get(apiAi(duoi));
+            chac(r.status() === 403, `hs1 ${ten} → ${r.status()}`);
+          }
+          const rCd = await hs1.ctx.request.put(apiAi('/cai-dat'), { headers: CHONG_CSRF, data: { baoChat: false } });
+          chac(rCd.status() === 403, 'hs1 PUT /ai/cai-dat → ' + rCd.status());
+          log('upload lần 2 / maMau lạ / mẫu không xin → 404; thẻ hs1 đỏ; hs1: ảnh / GET /ai / đánh giá / cài đặt → 403');
+        } finally { choPhep.pop(); }
+      });
+
+      // ---------- 34. Đúng / Sai ----------
+      await kichBan(34, 'Đúng / Sai → lưu mẫu có nhãn (nhan/{nhãn}/) + manifest (có moHinh); sửa thành Sai → chuyển thư mục', async () => {
+        chac(canhBaoGame, 'không có cảnh báo trò chơi từ kịch bản 33');
+        chac(THU_AI, 'cần thư mục dữ liệu của bộ thử (chay.mjs tự bật máy chủ)');
+        await moBenAi();
+        const li = canhBaoLi(`[data-id="${canhBaoGame.id}"]`);
+        const tenMau = `${LOP.replaceAll('-', '')}-${canhBaoGame.id}.jpg`;
+        const dau = manifest().length;
+        await li.locator('button.ai-dung').click();
+        await li.locator('.ai-da-danh-gia').waitFor({ timeout: 10000 });
+        await doiDk(() => mauNhan('game').includes(tenMau), 'có nhan/game/' + tenMau, 5000, 200);
+        let m = manifest().slice(dau);
+        chac(m.length === 1 && m[0].dung === true && m[0].nhan === 'game' && m[0].tep === `game/${tenMau}` && !('hoTen' in m[0]),
+          'manifest sau Đúng: ' + JSON.stringify(m));
+        chac('moHinh' in m[0], 'manifest thiếu moHinh: ' + JSON.stringify(m[0]));
+        log(`Đúng → nhan/game/${tenMau}, manifest ${JSON.stringify({ nhan: m[0].nhan, nhanAi: m[0].nhanAi, luat: m[0].luat, moHinh: m[0].moHinh, dung: m[0].dung })}`);
+        await li.locator('.ai-da-danh-gia').click();
+        await li.locator('button.ai-sai').click();
+        await li.locator('select.ai-nhan-dung').selectOption('code');
+        await li.locator('button.ai-luu').click();
+        await doiDk(async () => /Sai/.test(await li.locator('.ai-da-danh-gia').textContent().catch(() => '')), 'hiện "✗ Sai"', 10000, 200);
+        await doiDk(() => mauNhan('code').includes(tenMau) && !mauNhan('game').includes(tenMau), 'mẫu chuyển sang nhan/code/', 5000, 200);
+        m = manifest().slice(dau);
+        chac(m.length === 2 && m[1].dung === false && m[1].nhan === 'code' && m[1].nhanAi === 'game', 'manifest sau Sai: ' + JSON.stringify(m[1]));
+        log(`Sai → "${(await li.locator('.ai-da-danh-gia').textContent()).trim()}", mẫu chuyển sang nhan/code/, manifest thêm dòng`);
+      });
+
+      // ---------- 35. Lớp học làm game ----------
+      await kichBan(35, '"Lớp học làm game": trò chơi không bị báo (trạng thái học); xem video vẫn báo', async () => {
+        await datCongTac('ai-lam-game', true);
+        await gv.page.waitForFunction(() => /lớp làm game/.test(document.querySelector('#ai-tinh-trang')?.textContent || ''), null, { timeout: 5000 });
+        const truoc = new Set((await aiGv()).canhBao.map((c) => c.id));
+        // Chặn lặp 12 s (ChanLapPhut 0,2) + 2 mẫu: nếu lamGame không có tác dụng thì đã có cảnh báo game mới.
+        for (const het = Date.now() + 16000; Date.now() < het;) chac((await guiMau(hs1, MAU.game())).ma === 200, 'mẫu game lỗi');
+        await doiHuyHieu('hs1', 'hoc', 5000);
+        const moi = (await aiGv()).canhBao.filter((c) => !truoc.has(c.id) && c.danhTinh === HS.hs1.danhTinh);
+        chac(!moi.some((c) => c.loai === 'man-hinh-choi'), 'lớp làm game mà vẫn báo: ' + JSON.stringify(moi.map((c) => c.lyDo)));
+        log('lớp làm game: 16 giây mẫu "game" → không cảnh báo, "Đang học"');
+        const { canhBao: cb } = await taoCanhBao(hs1, 'hs1', { mau: MAU.video });
+        chac(cb.nhan === 'video', 'cảnh báo video: ' + JSON.stringify(cb));
+        await canhBaoLi(`[data-id="${cb.id}"]`).waitFor({ timeout: 5000 });
+        log(`mẫu "video" vẫn báo: "${cb.lyDo}"`);
+        await datCongTac('ai-lam-game', false);
+      });
+
+      // ---------- 36. Camera không có mặt (Worker trên máy học sinh) ----------
+      await kichBan(36, 'Camera giả (không có mặt) + MediaPipe trong Worker trên máy học sinh → cảnh báo "không thấy mặt", thẻ vắng mặt', async () => {
+        if (!coThuVienMp) { log('BỎ QUA: thiếu wwwroot/lib/mediapipe-tasks-vision-1.2.2 (node hoc-online/nhan-dien-web/tai-mo-hinh.mjs)'); return; }
+        const cam = [];
+        const ghi = (r) => { if (r.url().includes('/ai/cam') && r.request().method() === 'POST') cam.push(r.request().postDataJSON()); };
+        hs2.page.on('response', ghi);
+        try {
+          await vaoLopHocSinh(hs2.page);
+          await hs2.page.waitForSelector('#dai-ai:not([hidden])', { timeout: 10000 });
+          const t0 = Date.now();
+          const li = await doiDk(async () => (await aiGv()).canhBao.find((c) => c.danhTinh === HS.hs2.danhTinh && c.loai === 'khong-thay-mat'),
+            'có cảnh báo không thấy mặt của hs2', 60000, 1000);
+          log(`"${li.lyDo}" sau ${((Date.now() - t0) / 1000).toFixed(1)} s (choAnh: ${li.choAnh}, ảnh: ${li.anh ? 'có' : 'không'})`);
+          await canhBaoLi(`[data-id="${li.id}"]`).waitFor({ timeout: 5000 });
+          await doiHuyHieu('hs2', 'vang-mat', 10000);
+          chac(cam.length >= 2, 'hs2 gửi ' + cam.length + ' tín hiệu cam');
+          const cuoi = cam.at(-1);
+          chac(cuoi.tat == null && cuoi.soMau >= 1 && cuoi.coMat === 0, 'tín hiệu cam cuối: ' + JSON.stringify(cuoi));
+          chac(cam.every((c) => Object.keys(c).every((k) => KHOA_CAM.includes(k))), 'tín hiệu cam có trường lạ: ' + JSON.stringify(cam.at(-1)));
+          chac(cam.every((c) => c.bac == null || ['day-du', 'nhe', 'toi-thieu'].includes(c.bac)), 'bac cam sai');
+          log(`hs2 gửi ${cam.length} tín hiệu cam (chỉ số đếm, không ảnh), cuối: ${JSON.stringify(cuoi)}`);
+        } finally { hs2.page.off('response', ghi); }
+      });
+
+      // ---------- 37. Thiếu thư viện ORT → AI màn hình tắt, lớp vẫn chạy ----------
+      await kichBan(37, 'Chặn /lib/onnxruntime-web (404) → mẫu tat/thieu-thu-vien; thẻ "Máy chủ thiếu mô hình AI"; lớp vẫn chạy', async () => {
+        const t = await (async () => {
+          if (hs3) await dongTrang(hs3);
+          hs3 = null;
+          const x = await moTrang('hs3', { choPhepRieng: [RE_ORT, /\b404\b/, /Failed to fetch dynamically imported module/] });
+          await x.ctx.route('**/lib/onnxruntime-web-1.31.1/**', (r) => r.fulfill({ status: 404, body: 'không có (bộ thử)' }));
+          await ghiManTrang(x, 'qua');
+          await x.page.goto('/dang-nhap.html');
+          await dangNhap(x.page, 'hs3');
+          await x.page.waitForURL((u) => u.pathname === '/');
+          hs3 = x;
+          return x;
+        })();
+        await hsVao(t);
+        const m = await doiDk(() => dsMau(t).find((x) => x.json?.bac === 'tat' && x.json?.lyDo === 'thieu-thu-vien' && x.ma === 200),
+          'hs3 gửi mẫu tat/thieu-thu-vien', 60000, 1000);
+        kiemMauTrang(m);
+        chac(m.json.nhan == null && m.json.xacSuat == null, 'mẫu tat có nhãn: ' + JSON.stringify(m.json));
+        const the3 = the(gv.page, tenHs('hs3'));
+        await the3.locator('span.ai-may[data-loai="man-hinh"][data-ly-do="thieu-thu-vien"]', { hasText: 'Máy chủ thiếu mô hình AI' }).waitFor({ timeout: 15000 });
+        chac(await t.page.evaluate(() => room?.state === 'connected'), 'hs3 rớt lớp');
+        await theDuCamMan('hs3', 10000);
+        const d = await dongAi('hs3');
+        chac(d?.may?.manHinh?.bac === 'tat' && d.may.manHinh.lyDo === 'thieu-thu-vien', 'DongAi.may hs3: ' + JSON.stringify(d?.may));
+        chac(!(await aiGv()).canhBao.some((c) => c.danhTinh === HS.hs3.danhTinh && c.loai === 'tab-an'), 'mẫu tat mà có cảnh báo tab-an');
+        log('hs3: mẫu tat/thieu-thu-vien, thẻ "Máy chủ thiếu mô hình AI", vẫn trong lớp đủ Cam + Màn hình');
+      });
+
+      // ---------- 45. Đường ảnh bằng chứng thật trên trang ----------
+      await kichBan(45, 'Trang hs1 (mô hình thật): phản hồi canAnh:true → POST /anh cùng maMau, JPEG ≤ 960; canAnh:false → không gửi', async () => {
+        if (!coMoHinh) { log('BỎ QUA: chưa tải mô hình AI màn hình'); return; }
+        await datManHinh('code');
+        const dauAnh = anhTrang.get(hs1).length;
+        const t0 = Date.now();
+        cheDo.set(hs1, 'sua');
+        const m = await doiDk(() => dsMau(hs1).find((x) => x.luc >= t0 && x.suaCanAnh), 'trang hs1 gửi mẫu có nhãn (được sửa canAnh:true)', 60000, 500);
+        const a = await doiDk(() => anhTrang.get(hs1).slice(dauAnh).find((x) => x.luc >= m.luc), 'trang hs1 gửi ảnh /anh', 20000, 250);
+        chac(a.maMau === m.json.maMau, `ảnh gửi maMau ${a.maMau} ≠ mẫu ${m.json.maMau}`);
+        chac(/image\/jpeg/.test(a.kieu) && a.dau === 'ffd8ff', 'ảnh không phải JPEG: ' + JSON.stringify(a));
+        chac(a.rong > 0 && a.rong <= 960, 'ảnh rộng ' + a.rong);
+        chac(a.kichThuoc <= 1024 * 1024, 'ảnh ' + a.kichThuoc + ' B > 1 MB');
+        log(`canAnh:true → /anh sau ${((a.luc - m.luc) / 1000).toFixed(1)} s, cùng maMau, JPEG ${a.rong}px ${(a.kichThuoc / 1024).toFixed(0)} KB`);
+        const dau2 = anhTrang.get(hs1).length, dauMau = dsMau(hs1).length;
+        await doiDk(() => dsMau(hs1).slice(dauMau).filter((x) => x.ma === 200 && x.kq?.canAnh === false).length >= 2, '2 mẫu canAnh:false', 30000);
+        await ngu(1500);
+        chac(anhTrang.get(hs1).length === dau2, 'canAnh:false mà trang vẫn gửi ảnh');
+        log('2 mẫu canAnh:false → không có ảnh nào');
+        cheDo.set(hs1, 'chan');
+      });
+
+      // ---------- 46. Cảnh báo vào chat, chỉ người dạy thấy ----------
+      await kichBan(46, 'Cảnh báo → tin "Trợ lý AI" trong chat gv1 (≤ 5 s); hs1, hs2 không thấy (API, DOM, gói LiveKit); bấm → mở cảnh báo', async () => {
+        cheDo.set(hs1, 'chan');
+        if (!(await hs2.page.isVisible('#lop'))) await vaoLopHocSinh(hs2.page);
+        cheDo.set(hs2, 'chan');
+        // Ghi mọi gói `chat` LiveKit hai học sinh nhận được (mọi phòng của trang).
+        for (const t of [hs1, hs2]) {
+          await t.page.evaluate(() => {
+            window.__goiChat = [];
+            const nghe = (r) => {
+              if (!r || r.__ngheChat) return;
+              r.__ngheChat = true;
+              r.on(LivekitClient.RoomEvent.DataReceived, (payload, _p, _k, topic) => {
+                let tin = null;
+                try { tin = JSON.parse(new TextDecoder().decode(payload)); } catch { /* không phải JSON */ }
+                window.__goiChat.push({ topic, pham: tin?.pham ?? null, tu: tin?.tu?.danhTinh ?? null });
+              });
+            };
+            nghe(room);
+            setInterval(() => nghe(room), 300);
+          });
+        }
+        await moBenChat();
+        await ngu(13000);   // chặn lặp 12 s (ChanLapPhut 0,2) kể từ cảnh báo game trước của hs1
+        const t0 = Date.now();
+        const { canhBao: cb } = await taoCanhBao(hs1, 'hs1');
+        const tin = tinAi(`[data-canh-bao~="${cb.id}"]`);
+        await tin.waitFor({ timeout: 5000 });
+        const chu = await tin.locator('p').textContent();
+        chac(chu.includes(tenHs('hs1')), 'tin AI thiếu tên hs1: ' + chu);
+        chac(/trò chơi/.test(chu) || chu.includes(cb.lyDo || '¤'), 'tin AI thiếu lý do: ' + chu);
+        chac((await tin.locator('.nhan-rieng').textContent()).includes('Chỉ người dạy thấy'), 'tin AI thiếu nhãn "Chỉ người dạy thấy"');
+        chac(/Trợ lý AI/.test(await tin.locator('.dau-tin b').textContent()), 'tin AI không ghi "Trợ lý AI"');
+        chac((await tin.locator('button.tra-loi').count()) === 0, 'tin AI có nút trả lời');
+        log(`gv1 thấy tin AI sau ${((Date.now() - t0) / 1000).toFixed(1)} s: "${chu}"`);
+        await ngu(2000);
+        for (const k of ['hs1', 'hs2']) {
+          const t = { hs1, hs2 }[k];
+          const ls = await (await t.ctx.request.get(`/api/lop/${LOP}/chat`)).json();
+          chac(Array.isArray(ls) && !ls.some((x) => x.pham === 'nguoi-day' || x.tu?.danhTinh === 'tro-ly-ai'), `${k} GET /chat có tin nguoi-day`);
+          chac((await t.page.locator('#ds-tin li.tin-ai, #ds-tin [data-canh-bao]').count()) === 0, `${k} DOM chat có tin AI`);
+          const goi = await t.page.evaluate(() => window.__goiChat || []);
+          chac(!goi.some((g) => g.pham === 'nguoi-day' || g.tu === 'tro-ly-ai'), `${k} nhận gói LiveKit tin AI: ` + JSON.stringify(goi.slice(-5)));
+          log(`${k}: GET /chat ${ls.length} tin, ${goi.filter((g) => g.topic === 'chat').length} gói chat LiveKit — không có tin AI`);
+        }
+        // Bấm "Xem bằng chứng" → mở bảng Cảnh báo AI, tô nổi đúng cảnh báo.
+        await tin.locator(`button.mo-canh-bao[data-id="${cb.id}"]`).click();
+        await gv.page.waitForSelector('#ben-ai:not([hidden])', { timeout: 3000 });
+        await gv.page.waitForSelector(`#ai-ds li.ai-canh-bao.ai-noi-bat[data-id="${cb.id}"]`, { timeout: 3000 });
+        log('bấm "Xem bằng chứng" → #ben-ai mở, li.ai-canh-bao có ai-noi-bat');
+      });
+
+      // ---------- 47. Công tắc baoChat + gộp ----------
+      await kichBan(47, 'Tắt #ai-bao-chat → cảnh báo chỉ ở bảng AI; ai-cai-dat đồng bộ công tắc; bật lại → có; 3 cảnh báo trong 1 s → 1 tin gộp', async () => {
+        cheDo.set(hs1, 'chan'); cheDo.set(hs2, 'chan');
+        if (hs3 && !hs3.page.isClosed()) cheDo.set(hs3, 'chan');
+        await datCongTac('ai-bao-chat', false);
+        await moBenChat();
+        await ngu(13000);
+        const dem0 = await tinAi().count();
+        const { canhBao: cb1 } = await taoCanhBao(hs1, 'hs1');
+        await canhBaoLi(`[data-id="${cb1.id}"]`).waitFor({ state: 'attached', timeout: 5000 });   // bảng AI đang ẩn (đang mở Chat)
+        await ngu(4000);
+        chac((await tinAi().count()) === dem0, 'baoChat tắt mà chat vẫn có tin AI mới');
+        chac((await tinAi(`[data-canh-bao~="${cb1.id}"]`).count()) === 0, 'baoChat tắt mà cảnh báo vào chat');
+        log('baoChat tắt: cảnh báo mới chỉ ở bảng "Cảnh báo AI"');
+        // Đổi bằng API (như người dạy khác) → trang gv1 nhận topic ai-cai-dat, công tắc bật lại.
+        const r = await gv.ctx.request.put(apiAi('/cai-dat'), { headers: CHONG_CSRF, data: { baoChat: true } });
+        chac(r.ok(), 'PUT /ai/cai-dat {baoChat:true} → ' + r.status());
+        const kq = await r.json();
+        chac(kq.baoChat === true && kq.giamSat === true, 'PUT /ai/cai-dat trả: ' + JSON.stringify(kq));
+        await gv.page.waitForFunction(() => document.querySelector('#ai-bao-chat')?.checked === true, null, { timeout: 5000 });
+        chac((await aiGv()).lop.baoChat === true, 'GET /ai lop.baoChat');
+        log('PUT ngoài trang → topic ai-cai-dat → #ai-bao-chat tự bật');
+        await ngu(13000);
+        const { canhBao: cb2 } = await taoCanhBao(hs1, 'hs1');
+        await tinAi(`[data-canh-bao~="${cb2.id}"]`).waitFor({ timeout: 5000 });
+        log('bật lại → cảnh báo mới vào chat');
+        // 3 cảnh báo cùng lúc (3 học sinh, mỗi em 2 mẫu game) → một tin gộp "n cảnh báo AI: …".
+        const ba = ['hs1', 'hs2', 'hs3'].filter((k) => { const t = { hs1, hs2, hs3 }[k]; return t && !t.page.isClosed(); });
+        chac(ba.length === 3, 'cần hs1, hs2, hs3 trong lớp (kịch bản 37 đưa hs3 vào)');
+        await ngu(13000);
+        const truoc = new Set((await aiGv()).canhBao.map((c) => c.id));
+        const tr = { hs1, hs2, hs3 };
+        // Một mẫu "code" trước để đếm "liên tiếp" của cả ba về 0 (hs1 vừa chơi ở trên): cảnh báo bật cùng lúc ở mẫu game thứ 2.
+        await Promise.all(ba.map((k) => guiMau(tr[k], MAU.code())));
+        await Promise.all(ba.map((k) => guiMau(tr[k], MAU.game())));
+        const g2 = await Promise.all(ba.map((k) => guiMau(tr[k], MAU.game())));
+        chac(g2.every((g) => g.ma === 200), 'mẫu game thứ 2: ' + JSON.stringify(g2.map((g) => [g.ma, g.kq])));
+        let moi;
+        try {
+          moi = await doiDk(async () => {
+            const ds = (await aiGv()).canhBao.filter((c) => !truoc.has(c.id) && c.loai === 'man-hinh-choi');
+            return ba.every((k) => ds.some((c) => c.danhTinh === HS[k].danhTinh)) ? ds : null;
+          }, 'có cảnh báo chơi của cả 3 học sinh', 5000, 300);
+        } catch (e) {
+          const g = await aiGv();
+          throw new Error(e.message + ': ' + JSON.stringify({ phanHoi: g2.map((x) => x.kq), moi: g.canhBao.filter((c) => !truoc.has(c.id)).map((c) => [c.danhTinh, c.loai]),
+            dong: g.hocVien.filter((d) => ba.some((k) => HS[k].danhTinh === d.danhTinh)).map((d) => [d.danhTinh, d.trangThai, d.manHinh?.nhan]) }));
+        }
+        const ids = ba.map((k) => moi.find((c) => c.danhTinh === HS[k].danhTinh).id);
+        const tinGop = tinAi(ids.map((id) => `[data-canh-bao~="${id}"]`).join(''));
+        await tinGop.waitFor({ timeout: 5000 });
+        chac((await tinGop.count()) === 1, 'không gộp thành đúng 1 tin');
+        const chuGop = await tinGop.locator('p').textContent();
+        const n = Number(/^(\d+) cảnh báo AI: /.exec(chuGop)?.[1]);
+        chac(n >= 3 && ba.every((k) => chuGop.includes(tenHs(k))), 'tin gộp: ' + chuGop);
+        chac((await tinGop.locator('button.mo-canh-bao').count()) === Math.min(n, 5), 'số nút "Xem: …" sai');
+        chac(/^Xem: /.test(await tinGop.locator('button.mo-canh-bao').first().textContent()), 'nút tin gộp phải là "Xem: {họ tên}"');
+        log(`3 cảnh báo cùng lúc → 1 tin: "${chuGop.slice(0, 160)}"`);
+      });
+
+      // ---------- 48. Máy yếu ----------
+      await kichBan(48, 'hs2 deviceMemory = 1 → mẫu tat/may-yeu, thẻ "Máy yếu — tắt AI màn hình", #ai-tinh-trang đếm; deviceMemory = 2 → bậc nhẹ, chu kỳ 6', async () => {
+        const datBoNho = (gb) => hs2.ctx.addInitScript((v) => {
+          Object.defineProperty(Navigator.prototype, 'deviceMemory', { configurable: true, get: () => v });
+        }, gb);
+        const vaoLai = async () => {
+          await hs2.page.goto(urlLop);
+          await hs2.page.waitForURL((u) => u.pathname === '/hoc-vien.html');
+          await vaoLopHocSinh(hs2.page);
+        };
+        cheDo.set(hs2, 'qua');
+        await datBoNho(1);
+        await vaoLai();
+        chac(await hs2.page.evaluate(() => navigator.deviceMemory) === 1, 'không giả được deviceMemory');
+        const t0 = Date.now();
+        const m = await doiDk(() => dsMau(hs2).find((x) => x.luc >= t0 && x.json?.bac === 'tat' && x.json?.lyDo === 'may-yeu' && x.ma === 200),
+          'hs2 gửi mẫu tat/may-yeu', 60000, 1000);
+        kiemMauTrang(m);
+        await the(gv.page, tenHs('hs2')).locator('span.ai-may[data-loai="man-hinh"][data-bac="tat"][data-ly-do="may-yeu"]',
+          { hasText: 'Máy yếu — tắt AI màn hình' }).waitFor({ timeout: 15000 });
+        await moBenAi();
+        const kTinh = async () => {
+          const g = await aiGv();
+          const trong = await gv.page.evaluate(() => [...hv.keys()].filter((k) => viTri(k)));
+          return g.hocVien.filter((d) => trong.includes(d.danhTinh) && d.may?.manHinh?.bac === 'tat' && d.may.manHinh.lyDo !== 'dang-tai').length;
+        };
+        await doiDk(async () => {
+          const k = await kTinh();
+          const chu = await gv.page.textContent('#ai-tinh-trang');
+          return k >= 1 && chu.includes(`${k} máy tắt AI màn hình`);
+        }, '#ai-tinh-trang hiện số máy tắt AI màn hình', 15000, 500);
+        log(`deviceMemory 1 → tat/may-yeu sau ${((m.luc - t0) / 1000).toFixed(1)} s; "${await gv.page.textContent('#ai-tinh-trang')}"`);
+        if (!coMoHinh) { log('BỎ QUA phần bậc nhẹ: chưa tải mô hình AI màn hình'); return; }
+        await datBoNho(2);
+        await vaoLai();
+        const t1 = Date.now();
+        const m2 = await doiDk(() => dsMau(hs2).find((x) => x.luc >= t1 && x.json?.bac === 'nhe' && x.ma === 200),
+          'hs2 gửi mẫu bậc nhẹ', 120000, 1000);
+        kiemMauTrang(m2);
+        chac(m2.json.chuKyGiay === 6, 'bậc nhẹ chuKyGiay ' + m2.json.chuKyGiay);
+        await the(gv.page, tenHs('hs2')).locator('span.ai-may[data-loai="man-hinh"][data-bac="nhe"]', { hasText: 'AI nhẹ' }).waitFor({ timeout: 15000 });
+        log(`deviceMemory 2 → bậc nhẹ, chuKyGiay ${m2.json.chuKyGiay}, thẻ "AI nhẹ"`);
+      });
+
+      // ---------- 49. Lỗi trang (bản 6) ----------
+      await kichBan(49, 'Bản 6: không có lỗi trang / lỗi console (trừ lỗi cố ý 409 / 403 / 404)', async () => {
+        const ds = loiTrang.slice(dauV4);
+        chac(ds.length === 0, `${ds.length} lỗi: ` + ds.map((l) => `[${l.trang}] ${l.noiDung}`).join(' || ').slice(0, 1500));
+      });
+
+      // Tắt giám sát (cài đặt lưu trên đĩa theo lớp), kết thúc lớp.
+      await kichBan('37b', 'Tắt "Giám sát AI" → học sinh hết thông báo, ngừng gửi mẫu; #ai-bao-chat bị khoá; kết thúc lớp', async () => {
+        // Mẫu / tín hiệu cam đang gửi đúng lúc tắt nhận 409 (thiết kế: vòng dừng).
+        choPhep.push(/\b409\b.*\/ai\/|\/ai\/.*\b409\b/);
+        try {
+          await datCongTac('ai-giam-sat', false);
+          await hs1.page.waitForSelector('#dai-ai', { state: 'hidden', timeout: 10000 });
+          await moThem(gv.page);
+          chac(await gv.page.isDisabled('#ai-bao-chat'), '#ai-bao-chat không bị khoá khi tắt giám sát');
+          await dongThem(gv.page);
+          await ngu(1000);
+          const dau = [hs1, hs2, hs3].filter(Boolean).map((t) => dsMau(t).length);
+          await ngu(8000);
+          const sau = [hs1, hs2, hs3].filter(Boolean).map((t) => dsMau(t).length);
+          chac(sau.every((v, i) => v === dau[i]), 'tắt rồi mà trang học sinh vẫn gửi mẫu: ' + JSON.stringify({ dau, sau }));
+          const d = await aiGv();
+          chac(d.lop.giamSat === false && d.hocVien.length === 0, 'GET /ai sau khi tắt: ' + JSON.stringify(d.lop) + ' ' + d.hocVien.length + ' dòng');
+          log('tắt → #dai-ai ẩn, 8 giây không gửi mẫu, GET /ai không còn dòng học sinh');
+          const trong = [];
+          for (const t of [hs1, hs2, hs3]) if (t && !t.page.isClosed() && (await t.page.isVisible('#lop'))) trong.push(t);
+          await ketThucLopV3(trong);
+        } finally { choPhep.pop(); }
+      });
+
+      // ---------- 38. Toàn cục tắt ----------
+      await kichBan(38, 'NhanDien:Bat=false (khởi động lại máy chủ): menu không có "Giám sát AI" / "Báo cảnh báo AI vào chat", /ai/* 404', async () => {
+        if (!khoiDongLai) throw new Error('không khởi động lại được máy chủ (đang dùng HOC_ONLINE_URL)');
+        choPhep.push(/\b404\b/, /ERR_CONNECTION_REFUSED|ERR_CONNECTION_RESET|ERR_EMPTY_RESPONSE|Failed to fetch|WebSocket|websocket|\b50[234]\b/);
+        try {
+          for (const t of [hs1, hs2, hs3]) if (t && !t.page.isClosed()) await t.page.goto('about:blank');
+          await gv.page.goto('about:blank');
+          await khoiDongLai(['--NhanDien:Bat=false']);
+          await datBuoi([{ bat_dau_sau_giay: 150, thoi_luong: 60 }]);
+          await gvVao();
+          await khongTuGhi();
+          await gv.page.waitForFunction(() => !document.querySelector('#ai-giam-sat') && !document.querySelector('#ai-bao-chat')
+            && !document.querySelector('[data-ben="ai"]'), null, { timeout: 10000 });
+          const ch = await (await hs1.ctx.request.get(apiAi('/cau-hinh'))).json();
+          chac(JSON.stringify(ch) === '{"bat":false}', '/ai/cau-hinh: ' + JSON.stringify(ch));
+          const g = await aiGv();
+          chac(g.bat === false, 'GET /ai: ' + JSON.stringify(g));
+          const r1 = await guiMau(hs1, MAU.code());
+          const r2 = await gv.ctx.request.put(apiAi('/cai-dat'), { headers: CHONG_CSRF, data: { baoChat: true } });
+          const r3 = await guiAnh(hs1, maMauMoi(), await jpegNho());
+          chac(r1.ma === 404 && r2.status() === 404 && r3.status() === 404, `/ai/man-hinh ${r1.ma}, /ai/cai-dat ${r2.status()}, /anh ${r3.status()}`);
+          log('menu không có #ai-giam-sat / #ai-bao-chat, tab "Cảnh báo AI" bị gỡ; /ai/cau-hinh {bat:false}; /ai/man-hinh, /anh, /ai/cai-dat → 404');
+          await ketThucLopV3([]);
+        } finally {
+          await khoiDongLai([]).catch((e) => log('khởi động lại lần 2 lỗi: ' + e.message));
+          choPhep.pop(); choPhep.pop();
+        }
+      });
+
+      // ---------- 39. Lỗi trang ----------
+      await kichBan(39, 'Bản 4 + 6: không có lỗi trang / lỗi console (trừ lỗi cố ý 409 / 403 / 404)', async () => {
+        const ds = loiTrang.slice(dauV4);
+        chac(ds.length === 0, `${ds.length} lỗi: ` + ds.map((l) => `[${l.trang}] ${l.noiDung}`).join(' || ').slice(0, 1500));
+      });
+    }
+
+    // ======================================================================
+    // Bản 5 (docs/thiet-ke.md mục 38.3): giờ vào lớp của người dạy gửi QLĐT (A6) để quản lý / trừ lương.
+    // ======================================================================
+    async function chayKichBanV5() {
+      const dauV5 = loiTrang.length;
+      const GV1_ID = '10000000-0000-0000-0000-000000000001', ADMIN1_ID = '10000000-0000-0000-0000-000000000002';
+      const gvVaoQldt = (buoiId) => qldtThu('GET', '/gv-vao-lop?buoi_id=' + buoiId);
+      const dongGvVao = async (buoiId, id) => (await gvVaoQldt(buoiId)).gv_vao.find((d) => d.nguoi_dung_id === id) || null;
+      async function doiGvVao(buoiId, id, moTa, ms = 15000) {
+        let kq;
+        for (const het = Date.now() + ms; Date.now() < het; await ngu(250)) {
+          kq = await gvVaoQldt(buoiId);
+          const d = kq.gv_vao.find((x) => x.nguoi_dung_id === id);
+          if (d) return { d, kq };
+        }
+        throw new Error(`QLĐT giả: hết ${ms / 1000} giây mà chưa ${moTa}: ${JSON.stringify(kq)}`);
+      }
+      const daiMuon = (t = gv) => t.page.locator('#bao-vao-muon');
+
+      // ---------- 40. Đúng giờ ----------
+      await kichBan(40, 'Người dạy vào đúng giờ → QLĐT có giờ vào (≤ 3 giây), phut_muon 0, nguoi_day; không có dải "vào muộn"', async () => {
+        await chuanBi('gv');
+        const [b] = await datBuoi([{ bat_dau_sau_giay: 60, thoi_luong: 60 }]);
+        const t0 = Date.now();
+        await gvVao();
+        const t1 = Date.now();
+        const { d } = await doiGvVao(b.id, GV1_ID, 'có giờ vào của gv1', 3000);
+        const tre = Date.now() - t1;
+        const gioVao = Date.parse(d.gio_vao);
+        chac(gioVao >= t0 - 5000 && gioVao <= t1 + 2000, `gio_vao ${d.gio_vao} không khớp lúc vào ${new Date(t0).toISOString()}–${new Date(t1).toISOString()}`);
+        chac(d.phut_muon === 0 && d.vai_tro === 'nguoi_day', 'QLĐT: ' + JSON.stringify(d));
+        await ngu(1000);
+        chac(await daiMuon().isHidden(), 'vào đúng giờ mà vẫn hiện dải vào muộn');
+        log(`QLĐT: gv1 vào ${d.gio_vao}, phut_muon 0, nguoi_day (sau ${(tre / 1000).toFixed(1)} giây); không có dải vào muộn`);
+        await ketThucLopV3([]);
+      });
+
+      // ---------- 41. Muộn ----------
+      await kichBan(41, 'Người dạy vào muộn 3 phút → QLĐT phut_muon 3 + khoản trừ; dải "Bạn vào lớp muộn 3 phút…", Đã hiểu; vào lại không đổi', async () => {
+        await chuanBi('gv');
+        const [b] = await datBuoi([{ bat_dau_sau_giay: -185, thoi_luong: 60 }]);
+        await khongTuGhi();
+        const t0 = Date.now();
+        await gvVao();
+        const { d, kq } = await doiGvVao(b.id, GV1_ID, 'có giờ vào của gv1');
+        chac(d.phut_muon === 3 && d.vai_tro === 'nguoi_day', 'QLĐT: ' + JSON.stringify(d));
+        chac(Math.abs(Date.parse(d.gio_vao) - t0) < 15000, `gio_vao ${d.gio_vao} lệch lúc vào`);
+        chac(d.khoan_tru?.so_tien === 20000 && d.khoan_tru?.trang_thai === 'ap_dung', 'khoản trừ: ' + JSON.stringify(d.khoan_tru));
+        await daiMuon().waitFor({ state: 'visible', timeout: 5000 });
+        const chu = (await gv.page.textContent('#bao-vao-muon-chu')).trim();
+        const mong = `Bạn vào lớp muộn 3 phút so với giờ học (${hhmm(vn(b.ngay_gio))}).`;
+        chac(chu === mong, `dải vào muộn: "${chu}" (mong "${mong}")`);
+        await gv.page.click('#bao-vao-muon-dong');
+        chac(await daiMuon().isHidden(), 'bấm "Đã hiểu" mà dải chưa ẩn');
+        log(`QLĐT: gv1 vào ${d.gio_vao}, muộn 3 phút, trừ 20.000đ; dải: "${chu}"`);
+        // Thoát rồi vào lại: giờ vào giữ nguyên, không có lần đổi nào thêm, dải không hiện lại.
+        await gv.page.goto('about:blank');
+        await ngu(1500);
+        await gvVao();
+        await ngu(4000);
+        const sau = await gvVaoQldt(b.id);
+        const d2 = sau.gv_vao.find((x) => x.nguoi_dung_id === GV1_ID);
+        chac(d2.gio_vao === d.gio_vao, `vào lại mà giờ vào đổi: ${d.gio_vao} → ${d2.gio_vao}`);
+        chac(sau.so_lan_doi === 1 && kq.so_lan_doi === 1, `số lần đổi ${kq.so_lan_doi} → ${sau.so_lan_doi}`);
+        chac(await daiMuon().isHidden(), 'vào lại mà dải vào muộn hiện lại');
+        log(`vào lại: giờ vào giữ nguyên, so_lan_doi = 1 (so_lan_goi = ${sau.so_lan_goi}), dải không hiện lại`);
+        await ketThucLopV3([]);
+      });
+
+      // ---------- 42. Thử lại + khởi động lại ----------
+      await kichBan(42, 'QLĐT lỗi 503 → tự thử lại; khởi động lại máy chủ giữa chừng → giờ vào ban đầu vẫn được gửi', async () => {
+        if (!khoiDongLai) throw new Error('không khởi động lại được máy chủ (đang dùng HOC_ONLINE_URL)');
+        await chuanBi('gv');
+        choPhep.push(/ERR_CONNECTION|ERR_EMPTY_RESPONSE|Failed to fetch|NetworkError|WebSocket|websocket|\b50[234]\b|net::/i);
+        try {
+          // a) Lỗi tạm hai lần: lần thử thứ ba (sau 5 s + 15 s) ghi được.
+          await qldtThu('POST', '/loi', { duong: 'gv-vao-lop', so_lan: 2, ma: 503 });
+          const [b] = await datBuoi([{ bat_dau_sau_giay: -60, thoi_luong: 60 }]);
+          await khongTuGhi();
+          const t0 = Date.now();
+          await gvVao();
+          const { d, kq } = await doiGvVao(b.id, GV1_ID, 'ghi được sau hai lần 503', 45000);
+          chac(kq.so_lan_goi >= 3, 'số lần gọi A6: ' + kq.so_lan_goi);
+          chac(Math.abs(Date.parse(d.gio_vao) - t0) < 15000 && d.phut_muon >= 1 && d.khoan_tru?.so_tien === 20000, 'QLĐT: ' + JSON.stringify(d));
+          log(`503 hai lần → ghi được sau ${((Date.now() - t0) / 1000).toFixed(0)} giây (${kq.so_lan_goi} lần gọi), gio_vao ${d.gio_vao}`);
+          await ketThucLopV3([]);
+
+          // b) Lỗi kéo dài, người dạy vào rồi rời lớp, khởi động lại máy chủ, bỏ lỗi → hàng đợi (file buổi) gửi đúng giờ vào ban đầu.
+          await qldtThu('POST', '/loi', { duong: 'gv-vao-lop', so_lan: 100000, ma: 503 });
+          const [b2] = await datBuoi([{ bat_dau_sau_giay: -60, thoi_luong: 60 }]);
+          await khongTuGhi();
+          const t2 = Date.now();
+          await gvVao();
+          for (const het = Date.now() + 10000; Date.now() < het && (await gvVaoQldt(b2.id)).so_lan_goi < 1;) await ngu(250);
+          chac((await gvVaoQldt(b2.id)).so_lan_goi >= 1, 'máy chủ chưa gửi A6 lần nào');
+          await gv.page.goto('about:blank');      // người dạy rời lớp: sau khởi động lại không còn ai trong phòng để quét lại
+          await ngu(1000);
+          await khoiDongLai();
+          log('A6 đang lỗi 503, người dạy đã rời lớp → đã khởi động lại máy chủ');
+          await qldtThu('POST', '/loi', { duong: 'gv-vao-lop', so_lan: 0, ma: 503 });
+          const { d: d2 } = await doiGvVao(b2.id, GV1_ID, 'gửi lại giờ vào sau khởi động lại', 90000);
+          chac(Math.abs(Date.parse(d2.gio_vao) - t2) < 15000, `gio_vao ${d2.gio_vao} không phải lúc vào ban đầu ${new Date(t2).toISOString()}`);
+          log(`sau khởi động lại: QLĐT nhận gio_vao ${d2.gio_vao} (lúc vào ban đầu)`);
+          await gvVao();
+          await ngu(2000);
+          chac((await dongGvVao(b2.id, GV1_ID)).gio_vao === d2.gio_vao, 'vào lại sau khởi động lại mà giờ vào đổi');
+          await ketThucLopV3([]);
+        } finally {
+          choPhep.pop();
+          await qldtThu('POST', '/loi', { duong: 'gv-vao-lop', so_lan: 0, ma: 503 }).catch(() => {});
+        }
+      });
+
+      // ---------- 43. Người khác ----------
+      await kichBan(43, 'Quản trị vào lớp trong giờ (gv1 là người dạy) → QLĐT ghi vai_tro "khac", không khoản trừ; học sinh không tạo dòng', async () => {
+        await chuanBi('gv', 'hs2');
+        const [b] = await datBuoi([{ bat_dau_sau_giay: -125, thoi_luong: 60 }]);
+        await khongTuGhi();
+        const ad = await moTrangDangNhap('admin1');
+        try {
+          await gvVao(ad);
+          await hsVao(hs2);
+          const { d } = await doiGvVao(b.id, ADMIN1_ID, 'có giờ vào của admin1');
+          await ngu(2500);
+          const kq = await gvVaoQldt(b.id);
+          chac(d.vai_tro === 'khac' && d.khoan_tru === null && d.phut_muon >= 2, 'QLĐT admin1: ' + JSON.stringify(d));
+          chac(kq.gv_vao.length === 1, 'QLĐT có dòng khác ngoài admin1: ' + JSON.stringify(kq.gv_vao));
+          log(`QLĐT: admin1 vai_tro khac, muộn ${d.phut_muon} phút, không khoản trừ; hs2 vào không tạo dòng`);
+          await ketThucLopV3([hs2], ad);
+        } finally { await dongTrang(ad); }
+      });
+
+      // ---------- 44. Lỗi trang ----------
+      await kichBan(44, 'Bản 5: không có lỗi trang / lỗi console (trừ lỗi cố ý lúc khởi động lại)', async () => {
+        const ds = loiTrang.slice(dauV5);
+        chac(ds.length === 0, `${ds.length} lỗi: ` + ds.map((l) => `[${l.trang}] ${l.noiDung}`).join(' || ').slice(0, 1500));
+      });
+    }
 
     const con = await xoaFileGhiMoi(ghiCoSan, 5000);
     if (con.length) console.log('  ! còn file ghi hình thử:', con.join(', '));

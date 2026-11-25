@@ -9,8 +9,15 @@ namespace CodeDream.HocOnline.Lop;
 public sealed record NguoiGuiTin(string DanhTinh, string Ten, string VaiTro);
 public sealed record NguoiNhanTin(string DanhTinh, string Ten);
 
-/// <summary>Pham: "ca-lop" | "rieng". Tin riêng của học sinh có Toi = null (gửi mọi người dạy).</summary>
-public sealed record TinNhan(string Id, DateTime Luc, NguoiGuiTin Tu, string NoiDung, string Pham, NguoiNhanTin? Toi);
+/// <summary>(v6, mục 45.1) Một cảnh báo AI nhắc trong tin chat của Trợ lý AI (không ảnh, không chữ OCR).</summary>
+public sealed record CanhBaoTrongTin(string Id, string DanhTinh, string HoTen, string Loai, string LyDo);
+
+/// <summary>
+/// Pham: "ca-lop" | "rieng" | (v6) "nguoi-day". Tin riêng của học sinh có Toi = null (gửi mọi người dạy).
+/// <c>CanhBao</c>: chỉ tin "nguoi-day" của Trợ lý AI (dòng jsonl cũ thiếu trường → null).
+/// </summary>
+public sealed record TinNhan(string Id, DateTime Luc, NguoiGuiTin Tu, string NoiDung, string Pham, NguoiNhanTin? Toi,
+    IReadOnlyList<CanhBaoTrongTin>? CanhBao = null);
 
 public sealed record YeuCauChat(string? NoiDung, string? Toi);
 
@@ -19,6 +26,10 @@ public static class LuatChat
 {
     public const string CaLop = "ca-lop";
     public const string Rieng = "rieng";
+    /// <summary>(v6, mục 45.1) Chỉ người dạy thấy. Chỉ máy chủ tạo (Trợ lý AI); <see cref="Tao"/> không bao giờ ra phạm vi này.</summary>
+    public const string NguoiDay = "nguoi-day";
+    /// <summary>Người gửi tin cảnh báo AI.</summary>
+    public static readonly NguoiGuiTin TroLyAi = new("tro-ly-ai", "Trợ lý AI", "he-thong");
     public const int DaiToiDa = 1000;
 
     /// <summary>Tạo tin theo chế độ chat của lớp. <paramref name="tenHocVien"/>: tên học sinh trong lớp theo danh tính (null = không thuộc lớp).</summary>
@@ -53,13 +64,22 @@ public static class LuatChat
         return new TinNhan(id, luc.UtcDateTime, tu, noiDung, pham, toi);
     }
 
-    /// <summary>Tin cả lớp: ai cũng xem. Tin riêng: người gửi, học sinh nhận (nếu có) và mọi người dạy.</summary>
+    /// <summary>
+    /// Tin "nguoi-day": chỉ người dạy (xét TRƯỚC mọi luật khác: người gửi / người nhận trùng danh tính cũng không xem được).
+    /// Tin cả lớp: ai cũng xem. Tin riêng: người gửi, học sinh nhận (nếu có) và mọi người dạy.
+    /// </summary>
     public static bool XemDuoc(TinNhan t, string danhTinh, bool laNguoiDay) =>
-        t.Pham == CaLop || laNguoiDay || t.Tu.DanhTinh == danhTinh || t.Toi?.DanhTinh == danhTinh;
+        t.Pham == NguoiDay ? laNguoiDay
+            : t.Pham == CaLop || laNguoiDay || t.Tu.DanhTinh == danhTinh || t.Toi?.DanhTinh == danhTinh;
 
-    /// <summary>Danh tính nhận tin qua LiveKit; null = cả phòng.</summary>
+    /// <summary>
+    /// Danh tính nhận tin qua LiveKit; null = cả phòng. Tin "nguoi-day": đúng tập người dạy (không bao giờ null, không thêm người gửi;
+    /// tập rỗng thì không gửi cho ai).
+    /// </summary>
     public static IReadOnlyCollection<string>? NguoiNhan(TinNhan t, IEnumerable<string> nguoiDay)
     {
+        // Phòng hờ: danh tính học sinh (hv-…) không bao giờ nhận tin chỉ người dạy thấy.
+        if (t.Pham == NguoiDay) return new HashSet<string>(nguoiDay.Where(d => !d.StartsWith("hv-", StringComparison.Ordinal)));
         if (t.Pham == CaLop) return null;
         var ds = new HashSet<string>(nguoiDay) { t.Tu.DanhTinh };
         if (t.Toi is { } toi) ds.Add(toi.DanhTinh);
@@ -112,6 +132,62 @@ public sealed class KhoChat(string thuMuc, TimeProvider gio)
             File.AppendAllText(Path.Combine(dir, $"{gio.GetLocalNow():yyyy-MM-dd}.jsonl"),
                 JsonSerializer.Serialize(t, Json) + "\n", Encoding.UTF8);
         }
+    }
+
+    /// <summary>
+    /// (v6, mục 29 + 45) Xoá tin "nguoi-day" (cảnh báo của Trợ lý AI: có họ tên học sinh + lý do) cũ hơn <paramref name="giu"/>, cùng hạn
+    /// với file cảnh báo AI. File của ngày đã quá hạn hẳn (ngày + 1 ≤ mốc) được ghi lại không còn dòng "nguoi-day" (file rỗng thì xoá);
+    /// bộ nhớ bỏ các tin "nguoi-day" có Luc &lt; mốc. Tin chat thường không đụng tới. Trả số dòng đã bỏ khỏi đĩa.
+    /// </summary>
+    public int DonTinNguoiDay(TimeSpan giu)
+    {
+        var moc = gio.GetUtcNow() - giu;
+        var bo = 0;
+        foreach (var (_, lz) in _lop)
+        {
+            if (!lz.IsValueCreated) continue;
+            var c = lz.Value;
+            lock (c) c.Tin.RemoveAll(t => t.Pham == LuatChat.NguoiDay && t.Luc < moc.UtcDateTime);
+        }
+        if (!Directory.Exists(thuMuc)) return 0;
+        // Tên file theo ngày giờ địa phương của máy chủ: ngày D kết thúc lúc (D + 1) 00:00 giờ địa phương.
+        var mocDiaPhuong = TimeZoneInfo.ConvertTime(moc, gio.LocalTimeZone).DateTime;
+        foreach (var dir in Directory.EnumerateDirectories(thuMuc))
+        {
+            var lopId = Guid.TryParse(Path.GetFileName(dir), out var g) ? g : (Guid?)null;
+            foreach (var f in Directory.EnumerateFiles(dir, "*.jsonl"))
+            {
+                if (!DateTime.TryParseExact(Path.GetFileNameWithoutExtension(f), "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture,
+                        System.Globalization.DateTimeStyles.None, out var ngay) || ngay.AddDays(1) > mocDiaPhuong) continue;
+                // Khoá theo lớp (cùng khoá với Them) để không ghi đè dòng vừa thêm.
+                object khoa = lopId is { } id && _lop.TryGetValue(id, out var lz) && lz.IsValueCreated ? lz.Value : new object();
+                lock (khoa)
+                {
+                    var giuLai = new List<string>();
+                    var bot = 0;
+                    foreach (var dong in File.ReadLines(f))
+                    {
+                        if (LaDongNguoiDay(dong)) { bot++; continue; }
+                        giuLai.Add(dong);
+                    }
+                    if (bot == 0) continue;
+                    bo += bot;
+                    if (giuLai.All(string.IsNullOrWhiteSpace)) { File.Delete(f); continue; }
+                    var tam = f + ".tmp";
+                    File.WriteAllText(tam, string.Join("\n", giuLai.Where(d => !string.IsNullOrWhiteSpace(d))) + "\n", new UTF8Encoding(false));
+                    File.Move(tam, f, overwrite: true);
+                }
+            }
+        }
+        return bo;
+    }
+
+    /// <summary>Dòng jsonl là tin "nguoi-day"? Dòng hỏng (không đọc được) mà có nhắc phạm vi này cũng coi là có (xoá cho chắc).</summary>
+    static bool LaDongNguoiDay(string dong)
+    {
+        if (string.IsNullOrWhiteSpace(dong)) return false;
+        try { return JsonSerializer.Deserialize<TinNhan>(dong, Json)?.Pham == LuatChat.NguoiDay; }
+        catch (JsonException) { return dong.Contains("\"" + LuatChat.NguoiDay + "\"", StringComparison.Ordinal); }
     }
 
     /// <summary>Tối đa 300 tin gần nhất người này được xem, cũ trước mới sau.</summary>

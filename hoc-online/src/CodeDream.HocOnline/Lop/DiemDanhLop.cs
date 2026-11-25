@@ -64,6 +64,8 @@ public sealed class FileBuoi
     public DateTime? KetThucLuc { get; set; }
     /// <summary>UTC (Z). Lần đầu máy chủ thấy người dạy ở một phòng của lớp từ giờ bắt đầu S (null = buổi chưa có thầy cô).</summary>
     public DateTime? GvCoMatLuc { get; set; }
+    /// <summary>(v5) Giờ vào lớp của người dạy theo userId:N (mục 35.2). File cũ không có trường này = rỗng.</summary>
+    public Dictionary<string, GvVaoBuoi> GvVao { get; set; } = [];
 
     /// <summary>Số lần chụp trạng thái để ghi (tăng dưới <see cref="Khoa"/>); bản cũ hơn bản đã ghi thì bỏ, không đè.</summary>
     [JsonIgnore] internal long PhienBanChup;
@@ -241,6 +243,7 @@ public static class LuatDiemDanh
         if (doiD) f.DaCanhBao = false;
         if (f.Chot.ChotLuc is null && f.Chot.Loi is not null) { f.Chot.Loi = null; f.Chot.LanThu = 0; f.Chot.ThuLaiLuc = null; }
         if (!doiS) return true;
+        LuatVaoLopGv.DoiMoc(f, m);
         foreach (var d in f.HocVien.Values)
         {
             if (d.VaoLuc is { } v && v < m.M.UtcDateTime) d.VaoLuc = null;

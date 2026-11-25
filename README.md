@@ -55,7 +55,16 @@ Log của từng server nằm ở `log/<thương hiệu>-<api|web|hoc>.log`. **C
 python3 scripts/codedream.py kiem-tra [--thuong-hieu deepcode]   # chỉ xem máy còn thiếu gì, không sửa gì
 python3 scripts/codedream.py cai      [--thuong-hieu deepcode]   # chuẩn bị máy + build, không bật server
 python3 scripts/codedream.py api|web|hoc [--thuong-hieu deepcode] # bật một server ở cửa sổ hiện tại
+python3 scripts/codedream.py online [--thuong-hieu deepcode]     # lớp học online
 ```
+
+`cai` còn chuẩn bị **giám sát AI** của lớp học online (bước 7): chạy `node hoc-online/nhan-dien-web/tai-mo-hinh.mjs` để tải thư viện
+và mô hình vào `hoc-online/src/CodeDream.HocOnline/wwwroot/lib/` (≈ 60 MB, ghim phiên bản, kiểm sha256; chỉ tải từ npm / Hugging Face /
+Google MediaPipe; cần Node.js ≥ 18). **Mọi mô hình chạy trong trình duyệt của học sinh** (kể cả máy yếu: bậc nhẹ / tự tắt); máy chủ trung tâm
+không chạy mô hình nào nên không tốn thêm CPU / GPU. Hình camera và màn hình không rời máy học sinh, trừ một ảnh bằng chứng khi đã có
+cảnh báo. Cảnh báo AI hiện trong bảng "Cảnh báo AI" và (mặc định) trong khung chat của lớp, chỉ người dạy thấy. Lỗi bước này chỉ cảnh báo;
+lớp online vẫn chạy. Không còn sidecar Python (lệnh `nhan-dien` đã bỏ). Xem [hoc-online/README.md](hoc-online/README.md) và
+[hoc-online/docs/thiet-ke.md](hoc-online/docs/thiet-ke.md) mục 40–51.
 
 - `--db-ngoai [--db-host H --db-port P --db-user U]`: dùng PostgreSQL có sẵn thay cho Docker (chỉ khi tạo file cấu hình mới; script hỏi mật khẩu).
 - `--bo-qua-image`: không build image chấm bài (web vẫn chạy, nhưng chỉ chấm được Python hoặc ngôn ngữ đã cài trên máy).
@@ -67,6 +76,7 @@ python3 scripts/codedream.py api|web|hoc [--thuong-hieu deepcode] # bật một 
 | --- | --- | --- |
 | API key AI (trả phí) | ô `ApiKey` của `Gemini` hoặc `Claude` trong `hoc-code/src/CodeDream.HocCode/api-keys.json` (DeepCode: `api-keys.deepcode.json`) | Dán key vào rồi khởi động lại web học code. Chưa có key thì Robo chạy **chế độ thử** (mock), web vẫn dùng được. |
 | Mật khẩu, khoá JWT, khoá tích hợp | `.env` ở gốc (PostgreSQL), `qldt/src/CodeDream.Api/.env` / `.env.deepcode`, `api-keys*.json` | Script tự tạo ở lần chạy đầu. Khoá tích hợp `TICH_HOP_HOC_CODE_KEY` (QLĐT) phải trùng `Qldt.KhoaTichHop` (web học code): script tự điền chỗ còn trống, lệch thì báo. |
+| Mô hình AI cho trình duyệt | `hoc-online/src/CodeDream.HocOnline/wwwroot/lib/` (`onnxruntime-web-*`, `mo-hinh-man-hinh-*`, `mediapipe-tasks-vision-*`) | `cai` tự tải bằng Node (idempotent, kiểm sha256). Công cụ đánh giá Python `hoc-online/nhan-dien/` (tuỳ chọn) có venv / mô hình riêng, không chạy lúc học. |
 | Dữ liệu thật | CSDL QLĐT, `hoc-code/src/CodeDream.HocCode/du-lieu/` (DeepCode: `du-lieu-deepcode/`) | Chuyển từ máy cũ bằng `--goi` (bên dưới). |
 | File đính kèm QLĐT | `qldt/src/CodeDream.Api/du-lieu/luu-tru/` | Chưa nằm trong gói chuyển máy: chép tay nếu có. |
 

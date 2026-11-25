@@ -4,57 +4,117 @@
     {
       "name": "qldt-api",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["scripts/codedream.py", "api"],
+      "runtimeArgs": [
+        "scripts/codedream.py",
+        "api"
+      ],
       "port": 8080
     },
     {
       "name": "qldt-web",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["scripts/codedream.py", "web"],
+      "runtimeArgs": [
+        "scripts/codedream.py",
+        "web"
+      ],
       "port": 3000
     },
     {
       "name": "hoc-code",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["scripts/codedream.py", "hoc"],
+      "runtimeArgs": [
+        "scripts/codedream.py",
+        "hoc"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "hoc-code-cloudflare",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "TruyCap__ChoCloudflare=true",
+        "python3",
+        "scripts/codedream.py",
+        "hoc"
+      ],
       "port": 3100
     },
     {
       "name": "qldt-api-deepcode",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["scripts/codedream.py", "api", "--thuong-hieu", "deepcode"],
+      "runtimeArgs": [
+        "scripts/codedream.py",
+        "api",
+        "--thuong-hieu",
+        "deepcode"
+      ],
       "port": 4080
     },
     {
       "name": "qldt-web-deepcode",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["scripts/codedream.py", "web", "--thuong-hieu", "deepcode"],
+      "runtimeArgs": [
+        "scripts/codedream.py",
+        "web",
+        "--thuong-hieu",
+        "deepcode"
+      ],
       "port": 4000
     },
     {
       "name": "hoc-code-deepcode",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["scripts/codedream.py", "hoc", "--thuong-hieu", "deepcode"],
+      "runtimeArgs": [
+        "scripts/codedream.py",
+        "hoc",
+        "--thuong-hieu",
+        "deepcode"
+      ],
       "port": 4100
     },
     {
       "name": "hoc-code-thu",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "hoc-code/src/CodeDream.HocCode", "--no-launch-profile", "--artifacts-path", "bin/hoc-code-thu",
-        "--", "--environment", "Development", "--urls", "http://localhost:3200",
-        "--ThuongHieu:ThuMucDuLieu=bin/du-lieu-thu", "--Sql:BatTat=false"],
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "hoc-code/src/CodeDream.HocCode",
+        "--no-launch-profile",
+        "--artifacts-path",
+        "bin/hoc-code-thu",
+        "--",
+        "--environment",
+        "Development",
+        "--urls",
+        "http://localhost:3200",
+        "--ThuongHieu:ThuMucDuLieu=bin/du-lieu-thu",
+        "--Sql:BatTat=false"
+      ],
       "port": 3200
     },
     {
       "name": "hoc-online",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "hoc-online/src/CodeDream.HocOnline", "--no-launch-profile", "--", "--environment", "Development"],
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "hoc-online/src/CodeDream.HocOnline",
+        "--no-launch-profile",
+        "--",
+        "--environment",
+        "Development"
+      ],
       "port": 3300
     },
     {
       "name": "hoc-online-deepcode",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["scripts/codedream.py", "online", "--thuong-hieu", "deepcode"],
+      "runtimeArgs": [
+        "scripts/codedream.py",
+        "online",
+        "--thuong-hieu",
+        "deepcode"
+      ],
       "port": 4300
     }
   ]

@@ -4,7 +4,7 @@
     python3 qldt_gia.py [cổng] [--buoi-sau-giay 600] [--thoi-luong 240]     # cổng mặc định 18080
 
 Phục vụ /api/v1/auth/login và /api/v1/tich-hop/hoc-code/{hoc-sinh/{id}, nguoi-day/{id}/lop,
-lop/{id}/buoi, buoi/{id}/diem-danh, buoi/{id}/diem-danh-online} với hình dạng JSON giống qldt/src/CodeDream.Api
+lop/{id}/buoi, buoi/{id}/diem-danh, buoi/{id}/diem-danh-online, buoi/{id}/gv-vao-lop} với hình dạng JSON giống qldt/src/CodeDream.Api
 (snake_case, bọc {success, data}); luật ghi điểm danh online là bản Python của DiemDanhOnline.QuyetDinh
 (hoc-online/docs/thiet-ke.md mục 13). API chỉ để thử ở /api/v1/_thu/* (mục 20.1).
 Khoá tích hợp (header X-Tich-Hop-Key): "khoa-gia".
@@ -75,7 +75,13 @@ DON = {}         # (buoi_id, hoc_vien_id) -> trang_thai
 BAO_VANG = {}    # buoi_id -> {hoc_vien_id: so_lan}
 SO_LAN_GHI = {}  # buoi_id -> số yêu cầu A3 có đổi ít nhất một dòng
 TONG_GHI = {}    # lop_id -> số yêu cầu A3 (diem-danh-online) đã nhận, kể cả bị từ chối (chế độ thử: không được tăng)
-LOI = {}         # "diem-danh-online" | "buoi" -> [so_lan, ma]
+LOI = {}         # "diem-danh-online" | "buoi" | "gv-vao-lop" -> [so_lan, ma]
+# (v5) Giờ vào lớp của người dạy (A6, thiet-ke.md mục 36 / qldt/docs/tru-luong-gv.md §4).
+GV_VAO = {}      # (buoi_id, nguoi_dung_id) -> {gio_vao(datetime), phut_muon, vai_tro}
+SO_LAN_GOI_GV = {}   # buoi_id -> số yêu cầu A6 đã nhận (kể cả lỗi giả / bị từ chối)
+SO_LAN_DOI_GV = {}   # buoi_id -> số yêu cầu A6 có ghi / sửa ít nhất một dòng
+# Mức trừ cài sẵn (chỉ để thử hình dạng JSON): (từ phút, đến phút | None = trở lên, số tiền).
+MUC_TRU = [(1, 5, 20000), (6, None, 50000)]
 
 
 def bay_gio():
@@ -119,6 +125,7 @@ def la_guid(s):
 def dat_lai():
     with KHOA_DL:
         BUOI.clear(); DIEM_DANH.clear(); DON.clear(); BAO_VANG.clear(); SO_LAN_GHI.clear(); TONG_GHI.clear(); LOI.clear()
+        GV_VAO.clear(); SO_LAN_GOI_GV.clear(); SO_LAN_DOI_GV.clear()
         now = bay_gio()
         for lop in CAC_LOP.values():
             if lop["hinh_thuc"] != "online":
@@ -299,6 +306,89 @@ def ghi_diem_danh_online(b, body):
     return 200, {"buoi_id": b["id"], "ket_qua": ket_qua, "diem_danh": diem_danh_cua(b["id"])}
 
 
+# ---------- (v5) A6: giờ vào lớp của người dạy ----------
+
+def tim_muc_tru(phut):
+    for tu, den, tien in MUC_TRU:
+        if tu <= phut and (den is None or phut <= den):
+            return tien
+    return None
+
+
+def gv_vao_json(bid, uid, ket_qua, ly_do):
+    v = GV_VAO.get((bid, uid))
+    if v is None:
+        return {"nguoi_dung_id": uid, "ket_qua": ket_qua, "ly_do": ly_do, "gio_vao": None, "phut_muon": None,
+                "vai_tro": None, "khoan_tru": None}
+    tien = tim_muc_tru(v["phut_muon"]) if v["vai_tro"] == "nguoi_day" and v["phut_muon"] >= 1 else None
+    return {"nguoi_dung_id": uid, "ket_qua": ket_qua, "ly_do": ly_do, "gio_vao": iso(v["gio_vao"]), "phut_muon": v["phut_muon"],
+            "vai_tro": v["vai_tro"],
+            # Như QLĐT thật (KhoanTruTomTat): id, so_tien (số nguyên khi tiền chẵn, vd 50000), trang_thai, ly_do_mien, tinh_vao_luong.
+            "khoan_tru": None if not tien else {"id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"khoan-tru/{bid}/{uid}")),
+                                                "so_tien": tien, "trang_thai": "ap_dung", "ly_do_mien": None,
+                                                "tinh_vao_luong": True}}
+
+
+def ghi_gv_vao_lop(b, body):
+    """Trả (mã HTTP, thân). Giữ giờ vào sớm nhất theo (buổi, người); gửi lại y hệt → giu_nguyen."""
+    sai = "Dữ liệu giờ vào lớp không hợp lệ: "
+    items = body.get("items")
+    if not isinstance(items, list) or not items:
+        return 400, sai + "thiếu items"
+    if len(items) > 50:
+        return 400, sai + "tối đa 50 dòng"
+    ngay_gio, kt = b["ngay_gio"], ket_thuc_cua(b)
+    now = bay_gio()
+    theo_nguoi = {}
+    for it in items:
+        if not isinstance(it, dict):
+            return 400, sai + "item sai"
+        uid = str(it.get("nguoi_dung_id") or "")
+        if not la_guid(uid):
+            return 400, sai + f'nguoi_dung_id "{uid}" sai'
+        uid = str(uuid.UUID(uid))
+        if not str(it.get("gio_vao") or "").strip():
+            return 400, sai + "thiếu gio_vao"
+        g = doc_gio(it.get("gio_vao"))
+        if g is None:
+            return 400, sai + "gio_vao phải là ISO 8601 có độ lệch múi giờ"
+        if g < ngay_gio - timedelta(minutes=120) or g > kt + timedelta(minutes=240):
+            return 400, sai + "gio_vao ngoài khoảng giờ của buổi học"
+        if g > now + timedelta(minutes=5):
+            return 400, sai + "gio_vao ở tương lai"
+        if uid not in theo_nguoi or g < theo_nguoi[uid]:
+            theo_nguoi[uid] = g
+    lop = CAC_LOP[b["lop_id"]]
+    if b["trang_thai"] == "huy":
+        return 409, "Buổi học đã hủy"
+    if lop["hinh_thuc"] != "online":
+        return 409, "Lớp này không học online"
+    if now < ngay_gio - timedelta(minutes=120):
+        return 409, "Chưa đến giờ học"
+    if now > kt + timedelta(hours=48):
+        return 409, "Đã quá hạn ghi giờ vào lớp (48 giờ sau buổi học)"
+    nguoi_day = {n["id"] for n in buoi_json(b)["nguoi_day"] if n}
+    ket_qua, co_doi = [], False
+    for uid, g in theo_nguoi.items():
+        if uid not in NGUOI_THEO_ID:
+            ket_qua.append(gv_vao_json(b["id"], uid, "bo_qua", "khong_co_nguoi"))
+            continue
+        khoa = (b["id"], uid)
+        h = GV_VAO.get(khoa)
+        vai_tro = "nguoi_day" if uid in nguoi_day else "khac"
+        if h is None or (h["gio_vao"] - g).total_seconds() >= 1:
+            GV_VAO[khoa] = {"gio_vao": g, "phut_muon": max(0, phut_muon(g, ngay_gio)), "vai_tro": vai_tro}
+            co_doi = True
+            ket_qua.append(gv_vao_json(b["id"], uid, "da_ghi", None))
+        else:
+            h["vai_tro"] = vai_tro
+            h["phut_muon"] = max(0, phut_muon(h["gio_vao"], ngay_gio))
+            ket_qua.append(gv_vao_json(b["id"], uid, "giu_nguyen", "som_hon_da_co"))
+    if co_doi:
+        SO_LAN_DOI_GV[b["id"]] = SO_LAN_DOI_GV.get(b["id"], 0) + 1
+    return 200, {"buoi_id": b["id"], "ket_qua": ket_qua}
+
+
 def lop_day_thay(uid, now):
     """A4: lớp có buổi (không huỷ) trong [đầu ngày − 1 ngày, đầu ngày + 2 ngày) mà người này dạy thay → {lớp: [buổi]}."""
     dau = now.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -372,6 +462,16 @@ class XuLy(BaseHTTPRequestHandler):
                 TONG_GHI[b["lop_id"]] = TONG_GHI.get(b["lop_id"], 0) + 1
                 ma, kq = ghi_diem_danh_online(b, body)
                 return self.ok(kq) if ma == 200 else self.loi(ma, kq)
+            if p[1:5] == ["api", "v1", "tich-hop", "hoc-code"] and len(p) == 8 and p[5] == "buoi" and p[7] == "gv-vao-lop":
+                bid = p[6].lower()
+                SO_LAN_GOI_GV[bid] = SO_LAN_GOI_GV.get(bid, 0) + 1
+                if self.loi_gia("gv-vao-lop"):
+                    return
+                b = BUOI.get(bid)
+                if b is None:
+                    return self.loi(404, "Không tìm thấy buổi học")
+                ma, kq = ghi_gv_vao_lop(b, body)
+                return self.ok(kq) if ma == 200 else self.loi(ma, kq)
             if p[1:4] == ["api", "v1", "_thu"] and len(p) == 5:
                 return self.thu_post(p[4], body)
         self.loi(404, "Không có đường dẫn này")
@@ -396,6 +496,8 @@ class XuLy(BaseHTTPRequestHandler):
                 moi.append(b)
             for k in [k for k in DIEM_DANH if k[0] not in BUOI]:
                 del DIEM_DANH[k]
+            for k in [k for k in GV_VAO if k[0] not in BUOI]:
+                del GV_VAO[k]
             return self.ok({"buoi": [buoi_json(b) for b in sorted(moi, key=lambda b: b["ngay_gio"])]})
         if ten == "diem-danh":
             bid, hv = str(body.get("buoi_id", "")).lower(), str(body.get("hoc_vien_id", "")).lower()
@@ -413,8 +515,8 @@ class XuLy(BaseHTTPRequestHandler):
             return self.ok({})
         if ten == "loi":
             duong = body.get("duong")
-            if duong not in ("diem-danh-online", "buoi"):
-                return self.loi(400, "duong phải là diem-danh-online hoặc buoi")
+            if duong not in ("diem-danh-online", "buoi", "gv-vao-lop"):
+                return self.loi(400, "duong phải là diem-danh-online, buoi hoặc gv-vao-lop")
             so_lan = body.get("so_lan")
             LOI[duong] = [1 if so_lan is None else int(so_lan), int(body.get("ma") or 503)]   # so_lan 0 = bỏ lỗi đã cài
             return self.ok({})
@@ -433,6 +535,13 @@ class XuLy(BaseHTTPRequestHandler):
                     return self.loi(404, "Không tìm thấy buổi học")
                 return self.ok({"diem_danh": diem_danh_cua(bid), "bao_vang": BAO_VANG.get(bid, {}),
                                 "so_lan_ghi_online": SO_LAN_GHI.get(bid, 0), "trang_thai_buoi": BUOI[bid]["trang_thai"]})
+            if p[1:4] == ["api", "v1", "_thu"] and len(p) == 5 and p[4] == "gv-vao-lop":
+                bid = (q.get("buoi_id") or [""])[0].lower()
+                if bid not in BUOI:
+                    return self.loi(404, "Không tìm thấy buổi học")
+                ds = [{k: v for k, v in gv_vao_json(bid, uid, None, None).items() if k not in ("ket_qua", "ly_do")}
+                      for (b, uid) in GV_VAO if b == bid]
+                return self.ok({"gv_vao": ds, "so_lan_goi": SO_LAN_GOI_GV.get(bid, 0), "so_lan_doi": SO_LAN_DOI_GV.get(bid, 0)})
             if p[1:4] == ["api", "v1", "_thu"] and len(p) == 5 and p[4] == "tong-ghi":
                 return self.ok({"theo_lop": dict(TONG_GHI), "tong": sum(TONG_GHI.values())})
             if p[1:5] != ["api", "v1", "tich-hop", "hoc-code"]:

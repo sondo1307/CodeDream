@@ -29,6 +29,9 @@ let sapKetThucLuc = null;     // tin sap-ket-thuc {luc} (dự phòng khi metadat
 let bang = null, thanhBang = null;
 const thuTuMan = new Map();   // trackSid màn hình người dạy → thứ tự thấy được (lấy track phát sau cùng)
 let demMan = 0;
+// (v6) Giám sát AI (giam-sat-ai.js): mô hình màn hình + camera chạy ngay trên máy học sinh, chỉ khi lớp bật `tt.ai.giamSat`.
+let giamSatAi = null;
+let daiAiThuNho = false;      // học sinh bấm ✕: dải thu thành chấm #cham-ai (không ẩn hẳn được)
 
 // ---------- Phòng chờ ----------
 async function khoiDong() {
@@ -46,6 +49,7 @@ async function khoiDong() {
     $('#ban-la').replaceChildren('Bạn: ', taoTheTag('b', {}, toi.hoTen || ''));
     document.title = lop.ten;
     giaiDoan = 'cho';
+    hienBaoAiCho();
     $('#nut-cam').disabled = false;
     $('#nut-man').disabled = false;
     apLich(lichDau, false);
@@ -81,6 +85,7 @@ function henXemLich() {
   henLich = setTimeout(async () => {
     if (giaiDoan !== 'cho') return;
     const moi = await taiLich();
+    hienBaoAiCho();
     if (moi) apLich(moi); else henXemLich();
   }, ms);
 }
@@ -180,6 +185,7 @@ async function vaoLop() {
   capNhatThanh();
   capNhatChat();
   capNhatNutAmThanh();
+  capNhatAi();
   // Trạng thái lớp lúc kết nối xong có thể đã đổi nhóm (lỡ tin chuyen-phong khi chưa vào hẳn): kiểm lại.
   if (nhomCuaToi(tt) !== (phien.nhomSo ?? null)) chuyenPhong();
 }
@@ -401,7 +407,47 @@ function apTrangThai(moi) {
   capNhatThanh();
   capNhatChat();
   veKhung();
+  capNhatAi();
 }
+
+// ---------- (v4) Giám sát AI ----------
+// Phòng chờ: hiện #bao-ai khi lớp bật giám sát (GET /ai/cau-hinh gọi được cả khi lớp đang khoá).
+async function hienBaoAiCho() {
+  if (giaiDoan !== 'cho' || typeof lopBatGiamSatAi !== 'function') return;
+  const bat = await lopBatGiamSatAi(apiLop);
+  if (giaiDoan === 'cho') $('#bao-ai').hidden = !bat;
+}
+// Trong lớp: dải #dai-ai (thu được thành chấm #cham-ai) + bật / tắt vòng lấy mẫu theo `tt.ai.giamSat`.
+// Chuyển phòng (nhóm) không dừng vòng: metadata phòng nhóm cũng mang `ai`.
+function capNhatAi() {
+  const bat = giaiDoan === 'lop' && !!tt.ai?.giamSat;
+  $('#dai-ai').hidden = !bat || daiAiThuNho;
+  $('#cham-ai').hidden = !bat || !daiAiThuNho;
+  if (typeof taoGiamSatAi !== 'function') return;
+  if (bat) {
+    giamSatAi ??= taoGiamSatAi({ apiLop, layManTrack: () => manTrack, layCamTrack: () => camTrack, chupKhung, baoTinhTrang: hienTinhTrangAi });
+    giamSatAi.batDau();
+  } else giamSatAi?.dung();
+}
+// (v6, mục 41.5) Trạng thái máy trên `title` của #cham-ai (không hiện nhãn AI cho học sinh).
+const CHU_BAO_AI = 'Lớp có bật giám sát AI (camera và màn hình)';
+const CHU_TINH_TRANG_AI = {
+  'dang-tai': 'Đang tải mô hình AI (lần đầu khoảng 45 MB)…',
+  nhe: 'AI chạy chế độ nhẹ vì máy hơi chậm',
+  'may-yeu': 'Máy bạn chưa đủ mạnh nên AI màn hình đã tắt',
+  'khong-ho-tro': 'Trình duyệt này chưa chạy được AI màn hình',
+};
+function hienTinhTrangAi({ man, lyDo }) {
+  const phu = CHU_TINH_TRANG_AI[man === 'tat' ? lyDo : man];
+  const chu = phu ? `${CHU_BAO_AI} — ${phu}` : CHU_BAO_AI;
+  const cham = $('#cham-ai');
+  cham.title = chu;
+  cham.setAttribute('aria-label', chu);
+}
+$('#thu-dai-ai').onclick = () => { daiAiThuNho = true; capNhatAi(); };
+const moRongDaiAi = () => { daiAiThuNho = false; capNhatAi(); };
+$('#cham-ai').onclick = moRongDaiAi;
+$('#cham-ai').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); moRongDaiAi(); } };
 
 // ---------- Vẽ ----------
 function videoDangPhat(p, nguon) {
@@ -583,6 +629,7 @@ $('#nut-ben-chat').onclick = () => {
 };
 $('#nut-roi').onclick = () => {
   giaiDoan = 'ket-thuc';
+  giamSatAi?.dung();
   const r = room; room = null;
   r?.disconnect();
   dungTrack();
@@ -608,6 +655,9 @@ function dungTrack() {
 function ketThuc(chu, phu = '', choVaoLai = false) {
   if (giaiDoan === 'ket-thuc') return;
   giaiDoan = 'ket-thuc';
+  giamSatAi?.dung();
+  $('#dai-ai').hidden = true;
+  $('#cham-ai').hidden = true;
   dungTrack();
   const r = room; room = null;
   r?.disconnect();
@@ -660,7 +710,8 @@ function trongHan(viecLam, han) {
     .finally(() => clearTimeout(hen));
 }
 
-async function chupKhung(track, rongToiDa) {
+// chatLuong: chất lượng JPEG (0,72 cho ảnh kiểm tra; vòng giám sát AI dùng `chatLuongAnh` của cấu hình).
+async function chupKhung(track, rongToiDa, chatLuong = 0.72) {
   const mst = track.mediaStreamTrack;
   const han = Date.now() + HET_GIO_CHUP;
   let nguon = null, v = null;
@@ -684,7 +735,7 @@ async function chupKhung(track, rongToiDa) {
     const c = taoTheTag('canvas');
     c.width = Math.round(w0 * tiLe); c.height = Math.round(h0 * tiLe);
     c.getContext('2d').drawImage(nguon, 0, 0, c.width, c.height);   // không lật: ảnh kiểm tra đúng chiều
-    return await trongHan(new Promise((ok, loi) => c.toBlob((b) => (b ? ok(b) : loi(new Error('không tạo được ảnh'))), 'image/jpeg', 0.72)), han + HET_GIO_CHUP);
+    return await trongHan(new Promise((ok, loi) => c.toBlob((b) => (b ? ok(b) : loi(new Error('không tạo được ảnh'))), 'image/jpeg', chatLuong)), han + HET_GIO_CHUP);
   } finally {
     if (nguon && nguon !== v) nguon.close?.();
     if (v) { v.pause(); v.srcObject = null; }

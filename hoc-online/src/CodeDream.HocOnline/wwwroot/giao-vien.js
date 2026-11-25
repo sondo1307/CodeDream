@@ -34,6 +34,10 @@ let bang = null, thanhBang = null;
 const thuTuMan = new Map();      // trackSid màn hình người dạy khác (phòng chính) → thứ tự thấy được
 let demMan = 0, thuTuManMinh = -1;
 let loiKetThuc = '';             // kết quả chốt điểm danh khi bấm Kết thúc lớp
+// (v4) Giám sát AI (mục 30.2). bat: tính năng bật toàn cục (GET /ai); hv: danh tính → DongAi; canhBao: id → CanhBaoAi.
+// (v6, mục 49) baoChat: cảnh báo mới cũng vào chat (tin "Trợ lý AI" chỉ người dạy thấy). Không còn sanSang (máy chủ không chạy mô hình).
+const ai = { bat: false, giamSat: false, lamGame: false, baoChat: true, hv: new Map(), canhBao: new Map(), li: new Map(),
+  chuaXem: 0, daHoiBat: false, taiLan: 0 };
 
 const tenPhong = (key) => (key === 'chinh' ? 'Lớp chính' : tenNhom(tt, Number(key)));
 const phongDangDung = () => phongs.get(phongDung);
@@ -91,7 +95,7 @@ async function vaoLop() {
     if (ban?.hoTen) $('#ten-minh').textContent = ban.hoTen;
     document.title = (lop?.ten || 'Lớp') + ' – Giáo viên';
     chat = taoKhungChat($('#ds-tin'), ban?.danhTinh, (tin) => (tin.tu?.danhTinh?.startsWith('hv-')
-      ? () => chonGuiToi(tin.tu.danhTinh) : null));
+      ? () => chonGuiToi(tin.tu.danhTinh) : null), moCanhBaoAi);
     taoBang();
     await Promise.all([taiDsHocVien(), ketNoiPhong('chinh', p)]);
     phongDung = 'chinh';
@@ -102,8 +106,10 @@ async function vaoLop() {
     $('#dang-tai').hidden = true;
     $('#lop').hidden = false;
     ghiNhatKy('Bạn đã vào lớp');
+    baoDaVao();
     taiChat();
     taiDiemDanh();
+    taiAi();
     bang.tai();
     batCamLucDau();
     capNhatGioHoc();
@@ -111,6 +117,19 @@ async function vaoLop() {
     if (err.status !== 401) $('#loi-tai').textContent = err.message;
   } finally { dangVao = false; }
 }
+
+// (v5, mục 37) Báo đã vào phòng: máy chủ ghi giờ vào lớp của người dạy gửi QLĐT. Vào muộn thì hiện dải nhẹ, mỗi buổi một lần.
+async function baoDaVao() {
+  let kq;
+  try { kq = await api(apiLop('/da-vao'), { method: 'POST', chuyen401: false }); } catch { return; }
+  const g = kq?.gvVaoLop;
+  if (!g || !(g.phutMuon >= 1)) return;
+  const khoa = 'vao-muon-' + (tt.buoi?.id || g.batDau);
+  try { if (sessionStorage.getItem(khoa)) return; sessionStorage.setItem(khoa, '1'); } catch { /* không dùng được sessionStorage */ }
+  $('#bao-vao-muon-chu').textContent = `Bạn vào lớp muộn ${g.phutMuon} phút so với giờ học (${g.gioBatDau}).`;
+  $('#bao-vao-muon').hidden = false;
+}
+$('#bao-vao-muon-dong').onclick = () => { $('#bao-vao-muon').hidden = true; };
 
 // (v3) Lớp khoá theo lịch: hiện giờ mở, đếm ngược, tới giờ thì tự vào lại.
 function hienKhoa(l, loi) {
@@ -341,6 +360,9 @@ function ganSuKien(ph) {
      else if (topic === 'diem-danh') nhanDiemDanh(tin);
      else if (topic === 'sap-ket-thuc') { sapKetThucLuc = tin.luc || null; capNhatGioHoc(); }
      else if (topic === 'chat' && chat?.them(tin) && tin.tu?.danhTinh !== ban?.danhTinh) baoTinMoi();
+     else if (topic === 'ai') nhanDongAi(tin);
+     else if (topic === 'ai-canh-bao') nhanCanhBaoAi(tin, true);
+     else if (topic === 'ai-cai-dat') nhanCaiDatAi(tin);
    })
    // Kết nối lại phòng chính (mục 15.3): tin bang / diem-danh có thể đã lỡ → tải lại.
    .on(E.Reconnected, () => {
@@ -348,6 +370,7 @@ function ganSuKien(ph) {
      if (ph.room.metadata) apTrangThai(docTrangThai(ph.room.metadata));
      bang?.tai();
      taiDiemDanh();
+     taiAi();
    })
    .on(E.Disconnected, (lyDo) => xuLyNgat(ph, lyDo));
 }
@@ -428,6 +451,7 @@ function apTrangThai(moi, dau = false) {
   if (!cu.bang?.hien && tt.bang?.hien) bang?.tai();
   if (!dau && !cu.sapKetThuc && tt.sapKetThuc) ghiNhatKy(`Lớp sẽ tự kết thúc lúc ${gioVn(tt.sapKetThuc)}`, 'canh');
   if (tt.sapKetThuc) sapKetThucLuc = null;
+  apAiTuTrangThai(dau);
   $('#nut-bang').classList.toggle('bat', !!tt.bang?.hien);
   $('#nut-bang').textContent = tt.bang?.hien ? 'Ẩn bảng trắng' : 'Bảng trắng';
   thanhBang?.capNhat(tt.bang);
@@ -469,6 +493,7 @@ function capNhatDem() {
   const tong = hv.size;
   const coMat = [...hv.keys()].filter((k) => viTri(k)).length;
   $('#dem').textContent = `${coMat}/${tong} học sinh có mặt`;
+  veTinhTrangAi();
 }
 
 function veGvKhac() {
@@ -588,7 +613,8 @@ function veThe(danhTinh) {
     thayCon(st.the, dau,
       taoTheTag('div', { class: 'huy-hieu' },
         st.biMoiRa ? taoTheTag('span', { class: 'tat' }, 'Đã mời ra') : taoTheTag('span', {}, 'Chưa vào lớp'),
-        nhanNhom),
+        nhanNhom, huyHieuAi(danhTinh)),
+      daiAi(danhTinh),
       hinhAnh(st),
       st.biMoiRa ? taoTheTag('div', { class: 'hang-nut nho' },
         taoTheTag('button', { type: 'button', onclick: () => choVaoLai(st) }, '↩ Cho vào lại')) : null);
@@ -612,7 +638,8 @@ function veThe(danhTinh) {
   const dongDd = dd.get(danhTinh);
   const dangChieu = tt.trinhChieu?.danhTinh === danhTinh;
   const oChinh = vt.ph.key === 'chinh';
-  st.the.className = 'the-hv' + (ngoaiTab ? ' canh' : '') + (!cam || !man ? ' thieu' : '') + (dangChieu ? ' dang-chieu' : '');
+  st.the.className = 'the-hv' + (ngoaiTab ? ' canh' : '') + (!cam || !man ? ' thieu' : '') + (dangChieu ? ' dang-chieu' : '')
+    + (dongAiHien(danhTinh)?.trangThai === 'choi' ? ' ai-choi' : '');
   thayCon(st.the,
     taoTheTag('header', {}, taoTheTag('b', { title: st.truong || '' }, st.hoTen), tay ? taoTheTag('span', { class: 'tay' }, '✋') : null),
     taoTheTag('div', { class: 'huy-hieu' },
@@ -622,7 +649,9 @@ function veThe(danhTinh) {
       taoTheTag('span', { class: mic ? 'bat' : '' }, mic ? '🎤 Đang mở mic' : 'Mic tắt'),
       dongDd?.trangThai === 'muon' ? taoTheTag('span', { class: 'muon', title: 'Vào lớp muộn' }, `Muộn ${dongDd.phutMuon ?? '?'}'`) : null,
       dangChieu ? taoTheTag('span', { class: 'chieu' }, '📽 Đang trình chiếu') : null,
-      ngoaiTab ? taoTheTag('span', { class: 'tat' }, 'Ở tab khác' + (st.tabAnTu ? ' từ ' + gioPhut(st.tabAnTu) : '')) : null),
+      ngoaiTab ? taoTheTag('span', { class: 'tat' }, 'Ở tab khác' + (st.tabAnTu ? ' từ ' + gioPhut(st.tabAnTu) : '')) : null,
+      huyHieuAi(danhTinh)),
+    daiAi(danhTinh),
     hinh,
     taoTheTag('div', { class: 'hang-nut nho' },
       taoTheTag('button', { type: 'button', onclick: () => kiemTra([danhTinh]), title: 'Chụp màn hình + cam ngay bây giờ' }, '📸 Chụp'),
@@ -1166,13 +1195,15 @@ function moBen(ten) {
   $('#ben-chat').hidden = ten !== 'chat';
   $('#ben-diem-danh').hidden = ten !== 'diem-danh';
   $('#ben-nhat-ky').hidden = ten !== 'nhat-ky';
+  if ($('#ben-ai')) $('#ben-ai').hidden = ten !== 'ai';
+  if (ten === 'ai') { ai.chuaXem = 0; veChuaXemAi(); }
   if (ten === 'diem-danh' && lop) taiDiemDanh();
   if (ten === 'chat') { chuaDoc = 0; $('#chua-doc').hidden = true; const ds = $('#ds-tin'); ds.scrollTop = ds.scrollHeight; }
   capNhatNutBen();
 }
 for (const b of document.querySelectorAll('.tab-ben button')) b.onclick = () => moBen(b.dataset.ben);
 // Nút Chat / Điểm danh ở góc phải thanh dưới (kiểu Meet): bảng đang mở thì bấm để thu bảng bên, không thì mở đúng tab.
-const benDangMo = (ten) => !$('#lop').classList.contains('an-ben') && !$('#ben-' + ten).hidden;
+const benDangMo = (ten) => !$('#lop').classList.contains('an-ben') && !!$('#ben-' + ten) && !$('#ben-' + ten).hidden;
 function capNhatNutBen() {
   for (const n of document.querySelectorAll('[data-mo-ben]')) {
     const dang = benDangMo(n.dataset.moBen);
@@ -1180,6 +1211,7 @@ function capNhatNutBen() {
     n.setAttribute('aria-pressed', String(dang));
   }
   $('#nut-ben-chat').classList.toggle('co-tin', chuaDoc > 0);
+  $('#nut-ben-ai')?.classList.toggle('co-tin', ai.chuaXem > 0);
 }
 for (const n of document.querySelectorAll('[data-mo-ben]')) {
   n.onclick = () => {
@@ -1310,6 +1342,374 @@ function ghiNhatKy(chu, loai = '') {
   const ds = $('#nhat-ky');
   ds.prepend(taoTheTag('li', { class: loai }, taoTheTag('time', {}, gioPhut()), ' ', chu));
   while (ds.children.length > 300) ds.lastChild.remove();
+}
+
+// ---------- (v4) Giám sát AI ----------
+const TRANG_THAI_AI = { hoc: 'Đang học', 'khong-ro': 'Không rõ', choi: 'Có thể đang chơi', 'vang-mat': 'Vắng mặt' };
+const TEN_NHAN_AI = { code: 'viết code', 'hoc-code': 'web học code', 'tai-lieu': 'tài liệu', game: 'trò chơi', video: 'xem video',
+  'mang-xa-hoi': 'mạng xã hội / chat', khac: 'khác' };
+// Lựa chọn khi bấm Sai (giá trị gửi `nhanDung`).
+const NHAN_DUNG_AI = [['hoc', 'Học'], ['code', 'Viết code'], ['hoc-code', 'Web học code'], ['tai-lieu', 'Tài liệu'], ['game', 'Trò chơi'],
+  ['video', 'Xem video'], ['mang-xa-hoi', 'Mạng xã hội'], ['khac', 'Khác']];
+const TEN_TAT_CAM = { cham: 'máy chậm nên tự tắt', loi: 'lỗi nên tự tắt', 'thieu-thu-vien': 'thiếu thư viện', 'khong-cam': 'camera đang tắt',
+  'khong-ho-tro': 'trình duyệt không chạy được AI' };
+// (v6, mục 49) Thẻ "sức máy" của học sinh: [chữ, giải thích (title)]. Bậc `day-du` không hiện.
+const MAY_MAN_HINH = {
+  nhe: ['AI nhẹ', (m) => `Máy chạy chậm nên AI chỉ xem màn hình mỗi ${m.chuKyGiay || 60} giây`],
+  'dang-tai': ['Đang tải AI', () => 'Máy học sinh đang tải mô hình AI (lần đầu khoảng 45 MB)'],
+  'may-yeu': ['Máy yếu — tắt AI màn hình', () => 'Máy học sinh quá chậm nên AI màn hình đã tắt; vẫn xem trực tiếp / kiểm tra bằng ảnh được'],
+  'khong-ho-tro': ['Trình duyệt không chạy được AI', () => 'Trình duyệt của học sinh thiếu tính năng cần cho AI màn hình (WebAssembly SIMD / Worker / OffscreenCanvas)'],
+  'thieu-thu-vien': ['Máy chủ thiếu mô hình AI', () => 'Máy học sinh không tải được mô hình AI từ máy chủ (chạy lại bước cài mô hình AI)'],
+  loi: ['AI màn hình lỗi', () => 'AI màn hình trên máy học sinh bị lỗi nên đã tắt'],
+  'khong-chia-se': ['Không chia sẻ màn hình', () => 'Học sinh không chia sẻ màn hình nên AI không xem được'],
+  'mat-tin-hieu': ['Chưa nhận kết quả AI màn hình', () => 'Máy chủ không nhận được kết quả AI màn hình của học sinh này một lúc rồi (mạng chập chờn hoặc bị chặn)'],
+};
+const MAY_CAM = {
+  nhe: ['AI camera nhẹ', () => 'Máy chạy chậm nên AI xem camera thưa hơn'],
+  'toi-thieu': ['AI camera tối thiểu', () => 'Máy chậm nên AI camera chỉ xem có mặt / nhìn ngang; không xét cúi, nhắm mắt, điện thoại'],
+  cham: ['Máy yếu — tắt AI camera', () => 'Máy học sinh quá chậm nên AI camera đã tắt'],
+};
+const CUA_SO_DAI_AI_MS = 30 * 60_000;
+const duongDanAnhAi = (ten) => apiLop('/ai/anh/' + encodeURIComponent(ten));
+// Dòng AI của học sinh chỉ hiện khi tính năng bật và lớp đang giám sát.
+const dongAiHien = (danhTinh) => (ai.bat && ai.giamSat ? ai.hv.get(danhTinh) || null : null);
+
+async function taiAi() {
+  const lan = ++ai.taiLan;
+  let kq;
+  try { kq = await api(apiLop('/ai'), { chuyen401: false }); }
+  catch { return; }   // máy chủ cũ / lỗi: giữ phần AI ẩn
+  if (lan !== ai.taiLan) return;
+  ai.bat = !!kq?.bat;
+  if (!ai.bat) { goPhanAi(); return; }
+  ai.giamSat = !!kq.lop?.giamSat;
+  ai.lamGame = !!kq.lop?.lamGame;
+  ai.baoChat = kq.lop?.baoChat !== false;
+  ai.hv.clear();
+  for (const d of kq.hocVien || []) if (d?.danhTinh) ai.hv.set(d.danhTinh, d);
+  const ds = [...(kq.canhBao || [])].sort((a, b) => Date.parse(b.luc) - Date.parse(a.luc));
+  ai.canhBao.clear();
+  for (const c of ds.reverse()) if (c?.id) ai.canhBao.set(c.id, c);   // cũ → mới; vẽ thì đảo
+  hienPhanAi();
+  veDsAi();
+  veTatCa();
+}
+
+// Toàn cục tắt (`NhanDien:Bat = false`): gỡ hẳn mọi phần AI khỏi trang.
+function goPhanAi() {
+  if ($('#ben-ai') && !$('#ben-ai').hidden) moBen('chat');
+  for (const e of [...document.querySelectorAll('.muc-ai'), $('[data-ben="ai"]'), $('#nut-ben-ai'), $('#ben-ai')]) e?.remove();
+  ai.hv.clear(); ai.canhBao.clear(); ai.li.clear();
+  capNhatNutBen();
+  veTatCa();
+}
+
+function hienPhanAi() {
+  for (const e of document.querySelectorAll('.muc-ai')) e.hidden = !ai.bat;
+  const tab = $('[data-ben="ai"]'), nut = $('#nut-ben-ai');
+  if (tab) tab.hidden = !ai.bat;
+  if (nut) nut.hidden = !ai.bat;
+  if ($('#ai-giam-sat')) $('#ai-giam-sat').checked = ai.giamSat;
+  if ($('#ai-lam-game')) { $('#ai-lam-game').checked = ai.lamGame; }
+  if ($('#ai-bao-chat')) { $('#ai-bao-chat').checked = ai.baoChat; $('#ai-bao-chat').disabled = !ai.giamSat; }
+  veTinhTrangAi();
+  veChuaXemAi();
+}
+
+function veTinhTrangAi() {
+  const e = $('#ai-tinh-trang');
+  if (!e) return;
+  const n = [...hv.keys()].filter((k) => viTri(k)).length;
+  // Máy (học sinh đang trong lớp) tắt AI màn hình, không tính lúc đang tải mô hình.
+  const k = [...ai.hv.values()].filter((d) => d?.may?.manHinh?.bac === 'tat' && d.may.manHinh.lyDo !== 'dang-tai' && viTri(d.danhTinh)).length;
+  const chu = !ai.giamSat ? 'Giám sát AI đang tắt'
+    : `Đang giám sát · ${n} học sinh` + (k > 0 ? ` · ${k} máy tắt AI màn hình` : '') + (ai.lamGame ? ' · lớp làm game' : '');
+  e.textContent = chu;
+  e.dataset.trangThai = !ai.giamSat ? 'tat' : 'dang';
+}
+
+function veChuaXemAi() {
+  const e = $('#ai-chua-xem');
+  if (e) { e.textContent = String(ai.chuaXem); e.hidden = ai.chuaXem <= 0; }
+  $('#nut-ben-ai')?.classList.toggle('co-tin', ai.chuaXem > 0);
+}
+
+// Metadata lớp (`TrangThaiLop.ai`) đổi: đồng bộ hai công tắc; bật thì tải lại dòng AI, tắt thì xoá (máy chủ cũng xoá).
+function apAiTuTrangThai(dau) {
+  if (!tt.ai || !ai.bat) return;
+  const gs = !!tt.ai.giamSat, lg = !!tt.ai.lamGame;
+  const doiGs = gs !== ai.giamSat, doiLg = lg !== ai.lamGame;
+  if (!doiGs && !doiLg) return;
+  ai.taiLan++;   // GET /ai đang bay (tính trước thay đổi này) không được ghi đè giamSat / lamGame mới
+  ai.giamSat = gs; ai.lamGame = lg;
+  if (!dau && doiGs) ghiNhatKy(gs ? '🤖 Bật giám sát AI' : 'Tắt giám sát AI');
+  if (!dau && doiLg) ghiNhatKy(lg ? 'Lớp học làm game: không báo trò chơi' : 'Tắt "Lớp học làm game"');
+  if (doiGs) { ai.hv.clear(); if (gs) taiAi(); }
+  hienPhanAi();
+}
+
+// Áp ba công tắc mới (từ PUT /ai/cai-dat của mình hoặc topic `ai-cai-dat` do người dạy khác đổi). Ghi nhật ký khi có đổi.
+function apCaiDatAi(kq) {
+  if (!kq || typeof kq !== 'object') return;
+  const gs = 'giamSat' in kq ? !!kq.giamSat : ai.giamSat;
+  const lg = 'lamGame' in kq ? !!kq.lamGame : ai.lamGame;
+  const bc = 'baoChat' in kq ? kq.baoChat !== false : ai.baoChat;
+  const gsCu = ai.giamSat, lgCu = ai.lamGame, bcCu = ai.baoChat;
+  if (gsCu !== gs || lgCu !== lg) ai.taiLan++;   // bỏ GET /ai đang bay (như apAiTuTrangThai)
+  ai.giamSat = gs; ai.lamGame = lg; ai.baoChat = bc;
+  tt = { ...tt, ai: { giamSat: gs, lamGame: lg } };
+  if (gsCu !== gs) { ghiNhatKy(gs ? '🤖 Bật giám sát AI' : 'Tắt giám sát AI'); ai.hv.clear(); if (gs) taiAi(); }
+  if (lgCu !== lg) ghiNhatKy(lg ? 'Lớp học làm game: không báo trò chơi' : 'Tắt "Lớp học làm game"');
+  if (bcCu !== bc) ghiNhatKy(bc ? 'Bật báo cảnh báo AI vào chat' : 'Tắt báo cảnh báo AI vào chat');
+  hienPhanAi();
+  if (gsCu !== gs || lgCu !== lg) veTatCa();
+}
+
+async function doiCaiDatAi(body, o, giaTriCu) {
+  try {
+    const kq = await api(apiLop('/ai/cai-dat'), { method: 'PUT', body });
+    apCaiDatAi(kq);
+    // Đã lưu nhưng phát metadata cho học sinh lỗi (máy chủ tự phát lại ở chu kỳ sau).
+    if (kq?.canhBao) thongBao(kq.canhBao, 'loi');
+  } catch (err) {
+    o.checked = giaTriCu;
+    if (err.status !== 401) thongBao('Không đổi được cài đặt giám sát AI: ' + err.message, 'loi');
+  }
+}
+// Topic `ai-cai-dat` {giamSat, lamGame, baoChat}: người dạy khác (hoặc chính mình) vừa đổi công tắc.
+function nhanCaiDatAi(tin) {
+  if (!ai.bat) return;
+  apCaiDatAi(tin);
+}
+$('#ai-giam-sat').onchange = (e) => {
+  const bat = e.target.checked;
+  if (bat && !ai.daHoiBat) {
+    if (!confirm('Học sinh sẽ thấy thông báo lớp đang được giám sát AI. Bật?')) { e.target.checked = false; return; }
+    ai.daHoiBat = true;
+  }
+  doiCaiDatAi({ giamSat: bat }, e.target, !bat);
+};
+$('#ai-lam-game').onchange = (e) => doiCaiDatAi({ lamGame: e.target.checked }, e.target, !e.target.checked);
+$('#ai-bao-chat').onchange = (e) => doiCaiDatAi({ baoChat: e.target.checked }, e.target, !e.target.checked);
+
+// Tin `ai`: các dòng vừa đổi.
+function nhanDongAi(tin) {
+  if (!ai.bat) return;
+  for (const d of tin?.hocVien || []) {
+    if (!d?.danhTinh) continue;
+    ai.hv.set(d.danhTinh, d);
+    veThe(d.danhTinh);
+  }
+  veTinhTrangAi();
+}
+
+// Chi tiết cho title của huy hiệu: "Màn hình: trò chơi (roblox) 93% · 14:30:12; Camera: thấy mặt, không điện thoại".
+function chiTietAi(d) {
+  const phan = [];
+  const m = d.manHinh;
+  if (m) {
+    const tu = (m.tuKhoa || []).slice(0, 2);
+    const pt = Number.isFinite(+m.doTinCay) ? ` ${Math.round(m.doTinCay * 100)}%` : '';
+    phan.push(m.bac === 'tat' || !m.nhan ? 'Màn hình: AI đang tắt trên máy học sinh'
+      : `Màn hình: ${TEN_NHAN_AI[m.nhan] || m.nhan}${tu.length ? ` (${tu.join(', ')})` : ''}${pt}${m.luc ? ' · ' + gioPhut(m.luc) : ''}`);
+  } else phan.push('Màn hình: chưa có kết quả');
+  const c = d.cam;
+  if (c?.tat) phan.push('Camera: không phân tích (' + (TEN_TAT_CAM[c.tat] || c.tat) + ')');
+  else if (c) {
+    const y = [c.coMat ? 'thấy mặt' : 'không thấy mặt'];
+    if (c.nhieuMat) y.push('nhiều người');
+    if (c.nhinNgoai) y.push('nhìn ra chỗ khác');
+    if (c.nhamMat) y.push('nhắm mắt');
+    y.push(c.dienThoai ? 'có điện thoại' : 'không điện thoại');
+    phan.push('Camera: ' + y.join(', '));
+  } else phan.push('Camera: chưa có tín hiệu');
+  if (d.tabAn) phan.push('Đang ở tab khác');
+  return phan.join('; ') + (laBacNhe(d) ? ' · AI: bậc nhẹ' : '');
+}
+
+const laBacNhe = (d) => d?.may?.manHinh?.bac === 'nhe' || d?.manHinh?.bac === 'nhe'
+  || d?.may?.cam?.bac === 'nhe' || d?.may?.cam?.bac === 'toi-thieu';
+
+// Huy hiệu trạng thái AI + (v6) thẻ sức máy `span.ai-may` (chỉ khi khác `day-du`). Trả mảng (taoTheTag làm phẳng).
+function huyHieuAi(danhTinh) {
+  const d = dongAiHien(danhTinh);
+  if (!d) return null;
+  return [
+    TRANG_THAI_AI[d.trangThai]
+      ? taoTheTag('span', { class: 'ai-nhan', 'data-trang-thai': d.trangThai, title: chiTietAi(d) }, '🤖 ' + TRANG_THAI_AI[d.trangThai])
+      : null,
+    ...theMayAi(d),
+  ];
+}
+
+function theMayAi(d) {
+  const ra = [];
+  const m = d.may?.manHinh;
+  if (m && m.bac && m.bac !== 'day-du') {
+    const muc = m.bac === 'nhe' ? MAY_MAN_HINH.nhe : MAY_MAN_HINH[m.lyDo] || ['AI màn hình đang tắt', () => 'AI màn hình trên máy học sinh đang tắt'];
+    ra.push(taoTheTag('span', { class: 'ai-may', 'data-loai': 'man-hinh', 'data-bac': m.bac, 'data-ly-do': m.lyDo || '', title: muc[1](m) }, muc[0]));
+  }
+  const c = d.may?.cam;
+  if (c) {
+    const muc = c.tat === 'cham' ? MAY_CAM.cham : !c.tat && c.bac && c.bac !== 'day-du' ? MAY_CAM[c.bac] : null;
+    if (muc) {
+      const thieu = (c.thieu || []).length ? ` (không xét: ${c.thieu.map((x) => ({ cui: 'cúi', 'nham-mat': 'nhắm mắt', 'dien-thoai': 'điện thoại' })[x] || x).join(', ')})` : '';
+      ra.push(taoTheTag('span', {
+        class: 'ai-may', 'data-loai': 'cam', 'data-bac': c.tat ? 'tat' : c.bac, 'data-ly-do': c.tat || '', title: muc[1](c) + thieu,
+      }, muc[0]));
+    }
+  }
+  return ra;
+}
+
+// Dải màu 30 phút gần nhất; đoạn cũ hơn bị cắt, đoạn cuối kéo tới bây giờ nếu vẫn đúng trạng thái hiện tại.
+function daiAi(danhTinh) {
+  const d = dongAiHien(danhTinh);
+  if (!d) return null;
+  const den0 = bayGio(), dau = den0 - CUA_SO_DAI_AI_MS;
+  const ds = d.doan || [];
+  const doan = ds.map((x, i) => {
+    let tu = Date.parse(x.tu), den = Date.parse(x.den);
+    if (!Number.isFinite(tu)) return null;
+    if (!Number.isFinite(den)) den = tu;
+    if (i === ds.length - 1 && x.trangThai === d.trangThai) den = Math.max(den, den0);
+    tu = Math.max(tu, dau); den = Math.min(den, den0);
+    if (den <= tu) return null;
+    const trai = ((tu - dau) / CUA_SO_DAI_AI_MS) * 100, rong = ((den - tu) / CUA_SO_DAI_AI_MS) * 100;
+    return taoTheTag('span', {
+      'data-trang-thai': x.trangThai, style: `left:${trai.toFixed(2)}%;width:${Math.max(rong, 0.4).toFixed(2)}%`,
+      title: `${gioNgan(tu)}–${gioNgan(den)} · ${TRANG_THAI_AI[x.trangThai] || x.trangThai}`,
+    });
+  });
+  return taoTheTag('div', { class: 'ai-dai', title: '30 phút gần nhất', role: 'img', 'aria-label': 'Dòng thời gian giám sát AI 30 phút gần nhất' }, doan);
+}
+// Dải trượt theo thời gian: vẽ lại riêng dải (không vẽ lại cả thẻ, giữ nguyên video đang phát).
+setInterval(() => {
+  if (!ai.bat || !ai.giamSat) return;
+  for (const [k, st] of hv) {
+    const cu = st.the.querySelector('.ai-dai');
+    const moi = daiAi(k);
+    if (cu && moi) cu.replaceWith(moi);
+  }
+}, 30_000);
+
+// ----- Bảng "Cảnh báo AI" -----
+// Tin `ai-canh-bao`: cảnh báo mới (hoặc vừa được đánh giá). Cùng id thì thay tại chỗ.
+function nhanCanhBaoAi(c, tuTin) {
+  if (!ai.bat || !c?.id) return;
+  const moi = !ai.canhBao.has(c.id);
+  ai.canhBao.set(c.id, c);
+  const cu = ai.li.get(c.id);
+  const li = veCanhBaoAi(c);
+  if (cu?.isConnected) {
+    // Người dạy đang sửa đánh giá (đã bấm "✓ Đúng / ✗ Sai" để sửa, hoặc đang chọn "Thật ra: …") mà cùng cảnh báo được gửi lại (ảnh bằng
+    // chứng tới / hết hạn chờ ảnh, tin dội lại của chính lần đánh giá): giữ nguyên vùng đang sửa, chỉ thay phần còn lại.
+    const dangSua = cu.querySelector('.ai-danh-gia[data-dang-sua]');
+    if (dangSua) li.querySelector('.ai-danh-gia')?.replaceWith(dangSua);
+    cu.replaceWith(li);
+  }
+  else {
+    $('#ai-ds')?.prepend(li);
+    const ds = $('#ai-ds');
+    while (ds && ds.children.length > 200) { const cuoi = ds.lastElementChild; ai.li.delete(cuoi.dataset.id); ai.canhBao.delete(cuoi.dataset.id); cuoi.remove(); }
+  }
+  if (moi && tuTin) {
+    ghiNhatKy(`🤖 ${c.hoTen || tenHv(c.danhTinh)}: ${c.lyDo || c.loai}`, 'canh');
+    if (!benDangMo('ai')) { ai.chuaXem++; veChuaXemAi(); }
+  }
+}
+
+// (v6, mục 49) Bấm "Xem bằng chứng" ở tin Trợ lý AI trong chat: mở bảng "Cảnh báo AI", cuộn tới cảnh báo, tô nổi 3 giây.
+function moCanhBaoAi(id) {
+  const li = ai.li.get(id);
+  if (!li?.isConnected) { ghiNhatKy('Cảnh báo này không còn trong danh sách (quá 24 giờ).', 'canh'); thongBao('Cảnh báo này không còn trong danh sách (quá 24 giờ).'); return; }
+  $('#lop').classList.remove('an-ben');
+  moBen('ai');
+  li.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  li.classList.remove('ai-noi-bat');
+  void li.offsetWidth;   // chạy lại hiệu ứng khi bấm lần nữa
+  li.classList.add('ai-noi-bat');
+  clearTimeout(li._henNoiBat);
+  li._henNoiBat = setTimeout(() => li.classList.remove('ai-noi-bat'), 3000);
+}
+
+function veDsAi() {
+  const ds = $('#ai-ds');
+  if (!ds) return;
+  ai.li.clear();
+  const cacLi = [...ai.canhBao.values()].reverse().slice(0, 200).map(veCanhBaoAi);
+  ds.replaceChildren(...cacLi);
+}
+
+const tenNhanDung = (v) => NHAN_DUNG_AI.find(([k]) => k === v)?.[1] || TEN_NHAN_AI[v] || v || '?';
+
+function veCanhBaoAi(c) {
+  const li = taoTheTag('li', { class: 'ai-canh-bao', 'data-id': c.id, 'data-loai': c.loai || '' });
+  ai.li.set(c.id, li);
+  const ten = c.hoTen || tenHv(c.danhTinh);
+  const url = c.anh ? duongDanAnhAi(c.anh) : null;
+  // (v6, mục 44) Cảnh báo tới ngay, ảnh bằng chứng tới sau từ máy học sinh (cùng id → thay li).
+  const anh = url
+    ? taoTheTag('img', {
+      class: 'ai-anh', src: url, alt: 'Ảnh màn hình làm bằng chứng', loading: 'lazy', title: 'Bấm để phóng to',
+      onclick: () => moXemAnh({ url, tieuDe: `${ten} – ${c.lyDo || 'cảnh báo AI'} · ${gioPhut(c.luc)}`, tenTai: tenFileAnh(ten, 'man-hinh', c.luc) }),
+    })
+    : c.choAnh
+      ? taoTheTag('span', { class: 'ai-anh trong ai-cho-anh', title: 'Máy học sinh đang gửi ảnh màn hình lúc cảnh báo' }, 'Đang chờ ảnh…')
+      : taoTheTag('div', { class: 'ai-anh trong' }, 'Không có ảnh');
+  const vungDanhGia = taoTheTag('div', { class: 'ai-danh-gia' });
+
+  const guiDanhGia = async (body, cacNut) => {
+    delete vungDanhGia.dataset.dangSua;   // đã bấm lưu: kết quả (tin cùng id) được vẽ lại bình thường
+    cacNut.forEach((n) => { n.disabled = true; });
+    try {
+      const kq = await api(apiLop(`/ai/canh-bao/${encodeURIComponent(c.id)}/danh-gia`), { method: 'POST', body });
+      nhanCanhBaoAi(kq?.id ? kq : { ...c, danhGia: { dung: body.dung, nhanDung: body.nhanDung ?? null, luc: new Date().toISOString() } }, false);
+      ghiNhatKy(`Đánh giá cảnh báo AI của ${ten}: ${body.dung ? 'Đúng' : 'Sai → ' + tenNhanDung(body.nhanDung)}`);
+    } catch (err) {
+      cacNut.forEach((n) => { n.disabled = false; });
+      if (vungDanhGia.isConnected) vungDanhGia.dataset.dangSua = '1';
+      if (err.status !== 401) thongBao('Không lưu được đánh giá: ' + err.message, 'loi');
+    }
+  };
+  const hienNut = () => {
+    // Đang sửa một đánh giá đã có: đánh dấu để tin cùng id tới sau không đóng vùng sửa (nhanCanhBaoAi).
+    if (c.danhGia) vungDanhGia.dataset.dangSua = '1'; else delete vungDanhGia.dataset.dangSua;
+    const dung = taoTheTag('button', { type: 'button', class: 'ai-dung', title: 'Máy báo đúng' }, 'Đúng');
+    const sai = taoTheTag('button', { type: 'button', class: 'ai-sai', title: 'Máy báo sai: chọn học sinh thật ra đang làm gì' }, 'Sai');
+    dung.onclick = () => guiDanhGia({ dung: true }, [dung, sai]);
+    sai.onclick = () => {
+      const chon = taoTheTag('select', { class: 'ai-nhan-dung', 'aria-label': 'Học sinh thật ra đang' },
+        NHAN_DUNG_AI.map(([v, t]) => taoTheTag('option', { value: v }, t)));
+      if (c.danhGia && !c.danhGia.dung && c.danhGia.nhanDung) chon.value = c.danhGia.nhanDung;
+      const luu = taoTheTag('button', { type: 'button', class: 'ai-luu chinh' }, 'Lưu');
+      const huy = taoTheTag('button', { type: 'button', class: 'ai-huy' }, 'Huỷ');
+      luu.onclick = () => guiDanhGia({ dung: false, nhanDung: chon.value }, [luu, huy, chon]);
+      huy.onclick = () => (c.danhGia ? hienDaDanhGia() : hienNut());
+      vungDanhGia.dataset.dangSua = '1';
+      vungDanhGia.replaceChildren(taoTheTag('span', { class: 'phu nho' }, 'Thật ra:'), chon, luu, huy);
+      chon.focus();
+    };
+    vungDanhGia.replaceChildren(dung, sai);
+  };
+  const hienDaDanhGia = () => {
+    delete vungDanhGia.dataset.dangSua;
+    const dg = c.danhGia;
+    const chu = dg.dung ? '✓ Đúng' : `✗ Sai → ${tenNhanDung(dg.nhanDung)}`;
+    const nut = taoTheTag('button', {
+      type: 'button', class: 'ai-da-danh-gia' + (dg.dung ? ' dung' : ' sai'),
+      title: (dg.boi?.hoTen ? `${dg.boi.hoTen} đánh giá` : 'Đã đánh giá') + (dg.luc ? ' lúc ' + gioPhut(dg.luc) : '') + ' · bấm để sửa',
+      onclick: hienNut,
+    }, chu);
+    vungDanhGia.replaceChildren(nut);
+  };
+  if (c.danhGia) hienDaDanhGia(); else hienNut();
+
+  li.append(anh, taoTheTag('div', { class: 'ai-noi-dung' },
+    taoTheTag('div', { class: 'ai-dau' }, taoTheTag('b', {}, ten), taoTheTag('time', { datetime: c.luc || '' }, c.luc ? gioPhut(c.luc) : '')),
+    taoTheTag('span', { class: 'ai-ly-do' }, c.lyDo || c.loai || ''),
+    vungDanhGia));
+  return li;
 }
 
 khoiDong();

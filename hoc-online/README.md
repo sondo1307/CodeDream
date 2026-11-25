@@ -158,6 +158,37 @@ egress (ghi hình, máy Mac) ──SSH (7880, redis 6379)──> VPS; file ghi v
 - Bộ e2e (`tests/e2e`) cần LiveKit tại chỗ với khoá thử: tắt chế độ VPS (`docker compose -p hoc-online-vps -f compose.vps.yaml down`)
   rồi bật `compose.yaml` với `LIVEKIT_API_KEY=devkey LIVEKIT_API_SECRET=secret` trước khi chạy.
 
+## Giám sát AI (bản 6: chạy trên máy học sinh)
+
+Máy **gợi ý** học sinh đang học hay đang chơi, kèm ảnh bằng chứng; **không bao giờ tự phạt**, người dạy xem và quyết định.
+Thiết kế: [docs/thiet-ke.md](docs/thiet-ke.md) mục 23–33 (bản 4) và **40–51 (bản 6, thay phần sidecar)**; mô hình và số đo:
+[nhan-dien-web/README.md](nhan-dien-web/README.md).
+
+- **Mọi mô hình chạy trong trình duyệt học sinh**, máy chủ trung tâm không chạy mô hình nào (không còn sidecar, tiết kiệm chi phí máy chủ).
+  Màn hình: MobileCLIP-S0 fp16 (22,9 MB) + PP-OCRv4 (OCR chỉ khi nghi chơi), onnxruntime-web wasm 1 luồng trong Worker. Camera: MediaPipe
+  BlazeFace / FaceLandmarker / EfficientDet trong Worker. Lần đầu mỗi học sinh tải ≈ 45–50 MB (bản nén sẵn, giữ đệm 1 năm), sau đó lấy từ đệm.
+- **Bật**: `python3 scripts/codedream.py cai` tải thư viện + mô hình cho trình duyệt (`node nhan-dien-web/tai-mo-hinh.mjs`, ghim phiên bản +
+  sha256, vào `src/CodeDream.HocOnline/wwwroot/lib/`, gitignore; lỗi chỉ cảnh báo). Cấu hình chung `NhanDien:Bat` (tắt = gỡ hẳn tính năng).
+  Trong lớp, người dạy bật "⋮ Thêm → Giám sát AI" (mặc định **tắt**); lớp dạy làm game bật thêm "Lớp học làm game".
+- **Máy yếu**: tự chọn bậc theo sức máy — màn hình `day-du` (30 s) → `nhe` (60 s, mở Worker cho từng mẫu rồi đóng) → tắt; camera
+  `day-du` → `nhe` → `toi-thieu` → tắt. Người dạy thấy trên thẻ học sinh ("AI nhẹ", "Máy yếu — tắt AI màn hình"…); lớp học vẫn chạy.
+  Chỉ thời gian **xử lý** mới xét máy yếu: tải mô hình đo riêng (mạng chậm không làm máy bị coi là yếu), lần chạy đầu (mô hình ảnh, OCR) bỏ qua.
+  Mạng chập chờn lúc tải mô hình: tự thử lại (30 s → 5 phút), không tắt AI; chỉ file thiếu thật (404) mới báo "Máy chủ thiếu mô hình AI".
+  Người dạy tắt rồi bật lại giám sát không làm máy học sinh bị coi là yếu.
+- **Học sinh thấy**: "Lớp có bật giám sát AI (camera và màn hình)" + "AI chạy ngay trên máy của bạn…; hình camera và màn hình không được gửi
+  đi. Chỉ khi có cảnh báo, máy gửi một ảnh màn hình lúc đó cho thầy cô xem." ở phòng chờ và trong lớp; chấm "AI" có `title` cho biết
+  đang tải mô hình / chế độ nhẹ / máy chưa đủ mạnh.
+- **Gửi gì** (học sinh là trẻ vị thành niên): mỗi mẫu màn hình chỉ gửi **nhãn + số** (không ảnh, không chữ đọc được; từ khoá chỉ là từ trong
+  danh sách `wwwroot/nhan-dien/cau-hinh.json`). Một JPEG bằng chứng **chỉ khi máy chủ đã tạo cảnh báo và xin ảnh**. Camera chỉ gửi số đếm.
+  Không API AI ngoài. Ghi đĩa (`du-lieu/nhan-dien/`): cài đặt lớp, cảnh báo + ảnh bằng chứng (giữ **7 ngày**; ảnh tối đa 1280 × 2048), ảnh
+  người dạy đã bấm Đúng / Sai (`nhan/`, kể cả khi bấm lúc còn "Đang chờ ảnh…"). Cảnh báo cũng được báo vào **khung chat của lớp, chỉ người
+  dạy thấy** (tắt được bằng "Báo cảnh báo AI vào chat"); các tin "Trợ lý AI" này cũng bị xoá khỏi `du-lieu/chat/` sau **7 ngày** như cảnh báo.
+- **Giới hạn**: bộ đo là **màn hình giả** (113 ảnh chụp ở độ phân giải thật rồi thu về 960 đúng như trang học sinh, đo trong Chrome thật):
+  precision cảnh báo chơi 1,00, **recall 0,625** (bộ kiểm tra `kt-*` 1,00 · 0,40).
+  Nhãn do máy học sinh tự báo: học sinh rành kỹ thuật có thể giả hoặc chặn (máy chủ kiểm hợp lệ, người dạy thấy "Chưa nhận kết quả AI màn hình").
+  Học sinh vẫn có thể dừng chia sẻ màn hình.
+- **Đánh giá / Python**: `nhan-dien/` chỉ còn là công cụ đánh giá ngoại tuyến (không chạy lúc học).
+
 ## Pháp lý và giới hạn
 
 - Hình ảnh, giọng nói học sinh (nhất là trẻ em) là dữ liệu cá nhân theo **Nghị định 13/2023/NĐ-CP**: cần **phụ huynh đồng ý**

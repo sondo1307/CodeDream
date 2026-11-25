@@ -5,6 +5,16 @@ Tài liệu này là **hợp đồng chung** giữa máy chủ (`src/CodeDream.H
 
 Bản 3 giữ nguyên mọi hành vi bản 2, trừ chỗ ghi **(v3)**. Phần mới ở mục 12–21; mục 21 chia việc cho ba người làm song song.
 
+**(v4)** Giám sát AI (giai đoạn 1): mục 23–33 ở cuối tài liệu (sidecar `nhan-dien`, camera phân tích trên trình duyệt,
+hợp nhất tín hiệu, cảnh báo cho người dạy, thu dữ liệu có nhãn). Mục 33 chia việc A / B / C.
+
+**(v5)** Giờ vào lớp của giáo viên (gửi QLĐT để quản lý và trừ lương khi vào muộn): mục 34–39 ở cuối tài liệu;
+phía QLĐT ở `qldt/docs/tru-luong-gv.md`.
+
+**(v6)** Giám sát AI giai đoạn 2: **mọi mô hình chạy trên trình duyệt học sinh** (MobileCLIP-S0 fp16 + PP-OCRv4, MediaPipe BlazeFace / FaceLandmarker,
+bậc theo sức máy), máy chủ không chạy mô hình (bỏ sidecar lúc chạy), ảnh bằng chứng chỉ gửi khi máy chủ xin; **cảnh báo AI vào khung chat, chỉ người dạy
+thấy**. Mục 40–51 ở cuối tài liệu; mục 40 liệt kê phần bản 4 bị thay. Mục 51 chia việc A / B / C.
+
 ## 1. Tổng quan
 
 - Lớp học lấy từ QLĐT (bảng `lop_hoc`). **Chỉ lớp hình thức `online`** dùng web này.
@@ -960,3 +970,1037 @@ xoá ảnh mà không xoá được thư mục buổi rỗng (quyền) vẫn tr�
 
 Không cần API mới: người dạy được xem mọi track của học sinh (mục 6, "Ai xem được gì"), trình duyệt người dạy tự đăng ký
 track `screen_share` của từng học sinh (lớp chất lượng thấp) khi bật và huỷ khi tắt.
+
+---
+
+# Bản 4 — v4 Giám sát AI (giai đoạn 1)
+
+> **(v6)** Phần lớn luồng của bản 4 đã bị **thay** bởi bản 6 (mục 40–51): sidecar Python không còn chạy lúc học (mục 23, 25.1, 25.2, 25.4, 32.1, 32.3),
+> `POST /ai/man-hinh` nhận JSON nhãn thay cho JPEG, camera chạy trong Worker theo bậc và **dấu pitch của 26.2 bị ngược** (sửa ở 41.3).
+> Luật 25.3, hợp nhất 27 (trừ chỗ mục 43.3 đổi), cảnh báo / đánh giá / lưu trữ 27.2, 28.2, 29 vẫn dùng. Bảng đối chiếu: mục 40.
+
+Mục tiêu: người dạy biết **học sinh đang học hay đang chơi** mà không phải nhìn từng màn hình. Máy chỉ **gợi ý + đưa bằng chứng**,
+**không bao giờ tự phạt** (không tự mời ra, không tự tắt mic, không ghi gì sang QLĐT). Người dạy quyết định, và bấm **Đúng / Sai**
+để thu dữ liệu có nhãn cho giai đoạn 2 (tự huấn luyện).
+
+Nguyên tắc riêng tư (học sinh là trẻ vị thành niên):
+- **Ảnh không rời máy chủ của trung tâm**: không gọi API AI bên ngoài; mô hình chạy tại chỗ (sidecar Python ở 127.0.0.1, trình duyệt).
+- **Camera không gửi hình**: phân tích ngay trên trình duyệt học sinh (MediaPipe), chỉ gửi **tín hiệu gọn** (số lần thấy mặt…).
+- Ảnh màn hình chỉ đi qua bộ nhớ để phân loại; **chỉ lưu** ảnh làm bằng chứng của cảnh báo (giữ 7 ngày) và ảnh người dạy đã gắn nhãn
+  (giữ tới khi xoá). Chỉ người dạy của lớp và quản trị xem được (như ảnh kiểm tra đột xuất).
+- Tắt mặc định: cấu hình chung `NhanDien:Bat` + công tắc từng lớp `giamSat` (mặc định **tắt**). Lớp bật thì học sinh thấy rõ thông báo.
+
+## 23. Tổng quan luồng
+
+```
+Trình duyệt học sinh                              hoc-online (C#)                         nhan-dien (Python, 127.0.0.1:3350)
+ ├─ mỗi 30 s: chụp 1 khung track màn hình  ──POST /ai/man-hinh (JPEG ≤ 1 MB)──▶  chuyển tiếp ──POST /phan-loai──▶ CLIP + OCR + luật
+ │   (đang chia sẻ sẵn, rộng 960 px)                                         ◀── {nhan, xacSuat, tuKhoa, doTre} ◀─┘
+ ├─ mỗi 2,5 s: MediaPipe trên cam (tại chỗ)       HopNhatAi (mỗi học sinh): dòng thời gian + cảnh báo
+ │   mỗi 12 s gửi tín hiệu gọn ──POST /ai/cam──▶      │   ảnh bằng chứng → du-lieu/nhan-dien/bang-chung/
+ └─ tab ẩn/hiện (đã có, POST /trang-thai) ──────▶     └─▶ SendData `ai`, `ai-canh-bao` ──▶ người dạy (thẻ + bảng "Cảnh báo AI")
+```
+
+## 24. Kết quả thử khả thi (spike, Mac mini Apple M4, 16 GB, CPU, onnxruntime 1.32.0, 4 luồng)
+
+| Hạng mục | Số đo |
+| --- | --- |
+| CLIP ViT-B/32 fp32 (`vision_model.onnx` 352 MB) | nạp 0,45 s; **14 ms/ảnh** (ảnh đã thu về 224×224); RSS chỉ phần ảnh ≈ 420 MB |
+| CLIP ViT-B/32 int8 (`vision_model_quantized.onnx` 89 MB) | 10 ms/ảnh, nhưng **sai** trang YouTube (→ code) — không dùng |
+| CLIP ViT-B/16 fp32 | 34 ms/ảnh; trang web học code đúng hơn (0,91) nhưng YouTube sai (→ khac) — để tuỳ chọn, A đánh giá lại |
+| MobileCLIP-S0 (Xenova) | phân bố phẳng (~0,17 mọi lớp) với cách nạp đơn giản — bỏ |
+| Bộ mã hoá chữ CLIP (`text_model.onnx` 254 MB) | 0,15 s cho 30 câu mô tả; **không giữ trong RAM lúc chạy** (nạp xong không trả bộ nhớ cho hệ điều hành: RSS lên 655 MB) → tính sẵn lúc cài (mục 25.3) |
+| OCR RapidOCR 3.10.0 + PP-OCRv4 (det 4,7 MB, rec 10,9 MB) | ảnh rộng 960 px: **90–390 ms/ảnh** (ảnh nhiều chữ chậm hơn); bỏ dấu tiếng Việt và hay dính chữ (`Doanchat`, `Videodexuat1`) → so từ khoá sau khi bỏ dấu + bỏ khoảng trắng |
+| Sidecar khi chạy (CLIP ảnh + OCR, arena tắt) | **RSS ≈ 0,9 GB**, khởi động ≈ 3 s; thông lượng ≈ 3 ảnh/s/luồng → 30 học sinh × 1 ảnh/30 s = 1 ảnh/s, dư sức |
+| Zero-shot trên 9 ảnh giả (1280×720, chiến lược "ép vuông") | trò chơi canvas 0,99 ✓, khối kiểu Minecraft 0,99 ✓, chat kiểu Messenger 0,95 ✓, VS Code 0,99 ✓, terminal 0,80 ✓, slide 0,51 ✓, tài liệu 0,52 ✓, YouTube 0,58 ✓, web học code → code 0,52 / hoc-code 0,43 (OCR "CodeDream" sửa được) |
+| Cách thu ảnh về 224 | **ép vuông (squash)** tốt hơn cắt giữa (cắt giữa làm mất mép: tài liệu → hoc-code, slide → hoc-code) và tốt hơn thêm viền đen |
+| MediaPipe tasks-vision 1.2.2 (Chrome không giao diện, CPU, khung 320×240) | nạp 0,16 s; FaceLandmarker 3 ms (không có mặt; có mặt ước +10–20 ms); ObjectDetector EfficientDet-Lite0 int8 **44 ms**; GPU: lần đầu 3,5 s rồi 30 ms → dùng **CPU** |
+
+Kết luận: khả thi trên máy này. Điểm yếu: trang video / mạng xã hội nhận theo hình còn yếu → **từ khoá OCR** là tín hiệu chính
+cho `video`, `mang-xa-hoi`; trò chơi nhận theo hình rất tốt. Số trên là 9 ảnh nhanh, **không phải** độ chính xác thật; A phải đo
+lại trên bộ đánh giá (mục 31) và báo trung thực.
+
+## 25. Sidecar `nhan-dien` (người làm A)
+
+### 25.1 Thư mục
+
+```
+hoc-online/nhan-dien/
+  README.md                 cài, chạy, đánh giá
+  requirements.txt          ghim phiên bản (mục 25.2)
+  cau-hinh.json             câu mô tả từng nhãn, từ khoá OCR, ngưỡng luật (đổi được, không cần sửa mã)
+  may_chu.py                máy chủ HTTP (thư viện chuẩn ThreadingHTTPServer, không FastAPI)
+  phan_loai.py              CLIP + OCR + luật (hàm thuần `quyet_dinh(xs_clip, chu_ocr, cau_hinh)` để thử)
+  tai_mo_hinh.py            tải + kiểm tra sha256 mọi mô hình (idempotent), tính sẵn vector câu mô tả
+  test_phan_loai.py         thử luật (unittest, không cần mô hình)
+  danh-gia/                 mục 31
+  .venv/        (gitignore) virtualenv riêng; KHÔNG dùng site-packages hệ thống
+  mo-hinh/      (gitignore) mô hình tải về
+```
+
+Chạy: `.venv/bin/python -I may_chu.py --cong 3350 --mo-hinh mo-hinh` (cwd = `nhan-dien/`; `-I` không nạp mã từ thư mục hiện tại).
+Chỉ nghe `127.0.0.1` (không có tham số đổi host). Không ghi ảnh ra đĩa, không log nội dung OCR.
+
+### 25.2 Gói và mô hình (nguồn, phiên bản, kích thước)
+
+`requirements.txt` (PyPI, Python ≥ 3.10; máy này 3.13.0):
+`onnxruntime==1.32.0`, `numpy==2.5.5`, `pillow==13.0.0`, `tokenizers==0.23.3`, `huggingface_hub==2.4.0`, `rapidocr==3.10.0`
+(kéo theo `opencv-python-headless`). Không cài `torch` / `transformers`.
+
+| Tệp trong `mo-hinh/` | Nguồn | Cỡ |
+| --- | --- | --- |
+| `clip-vit-base-patch32/onnx/vision_model.onnx` | Hugging Face `Xenova/clip-vit-base-patch32`, revision `6b7c523703ae26e39be4b03774966f8571c7f523` | 351 685 709 B |
+| `clip-vit-base-patch32/onnx/text_model.onnx` | như trên (chỉ dùng lúc tính vector câu mô tả) | 254 058 553 B |
+| `clip-vit-base-patch32/tokenizer.json`, `preprocessor_config.json` | như trên | 2,2 MB |
+| `ocr/ch_PP-OCRv4_det_infer.onnx`, `ocr/ch_PP-OCRv4_rec_infer.onnx`, `ocr/ch_ppocr_mobile_v2.0_cls_infer.onnx` | trích từ wheel PyPI `rapidocr_onnxruntime==1.4.4` (`pip download rapidocr_onnxruntime==1.4.4 --no-deps --only-binary=:all: --python-version 3.12`, chỉ giải nén 3 file `.onnx`) | 4 745 517 / 10 857 958 / 585 532 B |
+| `nhung-van-ban.json` | tự tính (mục 25.3) | ~ 30 KB |
+
+- **Không** để RapidOCR tự tải mô hình: mặc định của `rapidocr` 3.x tải từ modelscope.cn (không thuộc nguồn được phép). Luôn truyền
+  `Det.model_path`, `Rec.model_path`, `Cls.model_path`, `Det.ocr_version = Rec.ocr_version = PP-OCRv4`, `Global.use_cls = False`,
+  `EngineConfig.onnxruntime.enable_cpu_mem_arena = False`. Bảng chữ của `rec` nằm trong metadata `character` của file onnx (6623 ký tự).
+- `tai_mo_hinh.py` ghi `mo-hinh/kiem-tra.json` `{tep: sha256}` sau lần tải đầu; chạy lại thấy đủ file đúng sha256 thì không tải.
+  Thiếu mạng / lỗi tải → thoát mã 2 với lời rõ ràng (codedream.py chỉ cảnh báo, không dừng cài).
+- Tuỳ chọn `--clip b16` (Xenova/clip-vit-base-patch16, revision `342fdf2f67aded64d138ff074745fb4a5d2bba5f`) để A so trong đánh giá;
+  mặc định **B/32 fp32**. Không dùng bản lượng tử hoá int8 (sai trang video).
+
+### 25.3 Phân loại ảnh
+
+1. Giải JPEG (Pillow), `convert('RGB')`. Ảnh rộng > 1280 px thì thu về 1280 (máy chủ C# đã giới hạn 1 MB). Đọc kích thước trước khi giải:
+   cạnh > 4096 px hoặc > 16 triệu điểm ảnh → 415 (`LoiAnh`, chặn "bom giải nén": JPEG ~1 MB 9400×9400 làm RAM tăng ~0,7 GB);
+   ảnh rộng hơn 1280 thì `draft('RGB', …)` để libjpeg giải ở tỉ lệ nhỏ (1/2, 1/4…) nhưng vẫn ≥ 1280.
+2. **CLIP**: ép vuông 224×224 (bicubic, *không* cắt giữa), chia 255, chuẩn hoá mean `[0.48145466, 0.4578275, 0.40821073]`,
+   std `[0.26862954, 0.26130258, 0.27577711]` → `vision_model` → `image_embeds` chuẩn hoá L2. Mỗi nhãn = **trung bình** vector các câu mô tả
+   (đã chuẩn hoá) rồi chuẩn hoá lại. `xacSuat = softmax(100 · T·e)`.
+   Câu mô tả: tokenizer CLIP, dài 77, đệm bằng id 49407 (`<|endoftext|>`, mô hình lấy vị trí argmax đầu tiên). Vector câu mô tả tính
+   lúc cài (`tai_mo_hinh.py`) vào `nhung-van-ban.json` `{moHinh, bam: sha256(cau-hinh.cauMoTa + moHinh), nhan: {nhan: [512 số]}}`;
+   khởi động thấy `bam` lệch (vừa sửa câu mô tả) thì chạy `tai_mo_hinh.py --chi-van-ban` trong **tiến trình con** rồi đọc lại
+   (để bộ nhớ của mô hình chữ được trả lại).
+3. **OCR** (song song với bước 2 không bắt buộc): ảnh rộng tối đa 960 px → danh sách dòng chữ. RapidOCR coi mảng numpy 3 kênh là **BGR**
+   (chỉ tự đổi kênh khi nhận ảnh PIL / đường dẫn / bytes) nên đưa vào `ảnh RGB[:, :, ::-1]`. Chuẩn hoá **từng dòng** = chữ thường, bỏ dấu
+   (NFD bỏ dấu, `đ→d`), bỏ mọi ký tự không phải `[a-z0-9]` (bỏ khoảng trắng trong dòng). `tuKhoa` = các từ khoá (đã chuẩn hoá cùng cách)
+   là chuỗi con của **một** dòng đã chuẩn hoá (không ghép cuối dòng này với đầu dòng sau: "…12 ms" + "Team đỏ" không thành `steam`).
+   Chữ giao diện (`giaoDien`, L0) so cùng cách.
+   Đếm **từ mã** trên chữ thường có khoảng trắng bằng regex `\b(def|import|return|class|print|include|int|void|public|static|function|const|let|var|elif|console|cout|cin|printf|scanf)\b`.
+4. **Luật hợp nhất** (`quyet_dinh`, thứ tự áp dụng, ngưỡng trong `cau-hinh.json`):
+   - `CHOI = {game, video, mang-xa-hoi}`, `HOC = {code, hoc-code, tai-lieu}`.
+   - **L0 giao diện trung tâm** (A thêm khi đánh giá): ≥ `giaoDienSoTu` (2) chữ giao diện của một trang trung tâm (`cau-hinh.json` → `giaoDien`;
+     web học code: debai, bainop, dauvao, mongdoi, trogiang…, chữ thương hiệu tính 1 chữ → `hoc-code`; trang lớp online của học sinh:
+     giamsatai, giotay, roilop… → `tai-lieu`) → nhãn đó, bất kể CLIP, `luat: "giao-dien"`. (Trang làm bài có khung chat Robo nên CLIP
+     hay gọi là mạng xã hội; chữ này nằm trong trang, không phải tiêu đề tab.)
+   - **L1 thương hiệu**: có từ khoá `hoc-code` (`codedream`, `deepcode`, `hoirobo`) và (nhãn CLIP cao nhất ∉ `CHOI` **hoặc** `xacSuat` của nó < `l1ChoiToiDa` 0.6,
+     A nới khi đánh giá) → `hoc-code`.
+   - **L2 từ khoá chơi**: có từ khoá **mạnh** của nhãn `k ∈ CHOI` (từ trong `tuKhoaYeu` — `danghoatdong`, `nhaptinnhan` — chỉ tính khi có
+     thêm một từ mạnh cùng nhãn) và (`k` là nhãn CLIP cao nhất **hoặc** `xacSuat[k] ≥ 0.15`)
+     và **không** có bằng chứng code mạnh (`soTuMa ≥ 6` hoặc CLIP `code ≥ 0.6`) → `k` (nhiều `k` thì lấy `xacSuat` lớn nhất).
+     (Chặn trường hợp tab "YouTube" trên thanh tab trình duyệt khi đang viết code.) Bỏ hẳn L2 khi thấy dù chỉ **1** chữ giao diện trang lớp
+     online (`giaoDien.tai-lieu`): khung chat của lớp có tin nhắn của bạn khác ("chơi Liên Quân không?").
+     (Bản trước cho qua cả khi nhãn CLIP cao nhất là `khac` với `xacSuat[k]` bất kỳ và nâng lên 0,9: màn hình nền có biểu tượng Zalo / Roblox,
+     trang có "Bài viết liên quan" thành cảnh báo chơi — đã bỏ.)
+   - **L3 code theo chữ**: `soTuMa ≥ 6` và nhãn CLIP cao nhất ∉ `CHOI` → `code`.
+   - **L4 CLIP**: còn lại lấy nhãn CLIP cao nhất; nếu `xacSuat < 0.40` → `khac` (giữ `clip.nhan` để xem).
+   - `doTinCay` = `xacSuat` CLIP của nhãn cuối, **nhưng** nhãn do L0/L1/L3 quyết định thì `max(xacSuat, 0.9)`; L2 thì `max(xacSuat, 0.9)` chỉ khi
+     nhãn CLIP cao nhất ∈ `CHOI` (CLIP thấy chơi, từ khoá chỉ rõ loại), còn lại `max(xacSuat, l2DoTinCayChiTuKhoa = 0.5)` — từ khoá một mình
+     luôn dưới `NguongChoi` 0,6 nên không góp vào cảnh báo.
+   - Nhãn cuối ∈ `CHOI` mà có ≥ 1 chữ giao diện trang lớp online → `doTinCay = min(doTinCay, 0.5)` (trang lớp trong cửa sổ hẹp / chỉ khung chat:
+     CLIP hay gọi khung video + chat là mạng xã hội).
+   - `luat` ghi luật đã dùng: `"giao-dien" | "thuong-hieu" | "tu-khoa" | "tu-ma" | "clip" | "clip-yeu"`.
+5. Từ khoá khởi đầu (`cau-hinh.json`, A bổ sung khi đánh giá; mọi từ đã bỏ dấu + bỏ khoảng trắng):
+   - `game`: roblox, minecraft, freefire, lienquanmobile, garenalienquan, arenaofvalor, pubg, fortnite, genshin, valorant, leagueoflegends, amongus, steampowered, epicgames, garena, poki, friv, y8com, krunker, agario, slitherio, subwaysurfers, gamevui
+     (bỏ `lienquan` — "Bài viết liên quan", "Tìm kiếm liên quan" — và `steam` — "khoá học STEAM")
+   - `video`: youtube, tiktok, netflix, luotxem, fptplay, vieon, twitch, bilibili, phimmoi, motphim, animevietsub
+   - `mang-xa-hoi`: facebook, messenger, zalo, instagram, discord, telegram, doanchat, danghoatdong*, nhaptinnhan*, threadsnet
+     (* = `tuKhoaYeu`; bỏ `threads` — "Python threads")
+   - `code`: visualstudiocode, vscode, pycharm, thonny, codeblocks, devc, replit, terminal, powershell, scratchmit (Scratch là lập trình)
+   - `hoc-code`: codedream, deepcode, hoirobo
+6. Câu mô tả khởi đầu (tiếng Anh, CLIP hiểu tiếng Anh; A chỉnh khi đánh giá — bản dùng thật là `nhan-dien/cau-hinh.json`, thêm 2–4 câu mỗi nhãn):
+   - `code`: "a screenshot of a code editor with source code", "a screenshot of Visual Studio Code with a program", "a screenshot of a terminal window with command line text", "a screenshot of programming code with syntax highlighting", "a screenshot of the Scratch block programming editor"
+   - `hoc-code`: "a screenshot of an online coding exercise website with a problem description and a code box", "a screenshot of a programming lesson web page with a run button"
+   - `tai-lieu`: "a screenshot of a document with paragraphs of text", "a screenshot of a presentation slide", "a screenshot of a web page with an article to read", "a screenshot of a video call meeting"
+   - `game`: "a screenshot of a video game", "a screenshot of a computer game with a character and score", "a screenshot of Minecraft", "a screenshot of Roblox gameplay", "a screenshot of a mobile game"
+   - `video`: "a screenshot of YouTube watching a video", "a screenshot of a video player playing a movie", "a screenshot of TikTok videos", "a still frame from a movie or cartoon"
+   - `mang-xa-hoi`: "a screenshot of a chat app with message bubbles", "a screenshot of Facebook news feed", "a screenshot of Messenger conversation", "a screenshot of a social media website"
+   - `khac`: "a screenshot of a computer desktop", "a screenshot of a file explorer window", "a screenshot of a settings window"
+
+### 25.4 API HTTP của sidecar (JSON UTF-8, camelCase, chỉ 127.0.0.1)
+
+- `GET /suc-khoe` → `200 {sanSang: true, phienBan: "1", moHinh: {clip: "Xenova/clip-vit-base-patch32@6b7c523", ocr: "PP-OCRv4"}, nhan: ["code","hoc-code","tai-lieu","game","video","mang-xa-hoi","khac"], dangXuLy: 0}`.
+  Đang nạp mô hình → `503 {sanSang: false, loi: "Đang nạp mô hình"}`.
+- `POST /phan-loai?ocr=1` (thân `image/jpeg`, ≤ 2 MB; `ocr=0` bỏ OCR) →
+  ```json
+  { "nhan": "game", "doTinCay": 0.93, "luat": "tu-khoa",
+    "xacSuat": { "code": 0.01, "hoc-code": 0.00, "tai-lieu": 0.02, "game": 0.93, "video": 0.03, "mang-xa-hoi": 0.01, "khac": 0.00 },
+    "clip": { "nhan": "game", "doTinCay": 0.93 },
+    "ocr": { "tuKhoa": ["roblox"], "soDong": 7, "soTuMa": 0 },        // không trả nguyên văn chữ đọc được
+    "doTre": { "clipMs": 14, "ocrMs": 180, "tongMs": 210 },
+    "kichThuoc": [960, 540] }
+  ```
+  `xacSuat` là của CLIP (đủ 7 nhãn, tổng 1). Lỗi: không phải JPEG / giải không được → 415; quá cỡ → 413; chưa sẵn sàng → 503;
+  quá tải (≥ 4 yêu cầu đang chờ) → 429. Xử lý tối đa 2 ảnh cùng lúc (semaphore), mỗi ảnh một luồng.
+- Không có API nào khác; không xác thực (chỉ nghe 127.0.0.1).
+
+## 26. Camera trên trình duyệt (người làm C)
+
+### 26.1 Thư viện và mô hình (tải bằng script vào thư mục gitignore, phục vụ dưới `/lib/` như livekit-client)
+
+| Tệp (dưới `wwwroot/lib/mediapipe-tasks-vision-1.2.2/`) | Nguồn | Cỡ |
+| --- | --- | --- |
+| `vision_bundle.mjs` | npm `@mediapipe/tasks-vision@1.2.2` (`https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.2.2.tgz`, integrity `sha512-Z7BikxnTvlKgc3d/Nw+LV6B0xyAACxYeAHHUu/xUhm1SV7jlExa9M37beiF/wZFoy0H+cs1PlIT2Z4km02UEHQ==`) | 156 062 B |
+| `wasm/vision_wasm_internal.js`, `wasm/vision_wasm_internal.wasm` | như trên | 334 128 / 14 603 354 B |
+| `face_landmarker.task` | `https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task` (sha256 `64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff`) | 3 758 596 B |
+| `efficientdet_lite0.tflite` | `https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite` (sha256 `0720bf247bd76e6594ea28fa9c6f7c5242be774818997dbbeffc4da460c723bb`) | 4 602 795 B |
+
+- 1.2.2 (03/11/2026) chứ không phải 1.2.3 (11/11/2026, còn quá mới). wasm 14,6 MB nên **không** đưa vào git: cả thư mục gitignore,
+  `tai_mo_hinh.py --trinh-duyet <wwwroot/lib>` tải (kiểm integrity / sha256). Thiếu thư mục → trang học sinh bỏ qua phân tích camera
+  (báo `tat: "thieu-thu-vien"`), không lỗi.
+- B thêm kiểu MIME cho static files: `.mjs` → `text/javascript`, `.task` / `.tflite` → `application/octet-stream` (`.wasm` đã có).
+  `/lib/` đã không cần đăng nhập và được giữ đệm lâu (tên thư mục có phiên bản).
+- Nạp lười bằng `import('/lib/mediapipe-tasks-vision-1.2.2/vision_bundle.mjs')` từ `hoc-vien.js` (script thường), chỉ khi lớp bật giám sát.
+  `FilesetResolver.forVisionTasks('/lib/mediapipe-tasks-vision-1.2.2/wasm')`; `delegate: 'CPU'`; `runningMode: 'VIDEO'`.
+  (C) Wasm in dòng `INFO: Created TensorFlow Lite XNNPACK delegate for CPU.` bằng `console.error`: `giam-sat-ai.js` chuyển đúng các dòng bắt đầu `INFO: `
+  sang `console.info` (cài trước khi nạp wasm) để e2e không thấy lỗi console giả. Thư mục thư viện có `.gitignore` riêng (`*`) để không lỡ đưa vào git.
+
+### 26.2 Lấy mẫu
+
+- `FaceLandmarker`: `numFaces: 3`, `outputFacialTransformationMatrixes: true`, `outputFaceBlendshapes: true`.
+  `ObjectDetector`: `scoreThreshold: 0.45`, `categoryAllowlist: ['cell phone']`, `maxResults: 2`.
+- Mỗi `MauCamGiay` (2,5 s): lấy một khung của `camTrack` bằng `ImageCapture.grabFrame()` (chạy cả khi tab ẩn — học sinh làm bài ở
+  cửa sổ khác là bình thường), dự phòng `<video>` ẩn như `chupKhung`; thu về **vừa trong** 320×240, giữ tỉ lệ (cam 16:9 → 320×180; ép méo làm sai góc đầu) trên `OffscreenCanvas` (không lật).
+  Mặt: mỗi lần; điện thoại: **cách một lần** (5 s) để nhẹ máy.
+- Một mẫu cho các cờ:
+  - `coMat` = ≥ 1 mặt; `nhieuMat` = ≥ 2 mặt.
+  - Góc đầu: ma trận 4×4 `facialTransformationMatrixes[i].data` (theo cột) của mặt lớn nhất; R = phần quay 3×3, `R[r][c] = data[c*4 + r]`;
+    `yaw = asin(-R[2][0])`, `pitch = atan2(R[2][1], R[2][2])` (đổi ra độ). `nhinNgoai` = `|yaw| > nguongYawDo` (35)
+    hoặc `pitch < -nguongCuiDo` (cúi sâu hơn mức nhìn bàn phím) hoặc `pitch > nguongNgangDo` (ngửa). Dấu của `pitch` theo MediaPipe:
+    C kiểm bằng cách cúi / ngửa đầu thật một lần, sửa dấu nếu ngược và ghi vào README; e2e không kiểm góc.
+  - `nhamMat` = `eyeBlinkLeft > 0.6` và `eyeBlinkRight > 0.6` (blendshapes).
+  - `dienThoai` = có phát hiện `cell phone` (chỉ ở mẫu có chạy bộ phát hiện).
+- Đo thời gian suy luận mỗi mẫu (`performance.now()`). **Tự tắt** khi trung vị 5 mẫu gần nhất > `CamToiDaMs` (300 ms) hoặc lỗi 3 lần liên tiếp:
+  dừng vòng lặp, `close()` hai bộ dò, báo `tat: "cham"` / `"loi"` ở lần gửi kế; không bật lại trong lượt vào lớp đó. (C) Bỏ 2 mẫu đầu (khởi động wasm) khi xét chậm;
+  sau khi tắt vẫn gửi `/ai/cam` mỗi chu kỳ với `soMau: 0` và `tat`; `msTrungVi` = 0 khi cửa sổ không có mẫu; cửa sổ dài hơn 60 s (tab bị bóp giờ) thì `tu` = `den − 59 s`.
+- Mỗi `ChuKyCamGiay` (12 s) gửi `POST /ai/cam` (mục 28.1) bản tóm tắt cửa sổ vừa qua; gửi lỗi thì bỏ (không dồn).
+- Không bao giờ gửi ảnh camera trong luồng AI. (Ảnh kiểm tra đột xuất là tính năng cũ, giữ nguyên.)
+
+## 27. Hợp nhất tín hiệu và cảnh báo (máy chủ, người làm B)
+
+### 27.1 Trạng thái từng học sinh
+
+`trangThai` ∈ `hoc` (xanh) · `khong-ro` (vàng) · `choi` (đỏ) · `vang-mat` (xám). Tính lại mỗi khi có tín hiệu mới (ảnh màn hình,
+tín hiệu cam, tab, vào/ra phòng) và mỗi giây bằng vòng nền riêng của `DieuPhoiAi` (để hết hạn tín hiệu cũ; *quyết định B*: không dùng chu kỳ
+`DongHoLop` vì `LichHoc:ChuKyGiay` 15 s quá thưa cho ngưỡng vài giây của bộ thử; `DangTrongPhong` vẫn do `DongHoLop` / `/da-vao` cập nhật). Ưu tiên từ trên xuống:
+
+1. `vang-mat`: học sinh không ở phòng nào của lớp (`DangTrongPhong` không có) **hoặc** không có tín hiệu nào (ảnh / cam) trong `MatTinHieuGiay` (90 s)
+   **hoặc** camera báo không thấy mặt liên tục ≥ `VangMatGiay` (60 s).
+2. `choi`: ảnh màn hình **còn hiệu lực** (≤ 2 × `ChuKyManHinhGiay` tuổi) có `nhan ∈ CHOI` (bỏ `game` nếu lớp `lamGame`) và `doTinCay ≥ NguongChoi` (0,6).
+3. `hoc`: ảnh màn hình còn hiệu lực có `nhan ∈ HOC` (và `game` khi lớp `lamGame`), **và** camera (nếu đang phân tích) không báo nhìn ra ngoài
+   ≥ `NhinNgoaiGiay` / không nhắm mắt ≥ `NhamMatGiay` / không có điện thoại trong cửa sổ cuối.
+4. `khong-ro`: còn lại (nhãn `khac`, độ tin cậy thấp, AI chưa sẵn sàng, chưa có ảnh, camera báo nhìn ngoài / điện thoại nhưng màn hình là học…).
+
+"Liên tục ≥ N giây" tính bằng nối các cửa sổ cam: cửa sổ có `soMau ≥ 2` và tỉ lệ cờ ≥ 0,8 (`coMat`: tỉ lệ **không** mặt ≥ 0,8) thì kéo dài
+mốc `tu` của cờ đó; cửa sổ không đạt thì xoá mốc; cửa sổ `soMau < 2` (máy chậm / tab bị bóp giờ) giữ nguyên mốc, không kéo dài, không xoá.
+Camera `tat ≠ null` → bỏ mọi luật camera (trạng thái chỉ theo màn hình + tab).
+
+**Dòng thời gian** `doan`: mỗi học sinh danh sách `{tu, den, trangThai}` (UTC Z), nối đoạn liền nhau cùng trạng thái; giữ **giờ học hiện tại**
+(xoá khi kết thúc lớp, khi `/vao` của người dạy mở lại lớp đã kết thúc), tối đa 500 đoạn (bỏ đoạn cũ nhất). Chỉ trong bộ nhớ; khởi động lại thì mất
+(cảnh báo vẫn còn trên đĩa).
+
+### 27.2 Cảnh báo
+
+| `loai` | Điều kiện | `lyDo` (ví dụ) | Ảnh bằng chứng |
+| --- | --- | --- | --- |
+| `man-hinh-choi` | `NguongChoiLienTiep` (2) ảnh màn hình **liên tiếp** cùng thuộc `CHOI` (không nhất thiết cùng nhãn; bỏ `game` khi `lamGame`), mỗi ảnh `doTinCay ≥ NguongChoi` | "Màn hình: trò chơi (roblox) — 2 lần liên tiếp, khoảng 1 phút" | ảnh cuối |
+| `khong-thay-mat` | không thấy mặt liên tục ≥ `VangMatGiay` (60) | "Không thấy mặt trước camera 1 phút" | ảnh màn hình gần nhất (≤ 60 s) nếu có |
+| `nhin-ngoai` | nhìn ra ngoài liên tục ≥ `NhinNgoaiGiay` (60) | "Nhìn ra chỗ khác hơn 1 phút" | như trên |
+| `nham-mat` | nhắm mắt liên tục ≥ `NhamMatGiay` (30) | "Nhắm mắt hơn 30 giây" | như trên |
+| `dien-thoai` | ≥ `DienThoaiSoLan` (3) mẫu có điện thoại trong `DienThoaiCuaSoGiay` (120) | "Có điện thoại trong tay (3 lần trong 2 phút)" | như trên |
+| `tab-an` | tab lớp học ẩn liên tục ≥ `TabAnGiay` (60) **và** ảnh màn hình còn hiệu lực gần nhất **không** thuộc `HOC` (không có ảnh còn hiệu lực cũng tính, **trừ** khi sidecar chưa sẵn sàng: lúc đó không báo `tab-an` — học sinh làm bài ở cửa sổ khác là bình thường) | "Rời trang lớp học hơn 1 phút, màn hình: khác" | như trên |
+
+- Mỗi `(học sinh, loai)` không báo lại trong `ChanLapPhut` (5) khi điều kiện **vẫn còn**; điều kiện hết rồi xuất hiện lại sau ≥ 1 chu kỳ thì báo mới
+  (vẫn tôn trọng `ChanLapPhut`).
+- Lớp tắt giám sát / không có tín hiệu → không tạo cảnh báo. Không tự làm gì với học sinh.
+- `nhan` tiếng Việt cho `lyDo`: code "viết code", hoc-code "web học code", tai-lieu "tài liệu", game "trò chơi", video "xem video",
+  mang-xa-hoi "mạng xã hội / chat", khac "khác". Có `tuKhoa` thì thêm trong ngoặc (tối đa 2 từ).
+
+```json
+CanhBaoAi = { "id": "20261125-143012-123-a1b2c3", "luc": "ISO Z", "lopId": "guid", "danhTinh": "hv-…", "hoTen": "…",
+              "loai": "man-hinh-choi", "lyDo": "…", "nhan": "game" | null, "doTinCay": 0.93 | null, "tuKhoa": ["roblox"],
+              "anh": "20261125-143012-123-a1b2c3.jpg" | null,                        // GET /ai/anh/{anh}
+              "danhGia": null | { "dung": true, "nhanDung": "game" | null, "luc": "ISO Z", "boi": {"danhTinh", "hoTen"} },
+              "luat": "tu-khoa" | null }   // (B thêm) luật sidecar của ảnh, để ghi manifest; dung = true thì nhanDung = null
+```
+
+`id` = `{yyyyMMdd-HHmmss-fff UTC}-{6 hex ngẫu nhiên}`, cũng là tên ảnh (`TenFileAnToan`).
+
+## 28. API hoc-online (B; quyền như mục 7: đăng nhập, lớp của mình, CSRF cho API đổi dữ liệu)
+
+Toàn cục `NhanDien:Bat = false` → mọi API dưới đây trừ `GET /ai/cau-hinh` và `GET /ai` trả **404** "Tính năng giám sát AI đang tắt.";
+`GET /ai/cau-hinh` trả `{bat: false}`, `GET /ai` trả `{bat: false}`.
+
+### 28.1 Học sinh (bị mời ra → 403, lớp vừa kết thúc → 410, như mục 7)
+
+- `GET /api/lop/{id}/ai/cau-hinh` → `{bat, chuKyManHinhGiay, rongAnh, chatLuongAnh, mauCamGiay, chuKyCamGiay, camToiDaMs, nguongYawDo, nguongCuiDo, nguongNgangDo}`.
+  `bat` = toàn cục bật **và** lớp `giamSat`. Gọi được cả khi lớp đang khoá (phòng chờ cần để hiện thông báo); *B*: không trả 410,
+  chỉ 403 khi đang bị mời ra (lớp có trạng thái), người dạy gọi cũng được.
+- `POST /api/lop/{id}/ai/man-hinh?tab=an|hien` (thân `image/jpeg`, ≤ 1 MB, phải bắt đầu `FF D8 FF`) →
+  `200 {xuLy: "da-phan-loai" | "ai-chua-san-sang" | "bo-qua"}` (không trả nhãn cho học sinh).
+  409 "Lớp không bật giám sát AI" khi lớp tắt; 411 / 413 / 415 như `/anh`; 429 khi gửi sớm hơn `0.5 × ChuKyManHinhGiay` so với ảnh trước —
+  kiểm **trước khi đọc thân** (giữ chỗ; đọc thân lỗi 413 / 415 thì trả chỗ), bộ đệm cấp theo `Content-Length` đã kiểm (thân dài hơn → 413).
+  Trong lúc chờ sidecar mà người dạy tắt giám sát (trạng thái AI của lớp bị thay để xoá ảnh) → bỏ khung, trả `bo-qua`, không ghi ảnh / dòng
+  thời gian vào trạng thái mới; cảnh báo cũng chỉ lưu khi lớp còn giám sát và trạng thái AI chưa bị thay.
+  Máy chủ gọi sidecar (hết giờ `HetGioGiay` = 10 s); sidecar lỗi / hết giờ → `ai-chua-san-sang`, đánh dấu sidecar chưa sẵn sàng tới lần kiểm sức khoẻ sau
+  (*B*: trong lúc đó không gọi sidecar, trả ngay `ai-chua-san-sang`; ảnh vẫn tính là tín hiệu). `bo-qua` = sidecar trả 429 (quá tải) / 413 / 415.
+  Ảnh giữ trong bộ nhớ (ảnh gần nhất mỗi học sinh, ≤ 1 MB, bỏ khi rời lớp / kết thúc lớp) để làm bằng chứng; chỉ ghi đĩa khi có cảnh báo.
+- `POST /api/lop/{id}/ai/cam` `{tu, den, soMau, coMat, nhieuMat, nhinNgoai, nhamMat, soMauDienThoai, dienThoai, msTrungVi, tat}` →
+  `200 {}`. `tu`/`den` ISO, `den − tu ≤ 60 s`; các số là **số mẫu** (0 ≤ x ≤ soMau ≤ 60; `dienThoai ≤ soMauDienThoai`); `tat`: `null | "cham" | "loi" | "thieu-thu-vien" | "khong-cam"`.
+  Sai → 400; lớp tắt → 409; nhanh hơn 3 s/lần → 429 (*B*: `min(3 s, 0.5 × ChuKyCamGiay)` để bộ thử với chu kỳ 3 s không bị 429 vì lệch giờ).
+  Mốc `tu`/`den` chỉ dùng lấy độ dài cửa sổ; máy chủ quy cửa sổ về giờ của mình (kết thúc lúc nhận) để không phụ thuộc đồng hồ máy học sinh.
+- Tab: `POST /trang-thai {tab}` (đã có) cũng ghi vào trạng thái AI (`tabAnTu`).
+
+### 28.2 Người dạy
+
+- `GET /api/lop/{id}/ai` →
+  ```json
+  { "bat": true, "sanSang": true, "lop": { "giamSat": true, "lamGame": false },
+    "hocVien": [ DongAi ], "canhBao": [ CanhBaoAi ] }   // cảnh báo của lớp trong 24 giờ gần nhất, mới trước, tối đa 200
+  DongAi = { "danhTinh": "hv-…", "trangThai": "hoc|khong-ro|choi|vang-mat", "tu": "ISO Z",
+             "manHinh": null | { "nhan", "doTinCay", "tuKhoa": [], "luc" },
+             "cam": null | { "luc", "coMat": bool, "nhieuMat": bool, "nhinNgoai": bool, "nhamMat": bool, "dienThoai": bool, "tat": null|"cham"|… },
+                                                     // cửa sổ cuối: coMat/nhinNgoai/nhamMat = ≥ nửa số mẫu; nhieuMat/dienThoai = ≥ 1 mẫu
+             "tabAn": bool, "doan": [ { "tu", "den", "trangThai" } ] }
+  ```
+- `PUT /api/lop/{id}/ai/cai-dat {giamSat?: bool, lamGame?: bool}` → `{giamSat, lamGame, canhBao?}`; thiếu cả hai → 400. Lưu `du-lieu/nhan-dien/lop/{lopId:N}.json`
+  `{giamSat, lamGame, doiLuc, nguoiDoi}`; cập nhật `TrangThaiLop.ai` (metadata mọi phòng). Tắt `giamSat` → xoá ảnh trong bộ nhớ + dòng thời gian của lớp.
+  Phát metadata lỗi (LiveKit) → vẫn 200, thêm `canhBao: "Đã lưu cài đặt nhưng chưa báo được tới học sinh trong lớp; máy chủ sẽ tự gửi lại."`
+  (giao diện người dạy hiện thông báo); lớp được đánh dấu và chu kỳ nền 1 s của `DieuPhoiAi` phát lại tới khi được.
+- `POST /api/lop/{id}/ai/canh-bao/{canhBaoId}/danh-gia {dung: bool, nhanDung?: string}` → `CanhBaoAi` (đã có `danhGia`).
+  `nhanDung` ∈ 7 nhãn hoặc `"hoc"` (học, không rõ loại; `dung = false` mà thiếu / sai `nhanDung` → 400); `dung = true` thì bỏ qua `nhanDung` và dùng `nhan` của cảnh báo
+  (cảnh báo không có `nhan`, vd `khong-thay-mat`, thì nhãn là `loai`). Đánh giá lại được (ghi đè, ghi thêm dòng manifest).
+  Không có cảnh báo → 404; cảnh báo không có ảnh vẫn lưu đánh giá (không có mẫu ảnh).
+- `GET /api/lop/{id}/ai/anh/{ten}` → `image/jpeg` (ảnh bằng chứng; `ChiNguoiDay()`; 404 khi không có / đã hết hạn). Học sinh → 403.
+
+### 28.3 Dữ liệu gửi người dạy (SendData, như mục 6) và `TrangThaiLop`
+
+| topic | tới | nội dung |
+| --- | --- | --- |
+| `ai` | người dạy | `{hocVien: [DongAi]}` — các dòng vừa đổi (đổi `trangThai`, ảnh màn hình mới, cửa sổ cam mới, tab); gộp tối đa 1 tin / 2 s / lớp; *B*: `doan` trong tin chỉ gồm đoạn kết thúc trong 30 phút gần nhất, tối đa 10 dòng / tin (nhiều hơn thì tách tin) để tin nhỏ; `GET /ai` trả đủ |
+| `ai-canh-bao` | người dạy | `CanhBaoAi` mới (hoặc vừa được đánh giá — để các người dạy khác cùng thấy) |
+| `ai-san-sang` | người dạy | `{sanSang: bool}` khi sức khoẻ sidecar đổi |
+
+`TrangThaiLop` thêm (cuối record, mục 6): `"ai": { "giamSat": false, "lamGame": false }` (toàn cục tắt → luôn `giamSat: false`).
+Học sinh dùng trường này để bật / tắt vòng lấy mẫu và hiện thông báo.
+
+## 29. Lưu trữ, giữ hạn, cấu hình
+
+```
+du-lieu/nhan-dien/
+  lop/{lopId:N}.json                               cài đặt lớp (giamSat, lamGame)
+  canh-bao/{lopId:N}/{yyyy-MM-dd}.jsonl            CanhBaoAi, mỗi dòng một bản (đánh giá = dòng mới cùng id; đọc thì lấy dòng sau cùng)
+  bang-chung/{lopId:N}/{id}.jpg                    ảnh bằng chứng
+  nhan/{nhan}/{lopId:N}-{id}.jpg                   mẫu có nhãn (chép từ bằng chứng lúc đánh giá; đánh giá lại khác nhãn thì chuyển file)
+  nhan/manifest.jsonl                              {tep, nhan, nhanAi, doTinCay, luat, tuKhoa, dung, loai, lopId, danhTinh, luc, danhGiaLuc, boi}
+                                                   (tep = "{nhan}/{lopId:N}-{id}.jpg" | null khi cảnh báo không có ảnh; boi = danhTinh người dạy)
+```
+
+- Dọn (dịch vụ chạy nền mới `DonDepNhanDien`, lúc khởi động + mỗi giờ): xoá `bang-chung` và `canh-bao/*.jsonl` cũ hơn `GiuBangChungNgay` (7).
+  `nhan/` **không tự xoá** (dữ liệu huấn luyện; xoá tay). Mỗi lớp tối đa `BangChungToiDaMb` (300) MB bằng chứng, quá thì xoá cũ nhất.
+- `manifest.jsonl` không chứa họ tên (chỉ `danhTinh`); `hoTen` chỉ nằm trong file cảnh báo (hết hạn 7 ngày).
+- (Tích hợp) Mọi `*.jsonl` ghi UTF-8 **không BOM** (bản đầu ghi BOM ở dòng đầu file mới → `json.loads` / `JSON.parse` từng dòng hỏng).
+- Cấu hình `appsettings.json`:
+
+```json
+"NhanDien": {
+  "Bat": true,                         // tắt hẳn tính năng (mọi API 404, giao diện ẩn)
+  "DiaChi": "http://127.0.0.1:3350",   // sidecar; codedream.py đặt NhanDien__DiaChi theo thương hiệu
+  "HetGioGiay": 10, "KiemSucKhoeGiay": 30,
+  "ChuKyManHinhGiay": 30, "RongAnh": 960, "ChatLuongAnh": 0.7,
+  "MauCamGiay": 2.5, "ChuKyCamGiay": 12, "CamToiDaMs": 300,
+  "NguongYawDo": 35, "NguongCuiDo": 35, "NguongNgangDo": 30,
+  "NguongChoi": 0.6, "NguongChoiLienTiep": 2,
+  "VangMatGiay": 60, "NhinNgoaiGiay": 60, "NhamMatGiay": 30, "DienThoaiSoLan": 3, "DienThoaiCuaSoGiay": 120,
+  "TabAnGiay": 60, "MatTinHieuGiay": 90, "ChanLapPhut": 5,
+  "GiuBangChungNgay": 7, "BangChungToiDaMb": 300
+}
+```
+
+  Giây / phút nhận số thập phân (bộ thử đặt nhỏ). Sidecar có `cau-hinh.json` riêng (câu mô tả, từ khoá, ngưỡng luật mục 25.3).
+
+## 30. Giao diện (người làm C; không `innerHTML`, dựng bằng `taoTheTag`)
+
+### 30.1 Học sinh (`hoc-vien.html`, `hoc-vien.js`)
+
+- Phòng chờ: `#bao-ai` (trong `#buoc-cho`, dưới `#ban-la`), hiện khi `GET /ai/cau-hinh` → `bat`:
+  **"Lớp có bật giám sát AI (camera và màn hình)"** + dòng nhỏ "Máy của trung tâm xem ảnh màn hình mỗi 30 giây để biết bạn đang học hay
+  đang chơi; camera chỉ được phân tích ngay trên máy bạn, không gửi hình. Thầy cô là người xem và quyết định."
+- Trong lớp: dải `#dai-ai` (`bao-dai`, như `#bao-sap-ket-thuc`) cùng chữ đậm ở trên, hiện khi `tt.ai.giamSat`; nút ✕ thu nhỏ thành chấm
+  `#cham-ai` ở khối trái thanh dưới (title = chữ thông báo) — không ẩn hẳn được.
+- `tt.ai.giamSat` bật (metadata hoặc `/vao`) và đang ở `lop` → gọi `/ai/cau-hinh`, chạy:
+  - vòng **màn hình**: mỗi `chuKyManHinhGiay` (lệch ngẫu nhiên lần đầu 0–chu kỳ để cả lớp không gửi cùng lúc): `chupKhung(manTrack, rongAnh)`
+    (hàm có sẵn; thêm tham số chất lượng, mặc định 0,72 như cũ, ở đây `chatLuongAnh`) → `POST /ai/man-hinh?tab=` (fetch như `guiMotAnh`). Lỗi bỏ qua; 409 → dừng vòng
+    (C: cả 403 / 404 / 410; vòng camera cũng vậy với `/ai/cam`; vòng chạy lại khi metadata bật lại `giamSat`).
+    `GET /ai/cau-hinh` lỗi tạm (mạng, 5xx, 401 thoáng qua) → không bỏ cuộc: thử lại sau 10 s, 20 s rồi mỗi 30 s tới khi được (dừng thì huỷ);
+    403 / 404 / 410 hoặc `bat: false` → thôi.
+  - vòng **camera** (mục 26). Tắt `giamSat` / rời lớp / kết thúc → dừng cả hai, `close()` bộ dò.
+- Chuyển phòng (nhóm) không dừng vòng.
+
+### 30.2 Người dạy (`giao-vien.html`, `giao-vien.js`)
+
+- `GET /ai` khi vào lớp; `bat: false` → **gỡ hẳn** mọi phần AI dưới đây khỏi trang (C: để `#ai-giam-sat` không còn trong DOM); `GET /ai` lỗi → giữ ẩn (mặc định `hidden`). Kết quả `GET /ai` trả về sau khi `giamSat` / `lamGame` đã đổi (metadata hoặc PUT của chính mình) bị bỏ (đếm lượt tải), để không ghi đè trạng thái mới.
+- Menu "⋮ Thêm": `<label class="muc-chon"><input type="checkbox" id="ai-giam-sat"> Giám sát AI</label>` và
+  `<label class="muc-chon"><input type="checkbox" id="ai-lam-game"> Lớp học làm game (không báo trò chơi)</label>` → `PUT /ai/cai-dat`
+  (bật lần đầu trong phiên: hỏi lại bằng `confirm` "Học sinh sẽ thấy thông báo lớp đang được giám sát AI. Bật?").
+- Thẻ học sinh (`veThe`): khi `giamSat`, thêm
+  - huy hiệu `span.ai-nhan[data-trang-thai]`: "Đang học" / "Không rõ" / "Có thể đang chơi" / "Vắng mặt"; `title` = chi tiết
+    ("Màn hình: trò chơi (roblox) 93% · 14:30:12; Camera: thấy mặt, không điện thoại").
+  - dải `div.ai-dai` (cao 6 px, rộng hết thẻ) gồm `span[data-trang-thai]` rộng theo tỉ lệ thời gian của 30 phút gần nhất (đoạn cũ hơn bị cắt);
+    màu: `hoc` xanh, `khong-ro` vàng, `choi` đỏ, `vang-mat` xám. `title` mỗi đoạn "14:20–14:31 · Đang học".
+  - Thẻ `choi` thêm lớp `ai-choi` (viền đỏ nhạt). Không thay đổi thứ tự thẻ.
+- Bảng bên: nút tab `button[data-ben="ai"]` "Cảnh báo AI" + `#ai-chua-xem` (`dem-tin`, số cảnh báo chưa mở tab), thanh dưới góc phải
+  `#nut-ben-ai` (`data-mo-ben="ai"`, `data-bieu-tuong="ai"`). Phần `<section id="ben-ai" class="ben-ai" hidden>`:
+  - `#ai-tinh-trang`: "Giám sát AI đang tắt" / "AI chưa sẵn sàng (máy nhận diện chưa chạy)" khi `sanSang = false` / "Đang giám sát · {n} học sinh".
+  - `ol#ai-ds`: mỗi `li.ai-canh-bao[data-id][data-loai]`: ảnh thu nhỏ `img.ai-anh` (`src = /api/lop/{id}/ai/anh/{anh}`, bấm → phóng to trong `#hop-xem`
+    như ảnh kiểm tra), `b` họ tên, `span.ai-ly-do`, `time` (HH:mm:ss), nút `button.ai-dung` "Đúng", `button.ai-sai` "Sai" → hiện
+    `select.ai-nhan-dung` (Học / Viết code / Web học code / Tài liệu / Trò chơi / Xem video / Mạng xã hội / Khác) + `button.ai-luu` "Lưu";
+    đã đánh giá → `span.ai-da-danh-gia` "✓ Đúng" / "✗ Sai → {nhãn}" (bấm để sửa).
+  - Tin `ai-canh-bao` thêm lên đầu danh sách (cùng `id` thì thay), ghi một dòng vào Nhật ký, và tăng `#ai-chua-xem` khi tab đang đóng.
+  - Tin `ai` cập nhật thẻ; `ai-san-sang` cập nhật `#ai-tinh-trang`.
+
+## 31. Đánh giá (`nhan-dien/danh-gia/`, người làm A)
+
+- `tao-mau.mjs` (Node + `playwright-core` của `tests/e2e/node_modules`, Chrome hệ thống): dựng HTML giả tại chỗ, chụp 1280×720 và 1920×1080,
+  JPEG q 0.7 rộng 960 → `danh-gia/mau/{nhan}/{ten}.jpg` (gitignore). (6.1: chụp ở độ phân giải thật, JPEG q95; đánh giá trình duyệt thu về 960
+  bằng đúng `createImageBitmap` của trang học sinh — mục 41.1.) Tối thiểu 8 mẫu / nhãn, đa dạng (sáng / tối, có / không thanh tab trình duyệt):
+  - `code`: editor kiểu VS Code (Python, C++, JS), terminal, editor Scratch giả (khối màu); `hoc-code`: trang web học code thật nếu
+    `http://localhost:3100` trả lời (chỉ **đọc**: trang chủ, danh sách khoá học, một bài; không đăng nhập, không gửi form) + bản giả có "CodeDream";
+  - `tai-lieu`: tài liệu, slide, bài báo, trang họp video; `game`: canvas 2D (platformer), khối kiểu Minecraft, WebGL đơn giản, trang game có chữ
+    "Roblox"/"Free Fire"/"Liên Quân"; `video`: trình phát giả kiểu YouTube / TikTok dọc / khung phim toàn màn hình;
+    `mang-xa-hoi`: Messenger / Zalo / Facebook giả; `khac`: desktop, cửa sổ thư mục, cài đặt.
+  - Mẫu "bẫy" cho độ chính xác: editor đang mở file có chữ `minecraft`, thanh tab trình duyệt có tab "YouTube" khi đang ở web học code,
+    tài liệu nói về Facebook. Các mẫu này phải **không** thành nhãn chơi.
+  - Tên `kt-*` = bộ kiểm tra viết sau khi đã chỉnh câu mô tả / luật trên phần còn lại (không chỉnh theo nó); `danh_gia.py` báo riêng hai phần
+    (`boPhatTrien`, `boKiemTra`) để số không lạc quan (A thêm, vẫn chung thư mục `mau/{nhan}/`).
+  - Trang lớp online của học sinh (`hoc-vien.html`): luật L0 cho trang này (`giaoDien.tai-lieu`) được rút ra từ 2 ảnh `kt-*`. Đợt sửa sau
+    thêm biến thể vào bộ phát triển (`lop-hoc-vien*`, cửa sổ hẹp, chat có tên trò chơi) và ảnh `kt-lop-hoc-vien-*` mới (chỉ khung chat,
+    nút không chữ, cửa sổ hẹp); `danh_gia.py --khong-l0-lop` đo lại khi bỏ luật này. Bẫy thêm: màn hình nền có biểu tượng Zalo / Roblox /
+    Garena, bài báo có "Bài viết liên quan", trang kết quả Google ("Tìm kiếm liên quan"), trang khoá học STEAM.
+- `danh_gia.py` (`.venv/bin/python -I`): gọi `phan_loai` trực tiếp (không qua HTTP) → in và ghi `danh-gia/ket-qua/{thời điểm}.json` (gitignore):
+  độ chính xác tổng, **precision / recall từng nhãn**, ma trận nhầm lẫn, trung vị / p95 độ trễ (CLIP, OCR, tổng), so `--clip b32|b16`, `--khong-ocr`.
+- Mục tiêu: **precision ≥ 0,90** cho `game`, `video`, `mang-xa-hoi` trên bộ mẫu (ưu tiên precision hơn recall: thà bỏ sót còn hơn báo oan).
+  Không đạt thì báo đúng số, không chỉnh bộ mẫu cho đẹp. Kết quả cuối ghi vào `nhan-dien/README.md` (bảng số, ngày, máy).
+
+## 32. Vận hành (`scripts/codedream.py`, người làm A) và thử
+
+### 32.1 codedream.py
+
+- Thương hiệu thêm `nhan_dien`: CodeDream **3350**, DeepCode **4350** (chỉ 127.0.0.1).
+- `cai`: bước mới "Nhận diện AI (giám sát lớp online)" sau bước build: tạo `hoc-online/nhan-dien/.venv` bằng `sys.executable -m venv`
+  (Python ≥ 3.10, không thì cảnh báo + bỏ qua), `pip install -r requirements.txt` (chỉ khi `requirements.txt` đổi: lưu sha256 vào
+  `.venv/.da-cai`), rồi `.venv/bin/python -I tai_mo_hinh.py --mo-hinh mo-hinh --trinh-duyet <wwwroot/lib>`. Lỗi → `canh_bao`, **không dừng** cài
+  (lớp online vẫn chạy, giao diện báo "AI chưa sẵn sàng").
+- `chay`: thêm dịch vụ `('nhan-dien', 'Nhận diện AI', th.nhan_dien)` **trước** `online` khi `.venv` + mô hình có đủ và cổng còn trống
+  (cổng đang có người giữ → coi như đang chạy sẵn, không bật). Sẵn sàng = `GET /suc-khoe` 200 (chờ tối đa 60 s, quá thì cảnh báo, vẫn tiếp tục).
+- Lệnh mới `nhan-dien` (bật riêng ở cửa sổ này, như `online`). `online` (một mình) bật sidecar chạy nền trước khi `exec` web nếu cổng trống
+  (log `log/{ma}-nhan-dien.log`), không thì dùng cái đang chạy.
+- Web lớp online nhận `NhanDien__DiaChi=http://127.0.0.1:{nhan_dien}`. `kiem-tra` báo tình trạng `.venv`, mô hình, cổng sidecar.
+- `.gitignore` thêm: `hoc-online/nhan-dien/.venv/`, `hoc-online/nhan-dien/mo-hinh/`, `hoc-online/nhan-dien/danh-gia/mau/`,
+  `hoc-online/nhan-dien/danh-gia/ket-qua/`, `hoc-online/src/CodeDream.HocOnline/wwwroot/lib/mediapipe-tasks-vision-*/`, `__pycache__/`.
+- README (gốc + `hoc-online/README.md`): mục "Giám sát AI": bật thế nào, riêng tư, RAM ~0,9 GB mỗi sidecar (hai thương hiệu = hai sidecar;
+  DeepCode có thể trỏ `NhanDien:DiaChi` về 3350 để dùng chung), độ chính xác đo được.
+
+### 32.2 Thử đơn vị (B, `tests/CodeDream.HocOnline.Tests`)
+
+`HopNhatAi` là lớp thuần (nhận `TimeProvider`, cấu hình, tín hiệu; trả trạng thái + cảnh báo mới) nên thử không cần sidecar:
+thứ tự ưu tiên trạng thái; `lamGame`; `NguongChoi`; 2 ảnh liên tiếp → 1 cảnh báo, 1 ảnh chơi xen ảnh học → không; nối cửa sổ cam
+(đạt / không đạt / `soMau < 2`); `tat` bỏ luật camera; điện thoại 3 lần / 120 s; tab ẩn + màn hình học → không báo; `ChanLapPhut`;
+mất tín hiệu 90 s → `vang-mat`; nối đoạn `doan`, cắt 500. Kho: lưu / đọc cài đặt lớp, `jsonl` lấy dòng sau cùng, đánh giá chép / chuyển
+file mẫu + manifest, dọn theo ngày và theo MB, `TenFileAnToan` cho `ten` ảnh. API: quyền (học sinh 403 với API người dạy và ảnh),
+404 khi `Bat=false`, 409 lớp tắt, 413 / 415 / 429, sidecar giả (`HttpMessageHandler` giả) trả 503 / hết giờ → `ai-chua-san-sang`.
+Python (A): `test_phan_loai.py` thử L1–L4 với xác suất / chữ OCR giả, chuẩn hoá bỏ dấu (`Liên Quân` → `lienquan`).
+
+### 32.3 Sidecar giả cho e2e (A, `tests/nhan-dien-gia/nhan_dien_gia.py`, thư viện chuẩn)
+
+Cùng API mục 25.4 (`--cong 3398`). Nhãn lấy từ **comment JPEG** (marker `FF FE`, ASCII) dạng `nhan=game;tu=roblox`: kịch bản tạo JPEG nhỏ
+bằng canvas rồi chèn đoạn COM (`FF FE`, độ dài 2 byte big-endian gồm cả 2 byte độ dài, rồi chữ) ngay sau `FF D8`. Trả `doTinCay` 0,95,
+`xacSuat` 0,95 cho nhãn đó, phần còn lại chia đều; `luat: "gia"`. Không có comment → `khac` 0,5. `POST /_loi {ma: 503 | 0}` bật / tắt
+trả lỗi cho cả `/suc-khoe` và `/phan-loai` (thử "AI chưa sẵn sàng").
+A thêm (chỉ bản giả, tuỳ chọn): `tin=0.7` trong comment đổi `doTinCay`; `/_loi {treMs}` chờ thêm mỗi ảnh (thử hết giờ); `GET /_thong-ke`
+→ `{soAnh, cuoi}` (kiểm máy chủ có chuyển tiếp).
+Máy chủ C# **không** được bỏ comment JPEG (chuyển nguyên thân ảnh).
+
+### 32.4 E2E (C, `tests/e2e`)
+
+`chay.mjs` bật sidecar giả ở cổng `CONG_AI` (mặc định **3398**) và hoc-online với `--NhanDien:DiaChi=http://127.0.0.1:3398
+--NhanDien:ChuKyManHinhGiay=3 --NhanDien:ChuKyCamGiay=3 --NhanDien:MauCamGiay=1 --NhanDien:VangMatGiay=6 --NhanDien:NhinNgoaiGiay=6
+--NhanDien:TabAnGiay=6 --NhanDien:MatTinHieuGiay=15 --NhanDien:ChanLapPhut=0.2 --NhanDien:KiemSucKhoeGiay=2`.
+Học sinh gửi ảnh thật từ track màn hình (Chrome tự chọn "Entire screen", nội dung không kiểm soát được), nên kịch bản **chặn** yêu cầu
+`/ai/man-hinh` của trang học sinh bằng `page.route` để đếm / kiểm JPEG rồi cho đi tiếp, và **gửi thêm ảnh có kiểm soát** bằng
+`page.request.post` (cùng cookie học sinh) với JPEG có comment `nhan=game;tu=roblox`.
+
+| # | Kiểm |
+| --- | --- |
+| 30 | Mặc định tắt: `tt.ai.giamSat = false`, không có `#bao-ai` / `#dai-ai`, trang học sinh không gọi `/ai/man-hinh`; `POST /ai/man-hinh` tay → 409 |
+| 31 | gv1 bật "Giám sát AI" → hs1 thấy `#dai-ai`; phòng chờ của hs2 (chưa vào) thấy `#bao-ai` sau khi tải lại; trang hs1 gửi `/ai/man-hinh` (JPEG `FF D8 FF`, rộng ≤ 960) ít nhất 2 lần trong 10 s |
+| 32 | hs1 gửi 2 ảnh `nhan=game;tu=roblox` cách 3 s → gv1 thấy `li.ai-canh-bao[data-loai=man-hinh-choi]` có ảnh tải được (200 image/jpeg), thẻ hs1 `ai-nhan[data-trang-thai=choi]`, `.ai-dai` có đoạn đỏ; hs1 GET `/ai/anh/{ten}` → 403 |
+| 33 | gv1 bấm Đúng → `du-lieu/nhan-dien/nhan/game/` có file + manifest 1 dòng `dung: true`; bấm sửa → Sai, chọn "Viết code" → file chuyển sang `nhan/code/`, manifest thêm dòng |
+| 34 | Bật "Lớp học làm game" → 2 ảnh `game` không tạo cảnh báo, trạng thái `hoc`; ảnh `video` vẫn báo |
+| 35 | Camera giả của Chrome (không có mặt) và đủ thư viện MediaPipe (`wwwroot/lib/mediapipe-tasks-vision-1.2.2` có; thiếu thì bỏ qua kịch bản, in "BỎ QUA") → trong ≤ 20 s gv1 nhận `khong-thay-mat`, thẻ `vang-mat` |
+| 36 | Tín hiệu cam gửi tay (`page.request`) `nhinNgoai = soMau` mỗi 3 s → `nhin-ngoai`; `soMauDienThoai = 2, dienThoai = 2` hai lần → `dien-thoai`; tab ẩn (`/trang-thai {tab:"an"}`) 6 s với ảnh `khac` → `tab-an`, với ảnh `code` → không |
+| 37 | Sidecar giả trả 503 → `#ai-tinh-trang` "AI chưa sẵn sàng" trong ≤ 5 s, `/ai/man-hinh` → `ai-chua-san-sang`, không cảnh báo; hết lỗi → "Đang giám sát" |
+| 38 | `NhanDien:Bat=false` (khởi động lại máy chủ bộ thử): menu không có `#ai-giam-sat`, `/ai/*` 404, `/ai/cau-hinh` `{bat:false}` |
+| 39 | Không lỗi trang / console (thêm 409 / 403 / 404 cố ý ở trên) |
+
+(Tích hợp) Bộ thử chạy được với **sidecar thật** (mặc định khi đã cài `.venv` + mô hình; `AI=gia` ép dùng bản giả, `AI=that` bắt buộc thật):
+hs1 chia sẻ một canvas vẽ trang giả (`tests/e2e/man-hinh-gia.mjs`: VS Code / game "Roblox" / YouTube) thay cho "Entire screen" giả của Chrome,
+nên ảnh đi trọn đường thật (chupKhung → máy chủ → sidecar); với sidecar giả, kịch bản chèn comment nhãn vào ảnh trên đường đi (`page.route`)
+thay vì `page.request.post`. Camera hs1 bị chặn thư viện MediaPipe (`tat: thieu-thu-vien`) để trạng thái chỉ theo màn hình; hs2 dùng camera giả
+(không có mặt). Thêm `--NhanDien:CamToiDaMs=3000` (nhiều Chrome trên một máy). Kịch bản "AI chưa sẵn sàng" với sidecar thật tắt hẳn tiến trình rồi bật lại.
+Bộ kịch bản thực tế: 30 tắt mặc định · 31 bật + thông báo · 32 code → `hoc` · 33 game → cảnh báo + ảnh + học sinh 403 · 34 Đúng / Sai → `nhan/` + manifest ·
+35 lớp làm game · 36 không thấy mặt · 37 sidecar ngừng / chạy lại · 37b tắt giám sát · 38 `Bat=false` · 39 lỗi console. Cam tay (`nhin-ngoai`,
+`dien-thoai`) và `tab-an` chỉ có thử đơn vị (vòng lấy mẫu thật của trang học sinh gửi đè tín hiệu tay).
+
+Thử tay một lần với sidecar thật (A ghi kết quả vào README): `python3 scripts/codedream.py chay`, bật giám sát, học sinh mở một game web /
+YouTube toàn màn hình ~1 phút → có cảnh báo đúng; mở VS Code → không.
+
+## 33. Chia việc v4 (song song, chỉ theo tài liệu này)
+
+| Người | Phạm vi | File chính |
+| --- | --- | --- |
+| **A – sidecar + đánh giá + vận hành** | Mục 24, 25, 26.1 (tải thư viện / mô hình trình duyệt), 31, 32.1, 32.3, phần Python của 32.2 | `hoc-online/nhan-dien/**`, `hoc-online/tests/nhan-dien-gia/**`, `scripts/codedream.py`, `.gitignore`, `README.md` (gốc), `hoc-online/README.md` (mục Giám sát AI) |
+| **B – máy chủ hoc-online + thử đơn vị** | Mục 27, 28, 29, MIME ở 26.1, 32.2 | `src/CodeDream.HocOnline/NhanDien/*.cs` (mới: `NhanDienOptions`, `MayNhanDien` (HttpClient + kiểm sức khoẻ), `HopNhatAi`, `KhoAi`, `NhanDienEndpoints`, `DonDepNhanDien`), móc nhỏ ở `Program.cs`, `Lop/TrangThaiLop.cs` (`ai`), `Lop/LopEndpoints.cs` (`/trang-thai` → tab; kết thúc lớp → xoá trạng thái AI), `DongHoLop` (gọi tính lại mỗi chu kỳ), `appsettings.json`, `tests/CodeDream.HocOnline.Tests/NhanDien*.cs` |
+| **C – giao diện + e2e** | Mục 26.2, 30, 32.4 | `wwwroot/hoc-vien.*`, `giao-vien.*`, `app.css`, (mới) `wwwroot/giam-sat-ai.js` (vòng lấy mẫu của học sinh, dùng chung hàm `chupKhung`), `tests/e2e/*` |
+
+Chỗ nối: B trả đúng JSON / mã lỗi mục 28, `TrangThaiLop.ai`, topic mục 28.3; C chỉ dựa vào các mục đó; B gọi sidecar đúng mục 25.4
+(thử bằng handler giả, không cần A xong); e2e dùng sidecar giả (32.3) nên không cần mô hình thật. Ai đổi hợp đồng thì sửa tài liệu này trước.
+
+# Bản 5 — Giờ vào lớp của giáo viên (gửi QLĐT để quản lý và trừ lương)
+
+Lớp học online ghi **giờ vào lớp lần đầu của người dạy** trong mỗi buổi QLĐT và gửi sang QLĐT. QLĐT lưu, hiện cho quản lý và
+tự sinh khoản trừ lương "vào lớp muộn" theo cấu hình (hợp đồng phía QLĐT: `qldt/docs/tru-luong-gv.md`). Bản 5 giữ nguyên mọi hành vi
+bản 2–4 (điểm danh học sinh, `gvCoMatLuc` để tự chốt… không đổi), chỉ thêm phần dưới đây.
+
+## 34. Định nghĩa
+
+- Chỉ khi có **buổi hiện tại** (mục 12.1; `LichHoc:Bat = true`). Chế độ thử ngoài cửa sổ mọi buổi (`trangThai.buoi = null`) → không ghi gì (như 12.5).
+- **Người dạy** = danh tính `gv-{userId:N}` (mục 2): `thay-co` và `quan-tri`. Ghi **mọi** người dạy vào phòng; QLĐT tự quyết ai là người dạy
+  của buổi (`vai_tro`) và ai bị trừ lương — hoc-online không lọc theo `nguoiDay`.
+- **Giờ vào** của một người trong buổi B = lần đầu máy chủ thấy người đó ở **bất kỳ phòng nào của lớp** khi B là buổi hiện tại, lấy
+  `joined_at` của LiveKit (`NguoiTrongPhong.VaoLuc`, như học sinh mục 14.2), không có thì giờ máy chủ; sớm hơn lúc mở lớp M thì lấy M
+  (`LuatDiemDanh.GioVaoGhiNhan`). Giữ **sớm nhất**, không bao giờ đổi về muộn hơn (thoát ra vào lại không đổi).
+- **Lần đầu vào từ giờ kết thúc E trở đi** (giờ vào đã kẹp ≥ E, vd vào chào lớp / xem phòng sau giờ học, hoặc `quan-tri` vào chế độ thử
+  sau buổi) → **không ghi** (không tạo dòng `gvVao`, không gửi QLĐT): coi như chưa vào lớp, để vào sau giờ học không bị tính "muộn"
+  (trừ lương mức cao nhất) nặng hơn không vào. Đã có dòng (vào trước E) thì vẫn giữ / sửa sớm hơn như thường. QLĐT cũng không trừ lương
+  cho giờ vào ≥ E (`qldt/docs/tru-luong-gv.md` §1, §6).
+- **Phút muộn** = max(0, ⌊(giờ vào − S) / 1 phút⌋) (`LuatDiemDanh.PhutMuon`); muộn khi ≥ 1. Vào từ M tới trước S = đúng giờ.
+  hoc-online tính chỉ để hiện cho người dạy (mục 37); QLĐT tự tính lại theo giờ buổi của nó.
+
+## 35. Ghi nhận (máy chủ)
+
+### 35.1 Lúc nào
+
+1. **`DongHoLop` bước 2** (`QuetPhong`, mỗi `ChuKyGiay`): khi `b ≠ null` và `now ≥ b.M`, mỗi danh tính `gv-…` thấy trong các phòng của lớp
+   → `VaoLopGv.GhiVao(lopId, b, userId, n.VaoLuc ?? now)`. (Phần `gvCoMatLuc` giữ nguyên: vẫn chỉ tính từ S.)
+2. **`POST /api/lop/{id}/da-vao`** mở cho **người dạy** (bản 3 chỉ học sinh): trang giáo viên gọi một lần sau khi kết nối phòng xong
+   (như `hoc-vien.js`). Người dạy: `ListParticipants` phòng chính (người dạy luôn ở phòng chính; không thấy thì xét mọi phòng của lớp),
+   thấy danh tính → `GhiVao` với `joined_at`; không thấy → 409 `Bạn chưa vào phòng`. Chung giới hạn 20 lần / 10 giây. Trả:
+   ```json
+   { "diemDanh": null,
+     "gvVaoLop": null | { "vaoLuc": "ISO Z", "phutMuon": 12, "batDau": "…+07:00", "gioBatDau": "19:30" } }
+   ```
+   `gvVaoLop = null` khi không có buổi hiện tại, khi lần đầu vào từ E trở đi (mục 34), và khi người gọi **không dạy buổi này**: không có
+   trong `nguoi_day` của buổi (A1; QLĐT cũ thiếu trường thì `giao_vien_thay ?? giáo viên lớp` + trợ giảng) — vd `quan-tri` / quản lý vào xem,
+   giáo viên lớp trong buổi có người dạy thay. Những người này vẫn được ghi giờ vào và gửi QLĐT (QLĐT xếp `vai_tro = khac`, không trừ lương),
+   chỉ không nhận thông báo "vào muộn". Học sinh: như cũ, không có trường `gvVaoLop`.
+
+`GhiVao` lần đầu (hoặc sớm hơn) → lưu file buổi **trước**, rồi xếp hàng gửi QLĐT (mục 35.3). `LayHoacTao` file buổi nếu chưa có
+(người dạy vào trước học sinh vẫn có file, như mục 18.2).
+
+### 35.2 File buổi (thêm vào mục 18.2, `phienBanFile` giữ 1; file cũ thiếu trường = rỗng)
+
+```json
+"gvVao": { "<userId:N>": { "vaoLuc": "ISO Z", "canGui": true, "daGuiGioVao": "ISO Z" | null,
+                           "dongBo": "cho-ghi|da-ghi|loi" | null, "loi": null, "lanThu": 0, "thuLaiLuc": null,
+                           "phutMuonQldt": null | 12, "vaiTroQldt": null | "nguoi_day|khac" } }
+```
+
+C#: `FileBuoi.GvVao: Dictionary<string, GvVaoBuoi>` (`GvVaoBuoi` cạnh `HocVienBuoi` trong `DiemDanhLop.cs`). Mọi thao tác giữ `FileBuoi.Khoa`.
+
+Luật thuần trong `static class LuatVaoLopGv` (file mới `Lop/VaoLopGv.cs`):
+- `GhiVao(GvVaoBuoi d, DateTimeOffset luc)` → `true` khi đổi (chưa có hoặc sớm hơn ≥ 1 giây): đặt `vaoLuc`, `canGui = true`, `lanThu = 0`,
+  `thuLaiLuc = null`, `dongBo = "cho-ghi"`, `loi = null`.
+- `DoiMoc(FileBuoi f, MocBuoi m)` (gọi trong `LuatDiemDanh.DoiMoc` khi S đổi): `vaoLuc < m.M` → bỏ dòng (quét sau ghi lại nếu còn trong phòng);
+  còn lại → `canGui = true` (QLĐT tính lại phút muộn theo giờ mới).
+- `DungYeuCau(FileBuoi f, now, batBuoc)` → `YeuCauGvVaoLop { items: [{nguoi_dung_id, gio_vao}] }` gộp mọi dòng `canGui` tới hạn
+  (`gio_vao` = `vaoLuc` đổi sang `+07:00` bằng `Vn.Gio`), null khi không có gì.
+- `ApKetQua` / `ApLoi`: như điểm danh (mục 14.5).
+
+### 35.3 Hàng đợi gửi QLĐT (A6)
+
+Dùng chung nhịp với hàng đợi điểm danh (mục 14.5), **yêu cầu riêng**: mỗi buổi tối đa một yêu cầu A6 đang bay (khoá riêng, không chặn A3).
+- Thành công: mỗi dòng đã gửi `canGui = false`, `daGuiGioVao = gio_vao`, `dongBo = "da-ghi"` (kết quả `da_ghi` / `giu_nguyen`),
+  `phutMuonQldt`, `vaiTroQldt` theo trả về; `bo_qua` → `dongBo = "loi"`, `loi = "QLĐT không có người dùng này"` (không thử lại).
+  Dòng có `vaoLuc` đổi trong lúc yêu cầu đang bay thì giữ `canGui = true` (so `daGuiGioVao` với `vaoLuc`).
+- QLĐT 503 / không kết nối / hết giờ chờ: thử lại sau 5 s, 15 s, 60 s, rồi mỗi 120 s (`LuatDiemDanh.ThuLaiSau`), tới `E + 48 giờ` thì thôi
+  (`loi = "Hết hạn ghi sang QLĐT"`, `canGui = false`).
+- QLĐT kiểm **cả yêu cầu**: một dòng sai → 400 cho mọi dòng. Yêu cầu nhiều dòng bị 400 → **gửi lại từng dòng** (`VaoLopGv.Gui`) để dòng đúng
+  vẫn được ghi, chỉ dòng sai nhận lỗi.
+- 400 do kiểm giờ (`LuatVaoLopGv.LoiGioCoTheHet`: lời có "ngoài khoảng giờ" — QLĐT vừa đổi giờ buổi mà lịch ở đây chưa đồng bộ — hoặc
+  "ở tương lai" — lệch đồng hồ): **lỗi tạm**, thử lại theo lịch lùi như 503 (tới `E + 48 giờ`).
+- 404 / 409 / 400 khác: lỗi cố định, ghi `loi` = lời QLĐT, `canGui = false`, không thử lại.
+- Gửi: ngay sau `GhiVao` (không đợi; lỗi thì để chu kỳ sau), và `DongHoLop` bước 7 (hàng đợi) xét cả `gvVao`. Khởi động: file buổi nạp lại
+  (mục 18.2) → dòng `canGui` vào hàng đợi (an toàn khi khởi động lại; QLĐT giữ giờ sớm nhất nên gửi lại không hại).
+- Không gửi gì cho buổi không có file. Không phụ thuộc chốt điểm danh: gửi được cả khi buổi đã chốt / đã kết thúc (tới `E + 48 giờ`).
+- Ghi log `Information` mỗi lần gửi thành công (lớp, buổi, số dòng) và `Warning` khi lỗi.
+
+### 35.4 QldtClient
+
+`IQldtClient.GhiGvVaoLopAsync(Guid buoiId, YeuCauGvVaoLop yc, CancellationToken ct)` → `KetQuaGvVaoLop`:
+```csharp
+public sealed record MucGvVaoLop(Guid NguoiDungId, DateTimeOffset GioVao);
+public sealed record YeuCauGvVaoLop(List<MucGvVaoLop> Items);
+public sealed record KhoanTruQldt(decimal SoTien, string TrangThai);
+public sealed record KetQuaMucGvVaoLop(Guid NguoiDungId, string KetQua, string? LyDo, DateTimeOffset? GioVao, int? PhutMuon,
+    string? VaiTro, KhoanTruQldt? KhoanTru);
+public sealed record KetQuaGvVaoLop(Guid BuoiId, List<KetQuaMucGvVaoLop> KetQua);
+```
+`POST {DiaChiApi}/tich-hop/hoc-code/buoi/{buoiId}/gv-vao-lop` (header `X-Tich-Hop-Key`), JSON snake_case (`QldtClient.Json`), lỗi như mục 18.3.
+
+## 36. Hợp đồng QLĐT (A6, người làm QLĐT)
+
+Đầy đủ ở `qldt/docs/tru-luong-gv.md` §4. Tóm tắt cho phía này:
+
+```json
+POST /tich-hop/hoc-code/buoi/{buoiId}/gv-vao-lop
+YeuCau = { "items": [ { "nguoi_dung_id": "guid", "gio_vao": "2026-11-22T19:42:10+07:00" } ] }       // ≤ 50 dòng
+data = { "buoi_id": "guid",
+         "ket_qua": [ { "nguoi_dung_id", "ket_qua": "da_ghi|giu_nguyen|bo_qua", "ly_do": null|"som_hon_da_co"|"khong_co_nguoi",
+                        "gio_vao": "…+07:00"|null, "phut_muon": 0|null, "vai_tro": "nguoi_day"|"khac"|null,
+                        "khoan_tru": null|{ "id": "guid", "so_tien": 50000, "trang_thai": "ap_dung|mien",
+                                       "ly_do_mien": null|"…", "tinh_vao_luong": true|false } } ] }
+```
+
+- 400: `items` rỗng / > 50, Guid sai, `gio_vao` thiếu / không có độ lệch / ngoài `[S − 120 phút, E + 240 phút]` / sau `bây giờ + 5 phút`.
+- 404 buổi không có. 409: buổi `huy`, lớp không `online`, trước `S − 120 phút`, sau `E + 48 giờ`.
+- Giữ giờ vào sớm nhất theo (buổi, người); gửi lại y hệt → `giu_nguyen` (idempotent, không thêm khoản trừ).
+- `khoan_tru.tinh_vao_luong = false` cả khi buổi còn `theo_ke_hoach` (chưa ghi đã dạy: chờ, chưa trừ). Giờ vào ≥ E không sinh khoản trừ.
+- 36.4 QLĐT đổi giờ buổi: QLĐT tự tính lại; giờ vào cũ < S mới − 120 phút bị QLĐT xoá → hoc-online gửi lại theo `DoiMoc` (mục 35.2).
+
+## 37. Giao diện người dạy (`giao-vien.js`, `giao-vien.html`, `app.css`; không `innerHTML`, dựng bằng `taoTheTag`)
+
+- Sau khi kết nối phòng xong: `api(apiLop('/da-vao'), { method: 'POST', chuyen401: false })` (lỗi bỏ qua, như học sinh).
+- `gvVaoLop.phutMuon ≥ 1` → dải nhẹ màu vàng `#bao-vao-muon.bao-vao-muon` ở đầu vùng lớp:
+  "Bạn vào lớp muộn {N} phút so với giờ học ({gioBatDau})." + nút "Đã hiểu" (`#bao-vao-muon-dong`) ẩn dải. Mỗi buổi hiện một lần
+  (nhớ `sessionStorage` khoá `vao-muon-{buoiId}`, bọc try/catch). Đúng giờ / không có buổi / `quan-tri` ngoài giờ / người không dạy buổi
+  này (máy chủ trả `gvVaoLop = null`, mục 35.1) → không hiện gì.
+- Không thêm gì cho học sinh. Không hiện số tiền trừ trong lớp (xem ở QLĐT "Lương của tôi").
+
+## 38. Kế hoạch thử
+
+### 38.1 QLĐT giả (`tests/qldt-gia/qldt_gia.py`)
+
+- Phục vụ A6 đúng mục 36: kiểm 400 / 404 / 409 như A3 (dùng chung `doc_gio`, khoảng giờ), lưu `GV_VAO[(buoi_id, nguoi_dung_id)] = gio_vao`
+  giữ sớm nhất, `phut_muon` = max(0, ⌊(gio_vao − ngay_gio)/60⌋), `vai_tro` = `nguoi_day` nếu người đó trong `nguoi_day` của `buoi_json`, không
+  thì `khac`; người không có trong `NGUOI_THEO_ID` → `bo_qua`/`khong_co_nguoi`. `khoan_tru`: mức cài sẵn `MUC_TRU = [(1, 5, 20000), (6, None, 50000)]`
+  chỉ cho `nguoi_day` (đủ để thử hình dạng JSON).
+- API thử: `GET /_thu/gv-vao-lop?buoi_id=` → `{ "gv_vao": [{nguoi_dung_id, gio_vao, phut_muon, vai_tro, khoan_tru}], "so_lan_goi": n, "so_lan_doi": m }`
+  (`so_lan_goi` đếm mọi yêu cầu A6 của buổi, kể cả lỗi giả / bị từ chối);
+  `POST /_thu/loi {duong: "gv-vao-lop", so_lan, ma}` (thêm `gv-vao-lop` vào danh sách `duong` hợp lệ); `/_thu/buoi` và `/_thu/dat-lai` xoá `GV_VAO` của buổi bị thay.
+
+### 38.2 Thử đơn vị (`tests/CodeDream.HocOnline.Tests/VaoLopGvTests.cs`)
+
+`LuatVaoLopGv`: giữ giờ sớm nhất (muộn hơn → không đổi, sớm hơn < 1 giây → không đổi), kẹp về M, phút muộn (S + 59 giây → 0, S + 60 giây → 1,
+trước S → 0); `DoiMoc` (S dời muộn → bỏ dòng trước M mới; dời ít → gửi lại); `DungYeuCau` gộp dòng, bỏ dòng chưa tới hạn, `batBuoc`;
+`ApKetQua` (`da_ghi`, `giu_nguyen`, `bo_qua`, `vaoLuc` đổi lúc đang bay vẫn `canGui`); `ApLoi` (tạm → thử lại 5/15/60/120 s; cố định → không thử;
+quá `E + 48 giờ` → hết hạn). Lưu → nạp file buổi giữ `gvVao`; file cũ không có `gvVao` nạp được. `QuetPhong` với đồng hồ giả: người dạy
+`gv-…` vào trước M → ghi M; vào sau S 3 phút → ghi đúng; `b = null` → không ghi; `quan-tri` cũng được ghi. `/da-vao` của người dạy: 409 khi chưa
+ở phòng, trả `gvVaoLop` đúng; `quan-tri` không dạy buổi và GV lớp trong buổi có người dạy thay → vẫn ghi, `gvVaoLop = null`.
+Lần đầu vào từ E → không ghi, dòng đã có vẫn giữ. 400 cả yêu cầu → gửi lại từng dòng (dòng đúng `da-ghi`, dòng sai giờ chờ thử lại,
+dòng 400 khác → `loi`); `LoiGioCoTheHet`. `QldtClient` đọc JSON A6 (có / không `khoan_tru`).
+
+### 38.3 E2E (`tests/e2e/kich-ban.mjs`, sau kịch bản 39; mỗi kịch bản tự đặt buổi qua `/_thu/buoi`, tự đăng nhập, chạy riêng bằng `CHI=40,41…`)
+
+| # | Kiểm |
+| --- | --- |
+| 40 | Đúng giờ: buổi bắt đầu sau 60 giây (lớp đã mở) → gv1 vào lớp → trong ≤ 3 giây QLĐT giả có gv1 `gio_vao` ≈ lúc vào, `phut_muon = 0`, `vai_tro = nguoi_day`; không có `#bao-vao-muon` |
+| 41 | Muộn: buổi bắt đầu 3 phút trước → gv1 vào → QLĐT giả `phut_muon = 3`, trang hiện "Bạn vào lớp muộn 3 phút so với giờ học (HH:mm)"; "Đã hiểu" ẩn dải; gv1 thoát rồi vào lại → `gio_vao` không đổi (`so_lan_doi` = 1), dải không hiện lại |
+| 42 | Thử lại + khởi động lại: QLĐT giả lỗi 503 hai lần ở `gv-vao-lop` → gv1 vào → sau vài giây QLĐT giả vẫn ghi được; lỗi 503 kéo dài, gv1 vào, khởi động lại hoc-online (cổng 3391, như kịch bản 22), bỏ lỗi → giờ vào được gửi với đúng giờ vào ban đầu |
+| 43 | Người khác: admin1 vào lớp trong giờ (gv1 là người dạy) → QLĐT giả có admin1 `vai_tro = khac`, không `khoan_tru`; học sinh vào không tạo dòng `gv_vao` |
+| 44 | Không có lỗi trang / console (trừ lỗi cố ý), như kịch bản 29 |
+
+Chạy: build `--artifacts-path /private/tmp/claude-502/tl-design`, runner theo mẫu `chay-7m-fix.sh` (khoá LiveKit chỉ vào biến môi trường), lọc `CHI=40,41,42,43,44`
+khi làm; chạy toàn bộ bộ e2e đúng một lần ở cuối. Không khởi động lại các máy chủ đang chạy (3000/3100/3300/8080, cloudflared, `hoc-online-vps`).
+
+## 39. Chia việc bản 5
+
+| Người | Phạm vi | File chính |
+| --- | --- | --- |
+| **QLĐT** | A6 + toàn bộ `qldt/docs/tru-luong-gv.md` | xem tài liệu đó §12 |
+| **hoc-online máy chủ + thử đơn vị** | Mục 34, 35, 38.2 | `Lop/VaoLopGv.cs` (mới: `GvVaoBuoi`, `LuatVaoLopGv`, dịch vụ gửi `VaoLopGv`), `Lop/DiemDanhLop.cs` (`FileBuoi.GvVao`, gọi `LuatVaoLopGv.DoiMoc`), `Lop/DongHoLop.cs` (bước 2, 7), `Lop/LopEndpoints.cs` (`/da-vao` cho người dạy), `Qldt/QldtClient.cs`, `Program.cs` (đăng ký dịch vụ), `tests/CodeDream.HocOnline.Tests/VaoLopGvTests.cs` |
+| **hoc-online giao diện + QLĐT giả + e2e** | Mục 37, 38.1, 38.3 | `wwwroot/giao-vien.js`, `giao-vien.html`, `app.css`, `tests/qldt-gia/qldt_gia.py`, `tests/e2e/kich-ban.mjs`, `tests/e2e/README.md` |
+
+Chỗ nối: máy chủ trả đúng `/da-vao` mục 35.1; QLĐT giả và QLĐT thật cùng hợp đồng mục 36; giao diện chỉ dựa vào `gvVaoLop`.
+
+# Bản 6 — Giám sát AI chạy trên máy học sinh + báo cảnh báo vào chat (AI giai đoạn 2)
+
+Yêu cầu: (1) chọn mô hình **nhẹ nhất còn dùng được**, chạy được cả trên máy yếu của học sinh; **không chạy mô hình trên máy chủ trung tâm**
+(tiết kiệm chi phí); (2) cảnh báo AI **báo vào khung chat của lớp cho người dạy**.
+Bản 6 giữ mọi hành vi bản 2–5, trừ phần v4 ghi "(v6: thay …)" ở mục 40. Nguyên tắc v4 (chỉ gợi ý, không tự phạt; Đúng / Sai; tắt mặc định;
+học sinh thấy thông báo) giữ nguyên.
+
+Nguyên tắc riêng tư **mới** (thay đoạn "Ảnh không rời máy chủ của trung tâm" của bản 4):
+- **Mọi mô hình chạy trong trình duyệt học sinh.** Ảnh màn hình và camera **không rời máy học sinh**, trừ **một JPEG bằng chứng** mỗi cảnh báo, gửi về
+  máy chủ hoc-online của trung tâm **chỉ khi máy chủ đã tạo cảnh báo và xin ảnh** (mục 44). Không có ảnh "lấy mẫu ngẫu nhiên", không có ảnh
+  của mẫu không thành cảnh báo. Camera không bao giờ gửi hình (như v4).
+- Học sinh chỉ gửi **nhãn + số** (mục 43.1); **không bao giờ gửi chữ OCR đọc được**: `tuKhoa` chỉ là từ trong danh sách `cau-hinh.json`, máy chủ
+  từ chối từ lạ.
+- Không gọi API AI bên ngoài. Máy chủ không chạy mô hình nào, không còn sidecar lúc chạy.
+- Cảnh báo trong chat **chỉ người dạy thấy** (mục 45), qua mọi đường: API lịch sử, gói dữ liệu LiveKit, file jsonl.
+
+## 40. Phần bản 4 bị thay
+
+| Mục v4 | v6 |
+| --- | --- |
+| 23 luồng, 24 spike, 25 sidecar (25.1, 25.2, 25.4) | **Bỏ lúc chạy.** Thay bằng mục 41–42. `hoc-online/nhan-dien/` (Python) chỉ còn là **công cụ đánh giá ngoại tuyến** (mục 48). Luật 25.3 (L0–L4, từ khoá, ngưỡng) **vẫn là luật chuẩn**, nay chạy bằng `wwwroot/nhan-dien/quyet-dinh.mjs` (khớp 600 ca sinh từ Python) |
+| 26.1 thư viện | Thêm ORT web + mô hình màn hình + BlazeFace (mục 42); script tải mới bằng Node |
+| 26.2 lấy mẫu camera | Thay bằng mục 41.3 (Worker, ba bậc, **sửa dấu pitch**, mốc chuẩn). Bỏ luật tự tắt `CamToiDaMs` |
+| 27.1 "còn hiệu lực ≤ 2 × `ChuKyManHinhGiay`" | ≤ 2 × `chuKyGiay` **của mẫu** (mục 43.3). "Sidecar chưa sẵn sàng" → "AI màn hình của học sinh đó đang tắt" |
+| 27.2 ảnh bằng chứng | Xin ảnh từ máy học sinh (mục 44); `tab-an` ngoại lệ theo mục 43.3 |
+| 28.1 `POST /ai/man-hinh` (JPEG) | JSON nhãn (mục 43.1) + `POST /ai/man-hinh/{maMau}/anh` (mục 44). `/ai/cam` thêm trường (mục 43.2) |
+| 28.2 `GET /ai` `sanSang`; `PUT /ai/cai-dat` | Bỏ `sanSang`; thêm `baoChat`, `may` (mục 46) |
+| 28.3 topic `ai-san-sang` | Bỏ. Thêm `ai-cai-dat`; tin chat `nguoi-day` (mục 45, 46) |
+| 29 cấu hình | Mục 47 |
+| 30.1 chữ thông báo học sinh, 30.2 `#ai-tinh-trang` | Mục 41.5, 49 |
+| 31 đánh giá | Đánh giá chính bằng Chrome thật: `nhan-dien-web/danh-gia/chay.mjs`; Python giữ để so (mục 48) |
+| 32.1 codedream.py, 32.3 sidecar giả, 32.4 e2e | Mục 48, 50; **xoá** `tests/nhan-dien-gia/` |
+
+## 41. Phía học sinh (người làm A)
+
+### 41.1 Chọn mô hình (từ hai spike, 25/11/2026; số đầy đủ ở `nhan-dien-web/README.md`)
+
+| Việc | Chọn | Tải (một lần, giữ đệm 1 năm) | Bỏ vì |
+| --- | --- | --- | --- |
+| Màn hình — ảnh | **MobileCLIP-S0 fp16** (`Xenova/mobileclip_s0@757d59c`, `onnx/vision_model_fp16.onnx`), zero-shot với vector câu mô tả **tính sẵn** | 22,9 MB | int8 của S0/S1 hỏng (17–24 báo oan); TinyCLIP-8M recall 0,225; B/32 int8/q4 to gấp 3–4 lần; SigLIP ≥ 90 MB |
+| Màn hình — OCR | PP-OCRv4 mobile det + rec (cùng file sidecar cũ), det cạnh nhỏ **544**, **chỉ chạy khi nhãn cao nhất của mô hình ảnh là nhãn chơi** (`ocr: 'khi-choi'`, cùng tập cảnh báo với "luôn OCR") | 4,7 + 10,9 MB | Chỉ OCR: 9 báo oan; chỉ ảnh: 2 báo oan |
+| Runtime màn hình | `onnxruntime-web@1.31.1`, wasm SIMD **1 luồng**, không COOP/COEP, **không WebGPU** | wasm 14,8 MB (brotli ≈ 4 MB) | đa luồng chiếm nhiều lõi lúc gọi video; GPU tích hợp đang mã hoá video |
+| Camera | MediaPipe tasks-vision 1.2.2 (có sẵn): **BlazeFace short-range** (mới, 230 KB) + FaceLandmarker + EfficientDet-Lite0 int8 (chỉ bậc `day-du`) | wasm 14,6 MB (brotli 2,8 MB) | EfficientDet fp16 không nhanh hơn; BlazeFace full-range chậm hơn |
+
+Kết quả màn hình trong Chrome thật (113 ảnh): cảnh báo chơi **precision 1,00 · recall 0,675** (sidecar cũ 1,00 · 0,575); bộ `kt-*` 1,00 · 0,50.
+(6.1) Đo lại trên **đúng đường ảnh của trang học sinh** (mẫu chụp ở 1280×720 / 1920×1080 rồi `createImageBitmap(…, resizeQuality: 'medium')` về 960;
+trước đây mẫu được vẽ thẳng ở 960): **precision 1,00 · recall 0,625** (0 báo oan); `kt-*` 1,00 · 0,40. `resizeQuality: 'high'` cho cùng số.
+Máy yếu (M4 tiết lưu CPU 6× ≈ Celeron/i3 cũ): 0,86 s/ảnh không OCR, 7,5 s (p95 10,4 s) có OCR; ở chu kỳ 30 s ≈ 3 % một lõi khi đang học.
+Camera: BlazeFace 13,9 ms ở 6×; bộ phát hiện điện thoại là 75–85 % chi phí camera.
+
+### 41.2 Tệp (mọi file JS dùng chung trình duyệt + `node --test`)
+
+```
+src/CodeDream.HocOnline/wwwroot/nhan-dien/          (trong git, phục vụ "no-cache" như mọi js của trang)
+  quyet-dinh.mjs, tien-xu-ly.mjs, ocr.mjs, phan-loai-web.mjs, bac-may.mjs   CHUYỂN từ nhan-dien-web/src/ (xoá bản cũ)
+  bac-cam.mjs            (mới) chính sách bậc camera mục 41.3 — thuần, thử bằng node
+  tu-the-dau.mjs         (mới) gocDau (ma trận, ĐÃ SỬA DẤU), gocBlaze (6 điểm), MocChuan (trung vị 60 s đầu) — thuần
+  worker-man-hinh.mjs    (mới) module Worker: ort.wasm.min.mjs + phan-loai-web.mjs
+  worker-cam.js          (mới) classic Worker: `await import('/lib/mediapipe-tasks-vision-1.2.2/vision_bundle.mjs')` + bac-cam.mjs + tu-the-dau.mjs
+  cau-hinh.json          CHUYỂN từ hoc-online/nhan-dien/cau-hinh.json — bản chuẩn duy nhất (Python, máy chủ, trình duyệt cùng đọc)
+  nhung-mobileclip-s0.json   CHUYỂN từ nhan-dien-web/nhung/mobileclip-s0.json (37 KB; `bam` phải khớp cau-hinh — node test kiểm)
+src/CodeDream.HocOnline/wwwroot/lib/                (gitignore, script tải, "immutable")
+  onnxruntime-web-1.31.1/        ort.wasm.min.mjs, ort-wasm-simd-threaded.{mjs,wasm} (+ .br, .gz)
+  mo-hinh-man-hinh-1/            mobileclip-s0/vision_model_fp16.onnx, ocr/ch_PP-OCRv4_{det,rec}_infer.onnx   (đổi file ⇒ đổi tên thư mục -2)
+  mediapipe-tasks-vision-1.2.2/  như v4 + blaze_face_short_range.tflite (+ .br, .gz cho .wasm/.js/.mjs)
+```
+
+`wwwroot/giam-sat-ai.js` (script thường, như v4) điều phối: tạo Worker, chụp khung, gửi API, giữ bậc. `nhan-dien-web/` còn: `tai-mo-hinh.mjs`,
+`danh-gia/`, `cong-cu/`, `nhung/` (các mô hình thử), `test/` (import từ `../../src/CodeDream.HocOnline/wwwroot/nhan-dien/`), README.
+`nhung-mobileclip-s0.json` ở `wwwroot/nhan-dien/` (không ở `/lib/`) để sửa câu mô tả không phải đổi thư mục mô hình.
+
+### 41.3 Bậc theo sức máy (chỉ hạ trong một lượt vào lớp, trừ camera được nâng theo luật dưới)
+
+Mọi ngưỡng thời gian dưới đây nhân với `heSoMayYeu` (mục 47; mặc định 1, e2e đặt 10).
+
+**Màn hình** (`bac-may.mjs`, `TheoDoiMay`, ngưỡng `NGUONG` của spike):
+
+| Bậc | Khi | Làm |
+| --- | --- | --- |
+| `day-du` | mặc định | mỗi `chuKyManHinhGiay` (30): mô hình ảnh; OCR khi nghi chơi. **Một** Worker sống suốt buổi |
+| `nhe` | `navigator.deviceMemory ≤ 2`; trung vị 3 mẫu (bỏ mẫu đầu) ảnh > 1,5 s hoặc OCR > 12 s (6.1: bỏ cả **lần OCR đầu** của phiên — det / rec còn lạnh; trừ khi mẫu đầu đã có OCR); hoặc `qualityLimitationReason === 'cpu'` của track gửi liên tục ≥ 30 s | mỗi `chuKyNheGiay` (60): **tạo Worker cho mỗi mẫu, `terminate()` sau khi xong mẫu** (trả hết ~300–450 MB RAM; tạo phiên ≈ 1–2 s, đã gồm vào chi phí) |
+| `tat` | `kiemTraHoTro()` thiếu SIMD / Worker / OffscreenCanvas → `khong-ho-tro`; `deviceMemory ≤ 1`, ảnh > 3,5 s, OCR > 25 s, một lần > 45 s, tạo phiên > 60 s (6.1: Worker tải hết qua mạng trước — kể cả wasm, đưa vào `env.wasm.wasmBinary` — rồi mới đo **chỉ** phần tạo phiên), lỗi 3 lần liên tiếp → `may-yeu`; tải `/lib` 404 / 410 → `thieu-thu-vien`. (6.1) Lỗi mạng / 5xx / đứt giữa chừng **không** tắt: vẫn `dang-tai`, thử lại sau 30 s, 60 s… tối đa 5 phút | không chạy mô hình; vẫn gửi mẫu trạng thái mỗi `chuKyNheGiay` (mục 43.1) |
+
+**Camera** (`bac-cam.mjs`; một classic Worker `worker-cam.js`, khung 320×240 vừa khung, giữ tỉ lệ, chuyển `ImageBitmap`):
+
+| Bậc | Chạy | Tín hiệu có | `thieu` gửi máy chủ |
+| --- | --- | --- | --- |
+| `day-du` | FaceLandmarker `numFaces: 2` mỗi `mauCamGiay` (2,5 s); điện thoại mỗi 10 s, chỉ khi có mặt | đủ | `[]` |
+| `nhe` | BlazeFace mỗi 2,5 s (có mặt, số mặt, nhìn ngang `|bYaw| > 0,5`); FaceLandmarker mỗi 10 s (cúi / ngửa, nhắm mắt); điện thoại mỗi 30 s | đủ (thưa hơn) | `[]` |
+| `toi-thieu` | BlazeFace mỗi 5 s | có mặt, nhiều mặt, nhìn ngang | `["cui","nham-mat","dien-thoai"]` |
+| tắt | | | gửi `tat: "cham"` như v4 |
+
+- Bậc đầu: `hardwareConcurrency ≤ 2` **hoặc** `deviceMemory ≤ 2` → `nhe`; cả hai → `toi-thieu`. Sau khi nạp: BlazeFace 3 lần trên khung hiện tại,
+  lấy lần 3, `k = t / 3,8 ms`: `k ≤ 3` giữ, `≤ 8` tối đa `nhe`, `≤ 20` tối đa `toi-thieu`, `> 20` tắt. Bậc đầu = thấp hơn của hai cách.
+- Đổi bậc: trung vị 5 lần gần nhất mỗi mô hình; ngân sách = Σms ÷ chu kỳ ≤ **4 %** một lõi và không lần nào > 250 ms. Vượt 2 cửa sổ liền → hạ một bậc
+  (thứ tự: giảm tần suất → bỏ điện thoại → bỏ landmarker). Dưới 1,5 % suốt 2 phút → nâng một bậc (không vượt bậc đầu do đo `k`).
+  `qualityLimitationReason === 'cpu'` liên tục ≥ 30 s → hạ một bậc. Tắt hẳn chỉ khi ở `toi-thieu` mà trung vị BlazeFace > 150 ms hoặc lỗi 3 lần liền.
+- **Sửa dấu pitch** (đo bằng mặt dựng xoay biết góc): `pitch` **dương khi cúi**. `cui` = `pitch − moc.pitch > nguongCuiDo`;
+  `ngua` = `pitch − moc.pitch < −nguongNgangDo`; `nhinNgang` = `|yaw − moc.yaw| > nguongYawDo` (bậc `toi-thieu`/`nhe` dùng `|bYaw| > 0,5` cho mẫu
+  BlazeFace). `nhinNgoai` = `nhinNgang || cui || ngua` (bậc `toi-thieu`: chỉ `nhinNgang`).
+- **Mốc chuẩn** (`MocChuan`): trung vị yaw/pitch của các mẫu có đúng 1 mặt trong `camMocChuanGiay` (60 s) đầu; mốc có `|yaw| > 20` hoặc
+  pitch ngoài [−15, 30] → dùng 0 (học sinh đang không nhìn màn hình lúc vào). Chưa đủ 60 s → mốc 0.
+- `nhamMat` (blendshapes > 0,6 cả hai mắt) chỉ tính trên mẫu có landmarker → đếm vào `soMauMat` (mục 43.2).
+- Tab ẩn: Worker vẫn chạy; luật `soMau < 2` của 27.1 giữ nguyên cho cửa sổ bị bóp giờ.
+
+### 41.4 Vòng màn hình (`giam-sat-ai.js`)
+
+1. Chỉ khi `tt.ai.giamSat` và đang ở `lop` (như v4). Lần đầu: chờ ngẫu nhiên 0–30 s (cả lớp không cùng tải ~45 MB), `kiemTraHoTro()`, rồi
+   tạo Worker. Trong lúc tải / tạo phiên: gửi mẫu `bac: "tat", lyDo: "dang-tai"` mỗi `chuKyNheGiay`. (6.1) Bậc `nhe`: nạp xong lần đầu thì
+   `terminate()` ngay (mỗi mẫu tự tạo Worker). Camera cũng lệch ngẫu nhiên 0–min(15 s, `chuKyCamGiay`); lỗi mạng khi nạp camera → thử lại
+   (30 s → 5 phút), không đặt `tat`. FaceLandmarker / EfficientDet nạp **nền** (Worker tự `fetch` → `modelAssetBuffer`), khung đang xử lý không chờ
+   (nhịp đó dùng BlazeFace), nên hạn 60 s × `heSo` của mỗi khung không gồm thời gian tải.
+2. Mỗi chu kỳ (lệch ngẫu nhiên lần đầu): `manTrack` không sống → gửi mẫu `bac: "tat", lyDo: "khong-chia-se"` (không chụp). Có → lấy khung
+   (`ImageCapture.grabFrame()`, dự phòng `<video>` như `chupKhung`) → `createImageBitmap(khung, {resizeWidth: ≤ rongAnh (960), resizeQuality: 'medium'})`
+   → chuyển (transfer) sang Worker `{loai: 'phan-loai', maMau, anh}`. `maMau` = 16 hex ngẫu nhiên (`crypto.getRandomValues`).
+3. Worker: `OffscreenCanvas` → `ImageData` → `BoPhanLoaiWeb.phanLoai(…, {ocr: 'khi-choi'})` → trả `{maMau, nhan, doTinCay, luat, xacSuat, tuKhoa, coOcr, doTre}`
+   (bỏ `_dong`: **chữ OCR không ra khỏi Worker**). Worker **giữ khung của `maMau` này** (bitmap) tới khi nhận `{loai: 'bo-anh'}` / mẫu kế.
+4. `POST /ai/man-hinh` (mục 43.1). Trả `canAnh: true` → gửi `{loai: 'jpeg', maMau, chatLuong}` cho Worker → `convertToBlob({type: 'image/jpeg', quality: chatLuongAnh})`
+   → `POST /ai/man-hinh/{maMau}/anh` (mục 44), một lần, không thử lại. Rồi `bo-anh` (bậc `nhe`: `terminate()`).
+   Mẫu `bac: "tat"` mà được xin ảnh → chụp tươi bằng `chupKhung(manTrack, rongAnh, chatLuongAnh)` (mẫu không có nhãn nên không có "khung của mẫu").
+   Quá 15 s chưa có phản hồi → bỏ khung.
+5. Ghi thời gian vào `TheoDoiMay`; đổi bậc thì mẫu kế mang `bac` mới. 409 / 403 / 404 / 410 → dừng như v4; 429 → bỏ mẫu.
+6. Tắt `giamSat` / rời lớp / kết thúc → `terminate()` cả hai Worker, bỏ mọi khung đang giữ. (6.1) Mọi lần chờ Worker đang dở bị huỷ ngay (Worker đã
+   `terminate()` không bao giờ trả lời): mẫu đang dở không được kết luận "máy yếu", không đụng Worker của lượt bật lại sau đó.
+
+### 41.5 Giao diện học sinh (`hoc-vien.html`, `hoc-vien.js`)
+
+- `#bao-ai`: **"Lớp có bật giám sát AI (camera và màn hình)"** + dòng nhỏ **"AI chạy ngay trên máy của bạn để biết bạn đang học hay đang chơi;
+  hình camera và màn hình không được gửi đi. Chỉ khi có cảnh báo, máy gửi một ảnh màn hình lúc đó cho thầy cô xem. Thầy cô là người xem và quyết định."**
+  Dải `#dai-ai` dùng cùng chữ.
+- `#cham-ai` `title` thêm trạng thái máy: "Đang tải mô hình AI (lần đầu khoảng 45 MB)…" / "AI chạy chế độ nhẹ vì máy hơi chậm" /
+  "Máy bạn chưa đủ mạnh nên AI màn hình đã tắt" / "Trình duyệt này chưa chạy được AI màn hình". Không hiện nhãn AI cho học sinh.
+
+## 42. Tải, phục vụ, giữ đệm (A: script; B: máy chủ)
+
+- `nhan-dien-web/tai-mo-hinh.mjs` (Node ≥ 18, không thư viện ngoài) là **script tải duy nhất** cho trình duyệt: ORT 1.31.1 (tarball npm, kiểm integrity),
+  bộ màn hình (HF `Xenova/mobileclip_s0@757d59c`, `SWHL/RapidOCR@1cfba2e`, sha256), MediaPipe 1.2.2 (chuyển từ `tai_mo_hinh.py --trinh-duyet`, giữ
+  integrity / sha256 của mục 26.1) + `blaze_face_short_range.tflite`
+  (`https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite`, 229 746 B,
+  sha256 `b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f`). Ghi `kiem-tra.json` mỗi thư mục; idempotent; lỗi → mã 2.
+  Sau khi tải: ghi bản nén sẵn `X.br` (brotli q11) và `X.gz` (gzip -9) cho mọi `.wasm`, `.mjs`, `.js` dưới các thư mục trên (không nén `.onnx` / `.tflite` / `.task`).
+  `--thu`, `--webgpu` giữ như spike (chỉ đánh giá). Mỗi thư mục `/lib/*` có `.gitignore` riêng `*`.
+- Máy chủ (`Program.cs`, B): thêm MIME `.onnx` → `application/octet-stream`. **Phục vụ bản nén sẵn** cho `GET/HEAD /lib/**`: nếu `Accept-Encoding` có `br`
+  và có `X.br` → trả `X.br` với `Content-Encoding: br`, `Content-Type` của `X`, `Vary: Accept-Encoding`; không thì `gzip` + `X.gz`; không thì `X`.
+  Không nén lúc chạy. Giữ `Cache-Control: public, max-age=31536000, immutable` cho `/lib`, `no-cache` cho phần còn lại (gồm `/nhan-dien/`).
+  Không bật COOP/COEP, không Service Worker (giai đoạn này).
+- **Không gì ra khỏi máy học sinh ngoài API hoc-online** (kiểm tích hợp 25/11/2026): MediaPipe tasks-vision 1.2.2 tự gửi thống kê sử dụng
+  (`POST https://odml.pa.googleapis.com/v1/log`, protobuf, mỗi 60 s và lúc đóng) — không có tuỳ chọn tắt. Chặn hai lớp: `worker-cam.js` và
+  `worker-man-hinh.mjs` bọc `self.fetch` từ chối mọi URL khác gốc (bộ ghi MediaPipe tự tắt sau lần lỗi đầu, không lỗi console); máy chủ gửi
+  `Content-Security-Policy: connect-src 'self' blob: data:` cho `/nhan-dien/worker-*` (`PhucVuNenSan.SuaPhanHoi`). E2E coi mọi yêu cầu
+  trang / Worker tới máy khác `localhost` là lỗi trang.
+- Cỡ lần đầu một học sinh: màn hình ≈ 38,5 MB mô hình (nén không đáng kể) + ≈ 4 MB wasm/JS (brotli); camera ≈ 3,2–6,7 MB ⇒ **≈ 45–50 MB**,
+  sau đó lấy từ đệm trình duyệt. Lớp 30 học sinh lần đầu ≈ 1,4 GB băng thông máy chủ (một lần; vì vậy chờ ngẫu nhiên 0–30 s, mục 41.4). Camera bậc không phải `day-du`
+  không tải EfficientDet.
+
+## 43. Gửi lên máy chủ (B: máy chủ; A: trình duyệt)
+
+### 43.1 `POST /api/lop/{id}/ai/man-hinh` (thay hẳn JPEG của v4; `Content-Type: application/json`, thân ≤ 4096 B, header `X-Requested-With` như cũ)
+
+```json
+{ "maMau": "9f2c4e1a7b3d5c60",            // 16 hex, học sinh tự sinh, mỗi mẫu một mã
+  "tab": "hien",                           // "an" | "hien" (thay ?tab= của v4)
+  "bac": "day-du",                         // "day-du" | "nhe" | "tat"
+  "lyDo": null,                            // bac "tat": "dang-tai" | "may-yeu" | "khong-ho-tro" | "thieu-thu-vien" | "loi" | "khong-chia-se"; còn lại null
+  "chuKyGiay": 30,                         // chu kỳ học sinh đang chạy
+  "nhan": "game", "doTinCay": 0.93, "luat": "tu-khoa",          // null cả ba khi bac "tat"
+  "xacSuat": { "code": 0.01, "hoc-code": 0, "tai-lieu": 0.02, "game": 0.93, "video": 0.03, "mang-xa-hoi": 0.01, "khac": 0 },  // 3 chữ số; null khi tat
+  "tuKhoa": ["roblox"],                    // ≤ 5, mỗi từ PHẢI có trong cau-hinh.json (tuKhoa + giaoDien); [] khi không có
+  "coOcr": true,
+  "doTre": { "anhMs": 820, "ocrMs": 6900, "tongMs": 7800 },
+  "moHinh": "mobileclip-s0-fp16+ppocrv4-det544" }
+```
+
+→ `200 {"xuLy": "da-nhan" | "bo-qua", "canAnh": false | true}` (không trả nhãn cho học sinh; `bo-qua` = lớp vừa tắt giám sát trong lúc xử lý).
+Lỗi: 400 "Kết quả AI không hợp lệ." (thiếu / sai kiểu; trường lạ; `nhan` ∉ 7 nhãn; `luat` ∉ `giao-dien|thuong-hieu|tu-khoa|tu-ma|clip|clip-yeu`;
+số ngoài [0, 1]; `xacSuat` thiếu nhãn hoặc tổng ngoài [0,97; 1,03]; `tuKhoa` có từ không thuộc danh sách; `chuKyGiay` ngoài
+[`ChuKyManHinhGiay`, `ChuKyNheGiay`]; `doTre` âm / > 600 000; `moHinh` > 64 ký tự); 409 lớp tắt; 413 quá 4096 B; 415 không phải JSON;
+429 sớm hơn `0,5 × ChuKyManHinhGiay` so với mẫu trước (kiểm trước khi đọc thân, như v4); 403 / 410 như mục 7.
+Máy chủ đọc `wwwroot/nhan-dien/cau-hinh.json` lúc khởi động (`IWebHostEnvironment.WebRootPath`) để lấy danh sách từ; thiếu file → log cảnh báo
+và coi mọi `tuKhoa` là rỗng.
+
+### 43.2 `POST /api/lop/{id}/ai/cam` (thêm trường, giữ mọi trường v4)
+
+Thêm `bac` (`"day-du" | "nhe" | "toi-thieu"`, thiếu = `day-du`), `soMauMat` (số mẫu có chạy landmarker, `nhamMat ≤ soMauMat ≤ soMau`; thiếu = `soMau`),
+`thieu` (mảng ⊆ `["cui","nham-mat","dien-thoai"]`, thiếu = `[]`). `tat` thêm `"khong-ho-tro"`. Sai → 400.
+Luật "liên tục": `nhamMat` xét tỉ lệ trên `soMauMat` (cửa sổ có `soMauMat ≥ 1` mới kéo dài / xoá mốc); tín hiệu nằm trong `thieu` thì bỏ luật đó
+(giữ nguyên mốc như `tat`). `soMauDienThoai = 0` → không đổi đếm điện thoại.
+
+### 43.3 Hợp nhất (`HopNhatAi`, thay đổi so với mục 27)
+
+- Mẫu màn hình `bac ≠ "tat"`: như ảnh đã phân loại của v4 (nhãn, `doTinCay`, `tuKhoa`, `luat`). **Kiểm hợp lý**: `nhan ∈ CHOI` và `doTinCay ≥ NguongChoi`
+  mà `xacSuat[nhan]` không phải lớn nhất → hạ `doTinCay` về 0,5 (theo luật L0–L4 không thể xảy ra — mục 41.1); `luat ∈ {giao-dien, thuong-hieu, tu-ma}`
+  mà `nhan ∉ HOC` → coi `nhan = khac`, `doTinCay` 0.
+- "Còn hiệu lực" = tuổi ≤ 2 × `chuKyGiay` **của mẫu đó**. `NguongChoiLienTiep` giữ (bậc `nhe` ⇒ cảnh báo chậm ~2 phút — chấp nhận).
+- Mẫu `bac = "tat"`: là tín hiệu (không `vang-mat` vì mất tín hiệu), không có nhãn → màn hình không quyết định trạng thái; **không báo `tab-an`**
+  cho học sinh này (giống "sidecar chưa sẵn sàng" của v4); ghi `may.manHinh`.
+- Học sinh đang trong phòng, lớp giám sát ≥ 2 phút, mà không có mẫu màn hình nào trong `2 × chuKyGiay` (mẫu trước; chưa có thì `ChuKyNheGiay`) + 30 s →
+  `may.manHinh = {bac: "tat", lyDo: "mat-tin-hieu"}` (người dạy thấy "Chưa nhận kết quả AI màn hình" — bắt được trường hợp học sinh chặn yêu cầu).
+  (6.1) Chu kỳ nền tạo dòng cho **mọi** danh tính `hv-…` đang trong phòng chưa có dòng (lớp bật giám sát sau khi em đã vào, hoặc tắt rồi bật lại).
+- Không còn `sanSang` toàn cục, không còn kiểm sức khoẻ.
+
+### 43.4 Giả mạo (ghi rõ để không ai hiểu nhầm)
+
+Nhãn nay do máy học sinh tự báo: học sinh rành kỹ thuật **có thể** gửi nhãn giả (vd luôn `code`) hoặc chặn mẫu. Chấp nhận vì AI chỉ là trợ giúp,
+người dạy quyết định. Giảm thiểu, **không** dùng ảnh ngẫu nhiên (không chấp nhận về riêng tư):
+máy chủ kiểm kiểu / phạm vi / danh sách từ / nhất quán (43.1, 43.3); `mat-tin-hieu` hiện cho người dạy; công cụ cũ của người dạy
+(xem trực tiếp màn hình, kiểm tra cả lớp bằng ảnh) vẫn đủ để kiểm khi nghi ngờ. Không thêm phát hiện "kết quả lặp lại" (màn hình đứng yên cho
+kết quả trùng thật, sẽ báo oan).
+
+## 44. Ảnh bằng chứng theo yêu cầu (B + A)
+
+- Máy chủ chỉ xin ảnh khi **đã tạo cảnh báo**:
+  - `man-hinh-choi`: xin **đúng mẫu** làm cảnh báo bật (mẫu thứ `NguongChoiLienTiep`) — trả `canAnh: true` ngay trong phản hồi của mẫu đó.
+  - cảnh báo khác (`khong-thay-mat`, `nhin-ngoai`, `nham-mat`, `dien-thoai`, `tab-an`): đánh dấu học sinh "cần ảnh mẫu kế" (hạn
+    `2 × chuKyGiay + 30 s`); **mẫu màn hình kế tiếp** (kể cả mẫu `tat`) nhận `canAnh: true`. Hết hạn mà chưa có mẫu → thôi.
+  - Mỗi học sinh tối đa **một** `maMau` đang chờ ảnh; các cảnh báo chờ cùng lúc dùng chung ảnh đó.
+- Cảnh báo được lưu + gửi người dạy **ngay** (không đợi ảnh) với `anh: null, choAnh: true`.
+- `POST /api/lop/{id}/ai/man-hinh/{maMau}/anh` (thân `image/jpeg` ≤ 1 MB, bắt đầu `FF D8 FF`, rộng ≤ 1280 **và cao 1–2048** theo SOF — 6.1: ảnh
+  1280×65500 một màu nén còn vài KB nhưng giải nén ~335 MB trên trang người dạy) →
+  `200 {"canhBao": ["id", …]}`. Ghi `bang-chung/{lopId:N}/{idĐầu}.jpg`; mọi cảnh báo chờ được đặt `anh = "{idĐầu}.jpg", choAnh: false`, ghi thêm dòng
+  jsonl (đọc lấy dòng sau cùng, như đánh giá) và gửi lại `ai-canh-bao` (cùng `id` → người dạy thay).
+  `maMau` sai dạng → 400; không đang chờ / của học sinh khác / đã nhận / hết `HanAnhGiay` (30 s từ lúc trả `canAnh`) → 404 "Máy chủ không cần ảnh này.";
+  lớp tắt → 409; 411 / 413 / 415 như `/anh`. Đọc thân theo `Content-Length` đã kiểm (như v4).
+- Hết `HanAnhGiay` không có ảnh → `choAnh: false`, `anh: null`, gửi lại `ai-canh-bao`. Máy chủ **không** giữ ảnh nào trong bộ nhớ ngoài lúc đang ghi.
+- `CanhBaoAi` thêm cuối: `"choAnh": bool`, `"moHinh": string | null` (của mẫu). Manifest (`nhan/manifest.jsonl`) thêm `moHinh`.
+- (6.1) Người dạy bấm Đúng / Sai khi còn "Đang chờ ảnh…" (manifest `tep: null`): ảnh tới sau được chép vào `nhan/{nhãn}/` và thêm một dòng manifest có `tep`.
+- (6.1) Lớp tắt giám sát đúng lúc máy chủ đang lưu / gửi cảnh báo mới (trước khi kịp ghi vào hàng chờ ảnh): các cảnh báo đó được đặt `choAnh: false`
+  và gửi lại `ai-canh-bao` ngay (không treo "Đang chờ ảnh…" ở trang người dạy).
+
+## 45. Cảnh báo AI vào khung chat (B: máy chủ; C: giao diện)
+
+### 45.1 Tin nhắn
+
+- Phạm vi mới `LuatChat.NguoiDay = "nguoi-day"`: **chỉ người dạy** (thầy cô, trợ giảng, quản lý, quản trị — `LaNguoiDay`). Chỉ máy chủ tạo được;
+  `LuatChat.Tao` (người dùng gửi) không bao giờ ra phạm vi này.
+- Người gửi `LuatChat.TroLyAi = new NguoiGuiTin("tro-ly-ai", "Trợ lý AI", "he-thong")`.
+- `TinNhan` thêm tham số cuối `IReadOnlyList<CanhBaoTrongTin>? CanhBao = null`; `record CanhBaoTrongTin(string Id, string DanhTinh, string HoTen, string Loai, string LyDo)`.
+  Dòng jsonl cũ thiếu trường → `null`.
+- `XemDuoc`: `t.Pham == NguoiDay ? laNguoiDay : (luật cũ)` — đặt **trước** mọi luật khác. `NguoiNhan`: `Pham == NguoiDay` → `new HashSet(nguoiDay)` (không thêm
+  `Tu`, không bao giờ `null`); tập rỗng → `DieuPhoiLop.Gui` không gửi (đã có `toi is { Count: 0 }`). Topic LiveKit vẫn là `chat`.
+- `GET /chat` lọc bằng `XemDuoc` (đã có) ⇒ học sinh không thấy. File `du-lieu/chat/{lopId}/*.jsonl` không phục vụ qua HTTP; mọi tính năng xuất chat
+  sau này **phải** lọc bằng `XemDuoc`.
+- (6.1) **Hạn giữ**: tin `nguoi-day` (họ tên học sinh + kết luận AI) theo cùng hạn với cảnh báo (mục 29, `GiuBangChungNgay` = 7 ngày). `DonDepNhanDien`
+  (lúc khởi động rồi mỗi giờ) gọi `KhoChat.DonTinNguoiDay`: file ngày đã quá hạn hẳn được ghi lại bỏ mọi dòng `nguoi-day` (file rỗng thì xoá), bộ nhớ
+  bỏ tin `nguoi-day` cũ hơn hạn. Tin chat thường không đụng tới.
+- Nội dung (`noiDung`, ≤ 1000 ký tự, cắt danh sách thêm "… và {k} cảnh báo khác"):
+  - 1 cảnh báo: `"{hoTen} — {lyDo}"`, vd "Trần Bé An — Màn hình: trò chơi (roblox) — 2 lần liên tiếp, khoảng 1 phút". Giờ = `luc` của tin.
+  - nhiều: `"{n} cảnh báo AI: {hoTen1} ({loaiNgan1}); {hoTen2} ({loaiNgan2}); …"`. `loaiNgan`: `man-hinh-choi` "màn hình: {nhãn tiếng Việt}",
+    `khong-thay-mat` "không thấy mặt", `nhin-ngoai` "nhìn ra chỗ khác", `nham-mat` "nhắm mắt", `dien-thoai` "điện thoại", `tab-an` "rời trang lớp học".
+  - Không ảnh, không chữ OCR trong chat.
+
+### 45.2 Gom và chống tràn (`NhanDien/BaoChatAi.cs`, gọi từ `DieuPhoiAi`)
+
+- Chỉ cảnh báo **mới tạo** (đã qua `ChanLapPhut` như mục 27.2) vào hàng chờ chat của lớp; đánh giá Đúng / Sai, cập nhật ảnh **không** tạo tin.
+- Vòng 1 s của `DieuPhoiAi`: hàng chờ có cảnh báo cũ nhất ≥ `ChatGomGiay` (10) **và** lớp gửi < `ChatToiDaMoiPhut` (4) tin AI trong 60 s gần nhất →
+  gộp **cả** hàng chờ thành **một** tin (liệt kê tối đa 20), `KhoChat.Them` + `Gui(l, "chat", tin, NguoiNhan)`. Không mất cảnh báo, chỉ gộp.
+- Bỏ hàng chờ khi: tắt `baoChat`, tắt `giamSat`, kết thúc lớp. `cheDoChat` (kể cả `tat`) **không** ảnh hưởng tin AI.
+
+### 45.3 Công tắc
+
+`CaiDatLopAi` thêm `BaoChat` (mặc định **true**; file cũ thiếu trường = true). Không đưa vào metadata `TrangThaiLop.ai` (học sinh không cần biết).
+
+## 46. API người dạy (thay đổi so với mục 28.2 / 28.3)
+
+- `GET /api/lop/{id}/ai` → `{bat, lop: {giamSat, lamGame, baoChat}, hocVien: [DongAi], canhBao: [CanhBaoAi]}` (bỏ `sanSang`). `DongAi` thêm
+  ```json
+  "may": { "manHinh": null | { "bac": "day-du|nhe|tat", "lyDo": null | "dang-tai|may-yeu|khong-ho-tro|thieu-thu-vien|loi|khong-chia-se|mat-tin-hieu", "chuKyGiay": 30 },
+           "cam": null | { "bac": "day-du|nhe|toi-thieu", "thieu": ["cui"], "tat": null | "cham|loi|thieu-thu-vien|khong-cam|khong-ho-tro" } }
+  ```
+  `manHinh` (trong `DongAi`) thêm `"bac"`. Tin `ai` mang cùng `DongAi` (đổi `may` cũng tính là dòng đổi).
+- `PUT /api/lop/{id}/ai/cai-dat {giamSat?, lamGame?, baoChat?}` → `{giamSat, lamGame, baoChat, canhBao?}`; thiếu cả ba → 400. Mọi lần đổi → gửi topic
+  **`ai-cai-dat`** `{giamSat, lamGame, baoChat}` tới người dạy (để người dạy khác cập nhật công tắc).
+- Bỏ topic `ai-san-sang`. `ai`, `ai-canh-bao` giữ (cảnh báo có thêm `choAnh`, `moHinh`).
+- `GET /api/lop/{id}/ai/cau-hinh` → `{bat, chuKyManHinhGiay, chuKyNheGiay, rongAnh, chatLuongAnh, mauCamGiay, chuKyCamGiay, nguongYawDo, nguongCuiDo,
+  nguongNgangDo, camMocChuanGiay, heSoMayYeu}` (bỏ `camToiDaMs`). Đường dẫn mô hình là hằng trong `giam-sat-ai.js`.
+
+## 47. Cấu hình (`appsettings.json` → `NhanDien`)
+
+Bỏ: `DiaChi`, `HetGioGiay`, `KiemSucKhoeGiay`, `CamToiDaMs` (và mọi `NhanDien__DiaChi` ở `appsettings.DeepCode.json`, codedream.py). Thêm:
+
+```json
+"ChuKyNheGiay": 60, "HanAnhGiay": 30, "HeSoMayYeu": 1, "CamMocChuanGiay": 60,
+"ChatGomGiay": 10, "ChatToiDaMoiPhut": 4
+```
+
+Giữ mọi khoá khác của mục 29 (`ChuKyManHinhGiay` = chu kỳ bậc `day-du`). Thư mục `du-lieu/nhan-dien/` giữ nguyên cấu trúc.
+
+## 48. Vận hành và đánh giá (B: codedream.py; A: Python / đánh giá)
+
+- `scripts/codedream.py`: bỏ dịch vụ `nhan-dien`, cổng `nhan_dien`, lệnh `nhan-dien` (gọi thì in "Đã bỏ: AI chạy trên trình duyệt học sinh"),
+  biến `NhanDien__DiaChi`, bước tạo `.venv`. `cai`: bước "Mô hình AI cho trình duyệt (giám sát lớp online)" chạy
+  `node hoc-online/nhan-dien-web/tai-mo-hinh.mjs` (thiếu Node / lỗi → `canh_bao`, không dừng cài). `kiem-tra`: báo có / thiếu
+  `wwwroot/lib/onnxruntime-web-1.31.1`, `mo-hinh-man-hinh-1`, `mediapipe-tasks-vision-1.2.2` (+ `blaze_face_short_range.tflite`).
+  **Không** tắt sidecar đang chạy của người dùng; chỉ thôi bật.
+- `hoc-online/nhan-dien/` (Python): **giữ làm công cụ đánh giá ngoại tuyến** (sinh mẫu `danh-gia/tao-mau.mjs`, `danh_gia.py` để so, `cong-cu` tính
+  vector câu mô tả cần mô hình chữ). **Xoá `may_chu.py`**; `phan_loai.py` đọc `../src/CodeDream.HocOnline/wwwroot/nhan-dien/cau-hinh.json`;
+  bỏ `--trinh-duyet` khỏi `tai_mo_hinh.py`. README ghi rõ "không chạy lúc học".
+- Đánh giá chuẩn: `node hoc-online/nhan-dien-web/danh-gia/chay.mjs` (Chrome thật, import mô-đun từ `wwwroot/nhan-dien/`); kết quả cuối ghi README.
+- Xoá `hoc-online/tests/nhan-dien-gia/`.
+
+## 49. Giao diện người dạy (C; không `innerHTML`, dựng bằng `taoTheTag`)
+
+- Menu "⋮ Thêm": thêm `<label class="muc-chon"><input type="checkbox" id="ai-bao-chat"> Báo cảnh báo AI vào chat</label>` ngay dưới `#ai-lam-game`;
+  `disabled` khi `giamSat` tắt; đổi → `PUT /ai/cai-dat {baoChat}`. Nhận `ai-cai-dat` → cập nhật cả ba công tắc (bỏ kết quả `GET /ai` cũ như v4).
+- Chat (`chung.js` `veTinNhan` / `taoKhungChat(dsEl, ban, layTraLoi, moCanhBao)` — tham số thứ tư mới, trang học sinh không truyền):
+  tin `pham === 'nguoi-day'` → `li.tin.tin-ai[data-canh-bao="id1 id2 …"]`: `div.dau-tin` (`b` "🤖 Trợ lý AI", `span.nhan-rieng` "Chỉ người dạy thấy",
+  `time`), `p` `noiDung`, `div.tin-ai-nut` với tối đa 5 `button.mo-canh-bao[data-id]` "Xem bằng chứng" (1 cảnh báo) / "Xem: {hoTen}" (nhiều).
+  Không nút trả lời. Bấm → `moBen('ai')`, cuộn tới `li.ai-canh-bao[data-id]`, thêm lớp `ai-noi-bat` 3 s; không có trong danh sách → Nhật ký
+  "Cảnh báo này không còn trong danh sách (quá 24 giờ)." Đúng / Sai vẫn ở bảng "Cảnh báo AI". Tin AI tăng `#chua-doc` như tin thường.
+- Bảng "Cảnh báo AI": `li.ai-canh-bao` có `choAnh` → `span.ai-cho-anh` "Đang chờ ảnh…" thay cho `img.ai-anh`; nhận lại cùng `id` → thay; `choAnh` false
+  và `anh` null → "Không có ảnh".
+- `#ai-tinh-trang`: "Giám sát AI đang tắt" / "Đang giám sát · {n} học sinh" + (nếu `k > 0`) " · {k} máy tắt AI màn hình" (`k` = số `may.manHinh.bac === 'tat'`
+  với `lyDo ≠ 'dang-tai'`). Bỏ chữ "AI chưa sẵn sàng (máy nhận diện chưa chạy)".
+- Thẻ học sinh: `span.ai-may[data-loai="man-hinh"|"cam"][data-bac][data-ly-do]` (chỉ hiện khi khác `day-du`), chữ:
+  màn hình — `nhe` "AI nhẹ", `tat` + `dang-tai` "Đang tải AI", `may-yeu` "Máy yếu — tắt AI màn hình", `khong-ho-tro` "Trình duyệt không chạy được AI",
+  `thieu-thu-vien` "Máy chủ thiếu mô hình AI", `loi` "AI màn hình lỗi", `khong-chia-se` "Không chia sẻ màn hình", `mat-tin-hieu` "Chưa nhận kết quả AI màn hình";
+  camera — `nhe` "AI camera nhẹ", `toi-thieu` "AI camera tối thiểu", `tat: "cham"` "Máy yếu — tắt AI camera". `title` giải thích thêm
+  (vd "Máy chạy chậm nên AI chỉ xem màn hình mỗi 60 giây"). `title` của `span.ai-nhan` thêm "· AI: bậc nhẹ" khi cần.
+
+## 50. Thử
+
+### 50.1 Đơn vị (B, `tests/CodeDream.HocOnline.Tests`)
+
+Kiểm `/ai/man-hinh` JSON: 400 từng loại sai (gồm `tuKhoa` lạ, trường lạ, tổng `xacSuat`), 413 > 4096 B, 415, 429, 409; mẫu `tat` không tạo `tab-an`;
+`mat-tin-hieu`; hiệu lực theo `chuKyGiay` của mẫu; kiểm hợp lý hạ `doTinCay`. Bằng chứng: 2 mẫu chơi → mẫu thứ 2 `canAnh: true`, mẫu 1 `false`;
+upload đúng → `anh` + dòng jsonl mới + `ai-canh-bao`; sai `maMau` / học sinh khác / lần 2 / hết `HanAnhGiay` → 404; cảnh báo cam → mẫu kế `canAnh`.
+`/ai/cam` trường mới (`soMauMat`, `thieu`). Chat: `XemDuoc` (học sinh không thấy `nguoi-day`, kể cả khi `danhTinh` trùng "tro-ly-ai"), `NguoiNhan` không
+bao giờ null / không chứa học sinh, `LichSu` học sinh, jsonl cũ đọc được; gom `ChatGomGiay`, `ChatToiDaMoiPhut`, `baoChat` tắt, tắt `giamSat` bỏ hàng chờ;
+`PUT /ai/cai-dat {baoChat}`. Bản nén sẵn `/lib` (br, gzip, không nén, `Vary`), `.onnx` 200. Xoá mọi thử sidecar / `MayNhanDien`.
+A: `node --test hoc-online/nhan-dien-web/test/*.test.mjs` (thêm `bac-cam`, `tu-the-dau` gồm dấu pitch, `nhung` khớp `bam`).
+
+### 50.2 E2E (C, `tests/e2e`)
+
+`chay.mjs`: bỏ sidecar (`CONG_AI`, `AI=`), tham số `--NhanDien:ChuKyManHinhGiay=3 --NhanDien:ChuKyNheGiay=6 --NhanDien:ChuKyCamGiay=3
+--NhanDien:MauCamGiay=1 --NhanDien:VangMatGiay=6 --NhanDien:NhinNgoaiGiay=6 --NhanDien:TabAnGiay=6 --NhanDien:MatTinHieuGiay=15
+--NhanDien:ChanLapPhut=0.2 --NhanDien:HanAnhGiay=10 --NhanDien:HeSoMayYeu=10 --NhanDien:ChatGomGiay=1 --NhanDien:ChatToiDaMoiPhut=30`.
+Có mô hình thật (`wwwroot/lib/mo-hinh-man-hinh-1` đủ) thì kịch bản cần mô hình chạy, thiếu thì in "BỎ QUA". Kịch bản cần nhãn có kiểm soát chặn
+`/ai/man-hinh` của trang (`page.route` → `fulfill {xuLy:'bo-qua', canAnh:false}`) và gửi mẫu JSON bằng `page.request.post` (cookie học sinh), upload ảnh
+bằng JPEG canvas nhỏ.
+
+| # | Kiểm |
+| --- | --- |
+| 30–31 | như v4; 31: mẫu trang gửi là JSON (không còn `image/jpeg`), khoá ⊆ danh sách mục 43.1, **không có** trường chữ OCR; `#bao-ai` đúng chữ mới |
+| 32 | hs1 chia sẻ canvas VS Code giả (mô hình thật) → `nhan ∈ HOC`, thẻ `hoc`; không có yêu cầu `/anh` nào |
+| 33 | 2 mẫu `game` (JSON tay) → mẫu 1 `canAnh: false`, mẫu 2 `canAnh: true` → upload → `li.ai-canh-bao[data-loai=man-hinh-choi]` "Đang chờ ảnh…" rồi có ảnh 200; hs1 GET ảnh 403; upload lần 2 / `maMau` lạ → 404 |
+| 34, 35, 36 | như v4 (Đúng / Sai, làm game, không thấy mặt — camera trong Worker) |
+| 37 | Chặn `/lib/onnxruntime-web-1.31.1/**` (404) → mẫu `bac:"tat", lyDo:"thieu-thu-vien"`; thẻ `span.ai-may[data-ly-do=thieu-thu-vien]`; lớp vẫn chạy |
+| 37b, 38, 39 | như v4 (38: `#ai-bao-chat` cũng không có) |
+| 45 | Đường trang thật: trang hs1 (mô hình thật) gửi mẫu; kịch bản sửa phản hồi thành `canAnh: true` → trang gửi `POST /ai/man-hinh/{maMau}/anh` **cùng `maMau`** với mẫu đó, JPEG, rộng ≤ 960; khi `canAnh: false` thì không gửi |
+| 46 | Cảnh báo → gv1 thấy `li.tin.tin-ai` (tên hs1 + lý do) trong ≤ 5 s; `GET /chat` và DOM chat của hs1, hs2 không có tin `nguoi-day`; ghi mọi gói `chat` LiveKit hs1/hs2 nhận (`RoomEvent.DataReceived`) → không có `pham: 'nguoi-day'`; bấm `button.mo-canh-bao` → `#ben-ai` mở, `li.ai-canh-bao[data-id]` có `ai-noi-bat` |
+| 47 | Tắt `#ai-bao-chat` → cảnh báo mới chỉ ở bảng AI, chat không có; gv2 (nếu có) thấy công tắc đổi theo `ai-cai-dat`; bật lại → có. 3 cảnh báo trong 1 s (`ChatGomGiay=1`) → 1 tin "3 cảnh báo AI: …" |
+| 48 | `addInitScript` đặt `navigator.deviceMemory = 1` cho hs2 → mẫu `bac:"tat", lyDo:"may-yeu"`, thẻ "Máy yếu — tắt AI màn hình", `#ai-tinh-trang` có "1 máy tắt AI màn hình"; `deviceMemory = 2` → `bac:"nhe"`, `chuKyGiay` 6 |
+| 49 | Không lỗi trang / console (trừ lỗi cố ý 409 / 403 / 404) |
+
+Kịch bản 40–44 (bản 5) giữ số; bản 6 dùng 45–49.
+
+## 51. Chia việc bản 6 (song song, chỉ theo tài liệu này; không ai sửa file của người khác)
+
+| Người | Phạm vi | File (chỉ người này sửa) |
+| --- | --- | --- |
+| **A – trình duyệt học sinh** | 41, 42 (script), 48 (Python / đánh giá), 50.1 phần node | `wwwroot/nhan-dien/**` (mới / chuyển), `wwwroot/giam-sat-ai.js`, `wwwroot/hoc-vien.js`, `wwwroot/hoc-vien.html`, `hoc-online/nhan-dien-web/**`, `hoc-online/nhan-dien/**`, `.gitignore`, `hoc-online/README.md` (mục Giám sát AI) |
+| **B – máy chủ** | 42 (máy chủ), 43, 44, 45, 46, 47, 48 (codedream.py), 50.1 | `NhanDien/*.cs` (xoá `MayNhanDien.cs`; mới `BaoChatAi.cs`), `Lop/ChatLop.cs`, `Lop/LopEndpoints.cs` (chỉ nếu cần móc), `Program.cs`, `appsettings*.json`, `tests/CodeDream.HocOnline.Tests/**`, `scripts/codedream.py`, xoá `tests/nhan-dien-gia/`, `README.md` gốc |
+| **C – giao diện người dạy + e2e** | 49, 50.2 | `wwwroot/giao-vien.js`, `wwwroot/giao-vien.html`, `wwwroot/app.css`, `wwwroot/chung.js`, `tests/e2e/**` |
+
+Chỗ nối: A ↔ B qua JSON mục 43.1 / 43.2 / 44 và `GET /ai/cau-hinh` mục 46; B ↔ C qua `GET /ai`, `PUT /ai/cai-dat`, topic `ai`, `ai-canh-bao`, `ai-cai-dat`,
+`chat` (tin `nguoi-day`) mục 45–46; A ↔ C chỉ qua phần tử học sinh (`#bao-ai`, `#dai-ai`, `#cham-ai`) và hình dạng mẫu (e2e 31, 45, 48).
+B có thể thử bằng mẫu JSON tay, không cần A xong; C dùng mẫu JSON tay cho mọi kịch bản trừ 32 và 45. Ai đổi hợp đồng thì sửa tài liệu này trước.

@@ -59,6 +59,15 @@ public sealed record YeuCauDiemDanhOnline(List<MucDiemDanhOnline> Items, bool Ke
 public sealed record KetQuaMucDiemDanh(Guid HocVienId, string YeuCau, string KetQua, string? LyDo);
 public sealed record KetQuaDiemDanhOnline(Guid BuoiId, List<KetQuaMucDiemDanh> KetQua, List<DiemDanhTichHop> DiemDanh);
 
+/// <summary>(v5) A6: giờ vào lớp của người dạy (mục 35.4). gio_vao có độ lệch +07:00.</summary>
+public sealed record MucGvVaoLop(Guid NguoiDungId, DateTimeOffset GioVao);
+public sealed record YeuCauGvVaoLop(List<MucGvVaoLop> Items);
+public sealed record KhoanTruQldt(decimal SoTien, string TrangThai);
+/// <summary>ket_qua: da_ghi | giu_nguyen | bo_qua; vai_tro: nguoi_day | khac.</summary>
+public sealed record KetQuaMucGvVaoLop(Guid NguoiDungId, string KetQua, string? LyDo, DateTimeOffset? GioVao, int? PhutMuon,
+    string? VaiTro, KhoanTruQldt? KhoanTru);
+public sealed record KetQuaGvVaoLop(Guid BuoiId, List<KetQuaMucGvVaoLop> KetQua);
+
 public sealed record HocSinhQldt(Guid HocVienId, string HoTen, string? Truong, List<LopQldt> Lop);
 public sealed record DangNhapQldt(Guid UserId, string HoTen, IReadOnlyList<string> VaiTro);
 
@@ -76,6 +85,8 @@ public interface IQldtClient
     Task<DiemDanhBuoiQldt> DiemDanhBuoiAsync(Guid buoiId, CancellationToken ct = default);
     /// <summary>(v3) A3: ghi điểm danh từ lớp online (QLĐT tự quyết từng dòng, xem mục 13).</summary>
     Task<KetQuaDiemDanhOnline> GhiDiemDanhOnlineAsync(Guid buoiId, YeuCauDiemDanhOnline yc, CancellationToken ct = default);
+    /// <summary>(v5) A6: ghi giờ vào lớp của người dạy (QLĐT giữ giờ sớm nhất, tự tính phút muộn / khoản trừ).</summary>
+    Task<KetQuaGvVaoLop> GhiGvVaoLopAsync(Guid buoiId, YeuCauGvVaoLop yc, CancellationToken ct = default);
 }
 
 /// <summary>
@@ -126,6 +137,19 @@ public sealed class QldtClient(HttpClient http, IConfiguration cauHinh, TimeProv
 
     public async Task<KetQuaDiemDanhOnline> GhiDiemDanhOnlineAsync(Guid buoiId, YeuCauDiemDanhOnline yc, CancellationToken ct = default) =>
         DocKetQuaDiemDanh(await Gui(HttpMethod.Post, $"/tich-hop/hoc-code/buoi/{buoiId}/diem-danh-online", yc, tichHop: true, ct));
+
+    public async Task<KetQuaGvVaoLop> GhiGvVaoLopAsync(Guid buoiId, YeuCauGvVaoLop yc, CancellationToken ct = default) =>
+        DocKetQuaGvVaoLop(await Gui(HttpMethod.Post, $"/tich-hop/hoc-code/buoi/{buoiId}/gv-vao-lop", yc, tichHop: true, ct));
+
+    internal static KetQuaGvVaoLop DocKetQuaGvVaoLop(JsonElement d)
+    {
+        try
+        {
+            if (d.ValueKind == JsonValueKind.Object && d.Deserialize<KetQuaGvVaoLop>(Json) is { } k) return k with { KetQua = k.KetQua ?? [] };
+        }
+        catch (JsonException) { }
+        throw new QldtException("QLĐT trả kết quả giờ vào lớp lạ.");
+    }
 
     internal static List<BuoiQldt> DocLich(JsonElement d) =>
         d.ValueKind == JsonValueKind.Object && d.TryGetProperty("buoi", out var b) && b.ValueKind == JsonValueKind.Array

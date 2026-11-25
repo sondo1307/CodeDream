@@ -65,3 +65,16 @@ hoc-online/livekit/.env
 # File ghi hình do LiveKit Egress ghi ra
 hoc-online/livekit/ghi-hinh/*
 !hoc-online/livekit/ghi-hinh/.gitkeep
+# Giám sát AI — công cụ đánh giá ngoại tuyến Python (hoc-online/docs/thiet-ke.md mục 48): venv, mô hình, mẫu đánh giá
+hoc-online/nhan-dien/.venv/
+hoc-online/nhan-dien/__pycache__/
+hoc-online/nhan-dien/mo-hinh/
+hoc-online/nhan-dien/danh-gia/mau/
+hoc-online/nhan-dien/danh-gia/ket-qua/
+# Giám sát AI chạy trên trình duyệt học sinh (bản 6, mục 42; tải bằng hoc-online/nhan-dien-web/tai-mo-hinh.mjs, gồm bản nén sẵn .br/.gz):
+# MediaPipe (camera), onnxruntime-web, mô hình màn hình gửi cho học sinh, mô hình thử, kết quả đánh giá
+hoc-online/src/CodeDream.HocOnline/wwwroot/lib/mediapipe-tasks-vision-*/
+hoc-online/src/CodeDream.HocOnline/wwwroot/lib/onnxruntime-web-*/
+hoc-online/src/CodeDream.HocOnline/wwwroot/lib/mo-hinh-man-hinh-*/
+hoc-online/nhan-dien-web/mo-hinh-thu/
+hoc-online/nhan-dien-web/danh-gia/ket-qua/

@@ -302,7 +302,9 @@ document.addEventListener('keydown', (e) => {
 }, true);
 
 // Vẽ một tin nhắn chat. banDanhTinh: danh tính của mình (đánh dấu tin của mình).
-function veTinNhan(tin, banDanhTinh, traLoi) {
+// (v6) moCanhBao(id): chỉ trang người dạy truyền; tin `nguoi-day` (cảnh báo AI của máy chủ, mục 45) vẽ riêng bằng veTinAi.
+function veTinNhan(tin, banDanhTinh, traLoi, moCanhBao) {
+  if (tin.pham === 'nguoi-day') return veTinAi(tin, moCanhBao);
   const cuaMinh = tin.tu?.danhTinh === banDanhTinh;
   const rieng = tin.pham === 'rieng';
   let nhan = null;
@@ -316,15 +318,34 @@ function veTinNhan(tin, banDanhTinh, traLoi) {
     taoTheTag('p', {}, tin.noiDung || ''));
 }
 
+// (v6, mục 49) Tin "Trợ lý AI" chỉ người dạy thấy: nội dung + tối đa 5 nút mở cảnh báo trong bảng "Cảnh báo AI". Không nút trả lời.
+function veTinAi(tin, moCanhBao) {
+  const ds = (Array.isArray(tin.canhBao) ? tin.canhBao : []).filter((c) => c?.id);
+  const nut = ds.slice(0, 5).map((c) => taoTheTag('button', {
+    type: 'button', class: 'mo-canh-bao', 'data-id': c.id,
+    title: c.lyDo ? `${c.hoTen || ''} — ${c.lyDo}` : 'Mở cảnh báo trong bảng "Cảnh báo AI"',
+    onclick: () => moCanhBao?.(c.id),
+  }, ds.length === 1 ? 'Xem bằng chứng' : `Xem: ${c.hoTen || '?'}`));
+  return taoTheTag('li', { class: 'tin tin-ai', 'data-canh-bao': ds.map((c) => c.id).join(' ') },
+    taoTheTag('div', { class: 'dau-tin' },
+      taoTheTag('b', {}, '🤖 ' + (tin.tu?.ten || 'Trợ lý AI')),
+      taoTheTag('span', { class: 'nhan-rieng' }, 'Chỉ người dạy thấy'),
+      taoTheTag('time', {}, gioNgan(tin.luc || Date.now()))),
+    taoTheTag('p', {}, tin.noiDung || ''),
+    nut.length ? taoTheTag('div', { class: 'tin-ai-nut' }, nut) : null);
+}
+
 // Danh sách chat: giữ thứ tự theo thời gian, bỏ tin trùng (cùng id nhận từ nhiều phòng / từ API).
-function taoKhungChat(dsEl, banDanhTinh, layTraLoi) {
+// moCanhBao: chỉ trang người dạy truyền. Không có (trang học sinh) thì bỏ hẳn tin `nguoi-day` nếu lỡ nhận được (máy chủ vốn không gửi).
+function taoKhungChat(dsEl, banDanhTinh, layTraLoi, moCanhBao) {
   const daCo = new Set();
   return {
     them(tin) {
       if (!tin?.id || daCo.has(tin.id)) return false;
+      if (tin.pham === 'nguoi-day' && !moCanhBao) return false;
       daCo.add(tin.id);
       const cuoi = dsEl.scrollHeight - dsEl.scrollTop - dsEl.clientHeight < 40;
-      dsEl.append(veTinNhan(tin, banDanhTinh, layTraLoi?.(tin)));
+      dsEl.append(veTinNhan(tin, banDanhTinh, tin.pham === 'nguoi-day' ? null : layTraLoi?.(tin), moCanhBao));
       while (dsEl.children.length > 300) dsEl.firstChild.remove();
       if (cuoi) dsEl.scrollTop = dsEl.scrollHeight;
       return true;

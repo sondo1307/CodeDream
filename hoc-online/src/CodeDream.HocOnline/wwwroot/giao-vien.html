@@ -24,6 +24,10 @@
   <div id="lop" class="lop-gv" hidden>
     <div class="bao-dai bao-che-do-thu" role="status" hidden>Chế độ thử: bỏ qua giờ học</div>
     <div id="bao-sap-ket-thuc" class="bao-dai canh" role="status" hidden></div>
+    <div id="bao-vao-muon" class="bao-dai bao-vao-muon" role="status" hidden>
+      <span id="bao-vao-muon-chu"></span>
+      <button id="bao-vao-muon-dong" type="button">Đã hiểu</button>
+    </div>
     <nav id="tab-phong" class="tab-phong" hidden></nav>
     <section class="noi-dung-gv">
       <div class="cot-gv">
@@ -72,6 +76,9 @@
                 <label class="muc-chon"><input type="checkbox" id="hien-cam"> Hiện cam cả lớp</label>
                 <label class="muc-chon"><input type="checkbox" id="hien-man"> Hiện màn hình cả lớp</label>
                 <label class="muc-chon"><input type="checkbox" id="khoa-mic"> Khoá mic cả lớp</label>
+                <label class="muc-chon muc-ai" hidden><input type="checkbox" id="ai-giam-sat"> Giám sát AI</label>
+                <label class="muc-chon muc-ai" hidden><input type="checkbox" id="ai-lam-game"> Lớp học làm game (không báo trò chơi)</label>
+                <label class="muc-chon muc-ai" hidden><input type="checkbox" id="ai-bao-chat"> Báo cảnh báo AI vào chat</label>
                 <button id="tat-mic-ca-lop" type="button" class="nut-tron" data-bieu-tuong="tat-tieng">Tắt mic cả lớp</button>
                 <button id="nut-ban-ghi" type="button" class="nut-tron" data-bieu-tuong="ban-ghi">Bản ghi hình</button>
                 <button id="nut-thu-muc" type="button" class="nut-tron" data-bieu-tuong="thu-muc">Thư mục lớp</button>
@@ -83,6 +90,7 @@
           <div class="td-phai">
             <button id="nut-ben-chat" type="button" class="nut-tron nut-phang dang" data-bieu-tuong="chat" data-mo-ben="chat" aria-pressed="true">Chat</button>
             <button id="nut-ben-diem-danh" type="button" class="nut-tron nut-phang" data-bieu-tuong="diem-danh" data-mo-ben="diem-danh" aria-pressed="false">Điểm danh</button>
+            <button id="nut-ben-ai" type="button" class="nut-tron nut-phang" data-bieu-tuong="ai" data-mo-ben="ai" aria-pressed="false" hidden>Cảnh báo AI</button>
           </div>
         </div>
       </div>
@@ -92,6 +100,7 @@
           <button type="button" data-ben="chat" class="dang" role="tab">Chat <span id="chua-doc" class="dem-tin" hidden></span></button>
           <button type="button" data-ben="diem-danh" role="tab">Điểm danh</button>
           <button type="button" data-ben="nhat-ky" role="tab">Nhật ký</button>
+          <button type="button" data-ben="ai" role="tab" hidden>Cảnh báo AI <span id="ai-chua-xem" class="dem-tin" hidden></span></button>
         </div>
         <section id="ben-chat" class="khung-chat">
           <label class="cong-tac">Học sinh được
@@ -116,6 +125,11 @@
           <button id="dd-ghi-lai" type="button" hidden>Ghi lại sang QLĐT</button>
         </section>
         <section id="ben-nhat-ky" class="nhat-ky" hidden><ol id="nhat-ky"></ol></section>
+        <section id="ben-ai" class="ben-ai" hidden>
+          <p id="ai-tinh-trang" class="ai-tinh-trang" role="status">Giám sát AI đang tắt</p>
+          <p class="phu nho">Máy chỉ gợi ý kèm ảnh bằng chứng, không tự xử lý học sinh. Bấm Đúng / Sai để máy học tốt hơn.</p>
+          <ol id="ai-ds" class="ai-ds"></ol>
+        </section>
       </aside>
     </section>
     <div id="am-thanh" hidden></div>

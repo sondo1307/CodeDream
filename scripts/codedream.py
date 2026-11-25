@@ -20,6 +20,9 @@ File tạo ra (không nằm trong git, đã có thì giữ nguyên, chỉ báo c
     hoc-online/src/CodeDream.HocOnline/bi-mat.json | bi-mat.DeepCode.json   khoá tích hợp QLĐT, khoá LiveKit của lớp học online
     hoc-online/livekit/.env                         LIVEKIT_API_KEY, LIVEKIT_API_SECRET (bí mật ngẫu nhiên) cho LiveKit + egress
 Lớp học online cần Docker (LiveKit + ghi hình: hoc-online/livekit/compose.yaml); không có Docker thì chay bỏ qua nó.
+Giám sát AI của lớp online: mọi mô hình chạy trong trình duyệt học sinh (máy chủ không chạy mô hình nào, không còn sidecar).
+cai tải thư viện + mô hình vào hoc-online/src/CodeDream.HocOnline/wwwroot/lib bằng Node (hoc-online/nhan-dien-web/tai-mo-hinh.mjs,
+khoảng 60 MB đĩa); thiếu Node / lỗi thì chỉ cảnh báo, lớp online vẫn chạy (máy học sinh báo "Máy chủ thiếu mô hình AI").
 Chỉ dùng thư viện chuẩn của Python. Chạy lại bao nhiêu lần cũng được.
 """
 import argparse
@@ -58,6 +61,16 @@ COMPOSE_LIVEKIT = os.path.join(ONLINE, 'livekit', 'compose.yaml')
 COMPOSE_LIVEKIT_VPS = os.path.join(ONLINE, 'livekit', 'compose.vps.yaml')
 THU_MUC_GHI_HINH = os.path.join(ONLINE, 'livekit', 'ghi-hinh')
 ENV_LIVEKIT = os.path.join(ONLINE, 'livekit', '.env')
+# Giám sát AI (hoc-online/docs/thiet-ke.md mục 41, 42, 48): mô hình chạy trong trình duyệt học sinh; script Node tải vào wwwroot/lib.
+TAI_MO_HINH_WEB = os.path.join(ONLINE, 'nhan-dien-web', 'tai-mo-hinh.mjs')
+LIB_ONLINE = os.path.join(APP_ONLINE, 'wwwroot', 'lib')
+# File phải có trong wwwroot/lib để AI chạy trên trình duyệt (thiếu thì máy học sinh báo "thieu-thu-vien" / bỏ phân tích camera).
+FILE_LIB_AI = (
+    ('onnxruntime-web-1.31.1', ('ort.wasm.min.mjs', 'ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm')),
+    ('mo-hinh-man-hinh-1', ('mobileclip-s0/vision_model_fp16.onnx', 'ocr/ch_PP-OCRv4_det_infer.onnx', 'ocr/ch_PP-OCRv4_rec_infer.onnx')),
+    ('mediapipe-tasks-vision-1.2.2', ('vision_bundle.mjs', 'wasm/vision_wasm_internal.wasm', 'face_landmarker.task',
+                                      'blaze_face_short_range.tflite')),
+)
 VOLUME_PG = 'codedream-pg'
 PG_PORT_MAC_DINH = '5433'
 WIN = os.name == 'nt'
@@ -855,7 +868,48 @@ def cai(th, a):
     build(dn)
     if not tot:
         dung('Sửa các mục ✗ ở trên rồi chạy lại.')
+
+    buoc('7. Mô hình AI cho trình duyệt (giám sát lớp online)')
+    cai_mo_hinh_trinh_duyet()
     return dn
+
+
+# ---------------------------------------------------------------- giám sát AI: mô hình cho trình duyệt học sinh
+
+def thieu_lib_ai():
+    """Các file còn thiếu trong wwwroot/lib (đường dẫn tương đối)."""
+    return [f'{thu_muc}/{f}' for thu_muc, ds in FILE_LIB_AI for f in ds
+            if not os.path.isfile(os.path.join(LIB_ONLINE, thu_muc, *f.split('/')))]
+
+
+def tim_node():
+    """Node.js ≥ 18 (script tải dùng fetch có sẵn). Không có / cũ quá → None."""
+    node = shutil.which('node')
+    if not node:
+        return None
+    m = re.match(r'v(\d+)', chay_lenh([node, '--version']).stdout.strip())
+    return node if m and int(m.group(1)) >= 18 else None
+
+
+def cai_mo_hinh_trinh_duyet():
+    """Chạy node hoc-online/nhan-dien-web/tai-mo-hinh.mjs (idempotent, kiểm sha256). Lỗi → chỉ cảnh báo, không dừng cài."""
+    node = tim_node()
+    if not node:
+        canh_bao('Không thấy Node.js ≥ 18 để tải mô hình AI cho trình duyệt (giám sát lớp online): bỏ qua. '
+                 'Lớp online vẫn chạy; cài Node.js rồi chạy lại cai.')
+        return False
+    if not os.path.isfile(TAI_MO_HINH_WEB):
+        canh_bao(f'Không thấy {os.path.relpath(TAI_MO_HINH_WEB, GOC)}: bỏ qua tải mô hình AI cho trình duyệt.')
+        return False
+    print('    Tải / kiểm tra thư viện + mô hình AI cho trình duyệt (lần đầu khoảng 60 MB) ...')
+    r = subprocess.run([node, TAI_MO_HINH_WEB], cwd=os.path.dirname(TAI_MO_HINH_WEB))
+    thieu = thieu_lib_ai()
+    if r.returncode != 0 or thieu:
+        canh_bao('Tải mô hình AI cho trình duyệt lỗi (thiếu mạng?)' + (f', còn thiếu: {", ".join(thieu)}' if thieu else '')
+                 + '. Chạy lại cai sau; lớp online vẫn chạy.')
+        return False
+    ok('Thư viện + mô hình AI cho trình duyệt đã đủ (wwwroot/lib)')
+    return True
 
 
 # ---------------------------------------------------------------- bật server
@@ -927,6 +981,9 @@ def chay_mot(th, ten, a):
         if not os.path.exists(th.file_env):
             canh_bao(f'Chưa có {th.env} của QLĐT nên chưa có khoá tích hợp: chạy python3 scripts/codedream.py cai trước.')
         dong_bo_khoa_online(th)
+        if thieu_lib_ai():
+            canh_bao('Thiếu thư viện / mô hình AI trong wwwroot/lib (chạy python3 scripts/codedream.py cai): '
+                     'lớp online vẫn chạy, máy học sinh báo "Máy chủ thiếu mô hình AI".')
     lenh, cwd, them = lenh_dich_vu(th, ten, dn)
     env = moi_truong_con(them)
     sys.stdout.flush()
@@ -991,7 +1048,7 @@ def tat(ps):
 
 def chay_tat_ca(th, a):
     dn = cai(th, a)
-    buoc('7. LiveKit (lớp học online)')
+    buoc('8. LiveKit (lớp học online)')
     dich_vu = [('api', 'API QLĐT', th.api), ('web', 'Web QLĐT', th.web), ('hoc', 'Web học code', th.hoc)]
     docker = tim_docker()
     if trang_thai_docker(docker) != 'chay':
@@ -1002,7 +1059,7 @@ def chay_tat_ca(th, a):
         dich_vu.append(('online', 'Lớp học online', th.online))
     else:
         canh_bao('Bỏ qua lớp học online, vẫn bật các server còn lại.')
-    buoc('8. Bật server (Ctrl+C để tắt tất cả)')
+    buoc('9. Bật server (Ctrl+C để tắt tất cả)')
     dang_giu = [f'{c} ({nhan})' for _, nhan, c in dich_vu if cong_mo(c)]
     if dang_giu:
         dung(f'Cổng đang có chương trình khác giữ: {", ".join(dang_giu)}. Tắt nó trước (có thể là server {th.ten} đang chạy sẵn).')
@@ -1053,7 +1110,7 @@ def chay_tat_ca(th, a):
               '  (đã đổi trên web thì dùng mật khẩu mới)')
         print('  Ctrl+C để tắt tất cả.')
         while True:
-            for nhan, p, log in ps:
+            for nhan, p, log in list(ps):
                 if p.poll() is not None:
                     loi(f'{nhan} đã dừng (mã {p.returncode}). Cuối log:')
                     duoi_log(log)
@@ -1162,6 +1219,17 @@ def kiem_tra(th):
             ok('Đường hầm tới LiveKit trên VPS + ghi hình đang chạy' if livekit_o_vps() else 'LiveKit + ghi hình (compose hoc-online) đang chạy')
         else:
             canh_bao('LiveKit + ghi hình chưa chạy (lệnh chay / online sẽ bật)')
+    buoc('Giám sát AI (mô hình chạy trên trình duyệt học sinh)')
+    if tim_node():
+        ok('Node.js ≥ 18 (để tải mô hình AI cho trình duyệt)')
+    else:
+        canh_bao('Chưa có Node.js ≥ 18: lệnh cai sẽ không tải được mô hình AI cho trình duyệt (không bắt buộc)')
+    for thu_muc, ds in FILE_LIB_AI:
+        thieu = [f for f in ds if not os.path.isfile(os.path.join(LIB_ONLINE, thu_muc, *f.split('/')))]
+        if thieu:
+            canh_bao(f'Thiếu wwwroot/lib/{thu_muc}: {", ".join(thieu)} (lệnh cai sẽ tải)')
+        else:
+            ok(f'wwwroot/lib/{thu_muc}')
     for c, nhan in ((th.api, 'API QLĐT'), (th.web, 'web QLĐT'), (th.hoc, 'web học code'), (th.online, 'lớp học online'),
                     (7880, 'LiveKit')):
         print(f'  • Cổng {c} ({nhan}): {"đang có chương trình nghe" if cong_mo(c) else "trống"}')
@@ -1178,8 +1246,9 @@ def main():
         except (AttributeError, ValueError):
             pass
     ap = argparse.ArgumentParser(prog='codedream.py', description='Cài và chạy QLĐT + web học code + lớp học online (CodeDream / DeepCode).')
-    ap.add_argument('lenh', choices=['cai', 'chay', 'api', 'web', 'hoc', 'online', 'kiem-tra'],
-                    help='cai: chuẩn bị máy; chay: cai rồi bật mọi server; api/web/hoc/online: bật một server; kiem-tra: chỉ báo tình trạng')
+    ap.add_argument('lenh', choices=['cai', 'chay', 'api', 'web', 'hoc', 'online', 'nhan-dien', 'kiem-tra'],
+                    help='cai: chuẩn bị máy; chay: cai rồi bật mọi server; api/web/hoc/online: bật một server; '
+                         'kiem-tra: chỉ báo tình trạng; nhan-dien: đã bỏ (AI chạy trên trình duyệt học sinh)')
     ap.add_argument('--thuong-hieu', choices=list(THUONG_HIEU), default='codedream')
     ap.add_argument('--goi', help='file .tar.gz do hoc-code/trien-khai/dong-goi-tu-mac.sh tạo (chỉ cai/chay)')
     ap.add_argument('--db-ngoai', action='store_true', help='dùng PostgreSQL có sẵn thay cho compose (khi tạo file cấu hình mới)')
@@ -1190,6 +1259,11 @@ def main():
     a = ap.parse_args()
     if a.goi and a.lenh not in ('cai', 'chay'):
         ap.error('--goi chỉ dùng với cai hoặc chay')
+    if a.lenh == 'nhan-dien':
+        # (v6) Không còn sidecar: mọi mô hình chạy trên trình duyệt học sinh. Sidecar cũ đang chạy (nếu có) không bị tắt.
+        print('Đã bỏ: AI chạy trên trình duyệt học sinh (máy chủ không còn chạy mô hình nào). '
+              'Tải mô hình cho trình duyệt: python3 scripts/codedream.py cai')
+        sys.exit(0)
     th = ThuongHieu(a.thuong_hieu)
     if a.lenh == 'kiem-tra':
         sys.exit(kiem_tra(th))

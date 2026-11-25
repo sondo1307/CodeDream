@@ -22,7 +22,8 @@ public static class TuGhiHinh
 /// kiểm trình chiếu, tự ghi hình, báo sắp kết thúc, tự kết thúc + chốt điểm danh, gửi lại hàng đợi QLĐT.
 /// </summary>
 public sealed class DongHoLop(KhoTrangThaiLop kho, KhoLich lich, KhoBuoi khoBuoi, DiemDanhLop diemDanh, DieuPhoiLop dp,
-    QuanTriPhong qt, KhoBang khoBang, LichHocOptions o, TimeProvider gio, ILogger<DongHoLop> log, CheDoThu? cheDoThu = null)
+    QuanTriPhong qt, KhoBang khoBang, LichHocOptions o, TimeProvider gio, ILogger<DongHoLop> log, CheDoThu? cheDoThu = null,
+    VaoLopGv? vaoLopGv = null)
     : BackgroundService
 {
     /// <summary>Tự kết thúc (t ≥ D): dấu "đã kết thúc" của lớp chỉ giữ chừng này (cho các lệnh lạc của học sinh nhận 410).</summary>
@@ -72,6 +73,7 @@ public sealed class DongHoLop(KhoTrangThaiLop kho, KhoLich lich, KhoBuoi khoBuoi
         {
             await Buoc("tự kết thúc", f.LopId, () => TuKetThuc(f));
             if (diemDanh.CoViecCho(f)) diemDanh.KichHoat(f);
+            if (vaoLopGv?.CoViecCho(f) == true) vaoLopGv.KichHoat(f);
         }
     }
 
@@ -219,6 +221,12 @@ public sealed class DongHoLop(KhoTrangThaiLop kho, KhoLich lich, KhoBuoi khoBuoi
         }
         foreach (var n in trong)
             if (Guid.TryParseExact(n.DanhTinh[3..], "N", out var hv)) diemDanh.GhiVao(l.LopId, b, hv, n.VaoLuc ?? now);
+        // (v5) Giờ vào lớp của người dạy (mục 35.1): từ lúc mở lớp M, mọi danh tính gv-… ở bất kỳ phòng nào của lớp.
+        if (vaoLopGv is not null && now >= b.M)
+            foreach (var g in nguoi.Values.SelectMany(x => x).Where(n => n.DanhTinh.StartsWith("gv-", StringComparison.Ordinal))
+                         .GroupBy(n => n.DanhTinh))
+                if (Guid.TryParseExact(g.Key[3..], "N", out var gv))
+                    vaoLopGv.GhiVao(l.LopId, b, gv, g.Min(n => n.VaoLuc ?? now));
     }
 
     /// <summary>Bước 4: tự ghi hình khi đủ điều kiện (mục 17).</summary>

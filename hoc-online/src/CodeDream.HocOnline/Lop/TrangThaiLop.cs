@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Text.Json;
 using CodeDream.HocOnline.DangNhap;
+using CodeDream.HocOnline.NhanDien;
 
 namespace CodeDream.HocOnline.Lop;
 
@@ -27,10 +28,10 @@ public sealed record TrinhChieuDto(string DanhTinh, string HoTen);
 
 /// <summary>
 /// Phần trạng thái gửi cho trình duyệt (metadata của mọi phòng của lớp, trường trangThai của /vao).
-/// (v3) thêm ghiTuDong, buoi, sapKetThuc (UTC Z), bang, trinhChieu (mục 6).
+/// (v3) thêm ghiTuDong, buoi, sapKetThuc (UTC Z), bang, trinhChieu (mục 6). (v4) thêm ai {giamSat, lamGame} (mục 28.3).
 /// </summary>
 public sealed record TrangThaiLopDto(bool KhoaMic, string CheDoChat, bool GhiHinh, ChiaNhom? Nhom,
-    bool GhiTuDong, BuoiTrangThai? Buoi, DateTime? SapKetThuc, BangTrangThai Bang, TrinhChieuDto? TrinhChieu);
+    bool GhiTuDong, BuoiTrangThai? Buoi, DateTime? SapKetThuc, BangTrangThai Bang, TrinhChieuDto? TrinhChieu, AiLop Ai);
 
 /// <summary>
 /// Trạng thái một lớp đang học, giữ trong bộ nhớ (khởi động lại máy chủ thì về mặc định).
@@ -97,6 +98,12 @@ public sealed class LopDangHoc(Guid lopId)
     /// <summary>Buổi lúc bắt đầu egress đang chạy (tự ghi sang buổi mới thì ghi file mới).</summary>
     public Guid? GhiBuoiId { get; set; }
 
+    // ----- (v4) Giám sát AI -----
+    /// <summary>Cài đặt AI của lớp gửi trong metadata (toàn cục tắt → luôn tắt).</summary>
+    public AiLop Ai { get; set; } = AiLop.Tat;
+    /// <summary>Trạng thái AI từng học sinh (dòng thời gian, ảnh gần nhất): mất khi kết thúc lớp / tắt giám sát.</summary>
+    public TrangThaiAiLop GiamSatAi { get; set; } = new();
+
     /// <summary>Ảnh kiểm tra đang chờ: học sinh → mã yc của lệnh kiem-tra gần nhất, hạn, loại ảnh chưa gửi.</summary>
     readonly Dictionary<string, (string Yc, DateTimeOffset HetLuc, HashSet<string> ConLoai)> _choAnh = [];
 
@@ -104,7 +111,7 @@ public sealed class LopDangHoc(Guid lopId)
 
     public TrangThaiLopDto AnhChup() => new(KhoaMic, CheDoChat, EgressId is not null, Nhom,
         EgressId is not null && GhiTuDong, Buoi is { } b ? TinhLich.TrangThai(b) : null, SapKetThuc?.UtcDateTime,
-        new BangTrangThai(BangHien, BangHocSinhVe), TrinhChieu);
+        new BangTrangThai(BangHien, BangHocSinhVe), TrinhChieu, Ai);
     public string Metadata() => JsonSerializer.Serialize(AnhChup(), Json);
 
     /// <summary>Phòng chính + phòng nhóm đang chia.</summary>
@@ -148,7 +155,8 @@ public sealed class LopDangHoc(Guid lopId)
             .GroupBy(kv => kv.Value).ToDictionary(g => g.Key, g => g.Select(kv => kv.Key).ToList());
 }
 
-public sealed class KhoTrangThaiLop(TimeProvider gio)
+/// <param name="khiTao">(v4) Chạy khi dựng trạng thái lớp mới (đặt <see cref="LopDangHoc.Ai"/> theo cài đặt lớp).</param>
+public sealed class KhoTrangThaiLop(TimeProvider gio, Action<LopDangHoc>? khiTao = null)
 {
     /// <summary>Lớp vừa kết thúc: học sinh không vào lại được (410) cho tới khi người dạy mở lại (/vao), tối đa chừng này.</summary>
     public static readonly TimeSpan GiuKetThuc = TimeSpan.FromHours(6);
@@ -160,7 +168,12 @@ public sealed class KhoTrangThaiLop(TimeProvider gio)
     readonly GioiHanTanSuat _trangThai = new(gio, 20, TimeSpan.FromSeconds(10));
 
     /// <summary>Trạng thái lớp (tạo mới nếu chưa có). Học sinh dùng <see cref="LayChoHocSinh"/>.</summary>
-    public LopDangHoc Lay(Guid lopId) => _lop.GetOrAdd(lopId, id => new LopDangHoc(id) { TaoLuc = gio.GetUtcNow() });
+    public LopDangHoc Lay(Guid lopId) => _lop.GetOrAdd(lopId, id =>
+    {
+        var l = new LopDangHoc(id) { TaoLuc = gio.GetUtcNow() };
+        khiTao?.Invoke(l);
+        return l;
+    });
     public LopDangHoc? Tim(Guid lopId) => _lop.TryGetValue(lopId, out var l) ? l : null;
 
     /// <summary>Như <see cref="Lay"/>, nhưng lớp vừa kết thúc (người dạy chưa mở lại) thì 410, không dựng lại trạng thái.</summary>
