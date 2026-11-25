@@ -390,8 +390,34 @@ async function taiBaiNop() {
 }
 function ghiBaiNop(loai) {
   taiBaiNop();   // máy chủ đã lưu lần nộp này lúc chấm
-  if (loai === "AC") { banPhaoHoa(); themTin("robo", markdown("🎉 Giỏi quá! Em làm đúng hết các test rồi.")); baoGameMo(); }
+  if (loai === "AC") { banPhaoHoa(); themTin("robo", markdown("🎉 Giỏi quá! Em làm đúng hết các test rồi.")); baoThuThach(); baoGameMo(); }
 }
+// Thử thách mỗi ngày: bài này là thử thách hôm nay thì gắn nhãn; làm đúng thì Robo báo chuỗi ngày.
+let laThuThach = false, thuThachTruoc = null;   // trạng thái lúc trước khi nộp: để báo đúng một lần, đúng kỷ lục
+async function xemThuThach() {
+  const tt = await layJson("/api/thu-thach").catch(() => null);
+  if (tt?.bai?.id !== bai.id) return null;
+  laThuThach = true;
+  thuThachTruoc ??= tt;
+  if (!$("nhan-thu-thach"))
+    $("de-bai").querySelector("h1")?.insertAdjacentHTML("beforeend", `<span class="nhan-thu-thach" id="nhan-thu-thach" title="Làm đúng trong hôm nay để giữ chuỗi ngày">🔥 Thử thách hôm nay${tt.daXong ? " · đã xong" : ""}</span>`);
+  return tt;
+}
+async function baoThuThach() {
+  if (!laThuThach || thuThachTruoc?.daXong) return;   // đã xong từ trước: nộp lại không báo nữa
+  const truoc = thuThachTruoc, tt = await xemThuThach();
+  if (!tt?.daXong) {
+    // AC mà chưa tính: bài em đã làm đúng từ trước (ngày ôn lại) phải nộp code mới.
+    if (tt) themTin("robo", `<p>🔥 Bài thử thách này em đã làm đúng từ trước, nên hôm nay em cần viết <b>cách giải mới</b> (code khác lần trước) thì mới tính ngày nhé.</p>`);
+    return;
+  }
+  thuThachTruoc = tt;
+  $("nhan-thu-thach").textContent = "🔥 Thử thách hôm nay · đã xong";
+  const kyLuc = tt.chuoi > (truoc?.chuoiDaiNhat ?? 0) && tt.chuoi > 1;
+  const moc = tt.huyHieu.find(h => h.moc === tt.chuoi && !truoc?.huyHieu.find(x => x.id === h.id)?.dat);   // huy hiệu lần đầu đạt
+  themTin("robo", `<p>🔥 Em đã hoàn thành <b>thử thách hôm nay</b>! Chuỗi <b>${tt.chuoi} ngày</b> liên tiếp${kyLuc ? " — kỷ lục mới của em" : ""}.${moc ? ` Em nhận huy hiệu ${moc.bieuTuong} <b>${escapeHtml(moc.ten)}</b>!` : " Mai quay lại giữ chuỗi nhé."}</p>`);
+}
+xemThuThach();
 // Làm đúng bài mà trong chương có màn Robo phiêu lưu đang mở (em chưa qua) thì Robo rủ em chơi.
 async function baoGameMo() {
   if (!window.THUONG_HIEU?.coPhieuLuu || !bai.chuong) return;

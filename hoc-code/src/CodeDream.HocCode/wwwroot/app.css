@@ -511,17 +511,6 @@ body.co-thanh-ben .thanh-tren { flex-wrap: nowrap; }
 .chuong-ly-thuyet { margin: 0 18px 12px; padding: 10px 14px; border-radius: 10px; background: var(--tim-nhat); font-size: 14px; }
 .chuong-ly-thuyet > summary { cursor: pointer; font-weight: 600; }
 
-/* ---------- Sân chơi SQL ---------- */
-.san-choi { display: grid; grid-template-columns: minmax(260px, 34%) 1fr; gap: 8px; padding: 8px; height: calc(100vh - 62px); }
-.san-choi > .bang > .noi-dung { overflow: auto; padding: 4px 14px 14px; }
-.san-choi-giua { display: grid; grid-template-rows: 1fr 1fr; gap: 8px; min-height: 0; }
-.ket-qua-san-choi > .noi-dung { overflow: auto; padding: 10px 14px; }
-.ket-qua-san-choi .bang-sql-boc { max-height: none; }
-@media (max-width: 860px) {
-  .san-choi { display: flex; flex-direction: column; height: auto; }
-  .san-choi-giua { grid-template-rows: 380px auto; }
-}
-
 /* Công thức trong câu trả lời của Robo / đề bài ($N$ → N nghiêng). */
 .cong-thuc { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; white-space: nowrap; }
 .cong-thuc sub, .cong-thuc sup { font-size: .75em; }
@@ -566,3 +555,35 @@ body.co-thanh-ben .thanh-tren { flex-wrap: nowrap; }
 .the-sao small { grid-column: 2; color: var(--chu-phu); font-size: 12px; }
 .the-sao.dung small { color: var(--xanh); }
 .the-sao.sai small { color: var(--do); }
+
+/* ---------- Thử thách mỗi ngày (trang chủ) ---------- */
+.thu-thach { display: grid; grid-template-columns: 1fr auto; gap: 22px; padding: 18px 20px; margin-bottom: 18px;
+  background: linear-gradient(135deg, var(--vang-nhat), var(--the) 55%); }
+.thu-thach .tt-dau { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 15px; }
+.thu-thach .tt-nhan { margin-left: 4px; font-size: 12px; padding: 2px 9px; border-radius: 99px; background: var(--the-2); color: var(--chu-phu); }
+.thu-thach .tt-nhan.xong { background: var(--xanh-nhat); color: var(--xanh); font-weight: 600; }
+.thu-thach .tt-bai { display: inline-block; margin-top: 8px; font-size: 19px; font-weight: 700; color: var(--chu); text-decoration: none; }
+.thu-thach .tt-bai:hover { color: var(--tim); }
+.thu-thach .tt-nut { display: inline-block; margin-top: 10px; text-decoration: none; }
+.thu-thach .tt-so { display: flex; gap: 26px; margin-top: 14px; }
+.thu-thach .tt-so b { display: block; font-size: 24px; line-height: 1.1; }
+.thu-thach .tt-so small { color: var(--chu-phu); font-size: 12px; }
+.thu-thach .tt-huy-hieu { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.thu-thach .tt-huy-hieu span { display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 99px; font-size: 14px;
+  background: var(--the-2); filter: grayscale(1); opacity: .45; }
+.thu-thach .tt-huy-hieu span.dat { filter: none; opacity: 1; background: var(--vang-nhat); }
+.thu-thach .tt-huy-hieu small { font-size: 11px; font-weight: 600; color: var(--chu-phu); }
+.thu-thach .tt-lich { min-width: 250px; }
+.thu-thach .tt-lich-dau .nut-icon:disabled { opacity: .35; cursor: default; }
+.thu-thach .tt-lich-dau { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
+.thu-thach .tt-luoi { display: grid; grid-template-columns: repeat(7, 32px); gap: 4px; }
+.thu-thach .tt-thu { font-size: 11px; color: var(--chu-phu); text-align: center; }
+.thu-thach .tt-o { width: 32px; height: 28px; display: grid; place-items: center; border-radius: 8px; font-size: 12px; color: var(--chu-phu); background: var(--the-2); }
+.thu-thach .tt-o.trong { background: none; }
+.thu-thach .tt-o.xong { background: var(--vang-nhat); font-size: 15px; }
+.thu-thach .tt-o.lo { background: var(--do-nhat); color: var(--do); }
+.thu-thach .tt-o.la-hom-nay { outline: 2px solid var(--tim); outline-offset: -2px; color: var(--chu); font-weight: 700; }
+@media (max-width: 760px) { .thu-thach { grid-template-columns: 1fr; } .thu-thach .tt-lich { min-width: 0; } }
+/* Trang bài: nhãn bài thử thách hôm nay */
+.nhan-thu-thach { display: inline-block; margin-left: 10px; vertical-align: middle; font-size: 12px; font-weight: 600; padding: 2px 9px;
+  border-radius: 99px; background: var(--vang-nhat); color: var(--vang); }

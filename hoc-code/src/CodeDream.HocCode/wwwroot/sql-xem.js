@@ -1,4 +1,4 @@
-// Hiển thị cho bài SQL (dùng ở trang làm bài và Sân chơi SQL): đọc bảng kết quả dạng TAB, so bảng như máy chấm,
+// Hiển thị cho bài SQL (trang làm bài): đọc bảng kết quả dạng TAB, so bảng như máy chấm,
 // vẽ bảng HTML (tô dòng lệch), vẽ cấu trúc + dữ liệu một CSDL.
 import { escapeHtml } from "./app.js";
 

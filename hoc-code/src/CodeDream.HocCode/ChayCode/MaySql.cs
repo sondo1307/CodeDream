@@ -398,12 +398,6 @@ public sealed partial class MaySql(IOptions<SqlOptions> options, IHostEnvironmen
         return giai is null ? goc : goc + "\n→ " + giai;
     }
 
-    /// <summary>Tên các CSDL công khai (sân chơi SQL).</summary>
-    public IReadOnlyList<string> DanhSachCongKhai() =>
-        Directory.Exists(_thuMucCsdl)
-            ? Directory.GetFiles(_thuMucCsdl, "*.sql").Select(f => Path.GetFileNameWithoutExtension(f)).Where(t => TenHopLe().IsMatch(t) && CongKhai(t)).Order().ToList()
-            : [];
-
     // ---------- Cấu trúc CSDL công khai (hiện trong đề, gợi ý tên bảng/cột trong trình soạn) ----------
 
     public async Task<object> CauTrucAsync(string ten, CancellationToken ct)

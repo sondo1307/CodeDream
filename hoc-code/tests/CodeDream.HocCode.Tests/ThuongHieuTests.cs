@@ -29,7 +29,6 @@ public class ThuongHieuTests
         Assert.Equal("hv", o.CookieAnDanh);
         Assert.Equal("api-keys.json", o.FileApiKeys);
         Assert.False(o.BoQuaMucHocCode);
-        Assert.True(o.CoSql);
         // appsettings.json chung không có mục ThuongHieu: web CodeDream dùng giá trị mặc định.
         var cfg = new ConfigurationBuilder().AddJsonFile(Path.Combine(ThuMucApp(), "appsettings.json")).Build();
         Assert.False(cfg.GetSection("ThuongHieu").Exists());
@@ -59,12 +58,12 @@ public class ThuongHieuTests
     [Fact]
     public void DoiTen_TrangHtml()
     {
-        var o = new ThuongHieuOptions { Ten = "DeepCode", CoSql = false };
+        var o = new ThuongHieuOptions { Ten = "DeepCode" };
         var html = TrangTheoThuongHieu.DoiTen("<html><head><title>Làm bài · {{THUONG_HIEU}}</title></head><body><b>{{THUONG_HIEU}}</b></body></html>", o);
         Assert.DoesNotContain("{{THUONG_HIEU}}", html);
         Assert.Contains("<b>DeepCode</b>", html);
         Assert.Contains("<title>Làm bài · DeepCode</title>", html);
-        Assert.Contains("window.THUONG_HIEU = {\"ten\":\"DeepCode\",\"coSql\":false,\"coPhieuLuu\":true};", html);
+        Assert.Contains("window.THUONG_HIEU = {\"ten\":\"DeepCode\",\"coPhieuLuu\":true,\"phieuLuuChoHocVien\":false};", html);
         Assert.True(html.IndexOf("THUONG_HIEU", StringComparison.Ordinal) < html.IndexOf("</head>", StringComparison.Ordinal));
     }
 
@@ -237,4 +236,17 @@ public class TrangTheoThuongHieuTests
         }
         finally { thu.Delete(true); }
     }
+}
+
+public class PhieuLuuChoAiTests
+{
+    [Theory]
+    [InlineData("hoc-sinh", false, false)]
+    [InlineData("hoc-sinh", true, true)]
+    [InlineData("thay-co", false, true)]
+    [InlineData("quan-tri", false, true)]
+    public void HocVienChiChoiKhiBat(string vaiTro, bool choHocVien, bool duoc) =>
+        Assert.Equal(duoc, CodeDream.HocCode.PhieuLuu.PhieuLuuEndpoints.DuocChoi(
+            new CodeDream.HocCode.HoiDap.NguoiDungHienTai(Guid.NewGuid(), "Em", vaiTro, null),
+            new CodeDream.HocCode.Services.ThuongHieuOptions { PhieuLuuChoHocVien = choHocVien }));
 }

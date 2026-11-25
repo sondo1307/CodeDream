@@ -35,6 +35,7 @@
       <nav class="duong-dan" id="duong-dan"></nav>
       <h1 id="tong-quan">Chào bạn nhỏ!</h1>
       <p class="phu">Chọn một bài và ngôn ngữ em thích (Python, C++, Java, JavaScript, C#, Go, C) để bắt đầu. Bí ở đâu thì hỏi Robo, Robo sẽ gợi ý để bạn tự làm được nhé.</p>
+      <section class="khung thu-thach" id="thu-thach" hidden></section>
       <section class="luoi-kpi" id="kpi"></section>
       <div id="ds-bai"></div>
     </main>
@@ -70,6 +71,53 @@
     const tt = id => tienDo[id]?.trangThai ?? "chua";   // dung | sai | chua
     const dem = (dsB, t) => dsB.filter(b => tt(b.id) === t).length;
     const baiCua = c => ds.filter(b => b.chuong === c.id);
+
+    // ---------- Thử thách mỗi ngày (kiểu LeetCode): bài hôm nay, chuỗi ngày 🔥, huy hiệu, lịch tháng ----------
+    const ngayVn = s => { const [y, m, d] = s.split("-").map(Number); return { y, m, d }; };
+    const tenChuongNgan = t => (t ?? "").replace(/^(Toán và Python|Newbie|Basic|SQL|DeepCode) · /, "");
+    async function veThuThach(thang) {
+      let tt;
+      try { tt = await layJson(`/api/thu-thach${thang ? `?thang=${thang}` : ""}`); } catch { return; }   // chưa đăng nhập
+      const el = $("thu-thach"), hn = ngayVn(tt.ngay), xem = ngayVn(tt.thang + "-01");
+      const xongNgay = new Map(tt.lich.map(n => [n.ngay, n]));
+      // Lịch tháng: tuần bắt đầu từ thứ Hai.
+      const soNgay = new Date(xem.y, xem.m, 0).getDate(), lech = (new Date(xem.y, xem.m - 1, 1).getDay() + 6) % 7;
+      const o = [...Array(lech)].map(() => `<span class="tt-o trong"></span>`);
+      for (let d = 1; d <= soNgay; d++) {
+        const k = `${tt.thang}-${String(d).padStart(2, "0")}`, n = xongNgay.get(k);
+        const homNay = k === tt.ngay, qua = k < tt.ngay;
+        // Ngày đã qua (từ ngày đầu được giao) mà không làm, kể cả hôm em không vào web: bỏ lỡ, chuỗi đứt ở đó.
+        const boLo = !n?.xong && qua && tt.ngayDau && k >= tt.ngayDau;
+        const lop = n?.xong ? "xong" : boLo ? "lo" : "";
+        o.push(`<span class="tt-o ${lop}${homNay ? " la-hom-nay" : ""}" title="${d}/${xem.m}${n ? ` · ${escapeHtml(n.tieuDe)}` : ""}${n?.xong ? " · đã xong 🔥" : boLo ? " · bỏ lỡ" : ""}">${n?.xong ? "🔥" : d}</span>`);
+      }
+      const thangTruoc = new Date(xem.y, xem.m - 2, 1), thangSau = new Date(xem.y, xem.m, 1);
+      const ma = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      const b = tt.bai;
+      el.innerHTML = `<div class="tt-trai">
+          <div class="tt-dau">🔥 <b>Thử thách hôm nay</b> <span class="phu">· ${hn.d}/${hn.m}/${hn.y}</span>
+            ${tt.daXong ? `<span class="tt-nhan xong">✓ Đã hoàn thành</span>` : b ? `<span class="tt-nhan">Làm đúng trước 24 giờ để giữ chuỗi</span>` : ""}</div>
+          ${b ? `<a class="tt-bai" href="bai.html?id=${encodeURIComponent(b.id)}">${b.soHienThi ? b.soHienThi + ". " : ""}${escapeHtml(b.tieuDe)}</a>
+            <div class="phu">${escapeHtml(tenChuongNgan(b.tenChuong))}${b.doKho ? ` · <span class="sao">${"★".repeat(b.doKho)}</span>` : ""}${b.maGoc ? ` · ${escapeHtml(b.maGoc)}` : ""}</div>
+            ${tt.daXong ? "" : `<a class="nut tt-nut" href="bai.html?id=${encodeURIComponent(b.id)}">Làm ngay →</a>`}`
+          : `<p class="phu">Hôm nay chưa có bài thử thách: khi lớp của em có bài tập, thử thách sẽ hiện ở đây.</p>`}
+          <div class="tt-so">
+            <div><b>${tt.chuoi}</b><small>ngày liên tiếp 🔥</small></div>
+            <div><b>${tt.chuoiDaiNhat}</b><small>chuỗi dài nhất</small></div>
+            <div><b>${tt.tongNgay}</b><small>ngày đã xong</small></div>
+          </div>
+          <div class="tt-huy-hieu">${tt.huyHieu.map(h => `<span class="${h.dat ? "dat" : ""}" title="${escapeHtml(h.ten)}${h.dat ? " · đã đạt" : ` · cần chuỗi ${h.moc} ngày`}">${h.bieuTuong}<small>${h.moc}</small></span>`).join("")}</div>
+        </div>
+        <div class="tt-lich">
+          <div class="tt-lich-dau"><button class="nut-icon" data-thang="${ma(thangTruoc)}" title="Tháng trước">‹</button>
+            <b>Tháng ${xem.m}/${xem.y}</b>
+            <button class="nut-icon" data-thang="${ma(thangSau)}" title="Tháng sau" ${ma(thangSau) > tt.ngay.slice(0, 7) ? "disabled" : ""}>›</button></div>
+          <div class="tt-luoi">${["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map(t => `<span class="tt-thu">${t}</span>`).join("")}${o.join("")}</div>
+        </div>`;
+      el.hidden = false;
+      el.querySelectorAll("[data-thang]").forEach(n => n.onclick = () => veThuThach(n.dataset.thang));
+    }
+    veThuThach();
 
     // ---------- Thống kê ----------
     const tong = ds.length, xong = dem(ds, "dung"), sai = dem(ds, "sai"), chua = dem(ds, "chua");
@@ -150,11 +198,13 @@
     // ---------- Menu thanh bên: nhóm Toán và Python / Newbie / Basic / Đề thi, mỗi chương kèm số bài đã xong ----------
     const tenNgan = ten => ten.replace(/^(Newbie|Basic|SQL) · Chương /, "").replace(/^Toán và Python · Phần (A|B) · Chương (\d+)\. /, "$1$2. ").replace(/^Toán và Python · /, "").replace(/^DeepCode · /, "");
     let nhomTruoc = "";
+    // Robo phiêu lưu: thầy cô luôn thấy; học viên chỉ khi máy chủ bật ThuongHieu:PhieuLuuChoHocVien.
+    const toiMenu = await layToi();
+    const choiGame = window.THUONG_HIEU?.coPhieuLuu && (toiMenu.vaiTro !== "hoc-sinh" || window.THUONG_HIEU?.phieuLuuChoHocVien);
     $("menu-ben").innerHTML = `<div class="nhom-ben">Học tập</div>
       <a class="muc-ben chon" href="#tong-quan">${icon("grid")}<span>Tổng quan</span></a>
       <a class="muc-ben" href="#ds-bai">${icon("book-open")}<span>Tất cả bài</span><span class="dem-ben">${tong}</span></a>
-      ${window.THUONG_HIEU?.coSql === false ? "" : `<a class="muc-ben" href="sql.html">${icon("grid")}<span>Sân chơi SQL</span></a>`}
-      ${window.THUONG_HIEU?.coPhieuLuu ? `<a class="muc-ben" href="phieu-luu.html">${icon("bot")}<span>Robo phiêu lưu</span></a>` : ""}` +
+      ${choiGame ? `<a class="muc-ben" href="phieu-luu.html">${icon("bot")}<span>Robo phiêu lưu</span></a>` : ""}` +
       dsChuong.map(c => {
         const nhom = nhomCua(c.ten), dau = nhom !== nhomTruoc ? `<div class="nhom-ben">${nhom}</div>` : "";
         nhomTruoc = nhom; const bc = baiCua(c);

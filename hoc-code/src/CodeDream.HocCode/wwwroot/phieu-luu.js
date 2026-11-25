@@ -1550,6 +1550,8 @@ async function batDau() {
   hienNguoiDung($("nguoi-dung"));
   toi = await layToi();
   if (!toi.dangNhap) return;   // hienNguoiDung đã chuyển sang trang đăng nhập
+  // Game chưa mở cho học viên (ThuongHieu:PhieuLuuChoHocVien tắt): về trang chủ.
+  if (toi.vaiTro === "hoc-sinh" && !window.THUONG_HIEU?.phieuLuuChoHocVien) { location.replace("/"); return; }
   docMau();
   addEventListener("doi-giao-dien", docMau);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", docMau);

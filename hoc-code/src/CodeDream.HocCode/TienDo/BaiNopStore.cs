@@ -60,9 +60,12 @@ public sealed class BaiNopStore
         return ds;
     });
 
-    public BaiNop Ghi(Guid userId, string baiId, string ngonNgu, string code, string loai, int soDung, int tong, int thoiGianMs)
+    /// <param name="luc">Lúc em bấm nộp (máy chủ nhận yêu cầu); null = bây giờ. Chấm có thể mất vài giây: nộp lúc 23:59:55 mà
+    /// chấm xong sau nửa đêm vẫn tính là nộp trong ngày cũ (thử thách mỗi ngày).</param>
+    public BaiNop Ghi(Guid userId, string baiId, string ngonNgu, string code, string loai, int soDung, int tong, int thoiGianMs,
+        DateTimeOffset? luc = null)
     {
-        var n = new BaiNop(Guid.NewGuid().ToString("N")[..12], baiId, ngonNgu, code, loai, soDung, tong, thoiGianMs, _gio.GetUtcNow());
+        var n = new BaiNop(Guid.NewGuid().ToString("N")[..12], baiId, ngonNgu, code, loai, soDung, tong, thoiGianMs, luc ?? _gio.GetUtcNow());
         lock (_khoa.GetOrAdd(userId, _ => new Lock()))
         {
             var ds = Cua(userId);
@@ -89,6 +92,13 @@ public sealed class BaiNopStore
     {
         lock (_khoa.GetOrAdd(userId, _ => new Lock()))
             return Cua(userId).Where(n => n.BaiId == baiId).OrderByDescending(n => n.Luc).ToList();
+    }
+
+    /// <summary>Mọi lần nộp của một tài khoản (bản sao), theo thứ tự nộp.</summary>
+    public IReadOnlyList<BaiNop> TatCa(Guid userId)
+    {
+        lock (_khoa.GetOrAdd(userId, _ => new Lock()))
+            return Cua(userId).ToList();
     }
 
     public BaiNop? Lay(Guid userId, string id)

@@ -37,13 +37,16 @@ public sealed class ThuongHieuOptions
     /// nên web thương hiệu khác cho học sinh học mọi chương của mình.
     /// </summary>
     public bool BoQuaMucHocCode { get; set; }
-    /// <summary>Hiện lối vào "Sân chơi SQL" trên trang chủ.</summary>
-    public bool CoSql { get; set; } = true;
     /// <summary>
     /// Hiện lối vào "Robo phiêu lưu" (bản thử, PhieuLuu/) trên trang chủ. Máy chủ build từ trước khi có trang này không gửi
     /// cờ nên link tự ẩn: web thương hiệu khác chạy chung wwwroot mà chưa khởi động lại thì không lộ link hỏng.
     /// </summary>
     public bool CoPhieuLuu { get; set; } = true;
+    /// <summary>
+    /// Học viên có thấy, chơi được Robo phiêu lưu không. Mặc định không: chỉ thầy cô, quản trị (game còn đang thử). Bật
+    /// (ThuongHieu:PhieuLuuChoHocVien = true) thì học viên thấy màn game xen giữa bài và chơi theo khoá như thiết kế.
+    /// </summary>
+    public bool PhieuLuuChoHocVien { get; set; }
 
     public bool LaMacDinh => Ten == TenMacDinh;
 }
@@ -124,7 +127,7 @@ public sealed class TrangTheoThuongHieu(IFileProvider web, ThuongHieuOptions th)
 
     public static string DoiTen(string html, ThuongHieuOptions th)
     {
-        var cauHinh = JsonSerializer.Serialize(new { ten = th.Ten, coSql = th.CoSql, coPhieuLuu = th.CoPhieuLuu });
+        var cauHinh = JsonSerializer.Serialize(new { ten = th.Ten, coPhieuLuu = th.CoPhieuLuu, phieuLuuChoHocVien = th.PhieuLuuChoHocVien });
         html = html.Replace(ThuongHieuOptions.Moc, System.Net.WebUtility.HtmlEncode(th.Ten));
         var i = html.IndexOf("</head>", StringComparison.OrdinalIgnoreCase);
         var chen = $"<script>window.THUONG_HIEU = {cauHinh};</script>\n";

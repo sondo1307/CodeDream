@@ -65,29 +65,36 @@ public static class PhieuLuuEndpoints
     /// </summary>
     public static void MapPhieuLuu(this RouteGroupBuilder api)
     {
-        api.MapGet("/phieu-luu/man", async (HttpContext ctx, PhieuLuuDichVu dv) =>
-            NguoiDungHienTai.Tu(ctx.User) is { } nd ? Results.Ok(await dv.DanhSachAsync(nd, ctx.RequestAborted)) : Results.Unauthorized());
+        // Học viên không thấy game (trừ khi bật ThuongHieu:PhieuLuuChoHocVien): danh sách rỗng, mọi API khác 403.
+        api.MapGet("/phieu-luu/man", async (HttpContext ctx, PhieuLuuDichVu dv, ThuongHieuOptions th) =>
+            NguoiDungHienTai.Tu(ctx.User) is not { } nd ? Results.Unauthorized()
+            : !DuocChoi(nd, th) ? Results.Ok(Array.Empty<ManCuaToi>())
+            : Results.Ok(await dv.DanhSachAsync(nd, ctx.RequestAborted)));
 
-        api.MapGet("/phieu-luu/man/{id}", async (string id, HttpContext ctx, PhieuLuuStore s, PhieuLuuDichVu dv) =>
+        api.MapGet("/phieu-luu/man/{id}", async (string id, HttpContext ctx, PhieuLuuStore s, PhieuLuuDichVu dv, ThuongHieuOptions th) =>
         {
             if (NguoiDungHienTai.Tu(ctx.User) is not { } nd) return Results.Unauthorized();
+            if (!DuocChoi(nd, th)) return ChuaMo();
             if (s.Lay(id) is not { } m) return Results.NotFound(new { loi = "Không có màn này." });
             return PhieuLuuDichVu.LyDoChuaMo(nd, await dv.TrangThaiAsync(nd, ctx.RequestAborted), (string)m["id"]!) is { } lyDo
                 ? Results.Json(new { loi = lyDo }, statusCode: 403)
                 : Results.Ok(m);
         });
 
-        api.MapGet("/phieu-luu/luat-choi.py", (PhieuLuuStore s) => Results.Text(s.LuatChoi, "text/x-python; charset=utf-8"));
+        api.MapGet("/phieu-luu/luat-choi.py", (HttpContext ctx, PhieuLuuStore s, ThuongHieuOptions th) =>
+            NguoiDungHienTai.Tu(ctx.User) is { } nd && DuocChoi(nd, th) ? Results.Text(s.LuatChoi, "text/x-python; charset=utf-8") : ChuaMo());
 
         // Ngôn ngữ chơi được: Python (chạy ngay trên trình duyệt) và các ngôn ngữ có thư viện robo mà máy chấm chạy được.
-        api.MapGet("/phieu-luu/ngon-ngu", (PhieuLuuStore s, BoChayCode b) =>
-            Results.Ok(b.DanhSach().Where(n => n.Id == "python" || s.NgonNgu.ContainsKey(n.Id))
+        api.MapGet("/phieu-luu/ngon-ngu", (HttpContext ctx, PhieuLuuStore s, BoChayCode b, ThuongHieuOptions th) =>
+            NguoiDungHienTai.Tu(ctx.User) is not { } nd || !DuocChoi(nd, th) ? ChuaMo() : Results.Ok(b.DanhSach().Where(n => n.Id == "python" || s.NgonNgu.ContainsKey(n.Id))
                 .Select(n => new { n.Id, n.Ten, n.CoSan, n.LyDo, trinhDuyet = n.Id == "python", huongDan = s.HuongDan[n.Id]?.DeepClone() })));
 
         // Chạy bản đồ mẫu ở máy chủ (ngôn ngữ phải biên dịch; Python chạy trên trình duyệt). Không ghi sao.
-        api.MapPost("/phieu-luu/chay", async (YeuCauNopGame yc, HttpContext ctx, PhieuLuuStore s, PhieuLuuDichVu dv, BoChayCode b) =>
+        api.MapPost("/phieu-luu/chay", async (YeuCauNopGame yc, HttpContext ctx, PhieuLuuStore s, PhieuLuuDichVu dv, BoChayCode b,
+            ThuongHieuOptions th) =>
         {
             if (NguoiDungHienTai.Tu(ctx.User) is not { } nd) return Results.Unauthorized();
+            if (!DuocChoi(nd, th)) return ChuaMo();
             if (s.LayDayDu(yc.ManId ?? "") is not { } m) return Results.NotFound(new { loi = "Không có màn này." });
             if (PhieuLuuDichVu.LyDoChuaMo(nd, await dv.TrangThaiAsync(nd, ctx.RequestAborted), (string)m["id"]!) is { } lyDo)
                 return Results.Json(new { loi = lyDo }, statusCode: 403);
@@ -98,9 +105,10 @@ public static class PhieuLuuEndpoints
         });
 
         api.MapPost("/phieu-luu/nop", async (YeuCauNopGame yc, HttpContext ctx, PhieuLuuStore s, PhieuLuuDichVu dv,
-            TienDoPhieuLuuStore td, BoChayCode b) =>
+            TienDoPhieuLuuStore td, BoChayCode b, ThuongHieuOptions th) =>
         {
             if (NguoiDungHienTai.Tu(ctx.User) is not { } nd) return Results.Unauthorized();
+            if (!DuocChoi(nd, th)) return ChuaMo();
             if (s.LayDayDu(yc.ManId ?? "") is not { } m) return Results.NotFound(new { loi = "Không có màn này." });
             var manId = (string)m["id"]!;
             var truoc = await dv.TrangThaiAsync(nd, ctx.RequestAborted);
@@ -136,6 +144,11 @@ public static class PhieuLuuEndpoints
         });
     }
 
+    /// <summary>Thầy cô, quản trị luôn chơi được; học viên chỉ khi bật ThuongHieu:PhieuLuuChoHocVien.</summary>
+    public static bool DuocChoi(NguoiDungHienTai nd, ThuongHieuOptions th) => nd.LaNguoiDay || th.PhieuLuuChoHocVien;
+
+    static IResult ChuaMo() => Results.Json(new { loi = "Robo phiêu lưu chưa mở cho học viên." }, statusCode: 403);
+
     static IResult? KiemYeuCau(YeuCauNopGame yc, PhieuLuuStore s, BoChayCode b, HttpContext ctx)
     {
         if (yc.Code is not { Length: > 0 and <= 20_000 }) return Results.BadRequest(new { loi = "Code trống hoặc quá dài." });
@@ -167,9 +180,11 @@ public static class PhieuLuuEndpoints
         {
             if (ngonNgu == "python")
             {
+                // Luật chơi (luat_choi.py, ~90 KB) là file chạy chứ không phải code học sinh: ghi thành file rồi chạy, không qua
+                // giới hạn độ dài code của ChayAsync. Code học sinh nằm trong yêu cầu JSON (đã giới hạn 20.000 ký tự).
                 var vao = JsonSerializer.Serialize(new { viec, tach = true, nonce, code, man = m, chiSo = 0 });
-                var ds = await b.ChayAsync("python", s.LuatChoi, [vao], ct, choPhepTrinhDuyet: true, toiDaTest: 1);
-                r = ds.Count > 0 ? ds[0] : new KetQuaChay("", "RE", "Không chạy được.", 0);
+                r = await b.ChayTepAsync(new Dictionary<string, string>(), [], null, ["python3", "-I", "luat_choi.py"], vao, 5, ct,
+                    tepSauBienDich: new Dictionary<string, string> { ["luat_choi.py"] = s.LuatChoi });
             }
             else
             {

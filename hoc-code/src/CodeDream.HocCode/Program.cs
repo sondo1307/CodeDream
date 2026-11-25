@@ -60,6 +60,9 @@ builder.Services.AddSingleton(lienKet);
 builder.Services.AddHttpClient<IQldtClient, QldtClient>(c => c.Timeout = TimeSpan.FromSeconds(15));
 builder.Services.AddSingleton(_ => new CodeDream.HocCode.TienDo.BaiNopStore(Goc(thuongHieu.ThuMucDuLieu, "bai-nop")));
 builder.Services.AddSingleton(_ => new CodeDream.HocCode.TienDo.DanhDauStore(Goc(thuongHieu.ThuMucDuLieu, "danh-dau")));
+// Thử thách mỗi ngày: bài giao mỗi ngày cho từng tài khoản, chuỗi ngày làm đúng (ThuThach/ThuThach.cs).
+builder.Services.AddSingleton(_ => new CodeDream.HocCode.ThuThach.ThuThachStore(Goc(thuongHieu.ThuMucDuLieu, "thu-thach")));
+builder.Services.AddSingleton<CodeDream.HocCode.ThuThach.ThuThachDichVu>();
 builder.Services.AddSingleton(_ => new HoiDapStore(Goc(thuongHieu.ThuMucDuLieu, "hoi-dap.json")));
 builder.Services.AddSingleton<HoiDapService>();
 builder.Services.AddSingleton<CodeDream.HocCode.TienDo.TienDoLopService>();
@@ -367,7 +370,6 @@ api.MapGet("/thong-ke", (ThongKeToken t) => t.Xem());
 
 api.MapGet("/ngon-ngu", (BoChayCode b) => b.DanhSach());
 
-api.MapGet("/sql/csdl", (MaySql sql) => new { sanSang = sql.SanSang, lyDo = sql.LyDo, csdl = sql.DanhSachCongKhai() });
 // Cấu trúc + dữ liệu một CSDL công khai của bài SQL (hiện trong đề và gợi ý tên bảng/cột). CSDL ẩn (_an) không xem được.
 api.MapGet("/sql/csdl/{ten}", async (string ten, MaySql sql, HttpContext ctx) =>
 {
@@ -420,6 +422,12 @@ api.MapPut("/danh-dau/{baiId}", (string baiId, YeuCauDanhDau yc, HttpContext ctx
     return Results.Ok(new { danhDau = yc.DanhDau });
 });
 
+// Thử thách mỗi ngày của người đang đăng nhập: bài hôm nay (giao lần đầu hỏi trong ngày), chuỗi ngày, lịch tháng ?thang=yyyy-MM.
+api.MapGet("/thu-thach", async (string? thang, HttpContext ctx, CodeDream.HocCode.ThuThach.ThuThachDichVu tt, QuyenMuc q) =>
+    NguoiDungHienTai.Tu(ctx.User) is { } toi
+        ? Results.Ok(tt.Lay(toi.UserId, await q.MucDuocHocAsync(toi, ctx.RequestAborted), thang))
+        : Results.Json(new { loi = "Em đăng nhập để nhận thử thách mỗi ngày nhé." }, statusCode: 401));
+
 api.MapPost("/nop", async (YeuCauNop yc, HttpContext ctx, ChamBai cham, BoChayCode b, CodeDream.HocCode.TienDo.BaiNopStore nop,
     QuyenMuc q, BaiHocStore s) =>
 {
@@ -427,13 +435,14 @@ api.MapPost("/nop", async (YeuCauNop yc, HttpContext ctx, ChamBai cham, BoChayCo
         return Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403);
     if (!DuocChayCode(ctx, b, yc.NgonNgu))
         return Results.Json(new { loi = "Chỉ chấm bài được khi mở web trên chính máy chủ (máy chủ chưa bật hộp cách ly)." }, statusCode: 403);
+    var lucNop = TimeProvider.System.GetUtcNow();   // giờ bấm nộp, không phải giờ chấm xong
     try
     {
         var kq = await cham.NopAsync(yc.BaiId, yc.NgonNgu, yc.Code, ctx.RequestAborted);
         // Lưu lần nộp theo tài khoản: kết quả do máy chủ chấm nên học sinh không tự sửa được trạng thái bài.
         if (NguoiDungHienTai.Tu(ctx.User) is { } toi)
             nop.Ghi(toi.UserId, yc.BaiId, yc.NgonNgu, yc.Code, kq.TomTat.Loai, kq.TomTat.SoDung, kq.TomTat.Tong,
-                kq.Tests.Count == 0 ? 0 : kq.Tests.Max(t => t.ThoiGianMs));
+                kq.Tests.Count == 0 ? 0 : kq.Tests.Max(t => t.ThoiGianMs), lucNop);
         return Results.Ok(kq);
     }
     catch (ArgumentException e) { return Results.BadRequest(new { loi = e.Message }); }
