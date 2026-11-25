@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thư mục lớp – Lớp học online</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="trang-thu-muc">
+    <div class="hang-dau">
+      <div>
+        <h1>Thư mục lớp</h1>
+        <p id="ten-lop-tm" class="phu nho"></p>
+      </div>
+      <span class="gian"></span>
+      <button id="tai-lai-tm" type="button">↻ Tải lại</button>
+      <a id="vao-lop-tm" class="nut" href="/" hidden>Vào lớp</a>
+      <a class="nut" href="/">← Lớp của tôi</a>
+    </div>
+    <p class="phu nho">Mỗi buổi học: video ghi hình của buổi và các ảnh kiểm tra thầy cô đã bấm <b>⭐ Lưu vào thư mục lớp</b>.
+      Bấm vào ảnh để phóng to, sao chép gửi phụ huynh, tải về hoặc xoá.</p>
+    <p id="loi-tm" class="loi" role="alert"></p>
+    <div id="ds-buoi" class="ds-buoi" aria-live="polite"><p class="phu">Đang tải…</p></div>
+  </main>
+  <script src="/chung.js"></script>
+  <script src="/thu-muc.js"></script>
+</body>
+</html>

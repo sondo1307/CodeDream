@@ -90,10 +90,13 @@
         : `<span class="o-tt" title="Chưa làm"></span>`;
     };
     const sao = n => n ? `<span class="sao" title="Độ khó ${n}/5">${"★".repeat(n)}<span class="sao-mo">${"★".repeat(Math.max(0, 5 - n))}</span></span>` : "";
+    // Nút ★ trên từng dòng: bấm để đánh dấu / bỏ đánh dấu ngay trên danh sách (không mở bài).
+    const nutSao = id => `<button type="button" class="sao-nut" data-sao-bai="${escapeHtml(id)}" aria-pressed="${danhDau.has(id)}"
+      title="${danhDau.has(id) ? "Bỏ đánh dấu" : "Đánh dấu ★ để quay lại làm sau"}">${danhDau.has(id) ? "★" : "☆"}</button>`;
     const dong = b => `
-      <tr class="dong-bai" data-tt="${tt(b.id)}" ${danhDau.has(b.id) ? "data-sao" : ""} data-tim="${escapeHtml(`${b.tieuDe} ${b.maGoc ?? ""}`.toLowerCase())}" onclick="location.href=this.querySelector('a').href">
+      <tr class="dong-bai${danhDau.has(b.id) ? " co-sao" : ""}" data-bai="${escapeHtml(b.id)}" data-tt="${tt(b.id)}" data-tim="${escapeHtml(`${b.tieuDe} ${b.maGoc ?? ""}`.toLowerCase())}" onclick="location.href=this.querySelector('a').href">
         <td class="cot-tt">${oTT(b)}</td>
-        <td>${danhDau.has(b.id) ? `<span class="sao-danh-dau" title="Bài em đã đánh dấu">★</span>` : ""}<a href="bai.html?id=${encodeURIComponent(b.id)}">${(b.soHienThi || b.thuTu) ? (b.soHienThi || b.thuTu) + ". " : ""}${escapeHtml(b.tieuDe)}</a>
+        <td>${nutSao(b.id)}<a href="bai.html?id=${encodeURIComponent(b.id)}">${(b.soHienThi || b.thuTu) ? (b.soHienThi || b.thuTu) + ". " : ""}${escapeHtml(b.tieuDe)}</a>
           ${b.maGoc ? `<span class="ma-bai">${escapeHtml(b.maGoc)}</span>` : ""}</td>
         <td class="cot-kho">${sao(b.doKho)}</td>
       </tr>`;
@@ -126,8 +129,9 @@
     const nhomDs = [];
     dsChuong.forEach(c => { const n = nhomCua(c.ten), cuoi = nhomDs[nhomDs.length - 1]; cuoi && cuoi[0] === n ? cuoi[1].push(c) : nhomDs.push([n, [c]]); });
     $("ds-bai").innerHTML =
-      `<div class="loc-tt" id="loc-tt">${[["tat-ca", "Tất cả", tong], ["chua", "Chưa làm", chua], ["sai", "Làm sai", sai], ["dung", "Hoàn thành", xong], ...(danhDau.size ? [["sao", "★ Đánh dấu", ds.filter(b => danhDau.has(b.id)).length]] : [])]
+      `<div class="loc-tt" id="loc-tt">${[["tat-ca", "Tất cả", tong], ["chua", "Chưa làm", chua], ["sai", "Làm sai", sai], ["dung", "Hoàn thành", xong], ["sao", "★ Đánh dấu", ds.filter(b => danhDau.has(b.id)).length]]
         .map(([k, ten, n], i) => `<button class="nut ${i === 0 ? "chon" : ""}" data-loc="${k}">${ten} <span>${n}</span></button>`).join("")}</div>` +
+      `<div id="khu-sao"></div>` +
       (le.length ? `<details class="khung chuong" open><summary class="dau-khung">${icon("folder")}<b>Bài làm quen</b>${tienDoChuong(le)}</summary>${bang(le)}</details>` : "") +
       nhomDs.map(([nhom, cs]) => {
         const bn = cs.flatMap(baiCua);
@@ -171,7 +175,7 @@
       const q = $("tim").value.trim().toLowerCase(), dangLoc = locTT !== "tat-ca" || q;
       // Số trên nút lọc chỉ đếm bài code: lọc theo trạng thái thì ẩn dòng game; "Tất cả" và tìm theo tên vẫn thấy.
       document.querySelectorAll(".dong-bai").forEach(r =>
-        r.hidden = (locTT === "sao" ? !("sao" in r.dataset)
+        r.hidden = (locTT === "sao" ? !r.classList.contains("co-sao")
           : locTT !== "tat-ca" && (r.classList.contains("dong-game") || r.dataset.tt !== locTT)) || (q && !r.dataset.tim.includes(q)));
       let con = 0;
       document.querySelectorAll("details.chuong").forEach((d, i) => {
@@ -188,6 +192,39 @@
       apDung();
     };
     $("tim").oninput = apDung;
+
+    // ---------- Bài đánh dấu ★: khu "quay lại làm" ở đầu danh sách + bấm sao trên từng dòng ----------
+    const tenChuongCua = b => dsChuong.find(c => c.id === b.chuong)?.ten ?? "Bài làm quen";
+    const veSao = () => {
+      const dsSao = ds.filter(b => danhDau.has(b.id));
+      if ($("khu-sao")) $("khu-sao").innerHTML = !dsSao.length ? "" : `<section class="khu-sao">
+        <h3>⭐ Bài em đã đánh dấu <small>${dsSao.length} bài · quay lại làm tiếp nhé</small></h3>
+        <div class="the-sao-ds">${dsSao.map(b => `<a class="the-sao ${tt(b.id)}" href="bai.html?id=${encodeURIComponent(b.id)}">
+          ${nutSao(b.id)}<span class="ten">${(b.soHienThi || b.thuTu) ? (b.soHienThi || b.thuTu) + ". " : ""}${escapeHtml(b.tieuDe)}</span>
+          <small>${escapeHtml(tenChuongCua(b))} · ${{ dung: "✓ đã xong", sai: "✗ chưa đúng" }[tt(b.id)] ?? "chưa làm"}</small></a>`).join("")}</div></section>`;
+      document.querySelectorAll(".dong-bai[data-bai]").forEach(r => {
+        const co = danhDau.has(r.dataset.bai);
+        r.classList.toggle("co-sao", co);
+        const n = r.querySelector(".sao-nut");
+        if (n) { n.textContent = co ? "★" : "☆"; n.setAttribute("aria-pressed", String(co)); n.title = co ? "Bỏ đánh dấu" : "Đánh dấu ★ để quay lại làm sau"; }
+      });
+      const dem = document.querySelector('#loc-tt [data-loc="sao"] span');
+      if (dem) dem.textContent = dsSao.length;
+      apDung();
+    };
+    // Bắt ở pha capture để bấm sao không mở bài (cả dòng bảng lẫn thẻ đều là link).
+    $("ds-bai").addEventListener("click", async e => {
+      const n = e.target.closest(".sao-nut");
+      if (!n) return;
+      e.preventDefault(); e.stopPropagation();
+      const id = n.dataset.saoBai, co = !danhDau.has(id);
+      co ? danhDau.add(id) : danhDau.delete(id);
+      veSao();
+      try {
+        await layJson(`/api/danh-dau/${encodeURIComponent(id)}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ danhDau: co }) });
+      } catch (loi) { co ? danhDau.delete(id) : danhDau.add(id); veSao(); alert(loi.message); }
+    }, true);
+    veSao();
     // Quay về từ màn game (/#ch-<chương>): mở đúng chương đó và cuộn tới.
     const moChuongTheoHash = () => {
       let id;

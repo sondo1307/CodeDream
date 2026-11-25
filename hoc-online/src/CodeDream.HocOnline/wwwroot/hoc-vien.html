@@ -35,27 +35,43 @@
 
   <!-- Trong lớp -->
   <div id="lop" class="lop-hv" hidden>
-    <header class="thanh">
-      <b id="tieu-de-lop"></b>
-      <span id="tt-buoi" class="tt-buoi" hidden></span>
-      <span id="tt-nhom" class="nhan-nhom" hidden></span>
-      <span class="trang-thai" id="tt-cam">Camera</span>
-      <span class="trang-thai" id="tt-man">Màn hình</span>
-      <span id="tt-ghi" class="dang-ghi" hidden>Đang ghi hình</span>
-      <span id="tt-trinh-chieu" class="tt-trinh-chieu" hidden></span>
-      <span class="gian"></span>
-      <button id="bat-am-thanh" type="button" class="chinh" hidden>🔊 Bấm để bật âm thanh</button>
-      <button id="nut-tay" type="button">✋ Giơ tay</button>
-      <button id="nut-mic" type="button">🎤 Bật mic</button>
-      <button id="nut-roi" type="button" class="nguy">Rời lớp</button>
-    </header>
     <div class="bao-dai bao-che-do-thu" role="status" hidden>Chế độ thử: bỏ qua giờ học</div>
     <div id="bao-sap-ket-thuc" class="bao-dai canh" role="status" hidden></div>
     <div id="dang-duoc-chieu" class="bao-dai chieu" role="status" hidden>📽 Màn hình của bạn đang được chiếu cho cả lớp</div>
     <section class="san-khau">
       <div class="cot-san-khau">
         <div id="khung-chinh" class="khung-chinh" data-noi-dung="cho"><p class="cho-gv">Đang chờ giáo viên…</p></div>
+        <button id="toan-man-hs" type="button" class="nut-toan-man noi" title="Toàn màn hình" aria-label="Toàn màn hình" hidden>⛶</button>
         <div id="thanh-bang-hs-cho" hidden></div>
+        <!-- Thanh điều khiển nổi ở đáy (kiểu Google Meet) -->
+        <div id="thanh-duoi" class="thanh-duoi" role="toolbar" aria-label="Điều khiển lớp học">
+          <div class="td-trai">
+            <div class="td-the">
+              <div class="td-dong">
+                <span id="dong-ho" class="dong-ho"></span>
+                <span class="td-gach" aria-hidden="true">|</span>
+                <b id="tieu-de-lop"></b>
+                <span id="tt-ghi" class="dang-ghi" title="Đang ghi hình" hidden>Đang ghi hình</span>
+              </div>
+              <div class="td-dong td-phu">
+                <span id="tt-nhom" class="nhan-nhom" hidden></span>
+                <span id="tt-buoi" class="tt-buoi" hidden></span>
+                <span id="tt-trinh-chieu" class="tt-trinh-chieu" hidden></span>
+              </div>
+            </div>
+          </div>
+          <div class="td-giua">
+            <button id="bat-am-thanh" type="button" class="nut-chu chinh" hidden>🔊 Bấm để bật âm thanh</button>
+            <button id="nut-mic" type="button" class="nut-tron" data-bieu-tuong="mic">Bật mic</button>
+            <span class="trang-thai nut-tron chi-bao" id="tt-cam" data-bieu-tuong="cam" role="img" title="Camera (phải luôn bật)" aria-label="Camera (phải luôn bật)">Camera</span>
+            <span class="trang-thai nut-tron chi-bao" id="tt-man" data-bieu-tuong="man" role="img" title="Chia sẻ màn hình (phải luôn bật)" aria-label="Chia sẻ màn hình (phải luôn bật)">Màn hình</span>
+            <button id="nut-tay" type="button" class="nut-tron" data-bieu-tuong="tay">Giơ tay</button>
+            <button id="nut-roi" type="button" class="nut-tron nut-roi" data-bieu-tuong="roi">Rời lớp</button>
+          </div>
+          <div class="td-phai">
+            <button id="nut-ben-chat" type="button" class="nut-tron nut-phang dang" data-bieu-tuong="chat" aria-pressed="true">Chat</button>
+          </div>
+        </div>
       </div>
       <div class="ben">
         <div class="hai-o">

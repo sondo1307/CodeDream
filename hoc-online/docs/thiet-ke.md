@@ -228,8 +228,8 @@ Người khác vẫn thấy hình đúng chiều; ảnh chụp kiểm tra không
 Học sinh (`hoc-vien.html?lop=`):
 - Không có ô nhập tên. Phòng chờ hiện tên lớp + "Bạn: {hoTen}". Bật cam + chia sẻ **toàn màn hình** mới vào được (như bản 1).
 - Trong lớp: khung chính là màn hình/cam giáo viên; ở phòng nhóm thì lưới cam các bạn cùng nhóm (+ giáo viên nếu có).
-- Thanh trên: tên lớp, tên nhóm (nếu đang chia nhóm, có đồng hồ đếm ngược nếu `hetLuc`), trạng thái cam/màn hình,
-  **🔴 Đang ghi hình** khi `ghiHinh`, giơ tay, mic, rời lớp.
+- Thanh dưới (8.1): trái giờ + tên lớp, tên nhóm (đồng hồ đếm ngược nếu `hetLuc`), **🔴 Đang ghi hình** khi `ghiHinh`;
+  giữa mic, trạng thái cam/màn hình (chỉ báo, không tắt được), giơ tay, rời lớp; phải nút thu/mở khung chat.
 - Khung chat bên phải: ô nhập ghi rõ "Gửi cho giáo viên" / "Gửi cả lớp" / "Giáo viên đã tắt chat"; tin riêng đánh dấu.
 - `chuyen-phong`: `room.disconnect(false)` (không dừng track) → gọi `/vao` → kết nối phòng mới → phát lại cam + màn hình (+ mic nếu đang bật).
   Sau khi vào / chuyển xong vẫn lệch nhóm so với `trangThai.nhom` thì tự chuyển lại. `/vao` trả 410 (lớp đã kết thúc) → hiện "Lớp học đã kết thúc".
@@ -240,14 +240,28 @@ Người dạy (`giao-vien.html?lop=`):
   ở **phòng đang đứng** (tab "Lớp chính | Nhóm 1 | …"). Đổi tab = gỡ track ở phòng cũ, phát ở phòng mới.
 - Lưới thẻ: **mọi học sinh của lớp** (theo `/hoc-vien`), học sinh chưa vào hiện "Chưa vào lớp", có nhãn nhóm.
   Chụp / xem trực tiếp / tắt mic / mời nói / hạ tay / mời ra / cho vào lại như bản 1, chạy được ở mọi phòng.
-- Thanh công cụ: Kiểm tra cả lớp, Hiện cam cả lớp, Khoá mic, Tắt mic cả lớp, **Chia nhóm**, **Ghi hình** (đỏ khi đang ghi,
-  danh sách file đã ghi để tải), Kết thúc lớp.
+- Thanh dưới (8.1): mic, camera, chia sẻ màn hình, Kiểm tra cả lớp, Bảng trắng, **Ghi hình** (đỏ khi đang ghi), **Chia nhóm**,
+  menu "⋮ Thêm" (Hiện cam cả lớp, Khoá mic cả lớp, Tắt mic cả lớp, Bản ghi hình), Rời lớp (đỏ), Kết thúc lớp;
+  góc phải: Chat / Điểm danh (mở đúng tab bảng bên; bấm lại thì thu bảng bên).
 - Hộp **Chia nhóm**: số nhóm, "Chia ngẫu nhiên", chọn nhóm cho từng học sinh, thời gian (phút, để trống = không giới hạn),
   Bắt đầu / Kết thúc chia nhóm.
 - Khung **Chat**: chọn chế độ (Cả lớp / Chỉ gửi giáo viên / Tắt), gửi cả lớp hoặc riêng một học sinh, tin riêng có nhãn.
 - Nhật ký như bản 1.
 
 **(v3)** Phòng chờ khoá theo lịch, dòng "Buổi học: …" trên thanh, bảng Điểm danh, bảng trắng, sân khấu, trình chiếu: mục 19.
+
+### 8.1 Thanh điều khiển nổi ở đáy (kiểu Google Meet)
+
+Hai thanh trên cũ (tên + nút của mình, thanh công cụ lớp) gộp thành **một thanh nổi** `#thanh-duoi` ở đáy cột sân khấu
+(không đè bảng bên phải — khung chat giữ nguyên, cao hết trang). Thanh là một băng tối bo tròn duy nhất (như Meet), ở cả giao diện sáng.
+- Trái `.td-trai`: giờ `#dong-ho` (giờ VN theo đồng hồ máy chủ) | `#tieu-de-lop`, `#tt-ghi` (chấm đỏ nhấp nháy, chữ chỉ cho trình đọc màn hình); dòng nhỏ: `#dem`, `#tt-buoi`, `#tt-mo`, …
+- Giữa `.td-giua`: nút tròn `.nut-tron` — chữ của nút ẩn đi (vẫn là tên cho trình đọc màn hình), `chung.js` chép chữ đó vào
+  `title` + `aria-label` mỗi khi trang đổi chữ nút. Biểu tượng là SVG nội tuyến trong `app.css` (mask, theo `data-bieu-tuong`).
+  Trạng thái: mic / camera tắt → nền đỏ, biểu tượng gạch chéo; đang chia sẻ / bảng trắng / giơ tay → xanh; đang ghi → đỏ nhấp nháy.
+- Menu "⋮ Thêm" (`#nut-them`, `#menu-them`) mở lên trên; Escape hoặc bấm ra ngoài thì đóng; bấm một mục nút cũng đóng.
+- Thiếu chỗ: ẩn khối trái, rồi khối phải, rồi dồn các nút có `data-tran` (số nhỏ trước) vào đầu menu Thêm (chuyển nguyên phần tử,
+  giữ id). ≤ 760px: thanh cố định ở đáy màn hình. Nội dung phía trên chừa chỗ (đệm dưới) để không bị thanh che.
+- Không có thanh trên nữa; các dải báo (chế độ thử, sắp kết thúc, đang được chiếu) và tab phòng vẫn ở trên cùng.
 
 Cả hai trang: trình duyệt chặn tự phát tiếng (`!room.canPlaybackAudio`) thì hiện nút **🔊 Bấm để bật âm thanh** (`room.startAudio()`, người dạy: mọi phòng đang nối).
 
@@ -268,7 +282,8 @@ Cả hai trang: trình duyệt chặn tự phát tiếng (`!room.canPlaybackAudi
 - Docker: `redis` + `livekit` (cấu hình `livekit/livekit.yaml`, có redis) + `egress` (`network_mode: service:livekit`
   để egress gọi `ws://127.0.0.1:7880` và nhận media qua 127.0.0.1). Egress ghi vào `/out`, gắn với `hoc-online/livekit/ghi-hinh`.
 - Máy chủ hoc-online gọi Twirp `livekit.Egress/StartRoomCompositeEgress` với mã có quyền `roomRecord`,
-  `filepath = /out/{thuongHieu}/{lopId:N}/{yyyyMMdd-HHmmss-fff}.mp4`; đọc file ở `GhiHinh:ThuMuc` (= thư mục gắn ở trên + thương hiệu).
+  `filepath = /out/{thuongHieu}/{lopId:N}/{yyyyMMdd-HHmmss-fff}.mp4` (**giờ VN +07:00 cố định**, không theo múi giờ của máy chủ
+  web: `Vn.Gio(UtcNow)`; thư mục lớp đọc lại tên này như giờ VN, mục 22.2); đọc file ở `GhiHinh:ThuMuc` (= thư mục gắn ở trên + thương hiệu).
 - Chỉ ghi phòng chính. Học sinh không cho egress xem cam/màn hình (quyền mục 6) nên video chỉ có giáo viên, tiếng có cả lớp
   (**(v3)** trừ màn hình học sinh đang được trình chiếu).
 - **(v3)** Có buổi: tên file `buoi-{yyyyMMdd-HHmm của giờ bắt đầu buổi, giờ VN}_{yyyyMMdd-HHmmss-fff}.mp4`
@@ -757,7 +772,7 @@ và hàm đếm ngược `demNguocToi(iso)` → `"mm:ss"` / `"h:mm:ss"`.
 - Trang "Lớp của tôi": mỗi lớp gọi `GET /lich` (song song) và hiện một dòng nhỏ `.buoi`: `mo` → "Đang học · {nhan}";
   `chua-mo` → "Buổi tới: {nhan}"; còn lại → `loi`. Lỗi thì bỏ dòng.
 
-### 19.2 Thanh trên (giờ học, trạng thái)
+### 19.2 Giờ học, trạng thái (khối trái của thanh dưới, mục 8.1)
 
 - Cả hai trang: `#tt-buoi` = "Buổi học: {trangThai.buoi.nhan}" (ẩn khi `buoi` null). Người dạy thêm `#tt-mo`: trước S
   "Còn {mm:ss} tới giờ học"; S–E "Đang học"; sau E "Hết giờ · tự kết thúc lúc {HH:mm tuDongLuc}".
@@ -796,6 +811,20 @@ và hàm đếm ngược `demNguocToi(iso)` → `"mm:ss"` / `"h:mm:ss"`.
   `#chu-san-khau`: "Bạn đang chia sẻ màn hình" / "Đang trình chiếu màn hình của {hoTen}" + nút `#dung-trinh-chieu` "⏹ Dừng trình chiếu".
   Người dạy nhận màn hình học sinh đang trình chiếu ở chất lượng HIGH (thêm vào `chonNhan`).
 - Thẻ học sinh ở phòng chính đang chia sẻ màn hình có nút "📽 Trình chiếu" (đang trình chiếu: "⏹ Dừng trình chiếu").
+- (bản 7) Video sân khấu luôn hiện **trọn** (`object-fit: contain`; lưới của `#khung-chinh` / `#noi-san-khau` / `#noi-xem` là một ô
+  `minmax(0, 1fr)` để kích thước gốc của video không kéo ô to hơn khung rồi bị cắt đáy). Nút **⛶** (`#toan-man-hs` nổi góc phải
+  sân khấu học sinh khi đang có video; `#toan-man-san-khau` ở dòng chú thích sân khấu người dạy) và bấm đúp vào video → Fullscreen API.
+  Sân khấu người dạy hết video (dừng chia sẻ / dừng trình chiếu) lúc đang toàn màn hình → tự `exitFullscreen()` (e2e 26b).
+- (bản 7) Phần tử `<video>` của một track được dùng lại (`videoCua`); trình duyệt **tạm dừng** video khi nó bị gỡ khỏi trang và không
+  tự phát lại khi gắn lại → trước đây dừng chia sẻ màn hình thì cam người dạy ở học sinh đứng hình. `datCon` / `thayCon` (chung.js)
+  gọi `phatLaiVideo()` sau mỗi lần thay nội dung (e2e 26b kiểm tra số khung hình tăng).
+- (bản 7) Xem trực tiếp trong thẻ (người dạy): "🖥 Xem" / "📷 Cam" phát video **ngay trong ô ảnh của thẻ** (`.xem-the[data-nguon]`,
+  chất lượng HIGH, nút ✕ đóng, ⤢ / bấm video để phóng to bằng `#hop-xem`); bấm lại nút = đóng; xem nhiều thẻ cùng lúc được.
+  Học sinh rời lớp (sau 5 giây không ở phòng nào — chuyển phòng nhóm không tính) → tự bỏ xem trong thẻ: vào lại không tự phát (e2e 12).
+  "Hiện màn hình cả lớp" (`#hien-man`, menu Thêm): mọi thẻ phát màn hình học sinh ở lớp thấp (học sinh phát màn hình simulcast:
+  lớp cao 1,5 Mbps 10 khung/giây + lớp `h360fps3` 640×360 3 khung/giây). Thứ tự trong ô: xem riêng > màn hình cả lớp > cam cả lớp >
+  ảnh chụp; bật cả hai "cả lớp" → màn hình to, cam nhỏ ở góc (`.goc-cam`). Tắt / đóng → bỏ nhận, học sinh dừng gửi (dynacast).
+- (bản 7) Biểu tượng nút tròn của thanh nổi đặt tuyệt đối giữa nút (`inset: 0; margin: auto`), không phụ thuộc chữ ẩn của nút.
 
 ## 20. Kế hoạch thử
 
@@ -862,3 +891,72 @@ giống hệt bảng ở A3.
 
 Chỗ nối: B trả đúng JSON/mã lỗi ở mục 7, 12.3, 14.4, 15.2, 16.2; C chỉ dựa vào các mục đó và `TrangThaiLop` ở mục 6;
 B dựa vào JSON QLĐT ở mục 13 (đã có bản giả ở 20.1 để thử trước khi A xong). Đổi hợp đồng thì sửa tài liệu này trước.
+
+## 22. Thư mục lớp (video buổi học + ảnh giáo viên chọn)
+
+Mỗi lớp có một **Thư mục lớp** lâu dài, chia theo buổi: video ghi hình của buổi đó và các ảnh kiểm tra giáo viên bấm
+**⭐ Lưu vào thư mục lớp**. Chỉ người dạy (giáo viên, trợ giảng, quản lý, quản trị có lớp này trong danh sách QLĐT) dùng được:
+học sinh gọi mọi API dưới đây → **403**; lớp không phải của mình → 404/403 như `/vao` (mục 2). Không cần lớp đang học.
+Lỗi trả ProblemDetails `{title}` như mục 7; API thay đổi dữ liệu phải có header `X-Requested-With: hoc-online` (`api()` của `chung.js`).
+
+### 22.1 Lưu trữ
+
+- Ảnh: `du-lieu/thu-muc-lop/{lopId:N}/{khoa}/{ten}.jpg` + file kèm `{ten}.json`
+  `{ten, danhTinh, hocVienId, hoTen, loai, chupLuc, luuLuc, luuBoi: {danhTinh, hoTen}}` (giờ UTC `Z`).
+  Ảnh được **chép** ra khỏi kho ảnh kiểm tra tạm (`du-lieu/anh/…`, kho này tự xoá ảnh cũ khi quá 500 MB) nên không mất khi kho tạm dọn.
+  Thư mục lớp **không tự xoá**; tối đa 2 GB ảnh mỗi lớp (quá → 507 "Thư mục lớp đã đầy, xoá bớt ảnh cũ").
+- Buổi QLĐT: thư mục có thêm `buoi.json` `{buoiId, batDau, ketThuc}` (+07:00) để hiện nhãn đủ giờ.
+- Video: **không chép, không chuyển** MP4 (file lớn, egress đang ghi vào đó): vẫn nằm ở `ghi-hinh/{thương hiệu}/{lopId:N}/`
+  (mục 10), thư mục lớp chỉ **gắn** video vào buổi theo tên file. Xem / tải video vẫn bằng `GET /api/lop/{id}/ghi-hinh/{ten}` (có Range).
+- `khoa` (tên nhóm buổi, cũng là tên thư mục con):
+  - `buoi-{yyyyMMdd-HHmm}` — giờ bắt đầu buổi QLĐT, giờ VN (trùng tiền tố tên file ghi hình có buổi, mục 10).
+  - `ngoai-gio-{yyyyMMdd}` — ngoài buổi học, gom theo **ngày** (giờ VN).
+
+### 22.2 Ảnh thuộc buổi nào
+
+Lấy theo **lúc chụp** ảnh (`chupLuc`, đọc từ tên ảnh `{danhTinh}-{loai}-{yyyyMMdd-HHmmss-fff}.jpg`, UTC), không theo lúc bấm lưu
+(lưu sau khi lớp đã kết thúc vẫn vào đúng buổi). Các buổi xét: buổi hiện tại của lớp (trạng thái lớp đang học) và các file buổi
+máy chủ còn giữ (`du-lieu/buoi`, 48 giờ gần đây). Ảnh thuộc buổi có `batDau − 30 phút ≤ chupLuc ≤ ketThuc + 30 phút`;
+nhiều buổi khớp thì lấy buổi có `batDau` gần `chupLuc` nhất; không buổi nào khớp → `ngoai-gio-{ngày VN của chupLuc}`.
+Video: có `buoiLuc` (tên `buoi-…_…mp4`) → `buoi-{yyyyMMdd-HHmm}`; không → `ngoai-gio-{8 số đầu tên file}`. Tên file video
+luôn theo giờ VN (mục 10) nên máy chủ web chạy ở múi giờ nào (vd container UTC) cũng gom đúng ngày.
+Đọc danh sách cùng khoá với lưu / xoá ảnh; một thư mục buổi biến mất / không đọc được giữa chừng thì bỏ qua (không 500);
+xoá ảnh mà không xoá được thư mục buổi rỗng (quyền) vẫn trả 204.
+
+### 22.3 API
+
+- `GET /api/lop/{id}/thu-muc` →
+  ```
+  { buoi: [ {
+      khoa: "buoi-20261124-1930" | "ngoai-gio-20261124",
+      loai: "buoi" | "ngoai-gio",
+      buoiId: Guid | null,             // chỉ khi biết (buoi.json)
+      batDau: ISO +07:00,              // buổi: giờ bắt đầu buổi; ngoài giờ: mục sớm nhất trong ngày
+      ketThuc: ISO +07:00 | null,      // buổi có buoi.json, hoặc buổi QLĐT máy chủ còn biết (buổi hiện tại / file buổi 48 giờ) — kể cả buổi chỉ có video
+      nhan: "Thứ ba 24/11 · 19:30–21:00" | "Thứ ba 24/11 · 19:30" | "Ngoài giờ 24/11 14:05",
+      video: [ { ten, coByte, luc /* UTC Z, lúc file ghi xong lần cuối */, url: "/api/lop/{id}/ghi-hinh/{ten}" } ],   // cũ trước
+      anh:   [ { ten, url: "/api/lop/{id}/thu-muc/anh/{ten}", danhTinh, hocVienId: Guid|null, hoTen: string|null,
+                 loai: "cam"|"man-hinh", chupLuc, luuLuc, luuBoi: {danhTinh, hoTen} } ]                                  // chụp trước lên trước
+  } ] }
+  ```
+  `buoi` xếp **mới nhất trước** theo `batDau`. Chỉ có nhóm có ít nhất một video hoặc một ảnh. Lớp chưa có gì → `{buoi: []}`.
+- `POST /api/lop/{id}/thu-muc/anh {ten}` — `ten` là tên ảnh kiểm tra (trường `ten` của dữ liệu `anh`, mục 6; cũng là phần cuối
+  của `GET /api/lop/{id}/anh/{ten}`). Chép ảnh vào thư mục của buổi (mục 22.2). **Idempotent**: ảnh đã lưu rồi → 200 trả bản đã có.
+  → `200 {khoa, nhan, daCo: bool, anh: {…như trên}}`. Tên sai dạng → 400; ảnh không còn trong kho tạm → 404; đầy → 507.
+- `GET /api/lop/{id}/thu-muc/anh/{ten}` → `image/jpeg` (404 nếu không có).
+- `DELETE /api/lop/{id}/thu-muc/anh/{ten}` → `204` (xoá ảnh + file kèm; thư mục buổi rỗng thì xoá luôn); không có → 404.
+- `ten` chỉ nhận chữ/số ASCII, `-`, `_`, `.`, đuôi `.jpg`, không `..`, không bắt đầu bằng `.` (`TenFileAnToan`); máy chủ tự tìm
+  `khoa` nên đường dẫn người dùng gửi không bao giờ chứa tên thư mục.
+
+### 22.4 Giao diện (trang)
+
+- Người dạy: mục **"Thư mục lớp"** trong menu "⋮ Thêm" của `giao-vien.html`; trang chủ (`index.html`) có link "Thư mục lớp" cho
+  mỗi lớp khi người đăng nhập là người dạy. Cả hai mở `thu-muc.html?lop={id}` (trang mới, cần đăng nhập như mọi trang `.html`).
+- `thu-muc.html`: danh sách buổi (`nhan`), mỗi buổi: video (`<video controls preload="metadata">` + link tải), lưới ảnh
+  (bấm để phóng to; trong khung phóng to: Sao chép ảnh, Tải ảnh, Xoá).
+- Khung phóng to ảnh kiểm tra ở `giao-vien.html`: Sao chép ảnh, Tải ảnh, **⭐ Lưu vào thư mục lớp** (`POST …/thu-muc/anh`).
+
+### 22.5 Hiện màn hình cả lớp
+
+Không cần API mới: người dạy được xem mọi track của học sinh (mục 6, "Ai xem được gì"), trình duyệt người dạy tự đăng ký
+track `screen_share` của từng học sinh (lớp chất lượng thấp) khi bật và huỷ khi tắt.

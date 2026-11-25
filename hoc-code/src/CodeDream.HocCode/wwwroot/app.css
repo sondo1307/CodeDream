@@ -526,10 +526,43 @@ body.co-thanh-ben .thanh-tren { flex-wrap: nowrap; }
 .cong-thuc { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; white-space: nowrap; }
 .cong-thuc sub, .cong-thuc sup { font-size: .75em; }
 
-/* Đánh dấu bài (★) và bản code đã lưu. */
-.nut-sao { background: none; border: 0; cursor: pointer; font-size: .8em; color: var(--chu-phu, #888); margin-left: 8px; vertical-align: middle; padding: 0 4px; line-height: 1; }
-.nut-sao:hover { color: #f5b301; }
-.nut-sao.bat { color: #f5b301; }
-.sao-danh-dau { color: #f5b301; margin-right: 6px; }
-#ds-ban-luu .ma-dong { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
-#ds-ban-luu .phai-o { text-align: right; white-space: nowrap; }
+/* Đánh dấu bài ★: nút ở trang làm bài, sao trên từng dòng, dòng nổi bật và khu "quay lại làm" ở danh sách bài. */
+.nut-danh-dau {
+  display: inline-flex; align-items: center; gap: 4px; margin: -4px 0 10px; padding: 4px 12px;
+  border: 1.5px solid color-mix(in srgb, #f5b301 55%, transparent); border-radius: 999px;
+  background: transparent; color: var(--chu-phu); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.nut-danh-dau:hover { color: #c98f00; background: color-mix(in srgb, #f5b301 10%, transparent); }
+.nut-danh-dau.bat { color: #7a5600; background: #ffe59a; border-color: #f5b301; }
+[data-theme="dark"] .nut-danh-dau.bat { color: #ffd65a; background: color-mix(in srgb, #f5b301 22%, transparent); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .nut-danh-dau.bat { color: #ffd65a; background: color-mix(in srgb, #f5b301 22%, transparent); }
+}
+.nut-sao-tren { font-size: 18px; line-height: 1; }
+.nut-sao-tren:hover { color: #f5b301; border-color: #f5b301; }
+.nut-sao-tren.bat { color: #f5b301; border-color: #f5b301; background: color-mix(in srgb, #f5b301 14%, var(--the)); }
+.sao-nut {
+  background: none; border: 0; padding: 0 6px 0 0; cursor: pointer; font-size: 16px; line-height: 1;
+  color: color-mix(in srgb, var(--chu-phu) 60%, transparent); vertical-align: -1px;
+}
+.sao-nut:hover, .sao-nut[aria-pressed="true"] { color: #f5b301; }
+.dong-bai.co-sao > td { background: color-mix(in srgb, #f5b301 12%, transparent); }
+.dong-bai.co-sao > td:first-child { box-shadow: inset 3px 0 0 #f5b301; }
+.khu-sao {
+  margin: 0 0 18px; padding: 14px 16px; border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, #f5b301 55%, transparent);
+  background: color-mix(in srgb, #f5b301 8%, var(--nen-khung, transparent));
+}
+.khu-sao h3 { margin: 0 0 10px; font-size: 15px; }
+.khu-sao h3 small { font-weight: 400; color: var(--chu-phu); margin-left: 6px; }
+.the-sao-ds { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.the-sao {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 2px; align-items: start; padding: 8px 10px;
+  border-radius: 10px; text-decoration: none; color: inherit; border: 1px solid var(--vien, rgba(127,127,127,.25));
+  background: var(--nen, transparent);
+}
+.the-sao:hover { border-color: #f5b301; }
+.the-sao .ten { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.the-sao small { grid-column: 2; color: var(--chu-phu); font-size: 12px; }
+.the-sao.dung small { color: var(--xanh); }
+.the-sao.sai small { color: var(--do); }

@@ -482,6 +482,7 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
 
         Entity<DanhGiaBuoi>(m, "danh_gia_buoi", e =>
         {
+            e.Property(x => x.GioVao).HasMaxLength(5);
             foreach (var p in new[] { "BtvnBuoiTruoc", "DanhGiaBuoiHoc", "NoiDungBuoiHoc", "Btvn", "NoiDungBuoiToi", "GhiChuCskh" })
                 e.Property(p).HasColumnType("text");
             // Mỗi học viên một đánh giá cho mỗi buổi; bản đã xóa mềm không tính.

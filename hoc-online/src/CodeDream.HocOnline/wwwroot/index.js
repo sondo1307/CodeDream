@@ -65,6 +65,7 @@ $('#che-do-thu').onchange = async (e) => {
         taoTheTag('div', {}, taoTheTag('b', {}, l.ten || ''), phu ? taoTheTag('div', { class: 'phu nho' }, phu) : null, dongBuoi),
         taoTheTag('div', { class: 'hang-nut' },
           nguoiDay ? taoTheTag('button', { type: 'button', onclick: () => chepLink(link) }, 'Chép link') : null,
+          nguoiDay ? taoTheTag('a', { class: 'nut thu-muc-lop', href: `/thu-muc.html?lop=${encodeURIComponent(l.id)}` }, '📁 Thư mục lớp') : null,
           taoTheTag('a', { class: 'nut chinh', href: `/lop/${encodeURIComponent(l.id)}` }, 'Vào lớp')));
     }) : [taoTheTag('li', { class: 'phu' }, nguoiDay
       ? 'Bạn chưa có lớp học online nào. Lớp hình thức "online" trong QLĐT sẽ hiện ở đây.'

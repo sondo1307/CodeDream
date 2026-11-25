@@ -141,7 +141,7 @@ public sealed partial class V3Tests : IDisposable
         var gio = new GioCoDinh(new DateTimeOffset(2026, 11, 22, 12, 30, 12, 345, TimeSpan.Zero));
         var k = new KhoGhiHinh(Path.Combine(_tam.DuongDan, "g"), "/out", "CodeDream", gio);
         var (ten, egress) = k.FileMoi(LopId, S);
-        Assert.Equal("buoi-20261122-1930_20261122-123012-345.mp4", ten);
+        Assert.Equal("buoi-20261122-1930_20261122-193012-345.mp4", ten); // phần lúc ghi cũng giờ VN, máy ở UTC
         Assert.Equal($"/out/CodeDream/{LopId:N}/{ten}", egress);
         Assert.True(TenFileAnToan.HopLe(ten, ".mp4"));
         Assert.Equal(S, KhoGhiHinh.BuoiLuc(ten));

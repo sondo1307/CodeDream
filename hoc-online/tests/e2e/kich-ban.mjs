@@ -36,7 +36,7 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
   let traLoiPrompt = null;   // chữ trả lời hộp prompt() (bảng trắng: công cụ Chữ)
 
   async function moTrang(ten) {
-    const ctx = await browser.newContext({ permissions: ['camera', 'microphone'], viewport: { width: 1400, height: 900 }, baseURL: base });
+    const ctx = await browser.newContext({ permissions: ['camera', 'microphone'], viewport: { width: 1440, height: 900 }, baseURL: base });
     await ctx.addInitScript(() => {
       window.__dem = { gdm: 0, gum: 0 };
       const md = navigator.mediaDevices;
@@ -71,6 +71,29 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
   // Thẻ học sinh trên trang giáo viên.
   const the = (page, ten) => page.locator('.the-hv', { has: page.locator('header b', { hasText: new RegExp(`^${ten}$`) }) });
   const nutThe = (page, ten, chu) => the(page, ten).locator('button', { hasText: chu });
+  // Thanh dưới của giáo viên: các mục ít dùng (Hiện cam / Khoá mic cả lớp, Bản ghi…) nằm trong menu "Thêm".
+  async function moThem(page) { if (await page.isHidden('#menu-them')) await page.click('#nut-them'); }
+  async function dongThem(page) { if (await page.isVisible('#menu-them')) await page.keyboard.press('Escape'); }
+  // Ảnh chụp màn hình để người xem đối chiếu (bản 7): ANH=<thư mục> (mặc định ket-qua), tên 7m-*.png.
+  const THU_MUC_ANH = process.env.ANH || thuMucKetQua;
+  async function chup7m(page, ten, sel = null) {
+    try {
+      fs.mkdirSync(THU_MUC_ANH, { recursive: true });
+      const f = path.join(THU_MUC_ANH, `7m-${ten}.png`);
+      if (sel) await page.locator(sel).screenshot({ path: f }); else await page.screenshot({ path: f });
+    } catch (e) { log('không chụp được 7m-' + ten + ': ' + e.message); }
+  }
+  // Tâm biểu tượng (::before, vẽ bằng mask SVG) so với tâm nút tròn ở thanh nổi; trả các nút lệch quá 1px.
+  async function bieuTuongLech(page) {
+    return page.evaluate(() => [...document.querySelectorAll('#thanh-duoi .nut-tron')]
+      .filter((n) => n.offsetWidth > 0 && !n.closest('.menu-them')).map((n) => {
+        const b = getComputedStyle(n, '::before'), r = n.getBoundingClientRect();
+        const bt = parseFloat(getComputedStyle(n).borderTopWidth) || 0, bl = parseFloat(getComputedStyle(n).borderLeftWidth) || 0;
+        const x = bl + parseFloat(b.marginLeft) + parseFloat(b.width) / 2 - r.width / 2;
+        const y = bt + parseFloat(b.marginTop) + parseFloat(b.height) / 2 - r.height / 2;
+        return { id: n.id, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, w: b.width, pos: b.position };
+      }));
+  }
 
   async function vaoLopHocSinh(page) {
     await page.waitForSelector('#nut-cam:not([disabled])');
@@ -124,6 +147,15 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
   }
 
   const transform = (page, sel) => page.$eval(sel, (e) => getComputedStyle(e).transform);
+  // (bản 7) Video xem trực tiếp trong thẻ học sinh (trang giáo viên). nguon: 'camera' | 'screen_share' | null (bất kỳ).
+  const doiVideoThe = (page, danhTinh, nguon = null, ms = 20000) => page.waitForFunction(([d, n]) => {
+    const o = hv.get(d)?.the.querySelector('.xem-the' + (n ? `[data-nguon="${n}"]` : '') + ' .video-chinh video');
+    return !!o && o.videoWidth > 0 && !o.paused;
+  }, [danhTinh, nguon], { timeout: ms });
+  const kichThuocVideoThe = (page, danhTinh) => page.evaluate((d) => {
+    const v = hv.get(d)?.the.querySelector('.xem-the .video-chinh video');
+    return v ? { rong: v.videoWidth, cao: v.videoHeight, w: Math.round(v.getBoundingClientRect().width), transform: getComputedStyle(v).transform } : null;
+  }, danhTinh);
 
   // ---------- Chạy từng kịch bản ----------
   const ketQua = [];
@@ -298,12 +330,22 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
     const anh = await p.$$eval('.the-hv .anh-chup img', (ds) => ds.map((i) => `${i.alt}:${i.naturalWidth}x${i.naturalHeight}`));
     log('ảnh chụp:', anh.join(', '));
     await nutThe(p, HS.hs1.ten, '🖥 Xem').click();
-    await p.waitForFunction(() => { const v = document.querySelector('#noi-xem video'); return v && v.videoWidth > 0; }, null, { timeout: 20000 });
-    const kt = await p.$eval('#noi-xem video', (v) => `${v.videoWidth}x${v.videoHeight}`);
+    // (bản 7) Xem trực tiếp phát ngay trong thẻ của học sinh, không mở hộp to.
+    await doiVideoThe(p, HS.hs1.danhTinh, 'screen_share');
+    chac(await p.isHidden('#hop-xem'), 'bấm 🖥 Xem mà vẫn mở hộp xem to');
+    const kt = await kichThuocVideoThe(p, HS.hs1.danhTinh);
     const dangXem = await tocDoMan(hs1.page);
-    log(`xem trực tiếp màn hình hs1: ${kt}; hs1 gửi ${dangXem.toFixed(1)} KB/s`);
+    log(`xem trực tiếp màn hình hs1 trong thẻ: ${kt.rong}x${kt.cao} (ô ${kt.w}px); hs1 gửi ${dangXem.toFixed(1)} KB/s`);
     chac(dangXem > 5, 'đang xem mà học sinh gần như không gửi màn hình');
+    chac((await nutThe(p, HS.hs1.ten, '🖥 Xem').getAttribute('aria-pressed')) === 'true', 'nút 🖥 Xem không ở trạng thái đang xem');
+    // Bấm video trong thẻ → phóng to; đóng phóng to → thẻ vẫn phát
+    await the(p, HS.hs1.ten).locator('.xem-the .video-chinh').click();
+    await p.waitForFunction(() => { const v = document.querySelector('#hop-xem:not([hidden]) #noi-xem video'); return v && v.videoWidth > 0; }, null, { timeout: 20000 });
     await p.click('#dong-xem');
+    await doiVideoThe(p, HS.hs1.danhTinh, 'screen_share', 5000);
+    log('bấm video trong thẻ → phóng to; đóng → thẻ vẫn phát');
+    await the(p, HS.hs1.ten).locator('.xem-the .dong-xem-the').click();
+    await p.waitForFunction((d) => !hv.get(d).the.querySelector('.xem-the') && !!hv.get(d).the.querySelector('.anh-chup'), HS.hs1.danhTinh, { timeout: 5000 });
     let sau = Infinity;
     const het = Date.now() + 15000;
     while (Date.now() < het) { sau = await tocDoMan(hs1.page, 2); if (sau < 2) break; }
@@ -312,20 +354,143 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
     for (const k of ['hs1', 'hs2', 'hs3']) await theDuCamMan(k);
   });
 
+  // 5b (bản 7). Hiện màn hình cả lớp, khung phóng to ảnh (sao chép / tải / ⭐ lưu), Thư mục lớp, biểu tượng giữa nút tròn
+  await kichBan('5b', 'Hiện màn hình cả lớp (lớp thấp) + cam góc; ảnh: sao chép, tải, ⭐ lưu thư mục lớp; trang Thư mục lớp; nút tròn căn giữa', async () => {
+    const p = gv.page;
+    const ds = ['hs1', 'hs2', 'hs3'].map((k) => HS[k].danhTinh);
+    // --- Hiện màn hình cả lớp ---
+    await moThem(p);
+    await p.check('#hien-man');
+    await dongThem(p);
+    for (const d of ds) await doiVideoThe(p, d, 'screen_share');
+    let rong = [];
+    for (const het = Date.now() + 20000; Date.now() < het; await ngu(1000)) {
+      rong = await Promise.all(ds.map((d) => kichThuocVideoThe(p, d).then((x) => x?.rong || 0)));
+      if (rong.every((r) => r > 0 && r <= 640)) break;
+    }
+    log('hiện màn hình cả lớp: độ rộng video nhận', rong.join(', '));
+    chac(rong.every((r) => r > 0 && r <= 640), 'màn hình cả lớp không ở lớp thấp (≤ 640px): ' + rong.join(', '));
+    chac(await p.isHidden('#hop-xem'), 'hiện màn hình cả lớp mà mở hộp to');
+    await chup7m(p, 'gv-man-ca-lop');
+    // Bật thêm cam cả lớp → màn hình to + cam nhỏ ở góc
+    await moThem(p);
+    await p.check('#hien-cam');
+    await dongThem(p);
+    await p.waitForFunction((ds) => ds.every((d) => { const v = hv.get(d)?.the.querySelector('.xem-the[data-nguon="screen_share"] .goc-cam video'); return v && v.videoWidth > 0; }), ds, { timeout: 20000 });
+    log('bật cả cam cả lớp: mỗi thẻ màn hình to + cam ở góc');
+    await p.screenshot({ path: path.join(thuMucKetQua, '5b-gv-man-ca-lop.png') }).catch(() => {});
+    await moThem(p);
+    await p.uncheck('#hien-man');
+    await p.uncheck('#hien-cam');
+    await dongThem(p);
+    await p.waitForFunction(() => !document.querySelector('.the-hv .xem-the'), null, { timeout: 5000 });
+    let sau = Infinity;
+    for (const het = Date.now() + 20000; Date.now() < het;) { sau = await tocDoMan(hs1.page, 2); if (sau < 2) break; }
+    log(`tắt hiện màn hình cả lớp → hs1 gửi màn hình ${sau.toFixed(2)} KB/s`);
+    chac(sau < 2, `tắt hiện màn hình cả lớp mà học sinh vẫn gửi ${sau.toFixed(1)} KB/s`);
+
+    // --- Biểu tượng nằm chính giữa nút tròn (kể cả nút đỏ / xanh, viên thuốc Rời lớp) ---
+    for (const [ten, trang, toiThieu] of [['gv', p, 8], ['hs1', hs1.page, 5]]) {
+      const lech = await bieuTuongLech(trang);
+      const sai = lech.filter((l) => !(Math.abs(l.x) <= 1 && Math.abs(l.y) <= 1) || l.pos !== 'absolute');
+      chac(lech.length >= toiThieu && !sai.length, `${ten}: biểu tượng lệch tâm nút (>1px): ` + JSON.stringify(sai.length ? sai : lech));
+      log(`${ten}: ${lech.length} nút tròn ở thanh nổi, tâm biểu tượng trùng tâm nút (≤ 1px)`);
+    }
+    await chup7m(p, 'thanh-noi-gv', '#thanh-duoi');
+    await chup7m(hs1.page, 'thanh-noi-hs', '#thanh-duoi');
+
+    // --- Khung phóng to ảnh: Sao chép, Tải, ⭐ Lưu vào thư mục lớp ---
+    // Cấp quyền theo origin THAY danh sách quyền cũ của origin đó: phải kèm camera / micro, không thì cam giáo viên bị tắt.
+    await gv.ctx.grantPermissions(['camera', 'microphone', 'clipboard-read', 'clipboard-write'], { origin: base });
+    await the(p, HS.hs1.ten).locator('.anh-chup img[alt="Màn hình"]').click();
+    await p.waitForSelector('#xem-anh #sao-chep-anh');
+    for (const id of ['#tai-anh', '#luu-thu-muc', '#dong-xem-anh']) chac(await p.isVisible('#xem-anh ' + id), 'khung ảnh thiếu ' + id);
+    await p.waitForFunction(() => { const i = document.querySelector('#xem-anh img'); return i?.complete && i.naturalWidth > 0; });
+    await chup7m(p, 'khung-anh');
+    const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }), p.click('#tai-anh')]);
+    const tenTai = dl.suggestedFilename();
+    chac(/^[A-Za-z0-9-]+-man-hinh-\d{8}-\d{4}\.jpg$/.test(tenTai), 'tên file tải về: ' + tenTai);
+    const fileTai = path.join(thuMucKetQua, tenTai);
+    await dl.saveAs(fileTai);
+    chac(fs.statSync(fileTai).size > 1000, 'file tải về quá nhỏ');
+    fs.rmSync(fileTai, { force: true });
+    await p.click('#sao-chep-anh');
+    await p.locator('#thong-bao .tb', { hasText: 'Đã sao chép ảnh' }).waitFor({ timeout: 10000 });
+    const kieu = await p.evaluate(async () => { try { return (await navigator.clipboard.read()).flatMap((x) => x.types).join(','); } catch (e) { return 'loi: ' + e.message; } });
+    chac(kieu.includes('image/png'), 'bộ nhớ tạm không có ảnh PNG: ' + kieu);
+    log(`tải ảnh "${tenTai}"; sao chép → bộ nhớ tạm ${kieu}`);
+    const tenAnh = await p.evaluate((d) => hv.get(d).anh['man-hinh'].ten, HS.hs1.danhTinh);
+    await p.click('#luu-thu-muc');
+    await p.waitForFunction(() => document.querySelector('#luu-thu-muc')?.textContent.includes('Đã lưu'), null, { timeout: 10000 });
+    const tm = await (await gv.ctx.request.get(`/api/lop/${LOP}/thu-muc`)).json();
+    const buoiCo = (tm.buoi || []).find((b) => (b.anh || []).some((a) => a.ten === tenAnh));
+    chac(buoiCo, 'ảnh đã lưu không có trong GET /thu-muc: ' + JSON.stringify(tm).slice(0, 300));
+    const lai = await gv.ctx.request.post(`/api/lop/${LOP}/thu-muc/anh`, { headers: CHONG_CSRF, data: { ten: tenAnh } });
+    chac(lai.ok() && (await lai.json()).daCo === true, 'lưu lại lần 2 không idempotent: ' + lai.status());
+    await p.keyboard.press('Escape');
+    chac(await p.locator('#xem-anh').count() === 0, 'Esc không đóng khung ảnh');
+    log(`⭐ lưu → thư mục "${buoiCo.nhan}" (${buoiCo.khoa}); lưu lại → daCo`);
+    // Học sinh không xem được thư mục lớp; tên đường dẫn lạ bị từ chối
+    const hsTm = await hs1.ctx.request.get(`/api/lop/${LOP}/thu-muc`);
+    chac(hsTm.status() === 403, 'học sinh GET /thu-muc: ' + hsTm.status());
+    const la = await gv.ctx.request.get(`/api/lop/${LOP}/thu-muc/anh/..%2F..%2Fbi-mat.json`);
+    chac([400, 404].includes(la.status()), 'đường dẫn lạ: ' + la.status());
+
+    // --- Trang Thư mục lớp: link ở trang chủ, ảnh đã lưu, phóng to, xoá ---
+    const tp = await gv.ctx.newPage();
+    tp.on('dialog', (d) => d.accept().catch(() => {}));
+    tp.on('console', (m) => { if (m.type() === 'error' && !choPhep.some((re) => re.test(m.text()))) loiTrang.push({ trang: 'gv1-thu-muc', noiDung: m.text() }); });
+    try {
+      await tp.goto('/');
+      const link = tp.locator(`#cac-lop li[data-lop="${LOP}"] a.thu-muc-lop`);
+      await link.waitFor({ timeout: 10000 });
+      await link.click();
+      await tp.waitForURL((u) => u.pathname === '/thu-muc.html');
+      const o = tp.locator(`.o-anh[data-ten="${tenAnh}"]`);
+      await o.waitFor({ timeout: 10000 });
+      await tp.waitForFunction((t) => { const i = document.querySelector(`.o-anh[data-ten="${t}"] img`); return i?.complete && i.naturalWidth > 0; }, tenAnh);
+      chac((await o.locator('xpath=ancestor::section[contains(@class,"buoi-tm")]/header/h2').textContent()) === buoiCo.nhan, 'nhãn buổi trên trang khác API');
+      await tp.screenshot({ path: path.join(thuMucKetQua, '5b-thu-muc.png'), fullPage: true }).catch(() => {});
+      await chup7m(tp, 'thu-muc');
+      await o.locator('button.mo-anh').click();
+      await tp.waitForSelector('#xem-anh #xoa-anh');
+      await tp.screenshot({ path: path.join(thuMucKetQua, '5b-thu-muc-anh.png') }).catch(() => {});
+      chac(await tp.isVisible('#xem-anh #sao-chep-anh') && await tp.isVisible('#xem-anh #tai-anh'), 'khung ảnh thư mục thiếu nút');
+      await tp.click('#xoa-anh');   // confirm() tự đồng ý
+      await o.waitFor({ state: 'detached', timeout: 10000 });
+      const sauXoa = await (await gv.ctx.request.get(`/api/lop/${LOP}/thu-muc`)).json();
+      chac(!(sauXoa.buoi || []).some((b) => (b.anh || []).some((a) => a.ten === tenAnh)), 'xoá rồi mà API còn ảnh');
+      log('trang chủ → 📁 Thư mục lớp → thấy ảnh trong đúng buổi, phóng to, xoá được');
+    } finally { await tp.close(); }
+    const hp = await hs1.ctx.newPage();
+    try {
+      await hp.goto('/');
+      await hp.waitForSelector(`#cac-lop li[data-lop="${LOP}"]`);
+      chac(await hp.locator('a.thu-muc-lop').count() === 0, 'học sinh thấy link Thư mục lớp');
+    } finally { await hp.close(); }
+  });
+
   // 14. Gương
   await kichBan(14, 'Cam của mình như gương; giáo viên thấy cam học sinh đúng chiều', async () => {
     chac((await transform(hs1.page, '#cam-minh')) === GUONG, 'ô "Bạn" của học sinh không lật: ' + await transform(hs1.page, '#cam-minh'));
     chac((await transform(gv.page, '#cam-minh')) === GUONG, 'ô "Bạn" của giáo viên không lật');
     await gv.page.waitForFunction(() => !!minh.cam, null, { timeout: 10000 });
     await nutThe(gv.page, HS.hs1.ten, '📷 Cam').click();
-    await gv.page.waitForFunction(() => { const v = document.querySelector('#noi-xem video'); return v && v.videoWidth > 0; }, null, { timeout: 20000 });
-    chac((await transform(gv.page, '#noi-xem video')) === 'none', 'giáo viên thấy cam học sinh bị lật');
-    await gv.page.click('#dong-xem');
+    await doiVideoThe(gv.page, HS.hs1.danhTinh, 'camera');
+    chac((await kichThuocVideoThe(gv.page, HS.hs1.danhTinh)).transform === 'none', 'giáo viên thấy cam học sinh bị lật');
+    chac(await gv.page.isHidden('#hop-xem'), 'bấm 📷 Cam mà vẫn mở hộp xem to');
+    await chup7m(gv.page, 'gv-cam-trong-the');
+    await nutThe(gv.page, HS.hs1.ten, '📷 Cam').click();   // bấm lần nữa = đóng
+    await gv.page.waitForFunction((d) => !hv.get(d).the.querySelector('.xem-the'), HS.hs1.danhTinh, { timeout: 5000 });
     // Hiện cam cả lớp: video trong thẻ không lật
+    await moThem(gv.page);
     await gv.page.check('#hien-cam');
+    await dongThem(gv.page);
     await gv.page.waitForFunction(() => { const v = document.querySelector('.the-hv video'); return v && v.videoWidth > 0; }, null, { timeout: 20000 });
     chac((await gv.page.$eval('.the-hv video', (v) => getComputedStyle(v).transform)) === 'none', 'cam học sinh trong thẻ bị lật');
+    await moThem(gv.page);
     await gv.page.uncheck('#hien-cam');
+    await dongThem(gv.page);
     // Học sinh thấy cam giáo viên đúng chiều
     await hs1.page.waitForFunction(() => document.querySelector('#cam-gv')?.videoWidth > 0, null, { timeout: 15000 });
     chac((await transform(hs1.page, '#cam-gv')) === 'none', 'học sinh thấy cam giáo viên bị lật');
@@ -374,13 +539,17 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
     await h.click('#nhan-mic');
     await the(p, HS.hs1.ten).getByText('🎤 Đang mở mic').waitFor({ timeout: 10000 });
     log('Mời nói → hs1 thấy hộp mời, nhận → mic mở');
+    await moThem(p);
     await p.check('#khoa-mic');
+    await dongThem(p);
     await h.waitForFunction(() => { const n = document.querySelector('#nut-mic'); return n.disabled && n.textContent.includes('khoá'); }, null, { timeout: 10000 });
     await h.waitForFunction(() => !room.localParticipant.isMicrophoneEnabled, null, { timeout: 10000 });
     await the(p, HS.hs1.ten).getByText('Mic tắt').waitFor({ timeout: 10000 });
     chac(await nutThe(p, HS.hs1.ten, '🎤 Mời nói').isDisabled(), 'khoá mic mà nút Mời nói vẫn bấm được');
     log('Khoá mic → nút mic hs1 bị khoá, mic tắt');
+    await moThem(p);
     await p.uncheck('#khoa-mic');
+    await dongThem(p);
     await h.waitForFunction(() => !document.querySelector('#nut-mic').disabled, null, { timeout: 10000 });
     log('mở khoá → nút mic bấm lại được');
     for (const k of ['hs1', 'hs2', 'hs3']) await theDuCamMan(k);
@@ -542,9 +711,10 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
     await nutThe(p, HS.hs3.ten, '📸 Chụp').click();
     await p.waitForFunction(([d, cu]) => { const a = hv.get(d).anh; return a['man-hinh']?.ten && a['man-hinh'].ten !== cu && a.cam; }, [HS.hs3.danhTinh, anhCu], { timeout: 20000 });
     await nutThe(p, HS.hs3.ten, '🖥 Xem').click();
-    await p.waitForFunction(() => document.querySelector('#noi-xem video')?.videoWidth > 0, null, { timeout: 20000 });
-    log('chụp + xem trực tiếp màn hình hs3 (nhóm 2) được:', await p.$eval('#noi-xem video', (v) => `${v.videoWidth}x${v.videoHeight}`));
-    await p.click('#dong-xem');
+    await doiVideoThe(p, HS.hs3.danhTinh, 'screen_share');
+    const kt3 = await kichThuocVideoThe(p, HS.hs3.danhTinh);
+    log('chụp + xem trực tiếp màn hình hs3 (nhóm 2) trong thẻ được:', `${kt3.rong}x${kt3.cao}`);
+    await the(p, HS.hs3.ten).locator('.xem-the .dong-xem-the').click();
     // Kết thúc nhóm
     await p.click('#nut-nhom');
     await p.locator('#hop-nhom button', { hasText: 'Kết thúc chia nhóm' }).click();
@@ -616,10 +786,29 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
     chac(range.status() === 206, 'không hỗ trợ Range: ' + range.status());
     const rHs = await hs1.ctx.request.get(`/api/lop/${LOP}/ghi-hinh/${encodeURIComponent(file.ten)}`);
     chac(rHs.status() === 403, 'học sinh tải được bản ghi: ' + rHs.status());
+    await moThem(p);
     await p.click('#nut-ban-ghi');
     await p.locator('#noi-ban-ghi li', { hasText: file.ten }).waitFor({ timeout: 10000 });
     await p.locator('#hop-ban-ghi .dong-hop').click();
     log(`file ${file.ten}: ${(than.length / 1024).toFixed(0)} KB video/mp4, Range 206, học sinh 403, có trong danh sách`);
+    // (bản 7) Bản ghi có trong Thư mục lớp (đúng một buổi), trang thu-muc.html có trình phát + link tải; học sinh 403.
+    const tm = await (await gv.ctx.request.get(`/api/lop/${LOP}/thu-muc`)).json();
+    const buoiVideo = (tm.buoi || []).filter((b) => (b.video || []).some((v) => v.ten === file.ten));
+    chac(buoiVideo.length === 1, `bản ghi ${file.ten} ở ${buoiVideo.length} buổi của Thư mục lớp: ` + JSON.stringify(tm).slice(0, 300));
+    const vTm = buoiVideo[0].video.find((v) => v.ten === file.ten);
+    chac(vTm.coByte > 100 * 1024 && /\/ghi-hinh\//.test(vTm.url), 'video trong thư mục lớp: ' + JSON.stringify(vTm));
+    chac((await hs1.ctx.request.get(`/api/lop/${LOP}/thu-muc`)).status() === 403, 'học sinh xem được thư mục lớp');
+    const tp = await gv.ctx.newPage();
+    try {
+      await tp.goto(`/thu-muc.html?lop=${encodeURIComponent(LOP)}`);
+      const o = tp.locator(`.o-video[data-ten="${file.ten}"]`);
+      await o.waitFor({ timeout: 10000 });
+      chac((await o.locator('xpath=ancestor::section[contains(@class,"buoi-tm")]/header/h2').textContent()) === buoiVideo[0].nhan, 'nhãn buổi của video trên trang khác API');
+      chac(await o.locator('video').count() === 1 && await o.locator('a[download]').count() === 1, 'ô video thiếu trình phát / link tải');
+      await tp.waitForFunction((t) => { const v = document.querySelector(`.o-video[data-ten="${t}"] video`); return v && v.readyState >= 1 && v.duration > 0; }, file.ten, { timeout: 15000 });
+      await chup7m(tp, 'thu-muc-video');
+      log(`Thư mục lớp: bản ghi ở buổi "${buoiVideo[0].nhan}", trang thu-muc.html phát được (metadata tải xong)`);
+    } finally { await tp.close(); }
     // Xoá file thử. Egress ghi file kê khai EG_*.json sau cùng: đợi có nó (tối đa 30 giây) rồi mới xoá, xoá thêm lần nữa cho chắc.
     const moi = () => (fs.existsSync(thuMucLop) ? fs.readdirSync(thuMucLop) : []).filter((ten) => !coSan?.has(ten));
     for (const het = Date.now() + 30000; Date.now() < het && !moi().some((ten) => ten.endsWith('.json'));) await ngu(1000);
@@ -637,6 +826,9 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
   await kichBan(12, 'Mời ra → không vào lại được; Cho vào lại → vào được', async () => {
     const p = gv.page, h = hs3.page;
     choPhep.push(/\/vao\b.*\b403\b|\b403\b.*\/vao\b/);
+    // Đang xem cam hs3 trong thẻ lúc hs3 rời lớp → bỏ xem; vào lại không tự phát video trong thẻ.
+    await nutThe(p, HS.hs3.ten, '📷 Cam').click();
+    await doiVideoThe(p, HS.hs3.danhTinh, 'camera');
     await nutThe(p, HS.hs3.ten, 'Mời ra').click();
     await h.waitForSelector('#ket-thuc:not([hidden])', { timeout: 15000 });
     const chu = await h.textContent('#ket-thuc-chu');
@@ -651,14 +843,20 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
     await h.waitForFunction(() => /mời bạn ra/.test(document.querySelector('#loi-cho').textContent), null, { timeout: 10000 });
     chac(await h.isHidden('#lop'), 'bị mời ra mà vẫn vào được');
     log('vào lại → bị chặn:', await h.textContent('#loi-cho'));
+    await p.waitForFunction((d) => !xemThe.has(d), HS.hs3.danhTinh, { timeout: 10000 });
     await nutThe(p, HS.hs3.ten, 'Cho vào lại').click();
     await the(p, HS.hs3.ten).getByText('Chưa vào lớp').waitFor({ timeout: 10000 });
     await h.waitForSelector('#nut-vao:not([disabled])');
     await h.click('#nut-vao');
     await h.waitForSelector('#lop:not([hidden])', { timeout: 20000 });
     await the(p, HS.hs3.ten).locator('.huy-hieu .ok', { hasText: 'Màn hình' }).waitFor({ timeout: 15000 });
+    await theDuCamMan('hs3');
+    await ngu(3000);
+    chac(!(await p.evaluate((d) => !!hv.get(d).the.querySelector('.xem-the') || xemThe.has(d), HS.hs3.danhTinh)),
+      'hs3 rời lớp rồi vào lại mà thẻ tự phát lại cam (xem trực tiếp chưa được bỏ)');
+    chac((await nutThe(p, HS.hs3.ten, '📷 Cam').getAttribute('aria-pressed')) === 'false', 'nút 📷 Cam của hs3 vẫn ở trạng thái đang xem');
     choPhep.pop();
-    log('Cho vào lại → hs3 vào lại được');
+    log('Cho vào lại → hs3 vào lại được; không tự xem lại cam trong thẻ');
   });
 
   // 13. Kết thúc lớp
@@ -761,12 +959,19 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
     const dongDd = (k) => gv.page.locator(`#dd-ds li[data-danh-tinh="${HS[k].danhTinh}"]`);
     // Bấm "Kết thúc lớp" ở trang người dạy; đợi mọi trang trong lớp thấy kết thúc. Trả diemDanh của /ket-thuc.
     async function ketThucLopV3(hsTrong = [], tg = gv) {
-      const doiKq = tg.page.waitForResponse((r) => r.url().endsWith('/ket-thuc') && r.request().method() === 'POST', { timeout: 30000 });
-      await tg.page.click('#dong-lop');
-      const kq = await (await doiKq).json();
-      await tg.page.waitForSelector('#ket-thuc:not([hidden])', { timeout: 15000 });
-      for (const t of hsTrong) await t.page.waitForSelector('#ket-thuc:not([hidden])', { timeout: 15000 });
-      return kq.diemDanh;
+      // Lớp vừa kết thúc mà trang học sinh còn đang gọi API (đang nối lại sau chia nhóm…) thì nhận 410 —
+      // đó là thiết kế (hoc-vien.js: 410 → "Lớp học đã kết thúc"), trình duyệt vẫn ghi lỗi tải tài nguyên: cho phép lúc này.
+      const re410 = /\b410\b.*\/api\/lop\/|\/api\/lop\/.*\b410\b/;
+      choPhep.push(re410);
+      try {
+        const doiKq = tg.page.waitForResponse((r) => r.url().endsWith('/ket-thuc') && r.request().method() === 'POST', { timeout: 30000 });
+        await tg.page.click('#dong-lop');
+        const kq = await (await doiKq).json();
+        await tg.page.waitForSelector('#ket-thuc:not([hidden])', { timeout: 15000 });
+        for (const t of hsTrong) await t.page.waitForSelector('#ket-thuc:not([hidden])', { timeout: 15000 });
+        await ngu(1500);
+        return kq.diemDanh;
+      } finally { choPhep.splice(choPhep.indexOf(re410), 1); }
     }
     // Xoá file ghi hình mới (đợi egress ghi xong file kê khai .json).
     async function xoaFileGhiMoi(coSan, ms = 30000) {
@@ -834,6 +1039,19 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
       return v ? { rong: v.videoWidth, id: v.srcObject?.getVideoTracks?.()[0]?.id || null, w: v.getBoundingClientRect().width } : null;
     }, sel);
 
+    // Video (phần tử khớp sel) đang chạy thật: không tạm dừng và số khung hình / currentTime tăng trong `ms` (không đứng hình).
+    async function videoDangChay(page, sel, ms = 3000) {
+      const dau = await page.$eval(sel, (v) => ({ khung: v.getVideoPlaybackQuality?.().totalVideoFrames ?? 0, gio: v.currentTime, dung: v.paused }));
+      await ngu(ms);
+      const sau = await page.$eval(sel, (v) => ({ khung: v.getVideoPlaybackQuality?.().totalVideoFrames ?? 0, gio: v.currentTime, dung: v.paused, rong: v.videoWidth }));
+      return { ok: !sau.dung && sau.khung > dau.khung + 3 && sau.gio > dau.gio + 0.5, dau, sau };
+    }
+    async function chacVideoChay(page, sel, ten, ms = 10000) {
+      let kq;
+      for (const het = Date.now() + ms; Date.now() < het;) { kq = await videoDangChay(page, sel, 2000); if (kq.ok) return kq; }
+      throw new Error(`${ten}: video ${sel} đứng hình ${JSON.stringify(kq)}`);
+    }
+
     // ---------- 16. Khoá lớp ----------
     await kichBan(16, 'Khoá lớp trước giờ mở (423, đếm ngược, tự mở); quản trị vào được ngoài giờ', async () => {
       choPhep.push(/\b423\b/);
@@ -845,7 +1063,7 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
         const r = await hs1.ctx.request.post(`/api/lop/${LOP}/vao`, { headers: CHONG_CSRF });
         const j = await r.json();
         chac(r.status() === 423 && j.lich?.moCua === 'chua-mo', `hs1 /vao: mong 423 chua-mo, nhận ${r.status()} ${JSON.stringify(j).slice(0, 200)}`);
-        const loi = `Lớp mở lúc ${hhmm(vn(new Date(moLuc).toISOString()))} ${hai(vn(b.ngay_gio).getUTCDate())}/${hai(vn(b.ngay_gio).getUTCMonth() + 1)} (15 phút trước giờ học).`;
+        const loi = `Lớp mở lúc ${hhmm(vn(new Date(moLuc).toISOString()))} ${hai(vn(new Date(moLuc).toISOString()).getUTCDate())}/${hai(vn(new Date(moLuc).toISOString()).getUTCMonth() + 1)} (15 phút trước giờ học).`;
         chac(j.title === loi && j.lich.loi === loi, `lời khoá "${j.title}", mong "${loi}"`);
         const rGv = await gv.ctx.request.post(`/api/lop/${LOP}/vao`, { headers: CHONG_CSRF });
         chac(rGv.status() === 423, 'gv1 /vao trước giờ mở: ' + rGv.status());
@@ -1438,6 +1656,29 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
         chac((await t.page.$eval('#khung-chinh video', (e) => getComputedStyle(e).transform)) === 'none', 'màn hình giáo viên bị lật');
       }
       log(`hs1, hs2: sân khấu man-hinh-gv ${(await videoSanKhau(h, '#khung-chinh')).rong}px, đúng track màn hình gv1; cam gv1 ở dải bên`);
+      await chup7m(p, 'gv-chia-se-man-hinh');
+      await chup7m(h, 'hs-xem-man-hinh-gv');
+      // (bản 7) Màn hình chia sẻ hiện TRỌN trong khung (không bị cắt đáy), khung nằm trên thanh nổi; nút ⛶ toàn màn hình.
+      for (const [t, khung] of [[h, '#khung-chinh'], [p, '#noi-san-khau']]) {
+        const r = await t.evaluate((sel) => {
+          const k = document.querySelector(sel), v = k.querySelector('video'), td = document.querySelector('#thanh-duoi');
+          const a = k.getBoundingClientRect(), b = v.getBoundingClientRect(), c = td.getBoundingClientRect();
+          return { kTren: a.top, kDay: a.bottom, kTrai: a.left, kPhai: a.right, vTren: b.top, vDay: b.bottom, vTrai: b.left, vPhai: b.right, tdTren: c.top, fit: getComputedStyle(v).objectFit };
+        }, khung);
+        chac(r.fit === 'contain', `${khung}: object-fit ${r.fit}`);
+        chac(r.vDay <= r.kDay + 1 && r.vTren >= r.kTren - 1 && r.vTrai >= r.kTrai - 1 && r.vPhai <= r.kPhai + 1, `${khung}: video tràn khung (bị cắt) ${JSON.stringify(r)}`);
+        if (khung === '#khung-chinh') chac(r.kDay <= r.tdTren + 1, `${khung}: thanh nổi che đáy sân khấu ${JSON.stringify(r)}`);
+      }
+      // Chrome không giao diện có thể từ chối toàn màn hình: ghi lại phần tử được xin toàn màn hình.
+      await h.evaluate(() => {
+        const goc = Element.prototype.requestFullscreen;
+        Element.prototype.requestFullscreen = function (...a) { window.__toanMan = this.id; return goc.apply(this, a).catch(() => {}); };
+      });
+      await h.click('#toan-man-hs');
+      await h.waitForFunction(() => window.__toanMan === 'khung-chinh', null, { timeout: 5000 });
+      await h.evaluate(() => (document.fullscreenElement ? document.exitFullscreen() : null));
+      chac(await p.isVisible('#toan-man-san-khau'), 'sân khấu giáo viên thiếu nút ⛶');
+      log('màn hình chia sẻ nằm trọn trong khung (hs + gv), ⛶ mở toàn màn hình');
       // Màn hình > bảng
       await p.click('#nut-bang');
       await p.waitForFunction(() => tt.bang?.hien);
@@ -1451,7 +1692,52 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
       await p.click('#nut-bang');
       for (const t of [hs1, hs2]) await t.page.waitForSelector('#khung-chinh[data-noi-dung="cam-gv"] video', { timeout: 15000 });
       chac(await h.isHidden('#o-cam-gv'), 'cam gv ở sân khấu mà ô cam bên vẫn hiện');
-      log('tắt bảng → cam-gv (ô cam bên ẩn)');
+      for (const t of [hs1, hs2]) await chacVideoChay(t.page, '#khung-chinh[data-noi-dung="cam-gv"] video', t.ten + ' cam gv sau bảng');
+      log('tắt bảng → cam-gv (ô cam bên ẩn), cam gv vẫn chạy');
+    });
+
+    // ---------- 26b. Dừng chia sẻ màn hình → cam giáo viên ở học sinh không đứng hình ----------
+    await kichBan('26b', 'Gv chia sẻ rồi dừng chia sẻ màn hình → cam gv ở sân khấu học sinh vẫn chạy (không đứng hình)', async () => {
+      await chuanBi('gv', 'hs1', 'hs2');
+      const p = gv.page;
+      if (!(await p.evaluate(() => typeof phongs !== 'undefined' && phongs.get('chinh')?.daNoi).catch(() => false))) {
+        await datBuoi([{ bat_dau_sau_giay: 150, thoi_luong: 60 }]);
+        await gvVao();
+        for (const t of [hs1, hs2]) await hsVao(t);
+      }
+      await p.waitForFunction(() => !!minh.cam, null, { timeout: 15000 });
+      const SK = '#khung-chinh[data-noi-dung="cam-gv"] video';
+      for (const t of [hs1, hs2]) { await t.page.waitForSelector(SK, { timeout: 15000 }); await chacVideoChay(t.page, SK, t.ten + ' cam gv lúc đầu'); }
+      for (let lan = 1; lan <= 2; lan++) {
+        await p.click('#nut-man');
+        for (const t of [hs1, hs2]) {
+          await t.page.waitForFunction(() => document.querySelector('#khung-chinh[data-noi-dung="man-hinh-gv"] video')?.videoWidth > 0, null, { timeout: 20000 });
+          await chacVideoChay(t.page, '#cam-gv', t.ten + ' ô cam gv lúc chia sẻ');
+        }
+        await ngu(1500);
+        if (lan === 1) {
+          // ⛶ toàn màn hình sân khấu rồi dừng chia sẻ → tự thoát, không đen. Chrome không giao diện từ chối toàn màn hình
+          // thật nên giả Fullscreen API (requestFullscreen / fullscreenElement / exitFullscreen) trên trang người dạy.
+          await p.evaluate(() => {
+            window.__toanMan = null;
+            Element.prototype.requestFullscreen = function () { window.__toanMan = this; return Promise.resolve(); };
+            Object.defineProperty(document, 'fullscreenElement', { configurable: true, get: () => window.__toanMan });
+            document.exitFullscreen = () => { window.__toanMan = null; return Promise.resolve(); };
+          });
+          await p.click('#toan-man-san-khau');
+          await p.waitForFunction(() => document.fullscreenElement?.id === 'noi-san-khau', null, { timeout: 5000 });
+          await p.click('#nut-man');
+          await p.waitForFunction(() => !document.fullscreenElement, null, { timeout: 5000 })
+            .catch(async () => { throw new Error('dừng chia sẻ mà sân khấu vẫn toàn màn hình: ' + await p.evaluate(() => document.fullscreenElement?.id)); });
+          log('dừng chia sẻ lúc sân khấu đang toàn màn hình → tự thoát toàn màn hình');
+        } else await p.click('#nut-man');
+        await p.waitForFunction(() => !minh.man.length, null, { timeout: 10000 });
+        for (const t of [hs1, hs2]) {
+          await t.page.waitForSelector(SK, { timeout: 15000 });
+          const kq = await chacVideoChay(t.page, SK, `${t.ten} cam gv sau lần dừng chia sẻ thứ ${lan}`);
+          log(`${t.ten} lần ${lan}: cam gv sau khi dừng chia sẻ chạy ${kq.dau.khung}→${kq.sau.khung} khung, ${kq.sau.rong}px`);
+        }
+      }
     });
 
     // ---------- 27. Trình chiếu màn hình học sinh ----------
@@ -1543,9 +1829,13 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
         await g2.page.waitForSelector('#lop:not([hidden])', { timeout: 30000 });
         await hsVao(hs1);
         await the(g2.page, HS.hs1.ten).locator('.huy-hieu .ok', { hasText: 'Màn hình' }).waitFor({ timeout: 15000 });
+        await moThem(g2.page);
         await g2.page.check('#khoa-mic');
+        await dongThem(g2.page);
         await hs1.page.waitForFunction(() => { const n = document.querySelector('#nut-mic'); return n.disabled && n.textContent.includes('khoá'); }, null, { timeout: 10000 });
+        await moThem(g2.page);
         await g2.page.uncheck('#khoa-mic');
+        await dongThem(g2.page);
         await hs1.page.waitForFunction(() => !document.querySelector('#nut-mic').disabled, null, { timeout: 10000 });
         log('gv2 vào lớp bằng giao diện giáo viên, khoá / mở mic → hs1 làm theo');
         await ketThucLopV3([hs1], g2);

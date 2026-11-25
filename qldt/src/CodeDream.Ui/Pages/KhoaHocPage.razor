@@ -2,7 +2,7 @@
 @inject IJSRuntime JS
 
 <div>
-    <PageHeader Title="Khoá học & khung chương trình" Subtitle="Chương trình đào tạo, học phí và lộ trình từng buổi. Bấm vào một khoá để xem lộ trình.">
+    <PageHeader Title="Khoá học & khung chương trình" Subtitle="@(XemGia ? "Chương trình đào tạo, học phí và lộ trình từng buổi. Bấm vào một khoá để xem lộ trình." : "Chương trình đào tạo và lộ trình từng buổi. Bấm vào một khoá để xem lộ trình.")">
         <Actions>
             @if (Auth.CoQuyen(Modules.LopLich, Actions.Create))
             {
@@ -73,7 +73,10 @@
                         <a class="kh-ten" href="khoa-hoc/@kh.Id">@kh.Ten</a>
                         @if (!string.IsNullOrEmpty(kh.CapDo)) { <div class="kh-cap">@kh.CapDo</div> }
                         <p class="kh-mo-ta">@Format.Gach(kh.MoTa)</p>
-                        <div class="kh-gia"><span><Icon Name="taichinh" /> Học phí</span><b>@Format.Tien(kh.HocPhi)</b></div>
+                        @if (XemGia)
+                        {
+                            <div class="kh-gia"><span><Icon Name="taichinh" /> Học phí</span><b>@Format.Tien(kh.HocPhi)</b></div>
+                        }
                         <div class="kh-so">
                             <div class="tim"><span># Số buổi</span><b>@kh.SoBuoi buổi</b></div>
                             <div class="xanh"><span><Icon Name="dong_ho" /> Tổng giờ</span><b>@(gio is { } g ? $"{g:0.#} giờ" : "—")</b></div>
@@ -103,7 +106,10 @@
                     <SortTh Label="Cấp độ" Cot="cap_do" Sort="_sort" OnChange="s => _sort = s" />
                     <SortTh Label="Số buổi" Cot="so_buoi" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
                     <SortTh Label="Tổng giờ" Cot="tong_gio" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
-                    <SortTh Label="Học phí" Cot="hoc_phi" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    @if (XemGia)
+                    {
+                        <SortTh Label="Học phí" Cot="hoc_phi" Sort="_sort" OnChange="s => _sort = s" Class="text-end" />
+                    }
                     <SortTh Label="Khung CT" Cot="khung" Sort="_sort" OnChange="s => _sort = s" />
                     <SortTh Label="Trạng thái" Cot="trang_thai" Sort="_sort" OnChange="s => _sort = s" />
                 </tr>
@@ -117,7 +123,10 @@
                         <Td>@Format.Gach(kh.CapDo)</Td>
                         <Td Class="text-end">@kh.SoBuoi</Td>
                         <Td Class="text-end">@(KhungCt.TongGio(kh) is { } g ? g.ToString("0.#") : "—")</Td>
-                        <Td Class="text-end text-nowrap">@Format.Tien(kh.HocPhi)</Td>
+                        @if (XemGia)
+                        {
+                            <Td Class="text-end text-nowrap">@Format.Tien(kh.HocPhi)</Td>
+                        }
                         <Td>@(KhungCt.CoKhung(kh) ? "Đã có" : "Chưa thiết kế")</Td>
                         <Td><Badge Tt="@(kh.KichHoat == true ? "active" : "locked")" /></Td>
                     </Tr>
@@ -135,6 +144,9 @@
 </div>
 
 @code {
+    /// <summary>Giá khoá học chỉ Admin xem (API cũng không trả học phí cho người khác).</summary>
+    private bool XemGia => Auth.CoVaiTro(Roles.Admin);
+
     private const string KhoaKieu = "cd_khoa_hoc_kieu";
 
     private List<KhoaHoc> _ds = [];

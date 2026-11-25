@@ -13,8 +13,18 @@ const taoTheTag = (tag, thuocTinh = {}, ...con) => {
   return e;
 };
 
+// Trình duyệt TẠM DỪNG một <video> khi nó bị gỡ khỏi trang (chuẩn HTML: "removed from a document → pause"), và gắn lại vào
+// trang KHÔNG tự phát lại (autoplay chỉ chạy lúc tải). Phần tử video của một track được dùng lại (videoCua) nên khi sân khấu
+// đổi màn hình → cam (hoặc thẻ đổi ảnh → cam), video cũ quay lại trang ở trạng thái dừng: đứng hình ở khung cuối.
+// Gọi sau mỗi lần thay nội dung có thể chứa video dùng lại.
+function phatLaiVideo(goc) {
+  if (!goc) return;
+  const ds = goc.tagName === 'VIDEO' ? [goc] : goc.querySelectorAll('video');
+  for (const v of ds) if (v.paused && v.srcObject && v.isConnected) v.play().catch(() => {});
+}
+
 // replaceChildren nhưng bỏ qua null / false (replaceChildren(null) sẽ in chữ "null").
-const thayCon = (e, ...con) => e.replaceChildren(...con.flat().filter((c) => c != null && c !== false));
+const thayCon = (e, ...con) => { e.replaceChildren(...con.flat().filter((c) => c != null && c !== false)); phatLaiVideo(e); };
 
 const veDangNhap = () => {
   location.href = '/dang-nhap.html?tiep=' + encodeURIComponent(location.pathname + location.search);
@@ -120,8 +130,9 @@ function ngayGioVn(iso) {
 // Thay con của `el` chỉ khi khác (giữ nguyên <video> đang phát, không nháy).
 function datCon(el, ...con) {
   const moi = con.flat().filter((c) => c != null && c !== false);
-  if (moi.length === el.childNodes.length && moi.every((c, i) => el.childNodes[i] === c)) return;
+  if (moi.length === el.childNodes.length && moi.every((c, i) => el.childNodes[i] === c)) { phatLaiVideo(el); return; }
   el.replaceChildren(...moi);
+  phatLaiVideo(el);
 }
 
 // (v3) Khối khoá lớp theo lịch (#khoa-lop: #buoi-nhan, #khoa-chu, #dem-mo). Trả true khi lớp đang khoá.
@@ -187,6 +198,109 @@ function goTrack(track) {
   videoCuaTrack.delete(track);
 }
 
+// ---------- Toàn màn hình (Fullscreen API) ----------
+function batTatToanMan(el) {
+  const dang = document.fullscreenElement || document.webkitFullscreenElement;
+  if (dang) { (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {}); return; }
+  const mo = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!mo) { thongBao('Trình duyệt này không hỗ trợ toàn màn hình', 'loi'); return; }
+  try { mo.call(el)?.catch?.((err) => thongBao('Không mở được toàn màn hình: ' + err.message, 'loi')); }
+  catch (err) { thongBao('Không mở được toàn màn hình: ' + err.message, 'loi'); }
+}
+
+// ---------- Ảnh kiểm tra: phóng to, sao chép, tải về ----------
+// Lúc chụp đọc từ tên ảnh "{danhTinh}-{loai}-{yyyyMMdd-HHmmss-fff}.jpg" (giờ UTC). Không đọc được → null.
+function lucTuTenAnh(ten) {
+  const m = /-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})(?:-(\d{3}))?\.jpg$/i.exec(String(ten || ''));
+  if (!m) return null;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6], +(m[7] || 0)));
+  return Number.isFinite(d.getTime()) ? d : null;
+}
+// Tên file dễ đọc khi tải: <học sinh>-<cam|man-hinh>-<yyyyMMdd-HHmm>.jpg (giờ Việt Nam, bỏ dấu).
+function tenFileAnh(hoTen, loai, luc) {
+  const ten = String(hoTen || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+    .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'hoc-sinh';
+  const t = Date.parse(luc instanceof Date ? luc.toISOString() : luc || '');
+  const d = new Date((Number.isFinite(t) ? t : Date.now()) + 7 * 3600_000);
+  const hai = (n) => String(n).padStart(2, '0');
+  const moc = `${d.getUTCFullYear()}${hai(d.getUTCMonth() + 1)}${hai(d.getUTCDate())}-${hai(d.getUTCHours())}${hai(d.getUTCMinutes())}`;
+  return `${ten}-${loai === 'cam' ? 'cam' : 'man-hinh'}-${moc}.jpg`;
+}
+async function taiBlob(url) {
+  const r = await fetch(url, { credentials: 'same-origin' });
+  if (!r.ok) throw new Error(r.status === 404 ? 'Ảnh không còn trên máy chủ' : `Lỗi ${r.status}`);
+  return r.blob();
+}
+// JPEG → PNG (bộ nhớ tạm của trình duyệt chỉ nhận chắc chắn image/png).
+async function anhPng(url) {
+  const bmp = await createImageBitmap(await taiBlob(url));
+  const c = document.createElement('canvas');
+  c.width = bmp.width; c.height = bmp.height;
+  c.getContext('2d').drawImage(bmp, 0, 0);
+  bmp.close?.();
+  return new Promise((ok, loi) => c.toBlob((b) => (b ? ok(b) : loi(new Error('Không tạo được ảnh PNG'))), 'image/png'));
+}
+const coTheChepAnh = () => !!(window.isSecureContext && navigator.clipboard?.write && typeof ClipboardItem !== 'undefined');
+// Chép ảnh vào bộ nhớ tạm để dán vào Zalo / Messenger gửi phụ huynh. Trả true khi chép được.
+async function saoChepAnh(url) {
+  if (!coTheChepAnh()) {
+    thongBao('Trình duyệt này không cho chép ảnh (cần HTTPS và trình duyệt mới). Hãy bấm "Tải ảnh" rồi gửi file.', 'loi');
+    return false;
+  }
+  try {
+    // Truyền Promise ngay trong lúc bấm (Safari đòi ClipboardItem tạo đồng bộ trong thao tác người dùng).
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': anhPng(url) })]);
+    thongBao('Đã sao chép ảnh. Dán (Ctrl+V / ⌘V) vào tin nhắn để gửi phụ huynh.');
+    return true;
+  } catch (err) {
+    thongBao('Không sao chép được ảnh: ' + (err?.message || err) + '. Hãy dùng "Tải ảnh".', 'loi');
+    return false;
+  }
+}
+async function taiAnh(url, tenFile) {
+  try {
+    const blob = await taiBlob(url);
+    const lk = URL.createObjectURL(blob);
+    const a = taoTheTag('a', { href: lk, download: tenFile || 'anh.jpg', hidden: true });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(lk), 30_000);
+    return true;
+  } catch (err) { thongBao('Không tải được ảnh: ' + err.message, 'loi'); return false; }
+}
+
+// Khung phóng to ảnh (#xem-anh): Sao chép ảnh, Tải ảnh, các nút thêm của trang (⭐ Lưu vào thư mục lớp, Xoá…), Đóng.
+// Đóng bằng nút Đóng, Esc, hoặc bấm ra ngoài ảnh.
+let khungXemAnh = null;
+function dongXemAnh() { khungXemAnh?.remove(); khungXemAnh = null; }
+function moXemAnh({ url, tieuDe = '', tenTai = 'anh.jpg', nut = [], phu = null }) {
+  dongXemAnh();
+  const hop = taoTheTag('div', { class: 'phu-kin xem-anh', id: 'xem-anh', role: 'dialog', 'aria-modal': 'true', 'aria-label': tieuDe || 'Ảnh' });
+  hop.addEventListener('click', (e) => { if (e.target === hop || e.target.classList.contains('noi-xem')) dongXemAnh(); });
+  const nutChep = taoTheTag('button', { type: 'button', id: 'sao-chep-anh', title: coTheChepAnh() ? 'Chép ảnh để dán vào tin nhắn' : 'Trình duyệt này không cho chép ảnh' }, '📋 Sao chép ảnh');
+  nutChep.onclick = async () => { nutChep.disabled = true; await saoChepAnh(url); nutChep.disabled = false; };
+  const nutTai = taoTheTag('button', { type: 'button', id: 'tai-anh', title: tenTai }, '⬇ Tải ảnh');
+  nutTai.onclick = async () => { nutTai.disabled = true; await taiAnh(url, tenTai); nutTai.disabled = false; };
+  const nutDong = taoTheTag('button', { type: 'button', id: 'dong-xem-anh', onclick: dongXemAnh }, 'Đóng');
+  hop.append(taoTheTag('div', { class: 'hop-xem' },
+    taoTheTag('header', { class: 'thanh' },
+      taoTheTag('div', { class: 'tieu-de-anh' }, taoTheTag('b', {}, tieuDe), phu ? taoTheTag('div', { class: 'phu nho' }, phu) : null),
+      taoTheTag('span', { class: 'gian' }),
+      taoTheTag('div', { class: 'hang-nut nho nut-anh' }, nutChep, nutTai, ...nut, nutDong)),
+    taoTheTag('div', { class: 'noi-xem' }, taoTheTag('img', { src: url, alt: tieuDe || 'Ảnh' }))));
+  document.body.append(hop);
+  khungXemAnh = hop;
+  nutDong.focus();
+  return hop;
+}
+// Esc đóng khung ảnh trước (không để trang đóng thêm hộp khác phía dưới).
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !khungXemAnh) return;
+  dongXemAnh();
+  e.stopImmediatePropagation();
+}, true);
+
 // Vẽ một tin nhắn chat. banDanhTinh: danh tính của mình (đánh dấu tin của mình).
 function veTinNhan(tin, banDanhTinh, traLoi) {
   const cuaMinh = tin.tu?.danhTinh === banDanhTinh;
@@ -226,3 +340,81 @@ function localStorageAnToan(k, v) {
   try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; }
   return null;
 }
+
+// ---------- Thanh điều khiển nổi ở đáy (kiểu Google Meet, #thanh-duoi) ----------
+// Trái: giờ + tên lớp; giữa: nút tròn (chữ của nút ẩn đi, làm gợi ý title + aria-label); phải: mở bảng bên.
+// Thiếu chỗ thì lần lượt: ẩn khối trái, ẩn khối phải, rồi dồn các nút có data-tran (số nhỏ dồn trước) vào menu "Thêm".
+function caiThanhDuoi(thanh) {
+  const giua = $('.td-giua', thanh), trai = $('.td-trai', thanh), phai = $('.td-phai', thanh);
+  const menu = $('#menu-them', thanh), nutThem = $('#nut-them', thanh);
+
+  // Gợi ý = chữ của nút, bỏ biểu tượng cảm xúc ở đầu. Tự cập nhật khi trang đổi chữ nút.
+  const ganGoiY = () => {
+    for (const n of thanh.querySelectorAll('button')) {
+      const t = n.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+      if (n.title !== t) n.title = t;
+      if (n.getAttribute('aria-label') !== t) n.setAttribute('aria-label', t);
+    }
+  };
+  ganGoiY();
+  new MutationObserver(ganGoiY).observe(thanh, { subtree: true, childList: true, characterData: true });
+
+  const dongHo = $('#dong-ho', thanh);
+  if (dongHo) {
+    const veGio = () => { dongHo.textContent = gioVn(new Date(bayGio()).toISOString()); };
+    veGio();
+    setInterval(veGio, 5000);
+  }
+
+  // Menu "Thêm": mở lên trên; Escape hoặc bấm ra ngoài thì đóng; bấm một nút trong menu cũng đóng.
+  function datMenu(mo) {
+    if (!menu) return;
+    menu.hidden = !mo;
+    nutThem.setAttribute('aria-expanded', String(mo));
+    nutThem.classList.toggle('dang', mo);
+    menu.style.marginLeft = '0px';
+    if (!mo) return;
+    const r = menu.getBoundingClientRect(), rong = document.documentElement.clientWidth;
+    const lech = r.left < 8 ? 8 - r.left : r.right > rong - 8 ? rong - 8 - r.right : 0;
+    menu.style.marginLeft = lech + 'px';
+  }
+  if (menu) {
+    nutThem.addEventListener('click', () => datMenu(menu.hidden));
+    menu.addEventListener('click', (e) => { if (e.target.closest('button')) datMenu(false); });
+    document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !nutThem.parentElement.contains(e.target)) datMenu(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || menu.hidden) return;
+      datMenu(false);
+      nutThem.focus();
+    });
+  }
+
+  // Chỗ cũ của từng nút có thể dồn vào menu (một comment rỗng đứng trước nút).
+  const coTheDon = [...thanh.querySelectorAll('[data-tran]')].sort((a, b) => a.dataset.tran - b.dataset.tran);
+  const moc = new Map(coTheDon.map((n) => { const m = document.createComment(''); n.before(m); return [n, m]; }));
+  const dauMenu = menu ? menu.firstElementChild : null;
+
+  function sapCho() {
+    for (const n of coTheDon) moc.get(n).after(n);
+    thanh.classList.remove('gon-trai', 'gon-phai');
+    if (!thanh.clientWidth) return;   // trang lớp chưa hiện
+    const cs = getComputedStyle(thanh);
+    const rong = thanh.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const khe = 12, traiItNhat = 150;
+    const can = (coTrai, coPhai) => giua.offsetWidth + 2 * Math.max(coTrai ? traiItNhat : 0, coPhai ? phai?.offsetWidth || 0 : 0) + 2 * khe;
+    if (can(true, true) <= rong) return;
+    thanh.classList.add('gon-trai');
+    if (can(false, true) <= rong) return;
+    thanh.classList.add('gon-phai');
+    if (!menu) return;
+    for (const n of coTheDon) {
+      if (giua.offsetWidth <= rong) break;
+      dauMenu ? dauMenu.before(n) : menu.append(n);
+    }
+  }
+  sapCho();
+  const ro = new ResizeObserver(() => sapCho());
+  ro.observe(thanh);
+  ro.observe(giua);
+}
+if ($('#thanh-duoi')) caiThanhDuoi($('#thanh-duoi'));

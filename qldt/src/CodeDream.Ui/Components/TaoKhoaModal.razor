@@ -17,9 +17,12 @@
             <div class="col-12 col-sm-6">
                 <NumberInput TValue="int" Label="Số buổi" @bind-Value="_f.SoBuoi" />
             </div>
-            <div class="col-12 col-sm-6">
-                <NumberInput TValue="decimal" Label="Học phí (₫)" @bind-Value="_f.HocPhi" />
-            </div>
+            @if (Auth.CoVaiTro(Roles.Admin))
+            {
+                <div class="col-12 col-sm-6">
+                    <NumberInput TValue="decimal" Label="Học phí (₫)" @bind-Value="_f.HocPhi" />
+                </div>
+            }
             <div class="col-12">
                 <MauInput @bind-Value="_f.Mau" />
             </div>

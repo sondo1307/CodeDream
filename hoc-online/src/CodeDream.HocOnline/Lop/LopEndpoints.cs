@@ -471,6 +471,7 @@ public static partial class LopEndpoints
         MapDiemDanh(g);
         MapBang(g);
         MapTrinhChieu(g);
+        MapThuMuc(g);
     }
 
     /// <summary>Dùng một chỗ ảnh đang chờ của lệnh kiem-tra; không có → 409.</summary>

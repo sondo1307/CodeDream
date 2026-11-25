@@ -34,6 +34,17 @@
                 <LichNho Inline="true" TuanDangChon="DauTuanCua(_ngay)" NgayChon="_ngay" OnChon="ChonNgay" OnChonThang="ChonNgay" />
             </div>
 
+            @{ var soThieuGv = _buois.Count(ThieuGv); }
+            @if (soThieuGv > 0 || _chiThieuGv)
+            {
+                <button type="button" class="lich-canh-bao-gv mb-3 @(_chiThieuGv ? "dang-loc" : "")" @onclick="() => _chiThieuGv = !_chiThieuGv"
+                        title="@(_chiThieuGv ? "Hiện lại tất cả buổi" : "Chỉ hiện các buổi chưa có giáo viên")">
+                    <span class="cham"></span>
+                    <span><b>@soThieuGv buổi</b> chưa có giáo viên</span>
+                    <span class="ms-auto small">@(_chiThieuGv ? "Hiện tất cả" : "Xem")</span>
+                </button>
+            }
+
             @if (XemTatCa)
             {
                 <div class="d-flex flex-column gap-2 mb-3">
@@ -119,7 +130,16 @@
                                     <Td Class="text-nowrap">@Format.NgayGio(VnTime(b.NgayGio))</Td>
                                     <Td Class="fw-medium">@Format.Gach(b.LopHoc?.Ten)</Td>
                                     <Td><KhoaTen Khoa="b.LopHoc?.KhoaHoc" /></Td>
-                                    <Td>@Format.Gach(TenGv(b))</Td>
+                                    <Td>
+                                        @if (ThieuGv(b))
+                                        {
+                                            <span class="badge bg-orange-lt thieu-gv-nhan">⚠ Chưa có GV</span>
+                                        }
+                                        else
+                                        {
+                                            @Format.Gach(TenGv(b))
+                                        }
+                                    </Td>
                                     <Td>@Format.Gach(b.Phong)</Td>
                                     <Td><Badge Tt="@b.TrangThai" /></Td>
                                 </Tr>
@@ -154,13 +174,14 @@
                                 </button>
                                 @foreach (var b in ds.Take(ToiDaMoiO))
                                 {
-                                    <button type="button" class="lich-thang-buoi @(b.TrangThai == "huy" ? "da-huy" : "")" @key="b.Id"
+                                    <button type="button" class="lich-thang-buoi @(b.TrangThai == "huy" ? "da-huy" : "") @(ThieuGv(b) ? "thieu-gv" : "")" @key="b.Id"
+                                            title="@(ThieuGv(b) ? "Buổi chưa có giáo viên — bấm để vào lớp phân công" : null)"
                                             @onclick="@(() => Nav.NavigateTo($"/lop-hoc/{b.LopHocId}"))"
                                             @onmouseenter="e => _hover = new Hover(b, e.ClientX, e.ClientY)"
                                             @onmousemove="e => _hover = new Hover(b, e.ClientX, e.ClientY)"
                                             @onmouseleave="() => _hover = null">
                                         <span class="vach" style="@($"background:{MauBuoi(b)}")"></span>
-                                        <span class="ten">@(string.IsNullOrEmpty(b.LopHoc?.Ten) ? "Lớp" : b.LopHoc.Ten)</span>
+                                        <span class="ten">@(ThieuGv(b) ? "⚠ " : "")@(string.IsNullOrEmpty(b.LopHoc?.Ten) ? "Lớp" : b.LopHoc.Ten)</span>
                                         <span class="gio">@Format.Gio(VnTime(b.NgayGio))</span>
                                     </button>
                                 }
@@ -224,13 +245,18 @@
                                                 @onmouseenter="e => _hover = new Hover(b, e.ClientX, e.ClientY)"
                                                 @onmousemove="e => _hover = new Hover(b, e.ClientX, e.ClientY)"
                                                 @onmouseleave="() => _hover = null"
-                                                class="lich-buoi"
+                                                class="lich-buoi @(ThieuGv(b) ? "thieu-gv" : "")"
+                                                title="@(ThieuGv(b) ? "Buổi chưa có giáo viên — bấm để vào lớp phân công" : null)"
                                                 style="@StyleBuoi(v)">
                                             <div class="lich-buoi-ten">@(string.IsNullOrEmpty(b.LopHoc?.Ten) ? "Lớp" : b.LopHoc.Ten)</div>
                                             <div class="lich-buoi-gio">
                                                 @Format.Gio(VnTime(b.NgayGio))–@Format.Gio(VnTime(b.NgayGio).AddMinutes(ThoiLuong(b)))@(string.IsNullOrEmpty(b.Phong) ? "" : $" · {b.Phong}")
                                             </div>
-                                            @if (v.HeightPx > 70 && !string.IsNullOrEmpty(TenGv(b)))
+                                            @if (ThieuGv(b))
+                                            {
+                                                <div class="lich-buoi-thieu">⚠ Chưa có GV</div>
+                                            }
+                                            else if (v.HeightPx > 70 && !string.IsNullOrEmpty(TenGv(b)))
                                             {
                                                 <div class="lich-buoi-gv">@TenGv(b)</div>
                                             }
@@ -481,7 +507,13 @@
         })
         .OrderBy(k => SapXep.Chu(k.Ten)).ToList();
 
-    private List<BuoiHoc> BuoiHien => LocCot.Ap(_buois, Cots, _loc).Where(b => !_anKhoa.Contains(KhoaId(b))).ToList();
+    private List<BuoiHoc> BuoiHien => LocCot.Ap(_buois, Cots, _loc).Where(b => !_anKhoa.Contains(KhoaId(b)) && (!_chiThieuGv || ThieuGv(b))).ToList();
+
+    /// <summary>Đang chỉ xem các buổi chưa có giáo viên (bấm ô cảnh báo ở cột trái).</summary>
+    private bool _chiThieuGv;
+
+    /// <summary>Buổi chưa huỷ mà không có ai dạy: không có người dạy của buổi, không GV dạy thay, lớp cũng chưa gán GV.</summary>
+    private static bool ThieuGv(BuoiHoc b) => b.TrangThai != "huy" && string.IsNullOrEmpty(TenGv(b));
 
     private static readonly CotLoc<BuoiHoc>[] Cots =
     [

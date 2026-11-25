@@ -5,6 +5,10 @@
 // Học sinh không tự gửi dữ liệu / sửa thuộc tính: tab, giơ tay, ảnh, chat đều đi qua REST của máy chủ.
 
 const S = LK.Track.Source;
+// Màn hình phát hai lớp: lớp cao (1,5 Mbps, 10 khung/giây) khi thầy cô xem riêng / trình chiếu, lớp thấp 640×360 3 khung/giây
+// cho "Hiện màn hình cả lớp" (người dạy nhận lớp thấp của mọi bạn). Không ai xem → dynacast dừng cả hai.
+const TUY_CHON_MAN = { source: S.ScreenShare, simulcast: true, screenShareEncoding: { maxBitrate: 1_500_000, maxFramerate: 10 },
+  screenShareSimulcastLayers: [LK.ScreenSharePresets.h360fps3] };
 const lopId = new URLSearchParams(location.search).get('lop') || '';
 const chuanId = (s) => String(s || '').replace(/[{}-]/g, '').toLowerCase();
 const apiLop = (duoi = '') => `/api/lop/${encodeURIComponent(lopId)}${duoi}`;
@@ -201,7 +205,7 @@ async function ketNoi(micCu) {
   quenChatLuongCu(camTrack);
   quenChatLuongCu(manTrack);
   if (conSong(camTrack)) await lp.publishTrack(camTrack, { source: S.Camera, simulcast: true, videoSimulcastLayers: [LK.VideoPresets.h180] });
-  if (conSong(manTrack)) await lp.publishTrack(manTrack, { source: S.ScreenShare, simulcast: false, screenShareEncoding: { maxBitrate: 1_500_000, maxFramerate: 10 } });
+  if (conSong(manTrack)) await lp.publishTrack(manTrack, TUY_CHON_MAN);
   if (micCu && conSong(micCu) && !tt.khoaMic) await lp.publishTrack(micCu, { source: S.Microphone });
   else micCu?.stop();
   capNhatQuyenXem();
@@ -469,7 +473,7 @@ function veKhung() {
         t ? videoCua(t) : taoTheTag('div', { class: 'chua-chup' }, 'Chưa bật camera'),
         taoTheTag('span', {}, (laGiaoVien(p) ? 'GV · ' : '') + (p.name || '')));
     });
-    khung.replaceChildren(...(o.length ? o : [cho('Chưa có bạn nào khác trong nhóm')]));
+    thayCon(khung, o.length ? o : [cho('Chưa có bạn nào khác trong nhóm')]);
   } else {
     const sk = chonSanKhau(gvs);
     noiDung = sk.noiDung;
@@ -480,6 +484,7 @@ function veKhung() {
   }
   khung.dataset.noiDung = noiDung;
   $('#o-cam-gv').hidden = oNhom() || noiDung === 'cam-gv';
+  $('#toan-man-hs').hidden = !['man-hinh-gv', 'trinh-chieu', 'cam-gv'].includes(noiDung) || !khung.querySelector('video');
   const v = $('#cam-gv');
   if (camGv && !oNhom()) { if (!camGv.attachedElements.includes(v)) camGv.attach(v); }
   else if (v.srcObject) v.srcObject = null;
@@ -492,16 +497,20 @@ function veKhung() {
   $('#dang-duoc-chieu').hidden = !dangDuocChieu();
 }
 
+$('#toan-man-hs').onclick = () => batTatToanMan($('#khung-chinh'));
+$('#khung-chinh').addEventListener('dblclick', (e) => { if (e.target.tagName === 'VIDEO') batTatToanMan($('#khung-chinh')); });
+
 function capNhatThanh() {
   if (giaiDoan !== 'lop' && giaiDoan !== 'cho') return;
   const lp = room?.localParticipant;
   const micBat = !!lp?.isMicrophoneEnabled;
   const nut = $('#nut-mic');
-  nut.textContent = tt.khoaMic ? '🔒 Mic bị khoá' : micBat ? '🎤 Tắt mic' : '🎤 Bật mic';
+  nut.textContent = tt.khoaMic ? 'Mic bị khoá' : micBat ? 'Tắt mic' : 'Bật mic';
+  nut.classList.toggle('khoa', !!tt.khoaMic);
   nut.disabled = !!tt.khoaMic || !lp;
   nut.classList.toggle('bat', micBat);
   $('#nut-tay').classList.toggle('bat', tayDangGio);
-  $('#nut-tay').textContent = tayDangGio ? '✋ Hạ tay' : '✋ Giơ tay';
+  $('#nut-tay').textContent = tayDangGio ? 'Hạ tay' : 'Giơ tay';
   $('#tt-cam').classList.toggle('ok', conSong(camTrack));
   $('#tt-man').classList.toggle('ok', conSong(manTrack));
   $('#tt-ghi').hidden = !tt.ghiHinh;
@@ -566,6 +575,12 @@ $('#nut-tay').onclick = async () => {
   try { await api(apiLop('/trang-thai'), { method: 'POST', body: { tay: moi } }); }
   catch (err) { tayDangGio = !moi; capNhatThanh(); thongBao(err.message, 'loi'); }
 };
+// Nút Chat ở góc phải thanh dưới: thu / mở khung chat (cam giáo viên và cam của mình vẫn ở cột phải).
+$('#nut-ben-chat').onclick = () => {
+  const an = $('#lop').classList.toggle('an-chat');
+  $('#nut-ben-chat').classList.toggle('dang', !an);
+  $('#nut-ben-chat').setAttribute('aria-pressed', String(!an));
+};
 $('#nut-roi').onclick = () => {
   giaiDoan = 'ket-thuc';
   const r = room; room = null;
@@ -626,7 +641,7 @@ $('#nut-bat-lai').onclick = async () => {
     }
     if (!conSong(manTrack)) {
       await batManHinh();
-      if (lp) await lp.publishTrack(manTrack, { source: S.ScreenShare, simulcast: false, screenShareEncoding: { maxBitrate: 1_500_000, maxFramerate: 10 } });
+      if (lp) await lp.publishTrack(manTrack, TUY_CHON_MAN);
     }
     $('#chan').hidden = true;
     capNhatQuyenXem();

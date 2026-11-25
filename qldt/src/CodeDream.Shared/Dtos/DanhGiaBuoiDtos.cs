@@ -3,6 +3,8 @@ namespace CodeDream.Shared.Dtos;
 /// <summary>Các ô đánh giá của một học viên trong một buổi (6 mục theo mẫu của trung tâm).</summary>
 public class DanhGiaBuoiNoiDung
 {
+    /// <summary>Giờ vào học "HH:mm" (giờ Việt Nam); null = chưa ghi.</summary>
+    public string? GioVao { get; set; }
     public string? BtvnBuoiTruoc { get; set; }
     public string? DanhGiaBuoiHoc { get; set; }
     public string? NoiDungBuoiHoc { get; set; }

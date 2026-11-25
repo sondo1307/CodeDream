@@ -54,6 +54,8 @@ DOCKERFILE_CHAM = os.path.join(HOC, 'trien-khai', 'docker')
 ONLINE = os.path.join(GOC, 'hoc-online')
 APP_ONLINE = os.path.join(ONLINE, 'src', 'CodeDream.HocOnline')
 COMPOSE_LIVEKIT = os.path.join(ONLINE, 'livekit', 'compose.yaml')
+# LiveKit trên VPS (LIVEKIT_VPS trong hoc-online/livekit/.env): máy này chỉ chạy đường hầm SSH + egress.
+COMPOSE_LIVEKIT_VPS = os.path.join(ONLINE, 'livekit', 'compose.vps.yaml')
 THU_MUC_GHI_HINH = os.path.join(ONLINE, 'livekit', 'ghi-hinh')
 ENV_LIVEKIT = os.path.join(ONLINE, 'livekit', '.env')
 VOLUME_PG = 'codedream-pg'
@@ -283,12 +285,18 @@ def image_cham():
         return 'codedream-cham:1'
 
 
+def livekit_o_vps():
+    """LiveKit chạy trên VPS (đặt LIVEKIT_VPS trong hoc-online/livekit/.env) thay vì tại máy này."""
+    return bool(doc_env(ENV_LIVEKIT).get('LIVEKIT_VPS')) if os.path.exists(ENV_LIVEKIT) else False
+
+
 def lenh_compose_livekit(docker):
-    """docker compose của LiveKit (redis + livekit + egress ghi hình) cho lớp học online."""
+    """docker compose của LiveKit cho lớp học online: tại chỗ (redis + livekit + egress) hoặc chế độ VPS (đường hầm SSH + egress)."""
+    tham_so = ['-p', 'hoc-online-vps', '-f', COMPOSE_LIVEKIT_VPS] if livekit_o_vps() else ['-f', COMPOSE_LIVEKIT]
     if docker and chay_lenh([docker, 'compose', 'version']).returncode == 0:
-        return [docker, 'compose', '-f', COMPOSE_LIVEKIT]
+        return [docker, 'compose'] + tham_so
     dc = shutil.which('docker-compose')
-    return [dc, '-f', COMPOSE_LIVEKIT] if dc else None
+    return [dc] + tham_so if dc else None
 
 
 def bat_livekit(docker):
@@ -310,17 +318,19 @@ def bat_livekit(docker):
     env.setdefault('LIVEKIT_NODE_IP', '127.0.0.1')
     # Khoá lấy từ hoc-online/livekit/.env (compose cũng tự đọc file này); ghi rõ để biến cũ trong shell không ghi đè.
     env['LIVEKIT_API_KEY'], env['LIVEKIT_API_SECRET'] = khoa, bi_mat
-    dang_chay = chay_lenh(compose + ['ps', '--status', 'running', '-q', 'livekit'], env=env).stdout.strip() and \
+    chinh = 'duong-ham' if livekit_o_vps() else 'livekit'
+    dang_chay = chay_lenh(compose + ['ps', '--status', 'running', '-q', chinh], env=env).stdout.strip() and \
         chay_lenh(compose + ['ps', '--status', 'running', '-q', 'egress'], env=env).stdout.strip()
     # Đang chạy vẫn gọi up -d: compose chỉ tạo lại container khi cấu hình đổi (vd. lần đầu chuyển từ khoá thử sang khoá riêng).
     print('    ' + ('Kiểm tra cấu hình LiveKit + ghi hình đang chạy' if dang_chay
                     else 'Bật LiveKit + ghi hình bằng docker compose (lần đầu tải image khoảng 1 GB)') + ' ...')
-    if subprocess.run(compose + ['up', '-d'], env=env).returncode != 0:
+    if subprocess.run(compose + ['up', '-d'] + (['--build'] if livekit_o_vps() else []), env=env).returncode != 0:
         canh_bao('Không bật được LiveKit (xem lỗi phía trên; cổng 7880, 7881, 7882/udp có bị chương trình khác giữ không?).')
         return False
     for _ in range(30):
         if cong_mo(7880):
-            ok(f'LiveKit đã chạy (ws://localhost:7880, LIVEKIT_NODE_IP={env["LIVEKIT_NODE_IP"]}).')
+            ok('LiveKit trên VPS đã nối qua đường hầm SSH (ws://localhost:7880).' if livekit_o_vps() else
+               f'LiveKit đã chạy (ws://localhost:7880, LIVEKIT_NODE_IP={env["LIVEKIT_NODE_IP"]}).')
             return True
         time.sleep(1)
     canh_bao('LiveKit chưa mở cổng 7880 sau 30 giây: xem docker compose -f hoc-online/livekit/compose.yaml logs livekit')
@@ -1148,8 +1158,8 @@ def kiem_tra(th):
         dang = chay_lenh(compose_lk + ['ps', '--status', 'running', '--services'],
                          env=dict(os.environ, LIVEKIT_NODE_IP=os.environ.get('LIVEKIT_NODE_IP', '127.0.0.1'))).stdout.split() \
             if compose_lk else []
-        if 'livekit' in dang and 'egress' in dang:
-            ok('LiveKit + ghi hình (compose hoc-online) đang chạy')
+        if ('duong-ham' if livekit_o_vps() else 'livekit') in dang and 'egress' in dang:
+            ok('Đường hầm tới LiveKit trên VPS + ghi hình đang chạy' if livekit_o_vps() else 'LiveKit + ghi hình (compose hoc-online) đang chạy')
         else:
             canh_bao('LiveKit + ghi hình chưa chạy (lệnh chay / online sẽ bật)')
     for c, nhan in ((th.api, 'API QLĐT'), (th.web, 'web QLĐT'), (th.hoc, 'web học code'), (th.online, 'lớp học online'),

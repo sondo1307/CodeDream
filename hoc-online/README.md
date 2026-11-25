@@ -14,7 +14,11 @@ Thiết kế chi tiết (API, quyền, tên phòng): [docs/thiet-ke.md](docs/thi
 - Ai vào lớp nào: học sinh – lớp đang học; giáo viên / trợ giảng / quản lý – lớp mình phụ trách; admin – mọi lớp online.
 - **Học sinh** phải bật camera và chia sẻ **toàn màn hình** mới vào được lớp. Tắt cam hoặc dừng chia sẻ giữa giờ thì bị
   chặn màn hình học cho tới khi bật lại; giáo viên thấy ngay trong nhật ký.
-- **Giáo viên kiểm tra đột xuất**: 📸 chụp màn hình + cam (lưu ở `du-lieu/anh/`), 🖥 / 📷 xem trực tiếp một học sinh.
+- **Giáo viên kiểm tra đột xuất**: 📸 chụp màn hình + cam (lưu ở `du-lieu/anh/`), 🖥 / 📷 xem trực tiếp một học sinh ngay trong thẻ
+  của học sinh đó (bấm video để phóng to); "Hiện cam / màn hình cả lớp" (menu ⋮) cho mọi thẻ phát trực tiếp ở chất lượng thấp.
+  Ảnh phóng to có nút Sao chép ảnh (dán gửi phụ huynh), Tải ảnh, ⭐ Lưu vào thư mục lớp.
+- **Thư mục lớp** (`thu-muc.html?lop=…`, menu ⋮ và trang "Lớp của tôi"): theo từng buổi, video ghi hình + ảnh thầy cô đã lưu.
+  Tên file ghi hình theo giờ VN cố định, nên máy chủ đặt ở múi giờ nào (kể cả container UTC) cũng xếp video đúng buổi / ngày.
   Không ai xem thì máy học sinh ngừng gửi video, lớp đông vẫn nhẹ mạng.
 - **Mic**: tắt mic từng em / cả lớp, khoá mic, mời phát biểu; học sinh giơ tay; mời ra khỏi lớp / cho vào lại.
 - **Chat**: giáo viên chọn chế độ – *Cả lớp* (học sinh gửi cho cả lớp), *Chỉ gửi giáo viên* (tin của học sinh chỉ thầy cô
@@ -130,6 +134,29 @@ Video (WebRTC) **không đi qua Cloudflare Tunnel** được. Cần một máy c
 
 Băng thông ước tính: giáo viên xem trực tiếp một màn hình khoảng 0,5–1,5 Mbps; ảnh chụp 100–300 KB mỗi lần;
 phòng nhóm (học sinh xem cam nhau) tốn hơn lớp chính.
+
+### Cách đang dùng: LiveKit trên VPS, mọi thứ khác ở máy trung tâm
+
+```
+trình duyệt ──https──> Cloudflare Tunnel (máy Mac) ──> online.hoccode.uk  → web lớp học :3300
+trình duyệt ──wss───> Cloudflare Tunnel (máy Mac) ──> livekit.hoccode.uk → :7880 ──SSH──> LiveKit trên VPS
+trình duyệt ──UDP 7882 / TCP 7881──────────────────────────────────────────> LiveKit trên VPS (hình, tiếng)
+egress (ghi hình, máy Mac) ──SSH (7880, redis 6379)──> VPS; file ghi về livekit/ghi-hinh/ như cũ
+```
+
+- VPS: Oracle Cloud Always Free (Singapore), Ubuntu 24.04, Docker. Chạy `livekit/vps/compose.yaml` (redis + LiveKit,
+  mạng host). 7880 và 6379 chỉ nghe 127.0.0.1; ra Internet chỉ có 22, 7881/tcp, 7882/udp (security list của Oracle
+  **và** iptables trong Ubuntu: `iptables -I INPUT 5 ...` rồi `netfilter-persistent save`).
+  File `.env` trên VPS: `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` (giống `livekit/.env` ở máy trung tâm), `LIVEKIT_NODE_IP` = IP công khai.
+  Đổi cấu hình: chép `livekit/vps/*` lên `~/livekit/` của VPS rồi `docker compose up -d`.
+- Máy trung tâm: `livekit/.env` có thêm `LIVEKIT_VPS=ubuntu@<IP>` và `LIVEKIT_VPS_KHOA_SSH=<khoá SSH riêng>`. Có
+  `LIVEKIT_VPS` thì `scripts/codedream.py online/chay` bật `livekit/compose.vps.yaml` (đường hầm SSH + egress, project
+  `hoc-online-vps`) thay cho LiveKit tại chỗ. Bật tay: `docker compose -p hoc-online-vps -f compose.vps.yaml up -d --build`.
+- Web lớp học: `LiveKit:UrlTrinhDuyet = wss://livekit.hoccode.uk` (trong `bi-mat.json`), `UrlMayChu` vẫn `http://localhost:7880`.
+- Cloudflare Tunnel (`~/.cloudflared/config.yml`) có thêm hai dòng `online.hoccode.uk → 127.0.0.1:3300`,
+  `livekit.hoccode.uk → 127.0.0.1:7880`. Máy trung tâm phải chạy `cloudflared tunnel run` và không ngủ trong giờ học.
+- Bộ e2e (`tests/e2e`) cần LiveKit tại chỗ với khoá thử: tắt chế độ VPS (`docker compose -p hoc-online-vps -f compose.vps.yaml down`)
+  rồi bật `compose.yaml` với `LIVEKIT_API_KEY=devkey LIVEKIT_API_SECRET=secret` trước khi chạy.
 
 ## Pháp lý và giới hạn
 

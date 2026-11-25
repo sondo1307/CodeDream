@@ -66,7 +66,7 @@ public class DanhGiaBuoiService(AppDb db)
                 return new DanhGiaBuoiHv
                 {
                     HocVienId = h.Id, HoTen = h.HoTen, TrangThaiDiemDanh = diemDanh.GetValueOrDefault(h.Id),
-                    BtvnDaGiao = btvnTruoc.GetValueOrDefault(h.Id), DaLuu = d is not null,
+                    BtvnDaGiao = btvnTruoc.GetValueOrDefault(h.Id), DaLuu = d is not null, GioVao = d?.GioVao,
                     BtvnBuoiTruoc = d?.BtvnBuoiTruoc, DanhGiaBuoiHoc = d?.DanhGiaBuoiHoc, NoiDungBuoiHoc = d?.NoiDungBuoiHoc,
                     Btvn = d?.Btvn, NoiDungBuoiToi = d?.NoiDungBuoiToi, GhiChuCskh = d?.GhiChuCskh,
                 };
@@ -85,6 +85,16 @@ public class DanhGiaBuoiService(AppDb db)
         var id = buoi.GiaoVienThayId ?? lop.GiaoVienId;
         return id is null ? null
             : await db.NguoiDungs.AsNoTracking().IgnoreQueryFilters().Where(u => u.Id == id).Select(u => u.HoTen).FirstOrDefaultAsync();
+    }
+
+    /// <summary>Giờ vào học dạng HH:mm (nhận cả "7:05"); trống = null; sai dạng → 400.</summary>
+    private static string? GioHopLe(string? s)
+    {
+        var v = s?.Trim();
+        if (string.IsNullOrEmpty(v)) return null;
+        if (!TimeOnly.TryParseExact(v, ["HH:mm", "H:mm"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var t))
+            throw ApiException.BadRequest($"Giờ vào học \"{v}\" không đúng dạng giờ:phút (vd 18:05)");
+        return t.ToString("HH:mm", CultureInfo.InvariantCulture);
     }
 
     private static string? Gon(string? s, string ten)
@@ -114,17 +124,19 @@ public class DanhGiaBuoiService(AppDb db)
 
             var moi = new DanhGiaBuoiNoiDung
             {
+                GioVao = GioHopLe(it.GioVao),
                 BtvnBuoiTruoc = Gon(it.BtvnBuoiTruoc, "BTVN buổi trước"), DanhGiaBuoiHoc = Gon(it.DanhGiaBuoiHoc, "Đánh giá buổi học"),
                 NoiDungBuoiHoc = Gon(it.NoiDungBuoiHoc, "Nội dung buổi học"), Btvn = Gon(it.Btvn, "BTVN"),
                 NoiDungBuoiToi = Gon(it.NoiDungBuoiToi, "Nội dung buổi tới"), GhiChuCskh = Gon(it.GhiChuCskh, "Ghi chú của CSKH"),
             };
-            var trong = moi is { BtvnBuoiTruoc: null, DanhGiaBuoiHoc: null, NoiDungBuoiHoc: null, Btvn: null, NoiDungBuoiToi: null, GhiChuCskh: null };
+            var trong = moi is { GioVao: null, BtvnBuoiTruoc: null, DanhGiaBuoiHoc: null, NoiDungBuoiHoc: null, Btvn: null, NoiDungBuoiToi: null, GhiChuCskh: null };
             if (!cu.TryGetValue(hvId, out var d))
             {
                 if (trong) continue;
                 d = new DanhGiaBuoi { BuoiHocId = buoiId, HocVienId = hvId };
                 db.DanhGiaBuois.Add(d);
             }
+            d.GioVao = moi.GioVao;
             d.BtvnBuoiTruoc = moi.BtvnBuoiTruoc;
             d.DanhGiaBuoiHoc = moi.DanhGiaBuoiHoc;
             d.NoiDungBuoiHoc = moi.NoiDungBuoiHoc;

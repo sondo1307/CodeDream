@@ -1,0 +1,16 @@
+# LiveKit trên VPS. node_ip (IP công khai) đặt bằng --node-ip trong compose.yaml.
+port: 7880
+# Tín hiệu + API chỉ ở 127.0.0.1 (tới qua đường hầm SSH từ máy trung tâm); media mở ra Internet ở 7881/7882.
+bind_addresses:
+  - 127.0.0.1
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  use_external_ip: false
+redis:
+  address: 127.0.0.1:6379
+# Phòng chỉ do máy chủ web tạo (kèm trạng thái lớp).
+room:
+  auto_create: false
+logging:
+  level: info

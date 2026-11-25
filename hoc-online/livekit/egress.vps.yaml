@@ -1,0 +1,8 @@
+# Cấu hình LiveKit Egress (ghi hình). Chế độ VPS: chung mạng với duong-ham (compose.vps.yaml), LiveKit và redis ở VPS qua đường hầm SSH.
+log_level: info
+# api_key / api_secret: lấy từ biến LIVEKIT_API_KEY / LIVEKIT_API_SECRET (compose.yaml, giá trị trong hoc-online/livekit/.env).
+ws_url: ws://127.0.0.1:7880
+redis:
+  # redis của VPS, chuyển về qua đường hầm SSH.
+  address: 127.0.0.1:6379
+# Mẫu giao diện RoomComposite có sẵn trong egress (máy chủ mẫu nội bộ ở cổng 7980), không cần template_base.

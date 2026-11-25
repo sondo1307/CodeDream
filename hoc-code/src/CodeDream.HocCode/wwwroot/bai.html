@@ -17,6 +17,7 @@
       <button class="nut-icon" id="bai-truoc" data-icon="chevron-left" title="Bài trước" aria-label="Bài trước"></button>
       <select class="chon-ngon-ngu" id="chon-bai" aria-label="Chọn bài"></select>
       <button class="nut-icon" id="bai-sau" data-icon="chevron-right" title="Bài sau" aria-label="Bài sau"></button>
+      <button class="nut-icon nut-sao-tren" id="nut-danh-dau-tren" type="button" aria-pressed="false" aria-label="Đánh dấu bài này">☆</button>
     </div>
     <div class="giua">
       <button class="nut phu" id="nut-chay" disabled><span data-icon="play"></span>Chạy</button>
@@ -33,7 +34,6 @@
       <div class="the-tab" data-nhom="trai">
         <button class="tab chon" data-tab="de-bai">📄 Đề bài</button>
         <button class="tab" data-tab="bai-nop">🕘 Bài nộp</button>
-        <button class="tab" data-tab="ban-luu">💾 Đã lưu <span class="huy-hieu dem" id="dem-ban-luu" hidden></span></button>
         <button class="tab" data-tab="kien-thuc" id="tab-kien-thuc" hidden>📘 Kiến thức</button>
       </div>
       <div class="noi-dung" data-noi="de-bai"><div id="trang-thai-bai"></div><div class="de-bai" id="de-bai"></div></div>
@@ -41,10 +41,6 @@
       <div class="noi-dung" data-noi="bai-nop" hidden>
         <table class="ds-nop"><thead><tr><th>Kết quả</th><th>Ngôn ngữ</th><th>Thời gian</th><th>Lúc</th><th></th></tr></thead><tbody id="ds-nop"></tbody></table>
         <p class="trong" id="chua-nop">Em chưa nộp bài nào.</p>
-      </div>
-      <div class="noi-dung" data-noi="ban-luu" hidden>
-        <p class="phu">Bấm <b>💾 Lưu</b> (hoặc Ctrl+S) để cất bản code hiện tại vào tài khoản; máy nào đăng nhập cũng mở lại được. Giữ tối đa 20 bản mới nhất mỗi bài.</p>
-        <div id="ds-ban-luu"></div>
       </div>
     </section>
 
@@ -57,7 +53,6 @@
           <span class="tab chon" style="padding:6px 10px;font-weight:600;font-size:14px">&lt;/&gt; Code</span>
           <div class="day-phai">
             <select class="chon-ngon-ngu" id="chon-ngon-ngu" aria-label="Ngôn ngữ lập trình"></select>
-            <button class="nut phu nho" id="nut-luu" title="Lưu bản code này vào tài khoản (Ctrl+S)">💾 Lưu</button>
             <button class="nut phu nho" id="nut-lam-lai" title="Trả về code ban đầu">↺</button>
           </div>
         </div>

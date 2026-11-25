@@ -1,0 +1,22 @@
+# LiveKit chạy trên VPS có IP công khai (vd. Oracle Cloud Always Free, Singapore).
+# Chép thư mục này lên ~/livekit của VPS (cùng file .env, xem hoc-online/README.md) rồi: docker compose up -d
+# Mạng host: LiveKit nhận media trực tiếp ở 7881/tcp, 7882/udp (mở trong tường lửa VPS và security list).
+# 7880 (tín hiệu + API) và 6379 (redis cho egress) chỉ nghe 127.0.0.1: máy Mac của trung tâm tới được qua đường hầm SSH,
+# trình duyệt tới qua Cloudflare Tunnel trên máy Mac (wss://livekit.<tên miền>).
+# Biến (file .env cạnh file này, không đưa lên git): LIVEKIT_API_KEY, LIVEKIT_API_SECRET, LIVEKIT_NODE_IP (IP công khai VPS).
+services:
+  redis:
+    image: redis:7.4-alpine
+    network_mode: host
+    command: ["redis-server", "--bind", "127.0.0.1", "--port", "6379", "--save", "", "--appendonly", "no"]
+    restart: unless-stopped
+  livekit:
+    image: livekit/livekit-server:v1.13.11
+    network_mode: host
+    command: ["--config", "/etc/livekit.yaml", "--node-ip", "${LIVEKIT_NODE_IP:?Đặt LIVEKIT_NODE_IP trong .env}"]
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY:?Thiếu LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET:?Thiếu LIVEKIT_API_SECRET}"
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    depends_on: [redis]
+    restart: unless-stopped

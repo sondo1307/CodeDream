@@ -29,7 +29,10 @@ else
         </div>
 
         <div class="kct-thong-tin card card-body">
-            <div><span>Học phí</span><b>@Format.Tien(_kh.HocPhi)</b></div>
+            @if (Auth.CoVaiTro(Roles.Admin))
+            {
+                <div><span>Học phí</span><b>@Format.Tien(_kh.HocPhi)</b></div>
+            }
             <div><span>Số buổi</span><b>@_kh.SoBuoi buổi</b></div>
             <div><span>Tổng giờ</span><b>@(tongGio is { } t && t > 0 ? $"{t:0.#} giờ" : "—")</b></div>
             <div><span>Độ tuổi</span><b>@DoTuoi()</b></div>

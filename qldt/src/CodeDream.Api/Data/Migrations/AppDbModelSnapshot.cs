@@ -491,6 +491,11 @@ namespace CodeDream.Api.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("ghi_chu_cskh");
 
+                    b.Property<string>("GioVao")
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)")
+                        .HasColumnName("gio_vao");
+
                     b.Property<Guid>("HocVienId")
                         .HasColumnType("uuid")
                         .HasColumnName("hoc_vien_id");

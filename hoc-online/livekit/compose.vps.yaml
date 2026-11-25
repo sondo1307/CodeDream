@@ -1,0 +1,57 @@
+# Chế độ LiveKit trên VPS (xem vps/compose.yaml): máy trung tâm chỉ chạy đường hầm SSH + egress (ghi hình).
+#   docker compose -f compose.vps.yaml up -d      (thay cho compose.yaml; hai file dùng chung cổng 7880 nên chỉ bật một)
+# duong-ham: ssh tới VPS, chuyển 7880 (tín hiệu + API LiveKit) và 6379 (redis cho egress) của VPS về đây.
+#   Máy chủ web lớp học gọi http://localhost:7880 như khi LiveKit chạy tại chỗ; Cloudflare Tunnel đưa
+#   wss://livekit.<tên miền> về localhost:7880 cho trình duyệt. Media (7881/tcp, 7882/udp) đi thẳng tới IP công khai VPS.
+# egress: chung mạng với duong-ham nên egress.yaml giữ nguyên (ws://127.0.0.1:7880, redis 127.0.0.1:6379... xem egress.vps.yaml).
+# Biến trong hoc-online/livekit/.env: LIVEKIT_API_KEY, LIVEKIT_API_SECRET, LIVEKIT_VPS (vd. ubuntu@1.2.3.4), LIVEKIT_VPS_KHOA_SSH (đường dẫn khoá riêng).
+services:
+  duong-ham:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM alpine:3.20
+        RUN apk add --no-cache openssh-client
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7880:7880"
+    volumes:
+      - "${LIVEKIT_VPS_KHOA_SSH:?Đặt LIVEKIT_VPS_KHOA_SSH (khoá SSH riêng tới VPS) trong .env}:/khoa:ro"
+    # Mất kết nối thì ssh thoát (ServerAlive + ExitOnForwardFailure) và Docker bật lại.
+    command:
+      - ssh
+      - -N
+      - -i
+      - /khoa
+      - -o
+      - StrictHostKeyChecking=accept-new
+      - -o
+      - UserKnownHostsFile=/tmp/known_hosts
+      - -o
+      - ServerAliveInterval=15
+      - -o
+      - ServerAliveCountMax=3
+      - -o
+      - ExitOnForwardFailure=yes
+      - -L
+      - 0.0.0.0:7880:127.0.0.1:7880
+      - -L
+      - 127.0.0.1:6379:127.0.0.1:6379
+      - "${LIVEKIT_VPS:?Đặt LIVEKIT_VPS (vd. ubuntu@1.2.3.4) trong .env}"
+
+  egress:
+    image: livekit/egress:v1.14.1
+    restart: unless-stopped
+    network_mode: service:duong-ham
+    depends_on:
+      - duong-ham
+    cap_add:
+      - SYS_ADMIN
+    shm_size: 1gb
+    environment:
+      EGRESS_CONFIG_FILE: /etc/egress.yaml
+      LIVEKIT_API_KEY: "${LIVEKIT_API_KEY:?thiếu LIVEKIT_API_KEY trong hoc-online/livekit/.env}"
+      LIVEKIT_API_SECRET: "${LIVEKIT_API_SECRET:?thiếu LIVEKIT_API_SECRET trong hoc-online/livekit/.env}"
+    volumes:
+      - ./egress.vps.yaml:/etc/egress.yaml:ro
+      - ./ghi-hinh:/out

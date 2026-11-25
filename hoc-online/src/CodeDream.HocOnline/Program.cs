@@ -34,6 +34,9 @@ builder.Services.AddSingleton(sp => new GioiHanDangNhapSai(sp.GetRequiredService
 builder.Services.AddSingleton(sp => new AnhKiemTra(Path.Combine(thuMucDuLieu, "anh"), sp.GetRequiredService<TimeProvider>()));
 builder.Services.AddSingleton(sp => new KhoChat(Path.Combine(thuMucDuLieu, "chat"), sp.GetRequiredService<TimeProvider>()));
 builder.Services.AddSingleton(sp => new KhoGhiHinh(Goc(ghiHinh.ThuMuc), ghiHinh.ThuMucEgress, thuongHieu, sp.GetRequiredService<TimeProvider>()));
+// Thư mục lớp (mục 22): ảnh giáo viên chọn + video theo buổi.
+builder.Services.AddSingleton(sp => new KhoThuMucLop(Path.Combine(thuMucDuLieu, "thu-muc-lop"), sp.GetRequiredService<AnhKiemTra>(),
+    sp.GetRequiredService<KhoGhiHinh>(), sp.GetRequiredService<TimeProvider>()));
 // (v3) Lịch học, điểm danh, bảng trắng, hẹn giờ lớp (mục 12–18).
 builder.Services.AddSingleton(builder.Configuration.GetSection("LichHoc").Get<LichHocOptions>() ?? new());
 builder.Services.AddSingleton(builder.Configuration.GetSection("BangTrang").Get<BangTrangOptions>() ?? new());
@@ -153,6 +156,35 @@ app.Use(async (ctx, next) =>
         return;
     }
     await next();
+});
+
+// Trang html: gắn số phiên bản vào link css/js (app.css?v=...). Cloudflare đặt lại Cache-Control của css/js (giữ vài giờ ở
+// trình duyệt), nên đổi tên theo phiên bản mới chắc chắn trình duyệt lấy file mới sau mỗi lần cập nhật. Bản thân html không lưu đệm.
+app.Use(async (ctx, next) =>
+{
+    var duong = ctx.Request.Path.Value ?? "/";
+    if (duong == "/") duong = "/index.html";
+    var trang = (HttpMethods.IsGet(ctx.Request.Method) || HttpMethods.IsHead(ctx.Request.Method))
+        && duong.EndsWith(".html", StringComparison.OrdinalIgnoreCase)
+        ? app.Environment.WebRootFileProvider.GetFileInfo(duong) : null;
+    if (trang is not { Exists: true, IsDirectory: false })
+    {
+        await next();
+        return;
+    }
+    string html;
+    using (var doc = new StreamReader(trang.CreateReadStream()))
+        html = await doc.ReadToEndAsync(ctx.RequestAborted);
+    html = System.Text.RegularExpressions.Regex.Replace(html, "(href|src)=\"(/[A-Za-z0-9._/-]+\\.(?:css|js))\"", m =>
+    {
+        var tep = m.Groups[2].Value;
+        var f = app.Environment.WebRootFileProvider.GetFileInfo(tep);
+        return tep.StartsWith("/lib/") || !f.Exists ? m.Value
+            : $"{m.Groups[1].Value}=\"{tep}?v={f.LastModified.ToUnixTimeSeconds():x}{f.Length:x}\"";
+    });
+    ctx.Response.ContentType = "text/html; charset=utf-8";
+    ctx.Response.Headers.CacheControl = "no-store";
+    if (HttpMethods.IsGet(ctx.Request.Method)) await ctx.Response.WriteAsync(html, ctx.RequestAborted);
 });
 
 app.UseDefaultFiles();

@@ -3,7 +3,9 @@
 // cam / mic / màn hình của mình chỉ phát ở "phòng đang đứng" (tab), đổi tab thì chuyển track sang phòng mới.
 // Mặc định KHÔNG nhận video của học sinh (chỉ nghe mic ở phòng đang đứng). Kiểm tra đột xuất bằng:
 //   📸 Chụp: học sinh gửi về một ảnh màn hình + một ảnh cam (nhẹ, lưu lại làm bằng chứng)
-//   🖥 / 📷 Xem trực tiếp: nhận luồng video của một học sinh (ở phòng nào cũng được) cho tới khi đóng.
+//   🖥 / 📷 Xem trực tiếp: nhận luồng video của một học sinh (ở phòng nào cũng được) và phát NGAY TRONG THẺ của học sinh đó
+//   (ô ảnh), cho tới khi đóng; bấm vào video trong thẻ để phóng to (#hop-xem). "Hiện cam / màn hình cả lớp" (menu Thêm): mọi thẻ
+//   phát cam / màn hình của học sinh ở lớp chất lượng thấp. Bật cả hai: màn hình to trong ô, cam nhỏ ở góc.
 
 const S = LK.Track.Source;
 const DA_NOI = LK.ConnectionState.Connected;
@@ -16,7 +18,10 @@ const phongs = new Map();        // 'chinh' | '1' | '2'… → { key, room, daNo
 let phongDung = null;            // khoá phòng đang đứng
 let ketThucRoi = false;
 const hv = new Map();            // danh tính → { danhTinh, hoTen, truong, biMoiRa, the, anh, tabAnTu }
-let dangXem = null;              // { danhTinh, nguon, track, el }
+let dangXem = null;              // phóng to (#hop-xem): { danhTinh, nguon, track, el }
+const xemThe = new Map();        // danh tính → nguồn đang xem trực tiếp trong thẻ (S.Camera | S.ScreenShare)
+const CHO_CHUYEN_PHONG_MS = 5000; // học sinh rời một phòng mà sau ngần này chưa ở phòng nào = đã rời lớp
+const anhDaLuu = new Set();      // tên ảnh kiểm tra đã lưu vào thư mục lớp (trong phiên này)
 const minh = { cam: null, mic: null, man: [] };   // track của mình (tự quản lý để chuyển phòng không phải xin quyền lại)
 const anhDaNhan = new Set();
 let chat = null, chuaDoc = 0;
@@ -281,6 +286,9 @@ function ganSuKien(ph) {
      if (laHocVien(p)) {
        ghiNhatKy(`${tenHv(p.identity, p)} rời ${tenPhong(ph.key)}`, ph.key === 'chinh' && !tt.nhom ? 'canh' : '');
        setTimeout(() => { veThe(p.identity); capNhatDem(); veTab(); veHopXem(); veSanKhau(); }, 0);
+       // Rời hẳn lớp (không phải chuyển phòng: chờ để phòng mới kịp nối) → bỏ xem trực tiếp trong thẻ, để khi vào lại
+       // không tự nhận + phát video mà thầy cô chưa bấm xem.
+       setTimeout(() => { if (!viTri(p.identity) && xemThe.delete(p.identity)) veThe(p.identity); }, CHO_CHUYEN_PHONG_MS);
      } else if (laGiaoVien(p)) { ghiNhatKy(`Thầy cô ${p.name} rời ${tenPhong(ph.key)}`); setTimeout(() => { veGvKhac(); veSanKhau(); }, 0); }
    })
    .on(E.TrackPublished, (pub, p) => {
@@ -363,7 +371,8 @@ function nguoiVao(ph, p, ghi) {
   // Người khác (egress ghi hình…) bỏ qua.
 }
 
-// Học sinh: nghe mic ở phòng đang đứng; cam khi bật "Hiện cam cả lớp" (chất lượng thấp) hoặc đang xem; màn hình chỉ khi đang xem.
+// Học sinh: nghe mic ở phòng đang đứng; cam / màn hình khi bật "Hiện cam / màn hình cả lớp" (chất lượng thấp), hoặc đang xem
+// trực tiếp trong thẻ / phóng to (chất lượng cao). Không ai xem thì bỏ nhận → học sinh dừng gửi (dynacast).
 // Thầy cô khác: chỉ nghe ở phòng đang đứng.
 function chonNhan(ph, p, pub) {
   let can = false, chatLuong = LK.VideoQuality.LOW;
@@ -375,9 +384,10 @@ function chonNhan(ph, p, pub) {
   } else if (laHocVien(p)) {
     // (v3) Học sinh đang được trình chiếu: nhận màn hình chất lượng cao cho sân khấu.
     const chieu = ph.key === 'chinh' && pub.source === S.ScreenShare && tt.trinhChieu?.danhTinh === p.identity;
-    const xem = chieu || (dangXem?.danhTinh === p.identity && dangXem.nguon === pub.source);
+    const xem = chieu || xemThe.get(p.identity) === pub.source || (dangXem?.danhTinh === p.identity && dangXem.nguon === pub.source);
     if (xem) chatLuong = LK.VideoQuality.HIGH;
-    can = xem || (pub.source === S.Microphone && ph.key === phongDung) || (pub.source === S.Camera && $('#hien-cam').checked);
+    can = xem || (pub.source === S.Microphone && ph.key === phongDung)
+      || (pub.source === S.Camera && $('#hien-cam').checked) || (pub.source === S.ScreenShare && $('#hien-man').checked);
   }
   if (pub.isDesired !== can) pub.setSubscribed(can);
   if (can && pub.kind === LK.Track.Kind.Video) pub.setVideoQuality(chatLuong);
@@ -419,7 +429,7 @@ function apTrangThai(moi, dau = false) {
   if (!dau && !cu.sapKetThuc && tt.sapKetThuc) ghiNhatKy(`Lớp sẽ tự kết thúc lúc ${gioVn(tt.sapKetThuc)}`, 'canh');
   if (tt.sapKetThuc) sapKetThucLuc = null;
   $('#nut-bang').classList.toggle('bat', !!tt.bang?.hien);
-  $('#nut-bang').textContent = tt.bang?.hien ? '🧑‍🏫 Ẩn bảng trắng' : '🧑‍🏫 Bảng trắng';
+  $('#nut-bang').textContent = tt.bang?.hien ? 'Ẩn bảng trắng' : 'Bảng trắng';
   thanhBang?.capNhat(tt.bang);
   capNhatGioHoc();
   if (!dau) {
@@ -524,9 +534,43 @@ function hinhAnh(st) {
   if (!anhMan && !anhCam) return null;
   const dau = anhMan || anhCam;
   return taoTheTag('div', { class: 'anh-chup' },
-    anhMan && taoTheTag('img', { src: duongDanAnh(anhMan.ten), alt: 'Màn hình', onclick: () => xemAnh(st, anhMan) }),
-    anhCam && taoTheTag('img', { class: anhMan ? 'anh-cam' : '', src: duongDanAnh(anhCam.ten), alt: 'Cam', onclick: () => xemAnh(st, anhCam) }),
+    anhMan && taoTheTag('img', { src: duongDanAnh(anhMan.ten), alt: 'Màn hình', onclick: () => xemAnh(st, anhMan, 'man-hinh') }),
+    anhCam && taoTheTag('img', { class: anhMan ? 'anh-cam' : '', src: duongDanAnh(anhCam.ten), alt: 'Cam', onclick: () => xemAnh(st, anhCam, 'cam') }),
     taoTheTag('span', { class: 'luc' }, 'Chụp lúc ' + gioPhut(dau.luc) + (dau.tab === 'an' ? ' · đang ở tab khác' : '')));
+}
+
+const videoCuaPub = (p, nguon) => { const pub = p.getTrackPublication(nguon); return pub?.track && !pub.isMuted ? pub.track : null; };
+const TEN_NGUON = { [S.Camera]: 'Cam', [S.ScreenShare]: 'Màn hình' };
+// Phần tử <video> riêng cho ô trong thẻ (khác phần tử của sân khấu: màn hình học sinh đang trình chiếu có thể hiện ở cả hai chỗ).
+const videoTrongThe = new WeakMap();
+function videoThe(track) {
+  let v = videoTrongThe.get(track);
+  if (!v) { v = track.attach(); videoTrongThe.set(track, v); }
+  return v;
+}
+
+// Ô hình của thẻ khi đang phát trực tiếp: nguồn chính (xem riêng > màn hình cả lớp > cam cả lớp) to, cam nhỏ ở góc khi
+// đang hiện màn hình mà "Hiện cam cả lớp" cũng bật. Không có gì trực tiếp → null (thẻ hiện ảnh chụp như cũ).
+function hinhTrucTiep(st, p) {
+  const rieng = xemThe.get(st.danhTinh) || null;
+  const hienMan = $('#hien-man').checked, hienCam = $('#hien-cam').checked;
+  let chinh = rieng;
+  if (!chinh && hienMan && videoCuaPub(p, S.ScreenShare)) chinh = S.ScreenShare;
+  if (!chinh && hienCam && videoCuaPub(p, S.Camera)) chinh = S.Camera;
+  if (!chinh) return null;
+  const t = videoCuaPub(p, chinh);
+  const tGoc = chinh === S.ScreenShare && hienCam ? videoCuaPub(p, S.Camera) : null;
+  const phongTo = () => moPhongTo(st.danhTinh, chinh);
+  const v = t ? videoThe(t) : null;
+  const coPub = !!p.getTrackPublication(chinh) && !p.getTrackPublication(chinh).isMuted;
+  return taoTheTag('div', { class: 'xem-the' + (rieng ? ' rieng' : ''), 'data-nguon': chinh },
+    v ? taoTheTag('div', { class: 'video-chinh', title: 'Bấm để phóng to', onclick: phongTo }, v)
+      : taoTheTag('div', { class: 'chua-chup' }, coPub ? 'Đang kết nối…' : `Học sinh chưa bật ${chinh === S.Camera ? 'camera' : 'chia sẻ màn hình'}`),
+    tGoc ? taoTheTag('div', { class: 'goc-cam' }, videoThe(tGoc)) : null,
+    taoTheTag('span', { class: 'nhan-truc-tiep' }, '● ' + TEN_NGUON[chinh]),
+    taoTheTag('div', { class: 'nut-xem-the' },
+      v ? taoTheTag('button', { type: 'button', class: 'phong-to', title: 'Phóng to', 'aria-label': 'Phóng to', onclick: phongTo }, '⤢') : null,
+      rieng ? taoTheTag('button', { type: 'button', class: 'dong-xem-the', title: 'Đóng xem trực tiếp', 'aria-label': 'Đóng xem trực tiếp', onclick: () => dongXemThe(st.danhTinh) }, '✕') : null));
 }
 
 function veThe(danhTinh) {
@@ -555,11 +599,15 @@ function veThe(danhTinh) {
   const cam = coNguon(p, S.Camera), man = coNguon(p, S.ScreenShare), mic = coNguon(p, S.Microphone);
   const tay = p.attributes.tay === '1';
   const ngoaiTab = p.attributes.tab === 'an';
-  const pubCam = p.getTrackPublication(S.Camera);
-
-  const hinh = $('#hien-cam').checked && pubCam?.track && !pubCam.isMuted
-    ? videoCua(pubCam.track)
-    : hinhAnh(st) || taoTheTag('div', { class: 'chua-chup' }, 'Chưa kiểm tra');
+  const hinh = hinhTrucTiep(st, p) || hinhAnh(st) || taoTheTag('div', { class: 'chua-chup' }, 'Chưa kiểm tra');
+  const nutXem = (nguon, chu, co) => {
+    const dang = xemThe.get(danhTinh) === nguon;
+    return taoTheTag('button', {
+      type: 'button', class: dang ? 'dang' : '', disabled: !co && !dang, 'aria-pressed': String(dang),
+      title: dang ? 'Đóng xem trực tiếp' : `Xem trực tiếp ${nguon === S.Camera ? 'camera' : 'màn hình'} ngay trong thẻ`,
+      onclick: () => (dang ? dongXemThe(danhTinh) : moXemThe(danhTinh, nguon)),
+    }, chu);
+  };
 
   const dongDd = dd.get(danhTinh);
   const dangChieu = tt.trinhChieu?.danhTinh === danhTinh;
@@ -578,8 +626,8 @@ function veThe(danhTinh) {
     hinh,
     taoTheTag('div', { class: 'hang-nut nho' },
       taoTheTag('button', { type: 'button', onclick: () => kiemTra([danhTinh]), title: 'Chụp màn hình + cam ngay bây giờ' }, '📸 Chụp'),
-      taoTheTag('button', { type: 'button', disabled: !man, onclick: () => moXem(danhTinh, S.ScreenShare) }, '🖥 Xem'),
-      taoTheTag('button', { type: 'button', disabled: !cam, onclick: () => moXem(danhTinh, S.Camera) }, '📷 Cam'),
+      nutXem(S.ScreenShare, '🖥 Xem', man),
+      nutXem(S.Camera, '📷 Cam', cam),
       dangChieu ? taoTheTag('button', { type: 'button', class: 'trinh-chieu dang', onclick: dungTrinhChieu }, '⏹ Dừng trình chiếu')
         : man && oChinh ? taoTheTag('button', { type: 'button', class: 'trinh-chieu', title: 'Chiếu màn hình của học sinh này cho cả lớp', onclick: () => trinhChieu(danhTinh) }, '📽 Trình chiếu') : null,
       mic ? taoTheTag('button', { type: 'button', onclick: () => tatMic(danhTinh) }, '🔇 Tắt mic')
@@ -615,18 +663,32 @@ function nhanAnh(tin) {
   veThe(tin.danhTinh);
 }
 
-// ---------- Xem trực tiếp / xem ảnh ----------
+// ---------- Xem trực tiếp (trong thẻ / phóng to) / xem ảnh ----------
 function chonNhanCua(danhTinh) {
   const vt = viTri(danhTinh);
   if (vt) for (const pub of vt.p.trackPublications.values()) chonNhan(vt.ph, vt.p, pub);
 }
-function moXem(danhTinh, nguon) {
+const tenNguon = (nguon) => (nguon === S.ScreenShare ? 'màn hình' : 'cam');
+// Xem trực tiếp ngay trong thẻ (mỗi thẻ một nguồn; xem nhiều thẻ cùng lúc được).
+function moXemThe(danhTinh, nguon) {
+  xemThe.set(danhTinh, nguon);
+  chonNhanCua(danhTinh);
+  ghiNhatKy(`Xem ${tenNguon(nguon)} của ${tenHv(danhTinh)}`);
+  veThe(danhTinh);
+}
+function dongXemThe(danhTinh) {
+  if (!xemThe.delete(danhTinh)) return;
+  if (dangXem?.danhTinh === danhTinh) dongXem();
+  chonNhanCua(danhTinh);   // không còn ai xem → bỏ nhận, học sinh dừng gửi
+  veThe(danhTinh);
+}
+// Phóng to (#hop-xem) video đang phát trong thẻ. Đóng thì thẻ vẫn phát như trước.
+function moPhongTo(danhTinh, nguon) {
   dongXem();
   dangXem = { danhTinh, nguon, track: null, el: null };
   $('#tieu-de-xem').textContent = `${tenHv(danhTinh)} – ${nguon === S.ScreenShare ? 'màn hình' : 'camera'} (trực tiếp)`;
   $('#hop-xem').hidden = false;
   chonNhanCua(danhTinh);
-  ghiNhatKy(`Xem ${nguon === S.ScreenShare ? 'màn hình' : 'cam'} của ${tenHv(danhTinh)}`);
   veHopXem();
 }
 // Học sinh chuyển phòng trong lúc xem: tự nhận lại ở phòng mới (chonNhan khi TrackPublished).
@@ -642,16 +704,33 @@ function veHopXem() {
       dangXem.el = pub.track.attach();
     }
     if (!noi.contains(dangXem.el)) noi.replaceChildren(dangXem.el);
+    phatLaiVideo(noi);
   } else {
     noi.replaceChildren(taoTheTag('p', { class: 'phu' }, vt ? 'Đang kết nối…' : 'Học sinh không còn trong lớp'));
   }
 }
-function xemAnh(st, anh) {
-  dongXem();
-  dangXem = { danhTinh: st.danhTinh, nguon: null };
-  $('#tieu-de-xem').textContent = `${st.hoTen} – ảnh chụp lúc ${gioPhut(anh.luc)}`;
-  $('#noi-xem').replaceChildren(taoTheTag('img', { src: duongDanAnh(anh.ten), alt: 'Ảnh kiểm tra' }));
-  $('#hop-xem').hidden = false;
+// Ảnh chụp phóng to: Sao chép ảnh / Tải ảnh (chung.js) + ⭐ Lưu vào thư mục lớp (mục 22.3).
+function xemAnh(st, anh, loai) {
+  const luc = lucTuTenAnh(anh.ten) || anh.luc;
+  const nutLuu = taoTheTag('button', { type: 'button', id: 'luu-thu-muc', class: 'luu-thu-muc' }, '⭐ Lưu vào thư mục lớp');
+  const daLuu = () => { nutLuu.textContent = '✓ Đã lưu vào thư mục lớp'; nutLuu.disabled = true; nutLuu.classList.add('xong-luu'); };
+  if (anhDaLuu.has(anh.ten)) daLuu();
+  nutLuu.onclick = async () => {
+    nutLuu.disabled = true;
+    try {
+      const kq = await api(apiLop('/thu-muc/anh'), { method: 'POST', body: { ten: anh.ten } });
+      anhDaLuu.add(anh.ten);
+      daLuu();
+      thongBao((kq?.daCo ? 'Ảnh đã có trong thư mục lớp' : 'Đã lưu vào thư mục lớp') + (kq?.nhan ? ' · ' + kq.nhan : ''));
+      ghiNhatKy(`⭐ Lưu ảnh ${loai === 'cam' ? 'cam' : 'màn hình'} của ${st.hoTen} vào thư mục lớp`);
+    } catch (err) { nutLuu.disabled = false; if (err.status !== 401) thongBao('Không lưu được: ' + err.message, 'loi'); }
+  };
+  moXemAnh({
+    url: duongDanAnh(anh.ten),
+    tieuDe: `${st.hoTen} – ${loai === 'cam' ? 'cam' : 'màn hình'} chụp lúc ${gioPhut(luc)}`,
+    tenTai: tenFileAnh(st.hoTen, loai, luc),
+    nut: [nutLuu],
+  });
 }
 function dongXem() {
   $('#hop-xem').hidden = true;
@@ -704,6 +783,11 @@ async function choVaoLai(st) {
 }
 
 $('#hien-cam').onchange = () => { chonNhanTatCa(); veTatCa(); };
+$('#hien-man').onchange = (e) => {
+  chonNhanTatCa(); veTatCa();
+  ghiNhatKy(e.target.checked ? 'Hiện màn hình cả lớp (chất lượng thấp)' : 'Tắt hiện màn hình cả lớp');
+};
+$('#nut-thu-muc').onclick = () => { window.open('/thu-muc.html?lop=' + encodeURIComponent(lopId), '_blank', 'noopener'); };
 
 // ---------- Chia nhóm ----------
 let soNhom = 2;
@@ -837,8 +921,12 @@ function veSanKhau() {
   el.dataset.noiDung = sk?.noiDung || '';
   $('#chu-san-khau').textContent = sk?.chu || '';
   $('#dung-trinh-chieu').hidden = sk?.noiDung !== 'trinh-chieu';
+  $('#toan-man-san-khau').hidden = !sk?.track;
   $('#thanh-bang-cho').hidden = sk?.noiDung !== 'bang';
   const noi = $('#noi-san-khau');
+  // Hết video trên sân khấu khi đang toàn màn hình #noi-san-khau → thoát, không để màn hình đen tới khi bấm Esc.
+  const tm = document.fullscreenElement;
+  if (!sk?.track && tm && el.contains(tm)) document.exitFullscreen?.().catch(() => {});
   if (!sk) { datCon(noi); return; }
   if (sk.noiDung === 'bang') { datCon(noi, bang.vung); bang.capNhatVe(); return; }
   if (sk.track) { datCon(noi, videoCua(sk.track)); return; }
@@ -859,6 +947,9 @@ async function dungTrinhChieu() {
   } catch (err) { thongBao(err.message, 'loi'); }
 }
 $('#dung-trinh-chieu').onclick = dungTrinhChieu;
+// ⛶ Toàn màn hình cho sân khấu (màn hình đang chia sẻ / trình chiếu). Bấm đúp vào video cũng được; Esc để thoát.
+$('#toan-man-san-khau').onclick = () => batTatToanMan($('#noi-san-khau'));
+$('#noi-san-khau').addEventListener('dblclick', (e) => { if (e.target.tagName === 'VIDEO') batTatToanMan($('#noi-san-khau')); });
 
 $('#nut-bang').onclick = async () => {
   const hien = !tt.bang?.hien;
@@ -987,7 +1078,7 @@ $('#dd-ghi-lai').onclick = async () => {
 function capNhatNutGhi() {
   const nut = $('#nut-ghi');
   nut.classList.toggle('dang', !!tt.ghiHinh);
-  nut.textContent = tt.ghiHinh ? '⏹ Dừng ghi hình' : '⏺ Ghi hình';
+  nut.textContent = tt.ghiHinh ? 'Dừng ghi hình' : 'Ghi hình';
   $('#tt-ghi').hidden = !tt.ghiHinh;
   $('#tt-ghi').textContent = tt.ghiTuDong ? 'Đang ghi hình (tự động)' : 'Đang ghi hình';
 }
@@ -1077,13 +1168,33 @@ function moBen(ten) {
   $('#ben-nhat-ky').hidden = ten !== 'nhat-ky';
   if (ten === 'diem-danh' && lop) taiDiemDanh();
   if (ten === 'chat') { chuaDoc = 0; $('#chua-doc').hidden = true; const ds = $('#ds-tin'); ds.scrollTop = ds.scrollHeight; }
+  capNhatNutBen();
 }
 for (const b of document.querySelectorAll('.tab-ben button')) b.onclick = () => moBen(b.dataset.ben);
+// Nút Chat / Điểm danh ở góc phải thanh dưới (kiểu Meet): bảng đang mở thì bấm để thu bảng bên, không thì mở đúng tab.
+const benDangMo = (ten) => !$('#lop').classList.contains('an-ben') && !$('#ben-' + ten).hidden;
+function capNhatNutBen() {
+  for (const n of document.querySelectorAll('[data-mo-ben]')) {
+    const dang = benDangMo(n.dataset.moBen);
+    n.classList.toggle('dang', dang);
+    n.setAttribute('aria-pressed', String(dang));
+  }
+  $('#nut-ben-chat').classList.toggle('co-tin', chuaDoc > 0);
+}
+for (const n of document.querySelectorAll('[data-mo-ben]')) {
+  n.onclick = () => {
+    const ten = n.dataset.moBen;
+    if (benDangMo(ten)) { $('#lop').classList.add('an-ben'); capNhatNutBen(); return; }
+    $('#lop').classList.remove('an-ben');
+    moBen(ten);
+  };
+}
 function baoTinMoi() {
-  if (!$('#ben-chat').hidden) return;
+  if (benDangMo('chat')) return;
   chuaDoc++;
   $('#chua-doc').textContent = String(chuaDoc);
   $('#chua-doc').hidden = false;
+  capNhatNutBen();
 }
 
 // ---------- Camera, mic, màn hình của mình ----------
@@ -1091,7 +1202,9 @@ function capNhatNutMinh() {
   $('#nut-cam').classList.toggle('bat', !!minh.cam);
   $('#nut-mic').classList.toggle('bat', !!minh.mic);
   $('#nut-man').classList.toggle('bat', minh.man.length > 0);
-  $('#nut-man').textContent = minh.man.length ? '🖥 Dừng chia sẻ' : '🖥 Chia sẻ màn hình';
+  $('#nut-man').textContent = minh.man.length ? 'Dừng chia sẻ màn hình' : 'Chia sẻ màn hình';
+  $('#nut-cam').textContent = minh.cam ? 'Tắt camera' : 'Bật camera';
+  $('#nut-mic').textContent = minh.mic ? 'Tắt mic' : 'Bật mic';
   veSanKhau();
 }
 

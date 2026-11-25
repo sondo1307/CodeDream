@@ -1,7 +1,7 @@
 @inject IJSRuntime JS
 @implements IAsyncDisposable
 
-<Modal OnClose="OnClose" Title="Đánh giá học sinh" Size="xl">
+<Modal OnClose="OnClose" Title="Đánh giá học sinh" Size="rong">
     <Footer>
         <Button Variant="secondary" Class="me-auto" OnClick="XemTruoc" Disabled="@(_kq is null || _kq.Items.Count == 0 || _dangVe)">
             @(_dangVe ? "Đang tạo ảnh..." : "Xem trước / Tải ảnh lớp")
@@ -26,7 +26,8 @@
                     <div class="d-flex flex-wrap gap-4 small mt-1">
                         <span><span class="fw-medium">Mã lớp:</span> @(string.IsNullOrEmpty(kq.MaLop) ? kq.TenLop : kq.MaLop)</span>
                         <span><span class="fw-medium">Giáo viên:</span> @Format.Gach(kq.GiaoVien)</span>
-                        <span><span class="fw-medium">Buổi học ngày:</span> <span class="text-red fw-bold">@Format.Ngay(kq.NgayGio)</span></span>
+                        <span><span class="fw-medium">Buổi học ngày:</span> <span class="text-red fw-bold">@Format.Ngay(kq.NgayGio)</span>
+                            <span class="fw-medium ms-2">Giờ học:</span> @GioBatDau</span>
                         <span class="@(TreHan ? "text-red" : "text-secondary")">
                             Hạn gửi: @Format.NgayGio(kq.HanGui)
                             @if (kq.LanDauLuu is { } dau && dau > kq.HanGui)
@@ -55,6 +56,11 @@
                                 <th style="width:3rem">STT</th>
                                 <th style="width:11rem">Họ tên HV</th>
                                 <th style="width:4rem" class="text-center">TT</th>
+                                <th style="width:7.5rem" class="text-center" title="Giờ học viên vào lớp">
+                                    Giờ vào học
+                                    <button type="button" class="btn btn-link btn-sm p-0 text-reset d-block mx-auto" title="Điền giờ bắt đầu buổi học cho các em có mặt mà chưa có giờ"
+                                            @onclick="DienGioDungGio">(điền đúng giờ)</button>
+                                </th>
                                 @foreach (var c in Cots)
                                 {
                                     <th @key="c.Ma" class="@(c.Ma == "cskh" ? "bg-purple text-white" : "")">
@@ -76,6 +82,12 @@
                                     <td>@(i + 1)</td>
                                     <td class="fw-bold">@hv.HoTen</td>
                                     <td class="text-center"><span class="badge @MauTT(hv.TrangThaiDiemDanh)">@NhanTT(hv.TrangThaiDiemDanh)</span></td>
+                                    <td class="p-1">
+                                        <input type="time" class="form-control form-control-sm @(TreGio(hv) ? "border-orange text-orange fw-bold" : "")"
+                                               value="@hv.GioVao" title="@(TreGio(hv) ? "Vào muộn so với giờ học " + GioBatDau : null)"
+                                               disabled="@(hv.TrangThaiDiemDanh is DiemDanhStatus.Vang or DiemDanhStatus.CoPhep)"
+                                               @onchange="e => hv.GioVao = string.IsNullOrEmpty(e.Value?.ToString()) ? null : e.Value!.ToString()" />
+                                    </td>
                                     @foreach (var c in Cots)
                                     {
                                         <td @key="c.Ma" class="p-1">
@@ -151,6 +163,19 @@
     private string? _anh;
     private IJSObjectReference? _module;
 
+    /// <summary>Giờ bắt đầu buổi học (giờ Việt Nam), dạng HH:mm.</summary>
+    private string GioBatDau => _kq is null ? "" : _kq.NgayGio.ToOffset(TimeSpan.FromHours(7)).ToString("HH:mm");
+
+    /// <summary>Vào sau giờ bắt đầu buổi học.</summary>
+    private bool TreGio(DanhGiaBuoiHv h) => !string.IsNullOrEmpty(h.GioVao) && string.CompareOrdinal(h.GioVao, GioBatDau) > 0;
+
+    /// <summary>Các em có mặt (điểm danh "1") mà chưa có giờ vào: điền giờ bắt đầu buổi học.</summary>
+    private void DienGioDungGio()
+    {
+        foreach (var h in _kq?.Items ?? [])
+            if (string.IsNullOrEmpty(h.GioVao) && h.TrangThaiDiemDanh == DiemDanhStatus.CoMat) h.GioVao = GioBatDau;
+    }
+
     private bool TreHan => _kq is not null && DateTimeOffset.UtcNow > _kq.HanGui;
 
     private string TenFile => $"danh-gia-{_kq?.MaLop ?? _kq?.TenLop}-{_kq?.NgayGio:ddMMyyyy}.png";
@@ -219,7 +244,7 @@
             {
                 Items = _kq.Items.Select(h => new LuuDanhGiaBuoiItem
                 {
-                    HocVienId = h.HocVienId.ToString(),
+                    HocVienId = h.HocVienId.ToString(), GioVao = h.GioVao,
                     BtvnBuoiTruoc = h.BtvnBuoiTruoc, DanhGiaBuoiHoc = Sach(h.DanhGiaBuoiHoc), NoiDungBuoiHoc = h.NoiDungBuoiHoc,
                     Btvn = h.Btvn, NoiDungBuoiToi = h.NoiDungBuoiToi, GhiChuCskh = h.GhiChuCskh,
                 }).ToList(),
@@ -254,10 +279,10 @@
             var data = new
             {
                 tieuDe = "ĐÁNH GIÁ HỌC SINH BUỔI HỌC",
-                thongTin = $"Mã lớp: {(string.IsNullOrEmpty(_kq.MaLop) ? _kq.TenLop : _kq.MaLop)}     Giáo viên: {_kq.GiaoVien ?? "—"}     Buổi học ngày: {Format.Ngay(_kq.NgayGio)}",
-                cot = new object[] { new { ten = "STT", rong = 50 }, new { ten = "Họ tên HV", rong = 190 }, new { ten = "TT", rong = 60 } }
+                thongTin = $"Mã lớp: {(string.IsNullOrEmpty(_kq.MaLop) ? _kq.TenLop : _kq.MaLop)}     Giáo viên: {_kq.GiaoVien ?? "—"}     Buổi học ngày: {Format.Ngay(_kq.NgayGio)}  {GioBatDau}",
+                cot = new object[] { new { ten = "STT", rong = 50 }, new { ten = "Họ tên HV", rong = 190 }, new { ten = "TT", rong = 60 }, new { ten = "Giờ vào", rong = 80 } }
                     .Concat(cotAnh.Select(c => (object)new { ten = c.Ten, rong = 250 })).ToArray(),
-                dong = _kq.Items.Select((h, i) => new[] { (i + 1).ToString(), h.HoTen, NhanTT(h.TrangThaiDiemDanh) }
+                dong = _kq.Items.Select((h, i) => new[] { (i + 1).ToString(), h.HoTen, NhanTT(h.TrangThaiDiemDanh), h.GioVao ?? "" }
                     .Concat(cotAnh.Select(c => c.Ma == "danh_gia" ? Sach(c.Lay(h)) ?? "" : c.Lay(h) ?? "")).ToArray()).ToArray(),
                 mau = _kq.Items.Select(h => MauAnh(h.TrangThaiDiemDanh)).ToArray(),
             };

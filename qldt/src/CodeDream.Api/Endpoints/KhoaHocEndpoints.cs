@@ -20,8 +20,13 @@ public static class KhoaHocEndpoints
             return Api.Page(ds, tong, p);
         }).Can(Modules.LopLich, Actions.View);
 
+        // Học phí chỉ Admin đặt / sửa; người khác gửi lên thì bỏ qua (tạo mới thì học phí = 0, Admin điền sau).
         kh.MapPost("", async (HttpContext c, KhoaHocService svc) =>
-            Api.Created(await svc.Tao(await c.BodyHopLe<TaoKhoaHocInput>())))
+        {
+            var input = await c.BodyHopLe<TaoKhoaHocInput>();
+            if (!c.NguoiDung().CoVaiTro(Roles.Admin)) input.HocPhi = 0;
+            return Api.Created(await svc.Tao(input));
+        })
             .Can(Modules.LopLich, Actions.Create);
 
         // Ma trận "Quyền học code": chương web học code (HOC_CODE_URL, mặc định cổng 3100) × khoá học.
@@ -51,7 +56,9 @@ public static class KhoaHocEndpoints
         kh.MapPut("/{id}", async (HttpContext c, KhoaHocService svc) =>
         {
             var id = c.RouteId();
-            return Api.Ok(await svc.CapNhat(id, await c.Body<CapNhatKhoaHocInput>()));
+            var input = await c.Body<CapNhatKhoaHocInput>();
+            if (!c.NguoiDung().CoVaiTro(Roles.Admin)) input.HocPhi = null;
+            return Api.Ok(await svc.CapNhat(id, input));
         }).Can(Modules.LopLich, Actions.Update);
 
         kh.MapGet("/{id}/khung-chuong-trinh", async (HttpContext c, KhoaHocService svc) =>

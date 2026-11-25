@@ -485,3 +485,49 @@ body {
   .modal-dialog.modal-rong { max-width: min(1400px, calc(100vw - 2rem)); margin-top: 1rem; margin-bottom: 1rem; }
 }
 .hv-lop-panel .min-w-0 { min-width: 0; }
+
+/* Lịch: buổi chưa có giáo viên — nền sọc chéo xám, viền đứt nét cam, dòng cảnh báo nhấp nháy nhẹ. Nhìn là biết cần phân công GV. */
+.lich-buoi.thieu-gv {
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--tblr-secondary) 22%, transparent) 0 6px, transparent 6px 12px),
+    color-mix(in srgb, var(--tblr-secondary) 12%, var(--tblr-bg-surface));
+  border: 2px dashed var(--tblr-orange);
+  border-inline-start-width: 4px;
+  border-inline-start-style: solid;
+  color: var(--tblr-body-color);
+}
+.lich-buoi.thieu-gv:hover { background-color: color-mix(in srgb, var(--tblr-orange) 14%, var(--tblr-bg-surface)); }
+.lich-buoi-thieu {
+  margin-top: 1px;
+  font-weight: 700;
+  color: var(--tblr-orange);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: lich-nhap-nhay 1.6s ease-in-out infinite;
+}
+.lich-thang-buoi.thieu-gv {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tblr-secondary) 18%, transparent) 0 5px, transparent 5px 10px);
+  outline: 1.5px dashed var(--tblr-orange);
+  outline-offset: -1.5px;
+}
+.lich-thang-buoi.thieu-gv .ten { color: var(--tblr-orange); font-weight: 600; }
+.thieu-gv-nhan { animation: lich-nhap-nhay 1.6s ease-in-out infinite; }
+.lich-canh-bao-gv {
+  display: flex; align-items: center; gap: .5rem; width: 100%;
+  padding: .55rem .75rem; border-radius: 8px; cursor: pointer; text-align: start;
+  border: 1.5px dashed var(--tblr-orange);
+  background: color-mix(in srgb, var(--tblr-orange) 10%, var(--tblr-bg-surface));
+  color: var(--tblr-body-color);
+}
+.lich-canh-bao-gv.dang-loc { border-style: solid; background: color-mix(in srgb, var(--tblr-orange) 20%, var(--tblr-bg-surface)); }
+.lich-canh-bao-gv .cham {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; background: var(--tblr-orange);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--tblr-orange) 60%, transparent);
+  animation: lich-toa 1.6s ease-out infinite;
+}
+@keyframes lich-nhap-nhay { 50% { opacity: .45; } }
+@keyframes lich-toa { to { box-shadow: 0 0 0 8px transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  .lich-buoi-thieu, .thieu-gv-nhan, .lich-canh-bao-gv .cham { animation: none; }
+}

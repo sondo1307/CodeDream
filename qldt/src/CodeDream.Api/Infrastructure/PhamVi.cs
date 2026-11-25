@@ -68,7 +68,10 @@ public static class PhamVi
     }
 }
 
-/// <summary>Đơn giá lương chỉ trả ra JSON cho Admin hoặc chính chủ, kể cả khi nằm trong dữ liệu lồng nhau (giáo viên của lớp...).</summary>
+/// <summary>
+/// Đơn giá lương chỉ trả ra JSON cho Admin hoặc chính chủ, kể cả khi nằm trong dữ liệu lồng nhau (giáo viên của lớp...).
+/// Học phí (giá) của khoá học chỉ trả ra cho Admin, kể cả khi khoá học nằm lồng trong lớp.
+/// </summary>
 public static class AnLuongJson
 {
     public static IServiceCollection AddAnLuongJson(this IServiceCollection s)
@@ -76,6 +79,7 @@ public static class AnLuongJson
         s.AddHttpContextAccessor();
         s.AddOptions<JsonOptions>().Configure<IHttpContextAccessor>((o, http) =>
         {
+            bool LaAdmin() => http.HttpContext?.Items["user"] is NguoiDung u && u.CoVaiTro(Roles.Admin);
             bool DuocXem(Guid id) => http.HttpContext?.Items["user"] is NguoiDung u && (u.CoVaiTro(Roles.Admin) || u.Id == id);
 
             o.SerializerOptions.TypeInfoResolver = new DefaultJsonTypeInfoResolver
@@ -84,6 +88,12 @@ public static class AnLuongJson
                 {
                     ti =>
                     {
+                        if (ti.Type == typeof(KhoaHoc))
+                        {
+                            foreach (var p in ti.Properties.Where(p => p.Name == "hoc_phi"))
+                                p.ShouldSerialize = (_, _) => LaAdmin();
+                            return;
+                        }
                         Func<object, bool>? duocXem = ti.Type == typeof(NguoiDung) ? x => DuocXem(((NguoiDung)x).Id)
                             : ti.Type == typeof(GiaoVienChiTiet) ? x => Guid.TryParse(((GiaoVienChiTiet)x).Id, out var id) && DuocXem(id)
                             : null;

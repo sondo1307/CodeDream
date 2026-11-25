@@ -59,7 +59,7 @@ var lienKet = builder.Configuration.GetSection("LienKetQldt").Get<LienKetQldtOpt
 builder.Services.AddSingleton(lienKet);
 builder.Services.AddHttpClient<IQldtClient, QldtClient>(c => c.Timeout = TimeSpan.FromSeconds(15));
 builder.Services.AddSingleton(_ => new CodeDream.HocCode.TienDo.BaiNopStore(Goc(thuongHieu.ThuMucDuLieu, "bai-nop")));
-builder.Services.AddSingleton(_ => new CodeDream.HocCode.TienDo.BanLuuStore(Goc(thuongHieu.ThuMucDuLieu, "ban-luu")));
+builder.Services.AddSingleton(_ => new CodeDream.HocCode.TienDo.DanhDauStore(Goc(thuongHieu.ThuMucDuLieu, "danh-dau")));
 builder.Services.AddSingleton(_ => new HoiDapStore(Goc(thuongHieu.ThuMucDuLieu, "hoi-dap.json")));
 builder.Services.AddSingleton<HoiDapService>();
 builder.Services.AddSingleton<CodeDream.HocCode.TienDo.TienDoLopService>();
@@ -408,34 +408,15 @@ api.MapGet("/bai-nop/{baiId}", (string baiId, HttpContext ctx, CodeDream.HocCode
         ? Results.Ok(nop.LichSu(toi.UserId, baiId))
         : Results.Ok(Array.Empty<CodeDream.HocCode.TienDo.BaiNop>()));
 
-// Bản code đã lưu (theo tài khoản) và bài đánh dấu ★ của người đang đăng nhập.
-api.MapGet("/danh-dau", (HttpContext ctx, CodeDream.HocCode.TienDo.BanLuuStore st) =>
-    NguoiDungHienTai.Tu(ctx.User) is { } toi ? Results.Ok(st.DanhDau(toi.UserId)) : Results.Ok(Array.Empty<string>()));
+// Bài đánh dấu ★ của người đang đăng nhập (nổi bật trong danh sách bài, để quay lại làm sau).
+api.MapGet("/danh-dau", (HttpContext ctx, CodeDream.HocCode.TienDo.DanhDauStore st) =>
+    NguoiDungHienTai.Tu(ctx.User) is { } toi ? Results.Ok(st.Lay(toi.UserId)) : Results.Ok(Array.Empty<string>()));
 
-api.MapGet("/ban-luu/{baiId}", (string baiId, HttpContext ctx, CodeDream.HocCode.TienDo.BanLuuStore st, BaiHocStore s) =>
-    NguoiDungHienTai.Tu(ctx.User) is { } toi
-        ? Results.Ok(st.Lay(toi.UserId, s.Lay(baiId)?.Id ?? baiId))
-        : Results.Ok(new CodeDream.HocCode.TienDo.LuuCuaBai(false, [])));
-
-api.MapPost("/ban-luu/{baiId}", async (string baiId, YeuCauLuuCode yc, HttpContext ctx, CodeDream.HocCode.TienDo.BanLuuStore st,
-    QuyenMuc q, BaiHocStore s) =>
-{
-    if (NguoiDungHienTai.Tu(ctx.User) is not { } toi) return Results.Json(new { loi = "Em cần đăng nhập để lưu code." }, statusCode: 401);
-    if (s.Lay(baiId) is not { } bai) return Results.NotFound(new { loi = "Không có bài học này." });
-    if (!await q.DuocHocBaiAsync(toi, s, bai.Id, ctx.RequestAborted)) return Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403);
-    try { return Results.Ok(st.Luu(toi.UserId, bai.Id, yc.NgonNgu ?? "", yc.Code ?? "", yc.Ten)); }
-    catch (LoiHoiDap e) { return Results.Json(new { loi = e.Message }, statusCode: e.Status); }
-});
-
-api.MapDelete("/ban-luu/{baiId}/{id}", (string baiId, string id, HttpContext ctx, CodeDream.HocCode.TienDo.BanLuuStore st, BaiHocStore s) =>
-    NguoiDungHienTai.Tu(ctx.User) is not { } toi ? Results.Unauthorized()
-    : st.Xoa(toi.UserId, s.Lay(baiId)?.Id ?? baiId, id) ? Results.NoContent() : Results.NotFound(new { loi = "Không thấy bản lưu này." }));
-
-api.MapPut("/danh-dau/{baiId}", (string baiId, YeuCauDanhDau yc, HttpContext ctx, CodeDream.HocCode.TienDo.BanLuuStore st, BaiHocStore s) =>
+api.MapPut("/danh-dau/{baiId}", (string baiId, YeuCauDanhDau yc, HttpContext ctx, CodeDream.HocCode.TienDo.DanhDauStore st, BaiHocStore s) =>
 {
     if (NguoiDungHienTai.Tu(ctx.User) is not { } toi) return Results.Json(new { loi = "Em cần đăng nhập để đánh dấu bài." }, statusCode: 401);
     if (s.Lay(baiId) is not { } bai) return Results.NotFound(new { loi = "Không có bài học này." });
-    st.DatDanhDau(toi.UserId, bai.Id, yc.DanhDau);
+    st.Dat(toi.UserId, bai.Id, yc.DanhDau);
     return Results.Ok(new { danhDau = yc.DanhDau });
 });
 
@@ -513,7 +494,6 @@ public partial class Program;
 
 record YeuCauChay(string NgonNgu, string Code, List<string> DauVao);
 record YeuCauNop(string BaiId, string NgonNgu, string Code);
-record YeuCauLuuCode(string? NgonNgu, string? Code, string? Ten);
 record YeuCauDanhDau(bool DanhDau);
 record TestTuyenSinh(string DauVao, string MongDoi);
 record YeuCauChamTuyenSinh(string NgonNgu, string Code, List<TestTuyenSinh> Tests, string? SoSanh);

@@ -394,6 +394,9 @@ public class DanhGiaBuoi : Base
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public HocVien? HocVien { get; set; }
 
+    /// <summary>Giờ học viên vào học (HH:mm, giờ Việt Nam).</summary>
+    public string? GioVao { get; set; }
+
     /// <summary>1. Nhận xét bài tập về nhà của buổi trước.</summary>
     public string? BtvnBuoiTruoc { get; set; }
 

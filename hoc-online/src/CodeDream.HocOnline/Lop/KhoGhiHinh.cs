@@ -6,7 +6,7 @@ namespace CodeDream.HocOnline.Lop;
 public sealed record FileGhiHinh(string Ten, long CoByte, DateTime Luc, DateTimeOffset? BuoiLuc = null);
 
 /// <summary>
-/// File ghi hình của lớp. Egress ghi vào {ThuMucEgress}/{thương hiệu}/{lopId:N}/{yyyyMMdd-HHmmss-fff}.mp4 bên trong container,
+/// File ghi hình của lớp. Egress ghi vào {ThuMucEgress}/{thương hiệu}/{lopId:N}/{yyyyMMdd-HHmmss-fff giờ VN}.mp4 bên trong container,
 /// cùng thư mục với {thuMuc}/{lopId:N}/ trên máy này.
 /// </summary>
 public sealed class KhoGhiHinh(string thuMuc, string thuMucEgress, string thuongHieu, TimeProvider gio)
@@ -19,7 +19,9 @@ public sealed class KhoGhiHinh(string thuMuc, string thuMucEgress, string thuong
     {
         // Không tự tạo thư mục: egress (uid 1001 trong container) tự tạo. Thư mục do web tạo (755, chủ là người khác)
         // sẽ chặn egress ghi file trên Linux.
-        var ten = $"{gio.GetLocalNow():yyyyMMdd-HHmmss-fff}.mp4"; // có mili giây: dừng rồi ghi lại trong cùng giây không đè file
+        // Giờ VN (+07:00) cố định, không theo múi giờ của máy chủ: thư mục lớp đọc lại tên này như giờ VN (mục 22.2).
+        // Có mili giây: dừng rồi ghi lại trong cùng giây không đè file.
+        var ten = $"{Vn.Gio(gio.GetUtcNow()):yyyyMMdd-HHmmss-fff}.mp4";
         if (batDauBuoi is { } b) ten = $"buoi-{Vn.Gio(b):yyyyMMdd-HHmm}_{ten}";
         return (ten, $"{thuMucEgress.TrimEnd('/')}/{thuongHieu}/{lopId:N}/{ten}");
     }

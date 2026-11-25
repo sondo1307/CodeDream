@@ -14,12 +14,13 @@ const baiId = new URLSearchParams(location.search).get("id");
 hienTrangThai($("trang-thai"));
 hienNguoiDung($("nguoi-dung"));
 
-const [bai, dsBai, dsNgonNgu, dsChuong, tienDo] = await Promise.all([
+const [bai, dsBai, dsNgonNgu, dsChuong, tienDo, danhDau] = await Promise.all([
   layJson(`/api/bai-hoc/${encodeURIComponent(baiId)}`),
   layJson("/api/bai-hoc"),
   layJson("/api/ngon-ngu"),
   layJson("/api/chuong"),
   layJson("/api/tien-do").catch(() => ({})),
+  layJson("/api/danh-dau").then(x => new Set(x)).catch(() => new Set()),
 ]).catch(e => {
   // Không mở được bài (vd. 403: chương chưa mở cho khoá học của em): báo lý do thay cho trang trống, dừng tại đây.
   $("ba-cot").innerHTML = `<section class="bang"><div class="de-bai"><p>${escapeHtml(e.message)}</p><p><a href="/">← Về danh sách bài</a></p></div></section>`;
@@ -30,7 +31,8 @@ document.title = `${bai.tieuDe} · ${window.THUONG_HIEU?.ten ?? "CodeDream"}`;
 // ---------- Chọn bài (bài đã hoàn thành có ✅, làm sai có ❌) ----------
 // Menu chọn của hệ điều hành không cho tô màu chữ trong <option>, nên dùng emoji có sẵn màu xanh/đỏ.
 const dauTT = id => ({ dung: "✅ ", sai: "❌ " })[tienDo[id]?.trangThai] ?? "";
-const tenChon = b => `${dauTT(b.id)}${(b.soHienThi || b.thuTu) ? (b.soHienThi || b.thuTu) + ". " : ""}${b.tieuDe}`;
+// Bài đã đánh dấu ★ có thêm ⭐ để dễ thấy trong ô chọn bài.
+const tenChon = b => `${dauTT(b.id)}${danhDau.has(b.id) ? "⭐ " : ""}${(b.soHienThi || b.thuTu) ? (b.soHienThi || b.thuTu) + ". " : ""}${b.tieuDe}`;
 const tuyChon = b => `<option value="${escapeHtml(b.id)}" ${b.id === bai.id ? "selected" : ""}>${escapeHtml(tenChon(b))}</option>`;
 $("chon-bai").innerHTML = dsBai.filter(b => !b.chuong).map(tuyChon).join("") +
   dsChuong.map(c => `<optgroup label="${escapeHtml(c.ten)}">${dsBai.filter(b => b.chuong === c.id).map(tuyChon).join("")}</optgroup>`).join("");
@@ -51,8 +53,8 @@ $("chon-bai").onchange = e => { location.href = `bai.html?id=${encodeURIComponen
 // Bài SQL: chương chỉ có code mẫu SQL. Ví dụ hiện CSDL dùng để chạy và bảng kết quả mong đợi thay cho đầu vào/đầu ra chữ.
 const laBaiSql = !!bai.codeMau.sql;
 const viDu = bai.soTestAn > 0 ? bai.tests : bai.tests.slice(0, 2);
-$("de-bai").innerHTML = `<h1>${(bai.soHienThi || bai.thuTu) ? (bai.soHienThi || bai.thuTu) + ". " : ""}${escapeHtml(bai.tieuDe)}<span id="dau-tich" class="dau-tich" title="Đã hoàn thành" hidden>✓</span>` +
-  `<button class="nut-sao" id="nut-danh-dau" type="button" aria-pressed="false" title="Đánh dấu bài này">☆</button></h1>` +
+$("de-bai").innerHTML = `<h1>${(bai.soHienThi || bai.thuTu) ? (bai.soHienThi || bai.thuTu) + ". " : ""}${escapeHtml(bai.tieuDe)}<span id="dau-tich" class="dau-tich" title="Đã hoàn thành" hidden>✓</span></h1>` +
+  `<button class="nut-danh-dau" id="nut-danh-dau" type="button" aria-pressed="false"></button>` +
   (bai.maGoc ? `<p class="phu">Mã bài ${escapeHtml(bai.maGoc)}${bai.doKho ? ` · <span class="sao">${"★".repeat(bai.doKho)}</span>` : ""}` +
     `${bai.soTestAn ? ` · nộp bài chấm thêm ${bai.soTestAn} test ẩn${laBaiSql ? " (CSDL khác, cùng cấu trúc)" : ""}` : ""}${bai.coKiemTra ? " · nhiều đáp án đúng" : ""}</p>` : "") +
   markdown(bai.deBai) +
@@ -121,82 +123,37 @@ $("chon-ngon-ngu").onchange = e => {
   ketQuaCham = "chưa chạy"; thongBaoLoi = null; testsCham = []; ketQuaMoiNhat = "chưa chạy"; loiMoiNhat = null;
   capNhatNutHoi();
 };
-// ---------- Lưu code vào tài khoản + đánh dấu bài ----------
-let banLuu = [];
-const tenNgonNgu = id => theoId[id]?.ten ?? id;
-function veBanLuu() {
-  $("dem-ban-luu").hidden = !banLuu.length;
-  $("dem-ban-luu").textContent = banLuu.length;
-  $("ds-ban-luu").innerHTML = banLuu.length
-    ? `<table class="ds-nop"><thead><tr><th>Bản lưu</th><th>Ngôn ngữ</th><th>Lúc</th><th></th></tr></thead><tbody>${banLuu.map(b => {
-        const dau = String(b.code).split("\n").find(d => d.trim())?.trim() ?? "";
-        return `<tr><td>${escapeHtml(b.ten || `${String(b.code).split("\n").length} dòng`)}<div class="phu ma-dong">${escapeHtml(dau.slice(0, 50))}</div></td>
-          <td>${escapeHtml(tenNgonNgu(b.ngonNgu))}</td><td title="${new Date(b.luc).toLocaleString("vi-VN")}">${thoiGian(b.luc)}</td>
-          <td class="phai-o"><button class="nut phu nho" data-mo-ban="${b.id}">Mở</button> <button class="nut phu nho" data-xoa-ban="${b.id}" title="Xoá bản lưu">✕</button></td></tr>`;
-      }).join("")}</tbody></table>`
-    : `<p class="trong">Chưa có bản lưu nào.</p>`;
-}
-function veDanhDau(co) {
-  const n = $("nut-danh-dau");
-  n.textContent = co ? "★" : "☆";
+// ---------- Đánh dấu ★ bài để nổi bật trong danh sách, quay lại làm sau ----------
+function veDanhDau() {
+  const co = danhDau.has(bai.id), n = $("nut-danh-dau");
+  n.innerHTML = co ? "★ Đã đánh dấu" : "☆ Đánh dấu bài";
   n.classList.toggle("bat", co);
   n.setAttribute("aria-pressed", String(co));
-  n.title = co ? "Bỏ đánh dấu bài này" : "Đánh dấu bài này để tìm lại nhanh";
+  n.title = co ? "Bỏ đánh dấu bài này" : "Đánh dấu ★ để bài nổi bật trong danh sách, quay lại làm sau";
+  // Nút ★ trên thanh trên cùng: luôn thấy dù đang ở tab nào hay đã cuộn đề bài.
+  const t = $("nut-danh-dau-tren");
+  t.textContent = co ? "★" : "☆";
+  t.classList.toggle("bat", co);
+  t.setAttribute("aria-pressed", String(co));
+  t.title = co ? "Bỏ đánh dấu bài này" : "Đánh dấu ★ bài này để quay lại làm sau";
+  const o = $("chon-bai").querySelector(`option[value="${CSS.escape(bai.id)}"]`);
+  if (o) o.textContent = tenChon(bai);
 }
-async function taiBanLuu() {
-  try { const r = await layJson(`/api/ban-luu/${encodeURIComponent(bai.id)}`); banLuu = r.ban ?? []; veDanhDau(!!r.danhDau); }
-  catch { banLuu = []; }
-  veBanLuu();
-}
-function baoNhanh(chu) {
-  const o = $("trang-thai-chay");
-  o.textContent = chu;
-  clearTimeout(baoNhanh.hen);
-  baoNhanh.hen = setTimeout(() => { if (o.textContent === chu) o.textContent = ""; }, 3000);
-}
-async function luuCode() {
-  const code = editor.getValue();
-  if (banLuu[0] && banLuu[0].code === code && banLuu[0].ngonNgu === ngonNgu) { baoNhanh("Bản này đã lưu rồi."); return; }
-  $("nut-luu").disabled = true;
-  try {
-    const b = await layJson(`/api/ban-luu/${encodeURIComponent(bai.id)}`, {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ngonNgu, code }),
-    });
-    banLuu = [b, ...banLuu].slice(0, 20);
-    veBanLuu();
-    baoNhanh("💾 Đã lưu code vào tài khoản.");
-  } catch (e) { baoNhanh(e.message); }
-  finally { $("nut-luu").disabled = false; }
-}
-$("nut-luu").onclick = luuCode;
-addEventListener("keydown", e => {
-  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "s") { e.preventDefault(); luuCode(); }
-}, true);
-$("ds-ban-luu").onclick = async e => {
-  const mo = e.target.closest("[data-mo-ban]")?.dataset.moBan, xoa = e.target.closest("[data-xoa-ban]")?.dataset.xoaBan;
-  if (mo) {
-    const b = banLuu.find(x => x.id === mo);
-    if (!b || !confirm("Mở bản lưu này? Code đang viết sẽ bị thay (nên bấm 💾 Lưu trước nếu muốn giữ).")) return;
-    if (b.ngonNgu !== ngonNgu && theoId[b.ngonNgu]?.coSan) { $("chon-ngon-ngu").value = b.ngonNgu; $("chon-ngon-ngu").dispatchEvent(new Event("change")); }
-    editor.setValue(b.code);
-  } else if (xoa && confirm("Xoá bản lưu này?")) {
-    try {
-      await fetch(`/api/ban-luu/${encodeURIComponent(bai.id)}/${encodeURIComponent(xoa)}`, { method: "DELETE" });
-      banLuu = banLuu.filter(x => x.id !== xoa);
-      veBanLuu();
-    } catch { baoNhanh("Chưa xoá được, em thử lại nhé."); }
-  }
-};
-$("nut-danh-dau").onclick = async () => {
-  const co = $("nut-danh-dau").getAttribute("aria-pressed") !== "true";
-  veDanhDau(co);
+$("nut-danh-dau").onclick = $("nut-danh-dau-tren").onclick = async () => {
+  const co = !danhDau.has(bai.id);
+  co ? danhDau.add(bai.id) : danhDau.delete(bai.id);
+  veDanhDau();
   try {
     await layJson(`/api/danh-dau/${encodeURIComponent(bai.id)}`, {
       method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ danhDau: co }),
     });
-  } catch (e) { veDanhDau(!co); baoNhanh(e.message); }
+  } catch (e) {
+    co ? danhDau.delete(bai.id) : danhDau.add(bai.id);
+    veDanhDau();
+    alert(e.message);
+  }
 };
-taiBanLuu();
+veDanhDau();
 
 $("nut-lam-lai").onclick = () => {
   if (confirm("Trả về code ban đầu? Code hiện tại sẽ mất.")) { editor.setValue(codeBanDau()); luu.ghi(khoaCode(), codeBanDau()); }

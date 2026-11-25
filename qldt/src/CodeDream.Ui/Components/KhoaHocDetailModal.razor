@@ -30,9 +30,12 @@
                 <div class="col-12 col-sm-6">
                     <NumberInput TValue="int" Label="Số buổi" @bind-Value="_soBuoi" />
                 </div>
-                <div class="col-12 col-sm-6">
-                    <NumberInput TValue="decimal" Label="Học phí (₫)" @bind-Value="_hocPhi" />
-                </div>
+                @if (Auth.CoVaiTro(Roles.Admin))
+                {
+                    <div class="col-12 col-sm-6">
+                        <NumberInput TValue="decimal" Label="Học phí (₫)" @bind-Value="_hocPhi" />
+                    </div>
+                }
                 <div class="col-12">
                     <MauInput @bind-Value="_mau" />
                 </div>
@@ -64,7 +67,10 @@
                         @Row("Môn", Format.Gach(Khoa.Mon))
                         @Row("Cấp độ", Format.Gach(Khoa.CapDo))
                         @Row("Số buổi", Khoa.SoBuoi.ToString())
-                        @Row("Học phí", Format.Tien(Khoa.HocPhi))
+                        @if (Auth.CoVaiTro(Roles.Admin))
+                        {
+                            @Row("Học phí", Format.Tien(Khoa.HocPhi))
+                        }
                         @Row("Độ tuổi", DoTuoi())
                         @Row("Điểm test tối thiểu", Khoa.DiemTestToiThieu is { } d ? $"{d}/100" : "—")
                         @Row("Khoá tiên quyết", Format.Gach(_tenTienQuyet))
@@ -149,7 +155,7 @@
                 Mon = _mon,
                 CapDo = _capDo,
                 SoBuoi = _soBuoi,
-                HocPhi = _hocPhi,
+                HocPhi = Auth.CoVaiTro(Roles.Admin) ? _hocPhi : null, // không phải Admin: không có giá trong tay, không gửi để khỏi ghi đè
                 MoTa = _moTa,
                 KichHoat = _kichHoat,
                 Mau = _mau,

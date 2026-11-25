@@ -146,8 +146,9 @@ public class LopTests
         using var tam = new ThuMucTam();
         var k = new KhoGhiHinh(tam.DuongDan, "/out", "CodeDream", new GioCoDinh(Luc));
         var (ten, egress) = k.FileMoi(LopId);
-        Assert.Equal("20261122-120000-000.mp4", ten);
-        Assert.Equal($"/out/CodeDream/{LopId:N}/20261122-120000-000.mp4", egress);
+        // Tên theo giờ VN (+07:00) dù máy (GioCoDinh) ở UTC.
+        Assert.Equal("20261122-190000-000.mp4", ten);
+        Assert.Equal($"/out/CodeDream/{LopId:N}/20261122-190000-000.mp4", egress);
         // Web không tự tạo thư mục lớp (egress tạo, xem KhoGhiHinh.FileMoi).
         Assert.False(Directory.Exists(k.ThuMucLop(LopId)));
         Assert.Empty(k.DanhSach(LopId));
@@ -156,7 +157,7 @@ public class LopTests
         File.WriteAllBytes(Path.Combine(k.ThuMucLop(LopId), "20261122-110000.mp4"), new byte[5]);
         File.WriteAllText(Path.Combine(k.ThuMucLop(LopId), "ghi-chu.txt"), "x");
         File.WriteAllText(Path.Combine(tam.DuongDan, "ngoai.mp4"), "x");
-        Assert.Equal([("20261122-120000-000.mp4", 10L), ("20261122-110000.mp4", 5L)], k.DanhSach(LopId).Select(f => (f.Ten, f.CoByte)));
+        Assert.Equal([("20261122-190000-000.mp4", 10L), ("20261122-110000.mp4", 5L)], k.DanhSach(LopId).Select(f => (f.Ten, f.CoByte)));
         Assert.NotNull(k.DuongDan(LopId, ten));
         Assert.Null(k.DuongDan(LopId, "../ngoai.mp4"));
         Assert.Null(k.DuongDan(LopId, "ghi-chu.txt"));
