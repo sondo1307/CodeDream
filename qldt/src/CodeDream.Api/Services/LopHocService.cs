@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CodeDream.Api.Services;
 
-public partial class LopHocService(AppDb db, AppConfig cfg)
+public partial class LopHocService(AppDb db, AppConfig cfg, GvVaoLopService? gvVaoLop = null)
 {
     private const string KhongThay = "Không tìm thấy lớp học";
     private const string LoiDanhSach = "Không lấy được danh sách";
@@ -161,6 +161,7 @@ public partial class LopHocService(AppDb db, AppConfig cfg)
     public async Task<LopHoc> CapNhat(Guid id, CapNhatLopHocInput input)
     {
         var lop = await db.LopHocs.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
+        var gvCu = lop.GiaoVienId;
         if (input.Ten is not null) lop.Ten = input.Ten;
         if (input.KhoaHocId is not null)
         {
@@ -208,6 +209,8 @@ public partial class LopHocService(AppDb db, AppConfig cfg)
         DienLinkHocOnline(lop);
         lop.UpdatedAt = Vn.Now;
         await db.Luu(ApiException.BadRequest);
+        // Buổi không có danh sách người dạy trả lương cho GV lớp: đổi GV lớp thì khoản trừ vào muộn đi theo (tru-luong-gv.md §4).
+        if (gvCu != lop.GiaoVienId && gvVaoLop is not null) await gvVaoLop.TinhLaiLop(id);
         return await LayTheoId(id);
     }
 

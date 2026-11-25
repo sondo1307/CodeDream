@@ -11,7 +11,7 @@ namespace CodeDream.Api.Services;
 /// Đơn xin nghỉ của giáo viên/trợ giảng: nghỉ một buổi, nhiều buổi hoặc nghỉ hẳn một lớp.
 /// Admin duyệt mọi đơn; Quản lý duyệt đơn của lớp mình quản lý. Duyệt thì đổi người dạy hoặc hủy buổi ngay trong transaction.
 /// </summary>
-public class DonNghiGvService(AppDb db, ThongBaoService thongBao, ILogger<DonNghiGvService> log)
+public class DonNghiGvService(AppDb db, ThongBaoService thongBao, GvVaoLopService gvVaoLop, ILogger<DonNghiGvService> log)
 {
     private const string KhongThay = "Không tìm thấy đơn xin nghỉ";
 
@@ -417,9 +417,29 @@ public class DonNghiGvService(AppDb db, ThongBaoService thongBao, ILogger<DonNgh
             db.ChangeTracker.Clear();
         }
 
+        if (dongY) await TinhLaiTruLuong(don);
         var dto = await LayDto(id);
         await BaoKetQua(dto, dongY, buoiDuocThay);
         return dto;
+    }
+
+    /// <summary>
+    /// Duyệt đơn đổi người hưởng lương của buổi (dạy thay, đổi danh sách người dạy, đổi GV lớp): tính lại khoản trừ vào muộn
+    /// để khoản đi theo người được trả lương (tru-luong-gv.md §4). Lỗi chỉ ghi log (đơn đã duyệt xong).
+    /// </summary>
+    private async Task TinhLaiTruLuong(DonXinNghiGv don)
+    {
+        try
+        {
+            if (don.Loai == LoaiDonNghiGv.NghiLop) await gvVaoLop.TinhLaiLop(don.LopHocId);
+            else await gvVaoLop.TinhLaiCacBuoi(await db.DonXinNghiGvBuois.AsNoTracking().Where(x => x.DonId == don.Id)
+                .Select(x => x.BuoiHocId).ToListAsync());
+        }
+        catch (Exception e) when (DbLoi.LaLoiDb(e))
+        {
+            log.LogError(e, "Không tính lại được khoản trừ lương sau khi duyệt đơn {Id}", don.Id);
+            db.ChangeTracker.Clear();
+        }
     }
 
     /// <summary>Đơn gửi muộn được duyệt: ghi một lỗi giám sát kèm tiền phạt, tính vào tháng gửi đơn.</summary>

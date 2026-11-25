@@ -206,6 +206,14 @@ public static class TichHopHocCodeEndpoints
             return Api.Ok(await svc.DiemDanhOnlineBuoi(buoiId, input));
         });
 
+        // Lớp học online (A6) ghi giờ vào lớp của người dạy; giữ giờ sớm nhất, sinh khoản trừ lương nếu muộn (qldt/docs/tru-luong-gv.md §4).
+        th.MapPost("/buoi/{id}/gv-vao-lop", async (HttpContext c, GvVaoLopService svc) =>
+        {
+            var buoiId = c.RouteId();
+            var input = await c.Body<GvVaoLopOnlineInput>();
+            return Api.Ok(await svc.GhiTuLopOnline(buoiId, input));
+        });
+
         // Thông báo trong QLĐT (chuông thông báo) khi có câu hỏi mới cho thầy cô.
         th.MapPost("/thong-bao", async (HttpContext c, ThongBaoService svc) =>
         {

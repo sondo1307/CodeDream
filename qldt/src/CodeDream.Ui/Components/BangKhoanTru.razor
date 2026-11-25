@@ -1,0 +1,199 @@
+@* Bảng khoản phạt / trừ lương (qldt/docs/tru-luong-gv.md §10): dùng chung cho Lương của tôi, tab Lương nhân viên và trang Giờ vào lớp GV.
+   Khoản đã miễn hoặc thuộc buổi đã hủy: số tiền gạch ngang, không tính vào tổng. *@
+@inject IJSRuntime JS
+
+<div class="table-responsive @(KhongVien ? "" : "border")">
+    <table class="table table-sm table-vcenter mb-0">
+        <thead>
+            <tr>
+                <th>Ngày</th>
+                @if (HienNguoi)
+                {
+                    <th>Giáo viên</th>
+                }
+                <th>Lớp</th>
+                <th>Lỗi</th>
+                <th>Lý do</th>
+                <th class="text-end">Số tiền</th>
+                <th>Trạng thái</th>
+                @if (HienNguon)
+                {
+                    <th>Nguồn</th>
+                }
+                @if (QuanTri)
+                {
+                    <th class="cot-thao-tac"></th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var k in Ds)
+            {
+                <tr @key="k.Id">
+                    <td class="text-nowrap text-secondary">@k.Ngay.ToString("dd/MM", System.Globalization.CultureInfo.InvariantCulture)</td>
+                    @if (HienNguoi)
+                    {
+                        <td class="text-nowrap">@k.HoTen</td>
+                    }
+                    <td>@Format.Gach(k.TenLop)</td>
+                    <td class="text-nowrap">@k.TenLoi</td>
+                    <td>@k.LyDo</td>
+                    <td class="@($"text-end text-nowrap {(k.TinhVaoLuong ? "text-red fw-medium" : ChoTru(k) ? "text-secondary" : "text-secondary text-decoration-line-through")}")">-@Format.Tien(k.SoTien)</td>
+                    <td>
+                        @if (k.BuoiHuy)
+                        {
+                            <span class="text-secondary">Buổi đã hủy</span>
+                            <div class="small text-secondary">Không trừ</div>
+                        }
+                        else if (ChoTru(k))
+                        {
+                            <span class="text-orange">Chờ trừ</span>
+                            <div class="small text-secondary">Buổi chưa được ghi đã dạy (chưa tính lương buổi) nên chưa trừ</div>
+                        }
+                        else if (k.TrangThai == TrangThaiKhoanTru.Mien)
+                        {
+                            <span class="text-green">Được miễn</span>
+                            <div class="small text-secondary">Lý do miễn: @k.LyDoMien@(k.NguoiMien is { } nm ? $" ({nm})" : "")</div>
+                        }
+                        else
+                        {
+                            <span class="text-red">Trừ</span>
+                        }
+                    </td>
+                    @if (HienNguon)
+                    {
+                        <td class="text-nowrap small text-secondary">@(k.Nguon == NguonKhoanTru.ThuCong ? "Thủ công" : "Tự động")</td>
+                    }
+                    @if (QuanTri)
+                    {
+                        <td class="cot-thao-tac">
+                            <div class="btn-list justify-content-end flex-nowrap">
+                                @if (k.TrangThai == TrangThaiKhoanTru.Mien)
+                                {
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@_dang" @onclick="() => BoMien(k)">Bỏ miễn</button>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@_dang" @onclick="() => MoMien(k)">Miễn</button>
+                                }
+                                @if (k.Nguon == NguonKhoanTru.ThuCong)
+                                {
+                                    <NutIcon Loai="xoa" Disabled="_dang" OnClick="() => Xoa(k)" />
+                                }
+                            </div>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+        @if (HienTong)
+        {
+            <tfoot>
+                <tr>
+                    <td colspan="@(4 + (HienNguoi ? 1 : 0))" class="fw-semibold">Tổng trừ</td>
+                    <td class="text-end text-nowrap fw-semibold text-red">-@Format.Tien(Ds.Where(k => k.TinhVaoLuong).Sum(k => k.SoTien))</td>
+                    <td colspan="@(1 + (HienNguon ? 1 : 0) + (QuanTri ? 1 : 0))"></td>
+                </tr>
+            </tfoot>
+        }
+    </table>
+</div>
+@if (_loi != "")
+{
+    <div class="mt-2"><ErrorText Text="@_loi" /></div>
+}
+
+<Modal Open="_mien is not null" OnClose="() => _mien = null" Title="Miễn khoản trừ lương">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => _mien = null">Hủy</Button>
+        <Button OnClick="Mien" Disabled="@(_dang || string.IsNullOrWhiteSpace(_lyDoMien))">@(_dang ? "Đang lưu..." : "Miễn")</Button>
+    </Footer>
+    <ChildContent>
+        @if (_mien is { } m)
+        {
+            <p class="mb-2">@m.HoTen · @m.LyDo · <span class="text-red">-@Format.Tien(m.SoTien)</span></p>
+            <Textarea Label="Lý do miễn *" Rows="2" Placeholder="Ví dụ: mạng trung tâm lỗi, đã báo trước..." @bind-Value="_lyDoMien" />
+            @if (_loiModal != "")
+            {
+                <div class="mt-2"><ErrorText Text="@_loiModal" /></div>
+            }
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    /// <summary>Khoản áp dụng của buổi chưa ghi đã dạy: chưa trừ, sẽ trừ khi buổi được tính lương.</summary>
+    private static bool ChoTru(KhoanTruItem k) => k.BuoiChuaDay && k.TrangThai == TrangThaiKhoanTru.ApDung;
+
+    [Parameter, EditorRequired] public List<KhoanTruItem> Ds { get; set; } = [];
+    /// <summary>Hiện cột giáo viên (danh sách nhiều người).</summary>
+    [Parameter] public bool HienNguoi { get; set; }
+    [Parameter] public bool HienNguon { get; set; }
+    [Parameter] public bool HienTong { get; set; } = true;
+    /// <summary>Admin: nút Miễn / Bỏ miễn / Xoá (khoản thủ công).</summary>
+    [Parameter] public bool QuanTri { get; set; }
+    [Parameter] public bool KhongVien { get; set; }
+    /// <summary>Sau khi miễn / bỏ miễn / xoá (để trang tải lại).</summary>
+    [Parameter] public EventCallback DaDoi { get; set; }
+
+    private KhoanTruItem? _mien;
+    private string _lyDoMien = "";
+    private string _loi = "";
+    private string _loiModal = "";
+    private bool _dang;
+
+    private void MoMien(KhoanTruItem k)
+    {
+        _mien = k;
+        _lyDoMien = "";
+        _loiModal = "";
+    }
+
+    private async Task Mien()
+    {
+        if (_mien is not { } k) return;
+        _dang = true;
+        _loiModal = "";
+        try
+        {
+            await Api.Put($"/tru-luong/khoan/{k.Id}/mien", new MienKhoanTruInput { LyDo = _lyDoMien });
+            _mien = null;
+            await DaDoi.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiModal = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dang = false;
+        }
+    }
+
+    private Task BoMien(KhoanTruItem k) => Goi(() => Api.Put($"/tru-luong/khoan/{k.Id}/bo-mien"));
+
+    private async Task Xoa(KhoanTruItem k)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Xoá khoản trừ \"{k.LyDo}\" của {k.HoTen}?")) return;
+        await Goi(() => Api.Del($"/tru-luong/khoan/{k.Id}"));
+    }
+
+    private async Task Goi(Func<Task> f)
+    {
+        _dang = true;
+        _loi = "";
+        try
+        {
+            await f();
+            await DaDoi.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dang = false;
+        }
+    }
+}

@@ -10,7 +10,7 @@ namespace CodeDream.Api.Services;
 public record LichQuery(string LopHocId = "", string GiaoVienId = "", string QuanLyId = "", string Phong = "",
     DateTimeOffset? Tu = null, DateTimeOffset? Den = null, string TroGiangId = "");
 
-public class BuoiHocService(AppDb db)
+public class BuoiHocService(AppDb db, GvVaoLopService gvVaoLop)
 {
     private const string KhongThay = "Không tìm thấy buổi học";
 
@@ -94,10 +94,18 @@ public class BuoiHocService(AppDb db)
     }
 
     /// <summary>Đổi lịch / nội dung / trạng thái một buổi (FR-DD-02, FR-LH-05).</summary>
-    public async Task<BuoiHoc> CapNhat(Guid id, DoiLichBuoiInput input)
+    /// <remarks>
+    /// Đổi giờ buổi đã có giờ vào lớp của giáo viên làm đổi phút muộn và khoản trừ lương (có thể xoá khoản trừ mà không qua "Miễn"),
+    /// nên chỉ Admin được làm (tru-luong-gv.md §4). <paramref name="user"/> null = gọi nội bộ (không kiểm).
+    /// </remarks>
+    public async Task<BuoiHoc> CapNhat(Guid id, DoiLichBuoiInput input, NguoiDung? user = null)
     {
         const string loi = "Không cập nhật được";
         var b = await db.BuoiHocs.FirstOrDefaultAsync(x => x.Id == id) ?? throw ApiException.NotFound(KhongThay);
+        var doiGio = input.NgayGio is { } ng && ng != b.NgayGio;
+        if (doiGio && user is not null && !user.CoVaiTro(Roles.Admin) && await gvVaoLop.CoGioVao(id))
+            throw ApiException.Forbidden("Buổi này đã có giờ vào lớp của giáo viên (ảnh hưởng khoản trừ lương): chỉ Admin được đổi giờ buổi");
+        var thayCu = b.GiaoVienThayId;
         if (!string.IsNullOrEmpty(input.LyDoNghi) && !LyDoNghiBuoi.HopLe(input.LyDoNghi))
             throw ApiException.BadRequest("Lý do nghỉ không hợp lệ");
         if (input.NgayGio is { } moi && moi != b.NgayGio)
@@ -129,7 +137,11 @@ public class BuoiHocService(AppDb db)
             if (input.GiaoVienIds is null && cu != b.GiaoVienThayId) await DoiGvChinhTrongDanhSach(b, cu);
         }
         b.UpdatedAt = Vn.Now;
+        var doiNguoi = input.GiaoVienIds is not null || thayCu != b.GiaoVienThayId;
         await db.Luu(_ => ApiException.ServerError(loi));
+        // Chỉ khi giờ hoặc người dạy đổi mới tính lại giờ vào lớp và khoản trừ lương (tru-luong-gv.md §4);
+        // sửa ghi chú / phòng / link / nội dung / trạng thái không đụng khoản trừ đã có.
+        if (doiGio || doiNguoi) await gvVaoLop.TinhLaiBuoi(id);
         return await LayTheoId(id);
     }
 

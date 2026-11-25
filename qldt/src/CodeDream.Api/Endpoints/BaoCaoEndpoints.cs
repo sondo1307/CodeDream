@@ -107,7 +107,7 @@ public static class BaoCaoEndpoints
     {
         var lt = api.MapGroup("/luong-cua-toi").RequireLogin().RequireRole(CodeDream.Shared.TinhNang.Sale ? [Roles.GiaoVien, Roles.Sale, Roles.Admin] : [Roles.GiaoVien, Roles.Admin]);
 
-        lt.MapGet("", async (HttpContext c, LuongService svc) =>
+        lt.MapGet("", async (HttpContext c, LuongService svc, GvVaoLopService gvVaoLop) =>
         {
             var (tu, den) = KhoangThang(c.Q("thang"));
             var thang = ThangStr(tu);
@@ -117,6 +117,7 @@ public static class BaoCaoEndpoints
                 Luong = await svc.LuongMotNguoi(userId, tu, den),
                 Thang = thang,
                 XacNhan = await svc.LayXacNhan(userId, thang),
+                GioVaoLop = await gvVaoLop.CuaToi(userId, tu, den),
             });
         });
 

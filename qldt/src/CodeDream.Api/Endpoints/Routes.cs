@@ -29,6 +29,7 @@ public static class Routes
         api.MapCoSo();
         api.MapBacGiaoVien();
         api.MapGiamSat();
+        api.MapTruLuong();
         api.MapPhanBoQuanLy();
         api.MapTichHopHocCode();
         api.MapTichHopTuyenSinh();

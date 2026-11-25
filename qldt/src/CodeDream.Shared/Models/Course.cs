@@ -326,6 +326,16 @@ public class BuoiHoc : Base
         var ds = (rows ?? GiaoViens ?? []).Select(x => x.NguoiDungId).Distinct().ToList();
         return ds.Count > 0 ? ds : new[] { GiaoVienThayId ?? lop.GiaoVienId, lop.TroGiangId }.OfType<Guid>().Distinct().ToList();
     }
+
+    /// <summary>
+    /// Người hưởng lương của buổi (đúng luật tính lương): danh sách người dạy (<paramref name="rows"/>, mặc định <see cref="GiaoViens"/>);
+    /// rỗng thì GV dạy thay hoặc GV của lớp. Khác <see cref="NguoiDay"/> ở chỗ không cộng trợ giảng.
+    /// </summary>
+    public List<Guid> NguoiHuongLuong(LopHoc lop, IEnumerable<BuoiHocGiaoVien>? rows = null)
+    {
+        var ds = (rows ?? GiaoViens ?? []).Select(x => x.NguoiDungId).Distinct().ToList();
+        return ds.Count > 0 ? ds : new[] { GiaoVienThayId ?? lop.GiaoVienId }.OfType<Guid>().ToList();
+    }
 }
 
 /// <summary>Một người thực dạy một buổi học.</summary>

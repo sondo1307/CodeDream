@@ -11,7 +11,7 @@
     {
         <Spinner />
     }
-    else if (_luong is null || _luong.SoLuong == 0)
+    else if (_luong is null || (_luong.SoLuong == 0 && (_luong.KhoanTru?.Count ?? 0) == 0))
     {
         <EmptyState>Tháng này bạn chưa có dữ liệu lương.</EmptyState>
     }
@@ -33,7 +33,11 @@
             <div class="col-12 col-sm-4">
                 <Card Class="h-100">
                     <div class="subheader">Lương thực nhận</div>
-                    <div class="h1 mt-2 mb-0 text-nowrap text-green">@Format.Tien((decimal)_luong.Luong)</div>
+                    <div class="@($"h1 mt-2 mb-0 text-nowrap {(_luong.Luong < 0 ? "text-red" : "text-green")}")">@Format.Tien((decimal)_luong.Luong)</div>
+                    @if (_luong.TongTru > 0)
+                    {
+                        <div class="small text-secondary mt-1">Trước trừ @Format.Tien((decimal)_luong.LuongTruocTru) · Trừ <span class="text-red">-@Format.Tien((decimal)_luong.TongTru)</span></div>
+                    }
                 </Card>
             </div>
         </div>
@@ -114,12 +118,71 @@
                 }
             </ChildContent>
         </Table>
+
+        @* Phạt / trừ lương (qldt/docs/tru-luong-gv.md §10) *@
+        <h3 class="mt-4 mb-2">Phạt / trừ lương</h3>
+        @if ((_luong.KhoanTru?.Count ?? 0) == 0)
+        {
+            <div class="text-secondary">Tháng này bạn không bị trừ lương.</div>
+        }
+        else
+        {
+            <div class="card">
+                <BangKhoanTru Ds="_luong.KhoanTru!" KhongVien="true" />
+            </div>
+        }
+
+        @if (_gioVao is { Count: > 0 })
+        {
+            var coMuon = _gioVao.Any(g => g.PhutMuon >= 1 || g.GioVao is null);
+            var mo = _moGioVao ?? coMuon;
+            <h3 class="mt-4 mb-2">
+                <button type="button" class="btn btn-link p-0 text-reset fw-bold text-decoration-none" @onclick="() => _moGioVao = !mo">
+                    @(mo ? "▾" : "▸") Giờ vào lớp online
+                </button>
+            </h3>
+            @if (mo)
+            {
+                <Table>
+                    <Head><tr><Th>Buổi</Th><Th>Lớp</Th><Th>Giờ vào</Th><Th></Th></tr></Head>
+                    <ChildContent>
+                        @foreach (var g in _gioVao)
+                        {
+                            <Tr>
+                                <Td Class="text-nowrap">@Format.NgayGio(g.NgayGio)</Td>
+                                <Td>@g.LopTen</Td>
+                                <Td Class="text-nowrap">@(g.GioVao is { } v ? v.ToString("HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture) : "—")</Td>
+                                <Td Class="text-nowrap">
+                                    @if (g.GioVao is null)
+                                    {
+                                        <span class="text-red">Chưa vào lớp</span>
+                                    }
+                                    else if (g.PhutMuon >= 1)
+                                    {
+                                        <span class="text-orange">Muộn @g.PhutMuon phút</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-green">Đúng giờ</span>
+                                    }
+                                </Td>
+                            </Tr>
+                        }
+                    </ChildContent>
+                </Table>
+                <div class="small text-secondary mt-1">
+                    Giờ vào lớp lấy từ lớp học online: lần đầu bạn vào link lớp, tính từ giờ bắt đầu buổi học. Thấy sai, bấm Báo sai / Phản hồi.
+                </div>
+            }
+        }
     }
 </div>
 
 @code {
     private string _thang = Format.ThangNay();
     private LuongNhanVien? _luong;
+    private List<GioVaoLopCuaToi>? _gioVao;
+    private bool? _moGioVao;
     private XacNhanLuong? _xn;
     private bool _loading = true;
     private bool _moPhanHoi;
@@ -166,6 +229,8 @@
             var r = await Api.Get<LuongCuaToi>("/luong-cua-toi" + ApiClient.Qs(("thang", _thang)));
             _luong = r.Data?.Luong;
             _xn = r.Data?.XacNhan;
+            _gioVao = r.Data?.GioVaoLop;
+            _moGioVao = null;
         }
         catch (Exception e) when (e is ApiError or HttpRequestException)
         {

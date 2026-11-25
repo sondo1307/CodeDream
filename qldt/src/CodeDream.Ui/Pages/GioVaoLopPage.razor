@@ -1,0 +1,440 @@
+@page "/gio-vao-lop"
+
+@* Giờ vào lớp online của giáo viên và khoản trừ lương (qldt/docs/tru-luong-gv.md §8, §10).
+   Admin: mọi lớp, miễn / thêm khoản trừ. Quản lý: lớp mình quản lý, chỉ xem. *@
+<div>
+    <PageHeader Title="Giờ vào lớp của giáo viên" Subtitle="Giờ giáo viên vào link lớp học online (lần đầu) so với giờ bắt đầu buổi học, và các khoản trừ lương.">
+        <Actions>
+            @if (_admin)
+            {
+                <a href="cau-hinh-tru-luong" class="btn btn-outline-secondary">Cấu hình trừ lương</a>
+            }
+        </Actions>
+    </PageHeader>
+
+    <ul class="nav nav-bordered flex-nowrap overflow-auto text-nowrap mb-3">
+        <li class="nav-item"><button @onclick="() => DoiTab(TabGio)" class="nav-link @(_tab == TabGio ? "active" : "")">Giờ vào lớp</button></li>
+        <li class="nav-item"><button @onclick="() => DoiTab(TabKhoan)" class="nav-link @(_tab == TabKhoan ? "active" : "")">Khoản trừ lương</button></li>
+    </ul>
+
+    @if (_tab == TabGio)
+    {
+        <div class="d-flex flex-wrap align-items-end gap-2 mb-3">
+            <div><Input Label="Từ ngày" Type="date" Value="@_tu" ValueChanged="v => DatLoc(() => _tu = v)" /></div>
+            <div><Input Label="Đến ngày" Type="date" Value="@_den" ValueChanged="v => DatLoc(() => _den = v)" /></div>
+            <div style="min-width:12rem">
+                <Select Label="Giáo viên" Value="@_gv" ValueChanged="v => DatLoc(() => _gv = v)">
+                    <option value="">Tất cả</option>
+                    @foreach (var g in _dsGv)
+                    {
+                        <option value="@g.Id">@g.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div style="min-width:12rem">
+                <Select Label="Lớp" Value="@_lop" ValueChanged="v => DatLoc(() => _lop = v)">
+                    <option value="">Tất cả lớp online</option>
+                    @foreach (var l in _dsLop)
+                    {
+                        <option value="@l.Id">@l.Ten</option>
+                    }
+                </Select>
+            </div>
+            <div>
+                <Select Label="Tình trạng" Value="@_tinhTrang" ValueChanged="v => DatLoc(() => _tinhTrang = v)">
+                    <option value="">Tất cả</option>
+                    <option value="@TinhTrangVaoLop.DungGio">Đúng giờ</option>
+                    <option value="@TinhTrangVaoLop.Muon">Muộn</option>
+                    <option value="@TinhTrangVaoLop.ChuaVao">Chưa vào lớp</option>
+                    <option value="@TinhTrangVaoLop.ChuaDenGio">Chưa đến giờ</option>
+                </Select>
+            </div>
+            <label class="form-check mb-2">
+                <input type="checkbox" class="form-check-input" checked="@_kemKhac" @onchange="e => DatLoc(() => _kemKhac = e.Value is true)" />
+                <span class="form-check-label">Gồm người khác (quản lý, admin…)</span>
+            </label>
+        </div>
+
+        @if (_loi != "")
+        {
+            <div class="mb-3"><ErrorText Text="@_loi" /></div>
+        }
+        @if (_bc is { } bc)
+        {
+            <div class="row row-cards mb-3">
+                @The("Lượt dạy", bc.TomTat.SoLuot.ToString(), "")
+                @The("Đúng giờ", bc.TomTat.DungGio.ToString(), "text-green")
+                @The("Muộn", bc.TomTat.Muon.ToString(), "text-orange")
+                @The("Chưa vào lớp", bc.TomTat.ChuaVao.ToString(), "text-red")
+                @The("Tổng trừ", "-" + Format.Tien(bc.TomTat.TongTru), "text-red")
+            </div>
+        }
+        @if (_loading)
+        {
+            <Spinner />
+        }
+        else if (_bc is null || _bc.Ds.Count == 0)
+        {
+            <EmptyState>Không có buổi học online nào trong khoảng này.</EmptyState>
+        }
+        else
+        {
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table table-vcenter card-table">
+                        <thead>
+                            <tr><th>Buổi</th><th>Lớp</th><th>Giáo viên</th><th>Giờ vào</th><th>Tình trạng</th><th class="text-end">Khoản trừ</th>
+                                @if (_admin)
+                                {
+                                    <th class="cot-thao-tac"></th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var d in _bc.Ds)
+                            {
+                                <tr @key="(d.BuoiHocId, d.NguoiDungId)">
+                                    <td class="text-nowrap">@BuoiNhan(d.NgayGio)</td>
+                                    <td><a href="@($"lop-hoc/{d.LopHocId}")">@d.LopTen</a></td>
+                                    <td>
+                                        @d.HoTen
+                                        @if (d.LaDayThay)
+                                        {
+                                            <span class="small text-orange"> (dạy thay)</span>
+                                        }
+                                        @if (d.VaiTro == VaiTroVaoLop.Khac)
+                                        {
+                                            <span class="small text-secondary"> (không dạy buổi này)</span>
+                                        }
+                                    </td>
+                                    <td class="text-nowrap">@(d.GioVao is { } g ? g.ToString("HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture) : "—")</td>
+                                    <td>@TinhTrang(d)</td>
+                                    <td class="text-end text-nowrap">
+                                        @if (d.KhoanTru is { } k)
+                                        {
+                                            <span class="@(k.TinhVaoLuong ? "text-red" : k.BuoiChuaDay && k.TrangThai == TrangThaiKhoanTru.ApDung ? "text-secondary" : "text-secondary text-decoration-line-through")">-@Format.Tien(k.SoTien)</span>
+                                            @if (k.TrangThai == TrangThaiKhoanTru.Mien)
+                                            {
+                                                <div class="small text-green" title="@k.LyDoMien">Miễn</div>
+                                            }
+                                            else if (k.BuoiChuaDay)
+                                            {
+                                                <div class="small text-orange" title="Buổi chưa được ghi đã dạy nên chưa tính lương buổi; trừ khi buổi được ghi đã dạy">Chờ trừ</div>
+                                            }
+                                        }
+                                    </td>
+                                    @if (_admin)
+                                    {
+                                        <td class="cot-thao-tac">
+                                            @if (d.KhoanTru is { TrangThai: TrangThaiKhoanTru.ApDung } k2)
+                                            {
+                                                <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => MoMien(d, k2)">Miễn</button>
+                                            }
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="small text-secondary mt-2">
+                Giờ vào = lần đầu giáo viên vào link lớp học online, tính từ lúc lớp mở (15 phút trước giờ học); vào trước giờ học là đúng giờ.
+                Không vào lớp chỉ hiện "Chưa vào lớp", chưa trừ lương ở bản này.
+            </div>
+        }
+    }
+    else
+    {
+        <div class="d-flex flex-wrap align-items-end gap-2 mb-3">
+            <div><Input Label="Tháng" Type="month" Value="@_thang" ValueChanged="v => DatLocKhoan(() => _thang = v)" /></div>
+            <div style="min-width:12rem">
+                <Select Label="Giáo viên" Value="@_gvKhoan" ValueChanged="v => DatLocKhoan(() => _gvKhoan = v)">
+                    <option value="">Tất cả</option>
+                    @foreach (var g in _dsGv)
+                    {
+                        <option value="@g.Id">@g.HoTen</option>
+                    }
+                </Select>
+            </div>
+            <div>
+                <Select Label="Trạng thái" Value="@_ttKhoan" ValueChanged="v => DatLocKhoan(() => _ttKhoan = v)">
+                    <option value="">Tất cả</option>
+                    <option value="@TrangThaiKhoanTru.ApDung">Đang trừ</option>
+                    <option value="@TrangThaiKhoanTru.Mien">Được miễn</option>
+                </Select>
+            </div>
+            @if (_admin)
+            {
+                <div class="ms-auto"><Button OnClick="MoThem"><Icon Name="plus" /> Thêm khoản trừ</Button></div>
+            }
+        </div>
+        @if (_loiKhoan != "")
+        {
+            <div class="mb-3"><ErrorText Text="@_loiKhoan" /></div>
+        }
+        @if (_loadingKhoan)
+        {
+            <Spinner />
+        }
+        else if (_khoan is null || _khoan.Ds.Count == 0)
+        {
+            <EmptyState>Không có khoản trừ lương nào trong tháng này.</EmptyState>
+        }
+        else
+        {
+            <div class="card">
+                <BangKhoanTru Ds="_khoan.Ds" HienNguoi="true" HienNguon="true" QuanTri="_admin" KhongVien="true" DaDoi="TaiKhoan" />
+            </div>
+        }
+    }
+
+    <Modal Open="_mien is not null" OnClose="() => _mien = null" Title="Miễn khoản trừ lương">
+        <Footer>
+            <Button Variant="secondary" OnClick="() => _mien = null">Hủy</Button>
+            <Button OnClick="Mien" Disabled="@(_dang || string.IsNullOrWhiteSpace(_lyDoMien))">@(_dang ? "Đang lưu..." : "Miễn")</Button>
+        </Footer>
+        <ChildContent>
+            @if (_mien is { } m)
+            {
+                <p class="mb-2">@m.Dong.HoTen · @m.Dong.LopTen · @BuoiNhan(m.Dong.NgayGio) · muộn @m.Dong.PhutMuon phút · <span class="text-red">-@Format.Tien(m.Khoan.SoTien)</span></p>
+                <Textarea Label="Lý do miễn *" Rows="2" @bind-Value="_lyDoMien" />
+                @if (_loiModal != "")
+                {
+                    <div class="mt-2"><ErrorText Text="@_loiModal" /></div>
+                }
+            }
+        </ChildContent>
+    </Modal>
+
+    <Modal Open="_moThem" OnClose="() => _moThem = false" Title="Thêm khoản trừ lương">
+        <Footer>
+            <Button Variant="secondary" OnClick="() => _moThem = false">Hủy</Button>
+            <Button OnClick="Them" Disabled="@(_dang || string.IsNullOrEmpty(_f.NguoiDungId) || _f.SoTien <= 0 || string.IsNullOrWhiteSpace(_f.LyDo))">@(_dang ? "Đang lưu..." : "Thêm")</Button>
+        </Footer>
+        <ChildContent>
+            <div class="row g-3">
+                <div class="col-12">
+                    <Select Label="Giáo viên *" @bind-Value="_f.NguoiDungId">
+                        <option value="">— Chọn —</option>
+                        @foreach (var g in _dsGv)
+                        {
+                            <option value="@g.Id">@g.HoTen</option>
+                        }
+                    </Select>
+                </div>
+                <div class="col-12 col-sm-6"><Input Label="Ngày (tính vào lương tháng đó) *" Type="date" @bind-Value="_f.Ngay" /></div>
+                <div class="col-12 col-sm-6"><NumberInput TValue="decimal" Label="Số tiền (₫) *" Min="0" Step="1000" @bind-Value="_f.SoTien" /></div>
+                <div class="col-12">
+                    <Select Label="Lớp (tuỳ chọn)" @bind-Value="_f.LopHocId">
+                        <option value="">— Không —</option>
+                        @foreach (var l in _dsLopTatCa)
+                        {
+                            <option value="@l.Id">@l.Ten</option>
+                        }
+                    </Select>
+                </div>
+                <div class="col-12"><Textarea Label="Lý do *" Rows="2" Placeholder="Lý do giáo viên sẽ thấy ở Lương của tôi" @bind-Value="_f.LyDo" /></div>
+                @if (_loiModal != "")
+                {
+                    <div class="col-12"><ErrorText Text="@_loiModal" /></div>
+                }
+            </div>
+        </ChildContent>
+    </Modal>
+</div>
+
+@code {
+    private const string TabGio = "gio", TabKhoan = "khoan";
+    private string _tab = TabGio;
+    private bool _admin;
+
+    private string _tu = "", _den = "", _gv = "", _lop = "", _tinhTrang = "";
+    private bool _kemKhac;
+    private BaoCaoGvVaoLop? _bc;
+    private bool _loading = true;
+    private string _loi = "";
+
+    private string _thang = Format.ThangNay(), _gvKhoan = "", _ttKhoan = "";
+    private DanhSachKhoanTru? _khoan;
+    private bool _loadingKhoan;
+    private string _loiKhoan = "";
+
+    private List<GiaoVienChiTiet> _dsGv = [];
+    private List<LopHoc> _dsLop = [], _dsLopTatCa = [];
+
+    private (DongGvVaoLop Dong, KhoanTruTomTat Khoan)? _mien;
+    private string _lyDoMien = "";
+    private string _loiModal = "";
+    private bool _dang;
+    private bool _moThem;
+    private ThemKhoanTruInput _f = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Auth.CoVaiTro(Roles.Admin, Roles.QuanLy))
+        {
+            Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+            return;
+        }
+        _admin = Auth.CoVaiTro(Roles.Admin);
+        var homNay = DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7));
+        _tu = Format.NgayInput(new DateTimeOffset(homNay.Year, homNay.Month, 1, 0, 0, 0, homNay.Offset));
+        _den = Format.NgayInput(homNay);
+        await Task.WhenAll(Tai(), TaiDanhMuc());
+    }
+
+    private async Task TaiDanhMuc()
+    {
+        try
+        {
+            var gv = Api.Get<List<GiaoVienChiTiet>>("/giao-vien");
+            var lop = Api.Get<List<LopHoc>>("/lop-hoc" + ApiClient.Qs(("kich_thuoc", 200)));
+            await Task.WhenAll(gv, lop);
+            _dsGv = (gv.Result.Data ?? []).OrderBy(g => g.HoTen).ToList();
+            _dsLopTatCa = (lop.Result.Data ?? []).OrderBy(l => l.Ten).ToList();
+            _dsLop = _dsLopTatCa.Where(l => l.HinhThuc == HinhThuc.Online).ToList();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            // Bộ lọc thiếu danh sách vẫn dùng được (lọc theo ngày / tình trạng).
+        }
+    }
+
+    private Task DoiTab(string t)
+    {
+        _tab = t;
+        return t == TabKhoan && _khoan is null ? TaiKhoan() : Task.CompletedTask;
+    }
+
+    private Task DatLoc(Action dat)
+    {
+        dat();
+        return Tai();
+    }
+
+    private Task DatLocKhoan(Action dat)
+    {
+        dat();
+        return TaiKhoan();
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        _loi = "";
+        try
+        {
+            _bc = (await Api.Get<BaoCaoGvVaoLop>("/gv-vao-lop" + ApiClient.Qs(("tu", _tu), ("den", _den), ("giao_vien_id", _gv),
+                ("lop_hoc_id", _lop), ("tinh_trang", _tinhTrang), ("kem_nguoi_khac", _kemKhac ? "true" : null)))).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được giờ vào lớp.";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task TaiKhoan()
+    {
+        _loadingKhoan = true;
+        _loiKhoan = "";
+        try
+        {
+            _khoan = (await Api.Get<DanhSachKhoanTru>("/tru-luong/khoan" + ApiClient.Qs(("thang", _thang), ("nguoi_dung_id", _gvKhoan), ("trang_thai", _ttKhoan)))).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiKhoan = e is ApiError ? e.Message : "Không tải được khoản trừ lương.";
+        }
+        finally
+        {
+            _loadingKhoan = false;
+        }
+    }
+
+    private static readonly string[] Thu = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+
+    private static string BuoiNhan(DateTimeOffset t)
+    {
+        var v = t.ToOffset(TimeSpan.FromHours(7));
+        return $"{Thu[(int)v.DayOfWeek]} {v.ToString("dd/MM HH:mm", System.Globalization.CultureInfo.InvariantCulture)}";
+    }
+
+    private static RenderFragment TinhTrang(DongGvVaoLop d) => d.TinhTrang switch
+    {
+        TinhTrangVaoLop.DungGio => @<span class="badge bg-green-lt">Đúng giờ</span>,
+        TinhTrangVaoLop.Muon => @<span class="badge bg-orange-lt">Muộn @d.PhutMuon phút</span>,
+        TinhTrangVaoLop.ChuaVao => @<span class="badge bg-red-lt">Chưa vào lớp</span>,
+        _ => @<span class="badge bg-secondary-lt">Chưa đến giờ</span>,
+    };
+
+    private RenderFragment The(string nhan, string giaTri, string mau) =>
+        @<div class="col-6 col-md">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="subheader">@nhan</div>
+                    <div class="h2 mt-1 mb-0 text-nowrap @mau">@giaTri</div>
+                </div>
+            </div>
+        </div>;
+
+    private void MoMien(DongGvVaoLop d, KhoanTruTomTat k)
+    {
+        _mien = (d, k);
+        _lyDoMien = "";
+        _loiModal = "";
+    }
+
+    private async Task Mien()
+    {
+        if (_mien is not { } m) return;
+        _dang = true;
+        _loiModal = "";
+        try
+        {
+            await Api.Put($"/tru-luong/khoan/{m.Khoan.Id}/mien", new MienKhoanTruInput { LyDo = _lyDoMien });
+            _mien = null;
+            _khoan = null;
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiModal = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dang = false;
+        }
+    }
+
+    private void MoThem()
+    {
+        _f = new ThemKhoanTruInput { Ngay = Format.NgayInput(DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7))), NguoiDungId = _gvKhoan };
+        _loiModal = "";
+        _moThem = true;
+    }
+
+    private async Task Them()
+    {
+        _dang = true;
+        _loiModal = "";
+        try
+        {
+            await Api.Post("/tru-luong/khoan", _f);
+            _moThem = false;
+            await TaiKhoan();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiModal = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dang = false;
+        }
+    }
+}

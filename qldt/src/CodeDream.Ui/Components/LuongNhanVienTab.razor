@@ -19,6 +19,7 @@
     <div class="row row-cards mb-3">
         @TheSoLieu("Tổng lương chi trả", Tien(_ds.Sum(n => n.Luong)), "text-primary")
         @TheSoLieu("Lương giáo viên", Tien(_ds.Where(n => n.VaiTro == "giao_vien").Sum(n => n.Luong)), "")
+        @TheSoLieu("Tổng trừ lương", "-" + Tien(_ds.Sum(n => n.TongTru)), "text-red", "Phạt / trừ lương đã tính vào lương thực nhận")
         @if (TinhNang.Sale)
         {
         @TheSoLieu("Lương sale", Tien(_ds.Where(n => n.VaiTro == "sale").Sum(n => n.Luong)), "")
@@ -44,6 +45,7 @@
                         <Th>Vai trò</Th>
                         <Th Class="text-end">Khối lượng</Th>
                         <Th Class="text-end">Đơn giá</Th>
+                        <Th Class="text-end">Trừ</Th>
                         <Th Class="text-end">Lương</Th>
                         <Th></Th>
                     </tr>
@@ -52,6 +54,7 @@
                     @foreach (var n in _ds)
                     {
                         var chiTiet = n.ChiTiet ?? [];
+                        var khoanTru = n.KhoanTru ?? [];
                         var moRong = _moRong == n.NguoiDungId;
                         <tr>
                             <Td Class="fw-medium">@n.HoTen</Td>
@@ -61,9 +64,10 @@
                             </Td>
                             <Td Class="text-end">@Format.So((decimal)n.SoLuong) @n.DonVi</Td>
                             <Td Class="text-end text-secondary">@Tien(n.DonGia)</Td>
-                            <Td Class="text-end fw-semibold text-primary">@Tien(n.Luong)</Td>
+                            <Td Class="text-end text-red text-nowrap">@(n.TongTru > 0 ? "-" + Tien(n.TongTru) : "")</Td>
+                            <Td Class="@($"text-end fw-semibold {(n.Luong < 0 ? "text-red" : "text-primary")}")">@Tien(n.Luong)</Td>
                             <Td Class="text-end">
-                                @if (chiTiet.Count > 0)
+                                @if (chiTiet.Count > 0 || khoanTru.Count > 0)
                                 {
                                     <button type="button" @onclick="@(() => _moRong = moRong ? null : n.NguoiDungId)" class="btn btn-sm btn-outline-secondary">
                                         @(moRong ? "Ẩn" : "Chi tiết")
@@ -74,7 +78,14 @@
                         @if (moRong)
                         {
                             <tr>
-                                <td colspan="6">
+                                <td colspan="7">
+                                    @if (khoanTru.Count > 0)
+                                    {
+                                        <div class="fw-semibold mb-1">Phạt / trừ lương</div>
+                                        <div class="mb-3"><BangKhoanTru Ds="khoanTru" QuanTri="true" HienNguon="true" DaDoi="Tai" /></div>
+                                    }
+                                    @if (chiTiet.Count > 0)
+                                    {
                                     <div class="table-responsive border">
                                         <table class="table table-sm mb-0">
                                             <thead>
@@ -94,6 +105,7 @@
                                             </tbody>
                                         </table>
                                     </div>
+                                    }
                                 </td>
                             </tr>
                         }
@@ -113,7 +125,7 @@
     private string? _moRong;
 
     private RenderFragment TheSoLieu(string nhan, string giaTri, string mau, string? phu = null) =>
-        @<div class="col-12 col-md-4">
+        @<div class="col-12 col-md">
             <div class="card h-100">
                 <div class="card-body">
                     <div class="subheader">@nhan</div>

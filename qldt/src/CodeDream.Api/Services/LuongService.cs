@@ -110,8 +110,60 @@ public class LuongService(AppDb db)
                 ThoiLuong = r.ThoiLuong ?? 0, TrangThai = r.TrangThai ?? "", LaDayThay = r.LaDayThay,
             });
         }
-        foreach (var g in ketQua ?? []) g.LuongThucNhan = SoLuongTinh(g) * g.LuongMoiBuoi;
+        Guid? motNguoi = giaoVienId != "" ? Guid.Parse(giaoVienId) : null;
+        await GanKhoanTru(idx, () => ketQua ??= [], tu, den, motNguoi);
+        foreach (var g in ketQua ?? [])
+        {
+            g.LuongTruocTru = SoLuongTinh(g) * g.LuongMoiBuoi;
+            g.LuongThucNhan = g.LuongTruocTru - g.TongTru;
+        }
         return ketQua;
+    }
+
+    /// <summary>
+    /// Khoản trừ lương trong [tu, den) (qldt/docs/tru-luong-gv.md §7): gắn vào từng giáo viên; người có khoản trừ mà không có buổi dạy
+    /// trong tháng vẫn có dòng (0 buổi) để tổng chi trả đúng. TongTru chỉ gồm khoản áp dụng không gắn buổi, hoặc gắn buổi được
+    /// trả lương trong báo cáo này (chưa xoá, <c>da_day</c> / <c>day_bu</c>) — xem <see cref="TruLuongService.TinhTrangBuoi"/>.
+    /// </summary>
+    private async Task GanKhoanTru(Dictionary<Guid, LuongGiaoVien> idx, Func<List<LuongGiaoVien>> ds, DateTimeOffset tu, DateTimeOffset den, Guid? nguoiDungId)
+    {
+        var khoan = await KhoanTruThang(tu, den, nguoiDungId);
+        if (khoan.Count == 0) return;
+        var thieu = khoan.Select(k => k.NguoiDungId).Distinct().Where(id => !idx.ContainsKey(id)).ToList();
+        if (thieu.Count > 0)
+        {
+            var nguoi = await db.NguoiDungs.IgnoreQueryFilters().AsNoTracking().Where(u => thieu.Contains(u.Id))
+                .Select(u => new { u.Id, u.HoTen, u.LuongMoiBuoi, u.BacGiaoVienId }).ToListAsync();
+            var bacIds = nguoi.Select(n => n.BacGiaoVienId).OfType<Guid>().Distinct().ToList();
+            var bac = await db.BacGiaoViens.AsNoTracking().Where(b => bacIds.Contains(b.Id)).ToDictionaryAsync(b => b.Id);
+            foreach (var n in nguoi.OrderBy(n => n.HoTen, StringComparer.Ordinal))
+            {
+                var b = n.BacGiaoVienId is { } bid ? bac.GetValueOrDefault(bid) : null;
+                var g = new LuongGiaoVien
+                {
+                    GiaoVienId = n.Id.ToString(), GiaoVienTen = n.HoTen, BacTen = b?.Ten ?? "",
+                    LuongMoiBuoi = b is null ? F(n.LuongMoiBuoi) : F(b.DonGia),
+                    DonViLuong = b is null ? CodeDream.Shared.Models.DonViLuong.Buoi : b.DonVi,
+                    ChiTiet = [],
+                };
+                idx[n.Id] = g;
+                ds().Add(g);
+            }
+        }
+        foreach (var nhom in khoan.GroupBy(k => k.NguoiDungId))
+        {
+            if (!idx.TryGetValue(nhom.Key, out var g)) continue;
+            g.KhoanTru = nhom.ToList();
+            g.TongTru = F(nhom.Where(k => k.TinhVaoLuong).Sum(k => k.SoTien));
+        }
+    }
+
+    /// <summary>Mọi khoản trừ (chưa xoá mềm) có ngày trong [tu, den), của mọi người hoặc một người; cũ trước mới sau.</summary>
+    public async Task<List<KhoanTruItem>> KhoanTruThang(DateTimeOffset tu, DateTimeOffset den, Guid? nguoiDungId)
+    {
+        var q = db.KhoanTruLuongs.AsNoTracking().Where(k => k.Ngay >= tu && k.Ngay < den);
+        if (nguoiDungId is { } id) q = q.Where(k => k.NguoiDungId == id);
+        return await TruLuongService.Xuat(db, await q.OrderBy(k => k.Ngay).ThenBy(k => k.CreatedAt).ToListAsync());
     }
 
     private static double SoLuongTinh(LuongGiaoVien g) =>
@@ -147,6 +199,7 @@ public class LuongService(AppDb db)
                     NguoiDungId = g.GiaoVienId, HoTen = g.GiaoVienTen, VaiTro = Roles.GiaoVien,
                     DonVi = CodeDream.Shared.Models.DonViLuong.Nhan(g.DonViLuong), SoLuong = SoLuongTinh(g), DonGia = g.LuongMoiBuoi,
                     Luong = g.LuongThucNhan, ChiTiet = ct,
+                    LuongTruocTru = g.LuongTruocTru, TongTru = g.TongTru, KhoanTru = g.KhoanTru,
                 });
             }
         }
@@ -189,7 +242,7 @@ public class LuongService(AppDb db)
             {
                 NguoiDungId = sl.Id.ToString(), HoTen = sl.HoTen ?? "", VaiTro = Roles.Sale,
                 DonVi = "lead chốt", SoLuong = leads.Count, DonGia = rate,
-                Luong = leads.Count * rate, ChiTiet = ct,
+                Luong = leads.Count * rate, ChiTiet = ct, LuongTruocTru = leads.Count * rate,
             });
         }
         return ketQua;

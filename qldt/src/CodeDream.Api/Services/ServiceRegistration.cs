@@ -24,6 +24,8 @@ public static class ServiceRegistration
         .AddScoped<VanHanhService>()
         .AddScoped<CoSoService>()
         .AddScoped<GiamSatService>()
+        .AddScoped<TruLuongService>()
+        .AddScoped<GvVaoLopService>()
         .AddScoped<CongPhService>()
         .AddScoped<DonNghiGvService>()
         .AddScoped<DanhGiaBuoiService>()

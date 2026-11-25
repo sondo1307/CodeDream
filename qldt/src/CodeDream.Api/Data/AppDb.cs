@@ -49,6 +49,9 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
     public DbSet<NhatKyThaoTac> NhatKyThaoTacs => Set<NhatKyThaoTac>();
     public DbSet<ZaloTinNhan> ZaloTinNhans => Set<ZaloTinNhan>();
     public DbSet<TepLuuTru> TepLuuTrus => Set<TepLuuTru>();
+    public DbSet<GvVaoLop> GvVaoLops => Set<GvVaoLop>();
+    public DbSet<LoiTruLuong> LoiTruLuongs => Set<LoiTruLuong>();
+    public DbSet<KhoanTruLuong> KhoanTruLuongs => Set<KhoanTruLuong>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder b)
     {
@@ -510,6 +513,52 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.HasIndex(x => x.XoaTheoId);
             e.HasOne<TepLuuTru>().WithMany().HasForeignKey(x => x.ThuMucChaId);
             e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiTaoId);
+        });
+
+        // Giờ vào lớp của giáo viên và trừ lương (qldt/docs/tru-luong-gv.md §2).
+        Entity<GvVaoLop>(m, "gv_vao_lop", e =>
+        {
+            e.Property(x => x.VaiTro).HasMaxLength(20).HasDefaultValue(VaiTroVaoLop.NguoiDay);
+            e.Property(x => x.Nguon).HasMaxLength(20).HasDefaultValue("lop_online");
+            e.HasIndex(x => new { x.BuoiHocId, x.NguoiDungId }).IsUnique().HasFilter("deleted_at IS NULL");
+            e.HasIndex(x => x.NguoiDungId);
+            e.HasIndex(x => x.LopHocId);
+            e.HasIndex(x => x.GioVao);
+            e.HasOne(x => x.BuoiHoc).WithMany().HasForeignKey(x => x.BuoiHocId);
+            e.HasOne(x => x.NguoiDung).WithMany().HasForeignKey(x => x.NguoiDungId);
+            e.HasOne<LopHoc>().WithMany().HasForeignKey(x => x.LopHocId);
+        });
+
+        Entity<LoiTruLuong>(m, "loi_tru_luong", e =>
+        {
+            e.Property(x => x.Ma).HasMaxLength(50);
+            e.Property(x => x.Muc).HasColumnType("jsonb").HasConversion(JsonConverter<List<MucTruLuong>>(), JsonComparer<List<MucTruLuong>>());
+            e.HasIndex(x => x.Ma).IsUnique().HasFilter("deleted_at IS NULL");
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiSuaId);
+        });
+
+        Entity<KhoanTruLuong>(m, "khoan_tru_luong", e =>
+        {
+            e.Property(x => x.TenLop).HasMaxLength(255);
+            e.Property(x => x.MaLoi).HasMaxLength(50);
+            e.Property(x => x.LyDo).HasColumnType("text");
+            e.Property(x => x.SoTien).HasColumnType("numeric(12,2)").HasDefaultValue(0m);
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(TrangThaiKhoanTru.ApDung);
+            e.Property(x => x.Nguon).HasMaxLength(20).HasDefaultValue(NguonKhoanTru.TuDong);
+            e.Property(x => x.LyDoMien).HasColumnType("text");
+            // Mỗi (buổi, người, lỗi) chỉ một khoản tự động còn sống.
+            e.HasIndex(x => new { x.BuoiHocId, x.NguoiDungId, x.MaLoi }).IsUnique()
+                .HasFilter("deleted_at IS NULL AND nguon = 'tu_dong'").HasDatabaseName("idx_khoantru_tudong");
+            e.HasIndex(x => new { x.NguoiDungId, x.Ngay });
+            e.HasIndex(x => x.Ngay);
+            e.HasIndex(x => x.LopHocId);
+            e.HasIndex(x => x.TrangThai);
+            e.HasOne(x => x.NguoiDung).WithMany().HasForeignKey(x => x.NguoiDungId);
+            e.HasOne<BuoiHoc>().WithMany().HasForeignKey(x => x.BuoiHocId);
+            e.HasOne<LopHoc>().WithMany().HasForeignKey(x => x.LopHocId);
+            e.HasOne<GvVaoLop>().WithMany().HasForeignKey(x => x.GvVaoLopId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiTaoId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiMienId);
         });
 
         // Tên cột & chỉ mục snake_case theo quy ước lược đồ sẵn có.

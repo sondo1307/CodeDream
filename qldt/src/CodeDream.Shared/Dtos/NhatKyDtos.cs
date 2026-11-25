@@ -61,6 +61,7 @@ public static class NhanNhatKy
         ["don_xin_nghi_gv"] = "Đơn nghỉ GV", ["don_xin_nghi_gv_buoi"] = "Buổi nghỉ GV", ["phan_hoi_luong_lich_su"] = "Phản hồi lương",
         ["danh_gia_buoi"] = "Đánh giá buổi", ["cau_hinh"] = "Cấu hình",
         ["tep_luu_tru"] = "Lưu trữ file",
+        ["gv_vao_lop"] = "Giờ vào lớp GV", ["loi_tru_luong"] = "Cấu hình trừ lương", ["khoan_tru_luong"] = "Khoản trừ lương",
     };
 
     public static readonly Dictionary<string, string> Cot = new()

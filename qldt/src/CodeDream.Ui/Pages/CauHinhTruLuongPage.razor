@@ -1,0 +1,308 @@
+@page "/cau-hinh-tru-luong"
+@inject IJSRuntime JS
+
+@* Cấu hình các lỗi trừ lương (qldt/docs/tru-luong-gv.md §5, §10). Chỉ Admin. *@
+<div class="mx-auto" style="max-width:56rem">
+    <PageHeader Title="Cấu hình trừ lương" Subtitle="Các lỗi trừ vào lương giáo viên. Số tiền được chốt lúc ghi lỗi; sửa mức sau không đổi khoản đã có.">
+        <Actions>
+            <a href="gio-vao-lop" class="btn btn-outline-secondary">Xem giờ vào lớp và khoản trừ →</a>
+        </Actions>
+    </PageHeader>
+
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_loiTai != "")
+    {
+        <ErrorText Text="@_loiTai" />
+    }
+    else
+    {
+        @foreach (var l in _ds)
+        {
+            var loiMuc = KiemMuc(l);
+            var canhBao = loiMuc.Count == 0 ? KhoangHo(l) : [];
+            <Card Class="mb-3" @key="l.Ma">
+                <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                    <div>
+                        <h3 class="card-title mb-1">@l.Ten</h3>
+                        <div class="text-secondary">@l.MoTa</div>
+                    </div>
+                    <label class="form-check form-switch mb-0">
+                        <input class="form-check-input" type="checkbox" checked="@l.Bat" @onchange="e => l.Bat = e.Value is true" />
+                        <span class="form-check-label">@(l.Bat ? "Đang bật" : "Đang tắt")</span>
+                    </label>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-sm table-vcenter mb-2">
+                        <thead>
+                            <tr>
+                                <th style="width:9rem">Từ (phút)</th>
+                                <th style="width:9rem">Đến (phút)</th>
+                                <th style="width:12rem">Trừ (₫)</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var i = 0; i < l.Muc.Count; i++)
+                            {
+                                var m = l.Muc[i];
+                                <tr @key="m">
+                                    <td><input type="number" min="1" max="1440" class="form-control form-control-sm" @bind="m.Tu" @bind:event="oninput" /></td>
+                                    <td><input type="number" min="1" max="1440" class="form-control form-control-sm" placeholder="trở lên" @bind="m.Den" @bind:event="oninput" /></td>
+                                    <td><input type="number" min="0" step="1000" class="form-control form-control-sm" @bind="m.Tien" @bind:event="oninput" /></td>
+                                    <td class="text-end"><NutIcon Loai="xoa" Title="Xoá mức" OnClick="() => { l.Muc.Remove(m); l.DaLuu = false; }" /></td>
+                                </tr>
+                            }
+                            @if (l.Muc.Count == 0)
+                            {
+                                <tr><td colspan="4" class="text-secondary">Chưa có mức trừ nào.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-primary mb-2" @onclick="() => ThemMuc(l)"><Icon Name="plus" /> Thêm mức</button>
+
+                @foreach (var e in loiMuc)
+                {
+                    <div class="text-red small">@e</div>
+                }
+                @foreach (var c in canhBao)
+                {
+                    <div class="text-orange small">@c</div>
+                }
+                @if (loiMuc.Count == 0 && DocLai(l) is { Length: > 0 } doc)
+                {
+                    <div class="text-secondary small mt-1">@doc</div>
+                }
+
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
+                    <div class="small text-secondary">
+                        @if (l.UpdatedAt is { } u)
+                        {
+                            @($"Sửa lần cuối {Format.NgayGio(u)}{(l.NguoiSua is { } ns ? " bởi " + ns : "")}")
+                        }
+                        else
+                        {
+                            @("Chưa cấu hình: lỗi đang tắt, chưa có mức.")
+                        }
+                    </div>
+                    <Button OnClick="() => Luu(l)" Disabled="@(_luu == l.Ma || loiMuc.Count > 0 || !DaDoi(l))">@(_luu == l.Ma ? "Đang lưu..." : "Lưu")</Button>
+                </div>
+                @if (l.Loi != "")
+                {
+                    <div class="mt-2"><ErrorText Text="@l.Loi" /></div>
+                }
+                @if (l.DaLuu)
+                {
+                    <div class="mt-2 text-green small">Đã lưu. Khoản trừ sinh từ bây giờ theo mức mới; muốn áp cho buổi đã qua, dùng "Tính lại" bên dưới.</div>
+                }
+            </Card>
+        }
+
+        <Card>
+            <h3 class="card-title mb-1">Áp dụng lại cấu hình</h3>
+            <div class="text-secondary mb-2">
+                Áp cấu hình hiện tại cho giờ vào lớp đã ghi trong khoảng ngày (vd vừa bật lỗi giữa tháng): tạo khoản còn thiếu, sửa số tiền khoản đang trừ,
+                bỏ khoản không còn khớp mức. Không đụng khoản đã miễn và khoản thêm tay. Tối đa 62 ngày.
+            </div>
+            <div class="d-flex flex-wrap align-items-end gap-2">
+                <div><Input Label="Từ ngày" Type="date" @bind-Value="_tlTu" /></div>
+                <div><Input Label="Đến ngày" Type="date" @bind-Value="_tlDen" /></div>
+                <Button Variant="secondary" OnClick="TinhLai" Disabled="_tinhLai">@(_tinhLai ? "Đang tính..." : "Tính lại khoản trừ")</Button>
+            </div>
+            @if (_kqTinhLai is { } kq)
+            {
+                <div class="mt-2 text-green">Đã tính lại: tạo @kq.Tao, sửa @kq.Sua, bỏ @kq.Xoa khoản.</div>
+            }
+            @if (_loiTinhLai != "")
+            {
+                <div class="mt-2"><ErrorText Text="@_loiTinhLai" /></div>
+            }
+        </Card>
+    }
+</div>
+
+@code {
+    private sealed class MucSua
+    {
+        public int? Tu { get; set; }
+        public int? Den { get; set; }
+        public decimal? Tien { get; set; }
+    }
+
+    private sealed class LoiSua
+    {
+        public string Ma = "", Ten = "", MoTa = "", Loi = "";
+        public bool Bat, BatGoc, DaLuu;
+        public List<MucSua> Muc = [];
+        public string Goc = "";
+        public DateTimeOffset? UpdatedAt;
+        public string? NguoiSua;
+    }
+
+    private List<LoiSua> _ds = [];
+    private bool _loading = true;
+    private string _loiTai = "";
+    private string? _luu;
+    private string _tlTu = "", _tlDen = "";
+    private bool _tinhLai;
+    private string _loiTinhLai = "";
+    private TinhLaiTruLuongOutput? _kqTinhLai;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Auth.CoVaiTro(Roles.Admin))
+        {
+            Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+            return;
+        }
+        var homNay = DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7));
+        _tlTu = Format.NgayInput(new DateTimeOffset(homNay.Year, homNay.Month, 1, 0, 0, 0, homNay.Offset));
+        _tlDen = Format.NgayInput(homNay);
+        await Tai();
+    }
+
+    private async Task Tai()
+    {
+        _loading = true;
+        try
+        {
+            _ds = ((await Api.Get<List<LoiTruLuongOutput>>("/tru-luong/loi")).Data ?? []).Select(TuMayChu).ToList();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiTai = e is ApiError ? e.Message : "Không tải được cấu hình trừ lương.";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private static LoiSua TuMayChu(LoiTruLuongOutput o)
+    {
+        var l = new LoiSua
+        {
+            Ma = o.Ma, Ten = o.Ten, MoTa = o.MoTa, Bat = o.Bat, BatGoc = o.Bat, UpdatedAt = o.UpdatedAt, NguoiSua = o.NguoiSua,
+            Muc = o.Muc.Select(m => new MucSua { Tu = m.TuPhut, Den = m.DenPhut, Tien = m.SoTien }).ToList(),
+        };
+        l.Goc = Khoa(l);
+        return l;
+    }
+
+    private static string Khoa(LoiSua l) => l.Bat + ";" + string.Join(";", l.Muc.Select(m => $"{m.Tu}-{m.Den}-{m.Tien}"));
+
+    private static bool DaDoi(LoiSua l) => Khoa(l) != l.Goc;
+
+    private static void ThemMuc(LoiSua l)
+    {
+        var cuoi = l.Muc.LastOrDefault();
+        var tu = cuoi is null ? 1 : (cuoi.Den ?? cuoi.Tu ?? 0) + 1;
+        if (cuoi is { Den: null, Tu: { } t }) cuoi.Den = Math.Max(t, tu - 1);
+        l.Muc.Add(new MucSua { Tu = tu, Tien = 0 });
+        l.DaLuu = false;
+    }
+
+    /// <summary>Kiểm giống máy chủ (LuatTruLuong.KiemMuc), theo thứ tự "Từ" tăng dần.</summary>
+    private static List<string> KiemMuc(LoiSua l)
+    {
+        var loi = new List<string>();
+        if (l.Muc.Count > 20) loi.Add("Tối đa 20 mức trừ");
+        if (l.Bat && l.Muc.Count == 0) loi.Add("Bật lỗi này cần ít nhất một mức trừ");
+        var ds = l.Muc.OrderBy(m => m.Tu ?? 0).ThenBy(m => m.Den ?? int.MaxValue).ToList();
+        for (var i = 0; i < ds.Count; i++)
+        {
+            var m = ds[i];
+            var so = i + 1;
+            if (m.Tu is not { } tu || tu < 1) { loi.Add($"Mức {so}: \"Từ\" phải từ 1 phút"); continue; }
+            if (tu > 1440) loi.Add($"Mức {so}: \"Từ\" tối đa 1440 phút");
+            if (m.Den is { } den)
+            {
+                if (den < tu) loi.Add($"Mức {so}: \"Đến\" phải lớn hơn hoặc bằng \"Từ\"");
+                if (den > 1440) loi.Add($"Mức {so}: \"Đến\" tối đa 1440 phút");
+            }
+            else if (i < ds.Count - 1)
+            {
+                loi.Add("Chỉ mức cuối được để trống \"Đến\" (trở lên)");
+            }
+            if (m.Tien is not { } tien || tien < 0 || tien > 100_000_000) loi.Add($"Mức {so}: số tiền không hợp lệ");
+            if (i > 0 && tu <= ds[i - 1].Den) loi.Add($"Mức {so} chồng với mức {so - 1}");
+        }
+        return loi;
+    }
+
+    /// <summary>Khoảng hở giữa các mức: được lưu, nhưng phút rơi vào đó không bị trừ.</summary>
+    private static List<string> KhoangHo(LoiSua l)
+    {
+        var ds = l.Muc.OrderBy(m => m.Tu).ToList();
+        var kq = new List<string>();
+        var batDau = 1;
+        foreach (var m in ds)
+        {
+            if (m.Tu > batDau) kq.Add($"Muộn {(m.Tu - 1 == batDau ? $"{batDau}" : $"{batDau}–{m.Tu - 1}")} phút sẽ không bị trừ.");
+            if (m.Den is not { } d) return kq;
+            batDau = d + 1;
+        }
+        return kq;
+    }
+
+    private static string DocLai(LoiSua l)
+    {
+        var parts = l.Muc.OrderBy(m => m.Tu).Select(m =>
+            (m.Den is { } d ? (d == m.Tu ? $"{d} phút" : $"{m.Tu}–{d} phút") : $"từ {m.Tu} phút") + $": trừ {Format.Tien(m.Tien)}").ToList();
+        return parts.Count == 0 ? "" : "Muộn " + string.Join(" · ", parts);
+    }
+
+    private async Task Luu(LoiSua l)
+    {
+        _luu = l.Ma;
+        l.Loi = "";
+        l.DaLuu = false;
+        try
+        {
+            var input = new LuuLoiTruLuongInput
+            {
+                Bat = l.Bat,
+                Muc = l.Muc.Select(m => new MucTruLuong { TuPhut = m.Tu ?? 0, DenPhut = m.Den, SoTien = m.Tien ?? 0 }).ToList(),
+            };
+            var r = await Api.Put<LoiTruLuongOutput>($"/tru-luong/loi/{l.Ma}", input);
+            if (r.Data is { } o)
+            {
+                var moi = TuMayChu(o);
+                moi.DaLuu = true;
+                _ds[_ds.IndexOf(l)] = moi;
+            }
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            l.Loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = null;
+        }
+    }
+
+    private async Task TinhLai()
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Tính lại khoản trừ lương cho các buổi từ {_tlTu} đến {_tlDen} theo cấu hình hiện tại?")) return;
+        _tinhLai = true;
+        _loiTinhLai = "";
+        _kqTinhLai = null;
+        try
+        {
+            _kqTinhLai = (await Api.Post<TinhLaiTruLuongOutput>("/tru-luong/tinh-lai", new TinhLaiTruLuongInput { Tu = _tlTu, Den = _tlDen })).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiTinhLai = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _tinhLai = false;
+        }
+    }
+}

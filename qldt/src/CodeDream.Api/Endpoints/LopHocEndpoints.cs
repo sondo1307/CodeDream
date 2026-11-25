@@ -68,6 +68,10 @@ public static class LopHocEndpoints
             return Api.OkMsg("Đã xóa lớp học");
         }).Can(Modules.LopLich, Actions.Delete);
 
+        // Giờ vào lớp online của người dạy theo buổi (qldt/docs/tru-luong-gv.md §8): chỉ Admin / Quản lý của lớp.
+        lh.MapGet("/{id}/gv-vao-lop", async (HttpContext c, GvVaoLopService svc) =>
+            Api.Ok(await svc.CuaLop(c.NguoiDung(), c.RouteId()))).Can(Modules.LopLich, Actions.View);
+
         // Đánh giá cuối khoá: xem như xem lớp; ghi: GV/trợ giảng/QL của lớp hoặc Admin (kiểm tra trong service).
         lh.MapGet("/{id}/danh-gia-cuoi-khoa", async (HttpContext c, CuoiKhoaService svc) =>
             Api.Ok(await svc.Lay(c.NguoiDung(), c.RouteId()))).Can(Modules.LopLich, Actions.View);
@@ -170,7 +174,7 @@ public static class LopHocEndpoints
         bh.MapPut("/{id}", async (HttpContext c, BuoiHocService svc) =>
         {
             var id = c.RouteId();
-            return Api.Ok(await svc.CapNhat(id, await c.Body<DoiLichBuoiInput>()));
+            return Api.Ok(await svc.CapNhat(id, await c.Body<DoiLichBuoiInput>(), c.NguoiDung()));
         }).Can(Modules.LopLich, Actions.Update);
 
         // Điểm danh gắn với buổi học (module diem_danh).

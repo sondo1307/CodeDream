@@ -553,3 +553,125 @@ public class ZaloTinNhan : Base
     public bool ThanhCong { get; set; }
     public string? Loi { get; set; }
 }
+
+/// <summary>Vai trò của người vào lớp trong buổi (lúc ghi), xem qldt/docs/tru-luong-gv.md §1.</summary>
+public static class VaiTroVaoLop
+{
+    public const string NguoiDay = "nguoi_day";
+    public const string Khac = "khac";
+}
+
+/// <summary>Giờ vào lớp (lần đầu) của một người dạy trong một buổi, do lớp học online báo sang. Duy nhất theo (buổi, người).</summary>
+public class GvVaoLop : Base
+{
+    public Guid BuoiHocId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BuoiHoc? BuoiHoc { get; set; }
+
+    public Guid NguoiDungId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NguoiDung? NguoiDung { get; set; }
+
+    public Guid LopHocId { get; set; }
+
+    /// <summary>Lần đầu vào lớp (giữ sớm nhất).</summary>
+    public DateTimeOffset GioVao { get; set; }
+
+    /// <summary>max(0, ⌊(GioVao − NgayGio buổi)/1 phút⌋), tính lại khi giờ vào hoặc giờ buổi đổi.</summary>
+    public int PhutMuon { get; set; }
+
+    /// <summary>Xem <see cref="VaiTroVaoLop"/>.</summary>
+    public string VaiTro { get; set; } = VaiTroVaoLop.NguoiDay;
+
+    /// <summary>Nguồn ghi: hiện chỉ "lop_online".</summary>
+    public string Nguon { get; set; } = "lop_online";
+}
+
+/// <summary>Một mức của lỗi trừ lương: từ TuPhut tới DenPhut (gồm cả hai đầu; null = trở lên) trừ SoTien.</summary>
+public class MucTruLuong
+{
+    public int TuPhut { get; set; }
+    public int? DenPhut { get; set; }
+    public decimal SoTien { get; set; }
+}
+
+/// <summary>Mã lỗi trừ lương. Danh mục cố định trong mã; DB chỉ lưu cấu hình (bật/tắt, mức) của từng mã.</summary>
+public static class MaLoiTruLuong
+{
+    public const string VaoLopMuon = "vao_lop_muon";
+
+    /// <summary>Khoản trừ tay (không có cấu hình, không có trong trang cấu hình).</summary>
+    public const string Khac = "khac";
+
+    public sealed record MoTaLoi(string Ma, string Ten, string MoTa, string DonViMuc);
+
+    /// <summary>Các lỗi hiện trên trang cấu hình, theo thứ tự. Thêm lỗi mới = thêm một dòng ở đây + luật sinh khoản trừ.</summary>
+    public static readonly IReadOnlyList<MoTaLoi> DanhMuc =
+    [
+        new(VaoLopMuon, "Vào lớp muộn", "Giáo viên vào link lớp học online sau giờ bắt đầu buổi học (tính theo phút, từ 1 phút).", "phút muộn"),
+    ];
+
+    public static string Ten(string ma) => DanhMuc.FirstOrDefault(x => x.Ma == ma)?.Ten ?? (ma == Khac ? "Khác" : ma);
+}
+
+/// <summary>Cấu hình một lỗi trừ lương (mỗi mã một dòng; chưa có dòng = tắt, chưa có mức).</summary>
+public class LoiTruLuong : Base
+{
+    public string Ma { get; set; } = "";
+    public bool Bat { get; set; }
+
+    /// <summary>Các mức, tăng dần theo TuPhut, không chồng nhau.</summary>
+    public List<MucTruLuong> Muc { get; set; } = [];
+
+    public Guid? NguoiSuaId { get; set; }
+}
+
+public static class TrangThaiKhoanTru
+{
+    public const string ApDung = "ap_dung";
+    public const string Mien = "mien";
+}
+
+public static class NguonKhoanTru
+{
+    public const string TuDong = "tu_dong";
+    public const string ThuCong = "thu_cong";
+}
+
+/// <summary>Một khoản phạt / trừ lương của nhân viên. Số tiền là ảnh chụp lúc tạo (sửa cấu hình sau không đổi).</summary>
+public class KhoanTruLuong : Base
+{
+    public Guid NguoiDungId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NguoiDung? NguoiDung { get; set; }
+
+    public Guid? BuoiHocId { get; set; }
+    public Guid? LopHocId { get; set; }
+
+    /// <summary>Tên lớp lúc tạo (hiện cả khi lớp bị xoá).</summary>
+    public string? TenLop { get; set; }
+
+    /// <summary>Ngày tính vào kỳ lương: = NgayGio của buổi (tự động) hoặc ngày người tạo chọn (thủ công).</summary>
+    public DateTimeOffset Ngay { get; set; }
+
+    /// <summary>Xem <see cref="MaLoiTruLuong"/>.</summary>
+    public string MaLoi { get; set; } = "";
+
+    /// <summary>Lý do hiện cho giáo viên, vd "Vào lớp muộn 12 phút (Python tối T3, CN 22/11 19:30)".</summary>
+    public string LyDo { get; set; } = "";
+
+    /// <summary>Số phút muộn (lỗi vào lớp muộn).</summary>
+    public int? SoPhut { get; set; }
+
+    public decimal SoTien { get; set; }
+    public string TrangThai { get; set; } = TrangThaiKhoanTru.ApDung;
+    public string Nguon { get; set; } = NguonKhoanTru.TuDong;
+    public Guid? GvVaoLopId { get; set; }
+    public Guid? NguoiTaoId { get; set; }
+    public Guid? NguoiMienId { get; set; }
+    public DateTimeOffset? NgayMien { get; set; }
+    public string? LyDoMien { get; set; }
+}

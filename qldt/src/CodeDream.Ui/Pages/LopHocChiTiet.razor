@@ -324,6 +324,7 @@ else
                                 {
                                     @Hoac(lop.GiaoVien?.HoTen, "—")
                                 }
+                                @GioVaoGv(b)
                             </td>
                             @{ var tinhTrang = TinhTrangBuoi.Hieu(b); }
                             <td class="@($"text-nowrap {(TinhTrangBuoi.LaNghi(tinhTrang) ? "text-red" : "")}")">@TinhTrangBuoi.Nhan(tinhTrang)</td>
@@ -388,10 +389,12 @@ else
             var l = Api.Get<LopHoc>($"/lop-hoc/{Id}");
             var b = Api.Get<List<BuoiHoc>>($"/lop-hoc/{Id}/buoi-hoc");
             var g = Api.Get<List<GhiDanh>>($"/lop-hoc/{Id}/ghi-danh");
+            var v = TaiGvVaoLop();
             await Task.WhenAll(l, b, g);
             _lop = l.Result.Data;
             _buois = b.Result.Data ?? [];
             _ghiDanhs = g.Result.Data ?? [];
+            await v;
         }
         catch (Exception e) when (e is ApiError or HttpRequestException)
         {
@@ -401,6 +404,58 @@ else
         {
             _loading = false;
         }
+    }
+
+    // Giờ vào lớp online của người dạy (qldt/docs/tru-luong-gv.md §10): chỉ Admin / Quản lý của lớp; lỗi (403…) bỏ qua im lặng.
+    private ILookup<Guid, GvVaoLopCuaLop>? _gvVao;
+
+    private async Task TaiGvVaoLop()
+    {
+        _gvVao = null;
+        if (!Auth.CoVaiTro(Roles.Admin, Roles.QuanLy)) return;
+        try
+        {
+            _gvVao = ((await Api.Get<List<GvVaoLopCuaLop>>($"/lop-hoc/{Id}/gv-vao-lop")).Data ?? []).ToLookup(x => x.BuoiHocId);
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+        }
+    }
+
+    private RenderFragment? GioVaoGv(BuoiHoc b)
+    {
+        if (_gvVao is null || _lop is not { HinhThuc: HinhThuc.Online } lop) return null;
+        var nguoi = b.NguoiHuongLuong(lop);
+        var vao = _gvVao[b.Id].ToList();
+        var dongs = new List<(string? Ten, GvVaoLopCuaLop? V)>();
+        foreach (var id in nguoi)
+        {
+            var v = vao.FirstOrDefault(x => x.NguoiDungId == id);
+            var ten = v?.HoTen ?? b.GiaoViens?.FirstOrDefault(x => x.NguoiDungId == id)?.NguoiDung?.HoTen
+                ?? (b.GiaoVienThayId == id ? b.GiaoVienThay?.HoTen : lop.GiaoVienId == id ? lop.GiaoVien?.HoTen : null);
+            if (v is null && (b.TrangThai == BuoiStatus.Huy || Now < b.NgayGio)) continue;
+            dongs.Add((nguoi.Count > 1 ? ten : null, v));
+        }
+        if (dongs.Count == 0) return null;
+        return __builder =>
+        {
+            foreach (var (ten, v) in dongs)
+            {
+                var dau = ten is null ? "" : ten + ": ";
+                if (v is null)
+                {
+                    <div class="small text-red">@(dau)Chưa vào lớp</div>
+                }
+                else if (v.PhutMuon < 1)
+                {
+                    <div class="small text-green">@(dau)Vào lớp @Format.Gio(v.GioVao) · đúng giờ</div>
+                }
+                else
+                {
+                    <div class="small text-orange">@(dau)Vào lớp @Format.Gio(v.GioVao) · muộn @v.PhutMuon phút@(v.KhoanTru is { TinhVaoLuong: true } k ? $" · trừ {Format.Tien(k.SoTien)}" : v.KhoanTru is { BuoiChuaDay: true, TrangThai: TrangThaiKhoanTru.ApDung } k2 ? $" · chờ trừ {Format.Tien(k2.SoTien)}" : "")</div>
+                }
+            }
+        };
     }
 
     /// <summary>Điểm danh xong thì mở luôn bảng đánh giá học sinh của buổi đó.</summary>
