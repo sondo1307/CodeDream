@@ -527,9 +527,8 @@ body.co-thanh-ben .thanh-tren { flex-wrap: nowrap; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .nut-danh-dau.bat { color: #ffd65a; background: color-mix(in srgb, #f5b301 22%, transparent); }
 }
-.nut-sao-tren { font-size: 18px; line-height: 1; }
-.nut-sao-tren:hover { color: #f5b301; border-color: #f5b301; }
-.nut-sao-tren.bat { color: #f5b301; border-color: #f5b301; background: color-mix(in srgb, #f5b301 14%, var(--the)); }
+/* Nút ★ Đánh dấu nằm bên phải thanh tab Đề bài / Bài nộp. */
+.the-tab .nut-sao-tab { margin: 0 0 0 auto; white-space: nowrap; }
 .sao-nut {
   background: none; border: 0; padding: 0 6px 0 0; cursor: pointer; font-size: 16px; line-height: 1;
   color: color-mix(in srgb, var(--chu-phu) 60%, transparent); vertical-align: -1px;

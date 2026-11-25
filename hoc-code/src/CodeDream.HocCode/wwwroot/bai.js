@@ -130,9 +130,9 @@ function veDanhDau() {
   n.classList.toggle("bat", co);
   n.setAttribute("aria-pressed", String(co));
   n.title = co ? "Bỏ đánh dấu bài này" : "Đánh dấu ★ để bài nổi bật trong danh sách, quay lại làm sau";
-  // Nút ★ trên thanh trên cùng: luôn thấy dù đang ở tab nào hay đã cuộn đề bài.
+  // Nút ★ bên phải thanh tab Đề bài / Bài nộp: luôn thấy dù đang ở tab nào hay đã cuộn đề bài.
   const t = $("nut-danh-dau-tren");
-  t.textContent = co ? "★" : "☆";
+  t.textContent = co ? "★ Đã đánh dấu" : "☆ Đánh dấu";
   t.classList.toggle("bat", co);
   t.setAttribute("aria-pressed", String(co));
   t.title = co ? "Bỏ đánh dấu bài này" : "Đánh dấu ★ bài này để quay lại làm sau";
