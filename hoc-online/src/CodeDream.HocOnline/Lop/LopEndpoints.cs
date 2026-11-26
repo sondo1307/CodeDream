@@ -156,13 +156,15 @@ public static partial class LopEndpoints
             KhoChat chat, DieuPhoiLop dp, GioiHanChat gioiHan, TimeProvider gio, ILogger<KhoChat> log) =>
         {
             var t = await quyen.KiemTra(ctx, id);
+            // Lớp vừa kết thúc (chưa mở lại): không nhận tin, không dựng lại trạng thái lớp (chat chỉ trong buổi).
+            if (!t.Nguoi.LaHocSinh && kho.DaKetThuc(id)) throw new LoiApi(410, "Lớp học đã kết thúc.");
             var l = t.Nguoi.LaHocSinh ? t.HocSinhDangHoc(kho) : kho.Lay(id);
             string cheDo;
             lock (l.Khoa) cheDo = l.CheDoChat;
             var hocVien = t.Nguoi.LaNguoiDay ? t.HocVien() : [];
             var tin = LuatChat.Tao(t.Nguoi, cheDo, yc, d => hocVien.TryGetValue(d, out var h) ? h.HoTen : null, gio.GetUtcNow());
             if (!gioiHan.Thu(t.Nguoi.DanhTinh)) throw new LoiApi(429, "Bạn gửi nhanh quá, đợi vài giây rồi gửi tiếp nhé.");
-            chat.Them(id, tin);
+            if (!chat.Them(id, tin)) throw new LoiApi(410, "Lớp học đã kết thúc.");
             // Tin đã lưu: gửi qua LiveKit lỗi thì vẫn trả tin (người nhận thấy khi tải lại lịch sử), không để gửi lại thành trùng.
             try { await dp.Gui(l, "chat", tin, LuatChat.NguoiNhan(tin, DieuPhoiLop.NguoiDay(l, t.Lop)), CancellationToken.None); }
             catch (Exception e) when (e is LoiLiveKit or HttpRequestException or TaskCanceledException) { log.LogWarning(e, "Gửi tin chat lớp {Lop} qua LiveKit lỗi", id); }

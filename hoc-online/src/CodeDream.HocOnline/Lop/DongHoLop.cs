@@ -23,7 +23,7 @@ public static class TuGhiHinh
 /// </summary>
 public sealed class DongHoLop(KhoTrangThaiLop kho, KhoLich lich, KhoBuoi khoBuoi, DiemDanhLop diemDanh, DieuPhoiLop dp,
     QuanTriPhong qt, KhoBang khoBang, LichHocOptions o, TimeProvider gio, ILogger<DongHoLop> log, CheDoThu? cheDoThu = null,
-    VaoLopGv? vaoLopGv = null)
+    VaoLopGv? vaoLopGv = null, KhoChat? chat = null)
     : BackgroundService
 {
     /// <summary>Tự kết thúc (t ≥ D): dấu "đã kết thúc" của lớp chỉ giữ chừng này (cho các lệnh lạc của học sinh nhận 410).</summary>
@@ -398,7 +398,7 @@ public sealed class DongHoLop(KhoTrangThaiLop kho, KhoLich lich, KhoBuoi khoBuoi
     }
 
     /// <summary>
-    /// Kết thúc lớp (người dạy bấm hoặc tự kết thúc): dừng ghi, báo ket-thuc, xoá phòng, xoá bảng trắng; có buổi thì ghi
+    /// Kết thúc lớp (người dạy bấm hoặc tự kết thúc): dừng ghi, báo ket-thuc, xoá phòng, xoá bảng trắng, xoá chat; có buổi thì ghi
     /// ketThucLuc vào file buổi và (t ≥ S) chốt điểm danh. Trả (daChot, loi).
     /// </summary>
     public async Task<(bool DaChot, string? Loi)> KetThuc(Guid lopId, bool tuDong, FileBuoi? fileBuoi = null)
@@ -421,6 +421,9 @@ public sealed class DongHoLop(KhoTrangThaiLop kho, KhoLich lich, KhoBuoi khoBuoi
         catch (Exception e) when (e is LoiLiveKit or HttpRequestException or TaskCanceledException) { loiLiveKit = e; }
         try { khoBang.XoaKhiKetThuc(lopId); }
         catch (Exception e) { log.LogWarning(e, "Xoá bảng trắng lớp {Lop} lỗi", lopId); }
+        // Chat chỉ dùng trong buổi: kết thúc lớp là xoá hết (bộ nhớ + file).
+        try { chat?.XoaLop(lopId); }
+        catch (Exception e) { log.LogWarning(e, "Xoá chat lớp {Lop} lỗi", lopId); }
         // LiveKit lỗi vẫn chốt điểm danh (trạng thái lớp đã xoá), rồi mới báo lỗi.
         DateTimeOffset batDau = default;
         if (f is not null) lock (f.Khoa) batDau = f.BatDau;

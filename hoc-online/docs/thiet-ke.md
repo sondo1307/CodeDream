@@ -186,7 +186,11 @@ TinNhan = { "id": "…", "luc": "ISO", "tu": {"danhTinh", "ten", "vaiTro"},
 ```
 
   Tin `rieng` của học sinh: người gửi + mọi người dạy thấy (`toi=null`). Tin `rieng` của người dạy: người dạy + học sinh `toi` thấy.
-  Lưu thêm vào `du-lieu/chat/{lopId}/{yyyy-MM-dd}.jsonl`.
+  Chat **chỉ dùng trong một buổi**: lưu tạm vào `du-lieu/chat/{lopId}/{yyyy-MM-dd}.jsonl` (khởi động lại máy chủ giữa buổi không mất
+  tin, vào lại lớp trong buổi vẫn thấy lịch sử). **Kết thúc lớp** (người dạy bấm hoặc tự kết thúc) → xoá hết chat của lớp (bộ nhớ + thư mục).
+  Tin gửi tới sau khi lớp đã kết thúc (chưa mở lại) bị bỏ (`POST /chat` → 410). Buổi không kết thúc đúng cách (máy chủ tắt): lớp không
+  đang mở và tin cuối cũ hơn 6 giờ thì không đọc lại và bị xoá (khi đọc và bởi lần dọn mỗi giờ, `KhoChat.DonNgayCu`); buổi học qua nửa
+  đêm không mất tin. Tên file theo ngày giờ VN (+07:00).
 
 ### Học sinh
 
@@ -251,6 +255,7 @@ Người dạy (`giao-vien.html?lop=`):
 - Lưới thẻ: **mọi học sinh của lớp** (theo `/hoc-vien`), học sinh chưa vào hiện "Chưa vào lớp", có nhãn nhóm.
   Chụp / xem trực tiếp / tắt mic / mời nói / hạ tay / mời ra / cho vào lại như bản 1, chạy được ở mọi phòng.
 - Thanh dưới (8.1): mic, camera, chia sẻ màn hình, Kiểm tra cả lớp, Bảng trắng, **Ghi hình** (đỏ khi đang ghi), **Chia nhóm**,
+  **(v7)** nút **AI** (bảng nổi ba công tắc giám sát AI, mục 52; chỉ khi `NhanDien:Bat`),
   menu "⋮ Thêm" (Hiện cam cả lớp, Khoá mic cả lớp, Tắt mic cả lớp, Bản ghi hình), Rời lớp (đỏ), Kết thúc lớp;
   góc phải: Chat / Điểm danh (mở đúng tab bảng bên; bấm lại thì thu bảng bên).
 - Hộp **Chia nhóm**: số nhóm, "Chia ngẫu nhiên", chọn nhóm cho từng học sinh, thời gian (phút, để trống = không giới hạn),
@@ -269,6 +274,10 @@ Hai thanh trên cũ (tên + nút của mình, thanh công cụ lớp) gộp thà
   `title` + `aria-label` mỗi khi trang đổi chữ nút. Biểu tượng là SVG nội tuyến trong `app.css` (mask, theo `data-bieu-tuong`).
   Trạng thái: mic / camera tắt → nền đỏ, biểu tượng gạch chéo; đang chia sẻ / bảng trắng / giơ tay → xanh; đang ghi → đỏ nhấp nháy.
 - Menu "⋮ Thêm" (`#nut-them`, `#menu-them`) mở lên trên; Escape hoặc bấm ra ngoài thì đóng; bấm một mục nút cũng đóng.
+- **(v7)** Người dạy: nút tròn **AI** `#nut-ai` (`data-bieu-tuong="ai-chu"`, chữ "AI") đứng ngay trước "⋮ Thêm", trong `div.boc-them.boc-ai.muc-ai`;
+  bấm → bảng nổi `#menu-ai` (cùng kiểu, cùng cách đóng với `#menu-them`; bấm ô chọn không đóng) gồm dòng tình trạng `#ai-tinh-trang-nut`
+  (cùng chữ với `#ai-tinh-trang`) và ba công tắc `#ai-giam-sat`, `#ai-lam-game`, `#ai-bao-chat` (không còn ở menu Thêm). Nút **xanh** khi lớp đang
+  giám sát. Không có `data-tran`: không bao giờ bị dồn vào menu Thêm (thanh hẹp vẫn còn mic, cam, AI, ⋮, Rời lớp). `NhanDien:Bat = false` → gỡ hẳn khỏi DOM.
 - Thiếu chỗ: ẩn khối trái, rồi khối phải, rồi dồn các nút có `data-tran` (số nhỏ trước) vào đầu menu Thêm (chuyển nguyên phần tử,
   giữ id). ≤ 760px: thanh cố định ở đáy màn hình. Nội dung phía trên chừa chỗ (đệm dưới) để không bị thanh che.
 - Không có thanh trên nữa; các dải báo (chế độ thử, sắp kết thúc, đang được chiếu) và tab phòng vẫn ở trên cùng.
@@ -989,6 +998,7 @@ Nguyên tắc riêng tư (học sinh là trẻ vị thành niên):
 - Ảnh màn hình chỉ đi qua bộ nhớ để phân loại; **chỉ lưu** ảnh làm bằng chứng của cảnh báo (giữ 7 ngày) và ảnh người dạy đã gắn nhãn
   (giữ tới khi xoá). Chỉ người dạy của lớp và quản trị xem được (như ảnh kiểm tra đột xuất).
 - Tắt mặc định: cấu hình chung `NhanDien:Bat` + công tắc từng lớp `giamSat` (mặc định **tắt**). Lớp bật thì học sinh thấy rõ thông báo.
+  **(v7: thay)** lớp chưa có cài đặt → `giamSat` **bật** (tự động), mục 52.
 
 ## 23. Tổng quan luồng
 
@@ -1344,7 +1354,7 @@ du-lieu/nhan-dien/
 ### 30.2 Người dạy (`giao-vien.html`, `giao-vien.js`)
 
 - `GET /ai` khi vào lớp; `bat: false` → **gỡ hẳn** mọi phần AI dưới đây khỏi trang (C: để `#ai-giam-sat` không còn trong DOM); `GET /ai` lỗi → giữ ẩn (mặc định `hidden`). Kết quả `GET /ai` trả về sau khi `giamSat` / `lamGame` đã đổi (metadata hoặc PUT của chính mình) bị bỏ (đếm lượt tải), để không ghi đè trạng thái mới.
-- Menu "⋮ Thêm": `<label class="muc-chon"><input type="checkbox" id="ai-giam-sat"> Giám sát AI</label>` và
+- Menu "⋮ Thêm" **(v7: chuyển sang bảng nút AI `#menu-ai`, mục 52)**: `<label class="muc-chon"><input type="checkbox" id="ai-giam-sat"> Giám sát AI</label>` và
   `<label class="muc-chon"><input type="checkbox" id="ai-lam-game"> Lớp học làm game (không báo trò chơi)</label>` → `PUT /ai/cai-dat`
   (bật lần đầu trong phiên: hỏi lại bằng `confirm` "Học sinh sẽ thấy thông báo lớp đang được giám sát AI. Bật?").
 - Thẻ học sinh (`veThe`): khi `giamSat`, thêm
@@ -1436,7 +1446,7 @@ Học sinh gửi ảnh thật từ track màn hình (Chrome tự chọn "Entire 
 
 | # | Kiểm |
 | --- | --- |
-| 30 | Mặc định tắt: `tt.ai.giamSat = false`, không có `#bao-ai` / `#dai-ai`, trang học sinh không gọi `/ai/man-hinh`; `POST /ai/man-hinh` tay → 409 |
+| 30 | Mặc định tắt: `tt.ai.giamSat = false`, không có `#bao-ai` / `#dai-ai`, trang học sinh không gọi `/ai/man-hinh`; `POST /ai/man-hinh` tay → 409 **(v7: thay, mục 52.3)** |
 | 31 | gv1 bật "Giám sát AI" → hs1 thấy `#dai-ai`; phòng chờ của hs2 (chưa vào) thấy `#bao-ai` sau khi tải lại; trang hs1 gửi `/ai/man-hinh` (JPEG `FF D8 FF`, rộng ≤ 960) ít nhất 2 lần trong 10 s |
 | 32 | hs1 gửi 2 ảnh `nhan=game;tu=roblox` cách 3 s → gv1 thấy `li.ai-canh-bao[data-loai=man-hinh-choi]` có ảnh tải được (200 image/jpeg), thẻ hs1 `ai-nhan[data-trang-thai=choi]`, `.ai-dai` có đoạn đỏ; hs1 GET `/ai/anh/{ten}` → 403 |
 | 33 | gv1 bấm Đúng → `du-lieu/nhan-dien/nhan/game/` có file + manifest 1 dòng `dung: true`; bấm sửa → Sai, chọn "Viết code" → file chuyển sang `nhan/code/`, manifest thêm dòng |
@@ -1452,7 +1462,7 @@ hs1 chia sẻ một canvas vẽ trang giả (`tests/e2e/man-hinh-gia.mjs`: VS Co
 nên ảnh đi trọn đường thật (chupKhung → máy chủ → sidecar); với sidecar giả, kịch bản chèn comment nhãn vào ảnh trên đường đi (`page.route`)
 thay vì `page.request.post`. Camera hs1 bị chặn thư viện MediaPipe (`tat: thieu-thu-vien`) để trạng thái chỉ theo màn hình; hs2 dùng camera giả
 (không có mặt). Thêm `--NhanDien:CamToiDaMs=3000` (nhiều Chrome trên một máy). Kịch bản "AI chưa sẵn sàng" với sidecar thật tắt hẳn tiến trình rồi bật lại.
-Bộ kịch bản thực tế: 30 tắt mặc định · 31 bật + thông báo · 32 code → `hoc` · 33 game → cảnh báo + ảnh + học sinh 403 · 34 Đúng / Sai → `nhan/` + manifest ·
+Bộ kịch bản thực tế: 30 tắt mặc định (v7: tự bật, người dạy tắt) · 31 bật + thông báo · 32 code → `hoc` · 33 game → cảnh báo + ảnh + học sinh 403 · 34 Đúng / Sai → `nhan/` + manifest ·
 35 lớp làm game · 36 không thấy mặt · 37 sidecar ngừng / chạy lại · 37b tắt giám sát · 38 `Bat=false` · 39 lỗi console. Cam tay (`nhin-ngoai`,
 `dien-thoai`) và `tab-an` chỉ có thử đơn vị (vòng lấy mẫu thật của trang học sinh gửi đè tín hiệu tay).
 
@@ -1642,7 +1652,7 @@ Chỗ nối: máy chủ trả đúng `/da-vao` mục 35.1; QLĐT giả và QLĐT
 Yêu cầu: (1) chọn mô hình **nhẹ nhất còn dùng được**, chạy được cả trên máy yếu của học sinh; **không chạy mô hình trên máy chủ trung tâm**
 (tiết kiệm chi phí); (2) cảnh báo AI **báo vào khung chat của lớp cho người dạy**.
 Bản 6 giữ mọi hành vi bản 2–5, trừ phần v4 ghi "(v6: thay …)" ở mục 40. Nguyên tắc v4 (chỉ gợi ý, không tự phạt; Đúng / Sai; tắt mặc định;
-học sinh thấy thông báo) giữ nguyên.
+học sinh thấy thông báo) giữ nguyên. (v7: "tắt mặc định" đổi thành **bật mặc định**, mục 52.)
 
 Nguyên tắc riêng tư **mới** (thay đoạn "Ảnh không rời máy chủ của trung tâm" của bản 4):
 - **Mọi mô hình chạy trong trình duyệt học sinh.** Ảnh màn hình và camera **không rời máy học sinh**, trừ **một JPEG bằng chứng** mỗi cảnh báo, gửi về
@@ -1939,7 +1949,7 @@ Giữ mọi khoá khác của mục 29 (`ChuKyManHinhGiay` = chu kỳ bậc `day
 
 ## 49. Giao diện người dạy (C; không `innerHTML`, dựng bằng `taoTheTag`)
 
-- Menu "⋮ Thêm": thêm `<label class="muc-chon"><input type="checkbox" id="ai-bao-chat"> Báo cảnh báo AI vào chat</label>` ngay dưới `#ai-lam-game`;
+- Menu "⋮ Thêm" **(v7: bảng nút AI `#menu-ai`, mục 52)**: thêm `<label class="muc-chon"><input type="checkbox" id="ai-bao-chat"> Báo cảnh báo AI vào chat</label>` ngay dưới `#ai-lam-game`;
   `disabled` khi `giamSat` tắt; đổi → `PUT /ai/cai-dat {baoChat}`. Nhận `ai-cai-dat` → cập nhật cả ba công tắc (bỏ kết quả `GET /ai` cũ như v4).
 - Chat (`chung.js` `veTinNhan` / `taoKhungChat(dsEl, ban, layTraLoi, moCanhBao)` — tham số thứ tư mới, trang học sinh không truyền):
   tin `pham === 'nguoi-day'` → `li.tin.tin-ai[data-canh-bao="id1 id2 …"]`: `div.dau-tin` (`b` "🤖 Trợ lý AI", `span.nhan-rieng` "Chỉ người dạy thấy",
@@ -2004,3 +2014,37 @@ Kịch bản 40–44 (bản 5) giữ số; bản 6 dùng 45–49.
 Chỗ nối: A ↔ B qua JSON mục 43.1 / 43.2 / 44 và `GET /ai/cau-hinh` mục 46; B ↔ C qua `GET /ai`, `PUT /ai/cai-dat`, topic `ai`, `ai-canh-bao`, `ai-cai-dat`,
 `chat` (tin `nguoi-day`) mục 45–46; A ↔ C chỉ qua phần tử học sinh (`#bao-ai`, `#dai-ai`, `#cham-ai`) và hình dạng mẫu (e2e 31, 45, 48).
 B có thể thử bằng mẫu JSON tay, không cần A xong; C dùng mẫu JSON tay cho mọi kịch bản trừ 32 và 45. Ai đổi hợp đồng thì sửa tài liệu này trước.
+
+## 52. Bản 7: giám sát AI tự bật, nút "AI" trên thanh
+
+Lý do: người dùng hỏi "sao phải bật giám sát AI, sao không để tự động?" và muốn ba công tắc AI ở **một nút riêng ghi "AI"** thay vì
+nằm trong menu "⋮ Thêm". Mọi hành vi bản 6 giữ nguyên, trừ các điểm dưới.
+
+### 52.1 Mặc định bật (máy chủ)
+- `CaiDatLopAi.MacDinh` = `{giamSat: true, lamGame: false, baoChat: true}`: lớp **chưa có** `du-lieu/nhan-dien/lop/{lopId:N}.json`
+  coi như đang giám sát. Không ghi file cho tới khi người dạy đổi công tắc.
+- Người dạy tắt → file lưu `giamSat: false` → lớp giữ tắt (cả sau khởi động lại). Cài đặt **ghi từ v7** luôn thắng mặc định.
+- Mọi lần ghi từ v7 có `phienBan: 7`. File **trước v7** (không có `phienBan`): v6 ghi cả bản ghi khi người dạy chỉ đổi "làm game" / "báo chat",
+  nên `giamSat: false` trong đó thường là mặc định tắt cũ thừa hưởng, không phải người dạy chọn — và không phân biệt được. Vì thế khi đọc file
+  cũ: giữ `lamGame` / `baoChat`, **bỏ `giamSat`, dùng mặc định v7 (bật)**. Người dạy muốn tắt thì tắt lại một lần (nút "AI" xanh cho thấy
+  đang bật; học sinh vẫn thấy thông báo).
+- File có nhưng **đọc lỗi** (IO, quyền, JSON hỏng hoặc `null`): tạm coi **tắt** giám sát (`CaiDatLopAi.LoiDoc`, an toàn như trước v7), ghi log,
+  **không** nhớ vào bộ đệm — lần sau đọc lại. Người dạy đổi công tắc khác lúc file lỗi → ghi `giamSat: false` (không bao giờ tự thành bật).
+- `NhanDien:Bat = false` vẫn chặn tất cả như cũ (`TrangThaiLop.ai` luôn tắt, `/ai/*` 404, giao diện gỡ phần AI).
+- Hệ quả: `TrangThaiLop.ai.giamSat`, metadata phòng, `GET /ai/cau-hinh` `bat`, `GET /ai` `lop.giamSat` đều `true` ngay khi lớp mở; trang học sinh
+  bắt đầu AI (mục 41) và hiện thông báo `#bao-ai` / `#dai-ai` như khi người dạy bật — **học sinh vẫn luôn thấy rõ lớp đang được giám sát AI**.
+- Hộp `confirm` "Học sinh sẽ thấy thông báo…" chỉ còn khi người dạy bật lại sau khi đã tắt.
+
+### 52.2 Nút "AI" (giao diện người dạy)
+- Xem mục 8.1 (v7): `#nut-ai` + bảng `#menu-ai` (dòng tình trạng `#ai-tinh-trang-nut` + ba công tắc giữ nguyên id), nút xanh (`.bat`) khi `giamSat`.
+  `chung.js` dùng chung một hàm mở / đóng cho `#menu-them` và `#menu-ai`; mỗi lúc chỉ mở một menu — mở menu này (bằng chuột **hoặc bàn phím**)
+  thì menu kia đóng, Escape đóng menu đang mở và trả focus về nút của nó.
+
+### 52.3 Thử
+- Đơn vị: lớp chưa cài đặt → `TrangThai` `(true, false)`, `CauHinh.bat` true, nhận mẫu không cần bật; tắt → lưu + giữ tắt sau khởi động lại; `Bat=false` → tắt;
+  file trước v7 `giamSat:false` → bật (giữ lamGame / baoChat), file v7 tắt → giữ tắt; file hỏng / `null` → tắt, không nhớ, đổi công tắc khác không thành bật.
+- e2e 30 (thay): lớp mới → `tt.ai.giamSat = true` (không có `baoChat`), `#dai-ai` hiện, `/ai/cau-hinh` `bat:true`; `#nut-ai.bat`, `aria-label="AI"`;
+  menu ⋯ không còn `input[id^="ai-"]`; bảng AI: giám sát ✓, làm game ✗, báo chat ✓ mở khoá, tình trạng "Đang giám sát…"; Escape / mở menu ⋯ đóng bảng AI
+  (cả bằng bàn phím: Enter mở menu này thì menu kia đóng, Escape trả focus đúng nút);
+  người dạy tắt → `#nut-ai` hết xanh, `#dai-ai` ẩn, `#ai-bao-chat` khoá, 7 s không gửi mẫu, `POST /ai/man-hinh` tay → 409.
+  31 bật **lại**; `datCongTac`, 37b dùng bảng AI; 38 kiểm thêm không còn `#nut-ai` / `#menu-ai`.

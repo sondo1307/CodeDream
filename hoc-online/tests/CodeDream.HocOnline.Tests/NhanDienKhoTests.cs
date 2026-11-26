@@ -32,18 +32,24 @@ public sealed class NhanDienKhoTests : IDisposable
     string Duong(params string[] p) => Path.Combine([_tam.DuongDan, "nhan-dien", .. p]);
 
     [Fact]
-    public void Cai_dat_lop_mac_dinh_tat_luu_va_doc_lai()
+    public void Cai_dat_lop_mac_dinh_bat_luu_va_doc_lai()
     {
+        // (v7) Lớp chưa có file cài đặt → giám sát bật, làm game tắt, báo chat bật; chưa ghi file.
         Assert.Equal(CaiDatLopAi.MacDinh, _kho.CaiDat(LopId));
-        Assert.Equal(AiLop.Tat, _kho.TrangThai(LopId));
-        var c = _kho.DatCaiDat(LopId, true, null, "Cô Giáo");
-        Assert.Equal((true, false, "Cô Giáo", Luc.UtcDateTime), (c.GiamSat, c.LamGame, c.NguoiDoi, c.DoiLuc));
-        _kho.DatCaiDat(LopId, null, true, "Thầy B");
+        Assert.Equal((true, false, true), (CaiDatLopAi.MacDinh.GiamSat, CaiDatLopAi.MacDinh.LamGame, CaiDatLopAi.MacDinh.BaoChat));
+        Assert.Equal(new AiLop(true, false), _kho.TrangThai(LopId));
+        Assert.False(File.Exists(Duong("lop", LopId.ToString("N") + ".json")));
+        var c = _kho.DatCaiDat(LopId, false, null, "Cô Giáo");               // người dạy tắt → lưu tắt
+        Assert.Equal((false, false, "Cô Giáo", Luc.UtcDateTime), (c.GiamSat, c.LamGame, c.NguoiDoi, c.DoiLuc));
         Assert.True(File.Exists(Duong("lop", LopId.ToString("N") + ".json")));
+        Assert.Equal(AiLop.Tat, new KhoAi(Duong(), _o, _gio).TrangThai(LopId));   // khởi động lại vẫn tắt
+        _kho.DatCaiDat(LopId, true, null, "Cô Giáo");
+        _kho.DatCaiDat(LopId, null, true, "Thầy B");
         var lai = new KhoAi(Duong(), _o, _gio);                              // khởi động lại
         Assert.Equal(new AiLop(true, true), lai.TrangThai(LopId));
         _o.Bat = false;                                                      // toàn cục tắt → luôn tắt
         Assert.Equal(AiLop.Tat, lai.TrangThai(LopId));
+        Assert.Equal(AiLop.Tat, new KhoAi(Duong(), _o, _gio).TrangThai(Guid.NewGuid()));   // kể cả lớp chưa cài đặt
     }
 
     [Fact]
@@ -195,6 +201,46 @@ public sealed class NhanDienKhoTests : IDisposable
         Assert.False(lai.DatCaiDat(LopId, null, null, "Cô", baoChat: false).BaoChat);
         Assert.True(lai.CaiDat(LopId).GiamSat);                              // giữ trường khác
         Assert.False(new KhoAi(Duong(), _o, _gio).CaiDat(LopId).BaoChat);
+    }
+
+    [Fact]
+    public void File_truoc_v7_giam_sat_tat_thua_huong_thanh_bat_file_v7_tat_giu_tat()
+    {
+        // (v7) v6 ghi cả bản ghi khi chỉ đổi "làm game" → giamSat:false thừa hưởng mặc định cũ; không có phienBan → dùng mặc định v7 (bật).
+        Directory.CreateDirectory(Duong("lop"));
+        var f = Duong("lop", LopId.ToString("N") + ".json");
+        File.WriteAllText(f, """{"giamSat":false,"lamGame":true,"doiLuc":"2026-11-01T00:00:00Z","nguoiDoi":"Cô","baoChat":false}""");
+        var c = new KhoAi(Duong(), _o, _gio).CaiDat(LopId);
+        Assert.Equal((true, true, false), (c.GiamSat, c.LamGame, c.BaoChat));
+        Assert.Equal(new AiLop(true, true), new KhoAi(Duong(), _o, _gio).TrangThai(LopId));
+        // Ghi từ v7 mang phienBan 7 → tắt của người dạy được giữ sau khởi động lại.
+        var kho = new KhoAi(Duong(), _o, _gio);
+        Assert.Equal(CaiDatLopAi.PhienBanHienTai, kho.DatCaiDat(LopId, null, null, "Cô", baoChat: true).PhienBan);
+        Assert.True(new KhoAi(Duong(), _o, _gio).CaiDat(LopId).GiamSat);
+        kho.DatCaiDat(LopId, false, null, "Cô");
+        Assert.Contains("\"phienBan\":7", File.ReadAllText(f));
+        Assert.False(new KhoAi(Duong(), _o, _gio).CaiDat(LopId).GiamSat);
+    }
+
+    [Fact]
+    public void File_cai_dat_doc_loi_tam_tat_khong_nho_va_khong_ghi_de_thanh_bat()
+    {
+        Directory.CreateDirectory(Duong("lop"));
+        var f = Duong("lop", LopId.ToString("N") + ".json");
+        File.WriteAllText(f, """{"giamSat":fal""");                       // hỏng
+        var kho = new KhoAi(Duong(), _o, _gio);
+        Assert.Equal(CaiDatLopAi.LoiDoc, kho.CaiDat(LopId));
+        Assert.Equal(AiLop.Tat, kho.TrangThai(LopId));                     // đọc lỗi → tắt, như trước v7
+        File.WriteAllText(f, "null");
+        Assert.False(kho.CaiDat(LopId).GiamSat);                            // JSON null cũng là lỗi
+        File.WriteAllText(f, """{"giamSat":true,"lamGame":true,"phienBan":7}""");
+        Assert.Equal(new AiLop(true, true), kho.TrangThai(LopId));         // không nhớ lỗi: lần sau đọc lại được
+
+        var kho2 = new KhoAi(Duong(), _o, _gio);
+        File.WriteAllText(f, """{"giamSat":fal""");
+        var c = kho2.DatCaiDat(LopId, null, null, "Cô", baoChat: false);    // đổi công tắc khác khi file hỏng → không thành bật
+        Assert.False(c.GiamSat);
+        Assert.False(new KhoAi(Duong(), _o, _gio).CaiDat(LopId).GiamSat);
     }
 
     [Fact]

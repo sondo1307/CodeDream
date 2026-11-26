@@ -35,6 +35,9 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
   // ---------- Lỗi trang / console ----------
   const loiTrang = [];                       // { trang, noiDung }
   let choPhep = [/\/api\/toi\b.*\b401\b|\b401\b.*\/api\/toi\b/];   // lỗi được phép (thêm tạm trong từng kịch bản)
+  // (v7) Giám sát AI tự bật ở mọi lớp: mẫu / tín hiệu cam đang bay đúng lúc lớp kết thúc hoặc vừa tắt giám sát nhận 410 / 409
+  // (thiết kế mục 30.1: tín hiệu dừng vòng), Chrome tự ghi "Failed to load resource" lên console.
+  choPhep.push(/\b(409|410)\b.*\/ai\/(man-hinh|cam)\b|\/ai\/(man-hinh|cam)\b.*\b(409|410)\b/);
   const trangs = [];
   let traLoiPrompt = null;   // chữ trả lời hộp prompt() (bảng trắng: công cụ Chữ)
 
@@ -91,6 +94,9 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
   // Thanh dưới của giáo viên: các mục ít dùng (Hiện cam / Khoá mic cả lớp, Bản ghi…) nằm trong menu "Thêm".
   async function moThem(page) { if (await page.isHidden('#menu-them')) await page.click('#nut-them'); }
   async function dongThem(page) { if (await page.isVisible('#menu-them')) await page.keyboard.press('Escape'); }
+  // (v7) Ba công tắc giám sát AI nằm trong bảng nổi của nút "AI" (#nut-ai / #menu-ai), không còn ở menu "Thêm".
+  async function moBangAi(page) { if (await page.isHidden('#menu-ai')) await page.click('#nut-ai'); }
+  async function dongBangAi(page) { if (await page.isVisible('#menu-ai')) await page.keyboard.press('Escape'); }
   // Ảnh chụp màn hình để người xem đối chiếu (bản 7): ANH=<thư mục> (mặc định ket-qua), tên 7m-*.png.
   const THU_MUC_ANH = process.env.ANH || thuMucKetQua;
   async function chup7m(page, ten, sel = null) {
@@ -2065,14 +2071,14 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
         await gv.page.waitForSelector('#ben-chat:not([hidden])');
       }
       async function datCongTac(id, bat) {
-        await moThem(gv.page);
+        await moBangAi(gv.page);
         const o = gv.page.locator('#' + id);
         if ((await o.isChecked()) !== bat) {
           const doiPut = gv.page.waitForResponse((r) => r.url().endsWith('/ai/cai-dat') && r.request().method() === 'PUT');
           if (bat) await o.check(); else await o.uncheck();
           chac((await doiPut).ok(), `PUT /ai/cai-dat ${id}=${bat} lỗi`);
         }
-        await dongThem(gv.page);
+        await dongBangAi(gv.page);
       }
       // Gửi mẫu `loai` (JSON tay) của học sinh t tới khi có cảnh báo mới loại `loaiCb` của học sinh k. Trả { canhBao, mau: [kết quả guiMau] }.
       async function taoCanhBao(t, k, { mau = MAU.game, loaiCb = 'man-hinh-choi', ms = 40000 } = {}) {
@@ -2107,8 +2113,8 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
       let canhBaoGame = null;
       const tenHs = (k) => HS[k].ten;
 
-      // ---------- 30. Mặc định tắt ----------
-      await kichBan(30, 'Giám sát AI mặc định tắt: không thông báo, trang học sinh không gửi mẫu; POST tay → 409', async () => {
+      // ---------- 30. (v7) Mặc định bật; nút "AI" ----------
+      await kichBan(30, '(v7) Lớp chưa cài đặt → giám sát AI tự bật, học sinh thấy thông báo; nút "AI" xanh, bảng AI có 3 công tắc (không còn ở menu ⋯); người dạy tắt → hết thông báo, không gửi mẫu, POST tay → 409', async () => {
         choPhep.push(/\b409\b/);
         try {
           log(coMoHinh ? 'có mô hình AI màn hình (wwwroot/lib)' : 'CHƯA tải mô hình AI màn hình: kịch bản 32, 45 sẽ BỎ QUA');
@@ -2121,30 +2127,88 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
           await hsVao(hs1);
           await datManHinh('code');   // sau khi vào trang lớp (canvas thuộc từng trang)
           const ttAi = await hs1.page.evaluate(() => tt.ai);
-          chac(ttAi && ttAi.giamSat === false, 'tt.ai của học sinh: ' + JSON.stringify(ttAi));
+          chac(ttAi && ttAi.giamSat === true, 'tt.ai của học sinh (phải tự bật): ' + JSON.stringify(ttAi));
           chac(!('baoChat' in ttAi), 'metadata học sinh có baoChat: ' + JSON.stringify(ttAi));
-          chac(await hs1.page.isHidden('#dai-ai'), '#dai-ai hiện khi lớp chưa bật');
+          await hs1.page.waitForSelector('#dai-ai:not([hidden])', { timeout: 10000 });
+          const chuDai = await hs1.page.textContent('#dai-ai');
+          chac(/Lớp có bật giám sát AI/.test(chuDai), 'chữ #dai-ai sai: ' + chuDai);
           const ch = await (await hs1.ctx.request.get(apiAi('/cau-hinh'))).json();
-          chac(ch.bat === false, '/ai/cau-hinh: ' + JSON.stringify(ch));
+          chac(ch.bat === true, '/ai/cau-hinh: ' + JSON.stringify(ch));
+          // Nút "AI" trên thanh nổi: hiện, xanh (đang giám sát); menu ⋯ không còn công tắc AI.
+          await gv.page.waitForSelector('#nut-ai.bat', { timeout: 10000 });
+          chac(await gv.page.getAttribute('#nut-ai', 'aria-label') === 'AI', 'aria-label #nut-ai: ' + await gv.page.getAttribute('#nut-ai', 'aria-label'));
           await moThem(gv.page);
-          chac(await gv.page.isVisible('#ai-giam-sat') && !(await gv.page.isChecked('#ai-giam-sat')), 'menu gv: "Giám sát AI" phải hiện và chưa bật');
-          chac(await gv.page.isVisible('#ai-bao-chat') && await gv.page.isDisabled('#ai-bao-chat'), 'menu gv: "Báo cảnh báo AI vào chat" phải hiện và bị khoá khi chưa giám sát');
+          chac(await gv.page.locator('#menu-them input[id^="ai-"]').count() === 0, 'menu ⋯ vẫn còn công tắc AI');
           await dongThem(gv.page);
+          await moBangAi(gv.page);
+          chac(await gv.page.isVisible('#ai-giam-sat') && await gv.page.isChecked('#ai-giam-sat'), 'bảng AI: "Giám sát AI" phải hiện và bật sẵn');
+          chac(await gv.page.isVisible('#ai-lam-game') && !(await gv.page.isChecked('#ai-lam-game')), 'bảng AI: "Lớp học làm game" phải hiện và tắt');
+          chac(await gv.page.isEnabled('#ai-bao-chat') && await gv.page.isChecked('#ai-bao-chat'), 'bảng AI: "Báo cảnh báo AI vào chat" phải bật sẵn, mở khoá');
+          const ttNut = await gv.page.textContent('#ai-tinh-trang-nut');
+          chac(/Đang giám sát/.test(ttNut), 'dòng tình trạng trong bảng AI: ' + ttNut);
+          await gv.page.keyboard.press('Escape');
+          chac(await gv.page.isHidden('#menu-ai'), 'Escape không đóng bảng AI');
+          await moBangAi(gv.page);
+          await moThem(gv.page);   // mở menu ⋯ (bấm ngoài bảng AI) → bảng AI đóng
+          chac(await gv.page.isHidden('#menu-ai') && await gv.page.isVisible('#menu-them'), 'mở menu ⋯ mà bảng AI không đóng');
+          await dongThem(gv.page);
+          // Bàn phím (Enter không có pointerdown): mở bảng AI rồi mở menu ⋯ → chỉ còn menu ⋯; Escape → focus về nút ⋯.
+          await gv.page.focus('#nut-ai');
+          await gv.page.keyboard.press('Enter');
+          chac(await gv.page.isVisible('#menu-ai'), 'Enter trên #nut-ai không mở bảng AI');
+          await gv.page.focus('#nut-them');
+          await gv.page.keyboard.press('Enter');
+          chac(await gv.page.isHidden('#menu-ai') && await gv.page.isVisible('#menu-them'), 'mở menu ⋯ bằng bàn phím mà bảng AI không đóng');
+          await gv.page.keyboard.press('Escape');
+          chac(await gv.page.isHidden('#menu-them') && await gv.page.evaluate(() => document.activeElement?.id) === 'nut-them',
+            'Escape phải đóng menu ⋯ và trả focus về nút ⋯');
+          await gv.page.focus('#nut-them');
+          await gv.page.keyboard.press('Enter');
+          await gv.page.focus('#nut-ai');
+          await gv.page.keyboard.press('Enter');
+          chac(await gv.page.isHidden('#menu-them') && await gv.page.isVisible('#menu-ai'), 'mở bảng AI bằng bàn phím mà menu ⋯ không đóng');
+          await gv.page.keyboard.press('Escape');
+          await chup7m(gv.page, 'ai-nut', '#thanh-duoi');
+          await moBangAi(gv.page);
+          await chup7m(gv.page, 'ai-bang');
+          await dongBangAi(gv.page);
+          // Màn hẹp (~390 px): nút "AI" không bị dồn vào menu ⋯, bảng AI nằm gọn trong màn hình.
+          const coCu = gv.page.viewportSize();
+          try {
+            await gv.page.setViewportSize({ width: 390, height: 844 });
+            await ngu(500);
+            chac(await gv.page.isVisible('#nut-ai') && !(await gv.page.locator('#menu-them #nut-ai').count()), 'màn hẹp: #nut-ai bị ẩn / bị dồn vào menu ⋯');
+            await chup7m(gv.page, 'ai-nut-hep');
+            await moBangAi(gv.page);
+            const r = await gv.page.locator('#menu-ai').boundingBox();
+            chac(r && r.x >= 0 && r.x + r.width <= 390, 'màn hẹp: bảng AI tràn ra ngoài: ' + JSON.stringify(r));
+            await chup7m(gv.page, 'ai-bang-hep');
+            await dongBangAi(gv.page);
+          } finally { if (coCu) await gv.page.setViewportSize(coCu); }
+          // Người dạy tắt → học sinh hết thông báo, ngừng gửi mẫu, POST tay → 409.
+          await datCongTac('ai-giam-sat', false);
+          await gv.page.waitForSelector('#nut-ai:not(.bat)', { timeout: 5000 });
+          await hs1.page.waitForSelector('#dai-ai', { state: 'hidden', timeout: 10000 });
+          await moBangAi(gv.page);
+          chac(await gv.page.isDisabled('#ai-bao-chat'), '#ai-bao-chat không bị khoá khi tắt giám sát');
+          chac(/đang tắt/.test(await gv.page.textContent('#ai-tinh-trang-nut')), 'tình trạng bảng AI khi tắt: ' + await gv.page.textContent('#ai-tinh-trang-nut'));
+          await dongBangAi(gv.page);
+          await ngu(1000);
           const dau = dsMau(hs1).length;
           await ngu(7000);
           chac(dsMau(hs1).length === dau, `lớp tắt mà trang hs1 vẫn gửi ${dsMau(hs1).length - dau} mẫu`);
           const g = await guiMau(hs1, MAU.code());
           chac(g.ma === 409, 'POST /ai/man-hinh (JSON) khi lớp tắt → ' + g.ma);
-          log('tt.ai.giamSat = false (không có baoChat), không #dai-ai, 7 giây không gửi mẫu, POST tay → 409');
+          log('tự bật: tt.ai.giamSat = true (không có baoChat), #dai-ai hiện, #nut-ai xanh, 3 công tắc trong #menu-ai; tắt → #dai-ai ẩn, 7 giây không gửi mẫu, POST tay → 409');
         } finally { choPhep.pop(); }
       });
 
       // ---------- 31. Bật → thông báo; mẫu JSON đúng hợp đồng ----------
-      await kichBan(31, 'Người dạy bật "Giám sát AI" → học sinh thấy thông báo mới (trong lớp + phòng chờ); trang gửi mẫu JSON (không chữ OCR)', async () => {
+      await kichBan(31, 'Người dạy bật lại "Giám sát AI" → học sinh thấy thông báo mới (trong lớp + phòng chờ); trang gửi mẫu JSON (không chữ OCR)', async () => {
         await datCongTac('ai-giam-sat', true);
-        await moThem(gv.page);
+        await moBangAi(gv.page);
         chac(await gv.page.isEnabled('#ai-bao-chat') && await gv.page.isChecked('#ai-bao-chat'), '#ai-bao-chat phải bật sẵn và mở khoá khi giám sát');
-        await dongThem(gv.page);
+        await dongBangAi(gv.page);
         await hs1.page.waitForSelector('#dai-ai:not([hidden])', { timeout: 10000 });
         const chuDai = await hs1.page.textContent('#dai-ai');
         chac(/Lớp có bật giám sát AI \(camera và màn hình\)/.test(chuDai) && /AI chạy ngay trên máy của bạn/.test(chuDai), 'chữ #dai-ai sai: ' + chuDai);
@@ -2169,6 +2233,8 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
       // ---------- 32. Mô hình thật trên trang: màn hình code → học, không ảnh ----------
       await kichBan(32, 'Mô hình thật trên máy hs1: màn hình VS Code giả → nhãn học, thẻ "Đang học"; không gửi ảnh nào', async () => {
         if (!coMoHinh) { log('BỎ QUA: chưa tải mô hình AI màn hình (node hoc-online/nhan-dien-web/tai-mo-hinh.mjs)'); return; }
+        // (v7) Giám sát tự bật từ các kịch bản trước → trong 24 giờ có thể đã có cảnh báo cũ: chỉ xét cảnh báo mới.
+        const cbCu = new Set((await aiGv()).canhBao.map((c) => c.id));
         await datManHinh('code');
         cheDo.set(hs1, 'qua');
         const dauAnh = anhTrang.get(hs1).length;
@@ -2182,7 +2248,8 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
         const d = await dongAi('hs1');
         chac(HOC.includes(d.manHinh?.nhan), 'nhãn màn hình máy chủ: ' + JSON.stringify(d.manHinh));
         await the(gv.page, tenHs('hs1')).locator('.ai-dai span[data-trang-thai="hoc"]').first().waitFor({ timeout: 5000 });
-        chac((await canhBaoLi('[data-loai="man-hinh-choi"]').count()) === 0, 'có cảnh báo chơi khi đang code');
+        const choiMoi = (await aiGv()).canhBao.filter((c) => !cbCu.has(c.id) && c.danhTinh === HS.hs1.danhTinh && c.loai === 'man-hinh-choi');
+        chac(choiMoi.length === 0, 'có cảnh báo chơi khi đang code: ' + JSON.stringify(choiMoi.map((c) => c.lyDo)));
         chac(anhTrang.get(hs1).length === dauAnh, 'đang học mà trang hs1 gửi ảnh /anh');
         log(`hs1 → hoc (máy chủ: ${d.manHinh.nhan} ${Math.round(d.manHinh.doTinCay * 100)}%), không có yêu cầu /anh`);
       });
@@ -2291,11 +2358,13 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
         const cam = [];
         const ghi = (r) => { if (r.url().includes('/ai/cam') && r.request().method() === 'POST') cam.push(r.request().postDataJSON()); };
         hs2.page.on('response', ghi);
+        // (v7) Giám sát tự bật từ các kịch bản trước → có thể đã có cảnh báo "không thấy mặt" cũ của hs2: chỉ xét cảnh báo mới.
+        const cbCu = new Set((await aiGv()).canhBao.map((c) => c.id));
         try {
           await vaoLopHocSinh(hs2.page);
           await hs2.page.waitForSelector('#dai-ai:not([hidden])', { timeout: 10000 });
           const t0 = Date.now();
-          const li = await doiDk(async () => (await aiGv()).canhBao.find((c) => c.danhTinh === HS.hs2.danhTinh && c.loai === 'khong-thay-mat'),
+          const li = await doiDk(async () => (await aiGv()).canhBao.find((c) => !cbCu.has(c.id) && c.danhTinh === HS.hs2.danhTinh && c.loai === 'khong-thay-mat'),
             'có cảnh báo không thấy mặt của hs2', 60000, 1000);
           log(`"${li.lyDo}" sau ${((Date.now() - t0) / 1000).toFixed(1)} s (choAnh: ${li.choAnh}, ảnh: ${li.anh ? 'có' : 'không'})`);
           await canhBaoLi(`[data-id="${li.id}"]`).waitFor({ timeout: 5000 });
@@ -2529,9 +2598,9 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
         try {
           await datCongTac('ai-giam-sat', false);
           await hs1.page.waitForSelector('#dai-ai', { state: 'hidden', timeout: 10000 });
-          await moThem(gv.page);
+          await moBangAi(gv.page);
           chac(await gv.page.isDisabled('#ai-bao-chat'), '#ai-bao-chat không bị khoá khi tắt giám sát');
-          await dongThem(gv.page);
+          await dongBangAi(gv.page);
           await ngu(1000);
           const dau = [hs1, hs2, hs3].filter(Boolean).map((t) => dsMau(t).length);
           await ngu(8000);
@@ -2558,6 +2627,7 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
           await gvVao();
           await khongTuGhi();
           await gv.page.waitForFunction(() => !document.querySelector('#ai-giam-sat') && !document.querySelector('#ai-bao-chat')
+            && !document.querySelector('#nut-ai') && !document.querySelector('#menu-ai')
             && !document.querySelector('[data-ben="ai"]'), null, { timeout: 10000 });
           const ch = await (await hs1.ctx.request.get(apiAi('/cau-hinh'))).json();
           chac(JSON.stringify(ch) === '{"bat":false}', '/ai/cau-hinh: ' + JSON.stringify(ch));
@@ -2567,7 +2637,7 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
           const r2 = await gv.ctx.request.put(apiAi('/cai-dat'), { headers: CHONG_CSRF, data: { baoChat: true } });
           const r3 = await guiAnh(hs1, maMauMoi(), await jpegNho());
           chac(r1.ma === 404 && r2.status() === 404 && r3.status() === 404, `/ai/man-hinh ${r1.ma}, /ai/cai-dat ${r2.status()}, /anh ${r3.status()}`);
-          log('menu không có #ai-giam-sat / #ai-bao-chat, tab "Cảnh báo AI" bị gỡ; /ai/cau-hinh {bat:false}; /ai/man-hinh, /anh, /ai/cai-dat → 404');
+          log('không có nút "AI" / #ai-giam-sat / #ai-bao-chat, tab "Cảnh báo AI" bị gỡ; /ai/cau-hinh {bat:false}; /ai/man-hinh, /anh, /ai/cai-dat → 404');
           await ketThucLopV3([]);
         } finally {
           await khoiDongLai([]).catch((e) => log('khởi động lại lần 2 lỗi: ' + e.message));

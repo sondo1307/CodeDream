@@ -70,15 +70,21 @@
             <button id="nut-bang" type="button" class="nut-tron" data-bieu-tuong="bang" data-tran="3">Bảng trắng</button>
             <button id="nut-ghi" type="button" class="nut-tron nut-ghi" data-bieu-tuong="ghi" data-tran="2">Ghi hình</button>
             <button id="nut-nhom" type="button" class="nut-tron" data-bieu-tuong="nhom" data-tran="1">Chia nhóm</button>
+            <div class="boc-them boc-ai muc-ai" hidden>
+              <button id="nut-ai" type="button" class="nut-tron" data-bieu-tuong="ai-chu" aria-expanded="false" aria-controls="menu-ai">AI</button>
+              <div id="menu-ai" class="menu-them menu-ai" role="group" aria-label="Giám sát AI" hidden>
+                <p id="ai-tinh-trang-nut" class="ai-tt-nut" role="status">Giám sát AI đang tắt</p>
+                <label class="muc-chon"><input type="checkbox" id="ai-giam-sat"> Giám sát AI</label>
+                <label class="muc-chon"><input type="checkbox" id="ai-lam-game"> Lớp học làm game (không báo trò chơi)</label>
+                <label class="muc-chon"><input type="checkbox" id="ai-bao-chat"> Báo cảnh báo AI vào chat</label>
+              </div>
+            </div>
             <div class="boc-them">
               <button id="nut-them" type="button" class="nut-tron" data-bieu-tuong="them" aria-expanded="false" aria-controls="menu-them">Thêm tuỳ chọn</button>
               <div id="menu-them" class="menu-them" role="group" aria-label="Thêm tuỳ chọn" hidden>
                 <label class="muc-chon"><input type="checkbox" id="hien-cam"> Hiện cam cả lớp</label>
                 <label class="muc-chon"><input type="checkbox" id="hien-man"> Hiện màn hình cả lớp</label>
                 <label class="muc-chon"><input type="checkbox" id="khoa-mic"> Khoá mic cả lớp</label>
-                <label class="muc-chon muc-ai" hidden><input type="checkbox" id="ai-giam-sat"> Giám sát AI</label>
-                <label class="muc-chon muc-ai" hidden><input type="checkbox" id="ai-lam-game"> Lớp học làm game (không báo trò chơi)</label>
-                <label class="muc-chon muc-ai" hidden><input type="checkbox" id="ai-bao-chat"> Báo cảnh báo AI vào chat</label>
                 <button id="tat-mic-ca-lop" type="button" class="nut-tron" data-bieu-tuong="tat-tieng">Tắt mic cả lớp</button>
                 <button id="nut-ban-ghi" type="button" class="nut-tron" data-bieu-tuong="ban-ghi">Bản ghi hình</button>
                 <button id="nut-thu-muc" type="button" class="nut-tron" data-bieu-tuong="thu-muc">Thư mục lớp</button>

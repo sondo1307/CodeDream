@@ -582,3 +582,12 @@ button.xong-luu { background: var(--ok-nen); border-color: var(--ok); color: var
 .tin.tin-ai .nhan-rieng { background: var(--ai-choi); color: #fff; }
 .tin-ai-nut { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
 .tin-ai-nut .mo-canh-bao { padding: .15rem .55rem; font-size: .78rem; }
+
+/* ---------- (v7) Nút "AI" trên thanh nổi của người dạy (#nut-ai, mục 8.1): ba công tắc giám sát AI trong bảng nổi #menu-ai ---------- */
+.thanh-duoi [data-bieu-tuong="ai-chu"] { --bt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 19L7.5 5l5 14M4.3 14h6.4M16.5 5h5M19 5v14M16.5 19h5'/%3E%3C/svg%3E"); }
+.td-giua .boc-ai > #nut-ai.bat { background: var(--td-xanh); color: var(--td-xanh-chu); }
+.td-giua .boc-ai > #nut-ai.dang:not(.bat) { background: var(--td-nut-hover); }
+.menu-ai { min-width: 280px; max-width: calc(100vw - 16px); }
+.menu-ai .muc-chon { white-space: normal; }
+.menu-ai .ai-tt-nut { margin: 0 0 .3rem; padding: .35rem 1.1rem .55rem; border-bottom: 1px solid #ffffff14; font-size: .8rem; line-height: 1.35; color: var(--td-phu); }
+.menu-ai .ai-tt-nut[data-trang-thai="dang"] { color: #81c995; }

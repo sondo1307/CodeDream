@@ -745,6 +745,9 @@ public sealed class DonDepNhanDien(KhoAi kho, NhanDienOptions o, TimeProvider gi
     {
         var n = kho.DonDep();
         var tin = chat?.DonTinNguoiDay(TimeSpan.FromDays(o.GiuBangChungNgay)) ?? 0;
+        // Chat chỉ trong buổi: file chat của ngày trước (lớp không kết thúc đúng cách) cũng xoá luôn.
+        try { chat?.DonNgayCu(); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { log.LogWarning(e, "Dọn chat ngày cũ lỗi"); }
         return (n, tin);
     }
 

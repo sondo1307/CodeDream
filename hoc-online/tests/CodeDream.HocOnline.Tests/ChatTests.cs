@@ -109,6 +109,67 @@ public class ChatTests
     }
 
     [Fact]
+    public void Ket_thuc_lop_xoa_het_chat_va_tin_toi_tre_bi_bo()
+    {
+        using var tam = new ThuMucTam();
+        var gio = new GioCoDinh(Luc);
+        var ketThuc = new HashSet<Guid>();
+        var kho = new KhoChat(tam.DuongDan, gio, daKetThuc: ketThuc.Contains);
+        var lop = Guid.NewGuid();
+        Assert.True(kho.Them(lop, Gui(Hs1, CheDoChat.CaLop, "a")));
+        kho.Them(lop, Gui(Gv, CheDoChat.CaLop, "b"));
+
+        ketThuc.Add(lop);
+        Assert.Equal(2, kho.XoaLop(lop));
+        Assert.False(kho.Them(lop, Gui(Gv, CheDoChat.CaLop, "tới trễ")));   // gửi sau khi kết thúc: bỏ, không ghi file
+        Assert.Empty(kho.LichSu(lop, Gv.DanhTinh, true));
+        Assert.False(Directory.Exists(Path.Combine(tam.DuongDan, lop.ToString())));
+        Assert.Empty(new KhoChat(tam.DuongDan, gio).LichSu(lop, Gv.DanhTinh, true)); // khởi động lại: không còn gì
+
+        ketThuc.Remove(lop);                                                  // buổi sau mở lại: chat mới từ đầu
+        kho.Them(lop, Gui(Gv, CheDoChat.CaLop, "buổi mới"));
+        Assert.Equal("buổi mới", Assert.Single(kho.LichSu(lop, Gv.DanhTinh, true)).NoiDung);
+    }
+
+    [Fact]
+    public void Buoi_khong_ket_thuc_dung_cach_khong_hien_lai_nhung_buoi_qua_nua_dem_van_giu()
+    {
+        using var tam = new ThuMucTam();
+        var gio = new GioCoDinh(new DateTimeOffset(2026, 1, 1, 16, 30, 0, TimeSpan.Zero)); // 23:30 giờ VN
+        TinNhan Tin(string nd) => LuatChat.Tao(Gv, CheDoChat.CaLop, new YeuCauChat(nd, null), Ten, gio.GetUtcNow());
+        var dangMo = new HashSet<Guid>();
+        var lop = Guid.NewGuid();
+        var kho = new KhoChat(tam.DuongDan, gio, dangMo.Contains);
+        dangMo.Add(lop);
+        kho.Them(lop, Tin("trước nửa đêm"));
+        gio.Luc = gio.Luc.AddMinutes(60);                                      // 00:30 hôm sau, lớp vẫn mở
+        kho.Them(lop, Tin("sau nửa đêm"));
+        Assert.Equal(0, kho.DonNgayCu());
+        Assert.Equal(2, kho.LichSu(lop, Gv.DanhTinh, true).Count);
+        Assert.Equal(2, Directory.GetFiles(Path.Combine(tam.DuongDan, lop.ToString())).Length); // 2 file theo ngày VN
+
+        // Máy chủ khởi động lại giữa buổi (chưa có lớp nào đang mở): tin còn mới nên vẫn đọc lại đủ.
+        Assert.Equal(2, new KhoChat(tam.DuongDan, gio).LichSu(lop, Gv.DanhTinh, true).Count);
+
+        // Máy chủ tắt, buổi không kết thúc đúng cách: 7 giờ sau không đọc lại, file bị xoá.
+        gio.Luc = gio.Luc.AddHours(7);
+        Assert.Empty(new KhoChat(tam.DuongDan, gio).LichSu(lop, Gv.DanhTinh, true));
+        Assert.False(Directory.Exists(Path.Combine(tam.DuongDan, lop.ToString())) &&
+                     Directory.GetFiles(Path.Combine(tam.DuongDan, lop.ToString())).Length > 0);
+
+        // Dọn định kỳ: lớp còn trong bộ nhớ nhưng không mở nữa → bỏ tin và file.
+        dangMo.Remove(lop);
+        var lop2 = Guid.NewGuid();
+        kho.Them(lop2, Tin("x"));
+        Assert.Equal(0, kho.DonNgayCu());                                      // còn mới
+        gio.Luc = gio.Luc.AddHours(7);
+        Assert.True(kho.DonNgayCu() >= 1);
+        Assert.Empty(kho.LichSu(lop, Gv.DanhTinh, true));
+        Assert.Empty(kho.LichSu(lop2, Gv.DanhTinh, true));
+        Assert.False(Directory.Exists(Path.Combine(tam.DuongDan, lop2.ToString())));
+    }
+
+    [Fact]
     public void Gioi_han_10_tin_10_giay()
     {
         var gio = new GioCoDinh(Luc);

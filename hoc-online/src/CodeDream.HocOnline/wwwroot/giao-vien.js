@@ -1412,20 +1412,25 @@ function hienPhanAi() {
   if ($('#ai-giam-sat')) $('#ai-giam-sat').checked = ai.giamSat;
   if ($('#ai-lam-game')) { $('#ai-lam-game').checked = ai.lamGame; }
   if ($('#ai-bao-chat')) { $('#ai-bao-chat').checked = ai.baoChat; $('#ai-bao-chat').disabled = !ai.giamSat; }
+  // (v7) Nút "AI" ở thanh nổi: xanh khi lớp đang giám sát.
+  $('#nut-ai')?.classList.toggle('bat', ai.bat && ai.giamSat);
   veTinhTrangAi();
   veChuaXemAi();
 }
 
 function veTinhTrangAi() {
-  const e = $('#ai-tinh-trang');
-  if (!e) return;
+  const e = $('#ai-tinh-trang'), eNut = $('#ai-tinh-trang-nut');
+  if (!e && !eNut) return;
   const n = [...hv.keys()].filter((k) => viTri(k)).length;
   // Máy (học sinh đang trong lớp) tắt AI màn hình, không tính lúc đang tải mô hình.
   const k = [...ai.hv.values()].filter((d) => d?.may?.manHinh?.bac === 'tat' && d.may.manHinh.lyDo !== 'dang-tai' && viTri(d.danhTinh)).length;
   const chu = !ai.giamSat ? 'Giám sát AI đang tắt'
     : `Đang giám sát · ${n} học sinh` + (k > 0 ? ` · ${k} máy tắt AI màn hình` : '') + (ai.lamGame ? ' · lớp làm game' : '');
-  e.textContent = chu;
-  e.dataset.trangThai = !ai.giamSat ? 'tat' : 'dang';
+  for (const o of [e, eNut]) {
+    if (!o) continue;
+    o.textContent = chu;
+    o.dataset.trangThai = !ai.giamSat ? 'tat' : 'dang';
+  }
 }
 
 function veChuaXemAi() {

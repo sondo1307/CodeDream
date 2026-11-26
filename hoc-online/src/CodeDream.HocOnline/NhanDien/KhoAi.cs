@@ -10,11 +10,16 @@ namespace CodeDream.HocOnline.NhanDien;
 
 /// <summary>
 /// Cài đặt AI của một lớp (du-lieu/nhan-dien/lop/{lopId:N}.json). (v6) <c>BaoChat</c>: cảnh báo mới cũng vào chat cho người dạy
-/// (mặc định bật; file cũ thiếu trường = bật).
+/// (mặc định bật; file cũ thiếu trường = bật). (v7) Lớp chưa có file cài đặt → giám sát AI BẬT (tự động, thiet-ke.md mục 52); người dạy tắt thì
+/// file lưu tắt và giữ tắt. <c>PhienBan</c>: mọi lần ghi từ v7 là 7; file trước v7 (thiếu trường = 0) không phân biệt được "người dạy tắt" với
+/// "mặc định tắt thừa hưởng" (v6 ghi cả bản ghi khi đổi bất kỳ công tắc nào) → bỏ <c>giamSat</c> của file đó, dùng mặc định v7 (mục 52.1).
 /// </summary>
-public sealed record CaiDatLopAi(bool GiamSat, bool LamGame, DateTime? DoiLuc = null, string? NguoiDoi = null, bool BaoChat = true)
+public sealed record CaiDatLopAi(bool GiamSat, bool LamGame, DateTime? DoiLuc = null, string? NguoiDoi = null, bool BaoChat = true, int PhienBan = 0)
 {
-    public static readonly CaiDatLopAi MacDinh = new(false, false);
+    public const int PhienBanHienTai = 7;
+    public static readonly CaiDatLopAi MacDinh = new(true, false);
+    /// <summary>(v7) File cài đặt có nhưng đọc lỗi: tạm coi TẮT giám sát (an toàn như trước v7), không nhớ vào bộ đệm — lần sau đọc lại.</summary>
+    public static readonly CaiDatLopAi LoiDoc = new(false, false);
 }
 
 /// <summary>Một dòng manifest mẫu có nhãn (không có họ tên, mục 29).</summary>
@@ -51,19 +56,27 @@ public sealed partial class KhoAi(string thuMuc, NhanDienOptions o, TimeProvider
 
     // ---------- Cài đặt lớp ----------
 
-    public CaiDatLopAi CaiDat(Guid lopId) => _caiDat.GetOrAdd(lopId, id =>
+    /// <summary>
+    /// Không có file → <see cref="CaiDatLopAi.MacDinh"/> (bật). File trước v7 → giữ lamGame / baoChat, giamSat theo mặc định v7. Đọc lỗi (kể cả
+    /// JSON <c>null</c>) → <see cref="CaiDatLopAi.LoiDoc"/> (tắt), không lưu bộ đệm để lần sau đọc lại.
+    /// </summary>
+    public CaiDatLopAi CaiDat(Guid lopId)
     {
+        if (_caiDat.TryGetValue(lopId, out var daCo)) return daCo;
+        var f = FileCaiDat(lopId);
         try
         {
-            var f = FileCaiDat(id);
-            return File.Exists(f) ? JsonSerializer.Deserialize<CaiDatLopAi>(File.ReadAllText(f), Json) ?? CaiDatLopAi.MacDinh : CaiDatLopAi.MacDinh;
+            if (!File.Exists(f)) return _caiDat.GetOrAdd(lopId, CaiDatLopAi.MacDinh);
+            var c = JsonSerializer.Deserialize<CaiDatLopAi>(File.ReadAllText(f), Json) ?? throw new JsonException("Cài đặt AI là null.");
+            if (c.PhienBan < CaiDatLopAi.PhienBanHienTai) c = c with { GiamSat = CaiDatLopAi.MacDinh.GiamSat };
+            return _caiDat.GetOrAdd(lopId, c);
         }
         catch (Exception e) when (e is IOException or JsonException or UnauthorizedAccessException)
         {
-            log?.LogWarning(e, "Đọc cài đặt AI lớp {Lop} lỗi: dùng mặc định (tắt)", id);
-            return CaiDatLopAi.MacDinh;
+            log?.LogWarning(e, "Đọc cài đặt AI lớp {Lop} lỗi: tạm coi tắt giám sát, lần sau đọc lại", lopId);
+            return CaiDatLopAi.LoiDoc;
         }
-    });
+    }
 
     /// <summary>Trường <c>ai</c> của TrangThaiLop: toàn cục tắt → luôn tắt.</summary>
     public AiLop TrangThai(Guid lopId) => o.Bat && CaiDat(lopId) is var c ? new AiLop(c.GiamSat, c.LamGame) : AiLop.Tat;
@@ -74,7 +87,7 @@ public sealed partial class KhoAi(string thuMuc, NhanDienOptions o, TimeProvider
         {
             var cu = CaiDat(lopId);
             var moi = new CaiDatLopAi(giamSat ?? cu.GiamSat, lamGame ?? cu.LamGame, gio.GetUtcNow().UtcDateTime, nguoiDoi,
-                baoChat ?? cu.BaoChat);
+                baoChat ?? cu.BaoChat, CaiDatLopAi.PhienBanHienTai);
             var f = FileCaiDat(lopId);
             Directory.CreateDirectory(Path.GetDirectoryName(f)!);
             var tam = f + ".tmp";

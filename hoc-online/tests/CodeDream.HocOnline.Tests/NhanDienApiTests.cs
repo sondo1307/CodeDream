@@ -162,7 +162,7 @@ public sealed class NhanDienApiTests : IDisposable
     public async Task Cau_hinh_va_trang_thai_lop()
     {
         var ch = Json(_ai.CauHinh(LopId));
-        Assert.False(ch.GetProperty("bat").GetBoolean());
+        Assert.True(ch.GetProperty("bat").GetBoolean());                     // (v7) lớp chưa cài đặt → giám sát bật
         Assert.Equal(30, ch.GetProperty("chuKyManHinhGiay").GetDouble());
         Assert.Equal(60, ch.GetProperty("chuKyNheGiay").GetDouble());
         Assert.Equal(960, ch.GetProperty("rongAnh").GetInt32());
@@ -171,9 +171,14 @@ public sealed class NhanDienApiTests : IDisposable
             Assert.True(ch.TryGetProperty(k, out _), k);
         Assert.False(ch.TryGetProperty("camToiDaMs", out _));
         var l = _kho.Lay(LopId);
-        Assert.Equal("""{"giamSat":false,"lamGame":false}""", Json(l.AnhChup()).GetProperty("ai").GetRawText());   // không có baoChat
+        Assert.Equal("""{"giamSat":true,"lamGame":false}""", Json(l.AnhChup()).GetProperty("ai").GetRawText());   // không có baoChat
         Assert.Equal(400, await Ma(() => _ai.DatCaiDat(_gv, LopId, new YeuCauCaiDatAi(null, null, null))));
-        var kq = Json(await _ai.DatCaiDat(_gv, LopId, new YeuCauCaiDatAi(true, null)));
+        var kq = Json(await _ai.DatCaiDat(_gv, LopId, new YeuCauCaiDatAi(false, null)));
+        Assert.Equal("""{"giamSat":false,"lamGame":false,"baoChat":true}""", kq.GetRawText());
+        Assert.False(Json(_ai.CauHinh(LopId)).GetProperty("bat").GetBoolean());
+        Assert.Equal(AiLop.Tat, l.AnhChup().Ai);
+        _lk.DaGoi.Clear();
+        kq = Json(await _ai.DatCaiDat(_gv, LopId, new YeuCauCaiDatAi(true, null)));
         Assert.Equal("""{"giamSat":true,"lamGame":false,"baoChat":true}""", kq.GetRawText());
         Assert.True(Json(_ai.CauHinh(LopId)).GetProperty("bat").GetBoolean());
         Assert.Equal(new AiLop(true, false), l.AnhChup().Ai);
@@ -200,8 +205,8 @@ public sealed class NhanDienApiTests : IDisposable
     {
         _kho.Lay(LopId);
         _lk.Loi["UpdateRoomMetadata"] = true;
-        var kq = Json(await _ai.DatCaiDat(_gv, LopId, new YeuCauCaiDatAi(true, null)));
-        Assert.True(kq.GetProperty("giamSat").GetBoolean());
+        var kq = Json(await _ai.DatCaiDat(_gv, LopId, new YeuCauCaiDatAi(false, null)));   // (v7) mặc định bật → đổi sang tắt
+        Assert.False(kq.GetProperty("giamSat").GetBoolean());
         Assert.Contains("chưa báo được", kq.GetProperty("canhBao").GetString());
         var truoc = _lk.DaGoi.Count(g => g.PhuongThuc == "UpdateRoomMetadata");
         await _ai.MotChuKy();
@@ -220,11 +225,24 @@ public sealed class NhanDienApiTests : IDisposable
     public async Task Lop_tat_giam_sat_409()
     {
         _kho.Lay(LopId);
+        await _ai.DatCaiDat(_gv, LopId, new YeuCauCaiDatAi(false, null));   // (v7) mặc định bật: người dạy tắt
         Assert.Equal(409, await Ma(() => Gui()));
         Assert.Equal(409, await Ma(() => GuiAnh("0123456789abcdef")));
         Assert.Equal(409, await Ma(() => _ai.NhanCam(_hs, _kho.Lay(LopId), CamHopLe())));
         await _ai.NhanTab(_hs, _kho.Lay(LopId), true);
         Assert.Empty(_kho.Lay(LopId).GiamSatAi.HocVien);
+    }
+
+    [Fact]
+    public async Task Lop_chua_cai_dat_tu_bat_giam_sat()
+    {
+        var l = _kho.Lay(LopId);                                             // (v7) không ai bấm bật
+        Assert.Equal(new AiLop(true, false), l.AnhChup().Ai);
+        lock (l.Khoa) l.DangTrongPhong.Add(DanhTinhHs);
+        Assert.Equal("da-nhan", (await Gui("code")).XuLy);
+        Assert.True(l.GiamSatAi.HocVien.ContainsKey(DanhTinhHs));
+        var d = Json(_ai.DuLieuNguoiDay(_gv, LopId));
+        Assert.Equal("""{"giamSat":true,"lamGame":false,"baoChat":true}""", d.GetProperty("lop").GetRawText());
     }
 
     [Fact]
@@ -819,8 +837,9 @@ public sealed class NhanDienApiTests : IDisposable
     }
 
     [Fact]
-    public async Task Don_dep_xoa_tin_chat_ai_cu_giu_tin_thuong()
+    public async Task Don_dep_xoa_chat_ngay_cu_ca_tin_ai_lan_tin_thuong()
     {
+        // Chat chỉ dùng trong buổi: qua ngày là lần dọn đầu tiên xoá hết, cả tin AI (tên học sinh + lý do) lẫn tin thường.
         await BatGiamSat();
         await TaoCanhBaoChoi(_hs);
         Toi(10);
@@ -829,15 +848,12 @@ public sealed class NhanDienApiTests : IDisposable
         Assert.Equal(2, _chat.LichSu(LopId, DanhTinhGv, true).Count);
         var dir = Path.Combine(_tam.DuongDan, "chat", LopId.ToString());
         var don = new DonDepNhanDien(_khoAi, _o, _gio, NullLogger<DonDepNhanDien>.Instance, _chat);
-        Toi(3600 * 24 * 3);
-        Assert.Equal(0, don.MotLan().TinChat);                               // chưa quá 7 ngày
-        Toi(3600 * 24 * 5);
-        var (_, tinChat) = don.MotLan();
-        Assert.Equal(1, tinChat);
-        var conLai = Directory.GetFiles(dir, "*.jsonl").SelectMany(File.ReadAllLines).Where(d => d.Length > 0)
-            .Select(d => JsonSerializer.Deserialize<TinNhan>(d, JsonWeb)!).ToList();
-        Assert.Equal("Chào cả lớp", Assert.Single(conLai).NoiDung);         // tin AI (tên học sinh + lý do) đã xoá khỏi đĩa
-        Assert.Equal("Chào cả lớp", _chat.LichSu(LopId, DanhTinhGv, true).Single().NoiDung);
-        Assert.Equal("Chào cả lớp", new KhoChat(Path.Combine(_tam.DuongDan, "chat"), _gio).LichSu(LopId, DanhTinhGv, true).Single().NoiDung);
+        don.MotLan();
+        Assert.Equal(2, _chat.LichSu(LopId, DanhTinhGv, true).Count);       // cùng ngày: giữ
+        Toi(3600 * 24);
+        don.MotLan();
+        Assert.False(Directory.Exists(dir) && Directory.GetFiles(dir, "*.jsonl").Length > 0);
+        Assert.Empty(_chat.LichSu(LopId, DanhTinhGv, true));
+        Assert.Empty(new KhoChat(Path.Combine(_tam.DuongDan, "chat"), _gio).LichSu(LopId, DanhTinhGv, true));
     }
 }

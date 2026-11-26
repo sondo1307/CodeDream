@@ -99,8 +99,8 @@ rồi gửi mẫu JSON tay bằng cookie học sinh; ảnh bằng chứng tay l�
 
 | # | Kiểm |
 | --- | --- |
-| 30 | Mặc định tắt: `tt.ai.giamSat = false` (metadata không có `baoChat`), không `#dai-ai`, `/ai/cau-hinh` `bat:false`, `#ai-bao-chat` hiện nhưng khoá, 7 s trang không gửi mẫu, `POST /ai/man-hinh` (JSON) tay → 409 |
-| 31 | gv1 bật "Giám sát AI" → `#ai-bao-chat` mở khoá + bật sẵn; hs1 thấy `#dai-ai`, hs2 (phòng chờ) thấy `#bao-ai` với chữ bản 6 (AI chạy trên máy, hình không gửi đi…); mẫu trang là JSON ≤ 4096 B, khoá ⊆ mục 43.1, không trường chữ OCR, `tuKhoa` ⊆ `cau-hinh.json`; không có `/anh` |
+| 30 | (v7) Lớp chưa cài đặt → tự bật: `tt.ai.giamSat = true` (metadata không có `baoChat`), `#dai-ai` hiện, `/ai/cau-hinh` `bat:true`; nút `#nut-ai` xanh (`aria-label` "AI"), menu ⋯ không còn công tắc AI, bảng `#menu-ai`: giám sát ✓, làm game ✗, báo chat ✓; Escape / mở menu ⋯ đóng bảng; người dạy tắt → nút hết xanh, `#dai-ai` ẩn, `#ai-bao-chat` khoá, 7 s không gửi mẫu, `POST /ai/man-hinh` (JSON) tay → 409 |
+| 31 | gv1 bật lại "Giám sát AI" (bảng nút AI) → `#ai-bao-chat` mở khoá + bật sẵn; hs1 thấy `#dai-ai`, hs2 (phòng chờ) thấy `#bao-ai` với chữ bản 6 (AI chạy trên máy, hình không gửi đi…); mẫu trang là JSON ≤ 4096 B, khoá ⊆ mục 43.1, không trường chữ OCR, `tuKhoa` ⊆ `cau-hinh.json`; không có `/anh` |
 | 32 | (mô hình thật) Màn hình VS Code → mẫu trang `nhan` ∈ {code, hoc-code, tai-lieu}, thẻ `ai-nhan[data-trang-thai=hoc]` + đoạn xanh, không cảnh báo, không yêu cầu `/anh` |
 | 33 | 2 mẫu `game` tay → mẫu 1 `canAnh:false`, mẫu 2 `canAnh:true`; `li.ai-canh-bao[data-loai=man-hinh-choi]` "Đang chờ ảnh…" (`choAnh:true`), thẻ `choi`; upload JPEG `/ai/man-hinh/{maMau}/anh` → 200 `{canhBao:[id]}`, ảnh hiện + tải được + file trên đĩa; upload lần 2 / `maMau` lạ / mẫu không xin → 404; hs1 GET `/ai`, `/ai/anh/…`, đánh giá, cài đặt → 403 |
 | 34 | Đúng → `du-lieu/nhan-dien/nhan/game/{lop}-{id}.jpg` + manifest `dung: true` (có `moHinh`, không họ tên); sửa → Sai "Viết code" → file sang `nhan/code/`, manifest thêm dòng |
@@ -113,7 +113,7 @@ rồi gửi mẫu JSON tay bằng cookie học sinh; ảnh bằng chứng tay l�
 | 48 | hs2 `navigator.deviceMemory = 1` → mẫu `tat/may-yeu`, thẻ "Máy yếu — tắt AI màn hình", `#ai-tinh-trang` "… · k máy tắt AI màn hình"; (mô hình thật) `deviceMemory = 2` → mẫu `bac:"nhe"`, `chuKyGiay` 6, thẻ "AI nhẹ" |
 | 49 | Bản 6 không có lỗi trang / console (trừ 409 / 403 / 404 cố ý) |
 | 37b | Tắt "Giám sát AI" → `#dai-ai` ẩn, `#ai-bao-chat` khoá, ngừng gửi mẫu, `GET /ai` không còn dòng học sinh; kết thúc lớp |
-| 38 | Khởi động lại máy chủ với `--NhanDien:Bat=false`: không có `#ai-giam-sat` / `#ai-bao-chat` / tab "Cảnh báo AI", `/ai/cau-hinh` `{bat:false}`, `/ai/man-hinh`, `/anh`, `/ai/cai-dat` → 404; rồi khởi động lại như cũ |
+| 38 | Khởi động lại máy chủ với `--NhanDien:Bat=false`: không có `#nut-ai` / `#menu-ai` / `#ai-giam-sat` / `#ai-bao-chat` / tab "Cảnh báo AI", `/ai/cau-hinh` `{bat:false}`, `/ai/man-hinh`, `/anh`, `/ai/cai-dat` → 404; rồi khởi động lại như cũ |
 | 39 | Bản 4 + 6 không có lỗi trang / console (trừ 409 / 403 / 404 cố ý) |
 
 Thứ tự chạy: 30–37, 45–49, 37b, 38, 39 (kịch bản 40–44 là bản 5). Chọn riêng bằng `CHI=30,31,33,46`

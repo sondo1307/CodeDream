@@ -387,28 +387,36 @@ function caiThanhDuoi(thanh) {
     setInterval(veGio, 5000);
   }
 
-  // Menu "Thêm": mở lên trên; Escape hoặc bấm ra ngoài thì đóng; bấm một nút trong menu cũng đóng.
-  function datMenu(mo) {
-    if (!menu) return;
-    menu.hidden = !mo;
-    nutThem.setAttribute('aria-expanded', String(mo));
-    nutThem.classList.toggle('dang', mo);
-    menu.style.marginLeft = '0px';
-    if (!mo) return;
-    const r = menu.getBoundingClientRect(), rong = document.documentElement.clientWidth;
-    const lech = r.left < 8 ? 8 - r.left : r.right > rong - 8 ? rong - 8 - r.right : 0;
-    menu.style.marginLeft = lech + 'px';
-  }
-  if (menu) {
-    nutThem.addEventListener('click', () => datMenu(menu.hidden));
-    menu.addEventListener('click', (e) => { if (e.target.closest('button')) datMenu(false); });
-    document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !nutThem.parentElement.contains(e.target)) datMenu(false); });
+  // Menu "Thêm" (và (v7) bảng "AI" của người dạy, #nut-ai / #menu-ai): mở lên trên; Escape hoặc bấm ra ngoài thì đóng; bấm một nút
+  // trong menu cũng đóng (bấm ô chọn thì không). Mỗi lúc chỉ mở một menu: mở menu này (chuột hay bàn phím) thì menu kia đóng.
+  let dongMenuDangMo = null;
+  function ganMenuNoi(nut, bang) {
+    if (!nut || !bang) return;
+    const dong = () => dat(false);
+    function dat(mo) {
+      if (mo && dongMenuDangMo && dongMenuDangMo !== dong) dongMenuDangMo();
+      if (mo) dongMenuDangMo = dong;
+      else if (dongMenuDangMo === dong) dongMenuDangMo = null;
+      bang.hidden = !mo;
+      nut.setAttribute('aria-expanded', String(mo));
+      nut.classList.toggle('dang', mo);
+      bang.style.marginLeft = '0px';
+      if (!mo) return;
+      const r = bang.getBoundingClientRect(), rong = document.documentElement.clientWidth;
+      const lech = r.left < 8 ? 8 - r.left : r.right > rong - 8 ? rong - 8 - r.right : 0;
+      bang.style.marginLeft = lech + 'px';
+    }
+    nut.addEventListener('click', () => dat(bang.hidden));
+    bang.addEventListener('click', (e) => { if (e.target.closest('button')) dat(false); });
+    document.addEventListener('pointerdown', (e) => { if (!bang.hidden && !nut.parentElement.contains(e.target)) dat(false); });
     document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || menu.hidden) return;
-      datMenu(false);
-      nutThem.focus();
+      if (e.key !== 'Escape' || bang.hidden) return;
+      dat(false);
+      nut.focus();
     });
   }
+  ganMenuNoi(nutThem, menu);
+  ganMenuNoi($('#nut-ai', thanh), $('#menu-ai', thanh));
 
   // Chỗ cũ của từng nút có thể dồn vào menu (một comment rỗng đứng trước nút).
   const coTheDon = [...thanh.querySelectorAll('[data-tran]')].sort((a, b) => a.dataset.tran - b.dataset.tran);

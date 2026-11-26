@@ -88,50 +88,153 @@ public static class LuatChat
 }
 
 /// <summary>
-/// Lịch sử chat theo lớp: giữ trong bộ nhớ, ghi thêm vào du-lieu/chat/{lopId}/{yyyy-MM-dd}.jsonl.
-/// Lần đầu hỏi tới một lớp thì đọc lại file của ngày gần nhất (khởi động lại máy chủ không mất tin trong buổi).
+/// Lịch sử chat theo lớp, CHỈ TRONG MỘT BUỔI: giữ trong bộ nhớ, ghi thêm vào du-lieu/chat/{lopId}/{yyyy-MM-dd}.jsonl (ngày giờ VN) để
+/// khởi động lại máy chủ giữa buổi không mất tin. Kết thúc lớp (<see cref="XoaLop"/>) là xoá hết; tin tới sau khi lớp đã kết thúc
+/// (<paramref name="daKetThuc"/>) bị bỏ. Buổi không kết thúc đúng cách (máy chủ tắt): tin cũ hơn <see cref="GiuBuoiDo"/> không đọc lại và
+/// bị dọn (<see cref="DonNgayCu"/>), nên không hiện lại ở buổi sau. Buổi học qua nửa đêm không mất tin (xét theo giờ tin cuối, không theo ngày).
 /// </summary>
-public sealed class KhoChat(string thuMuc, TimeProvider gio)
+public sealed class KhoChat(string thuMuc, TimeProvider gio, Func<Guid, bool>? dangMo = null, Func<Guid, bool>? daKetThuc = null)
 {
     public const int GiuToiDa = 2000;
     public const int TraToiDa = 300;
+    /// <summary>Tin cuối của lớp cũ hơn chừng này (và lớp không đang mở) thì coi là buổi đã qua: không đọc lại, dọn đi.</summary>
+    public static readonly TimeSpan GiuBuoiDo = TimeSpan.FromHours(6);
+    static readonly TimeSpan Vn = TimeSpan.FromHours(7);
     static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     sealed class ChatMotLop { public readonly List<TinNhan> Tin = []; }
     readonly ConcurrentDictionary<Guid, Lazy<ChatMotLop>> _lop = new();
 
     string ThuMucLop(Guid lopId) => Path.Combine(thuMuc, lopId.ToString());
+    string TenFileHomNay() => $"{gio.GetUtcNow().ToOffset(Vn):yyyy-MM-dd}.jsonl";
 
     // PublicationOnly: đọc file lỗi (IOException...) thì không giữ lỗi đó mãi, lần sau đọc lại.
     ChatMotLop Lay(Guid lopId) => _lop.GetOrAdd(lopId, id => new Lazy<ChatMotLop>(() => Doc(id), LazyThreadSafetyMode.PublicationOnly)).Value;
+
+    static List<TinNhan> DocFile(string f)
+    {
+        var ds = new List<TinNhan>();
+        foreach (var dong in File.ReadLines(f))
+        {
+            if (string.IsNullOrWhiteSpace(dong)) continue;
+            try { if (JsonSerializer.Deserialize<TinNhan>(dong, Json) is { } t) ds.Add(t); }
+            catch (JsonException) { /* dòng hỏng: bỏ qua */ }
+        }
+        return ds;
+    }
+
+    /// <summary>Giờ tin cuối trong thư mục lớp (null = không có tin đọc được).</summary>
+    static DateTime? TinCuoi(IEnumerable<List<TinNhan>> cacFile) =>
+        cacFile.SelectMany(x => x).Select(t => (DateTime?)t.Luc).DefaultIfEmpty(null).Max();
+
+    bool CoiLaBuoiDaQua(Guid lopId, DateTime? tinCuoi) =>
+        dangMo?.Invoke(lopId) != true && (tinCuoi is null || gio.GetUtcNow().UtcDateTime - tinCuoi.Value > GiuBuoiDo);
 
     ChatMotLop Doc(Guid lopId)
     {
         var c = new ChatMotLop();
         var dir = ThuMucLop(lopId);
         if (!Directory.Exists(dir)) return c;
-        var file = Directory.GetFiles(dir, "*.jsonl").OrderDescending(StringComparer.Ordinal).FirstOrDefault();
-        if (file is null) return c;
-        foreach (var dong in File.ReadLines(file))
+        var cacFile = Directory.GetFiles(dir, "*.jsonl").Order(StringComparer.Ordinal).Select(f => (f, ds: DocFile(f))).ToList();
+        if (CoiLaBuoiDaQua(lopId, TinCuoi(cacFile.Select(x => x.ds))))
         {
-            try { if (JsonSerializer.Deserialize<TinNhan>(dong, Json) is { } t) c.Tin.Add(t); }
-            catch (JsonException) { /* dòng hỏng: bỏ qua */ }
+            foreach (var (f, _) in cacFile) XoaFile(f);
+            return c;
         }
+        // Buổi còn dở (vd. qua nửa đêm): đọc lại mọi file, cũ trước mới sau.
+        foreach (var (_, ds) in cacFile) c.Tin.AddRange(ds);
         if (c.Tin.Count > GiuToiDa) c.Tin.RemoveRange(0, c.Tin.Count - GiuToiDa);
         return c;
     }
 
-    public void Them(Guid lopId, TinNhan t)
+    static void XoaFile(string f)
     {
+        try { File.Delete(f); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+    }
+
+    /// <summary>Thêm tin. Lớp đã kết thúc (tin tới trễ sau khi bấm kết thúc) thì bỏ, trả false.</summary>
+    public bool Them(Guid lopId, TinNhan t)
+    {
+        if (daKetThuc?.Invoke(lopId) == true) return false;
         var c = Lay(lopId);
         lock (c)
         {
             c.Tin.Add(t);
             if (c.Tin.Count > GiuToiDa) c.Tin.RemoveRange(0, c.Tin.Count - GiuToiDa);
-            var dir = Directory.CreateDirectory(ThuMucLop(lopId)).FullName;
-            File.AppendAllText(Path.Combine(dir, $"{gio.GetLocalNow():yyyy-MM-dd}.jsonl"),
-                JsonSerializer.Serialize(t, Json) + "\n", Encoding.UTF8);
+            var dong = JsonSerializer.Serialize(t, Json) + "\n";
+            for (var lan = 0; ; lan++)
+            {
+                try
+                {
+                    var dir = Directory.CreateDirectory(ThuMucLop(lopId)).FullName;
+                    File.AppendAllText(Path.Combine(dir, TenFileHomNay()), dong, Encoding.UTF8);
+                    break;
+                }
+                catch (DirectoryNotFoundException) when (lan == 0) { /* thư mục vừa bị dọn: tạo lại, ghi lại một lần */ }
+            }
         }
+        return true;
+    }
+
+    /// <summary>Lớp kết thúc: xoá thư mục chat của lớp rồi bỏ hết tin trong bộ nhớ. Trả số tin đã bỏ khỏi bộ nhớ.</summary>
+    public int XoaLop(Guid lopId)
+    {
+        var c = Lay(lopId);
+        lock (c)
+        {
+            var dir = ThuMucLop(lopId);
+            if (Directory.Exists(dir)) Directory.Delete(dir, recursive: true); // lỗi thì giữ bộ nhớ khớp với đĩa, lần dọn sau xoá tiếp
+            var n = c.Tin.Count;
+            c.Tin.Clear();
+            return n;
+        }
+    }
+
+    /// <summary>
+    /// Dọn chat của các buổi đã qua mà lớp không được kết thúc đúng cách (vd. máy chủ tắt giữa buổi): lớp không đang mở và tin cuối cũ
+    /// hơn <see cref="GiuBuoiDo"/> thì xoá file và bỏ tin trong bộ nhớ. Trả số file đã xoá.
+    /// </summary>
+    public int DonNgayCu()
+    {
+        var xoa = 0;
+        var daXet = new HashSet<Guid>();
+        foreach (var (id, lz) in _lop)
+        {
+            if (!lz.IsValueCreated) continue;
+            daXet.Add(id);
+            var c = lz.Value;
+            lock (c)
+            {
+                if (!CoiLaBuoiDaQua(id, c.Tin.Count > 0 ? c.Tin[^1].Luc : null)) continue;
+                c.Tin.Clear();
+                xoa += XoaThuMuc(ThuMucLop(id));
+            }
+        }
+        if (!Directory.Exists(thuMuc)) return xoa;
+        foreach (var dir in Directory.EnumerateDirectories(thuMuc).ToList())
+        {
+            if (Guid.TryParse(Path.GetFileName(dir), out var id))
+            {
+                if (daXet.Contains(id)) continue;
+                // Lớp chưa nạp: nạp qua Lay (Doc tự xoá file của buổi đã qua), cùng khoá với Them.
+                try { Lay(id); } catch (IOException) { }
+                continue;
+            }
+            xoa += XoaThuMuc(dir);
+        }
+        return xoa;
+    }
+
+    static int XoaThuMuc(string dir)
+    {
+        try
+        {
+            if (!Directory.Exists(dir)) return 0;
+            var n = Directory.GetFiles(dir, "*.jsonl").Length;
+            Directory.Delete(dir, recursive: true);
+            return n;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return 0; }
     }
 
     /// <summary>
@@ -150,8 +253,8 @@ public sealed class KhoChat(string thuMuc, TimeProvider gio)
             lock (c) c.Tin.RemoveAll(t => t.Pham == LuatChat.NguoiDay && t.Luc < moc.UtcDateTime);
         }
         if (!Directory.Exists(thuMuc)) return 0;
-        // Tên file theo ngày giờ địa phương của máy chủ: ngày D kết thúc lúc (D + 1) 00:00 giờ địa phương.
-        var mocDiaPhuong = TimeZoneInfo.ConvertTime(moc, gio.LocalTimeZone).DateTime;
+        // Tên file theo ngày giờ VN (+07:00): ngày D kết thúc lúc (D + 1) 00:00 giờ VN.
+        var mocDiaPhuong = moc.ToOffset(Vn).DateTime;
         foreach (var dir in Directory.EnumerateDirectories(thuMuc))
         {
             var lopId = Guid.TryParse(Path.GetFileName(dir), out var g) ? g : (Guid?)null;

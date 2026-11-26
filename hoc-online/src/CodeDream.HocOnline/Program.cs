@@ -51,7 +51,13 @@ builder.Services.AddSingleton<DieuPhoiLop>();
 builder.Services.AddSingleton<GioiHanChat>();
 builder.Services.AddSingleton(sp => new GioiHanDangNhapSai(sp.GetRequiredService<TimeProvider>()));
 builder.Services.AddSingleton(sp => new AnhKiemTra(Path.Combine(thuMucDuLieu, "anh"), sp.GetRequiredService<TimeProvider>()));
-builder.Services.AddSingleton(sp => new KhoChat(Path.Combine(thuMucDuLieu, "chat"), sp.GetRequiredService<TimeProvider>()));
+// Chat chỉ trong buổi: lớp đang mở thì không dọn; lớp đã kết thúc thì bỏ tin tới trễ.
+builder.Services.AddSingleton(sp =>
+{
+    var lop = sp.GetRequiredService<KhoTrangThaiLop>();
+    return new KhoChat(Path.Combine(thuMucDuLieu, "chat"), sp.GetRequiredService<TimeProvider>(),
+        dangMo: id => lop.Tim(id) is not null, daKetThuc: lop.DaKetThuc);
+});
 builder.Services.AddSingleton(sp => new KhoGhiHinh(Goc(ghiHinh.ThuMuc), ghiHinh.ThuMucEgress, thuongHieu, sp.GetRequiredService<TimeProvider>()));
 // Thư mục lớp (mục 22): ảnh giáo viên chọn + video theo buổi.
 builder.Services.AddSingleton(sp => new KhoThuMucLop(Path.Combine(thuMucDuLieu, "thu-muc-lop"), sp.GetRequiredService<AnhKiemTra>(),
