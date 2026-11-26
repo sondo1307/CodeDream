@@ -2,9 +2,11 @@
 
 Tài liệu này là **hợp đồng** cho ba việc:
 
-1. Ghi **giờ vào lớp của giáo viên** (lớp học online báo sang) để quản lý theo dõi đúng giờ / muộn.
+1. Ghi **giờ vào lớp của giáo viên** (lớp học online báo sang, hoặc Admin nhập tay) để quản lý theo dõi đúng giờ / muộn. Giờ vào lớp
+   là **điểm danh của giáo viên**: nằm cùng chỗ với điểm danh học viên của từng buổi (chi tiết lớp → Điểm danh / Xem điểm danh, mục "Giáo viên").
 2. Trang **Cấu hình trừ lương**: danh mục lỗi trừ lương; hiện có một lỗi `Vào lớp muộn` với các mức "muộn X–Y phút trừ Z đồng".
 3. **Khoản trừ lương** tự sinh khi vào muộn (và khoản trừ tay), trừ vào lương thực nhận, hiện ở "Lương của tôi" mục **Phạt / trừ lương**.
+   Với trung tâm, khoản trừ lương là một **khoản thu**: nằm ở Tài chính → Chi & Thu → tab **Lương giáo viên** → "Thu từ trừ lương" (§10).
 
 Phía lớp học online (phát hiện giờ vào, hàng đợi gửi, QLĐT giả, e2e): `hoc-online/docs/thiet-ke.md` **Bản 5** (mục 34–39).
 Đổi API thì sửa hai tài liệu này trước.
@@ -22,6 +24,8 @@ riêng, chỉ khoản trừ lương mới trừ vào lương.
 - **S** = `buoi_hoc.ngay_gio` (giờ bắt đầu buổi, giờ VN). **E** = S + `thoi_luong` (mặc định 90).
 - **Giờ vào** (`gio_vao`) = lần đầu người đó có mặt trong một phòng của lớp online **từ lúc lớp mở** (M = S − `MoTruocPhut`, mặc định 15)
   trở đi. Vào trước M (đang ngồi sẵn trong phòng) tính là M. Do lớp học online đo (giờ `joined_at` của LiveKit), QLĐT chỉ lưu.
+  Lớp offline (hoặc lớp online bị sót / sai): **Admin nhập tay** giờ vào ở mục "Giáo viên" của điểm danh buổi (§8b); cùng luật phút muộn,
+  vào sau giờ kết thúc và trừ lương như giờ online.
 - **Phút muộn** N = max(0, ⌊(gio_vao − S) / 1 phút⌋). **Muộn** khi N ≥ 1 (vào 19:30:59 với S = 19:30 là đúng giờ). Vào trước S = đúng giờ.
 - **Vào sau giờ kết thúc**: `gio_vao ≥ E` (lần đầu vào khi buổi đã hết) **không** bị trừ lương (`LuatTruLuong.VaoSauKetThuc`), để vào lớp sau
   giờ học không bị trừ nặng hơn không vào (không vào = "Chưa vào lớp", không trừ). Lớp học online cũng không ghi lần đầu vào từ E
@@ -59,8 +63,8 @@ public class GvVaoLop : Base
     public int PhutMuon { get; set; }
     /// <summary>Xem <see cref="VaiTroVaoLop"/>.</summary>
     public string VaiTro { get; set; } = VaiTroVaoLop.NguoiDay;
-    /// <summary>Nguồn ghi: hiện chỉ "lop_online".</summary>
-    public string Nguon { get; set; } = "lop_online";
+    /// <summary>Nguồn ghi: "lop_online" (A6) | "thu_cong" (Admin nhập, §8b) — `NguonVaoLop`. Cột có sẵn từ migration GvVaoLopTruLuong, không cần migration mới.</summary>
+    public string Nguon { get; set; } = NguonVaoLop.LopOnline;
 }
 
 /// <summary>Một mức của lỗi trừ lương: từ TuPhut tới DenPhut (gồm cả hai đầu; null = trở lên) trừ SoTien.</summary>
@@ -244,6 +248,7 @@ YeuCau = { "items": [ { "nguoi_dung_id": "guid", "gio_vao": "2026-11-22T19:42:10
 | chưa có dòng `gv_vao_lop` sống của (buổi, người) | thêm dòng → `da_ghi` |
 | có dòng, `gio_vao` mới sớm hơn dòng cũ ≥ 1 giây | sửa `gio_vao`, `phut_muon` → `da_ghi` |
 | có dòng, không sớm hơn | `giu_nguyen` / `som_hon_da_co` (vẫn tính lại `vai_tro`, `phut_muon` nếu giờ buổi đã đổi) |
+| có dòng `nguon = thu_cong` (Admin đã nhập tay, §8b) | `giu_nguyen` / `nguoi_da_ghi`, **không** ghi đè giờ Admin dù giờ online sớm hơn (như điểm danh học viên người đã ghi) |
 
 `vai_tro` tính theo §1 lúc ghi; `phut_muon` theo §1 với `ngay_gio` hiện tại của buổi. Sau khi ghi mỗi dòng `da_ghi` (hoặc `phut_muon` đổi)
 gọi `TruLuongService.ApVaoLopMuon(dong)` (§6) trong cùng transaction. Gửi lại y hệt → `giu_nguyen`, không sinh khoản trừ mới (idempotent).
@@ -254,7 +259,7 @@ data = {
   "ket_qua": [ {
     "nguoi_dung_id": "guid",
     "ket_qua": "da_ghi" | "giu_nguyen" | "bo_qua",
-    "ly_do": null | "som_hon_da_co" | "khong_co_nguoi",
+    "ly_do": null | "som_hon_da_co" | "nguoi_da_ghi" | "khong_co_nguoi",
     "gio_vao": "…+07:00" | null,              // giờ vào đang lưu (sau khi ghi)
     "phut_muon": 0,                            // null khi bo_qua
     "vai_tro": "nguoi_day" | "khac" | null,
@@ -494,6 +499,35 @@ data = { "ds": [DongGvVaoLop], "tom_tat": { "so_luot": 40, "dung_gio": 33, "muon
 `Can(Modules.LopLich, Actions.View)` + chỉ Admin / Quản lý của lớp (khác → 403 như kiểm phạm vi hiện có). Trả mọi `gv_vao_lop` sống của các buổi lớp:
 `[{ "buoi_hoc_id", "nguoi_dung_id", "ho_ten", "gio_vao", "phut_muon", "vai_tro", "khoan_tru": null | {so_tien, trang_thai} }]`.
 
+### §8b. Điểm danh giáo viên theo buổi (giờ vào lớp ở chỗ điểm danh)
+
+Giờ vào lớp của giáo viên nằm **cùng chỗ điểm danh học viên** của buổi (không còn trang riêng). Áp cho cả lớp online và offline.
+
+- `GET /buoi-hoc/{id}/gv-vao-lop` — `Can(DiemDanh, View)`. Admin và Quản lý của lớp thấy cả buổi; người dạy buổi (GV / dạy thay / trợ giảng,
+  theo `KiemTraBuoi(ghi: false)`) chỉ thấy **dòng của mình**; người khác 403.
+  ```json
+  data = { "sua_duoc": true,                      // chỉ Admin
+           "ds": [ { "nguoi_dung_id", "ho_ten", "vai_tro_nhan": "Giáo viên" | "Dạy thay" | "Trợ giảng" | "Không dạy buổi này",
+                     "huong_luong": true, "gio_vao": "…+07:00" | null, "phut_muon": 12 | null, "nguon": "lop_online" | "thu_cong" | null,
+                     "tinh_trang": "dung_gio" | "muon" | "chua_vao" | "chua_den_gio", "khoan_tru": null | KhoanTruTomTat } ] }
+  ```
+  Dòng = mỗi người dạy của buổi (`NguoiDay`: danh sách người dạy, hoặc GV dạy thay / GV lớp + trợ giảng) rồi người khác có giờ vào.
+- `PUT /buoi-hoc/{id}/gv-vao-lop/{nguoiDungId}` `{ "gio_vao": "2026-11-22T19:42:00+07:00" }` — **chỉ Admin** (`RequireRole(Admin)`; Quản lý, GV → 403).
+  Kiểm: buổi / lớp có (404); buổi `huy` → 409 `Buổi học đã hủy`; người phải thuộc `NguoiDay` của buổi (400 `Người này không dạy buổi học này`);
+  `gio_vao` ISO có độ lệch (400), trong `[S − 120 phút, E + 240 phút]` (400), không quá `Vn.Now + 5 phút` (400).
+  Ghi (transaction, khoá `buoi_hoc … FOR UPDATE` như A6): thêm hoặc sửa dòng `gv_vao_lop` của (buổi, người) với `gio_vao` mới (Admin sửa được cả
+  sớm hơn lẫn muộn hơn), `nguon = thu_cong`, `vai_tro = nguoi_day`, `phut_muon` theo §1, rồi `TruLuongService.ApVaoLopMuon` như §6
+  (tạo / sửa / xoá khoản tự động theo phút mới; khoản đã miễn giữ miễn). Trả một phần tử `ds` như GET.
+- `DELETE /buoi-hoc/{id}/gv-vao-lop/{nguoiDungId}` — chỉ Admin. Xoá mềm dòng giờ vào (bất kể nguồn) cùng khoản tự động **đang áp dụng** của nó
+  (khoản đã miễn giữ). 404 `Chưa có giờ vào lớp của người này ở buổi học này`. Sau đó lớp học online lại ghi được (nếu còn trong 48 giờ).
+- **Online sau thủ công**: dòng `thu_cong` không bị A6 ghi đè (§4: `giu_nguyen` / `nguoi_da_ghi`). Muốn quay về giờ online thì Admin xoá dòng
+  rồi lớp học online gửi lại. Đổi giờ buổi > 120 phút (§4 `TinhLaiBuoi`) vẫn xoá dòng cũ như dòng online.
+- Nhật ký: change tracker (`gv_vao_lop`, `khoan_tru_luong`); `TenThaoTac` theo mẫu route:
+  `PUT /api/v1/buoi-hoc/{id}/gv-vao-lop/{nguoiId:guid}` = `Nhập giờ vào lớp của giáo viên (Admin)`,
+  `DELETE …` = `Xoá giờ vào lớp của giáo viên`.
+- `GET /lop-hoc/{id}/gv-vao-lop` (§8) thêm trường `nguon`. `GET /luong-cua-toi` → `gio_vao_lop` gồm thêm buổi lớp offline có giờ vào Admin nhập.
+- `GET /gv-vao-lop` (§8) giữ lại cho tương thích (không còn trang nào gọi).
+
 ---
 
 ## 9. Quyền (theo cơ chế hiện có)
@@ -501,6 +535,9 @@ data = { "ds": [DongGvVaoLop], "tom_tat": { "so_luot": 40, "dung_gio": 33, "muon
 | Việc | Ai | Cơ chế |
 | --- | --- | --- |
 | Ghi giờ vào lớp (A6) | lớp học online | `X-Tich-Hop-Key` |
+| Nhập / sửa / xoá tay giờ vào lớp của GV (§8b) | Admin | `RequireRole(Roles.Admin)` |
+| Xem mục "Giáo viên" trong điểm danh buổi (§8b) | Admin, Quản lý của lớp (chỉ xem); người dạy buổi (chỉ dòng của mình) | `Can(DiemDanh, View)` + kiểm trong `GvVaoLopService.CuaBuoi` |
+| Tab Tài chính → Lương giáo viên (chi lương, thu từ trừ lương) | Admin | trang `/tai-chinh` chỉ Admin (như cũ) |
 | Trang + API cấu hình trừ lương, tính lại | Admin | `RequireRole(Roles.Admin)` (như `/bac-giao-vien`, báo cáo lương) |
 | Thêm / miễn / bỏ miễn / xoá khoản trừ | Admin | `RequireRole(Roles.Admin)` |
 | Đổi giờ (`ngay_gio`) buổi đã có giờ vào lớp của GV | Admin | `BuoiHocService.CapNhat` kiểm (403 với người khác, §4) |
@@ -514,13 +551,18 @@ Không thêm module mới vào ma trận `Quyen` (lương hiện quản bằng v
 
 ## 10. Giao diện (Blazor, `CodeDream.Ui`)
 
-### Menu (`Layout/AppLayout.razor`, nhóm "Nhân sự")
+### Menu (`Layout/AppLayout.razor`, nhóm "Tài chính")
 
 ```csharp
-new("/gio-vao-lop", "Giờ vào lớp GV", "lich", Roles: [Roles.Admin, Roles.QuanLy]),
+new("/tai-chinh", "Chi & Thu", "taichinh", Roles: [Roles.Admin]),
+new("/hoc-phi", "Học phí & công nợ", "hocphi", Roles: [Roles.QuanLy, Roles.LeTanKeToan]),
 new("/cau-hinh-tru-luong", "Cấu hình trừ lương", "luong", Roles: [Roles.Admin]),
+new("/phan-hoi-luong", "Phản hồi lương", "phanhoi", Roles: [Roles.Admin, Roles.QuanLy]),
 ```
-(đặt sau "Bậc & lương"; icon lấy trong `Components/Icon.razor`, dùng icon sẵn có gần nghĩa nếu không có `dongho`).
+"Cấu hình trừ lương" và "Phản hồi lương" chuyển từ nhóm "Nhân sự" sang "Tài chính" (giữ vai trò như cũ). "Lương của tôi" vẫn ở "Nhân sự".
+**Bỏ** mục "Giờ vào lớp GV": giờ vào lớp xem ở điểm danh từng buổi; khoản trừ ở Chi & Thu → Lương giáo viên.
+Đường dẫn cũ `/gio-vao-lop` chỉ còn chuyển hướng: Admin → `/tai-chinh?tab=luong_gv&sub=thu`, người khác → trang chính.
+Quản lý không còn danh sách khoản trừ riêng (Chi & Thu chỉ Admin); vẫn xem giờ vào / khoản trừ từng buổi ở điểm danh lớp mình quản lý.
 
 ### Trang `Pages/CauHinhTruLuongPage.razor` — `@page "/cau-hinh-tru-luong"`
 
@@ -531,22 +573,38 @@ new("/cau-hinh-tru-luong", "Cấu hình trừ lương", "luong", Roles: [Roles.A
   Kiểm phía trình duyệt giống §5 (đỏ dưới dòng sai; khoảng hở → cảnh báo vàng "Muộn 6–9 phút sẽ không bị trừ").
   Nút "Lưu" (khoá khi không đổi / đang lưu) → `PUT`; lỗi máy chủ hiện `ErrorText`. Dòng nhỏ "Sửa lần cuối {ngày} bởi {người}".
 - Khối "Áp dụng lại": chọn khoảng ngày (mặc định tháng này) → nút "Tính lại khoản trừ" (hỏi xác nhận `confirm`) → hiện kết quả `tao/sua/xoa`.
-- Liên kết "Xem giờ vào lớp và khoản trừ →" tới `/gio-vao-lop`.
+- Liên kết "Xem khoản trừ lương →" tới `/tai-chinh?tab=luong_gv&sub=thu`.
 
-### Trang `Pages/GioVaoLopPage.razor` — `@page "/gio-vao-lop"`
+### Điểm danh buổi: `Components/LopDiemDanhModal.razor` + `Components/GvDiemDanhBuoi.razor` (thay trang "Giờ vào lớp GV")
 
-Hai tab (`nav-tabs` như `TaiChinhPage`):
-1. **Giờ vào lớp**: bộ lọc từ ngày / đến ngày (mặc định đầu tháng → hôm nay), giáo viên (`Select` từ danh sách nhân sự), lớp, tình trạng,
-   ô "Gồm người khác (quản lý, admin…)". Thẻ số liệu: Lượt dạy, Đúng giờ, Muộn, Chưa vào lớp, Tổng trừ. Bảng: Buổi (`Thứ dd/MM HH:mm`),
-   Lớp (liên kết `/lop-hoc/{id}`), Giáo viên (+ "dạy thay"), Giờ vào (`HH:mm:ss`), Tình trạng (badge xanh "Đúng giờ", cam "Muộn N phút",
-   đỏ "Chưa vào lớp", xám "Chưa đến giờ"), Khoản trừ (`-50.000đ`; miễn = gạch ngang + "Miễn"). Admin có nút "Miễn" (mở `Modal` nhập lý do).
-2. **Khoản trừ lương**: tháng + giáo viên + trạng thái; bảng Ngày, Giáo viên, Lớp, Lỗi, Lý do, Số tiền, Trạng thái (miễn: gạch số tiền,
-   tooltip/ dòng nhỏ "Miễn bởi X: lý do"), Nguồn (Tự động / Thủ công). Admin: "Miễn", "Bỏ miễn", "Xoá" (thủ công), nút "+ Thêm khoản trừ"
-   (Modal: giáo viên, ngày, lớp (tuỳ chọn), số tiền, lý do). Quản lý: chỉ xem.
+- Modal điểm danh có mục **"Giáo viên"** ở trên danh sách "Học viên": mỗi người dạy (badge Giáo viên / Dạy thay / Trợ giảng) với một dòng
+  `Vào lúc 19:42 · muộn 12 phút · trừ 50.000₫` (cam / đỏ), `· đúng giờ` (xanh), `· chờ trừ …` (buổi chưa ghi đã dạy), `· đã miễn ~~50.000₫~~`,
+  `· Admin nhập` khi nguồn thủ công; chưa có: lớp online đỏ "Chưa vào lớp" (xám "Chưa đến giờ học" trước giờ học);
+  lớp offline hoặc buổi đã hủy: xám "Chưa ghi giờ vào" (offline không tự ghi, không có dòng không có nghĩa là vắng — khớp dòng ở trang chi tiết lớp).
+- Admin: nút "Nhập giờ vào" / "Sửa giờ" (ô `datetime-local`, mặc định giờ bắt đầu buổi) → `PUT`; nút xoá (hỏi xác nhận) → `DELETE`.
+  Lưu riêng từng người, độc lập với nút "Lưu điểm danh" của học viên. Quản lý của lớp: chỉ xem. GV: chỉ dòng của mình.
+- "Buổi học tiếp theo": nút "Điểm danh" như cũ (có mục Giáo viên). Buổi đã qua (không hủy), chỉ với vai trò có quyền xem Điểm danh
+  (Admin, Quản lý, GV; Lễ tân / Sale không thấy nút): nút mới **"Xem điểm danh"** mở cùng modal ở chế độ
+  xem lại (`XemLai`): học viên chỉ xem trạng thái (không lưu), mục Giáo viên vẫn cho Admin nhập / sửa (vd lớp offline nhập sau buổi).
+  Không tải được điểm danh học viên (lỗi / 403): modal báo lỗi thay cho danh sách, nút "Lưu điểm danh" bị khoá.
+
+### Tài chính: `Pages/TaiChinhPage.razor` (`/tai-chinh`, "Chi & Thu", Admin)
+
+Tab: Tổng quan · Thu · **Lương giáo viên** (`Components/LuongGvTab.razor`, thay tab "Lương nhân viên") · Công nợ. `?tab=luong_gv&sub=thu` mở thẳng.
+
+- **Lương giáo viên**: ô tháng chung; 3 thẻ từ `GET /bao-cao/tai-chinh`: "Tổng chi lương (trước trừ)" = `chi_luong_truoc_tru`,
+  "Tổng thu trừ lương" = `thu_tru_luong` (chỉ khoản `tinh_vao_luong`), "Thực chi" = `tong_chi_luong` (= trước trừ − thu). Hai sub-tab:
+  - "Chi lương": `LuongNhanVienTab` (tháng do tab cha, lọc mặc định Giáo viên) với cột Trước trừ, Trừ, Lương (sau trừ); Chi tiết có bảng khoản trừ (Miễn / Bỏ miễn).
+  - "Thu từ trừ lương": `Components/ThuTruLuongTab.razor` — `GET /tru-luong/khoan?thang=` lọc giáo viên / trạng thái, `BangKhoanTru`
+    (GV, lớp, lỗi, lý do, số tiền, trạng thái, nguồn; Admin: Miễn / Bỏ miễn / Xoá khoản tay) và "+ Thêm khoản trừ".
+- **Tổng quan** (`TaiChinhTongQuanTab`): thẻ "Chi lương giáo viên" = trước trừ; chi tiết thêm dòng "Thu từ trừ lương GV";
+  "Lợi nhuận ước tính" = thực thu học phí + thu trừ lương − chi lương trước trừ (= công thức cũ thực thu − thực chi, không tính hai lần).
+- DTO `TongQuanTaiChinh` thêm (không đổi trường cũ): `chi_luong_truoc_tru`, `thu_tru_luong`; `tong_chi_luong`, `tong_chi`, `loi_nhuan` giữ nghĩa cũ.
 
 ### `Pages/LopHocChiTiet.razor`
 
-Admin / Quản lý của lớp, lớp `HinhThuc == online`: tải thêm `GET /lop-hoc/{id}/gv-vao-lop` (song song với buổi; lỗi 403 thì bỏ qua im lặng).
+Admin / Quản lý của lớp: tải thêm `GET /lop-hoc/{id}/gv-vao-lop` (song song với buổi; lỗi 403 thì bỏ qua im lặng). Lớp online hiện cả "Chưa vào lớp";
+lớp offline chỉ hiện dòng khi Admin đã nhập giờ vào.
 Trong cột "Giáo viên" của `BangBuoi`, dưới tên, một dòng nhỏ cho mỗi người hưởng lương của buổi:
 - có giờ vào, `phut_muon = 0`: `<span class="small text-green">Vào lớp 19:25 · đúng giờ</span>`
 - `phut_muon ≥ 1`: `<span class="small text-orange">Vào lớp 19:42 · muộn 12 phút</span>` + ` · trừ 50.000đ` nếu có khoản `ap_dung`
@@ -563,7 +621,7 @@ Trong cột "Giáo viên" của `BangBuoi`, dưới tên, một dòng nhỏ cho 
 - Mục nhỏ **"Giờ vào lớp online"** (thu gọn được, mặc định mở khi có buổi muộn): Buổi, Lớp, Giờ vào, "Đúng giờ" / "Muộn N phút" / "Chưa vào lớp".
 - Ghi chú dưới mục: "Giờ vào lớp lấy từ lớp học online: lần đầu bạn vào link lớp, tính từ giờ bắt đầu buổi học. Thấy sai, bấm Báo sai / Phản hồi."
 
-### `Components/LuongNhanVienTab.razor` (Tài chính → Lương nhân viên, Admin)
+### `Components/LuongNhanVienTab.razor` (Tài chính → Lương giáo viên → Chi lương, Admin)
 
 - Thêm cột "Trừ" (`-{TongTru}` đỏ, trống khi 0) trước "Lương"; "Lương" = net. Thẻ số liệu thêm "Tổng trừ lương".
 - "Chi tiết" mở rộng: thêm bảng khoản trừ (như Lương của tôi) với nút "Miễn" / "Bỏ miễn" cho Admin; sau thao tác tải lại bảng lương.
@@ -602,7 +660,7 @@ ENV_FILE=/private/tmp/claude-502/tl-design-qldt/mig/rong.env DB_PORT=55432 DB_NA
 7. **Đổi giờ / hủy buổi**: dời S muộn hơn 3 giờ → dòng giờ vào cũ + khoản `ap_dung` bị xoá mềm; dời 10 phút → `phut_muon` và khoản tính lại; hủy → khoản không tính vào lương.
 8. **Báo cáo**: `/gv-vao-lop` đúng `tinh_trang` (đúng giờ / muộn / chưa vào / chưa đến giờ), lọc GV / lớp / tình trạng, tóm tắt, phạm vi Quản lý,
    62 ngày; `/lop-hoc/{id}/gv-vao-lop` 403 cho GV.
-9. **Giao diện** (chạy UI scratch trỏ API thử, xem bằng trình duyệt): trang cấu hình (thêm / xoá mức, kiểm lỗi, lưu, tính lại), trang Giờ vào lớp GV (2 tab, miễn),
+9. **Giao diện** (chạy UI scratch trỏ API thử, xem bằng trình duyệt): trang cấu hình (thêm / xoá mức, kiểm lỗi, lưu, tính lại), điểm danh buổi (mục Giáo viên, Admin nhập / sửa / xoá, Quản lý chỉ xem), Chi & Thu → Lương giáo viên (2 sub-tab, miễn),
    chi tiết lớp (dòng "Vào lớp … · muộn …"), Lương của tôi (mục Phạt / trừ lương, gạch khoản miễn, tổng), tab Lương nhân viên (cột Trừ). Không lỗi console.
 10. **Liên thông với lớp học online**: chạy hoc-online (bản build scratch) trỏ QLĐT thử (`Qldt:DiaChiApi`, `Qldt:KhoaTichHop`) thay QLĐT giả, một lớp online có buổi
     bắt đầu 3 phút trước → GV vào lớp → QLĐT thử có `gv_vao_lop` muộn 3 phút + khoản trừ theo mức → hiện ở Lương của tôi của GV đó.
@@ -614,7 +672,7 @@ ENV_FILE=/private/tmp/claude-502/tl-design-qldt/mig/rong.env DB_PORT=55432 DB_NA
 | Người | Phạm vi | File chính |
 | --- | --- | --- |
 | **QLĐT – máy chủ** | §2–§9, §11 mục 1–8 | `Shared/Models/Operations.cs`, `Shared/Models/Course.cs` (`NguoiHuongLuong`), `Shared/Dtos/TruLuongDtos.cs` (mới), `Shared/Dtos/LuongDtos.cs`, `Api/Data/AppDb.cs`, `Api/Data/Migrations/*_GvVaoLopTruLuong.*`, `Api/Services/LuatTruLuong.cs`, `GvVaoLopService.cs`, `TruLuongService.cs` (mới), `LuongService.cs`, `BuoiHocService.cs` (gọi tính lại), `ServiceRegistration.cs`, `Api/Endpoints/TichHopHocCodeEndpoints.cs`, `TruLuongEndpoints.cs` (mới: `/tru-luong`, `/gv-vao-lop`), `LopHocEndpoints.cs`, `BaoCaoEndpoints.cs` (`/luong-cua-toi`), `Routes.cs`, `Infrastructure/TenThaoTac.cs` |
-| **QLĐT – giao diện** | §10, §11 mục 9 | `Ui/Layout/AppLayout.razor`, `Ui/Pages/CauHinhTruLuongPage.razor`, `GioVaoLopPage.razor` (mới), `LopHocChiTiet.razor`, `LuongCuaToiPage.razor`, `Ui/Components/LuongNhanVienTab.razor`, (mới) `Ui/Components/BangKhoanTru.razor` dùng chung cho Lương của tôi / tab lương / trang Giờ vào lớp |
+| **QLĐT – giao diện** | §10, §11 mục 9 | `Ui/Layout/AppLayout.razor`, `Ui/Pages/CauHinhTruLuongPage.razor`, `PhanHoiLuongPage.razor`, `TaiChinhPage.razor`, `LopHocChiTiet.razor`, `LuongCuaToiPage.razor`, `GioVaoLopPage.razor` (chỉ còn chuyển hướng sang `/tai-chinh?tab=luong_gv&sub=thu`), `Ui/Components/LopDiemDanhModal.razor`, (mới) `Ui/Components/GvDiemDanhBuoi.razor` (mục Giáo viên trong điểm danh buổi), (mới) `Ui/Components/LuongGvTab.razor` (tab Lương giáo viên), `Ui/Components/LuongNhanVienTab.razor` (sub-tab Chi lương), (mới) `Ui/Components/ThuTruLuongTab.razor` (sub-tab Thu từ trừ lương), `Ui/Components/TaiChinhTongQuanTab.razor`, (mới) `Ui/Components/BangKhoanTru.razor` dùng chung cho Lương của tôi / Chi lương / Thu từ trừ lương |
 | **hoc-online** | `hoc-online/docs/thiet-ke.md` mục 34–39 | xem đó |
 
 Chỗ nối: hoc-online chỉ dựa vào A6 (§4); giao diện chỉ dựa vào JSON §5–§8. QLĐT đang chạy thật từ mã nguồn: build chỉ với

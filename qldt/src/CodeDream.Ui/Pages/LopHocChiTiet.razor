@@ -228,7 +228,8 @@ else
         }
         @if (_diemDanhBuoi is not null)
         {
-            <LopDiemDanhModal Buoi="_diemDanhBuoi" GhiDanhs="_ghiDanhs" Online="@(_lop?.HinhThuc == HinhThuc.Online)" OnClose="() => _diemDanhBuoi = null" OnDone="SauDiemDanh" />
+            <LopDiemDanhModal Buoi="_diemDanhBuoi" GhiDanhs="_ghiDanhs" Online="@(_lop?.HinhThuc == HinhThuc.Online)" XemLai="_xemLaiDiemDanh"
+                              OnClose="() => _diemDanhBuoi = null" OnDone="SauDiemDanh" GvDaDoi="TaiGvVaoLop" />
         }
         @if (_danhGiaBuoi is not null)
         {
@@ -256,6 +257,7 @@ else
     private bool _moGhiDanh;
     private bool _moSua;
     private BuoiHoc? _diemDanhBuoi;
+    private bool _xemLaiDiemDanh;
     private BuoiHoc? _vuaDiemDanh;
     private BuoiHoc? _danhGiaBuoi;
     private BuoiHoc? _suaBuoi;
@@ -343,7 +345,7 @@ else
                                     {
                                         @if (DaDenGio(b))
                                         {
-                                            <Button Class="btn-sm" OnClick="() => _diemDanhBuoi = _vuaDiemDanh = b">Điểm danh</Button>
+                                            <Button Class="btn-sm" OnClick="() => MoDiemDanh(b, false)">Điểm danh</Button>
                                         }
                                         else
                                         {
@@ -351,6 +353,12 @@ else
                                                 <Button Variant="secondary" Class="btn-sm" Disabled="true">Điểm danh từ @(b.NgayGio.ToOffset(Now.Offset).Date == Now.Date ? Format.Gio(b.NgayGio) : Format.NgayGio(b.NgayGio))</Button>
                                             </span>
                                         }
+                                    }
+                                    else if (b.TrangThai != BuoiStatus.Huy && DaDenGio(b) && Auth.CoQuyen(Modules.DiemDanh, Actions.View))
+                                    {
+                                        @* Buổi đã qua: xem lại điểm danh học viên và giáo viên (giờ vào lớp); Admin nhập / sửa giờ vào GV ở đây.
+                                           Chỉ vai trò có quyền xem điểm danh (Lễ tân / Sale không có: API trả 403). *@
+                                        <Button Variant="secondary" Class="btn-sm" OnClick="() => MoDiemDanh(b, true)">Xem điểm danh</Button>
                                     }
                                     @* Đánh giá học sinh từng buổi (thay cho tab Đánh giá cũ): có từ khi buổi bắt đầu. *@
                                     @if (DuocDay(b) && b.TrangThai != BuoiStatus.Huy && (b.TrangThai == BuoiStatus.DaDay || DaDenGio(b)))
@@ -406,7 +414,8 @@ else
         }
     }
 
-    // Giờ vào lớp online của người dạy (qldt/docs/tru-luong-gv.md §10): chỉ Admin / Quản lý của lớp; lỗi (403…) bỏ qua im lặng.
+    // Giờ vào lớp của người dạy (qldt/docs/tru-luong-gv.md §10): chỉ Admin / Quản lý của lớp; lỗi (403…) bỏ qua im lặng.
+    // Lớp online: lớp học online ghi (thiếu thì "Chưa vào lớp"); lớp offline: chỉ hiện khi Admin đã nhập ở điểm danh buổi.
     private ILookup<Guid, GvVaoLopCuaLop>? _gvVao;
 
     private async Task TaiGvVaoLop()
@@ -424,7 +433,8 @@ else
 
     private RenderFragment? GioVaoGv(BuoiHoc b)
     {
-        if (_gvVao is null || _lop is not { HinhThuc: HinhThuc.Online } lop) return null;
+        if (_gvVao is null || _lop is not { } lop) return null;
+        var online = lop.HinhThuc == HinhThuc.Online;
         var nguoi = b.NguoiHuongLuong(lop);
         var vao = _gvVao[b.Id].ToList();
         var dongs = new List<(string? Ten, GvVaoLopCuaLop? V)>();
@@ -433,7 +443,7 @@ else
             var v = vao.FirstOrDefault(x => x.NguoiDungId == id);
             var ten = v?.HoTen ?? b.GiaoViens?.FirstOrDefault(x => x.NguoiDungId == id)?.NguoiDung?.HoTen
                 ?? (b.GiaoVienThayId == id ? b.GiaoVienThay?.HoTen : lop.GiaoVienId == id ? lop.GiaoVien?.HoTen : null);
-            if (v is null && (b.TrangThai == BuoiStatus.Huy || Now < b.NgayGio)) continue;
+            if (v is null && (!online || b.TrangThai == BuoiStatus.Huy || Now < b.NgayGio)) continue;
             dongs.Add((nguoi.Count > 1 ? ten : null, v));
         }
         if (dongs.Count == 0) return null;
@@ -456,6 +466,13 @@ else
                 }
             }
         };
+    }
+
+    private void MoDiemDanh(BuoiHoc b, bool xemLai)
+    {
+        _xemLaiDiemDanh = xemLai;
+        _diemDanhBuoi = b;
+        if (!xemLai) _vuaDiemDanh = b;
     }
 
     /// <summary>Điểm danh xong thì mở luôn bảng đánh giá học sinh của buổi đó.</summary>

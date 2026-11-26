@@ -183,7 +183,11 @@ public class TaiChinhService(AppDb db, ThongBaoService thongBao)
         };
 
         // Lương GV phải trả: cùng cách tính với bảng lương (theo bậc, mỗi người dạy trong buổi).
-        tq.TongChiLuong = (await new LuongService(db).BaoCaoThang(tu, den, "") ?? []).Sum(g => g.LuongThucNhan);
+        // Tách: chi lương trước trừ, thu từ trừ lương (khoản tính vào lương tháng), thực chi = trước trừ − trừ (nghĩa cũ của TongChiLuong).
+        var luong = await new LuongService(db).BaoCaoThang(tu, den, "") ?? [];
+        tq.TongChiLuong = luong.Sum(g => g.LuongThucNhan);
+        tq.ChiLuongTruocTru = luong.Sum(g => g.LuongTruocTru);
+        tq.ThuTruLuong = luong.Sum(g => g.TongTru);
         tq.SoBuoiDay = await db.BuoiHocs.LongCountAsync(x => x.NgayGio >= tu && x.NgayGio < den
             && (x.TrangThai == BuoiStatus.DaDay || x.TrangThai == BuoiStatus.DayBu));
 

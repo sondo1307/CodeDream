@@ -1,0 +1,199 @@
+@* Mục "Giáo viên" trong điểm danh buổi (qldt/docs/tru-luong-gv.md §8b, §10): giờ vào lớp của từng người dạy buổi, cùng chỗ với điểm danh học viên.
+   Lớp online: lớp học online tự ghi. Admin nhập / sửa / xoá tay (lớp offline, hoặc lớp online bị sót); áp cùng luật vào muộn → trừ lương.
+   Quản lý của lớp: chỉ xem. Người dạy buổi: chỉ thấy dòng của mình. *@
+@inject IJSRuntime JS
+<div class="mb-3">
+    <div class="fw-semibold mb-2">Giáo viên</div>
+    @if (_loading)
+    {
+        <div class="text-secondary small">Đang tải...</div>
+    }
+    else if (_loiTai != "")
+    {
+        <div class="text-secondary small">@_loiTai</div>
+    }
+    else if (_d is null || _d.Ds.Count == 0)
+    {
+        <div class="text-secondary small">Buổi này chưa có người dạy.</div>
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var g in _d.Ds)
+            {
+                <div @key="g.NguoiDungId" class="list-group-item">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <div>
+                            <span class="fw-medium">@g.HoTen</span>
+                            <span class="badge bg-secondary-lt ms-1">@g.VaiTroNhan</span>
+                            <div class="small">@TinhTrang(g)</div>
+                        </div>
+                        @if (_d.SuaDuoc && _sua != g.NguoiDungId && g.VaiTroNhan != "Không dạy buổi này")
+                        {
+                            <div class="btn-list flex-nowrap">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@_dang" @onclick="() => MoSua(g)">
+                                    @(g.GioVao is null ? "Nhập giờ vào" : "Sửa giờ")
+                                </button>
+                                @if (g.GioVao is not null)
+                                {
+                                    <NutIcon Loai="xoa" Title="Xoá giờ vào" Disabled="_dang" OnClick="() => Xoa(g)" />
+                                }
+                            </div>
+                        }
+                    </div>
+                    @if (_sua == g.NguoiDungId)
+                    {
+                        <div class="d-flex flex-wrap align-items-end gap-2 mt-2">
+                            <div><Input Label="Giờ vào lớp" Type="datetime-local" Value="@_gio" ValueChanged="v => _gio = v" /></div>
+                            <Button Class="btn-sm" Disabled="@(_dang || string.IsNullOrEmpty(_gio))" OnClick="() => Luu(g)">@(_dang ? "Đang lưu..." : "Lưu giờ vào")</Button>
+                            <Button Variant="secondary" Class="btn-sm" Disabled="_dang" OnClick="() => _sua = null">Hủy</Button>
+                        </div>
+                        <div class="small text-secondary mt-1">
+                            Muộn từ 1 phút sau giờ bắt đầu buổi (@Format.Gio(Buoi.NgayGio.ToOffset(Vn))) thì trừ lương theo Cấu hình trừ lương.
+                            Giờ Admin nhập được giữ, lớp học online không ghi đè.
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+        @if (_loi != "")
+        {
+            <div class="mt-2"><ErrorText Text="@_loi" /></div>
+        }
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public BuoiHoc Buoi { get; set; } = default!;
+    /// <summary>Lớp học online (tự ghi giờ vào). Lớp offline / buổi đã hủy không có giờ vào thì không coi là "Chưa vào lớp".</summary>
+    [Parameter] public bool Online { get; set; }
+    /// <summary>Sau khi Admin nhập / sửa / xoá (để trang chi tiết lớp vẽ lại dòng "Vào lớp …").</summary>
+    [Parameter] public EventCallback DaDoi { get; set; }
+
+    private static readonly TimeSpan Vn = TimeSpan.FromHours(7);
+
+    private GvVaoLopBuoiOutput? _d;
+    private bool _loading = true;
+    private string _loiTai = "";
+    private string _loi = "";
+    private bool _dang;
+    private Guid? _sua;
+    private string _gio = "";
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private async Task Tai()
+    {
+        try
+        {
+            _d = (await Api.Get<GvVaoLopBuoiOutput>($"/buoi-hoc/{Buoi.Id}/gv-vao-lop")).Data;
+            _loiTai = "";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiTai = e is ApiError ? e.Message : "Không tải được giờ vào lớp của giáo viên.";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private RenderFragment TinhTrang(GvVaoLopBuoiItem g) => __builder =>
+    {
+        if (g.GioVao is { } gv)
+        {
+            var muon = (g.PhutMuon ?? 0) >= 1;
+            <span class="@(muon ? "text-orange" : "text-green")">Vào lúc @Format.Gio(gv) · @(muon ? $"muộn {g.PhutMuon} phút" : "đúng giờ")</span>
+            @if (g.KhoanTru is { } k)
+            {
+                if (k.TrangThai == TrangThaiKhoanTru.Mien)
+                {
+                    <span class="text-green"> · đã miễn <span class="text-decoration-line-through">@Format.Tien(k.SoTien)</span></span>
+                }
+                else if (k.TinhVaoLuong)
+                {
+                    <span class="text-red"> · trừ @Format.Tien(k.SoTien)</span>
+                }
+                else if (k.BuoiChuaDay)
+                {
+                    <span class="text-secondary" title="Buổi chưa được ghi đã dạy nên chưa tính lương buổi; trừ khi buổi được ghi đã dạy"> · chờ trừ @Format.Tien(k.SoTien)</span>
+                }
+                else
+                {
+                    <span class="text-secondary"> · buổi đã hủy, không trừ</span>
+                }
+            }
+            else if (muon && !g.HuongLuong)
+            {
+                <span class="text-secondary"> · không hưởng lương buổi này, không trừ</span>
+            }
+            @if (g.Nguon == NguonVaoLop.ThuCong)
+            {
+                <span class="text-secondary"> · Admin nhập</span>
+            }
+        }
+        else if (g.TinhTrang == TinhTrangVaoLop.ChuaDenGio)
+        {
+            <span class="text-secondary">Chưa đến giờ học</span>
+        }
+        else if (!Online || Buoi.TrangThai == BuoiStatus.Huy)
+        {
+            @* Lớp offline không tự ghi giờ vào (chỉ Admin nhập tay); buổi đã hủy: không có dòng không có nghĩa là vắng.
+               Cùng cách với dòng "Vào lớp …" ở trang chi tiết lớp (LopHocChiTiet.GioVaoGv bỏ qua các trường hợp này). *@
+            <span class="text-secondary">Chưa ghi giờ vào</span>
+        }
+        else
+        {
+            <span class="text-red">Chưa vào lớp</span>
+        }
+    };
+
+    private void MoSua(GvVaoLopBuoiItem g)
+    {
+        _sua = g.NguoiDungId;
+        _loi = "";
+        _gio = (g.GioVao ?? Buoi.NgayGio).ToOffset(Vn).ToString("yyyy-MM-ddTHH:mm", System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    private async Task Luu(GvVaoLopBuoiItem g)
+    {
+        if (!DateTime.TryParse(_gio, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var t))
+        {
+            _loi = "Giờ vào lớp không hợp lệ";
+            return;
+        }
+        var iso = new DateTimeOffset(DateTime.SpecifyKind(t, DateTimeKind.Unspecified), Vn).ToString("yyyy-MM-dd'T'HH:mm:ss'+07:00'", System.Globalization.CultureInfo.InvariantCulture);
+        await Goi(async () =>
+        {
+            await Api.Put($"/buoi-hoc/{Buoi.Id}/gv-vao-lop/{g.NguoiDungId}", new GhiGvVaoLopInput { GioVao = iso });
+            _sua = null;
+        });
+    }
+
+    private async Task Xoa(GvVaoLopBuoiItem g)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Xoá giờ vào lớp của {g.HoTen} ở buổi này? Khoản trừ vào lớp muộn đang áp dụng (nếu có) cũng bị xoá.")) return;
+        await Goi(() => Api.Del($"/buoi-hoc/{Buoi.Id}/gv-vao-lop/{g.NguoiDungId}"));
+    }
+
+    private async Task Goi(Func<Task> f)
+    {
+        _dang = true;
+        _loi = "";
+        try
+        {
+            await f();
+            await Tai();
+            await DaDoi.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dang = false;
+        }
+    }
+}

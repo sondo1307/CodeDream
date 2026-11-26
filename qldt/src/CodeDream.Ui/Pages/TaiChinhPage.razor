@@ -22,9 +22,9 @@
     {
         <TaiChinhThuTab />
     }
-    @if (_tab == "chi")
+    @if (_tab == "luong_gv")
     {
-        <LuongNhanVienTab />
+        <LuongGvTab Sub="@SubQ" />
     }
     @if (_tab == "cong_no")
     {
@@ -37,9 +37,18 @@
     [
         ("tong_quan", "Tổng quan"),
         ("thu", "Thu"),
-        ("chi", "Lương nhân viên"),
+        ("luong_gv", "Lương giáo viên"),
         ("cong_no", "Công nợ"),
     ];
 
     private string _tab = "tong_quan";
+
+    // ?tab=luong_gv&sub=thu: mở thẳng tab (vd từ Cấu hình trừ lương, đường dẫn cũ /gio-vao-lop).
+    [SupplyParameterFromQuery(Name = "tab")] public string? TabQ { get; set; }
+    [SupplyParameterFromQuery(Name = "sub")] public string? SubQ { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (TabQ is { } t && Tabs.Any(x => x.K == t)) _tab = t;
+    }
 }

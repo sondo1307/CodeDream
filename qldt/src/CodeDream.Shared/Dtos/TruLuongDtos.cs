@@ -160,4 +160,38 @@ public class GvVaoLopCuaLop
     public int PhutMuon { get; set; }
     public string VaiTro { get; set; } = "";
     public KhoanTruTomTat? KhoanTru { get; set; }
+    /// <summary>lop_online | thu_cong (Admin nhập tay), xem <see cref="NguonVaoLop"/>.</summary>
+    public string Nguon { get; set; } = NguonVaoLop.LopOnline;
+}
+
+/// <summary>Một người dạy của buổi trong mục "Giáo viên" của điểm danh (GET /buoi-hoc/{id}/gv-vao-lop).</summary>
+public class GvVaoLopBuoiItem
+{
+    public Guid NguoiDungId { get; set; }
+    public string HoTen { get; set; } = "";
+    /// <summary>Nhãn vai trò trong buổi: "Giáo viên", "Dạy thay", "Trợ giảng", "Không dạy buổi này".</summary>
+    public string VaiTroNhan { get; set; } = "";
+    /// <summary>Người hưởng lương của buổi (khoản trừ vào lớp muộn chỉ áp cho người này).</summary>
+    public bool HuongLuong { get; set; }
+    public DateTimeOffset? GioVao { get; set; }
+    public int? PhutMuon { get; set; }
+    /// <summary>lop_online | thu_cong; null khi chưa vào lớp.</summary>
+    public string? Nguon { get; set; }
+    /// <summary>dung_gio | muon | chua_vao | chua_den_gio (xem <see cref="TinhTrangVaoLop"/>).</summary>
+    public string TinhTrang { get; set; } = "";
+    public KhoanTruTomTat? KhoanTru { get; set; }
+}
+
+public class GvVaoLopBuoiOutput
+{
+    public List<GvVaoLopBuoiItem> Ds { get; set; } = [];
+    /// <summary>Người xem được nhập / sửa / xoá giờ vào (chỉ Admin).</summary>
+    public bool SuaDuoc { get; set; }
+}
+
+/// <summary>Admin nhập / sửa giờ vào lớp của một người dạy (PUT /buoi-hoc/{id}/gv-vao-lop/{nguoiDungId}).</summary>
+public class GhiGvVaoLopInput
+{
+    /// <summary>ISO 8601 có độ lệch, vd "2026-11-22T19:42:00+07:00".</summary>
+    public string? GioVao { get; set; }
 }

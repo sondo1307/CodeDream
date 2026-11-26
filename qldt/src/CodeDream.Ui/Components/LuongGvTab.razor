@@ -1,0 +1,82 @@
+@* Chi & Thu → "Lương giáo viên" (qldt/docs/tru-luong-gv.md §10): chỉ thu và chi liên quan tới lương GV.
+   Chi = lương trước trừ; thu = khoản trừ lương của GV (chỉ khoản tính vào lương); thực chi = chi − thu. *@
+<div>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <span class="text-secondary">Tháng:</span>
+        <Input Type="month" Value="@_thang" ValueChanged="DoiThang" />
+    </div>
+
+    <div class="row row-cards mb-3">
+        @The("Tổng chi lương (trước trừ)", _tq is null ? "—" : Tien(_tq.ChiLuongTruocTru), "text-red", "Lương giáo viên theo buổi dạy")
+        @The("Tổng thu trừ lương", _tq is null ? "—" : Tien(_tq.ThuTruLuong), "text-green", "Khoản trừ lương được tính trong tháng")
+        @The("Thực chi", _tq is null ? "—" : Tien(_tq.TongChiLuong), "text-primary", "Chi lương − thu trừ lương")
+    </div>
+
+    <ul class="nav nav-tabs mb-3">
+        <li class="nav-item">
+            <button type="button" class="nav-link @(_sub == SubChi ? "active" : "")" @onclick="() => DoiSub(SubChi)">Chi lương</button>
+        </li>
+        <li class="nav-item">
+            <button type="button" class="nav-link @(_sub == SubThu ? "active" : "")" @onclick="() => DoiSub(SubThu)">Thu từ trừ lương</button>
+        </li>
+    </ul>
+
+    @if (_sub == SubThu)
+    {
+        <ThuTruLuongTab Thang="@_thang" DaDoi="TaiTong" />
+    }
+    else
+    {
+        <LuongNhanVienTab Thang="@_thang" VaiTroMacDinh="giao_vien" AnTieuDe="true" DaDoi="TaiTong" />
+    }
+</div>
+
+@code {
+    public const string SubChi = "chi", SubThu = "thu";
+
+    /// <summary>Sub-tab mở đầu (từ ?sub= của trang): chi | thu.</summary>
+    [Parameter] public string? Sub { get; set; }
+
+    private string _thang = Format.ThangNay();
+    private string _sub = SubChi;
+    private TongQuanTaiChinh? _tq;
+
+    private static string Tien(double v) => Format.Tien((decimal)v);
+
+    private RenderFragment The(string nhan, string giaTri, string mau, string phu) =>
+        @<div class="col-12 col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="subheader">@nhan</div>
+                    <div class="h1 mt-2 mb-1 text-nowrap @mau">@giaTri</div>
+                    <div class="text-secondary">@phu</div>
+                </div>
+            </div>
+        </div>;
+
+    protected override Task OnInitializedAsync()
+    {
+        if (Sub == SubThu) _sub = SubThu;
+        return TaiTong();
+    }
+
+    private void DoiSub(string s) => _sub = s;
+
+    private Task DoiThang(string v)
+    {
+        _thang = v;
+        return TaiTong();
+    }
+
+    private async Task TaiTong()
+    {
+        try
+        {
+            _tq = (await Api.Get<TongQuanTaiChinh>("/bao-cao/tai-chinh" + ApiClient.Qs(("thang", _thang)))).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _tq = null;
+        }
+    }
+}

@@ -1,0 +1,192 @@
+@* Chi & Thu → Lương giáo viên → "Thu từ trừ lương" (qldt/docs/tru-luong-gv.md §10): các khoản trừ lương GV trong tháng.
+   Admin: thêm khoản tay, miễn / bỏ miễn, xoá khoản tay. Người không phải Admin (nếu vào được) chỉ xem; máy chủ lọc theo phạm vi. *@
+<div>
+    <div class="d-flex flex-wrap align-items-end gap-2 mb-3">
+        <div style="min-width:12rem">
+            <Select Label="Giáo viên" Value="@_gv" ValueChanged="v => DatLoc(() => _gv = v)">
+                <option value="">Tất cả</option>
+                @foreach (var g in _dsGv)
+                {
+                    <option value="@g.Id">@g.HoTen</option>
+                }
+            </Select>
+        </div>
+        <div>
+            <Select Label="Trạng thái" Value="@_tt" ValueChanged="v => DatLoc(() => _tt = v)">
+                <option value="">Tất cả</option>
+                <option value="@TrangThaiKhoanTru.ApDung">Đang trừ</option>
+                <option value="@TrangThaiKhoanTru.Mien">Được miễn</option>
+            </Select>
+        </div>
+        @if (_admin)
+        {
+            <div class="ms-auto"><Button OnClick="MoThem"><Icon Name="plus" /> Thêm khoản trừ</Button></div>
+        }
+    </div>
+    @if (_loi != "")
+    {
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
+    }
+    @if (_loading)
+    {
+        <Spinner />
+    }
+    else if (_khoan is null || _khoan.Ds.Count == 0)
+    {
+        <EmptyState>Không có khoản trừ lương nào trong tháng này.</EmptyState>
+    }
+    else
+    {
+        <div class="card">
+            <BangKhoanTru Ds="_khoan.Ds" HienNguoi="true" HienNguon="true" QuanTri="_admin" KhongVien="true" DaDoi="SauDoi" />
+        </div>
+        <div class="small text-secondary mt-2">
+            Khoản trừ lương là khoản thu của trung tâm (giảm tiền lương phải trả). Chỉ khoản "Trừ" được tính; khoản được miễn, của buổi đã hủy
+            hoặc buổi chưa ghi đã dạy (chờ trừ) không tính. Vào lớp muộn tự sinh theo <a href="cau-hinh-tru-luong">Cấu hình trừ lương</a>;
+            giờ vào lớp của giáo viên xem / nhập ở điểm danh từng buổi trong chi tiết lớp.
+        </div>
+    }
+
+    <Modal Open="_moThem" OnClose="() => _moThem = false" Title="Thêm khoản trừ lương">
+        <Footer>
+            <Button Variant="secondary" OnClick="() => _moThem = false">Hủy</Button>
+            <Button OnClick="Them" Disabled="@(_dang || string.IsNullOrEmpty(_f.NguoiDungId) || _f.SoTien <= 0 || string.IsNullOrWhiteSpace(_f.LyDo))">@(_dang ? "Đang lưu..." : "Thêm")</Button>
+        </Footer>
+        <ChildContent>
+            <div class="row g-3">
+                <div class="col-12">
+                    <Select Label="Giáo viên *" @bind-Value="_f.NguoiDungId">
+                        <option value="">— Chọn —</option>
+                        @foreach (var g in _dsGv)
+                        {
+                            <option value="@g.Id">@g.HoTen</option>
+                        }
+                    </Select>
+                </div>
+                <div class="col-12 col-sm-6"><Input Label="Ngày (tính vào lương tháng đó) *" Type="date" @bind-Value="_f.Ngay" /></div>
+                <div class="col-12 col-sm-6"><NumberInput TValue="decimal" Label="Số tiền (₫) *" Min="0" Step="1000" @bind-Value="_f.SoTien" /></div>
+                <div class="col-12">
+                    <Select Label="Lớp (tuỳ chọn)" @bind-Value="_f.LopHocId">
+                        <option value="">— Không —</option>
+                        @foreach (var l in _dsLop)
+                        {
+                            <option value="@l.Id">@l.Ten</option>
+                        }
+                    </Select>
+                </div>
+                <div class="col-12"><Textarea Label="Lý do *" Rows="2" Placeholder="Lý do giáo viên sẽ thấy ở Lương của tôi" @bind-Value="_f.LyDo" /></div>
+                @if (_loiModal != "")
+                {
+                    <div class="col-12"><ErrorText Text="@_loiModal" /></div>
+                }
+            </div>
+        </ChildContent>
+    </Modal>
+</div>
+
+@code {
+    /// <summary>yyyy-MM (tháng chung của tab Lương giáo viên).</summary>
+    [Parameter, EditorRequired] public string Thang { get; set; } = "";
+    /// <summary>Sau khi thêm / miễn / bỏ miễn / xoá (để tab cha tải lại số tổng).</summary>
+    [Parameter] public EventCallback DaDoi { get; set; }
+
+    private bool _admin;
+    private string _gv = "", _tt = "";
+    private string? _thangDaTai;
+    private DanhSachKhoanTru? _khoan;
+    private bool _loading = true;
+    private string _loi = "";
+
+    private List<GiaoVienChiTiet> _dsGv = [];
+    private List<LopHoc> _dsLop = [];
+
+    private bool _moThem;
+    private bool _dang;
+    private string _loiModal = "";
+    private ThemKhoanTruInput _f = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _admin = Auth.CoVaiTro(Roles.Admin);
+        await TaiDanhMuc();
+    }
+
+    protected override Task OnParametersSetAsync() => _thangDaTai == Thang ? Task.CompletedTask : Tai();
+
+    private async Task TaiDanhMuc()
+    {
+        try
+        {
+            var gv = Api.Get<List<GiaoVienChiTiet>>("/giao-vien");
+            var lop = Api.Get<List<LopHoc>>("/lop-hoc" + ApiClient.Qs(("kich_thuoc", 200)));
+            await Task.WhenAll(gv, lop);
+            _dsGv = (gv.Result.Data ?? []).OrderBy(g => g.HoTen).ToList();
+            _dsLop = (lop.Result.Data ?? []).OrderBy(l => l.Ten).ToList();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            // Thiếu danh sách giáo viên / lớp vẫn xem được khoản trừ.
+        }
+    }
+
+    private Task DatLoc(Action dat)
+    {
+        dat();
+        return Tai();
+    }
+
+    private async Task Tai()
+    {
+        _thangDaTai = Thang;
+        _loading = true;
+        _loi = "";
+        try
+        {
+            _khoan = (await Api.Get<DanhSachKhoanTru>("/tru-luong/khoan" + ApiClient.Qs(("thang", Thang), ("nguoi_dung_id", _gv), ("trang_thai", _tt)))).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được khoản trừ lương.";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task SauDoi()
+    {
+        await Tai();
+        await DaDoi.InvokeAsync();
+    }
+
+    private void MoThem()
+    {
+        var homNay = DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7));
+        // Mặc định ngày trong tháng đang xem (hôm nay nếu là tháng này, không thì ngày 1 của tháng đó).
+        var ngay = Thang == homNay.ToString("yyyy-MM", System.Globalization.CultureInfo.InvariantCulture) ? Format.NgayInput(homNay) : Thang + "-01";
+        _f = new ThemKhoanTruInput { Ngay = ngay, NguoiDungId = _gv };
+        _loiModal = "";
+        _moThem = true;
+    }
+
+    private async Task Them()
+    {
+        _dang = true;
+        _loiModal = "";
+        try
+        {
+            await Api.Post("/tru-luong/khoan", _f);
+            _moThem = false;
+            await SauDoi();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiModal = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dang = false;
+        }
+    }
+}

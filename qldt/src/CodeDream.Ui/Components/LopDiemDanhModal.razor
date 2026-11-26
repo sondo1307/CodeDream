@@ -1,10 +1,25 @@
 <Modal OnClose="OnClose" Title="@($"Điểm danh — {Format.NgayGio(Buoi.NgayGio)}")">
     <Footer>
-        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
-        <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang lưu..." : "Lưu điểm danh")</Button>
+        @if (XemLai)
+        {
+            <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Đóng</Button>
+        }
+        else
+        {
+            <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+            <Button OnClick="Submit" Disabled="@(_luu || _loiTai != "")">@(_luu ? "Đang lưu..." : "Lưu điểm danh")</Button>
+        }
     </Footer>
     <ChildContent>
-        @if (HocSinhs.Count == 0)
+        @* Giáo viên điểm danh cùng chỗ với học viên: giờ vào lớp (online tự ghi, Admin nhập tay), lưu riêng từng người. *@
+        <GvDiemDanhBuoi Buoi="Buoi" Online="Online" DaDoi="GvDaDoi" />
+        <div class="fw-semibold mb-2">Học viên</div>
+        @if (_loiTai != "")
+        {
+            @* Không tải được điểm danh: báo lỗi, không vẽ danh sách "Chưa điểm danh" sai. *@
+            <ErrorText Text="@_loiTai" />
+        }
+        else if (HocSinhs.Count == 0)
         {
             <EmptyState>Lớp chưa có học viên đang học.</EmptyState>
         }
@@ -22,6 +37,13 @@
                                 <div class="small text-secondary">@NhanOnline(dd)</div>
                             }
                         </div>
+                        @if (XemLai)
+                        {
+                            var tt = _trangThai.GetValueOrDefault(g.HocVienId);
+                            <span class="@(string.IsNullOrEmpty(tt) ? "text-secondary" : tt == "vang" ? "text-red" : "")">@(string.IsNullOrEmpty(tt) ? "Chưa điểm danh" : Format.Nhan(tt))</span>
+                        }
+                        else
+                        {
                         <div class="btn-list">
                             @foreach (var t in Trang)
                             {
@@ -31,15 +53,19 @@
                                 </button>
                             }
                         </div>
+                        }
                     </div>
                 }
             </div>
-            @if (Online)
+            @if (!XemLai && Online)
             {
                 <p class="small text-secondary mb-1">Lớp học online tự điểm danh khi học viên vào lớp (muộn ghi số phút; hết buổi chưa vào là vắng).
                     Chỉ chọn cho học viên cần sửa, ví dụ nghỉ có phép; học viên chưa chọn sẽ không bị ghi.</p>
             }
+            @if (!XemLai)
+            {
             <p class="small text-secondary mb-0">Học viên vắng sẽ tự động gửi thông báo cho phụ huynh.</p>
+            }
         }
         @if (_loi != "")
         {
@@ -55,6 +81,10 @@
     [Parameter] public bool Online { get; set; }
     [Parameter] public EventCallback OnClose { get; set; }
     [Parameter] public EventCallback OnDone { get; set; }
+    /// <summary>Xem lại buổi đã học: học viên chỉ xem (không lưu điểm danh); mục Giáo viên vẫn cho Admin nhập / sửa giờ vào.</summary>
+    [Parameter] public bool XemLai { get; set; }
+    /// <summary>Admin vừa nhập / sửa / xoá giờ vào lớp của giáo viên.</summary>
+    [Parameter] public EventCallback GvDaDoi { get; set; }
 
     private static readonly string[] Trang = ["co_mat", "tre", "vang", "co_phep"];
 
@@ -62,6 +92,7 @@
     // Dòng điểm danh đang có (để hiện dấu "… (lớp online)" do lớp học online ghi; đổi trạng thái thì dấu đó bị bỏ khi lưu).
     private Dictionary<Guid, DiemDanh> _daCo = [];
     private string _loi = "";
+    private string _loiTai = "";
     private bool _luu;
 
     private List<GhiDanh> HocSinhs => GhiDanhs.Where(g => g.TrangThai is "dang_hoc" or "bao_luu").ToList();
@@ -74,8 +105,16 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var ds = await Api.DsHoacNull<DiemDanh>($"/buoi-hoc/{Buoi.Id}/diem-danh");
-        if (ds is null) return;
+        List<DiemDanh> ds;
+        try
+        {
+            ds = (await Api.Get<List<DiemDanh>>($"/buoi-hoc/{Buoi.Id}/diem-danh")).Data ?? [];
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiTai = e is ApiError ? e.Message : "Không tải được điểm danh buổi này.";
+            return;
+        }
         var m = new Dictionary<Guid, string>();
         foreach (var d in ds) m[d.HocVienId] = d.TrangThai;
         _trangThai = m;

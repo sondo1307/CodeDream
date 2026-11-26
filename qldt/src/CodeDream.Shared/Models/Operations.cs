@@ -628,6 +628,14 @@ public static class VaiTroVaoLop
     public const string Khac = "khac";
 }
 
+/// <summary>Nguồn của giờ vào lớp: lớp học online báo sang, hoặc Admin nhập tay (lớp offline / lớp online bị sót).</summary>
+public static class NguonVaoLop
+{
+    public const string LopOnline = "lop_online";
+    /// <summary>Admin nhập / sửa tay. Lớp học online gửi sau đó không ghi đè (giu_nguyen / nguoi_da_ghi).</summary>
+    public const string ThuCong = "thu_cong";
+}
+
 /// <summary>Giờ vào lớp (lần đầu) của một người dạy trong một buổi, do lớp học online báo sang. Duy nhất theo (buổi, người).</summary>
 public class GvVaoLop : Base
 {
@@ -652,8 +660,8 @@ public class GvVaoLop : Base
     /// <summary>Xem <see cref="VaiTroVaoLop"/>.</summary>
     public string VaiTro { get; set; } = VaiTroVaoLop.NguoiDay;
 
-    /// <summary>Nguồn ghi: hiện chỉ "lop_online".</summary>
-    public string Nguon { get; set; } = "lop_online";
+    /// <summary>Nguồn ghi, xem <see cref="NguonVaoLop"/>.</summary>
+    public string Nguon { get; set; } = NguonVaoLop.LopOnline;
 }
 
 /// <summary>Một mức của lỗi trừ lương: từ TuPhut tới DenPhut (gồm cả hai đầu; null = trở lên) trừ SoTien.</summary>
@@ -677,7 +685,7 @@ public static class MaLoiTruLuong
     /// <summary>Các lỗi hiện trên trang cấu hình, theo thứ tự. Thêm lỗi mới = thêm một dòng ở đây + luật sinh khoản trừ.</summary>
     public static readonly IReadOnlyList<MoTaLoi> DanhMuc =
     [
-        new(VaoLopMuon, "Vào lớp muộn", "Giáo viên vào link lớp học online sau giờ bắt đầu buổi học (tính theo phút, từ 1 phút).", "phút muộn"),
+        new(VaoLopMuon, "Vào lớp muộn", "Giáo viên vào lớp sau giờ bắt đầu buổi học (tính theo phút, từ 1 phút): giờ vào do lớp học online ghi, hoặc Admin nhập ở mục Giáo viên của điểm danh buổi.", "phút muộn"),
     ];
 
     public static string Ten(string ma) => DanhMuc.FirstOrDefault(x => x.Ma == ma)?.Ten ?? (ma == Khac ? "Khác" : ma);

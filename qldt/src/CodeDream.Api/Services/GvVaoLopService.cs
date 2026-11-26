@@ -17,6 +17,8 @@ public class GvVaoLopService(AppDb db, TruLuongService truLuong)
     public const string BoQua = "bo_qua";
     public const string SomHonDaCo = "som_hon_da_co";
     public const string KhongCoNguoi = "khong_co_nguoi";
+    /// <summary>Admin đã nhập tay giờ vào của người này ở buổi này: lớp học online không ghi đè (như điểm danh học viên).</summary>
+    public const string NguoiDaGhi = "nguoi_da_ghi";
 
     private const string KhongThayBuoi = "Không tìm thấy buổi học";
 
@@ -83,7 +85,7 @@ public class GvVaoLopService(AppDb db, TruLuongService truLuong)
                     v = new GvVaoLop
                     {
                         Id = Guid.NewGuid(), BuoiHocId = buoiId, NguoiDungId = nguoiId, LopHocId = lop.Id, GioVao = gio,
-                        PhutMuon = LuatTruLuong.PhutMuon(gio, buoi.NgayGio), VaiTro = vaiTro, Nguon = "lop_online",
+                        PhutMuon = LuatTruLuong.PhutMuon(gio, buoi.NgayGio), VaiTro = vaiTro, Nguon = NguonVaoLop.LopOnline,
                     };
                     db.GvVaoLops.Add(v);
                     dong[nguoiId] = v;
@@ -93,7 +95,12 @@ public class GvVaoLopService(AppDb db, TruLuongService truLuong)
                 {
                     var phutCu = v.PhutMuon;
                     var vaiTroCu = v.VaiTro;
-                    if (v.GioVao - gio >= TimeSpan.FromSeconds(1))
+                    if (v.Nguon == NguonVaoLop.ThuCong)
+                    {
+                        // Admin đã nhập / sửa tay: giờ của Admin là chuẩn, không ghi đè dù giờ online sớm hơn.
+                        (kq, lyDo) = (GiuNguyen, NguoiDaGhi);
+                    }
+                    else if (v.GioVao - gio >= TimeSpan.FromSeconds(1))
                     {
                         v.GioVao = gio;
                         kq = DaGhi;
@@ -126,6 +133,117 @@ public class GvVaoLopService(AppDb db, TruLuongService truLuong)
         foreach (var k in ketQua)
             k.KhoanTru = TruLuongService.TomTat(khoan.FirstOrDefault(x => x.NguoiDungId == k.NguoiDungId), buoi.TrangThai);
         return new GvVaoLopOnlineOutput { BuoiId = buoiId, KetQua = ketQua };
+    }
+
+    // ───────────────────────── Điểm danh giáo viên theo buổi (§8b) ─────────────────────────
+
+    /// <summary>
+    /// GET /buoi-hoc/{id}/gv-vao-lop: mục "Giáo viên" trong điểm danh của buổi. Mỗi người dạy của buổi (GV / dạy thay / trợ giảng / danh sách
+    /// người dạy) và người khác có giờ vào, kèm giờ vào, phút muộn, khoản trừ. Admin và Quản lý của lớp thấy cả buổi; người dạy buổi đó chỉ thấy
+    /// dòng của mình. Chỉ Admin sửa được.
+    /// </summary>
+    public async Task<GvVaoLopBuoiOutput> CuaBuoi(NguoiDung user, Guid buoiId)
+    {
+        var buoi = await db.BuoiHocs.AsNoTracking().FirstOrDefaultAsync(b => b.Id == buoiId) ?? throw ApiException.NotFound(KhongThayBuoi);
+        var lop = await db.LopHocs.AsNoTracking().IgnoreQueryFilters().FirstOrDefaultAsync(l => l.Id == buoi.LopHocId)
+            ?? throw ApiException.NotFound(KhongThayBuoi);
+        var laAdmin = user.CoVaiTro(Roles.Admin);
+        var xemCaBuoi = laAdmin || (user.CoVaiTro(Roles.QuanLy) && lop.QuanLyId == user.Id);
+        if (!xemCaBuoi) await db.KiemTraBuoi(user, buoi, ghi: false);
+
+        var rows = await db.BuoiHocGiaoViens.AsNoTracking().Where(x => x.BuoiHocId == buoiId).ToListAsync();
+        var nguoiDay = buoi.NguoiDay(lop, rows);
+        var huong = buoi.NguoiHuongLuong(lop, rows);
+        var vao = await db.GvVaoLops.AsNoTracking().Where(v => v.BuoiHocId == buoiId).ToDictionaryAsync(v => v.NguoiDungId);
+        var khoan = await db.KhoanTruLuongs.AsNoTracking()
+            .Where(k => k.BuoiHocId == buoiId && k.MaLoi == MaLoiTruLuong.VaoLopMuon && k.Nguon == NguonKhoanTru.TuDong)
+            .ToListAsync();
+        var ids = nguoiDay.Concat(vao.Keys).Distinct().ToList();
+        if (!xemCaBuoi) ids = ids.Where(id => id == user.Id).ToList();
+        var ten = await db.NguoiDungs.IgnoreQueryFilters().AsNoTracking().Where(u => ids.Contains(u.Id)).ToDictionaryAsync(u => u.Id, u => u.HoTen);
+        var bayGio = Vn.Now;
+
+        string Nhan(Guid id) =>
+            !nguoiDay.Contains(id) ? "Không dạy buổi này"
+            : id == lop.TroGiangId && !huong.Contains(id) ? "Trợ giảng"
+            : rows.Count == 0 && buoi.GiaoVienThayId == id ? "Dạy thay"
+            : id == lop.TroGiangId ? "Trợ giảng"
+            : "Giáo viên";
+
+        var ds = ids.Select(id =>
+        {
+            vao.TryGetValue(id, out var v);
+            return new GvVaoLopBuoiItem
+            {
+                NguoiDungId = id, HoTen = ten.GetValueOrDefault(id) ?? "", VaiTroNhan = Nhan(id), HuongLuong = huong.Contains(id),
+                GioVao = v?.GioVao.ToOffset(Vn.Offset), PhutMuon = v?.PhutMuon, Nguon = v?.Nguon,
+                TinhTrang = v is not null ? (v.PhutMuon >= 1 ? TinhTrangVaoLop.Muon : TinhTrangVaoLop.DungGio)
+                    : buoi.NgayGio > bayGio ? TinhTrangVaoLop.ChuaDenGio : TinhTrangVaoLop.ChuaVao,
+                KhoanTru = TruLuongService.TomTat(khoan.FirstOrDefault(k => k.NguoiDungId == id), buoi.TrangThai),
+            };
+        })
+            // Người dạy trước (theo thứ tự của buổi), người khác sau.
+            .OrderBy(x => nguoiDay.Contains(x.NguoiDungId) ? nguoiDay.IndexOf(x.NguoiDungId) : int.MaxValue)
+            .ThenBy(x => x.HoTen, StringComparer.Ordinal)
+            .ToList();
+        return new GvVaoLopBuoiOutput { Ds = ds, SuaDuoc = laAdmin };
+    }
+
+    /// <summary>
+    /// PUT /buoi-hoc/{id}/gv-vao-lop/{nguoiDungId} (Admin): nhập / sửa tay giờ vào lớp của một người dạy buổi (lớp offline, hoặc lớp online
+    /// bị sót / sai). Lưu thành dòng <c>gv_vao_lop</c> nguồn <c>thu_cong</c>, tính phút muộn và khoản trừ như giờ vào online (§6).
+    /// Lớp học online gửi sau đó không ghi đè dòng thủ công.
+    /// </summary>
+    public async Task<GvVaoLopBuoiItem> GhiThuCong(NguoiDung user, Guid buoiId, Guid nguoiId, GhiGvVaoLopInput input)
+    {
+        if (string.IsNullOrWhiteSpace(input.GioVao)) throw ApiException.BadRequest("Thiếu giờ vào lớp");
+        var gio = DiemDanhOnline.DocGio(input.GioVao) ?? throw ApiException.BadRequest("Giờ vào lớp không hợp lệ");
+        await using (var tx = await db.Database.BeginTransactionAsync())
+        {
+            // Cùng thứ tự khoá với A6 (buoi_hoc trước) để không ghi chồng với lớp học online.
+            await db.Database.ExecuteSqlInterpolatedAsync($"SELECT 1 FROM buoi_hoc WHERE id = {buoiId} FOR UPDATE");
+            var buoi = await db.BuoiHocs.AsNoTracking().FirstOrDefaultAsync(b => b.Id == buoiId) ?? throw ApiException.NotFound(KhongThayBuoi);
+            var lop = await db.LopHocs.AsNoTracking().FirstOrDefaultAsync(l => l.Id == buoi.LopHocId) ?? throw ApiException.NotFound(KhongThayBuoi);
+            if (buoi.TrangThai == BuoiStatus.Huy) throw ApiException.Conflict("Buổi học đã hủy");
+            var rows = await db.BuoiHocGiaoViens.AsNoTracking().Where(x => x.BuoiHocId == buoiId).ToListAsync();
+            if (!buoi.NguoiDay(lop, rows).Contains(nguoiId)) throw ApiException.BadRequest("Người này không dạy buổi học này");
+            var ketThuc = buoi.NgayGio.AddMinutes(buoi.ThoiLuong ?? 90);
+            if (gio < buoi.NgayGio.AddMinutes(-120) || gio > ketThuc.AddMinutes(240))
+                throw ApiException.BadRequest("Giờ vào lớp phải từ 2 giờ trước giờ học tới 4 giờ sau giờ kết thúc buổi");
+            if (gio > Vn.Now.AddMinutes(5)) throw ApiException.BadRequest("Giờ vào lớp ở tương lai");
+
+            var v = await db.GvVaoLops.FirstOrDefaultAsync(x => x.BuoiHocId == buoiId && x.NguoiDungId == nguoiId);
+            if (v is null)
+            {
+                v = new GvVaoLop { Id = Guid.NewGuid(), BuoiHocId = buoiId, NguoiDungId = nguoiId, LopHocId = lop.Id };
+                db.GvVaoLops.Add(v);
+            }
+            v.GioVao = gio;
+            v.Nguon = NguonVaoLop.ThuCong;
+            v.PhutMuon = LuatTruLuong.PhutMuon(gio, buoi.NgayGio);
+            v.VaiTro = VaiTroVaoLop.NguoiDay;
+            await truLuong.ApVaoLopMuon(v, buoi, lop, rows, tuTinhLai: false);
+            await db.Luu(ApiException.BadRequest);
+            await tx.CommitAsync();
+        }
+        await truLuong.GuiThongBaoCho();
+        return (await CuaBuoi(user, buoiId)).Ds.First(x => x.NguoiDungId == nguoiId);
+    }
+
+    /// <summary>
+    /// DELETE /buoi-hoc/{id}/gv-vao-lop/{nguoiDungId} (Admin): xoá giờ vào (về "Chưa vào lớp") cùng khoản trừ tự động đang áp dụng của nó
+    /// (khoản đã miễn giữ nguyên). Sau đó lớp học online lại ghi được nếu còn trong hạn 48 giờ.
+    /// </summary>
+    public async Task XoaGioVao(Guid buoiId, Guid nguoiId)
+    {
+        await using var tx = await db.Database.BeginTransactionAsync();
+        await db.Database.ExecuteSqlInterpolatedAsync($"SELECT 1 FROM buoi_hoc WHERE id = {buoiId} FOR UPDATE");
+        var v = await db.GvVaoLops.FirstOrDefaultAsync(x => x.BuoiHocId == buoiId && x.NguoiDungId == nguoiId)
+            ?? throw ApiException.NotFound("Chưa có giờ vào lớp của người này ở buổi học này");
+        db.GvVaoLops.Remove(v);
+        await truLuong.XoaKhoanApDungCua(v);
+        await db.Luu(ApiException.BadRequest);
+        await tx.CommitAsync();
     }
 
     // ───────────────────────── Tính lại khi buổi đổi ─────────────────────────
@@ -326,21 +444,23 @@ public class GvVaoLopService(AppDb db, TruLuongService truLuong)
         return ds.OrderBy(v => v.GioVao).Select(v => new GvVaoLopCuaLop
         {
             BuoiHocId = v.BuoiHocId, NguoiDungId = v.NguoiDungId, HoTen = ten.GetValueOrDefault(v.NguoiDungId) ?? "",
-            GioVao = v.GioVao.ToOffset(Vn.Offset), PhutMuon = v.PhutMuon, VaiTro = v.VaiTro,
+            GioVao = v.GioVao.ToOffset(Vn.Offset), PhutMuon = v.PhutMuon, VaiTro = v.VaiTro, Nguon = v.Nguon,
             KhoanTru = TruLuongService.TomTat(khoan.FirstOrDefault(k => k.BuoiHocId == v.BuoiHocId && k.NguoiDungId == v.NguoiDungId),
                 trangThai.GetValueOrDefault(v.BuoiHocId)),
         }).ToList();
     }
 
     /// <summary>
-    /// Lương của tôi (§7): các buổi online, không hủy, trong tháng, đã bắt đầu, mà mình hưởng lương; kèm giờ vào. Không có → null.
+    /// Lương của tôi (§7): các buổi online (và buổi offline có giờ vào Admin nhập), không hủy, trong tháng, đã bắt đầu, mà mình hưởng lương; kèm giờ vào. Không có → null.
     /// </summary>
     public async Task<List<GioVaoLopCuaToi>?> CuaToi(Guid userId, DateTimeOffset tu, DateTimeOffset den)
     {
         var bayGio = Vn.Now;
         var buois = await db.BuoiHocs.AsNoTracking()
             .Where(b => b.NgayGio >= tu && b.NgayGio < den && b.NgayGio <= bayGio && b.TrangThai != BuoiStatus.Huy)
-            .Where(b => db.LopHocs.Any(l => l.Id == b.LopHocId && l.HinhThuc == HinhThuc.Online))
+            // Lớp online, hoặc buổi lớp offline mà Admin đã nhập giờ vào của mình.
+            .Where(b => db.LopHocs.Any(l => l.Id == b.LopHocId && l.HinhThuc == HinhThuc.Online)
+                || db.GvVaoLops.Any(v => v.BuoiHocId == b.Id && v.NguoiDungId == userId))
             .Where(b => b.GiaoVienThayId == userId
                 || db.LopHocs.Any(l => l.Id == b.LopHocId && l.GiaoVienId == userId)
                 || db.BuoiHocGiaoViens.Any(j => j.BuoiHocId == b.Id && j.NguoiDungId == userId))

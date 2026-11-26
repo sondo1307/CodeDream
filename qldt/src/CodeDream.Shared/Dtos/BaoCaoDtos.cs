@@ -62,4 +62,11 @@ public class TongQuanTaiChinh
     public double TongCongNo { get; set; }
     public long SoGiaoDich { get; set; }
     public long SoBuoiDay { get; set; }
+    // Thêm (qldt/docs/tru-luong-gv.md §10): lương GV tách thành chi trước trừ và thu từ trừ lương.
+    // TongChiLuong / TongChi giữ nghĩa cũ (thực chi = trước trừ − trừ), nên LoiNhuan không đổi:
+    // LoiNhuan = ThucThu − TongChi = ThucThu + ThuTruLuong − ChiLuongTruocTru.
+    /// <summary>Lương GV trước khi trừ (Σ LuongTruocTru).</summary>
+    public double ChiLuongTruocTru { get; set; }
+    /// <summary>Thu từ trừ lương GV: Σ khoản trừ tính vào lương tháng (tinh_vao_luong).</summary>
+    public double ThuTruLuong { get; set; }
 }

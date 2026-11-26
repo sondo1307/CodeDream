@@ -1,11 +1,18 @@
+@* Bảng lương tháng (Admin). Dùng ở Chi & Thu → Lương giáo viên → "Chi lương" (tháng do tab cha điều khiển, qua Thang). *@
 <div>
+    @if (!AnTieuDe)
+    {
     <h2 class="h3 mb-1">Lương nhân viên</h2>
+    }
     <p class="text-secondary mb-3">
         @(TinhNang.Sale ? "Lương tháng của giáo viên (theo buổi dạy) và sale (theo lead chốt)." : "Lương tháng của giáo viên (theo buổi dạy).") Đơn giá đặt theo bậc ở mục <a href="bac-giao-vien">Bậc &amp; lương</a>.
     </p>
 
     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        @if (Thang is null)
+        {
         <Input Type="month" Value="@_thang" ValueChanged="DoiThang" />
+        }
         <Select Value="@_vaiTro" ValueChanged="DoiVaiTro">
             <option value="">Tất cả nhân viên</option>
             <option value="giao_vien">Giáo viên</option>
@@ -16,15 +23,19 @@
         </Select>
     </div>
 
+    @* Trong tab Lương giáo viên, tab cha đã có thẻ tổng của giáo viên: chỉ hiện thẻ ở đây khi xem cả sale. *@
+    @if (!AnTieuDe || _vaiTro != "giao_vien")
+    {
     <div class="row row-cards mb-3">
-        @TheSoLieu("Tổng lương chi trả", Tien(_ds.Sum(n => n.Luong)), "text-primary")
-        @TheSoLieu("Lương giáo viên", Tien(_ds.Where(n => n.VaiTro == "giao_vien").Sum(n => n.Luong)), "")
-        @TheSoLieu("Tổng trừ lương", "-" + Tien(_ds.Sum(n => n.TongTru)), "text-red", "Phạt / trừ lương đã tính vào lương thực nhận")
+        @TheSoLieu("Lương trước trừ", Tien(_ds.Sum(n => n.LuongTruocTru)), "", "Khối lượng × đơn giá")
+        @TheSoLieu("Trừ lương", "-" + Tien(_ds.Sum(n => n.TongTru)), "text-red", "Thu từ trừ lương")
+        @TheSoLieu("Thực chi", Tien(_ds.Sum(n => n.Luong)), "text-primary", "Trước trừ − trừ lương")
         @if (TinhNang.Sale)
         {
         @TheSoLieu("Lương sale", Tien(_ds.Where(n => n.VaiTro == "sale").Sum(n => n.Luong)), "")
         }
     </div>
+    }
 
     @if (_loading)
     {
@@ -45,6 +56,7 @@
                         <Th>Vai trò</Th>
                         <Th Class="text-end">Khối lượng</Th>
                         <Th Class="text-end">Đơn giá</Th>
+                        <Th Class="text-end">Trước trừ</Th>
                         <Th Class="text-end">Trừ</Th>
                         <Th Class="text-end">Lương</Th>
                         <Th></Th>
@@ -64,6 +76,7 @@
                             </Td>
                             <Td Class="text-end">@Format.So((decimal)n.SoLuong) @n.DonVi</Td>
                             <Td Class="text-end text-secondary">@Tien(n.DonGia)</Td>
+                            <Td Class="text-end text-nowrap">@Tien(n.LuongTruocTru)</Td>
                             <Td Class="text-end text-red text-nowrap">@(n.TongTru > 0 ? "-" + Tien(n.TongTru) : "")</Td>
                             <Td Class="@($"text-end fw-semibold {(n.Luong < 0 ? "text-red" : "text-primary")}")">@Tien(n.Luong)</Td>
                             <Td Class="text-end">
@@ -78,11 +91,11 @@
                         @if (moRong)
                         {
                             <tr>
-                                <td colspan="7">
+                                <td colspan="8">
                                     @if (khoanTru.Count > 0)
                                     {
                                         <div class="fw-semibold mb-1">Phạt / trừ lương</div>
-                                        <div class="mb-3"><BangKhoanTru Ds="khoanTru" QuanTri="true" HienNguon="true" DaDoi="Tai" /></div>
+                                        <div class="mb-3"><BangKhoanTru Ds="khoanTru" QuanTri="true" HienNguon="true" DaDoi="SauDoi" /></div>
                                     }
                                     @if (chiTiet.Count > 0)
                                     {
@@ -118,8 +131,18 @@
 </div>
 
 @code {
+    /// <summary>yyyy-MM do tab cha chọn; null = tự có ô chọn tháng.</summary>
+    [Parameter] public string? Thang { get; set; }
+    /// <summary>Vai trò lọc mặc định ("" = tất cả, "giao_vien").</summary>
+    [Parameter] public string VaiTroMacDinh { get; set; } = "";
+    [Parameter] public bool AnTieuDe { get; set; }
+    /// <summary>Sau khi miễn / bỏ miễn khoản trừ (để tab cha tải lại số tổng).</summary>
+    [Parameter] public EventCallback DaDoi { get; set; }
+
     private string _thang = Format.ThangNay();
     private string _vaiTro = "";
+    private string? _thangDaTai;
+    private bool _daKhoiTao;
     private List<LuongNhanVien> _ds = [];
     private bool _loading = true;
     private string? _moRong;
@@ -140,7 +163,22 @@
 
     private static string Tien(double v) => Format.Tien((decimal)v);
 
-    protected override Task OnInitializedAsync() => Tai();
+    protected override Task OnParametersSetAsync()
+    {
+        if (!_daKhoiTao)
+        {
+            _daKhoiTao = true;
+            _vaiTro = VaiTroMacDinh;
+        }
+        if (Thang is { } t) _thang = t;
+        return _thangDaTai == _thang ? Task.CompletedTask : Tai();
+    }
+
+    private async Task SauDoi()
+    {
+        await Tai();
+        await DaDoi.InvokeAsync();
+    }
 
     private Task DoiThang(string v)
     {
@@ -156,6 +194,7 @@
 
     private async Task Tai()
     {
+        _thangDaTai = _thang;
         _loading = true;
         try
         {

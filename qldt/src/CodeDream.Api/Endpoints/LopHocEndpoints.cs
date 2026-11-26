@@ -190,6 +190,22 @@ public static class LopHocEndpoints
             Api.Ok(await svc.DanhSachTheoBuoi(c.NguoiDung(), c.RouteId())))
             .Can(Modules.DiemDanh, Actions.View);
 
+        // Điểm danh giáo viên (giờ vào lớp) của buổi (qldt/docs/tru-luong-gv.md §8b): xem như xem điểm danh (Admin, Quản lý của lớp,
+        // người dạy buổi chỉ thấy dòng của mình); nhập / sửa / xoá tay chỉ Admin.
+        bh.MapGet("/{id}/gv-vao-lop", async (HttpContext c, GvVaoLopService svc) =>
+            Api.Ok(await svc.CuaBuoi(c.NguoiDung(), c.RouteId())))
+            .Can(Modules.DiemDanh, Actions.View);
+
+        bh.MapPut("/{id}/gv-vao-lop/{nguoiId:guid}", async (HttpContext c, Guid nguoiId, GvVaoLopService svc) =>
+            Api.Ok(await svc.GhiThuCong(c.NguoiDung(), c.RouteId(), nguoiId, await c.Body<GhiGvVaoLopInput>())))
+            .RequireRole(Roles.Admin);
+
+        bh.MapDelete("/{id}/gv-vao-lop/{nguoiId:guid}", async (HttpContext c, Guid nguoiId, GvVaoLopService svc) =>
+        {
+            await svc.XoaGioVao(c.RouteId(), nguoiId);
+            return Api.OkMsg("Đã xoá giờ vào lớp");
+        }).RequireRole(Roles.Admin);
+
         // Đánh giá học sinh sau buổi học; quyền theo buổi kiểm tra trong DanhGiaBuoiService.
         bh.MapGet("/{id}/danh-gia", async (HttpContext c, DanhGiaBuoiService svc) =>
             Api.Ok(await svc.Lay(c.NguoiDung(), c.RouteId())))

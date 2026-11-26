@@ -100,6 +100,8 @@ public static class TenThaoTac
         ["POST /api/v1/tich-hop/hoc-code/thong-bao"] = "Web học code gửi thông báo",
         ["POST /api/v1/tich-hop/hoc-code/buoi/{id}/diem-danh-online"] = "Lớp học online ghi điểm danh",
         ["POST /api/v1/tich-hop/hoc-code/buoi/{id}/gv-vao-lop"] = "Lớp học online ghi giờ vào lớp của giáo viên",
+        ["PUT /api/v1/buoi-hoc/{id}/gv-vao-lop/{nguoiId:guid}"] = "Nhập giờ vào lớp của giáo viên (Admin)",
+        ["DELETE /api/v1/buoi-hoc/{id}/gv-vao-lop/{nguoiId:guid}"] = "Xoá giờ vào lớp của giáo viên",
         ["PUT /api/v1/tru-luong/loi/{ma}"] = "Sửa cấu hình trừ lương",
         ["POST /api/v1/tru-luong/tinh-lai"] = "Tính lại khoản trừ lương",
         ["POST /api/v1/tru-luong/khoan"] = "Thêm khoản trừ lương",
