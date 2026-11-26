@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CodeDream.Api.Services;
 
-public class ThongBaoService(AppDb db, ILogger<ThongBaoService>? log = null, ZaloService? zalo = null)
+public class ThongBaoService(AppDb db, ILogger<ThongBaoService>? log = null, NhacTuDongService? zalo = null)
 {
     /// <summary>Tạo thông báo cho một người dùng và đẩy push FCM (giai đoạn đầu: stub log).</summary>
     public async Task<ThongBao> Gui(Guid nguoiNhanId, string loai, string tieuDe, string noiDung, object? duLieu)
@@ -38,7 +38,8 @@ public class ThongBaoService(AppDb db, ILogger<ThongBaoService>? log = null, Zal
     }
 
     /// <summary>Gửi tới mọi tài khoản phụ huynh của học viên (FR-DD-03, FR-TC-04); trả về số thông báo đã gửi.</summary>
-    public async Task<int> GuiChoPhuHuynhCuaHocVien(Guid hocVienId, string loai, string tieuDe, string noiDung, object? duLieu)
+    /// <param name="buoiHocId">Buổi liên quan (báo vắng), để mẫu tin Zalo có {lop}, {gio}, {ngay}…</param>
+    public async Task<int> GuiChoPhuHuynhCuaHocVien(Guid hocVienId, string loai, string tieuDe, string noiDung, object? duLieu, Guid? buoiHocId = null)
     {
         var userIds = await db.Database.SqlQuery<Guid>($"""
             SELECT ph.user_id AS "Value"
@@ -62,8 +63,8 @@ public class ThongBaoService(AppDb db, ILogger<ThongBaoService>? log = null, Zal
             catch (DbUpdateException) { }
         }
 
-        // Gửi kèm qua Zalo OA cho phụ huynh đã liên kết (kể cả phụ huynh chưa có tài khoản app).
-        if (zalo is not null) await zalo.GuiChoPhuHuynhCuaHocVien(hocVienId, loai, tieuDe, noiDung);
+        // Gửi kèm qua Zalo OA theo cấu hình "Tự động gửi" (báo vắng, báo cáo tiến độ), kể cả phụ huynh chưa có tài khoản app.
+        if (zalo is not null) await zalo.GuiTheoSuKien(loai, hocVienId, tieuDe, noiDung, buoiHocId);
         return dem;
     }
 

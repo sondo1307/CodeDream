@@ -105,6 +105,73 @@ public static class TienIchEndpoints
             return Api.Page(ds, tong, p);
         });
 
+        // Bảng liên kết gộp theo học sinh: em, bố, mẹ.
+        ad.MapGet("/lien-ket", async (HttpContext c, ZaloService svc) =>
+        {
+            var p = PhanTrang.From(c);
+            var (ds, tong) = await svc.DanhSachLienKet(c.Q("tim").Trim(), c.Q("lien_ket"), p);
+            return Api.Page(ds, tong, p);
+        });
+
+        ad.MapPost("/hoc-sinh/{id}/gui-thu", async (HttpContext c, ZaloService svc) =>
+        {
+            await svc.GuiThuHocSinh(c.RouteId(), (await c.Body<ZaloGuiThuInput>()).NoiDung);
+            return Api.OkMsg("Đã gửi tin Zalo");
+        });
+
+        // Liên kết Zalo của giáo viên / trợ giảng (nhắc lịch dạy, nhắc đánh giá cuối buổi).
+        ad.MapGet("/giao-vien", async (HttpContext c, ZaloService svc) =>
+        {
+            var p = PhanTrang.From(c);
+            var (ds, tong) = await svc.DanhSachGiaoVien(c.Q("tim").Trim(), c.Q("lien_ket"), p);
+            return Api.Page(ds, tong, p);
+        });
+
+        ad.MapPost("/giao-vien/{id}/ma-lien-ket", async (HttpContext c, ZaloService svc) => Api.Ok(await svc.TaoMaLienKetGiaoVien(c.RouteId())));
+
+        ad.MapDelete("/giao-vien/{id}/lien-ket", async (HttpContext c, ZaloService svc) =>
+        {
+            await svc.HuyLienKetGiaoVien(c.RouteId());
+            return Api.OkMsg("Đã hủy liên kết Zalo của giáo viên");
+        });
+
+        ad.MapPost("/giao-vien/{id}/gui-thu", async (HttpContext c, ZaloService svc) =>
+        {
+            await svc.GuiThuGiaoVien(c.RouteId(), (await c.Body<ZaloGuiThuInput>()).NoiDung);
+            return Api.OkMsg("Đã gửi tin Zalo");
+        });
+
+        // Liên kết Zalo của chính học sinh (nhắc lịch học, BTVN thẳng cho em).
+        ad.MapGet("/hoc-sinh", async (HttpContext c, ZaloService svc) =>
+        {
+            var p = PhanTrang.From(c);
+            var (ds, tong) = await svc.DanhSachHocSinh(c.Q("tim").Trim(), c.Q("lien_ket"), p);
+            return Api.Page(ds, tong, p);
+        });
+
+        ad.MapPost("/hoc-sinh/{id}/ma-lien-ket", async (HttpContext c, ZaloService svc) => Api.Ok(await svc.TaoMaLienKetHocSinh(c.RouteId())));
+
+        ad.MapDelete("/hoc-sinh/{id}/lien-ket", async (HttpContext c, ZaloService svc) =>
+        {
+            await svc.HuyLienKetHocSinh(c.RouteId());
+            return Api.OkMsg("Đã hủy liên kết Zalo của học sinh");
+        });
+
+        // Nhắc tự động trước buổi học / BTVN (qldt/docs/nhac-tu-dong.md).
+        ad.MapGet("/nhac-tu-dong", async (NhacTuDongService svc) => Api.Ok(await svc.DocCauHinh()));
+
+        ad.MapPut("/nhac-tu-dong", async (HttpContext c, NhacTuDongService svc) =>
+            Api.OkMsg("Đã lưu cấu hình tự động gửi", await svc.LuuCauHinh(await c.Body<CauHinhNhacTuDong>())));
+
+        ad.MapGet("/nhac-tu-dong/xem-truoc", async (NhacTuDongService svc) => Api.Ok(await svc.XemTruoc(Vn.Now)));
+
+        ad.MapGet("/nhac-tu-dong/lich-su", async (HttpContext c, NhacTuDongService svc) =>
+        {
+            var p = PhanTrang.From(c);
+            var (ds, tong) = await svc.LichSu(c.Q("loai"), p);
+            return Api.Page(ds, tong, p);
+        });
+
         z.MapGet("/callback", async (HttpContext c, ZaloService svc) =>
         {
             var ve = await svc.XuLyCallback(c.Q("code"), c.Q("state"));

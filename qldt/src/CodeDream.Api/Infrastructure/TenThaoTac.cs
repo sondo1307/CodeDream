@@ -116,6 +116,13 @@ public static class TenThaoTac
         ["DELETE /api/v1/zalo/phu-huynh/{id}/lien-ket"] = "Huỷ liên kết Zalo",
         ["POST /api/v1/zalo/phu-huynh/{id}/gui-thu"] = "Gửi thử Zalo",
         ["POST /api/v1/zalo/webhook"] = "Zalo OA gửi sự kiện",
+        ["POST /api/v1/zalo/hoc-sinh/{id}/ma-lien-ket"] = "Tạo mã liên kết Zalo học sinh",
+        ["DELETE /api/v1/zalo/hoc-sinh/{id}/lien-ket"] = "Huỷ liên kết Zalo học sinh",
+        ["POST /api/v1/zalo/hoc-sinh/{id}/gui-thu"] = "Gửi thử Zalo học sinh",
+        ["PUT /api/v1/zalo/nhac-tu-dong"] = "Cấu hình tự động gửi Zalo",
+        ["POST /api/v1/zalo/giao-vien/{id}/ma-lien-ket"] = "Tạo mã liên kết Zalo giáo viên",
+        ["DELETE /api/v1/zalo/giao-vien/{id}/lien-ket"] = "Huỷ liên kết Zalo giáo viên",
+        ["POST /api/v1/zalo/giao-vien/{id}/gui-thu"] = "Gửi thử Zalo giáo viên",
         ["POST /api/v1/nhap/{loai}"] = "Import dữ liệu",
     };
 

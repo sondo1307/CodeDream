@@ -25,6 +25,7 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
 }));
 builder.Services.AddAnLuongJson();
 builder.Services.AddAppServices();
+builder.Services.AddHostedService<NhacTuDongNen>();
 
 var app = builder.Build();
 

@@ -83,6 +83,18 @@ public static class LoaiThongBao
     public const string TienDo = "tien_do";
     public const string Chung = "chung";
 
+    /// <summary>Nhắc tự động trước buổi học (Zalo OA, qldt/docs/nhac-tu-dong.md).</summary>
+    public const string NhacBuoi = "nhac_buoi";
+
+    /// <summary>Nhắc / báo tiến độ bài tập về nhà trên web học code (Zalo OA).</summary>
+    public const string NhacBtvn = "nhac_btvn";
+
+    /// <summary>Nhắc giáo viên lịch dạy trước buổi (Zalo OA).</summary>
+    public const string GvNhacLich = "gv_nhac_lich";
+
+    /// <summary>Nhắc giáo viên gửi đánh giá học sinh sau buổi khi chưa gửi (Zalo OA).</summary>
+    public const string GvNhacDanhGia = "gv_nhac_danh_gia";
+
     public const string ChuaDoc = "chua_doc";
     public const string DaDoc = "da_doc";
 }

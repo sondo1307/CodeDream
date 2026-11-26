@@ -1,0 +1,264 @@
+@* Liên kết Zalo gộp theo học sinh: mỗi em một khối 3 dòng — học sinh, bố, mẹ (thêm dòng nếu có người giám hộ khác). *@
+@inject IJSRuntime JS
+
+<div>
+    <div class="card-body border-bottom py-3">
+        <div class="row g-2">
+            <div class="col-12 col-md-6">
+                <input class="form-control" placeholder="Tìm học sinh, phụ huynh, SĐT hoặc tài khoản học code" @bind="_tim" @bind:event="oninput" @onkeydown="PhimTim" />
+            </div>
+            <div class="col-6 col-md-3">
+                <select class="form-select" value="@_locLk" @onchange="@(e => DoiLocLk(e.Value?.ToString() ?? string.Empty))" aria-label="Lọc liên kết">
+                    <option value="">Tất cả</option>
+                    <option value="thieu">Còn người chưa liên kết</option>
+                    <option value="co">Có người đã liên kết</option>
+                    <option value="chua">Chưa ai liên kết</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-3">
+                <Button Variant="secondary" Class="w-100" OnClick="() => Tai(1)"><Icon Name="search" /> Tìm</Button>
+            </div>
+        </div>
+        @if (_loi != "") { <div class="mt-2"><ErrorText Text="@_loi" /></div> }
+    </div>
+    @if (_ds.Count == 0)
+    {
+        <div class="card-body"><EmptyState>@(_dangTai ? "Đang tải…" : "Không có học sinh nào.")</EmptyState></div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table" style="min-width:900px">
+                <thead>
+                    <tr>
+                        <th style="width:20%">Học sinh</th><th style="width:9%">Vai trò</th><th style="width:20%">Họ tên</th>
+                        <th style="width:13%">SĐT</th><th style="width:20%">Zalo</th><th class="text-end"></th>
+                    </tr>
+                </thead>
+                @foreach (var hs in _ds)
+                {
+                    var dong = Dong(hs);
+                    <tbody @key="hs.HocVienId" class="border-bottom border-2">
+                        @for (var i = 0; i < dong.Count; i++)
+                        {
+                            var (vaiTro, n) = dong[i];
+                            <tr>
+                                @if (i == 0)
+                                {
+                                    <td rowspan="@dong.Count" class="align-top border-end">
+                                        <div class="fw-medium">@hs.HoTen</div>
+                                        @if (hs.Lop.Count > 0) { <div class="small text-secondary">@string.Join(", ", hs.Lop)</div> }
+                                        @if (!string.IsNullOrEmpty(hs.TaiKhoanHocCode)) { <div class="small text-secondary font-monospace">@hs.TaiKhoanHocCode</div> }
+                                    </td>
+                                }
+                                <td class="text-secondary">@vaiTro</td>
+                                @if (n is null)
+                                {
+                                    <td colspan="4" class="text-secondary fst-italic small">Chưa có hồ sơ @vaiTro.ToLower() — thêm ở trang Học viên</td>
+                                }
+                                else
+                                {
+                                    <td>@n.HoTen</td>
+                                    <td>@Format.Gach(n.SoDienThoai)</td>
+                                    <td>
+                                        @if (n.DaLienKet)
+                                        {
+                                            <span class="badge bg-green-lt">Đã liên kết</span>
+                                            <span class="text-secondary small ms-1">@Format.NgayGio(n.LienKetLuc)</span>
+                                        }
+                                        else if (n.MaLienKet is not null)
+                                        {
+                                            <span class="badge bg-yellow-lt font-monospace">@n.MaLienKet</span>
+                                            <div class="text-secondary small">Chờ nhắn mã · hết hạn @Format.Ngay(n.MaHetHan)</div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-secondary">Chưa liên kết</span>
+                                        }
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="btn-list justify-content-end flex-nowrap">
+                                            @if (n.DaLienKet)
+                                            {
+                                                <button type="button" class="btn btn-sm btn-ghost-secondary" disabled="@(!DaKetNoi)" @onclick="() => MoGuiThu(n)">Gửi tin</button>
+                                                <button type="button" class="btn btn-sm btn-ghost-danger" @onclick="() => HuyLienKet(n)">Hủy liên kết</button>
+                                            }
+                                            else
+                                            {
+                                                <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => TaoMa(n)">@(n.MaLienKet is null ? "Tạo mã" : "Mã mới")</button>
+                                            }
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                }
+            </table>
+        </div>
+        <div class="card-body pt-0"><Pagination Trang="_trang" KichThuoc="_kichThuoc" Tong="_tong" OnChange="Tai" KichThuocChanged="DoiSoDong" /></div>
+    }
+</div>
+
+<Modal Open="_ma is not null" OnClose="() => _ma = null" Title="Mã liên kết Zalo">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => _ma = null">Đóng</Button>
+        <Button OnClick="() => Chep(_ma!.HuongDan)">Chép lời nhắn</Button>
+    </Footer>
+    <ChildContent>
+        @if (_ma is not null)
+        {
+            <div class="text-center mb-3">
+                <div class="display-6 font-monospace fw-bold">@_ma.Ma</div>
+                <div class="text-secondary">Hiệu lực đến @Format.NgayGio(_ma.HetHan)</div>
+            </div>
+            <div class="p-3 rounded bg-body-secondary">@_ma.HuongDan</div>
+        }
+    </ChildContent>
+</Modal>
+
+<Modal Open="_guiCho is not null" OnClose="() => _guiCho = null" Title="@($"Gửi tin Zalo tới {_guiCho?.HoTen}")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => _guiCho = null">Hủy</Button>
+        <Button OnClick="GuiThu" Disabled="@(_dangGui || string.IsNullOrWhiteSpace(_noiDung))">@(_dangGui ? "Đang gửi..." : "Gửi")</Button>
+    </Footer>
+    <ChildContent>
+        <Textarea Label="Nội dung" Rows="5" @bind-Value="_noiDung" />
+        <div class="form-hint">Tin tư vấn chỉ tới được khi người nhận đã tương tác với OA gần đây; quá hạn Zalo sẽ từ chối.</div>
+        @if (!string.IsNullOrEmpty(_loiGui)) { <div class="mt-2"><ErrorText Text="@_loiGui" /></div> }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter] public bool DaKetNoi { get; set; }
+
+    /// <summary>Liên kết thay đổi (tạo / hủy) hoặc vừa gửi tin: trang cha tải lại số liệu và lịch sử tin.</summary>
+    [Parameter] public EventCallback DaDoi { get; set; }
+
+    private List<ZaloLienKetHocSinh> _ds = [];
+    private long _tong;
+    private int _trang = 1, _kichThuoc = SoDongTrang.MacDinh;
+    private string _tim = "", _locLk = "", _loi = "";
+    private bool _dangTai = true;
+    private ZaloMaLienKet? _ma;
+    private ZaloNguoiNhan? _guiCho;
+    private string _noiDung = "", _loiGui = "";
+    private bool _dangGui;
+
+    /// <summary>Các dòng của một học sinh: Học sinh, Bố, Mẹ (luôn có, trống = chưa có hồ sơ), rồi người khác.</summary>
+    private static List<(string VaiTro, ZaloNguoiNhan? N)> Dong(ZaloLienKetHocSinh hs)
+    {
+        var ds = new List<(string, ZaloNguoiNhan?)> { ("Học sinh", hs.HocSinh), ("Bố", hs.Bo), ("Mẹ", hs.Me) };
+        ds.AddRange(hs.Khac.Select(k => (string.IsNullOrEmpty(k.QuanHe) ? "Phụ huynh" : char.ToUpper(k.QuanHe[0]) + k.QuanHe[1..], (ZaloNguoiNhan?)k)));
+        return ds;
+    }
+
+    private static string Goc(ZaloNguoiNhan n) => n.Loai == "hoc_sinh" ? $"/zalo/hoc-sinh/{n.Id}" : $"/zalo/phu-huynh/{n.Id}";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _kichThuoc = await SoDongTrang.Doc(JS);
+        await Tai(1);
+    }
+
+    private async Task Tai(int p)
+    {
+        _trang = p;
+        _dangTai = true;
+        try
+        {
+            var r = await Api.Get<List<ZaloLienKetHocSinh>>("/zalo/lien-ket" + ApiClient.Qs(("tim", _tim.Trim()), ("lien_ket", _locLk), ("trang", p), ("kich_thuoc", _kichThuoc)));
+            _ds = r.Data ?? [];
+            _tong = r.PhanTrang?.Tong ?? _ds.Count;
+            _loi = "";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = LoiApi(e, "Không tải được danh sách liên kết.");
+        }
+        finally
+        {
+            _dangTai = false;
+        }
+    }
+
+    /// <summary>404 ở đây gần như luôn là API QLĐT đang chạy bản cũ (chưa khởi động lại sau khi cập nhật).</summary>
+    public static string LoiApi(Exception e, string macDinh) =>
+        e is ApiError a ? (a.Status == 404 ? "API QLĐT chưa có tính năng này — khởi động lại API để cập nhật." : a.Message) : macDinh;
+
+    private Task DoiSoDong(int n)
+    {
+        _kichThuoc = n;
+        return Tai(1);
+    }
+
+    private Task PhimTim(KeyboardEventArgs e) => e.Key == "Enter" ? Tai(1) : Task.CompletedTask;
+
+    private Task DoiLocLk(string v)
+    {
+        _locLk = v;
+        return Tai(1);
+    }
+
+    private async Task TaoMa(ZaloNguoiNhan n)
+    {
+        _loi = "";
+        try
+        {
+            _ma = (await Api.Post<ZaloMaLienKet>(Goc(n) + "/ma-lien-ket")).Data;
+            await Tai(_trang);
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = LoiApi(e, "Không tạo được mã.");
+        }
+    }
+
+    private async Task HuyLienKet(ZaloNguoiNhan n)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Hủy liên kết Zalo của {n.HoTen}?")) return;
+        try
+        {
+            await Api.Del(Goc(n) + "/lien-ket");
+            await Tai(_trang);
+            await DaDoi.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = LoiApi(e, "Không hủy được liên kết.");
+        }
+    }
+
+    private void MoGuiThu(ZaloNguoiNhan n)
+    {
+        _guiCho = n;
+        _noiDung = "";
+        _loiGui = "";
+    }
+
+    private async Task GuiThu()
+    {
+        _loiGui = "";
+        _dangGui = true;
+        try
+        {
+            await Api.Post(Goc(_guiCho!) + "/gui-thu", new ZaloGuiThuInput { NoiDung = _noiDung });
+            _guiCho = null;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiGui = LoiApi(e, "Không gửi được.");
+        }
+        finally
+        {
+            _dangGui = false;
+            await DaDoi.InvokeAsync();
+        }
+    }
+
+    private async Task Chep(string s)
+    {
+        try { await JS.InvokeVoidAsync("navigator.clipboard.writeText", s); }
+        catch (JSException) { }
+    }
+}

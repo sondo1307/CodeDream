@@ -60,6 +60,7 @@ public class DanhGiaBuoiService(AppDb db)
             BuoiHocId = buoi.Id, LopHocId = lop.Id, TenLop = lop.Ten, MaLop = lop.MaLop,
             GiaoVien = await TenGiaoVien(buoi, lop), NgayGio = buoi.NgayGio,
             HanGui = HanGui(buoi), LanDauLuu = danhGia.Count == 0 ? null : danhGia.Min(d => d.CreatedAt),
+            BtvnHocCode = buoi.BtvnHocCode ?? [],
             Items = hvs.Select(h =>
             {
                 var d = theoHv.GetValueOrDefault(h.Id);
@@ -144,6 +145,12 @@ public class DanhGiaBuoiService(AppDb db)
             d.NoiDungBuoiToi = moi.NoiDungBuoiToi;
             d.GhiChuCskh = moi.GhiChuCskh;
             d.NguoiGhiId = user.Id;
+        }
+        if (input.BtvnHocCode is not null)
+        {
+            var ma = LuatNhac.ChuanHoaMaBai(input.BtvnHocCode);
+            var tracked = await db.BuoiHocs.FirstAsync(b => b.Id == buoiId);
+            tracked.BtvnHocCode = ma.Count == 0 ? null : ma;
         }
         await db.Luu(_ => ApiException.ServerError("Không lưu được đánh giá buổi học"));
         db.ChangeTracker.Clear();

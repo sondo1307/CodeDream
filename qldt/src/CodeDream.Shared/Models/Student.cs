@@ -60,6 +60,19 @@ public class HocVien : Base
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NguoiDung? User { get; set; }
 
+    /// <summary>Id người theo dõi Zalo OA của chính học sinh, sau khi em nhắn mã liên kết (như phụ huynh).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ZaloUserId { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DateTimeOffset? ZaloLienKetLuc { get; set; }
+
+    [JsonIgnore]
+    public string? ZaloMaLienKet { get; set; }
+
+    [JsonIgnore]
+    public DateTimeOffset? ZaloMaHetHan { get; set; }
+
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<PhuHuynh>? PhuHuynhs { get; set; }
 

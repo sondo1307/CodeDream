@@ -106,6 +106,13 @@ Hợp đồng đầy đủ: `hoc-online/docs/thiet-ke.md` mục 13. Cùng khoá 
 - `/nguoi-day/{id}/lop` thêm lớp có buổi người đó dạy thay / là người dạy (hôm qua → ngày mai), cờ `day_thay`.
 - Hộp điểm danh hiện dấu `🖥 …` cho dòng do lớp online ghi; bấm "Lưu" mà không đổi trạng thái thì giữ nguyên ghi chú và giờ vào.
 
+## Tự động gửi Zalo OA
+
+Admin cấu hình ở trang **Zalo OA → tab "Tự động gửi"**: nhắc lịch học, nhắc BTVN trên web học code (chưa làm / đã làm x/y, kèm link
+bài), báo vắng học, báo cáo tiến độ (phụ huynh / học sinh) và nhắc lịch dạy, nhắc đánh giá cuối buổi (giáo viên). Mỗi hành động bật/tắt,
+giờ gửi, người nhận, mẫu tin riêng. Tab "Liên kết": tạo mã Zalo cho học sinh, bố mẹ, giáo viên. Job nền quét mỗi phút, không gửi trùng.
+Chi tiết, biến môi trường (`HOC_CODE_PUBLIC_URL`, `NHAC_TU_DONG_TAT`) và giới hạn: `docs/nhac-tu-dong.md`.
+
 ## API
 
 Prefix `/api/v1`, yêu cầu `Authorization: Bearer <token>` trừ `/health` và `/auth/login`; khai báo route & quyền ở `src/CodeDream.Api/Endpoints`. Response chuẩn: `{ success, message, data, phan_trang }`.

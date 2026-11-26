@@ -35,6 +35,18 @@ public class AppConfig
     /// <summary>Link cố định của lớp trên web học online; null khi chưa cấu hình HOC_ONLINE_URL.</summary>
     public string? LinkHocOnline(Guid lopId) => HocOnlineUrl == "" ? null : $"{HocOnlineUrl}/lop/{lopId}";
 
+    /// <summary>Địa chỉ web học code để máy chủ QLĐT gọi (HOC_CODE_URL, mặc định http://localhost:3100), không có / cuối.</summary>
+    public string HocCodeUrl { get; init; } = "http://localhost:3100";
+
+    /// <summary>
+    /// Địa chỉ web học code mà phụ huynh / học sinh mở được (HOC_CODE_PUBLIC_URL), dùng trong link gửi qua Zalo;
+    /// trống = HOC_CODE_URL.
+    /// </summary>
+    public string HocCodePublicUrl { get; init; } = "http://localhost:3100";
+
+    /// <summary>Đặt NHAC_TU_DONG_TAT=1 để máy này không chạy nhắc tự động (vd máy dev dùng chung CSDL thật).</summary>
+    public bool TatNhacTuDong { get; init; }
+
     public bool IsProduction => AppEnv == "production";
 
     /// <summary>Đọc file .env (nếu có) rồi trả về cấu hình. Production dùng biến môi trường thật.</summary>
@@ -57,6 +69,9 @@ public class AppConfig
             PublicApiUrl = Env("PUBLIC_API_URL", "").TrimEnd('/'),
             LuuTruDir = Path.GetFullPath(Env("LUU_TRU_DIR", Path.Combine("du-lieu", "luu-tru"))),
             HocOnlineUrl = Env("HOC_ONLINE_URL", "").Trim().TrimEnd('/'),
+            HocCodeUrl = Env("HOC_CODE_URL", "http://localhost:3100").Trim().TrimEnd('/'),
+            HocCodePublicUrl = Env("HOC_CODE_PUBLIC_URL", Env("HOC_CODE_URL", "http://localhost:3100")).Trim().TrimEnd('/'),
+            TatNhacTuDong = Env("NHAC_TU_DONG_TAT", "") is "1" or "true",
             LuuTruToiDaByte = (long.TryParse(Environment.GetEnvironmentVariable("LUU_TRU_TOI_DA_MB"), out var mb) && mb > 0 ? mb : 1024) * 1024 * 1024,
         };
         // File .env chép thẳng từ .env.example còn ô mẫu dạng <...>: chuỗi đó công khai trên git, không dùng làm khoá.

@@ -1,0 +1,227 @@
+@* Liên kết Zalo của giáo viên / trợ giảng đang làm (nhắc lịch dạy, nhắc đánh giá cuối buổi). *@
+@inject IJSRuntime JS
+
+<div>
+    <div class="card-body border-bottom py-3">
+        <div class="row g-2">
+            <div class="col-12 col-md-6">
+                <input class="form-control" placeholder="Tìm giáo viên, trợ giảng hoặc SĐT" @bind="_tim" @bind:event="oninput" @onkeydown="PhimTim" />
+            </div>
+            <div class="col-6 col-md-3">
+                <select class="form-select" value="@_locLk" @onchange="@(e => DoiLocLk(e.Value?.ToString() ?? string.Empty))" aria-label="Lọc liên kết giáo viên">
+                    <option value="">Tất cả</option>
+                    <option value="co">Đã liên kết</option>
+                    <option value="chua">Chưa liên kết</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-3">
+                <Button Variant="secondary" Class="w-100" OnClick="() => Tai(1)"><Icon Name="search" /> Tìm</Button>
+            </div>
+        </div>
+        @if (_loi != "") { <div class="mt-2"><ErrorText Text="@_loi" /></div> }
+    </div>
+    @if (_ds.Count == 0)
+    {
+        <div class="card-body"><EmptyState>@(_dangTai ? "Đang tải…" : "Không có giáo viên / trợ giảng nào.")</EmptyState></div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table" style="min-width:860px">
+                <thead>
+                    <tr><th style="width:24%">Họ tên</th><th style="width:11%">Vai trò</th><th style="width:22%">Lớp đang dạy</th><th style="width:12%">SĐT</th><th style="width:18%">Zalo</th><th class="text-end"></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var g in _ds)
+                    {
+                        <tr @key="g.Id">
+                            <td class="fw-medium">@(string.IsNullOrEmpty(g.QuanHe) ? "" : g.QuanHe + " ")@g.HoTen</td>
+                            <td class="text-secondary">@g.VaiTro</td>
+                            <td class="small">@(g.Lop.Count == 0 ? "—" : string.Join(", ", g.Lop))</td>
+                            <td>@Format.Gach(g.SoDienThoai)</td>
+                            <td>
+                                @if (g.DaLienKet)
+                                {
+                                    <span class="badge bg-green-lt">Đã liên kết</span>
+                                    <div class="text-secondary small">@Format.NgayGio(g.LienKetLuc)</div>
+                                }
+                                else if (g.MaLienKet is not null)
+                                {
+                                    <span class="badge bg-yellow-lt font-monospace">@g.MaLienKet</span>
+                                    <div class="text-secondary small">Chờ nhắn mã · hết hạn @Format.Ngay(g.MaHetHan)</div>
+                                }
+                                else
+                                {
+                                    <span class="text-secondary">Chưa liên kết</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-list justify-content-end flex-nowrap">
+                                    @if (g.DaLienKet)
+                                    {
+                                        <button type="button" class="btn btn-sm btn-ghost-secondary" disabled="@(!DaKetNoi)" @onclick="() => MoGuiThu(g)">Gửi tin</button>
+                                        <button type="button" class="btn btn-sm btn-ghost-danger" @onclick="() => HuyLienKet(g)">Hủy liên kết</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => TaoMa(g)">@(g.MaLienKet is null ? "Tạo mã" : "Mã mới")</button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-body pt-0"><Pagination Trang="_trang" KichThuoc="_kichThuoc" Tong="_tong" OnChange="Tai" KichThuocChanged="DoiSoDong" /></div>
+    }
+</div>
+
+<Modal Open="_ma is not null" OnClose="() => _ma = null" Title="Mã liên kết Zalo cho giáo viên">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => _ma = null">Đóng</Button>
+        <Button OnClick="() => Chep(_ma!.HuongDan)">Chép lời nhắn</Button>
+    </Footer>
+    <ChildContent>
+        @if (_ma is not null)
+        {
+            <div class="text-center mb-3">
+                <div class="display-6 font-monospace fw-bold">@_ma.Ma</div>
+                <div class="text-secondary">Hiệu lực đến @Format.NgayGio(_ma.HetHan)</div>
+            </div>
+            <div class="p-3 rounded bg-body-secondary">@_ma.HuongDan</div>
+        }
+    </ChildContent>
+</Modal>
+
+<Modal Open="_guiCho is not null" OnClose="() => _guiCho = null" Title="@($"Gửi tin Zalo tới {_guiCho?.HoTen}")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => _guiCho = null">Hủy</Button>
+        <Button OnClick="GuiThu" Disabled="@(_dangGui || string.IsNullOrWhiteSpace(_noiDung))">@(_dangGui ? "Đang gửi..." : "Gửi")</Button>
+    </Footer>
+    <ChildContent>
+        <Textarea Label="Nội dung" Rows="5" @bind-Value="_noiDung" />
+        <div class="form-hint">Tin tư vấn chỉ tới được khi người nhận đã tương tác với OA gần đây; quá hạn Zalo sẽ từ chối.</div>
+        @if (!string.IsNullOrEmpty(_loiGui)) { <div class="mt-2"><ErrorText Text="@_loiGui" /></div> }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter] public bool DaKetNoi { get; set; }
+
+    /// <summary>Liên kết thay đổi hoặc vừa gửi tin: trang cha tải lại số liệu và lịch sử tin.</summary>
+    [Parameter] public EventCallback DaDoi { get; set; }
+
+    private List<ZaloGiaoVien> _ds = [];
+    private long _tong;
+    private int _trang = 1, _kichThuoc = SoDongTrang.MacDinh;
+    private string _tim = "", _locLk = "", _loi = "";
+    private bool _dangTai = true;
+    private ZaloMaLienKet? _ma;
+    private ZaloGiaoVien? _guiCho;
+    private string _noiDung = "", _loiGui = "";
+    private bool _dangGui;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _kichThuoc = await SoDongTrang.Doc(JS);
+        await Tai(1);
+    }
+
+    private async Task Tai(int p)
+    {
+        _trang = p;
+        _dangTai = true;
+        try
+        {
+            var r = await Api.Get<List<ZaloGiaoVien>>("/zalo/giao-vien" + ApiClient.Qs(("tim", _tim.Trim()), ("lien_ket", _locLk), ("trang", p), ("kich_thuoc", _kichThuoc)));
+            _ds = r.Data ?? [];
+            _tong = r.PhanTrang?.Tong ?? _ds.Count;
+            _loi = "";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = ZaloLienKetCard.LoiApi(e, "Không tải được danh sách giáo viên.");
+        }
+        finally
+        {
+            _dangTai = false;
+        }
+    }
+
+    private Task DoiSoDong(int n)
+    {
+        _kichThuoc = n;
+        return Tai(1);
+    }
+
+    private Task PhimTim(KeyboardEventArgs e) => e.Key == "Enter" ? Tai(1) : Task.CompletedTask;
+
+    private Task DoiLocLk(string v)
+    {
+        _locLk = v;
+        return Tai(1);
+    }
+
+    private async Task TaoMa(ZaloGiaoVien g)
+    {
+        _loi = "";
+        try
+        {
+            _ma = (await Api.Post<ZaloMaLienKet>($"/zalo/giao-vien/{g.Id}/ma-lien-ket")).Data;
+            await Tai(_trang);
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = ZaloLienKetCard.LoiApi(e, "Không tạo được mã.");
+        }
+    }
+
+    private async Task HuyLienKet(ZaloGiaoVien g)
+    {
+        if (!await JS.InvokeAsync<bool>("confirm", $"Hủy liên kết Zalo của {g.HoTen}?")) return;
+        try
+        {
+            await Api.Del($"/zalo/giao-vien/{g.Id}/lien-ket");
+            await Tai(_trang);
+            await DaDoi.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = ZaloLienKetCard.LoiApi(e, "Không hủy được liên kết.");
+        }
+    }
+
+    private void MoGuiThu(ZaloGiaoVien g)
+    {
+        _guiCho = g;
+        _noiDung = "";
+        _loiGui = "";
+    }
+
+    private async Task GuiThu()
+    {
+        _loiGui = "";
+        _dangGui = true;
+        try
+        {
+            await Api.Post($"/zalo/giao-vien/{_guiCho!.Id}/gui-thu", new ZaloGuiThuInput { NoiDung = _noiDung });
+            _guiCho = null;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiGui = ZaloLienKetCard.LoiApi(e, "Không gửi được.");
+        }
+        finally
+        {
+            _dangGui = false;
+            await DaDoi.InvokeAsync();
+        }
+    }
+
+    private async Task Chep(string s)
+    {
+        try { await JS.InvokeVoidAsync("navigator.clipboard.writeText", s); }
+        catch (JSException) { }
+    }
+}

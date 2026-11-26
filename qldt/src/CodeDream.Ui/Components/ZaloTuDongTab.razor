@@ -1,0 +1,485 @@
+@* Tab "Tự động gửi" của trang Zalo OA: mọi hành động tự gửi Zalo (HanhDongZalo.DanhSach), mỗi hành động một dòng bật/tắt + chỉnh giờ,
+   người nhận, mẫu tin. Xem qldt/docs/nhac-tu-dong.md. *@
+
+@if (_cfg is null)
+{
+    <div class="card-body">
+        @if (_loi != "") { <ErrorText Text="@_loi" /> } else { <Spinner /> }
+    </div>
+}
+else
+{
+    <div class="card-body pb-2">
+        @if (!DaKetNoi)
+        {
+            <div class="alert alert-warning py-2 mb-3">Zalo OA chưa kết nối: cấu hình vẫn lưu được nhưng chưa gửi tin nào (kết nối xong sẽ nhắc bù các buổi chưa bắt đầu).</div>
+        }
+        @foreach (var (nhom, tenNhom) in Nhoms)
+        {
+            <div class="text-secondary text-uppercase small fw-bold mt-1 mb-2">@tenNhom</div>
+            <div class="list-group mb-3">
+                @foreach (var hd in HanhDongZalo.DanhSach.Where(h => h.Nhom == nhom))
+                {
+                    var c = _cfg.Lay(hd.Ma);
+                    var mo = _dangMo == hd.Ma;
+                    <div class="list-group-item @(c.Bat ? "" : "bg-body-tertiary")" @key="hd.Ma">
+                        <div class="d-flex align-items-center gap-3">
+                            <label class="form-check form-switch m-0" title="Bật / tắt">
+                                <input class="form-check-input" type="checkbox" checked="@c.Bat" @onchange="e => { c.Bat = (bool)e.Value!; _doi = true; }"
+                                       aria-label="@($"Bật {hd.Ten}")" />
+                            </label>
+                            <div class="flex-fill" role="button" @onclick="() => _dangMo = mo ? null : hd.Ma">
+                                <div class="fw-medium @(c.Bat ? "" : "text-secondary")">@hd.Ten</div>
+                                <div class="small text-secondary">@TomTat(hd, c)</div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-ghost-secondary" @onclick="() => _dangMo = mo ? null : hd.Ma">
+                                @(mo ? "Thu gọn" : "Chỉnh")
+                            </button>
+                        </div>
+
+                        @if (mo)
+                        {
+                            <div class="mt-3 ps-md-5">
+                                <div class="small text-secondary mb-3">@hd.MoTa</div>
+
+                                @if (hd.KieuThoiGian == KieuThoiGian.NgayLapTuc)
+                                {
+                                    <div class="mb-3 small"><span class="badge bg-blue-lt">Gửi ngay</span> khi sự kiện xảy ra, không cần hẹn giờ.</div>
+                                }
+                                else
+                                {
+                                    var truoc = hd.KieuThoiGian == KieuThoiGian.TruocBuoi;
+                                    var maxGio = truoc ? CauHinhNhac.TruocPhutToiDa / 60 : CauHinhNhac.SauPhutToiDa / 60 - 1;
+                                    var mocs = Mocs(hd, c);
+                                    <div class="form-label">@(truoc ? "Gửi trước giờ học" : "Gửi sau khi buổi kết thúc")</div>
+                                    @for (var i = 0; i < mocs.Count; i++)
+                                    {
+                                        var so = i;
+                                        var phut = mocs[i];
+                                        <div class="row g-2 align-items-center mb-2" @key="@($"{hd.Ma}-{so}-{_phienBanGio}")">
+                                            <div class="col-auto small text-secondary" style="width:4.5rem">@(so == 0 ? "Giờ gửi" : $"Lần {so + 1}")</div>
+                                            <div class="col-auto d-flex align-items-center gap-1">
+                                                <div style="width:5rem">
+                                                    <NumberInput TValue="int" Value="phut / 60" Min="0" Max="@maxGio.ToString()"
+                                                                 ValueChanged="v => DatMoc(hd, c, so, Math.Clamp(v, 0, maxGio) * 60 + phut % 60, v < 0 || v > maxGio)" />
+                                                </div>
+                                                <span class="text-secondary small me-2">giờ</span>
+                                                <div style="width:4.5rem">
+                                                    <NumberInput TValue="int" Value="phut % 60" Min="0" Max="59"
+                                                                 ValueChanged="v => DatMoc(hd, c, so, phut / 60 * 60 + Math.Clamp(v, 0, 59), v < 0 || v > 59)" />
+                                                </div>
+                                                <span class="text-secondary small">phút</span>
+                                            </div>
+                                            <div class="col-auto small text-secondary">@ViDu(hd, phut)</div>
+                                            @if (so > 0)
+                                            {
+                                                <div class="col-auto">
+                                                    <button type="button" class="btn btn-sm btn-ghost-danger" title="Bỏ giờ gửi này" @onclick="() => XoaMoc(c, so)">Xóa</button>
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                    <div class="mb-3">
+                                        @if (mocs.Count < CauHinhNhac.SoMocToiDa)
+                                        {
+                                            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => ThemMoc(hd, c)">+ Thêm giờ gửi</button>
+                                        }
+                                        <span class="form-hint d-inline ms-2">
+                                            Tối đa @CauHinhNhac.SoMocToiDa giờ gửi; mỗi giờ gửi một tin@(truoc ? ". Buổi tạo sát giờ chỉ nhận tin của giờ gần nhất." : ", chỉ khi vẫn chưa có đánh giá.")
+                                        </span>
+                                    </div>
+                                }
+
+                                @if (hd.ChoPhuHuynh || hd.ChoHocSinh)
+                                {
+                                    <div class="d-flex flex-wrap gap-3 mb-3">
+                                        @if (hd.ChoPhuHuynh)
+                                        {
+                                            <label class="form-check mb-0">
+                                                <input class="form-check-input" type="checkbox" checked="@c.GuiPhuHuynh" @onchange="e => { c.GuiPhuHuynh = (bool)e.Value!; _doi = true; }" />
+                                                <span class="form-check-label">Gửi phụ huynh</span>
+                                            </label>
+                                        }
+                                        @if (hd.ChoHocSinh)
+                                        {
+                                            <label class="form-check mb-0">
+                                                <input class="form-check-input" type="checkbox" checked="@c.GuiHocSinh" @onchange="e => { c.GuiHocSinh = (bool)e.Value!; _doi = true; }" />
+                                                <span class="form-check-label">Gửi học sinh</span>
+                                            </label>
+                                        }
+                                        @if (hd.Ma == HanhDongZalo.NhacBtvn)
+                                        {
+                                            <label class="form-check mb-0">
+                                                <input class="form-check-input" type="checkbox" checked="@c.BoQuaKhiXong" @onchange="e => { c.BoQuaKhiXong = (bool)e.Value!; _doi = true; }" />
+                                                <span class="form-check-label">Không nhắc em đã làm đủ bài</span>
+                                            </label>
+                                        }
+                                    </div>
+                                }
+
+                                <div class="row g-3">
+                                    @if (hd.ChoPhuHuynh && c.GuiPhuHuynh)
+                                    {
+                                        <div class="col-12 col-lg-6">
+                                            <Textarea Label="Mẫu tin gửi phụ huynh" Rows="3" Value="@c.MauPhuHuynh" ValueChanged="v => { c.MauPhuHuynh = v; _doi = true; }" />
+                                        </div>
+                                    }
+                                    @if (hd.ChoHocSinh && c.GuiHocSinh)
+                                    {
+                                        <div class="col-12 col-lg-6">
+                                            <Textarea Label="Mẫu tin gửi học sinh" Rows="3" Value="@c.MauHocSinh" ValueChanged="v => { c.MauHocSinh = v; _doi = true; }" />
+                                        </div>
+                                    }
+                                    @if (hd.ChoGiaoVien)
+                                    {
+                                        <div class="col-12">
+                                            <Textarea Label="Mẫu tin gửi giáo viên" Rows="3" Value="@c.MauGiaoVien" ValueChanged="v => { c.MauGiaoVien = v; _doi = true; }" />
+                                        </div>
+                                    }
+                                </div>
+                                <div class="small text-secondary mt-2">
+                                    Biến:
+                                    @foreach (var (bien, moTa) in hd.Bien)
+                                    {
+                                        <code class="me-1" title="@moTa" @key="bien">@bien</code>
+                                    }
+                                    <button type="button" class="btn btn-link btn-sm p-0 ms-1" @onclick="() => KhoiPhucMau(hd, c)">Khôi phục mẫu mặc định</button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+        <div class="form-hint">
+            Hệ thống quét mỗi phút; mỗi người chỉ được nhắc một lần cho mỗi buổi. Tin tư vấn Zalo chỉ tới người đã tương tác với OA gần đây.
+        </div>
+        @if (_loi != "") { <div class="mt-2"><ErrorText Text="@_loi" /></div> }
+        @if (_tb != "") { <div class="alert alert-success py-2 mt-2 mb-0">@_tb</div> }
+    </div>
+    <div class="card-footer d-flex flex-wrap gap-2 align-items-center">
+        <Button OnClick="Luu" Disabled="@_dangLuu">@(_dangLuu ? "Đang lưu..." : "Lưu thay đổi")</Button>
+        @if (_doi) { <span class="small text-warning">Có thay đổi chưa lưu</span> }
+        <Button Variant="secondary" Class="ms-auto" OnClick="XemTruoc" Disabled="@_dangXem">@(_dangXem ? "Đang tính..." : "Xem trước tin sắp gửi")</Button>
+        <Button Variant="ghost" OnClick="() => TaiLichSu(1)">Lịch sử nhắc</Button>
+    </div>
+}
+
+<Modal Open="_xem is not null" OnClose="() => _xem = null" Title="Tin hẹn giờ sẽ gửi ở lượt quét tới" Size="rong">
+    <Footer><Button Variant="secondary" OnClick="() => _xem = null">Đóng</Button></Footer>
+    <ChildContent>
+        @if (_xem is not null)
+        {
+            <div class="text-secondary small mb-2">
+                Tính theo cấu hình ĐÃ LƯU, lúc @Format.NgayGio(_xem.BayGio). Dòng mờ = đã nhắc rồi; "chưa liên kết" = không gửi được.
+                Báo vắng và báo cáo tiến độ gửi ngay khi có sự kiện nên không có ở đây.
+            </div>
+            @foreach (var cb in _xem.CanhBao)
+            {
+                <div class="alert alert-warning py-2">@cb</div>
+            }
+            @if (_xem.LoiHocCode is not null)
+            {
+                <div class="alert alert-warning py-2">@_xem.LoiHocCode Nhắc BTVN (phần lỗi) sẽ thử lại ở lượt sau.</div>
+            }
+            @if (_xem.Tin.Count == 0)
+            {
+                <EmptyState>Không có buổi học nào tới lượt nhắc.</EmptyState>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-vcenter table-sm" style="min-width:860px">
+                        <thead><tr><th>Loại</th><th>Buổi</th><th>Về</th><th>Người nhận</th><th>Nội dung</th></tr></thead>
+                        <tbody>
+                            @foreach (var t in _xem.Tin)
+                            {
+                                <tr class="@(t.DaNhac ? "opacity-50" : "")">
+                                    <td>@TenLoai(t.Loai)</td>
+                                    <td class="text-nowrap">@Format.NgayGio(t.NgayGioBuoi)<div class="small text-secondary">@t.TenLop</div></td>
+                                    <td>@t.HocVien</td>
+                                    <td>
+                                        @NhanNguoiNhan(t.NguoiNhan) @t.TenNguoiNhan
+                                        @if (!t.DaLienKetZalo) { <div class="small text-warning">chưa liên kết</div> }
+                                        @if (t.DaNhac) { <div class="small text-secondary">đã nhắc</div> }
+                                    </td>
+                                    <td class="small" style="white-space:pre-line">@t.NoiDung</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+    </ChildContent>
+</Modal>
+
+<Modal Open="_lichSu is not null" OnClose="() => _lichSu = null" Title="Lịch sử nhắc hẹn giờ" Size="rong">
+    <Footer><Button Variant="secondary" OnClick="() => _lichSu = null">Đóng</Button></Footer>
+    <ChildContent>
+        @if (_lichSu is not null)
+        {
+            <div class="mb-2" style="max-width:18rem">
+                <select class="form-select" value="@_locLoai" @onchange="@(e => DoiLoc(e.Value?.ToString() ?? ""))" aria-label="Lọc loại nhắc">
+                    <option value="">Mọi loại</option>
+                    @foreach (var hd in HanhDongZalo.DanhSach.Where(h => h.KieuThoiGian != KieuThoiGian.NgayLapTuc))
+                    {
+                        <option value="@hd.Ma">@hd.Ten</option>
+                    }
+                </select>
+            </div>
+            @if (_lichSu.Count == 0)
+            {
+                <EmptyState>Chưa nhắc lần nào.</EmptyState>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-vcenter table-sm" style="min-width:900px">
+                        <thead><tr><th>Lúc</th><th>Loại</th><th>Buổi</th><th>Về</th><th>Kết quả</th><th>Nội dung</th></tr></thead>
+                        <tbody>
+                            @foreach (var d in _lichSu)
+                            {
+                                <tr @key="d.Id">
+                                    <td class="text-nowrap">@Format.NgayGio(d.CreatedAt)</td>
+                                    <td>@TenLoai(d.Loai)@if (d.BtvnTong is { } tong) { <div class="small text-secondary">@(d.BtvnXong ?? 0)/@tong bài</div> }</td>
+                                    <td class="text-nowrap">@Format.NgayGio(d.NgayGioBuoi)<div class="small text-secondary">@d.TenLop</div></td>
+                                    <td>@d.HocVien</td>
+                                    <td>
+                                        <span class="badge @MauTrangThai(d.TrangThai)">@TenTrangThai(d.TrangThai)</span>
+                                        @if (d.SoTinPhuHuynh + d.SoTinHocSinh + d.SoTinGiaoVien > 0)
+                                        {
+                                            <div class="small text-secondary">
+                                                @(d.SoTinGiaoVien > 0 ? $"GV {d.SoTinGiaoVien}" : $"PH {d.SoTinPhuHuynh} · HS {d.SoTinHocSinh}")
+                                            </div>
+                                        }
+                                        @if (!string.IsNullOrEmpty(d.GhiChu)) { <div class="small text-secondary">@d.GhiChu</div> }
+                                    </td>
+                                    <td class="small" style="white-space:pre-line">@d.NoiDung</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <Pagination Trang="_pLs" KichThuoc="KichThuoc" Tong="_tongLs" OnChange="TaiLichSu" />
+            }
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    /// <summary>OA đã kết nối (để báo khi chưa).</summary>
+    [Parameter] public bool DaKetNoi { get; set; }
+
+    private const int KichThuoc = 20;
+    private static readonly (string Nhom, string Ten)[] Nhoms =
+        [(HanhDongZalo.NhomHocVien, "Phụ huynh & học sinh"), (HanhDongZalo.NhomGiaoVien, "Giáo viên & trợ giảng")];
+
+    private CauHinhNhacTuDong? _cfg;
+    private string? _dangMo;
+    private bool _doi;
+    private string _loi = "", _tb = "";
+    private bool _dangLuu, _dangXem;
+    private NhacTuDongXemTruoc? _xem;
+    private List<NhacTuDongDong>? _lichSu;
+    private long _tongLs;
+    private int _pLs = 1;
+    private string _locLoai = "";
+
+    public static string TenLoai(string ma) => HanhDongZalo.Tim(ma)?.Ten ?? ma;
+
+    private static string NhanNguoiNhan(string nn) => nn switch { "hoc_sinh" => "HS", "giao_vien" => "GV", _ => "PH" };
+
+    /// <summary>"2 giờ", "1 ngày 3 giờ", "45 phút".</summary>
+    private static string ThoiLuong(int phut)
+    {
+        var (ngay, gio, ph) = (phut / 1440, phut % 1440 / 60, phut % 60);
+        var phan = new List<string>();
+        if (ngay > 0) phan.Add($"{ngay} ngày");
+        if (gio > 0) phan.Add($"{gio} giờ");
+        if (ph > 0 || phan.Count == 0) phan.Add($"{ph} phút");
+        return string.Join(" ", phan);
+    }
+
+    /// <summary>"Trước giờ học 2 giờ · Phụ huynh, Học sinh".</summary>
+    private static string TomTat(MoTaHanhDong hd, CauHinhNhac c)
+    {
+        var khi = hd.KieuThoiGian switch
+        {
+            KieuThoiGian.TruocBuoi => $"Trước giờ học {string.Join(", ", c.CacMocTruoc().OrderDescending().Select(ThoiLuong))}",
+            KieuThoiGian.SauBuoi => $"Sau buổi học {string.Join(", ", c.CacMocSau().Select(ThoiLuong))}",
+            _ => hd.Ma == HanhDongZalo.BaoVang ? "Ngay khi điểm danh vắng" : "Ngay khi GV gửi báo cáo",
+        };
+        var ai = new List<string>();
+        if (hd.ChoPhuHuynh && c.GuiPhuHuynh) ai.Add("Phụ huynh");
+        if (hd.ChoHocSinh && c.GuiHocSinh) ai.Add("Học sinh");
+        if (hd.ChoGiaoVien) ai.Add(hd.Ma == HanhDongZalo.GvNhacLich ? "Giáo viên, trợ giảng" : "Giáo viên");
+        return $"{khi} · {(ai.Count == 0 ? "chưa chọn người nhận" : string.Join(", ", ai))}";
+    }
+
+    /// <summary>"buổi 18:00 → gửi 16:00 cùng ngày" (sau buổi: "buổi 18:00–19:30 → gửi 20:00").</summary>
+    private static string ViDu(MoTaHanhDong hd, int phut)
+    {
+        if (hd.KieuThoiGian == KieuThoiGian.SauBuoi)
+        {
+            var ketThuc = new DateTime(2026, 1, 1, 19, 30, 0);
+            var g = ketThuc.AddMinutes(phut);
+            return $"buổi 18:00–19:30 → gửi {g:HH:mm}{(g.Date > ketThuc.Date ? " hôm sau" : "")}";
+        }
+        var buoi = new DateTime(2026, 1, 1, 18, 0, 0);
+        var gui = buoi.AddMinutes(-phut);
+        var ngay = (buoi.Date - gui.Date).Days;
+        var khi = ngay switch { 0 => "cùng ngày", 1 => "hôm trước", _ => $"trước {ngay} ngày" };
+        return $"buổi 18:00 → gửi {gui:HH:mm} {khi}";
+    }
+
+    /// <summary>Giờ gửi chính rồi các giờ thêm, theo thứ tự nhập (để sửa không bị nhảy dòng).</summary>
+    private static List<int> Mocs(MoTaHanhDong hd, CauHinhNhac c) =>
+        [hd.KieuThoiGian == KieuThoiGian.TruocBuoi ? c.TruocPhut : c.SauPhut, .. c.MocThem];
+
+    /// <param name="biGioiHan">Số gõ vào đã bị kẹp lại (vd phút 599 → 59): dựng lại ô để hiện đúng số đã lưu.</param>
+    private void DatMoc(MoTaHanhDong hd, CauHinhNhac c, int so, int phut, bool biGioiHan = false)
+    {
+        if (biGioiHan) _phienBanGio++;
+        if (so == 0)
+        {
+            DatPhut(hd, c, phut);
+            return;
+        }
+        var toiDa = hd.KieuThoiGian == KieuThoiGian.TruocBuoi ? CauHinhNhac.TruocPhutToiDa : CauHinhNhac.SauPhutToiDa - 1;
+        var gan = Math.Min(toiDa, phut);
+        c.MocThem[so - 1] = gan;
+        if (gan != phut) _phienBanGio++;
+        _doi = true;
+    }
+
+    /// <summary>Thêm một giờ gửi gợi ý chưa có (trước buổi: 1 ngày, 30 phút…; sau buổi: 2 giờ, 4 giờ…).</summary>
+    private void ThemMoc(MoTaHanhDong hd, CauHinhNhac c)
+    {
+        var co = Mocs(hd, c);
+        int[] goiY = hd.KieuThoiGian == KieuThoiGian.TruocBuoi ? [1440, 30, 180, 2880, 60, 15] : [120, 240, 60, 360, 600];
+        var toiDa = hd.KieuThoiGian == KieuThoiGian.TruocBuoi ? CauHinhNhac.TruocPhutToiDa : CauHinhNhac.SauPhutToiDa - 1;
+        var moi = goiY.FirstOrDefault(m => !co.Contains(m), Math.Min(toiDa, co.Max() + 1));
+        if (co.Contains(moi)) moi = Enumerable.Range(0, toiDa + 1).Reverse().First(m => !co.Contains(m)); // gợi ý đã dùng hết
+        c.MocThem.Add(moi);
+        _phienBanGio++;
+        _doi = true;
+    }
+
+    private void XoaMoc(CauHinhNhac c, int so)
+    {
+        c.MocThem.RemoveAt(so - 1);
+        _phienBanGio++;
+        _doi = true;
+    }
+
+    /// <summary>Tăng khi giá trị bị giới hạn lại: dựng lại ô giờ/phút để ô hiện đúng số đã lưu (NumberInput không tự đồng bộ).</summary>
+    private int _phienBanGio;
+
+    private void DatPhut(MoTaHanhDong hd, CauHinhNhac c, int phut)
+    {
+        var toiDa = hd.KieuThoiGian == KieuThoiGian.TruocBuoi ? CauHinhNhac.TruocPhutToiDa : CauHinhNhac.SauPhutToiDa - 1;
+        var gan = Math.Min(toiDa, phut);
+        if (hd.KieuThoiGian == KieuThoiGian.TruocBuoi) c.TruocPhut = gan;
+        else c.SauPhut = gan;
+        if (gan != phut) _phienBanGio++;
+        _doi = true;
+    }
+
+    private void KhoiPhucMau(MoTaHanhDong hd, CauHinhNhac c)
+    {
+        var md = HanhDongZalo.MacDinh(hd.Ma);
+        c.MauPhuHuynh = md.MauPhuHuynh;
+        c.MauHocSinh = md.MauHocSinh;
+        c.MauGiaoVien = md.MauGiaoVien;
+        _doi = true;
+    }
+
+    private static string TenTrangThai(string tt) => tt switch
+    {
+        TrangThaiNhac.DaGui => "Đã gửi",
+        TrangThaiNhac.KhongGuiDuoc => "Không gửi được",
+        TrangThaiNhac.BoQua => "Bỏ qua",
+        TrangThaiNhac.DangGui => "Đang gửi",
+        _ => tt,
+    };
+
+    private static string MauTrangThai(string tt) => tt switch
+    {
+        TrangThaiNhac.DaGui => "bg-green-lt",
+        TrangThaiNhac.KhongGuiDuoc => "bg-red-lt",
+        _ => "bg-secondary-lt",
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _cfg = (await Api.Get<CauHinhNhacTuDong>("/zalo/nhac-tu-dong")).Data ?? new();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = ZaloLienKetCard.LoiApi(e, "Không tải được cấu hình tự động gửi.");
+        }
+    }
+
+    private async Task Luu()
+    {
+        _loi = _tb = "";
+        _dangLuu = true;
+        try
+        {
+            var r = await Api.Put<CauHinhNhacTuDong>("/zalo/nhac-tu-dong", _cfg!);
+            _cfg = r.Data ?? _cfg;
+            _tb = r.Message ?? "Đã lưu.";
+            _doi = false;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = ZaloLienKetCard.LoiApi(e, "Không lưu được.");
+        }
+        finally
+        {
+            _dangLuu = false;
+        }
+    }
+
+    private async Task XemTruoc()
+    {
+        _loi = "";
+        _dangXem = true;
+        try
+        {
+            _xem = (await Api.Get<NhacTuDongXemTruoc>("/zalo/nhac-tu-dong/xem-truoc")).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = ZaloLienKetCard.LoiApi(e, "Không xem trước được.");
+        }
+        finally
+        {
+            _dangXem = false;
+        }
+    }
+
+    private async Task TaiLichSu(int p)
+    {
+        _pLs = p;
+        try
+        {
+            var r = await Api.Get<List<NhacTuDongDong>>("/zalo/nhac-tu-dong/lich-su" + ApiClient.Qs(("loai", _locLoai), ("trang", p), ("kich_thuoc", KichThuoc)));
+            _lichSu = r.Data ?? [];
+            _tongLs = r.PhanTrang?.Tong ?? _lichSu.Count;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = ZaloLienKetCard.LoiApi(e, "Không tải được lịch sử.");
+        }
+    }
+
+    private Task DoiLoc(string v)
+    {
+        _locLoai = v;
+        return TaiLichSu(1);
+    }
+}

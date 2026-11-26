@@ -45,6 +45,9 @@ public class DanhGiaBuoiKetQua
     public DateTimeOffset? LanDauLuu { get; set; }
 
     public List<DanhGiaBuoiHv> Items { get; set; } = [];
+
+    /// <summary>BTVN trên web học code giao ở buổi này (mã bài), dùng để nhắc tự động trước buổi sau.</summary>
+    public List<string> BtvnHocCode { get; set; } = [];
 }
 
 public class LuuDanhGiaBuoiItem : DanhGiaBuoiNoiDung
@@ -55,4 +58,7 @@ public class LuuDanhGiaBuoiItem : DanhGiaBuoiNoiDung
 public class LuuDanhGiaBuoiInput
 {
     public List<LuuDanhGiaBuoiItem>? Items { get; set; }
+
+    /// <summary>null = giữ nguyên; rỗng = bỏ giao BTVN trên web học code.</summary>
+    public List<string>? BtvnHocCode { get; set; }
 }

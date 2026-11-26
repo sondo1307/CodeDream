@@ -310,6 +310,12 @@ public class BuoiHoc : Base
     public string? GhiChu { get; set; }
     public string? NguoiGhiNhan { get; set; }
 
+    /// <summary>
+    /// BTVN trên web học code giao ở buổi này (mã bài, vd "pnio1"), làm trước buổi sau; null/rỗng = không giao.
+    /// Nhắc tự động hỏi web học code xem từng học sinh đã làm đúng bao nhiêu bài (qldt/docs/nhac-tu-dong.md).
+    /// </summary>
+    public List<string>? BtvnHocCode { get; set; }
+
     /// <summary>Những người thực dạy buổi này (có thể 2-3 người); rỗng = theo GV dạy thay/GV lớp và trợ giảng.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<BuoiHocGiaoVien>? GiaoViens { get; set; }

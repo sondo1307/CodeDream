@@ -303,7 +303,7 @@ public class DiemDanhService(AppDb db, ThongBaoService thongBao)
             await thongBao.GuiChoPhuHuynhCuaHocVien(hvId, LoaiThongBao.Vang,
                 "Con vắng mặt buổi học",
                 $"Học sinh vắng buổi học lớp {tenLop} lúc {ngay}.",
-                new Dictionary<string, object> { ["buoi_hoc_id"] = buoi.Id.ToString(), ["loai"] = "diem_danh" });
+                new Dictionary<string, object> { ["buoi_hoc_id"] = buoi.Id.ToString(), ["loai"] = "diem_danh" }, buoi.Id);
         }
     }
 

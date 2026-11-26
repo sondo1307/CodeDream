@@ -149,7 +149,8 @@ app.UseAuthentication();
 string[] khongCanDangNhap = ["/dang-nhap.html", "/quen-mat-khau.html", "/quen-tai-khoan.html", "/app.css", "/app.js", "/favicon.ico",
     "/api/dang-nhap", "/api/quen-mat-khau", "/api/quen-tai-khoan", "/api/dang-xuat", "/api/toi", "/api/qldt/kiem-tra",
     "/api/tich-hop/tuyen-sinh/cham", // máy chủ web tuyển sinh gọi, tự kiểm khoá bên trong
-    "/api/tich-hop/qldt/chuong"];    // máy chủ QLĐT gọi, tự kiểm khoá bên trong
+    "/api/tich-hop/qldt/chuong",     // máy chủ QLĐT gọi, tự kiểm khoá bên trong
+    "/api/tich-hop/qldt/tien-do-bai"];
 app.Use(async (ctx, next) =>
 {
     var duong = ctx.Request.Path.Value ?? "/";
@@ -494,6 +495,23 @@ api.MapGet("/tich-hop/qldt/chuong", (HttpContext ctx, BaiHocStore s, ApiKeyFile 
             System.Text.Encoding.UTF8.GetBytes(gui), System.Text.Encoding.UTF8.GetBytes(khoa)))
         return Results.Json(new { loi = "Sai khoá tích hợp." }, statusCode: 401);
     return Results.Ok(ChuongTichHop.DanhSach(s));
+});
+
+// QLĐT (máy chủ gọi máy chủ) hỏi tiến độ BTVN để nhắc học sinh / báo phụ huynh qua Zalo OA:
+// {user_ids: QLĐT user id[], bai_ids: mã bài[]} → mỗi tài khoản: xong/tong và trạng thái từng bài (dung | sai | chua).
+// Cùng khoá X-Tich-Hop-Key như /tich-hop/qldt/chuong.
+api.MapPost("/tich-hop/qldt/tien-do-bai", (HttpContext ctx, CodeDream.HocCode.LienKet.TienDoBaiYeuCau yc,
+    CodeDream.HocCode.TienDo.BaiNopStore nop, BaiHocStore s, ApiKeyFile keys) =>
+{
+    var khoa = keys.Qldt.KhoaTichHop;
+    if (string.IsNullOrWhiteSpace(khoa))
+        return Results.Json(new { loi = "Chưa bật tích hợp QLĐT (Qldt.KhoaTichHop trong api-keys.json)." }, statusCode: 503);
+    var gui = ctx.Request.Headers["X-Tich-Hop-Key"].ToString();
+    if (!System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+            System.Text.Encoding.UTF8.GetBytes(gui), System.Text.Encoding.UTF8.GetBytes(khoa)))
+        return Results.Json(new { loi = "Sai khoá tích hợp." }, statusCode: 401);
+    try { return Results.Ok(CodeDream.HocCode.LienKet.TienDoBaiTichHop.Tinh(yc, nop, s)); }
+    catch (ArgumentException e) { return Results.BadRequest(new { loi = e.Message }); }
 });
 
 app.Run();

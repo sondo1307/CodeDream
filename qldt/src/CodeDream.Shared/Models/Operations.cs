@@ -301,10 +301,71 @@ public static class CauHinhMa
     public const string ZaloHetHan = "zalo_het_han";
     public const string ZaloOaId = "zalo_oa_id";
     public const string ZaloOaTen = "zalo_oa_ten";
+
+    /// <summary>Ảnh đại diện OA (getoa.avatar): ảnh bắt buộc của tin "Yêu cầu chia sẻ thông tin".</summary>
+    public const string ZaloOaAvatar = "zalo_oa_avatar";
     public const string ZaloPkce = "zalo_pkce";
 
     /// <summary>Danh sách loại thông báo (LoaiThongBao) được gửi kèm qua Zalo, cách nhau dấu phẩy.</summary>
     public const string ZaloLoaiGui = "zalo_loai_gui";
+
+    /// <summary>
+    /// Cấu hình nhắc tự động (JSON của CauHinhNhacTuDong): nhắc trước buổi học, nhắc BTVN. Không đặt tiền tố zalo_
+    /// để "Xóa cấu hình Zalo" không xóa mất.
+    /// </summary>
+    public const string NhacTuDong = "nhac_tu_dong";
+}
+
+/// <summary>
+/// Một lần nhắc tự động về một buổi học cho một học viên (phụ huynh + em) hoặc một giáo viên (qldt/docs/nhac-tu-dong.md).
+/// Duy nhất theo (Loai, BuoiHocId, HocVienId) / (Loai, BuoiHocId, NguoiDungId): dòng được tạo TRƯỚC khi gửi để hai lượt quét
+/// (hoặc hai máy chạy API) không gửi trùng.
+/// </summary>
+public class NhacTuDong : Base
+{
+    /// <summary>LoaiThongBao.NhacBuoi | NhacBtvn | GvNhacLich | GvNhacDanhGia.</summary>
+    public string Loai { get; set; } = "";
+    public Guid BuoiHocId { get; set; }
+    public Guid LopHocId { get; set; }
+
+    /// <summary>Nhắc cho học viên (và phụ huynh của em); null với nhắc giáo viên.</summary>
+    public Guid? HocVienId { get; set; }
+
+    /// <summary>Nhắc cho giáo viên / trợ giảng; null với nhắc học viên.</summary>
+    public Guid? NguoiDungId { get; set; }
+
+    /// <summary>Mốc giờ gửi (phút trước buổi, hoặc sau buổi với nhắc đánh giá): mỗi mốc nhắc một lần.</summary>
+    public int MocPhut { get; set; }
+
+    /// <summary>Xem <see cref="TrangThaiNhac"/>.</summary>
+    public string TrangThai { get; set; } = TrangThaiNhac.DangGui;
+
+    /// <summary>Số tin Zalo gửi được tới phụ huynh / học sinh / giáo viên.</summary>
+    public int SoTinPhuHuynh { get; set; }
+    public int SoTinHocSinh { get; set; }
+    public int SoTinGiaoVien { get; set; }
+
+    /// <summary>Riêng BTVN: số bài đã làm đúng / số bài được giao lúc nhắc.</summary>
+    public int? BtvnXong { get; set; }
+    public int? BtvnTong { get; set; }
+
+    /// <summary>Nội dung gửi phụ huynh (hoặc học sinh nếu chỉ gửi học sinh), để xem lại.</summary>
+    public string? NoiDung { get; set; }
+
+    /// <summary>Lý do bỏ qua / lỗi.</summary>
+    public string? GhiChu { get; set; }
+}
+
+public static class TrangThaiNhac
+{
+    /// <summary>Đã giữ chỗ, đang gửi (nếu còn mãi trạng thái này: máy dừng giữa chừng).</summary>
+    public const string DangGui = "dang_gui";
+    /// <summary>Gửi được ít nhất một tin.</summary>
+    public const string DaGui = "da_gui";
+    /// <summary>Không có ai nhận được (chưa liên kết Zalo, OA chưa kết nối, Zalo từ chối...).</summary>
+    public const string KhongGuiDuoc = "khong_gui_duoc";
+    /// <summary>Không cần gửi (vd đã làm đủ BTVN mà cấu hình bỏ qua người đã xong).</summary>
+    public const string BoQua = "bo_qua";
 }
 
 /// <summary>Quy định xin nghỉ của giáo viên (Nội quy mục 2).</summary>
@@ -547,6 +608,12 @@ public class NhatKyThaoTac : Base
 public class ZaloTinNhan : Base
 {
     public Guid? PhuHuynhId { get; set; }
+
+    /// <summary>Tin gửi thẳng cho học sinh (học sinh tự liên kết Zalo).</summary>
+    public Guid? HocVienId { get; set; }
+
+    /// <summary>Tin gửi cho giáo viên / trợ giảng.</summary>
+    public Guid? NguoiDungId { get; set; }
     public string ZaloUserId { get; set; } = "";
     public string Loai { get; set; } = "";
     public string NoiDung { get; set; } = "";

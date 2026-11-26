@@ -63,6 +63,19 @@ public class NguoiDung : Base
 
     /// <summary>Danh xưng của giáo viên ("Thầy" / "Cô"), điền sẵn vào phiếu đánh giá học sinh.</summary>
     public string? DanhXung { get; set; }
+
+    // --- Zalo OA của giáo viên / trợ giảng (nhắc lịch dạy, nhắc đánh giá cuối buổi). Không trả ra JSON chung.
+    [JsonIgnore]
+    public string? ZaloUserId { get; set; }
+
+    [JsonIgnore]
+    public DateTimeOffset? ZaloLienKetLuc { get; set; }
+
+    [JsonIgnore]
+    public string? ZaloMaLienKet { get; set; }
+
+    [JsonIgnore]
+    public DateTimeOffset? ZaloMaHetHan { get; set; }
     public string? BangCap { get; set; }
 
     /// <summary>Các lớp có thể dạy, ví dụ "C1, C2, B1".</summary>

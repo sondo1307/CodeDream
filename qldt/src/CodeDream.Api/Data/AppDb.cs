@@ -48,6 +48,7 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
     public DbSet<DonXinNghiGvBuoi> DonXinNghiGvBuois => Set<DonXinNghiGvBuoi>();
     public DbSet<NhatKyThaoTac> NhatKyThaoTacs => Set<NhatKyThaoTac>();
     public DbSet<ZaloTinNhan> ZaloTinNhans => Set<ZaloTinNhan>();
+    public DbSet<NhacTuDong> NhacTuDongs => Set<NhacTuDong>();
     public DbSet<TepLuuTru> TepLuuTrus => Set<TepLuuTru>();
     public DbSet<GvVaoLop> GvVaoLops => Set<GvVaoLop>();
     public DbSet<LoiTruLuong> LoiTruLuongs => Set<LoiTruLuong>();
@@ -87,6 +88,10 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.ChucVu).HasMaxLength(100);
             e.Property(x => x.NoiCongTac).HasMaxLength(255);
             e.Property(x => x.DanhXung).HasMaxLength(20);
+            e.Property(x => x.ZaloUserId).HasMaxLength(50);
+            e.Property(x => x.ZaloMaLienKet).HasMaxLength(20);
+            e.HasIndex(x => x.ZaloUserId);
+            e.HasIndex(x => x.ZaloMaLienKet);
             e.Property(x => x.BangCap).HasColumnType("text");
             e.Property(x => x.GioiTinh).HasMaxLength(10);
             e.Property(x => x.DiaChi).HasMaxLength(255);
@@ -118,6 +123,10 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(HocVienStatus.DangHoc);
             e.Property(x => x.MucHocCodeThem).HasColumnType("jsonb").HasConversion(JsonConverter<List<string>>(), JsonComparer<List<string>>());
             e.Property(x => x.GhiChuMucHocCodeThem).HasMaxLength(500);
+            e.Property(x => x.ZaloUserId).HasMaxLength(50);
+            e.Property(x => x.ZaloMaLienKet).HasMaxLength(20);
+            e.HasIndex(x => x.ZaloUserId);
+            e.HasIndex(x => x.ZaloMaLienKet);
             e.HasIndex(x => x.HoTen);
             e.HasIndex(x => x.SoDienThoai);
             e.HasIndex(x => x.Email);
@@ -205,6 +214,7 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.TienHoTro).HasColumnType("numeric(12,2)");
             e.Property(x => x.GhiChu).HasColumnType("text");
             e.Property(x => x.NguoiGhiNhan).HasMaxLength(100);
+            e.Property(x => x.BtvnHocCode).HasColumnType("jsonb").HasConversion(JsonConverter<List<string>>(), JsonComparer<List<string>>());
             e.HasIndex(x => x.GvRaDeId);
             e.HasOne(x => x.GvRaDe).WithMany().HasForeignKey(x => x.GvRaDeId);
             e.HasIndex(x => x.LopHocId);
@@ -392,7 +402,31 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.Property(x => x.NoiDung).HasColumnType("text");
             e.Property(x => x.Loi).HasColumnType("text");
             e.HasIndex(x => x.PhuHuynhId);
+            e.HasIndex(x => x.HocVienId);
+            e.HasIndex(x => x.NguoiDungId);
             e.HasIndex(x => x.CreatedAt);
+        });
+
+        // Nhắc tự động qua Zalo OA (qldt/docs/nhac-tu-dong.md).
+        Entity<NhacTuDong>(m, "nhac_tu_dong", e =>
+        {
+            e.Property(x => x.Loai).HasMaxLength(20);
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(TrangThaiNhac.DangGui);
+            e.Property(x => x.NoiDung).HasColumnType("text");
+            e.Property(x => x.GhiChu).HasColumnType("text");
+            // Giữ chỗ trước khi gửi: mỗi (loại, buổi, học viên) chỉ một lần nhắc.
+            e.HasIndex(x => new { x.Loai, x.BuoiHocId, x.HocVienId, x.MocPhut }).IsUnique().HasFilter("deleted_at IS NULL")
+                .HasDatabaseName("idx_nhac_tu_dong_duy_nhat");
+            // Nhắc giáo viên: mỗi (loại, buổi, người dạy) một lần. (NULL khác nhau nên hai chỉ mục không chặn nhau.)
+            e.HasIndex(x => new { x.Loai, x.BuoiHocId, x.NguoiDungId, x.MocPhut }).IsUnique().HasFilter("deleted_at IS NULL")
+                .HasDatabaseName("idx_nhac_tu_dong_duy_nhat_gv");
+            e.HasIndex(x => x.NguoiDungId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiDungId);
+            e.HasIndex(x => x.CreatedAt);
+            e.HasIndex(x => x.HocVienId);
+            e.HasOne<BuoiHoc>().WithMany().HasForeignKey(x => x.BuoiHocId);
+            e.HasOne<LopHoc>().WithMany().HasForeignKey(x => x.LopHocId);
+            e.HasOne<HocVien>().WithMany().HasForeignKey(x => x.HocVienId);
         });
 
         Entity<LoiGiamSat>(m, "loi_giam_sat", e =>

@@ -43,6 +43,13 @@
                 </div>
             </div>
 
+            <div class="mb-3">
+                <label class="form-label" for="btvn-hoc-code">BTVN trên web học code (cả lớp)</label>
+                <input id="btvn-hoc-code" class="form-control font-monospace" placeholder="Mã bài, cách nhau dấu phẩy — vd pnio1, pnio2"
+                       @bind="_btvnHocCode" />
+                <div class="form-hint">Trước buổi học sau, hệ thống tự nhắc phụ huynh / học sinh qua Zalo: chưa làm / đã làm x/y bài, kèm link bài (nếu Admin bật "Nhắc BTVN").</div>
+            </div>
+
             @if (kq.Items.Count == 0)
             {
                 <EmptyState>Lớp chưa có học viên đang học.</EmptyState>
@@ -156,6 +163,7 @@
     ];
 
     private DanhGiaBuoiKetQua? _kq;
+    private string _btvnHocCode = "";
     private string _loi = "";
     private string _thongBao = "";
     private bool _luu;
@@ -185,6 +193,7 @@
         try
         {
             _kq = (await Api.Get<DanhGiaBuoiKetQua>($"/buoi-hoc/{Buoi.Id}/danh-gia")).Data;
+            _btvnHocCode = string.Join(", ", _kq?.BtvnHocCode ?? []);
             // Học viên chưa đánh giá: điền sẵn mẫu cho mục 2 như sheet của trung tâm.
             foreach (var h in _kq?.Items ?? [])
                 if (!h.DaLuu && string.IsNullOrEmpty(h.DanhGiaBuoiHoc)) h.DanhGiaBuoiHoc = MauDanhGia;
@@ -248,12 +257,14 @@
                     BtvnBuoiTruoc = h.BtvnBuoiTruoc, DanhGiaBuoiHoc = Sach(h.DanhGiaBuoiHoc), NoiDungBuoiHoc = h.NoiDungBuoiHoc,
                     Btvn = h.Btvn, NoiDungBuoiToi = h.NoiDungBuoiToi, GhiChuCskh = h.GhiChuCskh,
                 }).ToList(),
+                BtvnHocCode = _btvnHocCode.Split([',', ';', ' ', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(),
             })).Data;
             if (kq is not null)
             {
                 foreach (var h in kq.Items)
                     if (!h.DaLuu && string.IsNullOrEmpty(h.DanhGiaBuoiHoc)) h.DanhGiaBuoiHoc = MauDanhGia;
                 _kq = kq;
+                _btvnHocCode = string.Join(", ", kq.BtvnHocCode);
             }
             _thongBao = "Đã lưu đánh giá.";
         }
