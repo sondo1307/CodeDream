@@ -118,10 +118,16 @@ public static class TichHopHocCodeEndpoints
             var hvIds = ghiDanh.Select(g => g.HocVienId).Distinct().ToList();
             var hocVien = await db.HocViens.AsNoTracking().Where(h => hvIds.Contains(h.Id))
                 .Select(h => new { h.Id, h.HoTen, h.UserId, h.NgaySinh, h.Truong, h.TaiKhoanHocCode, h.MatKhauHocCode }).ToDictionaryAsync(h => h.Id);
+            // Chương web học code của khoá học từng lớp: web học code chỉ tính tiến độ các bài thuộc khoá của lớp đó
+            // (học viên học hai lớp Python và SQL thì mỗi lớp chỉ thấy bài của môn mình). null = khoá mở mọi chương.
+            var mucCuaLop = await db.LopHocs.AsNoTracking().Where(l => lopIds.Contains(l.Id))
+                .Join(db.KhoaHocs.AsNoTracking(), l => l.KhoaHocId, k => k.Id, (l, k) => new { l.Id, k.MucHocCode })
+                .ToDictionaryAsync(x => x.Id, x => x.MucHocCode);
 
             return Api.Ok(lop.Select(l => new
             {
                 l.Id, l.Ten, l.MaLop, l.TrangThai, l.KhoaHoc, l.GiaoVien, l.TroGiang, l.QuanLy, l.HinhThuc,
+                muc_hoc_code = mucCuaLop.GetValueOrDefault(l.Id),
                 day_thay = !laAdmin && l.GiaoVien?.Id != userId && l.TroGiang?.Id != userId && l.QuanLy?.Id != userId,
                 day_thay_buoi = buoiDayThay.TryGetValue(l.Id, out var dtb) ? dtb : [],
                 hoc_vien = ghiDanh.Where(g => g.LopHocId == l.Id && hocVien.ContainsKey(g.HocVienId))

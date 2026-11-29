@@ -1,22 +1,36 @@
 ﻿<#
-  Bật QLĐT (cổng 8080) và web học code (cổng 3100) chạy nền trên Windows; có dữ liệu DeepCode (qldt .env.deepcode +
-  api-keys.deepcode.json) thì bật cả QLĐT DeepCode (4080) và web học code DeepCode (4100). Tác vụ "CodeDream server"
-  (do cai-dat-windows.ps1 tạo) tự chạy script này khi đăng nhập Windows. Chạy tay để khởi động lại:
-    powershell -ExecutionPolicy Bypass -File C:\codedream\CodeDream\hoc-code\trien-khai\chay-server.ps1
-  Thêm -Funnel để web nhận học sinh qua Tailscale Funnel (cai-dat-windows.ps1 -Funnel tự thêm vào tác vụ).
+  Bật MỘT thương hiệu chạy nền trên Windows (thương hiệu kia bị tắt):
+    codedream: web QLĐT 3000, API QLĐT 8080, web học code 3100 (codedream.hoccode.uk)
+    deepcode:  web QLĐT 4000, API QLĐT 4080, web học code 4100 (deepcode.hoccode.uk; cần qldt .env.deepcode + api-keys.deepcode.json)
+  Chọn bằng -ThuongHieu codedream|deepcode. Lựa chọn được ghi vào trien-khai\thuong-hieu.txt; lần chạy sau không có
+  -ThuongHieu (như tác vụ "CodeDream server" khi đăng nhập Windows) bật lại đúng thương hiệu đó. Mặc định codedream.
+  Đổi thương hiệu (chạy thường, không cần admin):
+    powershell -ExecutionPolicy Bypass -File C:\codedream\CodeDream\hoc-code\trien-khai\chay-server.ps1 -ThuongHieu deepcode -Cloudflare
+  Thêm -Funnel để web CodeDream nhận học sinh qua Tailscale Funnel (cai-dat-windows.ps1 -Funnel tự thêm vào tác vụ).
   Thêm -Cloudflare để bật cả Cloudflare Tunnel (cấu hình %USERPROFILE%\.cloudflared\config.yml do cai-dat-windows.ps1 -Cloudflare tạo).
   Log: hoc-code\trien-khai\log\*.log
 #>
-param([string]$Qldt = "", [switch]$Funnel, [switch]$Cloudflare)
+param([string]$Qldt = "", [switch]$Funnel, [switch]$Cloudflare, [ValidateSet("", "codedream", "deepcode")][string]$ThuongHieu = "")
 $ErrorActionPreference = "Continue"
 $HocCode = Split-Path -Parent $PSScriptRoot
 # Repo CodeDream: hoc-code\ và qldt\ nằm cạnh nhau trong cùng thư mục gốc.
 if (-not $Qldt) { $Qldt = Join-Path (Split-Path -Parent $HocCode) "qldt" }
 $App = Join-Path $HocCode "src\CodeDream.HocCode"
 $Api = Join-Path $Qldt "src\CodeDream.Api"
+$Web = Join-Path $Qldt "src\CodeDream.Web"
 $Docker = "C:\Program Files\Docker\Docker\resources\bin\docker.exe"
 $Log = Join-Path $PSScriptRoot "log"
 New-Item -ItemType Directory -Force $Log | Out-Null
+
+# Thương hiệu: tham số -ThuongHieu (ghi lại), không có thì đọc lựa chọn lần trước, mặc định codedream.
+$FileThuongHieu = Join-Path $PSScriptRoot "thuong-hieu.txt"
+if ($ThuongHieu) { [IO.File]::WriteAllText($FileThuongHieu, $ThuongHieu) }
+elseif (Test-Path $FileThuongHieu) { $ThuongHieu = (Get-Content $FileThuongHieu -Raw).Trim().ToLower() }
+if ($ThuongHieu -notin "codedream", "deepcode") { $ThuongHieu = "codedream" }
+$KeyDc = Join-Path $App "api-keys.deepcode.json"
+if ($ThuongHieu -eq "deepcode" -and -not ((Test-Path (Join-Path $Api ".env.deepcode")) -and (Test-Path $KeyDc))) {
+  Write-Warning "Chưa có dữ liệu DeepCode (qldt .env.deepcode, api-keys.deepcode.json): không bật được DeepCode."; exit 1
+}
 
 # Docker Desktop phải chạy để chấm bài (không có thì web vẫn chạy nhưng học sinh không chạy/nộp được).
 & $Docker info *> $null
@@ -25,41 +39,45 @@ if ($LASTEXITCODE -ne 0) {
   for ($i = 0; $i -lt 36; $i++) { Start-Sleep 5; & $Docker info *> $null; if ($LASTEXITCODE -eq 0) { break } }
 }
 
-# Dừng bản đang chạy (nếu có) trên các cổng của CodeDream và DeepCode.
-foreach ($cong in 8080, 3100, 4080, 4100) {
+# Dừng bản đang chạy (nếu có) trên mọi cổng của cả hai thương hiệu: web QLĐT, API QLĐT, web học code.
+foreach ($cong in 3000, 8080, 3100, 4000, 4080, 4100) {
   Get-NetTCPConnection -LocalPort $cong -State Listen -ErrorAction SilentlyContinue |
     ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
 }
 Start-Sleep 2
 
-# QLĐT nhận khoá tích hợp từ api-keys.json của web học code.
-try { $env:TICH_HOP_HOC_CODE_KEY = (Get-Content (Join-Path $App "api-keys.json") -Raw | ConvertFrom-Json).Qldt.KhoaTichHop } catch { }
-
 function Bat($thuMuc, $dll, $ten, $thamSo = "") {
   Start-Process "dotnet" -ArgumentList "`"$(Join-Path $thuMuc $dll)`" $thamSo" -WorkingDirectory $thuMuc -WindowStyle Hidden `
     -RedirectStandardOutput (Join-Path $Log "$ten.log") -RedirectStandardError (Join-Path $Log "$ten-loi.log")
 }
-Bat $Api "bin\Release\net10.0\CodeDream.Api.dll" "qldt"
-Start-Sleep 5
-# Không có -Funnel thì web tự chặn yêu cầu qua Funnel (appsettings.json: TruyCap:ChoFunnel = false).
-$env:TruyCap__ChoFunnel = if ($Funnel) { "true" } else { "false" }
-$env:TruyCap__ChoCloudflare = if ($Cloudflare) { "true" } else { "false" }
-Bat $App "bin\Release\net10.0\CodeDream.HocCode.dll" "hoc-code"
-Write-Host "Đã bật QLĐT (8080) và web học code (3100). Log: $Log"
 
-# DeepCode: QLĐT đọc .env.deepcode (ENV_FILE), web học code chạy với --environment DeepCode (appsettings.DeepCode.json).
-# Biến môi trường thật được QLĐT ưu tiên hơn file .env, nên đổi khoá tích hợp sang khoá DeepCode trước khi bật.
-$KeyDc = Join-Path $App "api-keys.deepcode.json"
-if ((Test-Path (Join-Path $Api ".env.deepcode")) -and (Test-Path $KeyDc)) {
-  try { $env:TICH_HOP_HOC_CODE_KEY = (Get-Content $KeyDc -Raw | ConvertFrom-Json).Qldt.KhoaTichHop } catch { Remove-Item Env:TICH_HOP_HOC_CODE_KEY -ErrorAction SilentlyContinue }
-  $env:ENV_FILE = ".env.deepcode"
-  Bat $Api "bin\Release\net10.0\CodeDream.Api.dll" "qldt-deepcode"
-  Remove-Item Env:ENV_FILE
-  Start-Sleep 5
-  $env:TruyCap__ChoFunnel = "false"   # Funnel chỉ dùng cho web CodeDream (cổng 3100)
-  Bat $App "bin\Release\net10.0\CodeDream.HocCode.dll" "hoc-code-deepcode" "--environment DeepCode"
-  Write-Host "Đã bật QLĐT DeepCode (4080) và web học code DeepCode (4100)."
+if ($ThuongHieu -eq "deepcode") {
+  # QLĐT đọc .env.deepcode (ENV_FILE), web học code chạy với --environment DeepCode (appsettings.DeepCode.json).
+  # Biến môi trường thật được QLĐT ưu tiên hơn file .env, nên dùng khoá tích hợp của DeepCode.
+  $KeyHoc = $KeyDc; $FileEnv = ".env.deepcode"; $ThamSoHoc = "--environment DeepCode"; $Hau = "-deepcode"
+  $CongWeb = 4000; $CongApi = 4080; $CongHoc = 4100; $MoiTruongWeb = "DeepCode"
+  $ChoFunnel = $false   # Funnel chỉ trỏ vào cổng 3100 (CodeDream)
+} else {
+  $KeyHoc = Join-Path $App "api-keys.json"; $FileEnv = ".env"; $ThamSoHoc = ""; $Hau = ""
+  $CongWeb = 3000; $CongApi = 8080; $CongHoc = 3100; $MoiTruongWeb = "Development"
+  $ChoFunnel = [bool]$Funnel
 }
+
+try { $env:TICH_HOP_HOC_CODE_KEY = (Get-Content $KeyHoc -Raw | ConvertFrom-Json).Qldt.KhoaTichHop } catch { Remove-Item Env:TICH_HOP_HOC_CODE_KEY -ErrorAction SilentlyContinue }
+$env:ENV_FILE = $FileEnv
+Bat $Api "bin\Release\net10.0\CodeDream.Api.dll" "qldt$Hau"
+Remove-Item Env:ENV_FILE
+Start-Sleep 5
+# Không cho Funnel thì web tự chặn yêu cầu qua Funnel (appsettings.json: TruyCap:ChoFunnel = false).
+$env:TruyCap__ChoFunnel = if ($ChoFunnel) { "true" } else { "false" }
+$env:TruyCap__ChoCloudflare = if ($Cloudflare) { "true" } else { "false" }
+Bat $App "bin\Release\net10.0\CodeDream.HocCode.dll" "hoc-code$Hau" $ThamSoHoc
+# Web QLĐT (Blazor) chạy như run.sh: máy chủ dev gửi môi trường qua header Blazor-Environment -> wwwroot/appsettings.<môi trường>.json.
+$env:ASPNETCORE_ENVIRONMENT = $MoiTruongWeb
+Start-Process "dotnet" -ArgumentList "run --project `"$Web`" --no-launch-profile -- --urls http://localhost:$CongWeb" -WorkingDirectory $Web -WindowStyle Hidden `
+  -RedirectStandardOutput (Join-Path $Log "qldt-web$Hau.log") -RedirectStandardError (Join-Path $Log "qldt-web$Hau-loi.log")
+Remove-Item Env:ASPNETCORE_ENVIRONMENT
+Write-Host "Đã bật $ThuongHieu`: web QLĐT $CongWeb, API QLĐT $CongApi, web học code $CongHoc. Log: $Log"
 
 # Cloudflare Tunnel: tên miền của trung tâm -> web học code (CodeDream 3100, DeepCode 4100). Tắt bản cũ rồi bật lại.
 if ($Cloudflare) {
