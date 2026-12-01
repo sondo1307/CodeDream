@@ -273,6 +273,19 @@ Chạy lại script cài đặt, **không có `-Goi`/`--goi`**, thêm hoặc b�
 
 Funnel chỉ dùng cho web CodeDream (cổng 3100). Học sinh DeepCode vào qua `https://deepcode.hoccode.uk`.
 
+**Windows: mỗi lúc chỉ chạy một thương hiệu.** `chay-server.ps1` bật web QLĐT, API QLĐT và web học code của một thương hiệu, tắt thương hiệu kia:
+
+| Thương hiệu | Web QLĐT | API QLĐT | Web học code |
+|---|---|---|---|
+| `codedream` (mặc định) | 3000 | 8080 | 3100, `https://codedream.hoccode.uk` |
+| `deepcode` | 4000 | 4080 | 4100, `https://deepcode.hoccode.uk` |
+
+Đổi thương hiệu (PowerShell thường, không cần admin; thêm `-Funnel` nếu máy dùng Funnel):
+```powershell
+powershell -ExecutionPolicy Bypass -File C:\codedream\CodeDream\hoc-code\trien-khai\chay-server.ps1 -ThuongHieu deepcode -Cloudflare
+```
+Lựa chọn được ghi vào `trien-khai\thuong-hieu.txt`, nên tác vụ **CodeDream server** khi đăng nhập Windows bật lại đúng thương hiệu đó. Tên miền của thương hiệu đang tắt báo lỗi 502.
+
 Muốn thêm tên con khác (ví dụ cho một thương hiệu mới): tạo bản ghi DNS trỏ vào tunnel bằng `cloudflared tunnel route dns hoc-code <tên>.hoccode.uk` (trên máy có `cert.pem`), rồi thêm dòng `hostname` tương ứng vào phần tạo `config.yml` trong hai script cài đặt.
 
 #### Sự cố hay gặp với `hoccode.uk`

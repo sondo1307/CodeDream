@@ -67,6 +67,31 @@ public class TienDoLopTests
     }
 
     [Fact]
+    public async Task HocHaiLop_ChiTinhBaiCuaKhoaHocLopDangXem()
+    {
+        static CodeDream.HocCode.Models.BaiHoc Bai(string id, string chuong) =>
+            new(id, id, "", "cap2", "đề", new Dictionary<string, string>(), [], 3, [], Chuong: chuong);
+        var baiHoc = new CodeDream.HocCode.Services.BaiHocStore([Bai("py1", "newbie-c1"), Bai("sql1", "sql-c01"), Bai("sql2", "sql-c01")]);
+        var lopSql = Lop with { Id = Guid.NewGuid(), Ten = "SQL 1", MucHocCode = ["sql-c01"] };
+        var qldt = new QldtGia();
+        qldt.LopNguoiDay[Gv] = [Lop, lopSql];
+        var nop = new BaiNopStore(null);
+        var phien = new CodeDream.HocCode.TroGiang.PhienStore(TimeProvider.System);
+        var svc = new TienDoLopService(qldt, nop, phien, baiHoc);
+        nop.Ghi(HsAn, "py1", "python", "x", "AC", 3, 3, 10);
+        nop.Ghi(HsAn, "py1", "python", "x", "AC", 3, 3, 10);
+        nop.Ghi(HsAn, "sql1", "sql", "x", "AC", 3, 3, 10);
+        nop.Ghi(HsAn, "sql2", "sql", "x", "WA", 1, 3, 10);
+
+        var sql = (await svc.LopAsync(CoHang, lopSql.Id)).HocVien.Single(h => h.UserId == HsAn);
+        var tatCa = (await svc.LopAsync(CoHang, Lop.Id)).HocVien.Single(h => h.UserId == HsAn);   // khoá mở mọi chương
+
+        Assert.Equal((1, 1, 2), (sql.SoDung, sql.SoSai, sql.SoLanNop));
+        Assert.Equal(["sql1", "sql2"], sql.Bai.Keys.Order());
+        Assert.Equal((2, 1, 4), (tatCa.SoDung, tatCa.SoSai, tatCa.SoLanNop));
+    }
+
+    [Fact]
     public async Task LichSu_KemCode_MoiNhatTruoc()
     {
         var (svc, nop) = Tao();

@@ -1,5 +1,6 @@
 using CodeDream.HocCode.HoiDap;
 using CodeDream.HocCode.LienKet;
+using CodeDream.HocCode.Services;
 using CodeDream.HocCode.TroGiang;
 
 namespace CodeDream.HocCode.TienDo;
@@ -17,8 +18,10 @@ public sealed record TienDoLop(Guid LopId, string Ten, List<TienDoHocVien> HocVi
 /// <summary>
 /// Thầy cô xem quá trình làm bài của học viên lớp mình. Quyền giống phần hỏi đáp:
 /// chỉ lớp đang phụ trách trên QLĐT (admin xem mọi lớp), và chỉ học viên đang ở trong lớp đó.
+/// Chỉ tính bài thuộc các chương khoá học của lớp mở cho (<see cref="LopQldt.MucHocCode"/>): học viên học cùng lúc
+/// lớp Python và lớp SQL thì tiến độ lớp SQL không cộng bài Python.
 /// </summary>
-public sealed class TienDoLopService(IQldtClient qldt, BaiNopStore nop, PhienStore phien)
+public sealed class TienDoLopService(IQldtClient qldt, BaiNopStore nop, PhienStore phien, BaiHocStore? baiHoc = null)
 {
     async Task<LopQldt> LopDuocXemAsync(NguoiDungHienTai nd, Guid lopId, CancellationToken ct)
     {
@@ -31,10 +34,14 @@ public sealed class TienDoLopService(IQldtClient qldt, BaiNopStore nop, PhienSto
     public async Task<TienDoLop> LopAsync(NguoiDungHienTai nd, Guid lopId, CancellationToken ct = default)
     {
         var lop = await LopDuocXemAsync(nd, lopId, ct);
+        var muc = baiHoc is null ? null : QuyenMuc.MoRongNhom(lop.MucHocCode, baiHoc);
+        bool CuaLop(string baiId) => muc is null || QuyenMuc.DuocHoc(muc, baiHoc!.Lay(baiId)?.Chuong);
         var hv = (lop.HocVien ?? []).Select(h =>
         {
-            var bai = h.UserId is { } uid ? nop.TrangThai(uid) : new Dictionary<string, TrangThaiBai>();
-            var pt = h.UserId is { } u2 ? phien.DemPhanTich(u2.ToString()) : new Dictionary<string, int>();
+            IReadOnlyDictionary<string, TrangThaiBai> bai = h.UserId is { } uid
+                ? nop.TrangThai(uid).Where(x => CuaLop(x.Key)).ToDictionary() : new Dictionary<string, TrangThaiBai>();
+            IReadOnlyDictionary<string, int> pt = h.UserId is { } u2
+                ? phien.DemPhanTich(u2.ToString()).Where(x => CuaLop(x.Key)).ToDictionary() : new Dictionary<string, int>();
             return new TienDoHocVien(h.Id, h.HoTen, h.UserId,
                 bai.Values.Count(b => b.TrangThai == "dung"),
                 bai.Values.Count(b => b.TrangThai == "sai"),

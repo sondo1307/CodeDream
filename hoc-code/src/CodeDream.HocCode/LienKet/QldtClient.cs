@@ -25,8 +25,10 @@ public sealed record NguoiQldt(Guid Id, string HoTen);
 /// <summary>Học viên trong lớp; tài khoản web học code do QLĐT tự cấp khi học viên vào trung tâm.</summary>
 public sealed record HocVienTrongLop(Guid Id, string HoTen, Guid? UserId, string? Truong, string? TaiKhoanHocCode = null, string? MatKhauHocCode = null);
 public sealed record LopQldt(Guid Id, string Ten, string? MaLop, string TrangThai, string? KhoaHoc,
-    NguoiQldt? GiaoVien, NguoiQldt? TroGiang, NguoiQldt? QuanLy, List<HocVienTrongLop>? HocVien = null)
+    NguoiQldt? GiaoVien, NguoiQldt? TroGiang, NguoiQldt? QuanLy, List<HocVienTrongLop>? HocVien = null,
+    List<string>? MucHocCode = null)
 {
+    // MucHocCode: chương (id hoặc tên nhóm) khoá học của lớp mở cho, chỉ có ở danh sách lớp của người dạy. null = mọi chương.
     /// <summary>Những người được xem và trả lời câu hỏi của lớp này.</summary>
     public IEnumerable<Guid> NguoiDay => new[] { GiaoVien, TroGiang, QuanLy }.OfType<NguoiQldt>().Select(n => n.Id);
 }
