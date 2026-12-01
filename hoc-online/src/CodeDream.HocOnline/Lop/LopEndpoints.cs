@@ -71,7 +71,7 @@ public static partial class LopEndpoints
             var hienTai = k.HienTai;
             if (nd.LaNguoiDay)
             {
-                t.DungBuoiDayThay(hienTai);
+                t.DungBuoiDayThay(hienTai, thu);
                 // Người dạy vào là mở lại lớp (cả buổi đã bấm kết thúc, còn trong cửa sổ của buổi).
                 kho.MoLai(id);
                 if (hienTai is not null)
@@ -467,11 +467,11 @@ public static partial class LopEndpoints
             return anhKt.DuongDan(id, ten) is { } p ? Results.File(p, "image/jpeg") : throw LoiApi.KhongThay("Không có ảnh này.");
         });
 
-        g.MapPost("/ket-thuc", async (Guid id, HttpContext ctx, QuyenLop quyen, DongHoLop dongHo, KhoTrangThaiLop kho) =>
+        g.MapPost("/ket-thuc", async (Guid id, HttpContext ctx, QuyenLop quyen, DongHoLop dongHo, KhoTrangThaiLop kho, CheDoThu cheDoThu) =>
         {
             var t = await quyen.KiemTra(ctx, id);
             t.ChiNguoiDay();
-            t.DungBuoiDayThay(kho.Tim(id));
+            t.DungBuoiDayThay(kho.Tim(id), cheDoThu.Bat);
             var (daChot, loi) = await dongHo.KetThuc(id, tuDong: false);
             return Results.Ok(new { diemDanh = new { daChot, loi } });
         });

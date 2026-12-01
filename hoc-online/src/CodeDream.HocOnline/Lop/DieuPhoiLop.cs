@@ -35,20 +35,24 @@ public sealed record LopTruyCap(NguoiDung Nguoi, LopQldt Lop)
 
     /// <summary>
     /// (A4) Người dạy thay chỉ điều khiển lớp trong buổi mình dạy thay (<c>day_thay_buoi</c>); buổi khác của lớp → 403.
-    /// QLĐT cũ không gửi danh sách buổi thì như trước (cả lớp).
+    /// QLĐT cũ không gửi danh sách buổi thì như trước (cả lớp). Chế độ thử, lúc không có buổi nào đang diễn ra: người có buổi dạy thay
+    /// trong lớp vẫn vào / điều khiển được (như người dạy chính, mục 12.5).
     /// </summary>
-    public void DungBuoiDayThay(MocBuoi? buoi)
+    public void DungBuoiDayThay(MocBuoi? buoi, bool cheDoThu = false)
     {
         if (!Nguoi.LaNguoiDay || !Lop.DayThay || Nguoi.VaiTro == VaiTro.QuanTri || Lop.DayThayBuoi is null) return;
-        if (buoi is null || !Lop.DayThayBuoi.Contains(buoi.Id))
-            throw LoiApi.KhongCoQuyen("Bạn dạy thay buổi khác của lớp này, chưa điều khiển được buổi học lúc này.");
+        if (buoi is not null && Lop.DayThayBuoi.Contains(buoi.Id)) return;
+        if (buoi is null && cheDoThu && Lop.DayThayBuoi.Count > 0) return;
+        throw LoiApi.KhongCoQuyen(buoi is null
+            ? "Chưa tới buổi bạn dạy thay. Lớp mở cho bạn từ 15 phút trước giờ bắt đầu buổi đó."
+            : "Bạn dạy thay buổi khác của lớp này, chưa điều khiển được buổi học lúc này.");
     }
 
-    public void DungBuoiDayThay(LopDangHoc? l)
+    public void DungBuoiDayThay(LopDangHoc? l, bool cheDoThu = false)
     {
         MocBuoi? b = null;
         if (l is not null) lock (l.Khoa) b = l.Buoi;
-        DungBuoiDayThay(b);
+        DungBuoiDayThay(b, cheDoThu);
     }
 
     /// <summary>Danh tính → học viên (theo danh sách lớp QLĐT trả cho người dạy; học sinh không có danh sách này).</summary>

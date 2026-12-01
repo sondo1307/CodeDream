@@ -122,6 +122,9 @@ public sealed partial class V3Tests
         T(true, [_buoi.Id]).DungBuoiDayThay(m);
         Assert.Equal(403, Assert.Throws<LoiApi>(() => T(true, [_buoi.Id]).DungBuoiDayThay(khac)).Status);
         Assert.Equal(403, Assert.Throws<LoiApi>(() => T(true, [_buoi.Id]).DungBuoiDayThay((MocBuoi?)null)).Status);
+        T(true, [_buoi.Id]).DungBuoiDayThay((MocBuoi?)null, cheDoThu: true);   // chế độ thử ngoài giờ: vào được
+        Assert.Equal(403, Assert.Throws<LoiApi>(() => T(true, [_buoi.Id]).DungBuoiDayThay(khac, cheDoThu: true)).Status); // buổi khác đang diễn ra
+        Assert.Equal(403, Assert.Throws<LoiApi>(() => T(true, []).DungBuoiDayThay((MocBuoi?)null, cheDoThu: true)).Status); // không dạy thay buổi nào
         T(false, null).DungBuoiDayThay(khac);              // giáo viên của lớp
         T(true, null).DungBuoiDayThay(khac);               // QLĐT cũ: không có danh sách buổi
         new LopTruyCap(gv with { VaiTro = VaiTro.QuanTri }, T(true, []).Lop).DungBuoiDayThay(khac);
