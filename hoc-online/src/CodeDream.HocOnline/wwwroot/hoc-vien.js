@@ -27,17 +27,29 @@ let khoaLop = false;          // phòng chờ: lớp đang khoá theo lịch
 let henLich = null;
 let sapKetThucLuc = null;     // tin sap-ket-thuc {luc} (dự phòng khi metadata chưa tới)
 let bang = null, thanhBang = null;
+let cauHoi = null;            // (mục 57) câu hỏi nhanh (cau-hoi.js): thẻ nổi góc dưới trái sân khấu
 const thuTuMan = new Map();   // trackSid màn hình người dạy → thứ tự thấy được (lấy track phát sau cùng)
 let demMan = 0;
 // (v6) Giám sát AI (giam-sat-ai.js): mô hình màn hình + camera chạy ngay trên máy học sinh, chỉ khi lớp bật `tt.ai.giamSat`.
 let giamSatAi = null;
 let daiAiThuNho = false;      // học sinh bấm ✕: dải thu thành chấm #cham-ai (không ẩn hẳn được)
+// (mục 56) Thiết bị bắt buộc theo cài đặt của giáo viên (`tt.thietBi`; phòng chờ lấy GET /thiet-bi). Máy chủ cũ không gửi → bắt cả hai.
+let ycTb = BatBuocThietBi.chuan(null), ycTbJson = '';
+let viPhamTb = null;          // { tu: Date.now() lúc thấy tắt, thieu: ['cam' | 'man-hinh'] } — giữ qua chuyển phòng
+let dangRaVaoTb = false;      // đang xin ra vì hết giờ (một lần)
+// (mục 58) Điện thoại / máy tính bảng: trình duyệt không chia sẻ được màn hình. Khai với máy chủ ở POST /vao?diDong=true; lớp bật
+// "cho điện thoại" thì được miễn chia sẻ màn hình (ycMinh), không bật mà lớp bắt chia sẻ màn hình thì không vào được.
+const diDong = !BatBuocThietBi.chiaSeManHinhDuoc(navigator, window.isSecureContext);
+const ycMinh = () => BatBuocThietBi.cuaToi(ycTb, diDong);
+const duongVao = () => apiLop('/vao' + (diDong ? '?diDong=true' : ''));
 
 // ---------- Phòng chờ ----------
 async function khoiDong() {
   if (!lopId) { $('#ten-lop').textContent = 'Không rõ lớp'; $('#loi-cho').textContent = 'Đường dẫn thiếu mã lớp. Mở lớp từ trang "Lớp của tôi".'; return; }
   try {
-    const [toi, ds, lichDau] = await Promise.all([api('/api/toi'), api('/api/lop'), taiLich()]);
+    const [toi, ds, lichDau, tbDau] = await Promise.all([api('/api/toi'), api('/api/lop'), taiLich(),
+      api(apiLop('/thiet-bi'), { chuyen401: false }).catch(() => null)]);
+    apYeuCauTb(tbDau);
     if (laNguoiDay(toi.vaiTro)) { location.replace('/giao-vien.html?lop=' + encodeURIComponent(lopId)); return; }
     const lop = ds.find((l) => chuanId(l.id) === chuanId(lopId));
     if (!lop) {
@@ -49,9 +61,10 @@ async function khoiDong() {
     $('#ban-la').replaceChildren('Bạn: ', taoTheTag('b', {}, toi.hoTen || ''));
     document.title = lop.ten;
     giaiDoan = 'cho';
+    veDiDong();
     hienBaoAiCho();
     $('#nut-cam').disabled = false;
-    $('#nut-man').disabled = false;
+    $('#nut-man').disabled = diDong;
     apLich(lichDau, false);
   } catch (err) {
     if (err.status !== 401) $('#loi-cho').textContent = err.message;
@@ -99,7 +112,7 @@ setInterval(async () => {
 }, 60_000);
 setInterval(() => {
   if (giaiDoan === 'cho' && khoaLop) capNhatDemMo(lich);
-  if (giaiDoan === 'lop') { veSapKetThuc(tt.sapKetThuc || sapKetThucLuc); capNhatNhom(); }
+  if (giaiDoan === 'lop') { veSapKetThuc(tt.sapKetThuc || sapKetThucLuc); capNhatNhom(); kiemThietBi(); }
 }, 1000);
 
 async function batCam() {
@@ -107,7 +120,7 @@ async function batCam() {
   camTrack = await LK.createLocalVideoTrack({ resolution: LK.VideoPresets.h360.resolution, facingMode: 'user' });
   camTrack.attach($('#xem-cam'));
   if (giaiDoan === 'lop') camTrack.attach($('#cam-minh'));
-  camTrack.on(LK.TrackEvent.Ended, () => biChan('Camera đã bị tắt hoặc rút ra. Bật lại camera để tiếp tục học.'));
+  camTrack.on(LK.TrackEvent.Ended, tatThietBi);   // tắt cam / rút cam / thu hồi quyền camera
 }
 
 async function batManHinh() {
@@ -129,16 +142,114 @@ async function batManHinh() {
   }
   manTrack = t;
   manTrack.attach($('#xem-man'));
-  manTrack.on(LK.TrackEvent.Ended, () => biChan('Bạn đã dừng chia sẻ màn hình. Chia sẻ lại toàn màn hình để tiếp tục học.'));
+  manTrack.on(LK.TrackEvent.Ended, tatThietBi);   // nút "Dừng chia sẻ" của trình duyệt / thu hồi quyền
 }
 
 const conSong = (t) => t?.mediaStreamTrack?.readyState === 'live';
+const dangCo = () => ({ cam: conSong(camTrack), manHinh: conSong(manTrack) });
 
 function capNhatNutCho() {
   $('#nut-cam').classList.toggle('xong', conSong(camTrack));
   $('#nut-man').classList.toggle('xong', conSong(manTrack));
-  $('#nut-vao').disabled = giaiDoan !== 'cho' || khoaLop || !(conSong(camTrack) && conSong(manTrack));
+  $('#nut-vao').disabled = giaiDoan !== 'cho' || khoaLop || !BatBuocThietBi.duVao(ycMinh(), dangCo());
   $('#nut-vao').textContent = khoaLop ? 'Lớp chưa mở' : 'Vào lớp';
+}
+
+// (mục 56) Áp cài đặt thiết bị của lớp: chữ phòng chờ, nút, chú thích trạng thái; trong lớp thì kiểm lại ngay.
+function apYeuCauTb(x) {
+  if (!x) return;
+  const moi = BatBuocThietBi.chuan(x);
+  const json = JSON.stringify(moi);
+  if (json === ycTbJson) return;
+  const doi = ycTbJson !== '';
+  // Như máy chủ (GiamSatThietBi.DatCaiDat): vừa chuyển sang "cho ra" / đổi thời gian chờ khi đang tắt → tính lại đủ choGiay từ bây giờ.
+  if (viPhamTb && moi.hanhDong === 'moi-ra' && (ycTb.hanhDong !== moi.hanhDong || ycTb.choGiay !== moi.choGiay)) viPhamTb.tu = Date.now();
+  ycTb = moi; ycTbJson = json;
+  const toi = ycMinh();
+  $('#nut-cam').textContent = '1. Bật camera' + (toi.cam ? '' : ' (không bắt buộc)');
+  $('#nut-man').textContent = diDong ? '2. Không chia sẻ được màn hình' : '2. Chia sẻ toàn màn hình' + (toi.manHinh ? '' : ' (không bắt buộc)');
+  $('#yeu-cau-cho').textContent = BatBuocThietBi.moTaCaiDat(ycTb) + ' Giáo viên có thể kiểm tra màn hình và camera của bạn bất kỳ lúc nào trong giờ học.';
+  for (const [id, can, ten] of [['#tt-cam', toi.cam, 'Camera'], ['#tt-man', toi.manHinh, 'Chia sẻ màn hình']]) {
+    const chu = id === '#tt-man' && diDong ? 'Chia sẻ màn hình (thiết bị này không chia sẻ được)' : `${ten} (${can ? 'phải luôn bật' : 'không bắt buộc'})`;
+    $(id).title = chu;
+    $(id).setAttribute('aria-label', chu);
+  }
+  veDiDong();
+  if (doi && giaiDoan === 'lop') thongBao('Giáo viên đã đổi yêu cầu: ' + BatBuocThietBi.moTaCaiDat(ycTb));
+  capNhatNutCho();
+  kiemThietBi();
+}
+
+// (mục 58) Khung báo ở phòng chờ khi trình duyệt không chia sẻ được màn hình: lớp không nhận điện thoại → nói rõ phải dùng máy tính;
+// lớp nhận / không bắt màn hình → nói rõ được vào, thầy cô sẽ thấy em dùng điện thoại.
+function veDiDong() {
+  $('#bao-di-dong').hidden = !diDong;
+  $('#o-xem-man').hidden = diDong;
+  if (!diDong) return;
+  const chan = BatBuocThietBi.chanDiDong(ycTb, diDong);
+  $('#bao-di-dong').classList.toggle('chan', chan);
+  $('#bao-di-dong-tieu-de').textContent = chan ? '📱 Lớp này cần vào bằng máy tính' : '📱 Bạn đang dùng điện thoại / máy tính bảng';
+  $('#bao-di-dong-chu').textContent = chan ? BatBuocThietBi.LOI_DI_DONG
+    : 'Thiết bị này không chia sẻ được màn hình. ' + (ycTb.manHinh
+      ? 'Thầy cô cho phép vào lớp không cần chia sẻ màn hình; thầy cô sẽ thấy bạn đang dùng điện thoại.'
+      : 'Lớp không bắt chia sẻ màn hình nên bạn vẫn vào học được.');
+}
+
+// Track cam / màn hình vừa chết (Ended): gỡ khỏi phòng để giáo viên và máy chủ thấy ngay, rồi kiểm bắt buộc.
+async function tatThietBi() {
+  if (giaiDoan !== 'lop') { capNhatNutCho(); return; }
+  kiemThietBi();
+  capNhatThanh();
+  const lp = room?.localParticipant;
+  if (!lp) return;
+  for (const pub of lp.trackPublications.values())
+    if (pub.track && pub.track.mediaStreamTrack.readyState === 'ended') await lp.unpublishTrack(pub.track).catch(() => {});
+}
+
+// Báo máy chủ (để giáo viên biết sớm; máy chủ vẫn tự kiểm qua LiveKit). Lỗi bỏ qua.
+function baoThietBi(thieu, hetGio = false) {
+  return api(apiLop('/thiet-bi/bao'), { method: 'POST', body: hetGio ? { thieu, hetGio } : { thieu }, chuyen401: false }).catch(() => null);
+}
+
+// Kiểm thiết bị bắt buộc (mỗi giây trong lớp, khi track chết, khi đổi cài đặt): thiếu → khung cảnh báo (+ đếm ngược nếu giáo viên
+// đặt "cho ra khỏi lớp"); bật lại đủ → bỏ cảnh báo; hết giờ → ra khỏi lớp.
+function kiemThietBi() {
+  if (giaiDoan !== 'lop') return;
+  const yc = ycMinh();
+  const ds = BatBuocThietBi.thieu(yc, dangCo());
+  if (!ds.length) {
+    if (viPhamTb) {
+      viPhamTb = null;
+      $('#chan').hidden = true;
+      $('#loi-chan').textContent = '';
+      baoThietBi([]);
+    }
+    return;
+  }
+  const cu = viPhamTb?.thieu.join() ?? null;
+  if (!viPhamTb) viPhamTb = { tu: Date.now(), thieu: ds };
+  else viPhamTb.thieu = ds;
+  if (cu !== ds.join()) baoThietBi(ds);
+  const con = BatBuocThietBi.conLaiGiay(yc, viPhamTb.tu, Date.now());
+  // (mục 58) Đang trong lớp bằng điện thoại mà thầy cô thôi cho phép: không "bật lại" được màn hình, chỉ còn cách vào bằng máy tính.
+  const canMayTinh = diDong && ds.includes('man-hinh');
+  $('#tieu-de-chan').textContent = canMayTinh ? 'Lớp cần vào bằng máy tính' : con == null ? 'Bạn cần bật lại để học tiếp' : 'Bật lại ngay để ở lại lớp';
+  $('#ly-do-chan').textContent = canMayTinh ? 'Thầy cô vừa bắt buộc chia sẻ toàn màn hình. ' + BatBuocThietBi.LOI_DI_DONG
+    : BatBuocThietBi.loiCanhBao(yc, ds, con);
+  $('#nut-bat-lai').hidden = canMayTinh;
+  $('#dem-chan').hidden = con == null;
+  if (con != null) $('#dem-chan').textContent = `Còn ${con} giây`;
+  $('#chan').hidden = false;
+  if (con === 0 && !dangChuyen) hetGioThietBi(ds);
+}
+
+// Hết giờ chờ: xin máy chủ cho ra (máy chủ báo giáo viên và gỡ khỏi phòng), rồi rời lớp. Vào lại phải bật lại thiết bị ở phòng chờ.
+async function hetGioThietBi(ds) {
+  if (dangRaVaoTb) return;
+  dangRaVaoTb = true;
+  await Promise.race([baoThietBi(ds, true), new Promise((ok) => setTimeout(ok, 3000))]);
+  ketThuc('Bạn đã bị cho ra khỏi lớp',
+    `Bạn đã ${BatBuocThietBi.moTa(ds)} quá ${ycTb.choGiay} giây. Bấm "Vào lại", bật lại rồi vào lớp như thường.`, true);
 }
 
 async function thu(fn) {
@@ -159,7 +270,7 @@ $('#nut-vao').onclick = () => thu(vaoLop);
 async function vaoLop() {
   $('#nut-vao').disabled = true;
   try {
-    phien = await api(apiLop('/vao'), { method: 'POST' });
+    phien = await api(duongVao(), { method: 'POST' });
     await ketNoi(null);
   } catch (err) {
     const r = room; room = null; r?.disconnect(false);
@@ -178,14 +289,17 @@ async function vaoLop() {
   $('#lop').hidden = false;
   $('#tieu-de-lop').textContent = phien.lop?.ten || '';
   document.title = phien.lop?.ten || document.title;
-  camTrack.attach($('#cam-minh'));
+  camTrack?.attach($('#cam-minh'));   // (mục 56) camera có thể không bắt buộc
   chat = taoKhungChat($('#ds-tin'), phien.ban?.danhTinh);
   taiChat();
+  cauHoi ??= taoCauHoiHocSinh({ apiLop, goc: $('.cot-san-khau') });
+  cauHoi.tai();   // vào muộn: vẫn thấy câu đang mở
   if (!oNhom()) bang?.tai();
   capNhatThanh();
   capNhatChat();
   capNhatNutAmThanh();
   capNhatAi();
+  kiemThietBi();
   // Trạng thái lớp lúc kết nối xong có thể đã đổi nhóm (lỡ tin chuyen-phong khi chưa vào hẳn): kiểm lại.
   if (nhomCuaToi(tt) !== (phien.nhomSo ?? null)) chuyenPhong();
 }
@@ -304,10 +418,13 @@ function ganSuKien(r) {
      else if (topic === 'moi-mic') { if (!tt.khoaMic) $('#hop-moi-mic').hidden = false; }
      else if (topic === 'chuyen-phong') chuyenPhong();
      else if (topic === 'chat') chat?.them(tin);
+     else if (topic === 'cau-hoi') cauHoi?.nhan(tin);
      else if (topic === 'ket-thuc') ketThuc(tin.tuDong ? 'Lớp học đã kết thúc (hết giờ học)' : 'Lớp học đã kết thúc');
      else if (topic === 'sap-ket-thuc') { sapKetThucLuc = tin.luc || null; veSapKetThuc(tt.sapKetThuc || sapKetThucLuc); }
      else if (topic === 'bang') bang?.nhanTin(tin);
      else if (topic === 'moi-ra') ketThuc('Giáo viên đã mời bạn ra khỏi lớp. Nhờ giáo viên cho vào lại nhé.');
+     // (mục 56) Máy chủ cho ra vì tắt thiết bị bắt buộc quá hạn: vào lại được sau khi bật lại.
+     else if (topic === 'thiet-bi-moi-ra') ketThuc('Bạn đã bị cho ra khỏi lớp', (tin.lyDo || '') + ' Bấm "Vào lại", bật lại rồi vào lớp như thường.', true);
    }))
    // Kết nối lại phòng (mục 15.3): tin bang / trạng thái có thể đã lỡ → tải lại bảng, đặt lại quyền xem.
    .on(E.Reconnected, day(() => {
@@ -315,6 +432,7 @@ function ganSuKien(r) {
      capNhatQuyenXem();
      if (r.metadata) apTrangThai(docTrangThai(r.metadata));
      if (giaiDoan === 'lop' && !oNhom()) bang?.tai();
+     if (giaiDoan === 'lop') cauHoi?.tai();   // tin cau-hoi có thể đã lỡ
      veKhung();
    }))
    .on(E.Disconnected, (lyDo) => { if (r === room && !dangChuyen) xuLyNgat(lyDo); });
@@ -345,7 +463,7 @@ async function chuyenPhong(lyDoNgat) {
   try {
     do {
       canChuyenLai = false;
-      const moi = await api(apiLop('/vao'), { method: 'POST' });
+      const moi = await api(duongVao(), { method: 'POST' });
       if (giaiDoan !== 'lop') return;   // ket-thuc / moi-ra tới trong lúc chờ
       const cu = room;
       // Vẫn đúng phòng và còn kết nối thì thôi.
@@ -365,6 +483,7 @@ async function chuyenPhong(lyDoNgat) {
       if (giaiDoan !== 'lop') return;
     } while (canChuyenLai || lechNhom());
     taiChat();
+    cauHoi?.tai();   // sang / về phòng nhóm: lỡ tin trong lúc chuyển thì lấy lại
     if (phien.phong !== phongCu) thongBao(oNhom() ? `Bạn đã vào ${tenNhom(tt, phien.nhomSo)}` : 'Bạn đã về lớp chính');
   } catch (err) {
     if (err.status === 401) return;
@@ -404,6 +523,7 @@ function apTrangThai(moi) {
   if (tt.khoaMic && room?.localParticipant.isMicrophoneEnabled) room.localParticipant.setMicrophoneEnabled(false).catch(() => {});
   if (tt.khoaMic) $('#hop-moi-mic').hidden = true;
   if (tt.sapKetThuc) sapKetThucLuc = null;
+  apYeuCauTb(tt.thietBi);
   capNhatThanh();
   capNhatChat();
   veKhung();
@@ -470,6 +590,25 @@ function chuCho(chu) {
   return chuChoCu;
 }
 
+// (mục 55) Cam người dạy cho sân khấu / ô bên: danh tính (VideoXa.chonCamGv), người đang nói được ưu tiên.
+function camGvTheoThuTu(gvs, sanKhauLaCam) {
+  const coCam = gvs.filter((p) => videoDangPhat(p, S.Camera)).map((p) => p.identity);
+  const dangNoi = (room?.activeSpeakers || []).find((p) => laGiaoVien(p) && coCam.includes(p.identity));
+  return VideoXa.chonCamGv(coCam, dangNoi?.identity || null, sanKhauLaCam);
+}
+
+// Gắn cam người dạy vào phần tử cố định #cam-gv (null = để trống). Trước đây ẩn ô bằng `srcObject = null` mà track vẫn ghi
+// phần tử trong attachedElements → thầy cô tắt cam tạm (TrackMuted) rồi bật lại, hoặc cam lên / rời sân khấu, ô đen mãi.
+let camGvDangGan = null;
+function ganCamGv(track) {
+  const v = $('#cam-gv');
+  if (camGvDangGan && camGvDangGan !== track) camGvDangGan.detach(v);
+  camGvDangGan = track;
+  if (!track) { if (v.srcObject) v.srcObject = null; return; }
+  if (VideoXa.canGanLai(track, v)) track.attach(v);
+  phatLaiVideo(v);
+}
+
 // Sân khấu phòng chính (mục 16.1): màn hình học sinh được trình chiếu > màn hình người dạy (phát sau cùng)
 // > bảng trắng (khi hiện) > cam người dạy (người đang nói, không thì người đầu tiên có cam) > chữ chờ.
 function chonSanKhau(gvs) {
@@ -490,9 +629,8 @@ function chonSanKhau(gvs) {
   }
   if (manGv) return { noiDung: 'man-hinh-gv', track: manGv };
   if (tt.bang?.hien && bang) return { noiDung: 'bang' };
-  const coCam = gvs.filter((p) => videoDangPhat(p, S.Camera));
-  const dangNoi = (r.activeSpeakers || []).find((p) => laGiaoVien(p) && coCam.includes(p));
-  const gvCam = dangNoi || coCam[0];
+  const { sanKhau } = camGvTheoThuTu(gvs, false);
+  const gvCam = sanKhau && gvs.find((p) => p.identity === sanKhau);
   if (gvCam) return { noiDung: 'cam-gv', track: videoDangPhat(gvCam, S.Camera) };
   return { noiDung: 'cho', chu: gvs.length ? `${gvs[0].name} chưa bật camera` : 'Đang chờ giáo viên…' };
 }
@@ -503,8 +641,6 @@ function veKhung() {
   const khung = $('#khung-chinh');
   const nguoi = [...r.remoteParticipants.values()];
   const gvs = nguoi.filter(laGiaoVien);
-  const coCam = gvs.filter((p) => videoDangPhat(p, S.Camera));
-  const camGv = coCam.length ? videoDangPhat(coCam[0], S.Camera) : null;
   let noiDung;
 
   if (oNhom()) {
@@ -526,14 +662,16 @@ function veKhung() {
     khung.className = 'khung-chinh';
     if (sk.noiDung === 'bang') datCon(khung, bang.vung);
     else datCon(khung, sk.track ? videoCua(sk.track) : chuCho(sk.chu || ''));
-    // Cam người dạy đang ở sân khấu: đổi sang cam của đúng người đó cho ô bên.
   }
   khung.dataset.noiDung = noiDung;
-  $('#o-cam-gv').hidden = oNhom() || noiDung === 'cam-gv';
+  // Ô bên (#o-cam-gv): sân khấu đang là cam người dạy → cam của người dạy KHÁC (nếu có); không thì cam người dạy đang nói / đầu tiên.
+  // Trùng người với sân khấu thì ô ẩn nhưng vẫn gắn track (như trước).
+  const { ben, anBen } = oNhom() ? { ben: null, anBen: true } : camGvTheoThuTu(gvs, noiDung === 'cam-gv');
+  const gvBen = ben ? gvs.find((p) => p.identity === ben) : null;
+  $('#o-cam-gv').hidden = oNhom() || anBen;
+  $('#o-cam-gv > span').textContent = gvBen?.name || 'Giáo viên';
   $('#toan-man-hs').hidden = !['man-hinh-gv', 'trinh-chieu', 'cam-gv'].includes(noiDung) || !khung.querySelector('video');
-  const v = $('#cam-gv');
-  if (camGv && !oNhom()) { if (!camGv.attachedElements.includes(v)) camGv.attach(v); }
-  else if (v.srcObject) v.srcObject = null;
+  ganCamGv(gvBen ? videoDangPhat(gvBen, S.Camera) : null);
   const duocVe = hsDuocVe() && noiDung === 'bang';
   // Tắt "Cho học sinh vẽ" mà em còn nét trên bảng: vẫn hoàn tác được (mục 15.2), chỉ hiện nút Hoàn tác.
   const chiHoanTac = !duocVe && giaiDoan === 'lop' && !oNhom() && noiDung === 'bang' && !!bang?.coNetCuaToi;
@@ -669,35 +807,34 @@ function ketThuc(chu, phu = '', choVaoLai = false) {
   $('#ket-thuc').hidden = false;
 }
 
-// ---------- Tắt cam / dừng chia sẻ giữa giờ ----------
-async function biChan(lyDo) {
-  if (giaiDoan !== 'lop') { capNhatNutCho(); return; }
-  $('#ly-do-chan').textContent = lyDo;
-  $('#chan').hidden = false;
-  capNhatThanh();
-  // Gỡ track đã chết để giáo viên thấy ngay trạng thái "không có".
-  const lp = room?.localParticipant;
-  if (!lp) return;
-  for (const pub of lp.trackPublications.values())
-    if (pub.track && pub.track.mediaStreamTrack.readyState === 'ended') await lp.unpublishTrack(pub.track).catch(() => {});
-}
-
+// ---------- Tắt cam / dừng chia sẻ giữa giờ (mục 56: kiemThietBi) ----------
+// "Bật lại": chỉ bật thiết bị bắt buộc đang tắt rồi phát lên phòng; bật đủ thì kiemThietBi bỏ cảnh báo và báo máy chủ.
 $('#nut-bat-lai').onclick = async () => {
+  $('#nut-bat-lai').disabled = true;
   try {
     const lp = room?.localParticipant;
-    if (!conSong(camTrack)) {
+    const ds = BatBuocThietBi.thieu(ycMinh(), dangCo());
+    // Phát lỗi thì dừng track vừa tạo: track sống mà chưa lên phòng không được tính là "đã bật lại" (máy chủ vẫn thấy thiếu).
+    const phat = async (t, tuyChon) => {
+      if (!lp) return;
+      try { await lp.publishTrack(t, tuyChon); } catch (e) { t.stop(); throw e; }
+    };
+    if (ds.includes('cam')) {
       await batCam();
-      if (lp) await lp.publishTrack(camTrack, { source: S.Camera, simulcast: true, videoSimulcastLayers: [LK.VideoPresets.h180] });
+      await phat(camTrack, { source: S.Camera, simulcast: true, videoSimulcastLayers: [LK.VideoPresets.h180] });
     }
-    if (!conSong(manTrack)) {
+    if (ds.includes('man-hinh')) {
       await batManHinh();
-      if (lp) await lp.publishTrack(manTrack, TUY_CHON_MAN);
+      await phat(manTrack, TUY_CHON_MAN);
     }
-    $('#chan').hidden = true;
+    $('#loi-chan').textContent = '';
     capNhatQuyenXem();
-    capNhatThanh();
   } catch (err) {
-    $('#ly-do-chan').textContent = err.name === 'NotAllowedError' ? 'Bạn chưa cho phép. Bấm "Bật lại" và chọn Cho phép.' : err.message;
+    $('#loi-chan').textContent = err.name === 'NotAllowedError' ? 'Bạn chưa cho phép. Bấm "Bật lại" và chọn Cho phép.' : err.message;
+  } finally {
+    $('#nut-bat-lai').disabled = false;
+    capNhatThanh();
+    kiemThietBi();
   }
 };
 

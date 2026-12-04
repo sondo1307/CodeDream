@@ -18,7 +18,7 @@ Không gọi API AI bên ngoài. Hợp đồng: `docs/thiet-ke.md` **bản 6** (
 | Luật | L0–L4 y hệt bản Python (`wwwroot/nhan-dien/quyet-dinh.mjs`, khớp 600 ca sinh từ hàm Python) và cùng `wwwroot/nhan-dien/cau-hinh.json` (bản chuẩn duy nhất) |
 | Thư viện | `onnxruntime-web@1.31.1` (npm, 26/10/2026), **wasm một luồng** (không cần cross-origin isolation), chạy trong Worker |
 | Tải một lần (cache lâu dưới `/lib/`) | màn hình: 22,9 + 4,7 + 10,9 MB mô hình + `ort-wasm-simd-threaded.wasm` 14,8 MB (brotli sẵn 2,4 MB) + JS; camera: MediaPipe wasm 14,6 MB (brotli ≈ 2,8 MB) + mô hình 0,2–8,6 MB ⇒ **≈ 45–50 MB** lần đầu |
-| Máy yếu | `wwwroot/nhan-dien/bac-may.mjs`: bậc `day-du` (30 s, một Worker cả buổi) → `nhe` (60 s, Worker mới mỗi mẫu rồi `terminate()`) → `tat` + báo người dạy lý do. Camera: `bac-cam.mjs` (`day-du` / `nhe` / `toi-thieu` / tắt) |
+| Máy yếu | `wwwroot/nhan-dien/bac-may.mjs`: bậc `day-du` (10 s, một Worker cả buổi) → `nhe` (30 s, Worker mới mỗi mẫu rồi `terminate()`) → `tat` + báo người dạy lý do. Camera: `bac-cam.mjs` (`day-du` / `nhe` / `toi-thieu` / tắt) |
 
 Kết quả trên bộ đánh giá (113 ảnh, chạy **trong Chrome thật**, `danh-gia/chay.mjs`): cảnh báo chơi **precision 1,00 (0 báo oan, kể cả
 mọi mẫu bẫy) · recall 0,675** (sidecar B/32 fp32: 1,00 · 0,575); bộ kiểm tra `kt-*`: 1,00 · 0,50 (sidecar 1,00 · 0,50).
@@ -155,7 +155,7 @@ Thư mục này (`hoc-online/nhan-dien-web/`):
 | `nhung/*.json` | Vector câu mô tả các mô hình **thử** (B/32, S1, TinyCLIP); có trong git. |
 | `cong-cu/nhung_van_ban.py` | Tính lại vector sau khi sửa `cauMoTa` (S0 ghi thẳng `wwwroot/nhan-dien/nhung-mobileclip-s0.json`; cần `--thu` để có mô hình chữ; venv của `nhan-dien`). |
 | `danh-gia/chay.mjs`, `trang.html`, `chi-so.mjs` | Đánh giá chuẩn trong Chrome thật có tiết lưu CPU, import mô-đun từ `wwwroot/nhan-dien/` (mục "Chạy"). |
-| `test/` | `node --test hoc-online/nhan-dien-web/test/*.test.mjs` — luật (600 ca sinh từ Python), đổi cỡ (so Pillow), OCR phụ trợ, bậc màn hình, bậc camera, tư thế đầu (dấu pitch), `bam` vector câu mô tả, trường gửi máy chủ. |
+| `test/` | `node --test hoc-online/nhan-dien-web/test/*.test.mjs` — luật (600 ca sinh từ Python), đổi cỡ (so Pillow), OCR phụ trợ, bậc màn hình, bậc camera, tư thế đầu (dấu pitch), `bam` vector câu mô tả, trường gửi máy chủ; `thiet-bi` (camera / micro của người dạy, mục 54 thiet-ke.md); `video-xa` (nhận / gắn cam người khác, mục 55); `bat-buoc-thiet-bi` (học sinh tắt cam / màn hình bắt buộc, mục 56; điện thoại / máy tính bảng, mục 58). |
 
 ## Chạy
 

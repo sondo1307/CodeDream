@@ -56,9 +56,10 @@ public static partial class LopEndpoints
 
         // ---------- Chung ----------
 
-        g.MapPost("/vao", async (Guid id, string? phong, HttpContext ctx, QuyenLop quyen, KhoTrangThaiLop kho,
+        // (mục 58) diDong=true: học sinh vào bằng thiết bị không chia sẻ được màn hình (trình duyệt tự khai).
+        g.MapPost("/vao", async (Guid id, string? phong, bool? diDong, HttpContext ctx, QuyenLop quyen, KhoTrangThaiLop kho,
             DieuPhoiLop dp, MaTruyCap ma, LiveKitOptions lk, KhoLich lich, KhoBuoi khoBuoi, DiemDanhLop diemDanh, DongHoLop dongHo,
-            CheDoThu cheDoThu) =>
+            CheDoThu cheDoThu, GiamSatThietBi thietBi) =>
         {
             var t = await quyen.KiemTra(ctx, id);
             var nd = t.Nguoi;
@@ -102,6 +103,7 @@ public static partial class LopEndpoints
                 {
                     if (l.BiMoiRa.Contains(nd.DanhTinh))
                         throw LoiApi.KhongCoQuyen("Giáo viên đã mời bạn ra khỏi lớp. Nhờ giáo viên cho vào lại nhé.");
+                    if (l.ThietBi.ChanDiDong(diDong == true)) throw LoiApi.KhongCoQuyen(LuatThietBi.LoiDiDong);
                     (tenPhong, nhomSo) = l.PhongCuaHocSinh(nd.DanhTinh);
                     l.PhongHocVien[nd.DanhTinh] = tenPhong;
                 }
@@ -115,10 +117,13 @@ public static partial class LopEndpoints
                 }
             }
             await dp.DamBaoPhong(l, tenPhong, ctx.RequestAborted);
+            if (nd.LaHocSinh) await thietBi.GhiDiDong(l, nd.DanhTinh, nd.HoTen, diDong == true);
             if (doiBuoi) await dp.PhatTrangThai(l);
             if (nd.LaNguoiDay && hienTai is not null) dongHo.TuGhiSauKhiVao(l);
 
-            var quyenPhong = nd.LaHocSinh ? QuyenPhong.HocSinh(tenPhong) : QuyenPhong.NguoiDay(tenPhong);
+            bool khoaMic;
+            lock (l.Khoa) khoaMic = l.KhoaMic;
+            var quyenPhong = nd.LaHocSinh ? QuyenPhong.HocSinh(tenPhong, khoaMic) : QuyenPhong.NguoiDay(tenPhong);
             var token = ma.Tao(nd.DanhTinh, nd.HoTen, quyenPhong, HanMa, JsonSerializer.Serialize(new { vaiTro = nd.VaiTro }));
             TrangThaiLopDto trangThai;
             lock (l.Khoa) trangThai = l.AnhChup();
@@ -320,6 +325,8 @@ public static partial class LopEndpoints
             var l = kho.Lay(id);
             lock (l.Khoa) l.KhoaMic = yc.Khoa;
             await dp.PhatTrangThai(l);
+            // Máy chủ LiveKit bỏ / trả quyền phát mic của học sinh ngay (chu kỳ quét phòng làm lại nếu lần này lỗi).
+            await dp.ApKhoaMic(l, null, ctx.RequestAborted);
             lock (l.Khoa) return Results.Ok(l.AnhChup());
         });
 
@@ -480,6 +487,8 @@ public static partial class LopEndpoints
         MapBang(g);
         MapTrinhChieu(g);
         MapThuMuc(g);
+        MapThietBi(g);
+        MapCauHoi(g);
     }
 
     /// <summary>Dùng một chỗ ảnh đang chờ của lệnh kiem-tra; không có → 409.</summary>

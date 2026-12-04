@@ -520,6 +520,13 @@ button.xong-luu { background: var(--ok-nen); border-color: var(--ok); color: var
 .bao-ai { margin: .6rem 0; padding: .6rem .8rem; border: 1px solid var(--chinh); border-left-width: 4px; border-radius: 10px; background: var(--nen); }
 .bao-ai b { display: block; }
 .bao-ai p { margin: .25rem 0 0; font-size: .85rem; }
+/* (mục 58) Phòng chờ học sinh dùng điện thoại / máy tính bảng: .chan = lớp không nhận (vàng cảnh báo) */
+.bao-di-dong { margin: .6rem 0; padding: .6rem .8rem; border: 1px solid var(--chinh); border-left-width: 4px; border-radius: 10px; background: var(--nen); }
+.bao-di-dong.chan { border-color: var(--canh); background: var(--canh-nen); }
+.bao-di-dong b { display: block; }
+.bao-di-dong.chan b { color: var(--canh); }
+.bao-di-dong p { margin: .25rem 0 0; font-size: .9rem; }
+.huy-hieu .di-dong { background: var(--canh-nen); color: var(--canh); font-weight: 600; cursor: help; }
 .bao-dai.bao-ai-dai { display: flex; align-items: center; justify-content: center; gap: .6rem; background: var(--nen); color: var(--chu); border-bottom: 1px solid var(--chinh); }
 .bao-ai-dai .thu-dai { padding: 0 .45rem; font-size: .85rem; line-height: 1.5; background: transparent; }
 .cham-ai { flex: none; font-size: .66rem; font-weight: 700; padding: 0 .4rem; border-radius: 99px; background: var(--td-xanh, var(--chinh)); color: var(--td-xanh-chu, #fff); cursor: pointer; line-height: 1.35rem; }
@@ -591,3 +598,84 @@ button.xong-luu { background: var(--ok-nen); border-color: var(--ok); color: var
 .menu-ai .muc-chon { white-space: normal; }
 .menu-ai .ai-tt-nut { margin: 0 0 .3rem; padding: .35rem 1.1rem .55rem; border-bottom: 1px solid #ffffff14; font-size: .8rem; line-height: 1.35; color: var(--td-phu); }
 .menu-ai .ai-tt-nut[data-trang-thai="dang"] { color: #81c995; }
+
+/* (mục 54) Người dạy không có / chưa cho phép camera, micro: chấm vàng ở nút, dòng trạng thái trên ô "Bạn". Vẫn bấm được để thử lại. */
+.thanh-duoi #nut-cam.thieu::after, .thanh-duoi #nut-mic.thieu::after { content: ""; position: absolute; top: 7px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: #f3b54a; box-shadow: 0 0 0 2px var(--td-do); }
+.o-xem .tt-thiet-bi { position: absolute; inset: 0 0 1.8rem; margin: 0; display: grid; place-items: center; padding: .5rem; text-align: center; color: #fff; font-size: .8rem; line-height: 1.3; }
+.o-xem .tt-thiet-bi[hidden] { display: none; }
+/* (mục 55) Cam của thầy cô khác (trang người dạy), dưới ô "Bạn": lưới ô nhỏ, ẩn khi không ai bật cam. */
+.cam-gv-khac { flex: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); gap: .4rem; }
+.cam-gv-khac[hidden] { display: none; }
+
+/* (mục 56) Thiết bị học sinh trong menu "Thêm tuỳ chọn" (giáo viên) */
+.menu-them .nhom-tb { display: grid; border-top: 1px solid #ffffff14; border-bottom: 1px solid #ffffff14; padding: .25rem 0; }
+.menu-them .tieu-de-tb { margin: 0; padding: .45rem 1.1rem .15rem; font-size: .78rem; color: var(--td-chu); opacity: .75; }
+.menu-them .dong-tb { display: flex; align-items: center; gap: .6rem; padding: .45rem 1.1rem; font-size: .92rem; color: var(--td-chu); white-space: nowrap; }
+.menu-them .dong-tb select, .menu-them .dong-tb input { background: #202124; color: var(--td-chu); border: 1px solid #ffffff33; border-radius: 6px; padding: .25rem .4rem; font: inherit; }
+.menu-them .dong-tb input { width: 5rem; }
+.menu-them .dong-tb :disabled { opacity: .5; }
+.menu-them .tb-mo-ta { margin: 0; padding: .2rem 1.1rem .45rem; font-size: .78rem; line-height: 1.35; white-space: normal; max-width: 300px; opacity: .8; }
+.the-hv .vi-pham-tb { font-weight: 600; }
+/* (mục 56) Khung cảnh báo của học sinh: đếm ngược tới lúc bị cho ra */
+#chan .dem-mo { margin: .25rem 0 .75rem; color: var(--tat); }
+#chan .dem-mo[hidden] { display: none; }
+/* (mục 57) Câu hỏi nhanh (cau-hoi.js) */
+.thanh-duoi [data-bieu-tuong="cau-hoi"] { --bt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V10M10 20V4M16 20v-7M22 20H2'/%3E%3C/svg%3E"); }
+.ch-the {
+  position: absolute; left: .5rem; bottom: 84px; z-index: 4; width: min(340px, calc(100% - 1rem)); max-height: calc(100% - 100px); overflow: auto;
+  background: var(--mat); color: var(--chu); border: 1px solid var(--chinh); border-radius: 12px; padding: .6rem .75rem;
+  box-shadow: 0 6px 24px #0005; display: grid; gap: .45rem;
+}
+.ch-the.thu-nho { width: auto; padding: .35rem .6rem; }
+.ch-the p { margin: 0; }
+.ch-dau { display: flex; align-items: center; gap: .4rem; }
+.ch-dau .gian, .ben-cau-hoi .gian { flex: 1; }
+.ch-nut-nho { padding: .1rem .45rem; line-height: 1.2; }
+.ch-dem { font-variant-numeric: tabular-nums; color: var(--canh); font-weight: 600; }
+.ch-noi-dung { font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-lua-chon { display: grid; gap: .3rem; }
+.ch-chon { display: flex; align-items: center; gap: .4rem; padding: .35rem .5rem; border: 1px solid var(--vien); border-radius: 8px; cursor: pointer; overflow-wrap: anywhere; }
+.ch-chon input { width: auto; margin: 0; }
+.ch-chon.dang { border-color: var(--chinh); background: color-mix(in srgb, var(--chinh) 12%, transparent); }
+.ch-ket-luan { font-weight: 600; }
+.ch-ket-luan.dung, .ch-dap-an .dung, .ch-cot.dung .ch-nhan { color: var(--ok); }
+.ch-ket-luan.sai { color: var(--tat); }
+.ch-dap-an { margin: 0; padding-left: 1rem; }
+.ch-dap-an .minh, .ch-cot.minh .ch-nhan { font-weight: 600; }
+.ch-bieu-do { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.ch-cot { display: grid; grid-template-columns: 1fr auto; gap: .1rem .5rem; font-size: .85rem; }
+.ch-nhan { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.ch-ray { height: 10px; border-radius: 99px; background: var(--nen); overflow: hidden; align-self: center; }
+.ch-thanh { display: block; height: 100%; background: var(--chinh); border-radius: 99px; min-width: 2px; }
+.ch-cot.dung .ch-thanh { background: var(--ok); }
+.ch-so { font-variant-numeric: tabular-nums; color: var(--phu); }
+.ben-cau-hoi { display: flex; flex-direction: column; gap: .5rem; min-height: 0; flex: 1; overflow: auto; }
+.ben-cau-hoi p { margin: 0; }
+.ch-form { display: grid; gap: .4rem; }
+.ch-mau { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.ch-mau button { padding: .2rem .5rem; font-size: .85rem; }
+.ch-o-cau { font: inherit; padding: .5rem .65rem; border-radius: 8px; border: 1px solid var(--vien); background: var(--mat); color: var(--chu); width: 100%; resize: vertical; }
+.ch-dong-lc { display: flex; align-items: center; gap: .35rem; }
+.ch-dong-lc input:not([type]) { flex: 1; min-width: 0; }
+.ch-dung-lc { display: flex; align-items: center; gap: .2rem; font-size: .8rem; color: var(--ok); white-space: nowrap; }
+.ch-dung-lc input { width: auto; margin: 0; }
+.ch-ket-qua { border: 1px solid var(--vien); border-radius: 10px; padding: .45rem .6rem; display: grid; gap: .4rem; }
+.ch-ket-qua.dang-mo { border-color: var(--chinh); }
+.ch-ket-qua summary { cursor: pointer; }
+.ch-ket-qua[open] { gap: .45rem; }
+.ch-ai-chon { margin: 0; padding-left: 1rem; font-size: .85rem; display: grid; gap: .2rem; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .ch-the { position: fixed; bottom: 4.5rem; left: .5rem; z-index: 6; max-height: 50vh; } }
+.ch-tuy-chon { display: flex; align-items: center; gap: .4rem; font-size: .9rem; }
+.ch-tuy-chon input { width: auto; margin: 0; }
+.ch-tuy-chon select { width: auto; padding: .25rem .4rem; }
+/* (mục 59) Thi đua kiểu Kahoot: bảng xếp hạng */
+.ch-thi-dua { font-size: .85rem; color: var(--canh); font-weight: 600; }
+.ch-bxh-khung { display: grid; gap: .3rem; }
+.ch-bxh { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; font-size: .85rem; }
+.ch-bxh-dong { display: flex; align-items: center; gap: .45rem; padding: .15rem .35rem; border-radius: 6px; }
+.ch-bxh-dong:nth-child(-n+3) { background: color-mix(in srgb, var(--canh) 10%, transparent); }
+.ch-bxh-dong.minh { outline: 2px solid var(--chinh); }
+.ch-bxh-hang { min-width: 1.6rem; text-align: center; font-variant-numeric: tabular-nums; }
+.ch-bxh-ten { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ch-bxh-diem { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ch-bxh-toi { font-weight: 600; }

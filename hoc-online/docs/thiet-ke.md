@@ -1670,7 +1670,7 @@ Nguyên tắc riêng tư **mới** (thay đoạn "Ảnh không rời máy chủ 
 | 23 luồng, 24 spike, 25 sidecar (25.1, 25.2, 25.4) | **Bỏ lúc chạy.** Thay bằng mục 41–42. `hoc-online/nhan-dien/` (Python) chỉ còn là **công cụ đánh giá ngoại tuyến** (mục 48). Luật 25.3 (L0–L4, từ khoá, ngưỡng) **vẫn là luật chuẩn**, nay chạy bằng `wwwroot/nhan-dien/quyet-dinh.mjs` (khớp 600 ca sinh từ Python) |
 | 26.1 thư viện | Thêm ORT web + mô hình màn hình + BlazeFace (mục 42); script tải mới bằng Node |
 | 26.2 lấy mẫu camera | Thay bằng mục 41.3 (Worker, ba bậc, **sửa dấu pitch**, mốc chuẩn). Bỏ luật tự tắt `CamToiDaMs` |
-| 27.1 "còn hiệu lực ≤ 2 × `ChuKyManHinhGiay`" | ≤ 2 × `chuKyGiay` **của mẫu** (mục 43.3). "Sidecar chưa sẵn sàng" → "AI màn hình của học sinh đó đang tắt" |
+| 27.1 "còn hiệu lực ≤ 2 × `ChuKyManHinhGiay`" | ≤ 2 × `chuKyGiay` **của mẫu** + 30 s (mục 43.3, 53). "Sidecar chưa sẵn sàng" → "AI màn hình của học sinh đó đang tắt" |
 | 27.2 ảnh bằng chứng | Xin ảnh từ máy học sinh (mục 44); `tab-an` ngoại lệ theo mục 43.3 |
 | 28.1 `POST /ai/man-hinh` (JPEG) | JSON nhãn (mục 43.1) + `POST /ai/man-hinh/{maMau}/anh` (mục 44). `/ai/cam` thêm trường (mục 43.2) |
 | 28.2 `GET /ai` `sanSang`; `PUT /ai/cai-dat` | Bỏ `sanSang`; thêm `baoChat`, `may` (mục 46) |
@@ -1726,8 +1726,8 @@ Mọi ngưỡng thời gian dưới đây nhân với `heSoMayYeu` (mục 47; m�
 
 | Bậc | Khi | Làm |
 | --- | --- | --- |
-| `day-du` | mặc định | mỗi `chuKyManHinhGiay` (30): mô hình ảnh; OCR khi nghi chơi. **Một** Worker sống suốt buổi |
-| `nhe` | `navigator.deviceMemory ≤ 2`; trung vị 3 mẫu (bỏ mẫu đầu) ảnh > 1,5 s hoặc OCR > 12 s (6.1: bỏ cả **lần OCR đầu** của phiên — det / rec còn lạnh; trừ khi mẫu đầu đã có OCR); hoặc `qualityLimitationReason === 'cpu'` của track gửi liên tục ≥ 30 s | mỗi `chuKyNheGiay` (60): **tạo Worker cho mỗi mẫu, `terminate()` sau khi xong mẫu** (trả hết ~300–450 MB RAM; tạo phiên ≈ 1–2 s, đã gồm vào chi phí) |
+| `day-du` | mặc định | mỗi `chuKyManHinhGiay` (10; bản 8, mục 53): mô hình ảnh; OCR khi nghi chơi. **Một** Worker sống suốt buổi |
+| `nhe` | `navigator.deviceMemory ≤ 2`; trung vị 3 mẫu (bỏ mẫu đầu) ảnh > 1,5 s hoặc OCR > 12 s (6.1: bỏ cả **lần OCR đầu** của phiên — det / rec còn lạnh; trừ khi mẫu đầu đã có OCR); hoặc `qualityLimitationReason === 'cpu'` của track gửi liên tục ≥ 30 s | mỗi `chuKyNheGiay` (30; bản 8): **tạo Worker cho mỗi mẫu, `terminate()` sau khi xong mẫu** (trả hết ~300–450 MB RAM; tạo phiên ≈ 1–2 s, đã gồm vào chi phí) |
 | `tat` | `kiemTraHoTro()` thiếu SIMD / Worker / OffscreenCanvas → `khong-ho-tro`; `deviceMemory ≤ 1`, ảnh > 3,5 s, OCR > 25 s, một lần > 45 s, tạo phiên > 60 s (6.1: Worker tải hết qua mạng trước — kể cả wasm, đưa vào `env.wasm.wasmBinary` — rồi mới đo **chỉ** phần tạo phiên), lỗi 3 lần liên tiếp → `may-yeu`; tải `/lib` 404 / 410 → `thieu-thu-vien`. (6.1) Lỗi mạng / 5xx / đứt giữa chừng **không** tắt: vẫn `dang-tai`, thử lại sau 30 s, 60 s… tối đa 5 phút | không chạy mô hình; vẫn gửi mẫu trạng thái mỗi `chuKyNheGiay` (mục 43.1) |
 
 **Camera** (`bac-cam.mjs`; một classic Worker `worker-cam.js`, khung 320×240 vừa khung, giữ tỉ lệ, chuyển `ImageBitmap`):
@@ -1840,7 +1840,7 @@ Luật "liên tục": `nhamMat` xét tỉ lệ trên `soMauMat` (cửa sổ có 
 - Mẫu màn hình `bac ≠ "tat"`: như ảnh đã phân loại của v4 (nhãn, `doTinCay`, `tuKhoa`, `luat`). **Kiểm hợp lý**: `nhan ∈ CHOI` và `doTinCay ≥ NguongChoi`
   mà `xacSuat[nhan]` không phải lớn nhất → hạ `doTinCay` về 0,5 (theo luật L0–L4 không thể xảy ra — mục 41.1); `luat ∈ {giao-dien, thuong-hieu, tu-ma}`
   mà `nhan ∉ HOC` → coi `nhan = khac`, `doTinCay` 0.
-- "Còn hiệu lực" = tuổi ≤ 2 × `chuKyGiay` **của mẫu đó**. `NguongChoiLienTiep` giữ (bậc `nhe` ⇒ cảnh báo chậm ~2 phút — chấp nhận).
+- "Còn hiệu lực" = tuổi ≤ 2 × `chuKyGiay` **của mẫu đó** + 30 s (như hạn mẫu kế; mục 53). `NguongChoiLienTiep` giữ (bậc `nhe` ⇒ cảnh báo chậm ~2 phút — chấp nhận).
 - Mẫu `bac = "tat"`: là tín hiệu (không `vang-mat` vì mất tín hiệu), không có nhãn → màn hình không quyết định trạng thái; **không báo `tab-an`**
   cho học sinh này (giống "sidecar chưa sẵn sàng" của v4); ghi `may.manHinh`.
 - Học sinh đang trong phòng, lớp giám sát ≥ 2 phút, mà không có mẫu màn hình nào trong `2 × chuKyGiay` (mẫu trước; chưa có thì `ChuKyNheGiay`) + 30 s →
@@ -1913,7 +1913,7 @@ kết quả trùng thật, sẽ báo oan).
 
 - `GET /api/lop/{id}/ai` → `{bat, lop: {giamSat, lamGame, baoChat}, hocVien: [DongAi], canhBao: [CanhBaoAi]}` (bỏ `sanSang`). `DongAi` thêm
   ```json
-  "may": { "manHinh": null | { "bac": "day-du|nhe|tat", "lyDo": null | "dang-tai|may-yeu|khong-ho-tro|thieu-thu-vien|loi|khong-chia-se|mat-tin-hieu", "chuKyGiay": 30 },
+  "may": { "manHinh": null | { "bac": "day-du|nhe|tat", "lyDo": null | "dang-tai|may-yeu|khong-ho-tro|thieu-thu-vien|loi|khong-chia-se|mat-tin-hieu", "chuKyGiay": 10 },
            "cam": null | { "bac": "day-du|nhe|toi-thieu", "thieu": ["cui"], "tat": null | "cham|loi|thieu-thu-vien|khong-cam|khong-ho-tro" } }
   ```
   `manHinh` (trong `DongAi`) thêm `"bac"`. Tin `ai` mang cùng `DongAi` (đổi `may` cũng tính là dòng đổi).
@@ -1928,7 +1928,7 @@ kết quả trùng thật, sẽ báo oan).
 Bỏ: `DiaChi`, `HetGioGiay`, `KiemSucKhoeGiay`, `CamToiDaMs` (và mọi `NhanDien__DiaChi` ở `appsettings.DeepCode.json`, codedream.py). Thêm:
 
 ```json
-"ChuKyNheGiay": 60, "HanAnhGiay": 30, "HeSoMayYeu": 1, "CamMocChuanGiay": 60,
+"ChuKyNheGiay": 30, "HanAnhGiay": 30, "HeSoMayYeu": 1, "CamMocChuanGiay": 60,
 "ChatGomGiay": 10, "ChatToiDaMoiPhut": 4
 ```
 
@@ -2048,3 +2048,309 @@ nằm trong menu "⋮ Thêm". Mọi hành vi bản 6 giữ nguyên, trừ các �
   (cả bằng bàn phím: Enter mở menu này thì menu kia đóng, Escape trả focus đúng nút);
   người dạy tắt → `#nut-ai` hết xanh, `#dai-ai` ẩn, `#ai-bao-chat` khoá, 7 s không gửi mẫu, `POST /ai/man-hinh` tay → 409.
   31 bật **lại**; `datCongTac`, 37b dùng bảng AI; 38 kiểm thêm không còn `#nut-ai` / `#menu-ai`.
+
+## 53. Bản 8: chu kỳ quét màn hình 10 s (máy khỏe) / 30 s (máy yếu)
+
+Lý do: mô hình AI màn hình đã nhỏ hơn, quét dày hơn để phát hiện sớm. Chỉ đổi chu kỳ; bậc máy, ngưỡng sức máy, API giữ nguyên.
+
+- `NhanDien:ChuKyManHinhGiay` (bậc `day-du`, "máy khỏe") **30 → 10**; `NhanDien:ChuKyNheGiay` (bậc `nhe` và mẫu trạng thái bậc `tat`, "máy yếu")
+  **60 → 30**. Đổi đồng bộ ở: `NhanDienOptions` (mặc định C#), `appsettings.json` (dùng chung cho cả CodeDream và DeepCode —
+  `appsettings.DeepCode.json` không ghi đè `NhanDien`), `bac-may.mjs` `NGUONG.chuKyDayDuGiay` / `chuKyNheGiay` (dự phòng khi
+  `/ai/cau-hinh` thiếu số), `giam-sat-ai.js` (dự phòng `soGiay(ch.chuKyManHinhGiay, 10)`, `tamMayKhongModule` 30). Trình duyệt vẫn luôn lấy
+  số từ `GET /ai/cau-hinh`, nên đổi cấu hình máy chủ là đủ; số trong JS chỉ là dự phòng.
+- Các giới hạn phụ đã xét để chu kỳ 10 s có hiệu lực:
+  - `TheoDoiMay`: `chuKyNheGiay = max(chuKyDayDuGiay, chuKyNheGiay)` → 30; ngưỡng máy yếu (ảnh 1,5 s / OCR 12 s → `nhe`; 3,5 s / 25 s / 45 s → tắt)
+    tính theo **thời gian một mẫu**, không theo chu kỳ → giữ nguyên. Vòng màn hình hẹn mẫu kế **sau khi** mẫu trước xong (xử lý + gửi), nên không
+    bao giờ chồng mẫu; máy cần > 10 s cho một mẫu chỉ làm khoảng cách thực dài hơn 10 s.
+  - Lệch ngẫu nhiên lần đầu: tải mô hình 0–min(30 s, chu kỳ) = 0–10 s; vòng màn hình đầu 0–min(chu kỳ bậc, `chuKyManHinhGiay`) = 0–10 s.
+  - Máy chủ 429 khi mẫu đến sớm hơn `0,5 × ChuKyManHinhGiay` = **5 s** so với mẫu trước. Trình duyệt chỉ gửi mẫu kế ≥ 10 s sau khi **nhận**
+    trả lời mẫu trước, nên hai lần đến máy chủ luôn cách ≥ 10 s — không chặn nhầm. Kiểm `chuKyGiay` của mẫu ∈ [10, 30].
+  - Hợp nhất: ảnh màn hình còn hiệu lực ≤ 2 × `chuKyGiay` của mẫu + 30 s (50 s / 90 s — mẫu kế hẹn chu kỳ **sau khi** mẫu trước xong,
+    có OCR tới ~12 s nên khoảng cách thật ở 10 s có thể ~22 s > 20 s; không cộng thì nhãn "chơi" chớp sang `khong-ro`); hạn mẫu kế cho ảnh bằng chứng / mất tín hiệu
+    `2 × chuKyGiay + 30 s` (50 s / 90 s; chưa có mẫu thì theo `ChuKyNheGiay` = 90 s); "N lần liên tiếp, khoảng …" trong lý do cảnh báo tính theo
+    chu kỳ của mẫu (2 mẫu ở 10 s → "khoảng 20 giây").
+- Chi phí: máy kiểu M4@6× (0,86 s/ảnh) ở 10 s ≈ 9 % một lõi khi đang học (trước 3 %); OCR chỉ chạy khi nghi chơi. Máy chậm hơn ngưỡng tự xuống
+  bậc `nhe` (30 s) như cũ.
+- e2e (`chay.mjs`) đặt chu kỳ riêng (3 / 6 s) nên không đổi.
+- Thử: `NhanDienApiTests` theo mặc định mới (cấu hình 10 / 30, 429 trước 5 s, `chuKyGiay` ngoài [10, 30] → 400, hạn mẫu kế 50 s); `NhanDienHopNhatTests.Chu_ky_10_giay_mau_ke_den_tre_vi_OCR_van_giu_choi` (mẫu kế tới sau 22 s vẫn `choi`);
+  `nhan-dien-web/test/bac-may.test.mjs` kiểm `NGUONG` = 10 / 30 và khớp `NhanDienOptions.cs` + `appsettings.json`.
+
+## 54. Người dạy vào lớp không bắt buộc camera / micro
+
+Yêu cầu: giáo viên và admin (`thay-co`, `quan-tri` — cùng trang `giao-vien.html`) vào được lớp online khi máy không có camera / micro,
+từ chối quyền, hoặc thiết bị đang bị ứng dụng khác dùng. **Học sinh không đổi** (vẫn phải bật cam + chia sẻ toàn màn hình, mục 15).
+
+- Máy chủ: không có điều kiện nào về thiết bị. `POST /vao` của người dạy chỉ kiểm quyền lớp / lịch; mã LiveKit `QuyenPhong.NguoiDay`
+  được phát nhưng **không** giới hạn nguồn (`canPublishSources` trống), vẫn `canSubscribe` + `canPublishData` (chat, điều khiển lớp) dù không
+  phát gì; điểm danh giáo viên (`VaoLopGv`) ghi theo `/vao` + `/da-vao`, không theo track. → Không sửa máy chủ.
+- Trước đây phía trình duyệt cũng không chặn vào lớp, nhưng: tự bật cam lúc vào mà không có cam hiện lỗi thô "Requested device not found";
+  bấm Bật mic không có mic → lỗi thô qua hàng đợi; không có chỗ nào cho biết vì sao cam / mic tắt; cắm thiết bị / cho quyền không được nhận ra.
+- `wwwroot/thiet-bi.js` (script thường, nạp trước `giao-vien.js`; Node nạp bằng `require`) — hàm thuần `ThietBi`:
+  - `phanLoaiLoi(err)`: `NotFoundError` / `OverconstrainedError` → `khong-co`; `NotAllowedError` / `SecurityError` → `bi-chan`;
+    `NotReadableError` / `AbortError` → `dang-ban`; `TypeError` về `mediaDevices` (trang không https) → `khong-ho-tro`; còn lại `loi`.
+  - `moTa`, `goiY` (câu tiếng Việt), `tomTat({cam, mic})` (dòng trên ô "Bạn"), `theoDanhSach(k, enumerateDevices(), cu)` (không có thiết bị
+    loại đó → `khong-co`; vừa cắm → `''`; `bi-chan` / `dang-ban` giữ nguyên vì danh sách vẫn liệt kê thiết bị), `theoQuyen(state, cu)`
+    (`granted` gỡ `bi-chan`, `denied` → `bi-chan`), `vuaCoLai`.
+- `giao-vien.js`: `thietBi = {cam, mic}`. Tự bật cam lúc vào lỗi → chỉ ghi trạng thái (không thông báo lỗi); bấm Bật camera / Bật mic lỗi
+  → trạng thái + thông báo kèm cách khắc phục, **không** ném ra hàng đợi. Sau khi vào: `enumerateDevices()` (biết ngay "không có micro"),
+  quyền đã chặn từ trước (`navigator.permissions`) → `bi-chan`. `devicechange` và `permissions.onchange` cập nhật trạng thái; thiết bị dùng
+  được lại thì nhắc "Đã có camera. Bấm “Bật camera” để bật." (không tự bật). Mic có thêm `Ended` → tự tắt như cam (rút mic giữa giờ).
+- Giao diện: `#tt-thiet-bi` trên ô "Bạn" ("Không có camera và micro", "Chưa cho phép dùng camera · Không tìm thấy micro"…); nút cam / mic thêm
+  lớp `thieu` (chấm vàng) và chữ ẩn (= title / aria-label) "Bật camera (không tìm thấy camera – bấm để thử lại)". Nút vẫn bấm được để thử lại.
+- Thử: `ThietBiNguoiDayTests` (mã người dạy `thay-co` / `quan-tri` không giới hạn nguồn, học sinh giữ giới hạn; `giao-vien.html` nạp
+  `thiet-bi.js` trước `giao-vien.js`, `hoc-vien.html` không nạp; xin cam / mic bắt lỗi tại chỗ); `nhan-dien-web/test/thiet-bi.test.mjs`
+  (phân loại lỗi, danh sách thiết bị, đổi quyền, tóm tắt).
+
+## 55. "Máy mình không hiện cam của người khác"
+
+Đã rà toàn bộ đường đi video từ xa: mã LiveKit (`canSubscribe` của người dạy và học sinh đều bật, `MaTruyCap.cs`), `autoSubscribe: false`
++ `setSubscribed` theo `chonNhan`, `adaptiveStream` / `dynacast`, quyền nhận track của học sinh (`setTrackSubscriptionPermissions`: người
+dạy `allowAll`), gắn / gỡ `<video>` khi `TrackSubscribed` / `TrackUnsubscribed` / `TrackMuted` / người vào sau, phân biệt `Track.Source`,
+`autoplay muted playsinline`, phát lại video bị dừng khi gỡ khỏi trang (`phatLaiVideo`), quên lớp chất lượng cũ khi đổi phòng
+(`quenChatLuongCu`). Hai nguyên nhân có thật trong code, đã sửa:
+
+1. **Người dạy không bao giờ nhận cam của người dạy khác.** `chonNhan` (giao-vien.js) với người dạy khác chỉ nhận tiếng ở phòng đang
+   đứng + màn hình ở phòng chính; trang cũng không có chỗ nào hiện cam đó (chỉ dòng chữ "Thầy cô khác: …"). Hai thầy cô / admin cùng
+   vào lớp (vd. thử cùng lúc ở hai máy) không ai thấy cam của nhau. → Nhận cam người dạy khác ở **mọi phòng** (họ chỉ phát ở phòng
+   họ đang đứng) và hiện ở `#cam-gv-khac` dưới ô "Bạn" (mỗi track một ô dùng lại, ghi tên + phòng nhóm nếu không ở phòng chính);
+   vẽ lại khi `TrackSubscribed` / `Unsubscribed` / `Muted` / `Unmuted` / `Unpublished` của người dạy.
+2. **Học sinh: ô cam giáo viên (`#cam-gv`) đen mãi sau khi cam tạm tắt.** Ô được "tắt" bằng `v.srcObject = null` nhưng track vẫn giữ phần
+   tử trong `attachedElements`; lần sau chỉ kiểm `attachedElements.includes(v)` nên không gắn lại. Xảy ra khi cam thầy cô bị tắt tạm
+   (`TrackMuted`: trình duyệt / hệ điều hành ngắt camera, máy ngủ…) rồi có lại — cùng track, ô đen tới khi tải lại trang. → `ganCamGv`:
+   gỡ track cũ bằng `detach`, gắn lại khi `VideoXa.canGanLai` (chưa gắn, hoặc `srcObject` không còn chứa đúng `MediaStreamTrack`).
+   Thêm: hai thầy cô cùng bật cam thì ô bên hiện cam người **khác** người đang ở sân khấu (trước đây luôn người đầu tiên, ẩn khi sân khấu là
+   cam → học sinh chỉ thấy một người); nhãn ô là tên thầy cô.
+
+`wwwroot/video-xa.js` (script thường, nạp trước `giao-vien.js` / `hoc-vien.js`; Node nạp bằng `require`) — hàm thuần `VideoXa`:
+`canGanLai(track, el)`, `nhanTuNguoiDayKhac({phong, phongDung, nguon, loai})` → `{can, cao}`, `chonCamGv(coCam, dangNoi, sanKhauLaCam)`
+→ `{sanKhau, ben, anBen}`.
+
+Không đổi (theo thiết kế, không phải lỗi): trang giáo viên **không** nhận cam học sinh cho tới khi bấm 📷 / 🖥 trong thẻ hoặc bật "Hiện cam
+cả lớp" (mục 1, tiết kiệm mạng); học sinh ở phòng chính chỉ thấy cam thầy cô, cam bạn khác chỉ ở phòng nhóm.
+
+Chỉ kiểm được khi chạy thật (mạng):
+- LiveKit tại chỗ (`livekit/compose.yaml`) mặc định `LIVEKIT_NODE_IP=127.0.0.1` (`scripts/codedream.py` cũng đặt mặc định này): máy khác
+  vào được (tín hiệu qua 7880 / Cloudflare) nhưng media gửi tới 127.0.0.1 → thấy người trong lớp, ô "Đang kết nối…", không có hình.
+  Kiểm: `chrome://webrtc-internals` → ứng viên ICE được chọn; hoặc log LiveKit. Sửa: `LIVEKIT_NODE_IP=<IP LAN / công khai>`.
+- VPS (`livekit/vps/livekit.yaml`) chưa bật TURN: mạng chặn UDP 7882 **và** TCP 7881 (trường học, công ty, một số 4G) thì không có hình dù
+  vào lớp được. Kiểm: máy lỗi mở `chrome://webrtc-internals`, xem `iceConnectionState` (failed / checking mãi) và cặp ứng viên; thử
+  `nc -vz <IP VPS> 7881`. Sửa: bật TURN của LiveKit (`turn: enabled, domain, tls_port: 443/5349` + chứng chỉ, hoặc `udp_port: 3478`) và mở
+  cổng ở security list + iptables.
+
+Thử: `VideoXaTests` (hai trang nạp `video-xa.js`, `giao-vien.js` nhận + vẽ cam người dạy khác, `hoc-vien.js` gắn lại `#cam-gv`);
+`nhan-dien-web/test/video-xa.test.mjs`.
+
+## 56. Học sinh tắt camera / chia sẻ màn hình: cảnh báo, cho ra theo cài đặt của giáo viên
+
+Trước đây học sinh luôn phải bật cả camera lẫn chia sẻ toàn màn hình. Tắt giữa giờ thì trang học sinh hiện khung chặn tới khi bật lại, và
+giáo viên chỉ thấy một dòng nhật ký. Không có cách cho em ra khỏi lớp, và máy chủ không kiểm gì: trình duyệt sửa được thì bỏ qua được.
+
+### 56.1 Cài đặt theo lớp
+
+`du-lieu/thiet-bi-lop/{lopId:N}.json` (`KhoCaiDatThietBi`, như cài đặt AI của lớp; DeepCode có thư mục dữ liệu riêng):
+`{cam, manHinh, hanhDong: "canh-bao" | "moi-ra", choGiay, doiLuc, nguoiDoi}`. Chưa có file = mặc định như trước:
+`cam = manHinh = true`, `hanhDong = "canh-bao"`, `choGiay = 60`. `choGiay` nhận 10–600. File hỏng thì dùng mặc định, không lưu bộ đệm.
+Metadata phòng (TrangThaiLop) thêm `thietBi {cam, manHinh, hanhDong, choGiay}` (dựng trạng thái lớp thì lấy theo file).
+
+API (`LopEndpointsThietBi.cs`):
+
+| | Ai | |
+|---|---|---|
+| `GET /api/lop/{id}/thiet-bi` | mọi người trong lớp | học sinh: `{cam, manHinh, hanhDong, choGiay}` (phòng chờ cần biết phải bật gì). Người dạy: thêm `doiLuc, nguoiDoi, viPham[]` |
+| `PUT /api/lop/{id}/thiet-bi` | người dạy | `{cam?, manHinh?, hanhDong?, choGiay?}`; sai → 400. Lưu file, đổi `thietBi` của lớp đang học, phát metadata (lỗi LiveKit → trả `canhBao`). Vi phạm không còn bắt buộc thì bỏ, báo `bat-lai` |
+| `POST /api/lop/{id}/thiet-bi/bao` | học sinh | `{thieu: ["cam" \| "man-hinh"], hetGio?}`; giới hạn chung với `/trang-thai` (20 / 10 s → 429). Trả `{thieu, tu, hetLuc, roi}` |
+
+Giáo viên chỉnh ở menu "Thêm tuỳ chọn" → "Thiết bị học sinh": hai ô "Bắt bật camera", "Bắt chia sẻ toàn màn hình", "Khi tắt" (Chỉ cảnh
+báo / Cảnh báo rồi cho ra khỏi lớp, chọn "cho ra" thì hỏi xác nhận), "Cho ra sau N giây". Người dạy khác thấy đổi qua metadata (nhật ký).
+
+### 56.2 Trang học sinh (`hoc-vien.js`)
+
+- Phòng chờ lấy `GET /thiet-bi`: chỉ bắt bật thiết bị bắt buộc mới vào được; nút còn lại ghi "(không bắt buộc)".
+- Trong lớp: `kiemThietBi()` chạy mỗi giây, khi track chết (`Ended`: tắt / rút camera, nút "Dừng chia sẻ" của trình duyệt, thu hồi quyền)
+  và khi đổi cài đặt. Thiếu thiết bị bắt buộc → khung `#chan` ghi việc em đã làm, `moi-ra` thì đếm ngược `#dem-chan`; báo máy chủ
+  `/thiet-bi/bao {thieu}`. Bấm "Bật lại" chỉ bật thiết bị đang thiếu; đủ thì bỏ khung, báo `{thieu: []}`. Phát lên phòng lỗi thì dừng
+  track vừa tạo (track sống mà chưa phát không tính là đã bật lại — khung cảnh báo và lỗi giữ nguyên).
+- Hết giờ (`moi-ra`): `/thiet-bi/bao {thieu, hetGio: true}` (đợi tối đa 3 s) rồi rời lớp, nút "Vào lại" về phòng chờ, nơi phải bật lại
+  mới vào được. Thời điểm bắt đầu tắt giữ qua chuyển phòng nhóm.
+- Tin `thiet-bi-moi-ra {thieu, lyDo}` của máy chủ → rời lớp với lý do (trước khi máy chủ gỡ khỏi phòng, như `moi-ra`).
+- Logic thuần ở `wwwroot/bat-buoc-thiet-bi.js` (`BatBuocThietBi`: `chuan`, `thieu`, `duVao`, `moTa`, `conLaiGiay`, `loiCanhBao`,
+  `moTaCaiDat`), script thường nạp trước `hoc-vien.js` / `giao-vien.js`, Node nạp bằng `require`.
+
+### 56.3 Máy chủ không tin trình duyệt (`GiamSatThietBi`)
+
+- Mỗi lần `DongHoLop.QuetPhong` (LichHoc:ChuKyGiay, 15 s) đã có danh sách người + track của mọi phòng của lớp. `Quet` xét từng học sinh:
+  không có track `CAMERA` / `SCREEN_SHARE`, hoặc track đang `muted` = tắt. Mới vào phòng dưới 20 s thì chưa xét (đang phát lúc vào).
+  Em ở hai phòng một lúc (đang chuyển phòng) thì lấy chỗ phát đủ nhất.
+- Bắt đầu tắt / đổi loại → tin `thiet-bi` tới người dạy (người dạy đã vào lớp + người `gv-…` đang trong phòng):
+  `{danhTinh, hoTen, thieu, tu, hetLuc, ketQua}` với `ketQua` = `vi-pham` | `bat-lai` | `da-roi` (em rời lớp, bỏ theo dõi) | `moi-ra`.
+  Kèm tin chat phạm vi `nguoi-day` từ "Nhắc thiết bị" (`LuatChat.NhacThietBi`), mỗi em tối đa một tin "đã tắt" / 2 phút; tin "đã bị cho
+  ra" luôn gửi. Chat của lớp vẫn xoá khi kết thúc lớp như mục 45.
+- Học sinh tự báo "đang tắt" được tin ngay (bất lợi cho chính em). Báo "đã bật lại" thì máy chủ hỏi LiveKit; chỉ bỏ vi phạm khi LiveKit
+  cũng thấy em phát đủ. Không có cách tự báo để kéo dài thời gian chờ: `tu` chỉ đặt lúc vi phạm bắt đầu.
+- `moi-ra`: trình duyệt tự xin ra đúng `choGiay`. Máy chủ tự cho ra khi đã tắt quá `choGiay + 15 s` (trình duyệt sửa đổi / treo), nên
+  thực tế muộn nhất khoảng `choGiay + 15 s + một chu kỳ quét`. Cho ra = gửi `thiet-bi-moi-ra` tới em, đợi 1 s, `RemoveParticipant` ở mọi
+  phòng của lớp. **Không** thêm vào `BiMoiRa`: em vào lại được, nhưng phòng chờ bắt bật lại. Máy chủ ghi em vào `RaViThietBi`
+  (bỏ khi thấy em phát đủ): trình duyệt sửa đổi vào lại không bật thì chỉ được chờ `ChoLucVaoLai` (10 s) rồi bị gỡ ngay ở lần quét kế,
+  không được thêm `choGiay`.
+- Đổi cài đặt sang `moi-ra` hoặc đổi `choGiay` (khi đang `moi-ra`) lúc có em đang tắt: hạn của em tính lại từ lúc đổi
+  (`ViPhamThietBi.HanTu`; `tu` vẫn là lúc bắt đầu tắt), gửi lại tin `vi-pham` có `hetLuc` mới cho người dạy; trình duyệt em cũng đặt lại
+  mốc đếm ngược khi nhận metadata mới — em được đủ `choGiay` giây như hộp xác nhận ghi, không bị cho ra ngay. `RaViThietBi` xoá khi đổi.
+- `canh-bao`: chỉ báo, không gỡ ai (như trước, kèm báo người dạy).
+
+### 56.4 Trang giáo viên
+
+Tin `thiet-bi` → nhật ký (⚠), thông báo nổi, thẻ học sinh có huy hiệu "⚠ tắt camera · ra lúc HH:MM:SS" và viền "thiếu" (chỉ tính thiết bị
+bắt buộc). `GET /thiet-bi` lúc vào lớp và khi kết nối lại lấy danh sách đang vi phạm (tin có thể đã lỡ). Máy chủ gửi tin vào mọi phòng
+của lớp mà người dạy nối cả phòng chính lẫn phòng nhóm, nên `nhanThietBi` bỏ tin trùng (cùng `ketQua`, `tu`, `hetLuc`, `thieu` với tin
+gần nhất của em đó).
+
+Thử: `BatBuocThietBiTests` (luật, kiểm dữ liệu PUT, lưu file, metadata, quyền, quét LiveKit: muted, mới vào, bật lại, rời lớp, cho ra
+sau `choGiay + 15 s` không cấm vào lại, tự báo có hỏi LiveKit, `hetGio`, giới hạn tần suất, `DongHoLop` gọi kiểm, các trang nạp script);
+`nhan-dien-web/test/bat-buoc-thiet-bi.test.mjs` (hàm thuần, mặc định khớp C#).
+## 57. Câu hỏi trắc nghiệm / bình chọn nhanh trong lớp
+
+Người dạy hỏi nhanh cả lớp (kể cả học sinh đang ở phòng nhóm), học sinh trả lời trên thẻ nổi, người dạy thấy kết quả trực tiếp.
+Dùng lại đúng cơ chế sẵn có: REST để ghi (máy chủ kiểm quyền / dữ liệu) + `SendData` của LiveKit qua `DieuPhoiLop.Gui` (mọi phòng của lớp,
+lọc theo danh tính) để đẩy xuống; không thêm kênh mới.
+
+### 57.1 Dữ liệu (`Lop/CauHoiNhanh.cs`)
+
+- `KhoCauHoi`: **chỉ trong bộ nhớ, chỉ trong buổi** (như chat). Kết thúc lớp (`DongHoLop.KetThuc`) gọi `XoaLop`. Không ghi đĩa: máy chủ khởi
+  động lại giữa buổi thì mất câu hỏi của buổi đó (chat thì còn). Lớp không được kết thúc đúng cách (không đang mở, hoạt động cuối cũ hơn 6 giờ)
+  thì bỏ khi đọc lại. Lớp đã kết thúc (dấu `DaKetThuc`) → tạo câu 410.
+- Câu hỏi: `noiDung` ≤ 300 ký tự; 2–6 lựa chọn, mỗi lựa chọn 1–100 ký tự, không trùng (không phân biệt hoa thường); `nhieuDapAn`;
+  `dapAnDung` (chỉ số; rỗng = **bình chọn**; câu một đáp án tối đa một đáp án đúng); `henGiay` null/0 hoặc 10–600; `anKetQua`.
+  Tối đa **một câu đang mở** mỗi lớp (409; câu đã tới giờ hẹn không chặn) và 100 câu mỗi buổi.
+- Trả lời: danh tính lấy từ cookie (không ai trả lời hộ), chỉ học sinh đang học trong lớp (`HocSinhDangHoc`: bị mời ra 403, lớp kết thúc 410),
+  chọn đúng 1 (câu một đáp án) hoặc ≥ 1 không lặp; gửi lại là đổi đáp án (câu thi đua mục 59: chỉ gửi một lần, lần hai 409); câu đã đóng / đã tới giờ hẹn → 409; 10 lần / 10 s / người → 429.
+- Chấm: đúng khi chọn đúng y tập đáp án đúng (thiếu hay thừa đều sai); bình chọn không chấm.
+- Đóng: người dạy bấm, hoặc tới giờ hẹn (hẹn giờ chạy nền + mọi thao tác câu hỏi đều đóng câu quá giờ trước, nên không phụ thuộc hẹn giờ).
+  Tự đóng ghi `dongLuc` = giờ hẹn, `tuDong = true`.
+
+### 57.2 Ai thấy gì
+
+| | Học sinh (đang mở) | Học sinh (đã đóng) | Người dạy |
+|---|---|---|---|
+| Câu hỏi, lựa chọn, hẹn giờ, là bình chọn hay không | ✅ | ✅ | ✅ |
+| Đáp án đúng | ❌ | ✅ | ✅ |
+| Lựa chọn của mình, đúng / sai | lựa chọn của mình | ✅ | — |
+| Số em chọn từng lựa chọn | ❌ | ✅ trừ khi `anKetQua` | ✅ luôn |
+| Ai chọn gì, ai chưa trả lời | ❌ | ❌ | ✅ |
+
+### 57.3 API và tin LiveKit
+
+| | Ai | |
+|---|---|---|
+| `GET /api/lop/{id}/cau-hoi` | mọi người trong lớp | học sinh: `{hienTai}` câu mới nhất (đang mở hoặc đã đóng, kèm `cuaToi`, `dung`) — vào muộn / kết nối lại / chuyển phòng nhóm đều gọi lại; người dạy: `{ds}` mọi câu của buổi |
+| `POST /api/lop/{id}/cau-hoi` | người dạy | `{noiDung, luaChon[], nhieuDapAn, dapAnDung[], henGiay, anKetQua}` → `CauHoiGvDto` |
+| `POST /api/lop/{id}/cau-hoi/{cauHoiId}/tra-loi` | học sinh | `{chon: [i]}` → `CauHoiHsDto` của em |
+| `POST /api/lop/{id}/cau-hoi/{cauHoiId}/dong` | người dạy | đóng + công bố; đóng lần hai trả trạng thái, không phát lại |
+| `GET /api/lop/{id}/cau-hoi/csv` | người dạy | CSV UTF-8 có BOM: mỗi câu × mỗi học sinh trong danh sách lớp (cả em chưa trả lời); ô bắt đầu `= + - @` thêm `'` |
+
+Tin: `cau-hoi` (mọi người mọi phòng, `CauHoiHsDto` không phần riêng — khi mở không có `dapAnDung`, `ketQua`), `cau-hoi-gv` (người dạy,
+đủ dữ liệu, lúc tạo / đóng), `cau-hoi-tl` (người dạy, `{id, traLoi}` mỗi lần một em trả lời). Người dạy nối nhiều phòng nhận trùng tin: trang
+gộp theo `id` / danh tính nên không sao.
+
+### 57.4 Giao diện (`wwwroot/cau-hoi.js`, nạp trước `hoc-vien.js` / `giao-vien.js`)
+
+- Người dạy: tab bên "Câu hỏi" (và nút "Câu hỏi" góc phải thanh dưới). Mẫu nhanh **Đúng / Sai**, **A / B / C / D**, **Em hiểu chưa?**
+  (Hiểu rồi / Chưa hiểu, bình chọn). Ô "Đúng" cạnh từng lựa chọn, "Cho chọn nhiều đáp án", "Ẩn kết quả cả lớp với học sinh", hẹn giờ
+  (không / 15 / 30 / 60 / 120 giây; câu thi đua mục 59 bắt buộc hẹn giờ). Câu đang mở: đếm ngược, `n/tổng đã trả lời` (tổng = danh sách lớp), biểu đồ thanh HTML, ai chọn gì, ai chưa trả lời,
+  nút "Đóng & công bố kết quả". Các câu cũ thu gọn bên dưới; "⬇ Tải CSV".
+- Học sinh: thẻ nổi góc dưới trái sân khấu (không che giữa màn hình thầy cô), thu nhỏ được; chọn rồi "Gửi" / "Đổi đáp án". Đóng → thẻ tự mở,
+  hiện đúng / sai của em, đáp án đúng, biểu đồ (nếu không ẩn), nút ✕ để tắt.
+- Chế độ thử: câu hỏi không phụ thuộc buổi học (chạy cả khi `Buoi = null`).
+
+Thử: `CauHoiTests` (kiểm dữ liệu, chấm, ẩn đáp án trước khi đóng, ẩn kết quả, đổi đáp án, 409 khi đã đóng / hết giờ, một câu đang mở, 410 sau
+kết thúc, dọn buổi cũ, quyền, tin LiveKit tới cả phòng nhóm và người nhận đúng, tự đóng khi hết giờ, giới hạn tần suất, CSV, kết thúc lớp xoá —
+chế độ thử ngoài giờ).
+
+## 58. Điện thoại / máy tính bảng (không chia sẻ được màn hình)
+
+Trình duyệt trên điện thoại và máy tính bảng (Safari iOS / iPadOS, Chrome Android) không có `getDisplayMedia`: không chia sẻ được màn
+hình. Trước đây lớp bắt buộc màn hình (mục 56) thì em dùng điện thoại kẹt ở phòng chờ, nút "Chia sẻ" báo lỗi khó hiểu. Nay có thông báo rõ,
+và giáo viên chọn được cho phép hay không.
+
+### 58.1 Cài đặt và luật
+
+- Cài đặt thiết bị của lớp (mục 56.1) thêm `choDiDong` (mặc định `false`; file cũ thiếu trường = `false`). Metadata `thietBi`, `GET` / `PUT
+  /thiet-bi` thêm `choDiDong`. Chỉ có nghĩa khi `manHinh = true`.
+- Thiết bị "di động" = trình duyệt không có `navigator.mediaDevices.getDisplayMedia` trong ngữ cảnh an toàn
+  (`BatBuocThietBi.chiaSeManHinhDuoc`; ngoài HTTPS thì không biết được nên coi như máy tính). Học sinh tự khai lúc vào:
+  `POST /api/lop/{id}/vao?diDong=true`.
+- Yêu cầu riêng từng em (`ThietBiLop.Cua(diDong)` ↔ `BatBuocThietBi.cuaToi`): em di động + `choDiDong` + `manHinh` → bỏ `manHinh`
+  (camera vẫn theo lớp). Áp dụng ở mọi chỗ xét vi phạm: phòng chờ, `kiemThietBi`, `/thiet-bi/bao`, `Quet`, bỏ vi phạm khi đổi cài đặt.
+- Chặn (`ThietBiLop.ChanDiDong` ↔ `BatBuocThietBi.chanDiDong`): em di động + `manHinh` + **không** `choDiDong` → `/vao` trả **403** với
+  `LuatThietBi.LoiDiDong` (bản JS `LOI_DI_DONG`, test kiểm hai bản giống nhau).
+
+### 58.2 Báo người dạy
+
+- `LopDangHoc.DiDong` (danh tính → họ tên) giữ em nào đang vào bằng di động. Mỗi lần `/vao` máy chủ gọi `GiamSatThietBi.GhiDiDong`; chỉ
+  khi **đổi** (vào lần đầu bằng điện thoại, hoặc đổi máy) mới gửi tin `thiet-bi` với `ketQua` = `di-dong` | `may-tinh` (`thieu: []`).
+  Chuyển sang điện thoại còn có tin chat phạm vi `nguoi-day` từ "Nhắc thiết bị": "{tên} vào lớp bằng điện thoại / máy tính bảng nên không
+  chia sẻ màn hình (lớp đang cho phép)."
+- `GET /thiet-bi` của người dạy thêm `diDong: [{danhTinh, hoTen}]` (vào lớp / kết nối lại).
+- Trang giáo viên: thẻ học sinh hiện "📱 Điện thoại" thay huy hiệu "Màn hình", không tính viền "thiếu" màn hình cho em đó; nhật ký ghi lúc
+  em vào bằng điện thoại / đổi sang máy tính. Menu "Thiết bị học sinh" thêm ô **"Cho học sinh dùng điện thoại, máy tính bảng (không chia sẻ
+  màn hình)"**, tắt (mờ) khi không bắt màn hình.
+- Đổi `choDiDong` từ bật sang tắt giữa giờ: em di động đang trong lớp thành thiếu màn hình → vi phạm như mục 56 (cảnh báo / cho ra), trang
+  em hiện "Lớp cần vào bằng máy tính" (không có nút "Bật lại", vì bật không được). Bật lại `choDiDong` thì bỏ vi phạm.
+
+### 58.3 Trang học sinh
+
+- Phòng chờ, khối `#bao-di-dong`: lớp chặn → "📱 Lớp này cần vào bằng máy tính" + `LOI_DI_DONG` (nền cảnh báo, nút "Vào lớp" tắt); lớp
+  cho phép / không bắt màn hình → "📱 Bạn đang dùng điện thoại / máy tính bảng" + thầy cô sẽ thấy. Ô xem màn hình ẩn; nút màn hình tắt,
+  ghi "2. Không chia sẻ được màn hình" (ngắn để vừa một hàng 375 px).
+- Thanh dưới: chỉ báo màn hình ghi "(thiết bị này không chia sẻ được)".
+
+### 58.4 Giả mạo
+
+Trình duyệt máy tính sửa được để tự khai `diDong=true` và vào không chia sẻ màn hình. Chấp nhận: `choDiDong` mặc định tắt (lúc đó khai di
+động chỉ khiến em bị chặn), và khi bật thì người dạy luôn thấy "📱" trên thẻ em, kèm tin chat — thầy cô thấy em đang dùng máy tính (qua
+camera) mà hiện 📱 thì xử lý được. Khai di động không làm giảm yêu cầu camera.
+
+Thử: `BatBuocThietBiTests` (luật miễn / chặn và lời báo — chưa có test HTTP cho `/vao` vì cần LiveKit, báo người dạy một lần rồi `may-tinh` khi vào lại bằng máy tính,
+em điện thoại không bị bắt màn hình khi lớp cho phép, thôi cho phép giữa giờ thì thành thiếu / bật lại thì bỏ, em máy tính vẫn bị bắt màn
+hình, trang nạp `diDong`); `nhan-dien-web/test/bat-buoc-thiet-bi.test.mjs` (`chiaSeManHinhDuoc`, `cuaToi`, `chanDiDong`, `moTaCaiDat`,
+`LOI_DI_DONG` khớp C#). Đã xem phòng chờ trên Chrome giả lập 375×812 (bỏ `getDisplayMedia`) cả hai chế độ; chưa thử trên điện thoại thật.
+
+## 59. Thi đua kiểu Kahoot trong câu hỏi nhanh
+
+Câu hỏi nhanh (mục 57) thêm chế độ **thi đua**: trả lời đúng càng nhanh càng nhiều điểm, đóng câu thì cả lớp thấy bảng xếp hạng của buổi.
+Không thêm kênh, không thêm API: vẫn `POST /cau-hoi`, `/tra-loi`, `/dong`, `GET /cau-hoi` và các tin `cau-hoi*` của mục 57.3.
+
+### 59.1 Luật (`LuatCauHoi`, `Lop/CauHoiNhanh.cs`)
+
+- Tạo câu: `tinhDiem: true` (vắng = câu thường). Câu thi đua **phải có đáp án đúng** và **phải hẹn giờ** (thiếu → 400).
+- Điểm (`LuatCauHoi.Diem`): sai / thiếu / thừa đáp án → 0; đúng → `1000 × (1 − t / (2 × hẹn giờ))`, làm tròn, `t` = giây từ lúc mở câu tới lúc
+  **máy chủ nhận** (kẹp 0..hẹn giờ). Đúng ngay: 1000; đúng sát giờ: 500. Điểm tính một lần lúc nhận, lưu trong `TraLoiCauHoi.Diem`.
+- **Chỉ gửi một lần**: gửi lại câu thi đua → 409 (câu thường vẫn đổi đáp án được tới khi đóng). Không có đồng hồ trình duyệt tham gia.
+- Bảng xếp hạng (`LuatCauHoi.BangXepHang`): cộng điểm các câu thi đua **đã đóng** của buổi (câu đang mở không tính, để không lộ đúng / sai),
+  chỉ em đã trả lời ít nhất một câu thi đua. Xếp theo điểm, rồi số câu đúng; cùng cả hai thì cùng hạng (1, 1, 3); tên chỉ để sắp thứ tự.
+  Chỉ trong bộ nhớ như câu hỏi: kết thúc lớp là xoá.
+
+### 59.2 Ai thấy gì (thêm vào bảng mục 57.2)
+
+| | Học sinh (đang mở) | Học sinh (đã đóng) | Người dạy |
+|---|---|---|---|
+| Điểm của mình | ❌ (lộ đúng / sai) | ✅ `diem` | ✅ điểm từng em (`traLoi[].diem`) |
+| Top 5 bảng xếp hạng (họ tên + điểm, **không** danh tính) | ❌ | ✅ trừ khi `anKetQua` | ✅ cả bảng, kèm số câu đúng |
+| Hạng của mình | ❌ | ✅ `bangXepHang.toi` (cả khi `anKetQua`) | — |
+
+`CauHoiHsDto` thêm `thiDua`, `diem`, `bangXepHang {top, soNguoi, soCau, toi}`; tin `cau-hoi` phát cả lớp có `top` nhưng `diem` và `toi` luôn
+null. `CauHoiGvDto` thêm `thiDua`; `TraLoiCauHoi` thêm `diem`; `GET /cau-hoi` của người dạy thêm `bangXepHang: [{hang, danhTinh, hoTen, diem, soDung}]`.
+CSV thêm cột cuối "Điểm thi đua" (câu thi đua: em chưa trả lời ghi 0), cột "Loại" có tiền tố "Thi đua · ".
+
+### 59.3 Giao diện (`wwwroot/cau-hoi.js`)
+
+- Người dạy: ô "🏆 Thi đua: tính điểm theo tốc độ, mỗi em gửi một lần" (chỉ bật được khi đã đánh dấu đáp án đúng; bật thì tự hẹn 30 giây và
+  bỏ lựa chọn "Không hẹn giờ"; hẹn giờ thêm 15 giây), mẫu nhanh "🏆 Thi đua A/B/C/D". Khối "🏆 Bảng xếp hạng thi đua" (cả bảng, số câu đúng)
+  dưới ô soạn câu; tải lại `GET /cau-hoi` mỗi khi một câu thi đua vừa đóng. Danh sách "ai chọn gì" ghi điểm từng em.
+- Học sinh: dòng "🏆 Thi đua…" trên câu; gửi xong thì khoá lựa chọn, ghi "chờ thầy cô công bố". Đóng: "✓ Bạn trả lời đúng! +870 điểm", top 5
+  (🥇🥈🥉, dòng của mình có viền) và "Bạn: hạng 2/4 · 1.720 điểm". Tin cả lớp không có hạng riêng nên trang gọi `GET /cau-hoi` **một lần**
+  mỗi câu, rải ngẫu nhiên trong 1,5 s để cả lớp không gọi cùng lúc.
+
+Thử: `CauHoiTests` (thiếu đáp án đúng / hẹn giờ → 400, điểm theo giây và làm tròn, sai / thiếu đáp án = 0, câu thường không điểm, JSON
+`tinhDiem`, chỉ gửi một lần, điểm lúc máy chủ nhận, bảng xếp hạng chỉ tính câu đã đóng, cùng hạng, tin cả lớp có top không danh tính, hạng
+riêng qua GET, `anKetQua` bỏ top nhưng giữ hạng mình, câu thường sau đó không có bảng, CSV). Trang: đã chạy `cau-hoi.js` thật trên Chrome với
+API giả (khoá sau khi gửi, một lần hỏi hạng, thân `POST` có `tinhDiem`); chưa thử với LiveKit và nhiều học sinh thật.

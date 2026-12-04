@@ -10,9 +10,9 @@ public sealed class NhanDienOptions
     public bool Bat { get; set; } = true;
 
     /// <summary>Chu kỳ màn hình bậc <c>day-du</c>.</summary>
-    public double ChuKyManHinhGiay { get; set; } = 30;
+    public double ChuKyManHinhGiay { get; set; } = 10;
     /// <summary>(v6) Chu kỳ màn hình bậc <c>nhe</c> / mẫu trạng thái bậc <c>tat</c>.</summary>
-    public double ChuKyNheGiay { get; set; } = 60;
+    public double ChuKyNheGiay { get; set; } = 30;
     public int RongAnh { get; set; } = 960;
     public double ChatLuongAnh { get; set; } = 0.7;
     public double MauCamGiay { get; set; } = 2.5;

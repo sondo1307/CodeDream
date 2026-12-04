@@ -18,11 +18,13 @@ services:
     volumes:
       - "${LIVEKIT_VPS_KHOA_SSH:?Đặt LIVEKIT_VPS_KHOA_SSH (khoá SSH riêng tới VPS) trong .env}:/khoa:ro"
     # Mất kết nối thì ssh thoát (ServerAlive + ExitOnForwardFailure) và Docker bật lại.
+    # Khoá gắn từ Windows hiện quyền 0777 nên ssh từ chối: chép ra /tmp/khoa và đặt 0600 trước khi chạy.
+    entrypoint: ["/bin/sh", "-c", "cp /khoa /tmp/khoa && chmod 600 /tmp/khoa && exec \"$$@\"", "--"]
     command:
       - ssh
       - -N
       - -i
-      - /khoa
+      - /tmp/khoa
       - -o
       - StrictHostKeyChecking=accept-new
       - -o

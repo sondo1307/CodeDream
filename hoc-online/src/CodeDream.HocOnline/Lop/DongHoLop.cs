@@ -23,7 +23,7 @@ public static class TuGhiHinh
 /// </summary>
 public sealed class DongHoLop(KhoTrangThaiLop kho, KhoLich lich, KhoBuoi khoBuoi, DiemDanhLop diemDanh, DieuPhoiLop dp,
     QuanTriPhong qt, KhoBang khoBang, LichHocOptions o, TimeProvider gio, ILogger<DongHoLop> log, CheDoThu? cheDoThu = null,
-    VaoLopGv? vaoLopGv = null, KhoChat? chat = null)
+    VaoLopGv? vaoLopGv = null, KhoChat? chat = null, GiamSatThietBi? thietBi = null, KhoCauHoi? cauHoi = null)
     : BackgroundService
 {
     /// <summary>Tự kết thúc (t ≥ D): dấu "đã kết thúc" của lớp chỉ giữ chừng này (cho các lệnh lạc của học sinh nhận 410).</summary>
@@ -207,6 +207,16 @@ public sealed class DongHoLop(KhoTrangThaiLop kho, KhoLich lich, KhoBuoi khoBuoi
             }
         }
         if (boTrinhChieu) await dp.PhatTrangThai(l);
+        // Khoá mic: học sinh vào bằng mã cũ, ở phòng nhóm, hay lần khoá trước gọi LiveKit lỗi → bỏ quyền mic lại mỗi chu kỳ.
+        try { await dp.ApKhoaMic(l, nguoi, ct); }
+        catch (Exception e) when (e is LoiLiveKit or HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
+        { log.LogWarning(e, "Áp khoá mic lớp {Lop} lỗi", l.LopId); }
+        // (mục 56) Học sinh tắt camera / chia sẻ màn hình bắt buộc: báo người dạy, quá hạn thì cho ra (lỗi không chặn điểm danh).
+        if (thietBi is not null)
+        {
+            try { await thietBi.Quet(l, nguoi, now); }
+            catch (Exception e) { log.LogWarning(e, "Kiểm thiết bị bắt buộc lớp {Lop} lỗi", l.LopId); }
+        }
         if (b is null) return;
         // Người dạy có mặt từ giờ bắt đầu: buổi có dạy (mới được tự chốt điểm danh lúc D).
         if (coGv && now >= b.S && khoBuoi.Tim(l.LopId, b.Id) is { } fb)
@@ -424,6 +434,8 @@ public sealed class DongHoLop(KhoTrangThaiLop kho, KhoLich lich, KhoBuoi khoBuoi
         // Chat chỉ dùng trong buổi: kết thúc lớp là xoá hết (bộ nhớ + file).
         try { chat?.XoaLop(lopId); }
         catch (Exception e) { log.LogWarning(e, "Xoá chat lớp {Lop} lỗi", lopId); }
+        // (mục 57) Câu hỏi nhanh cũng chỉ trong buổi (người dạy tải CSV trước khi kết thúc).
+        cauHoi?.XoaLop(lopId);
         // LiveKit lỗi vẫn chốt điểm danh (trạng thái lớp đã xoá), rồi mới báo lỗi.
         DateTimeOffset batDau = default;
         if (f is not null) lock (f.Khoa) batDau = f.BatDau;

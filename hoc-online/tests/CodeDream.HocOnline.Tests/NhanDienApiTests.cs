@@ -59,7 +59,7 @@ public sealed class NhanDienApiTests : IDisposable
 
     /// <summary>Mẫu JSON như trình duyệt gửi (mục 43.1). <paramref name="sua"/> sửa / thêm / bỏ (giá trị <see cref="Bo"/>) trường.</summary>
     static Dictionary<string, object?> MauJson(string nhan = "khac", double dtc = 0.9, string tab = "hien", string bac = "day-du",
-        string maMau = "0123456789abcdef", double chuKy = 30, string[]? tuKhoa = null)
+        string maMau = "0123456789abcdef", double chuKy = 10, string[]? tuKhoa = null)
     {
         var tat = bac == "tat";
         return new()
@@ -163,8 +163,8 @@ public sealed class NhanDienApiTests : IDisposable
     {
         var ch = Json(_ai.CauHinh(LopId));
         Assert.True(ch.GetProperty("bat").GetBoolean());                     // (v7) lớp chưa cài đặt → giám sát bật
-        Assert.Equal(30, ch.GetProperty("chuKyManHinhGiay").GetDouble());
-        Assert.Equal(60, ch.GetProperty("chuKyNheGiay").GetDouble());
+        Assert.Equal(10, ch.GetProperty("chuKyManHinhGiay").GetDouble());
+        Assert.Equal(30, ch.GetProperty("chuKyNheGiay").GetDouble());
         Assert.Equal(960, ch.GetProperty("rongAnh").GetInt32());
         foreach (var k in new[] { "chatLuongAnh", "mauCamGiay", "chuKyCamGiay", "nguongYawDo", "nguongCuiDo", "nguongNgangDo", "camMocChuanGiay",
                      "heSoMayYeu" })
@@ -252,13 +252,13 @@ public sealed class NhanDienApiTests : IDisposable
         var kq = await Gui("code", tuKhoa: ["vscode"]);
         Assert.Equal(new KetQuaMauManHinh("da-nhan", false), kq);
         var hv = _kho.Lay(LopId).GiamSatAi.HocVien[DanhTinhHs];
-        Assert.Equal(("code", BacAi.DayDu, 30.0), (hv.Nhan, hv.MauBac, hv.MauChuKy!.Value));
+        Assert.Equal(("code", BacAi.DayDu, 10.0), (hv.Nhan, hv.MauBac, hv.MauChuKy!.Value));
         Assert.Equal(["vscode"], hv.TuKhoa);
         Assert.Equal("mobileclip-s0-fp16+ppocrv4-det544", hv.MoHinh);
         // Mẫu bậc "tat" và mẫu không có trường tuỳ chọn.
         Toi(15);
-        Assert.Equal("da-nhan", (await Gui(MauJson(bac: "tat", chuKy: 60))).XuLy);
-        Assert.Equal(new MayManHinhDto("tat", "may-yeu", 60), HopNhatAi.May(hv).ManHinh);
+        Assert.Equal("da-nhan", (await Gui(MauJson(bac: "tat", chuKy: 30))).XuLy);
+        Assert.Equal(new MayManHinhDto("tat", "may-yeu", 30), HopNhatAi.May(hv).ManHinh);
         Toi(30);
         var gon = MauJson("code");
         foreach (var k in new[] { "tuKhoa", "coOcr", "doTre", "moHinh", "lyDo" }) gon[k] = Bo;
@@ -271,7 +271,7 @@ public sealed class NhanDienApiTests : IDisposable
     {
         { "maMau", "xyz" }, { "maMau", "0123456789abcde" }, { "maMau", null }, { "maMau", Bo },
         { "tab", "mo" }, { "tab", Bo }, { "bac", "manh" }, { "bac", Bo },
-        { "chuKyGiay", 29 }, { "chuKyGiay", 61 }, { "chuKyGiay", "30" }, { "chuKyGiay", Bo },
+        { "chuKyGiay", 9 }, { "chuKyGiay", 31 }, { "chuKyGiay", "10" }, { "chuKyGiay", Bo },
         { "nhan", "hoc" }, { "nhan", Bo }, { "luat", "gia" }, { "luat", null },
         { "doTinCay", 1.2 }, { "doTinCay", -0.1 }, { "doTinCay", Bo }, { "doTinCay", "0.9" },
         { "lyDo", "may-yeu" },                                               // AI đang chạy thì lyDo phải null
@@ -310,7 +310,7 @@ public sealed class NhanDienApiTests : IDisposable
     public async Task Mau_tat_sai_400(string truong, object? giaTri)
     {
         await BatGiamSat();
-        var m = MauJson(bac: "tat", chuKy: 60);
+        var m = MauJson(bac: "tat", chuKy: 30);
         m[truong] = giaTri;
         Assert.Equal(400, await Ma(() => Gui(m)));
     }
@@ -346,13 +346,33 @@ public sealed class NhanDienApiTests : IDisposable
     {
         await BatGiamSat();
         Assert.Equal("da-nhan", (await Gui()).XuLy);
-        Toi(14);
+        Toi(4);
         var than = new ThanKhongDoc();
         Assert.Equal(429, await Ma(() => _ai.NhanManHinh(_hs, _hs.HocSinhDangHoc(_kho), 100, "application/json", than, CancellationToken.None)));
         Assert.False(than.DaDoc);
         Assert.Equal("da-nhan", (await Gui(hs: _hs2)).XuLy);                // học sinh khác không bị ảnh hưởng
-        Toi(1);                                                              // 15 s = 0,5 × 30
+        Toi(1);                                                              // 5 s = 0,5 × ChuKyManHinhGiay (10)
         Assert.Equal("da-nhan", (await Gui()).XuLy);
+    }
+
+    [Fact]
+    public async Task Chu_ky_10_giay_may_khoe_va_30_giay_may_yeu_khong_bi_chan()
+    {
+        // (bản 8) Máy khỏe quét mỗi 10 s, máy yếu mỗi 30 s: mọi mẫu đều được nhận (không 429), chu kỳ ghi đúng theo mẫu.
+        Assert.Equal((10.0, 30.0), (_o.ChuKyManHinhGiay, _o.ChuKyNheGiay));
+        await BatGiamSat();
+        var maMau = new[] { "1111111111111111", "2222222222222222", "3333333333333333", "4444444444444444" };
+        for (var i = 0; i < 3; i++)
+        {
+            Assert.Equal("da-nhan", (await Gui(MauJson("code", maMau: maMau[i]))).XuLy);
+            Toi(10);
+        }
+        var hv = _kho.Lay(LopId).GiamSatAi.HocVien[DanhTinhHs];
+        Assert.Equal(10.0, hv.MauChuKy);
+        Assert.Equal("da-nhan", (await Gui(MauJson("code", bac: "nhe", chuKy: 30, maMau: maMau[3]))).XuLy);
+        Assert.Equal(30.0, hv.MauChuKy);
+        Toi(30);
+        Assert.Equal("da-nhan", (await Gui(MauJson(bac: "tat", chuKy: 30))).XuLy);
     }
 
     [Fact]
@@ -390,7 +410,7 @@ public sealed class NhanDienApiTests : IDisposable
     {
         _o.TabAnGiay = 6;
         await BatGiamSat();
-        await Gui(MauJson(bac: "tat", tab: "an", chuKy: 60));
+        await Gui(MauJson(bac: "tat", tab: "an", chuKy: 30));
         Toi(7);
         await _ai.MotChuKy();
         Assert.DoesNotContain("ai-canh-bao", _lk.Topic);
@@ -413,7 +433,7 @@ public sealed class NhanDienApiTests : IDisposable
         var tin = TinGui("ai-canh-bao").Last();
         Assert.Equal(("man-hinh-choi", true, JsonValueKind.Null), (tin.GetProperty("loai").GetString(), tin.GetProperty("choAnh").GetBoolean(),
             tin.GetProperty("anh").ValueKind));
-        Assert.Equal("Màn hình: trò chơi (roblox) — 2 lần liên tiếp, khoảng 1 phút", tin.GetProperty("lyDo").GetString());
+        Assert.Equal("Màn hình: trò chơi (roblox) — 2 lần liên tiếp, khoảng 20 giây", tin.GetProperty("lyDo").GetString());
         Assert.Equal("mobileclip-s0-fp16+ppocrv4-det544", tin.GetProperty("moHinh").GetString());
         Assert.Equal([DanhTinhGv], NguoiNhanTopic("ai-canh-bao").Distinct());
         var id = tin.GetProperty("id").GetString()!;
@@ -485,7 +505,7 @@ public sealed class NhanDienApiTests : IDisposable
         Assert.Equal("vang-mat", l.GiamSatAi.HocVien[DanhTinhHs].TrangThai);
         // Mẫu màn hình kế tiếp (kể cả bậc "tat") nhận canAnh.
         Toi(27);
-        Assert.True((await Gui(MauJson(bac: "tat", chuKy: 60, maMau: "3333333333333333"))).CanAnh);
+        Assert.True((await Gui(MauJson(bac: "tat", chuKy: 30, maMau: "3333333333333333"))).CanAnh);
         Json(await GuiAnh("3333333333333333"));
         Assert.NotNull(_khoAi.TimCanhBao(LopId, tin.GetProperty("id").GetString()!)!.Anh);
         Toi(60);
@@ -499,10 +519,10 @@ public sealed class NhanDienApiTests : IDisposable
         _o.ChuKyCamGiay = 3;
         await BatGiamSat();
         var l = _kho.Lay(LopId);
-        await Gui("code");                                                   // chu kỳ 30 → hạn mẫu kế 2 × 30 + 30 = 90 s
+        await Gui("code");                                                   // chu kỳ 10 → hạn mẫu kế 2 × 10 + 30 = 50 s
         await _ai.NhanCam(_hs, l, CamHopLe(soMau: 3, coMat: 0) with { Tu = _gio.Luc.AddSeconds(-6), Den = _gio.Luc });
         var id = TinGui("ai-canh-bao").Last().GetProperty("id").GetString()!;
-        Toi(90);
+        Toi(50);
         await _ai.MotChuKy();
         Assert.True(_khoAi.TimCanhBao(LopId, id)!.ChoAnh);
         Toi(1);
@@ -644,7 +664,7 @@ public sealed class NhanDienApiTests : IDisposable
         var tu = tin.GetProperty("tu");
         Assert.Equal(("tro-ly-ai", "Trợ lý AI", "he-thong"), (tu.GetProperty("danhTinh").GetString(), tu.GetProperty("ten").GetString(),
             tu.GetProperty("vaiTro").GetString()));
-        Assert.Equal("Bé An — Màn hình: trò chơi — 2 lần liên tiếp, khoảng 1 phút", tin.GetProperty("noiDung").GetString());
+        Assert.Equal("Bé An — Màn hình: trò chơi — 2 lần liên tiếp, khoảng 20 giây", tin.GetProperty("noiDung").GetString());
         var cb = tin.GetProperty("canhBao").EnumerateArray().Single();
         Assert.Equal((DanhTinhHs, "Bé An", "man-hinh-choi"), (cb.GetProperty("danhTinh").GetString(), cb.GetProperty("hoTen").GetString(),
             cb.GetProperty("loai").GetString()));

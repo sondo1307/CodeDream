@@ -3,15 +3,15 @@
 // MobileCLIP-S0 ≈ 0,85 s/ảnh, OCR (det 544) ≈ 6,7 s trung vị, 10,4 s p95.
 //
 // Bậc (chỉ hạ, không nâng lại trong một lượt vào lớp):
-//   'day-du'  mỗi chuKyManHinhGiay (30 s): mô hình ảnh; OCR chỉ khi nhãn cao nhất là nhãn chơi. MỘT Worker sống suốt buổi.
-//   'nhe'     mỗi chuKyNheGiay (60 s): tạo Worker cho mỗi mẫu, terminate() ngay sau mẫu (trả hết ~300–450 MB RAM).
+//   'day-du'  mỗi chuKyManHinhGiay (10 s): mô hình ảnh; OCR chỉ khi nhãn cao nhất là nhãn chơi. MỘT Worker sống suốt buổi.
+//   'nhe'     mỗi chuKyNheGiay (30 s): tạo Worker cho mỗi mẫu, terminate() ngay sau mẫu (trả hết ~300–450 MB RAM).
 //   'tat'     không chạy mô hình; vẫn gửi mẫu trạng thái. lyDo: 'may-yeu' (chậm / lỗi / thiếu RAM), 'khong-ho-tro' (thiếu WebAssembly
 //             SIMD / Worker / OffscreenCanvas), 'thieu-thu-vien' (tải /lib 404), 'loi' (Worker hỏng ngoài dự kiến).
 // Mọi ngưỡng thời gian xử lý (ms) nhân với `heSo` = heSoMayYeu của máy chủ (mặc định 1; e2e đặt 10 để máy thử chạy chậm không bị coi
 // là máy yếu). Thời gian quan sát (30 s CPU) là giờ thật, không nhân.
 export const NGUONG = {
-  chuKyDayDuGiay: 30,
-  chuKyNheGiay: 60,
+  chuKyDayDuGiay: 10,
+  chuKyNheGiay: 30,
   soMauXet: 3, // trung vị của 3 mẫu gần nhất (bỏ mẫu đầu: khởi động wasm)
   anhDayDuMs: 1500, // ≈ 1,8 × M4@6×
   ocrDayDuMs: 12000,

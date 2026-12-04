@@ -30,6 +30,8 @@ public static class LuatChat
     public const string NguoiDay = "nguoi-day";
     /// <summary>Người gửi tin cảnh báo AI.</summary>
     public static readonly NguoiGuiTin TroLyAi = new("tro-ly-ai", "Trợ lý AI", "he-thong");
+    /// <summary>(mục 56) Người gửi tin nhắc học sinh tắt camera / chia sẻ màn hình (phạm vi <see cref="NguoiDay"/>).</summary>
+    public static readonly NguoiGuiTin NhacThietBi = new("nhac-thiet-bi", "Nhắc thiết bị", "he-thong");
     public const int DaiToiDa = 1000;
 
     /// <summary>Tạo tin theo chế độ chat của lớp. <paramref name="tenHocVien"/>: tên học sinh trong lớp theo danh tính (null = không thuộc lớp).</summary>

@@ -188,8 +188,11 @@ function taoBangTrang({ apiLop, banDanhTinh, coTheVe }) {
     e.preventDefault();
     const d = toaDo(e);
     if (congCu.loai === 'chu') {
-      const chu = (prompt('Nhập chữ (tối đa 200 ký tự):') || '').trim().slice(0, 200);
-      if (chu) batDauNet(d, chu);
+      // Hộp nhập trong trang (prompt của trình duyệt nhúng trả null ngay).
+      nhapChu('Nhập chữ (tối đa 200 ký tự):').then((v) => {
+        const chu = (v || '').trim().slice(0, 200);
+        if (chu && coTheVe()) batDauNet(d, chu);
+      });
       return;
     }
     try { canvas.setPointerCapture(e.pointerId); } catch { /* không sao */ }
@@ -366,7 +369,7 @@ function taoThanhBang(bang, { nguoiDay, apiLop, id }) {
     };
     phanGv.push(
       taoTheTag('button', { type: 'button', class: 'xoa-hs', onclick: () => bang.xoa('hoc-sinh') }, 'Xoá nét học sinh'),
-      taoTheTag('button', { type: 'button', class: 'nguy xoa-het', onclick: () => { if (confirm('Xoá hết bảng trắng? Mọi người sẽ mất các nét đã vẽ.')) bang.xoa(); } }, 'Xoá hết'),
+      taoTheTag('button', { type: 'button', class: 'nguy xoa-het', onclick: async () => { if (await xacNhan('Xoá hết bảng trắng? Mọi người sẽ mất các nét đã vẽ.')) bang.xoa(); } }, 'Xoá hết'),
       taoTheTag('label', { class: 'cong-tac' }, oChoVe, ' Cho học sinh vẽ'));
   }
   thayCon(el, nhomLoai, nhomMau, nhomCo, nutHoanTac, phanGv);

@@ -53,6 +53,16 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
       if (g) md.getDisplayMedia = (...a) => { window.__dem.gdm++; return g(...a); };
       md.getUserMedia = (...a) => { window.__dem.gum++; return u(...a); };
     });
+    // Hộp xác nhận trong trang (xac-nhan.js) thay confirm(): tự bấm "Đồng ý"; hộp nhập chữ để kịch bản tự điền.
+    await ctx.addInitScript(() => {
+      new MutationObserver(() => {
+        for (const n of document.querySelectorAll('.hop-thoai-nen:not([data-tu-bam])')) {
+          if (n.querySelector('input')) continue;
+          n.dataset.tuBam = '1';
+          setTimeout(() => n.querySelector('.dong-y')?.click(), 0);
+        }
+      }).observe(document, { childList: true, subtree: true });
+    });
     if (manGia) await ctx.addInitScript(manHinhCanvas);
     const page = await ctx.newPage();
     page.on('pageerror', (e) => loiTrang.push({ trang: ten, noiDung: 'pageerror: ' + e.message }));
@@ -1609,6 +1619,9 @@ export async function chayKichBan({ base, qldt, thuMucGhiHinh, thuMucKetQua, hie
         await p.click('#thanh-bang button[data-loai="chu"]');
         const h = await p.locator(BANG_GV).boundingBox();
         await p.mouse.click(h.x + 0.1 * h.width, h.y + 0.85 * h.height);
+        // Hộp nhập chữ trong trang (thay prompt)
+        await p.fill('.hop-thoai input', chu);
+        await p.click('.hop-thoai .dong-y');
         traLoiPrompt = null;
         let coChu = false;
         for (const het = Date.now() + 10000; !coChu && Date.now() < het; await ngu(300))

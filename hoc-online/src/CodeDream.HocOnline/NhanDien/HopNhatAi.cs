@@ -286,8 +286,9 @@ public sealed class HopNhatAi(NhanDienOptions o, TimeProvider gio)
         var nhamMatLau = Lau(hv.NhamMatTu, o.NhamMatGiay);
         hv.DienThoai.RemoveAll(x => now - x.Luc > Giay(o.DienThoaiCuaSoGiay));
         var soDienThoai = hv.CamTat is null ? hv.DienThoai.Sum(x => x.So) : 0;
-        // Còn hiệu lực = tuổi ≤ 2 × chu kỳ của chính mẫu đó (mục 43.3).
-        var manHinhHieuLuc = hv.Nhan is not null && hv.ManHinhLuc is { } ml && now - ml <= Giay(2 * hv.NhanChuKy);
+        // Còn hiệu lực = tuổi ≤ 2 × chu kỳ của chính mẫu đó + 30 s (mục 43.3, 53): như hạn mẫu kế — mẫu kế hẹn chu kỳ SAU khi mẫu trước xong
+        // (chờ ảnh bằng chứng + xử lý + OCR tới ~12 s), nên ở chu kỳ 10 s khoảng cách thật có thể > 20 s; không cộng thì nhãn chớp sang khong-ro.
+        var manHinhHieuLuc = hv.Nhan is not null && hv.ManHinhLuc is { } ml && now - ml <= Giay(2 * hv.NhanChuKy) + DuThemMauKe;
         var manHinhHoc = manHinhHieuLuc && NhanAi.LaHoc(hv.Nhan, nc.LamGame);
         var coTinHieu = hv.TinHieuCuoi is { } th && now - th <= Giay(o.MatTinHieuGiay);
         var trongPhong = nc.DangTrongPhong.Contains(hv.DanhTinh);

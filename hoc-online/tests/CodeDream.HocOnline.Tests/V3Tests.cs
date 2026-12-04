@@ -211,7 +211,7 @@ public sealed partial class V3Tests : IDisposable
         l.BangHien = true;
         l.TrinhChieu = new TrinhChieuDto(DanhTinhHv1, "Trần Bé An");
         var j = JsonDocument.Parse(l.Metadata()).RootElement;
-        Assert.Equal(["khoaMic", "cheDoChat", "ghiHinh", "nhom", "ghiTuDong", "buoi", "sapKetThuc", "bang", "trinhChieu", "ai"],
+        Assert.Equal(["khoaMic", "cheDoChat", "ghiHinh", "nhom", "ghiTuDong", "buoi", "sapKetThuc", "bang", "trinhChieu", "ai", "thietBi"],
             j.EnumerateObject().Select(p => p.Name));
         Assert.True(j.GetProperty("ghiTuDong").GetBoolean());
         var b = j.GetProperty("buoi");

@@ -127,7 +127,7 @@ function taoGiamSatAi(tuyChon) {
   function henTaiMan(treMs = null) {
     clearTimeout(henTai);
     if (may.bac === 'tat' || daTai) return;
-    const toiDaMs = Math.min(30, soGiay(ch.chuKyManHinhGiay, 30)) * 1000;
+    const toiDaMs = Math.min(30, soGiay(ch.chuKyManHinhGiay, 10)) * 1000;
     const lan = lanChay;
     henTai = setTimeout(async () => {
       henTai = null;
@@ -505,7 +505,7 @@ function taoGiamSatAi(tuyChon) {
     daTai = false;
     capNhatTinhTrang();
     henTaiMan();
-    henVongMan(Math.random() * Math.min(may.chuKyGiay, soGiay(ch.chuKyManHinhGiay, 30)) * 1000);   // lệch ngẫu nhiên: cả lớp không gửi cùng lúc
+    henVongMan(Math.random() * Math.min(may.chuKyGiay, soGiay(ch.chuKyManHinhGiay, 10)) * 1000);   // lệch ngẫu nhiên: cả lớp không gửi cùng lúc
     cuaSo = cuaSoMoi();
     henGuiCam(soGiay(ch.chuKyCamGiay, 12) * 1000);
     // Camera cũng lệch ngẫu nhiên (0–min(15 s, chuKyCamGiay)): cả lớp không cùng tải wasm MediaPipe một lúc.
@@ -542,7 +542,7 @@ function taoGiamSatAi(tuyChon) {
 
 // Không nạp được bac-may.mjs (máy chủ thiếu file / mạng lỗi): bậc 'tat' cố định, vẫn gửi mẫu trạng thái.
 function tamMayKhongModule(ch) {
-  const nhe = Number.isFinite(+ch?.chuKyNheGiay) && +ch.chuKyNheGiay > 0 ? +ch.chuKyNheGiay : 60;
+  const nhe = Number.isFinite(+ch?.chuKyNheGiay) && +ch.chuKyNheGiay > 0 ? +ch.chuKyNheGiay : 30;
   return {
     bac: 'tat', lyDo: 'thieu-thu-vien', ng: { motLanToiDaMs: 45_000 },
     get chuKyGiay() { return nhe; }, get workerTheoMau() { return false; },

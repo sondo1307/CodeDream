@@ -22,10 +22,15 @@
       <p id="khoa-chu" class="khoa-chu" hidden></p>
       <p id="dem-mo" class="dem-mo" hidden></p>
     </div>
-    <p class="phu">Lớp học yêu cầu bật camera và chia sẻ <b>toàn màn hình</b>. Giáo viên có thể kiểm tra màn hình và camera của bạn bất kỳ lúc nào trong giờ học.</p>
+    <p id="yeu-cau-cho" class="phu">Lớp học yêu cầu bật camera và chia sẻ <b>toàn màn hình</b>. Giáo viên có thể kiểm tra màn hình và camera của bạn bất kỳ lúc nào trong giờ học.</p>
+    <!-- (mục 58) Điện thoại / máy tính bảng: trình duyệt không chia sẻ được màn hình -->
+    <div id="bao-di-dong" class="bao-di-dong" role="status" hidden>
+      <b id="bao-di-dong-tieu-de">📱 Thiết bị này không chia sẻ được màn hình</b>
+      <p id="bao-di-dong-chu"></p>
+    </div>
     <div class="chuan-bi">
       <div class="o-xem"><video id="xem-cam" class="guong" autoplay muted playsinline></video><span>Camera</span></div>
-      <div class="o-xem"><video id="xem-man" autoplay muted playsinline></video><span>Màn hình</span></div>
+      <div class="o-xem" id="o-xem-man"><video id="xem-man" autoplay muted playsinline></video><span>Màn hình</span></div>
     </div>
     <div class="hang-nut">
       <button id="nut-cam" type="button" disabled>1. Bật camera</button>
@@ -97,11 +102,13 @@
     <div id="am-thanh" hidden></div>
   </div>
 
-  <!-- Bị chặn khi tắt cam / dừng chia sẻ -->
-  <div id="chan" class="phu-kin" hidden>
+  <!-- (mục 56) Bị chặn khi tắt cam / dừng chia sẻ bắt buộc: cảnh báo, đếm ngược khi giáo viên đặt "cho ra khỏi lớp" -->
+  <div id="chan" class="phu-kin" role="alertdialog" aria-labelledby="tieu-de-chan" aria-describedby="ly-do-chan" hidden>
     <div class="the-giua">
-      <h2>Bạn đã tạm rời lớp</h2>
+      <h2 id="tieu-de-chan">Bạn cần bật lại để học tiếp</h2>
       <p id="ly-do-chan"></p>
+      <p id="dem-chan" class="dem-mo" role="timer" hidden></p>
+      <p id="loi-chan" class="loi" role="alert"></p>
       <button id="nut-bat-lai" class="chinh">Bật lại</button>
     </div>
   </div>
@@ -119,8 +126,12 @@
 
   <script src="/lib/livekit-client-2.23.0.umd.js"></script>
   <script src="/chung.js"></script>
+  <script src="/xac-nhan.js"></script>
+  <script src="/video-xa.js"></script>
+  <script src="/bat-buoc-thiet-bi.js"></script>
   <script src="/bang-trang.js"></script>
   <script src="/giam-sat-ai.js"></script>
+  <script src="/cau-hoi.js"></script>
   <script src="/hoc-vien.js"></script>
 </body>
 </html>

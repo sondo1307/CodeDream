@@ -14,6 +14,20 @@ Thiết kế chi tiết (API, quyền, tên phòng): [docs/thiet-ke.md](docs/thi
 - Ai vào lớp nào: học sinh – lớp đang học; giáo viên / trợ giảng / quản lý – lớp mình phụ trách; admin – mọi lớp online.
 - **Học sinh** phải bật camera và chia sẻ **toàn màn hình** mới vào được lớp. Tắt cam hoặc dừng chia sẻ giữa giờ thì bị
   chặn màn hình học cho tới khi bật lại; giáo viên thấy ngay trong nhật ký.
+- **Giáo viên chỉnh yêu cầu thiết bị theo lớp** (menu "Thêm tuỳ chọn" → "Thiết bị học sinh", lưu ở `du-lieu/thiet-bi-lop/`): bắt
+  camera, bắt chia sẻ màn hình, khi tắt thì chỉ cảnh báo hoặc cảnh báo rồi **cho ra khỏi lớp** sau N giây (mặc định 60, 10–600). Học sinh
+  thấy đếm ngược, bật lại thì huỷ. Máy chủ tự kiểm track trên LiveKit mỗi lần quét phòng (không tin trình duyệt), báo thầy cô (thẻ học sinh,
+  nhật ký, chat chỉ người dạy thấy) và tự gỡ em khỏi phòng nếu trình duyệt không tự ra. Bị cho ra vẫn vào lại được, nhưng phải bật lại mới
+  vào (mục 56 `docs/thiet-ke.md`).
+- **Điện thoại / máy tính bảng** (không chia sẻ được màn hình, mục 58 `docs/thiet-ke.md`): lớp bắt chia sẻ màn hình thì phòng chờ báo rõ
+  "Lớp này cần vào bằng máy tính" và máy chủ không cho vào. Giáo viên bật "Cho học sinh dùng điện thoại, máy tính bảng" (cùng menu) thì
+  em dùng điện thoại vào được chỉ với camera; thẻ em hiện "📱 Điện thoại", nhật ký và chat người dạy báo khi em vào bằng điện thoại.
+- **Giáo viên / admin không bắt buộc có camera, micro**: máy không có, chưa cho quyền hay ứng dụng khác đang dùng thì vẫn vào lớp,
+  điều khiển lớp, xem học sinh, chat, bảng trắng, chia sẻ màn hình. Ô "Bạn" và nút cam / mic (chấm vàng) ghi rõ lý do; cắm thiết bị
+  hoặc cho quyền thì trang tự nhận và nhắc bấm bật (mục 54 `docs/thiet-ke.md`).
+- **Nhiều thầy cô / admin cùng lớp thấy cam của nhau** (ô nhỏ dưới ô "Bạn"); học sinh thấy cam thầy cô ở sân khấu và ô bên
+  (hai thầy cô cùng bật cam: mỗi chỗ một người). Cam học sinh ở trang giáo viên vẫn chỉ hiện khi bấm 📷 hoặc bật "Hiện cam cả lớp"
+  (mục 55 `docs/thiet-ke.md`, kèm cách kiểm khi hình không tới do mạng / TURN).
 - **Giáo viên kiểm tra đột xuất**: 📸 chụp màn hình + cam (lưu ở `du-lieu/anh/`), 🖥 / 📷 xem trực tiếp một học sinh ngay trong thẻ
   của học sinh đó (bấm video để phóng to); "Hiện cam / màn hình cả lớp" (menu ⋮) cho mọi thẻ phát trực tiếp ở chất lượng thấp.
   Ảnh phóng to có nút Sao chép ảnh (dán gửi phụ huynh), Tải ảnh, ⭐ Lưu vào thư mục lớp.
@@ -25,6 +39,11 @@ Thiết kế chi tiết (API, quyền, tên phòng): [docs/thiet-ke.md](docs/thi
   đọc), *Tắt*. Giáo viên gửi cả lớp hoặc nhắn riêng một em. Tin nhắn lưu ở `du-lieu/chat/`.
 - **Chia lớp (nhóm)**: chia ngẫu nhiên hoặc tự chọn, đặt giờ kết thúc; học sinh tự chuyển sang phòng nhóm và thấy cam
   các bạn cùng nhóm; giáo viên ghé từng nhóm; kết thúc thì mọi em về lớp chính.
+- **Câu hỏi nhanh** (tab / nút "Câu hỏi" của giáo viên, mục 57 `docs/thiet-ke.md`): trắc nghiệm một / nhiều đáp án hoặc bình chọn
+  (không chọn đáp án đúng), 2–6 lựa chọn, hẹn giờ 15/30/60/120 giây, ẩn kết quả cả lớp với học sinh; mẫu nhanh Đúng/Sai, A/B/C/D, "Em hiểu chưa?".
+  Học sinh (cả phòng nhóm, cả em vào muộn) thấy thẻ nổi góc dưới trái, đổi đáp án được tới khi đóng (trừ câu thi đua). Giáo viên thấy trực tiếp số đã trả lời,
+  biểu đồ, ai chọn gì, ai chưa trả lời; đóng (hoặc hết giờ) thì học sinh thấy đáp án đúng và mình đúng / sai. Chỉ giữ trong buổi (bộ nhớ,
+  kết thúc lớp là xoá) — tải CSV trước khi kết thúc. **Thi đua** kiểu Kahoot (mục 59): câu có đáp án đúng + hẹn giờ, đúng càng nhanh càng nhiều điểm (500–1.000), mỗi em gửi một lần; đóng câu thì cả lớp thấy top 5 và hạng của mình, giáo viên thấy cả bảng xếp hạng buổi.
 - **Ghi hình** phòng chính (MP4, bố cục "speaker"): video là giáo viên, tiếng có cả lớp (cam / màn hình học sinh không
   vào bản ghi). Trong lúc ghi, mọi người thấy **🔴 Đang ghi hình**. Giáo viên tải file đã ghi ngay trên trang.
 - **Camera của mình hiện như gương** (giống Zoom / Meet); người khác vẫn thấy đúng chiều, ảnh chụp kiểm tra không lật.
@@ -170,7 +189,7 @@ Thiết kế: [docs/thiet-ke.md](docs/thiet-ke.md) mục 23–33 (bản 4) và *
 - **Bật**: `python3 scripts/codedream.py cai` tải thư viện + mô hình cho trình duyệt (`node nhan-dien-web/tai-mo-hinh.mjs`, ghim phiên bản +
   sha256, vào `src/CodeDream.HocOnline/wwwroot/lib/`, gitignore; lỗi chỉ cảnh báo). Cấu hình chung `NhanDien:Bat` (tắt = gỡ hẳn tính năng).
   Trong lớp, người dạy bật "⋮ Thêm → Giám sát AI" (mặc định **tắt**); lớp dạy làm game bật thêm "Lớp học làm game".
-- **Máy yếu**: tự chọn bậc theo sức máy — màn hình `day-du` (30 s) → `nhe` (60 s, mở Worker cho từng mẫu rồi đóng) → tắt; camera
+- **Máy yếu**: tự chọn bậc theo sức máy — màn hình `day-du` (10 s) → `nhe` (30 s, mở Worker cho từng mẫu rồi đóng) → tắt; camera
   `day-du` → `nhe` → `toi-thieu` → tắt. Người dạy thấy trên thẻ học sinh ("AI nhẹ", "Máy yếu — tắt AI màn hình"…); lớp học vẫn chạy.
   Chỉ thời gian **xử lý** mới xét máy yếu: tải mô hình đo riêng (mạng chậm không làm máy bị coi là yếu), lần chạy đầu (mô hình ảnh, OCR) bỏ qua.
   Mạng chập chờn lúc tải mô hình: tự thử lại (30 s → 5 phút), không tắt AI; chỉ file thiếu thật (404) mới báo "Máy chủ thiếu mô hình AI".

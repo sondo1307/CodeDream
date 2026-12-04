@@ -33,9 +33,10 @@ public sealed record QuyenPhong(
     public static readonly TimeSpan HanMaHocSinh = TimeSpan.FromMinutes(10);
 
     /// <summary>Học sinh: chỉ phát cam, mic, màn hình; không tự gửi dữ liệu, không tự sửa tên/metadata/thuộc tính
-    /// (mọi thứ đi qua máy chủ để kiểm được chế độ chat và tên không giả được).</summary>
-    public static QuyenPhong HocSinh(string phong) => new(phong, GuiDuLieu: false, SuaThongTinMinh: false,
-        NguonDuocPhat: ["camera", "microphone", "screen_share"], HanToiDa: HanMaHocSinh);
+    /// (mọi thứ đi qua máy chủ để kiểm được chế độ chat và tên không giả được).
+    /// <paramref name="khoaMic"/>: lớp đang khoá mic → mã không cho phát mic (LiveKit chặn cả khi trình duyệt cố bật).</summary>
+    public static QuyenPhong HocSinh(string phong, bool khoaMic = false) => new(phong, GuiDuLieu: false, SuaThongTinMinh: false,
+        NguonDuocPhat: khoaMic ? ["camera", "screen_share"] : ["camera", "microphone", "screen_share"], HanToiDa: HanMaHocSinh);
 
     /// <summary>Người dạy: phát mọi nguồn, gửi dữ liệu, sửa thông tin của mình.</summary>
     public static QuyenPhong NguoiDay(string phong) => new(phong);

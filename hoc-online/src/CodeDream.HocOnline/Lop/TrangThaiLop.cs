@@ -29,9 +29,11 @@ public sealed record TrinhChieuDto(string DanhTinh, string HoTen);
 /// <summary>
 /// Phần trạng thái gửi cho trình duyệt (metadata của mọi phòng của lớp, trường trangThai của /vao).
 /// (v3) thêm ghiTuDong, buoi, sapKetThuc (UTC Z), bang, trinhChieu (mục 6). (v4) thêm ai {giamSat, lamGame} (mục 28.3).
+/// (mục 56) thêm thietBi {cam, manHinh, hanhDong, choGiay}: học sinh phải bật gì, tắt thì làm gì. (mục 58) thietBi thêm choDiDong.
 /// </summary>
 public sealed record TrangThaiLopDto(bool KhoaMic, string CheDoChat, bool GhiHinh, ChiaNhom? Nhom,
-    bool GhiTuDong, BuoiTrangThai? Buoi, DateTime? SapKetThuc, BangTrangThai Bang, TrinhChieuDto? TrinhChieu, AiLop Ai);
+    bool GhiTuDong, BuoiTrangThai? Buoi, DateTime? SapKetThuc, BangTrangThai Bang, TrinhChieuDto? TrinhChieu, AiLop Ai,
+    ThietBiLop? ThietBi = null);
 
 /// <summary>
 /// Trạng thái một lớp đang học, giữ trong bộ nhớ (khởi động lại máy chủ thì về mặc định).
@@ -104,6 +106,24 @@ public sealed class LopDangHoc(Guid lopId)
     /// <summary>Trạng thái AI từng học sinh (dòng thời gian, ảnh gần nhất): mất khi kết thúc lớp / tắt giám sát.</summary>
     public TrangThaiAiLop GiamSatAi { get; set; } = new();
 
+    // ----- (mục 56) Bắt buộc camera / chia sẻ màn hình -----
+    /// <summary>Cài đặt thiết bị của lớp gửi trong metadata (theo file cài đặt lớp lúc dựng trạng thái, đổi bằng PUT /thiet-bi).</summary>
+    public ThietBiLop ThietBi { get; set; } = ThietBiLop.MacDinh;
+    /// <summary>Học sinh đang tắt thiết bị bắt buộc (máy chủ thấy qua LiveKit hoặc học sinh tự báo): danh tính → vi phạm.</summary>
+    public Dictionary<string, ViPhamThietBi> ViPhamThietBi { get; } = [];
+    /// <summary>Lần gần nhất báo vào chat người dạy theo học sinh (không báo dồn khi em bật / tắt liên tục).</summary>
+    public Dictionary<string, DateTimeOffset> BaoChatThietBiLuc { get; } = [];
+    /// <summary>
+    /// Học sinh đã bị cho ra vì tắt thiết bị: danh tính → lúc cho ra. Bỏ khi máy chủ thấy em phát đủ. Còn trong đây mà vào lại vẫn thiếu
+    /// (hanhDong = moi-ra) thì bị gỡ ngay sau <see cref="LuatThietBi.ChoLucVaoLai"/>, không được thêm choGiay.
+    /// </summary>
+    public Dictionary<string, DateTimeOffset> RaViThietBi { get; } = [];
+    /// <summary>
+    /// (mục 58) Học sinh vào lần gần nhất bằng thiết bị không chia sẻ được màn hình (điện thoại / máy tính bảng, trình duyệt tự khai ở
+    /// POST /vao): danh tính → họ tên. Lớp bật <see cref="ThietBiLop.ChoDiDong"/> thì em được miễn chia sẻ màn hình.
+    /// </summary>
+    public Dictionary<string, string?> DiDong { get; } = [];
+
     /// <summary>Ảnh kiểm tra đang chờ: học sinh → mã yc của lệnh kiem-tra gần nhất, hạn, loại ảnh chưa gửi.</summary>
     readonly Dictionary<string, (string Yc, DateTimeOffset HetLuc, HashSet<string> ConLoai)> _choAnh = [];
 
@@ -111,7 +131,7 @@ public sealed class LopDangHoc(Guid lopId)
 
     public TrangThaiLopDto AnhChup() => new(KhoaMic, CheDoChat, EgressId is not null, Nhom,
         EgressId is not null && GhiTuDong, Buoi is { } b ? TinhLich.TrangThai(b) : null, SapKetThuc?.UtcDateTime,
-        new BangTrangThai(BangHien, BangHocSinhVe), TrinhChieu, Ai);
+        new BangTrangThai(BangHien, BangHocSinhVe), TrinhChieu, Ai, ThietBi);
     public string Metadata() => JsonSerializer.Serialize(AnhChup(), Json);
 
     /// <summary>Phòng chính + phòng nhóm đang chia.</summary>

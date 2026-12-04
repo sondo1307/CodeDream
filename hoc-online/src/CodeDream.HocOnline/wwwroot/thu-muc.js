@@ -92,7 +92,7 @@ function xemAnhThuMuc(b, a) {
   const ten = a.hoTen || a.danhTinh || 'Học sinh';
   const nutXoa = taoTheTag('button', { type: 'button', id: 'xoa-anh', class: 'nguy' }, '🗑 Xoá');
   nutXoa.onclick = async () => {
-    if (!confirm(`Xoá ảnh ${TEN_LOAI[a.loai]?.toLowerCase() || ''} của ${ten} khỏi thư mục lớp? Không khôi phục được.`)) return;
+    if (!await xacNhan(`Xoá ảnh ${TEN_LOAI[a.loai]?.toLowerCase() || ''} của ${ten} khỏi thư mục lớp? Không khôi phục được.`)) return;
     nutXoa.disabled = true;
     try {
       await api(apiLop('/thu-muc/anh/' + encodeURIComponent(a.ten)), { method: 'DELETE' });

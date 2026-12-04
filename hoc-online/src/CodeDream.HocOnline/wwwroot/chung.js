@@ -328,7 +328,8 @@ function veTinAi(tin, moCanhBao) {
   }, ds.length === 1 ? 'Xem bằng chứng' : `Xem: ${c.hoTen || '?'}`));
   return taoTheTag('li', { class: 'tin tin-ai', 'data-canh-bao': ds.map((c) => c.id).join(' ') },
     taoTheTag('div', { class: 'dau-tin' },
-      taoTheTag('b', {}, '🤖 ' + (tin.tu?.ten || 'Trợ lý AI')),
+      // (mục 56) Tin "Nhắc thiết bị" (học sinh tắt camera / chia sẻ màn hình) cũng là tin chỉ người dạy thấy.
+      taoTheTag('b', {}, (tin.tu?.danhTinh === 'nhac-thiet-bi' ? '⚠ ' : '🤖 ') + (tin.tu?.ten || 'Trợ lý AI')),
       taoTheTag('span', { class: 'nhan-rieng' }, 'Chỉ người dạy thấy'),
       taoTheTag('time', {}, gioNgan(tin.luc || Date.now()))),
     taoTheTag('p', {}, tin.noiDung || ''),

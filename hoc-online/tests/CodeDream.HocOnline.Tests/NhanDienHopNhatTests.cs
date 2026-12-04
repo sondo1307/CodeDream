@@ -312,12 +312,24 @@ public sealed class NhanDienHopNhatTests
         _h.NhanManHinh(_lop, D, "Bé An", Mau("code", chuKy: 60, bac: BacAi.Nhe), Nc());
         Assert.Equal(TrangThaiAi.Hoc, Hv.TrangThai);
         Assert.Equal(BacAi.Nhe, HopNhatAi.Dong(Hv).ManHinh!.Bac);
-        Toi(80); Cam();                                                      // 80 s < 2 × 60: còn hiệu lực
+        Toi(150); Cam();                                                     // 150 s = 2 × 60 + 30: còn hiệu lực
         Assert.Equal(TrangThaiAi.Hoc, Hv.TrangThai);
-        Toi(41); Cam();                                                      // 121 s > 2 × 60
+        Toi(1); Cam();                                                       // 151 s > 2 × 60 + 30
         Assert.Equal(TrangThaiAi.KhongRo, Hv.TrangThai);
         _h.NhanManHinh(_lop, D, "Bé An", Mau("code", chuKy: 30), Nc());
-        Toi(61); Cam();                                                      // chu kỳ 30: 61 s đã hết hiệu lực
+        Toi(91); Cam();                                                      // chu kỳ 30: 91 s > 2 × 30 + 30 đã hết hiệu lực
+        Assert.Equal(TrangThaiAi.KhongRo, Hv.TrangThai);
+    }
+
+    [Fact]
+    public void Chu_ky_10_giay_mau_ke_den_tre_vi_OCR_van_giu_choi()
+    {
+        // Mẫu kế hẹn 10 s SAU khi mẫu trước xong (chờ ảnh + xử lý + OCR tới ~12 s): khoảng cách thật ~22 s > 2 × 10 vẫn phải giữ "chơi".
+        _h.NhanManHinh(_lop, D, "Bé An", Mau("game", chuKy: 10), Nc());
+        Assert.Equal(TrangThaiAi.Choi, Hv.TrangThai);
+        Toi(22); Cam();
+        Assert.Equal(TrangThaiAi.Choi, Hv.TrangThai);
+        Toi(29); Cam();                                                      // 51 s > 2 × 10 + 30: mất hiệu lực
         Assert.Equal(TrangThaiAi.KhongRo, Hv.TrangThai);
     }
 

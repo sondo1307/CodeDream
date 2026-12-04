@@ -5,7 +5,7 @@ $('#nut-dang-xuat').onclick = dangXuat;
 
 async function chepLink(link) {
   try { await navigator.clipboard.writeText(link); thongBao('Đã chép link lớp'); }
-  catch { prompt('Link lớp học:', link); }
+  catch { await nhapChu('Không chép tự động được. Link lớp học (chọn rồi chép):', link); }
 }
 
 // (v3) Mỗi lớp một dòng giờ học theo lịch QLĐT (gọi song song; lỗi thì bỏ dòng).

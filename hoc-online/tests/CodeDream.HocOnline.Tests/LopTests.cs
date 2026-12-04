@@ -79,7 +79,7 @@ public class LopTests
     public void Metadata_phong_dung_hinh_dang_trong_thiet_ke()
     {
         var l = new LopDangHoc(LopId);
-        Assert.Equal("""{"khoaMic":false,"cheDoChat":"ca-lop","ghiHinh":false,"nhom":null,"ghiTuDong":false,"buoi":null,"sapKetThuc":null,"bang":{"hien":false,"hocSinhVe":false},"trinhChieu":null,"ai":{"giamSat":false,"lamGame":false}}""",
+        Assert.Equal("""{"khoaMic":false,"cheDoChat":"ca-lop","ghiHinh":false,"nhom":null,"ghiTuDong":false,"buoi":null,"sapKetThuc":null,"bang":{"hien":false,"hocSinhVe":false},"trinhChieu":null,"ai":{"giamSat":false,"lamGame":false},"thietBi":{"cam":true,"manHinh":true,"hanhDong":"canh-bao","choGiay":60,"choDiDong":false}}""",
             l.Metadata());
         l.KhoaMic = true;
         l.EgressId = "EG_1";

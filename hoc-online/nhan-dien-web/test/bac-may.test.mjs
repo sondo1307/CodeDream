@@ -12,14 +12,14 @@ test('máy như M4@6× giữ bậc đầy đủ', () => {
   const m = new TheoDoiMay();
   for (const [a, o] of [[1000, 9000], [850, 0], [840, 6700], [860, 0], [845, 10400]]) m.ghiMau({ anhMs: a, ocrMs: o });
   assert.equal(m.bac, 'day-du');
-  assert.equal(m.chuKyGiay, 30);
+  assert.equal(m.chuKyGiay, 10);
 });
 
-test('chậm gấp đôi → nhẹ (60 s, OCR theo lần); chậm gấp 5 → tắt "may-yeu"', () => {
+test('chậm gấp đôi → nhẹ (30 s, OCR theo lần); chậm gấp 5 → tắt "may-yeu"', () => {
   const m = new TheoDoiMay();
   for (let i = 0; i < 4; i++) m.ghiMau({ anhMs: 1700, ocrMs: i % 2 ? 14000 : 0 });
   assert.equal(m.bac, 'nhe');
-  assert.equal(m.chuKyGiay, 60);
+  assert.equal(m.chuKyGiay, 30);
   assert.ok(m.workerTheoMau);
   for (let i = 0; i < 4; i++) m.ghiMau({ anhMs: 4200 });
   assert.equal(m.bac, 'tat');
@@ -90,4 +90,21 @@ test('bậc đầy đủ bỏ lần OCR đầu (phiên det / rec còn lạnh); l
   m2.ghiMau({ anhMs: 2500, ocrMs: 9000 });     // mẫu đầu có OCR: đã làm ấm phiên
   m2.ghiMau({ anhMs: 900, ocrMs: 12500 });
   assert.equal(m2.bac, 'nhe');
+});
+
+test('chu kỳ mặc định: máy khỏe 10 s, máy yếu 30 s — khớp NhanDienOptions / appsettings.json của máy chủ', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { NGUONG } = await import('../../src/CodeDream.HocOnline/wwwroot/nhan-dien/bac-may.mjs');
+  assert.equal(NGUONG.chuKyDayDuGiay, 10);
+  assert.equal(NGUONG.chuKyNheGiay, 30);
+  assert.equal(new TheoDoiMay().chuKyGiay, 10);
+  assert.equal(new TheoDoiMay({ ramGB: 2 }).chuKyGiay, 30);
+  assert.equal(new TheoDoiMay({ ramGB: 1 }).chuKyGiay, 30); // bậc tắt gửi mẫu trạng thái theo chu kỳ nhẹ
+  const goc = new URL('../../src/CodeDream.HocOnline/', import.meta.url);
+  const cs = await readFile(new URL('NhanDien/NhanDienOptions.cs', goc), 'utf8');
+  assert.match(cs, /ChuKyManHinhGiay \{ get; set; \} = 10;/);
+  assert.match(cs, /ChuKyNheGiay \{ get; set; \} = 30;/);
+  const js = await readFile(new URL('appsettings.json', goc), 'utf8');
+  assert.match(js, /"ChuKyManHinhGiay": 10,/);
+  assert.match(js, /"ChuKyNheGiay": 30,/);
 });

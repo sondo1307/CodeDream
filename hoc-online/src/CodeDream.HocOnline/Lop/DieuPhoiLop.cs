@@ -121,6 +121,38 @@ public sealed class DieuPhoiLop(QuanTriPhong qt, KhoTrangThaiLop kho, KhoGhiHinh
         finally { l.CuaPhat.Release(); }
     }
 
+    /// <summary>
+    /// Khoá mic cả lớp do máy chủ LiveKit thi hành, không dựa vào trình duyệt học sinh: lớp đang khoá thì mọi học sinh
+    /// (mọi phòng của lớp) mất quyền phát mic (LiveKit gỡ track mic đang phát, chặn lần bật sau); mở khoá thì trả lại quyền.
+    /// Chỉ gọi LiveKit cho người có quyền lệch với trạng thái lớp. <paramref name="nguoi"/>: danh sách người theo phòng đã
+    /// lấy sẵn (chu kỳ quét phòng), null = tự hỏi LiveKit. Trả số học sinh đã đổi quyền.
+    /// </summary>
+    public async Task<int> ApKhoaMic(LopDangHoc l, IReadOnlyDictionary<string, List<NguoiTrongPhong>>? nguoi, CancellationToken ct)
+    {
+        bool khoa;
+        List<string> phong;
+        lock (l.Khoa) { khoa = l.KhoaMic; phong = l.CacPhong(); }
+        if (nguoi is null)
+        {
+            var ds = new Dictionary<string, List<NguoiTrongPhong>>();
+            foreach (var p in await qt.PhongDangCo(phong, ct)) ds[p] = await qt.DanhSachNguoi(p, ct);
+            nguoi = ds;
+        }
+        var soDoi = 0;
+        foreach (var (p, dsNguoi) in nguoi)
+            foreach (var n in dsNguoi.Where(n => n.DanhTinh.StartsWith("hv-", StringComparison.Ordinal)))
+            {
+                // Khoá: còn quyền mic (hoặc không rõ) hay còn track mic đang phát → bỏ quyền. Mở: chỉ trả khi đang bị bỏ.
+                var canDoi = khoa ? n.DuocPhatMic != false || n.DangPhatMic : n.DuocPhatMic == false;
+                if (!canDoi) continue;
+                if (await qt.DatQuyenMicHocSinh(p, n.DanhTinh, choMic: !khoa, ct)) soDoi++;
+                if (khoa)
+                    foreach (var tr in n.Track.Where(t => t.LaMic && !t.TatTieng))
+                        await qt.TatTiengTrack(p, n.DanhTinh, tr.Sid, ct, daBietCoMat: true);
+            }
+        return soDoi;
+    }
+
     /// <summary>Gửi dữ liệu tới mọi phòng đang có của lớp, lọc theo danh tính (null = mọi người).</summary>
     public async Task Gui(LopDangHoc l, string topic, object noiDung, IReadOnlyCollection<string>? toi, CancellationToken ct)
     {

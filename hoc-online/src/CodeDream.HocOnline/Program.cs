@@ -42,12 +42,21 @@ builder.Services.AddSingleton(sp => new HopNhatAi(nhanDien, sp.GetRequiredServic
 builder.Services.AddSingleton<DieuPhoiAi>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<DieuPhoiAi>());
 builder.Services.AddHostedService<DonDepNhanDien>();
+// (mục 56) Bắt buộc camera / chia sẻ màn hình: cài đặt theo lớp ở du-lieu/thiet-bi-lop/.
+builder.Services.AddSingleton(sp => new KhoCaiDatThietBi(Path.Combine(thuMucDuLieu, "thiet-bi-lop"), sp.GetRequiredService<TimeProvider>(),
+    sp.GetRequiredService<ILogger<KhoCaiDatThietBi>>()));
 builder.Services.AddSingleton(sp =>
 {
     var khoAi = sp.GetRequiredService<KhoAi>();
-    return new KhoTrangThaiLop(sp.GetRequiredService<TimeProvider>(), l => l.Ai = khoAi.TrangThai(l.LopId));
+    var khoThietBi = sp.GetRequiredService<KhoCaiDatThietBi>();
+    return new KhoTrangThaiLop(sp.GetRequiredService<TimeProvider>(), l =>
+    {
+        l.Ai = khoAi.TrangThai(l.LopId);
+        l.ThietBi = khoThietBi.CaiDat(l.LopId).TrangThai();
+    });
 });
 builder.Services.AddSingleton<DieuPhoiLop>();
+builder.Services.AddSingleton<GiamSatThietBi>();
 builder.Services.AddSingleton<GioiHanChat>();
 builder.Services.AddSingleton(sp => new GioiHanDangNhapSai(sp.GetRequiredService<TimeProvider>()));
 builder.Services.AddSingleton(sp => new AnhKiemTra(Path.Combine(thuMucDuLieu, "anh"), sp.GetRequiredService<TimeProvider>()));
@@ -58,6 +67,13 @@ builder.Services.AddSingleton(sp =>
     return new KhoChat(Path.Combine(thuMucDuLieu, "chat"), sp.GetRequiredService<TimeProvider>(),
         dangMo: id => lop.Tim(id) is not null, daKetThuc: lop.DaKetThuc);
 });
+// (mục 57) Câu hỏi nhanh: chỉ trong bộ nhớ, chỉ trong buổi (như chat).
+builder.Services.AddSingleton(sp =>
+{
+    var lop = sp.GetRequiredService<KhoTrangThaiLop>();
+    return new KhoCauHoi(sp.GetRequiredService<TimeProvider>(), dangMo: id => lop.Tim(id) is not null, daKetThuc: lop.DaKetThuc);
+});
+builder.Services.AddSingleton<DieuPhoiCauHoi>();
 builder.Services.AddSingleton(sp => new KhoGhiHinh(Goc(ghiHinh.ThuMuc), ghiHinh.ThuMucEgress, thuongHieu, sp.GetRequiredService<TimeProvider>()));
 // Thư mục lớp (mục 22): ảnh giáo viên chọn + video theo buổi.
 builder.Services.AddSingleton(sp => new KhoThuMucLop(Path.Combine(thuMucDuLieu, "thu-muc-lop"), sp.GetRequiredService<AnhKiemTra>(),

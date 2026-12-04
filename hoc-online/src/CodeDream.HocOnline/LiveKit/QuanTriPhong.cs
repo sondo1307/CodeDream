@@ -8,12 +8,21 @@ namespace CodeDream.HocOnline.LiveKit;
 public sealed record TrackTrongPhong(string Sid, bool LaMic, bool TatTieng, string? Nguon = null)
 {
     public bool LaManHinh => Nguon is "SCREEN_SHARE" or "3";
+    /// <summary>(mục 56) Track camera.</summary>
+    public bool LaCam => Nguon is "CAMERA" or "1";
 }
 
-/// <summary>VaoLuc (v3): joined_at của LiveKit (giây Unix; có joined_at_ms thì lấy mili giây).</summary>
-public sealed record NguoiTrongPhong(string DanhTinh, IReadOnlyList<TrackTrongPhong> Track, DateTimeOffset? VaoLuc = null)
+/// <summary>VaoLuc (v3): joined_at của LiveKit (giây Unix; có joined_at_ms thì lấy mili giây). Ten (mục 56): name của người trong phòng.
+/// DuocPhatMic: quyền phát mic hiện tại theo permission.can_publish_sources (null = LiveKit không trả permission).</summary>
+public sealed record NguoiTrongPhong(string DanhTinh, IReadOnlyList<TrackTrongPhong> Track, DateTimeOffset? VaoLuc = null, string? Ten = null,
+    bool? DuocPhatMic = null)
 {
+    /// <summary>Đang phát mic không tắt tiếng.</summary>
+    public bool DangPhatMic => Track.Any(t => t.LaMic && !t.TatTieng);
     public bool CoManHinh => Track.Any(t => t.LaManHinh);
+    /// <summary>(mục 56) Đang phát camera / màn hình (có track và không tạm tắt).</summary>
+    public bool DangPhatCam => Track.Any(t => t.LaCam && !t.TatTieng);
+    public bool DangPhatManHinh => Track.Any(t => t.LaManHinh && !t.TatTieng);
 }
 
 /// <summary>
@@ -127,10 +136,49 @@ public sealed class QuanTriPhong(HttpClient http, LiveKitOptions o, MaTruyCap ma
             DateTimeOffset? vaoLuc = null;
             if (long.TryParse(Chu(p, "joined_at_ms"), out var ms) && ms > 0) vaoLuc = DateTimeOffset.FromUnixTimeMilliseconds(ms);
             else if (long.TryParse(Chu(p, "joined_at"), out var giay) && giay > 0) vaoLuc = DateTimeOffset.FromUnixTimeSeconds(giay);
-            ds.Add(new NguoiTrongPhong(Chu(p, "identity") ?? "", track, vaoLuc));
+            ds.Add(new NguoiTrongPhong(Chu(p, "identity") ?? "", track, vaoLuc, Chu(p, "name") is { Length: > 0 } ten ? ten : null,
+                DocQuyenMic(p)));
         }
         return ds;
     }
+
+    /// <summary>
+    /// Quyền phát mic theo permission của người trong phòng. Không có permission: null. can_publish = false: false.
+    /// can_publish_sources rỗng hoặc không có = mọi nguồn (quy ước LiveKit); có danh sách thì phải chứa MICROPHONE (2).
+    /// </summary>
+    internal static bool? DocQuyenMic(JsonElement p)
+    {
+        if (!p.TryGetProperty("permission", out var q) || q.ValueKind != JsonValueKind.Object) return null;
+        if (q.TryGetProperty("can_publish", out var cp) && cp.ValueKind == JsonValueKind.False) return false;
+        if (!q.TryGetProperty("can_publish_sources", out var ns) || ns.ValueKind != JsonValueKind.Array || ns.GetArrayLength() == 0)
+            return true;
+        return ns.EnumerateArray().Any(n => n.ValueKind switch
+        {
+            JsonValueKind.String => n.GetString() is "MICROPHONE" or "2",
+            JsonValueKind.Number => n.GetRawText() == "2",
+            _ => false,
+        });
+    }
+
+    /// <summary>
+    /// Cho / không cho học sinh phát mic (khoá mic cả lớp). Permission gửi đủ các ô giống mã của học sinh
+    /// (<see cref="QuyenPhong.HocSinh"/>) vì UpdateParticipant thay cả permission. Bỏ quyền mic thì LiveKit tự gỡ track mic
+    /// đang phát và từ chối mọi lần phát mic sau đó. Người không còn trong phòng: false.
+    /// </summary>
+    public Task<bool> DatQuyenMicHocSinh(string phong, string danhTinh, bool choMic, CancellationToken ct) =>
+        PhongBoQua404(phong, "UpdateParticipant", new
+        {
+            room = phong,
+            identity = danhTinh,
+            permission = new
+            {
+                can_subscribe = true,
+                can_publish = true,
+                can_publish_data = false,
+                can_update_metadata = false,
+                can_publish_sources = choMic ? new[] { "CAMERA", "MICROPHONE", "SCREEN_SHARE" } : new[] { "CAMERA", "SCREEN_SHARE" },
+            },
+        }, ct);
 
     static string? Chu(JsonElement e, string ten) =>
         e.TryGetProperty(ten, out var v) ? v.ValueKind switch
