@@ -123,3 +123,41 @@ public class TienDoLopTests
         Assert.Equal(Lop.Id, (await svc.LopAsync(admin, Lop.Id)).LopId);
     }
 }
+
+public class TienDoLopKetThucTests
+{
+    static readonly Guid Gv = Guid.NewGuid(), Admin = Guid.NewGuid(), HsAn = Guid.NewGuid();
+    static readonly LopQldt LopCu = new(Guid.NewGuid(), "Python cũ", "PY0", "hoan_thanh", null, new(Gv, "Cô Hằng"), null, null,
+        [new(Guid.NewGuid(), "Nguyễn An", HsAn, null)]);
+
+    static (TienDoLopService Svc, BaiNopStore Nop) Tao()
+    {
+        var qldt = new QldtGia();
+        qldt.LopKetThuc[Gv] = [LopCu];      // QLĐT chỉ trả lớp đã kết thúc khi có cờ (và chỉ cho admin)
+        qldt.LopKetThuc[Admin] = [LopCu];
+        var nop = new BaiNopStore(null);
+        return (new TienDoLopService(qldt, nop, new CodeDream.HocCode.TroGiang.PhienStore(TimeProvider.System)), nop);
+    }
+
+    [Fact]
+    public async Task QuanTri_XemDuocTienDoVaLichSuLopDaKetThuc()
+    {
+        var (svc, nop) = Tao();
+        nop.Ghi(HsAn, "b1", "python", "print(1)", "AC", 3, 3, 10);
+        var admin = new NguoiDungHienTai(Admin, "Admin", VaiTroHocCode.QuanTri, null);
+
+        var kq = await svc.LopAsync(admin, LopCu.Id);
+        Assert.Equal(1, kq.HocVien.Single().SoDung);
+        Assert.Single(await svc.LichSuAsync(admin, LopCu.Id, HsAn, "b1"));
+    }
+
+    [Fact]
+    public async Task ThayCoThuong_KhongXemLopDaKetThuc_QuanTriLopKhongCo_Bao404()
+    {
+        var (svc, _) = Tao();
+        var co = new NguoiDungHienTai(Gv, "Cô Hằng", VaiTroHocCode.ThayCo, null);
+        Assert.Equal(403, (await Assert.ThrowsAsync<LoiHoiDap>(() => svc.LopAsync(co, LopCu.Id))).Status);
+        var admin = new NguoiDungHienTai(Admin, "Admin", VaiTroHocCode.QuanTri, null);
+        Assert.Equal(404, (await Assert.ThrowsAsync<LoiHoiDap>(() => svc.LopAsync(admin, Guid.NewGuid()))).Status);
+    }
+}

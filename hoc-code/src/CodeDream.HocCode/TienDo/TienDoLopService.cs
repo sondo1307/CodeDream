@@ -17,7 +17,8 @@ public sealed record TienDoLop(Guid LopId, string Ten, List<TienDoHocVien> HocVi
 
 /// <summary>
 /// Thầy cô xem quá trình làm bài của học viên lớp mình. Quyền giống phần hỏi đáp:
-/// chỉ lớp đang phụ trách trên QLĐT (admin xem mọi lớp), và chỉ học viên đang ở trong lớp đó.
+/// thầy cô chỉ xem lớp đang phụ trách còn mở trên QLĐT; quản trị (admin QLĐT) xem mọi lớp, kể cả lớp đã kết thúc
+/// (hỏi QLĐT với ?ca_ket_thuc=1); chỉ học viên QLĐT trả về trong lớp đó.
 /// Chỉ tính bài thuộc các chương khoá học của lớp mở cho (<see cref="LopQldt.MucHocCode"/>): học viên học cùng lúc
 /// lớp Python và lớp SQL thì tiến độ lớp SQL không cộng bài Python.
 /// </summary>
@@ -26,9 +27,11 @@ public sealed class TienDoLopService(IQldtClient qldt, BaiNopStore nop, PhienSto
     async Task<LopQldt> LopDuocXemAsync(NguoiDungHienTai nd, Guid lopId, CancellationToken ct)
     {
         if (!nd.LaNguoiDay) throw new LoiHoiDap("Chỉ thầy cô mới dùng được trang này.", 403);
-        var ds = await qldt.LopCuaNguoiDayAsync(nd.UserId, ct: ct);
+        var ds = await qldt.LopXemDuocAsync(nd, caKetThuc: true, ct: ct);
         return ds.FirstOrDefault(l => l.Id == lopId)
-            ?? throw new LoiHoiDap("Bạn không phụ trách lớp này (hoặc lớp đã kết thúc).", 403);
+            ?? throw (nd.VaiTro == VaiTroHocCode.QuanTri
+                ? new LoiHoiDap("Không tìm thấy lớp này trên QLĐT.", 404)
+                : new LoiHoiDap("Bạn không phụ trách lớp này (hoặc lớp đã kết thúc).", 403));
     }
 
     public async Task<TienDoLop> LopAsync(NguoiDungHienTai nd, Guid lopId, CancellationToken ct = default)

@@ -31,6 +31,12 @@ details.goi-y-robo summary { cursor: pointer; font-weight: 600; }
 .hv .ten { flex: 1; min-width: 0; }
 .hv .co-tk { color: var(--chu-phu); font-size: 12.5px; white-space: nowrap; }
 .hv .phu-nho { color: var(--chu-phu); font-size: 12.5px; }
+.loc-lop-phai { display: flex; flex-direction: column; gap: 6px; }
+.loc-lop-phai[hidden] { display: none; }
+.loc-lop-phai .ca-ket-thuc { display: flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; }
+.loc-lop-phai input[type=search] { width: 100%; box-sizing: border-box; }
+.huy-hieu.ket-thuc { background: var(--the-2); color: var(--chu-phu); font-weight: 500; }
+.lop.da-ket-thuc > summary { opacity: .8; }
 
 .ban-in table td, .ban-in table th { font-size: 14.5px; }
 @media print {

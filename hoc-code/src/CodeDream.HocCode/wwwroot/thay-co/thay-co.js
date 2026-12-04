@@ -15,7 +15,7 @@ $("link-qldt").onclick = async e => {
   const tab = window.open("about:blank", "_blank");
   const kt = await layJson("/api/qldt/kiem-tra").catch(() => ({ chay: false, diaChi: toi.diaChiQldt }));
   if (kt.chay) { if (tab) { tab.opener = null; tab.location.href = kt.diaChi; } else window.open(kt.diaChi, "_blank", "noopener"); }
-  else { tab?.close(); alert(`Web QLĐT chưa chạy ở ${kt.diaChi}.\nHãy bật web QLĐT (dự án CodeDream.Web) rồi bấm lại.\nĐịa chỉ này đổi được ở mục LienKetQldt.DiaChiWeb trong appsettings.json.`); }
+  else { tab?.close(); thongBao(`Web QLĐT chưa chạy ở ${kt.diaChi}.\nHãy bật web QLĐT (dự án CodeDream.Web) rồi bấm lại.\nĐịa chỉ này đổi được ở mục LienKetQldt.DiaChiWeb trong appsettings.json.`); }
 };
 if (toi.dangNhap && toi.vaiTro === "hoc-sinh") {
   document.querySelector("main").innerHTML = `<div class="trang"><p class="trong-giua">Trang này dành cho thầy cô. <a href="/">Về trang học bài</a></p></div>`;
@@ -180,7 +180,7 @@ async function veCauHoi(cuonXuong = false) {
       if ($("xong-luon").checked) await doiTrangThai("da-xong", false);
       await veCauHoi(true);
       taiDanhSach();
-    } catch (err) { alert(err.message); e.submitter.disabled = false; }
+    } catch (err) { thongBao(err.message); e.submitter.disabled = false; }
   };
   henGio = setTimeout(() => veCauHoi(), 8000);
 }
@@ -188,34 +188,72 @@ async function veCauHoi(cuonXuong = false) {
 async function doiTrangThai(trangThai, ve = true) {
   await layJson(`/api/thay-co/cau-hoi/${encodeURIComponent(dangXem)}/trang-thai`, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ trangThai }),
-  }).catch(e => alert(e.message));
+  }).catch(e => thongBao(e.message));
   if (ve) { await veCauHoi(); taiDanhSach(); }
 }
 
 // ---------- Lớp và học viên (từ QLĐT) ----------
+// Quản trị (admin QLĐT) thấy mọi lớp đang mở; bật ô "Hiện cả lớp đã kết thúc" để xem thêm lớp đã hoàn thành (nhớ trong trình duyệt).
+const laQuanTri = toi.vaiTro === "quan-tri";
+const LOP_KET_THUC = "hoan_thanh";
+const SO_LOP_CAN_TIM = 6;   // nhiều hơn số lớp này thì hiện ô tìm lớp
+const boDau = s => String(s ?? "").normalize("NFD").replace(/\p{Mn}/gu, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+let dsLop = [];
+if (laQuanTri) {
+  $("loc-lop-phai").hidden = false;
+  $("nhan-ca-ket-thuc").hidden = false;
+  try { $("ca-ket-thuc").checked = localStorage.getItem("thay-co-ca-ket-thuc") === "1"; } catch { }
+  $("ca-ket-thuc").onchange = e => {
+    try { localStorage.setItem("thay-co-ca-ket-thuc", e.target.checked ? "1" : "0"); } catch { }
+    taiLop();
+  };
+}
+$("tim-lop").oninput = () => veLop();
+
 async function taiLop() {
   $("ds-lop").innerHTML = `<p class="trong">Đang tải từ QLĐT…</p>`;
   let ds;
-  try { ds = await layJson("/api/thay-co/lop"); }
+  const caKetThuc = laQuanTri && $("ca-ket-thuc").checked;
+  try { ds = await layJson("/api/thay-co/lop" + (caKetThuc ? "?caKetThuc=1" : "")); }
   catch (e) { $("ds-lop").innerHTML = `<p class="tin he-thong">${escapeHtml(e.message)}</p>`; return; }
+  // Lớp đang mở trước, lớp đã kết thúc xuống cuối.
+  dsLop = ds.map((l, i) => ({ l, i })).sort((a, b) => (a.l.trangThai === LOP_KET_THUC) - (b.l.trangThai === LOP_KET_THUC) || a.i - b.i).map(x => x.l);
 
   const chon = $("loc-lop").value;
-  $("loc-lop").innerHTML = `<option value="">Mọi lớp</option>` + ds.map(l => `<option value="${l.id}">${escapeHtml(l.ten)}</option>`).join("");
-  $("loc-lop").value = chon;
+  $("loc-lop").innerHTML = `<option value="">Mọi lớp</option>` + dsLop.map(l =>
+    `<option value="${l.id}">${escapeHtml(l.ten)}${l.trangThai === LOP_KET_THUC ? " (đã kết thúc)" : ""}</option>`).join("");
+  $("loc-lop").value = [...$("loc-lop").options].some(o => o.value === chon) ? chon : "";
+  if ($("loc-lop").value !== chon) { lopLoc = ""; taiDanhSach(); }
 
-  $("ds-lop").innerHTML = ds.length === 0 ? `<p class="trong">Bạn chưa phụ trách lớp nào đang mở trên QLĐT.</p>` : ds.map(l => `
-    <details class="lop" ${ds.length <= 2 ? "open" : ""}>
-      <summary>${escapeHtml(l.ten)} <span class="huy-hieu">${l.hocVien?.length ?? 0} HS</span>
+  const canTim = dsLop.length > SO_LOP_CAN_TIM;
+  $("tim-lop").hidden = !canTim;
+  if (!canTim) $("tim-lop").value = "";
+  if (canTim) $("loc-lop-phai").hidden = false;
+  else if (!laQuanTri) $("loc-lop-phai").hidden = true;
+  veLop();
+}
+
+function veLop() {
+  const q = boDau($("tim-lop").value.trim());
+  const ds = dsLop.filter(l => !q || boDau(l.ten).includes(q) || boDau(l.maLop).includes(q));
+  const ketThuc = l => l.trangThai === LOP_KET_THUC;
+  $("ds-lop").innerHTML = dsLop.length === 0
+    ? `<p class="trong">${laQuanTri ? "QLĐT chưa có lớp nào đang mở." : "Bạn chưa phụ trách lớp nào đang mở trên QLĐT."}</p>`
+    : ds.length === 0 ? `<p class="trong">Không có lớp nào khớp "${escapeHtml($("tim-lop").value.trim())}".</p>` : ds.map(l => `
+    <details class="lop ${ketThuc(l) ? "da-ket-thuc" : ""}" ${ds.length <= 2 ? "open" : ""}>
+      <summary>${escapeHtml(l.ten)}${l.maLop ? ` <code>${escapeHtml(l.maLop)}</code>` : ""} <span class="huy-hieu">${l.hocVien?.length ?? 0} HS</span>
+        ${ketThuc(l) ? `<span class="huy-hieu ket-thuc">Đã kết thúc</span>` : ""}
         <span class="phu-nho">${escapeHtml([l.khoaHoc, l.giaoVien && "GV " + l.giaoVien.hoTen].filter(Boolean).join(" · "))}</span></summary>
-      ${(l.hocVien ?? []).length ? `<div class="hv"><button class="nut nho" data-tien-do="${l.id}">📊 Tiến độ làm bài</button><button class="nut phu nho" data-in-lop="${l.id}">🖨 In tài khoản</button></div>` : ""}
+      ${(l.hocVien ?? []).length ? `<div class="hv"><button class="nut nho" data-tien-do="${l.id}">📊 Tiến độ làm bài</button><button class="nut phu nho" data-xep-hang="${l.id}">🏆 Xếp hạng</button><button class="nut phu nho" data-in-lop="${l.id}">🖨 In tài khoản</button></div>` : ""}
       ${(l.hocVien ?? []).map(h => `
         <div class="hv"><span class="ten">${escapeHtml(h.hoTen)}</span>
           ${h.taiKhoanHocCode ? `<span class="co-tk"><code>${escapeHtml(h.taiKhoanHocCode)}</code>${h.matKhauHocCode ? ` · MK <code>${escapeHtml(h.matKhauHocCode)}</code>` : ""}</span>`
             : h.userId ? `<span class="co-tk">✓ có tài khoản</span>` : `<span class="phu-nho">chưa có tài khoản</span>`}
         </div>`).join("") || `<p class="trong" style="padding:0 12px">Lớp chưa có học viên.</p>`}
     </details>`).join("");
-  $("ds-lop").querySelectorAll("[data-in-lop]").forEach(b => b.onclick = () => inTaiKhoan(ds.find(l => l.id === b.dataset.inLop)));
+  $("ds-lop").querySelectorAll("[data-in-lop]").forEach(b => b.onclick = () => inTaiKhoan(dsLop.find(l => l.id === b.dataset.inLop)));
   $("ds-lop").querySelectorAll("[data-tien-do]").forEach(b => b.onclick = () => moTienDo(b.dataset.tienDo));
+  $("ds-lop").querySelectorAll("[data-xep-hang]").forEach(b => b.onclick = () => moXepHang(b.dataset.xepHang));
 }
 $("tai-lai-lop").onclick = taiLop;
 
@@ -399,6 +437,90 @@ function veCacLanNop() {
   o.style.height = Math.min(420, String(chon.code).split("\n").length * 22 + 24) + "px";
   soanCu?.ed?.dispose(); soanCu = null;
   taoTrinhSoan(o, { value: chon.code, ngonNgu: chon.ngonNgu, chiDoc: true }).then(t => { soanCu = t; });
+}
+
+// ---------- Bảng xếp hạng của lớp và huy hiệu của từng em ----------
+// Điểm = số bài đúng thuộc khoá của lớp. "Tuần này": bài làm đúng lần đầu từ thứ Hai; hoà điểm thì em đạt trước xếp trên.
+// Học sinh chỉ thấy top 10 + hạng của mình, tên rút gọn; thầy cô tắt được bảng với học sinh của từng lớp.
+let xh = null;   // { lop, bang: "tuanNay" | "tong", hv: userId đang xem huy hiệu | null, huyHieu }
+async function moXepHang(lopId, giu = false) {
+  dangXem = null;
+  history.replaceState(null, "", location.pathname);
+  clearTimeout(henGio);
+  document.querySelectorAll(".the-cau.chon").forEach(x => x.classList.remove("chon"));
+  soanCu?.ed?.dispose(); soanCu = null;
+  if (!giu) $("chi-tiet").innerHTML = `<p class="trong">Đang tải bảng xếp hạng…</p>`;
+  try {
+    const lop = await layJson(`/api/thay-co/lop/${encodeURIComponent(lopId)}/xep-hang`);
+    if (dangXem) return;
+    xh = giu && xh?.lop.lopId === lop.lopId ? { ...xh, lop } : { lop, bang: "tuanNay", hv: null, huyHieu: null };
+    veXepHang();
+  } catch (e) { if (!dangXem) $("chi-tiet").innerHTML = `<p class="tin he-thong">${escapeHtml(e.message)}</p>`; }
+}
+
+function veXepHang() {
+  const { lop } = xh;
+  const huyChuong = h => ({ 1: "🥇", 2: "🥈", 3: "🥉" })[h] ?? h ?? "–";
+  let than;
+  if (xh.hv) {
+    const h = lop.tong.find(d => d.userId === xh.hv);
+    const ds = xh.huyHieu;
+    than = `<p class="thanh-quay-lai"><button class="nut phu nho" data-xh-ve="1">← Bảng xếp hạng</button></p>
+      <h3 class="ten-td">🎖️ Huy hiệu · ${escapeHtml(h?.hoTen ?? "")}</h3>
+      ${!ds ? `<p class="trong">Đang tải…</p>` : `<p class="trong">Đã đạt ${ds.filter(x => x.dat).length}/${ds.length} huy hiệu.</p>
+        <table class="ds-nop bang-td"><thead><tr><th></th><th>Huy hiệu</th><th>Tiến trình</th><th>Đạt ngày</th></tr></thead>
+        <tbody>${ds.sort((a, b) => b.dat - a.dat).map(x => `<tr ${x.dat ? "" : `class="cu"`}><td style="font-size:20px${x.dat ? "" : ";filter:grayscale(1);opacity:.5"}">${x.bieuTuong}</td>
+          <td><b>${escapeHtml(x.ten)}</b><div class="trong">${escapeHtml(x.moTa)}</div></td>
+          <td>${Math.min(x.hienTai, x.moc)}/${x.moc}</td><td>${x.dat && x.datLuc ? new Date(x.datLuc).toLocaleDateString("vi-VN") : "—"}</td></tr>`).join("")}</tbody></table>`}`;
+  } else {
+    const ds = lop[xh.bang];
+    const [y, m, d] = lop.tuan.split("-").map(Number);
+    than = `<p class="trong">${xh.bang === "tuanNay"
+        ? `Số bài làm đúng lần đầu trong tuần này (từ thứ Hai ${d}/${m}/${y}).` : "Tổng số bài đã làm đúng thuộc khoá học của lớp."}
+      Bằng điểm thì em đạt trước xếp trên. Học sinh thấy top 10 và hạng của mình, tên dạng "${escapeHtml(ds[0]?.tenGon ?? "An N.")}".</p>
+      ${ds.length ? `<table class="ds-nop bang-td"><thead><tr><th>Hạng</th><th>Học sinh</th><th>Học sinh thấy</th><th>Điểm</th><th>Đạt điểm lúc</th><th>Huy hiệu</th></tr></thead>
+      <tbody>${ds.map(x => `<tr class="bam" data-xh-hv="${x.userId}">
+        <td>${huyChuong(x.hang)}</td><td>${escapeHtml(x.hoTen)}</td><td class="trong">${escapeHtml(x.tenGon)}</td>
+        <td><b class="so-dung">${x.diem}</b></td><td>${x.datLuc ? hoatDong(x.datLuc) : "—"}</td>
+        <td>🎖️ ${lop.soHuyHieu?.[x.userId] ?? 0}</td></tr>`).join("")}</tbody></table>`
+        : `<p class="trong">Lớp chưa có em nào có tài khoản web học code.</p>`}`;
+  }
+  $("chi-tiet").innerHTML = `
+    <div class="dau-cau"><h2>🏆 Xếp hạng · ${escapeHtml(lop.ten)}</h2>
+      <div class="phai">
+        <button class="nut nho ${xh.bang === "tuanNay" ? "" : "phu"}" data-xh-bang="tuanNay">Tuần này</button>
+        <button class="nut nho ${xh.bang === "tong" ? "" : "phu"}" data-xh-bang="tong">Tổng</button>
+        <button class="nut phu nho" id="xh-tai-lai" title="Tải lại">↻</button>
+      </div></div>
+    <label class="trong" style="display:block;margin:0 0 10px"><input type="checkbox" id="xh-hien" ${lop.an ? "" : "checked"}>
+      Hiện bảng xếp hạng cho học sinh lớp này${lop.an ? " (đang ẩn)" : ""}</label>
+    <div id="xh-than">${than}</div>`;
+  $("xh-tai-lai").onclick = () => moXepHang(lop.lopId, true);
+  $("xh-hien").onchange = async e => {
+    const an = !e.target.checked;
+    try {
+      await layJson(`/api/thay-co/lop/${encodeURIComponent(lop.lopId)}/xep-hang/an`, {
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ an }),
+      });
+      xh.lop.an = an;
+      veXepHang();
+    } catch (err) { e.target.checked = !e.target.checked; thongBao(err.message); }
+  };
+  $("chi-tiet").onclick = async e => {
+    const b = e.target.closest("[data-xh-bang],[data-xh-hv],[data-xh-ve]");
+    if (!b || !xh) return;
+    if (b.dataset.xhBang) { xh.bang = b.dataset.xhBang; xh.hv = null; veXepHang(); return; }
+    if (b.dataset.xhVe) { xh.hv = null; veXepHang(); return; }
+    const hv = b.dataset.xhHv;
+    xh.hv = hv; xh.huyHieu = null;
+    veXepHang();
+    try {
+      const ds = await layJson(`/api/thay-co/lop/${encodeURIComponent(lop.lopId)}/hoc-vien/${encodeURIComponent(hv)}/huy-hieu`);
+      if (xh?.hv !== hv) return;
+      xh.huyHieu = ds;
+      veXepHang();
+    } catch (err) { if ($("xh-than")) $("xh-than").innerHTML = `<p class="tin he-thong">${escapeHtml(err.message)}</p>`; }
+  };
 }
 
 // ---------- In danh sách tài khoản của lớp ----------

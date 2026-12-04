@@ -173,8 +173,9 @@ public static class HoiDapEndpoints
         tc.MapPost("/cau-hoi/{id}/trang-thai", (string id, YeuCauTrangThai yc, HttpContext ctx, HoiDapService svc) =>
             Chay(ctx, async nd => await svc.DoiTrangThaiAsync(nd, id, yc.TrangThai, ctx.RequestAborted)));
 
-        tc.MapGet("/lop", (HttpContext ctx, HoiDapService svc) =>
-            Chay(ctx, async nd => await svc.LopCuaThayCoAsync(nd, ctx.RequestAborted)));
+        // ?caKetThuc=1: quản trị thấy cả lớp đã kết thúc (trangThai = "hoan_thanh"); thầy cô thường bỏ qua.
+        tc.MapGet("/lop", (string? caKetThuc, HttpContext ctx, HoiDapService svc) =>
+            Chay(ctx, async nd => await svc.LopCuaThayCoAsync(nd, caKetThuc is "1" or "true", ctx.RequestAborted)));
 
         // Theo dõi làm bài: tổng hợp cả lớp, và lịch sử nộp (kèm code) một bài của một em.
         tc.MapGet("/lop/{lopId:guid}/tien-do", (Guid lopId, HttpContext ctx, CodeDream.HocCode.TienDo.TienDoLopService svc) =>

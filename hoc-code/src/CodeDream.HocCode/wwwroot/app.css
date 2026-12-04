@@ -142,6 +142,13 @@ p.phu { color: var(--chu-phu); margin: 0 0 24px; }
   height: calc(100vh - 52px);
   padding: 8px; gap: 0;
 }
+/* Làm bài kiểm tra (bai.html?de=...): không có cột Robo, đồng hồ đếm ngược ở thanh trên. */
+.ba-cot.thi { grid-template-columns: var(--cot-trai) 6px 1fr; }
+.ba-cot.thi > .chat, .ba-cot.thi > .thanh-keo[data-keo="phai"] { display: none; }
+.dong-ho-thi { font-variant-numeric: tabular-nums; font-weight: 600; background: var(--tim-nhat); color: var(--tim); }
+.dong-ho-thi.sap-het { background: var(--vang-nhat); color: var(--vang); }
+.dong-ho-thi.het { background: var(--do-nhat); color: var(--do); }
+.diem-thi { margin: 4px 0 8px; }
 .bang {
   background: var(--the); border: 1px solid var(--vien); border-radius: 12px;
   display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
@@ -586,3 +593,9 @@ body.co-thanh-ben .thanh-tren { flex-wrap: nowrap; }
 /* Trang bài: nhãn bài thử thách hôm nay */
 .nhan-thu-thach { display: inline-block; margin-left: 10px; vertical-align: middle; font-size: 12px; font-weight: 600; padding: 2px 9px;
   border-radius: 99px; background: var(--vang-nhat); color: var(--vang); }
+/* Trang bài: thông báo nhỏ khi vừa đạt huy hiệu (bấm để mở trang Xếp hạng & huy hiệu) */
+.thong-bao-hh { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: flex; gap: 10px; align-items: center; max-width: 320px;
+  padding: 10px 14px; border-radius: var(--bo); background: var(--the); color: var(--chu); border: 2px solid var(--vang); box-shadow: var(--bong);
+  text-decoration: none; font-size: 13.5px; transition: opacity .6s, transform .6s; }
+.thong-bao-hh .bt { font-size: 30px; }
+.thong-bao-hh.an { opacity: 0; transform: translateY(10px); }

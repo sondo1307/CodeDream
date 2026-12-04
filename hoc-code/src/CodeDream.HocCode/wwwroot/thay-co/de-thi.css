@@ -1,0 +1,78 @@
+/* Trang đề thi của thầy cô: danh sách đề bên trái, sửa đề / kết quả bên phải (dùng lại khung của trang soạn bài). */
+.dau-ds-de { display: flex; gap: 8px; align-items: center; }
+.dau-ds-de input { flex: 1; min-width: 0; }
+#ds-de { padding: 8px 10px; }
+.de-ds {
+  display: block; padding: 8px 10px; border-radius: 8px; color: var(--chu); text-decoration: none; margin-bottom: 4px;
+  border: 1px solid transparent;
+}
+.de-ds:hover { background: var(--the-2); }
+.de-ds.chon { background: var(--tim-nhat); border-color: var(--tim); }
+.de-ds b { display: block; font-size: 14.5px; }
+.de-ds small { color: var(--chu-phu); font-size: 12.5px; }
+.nhan-de { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; white-space: nowrap; margin-right: 4px; }
+.nhan-de.dang-mo { background: var(--xanh-nhat); color: var(--xanh); }
+.nhan-de.sap-mo { background: var(--vang-nhat); color: var(--vang); }
+.nhan-de.da-dong { background: var(--the-2); color: var(--chu-phu); }
+.nhan-de.cong-khai { background: var(--tim-nhat); color: var(--tim); }
+.nhan-de.rieng { background: var(--the-2); color: var(--chu-phu); }
+
+/* Chế độ của đề trong ngân hàng đề (riêng / công khai). */
+.che-do-de { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+.che-do-de label {
+  display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--vien); border-radius: 10px;
+  font-size: 14px; color: var(--chu); cursor: pointer;
+}
+.che-do-de label:has(input:checked) { border-color: var(--tim); background: var(--tim-nhat); }
+.che-do-de label:has(input:disabled) { cursor: default; }
+.che-do-de input { margin-top: 3px; }
+.che-do-de small { display: block; color: var(--chu-phu); font-size: 12.5px; }
+.ghi-chu-de { margin: 8px 0 0; font-size: 13px; color: var(--vang); }
+.ghi-chu-de:empty { display: none; }
+
+.ds-lop-giao { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 12px; }
+.ds-lop-giao label { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--chu); }
+.ds-lop-giao label.khac { color: var(--chu-phu); }
+
+.bang-de { width: 100%; border-collapse: collapse; font-size: 14px; }
+.bang-de th, .bang-de td { padding: 6px 8px; border-bottom: 1px solid var(--vien); text-align: left; vertical-align: middle; }
+.bang-de th { font-size: 12.5px; color: var(--chu-phu); font-weight: 600; }
+.bang-de td.so, .bang-de th.so { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bang-de input.diem { width: 80px; text-align: right; }
+.bang-de small { color: var(--chu-phu); }
+.bang-de tr.chon td { background: var(--tim-nhat); }
+.bang-de tr.dong-hs { cursor: pointer; }
+.bang-de tr.dong-hs:hover td { background: var(--the-2); }
+.bang-de .diem-du { color: var(--xanh); font-weight: 600; }
+.bang-de .diem-thieu { color: var(--vang); font-weight: 600; }
+.bang-de .chua-nop { color: var(--chu-phu); }
+.cuon-ngang { overflow-x: auto; }
+
+.bang-de .nhan-sb { margin-left: 4px; }
+.nhan-sb.nh { background: var(--the-2); color: var(--chu-phu); }
+
+/* Tab Bài: tạo bài riêng cho đề, thêm bài từ ngân hàng (cây nhóm → chương → bài, cuộn trong khung). */
+.khoi-them-bai { display: grid; gap: 12px; margin-top: 14px; }
+.dau-khoi b { display: block; font-size: 14.5px; }
+.dau-khoi small { color: var(--chu-phu); font-size: 12.5px; }
+.khoi-bai-moi { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--tim); background: var(--tim-nhat); border-radius: 10px; padding: 12px; }
+.khoi-bai-moi .o-sb { max-width: 480px; }
+.hang-tao-bai { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.hang-tao-bai .trong { font-size: 13px; }
+.loi-chu { color: var(--do); font-size: 13px; }
+.tim-ngan-hang { border: 1px solid var(--vien); border-radius: 10px; padding: 10px; }
+.tim-ngan-hang > .o-nhap { margin-top: 8px; }
+.kq-ngan-hang { max-height: min(460px, 60vh); overflow: auto; margin-top: 8px; overscroll-behavior: contain; }
+.kq-ngan-hang .dong-nh { display: flex; gap: 8px; align-items: center; padding: 4px 6px 4px 20px; border-radius: 6px; font-size: 13.5px; }
+.kq-ngan-hang .dong-nh:hover { background: var(--the-2); }
+.kq-ngan-hang .dong-nh .so { color: var(--chu-phu); min-width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
+.kq-ngan-hang .dong-nh .ten { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.kq-ngan-hang .dong-nh small { color: var(--chu-phu); }
+.kq-ngan-hang .dong-nh .da-co { white-space: nowrap; }
+.kq-ngan-hang .chuong-sb > .trong { margin: 2px 0 4px 20px; }
+.tt-hs { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.tt-hs.chua-lam { background: var(--the-2); color: var(--chu-phu); }
+.tt-hs.dang-lam { background: var(--tim-nhat); color: var(--tim); }
+.tt-hs.da-xong { background: var(--xanh-nhat); color: var(--xanh); }
+.lan-nop { border: 1px solid var(--vien); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+.lan-nop pre { max-height: 300px; overflow: auto; margin: 6px 0 0; }

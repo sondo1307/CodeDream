@@ -107,6 +107,7 @@
             <div><b>${tt.tongNgay}</b><small>ngày đã xong</small></div>
           </div>
           <div class="tt-huy-hieu">${tt.huyHieu.map(h => `<span class="${h.dat ? "dat" : ""}" title="${escapeHtml(h.ten)}${h.dat ? " · đã đạt" : ` · cần chuỗi ${h.moc} ngày`}">${h.bieuTuong}<small>${h.moc}</small></span>`).join("")}</div>
+          <a class="phu" href="xep-hang.html" style="font-size:13px">🏆 Xếp hạng lớp & mọi huy hiệu →</a>
         </div>
         <div class="tt-lich">
           <div class="tt-lich-dau"><button class="nut-icon" data-thang="${ma(thangTruoc)}" title="Tháng trước">‹</button>
@@ -204,6 +205,8 @@
     $("menu-ben").innerHTML = `<div class="nhom-ben">Học tập</div>
       <a class="muc-ben chon" href="#tong-quan">${icon("grid")}<span>Tổng quan</span></a>
       <a class="muc-ben" href="#ds-bai">${icon("book-open")}<span>Tất cả bài</span><span class="dem-ben">${tong}</span></a>
+      <a class="muc-ben" href="de-thi.html">${icon("check-circle")}<span>Bài kiểm tra</span><span class="dem-ben" id="dem-de-thi" hidden></span></a>
+      <a class="muc-ben" href="xep-hang.html">${icon("users")}<span>Xếp hạng & huy hiệu</span></a>
       ${choiGame ? `<a class="muc-ben" href="phieu-luu.html">${icon("bot")}<span>Robo phiêu lưu</span></a>` : ""}` +
       dsChuong.map(c => {
         const nhom = nhomCua(c.ten), dau = nhom !== nhomTruoc ? `<div class="nhom-ben">${nhom}</div>` : "";
@@ -211,6 +214,11 @@
         return dau + `<a class="muc-ben" href="#ch-${escapeHtml(c.id)}" data-chuong="${escapeHtml(c.id)}">${icon("folder")}<span>${escapeHtml(tenNgan(c.ten))}</span>
           <span class="dem-ben ${dem(bc, "dung") === bc.length && bc.length ? "xong" : ""}">${dem(bc, "dung")}/${bc.length}</span></a>`;
       }).join("");
+    // Bài kiểm tra đang mở mà em chưa làm xong: hiện số bên cạnh mục "Bài kiểm tra".
+    layJson("/api/de-thi").then(dsThi => {
+      const n = dsThi.filter(d => d.trangThai === "dang-mo" && (!d.luot || d.luot.dangLam)).length;
+      if (n) { $("dem-de-thi").hidden = false; $("dem-de-thi").textContent = n; $("dem-de-thi").title = `${n} bài kiểm tra đang mở`; }
+    }).catch(() => { });
     $("menu-ben").onclick = e => {
       const a = e.target.closest("a.muc-ben"); if (!a) return;
       document.querySelectorAll(".muc-ben").forEach(x => x.classList.toggle("chon", x === a));
@@ -272,7 +280,7 @@
       veSao();
       try {
         await layJson(`/api/danh-dau/${encodeURIComponent(id)}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ danhDau: co }) });
-      } catch (loi) { co ? danhDau.delete(id) : danhDau.add(id); veSao(); alert(loi.message); }
+      } catch (loi) { co ? danhDau.delete(id) : danhDau.add(id); veSao(); thongBao(loi.message); }
     }, true);
     veSao();
     // Quay về từ màn game (/#ch-<chương>): mở đúng chương đó và cuộn tới.

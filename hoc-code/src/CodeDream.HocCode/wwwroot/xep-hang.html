@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xếp hạng & huy hiệu · {{THUONG_HIEU}}</title>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .trang-xh { max-width: 960px; margin: 0 auto; }
+    .trang-xh h2 { font-size: 18px; margin: 0; }
+    .khung-xh { padding: 18px 20px; margin-bottom: 18px; }
+    .dau-xh { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .dau-xh .phai { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .bang-xh { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .bang-xh td { padding: 8px 10px; border-top: 1px solid var(--vien); }
+    .bang-xh td.hang { width: 56px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+    .bang-xh td.diem { width: 90px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .bang-xh tr.la-toi td { background: var(--tim-nhat); }
+    .bang-xh tr.tach td { border-top: 1px dashed var(--vien); color: var(--chu-phu); text-align: center; padding: 2px; }
+    .huy-chuong { font-size: 20px; }
+    .luoi-hh { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+    .the-hh { border: 1px solid var(--vien); border-radius: 10px; padding: 10px 12px; display: grid; grid-template-columns: 40px 1fr; gap: 2px 10px; align-items: center; }
+    .the-hh .bt { grid-row: span 3; font-size: 28px; text-align: center; }
+    .the-hh b { font-size: 14px; }
+    .the-hh small { color: var(--chu-phu); font-size: 12px; }
+    .the-hh.chua .bt { filter: grayscale(1); opacity: .45; }
+    .the-hh.dat { border-color: var(--xanh); background: var(--xanh-nhat); }
+    .the-hh.moi { box-shadow: 0 0 0 2px var(--vang); }
+    .vach-hh { height: 6px; border-radius: 99px; background: var(--the-2); overflow: hidden; }
+    .vach-hh span { display: block; height: 100%; background: linear-gradient(90deg, #6366f1, #10b981); }
+    .nhom-hh { margin: 14px 0 8px; font-size: 13px; font-weight: 600; color: var(--chu-phu); text-transform: uppercase; letter-spacing: .04em; }
+  </style>
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="/"><span class="logo-o" data-icon="bot"></span><span class="chu-logo">{{THUONG_HIEU}} · Xếp hạng & huy hiệu</span></a>
+    <div class="giua"></div>
+    <a class="nut phu nho" href="/" title="Về danh sách bài tập">Bài tập</a>
+    <button class="nut-icon" id="nut-giao-dien" aria-label="Đổi nền sáng/tối"></button>
+    <span id="nguoi-dung"></span>
+  </header>
+  <main class="trang-rong trang-xh">
+    <h1>🏆 Xếp hạng & huy hiệu</h1>
+    <section class="khung khung-xh" id="xep-hang"><p class="trong">Đang tải bảng xếp hạng…</p></section>
+    <section class="khung khung-xh" id="huy-hieu"><p class="trong">Đang tải huy hiệu…</p></section>
+  </main>
+  <script type="module" src="xep-hang.js"></script>
+</body>
+</html>

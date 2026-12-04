@@ -1599,8 +1599,8 @@ async function batDau() {
   $("nut-tua").onclick = () => { if (phat.ketQua) napPhat(phat.ketQua); };
   $("nut-phat").onclick = batTat;
   $("nut-buoc").onclick = buocMot;
-  $("nut-lam-lai").onclick = () => {
-    if (man && confirm("Trả về code ban đầu của màn này? Code em đang viết sẽ mất.")) trinhSoan.setValue(codeMauMan());
+  $("nut-lam-lai").onclick = async () => {
+    if (man && await xacNhan("Trả về code ban đầu của màn này? Code em đang viết sẽ mất.")) trinhSoan.setValue(codeMauMan());
   };
   $("chon-ngon-ngu").onchange = e => doiNgonNgu(e.target.value);
   $("chon-man").onchange = e => moMan(e.target.value);

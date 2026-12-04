@@ -130,14 +130,7 @@ public sealed class ThuThachDichVu(BaiHocStore bai, BaiNopStore nop, ThuThachSto
 
         var chuoi = 0;
         for (var d = xong.Contains(homNay) ? homNay : homNay.AddDays(-1); xong.Contains(d); d = d.AddDays(-1)) chuoi++;
-        int daiNhat = 0, dang = 0;
-        DateOnly? truoc = null;
-        foreach (var d in xong.Order())
-        {
-            dang = truoc is { } t && t.AddDays(1) == d ? dang + 1 : 1;
-            daiNhat = Math.Max(daiNhat, dang);
-            truoc = d;
-        }
+        var daiNhat = ChuoiDaiNhat(xong);
 
         var tenChuong = bai.DanhSachChuong().ToDictionary(c => c.Id, c => c.Ten);
         BaiThuThach? baiHomNay = baiId is not null && dsBai.TryGetValue(baiId, out var bh)
@@ -153,12 +146,35 @@ public sealed class ThuThachDichVu(BaiHocStore bai, BaiNopStore nop, ThuThachSto
                 DateOnly.TryParseExact(g.Key, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) && xong.Contains(d)))
             .ToList();
 
-        var huyHieu = MocChuoi.Select(m => new HuyHieuThuThach($"chuoi-{m}", $"Chuỗi {m} ngày", m switch
-        {
-            3 => "🔥", 7 => "⚡", 14 => "🌟", 30 => "🏅", 60 => "💎", _ => "👑",
-        }, m, daiNhat >= m)).ToList();
+        var huyHieu = MocChuoi.Select(m => new HuyHieuThuThach($"chuoi-{m}", $"Chuỗi {m} ngày", BieuTuongChuoi(m), m, daiNhat >= m)).ToList();
 
         return new(ngay, baiHomNay, xong.Contains(homNay), chuoi, daiNhat, xong.Count, tienTo, lich, huyHieu, giao.Keys.Min());
+    }
+
+    /// <summary>Biểu tượng huy hiệu chuỗi ngày (dùng chung với trang Huy hiệu).</summary>
+    public static string BieuTuongChuoi(int moc) => moc switch
+    {
+        3 => "🔥", 7 => "⚡", 14 => "🌟", 30 => "🏅", 60 => "💎", _ => "👑",
+    };
+
+    static int ChuoiDaiNhat(IEnumerable<DateOnly> xong)
+    {
+        int daiNhat = 0, dang = 0;
+        DateOnly? truoc = null;
+        foreach (var d in xong.Order())
+        {
+            dang = truoc is { } t && t.AddDays(1) == d ? dang + 1 : 1;
+            daiNhat = Math.Max(daiNhat, dang);
+            truoc = d;
+        }
+        return daiNhat;
+    }
+
+    /// <summary>Chuỗi dài nhất và tổng số ngày đã xong, chỉ đọc (không giao bài hôm nay): dùng cho huy hiệu, kể cả khi thầy cô xem.</summary>
+    public (int ChuoiDaiNhat, int TongNgay) ThongKeNgay(Guid u)
+    {
+        var xong = NgayXong(u, st.TatCa(u));
+        return (ChuoiDaiNhat(xong), xong.Count);
     }
 
     /// <summary>

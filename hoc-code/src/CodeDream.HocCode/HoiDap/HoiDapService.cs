@@ -111,8 +111,9 @@ public sealed class HoiDapService(HoiDapStore store, IQldtClient qldt, BaiHocSto
 
     // ---------- Thầy cô ----------
 
+    // Quản trị xem mọi câu hỏi (kể cả của lớp đã kết thúc) nên không cần hỏi QLĐT.
     async Task<HashSet<Guid>> LopDuocXemAsync(NguoiDungHienTai nd, CancellationToken ct) =>
-        (await qldt.LopCuaNguoiDayAsync(nd.UserId, ct: ct)).Select(l => l.Id).ToHashSet();
+        nd.VaiTro == VaiTroHocCode.QuanTri ? [] : (await qldt.LopCuaNguoiDayAsync(nd.UserId, ct: ct)).Select(l => l.Id).ToHashSet();
 
     bool DuocXem(NguoiDungHienTai nd, CauHoiThayCo c, HashSet<Guid> lop) =>
         nd.VaiTro == VaiTroHocCode.QuanTri || c.NguoiDayIds.Contains(nd.UserId) || lop.Contains(c.LopId);
@@ -160,10 +161,13 @@ public sealed class HoiDapService(HoiDapStore store, IQldtClient qldt, BaiHocSto
         return store.Sua(c.Id, x => { x.TrangThai = trangThai; x.CapNhatLuc = clock.GetUtcNow(); })!;
     }
 
-    public async Task<List<LopQldt>> LopCuaThayCoAsync(NguoiDungHienTai nd, CancellationToken ct = default)
+    /// <summary>
+    /// Lớp ở cột phải trang thầy cô. <paramref name="caKetThuc"/>: quản trị thấy thêm lớp đã kết thúc (thầy cô thường bỏ qua cờ).
+    /// </summary>
+    public async Task<List<LopQldt>> LopCuaThayCoAsync(NguoiDungHienTai nd, bool caKetThuc = false, CancellationToken ct = default)
     {
         BatBuocNguoiDay(nd);
-        return await qldt.LopCuaNguoiDayAsync(nd.UserId, boQuaBoNho: true, ct: ct);
+        return await qldt.LopXemDuocAsync(nd, caKetThuc, boQuaBoNho: true, ct: ct);
     }
 
     static string? Cat(string? s, int toiDa) => s is null || s.Length <= toiDa ? s : s[..toiDa] + "...";

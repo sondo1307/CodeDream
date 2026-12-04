@@ -1,4 +1,5 @@
 // Tiện ích dùng chung cho các trang.
+import "./xac-nhan.js"; // window.xacNhan / nhapChu / thongBao (thay confirm, prompt, alert)
 
 export function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -100,7 +101,7 @@ export async function hienTrangThai(el) {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nhaCungCap: chon.value }),
       });
-    } catch (err) { alert(err.message); }
+    } catch (err) { await thongBao(err.message); }
     await hienTrangThai(el);
   };
 }

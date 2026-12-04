@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài kiểm tra · {{THUONG_HIEU}}</title>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .trang-thi { max-width: 960px; margin: 0 auto; }
+    .ds-thi { display: grid; gap: 12px; }
+    .the-thi { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 14px 18px; color: var(--chu); text-decoration: none; }
+    .the-thi:hover { border-color: var(--tim); }
+    .the-thi .ten { flex: 1 1 260px; font-weight: 600; font-size: 16px; }
+    .the-thi small { color: var(--chu-phu); display: block; font-weight: 400; font-size: 13px; margin-top: 2px; }
+    .nhan-thi { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+    .nhan-thi.dang-mo { background: var(--xanh-nhat); color: var(--xanh); }
+    .nhan-thi.sap-mo { background: var(--vang-nhat); color: var(--vang); }
+    .nhan-thi.da-dong { background: var(--the-2); color: var(--chu-phu); }
+    .nhan-thi.dang-lam { background: var(--tim-nhat); color: var(--tim); }
+    .chi-tiet-thi { padding: 20px 24px; }
+    .chi-tiet-thi h1 { margin: 0 0 6px; font-size: 22px; }
+    .thong-so { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 12px 0; font-size: 14px; color: var(--chu-phu); }
+    .thong-so b { color: var(--chu); }
+    .dong-ho-lon { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--tim); }
+    .dong-ho-lon.sap-het { color: var(--vang); }
+    .hang-nut { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 4px; }
+    .bang-bai a { font-weight: 600; }
+    .diem-tong { font-size: 20px; font-weight: 700; }
+    .loi-thi { color: var(--do); background: var(--do-nhat); border-radius: 8px; padding: 8px 12px; font-size: 14px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="/"><span class="logo-o" data-icon="bot"></span><span class="chu-logo">{{THUONG_HIEU}} · Bài kiểm tra</span></a>
+    <div class="giua"></div>
+    <a class="nut phu nho" href="/" title="Về danh sách bài tập">Bài tập</a>
+    <button class="nut-icon" id="nut-giao-dien" aria-label="Đổi nền sáng/tối"></button>
+    <span id="nguoi-dung"></span>
+  </header>
+  <main class="trang-rong trang-thi" id="noi-dung"><p class="trong">Đang tải…</p></main>
+  <script type="module" src="de-thi.js"></script>
+</body>
+</html>

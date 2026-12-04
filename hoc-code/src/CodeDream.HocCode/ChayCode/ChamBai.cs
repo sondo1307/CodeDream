@@ -22,8 +22,19 @@ public sealed class ChamBai(BoChayCode chay, BaiHocStore baiHoc)
     public async Task<KetQuaNop> NopAsync(string baiId, string ngonNgu, string code, CancellationToken ct)
     {
         var bai = baiHoc.Lay(baiId) ?? throw new ArgumentException("Không có bài học này.");
-        var ca = bai.Tests.Select((t, i) => (Ten: $"Ví dụ {i + 1}", An: false, t.DauVao, t.MongDoi))
-            .Concat(baiHoc.TestAn(baiId).Select((t, i) => (Ten: $"Test ẩn {i + 1}", An: true, t.DauVao, t.MongDoi)))
+        return await ChamAsync(baiId, bai.SoSanh, bai.Tests, baiHoc.TestAn(baiId), ngonNgu, code, ct);
+    }
+
+    /// <summary>
+    /// Chấm code với bộ test cho sẵn (trang soạn bài: thầy cô chạy thử lời giải với các test đang soạn, chưa lưu).
+    /// <paramref name="baiIdKiemTra"/>: bài có chương trình kiểm tra riêng (nhiều đáp án đúng) thì dùng chương trình đó.
+    /// </summary>
+    public async Task<KetQuaNop> ChamAsync(string? baiIdKiemTra, string soSanh, IReadOnlyList<TestCongKhai> tests,
+        IReadOnlyList<TestCongKhai> testAn, string ngonNgu, string code, CancellationToken ct)
+    {
+        var baiId = baiIdKiemTra ?? "";
+        var ca = tests.Select((t, i) => (Ten: $"Ví dụ {i + 1}", An: false, t.DauVao, t.MongDoi))
+            .Concat(testAn.Select((t, i) => (Ten: $"Test ẩn {i + 1}", An: true, t.DauVao, t.MongDoi)))
             .ToList();
         var kq = await chay.ChayAsync(ngonNgu, code, ca.Select(c => c.DauVao).ToList(), ct, choPhepTrinhDuyet: true, toiDaTest: 300);
 
@@ -33,7 +44,7 @@ public sealed class ChamBai(BoChayCode chay, BaiHocStore baiHoc)
             var c = ca[i];
             // Lỗi biên dịch: một kết quả dùng cho mọi test.
             var r = i < kq.Count ? kq[i] : kq.Count == 1 && kq[0].LoaiLoi == "CE" ? kq[0] : new KetQuaChay("", "RE", "Không chạy được.", 0);
-            var loai = r.LoaiLoi ?? (await DungAsync(baiId, bai.SoSanh, c.DauVao, r.DauRa, c.MongDoi, ct) ? "AC" : "WA");
+            var loai = r.LoaiLoi ?? (await DungAsync(baiId, soSanh, c.DauVao, r.DauRa, c.MongDoi, ct) ? "AC" : "WA");
             ds.Add(c.An
                 ? new(c.Ten, true, loai, r.ThoiGianMs, Cat(c.DauVao), Cat(r.DauRa), Cat(c.MongDoi), r.ThongBaoLoi)
                 : new(c.Ten, false, loai, r.ThoiGianMs, c.DauVao, r.DauRa, c.MongDoi, r.ThongBaoLoi));

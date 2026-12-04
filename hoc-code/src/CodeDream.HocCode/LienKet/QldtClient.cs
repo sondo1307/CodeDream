@@ -44,7 +44,12 @@ public interface IQldtClient
     /// <summary>Kiểm tra tài khoản/mật khẩu bằng QLĐT. Sai thì ném QldtException(401).</summary>
     Task<DangNhapQldt> DangNhapAsync(string taiKhoan, string matKhau, CancellationToken ct = default);
     Task<HocSinhQldt> HocSinhAsync(Guid userId, CancellationToken ct = default);
-    Task<List<LopQldt>> LopCuaNguoiDayAsync(Guid userId, bool boQuaBoNho = false, CancellationToken ct = default);
+    /// <summary>
+    /// Lớp người dạy phụ trách (QLĐT trả mọi lớp chưa kết thúc cho admin). <paramref name="caKetThuc"/> = true: gửi ?ca_ket_thuc=1
+    /// để admin thấy thêm lớp đã hoàn thành (QLĐT bỏ qua cờ với người không phải admin). Chỉ bật cờ khi người gọi là quản trị:
+    /// dùng <see cref="LopNguoiDay.LopXemDuocAsync"/>.
+    /// </summary>
+    Task<List<LopQldt>> LopCuaNguoiDayAsync(Guid userId, bool boQuaBoNho = false, bool caKetThuc = false, CancellationToken ct = default);
     Task GuiThongBaoAsync(Guid nguoiNhanId, string tieuDe, string noiDung, string? link, CancellationToken ct = default);
     /// <summary>Học sinh quên mật khẩu: QLĐT kiểm tên đăng nhập + SĐT bố/mẹ rồi đặt mật khẩu mới. Sai thì ném QldtException(400/429).</summary>
     Task DatLaiMatKhauHocSinhAsync(string taiKhoan, string sdtPhuHuynh, string matKhauMoi, CancellationToken ct = default);
@@ -52,6 +57,21 @@ public interface IQldtClient
     Task DoiMatKhauHocSinhAsync(Guid userId, string matKhauCu, string matKhauMoi, CancellationToken ct = default);
     /// <summary>Học sinh quên tên đăng nhập: QLĐT kiểm họ tên + SĐT bố/mẹ, trả về tên đăng nhập. Sai thì ném QldtException(400/429).</summary>
     Task<string> TimTaiKhoanHocSinhAsync(string hoTen, string sdtPhuHuynh, CancellationToken ct = default);
+}
+
+/// <summary>Lớp người dạy được xem theo vai trò trên web học code.</summary>
+public static class LopNguoiDay
+{
+    /// <summary>Trạng thái lớp đã kết thúc bên QLĐT (LopStatus.HoanThanh).</summary>
+    public const string HoanThanh = "hoan_thanh";
+
+    /// <summary>
+    /// Lớp <paramref name="nd"/> được xem. Quản trị: mọi lớp đang mở, thêm lớp đã kết thúc khi <paramref name="caKetThuc"/>.
+    /// Thầy cô: chỉ lớp mình phụ trách còn mở (cờ bị bỏ qua, không gửi sang QLĐT).
+    /// </summary>
+    public static Task<List<LopQldt>> LopXemDuocAsync(this IQldtClient qldt, CodeDream.HocCode.HoiDap.NguoiDungHienTai nd,
+        bool caKetThuc = false, bool boQuaBoNho = false, CancellationToken ct = default) =>
+        qldt.LopCuaNguoiDayAsync(nd.UserId, boQuaBoNho, caKetThuc && nd.VaiTro == CodeDream.HocCode.HoiDap.VaiTroHocCode.QuanTri, ct);
 }
 
 /// <summary>
@@ -62,7 +82,8 @@ public sealed class QldtClient(HttpClient http, LienKetQldtOptions opt, ApiKeyFi
 {
     // QLĐT trả JSON snake_case.
     static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
-    readonly ConcurrentDictionary<Guid, (DateTimeOffset Luc, List<LopQldt> Lop)> _lopNguoiDay = new();
+    // Khoá bộ nhớ đệm gồm cả cờ ca_ket_thuc: danh sách có lớp đã kết thúc không lẫn vào danh sách lớp đang mở.
+    readonly ConcurrentDictionary<(Guid UserId, bool CaKetThuc), (DateTimeOffset Luc, List<LopQldt> Lop)> _lopNguoiDay = new();
 
     string Url(string duong) => opt.DiaChiApi.TrimEnd('/') + duong;
 
@@ -90,13 +111,14 @@ public sealed class QldtClient(HttpClient http, LienKetQldtOptions opt, ApiKeyFi
                 .Where(x => x.Length > 0).Distinct().ToList()
             : null;
 
-    public async Task<List<LopQldt>> LopCuaNguoiDayAsync(Guid userId, bool boQuaBoNho = false, CancellationToken ct = default)
+    public async Task<List<LopQldt>> LopCuaNguoiDayAsync(Guid userId, bool boQuaBoNho = false, bool caKetThuc = false, CancellationToken ct = default)
     {
         // Danh sách lớp ít đổi: giữ 2 phút để mỗi lần mở câu hỏi không phải gọi lại QLĐT.
-        if (!boQuaBoNho && _lopNguoiDay.TryGetValue(userId, out var c) && clock.GetUtcNow() - c.Luc < TimeSpan.FromMinutes(2)) return c.Lop;
-        var d = await Gui(HttpMethod.Get, $"/tich-hop/hoc-code/nguoi-day/{userId}/lop", null, tichHop: true, ct);
+        var khoa = (userId, caKetThuc);
+        if (!boQuaBoNho && _lopNguoiDay.TryGetValue(khoa, out var c) && clock.GetUtcNow() - c.Luc < TimeSpan.FromMinutes(2)) return c.Lop;
+        var d = await Gui(HttpMethod.Get, $"/tich-hop/hoc-code/nguoi-day/{userId}/lop" + (caKetThuc ? "?ca_ket_thuc=1" : ""), null, tichHop: true, ct);
         var lop = d.Deserialize<List<LopQldt>>(Json) ?? [];
-        _lopNguoiDay[userId] = (clock.GetUtcNow(), lop);
+        _lopNguoiDay[khoa] = (clock.GetUtcNow(), lop);
         return lop;
     }
 

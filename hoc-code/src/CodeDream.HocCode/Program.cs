@@ -34,8 +34,15 @@ builder.Services.AddSingleton(sp => new NhaCungCapHienTai(sp.GetRequiredService<
     args.FirstOrDefault() == "kiem-thu" ? null : Goc(thuongHieu.ThuMucDuLieu, "nha-cung-cap.json"),
     sp.GetRequiredService<ILogger<NhaCungCapHienTai>>(), sp.GetRequiredService<IProviderRegistry>().CoKey));
 // Bộ kiểm thử Robo dùng 2 bài riêng (KiemThu/bai-kiem-thu.json), không hiện trên web.
-builder.Services.AddSingleton(_ => BaiHocStore.TuThuMuc(Goc(thuongHieu.ThuMucData),
-    args.FirstOrDefault() == "kiem-thu" ? Path.Combine(builder.Environment.ContentRootPath, "KiemThu", "bai-kiem-thu.json") : null));
+// Bài thầy cô sửa / thêm ở trang Soạn bài (/thay-co/soan-bai.html) lưu ở du-lieu/soan-bai (không ghi vào Data/ trong repo)
+// và phủ lên kho bài lúc khởi động, sau mỗi lần lưu thì có hiệu lực ngay. Bộ kiểm thử Robo chỉ dùng kho gốc.
+builder.Services.AddSingleton(sp => new CodeDream.HocCode.SoanBai.SoanBaiStore(
+    BaiHocStore.TuThuMuc(Goc(thuongHieu.ThuMucData),
+        args.FirstOrDefault() == "kiem-thu" ? Path.Combine(builder.Environment.ContentRootPath, "KiemThu", "bai-kiem-thu.json") : null),
+    args.FirstOrDefault() == "kiem-thu" ? null : Goc(thuongHieu.ThuMucDuLieu, "soan-bai"),
+    Goc("..", "..", "NguonBai"), sp.GetRequiredService<TimeProvider>(),
+    sp.GetRequiredService<ILoggerFactory>().CreateLogger("SoanBai")));
+builder.Services.AddSingleton(sp => sp.GetRequiredService<CodeDream.HocCode.SoanBai.SoanBaiStore>().Kho);
 builder.Services.AddSingleton(_ => GoiYSoanSanStore.TuFile(Goc(thuongHieu.ThuMucData, "goi-y-chung.json")));
 // Robo phiêu lưu (bản thử, trang phieu-luu.html): màn chơi dùng chung cho mọi thương hiệu.
 builder.Services.AddSingleton(_ => PhieuLuuStore.TuThuMuc(Goc("PhieuLuu")));
@@ -63,9 +70,22 @@ builder.Services.AddSingleton(_ => new CodeDream.HocCode.TienDo.DanhDauStore(Goc
 // Thử thách mỗi ngày: bài giao mỗi ngày cho từng tài khoản, chuỗi ngày làm đúng (ThuThach/ThuThach.cs).
 builder.Services.AddSingleton(_ => new CodeDream.HocCode.ThuThach.ThuThachStore(Goc(thuongHieu.ThuMucDuLieu, "thu-thach")));
 builder.Services.AddSingleton<CodeDream.HocCode.ThuThach.ThuThachDichVu>();
+// Huy hiệu đã đạt (du-lieu/huy-hieu/<userId>.json) và bảng xếp hạng theo lớp, lớp thầy cô ẩn bảng (du-lieu/xep-hang-an.json).
+builder.Services.AddSingleton(_ => new CodeDream.HocCode.XepHang.HuyHieuStore(Goc(thuongHieu.ThuMucDuLieu, "huy-hieu")));
+builder.Services.AddSingleton(sp => new CodeDream.HocCode.XepHang.HuyHieuDichVu(sp.GetRequiredService<BaiHocStore>(),
+    sp.GetRequiredService<CodeDream.HocCode.TienDo.BaiNopStore>(), sp.GetRequiredService<CodeDream.HocCode.XepHang.HuyHieuStore>(),
+    sp.GetRequiredService<CodeDream.HocCode.ThuThach.ThuThachDichVu>(), sp.GetRequiredService<PhienStore>(), sp.GetRequiredService<TimeProvider>()));
+builder.Services.AddSingleton(_ => new CodeDream.HocCode.XepHang.AnXepHangStore(Goc(thuongHieu.ThuMucDuLieu, "xep-hang-an.json")));
+builder.Services.AddSingleton(sp => new CodeDream.HocCode.XepHang.XepHangDichVu(sp.GetRequiredService<IQldtClient>(),
+    sp.GetRequiredService<CodeDream.HocCode.TienDo.BaiNopStore>(), sp.GetRequiredService<CodeDream.HocCode.XepHang.AnXepHangStore>(),
+    sp.GetRequiredService<BaiHocStore>(), sp.GetRequiredService<CodeDream.HocCode.XepHang.HuyHieuDichVu>(), sp.GetRequiredService<TimeProvider>()));
 builder.Services.AddSingleton(_ => new HoiDapStore(Goc(thuongHieu.ThuMucDuLieu, "hoi-dap.json")));
 builder.Services.AddSingleton<HoiDapService>();
 builder.Services.AddSingleton<CodeDream.HocCode.TienDo.TienDoLopService>();
+// Đề thi / bài kiểm tra (trang /thay-co/de-thi.html và /de-thi.html): đề, bài riêng của đề và lượt làm bài lưu ở du-lieu/de-thi.
+builder.Services.AddSingleton(sp => new CodeDream.HocCode.DeThi.DeThiStore(Goc(thuongHieu.ThuMucDuLieu, "de-thi"),
+    sp.GetRequiredService<ILoggerFactory>().CreateLogger("DeThi")));
+builder.Services.AddSingleton<CodeDream.HocCode.DeThi.DeThiDichVu>();
 // Chương nào học sinh được học (QLĐT đặt theo khoá học).
 builder.Services.AddSingleton(sp => new QuyenMuc(sp.GetRequiredService<IQldtClient>(), sp.GetRequiredService<TimeProvider>(),
     sp.GetRequiredService<ILogger<QuyenMuc>>(), sp.GetRequiredService<BaiHocStore>(), thuongHieu.BoQuaMucHocCode));
@@ -150,7 +170,9 @@ string[] khongCanDangNhap = ["/dang-nhap.html", "/quen-mat-khau.html", "/quen-ta
     "/api/dang-nhap", "/api/quen-mat-khau", "/api/quen-tai-khoan", "/api/dang-xuat", "/api/toi", "/api/qldt/kiem-tra",
     "/api/tich-hop/tuyen-sinh/cham", // máy chủ web tuyển sinh gọi, tự kiểm khoá bên trong
     "/api/tich-hop/qldt/chuong",     // máy chủ QLĐT gọi, tự kiểm khoá bên trong
-    "/api/tich-hop/qldt/tien-do-bai"];
+    "/api/tich-hop/qldt/bai",
+    "/api/tich-hop/qldt/tien-do-bai",
+    "/api/tich-hop/qldt/tien-do-tuan"];
 app.Use(async (ctx, next) =>
 {
     var duong = ctx.Request.Path.Value ?? "/";
@@ -253,10 +275,12 @@ api.MapGet("/bai-hoc/{id}", async (string id, BaiHocStore s, QuyenMuc q, HttpCon
     return Results.Ok(json);
 });
 
-api.MapPost("/tro-giang/hoi", async (YeuCauHoi yc, HttpContext ctx, TroGiangService svc, QuyenMuc q, BaiHocStore s, ILogger<Program> log) =>
+api.MapPost("/tro-giang/hoi", async (YeuCauHoi yc, HttpContext ctx, TroGiangService svc, QuyenMuc q, BaiHocStore s, ILogger<Program> log,
+    CodeDream.HocCode.DeThi.DeThiDichVu dt) =>
 {
     if (!await q.DuocHocBaiAsync(NguoiDungHienTai.Tu(ctx.User), s, yc.BaiId, ctx.RequestAborted))
         return Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403);
+    if (DangThiRobo(ctx, dt)) return LoiDangThiRobo();
     // Đã đăng nhập thì phiên chat và hạn mức tính theo tài khoản, không theo trình duyệt.
     var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies[thuongHieu.CookieAnDanh] ?? ctx.Items["hv"] as string ?? "an-danh";
     try
@@ -275,12 +299,18 @@ api.MapPost("/tro-giang/hoi", async (YeuCauHoi yc, HttpContext ctx, TroGiangServ
 // Như /tro-giang/hoi nhưng trả từng dòng JSON (NDJSON) trong lúc chờ: {"loai":"buoc",...} báo Robo đang nghĩ / viết bao nhiêu chữ /
 // kiểm tra; dòng cuối {"loai":"xong","traLoi":{...}} hoặc {"loai":"loi","loi":"...","ma":429}.
 // Không gửi nội dung câu trả lời trước khi kiểm tra lộ đáp án xong.
-api.MapPost("/tro-giang/hoi-truc-tiep", async (YeuCauHoi yc, HttpContext ctx, TroGiangService svc, QuyenMuc q, BaiHocStore s, ILogger<Program> log) =>
+api.MapPost("/tro-giang/hoi-truc-tiep", async (YeuCauHoi yc, HttpContext ctx, TroGiangService svc, QuyenMuc q, BaiHocStore s, ILogger<Program> log,
+    CodeDream.HocCode.DeThi.DeThiDichVu dt) =>
 {
     // Chặn trước khi mở luồng NDJSON: trả 403 JSON thường như các API khác.
     if (!await q.DuocHocBaiAsync(NguoiDungHienTai.Tu(ctx.User), s, yc.BaiId, ctx.RequestAborted))
     {
         await Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403).ExecuteAsync(ctx);
+        return;
+    }
+    if (DangThiRobo(ctx, dt))
+    {
+        await LoiDangThiRobo().ExecuteAsync(ctx);
         return;
     }
     var hv = NguoiDungHienTai.Tu(ctx.User)?.UserId.ToString() ?? ctx.Request.Cookies[thuongHieu.CookieAnDanh] ?? ctx.Items["hv"] as string ?? "an-danh";
@@ -381,13 +411,24 @@ api.MapGet("/sql/csdl/{ten}", async (string ten, MaySql sql, HttpContext ctx) =>
 
 api.MapHoiDap();
 api.MapPhieuLuu();
+CodeDream.HocCode.SoanBai.SoanBaiEndpoints.MapSoanBai(api);
+CodeDream.HocCode.DeThi.DeThiEndpoints.MapDeThi(api);
+CodeDream.HocCode.XepHang.XepHangEndpoints.MapXepHang(api);
+
+// Học sinh đang làm bài kiểm tra có bài này (còn giờ): nộp bài kiểu thường (trả cả dữ liệu test ẩn) tạm khoá cho bài đó.
+static bool DangThi(HttpContext ctx, CodeDream.HocCode.DeThi.DeThiDichVu dt, string? baiId) =>
+    NguoiDungHienTai.Tu(ctx.User) is { LaHocSinh: true } nd && dt.DangThiBai(nd.UserId, baiId);
+static IResult LoiDangThi() => Results.Json(new { loi = CodeDream.HocCode.DeThi.DeThiDichVu.LoiDangThi }, statusCode: 403);
+// Học sinh đang làm một bài kiểm tra bất kỳ: Robo (hỏi, "Phân tích lỗi sai") khoá ở mọi bài.
+static bool DangThiRobo(HttpContext ctx, CodeDream.HocCode.DeThi.DeThiDichVu dt) =>
+    NguoiDungHienTai.Tu(ctx.User) is { LaHocSinh: true } nd && dt.DangThi(nd.UserId);
+static IResult LoiDangThiRobo() => Results.Json(new { loi = CodeDream.HocCode.DeThi.DeThiDichVu.LoiDangThiRobo }, statusCode: 403);
 
 // Chạy code trên chính máy này: chỉ nhận request từ localhost (không phải sandbox).
 // Chạy/nộp code: có hộp cách ly thì mọi người đã đăng nhập đều dùng được (code chạy trong hộp, không đụng máy chủ);
 // không có hộp thì chỉ cho chính máy chủ (code chạy thẳng trên máy).
 // SQL luôn chạy trong MySQL với tài khoản tạm chỉ thấy một CSDL, nên ai đã vào web cũng chạy được.
-static bool DuocChayCode(HttpContext ctx, BoChayCode b, string ngonNgu = "") =>
-    ngonNgu == "sql" || b.CoCachLy || (ctx.Connection.RemoteIpAddress is { } ip && System.Net.IPAddress.IsLoopback(ip));
+static bool DuocChayCode(HttpContext ctx, BoChayCode b, string ngonNgu = "") => QuyenChay.Duoc(ctx, b, ngonNgu);
 
 api.MapPost("/chay", async (YeuCauChay yc, HttpContext ctx, BoChayCode b) =>
 {
@@ -430,10 +471,11 @@ api.MapGet("/thu-thach", async (string? thang, HttpContext ctx, CodeDream.HocCod
         : Results.Json(new { loi = "Em đăng nhập để nhận thử thách mỗi ngày nhé." }, statusCode: 401));
 
 api.MapPost("/nop", async (YeuCauNop yc, HttpContext ctx, ChamBai cham, BoChayCode b, CodeDream.HocCode.TienDo.BaiNopStore nop,
-    QuyenMuc q, BaiHocStore s) =>
+    QuyenMuc q, BaiHocStore s, CodeDream.HocCode.DeThi.DeThiDichVu dt) =>
 {
     if (!await q.DuocHocBaiAsync(NguoiDungHienTai.Tu(ctx.User), s, yc.BaiId, ctx.RequestAborted))
         return Results.Json(new { loi = QuyenMuc.LoiChuaMo }, statusCode: 403);
+    if (DangThi(ctx, dt, yc.BaiId)) return LoiDangThi();
     if (!DuocChayCode(ctx, b, yc.NgonNgu))
         return Results.Json(new { loi = "Chỉ chấm bài được khi mở web trên chính máy chủ (máy chủ chưa bật hộp cách ly)." }, statusCode: 403);
     var lucNop = TimeProvider.System.GetUtcNow();   // giờ bấm nộp, không phải giờ chấm xong
@@ -444,6 +486,9 @@ api.MapPost("/nop", async (YeuCauNop yc, HttpContext ctx, ChamBai cham, BoChayCo
         if (NguoiDungHienTai.Tu(ctx.User) is { } toi)
             nop.Ghi(toi.UserId, yc.BaiId, yc.NgonNgu, yc.Code, kq.TomTat.Loai, kq.TomTat.SoDung, kq.TomTat.Tong,
                 kq.Tests.Count == 0 ? 0 : kq.Tests.Max(t => t.ThoiGianMs), lucNop);
+        // Bài đang nằm trong một đề chưa đóng: che đầu vào / đáp án test ẩn (thầy cô vẫn thấy đủ).
+        if (NguoiDungHienTai.Tu(ctx.User) is not { LaNguoiDay: true } && dt.BaiTrongDeChuaDong(yc.BaiId))
+            kq = CodeDream.HocCode.DeThi.DeThiDichVu.CheTestAn(kq);
         return Results.Ok(kq);
     }
     catch (ArgumentException e) { return Results.BadRequest(new { loi = e.Message }); }
@@ -486,16 +531,12 @@ api.MapPost("/tich-hop/tuyen-sinh/cham", async (YeuCauChamTuyenSinh yc, HttpCont
 // QLĐT (máy chủ gọi máy chủ) lấy danh sách chương để dựng ma trận khoá học × chương ở trang Khoá học.
 // Khoá bằng header X-Tich-Hop-Key = ô Qldt.KhoaTichHop trong api-keys.json (QLĐT: TICH_HOP_HOC_CODE_KEY).
 api.MapGet("/tich-hop/qldt/chuong", (HttpContext ctx, BaiHocStore s, ApiKeyFile keys) =>
-{
-    var khoa = keys.Qldt.KhoaTichHop;
-    if (string.IsNullOrWhiteSpace(khoa))
-        return Results.Json(new { loi = "Chưa bật tích hợp QLĐT (Qldt.KhoaTichHop trong api-keys.json)." }, statusCode: 503);
-    var gui = ctx.Request.Headers["X-Tich-Hop-Key"].ToString();
-    if (!System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
-            System.Text.Encoding.UTF8.GetBytes(gui), System.Text.Encoding.UTF8.GetBytes(khoa)))
-        return Results.Json(new { loi = "Sai khoá tích hợp." }, statusCode: 401);
-    return Results.Ok(ChuongTichHop.DanhSach(s));
-});
+    KhoaTichHopQldt.KiemTra(ctx, keys) ?? Results.Ok(ChuongTichHop.DanhSach(s)));
+
+// QLĐT (máy chủ gọi máy chủ) lấy chương + danh sách bài để thầy cô chọn bài giao BTVN (ô "BTVN trên web học code").
+// Chỉ id, tên, chương, thứ tự: không kèm đề, test ẩn, lời giải. Cùng khoá X-Tich-Hop-Key như /tich-hop/qldt/chuong.
+api.MapGet("/tich-hop/qldt/bai", (HttpContext ctx, BaiHocStore s, ApiKeyFile keys) =>
+    KhoaTichHopQldt.KiemTra(ctx, keys) ?? Results.Ok(BaiTichHop.DanhSach(s)));
 
 // QLĐT (máy chủ gọi máy chủ) hỏi tiến độ BTVN để nhắc học sinh / báo phụ huynh qua Zalo OA:
 // {user_ids: QLĐT user id[], bai_ids: mã bài[]} → mỗi tài khoản: xong/tong và trạng thái từng bài (dung | sai | chua).
@@ -503,14 +544,19 @@ api.MapGet("/tich-hop/qldt/chuong", (HttpContext ctx, BaiHocStore s, ApiKeyFile 
 api.MapPost("/tich-hop/qldt/tien-do-bai", (HttpContext ctx, CodeDream.HocCode.LienKet.TienDoBaiYeuCau yc,
     CodeDream.HocCode.TienDo.BaiNopStore nop, BaiHocStore s, ApiKeyFile keys) =>
 {
-    var khoa = keys.Qldt.KhoaTichHop;
-    if (string.IsNullOrWhiteSpace(khoa))
-        return Results.Json(new { loi = "Chưa bật tích hợp QLĐT (Qldt.KhoaTichHop trong api-keys.json)." }, statusCode: 503);
-    var gui = ctx.Request.Headers["X-Tich-Hop-Key"].ToString();
-    if (!System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
-            System.Text.Encoding.UTF8.GetBytes(gui), System.Text.Encoding.UTF8.GetBytes(khoa)))
-        return Results.Json(new { loi = "Sai khoá tích hợp." }, statusCode: 401);
+    if (KhoaTichHopQldt.KiemTra(ctx, keys) is { } loiKhoa) return loiKhoa;
     try { return Results.Ok(CodeDream.HocCode.LienKet.TienDoBaiTichHop.Tinh(yc, nop, s)); }
+    catch (ArgumentException e) { return Results.BadRequest(new { loi = e.Message }); }
+});
+
+// QLĐT (máy chủ gọi máy chủ) hỏi tiến độ theo tuần để vẽ biểu đồ: {userIds (≤200), baiIds (null/rỗng = mọi bài), soTuan (1..26, mặc định 8)}
+// → {tuan: thứ Hai đầu mỗi tuần "yyyy-MM-dd" (giờ VN, cũ → mới), hocSinh: {userId: [{soNop, soDungMoi}] cùng độ dài tuan}}.
+// Cùng khoá X-Tich-Hop-Key như /tich-hop/qldt/tien-do-bai.
+api.MapPost("/tich-hop/qldt/tien-do-tuan", (HttpContext ctx, CodeDream.HocCode.LienKet.TienDoTuanYeuCau yc,
+    CodeDream.HocCode.TienDo.BaiNopStore nop, TimeProvider gio, ApiKeyFile keys) =>
+{
+    if (KhoaTichHopQldt.KiemTra(ctx, keys) is { } loiKhoa) return loiKhoa;
+    try { return Results.Ok(CodeDream.HocCode.LienKet.TienDoTuanTichHop.Tinh(yc, nop, gio.GetUtcNow())); }
     catch (ArgumentException e) { return Results.BadRequest(new { loi = e.Message }); }
 });
 

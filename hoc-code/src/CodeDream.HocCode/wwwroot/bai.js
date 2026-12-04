@@ -10,11 +10,29 @@ const luu = {
   ghi: (k, v) => { try { localStorage.setItem(k, v); } catch { } },
 };
 
-const baiId = new URLSearchParams(location.search).get("id");
-hienTrangThai($("trang-thai"));
+const thamSo = new URLSearchParams(location.search);
+const baiId = thamSo.get("id");
+// ?de=<mã đề>: làm bài trong một bài kiểm tra (trang de-thi.html mở sang). Đề, nộp bài, lịch sử nộp đi qua /api/de-thi/<đề>/...;
+// có giờ làm bài (máy chủ tính), Robo và hỏi thầy cô tạm ẩn, kết quả nộp không hiện dữ liệu test ẩn.
+const deThi = thamSo.get("de");
+const apiDe = deThi ? `/api/de-thi/${encodeURIComponent(deThi)}` : null;
+let thongTinDe = null;   // /api/de-thi/<đề>: lượt làm (giờ còn lại), danh sách bài, điểm
+let khoaNop = false;      // bài kiểm tra hết giờ / thầy cô xem thử: nút Nộp luôn tắt
+const lienKetBai = id => deThi ? `bai.html?de=${encodeURIComponent(deThi)}&id=${encodeURIComponent(id)}` : `bai.html?id=${encodeURIComponent(id)}`;
+if (deThi) {
+  $("ba-cot").classList.add("thi");
+  document.querySelector(".logo").href = `/de-thi.html#${encodeURIComponent(deThi)}`;
+} else hienTrangThai($("trang-thai"));
 hienNguoiDung($("nguoi-dung"));
 
-const [bai, dsBai, dsNgonNgu, dsChuong, tienDo, danhDau] = await Promise.all([
+const [bai, dsBai, dsNgonNgu, dsChuong, tienDo, danhDau] = await Promise.all(deThi ? [
+  layJson(`${apiDe}/bai/${encodeURIComponent(baiId)}`),
+  layJson(apiDe).then(d => (thongTinDe = d, (d.bai ?? []).map((b, i) => ({ id: b.id, tieuDe: b.tieuDe, thuTu: i + 1, soHienThi: i + 1, chuong: null })))),
+  layJson("/api/ngon-ngu"),
+  [],
+  {},
+  new Set(),
+] : [
   layJson(`/api/bai-hoc/${encodeURIComponent(baiId)}`),
   layJson("/api/bai-hoc"),
   layJson("/api/ngon-ngu"),
@@ -23,10 +41,15 @@ const [bai, dsBai, dsNgonNgu, dsChuong, tienDo, danhDau] = await Promise.all([
   layJson("/api/danh-dau").then(x => new Set(x)).catch(() => new Set()),
 ]).catch(e => {
   // Không mở được bài (vd. 403: chương chưa mở cho khoá học của em): báo lý do thay cho trang trống, dừng tại đây.
-  $("ba-cot").innerHTML = `<section class="bang"><div class="de-bai"><p>${escapeHtml(e.message)}</p><p><a href="/">← Về danh sách bài</a></p></div></section>`;
+  $("ba-cot").innerHTML = `<section class="bang"><div class="de-bai"><p>${escapeHtml(e.message)}</p><p><a href="${deThi ? `/de-thi.html#${encodeURIComponent(deThi)}` : "/"}">← ${deThi ? "Về bài kiểm tra" : "Về danh sách bài"}</a></p></div></section>`;
   return new Promise(() => { });
 });
 document.title = `${bai.tieuDe} · ${window.THUONG_HIEU?.ten ?? "CodeDream"}`;
+if (deThi) {
+  // Bài trong đề đánh số theo thứ tự trong đề; trạng thái ✅/❌ theo điểm (đủ điểm = đúng hết).
+  bai.soHienThi = dsBai.findIndex(b => b.id === bai.id) + 1;
+  for (const b of thongTinDe.bai ?? []) if (b.soLanNop) tienDo[b.id] = { trangThai: b.diemDat >= b.diem ? "dung" : "sai" };
+}
 
 // ---------- Chọn bài (bài đã hoàn thành có ✅, làm sai có ❌) ----------
 // Menu chọn của hệ điều hành không cho tô màu chữ trong <option>, nên dùng emoji có sẵn màu xanh/đỏ.
@@ -36,14 +59,14 @@ const tenChon = b => `${dauTT(b.id)}${danhDau.has(b.id) ? "⭐ " : ""}${(b.soHie
 const tuyChon = b => `<option value="${escapeHtml(b.id)}" ${b.id === bai.id ? "selected" : ""}>${escapeHtml(tenChon(b))}</option>`;
 $("chon-bai").innerHTML = dsBai.filter(b => !b.chuong).map(tuyChon).join("") +
   dsChuong.map(c => `<optgroup label="${escapeHtml(c.ten)}">${dsBai.filter(b => b.chuong === c.id).map(tuyChon).join("")}</optgroup>`).join("");
-$("chon-bai").onchange = e => { location.href = `bai.html?id=${encodeURIComponent(e.target.value)}`; };
+$("chon-bai").onchange = e => { location.href = lienKetBai(e.target.value); };
 // Nút bài trước / bài sau: theo đúng thứ tự trong ô chọn bài (từng chương, theo số thứ tự).
 {
   const thuTu = [...$("chon-bai").options].map(o => o.value), i = thuTu.indexOf(bai.id);
   const gan = (nut, id) => {
     const b = id && dsBai.find(x => x.id === id);
     nut.disabled = !b;
-    if (b) { nut.title = `${nut.id === "bai-truoc" ? "Bài trước" : "Bài sau"}: ${tenChon(b)}`; nut.onclick = () => { location.href = `bai.html?id=${encodeURIComponent(id)}`; }; }
+    if (b) { nut.title = `${nut.id === "bai-truoc" ? "Bài trước" : "Bài sau"}: ${tenChon(b)}`; nut.onclick = () => { location.href = lienKetBai(id); }; }
   };
   gan($("bai-truoc"), thuTu[i - 1]);
   gan($("bai-sau"), thuTu[i + 1]);
@@ -55,6 +78,7 @@ const laBaiSql = !!bai.codeMau.sql;
 const viDu = bai.soTestAn > 0 ? bai.tests : bai.tests.slice(0, 2);
 $("de-bai").innerHTML = `<h1>${(bai.soHienThi || bai.thuTu) ? (bai.soHienThi || bai.thuTu) + ". " : ""}${escapeHtml(bai.tieuDe)}<span id="dau-tich" class="dau-tich" title="Đã hoàn thành" hidden>✓</span></h1>` +
   `<button class="nut-danh-dau" id="nut-danh-dau" type="button" aria-pressed="false"></button>` +
+  (deThi ? `<p class="phu diem-thi" id="diem-thi"></p>` : "") +
   (bai.maGoc ? `<p class="phu">Mã bài ${escapeHtml(bai.maGoc)}${bai.doKho ? ` · <span class="sao">${"★".repeat(bai.doKho)}</span>` : ""}` +
     `${bai.soTestAn ? ` · nộp bài chấm thêm ${bai.soTestAn} test ẩn${laBaiSql ? " (CSDL khác, cùng cấu trúc)" : ""}` : ""}${bai.coKiemTra ? " · nhiều đáp án đúng" : ""}</p>` : "") +
   markdown(bai.deBai) +
@@ -108,7 +132,8 @@ $("chon-ngon-ngu").innerHTML = dsNgonNgu
   .map(n => `<option value="${n.id}" ${n.coSan ? "" : "disabled"} ${n.id === ngonNgu ? "selected" : ""}>${escapeHtml(n.ten)}${n.coSan ? "" : " — " + escapeHtml(n.lyDo ?? "chưa có")}</option>`)
   .join("");
 
-const khoaCode = () => `code:${bai.id}:${ngonNgu}`;
+// Code trong bài kiểm tra giữ riêng, không lẫn với code luyện tập của cùng bài.
+const khoaCode = () => deThi ? `code:de:${deThi}:${bai.id}:${ngonNgu}` : `code:${bai.id}:${ngonNgu}`;
 const codeBanDau = () => bai.codeMau[ngonNgu] ?? "";
 
 // Trình soạn Monaco (lõi của VS Code): màu giống VS Code, gợi ý hàm có sẵn. Không tải được thì là ô nhập thường.
@@ -139,6 +164,7 @@ function veDanhDau() {
   const o = $("chon-bai").querySelector(`option[value="${CSS.escape(bai.id)}"]`);
   if (o) o.textContent = tenChon(bai);
 }
+if (deThi) $("nut-danh-dau").hidden = $("nut-danh-dau-tren").hidden = true;
 $("nut-danh-dau").onclick = $("nut-danh-dau-tren").onclick = async () => {
   const co = !danhDau.has(bai.id);
   co ? danhDau.add(bai.id) : danhDau.delete(bai.id);
@@ -150,13 +176,13 @@ $("nut-danh-dau").onclick = $("nut-danh-dau-tren").onclick = async () => {
   } catch (e) {
     co ? danhDau.delete(bai.id) : danhDau.add(bai.id);
     veDanhDau();
-    alert(e.message);
+    thongBao(e.message);
   }
 };
 veDanhDau();
 
-$("nut-lam-lai").onclick = () => {
-  if (confirm("Trả về code ban đầu? Code hiện tại sẽ mất.")) { editor.setValue(codeBanDau()); luu.ghi(khoaCode(), codeBanDau()); }
+$("nut-lam-lai").onclick = async () => {
+  if (await xacNhan("Trả về code ban đầu? Code hiện tại sẽ mất.")) { editor.setValue(codeBanDau()); luu.ghi(khoaCode(), codeBanDau()); }
 };
 
 // ---------- Ca test trong khung Test ----------
@@ -314,13 +340,14 @@ async function nopMayChu() {
   $("nut-chay").disabled = $("nut-nop").disabled = true;
   $("trang-thai-chay").textContent = "Đang chấm bài…";
   try {
-    const kq = await layJson("/api/nop", {
+    const kq = await layJson(deThi ? `${apiDe}/nop` : "/api/nop", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ baiId: bai.id, ngonNgu, code: editor.getValue() }),
     });
     const dsCham = kq.tests.map(t => ({ ...t, mongDoi: t.mongDoi ?? null }));
     const th = { loai: kq.tomTat.loai, text: kq.tomTat.text, loi: kq.tomTat.loi };
     const { ms } = veKetQua(dsCham, true, th);
+    if (deThi) { $("ket-qua").insertAdjacentHTML("afterbegin", `<p class="phu">Lần nộp này: <b>${kq.diem}</b>/${kq.diemToiDa} điểm · điểm của bài (lần cao nhất): <b>${kq.diemBai}</b></p>`); veDiemThi(kq.diemBai); }
     ketQuaCham = th.text; thongBaoLoi = th.loi; ganTestsCham(dsCham, th);
     capNhatNutHoi();
     ghiBaiNop(th.loai);
@@ -329,7 +356,7 @@ async function nopMayChu() {
     chonTabConsole("ket-qua");
   } finally {
     $("trang-thai-chay").textContent = "";
-    $("nut-chay").disabled = $("nut-nop").disabled = false;
+    $("nut-chay").disabled = false; $("nut-nop").disabled = khoaNop;
   }
 }
 
@@ -347,14 +374,49 @@ async function chayVaCham(ca, laNop) {
     chonTabConsole("ket-qua");
   } finally {
     $("trang-thai-chay").textContent = "";
-    $("nut-chay").disabled = $("nut-nop").disabled = false;
+    $("nut-chay").disabled = false; $("nut-nop").disabled = khoaNop;
   }
 }
 
 $("nut-chay").onclick = () => chayVaCham(cacCa, false);
 // Nộp luôn chấm ở máy chủ (ví dụ + test ẩn) để kết quả được lưu vào tiến độ của em.
 $("nut-nop").onclick = () => nopMayChu();
-$("nut-chay").disabled = $("nut-nop").disabled = false;
+$("nut-chay").disabled = false; $("nut-nop").disabled = khoaNop;
+
+// ---------- Bài kiểm tra: đồng hồ đếm ngược theo giờ máy chủ, hết giờ thì khoá nút Nộp ----------
+function veDiemThi(diemBai) {
+  const b = thongTinDe.bai?.find(x => x.id === bai.id);
+  if (b && diemBai != null) b.diemDat = Math.max(b.diemDat ?? 0, diemBai);
+  $("diem-thi").innerHTML = `📝 <a href="/de-thi.html#${encodeURIComponent(deThi)}">${escapeHtml(thongTinDe.ten)}</a> · bài ${bai.soHienThi}/${dsBai.length}
+    · ${bai.diemToiDa} điểm, tính theo số test đúng, lấy lần nộp cao nhất${b?.diemDat != null ? ` · em đang có <b>${b.diemDat}</b> điểm` : ""}`;
+}
+if (deThi) {
+  veDiemThi(null);
+  const nop = $("nut-nop"), dongHo = $("trang-thai");
+  dongHo.classList.add("dong-ho-thi"); dongHo.classList.remove("an-hep");   // điện thoại cũng thấy đồng hồ
+  const luot = thongTinDe.luot;
+  if (thongTinDe.laXemThu) {
+    khoaNop = nop.disabled = true; nop.title = "Thầy cô đang xem thử: bấm Chạy để thử với ví dụ, chỉ học sinh mới nộp được.";
+    dongHo.textContent = "Xem thử như học sinh";
+  } else {
+    const hetLuc = performance.now() + (luot?.conLaiGiay ?? 0) * 1000;
+    const dem = () => {
+      const con = Math.max(0, Math.round((hetLuc - performance.now()) / 1000));
+      if (con <= 0) {
+        dongHo.textContent = "Hết giờ làm bài";
+        dongHo.classList.add("het");
+        khoaNop = nop.disabled = true; nop.title = "Đã hết giờ làm bài, không nộp được nữa.";
+        clearInterval(hen);
+        return;
+      }
+      const h = Math.floor(con / 3600), m = Math.floor(con % 3600 / 60), s = con % 60;
+      dongHo.textContent = `⏱ Còn ${h ? h + ":" : ""}${String(m).padStart(h ? 2 : 1, "0")}:${String(s).padStart(2, "0")}`;
+      dongHo.classList.toggle("sap-het", con <= 300);
+    };
+    const hen = setInterval(dem, 1000);
+    dem();
+  }
+}
 
 // ---------- Lịch sử nộp (máy chủ lưu theo tài khoản, kèm code) ----------
 let dsNop = [];
@@ -377,20 +439,34 @@ function veBaiNop() {
   $("trang-thai-bai").innerHTML = !dsNop.length || dung ? "" :
     `<span class="tt-bai sai">✗ Chưa đúng · ${dsNop.length} lần nộp</span>`;
 }
-$("ds-nop").onclick = e => {
+$("ds-nop").onclick = async e => {
   const id = e.target.closest("[data-xem-nop]")?.dataset.xemNop;
   const n = dsNop.find(x => x.id === id);
-  if (!n || !confirm("Mở lại code của lần nộp này? Code đang viết sẽ bị thay.")) return;
+  if (!n || !(await xacNhan("Mở lại code của lần nộp này? Code đang viết sẽ bị thay."))) return;
   if (n.ngonNgu !== ngonNgu && theoId[n.ngonNgu]?.coSan) { $("chon-ngon-ngu").value = n.ngonNgu; $("chon-ngon-ngu").dispatchEvent(new Event("change")); }
   editor.setValue(n.code);
 };
 async function taiBaiNop() {
-  try { dsNop = await layJson(`/api/bai-nop/${encodeURIComponent(bai.id)}`); } catch { dsNop = []; }
+  try { dsNop = await layJson(deThi ? `${apiDe}/bai-nop/${encodeURIComponent(bai.id)}` : `/api/bai-nop/${encodeURIComponent(bai.id)}`); } catch { dsNop = []; }
   veBaiNop();
 }
 function ghiBaiNop(loai) {
   taiBaiNop();   // máy chủ đã lưu lần nộp này lúc chấm
-  if (loai === "AC") { banPhaoHoa(); themTin("robo", markdown("🎉 Giỏi quá! Em làm đúng hết các test rồi.")); baoThuThach(); baoGameMo(); }
+  if (loai === "AC" && deThi) banPhaoHoa();
+  else if (loai === "AC") { banPhaoHoa(); themTin("robo", markdown("🎉 Giỏi quá! Em làm đúng hết các test rồi.")); baoThuThach().finally(baoHuyHieu); baoGameMo(); }
+}
+// Huy hiệu vừa đạt: máy chủ ghi nhận ở lần hỏi này và chỉ báo một lần (moi = true). Hiện thông báo nhỏ góc màn hình,
+// Robo chúc mừng (trừ huy hiệu chuỗi ngày, phần thử thách đã báo).
+async function baoHuyHieu() {
+  const moi = (await layJson("/api/huy-hieu").catch(() => [])).filter(h => h.moi);
+  if (!moi.length) return;
+  const el = Object.assign(document.createElement("a"), { className: "thong-bao-hh", href: "xep-hang.html", title: "Xem mọi huy hiệu" });
+  el.innerHTML = `<span class="bt">${moi[0].bieuTuong}</span><span><b>Huy hiệu mới!</b><br>${moi.slice(0, 3).map(h => escapeHtml(h.ten)).join(", ")}${moi.length > 3 ? ` và ${moi.length - 3} huy hiệu khác` : ""}</span>`;
+  document.body.append(el);
+  setTimeout(() => el.classList.add("an"), 7000);
+  setTimeout(() => el.remove(), 7700);
+  const khac = moi.filter(h => h.nhom !== "Chuỗi ngày");
+  if (khac.length) themTin("robo", `<p>🎖️ Em vừa nhận huy hiệu ${khac.map(h => `${h.bieuTuong} <b>${escapeHtml(h.ten)}</b>`).join(", ")}! <a href="xep-hang.html">Xem huy hiệu →</a></p>`);
 }
 // Thử thách mỗi ngày: bài này là thử thách hôm nay thì gắn nhãn; làm đúng thì Robo báo chuỗi ngày.
 let laThuThach = false, thuThachTruoc = null;   // trạng thái lúc trước khi nộp: để báo đúng một lần, đúng kỷ lục
@@ -417,7 +493,7 @@ async function baoThuThach() {
   const moc = tt.huyHieu.find(h => h.moc === tt.chuoi && !truoc?.huyHieu.find(x => x.id === h.id)?.dat);   // huy hiệu lần đầu đạt
   themTin("robo", `<p>🔥 Em đã hoàn thành <b>thử thách hôm nay</b>! Chuỗi <b>${tt.chuoi} ngày</b> liên tiếp${kyLuc ? " — kỷ lục mới của em" : ""}.${moc ? ` Em nhận huy hiệu ${moc.bieuTuong} <b>${escapeHtml(moc.ten)}</b>!` : " Mai quay lại giữ chuỗi nhé."}</p>`);
 }
-xemThuThach();
+if (!deThi) xemThuThach();
 // Làm đúng bài mà trong chương có màn Robo phiêu lưu đang mở (em chưa qua) thì Robo rủ em chơi.
 async function baoGameMo() {
   if (!window.THUONG_HIEU?.coPhieuLuu || !bai.chuong) return;
@@ -478,7 +554,7 @@ const GIAY_CHO = 20;
 let lanGoiYCuoi = 0, codeLucGoiY = null;
 // Số lần "Phân tích lỗi sai" còn lại ở bài này: {conLai, tong}; tong = 0 là không giới hạn. Máy chủ lưu và tự chặn.
 let luotPhanTich = null;
-layJson(`/api/tro-giang/luot-phan-tich?baiId=${encodeURIComponent(bai.id)}`).then(l => { luotPhanTich = l; capNhatNutHoi(); }).catch(() => { });
+if (!deThi) layJson(`/api/tro-giang/luot-phan-tich?baiId=${encodeURIComponent(bai.id)}`).then(l => { luotPhanTich = l; capNhatNutHoi(); }).catch(() => { });
 function capNhatNutHoi() {
   const daChay = ketQuaCham !== "chưa chạy";
   const hetLuot = luotPhanTich?.tong > 0 && luotPhanTich.conLai === 0;
@@ -621,7 +697,7 @@ $("form-hoi").onsubmit = e => {
 // ---------- Hỏi thầy cô ----------
 // Câu hỏi gửi thầy cô của lớp em (lấy từ QLĐT), kèm code, kết quả chấm và các gợi ý Robo đã đưa.
 const goiYCuaRobo = [];
-taiLichSuChat();
+if (!deThi) taiLichSuChat();
 const vungTc = $("thay-co");
 const toi = await layToi();
 let cheDoTc = "ds", cauDangXem = null, henGio = null;
@@ -698,7 +774,7 @@ function veFormMoi(cauGoiY) {
       veThayCo({ che: "xem", id: c.id });
     } catch (err) {
       nut.disabled = false;
-      alert(err.message);
+      thongBao(err.message);
     }
   };
 }
@@ -736,7 +812,7 @@ async function veCuocTroChuyen(id) {
       body: JSON.stringify($("tc-kem-code").checked
         ? { noiDung, code: editor.getValue(), ketQuaCham: ketQuaMoiNhat, thongBaoLoi: loiMoiNhat, tests: testsCham }
         : { noiDung }),
-    }).catch(err => alert(err.message));
+    }).catch(err => thongBao(err.message));
     $("tc-tra-loi").value = "";
     veThayCo();
   };
@@ -749,7 +825,7 @@ function capNhatDem(ds) {
   $("dem-thay-co").hidden = n === 0;
   $("dem-thay-co").textContent = n;
 }
-if (toi.dangNhap && toi.vaiTro === "hoc-sinh") {
+if (toi.dangNhap && toi.vaiTro === "hoc-sinh" && !deThi) {
   const kiemTra = () => layJson(`/api/hoi-thay-co?baiId=${encodeURIComponent(bai.id)}`).then(capNhatDem).catch(() => { });
   kiemTra();
   setInterval(kiemTra, 30000);

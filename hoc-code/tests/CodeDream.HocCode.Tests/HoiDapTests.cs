@@ -26,8 +26,16 @@ sealed class QldtGia : IQldtClient
         if (LoiTam is { } ma) throw new QldtException("QLĐT lỗi", ma);
         return HocSinh.TryGetValue(userId, out var h) ? Task.FromResult(h) : throw new QldtException("không có", 404);
     }
-    public Task<List<LopQldt>> LopCuaNguoiDayAsync(Guid userId, bool boQuaBoNho = false, CancellationToken ct = default) =>
-        Task.FromResult(LopNguoiDay.GetValueOrDefault(userId) ?? []);
+    /// <summary>Lớp đã kết thúc: chỉ trả thêm khi gọi với caKetThuc (giống QLĐT ?ca_ket_thuc=1 cho admin).</summary>
+    public Dictionary<Guid, List<LopQldt>> LopKetThuc { get; } = [];
+    /// <summary>Các lần gọi LopCuaNguoiDayAsync: (người dạy, có gửi cờ ca_ket_thuc không).</summary>
+    public List<(Guid UserId, bool CaKetThuc)> LanHoiLop { get; } = [];
+    public Task<List<LopQldt>> LopCuaNguoiDayAsync(Guid userId, bool boQuaBoNho = false, bool caKetThuc = false, CancellationToken ct = default)
+    {
+        LanHoiLop.Add((userId, caKetThuc));
+        return Task.FromResult((LopNguoiDay.GetValueOrDefault(userId) ?? [])
+            .Concat(caKetThuc ? LopKetThuc.GetValueOrDefault(userId) ?? [] : []).ToList());
+    }
     public Task GuiThongBaoAsync(Guid nguoiNhanId, string tieuDe, string noiDung, string? link, CancellationToken ct = default)
     {
         ThongBao.Add((nguoiNhanId, tieuDe, link));
@@ -105,6 +113,20 @@ public class HoiDapServiceTests
         Assert.Empty(await svc.CuaThayCoAsync(ThayBao, null, null));
         await Assert.ThrowsAsync<LoiHoiDap>(() => svc.XemCuaThayCoAsync(ThayBao, c.Id));
         Assert.Single(await svc.CuaThayCoAsync(QuanTri, null, null));
+    }
+
+    [Fact]
+    public async Task LopCuaThayCo_QuanTriBatCaKetThuc_ThayLopDaKetThuc_ThayCoThuongKhong()
+    {
+        var (svc, qldt) = Tao();
+        var lopCu = LopB with { Id = Guid.NewGuid(), Ten = "C++ cũ", TrangThai = "hoan_thanh" };
+        qldt.LopNguoiDay[Admin] = [LopA, LopB];
+        qldt.LopKetThuc[Admin] = [lopCu];
+        qldt.LopKetThuc[GvB] = [lopCu];   // dù QLĐT có trả, thầy cô thường không được gửi cờ
+
+        Assert.Equal(2, (await svc.LopCuaThayCoAsync(QuanTri)).Count);
+        Assert.Contains(await svc.LopCuaThayCoAsync(QuanTri, caKetThuc: true), l => l.Id == lopCu.Id);
+        Assert.DoesNotContain(await svc.LopCuaThayCoAsync(ThayBao, caKetThuc: true), l => l.Id == lopCu.Id);
     }
 
     [Fact]
@@ -319,6 +341,34 @@ public class QldtClientTests
         Assert.Equal([gv], l.NguoiDay);
         Assert.Equal("bi-mat", may.DaNhan[0].Headers.GetValues("X-Tich-Hop-Key").Single());
         Assert.EndsWith($"/tich-hop/hoc-code/nguoi-day/{gv}/lop", may.DaNhan[0].RequestUri!.ToString());
+    }
+
+    [Fact]
+    public async Task LopNguoiDay_CaKetThuc_GuiCo_VaBoNhoDemTachTheoCo()
+    {
+        var gv = Guid.NewGuid();
+        var (c, may) = Tao(req => (HttpStatusCode.OK, req.RequestUri!.Query.Contains("ca_ket_thuc=1")
+            ? """{"success":true,"data":[{"id":"11111111-1111-1111-1111-111111111111","ten":"Cũ","trang_thai":"hoan_thanh"}]}"""
+            : """{"success":true,"data":[]}"""));
+
+        Assert.Empty(await c.LopCuaNguoiDayAsync(gv));
+        Assert.Equal("hoan_thanh", Assert.Single(await c.LopCuaNguoiDayAsync(gv, caKetThuc: true)).TrangThai);
+        Assert.Empty(await c.LopCuaNguoiDayAsync(gv));                       // lấy từ bộ nhớ đệm của danh sách không cờ
+        Assert.Single(await c.LopCuaNguoiDayAsync(gv, caKetThuc: true));     // lấy từ bộ nhớ đệm của danh sách có cờ
+        Assert.Equal(2, may.DaNhan.Count);
+        Assert.EndsWith($"/nguoi-day/{gv}/lop", may.DaNhan[0].RequestUri!.ToString());
+        Assert.EndsWith($"/nguoi-day/{gv}/lop?ca_ket_thuc=1", may.DaNhan[1].RequestUri!.ToString());
+    }
+
+    [Fact]
+    public async Task LopXemDuoc_ChiQuanTriMoiGuiCoCaKetThuc()
+    {
+        var qldt = new QldtGia();
+        var gv = Guid.NewGuid(); var ad = Guid.NewGuid();
+        await qldt.LopXemDuocAsync(new NguoiDungHienTai(gv, "Cô", VaiTroHocCode.ThayCo, null), caKetThuc: true);
+        await qldt.LopXemDuocAsync(new NguoiDungHienTai(ad, "Admin", VaiTroHocCode.QuanTri, null), caKetThuc: true);
+        await qldt.LopXemDuocAsync(new NguoiDungHienTai(ad, "Admin", VaiTroHocCode.QuanTri, null));
+        Assert.Equal([(gv, false), (ad, true), (ad, false)], qldt.LanHoiLop);
     }
 
     [Fact]

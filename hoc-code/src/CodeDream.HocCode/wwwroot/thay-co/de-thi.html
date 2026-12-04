@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đề thi · Thầy cô · {{THUONG_HIEU}}</title>
+  <script>try { const t = localStorage.getItem("giao-dien"); if (t) document.documentElement.dataset.theme = t; } catch { }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../app.css">
+  <link rel="stylesheet" href="thay-co.css">
+  <link rel="stylesheet" href="soan-bai.css">
+  <link rel="stylesheet" href="de-thi.css">
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="/thay-co/"><span class="logo-o" data-icon="bot"></span><span class="chu-logo">{{THUONG_HIEU}} · Đề thi, bài kiểm tra</span></a>
+    <div class="giua"></div>
+    <a class="nut phu nho" href="/thay-co/soan-bai.html" title="Sửa bài code có sẵn, thêm bài mới">✎ Soạn bài</a>
+    <a class="nut phu nho" href="/thay-co/" title="Hỏi đáp của học sinh">Hỏi đáp</a>
+    <button class="nut-icon" id="nut-giao-dien" aria-label="Đổi nền sáng/tối"></button>
+    <span id="nguoi-dung"></span>
+  </header>
+
+  <main class="hai-cot-sb" id="khung">
+    <!-- Trái: các đề -->
+    <section class="bang">
+      <div class="loc-lop dau-ds-de">
+        <input class="o-nhap" id="tim" type="search" placeholder="Tìm đề theo tên, lớp…" autocomplete="off">
+        <a class="nut nho" href="#moi" id="nut-de-moi">＋ Đề mới</a>
+      </div>
+      <div class="loc-lop">
+        <select class="o-nhap" id="loc-de" aria-label="Lọc đề trong ngân hàng đề">
+          <option value="tat-ca">Tất cả đề</option>
+          <option value="cua-toi">Đề của tôi</option>
+          <option value="cong-khai">Đề công khai</option>
+        </select>
+      </div>
+      <div class="noi-dung" id="ds-de"><p class="trong">Đang tải…</p></div>
+    </section>
+
+    <!-- Phải: sửa một đề / kết quả -->
+    <section class="bang" id="khung-de">
+      <div class="noi-dung"><p class="trong-giua">Chọn một đề ở bên trái, hoặc bấm <b>＋ Đề mới</b>.</p></div>
+    </section>
+  </main>
+
+  <script type="module" src="de-thi.js"></script>
+</body>
+</html>
