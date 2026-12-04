@@ -1,0 +1,60 @@
+@* Admin / Quản lý duyệt hoặc từ chối một đơn từ (từ chối bắt buộc ghi chú). *@
+<Modal OnClose="OnClose" Title="@(DongY ? "Duyệt đơn" : "Từ chối đơn")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button Variant="@(DongY ? "primary" : "danger")" OnClick="Gui" Disabled="_luu">@(_luu ? "Đang lưu..." : DongY ? "Duyệt" : "Từ chối")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="mb-2"><b>@Don.TenNguoiTao</b> · @Don.TenLoai</div>
+        <div class="mb-2">@Don.MoTa</div>
+        @if (Don.LyDo != "")
+        {
+            <div class="mb-3 text-secondary text-break" style="white-space:pre-line">@Don.LyDo</div>
+        }
+        @if (DongY && Don.Loai == LoaiDonTu.TamUng)
+        {
+            <div class="alert alert-warning small">Duyệt chỉ ghi nhận tạm ứng, hệ thống không tự động thay đổi lương.</div>
+        }
+        <Textarea Label="@(DongY ? "Ghi chú (không bắt buộc)" : "Lý do từ chối")" @bind-Value="_ghiChu" />
+        @if (_loi != "")
+        {
+            <div class="mt-2"><ErrorText Text="@_loi" /></div>
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public DonTuItem Don { get; set; } = default!;
+    [Parameter] public bool DongY { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private string? _ghiChu;
+    private bool _luu;
+    private string _loi = "";
+
+    private async Task Gui()
+    {
+        _loi = "";
+        if (!DongY && string.IsNullOrWhiteSpace(_ghiChu))
+        {
+            _loi = "Vui lòng nhập lý do từ chối";
+            return;
+        }
+        _luu = true;
+        try
+        {
+            await Api.Put($"/don-tu/{Don.Id}/duyet", new DuyetDonTuInput { DongY = DongY, GhiChu = _ghiChu });
+            await OnDone.InvokeAsync();
+            await OnClose.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

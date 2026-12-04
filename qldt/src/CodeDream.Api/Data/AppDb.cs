@@ -50,9 +50,19 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
     public DbSet<ZaloTinNhan> ZaloTinNhans => Set<ZaloTinNhan>();
     public DbSet<NhacTuDong> NhacTuDongs => Set<NhacTuDong>();
     public DbSet<TepLuuTru> TepLuuTrus => Set<TepLuuTru>();
+    public DbSet<ThuMucLopKho> ThuMucLopKhos => Set<ThuMucLopKho>();
+    public DbSet<TepDanhGiaKho> TepDanhGiaKhos => Set<TepDanhGiaKho>();
+    public DbSet<HangDoiKhoNgoai> HangDoiKhoNgoais => Set<HangDoiKhoNgoai>();
     public DbSet<GvVaoLop> GvVaoLops => Set<GvVaoLop>();
     public DbSet<LoiTruLuong> LoiTruLuongs => Set<LoiTruLuong>();
     public DbSet<KhoanTruLuong> KhoanTruLuongs => Set<KhoanTruLuong>();
+    public DbSet<TraLuong> TraLuongs => Set<TraLuong>();
+    public DbSet<KhoanCongLuong> KhoanCongLuongs => Set<KhoanCongLuong>();
+    public DbSet<DonTu> DonTus => Set<DonTu>();
+    public DbSet<CotCongViec> CotCongViecs => Set<CotCongViec>();
+    public DbSet<TheCongViec> TheCongViecs => Set<TheCongViec>();
+    public DbSet<BaoLuu> BaoLuus => Set<BaoLuu>();
+    public DbSet<ChamSocTaiTuc> ChamSocTaiTucs => Set<ChamSocTaiTuc>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder b)
     {
@@ -238,6 +248,7 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
         {
             e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(GhiDanhStatus.DangHoc);
             e.Property(x => x.GhiChu).HasColumnType("text");
+            e.Property(x => x.HocPhiChot).HasColumnType("numeric(12,2)");
             e.HasIndex(x => new { x.HocVienId, x.LopHocId }).IsUnique().HasDatabaseName("idx_ghidanh_hv_lop");
             e.HasIndex(x => x.TrangThai);
             e.HasOne(x => x.HocVien).WithMany(x => x.GhiDanhs).HasForeignKey(x => x.HocVienId);
@@ -549,6 +560,43 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiTaoId);
         });
 
+        // Cây thư mục lớp và file đánh giá tự lưu, theo từng kho (máy chủ / Google Drive). Id trong kho là chuỗi
+        // (Guid của tep_luu_tru hoặc file id Drive) nên không có khoá ngoại.
+        Entity<ThuMucLopKho>(m, "thu_muc_lop_kho", e =>
+        {
+            e.Property(x => x.Kho).HasMaxLength(20);
+            e.Property(x => x.Loai).HasMaxLength(20);
+            e.Property(x => x.MaThuMuc).HasMaxLength(200);
+            e.Property(x => x.TenNguon).HasMaxLength(255);
+            e.HasIndex(x => new { x.Kho, x.LopHocId, x.Loai }).IsUnique().HasFilter("deleted_at IS NULL");
+            e.HasIndex(x => new { x.Kho, x.MaThuMuc });
+        });
+
+        Entity<TepDanhGiaKho>(m, "tep_danh_gia_kho", e =>
+        {
+            e.Property(x => x.Kho).HasMaxLength(20);
+            e.Property(x => x.LoaiDanhGia).HasMaxLength(20);
+            e.Property(x => x.MaTep).HasMaxLength(200);
+            e.HasIndex(x => new { x.Kho, x.LoaiDanhGia, x.NguonId }).IsUnique().HasFilter("deleted_at IS NULL");
+            e.HasIndex(x => x.LopHocId);
+        });
+
+        // Hàng đợi gửi Google Drive (nội dung file giữ tạm trên đĩa tới khi gửi xong).
+        Entity<HangDoiKhoNgoai>(m, "hang_doi_kho_ngoai", e =>
+        {
+            e.Property(x => x.Kho).HasMaxLength(20);
+            e.Property(x => x.Loai).HasMaxLength(20);
+            e.Property(x => x.YeuCau).HasColumnType("text");
+            e.Property(x => x.LoaiDanhGia).HasMaxLength(20);
+            e.Property(x => x.TenFile).HasMaxLength(255);
+            e.Property(x => x.TepTam).HasMaxLength(100);
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(TrangThaiHangDoi.Cho);
+            e.Property(x => x.LoiCuoi).HasColumnType("text");
+            e.HasIndex(x => new { x.Kho, x.TrangThai, x.LanThuTiep });
+            e.HasIndex(x => new { x.Kho, x.LoaiDanhGia, x.NguonId });
+            e.HasIndex(x => x.LopHocId);
+        });
+
         // Giờ vào lớp của giáo viên và trừ lương (qldt/docs/tru-luong-gv.md §2).
         Entity<GvVaoLop>(m, "gv_vao_lop", e =>
         {
@@ -593,6 +641,112 @@ public class AppDb(DbContextOptions<AppDb> options, IHttpContextAccessor? http =
             e.HasOne<GvVaoLop>().WithMany().HasForeignKey(x => x.GvVaoLopId);
             e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiTaoId);
             e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiMienId);
+        });
+
+        Entity<TraLuong>(m, "tra_luong", e =>
+        {
+            e.Property(x => x.Thang).HasMaxLength(7);
+            e.Property(x => x.SoTien).HasColumnType("numeric(12,2)");
+            e.Property(x => x.TenNguoiTra).HasMaxLength(255);
+            e.Property(x => x.NoiDung).HasMaxLength(100);
+            e.Property(x => x.NganHang).HasMaxLength(100);
+            e.Property(x => x.SoTaiKhoan).HasMaxLength(30);
+            e.Property(x => x.ChuTaiKhoan).HasMaxLength(100);
+            // Mỗi (người, tháng) chỉ một lần trả còn sống: chặn trả hai lần; huỷ (xoá mềm) rồi trả lại được.
+            e.HasIndex(x => new { x.NguoiDungId, x.Thang }).IsUnique()
+                .HasFilter("deleted_at IS NULL").HasDatabaseName("idx_traluong_nd_thang");
+            e.HasIndex(x => x.Thang);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiDungId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiTraId);
+        });
+
+        // Khoản cộng lương (thưởng / phụ cấp / điều chỉnh tăng) theo tháng: cộng vào lương thực nhận.
+        Entity<KhoanCongLuong>(m, "khoan_cong_luong", e =>
+        {
+            e.Property(x => x.Thang).HasMaxLength(7);
+            e.Property(x => x.Loai).HasMaxLength(20).HasDefaultValue(LoaiKhoanCong.Thuong);
+            e.Property(x => x.LyDo).HasColumnType("text");
+            e.Property(x => x.SoTien).HasColumnType("numeric(12,2)");
+            e.HasIndex(x => new { x.NguoiDungId, x.Thang });
+            e.HasIndex(x => x.Thang);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiDungId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiTaoId);
+        });
+
+        Entity<DonTu>(m, "don_tu", e =>
+        {
+            e.Property(x => x.Loai).HasMaxLength(30);
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(DonNghiGvStatus.ChoDuyet);
+            e.Property(x => x.TieuDe).HasMaxLength(255);
+            e.Property(x => x.LyDo).HasColumnType("text");
+            e.Property(x => x.NuaNgay).HasMaxLength(20);
+            e.Property(x => x.LoaiNghi).HasMaxLength(20);
+            e.Property(x => x.KieuGio).HasMaxLength(20);
+            e.Property(x => x.Gio).HasMaxLength(5);
+            e.Property(x => x.SoTien).HasColumnType("numeric(12,2)");
+            e.Property(x => x.Thang).HasMaxLength(7);
+            e.Property(x => x.GhiChu).HasColumnType("text");
+            e.Property(x => x.GhiChuDuyet).HasColumnType("text");
+            e.HasIndex(x => x.NguoiTaoId);
+            e.HasIndex(x => new { x.TrangThai, x.Loai });
+            e.HasOne(x => x.NguoiTao).WithMany().HasForeignKey(x => x.NguoiTaoId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiDuyetId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiBanGiaoId);
+        });
+
+        Entity<CotCongViec>(m, "cot_cong_viec", e =>
+        {
+            e.Property(x => x.Ten).HasMaxLength(100);
+            e.Property(x => x.Mau).HasMaxLength(7);
+            e.HasIndex(x => x.ThuTu);
+        });
+
+        Entity<TheCongViec>(m, "the_cong_viec", e =>
+        {
+            e.Property(x => x.TieuDe).HasMaxLength(255);
+            e.Property(x => x.MoTa).HasColumnType("text");
+            e.Property(x => x.UuTien).HasMaxLength(20).HasDefaultValue(UuTienCongViec.TrungBinh);
+            e.Property(x => x.Nhan).HasMaxLength(50);
+            e.Property(x => x.MauNhan).HasMaxLength(7);
+            e.HasIndex(x => new { x.CotId, x.ThuTu });
+            e.HasIndex(x => x.NguoiDuocGiaoId);
+            e.HasOne<CotCongViec>().WithMany().HasForeignKey(x => x.CotId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiDuocGiaoId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiTaoId);
+        });
+
+        Entity<BaoLuu>(m, "bao_luu", e =>
+        {
+            e.Property(x => x.LyDo).HasColumnType("text");
+            e.Property(x => x.GhiChu).HasColumnType("text");
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(BaoLuuStatus.DangBaoLuu);
+            foreach (var p in new[] { nameof(BaoLuu.HocPhi), nameof(BaoLuu.DaDongRong), nameof(BaoLuu.SoTienGoiY), nameof(BaoLuu.SoTienBaoLuu) })
+                e.Property(p).HasColumnType("numeric(12,2)");
+            e.HasIndex(x => x.GhiDanhId);
+            e.HasIndex(x => x.HocVienId);
+            e.HasIndex(x => new { x.TrangThai, x.HanBaoLuu });
+            e.HasOne<GhiDanh>().WithMany().HasForeignKey(x => x.GhiDanhId);
+            e.HasOne<HocVien>().WithMany().HasForeignKey(x => x.HocVienId);
+            e.HasOne<LopHoc>().WithMany().HasForeignKey(x => x.LopHocId);
+            e.HasOne<LopHoc>().WithMany().HasForeignKey(x => x.LopMoiId);
+            e.HasOne<GhiDanh>().WithMany().HasForeignKey(x => x.GhiDanhMoiId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiTaoId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiXuLyId);
+        });
+
+        Entity<ChamSocTaiTuc>(m, "cham_soc_tai_tuc", e =>
+        {
+            e.Property(x => x.TrangThai).HasMaxLength(20).HasDefaultValue(ChamSocStatus.ChuaLienHe);
+            e.Property(x => x.LyDo).HasColumnType("text");
+            e.Property(x => x.GhiChu).HasColumnType("text");
+            e.HasIndex(x => x.GhiDanhId).IsUnique();
+            e.HasIndex(x => x.HocVienId);
+            e.HasIndex(x => x.TrangThai);
+            e.HasOne<GhiDanh>().WithMany().HasForeignKey(x => x.GhiDanhId);
+            e.HasOne<HocVien>().WithMany().HasForeignKey(x => x.HocVienId);
+            e.HasOne<LopHoc>().WithMany().HasForeignKey(x => x.LopHocId);
+            e.HasOne<GhiDanh>().WithMany().HasForeignKey(x => x.GhiDanhMoiId);
+            e.HasOne<NguoiDung>().WithMany().HasForeignKey(x => x.NguoiCapNhatId);
         });
 
         // Tên cột & chỉ mục snake_case theo quy ước lược đồ sẵn có.

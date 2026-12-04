@@ -21,10 +21,16 @@ public class AppConfig
     public string PublicApiUrl { get; private init; } = "";
 
     /// <summary>Thư mục chứa nội dung file của kho lưu trữ (LUU_TRU_DIR), mặc định du-lieu/luu-tru dưới thư mục chạy API.</summary>
-    public string LuuTruDir { get; private init; } = "";
+    public string LuuTruDir { get; init; } = "";
 
     /// <summary>Dung lượng tối đa mỗi file tải lên (LUU_TRU_TOI_DA_MB, mặc định 1024 MB = 1 GB).</summary>
-    public long LuuTruToiDaByte { get; private init; } = 1024L * 1024 * 1024;
+    public long LuuTruToiDaByte { get; init; } = 1024L * 1024 * 1024;
+
+    /// <summary>
+    /// Thư mục giữ khoá ASP.NET Data Protection (KHOA_BAO_VE_DIR, mặc định du-lieu/khoa-bao-ve dưới thư mục chạy API, ngoài git),
+    /// dùng mã hoá bí mật lưu trong CSDL (vd khoá tài khoản dịch vụ Google Drive). Mất thư mục này thì phải nhập lại các bí mật đó.
+    /// </summary>
+    public string KhoaBaoVeDir { get; init; } = "";
 
     /// <summary>
     /// Địa chỉ web lớp học online (HOC_ONLINE_URL, vd https://hoc-online.hoccode.uk), không có dấu / cuối.
@@ -68,6 +74,7 @@ public class AppConfig
             CorsOrigins = Env("CORS_ORIGINS", "*"),
             PublicApiUrl = Env("PUBLIC_API_URL", "").TrimEnd('/'),
             LuuTruDir = Path.GetFullPath(Env("LUU_TRU_DIR", Path.Combine("du-lieu", "luu-tru"))),
+            KhoaBaoVeDir = Path.GetFullPath(Env("KHOA_BAO_VE_DIR", Path.Combine("du-lieu", "khoa-bao-ve"))),
             HocOnlineUrl = Env("HOC_ONLINE_URL", "").Trim().TrimEnd('/'),
             HocCodeUrl = Env("HOC_CODE_URL", "http://localhost:3100").Trim().TrimEnd('/'),
             HocCodePublicUrl = Env("HOC_CODE_PUBLIC_URL", Env("HOC_CODE_URL", "http://localhost:3100")).Trim().TrimEnd('/'),

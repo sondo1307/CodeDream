@@ -16,7 +16,9 @@
     {
         <div class="row row-cards">
             @TheSoLieu("Thực thu trong tháng", Tien(_d.ThucThu), "text-green", $"{_d.SoGiaoDich} giao dịch")
-            @TheSoLieu("Chi lương giáo viên", Tien(_d.ChiLuongTruocTru), "text-red", $"Trước trừ · {_d.SoBuoiDay} buổi đã dạy")
+            @TheSoLieu("Chi lương giáo viên", Tien(_d.ChiLuongTruocTru + _d.ChiKhoanCong), "text-red", _d.ChiKhoanCong > 0
+                ? $"Theo buổi {Tien(_d.ChiLuongTruocTru)} + cộng thêm {Tien(_d.ChiKhoanCong)} · {_d.SoBuoiDay} buổi (trước trừ)"
+                : $"Trước trừ · {_d.SoBuoiDay} buổi đã dạy")
             @TheSoLieu("Lợi nhuận ước tính", Tien(_d.LoiNhuan), _d.LoiNhuan >= 0 ? "text-primary" : "text-red", "Thực thu + thu trừ lương − chi lương")
             @TheSoLieu("Công nợ phải thu", Tien(_d.TongCongNo), "text-orange", "Học phí chưa thu")
         </div>
@@ -31,7 +33,10 @@
                     <TaiChinhDong K="Hoàn phí" V="@Tien(_d.TongHoan)" Do="true" />
                     <TaiChinhDong K="Thực thu học phí (ròng)" V="@Tien(_d.ThucThu)" Dam="true" />
                     <TaiChinhDong K="Thu từ trừ lương GV" V="@Tien(_d.ThuTruLuong)" />
-                    <TaiChinhDong K="Chi lương GV (trước trừ)" V="@Tien(_d.ChiLuongTruocTru)" Do="true" />
+                    <TaiChinhDong K="Chi lương GV theo buổi (trước trừ)" V="@Tien(_d.ChiLuongTruocTru)" Do="true" />
+                    <TaiChinhDong K="Cộng thêm lương GV (thưởng / phụ cấp)" V="@Tien(_d.ChiKhoanCong)" Do="true" />
+                    <TaiChinhDong K="Lương đã chuyển trả" V="@Tien(_d.DaTraLuong)" />
+                    <TaiChinhDong K="Lương GV còn phải trả" V="@Tien(_d.ConPhaiTraLuong)" />
                     <TaiChinhDong K="Lợi nhuận ước tính" V="@Tien(_d.LoiNhuan)" Dam="true" />
                     <TaiChinhDong K="Công nợ phải thu" V="@Tien(_d.TongCongNo)" />
                 </dl>

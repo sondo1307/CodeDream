@@ -154,7 +154,7 @@
 
     private async Task Xoa(BacGiaoVienChiTiet b)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa bậc \"{b.Ten}\"? {b.SoGiaoVien} giáo viên đang thuộc bậc này sẽ về trạng thái chưa có bậc.")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Xóa bậc \"{b.Ten}\"? {b.SoGiaoVien} giáo viên đang thuộc bậc này sẽ về trạng thái chưa có bậc.")) return;
         _loi = "";
         try
         {

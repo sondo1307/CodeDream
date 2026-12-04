@@ -358,7 +358,7 @@
 
     private async Task NgatKetNoi()
     {
-        if (!await JS.InvokeAsync<bool>("confirm", "Ngắt kết nối Zalo OA? Hệ thống sẽ ngừng gửi tin Zalo cho tới khi kết nối lại.")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", "Ngắt kết nối Zalo OA? Hệ thống sẽ ngừng gửi tin Zalo cho tới khi kết nối lại.")) return;
         try
         {
             GanTrangThai((await Api.Post<ZaloTrangThai>("/zalo/ngat-ket-noi")).Data);
@@ -372,7 +372,7 @@
 
     private async Task XoaCauHinh()
     {
-        if (!await JS.InvokeAsync<bool>("confirm", "Xóa App ID, các secret và token Zalo đã lưu? Liên kết của phụ huynh, học sinh, giáo viên vẫn được giữ.")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", "Xóa App ID, các secret và token Zalo đã lưu? Liên kết của phụ huynh, học sinh, giáo viên vẫn được giữ.")) return;
         try
         {
             GanTrangThai((await Api.Del<ZaloTrangThai>("/zalo/cau-hinh")).Data);

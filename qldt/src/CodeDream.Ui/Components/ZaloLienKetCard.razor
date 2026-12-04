@@ -216,7 +216,7 @@
 
     private async Task HuyLienKet(ZaloNguoiNhan n)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Hủy liên kết Zalo của {n.HoTen}?")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Hủy liên kết Zalo của {n.HoTen}?")) return;
         try
         {
             await Api.Del(Goc(n) + "/lien-ket");

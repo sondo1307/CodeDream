@@ -14,10 +14,16 @@ public static class BaoCaoEndpoints
     {
         var bc = api.MapGroup("/bao-cao").RequireLogin();
 
-        bc.MapGet("/tong-quan", async (HttpContext c, DashboardService svc) =>
+        bc.MapGet("/tong-quan", async (HttpContext c, DashboardService svc, BaoLuuTaiTucService baoLuu) =>
         {
-            var pv = PhamViLop.Tinh(c.NguoiDung());
-            return Api.Ok(await svc.TongQuan(pv.QuanLyId, pv.GiaoVienId));
+            var u = c.NguoiDung();
+            var pv = PhamViLop.Tinh(u);
+            var tq = await svc.TongQuan(pv.QuanLyId, pv.GiaoVienId);
+            // Thẻ bảo lưu & tái tục: chỉ người chăm sóc học viên (Admin, Quản lý — lớp mình, Lễ tân/Kế toán).
+            if (u.CoQuyen(Modules.HocVien, Actions.Update)
+                && (u.CoVaiTro(Roles.Admin) || u.CoVaiTro(Roles.LeTanKeToan) || u.CoVaiTro(Roles.QuanLy)))
+                tq.BaoLuuTaiTuc = await baoLuu.ThongKe(BaoLuuTaiTucService.PhamViQuanLy(u));
+            return Api.Ok(tq);
         }).Can(Modules.BaoCao, Actions.View);
 
         if (CodeDream.Shared.TinhNang.Sale)
@@ -47,11 +53,47 @@ public static class BaoCaoEndpoints
             return Api.Ok(new BaoCaoLuongGv { Den = den, Ds = ds, Thang = ThangStr(tu), Tu = tu });
         }).RequireRole(Roles.Admin);
 
-        bc.MapGet("/luong-nhan-vien", async (HttpContext c, LuongService svc) =>
+        bc.MapGet("/luong-nhan-vien", async (HttpContext c, LuongService svc, TraLuongService tra) =>
         {
             var (tu, den) = KhoangThang(c.Q("thang"));
             var ds = await svc.LuongNhanVienThang(tu, den, c.Q("vai_tro"));
+            await tra.GanTrangThai(ds, ThangStr(tu));
             return Api.Ok(new BangLuongNhanVien { Ds = ds, Thang = ThangStr(tu) });
+        }).RequireRole(Roles.Admin);
+
+        // Trả lương tháng bằng mã VietQR (tài khoản của chính người nhận, số tiền + nội dung điền sẵn) và ghi nhận đã trả.
+        // Cùng quyền với bảng lương: chỉ Admin thấy số tài khoản / mã QR (service kiểm lại).
+        bc.MapGet("/tra-luong/{id}", async (HttpContext c, TraLuongService svc) =>
+            Api.Ok(await svc.ThongTin(c.NguoiDung(), c.RouteId(), c.Q("thang"))))
+            .RequireRole(Roles.Admin);
+
+        bc.MapPost("/tra-luong/{id}", async (HttpContext c, TraLuongService svc) =>
+            Api.Created(await svc.DanhDau(c.NguoiDung(), c.RouteId(), await c.Body<DanhDauTraLuongInput>())))
+            .RequireRole(Roles.Admin);
+
+        bc.MapDelete("/tra-luong/{id}", async (HttpContext c, TraLuongService svc) =>
+        {
+            await svc.Huy(c.NguoiDung(), c.RouteId(), c.Q("thang"));
+            return Api.OkMsg("Đã huỷ đánh dấu đã trả lương");
+        }).RequireRole(Roles.Admin);
+
+        // Khoản cộng lương (thưởng / phụ cấp / điều chỉnh tăng) theo tháng — cộng vào lương thực nhận. Cùng quyền với bảng lương.
+        bc.MapGet("/khoan-cong", async (HttpContext c, CongLuongService svc) =>
+            Api.Ok(await svc.DanhSach(c.NguoiDung(), c.Q("thang"), c.Q("nguoi_dung_id"))))
+            .RequireRole(Roles.Admin);
+
+        bc.MapPost("/khoan-cong", async (HttpContext c, CongLuongService svc) =>
+            Api.Created(await svc.Them(c.NguoiDung(), await c.Body<LuuKhoanCongInput>())))
+            .RequireRole(Roles.Admin);
+
+        bc.MapPut("/khoan-cong/{id}", async (HttpContext c, CongLuongService svc) =>
+            Api.Ok(await svc.Sua(c.NguoiDung(), c.RouteId(), await c.Body<LuuKhoanCongInput>())))
+            .RequireRole(Roles.Admin);
+
+        bc.MapDelete("/khoan-cong/{id}", async (HttpContext c, CongLuongService svc) =>
+        {
+            await svc.Xoa(c.NguoiDung(), c.RouteId());
+            return Api.OkMsg("Đã xoá khoản cộng lương");
         }).RequireRole(Roles.Admin);
 
         bc.MapPut("/luong-gv/{id}/don-gia", async (HttpContext c, LuongService svc) =>

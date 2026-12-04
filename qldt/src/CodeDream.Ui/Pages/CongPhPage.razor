@@ -79,6 +79,13 @@
     private List<BuoiHoc> _lich = [];
     private DiemDanhConKetQua? _diemDanh;
     private List<BaiTapDanhGia> _tienDo = [];
+    private TienDoTuanCon? _hocCodeTuan;
+
+    private async Task<TienDoTuanCon?> TaiHocCodeTuan(string duongDan)
+    {
+        try { return (await Api.Get<TienDoTuanCon>(duongDan)).Data; }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { return null; }
+    }
     private List<CongNo> _hocPhi = [];
 
     protected override async Task OnInitializedAsync()
@@ -134,8 +141,11 @@
                     if (lan == _lanTai) _diemDanh = dd;
                     break;
                 case "tien-do":
+                    // Biểu đồ học code tải song song; lỗi riêng phần này chỉ ẩn biểu đồ, không chặn danh sách nhận xét.
+                    var tuanTask = TaiHocCodeTuan($"{goc}/hoc-code-tuan");
                     var td = (await Api.Get<List<BaiTapDanhGia>>($"{goc}/tien-do")).Data ?? [];
-                    if (lan == _lanTai) _tienDo = td;
+                    var tuan = await tuanTask;
+                    if (lan == _lanTai) { _tienDo = td; _hocCodeTuan = tuan; }
                     break;
                 default:
                     var hp = (await Api.Get<List<CongNo>>($"{goc}/hoc-phi")).Data ?? [];
@@ -231,6 +241,24 @@
     </text>;
 
     private RenderFragment TabTienDo => @<text>
+        @if (_hocCodeTuan is { Tuan.Count: > 0, HocSinh: { } hs } && hs.SoNop.Count == _hocCodeTuan.Tuan.Count)
+        {
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h3 class="card-title">Làm bài trên web học code @_hocCodeTuan.Tuan.Count tuần gần đây</h3>
+                </div>
+                <div class="card-body">
+                    <BieuDoTuanHocCode Tuan="_hocCodeTuan.Tuan" SoNop="hs.SoNop" SoDungMoi="hs.SoDungMoi" />
+                    <div class="small text-secondary mt-1">
+                        Tuần này: @hs.SoDungMoi[^1] bài đúng mới, @hs.SoNop[^1] lượt nộp
+                        @if (hs.SoDungMoi.Count >= 2)
+                        {
+                            @($" (tuần trước {hs.SoDungMoi[^2]} bài đúng mới).")
+                        }
+                    </div>
+                </div>
+            </div>
+        }
         @if (_tienDo.Count == 0)
         {
             <EmptyState>Chưa có bài tập hoặc nhận xét.</EmptyState>
@@ -287,7 +315,7 @@
                             <div class="card-body">
                                 <div class="fw-medium mb-2">@c.LopHoc</div>
                                 <div class="d-flex justify-content-between"><span class="text-secondary">Học phí</span><span>@Format.Tien((decimal)c.HocPhi)</span></div>
-                                <div class="d-flex justify-content-between"><span class="text-secondary">Đã đóng</span><span class="text-green">@Format.Tien((decimal)(c.DaThanhToan - c.DaHoan))</span></div>
+                                <div class="d-flex justify-content-between"><span class="text-secondary">Đã đóng</span><span class="text-green">@Format.Tien((decimal)(c.DaThanhToan - c.DaHoan + c.DaChuyenBaoLuu))</span></div>
                                 <div class="d-flex justify-content-between"><span class="text-secondary">Còn nợ</span><span class="fw-semibold @(c.ConNo > 0 ? "text-red" : "text-secondary")">@Format.Tien((decimal)c.ConNo)</span></div>
                             </div>
                         </div>

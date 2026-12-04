@@ -1,0 +1,487 @@
+@page "/cong-viec"
+@implements IHandleEvent
+@inject IJSRuntime JS
+
+<div>
+    <PageHeader Title="Công việc" Subtitle="Bảng giao việc chung: kéo thả thẻ giữa các cột để cập nhật tiến độ." />
+
+    <div class="cv-loc">
+        <select class="form-select" value="@_locNguoi" aria-label="Lọc người được giao" @onchange="e => _locNguoi = e.Value?.ToString() ?? string.Empty">
+            <option value="">Mọi người được giao</option>
+            <option value="chua">Chưa giao</option>
+            @foreach (var n in _nhanSu)
+            {
+                <option @key="n.Id" value="@n.Id">@n.HoTen</option>
+            }
+        </select>
+        <label class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" checked="@_cuaToi" @onchange="e => _cuaToi = e.Value is true" />
+            <span class="form-check-label">Việc của tôi</span>
+        </label>
+        <label class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" checked="@_quaHan" @onchange="e => _quaHan = e.Value is true" />
+            <span class="form-check-label">Quá hạn</span>
+        </label>
+        @if (!DuocQuanLy)
+        {
+            <span class="small text-secondary ms-auto">Bạn kéo được thẻ được giao cho mình.</span>
+        }
+    </div>
+
+    @if (_loi != "")
+    {
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
+    }
+
+    @if (_dangTai)
+    {
+        <Spinner />
+    }
+    else
+    {
+        <div class="cv-bang">
+            @foreach (var cot in _cots)
+            {
+                var ds = TheHien(cot.Id);
+                <div class="cv-cot @(_choCot == cot.Id && _keoThe is not null ? "keo-vao" : "") @(_keoCot?.Id == cot.Id ? "dang-keo-cot" : "") @(_keoCot is not null && _choCotDich == cot.Id && _keoCot.Id != cot.Id ? "keo-vao" : "")"
+                     @key="cot.Id" @ondragover="() => QuaCot(cot)" @ondragover:preventDefault="true" @ondrop="Tha">
+                    <div class="cv-cot-dau" draggable="@(DuocQuanLy ? "true" : "false")" @ondragstart="() => BatDauKeoCot(cot)" @ondragend="KetThucKeo"
+                         title="@(DuocQuanLy ? "Kéo để sắp xếp cột" : null)">
+                        <span class="cv-cot-mau" style="@(cot.Mau is { } m ? $"background:{m}" : null)"></span>
+                        <span class="text-truncate">@cot.Ten</span>
+                        <span class="cv-cot-dem">@ds.Count</span>
+                        @if (DuocQuanLy)
+                        {
+                            <NutIcon Loai="sua" Title="Sửa cột" OnClick="() => MoSuaCot(cot)" />
+                        }
+                    </div>
+                    <div class="cv-cot-than">
+                        @foreach (var t in ds)
+                        {
+                            @if (_keoThe is not null && _choCot == cot.Id && _choTruoc == t.Id && _keoThe.Id != t.Id)
+                            {
+                                <div class="cv-cho-tha"></div>
+                            }
+                            <div class="cv-the @(_keoThe?.Id == t.Id ? "dang-keo" : "")" @key="t.Id"
+                                 draggable="@(CoTheKeo(t) ? "true" : "false")"
+                                 @ondragstart="() => BatDauKeoThe(t)" @ondragend="KetThucKeo"
+                                 @ondragover="() => QuaThe(cot, t)" @ondragover:preventDefault="true" @ondragover:stopPropagation="true"
+                                 @ondrop="Tha" @ondrop:stopPropagation="true"
+                                 @onclick="() => _moThe = t">
+                                @if (!string.IsNullOrEmpty(t.Nhan))
+                                {
+                                    <span class="badge mb-1" style="background:@(t.MauNhan ?? "#7c3aed");color:#fff">@t.Nhan</span>
+                                }
+                                <div class="cv-the-ten">@t.TieuDe</div>
+                                <div class="cv-the-chan">
+                                    <span class="cv-uu-tien @t.UuTien">@UuTienCongViec.Ten(t.UuTien)</span>
+                                    @if (t.HanChot is { } han)
+                                    {
+                                        <span class="cv-han @(QuaHan(t) ? "qua-han" : "")" title="@(QuaHan(t) ? "Quá hạn" : "Hạn chót")">
+                                            <Icon Name="dong_ho" /> @han.ToString("dd/MM", System.Globalization.CultureInfo.InvariantCulture)
+                                        </span>
+                                    }
+                                    @if (t.TenNguoiDuocGiao is { } ten)
+                                    {
+                                        <span class="cv-avatar" title="@ten">@VietTat(ten)</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+                        @if (_keoThe is not null && _choCot == cot.Id && _choTruoc is null)
+                        {
+                            <div class="cv-cho-tha"></div>
+                        }
+                    </div>
+                    @if (DuocQuanLy)
+                    {
+                        <div class="cv-them">
+                            @if (_themCot == cot.Id)
+                            {
+                                <textarea class="form-control mb-2" rows="2" placeholder="Tiêu đề thẻ… (Enter để thêm)" value="@_themTen"
+                                          @oninput="e => _themTen = e.Value?.ToString() ?? string.Empty" @onkeydown="e => PhimThem(e, cot)"></textarea>
+                                <div class="d-flex gap-2">
+                                    <Button Class="btn-sm" Disabled="_dangThem" OnClick="() => ThemThe(cot)">Thêm</Button>
+                                    <Button Variant="ghost" Class="btn-sm" OnClick="() => _themCot = null">Hủy</Button>
+                                </div>
+                            }
+                            else
+                            {
+                                <Button Variant="ghost" Class="btn-sm" OnClick="() => MoThem(cot)"><Icon Name="plus" /> Thêm thẻ</Button>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+            @if (DuocQuanLy)
+            {
+                <div class="cv-cot-moi">
+                    <Button Variant="secondary" Class="w-100" OnClick="MoThemCot"><Icon Name="plus" /> Thêm cột</Button>
+                </div>
+            }
+            @if (_cots.Count == 0 && !DuocQuanLy)
+            {
+                <EmptyState>Bảng công việc chưa có cột nào.</EmptyState>
+            }
+        </div>
+    }
+
+    @if (_moThe is { } the)
+    {
+        <TheCongViecModal @key="the.Id" The="the" Cots="_cots" NhanSu="_nhanSu" DuocQuanLy="DuocQuanLy" DuocKeo="CoTheKeo(the)"
+                          OnClose="() => _moThe = null" OnDone="Tai" />
+    }
+
+    @if (_suaCot is { } sc)
+    {
+        <Modal OnClose="() => _suaCot = null" Title="@(sc.Id == Guid.Empty ? "Thêm cột" : "Sửa cột")">
+            <Footer>
+                @if (sc.Id != Guid.Empty)
+                {
+                    <Button Variant="danger" Class="me-auto" Disabled="_dangLuuCot" OnClick="XoaCot"><Icon Name="xoa" /> Xoá cột</Button>
+                }
+                <Button Variant="secondary" OnClick="() => _suaCot = null">Hủy</Button>
+                <Button OnClick="LuuCot" Disabled="_dangLuuCot">@(_dangLuuCot ? "Đang lưu..." : "Lưu")</Button>
+            </Footer>
+            <ChildContent>
+                <div class="row g-3">
+                    <div class="col-9"><Input Label="Tên cột" @bind-Value="_cotTen" /></div>
+                    <div class="col-3">
+                        <span class="form-label">Màu</span>
+                        <input type="color" class="form-control form-control-color w-100" value="@_cotMau" @onchange="e => _cotMau = e.Value?.ToString() ?? _cotMau" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-check mb-0">
+                            <input class="form-check-input" type="checkbox" checked="@_cotXong" @onchange="e => _cotXong = e.Value is true" />
+                            <span class="form-check-label">Cột hoàn thành (thẻ ở đây không tính quá hạn)</span>
+                        </label>
+                    </div>
+                    @if (_loiCot != "")
+                    {
+                        <div class="col-12"><ErrorText Text="@_loiCot" /></div>
+                    }
+                </div>
+            </ChildContent>
+        </Modal>
+    }
+</div>
+
+@code {
+    private List<CotCongViecDto> _cots = [];
+    private List<TheCongViecDto> _thes = [];
+    private List<NhanSuNgan> _nhanSu = [];
+    private bool DuocQuanLy { get; set; }
+    private bool _dangTai = true;
+    private string _loi = "";
+
+    // Bộ lọc
+    private string _locNguoi = "";
+    private bool _cuaToi;
+    private bool _quaHan;
+
+    // Kéo thả: thẻ đang kéo, cột + thẻ đứng sau chỗ thả (null = cuối cột); hoặc cột đang kéo và cột đích.
+    private TheCongViecDto? _keoThe;
+    private Guid? _choCot;
+    private Guid? _choTruoc;
+    private CotCongViecDto? _keoCot;
+    private Guid? _choCotDich;
+    /// <summary>dragover bắn liên tục: bỏ vẽ lại khi chỗ thả không đổi.</summary>
+    private bool _boQuaVe;
+
+    // Thêm nhanh thẻ
+    private Guid? _themCot;
+    private string _themTen = "";
+    private bool _dangThem;
+
+    private TheCongViecDto? _moThe;
+
+    // Thêm / sửa cột
+    private CotCongViecDto? _suaCot;
+    private string? _cotTen;
+    private string _cotMau = "#64748b";
+    private bool _cotXong;
+    private bool _dangLuuCot;
+    private string _loiCot = "";
+
+    private Guid? ToiId => Auth.User?.Id;
+    private static DateOnly HomNay => DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7));
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Auth.EnsureLoaded();
+        await Tai();
+        try { _nhanSu = (await Api.Get<List<NhanSuNgan>>("/cong-viec/nhan-su")).Data ?? []; }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try { await (await JS.InvokeAsync<IJSObjectReference>("import", "./_content/CodeDream.Ui/js/cong-viec.js")).InvokeVoidAsync("khoiTao"); }
+        catch (JSException) { }
+    }
+
+    async Task IHandleEvent.HandleEventAsync(EventCallbackWorkItem cb, object? arg)
+    {
+        var task = cb.InvokeAsync(arg);
+        if (!task.IsCompleted && !_boQuaVe) StateHasChanged();
+        await task;
+        if (!_boQuaVe) StateHasChanged();
+        _boQuaVe = false;
+    }
+
+    private async Task Tai()
+    {
+        _loi = "";
+        try
+        {
+            var bang = (await Api.Get<BangCongViec>("/cong-viec")).Data ?? new BangCongViec();
+            _cots = bang.Cots.OrderBy(c => c.ThuTu).ToList();
+            _thes = bang.Thes;
+            DuocQuanLy = bang.DuocQuanLy;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được bảng công việc";
+        }
+        finally
+        {
+            _dangTai = false;
+        }
+    }
+
+    // ───────── Hiển thị ─────────
+
+    private bool Loc(TheCongViecDto t) =>
+        (_locNguoi == "" || (_locNguoi == "chua" ? t.NguoiDuocGiaoId is null : t.NguoiDuocGiaoId?.ToString() == _locNguoi))
+        && (!_cuaToi || (t.NguoiDuocGiaoId is { } g && g == ToiId))
+        && (!_quaHan || QuaHan(t));
+
+    private List<TheCongViecDto> TheCot(Guid cotId) => _thes.Where(t => t.CotId == cotId).OrderBy(t => t.ThuTu).ToList();
+
+    private List<TheCongViecDto> TheHien(Guid cotId) => TheCot(cotId).Where(Loc).ToList();
+
+    private bool QuaHan(TheCongViecDto t) =>
+        t.HanChot is { } h && h < HomNay && _cots.FirstOrDefault(c => c.Id == t.CotId) is not { LaCotXong: true };
+
+    private bool CoTheKeo(TheCongViecDto t) => DuocQuanLy || (t.NguoiDuocGiaoId is { } g && g == ToiId);
+
+    /// <summary>Chữ cái đầu của hai từ cuối trong tên.</summary>
+    private static string VietTat(string ten)
+    {
+        var tu = ten.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return string.Concat(tu.TakeLast(2).Select(x => char.ToUpperInvariant(x[0])));
+    }
+
+    // ───────── Kéo thả ─────────
+
+    private void BatDauKeoThe(TheCongViecDto t)
+    {
+        if (!CoTheKeo(t)) return;
+        _keoThe = t;
+        _choCot = t.CotId;
+        _choTruoc = t.Id;
+    }
+
+    private void BatDauKeoCot(CotCongViecDto c)
+    {
+        // Chỉ quản lý kéo được cột.
+        if (!DuocQuanLy || _keoThe is not null) return;
+        _keoCot = c;
+        _choCotDich = c.Id;
+    }
+
+    private void KetThucKeo()
+    {
+        _keoThe = null;
+        _keoCot = null;
+        _choCot = null;
+        _choTruoc = null;
+        _choCotDich = null;
+    }
+
+    private void QuaThe(CotCongViecDto cot, TheCongViecDto t)
+    {
+        if (_keoThe is not null) DatCho(cot.Id, t.Id);
+        else QuaCot(cot);
+    }
+
+    private void QuaCot(CotCongViecDto cot)
+    {
+        if (_keoThe is not null) DatCho(cot.Id, null);
+        else if (_keoCot is not null && _choCotDich != cot.Id) _choCotDich = cot.Id;
+        else _boQuaVe = true;
+    }
+
+    private void DatCho(Guid cot, Guid? truoc)
+    {
+        if (_choCot == cot && _choTruoc == truoc)
+        {
+            _boQuaVe = true;
+            return;
+        }
+        _choCot = cot;
+        _choTruoc = truoc;
+    }
+
+    private async Task Tha()
+    {
+        var (the, cot, truoc, keoCot, cotDich) = (_keoThe, _choCot, _choTruoc, _keoCot, _choCotDich);
+        KetThucKeo();
+        if (the is not null && cot is { } cotId) await ThaThe(the, cotId, truoc);
+        else if (keoCot is not null && cotDich is { } dich) await ThaCot(keoCot, dich);
+    }
+
+    /// <summary>Cập nhật ngay trên giao diện rồi gọi API; lỗi thì trả về thứ tự cũ.</summary>
+    private async Task ThaThe(TheCongViecDto the, Guid cotId, Guid? truoc)
+    {
+        if (truoc == the.Id) return; // thả lên chính nó
+        var dich = TheCot(cotId).Where(x => x.Id != the.Id).ToList();
+        var viTri = truoc is { } id ? dich.FindIndex(x => x.Id == id) : -1;
+        if (viTri < 0) viTri = dich.Count;
+        if (the.CotId == cotId && TheCot(cotId).IndexOf(the) == viTri) return;
+
+        var anh = _thes.Select(x => (x, x.CotId, x.ThuTu)).ToList();
+        var cotCu = the.CotId;
+        if (cotCu != cotId)
+        {
+            var nguon = TheCot(cotCu).Where(x => x.Id != the.Id).ToList();
+            for (var i = 0; i < nguon.Count; i++) nguon[i].ThuTu = i;
+        }
+        the.CotId = cotId;
+        dich.Insert(viTri, the);
+        for (var i = 0; i < dich.Count; i++) dich[i].ThuTu = i;
+        StateHasChanged();
+
+        _loi = "";
+        try
+        {
+            await Api.Put($"/cong-viec/the/{the.Id}/di-chuyen", new DiChuyenTheInput { CotId = cotId.ToString(), ViTri = viTri });
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            foreach (var (x, c, t) in anh) (x.CotId, x.ThuTu) = (c, t);
+            _loi = e is ApiError ? e.Message : "Không lưu được vị trí thẻ, đã trả lại như cũ";
+        }
+    }
+
+    private async Task ThaCot(CotCongViecDto cot, Guid dich)
+    {
+        if (cot.Id == dich) return;
+        var ds = _cots.ToList();
+        var viTri = ds.FindIndex(c => c.Id == dich);
+        if (viTri < 0) return;
+        var cu = _cots;
+        ds.Remove(cot);
+        ds.Insert(Math.Clamp(viTri, 0, ds.Count), cot);
+        _cots = ds;
+        StateHasChanged();
+
+        _loi = "";
+        try
+        {
+            await Api.Put($"/cong-viec/cot/{cot.Id}/di-chuyen", new DiChuyenCotInput { ViTri = viTri });
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _cots = cu;
+            _loi = e is ApiError ? e.Message : "Không lưu được thứ tự cột, đã trả lại như cũ";
+        }
+    }
+
+    // ───────── Thêm nhanh thẻ ─────────
+
+    private void MoThem(CotCongViecDto cot)
+    {
+        _themCot = cot.Id;
+        _themTen = "";
+    }
+
+    private async Task PhimThem(KeyboardEventArgs e, CotCongViecDto cot)
+    {
+        if (e.Key == "Enter" && !e.ShiftKey) await ThemThe(cot);
+        else if (e.Key == "Escape") _themCot = null;
+        else _boQuaVe = true;
+    }
+
+    private async Task ThemThe(CotCongViecDto cot)
+    {
+        var ten = _themTen.Trim();
+        if (ten == "" || _dangThem) return;
+        _dangThem = true;
+        _loi = "";
+        try
+        {
+            var moi = (await Api.Post<TheCongViecDto>("/cong-viec/the", new LuuTheCongViecInput { TieuDe = ten, CotId = cot.Id.ToString() })).Data;
+            if (moi is not null) _thes.Add(moi);
+            _themTen = "";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không thêm được thẻ";
+        }
+        finally
+        {
+            _dangThem = false;
+        }
+    }
+
+    // ───────── Cột ─────────
+
+    private void MoThemCot()
+    {
+        (_cotTen, _cotMau, _cotXong, _loiCot) = ("", "#64748b", false, "");
+        _suaCot = new CotCongViecDto();
+    }
+
+    private void MoSuaCot(CotCongViecDto c)
+    {
+        (_cotTen, _cotMau, _cotXong, _loiCot) = (c.Ten, c.Mau ?? "#64748b", c.LaCotXong, "");
+        _suaCot = c;
+    }
+
+    private async Task LuuCot()
+    {
+        if (_suaCot is not { } c) return;
+        _loiCot = "";
+        _dangLuuCot = true;
+        try
+        {
+            var input = new LuuCotCongViecInput { Ten = _cotTen, Mau = _cotMau, LaCotXong = _cotXong };
+            if (c.Id == Guid.Empty) await Api.Post("/cong-viec/cot", input);
+            else await Api.Put($"/cong-viec/cot/{c.Id}", input);
+            _suaCot = null;
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiCot = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dangLuuCot = false;
+        }
+    }
+
+    private async Task XoaCot()
+    {
+        if (_suaCot is not { } c) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Xoá cột \"{c.Ten}\"? Chỉ xoá được cột không còn thẻ.")) return;
+        _loiCot = "";
+        _dangLuuCot = true;
+        try
+        {
+            await Api.Del($"/cong-viec/cot/{c.Id}");
+            _suaCot = null;
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiCot = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dangLuuCot = false;
+        }
+    }
+}

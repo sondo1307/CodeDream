@@ -48,40 +48,18 @@ public class LuongService(AppDb db)
     /// <summary>
     /// Tổng hợp lương GV trong tháng; giaoVienId rỗng = mọi GV. Chỉ tính buổi đã dạy / dạy bù;
     /// người dạy = danh sách giáo viên của buổi nếu có, else GV dạy thay, else GV lớp. Đơn giá theo bậc của từng người. Không có dòng → null (slice nil của Go).
+    /// Lương thực nhận = lương theo buổi (trước trừ) + khoản cộng của tháng − khoản trừ.
     /// </summary>
     public async Task<List<LuongGiaoVien>?> BaoCaoThang(DateTimeOffset tu, DateTimeOffset den, string giaoVienId)
     {
-        var sql = """
-            SELECT nd.id AS "GvId", nd.ho_ten AS "GvTen", nd.luong_moi_buoi AS "GvRate",
-                bh.id AS "BuoiId", bh.ngay_gio AS "NgayGio", bh.thoi_luong AS "ThoiLuong", bh.phong AS "Phong", bh.trang_thai AS "TrangThai",
-                (bh.giao_vien_thay_id IS NOT DISTINCT FROM nd.id) AS "LaDayThay",
-                bg.ten AS "BacTen", bg.don_vi AS "BacDonVi", bg.don_gia AS "BacDonGia",
-                lh.id AS "LopId", lh.ten AS "LopTen",
-                kh.ten AS "KhoaTen", kh.mon AS "Mon", kh.cap_do AS "CapDo"
-            FROM buoi_hoc bh
-            JOIN lop_hoc lh ON lh.id = bh.lop_hoc_id
-            JOIN khoa_hoc kh ON kh.id = lh.khoa_hoc_id
-            CROSS JOIN LATERAL (
-                SELECT j.nguoi_dung_id AS gv FROM buoi_hoc_giao_vien j WHERE j.buoi_hoc_id = bh.id AND j.deleted_at IS NULL
-                UNION ALL
-                SELECT COALESCE(bh.giao_vien_thay_id, lh.giao_vien_id)
-                WHERE NOT EXISTS (SELECT 1 FROM buoi_hoc_giao_vien j2 WHERE j2.buoi_hoc_id = bh.id AND j2.deleted_at IS NULL)
-            ) d
-            JOIN nguoi_dung nd ON nd.id = d.gv
-            LEFT JOIN bac_giao_vien bg ON bg.id = nd.bac_giao_vien_id AND bg.deleted_at IS NULL
-            WHERE bh.deleted_at IS NULL AND bh.ngay_gio >= {0} AND bh.ngay_gio < {1}
-              AND bh.trang_thai IN ({2}, {3})
-            """;
-        object[] args = [Utc(tu), Utc(den), BuoiStatus.DaDay, BuoiStatus.DayBu];
+        Guid? motNguoi = null;
         if (giaoVienId != "")
         {
             // Go so sánh chuỗi với cột uuid: chuỗi sai làm Postgres báo lỗi → 500.
             if (!Guid.TryParse(giaoVienId, out var gv)) throw ApiException.ServerError("Không lấy được báo cáo lương");
-            sql += " AND d.gv = {4}";
-            args = [.. args, gv];
+            motNguoi = gv;
         }
-        sql += " ORDER BY nd.ho_ten ASC, bh.ngay_gio ASC";
-        var rows = await db.Database.SqlQueryRaw<RowLuong>(sql, args).ToListAsync();
+        var rows = await DocBuoiDay(tu, den, motNguoi);
 
         // Gom theo giáo viên, giữ thứ tự xuất hiện.
         var idx = new Dictionary<Guid, LuongGiaoVien>();
@@ -110,26 +88,61 @@ public class LuongService(AppDb db)
                 ThoiLuong = r.ThoiLuong ?? 0, TrangThai = r.TrangThai ?? "", LaDayThay = r.LaDayThay,
             });
         }
-        Guid? motNguoi = giaoVienId != "" ? Guid.Parse(giaoVienId) : null;
-        await GanKhoanTru(idx, () => ketQua ??= [], tu, den, motNguoi);
+        await GanKhoanTruVaCong(idx, () => ketQua ??= [], tu, den, motNguoi);
         foreach (var g in ketQua ?? [])
         {
             g.LuongTruocTru = SoLuongTinh(g) * g.LuongMoiBuoi;
-            g.LuongThucNhan = g.LuongTruocTru - g.TongTru;
+            g.LuongThucNhan = g.LuongTruocTru + g.TongCong - g.TongTru;
         }
         return ketQua;
     }
 
+    /// <summary>Buổi đã dạy / dạy bù trong [tu, den), mỗi (buổi, người dạy) một dòng; sắp theo tên GV rồi giờ. Virtual để thử không cần Postgres.</summary>
+    protected virtual async Task<List<RowLuong>> DocBuoiDay(DateTimeOffset tu, DateTimeOffset den, Guid? giaoVienId)
+    {
+        var sql = """
+            SELECT nd.id AS "GvId", nd.ho_ten AS "GvTen", nd.luong_moi_buoi AS "GvRate",
+                bh.id AS "BuoiId", bh.ngay_gio AS "NgayGio", bh.thoi_luong AS "ThoiLuong", bh.phong AS "Phong", bh.trang_thai AS "TrangThai",
+                (bh.giao_vien_thay_id IS NOT DISTINCT FROM nd.id) AS "LaDayThay",
+                bg.ten AS "BacTen", bg.don_vi AS "BacDonVi", bg.don_gia AS "BacDonGia",
+                lh.id AS "LopId", lh.ten AS "LopTen",
+                kh.ten AS "KhoaTen", kh.mon AS "Mon", kh.cap_do AS "CapDo"
+            FROM buoi_hoc bh
+            JOIN lop_hoc lh ON lh.id = bh.lop_hoc_id
+            JOIN khoa_hoc kh ON kh.id = lh.khoa_hoc_id
+            CROSS JOIN LATERAL (
+                SELECT j.nguoi_dung_id AS gv FROM buoi_hoc_giao_vien j WHERE j.buoi_hoc_id = bh.id AND j.deleted_at IS NULL
+                UNION ALL
+                SELECT COALESCE(bh.giao_vien_thay_id, lh.giao_vien_id)
+                WHERE NOT EXISTS (SELECT 1 FROM buoi_hoc_giao_vien j2 WHERE j2.buoi_hoc_id = bh.id AND j2.deleted_at IS NULL)
+            ) d
+            JOIN nguoi_dung nd ON nd.id = d.gv
+            LEFT JOIN bac_giao_vien bg ON bg.id = nd.bac_giao_vien_id AND bg.deleted_at IS NULL
+            WHERE bh.deleted_at IS NULL AND bh.ngay_gio >= {0} AND bh.ngay_gio < {1}
+              AND bh.trang_thai IN ({2}, {3})
+            """;
+        object[] args = [Utc(tu), Utc(den), BuoiStatus.DaDay, BuoiStatus.DayBu];
+        if (giaoVienId is { } gv)
+        {
+            sql += " AND d.gv = {4}";
+            args = [.. args, gv];
+        }
+        sql += " ORDER BY nd.ho_ten ASC, bh.ngay_gio ASC";
+        return await db.Database.SqlQueryRaw<RowLuong>(sql, args).ToListAsync();
+    }
+
     /// <summary>
-    /// Khoản trừ lương trong [tu, den) (qldt/docs/tru-luong-gv.md §7): gắn vào từng giáo viên; người có khoản trừ mà không có buổi dạy
-    /// trong tháng vẫn có dòng (0 buổi) để tổng chi trả đúng. TongTru chỉ gồm khoản áp dụng không gắn buổi, hoặc gắn buổi được
-    /// trả lương trong báo cáo này (chưa xoá, <c>da_day</c> / <c>day_bu</c>) — xem <see cref="TruLuongService.TinhTrangBuoi"/>.
+    /// Khoản trừ lương trong [tu, den) (qldt/docs/tru-luong-gv.md §7) và khoản cộng lương của tháng: gắn vào từng giáo viên; người có
+    /// khoản trừ / cộng mà không có buổi dạy trong tháng vẫn có dòng (0 buổi) để tổng chi trả đúng. TongTru chỉ gồm khoản áp dụng không
+    /// gắn buổi, hoặc gắn buổi được trả lương trong báo cáo này (chưa xoá, <c>da_day</c> / <c>day_bu</c>) — xem
+    /// <see cref="TruLuongService.TinhTrangBuoi"/>.
     /// </summary>
-    private async Task GanKhoanTru(Dictionary<Guid, LuongGiaoVien> idx, Func<List<LuongGiaoVien>> ds, DateTimeOffset tu, DateTimeOffset den, Guid? nguoiDungId)
+    private async Task GanKhoanTruVaCong(Dictionary<Guid, LuongGiaoVien> idx, Func<List<LuongGiaoVien>> ds, DateTimeOffset tu, DateTimeOffset den, Guid? nguoiDungId)
     {
         var khoan = await KhoanTruThang(tu, den, nguoiDungId);
-        if (khoan.Count == 0) return;
-        var thieu = khoan.Select(k => k.NguoiDungId).Distinct().Where(id => !idx.ContainsKey(id)).ToList();
+        var cong = await KhoanCongThang(ThangStr(tu), nguoiDungId);
+        if (khoan.Count == 0 && cong.Count == 0) return;
+        var thieu = khoan.Select(k => k.NguoiDungId).Concat(cong.Select(k => k.NguoiDungId)).Distinct().Where(id => !idx.ContainsKey(id)).ToList();
         if (thieu.Count > 0)
         {
             var nguoi = await db.NguoiDungs.IgnoreQueryFilters().AsNoTracking().Where(u => thieu.Contains(u.Id))
@@ -156,14 +169,31 @@ public class LuongService(AppDb db)
             g.KhoanTru = nhom.ToList();
             g.TongTru = F(nhom.Where(k => k.TinhVaoLuong).Sum(k => k.SoTien));
         }
+        foreach (var nhom in cong.GroupBy(k => k.NguoiDungId))
+        {
+            if (!idx.TryGetValue(nhom.Key, out var g)) continue;
+            g.KhoanCong = nhom.ToList();
+            g.TongCong = F(nhom.Sum(k => k.SoTien));
+        }
     }
 
-    /// <summary>Mọi khoản trừ (chưa xoá mềm) có ngày trong [tu, den), của mọi người hoặc một người; cũ trước mới sau.</summary>
+    /// <summary>
+    /// Mọi khoản trừ (chưa xoá mềm) có ngày trong [tu, den), của mọi người hoặc một người; cũ trước mới sau.
+    /// Bỏ qua khoản số tiền ≤ 0 (dữ liệu cũ, vd "trừ âm" nhập thẳng vào DB để cộng lương — cộng lương dùng khoản cộng).
+    /// </summary>
     public async Task<List<KhoanTruItem>> KhoanTruThang(DateTimeOffset tu, DateTimeOffset den, Guid? nguoiDungId)
     {
-        var q = db.KhoanTruLuongs.AsNoTracking().Where(k => k.Ngay >= tu && k.Ngay < den);
+        var q = db.KhoanTruLuongs.AsNoTracking().Where(k => k.Ngay >= tu && k.Ngay < den && k.SoTien > 0);
         if (nguoiDungId is { } id) q = q.Where(k => k.NguoiDungId == id);
         return await TruLuongService.Xuat(db, await q.OrderBy(k => k.Ngay).ThenBy(k => k.CreatedAt).ToListAsync());
+    }
+
+    /// <summary>Khoản cộng lương (chưa xoá mềm, số tiền &gt; 0) của tháng yyyy-MM, của mọi người hoặc một người; cũ trước mới sau.</summary>
+    public async Task<List<KhoanCongItem>> KhoanCongThang(string thang, Guid? nguoiDungId)
+    {
+        var q = db.KhoanCongLuongs.AsNoTracking().Where(k => k.Thang == thang && k.SoTien > 0);
+        if (nguoiDungId is { } id) q = q.Where(k => k.NguoiDungId == id);
+        return await CongLuongService.Xuat(db, await q.OrderBy(k => k.CreatedAt).ToListAsync());
     }
 
     private static double SoLuongTinh(LuongGiaoVien g) =>
@@ -200,6 +230,7 @@ public class LuongService(AppDb db)
                     DonVi = CodeDream.Shared.Models.DonViLuong.Nhan(g.DonViLuong), SoLuong = SoLuongTinh(g), DonGia = g.LuongMoiBuoi,
                     Luong = g.LuongThucNhan, ChiTiet = ct,
                     LuongTruocTru = g.LuongTruocTru, TongTru = g.TongTru, KhoanTru = g.KhoanTru,
+                    TongCong = g.TongCong, KhoanCong = g.KhoanCong,
                 });
             }
         }
@@ -249,7 +280,7 @@ public class LuongService(AppDb db)
     }
 
     /// <summary>Lương biến động của một nhân viên trong tháng (hoặc null).</summary>
-    public async Task<LuongNhanVien?> LuongMotNguoi(Guid userId, DateTimeOffset tu, DateTimeOffset den)
+    public virtual async Task<LuongNhanVien?> LuongMotNguoi(Guid userId, DateTimeOffset tu, DateTimeOffset den)
     {
         var id = userId.ToString();
         return (await LuongNhanVienThang(tu, den, ""))?.FirstOrDefault(x => x.NguoiDungId == id);

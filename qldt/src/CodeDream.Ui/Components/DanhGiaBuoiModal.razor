@@ -44,9 +44,8 @@
             </div>
 
             <div class="mb-3">
-                <label class="form-label" for="btvn-hoc-code">BTVN trên web học code (cả lớp)</label>
-                <input id="btvn-hoc-code" class="form-control font-monospace" placeholder="Mã bài, cách nhau dấu phẩy — vd pnio1, pnio2"
-                       @bind="_btvnHocCode" />
+                <div class="form-label">BTVN trên web học code (cả lớp)</div>
+                <BtvnHocCodeChon @ref="_chonBtvn" BuoiId="Buoi.Id" @bind-Value="_btvnHocCode" />
                 <div class="form-hint">Trước buổi học sau, hệ thống tự nhắc phụ huynh / học sinh qua Zalo: chưa làm / đã làm x/y bài, kèm link bài (nếu Admin bật "Nhắc BTVN").</div>
             </div>
 
@@ -120,6 +119,7 @@
         {
             <div class="alert alert-success mt-3 mb-0">@_thongBao</div>
         }
+        <TuLuuFileLop DangLuu="_dangLuuFile" Loi="@_loiLuuFile" KetQua="_luuFile" OnThuLai="TuLuuAnh" />
         @if (_loi != "")
         {
             <div class="mt-3"><ErrorText Text="@_loi" /></div>
@@ -163,7 +163,9 @@
     ];
 
     private DanhGiaBuoiKetQua? _kq;
-    private string _btvnHocCode = "";
+    /// <summary>Mã bài BTVN trên web học code (cả lớp), chọn ở <see cref="BtvnHocCodeChon"/>.</summary>
+    private List<string> _btvnHocCode = [];
+    private BtvnHocCodeChon? _chonBtvn;
     private string _loi = "";
     private string _thongBao = "";
     private bool _luu;
@@ -193,7 +195,7 @@
         try
         {
             _kq = (await Api.Get<DanhGiaBuoiKetQua>($"/buoi-hoc/{Buoi.Id}/danh-gia")).Data;
-            _btvnHocCode = string.Join(", ", _kq?.BtvnHocCode ?? []);
+            _btvnHocCode = [.. _kq?.BtvnHocCode ?? []];
             // Học viên chưa đánh giá: điền sẵn mẫu cho mục 2 như sheet của trung tâm.
             foreach (var h in _kq?.Items ?? [])
                 if (!h.DaLuu && string.IsNullOrEmpty(h.DanhGiaBuoiHoc)) h.DanhGiaBuoiHoc = MauDanhGia;
@@ -246,6 +248,12 @@
         if (_kq is null) return;
         _loi = "";
         _thongBao = "";
+        // Mã BTVN còn gõ dở trong ô (chưa bấm Thêm mã) vẫn được giao như ô gõ mã cũ.
+        if (_chonBtvn is not null && await _chonBtvn.ChotMaDangGo() is { } loiMa)
+        {
+            _loi = loiMa;
+            return;
+        }
         _luu = true;
         try
         {
@@ -257,24 +265,61 @@
                     BtvnBuoiTruoc = h.BtvnBuoiTruoc, DanhGiaBuoiHoc = Sach(h.DanhGiaBuoiHoc), NoiDungBuoiHoc = h.NoiDungBuoiHoc,
                     Btvn = h.Btvn, NoiDungBuoiToi = h.NoiDungBuoiToi, GhiChuCskh = h.GhiChuCskh,
                 }).ToList(),
-                BtvnHocCode = _btvnHocCode.Split([',', ';', ' ', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(),
+                BtvnHocCode = _btvnHocCode.ToList(),
             })).Data;
             if (kq is not null)
             {
                 foreach (var h in kq.Items)
                     if (!h.DaLuu && string.IsNullOrEmpty(h.DanhGiaBuoiHoc)) h.DanhGiaBuoiHoc = MauDanhGia;
                 _kq = kq;
-                _btvnHocCode = string.Join(", ", kq.BtvnHocCode);
+                _btvnHocCode = [.. kq.BtvnHocCode];
             }
             _thongBao = "Đã lưu đánh giá.";
         }
         catch (Exception e) when (ApiClient.LaLoiGoi(e))
         {
             _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+            return;
         }
         finally
         {
             _luu = false;
+        }
+        // Đánh giá đã lưu: tự lưu ảnh lớp vào thư mục "Đánh giá cuối giờ" của lớp (không chặn, lỗi thì có nút thử lại).
+        if (_kq?.Items.Any(h => h.DaLuu) == true) await TuLuuAnh();
+    }
+
+    private bool _dangLuuFile;
+    private string? _loiLuuFile;
+    private KetQuaLuuFileLop? _luuFile;
+
+    /// <summary>Vẽ ảnh lớp bằng đúng hàm "Tải ảnh lớp" rồi gửi lên máy chủ; lưu lại cùng buổi thì thay ảnh cũ.</summary>
+    private async Task TuLuuAnh()
+    {
+        if (_kq is null) return;
+        _dangLuuFile = true;
+        _loiLuuFile = null;
+        StateHasChanged();
+        try
+        {
+            var anh = await VeAnh();
+            var phay = anh.IndexOf(',');
+            var noiDung = new ByteArrayContent(Convert.FromBase64String(anh[(phay + 1)..]));
+            noiDung.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("image/png");
+            _luuFile = (await Api.PostNoiDung<KetQuaLuuFileLop>($"/buoi-hoc/{Buoi.Id}/danh-gia/anh", noiDung)).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e) || e is JSException or FormatException)
+        {
+            _loiLuuFile = e switch
+            {
+                ApiError => e.Message,
+                JSException => "không tạo được ảnh",
+                _ => "lỗi kết nối",
+            };
+        }
+        finally
+        {
+            _dangLuuFile = false;
         }
     }
 
@@ -285,19 +330,7 @@
         _dangVe = true;
         try
         {
-            _module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./_content/CodeDream.Ui/js/anhLop.js");
-            var cotAnh = Cots.Where(c => c.Ma != "cskh").ToArray();
-            var data = new
-            {
-                tieuDe = "ĐÁNH GIÁ HỌC SINH BUỔI HỌC",
-                thongTin = $"Mã lớp: {(string.IsNullOrEmpty(_kq.MaLop) ? _kq.TenLop : _kq.MaLop)}     Giáo viên: {_kq.GiaoVien ?? "—"}     Buổi học ngày: {Format.Ngay(_kq.NgayGio)}  {GioBatDau}",
-                cot = new object[] { new { ten = "STT", rong = 50 }, new { ten = "Họ tên HV", rong = 190 }, new { ten = "TT", rong = 60 }, new { ten = "Giờ vào", rong = 80 } }
-                    .Concat(cotAnh.Select(c => (object)new { ten = c.Ten, rong = 250 })).ToArray(),
-                dong = _kq.Items.Select((h, i) => new[] { (i + 1).ToString(), h.HoTen, NhanTT(h.TrangThaiDiemDanh), h.GioVao ?? "" }
-                    .Concat(cotAnh.Select(c => c.Ma == "danh_gia" ? Sach(c.Lay(h)) ?? "" : c.Lay(h) ?? "")).ToArray()).ToArray(),
-                mau = _kq.Items.Select(h => MauAnh(h.TrangThaiDiemDanh)).ToArray(),
-            };
-            _anh = await _module.InvokeAsync<string>("veAnh", data);
+            _anh = await VeAnh();
         }
         catch (JSException e)
         {
@@ -307,6 +340,25 @@
         {
             _dangVe = false;
         }
+    }
+
+    /// <summary>Ảnh lớp (data URL PNG), không gồm cột "Ghi chú của CSKH".</summary>
+    private async Task<string> VeAnh()
+    {
+        var kq = _kq!;
+        _module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./_content/CodeDream.Ui/js/anhLop.js");
+        var cotAnh = Cots.Where(c => c.Ma != "cskh").ToArray();
+        var data = new
+        {
+            tieuDe = "ĐÁNH GIÁ HỌC SINH BUỔI HỌC",
+            thongTin = $"Mã lớp: {(string.IsNullOrEmpty(kq.MaLop) ? kq.TenLop : kq.MaLop)}     Giáo viên: {kq.GiaoVien ?? "—"}     Buổi học ngày: {Format.Ngay(kq.NgayGio)}  {GioBatDau}",
+            cot = new object[] { new { ten = "STT", rong = 50 }, new { ten = "Họ tên HV", rong = 190 }, new { ten = "TT", rong = 60 }, new { ten = "Giờ vào", rong = 80 } }
+                .Concat(cotAnh.Select(c => (object)new { ten = c.Ten, rong = 250 })).ToArray(),
+            dong = kq.Items.Select((h, i) => new[] { (i + 1).ToString(), h.HoTen, NhanTT(h.TrangThaiDiemDanh), h.GioVao ?? "" }
+                .Concat(cotAnh.Select(c => c.Ma == "danh_gia" ? Sach(c.Lay(h)) ?? "" : c.Lay(h) ?? "")).ToArray()).ToArray(),
+            mau = kq.Items.Select(h => MauAnh(h.TrangThaiDiemDanh)).ToArray(),
+        };
+        return await _module.InvokeAsync<string>("veAnh", data);
     }
 
     public async ValueTask DisposeAsync()

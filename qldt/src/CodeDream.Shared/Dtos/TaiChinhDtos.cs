@@ -45,6 +45,9 @@ public class CongNo
     public double HocPhi { get; set; }
     public double DaThanhToan { get; set; }
     public double DaHoan { get; set; }
+
+    /// <summary>Tiền bảo lưu chuyển vào − chuyển ra của ghi danh (không phải tiền thu mới); 0 nếu không có.</summary>
+    public double DaChuyenBaoLuu { get; set; }
     public double ConNo { get; set; }
 }
 

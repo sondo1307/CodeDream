@@ -157,7 +157,7 @@
 
     private async Task Xoa(CoSo c)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa cơ sở \"{c.Ten}\"? Các lớp thuộc cơ sở này sẽ về trạng thái chưa gán cơ sở.")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Xóa cơ sở \"{c.Ten}\"? Các lớp thuộc cơ sở này sẽ về trạng thái chưa gán cơ sở.")) return;
         _loi = "";
         try
         {

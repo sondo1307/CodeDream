@@ -400,7 +400,7 @@
 
     private async Task XoaLoi(LoiGiamSatOutput x)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", "Xóa lỗi giám sát này?")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", "Xóa lỗi giám sát này?")) return;
         _loiGiamSat = "";
         try
         {

@@ -202,6 +202,145 @@ namespace CodeDream.Api.Data.Migrations
                     b.ToTable("bai_tap_danh_gia", (string)null);
                 });
 
+            modelBuilder.Entity("CodeDream.Shared.Models.BaoLuu", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<decimal>("DaDongRong")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("da_dong_rong");
+
+                    b.Property<DateTimeOffset?>("DaNhacHetHanLuc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("da_nhac_het_han_luc");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("GhiChu")
+                        .HasColumnType("text")
+                        .HasColumnName("ghi_chu");
+
+                    b.Property<Guid>("GhiDanhId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ghi_danh_id");
+
+                    b.Property<Guid?>("GhiDanhMoiId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ghi_danh_moi_id");
+
+                    b.Property<DateOnly>("HanBaoLuu")
+                        .HasColumnType("date")
+                        .HasColumnName("han_bao_luu");
+
+                    b.Property<decimal>("HocPhi")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("hoc_phi");
+
+                    b.Property<Guid>("HocVienId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("hoc_vien_id");
+
+                    b.Property<DateTimeOffset?>("KetThucLuc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ket_thuc_luc");
+
+                    b.Property<Guid>("LopHocId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lop_hoc_id");
+
+                    b.Property<Guid?>("LopMoiId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lop_moi_id");
+
+                    b.Property<string>("LyDo")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("ly_do");
+
+                    b.Property<DateOnly>("NgayBatDau")
+                        .HasColumnType("date")
+                        .HasColumnName("ngay_bat_dau");
+
+                    b.Property<Guid?>("NguoiTaoId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_tao_id");
+
+                    b.Property<Guid?>("NguoiXuLyId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_xu_ly_id");
+
+                    b.Property<int>("SoBuoiConLai")
+                        .HasColumnType("integer")
+                        .HasColumnName("so_buoi_con_lai");
+
+                    b.Property<int>("SoBuoiDaHoc")
+                        .HasColumnType("integer")
+                        .HasColumnName("so_buoi_da_hoc");
+
+                    b.Property<decimal>("SoTienBaoLuu")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("so_tien_bao_luu");
+
+                    b.Property<decimal>("SoTienGoiY")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("so_tien_goi_y");
+
+                    b.Property<int>("TongSoBuoi")
+                        .HasColumnType("integer")
+                        .HasColumnName("tong_so_buoi");
+
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("dang_bao_luu")
+                        .HasColumnName("trang_thai");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("idx_bao_luu_deleted_at");
+
+                    b.HasIndex("GhiDanhId")
+                        .HasDatabaseName("idx_bao_luu_ghi_danh_id");
+
+                    b.HasIndex("GhiDanhMoiId")
+                        .HasDatabaseName("idx_bao_luu_ghi_danh_moi_id");
+
+                    b.HasIndex("HocVienId")
+                        .HasDatabaseName("idx_bao_luu_hoc_vien_id");
+
+                    b.HasIndex("LopHocId")
+                        .HasDatabaseName("idx_bao_luu_lop_hoc_id");
+
+                    b.HasIndex("LopMoiId")
+                        .HasDatabaseName("idx_bao_luu_lop_moi_id");
+
+                    b.HasIndex("NguoiTaoId")
+                        .HasDatabaseName("idx_bao_luu_nguoi_tao_id");
+
+                    b.HasIndex("NguoiXuLyId")
+                        .HasDatabaseName("idx_bao_luu_nguoi_xu_ly_id");
+
+                    b.HasIndex("TrangThai", "HanBaoLuu")
+                        .HasDatabaseName("idx_bao_luu_trang_thai_han_bao_luu");
+
+                    b.ToTable("bao_luu", (string)null);
+                });
+
             modelBuilder.Entity("CodeDream.Shared.Models.BuoiHoc", b =>
                 {
                     b.Property<Guid>("Id")
@@ -412,6 +551,95 @@ namespace CodeDream.Api.Data.Migrations
                     b.ToTable("cau_hinh", (string)null);
                 });
 
+            modelBuilder.Entity("CodeDream.Shared.Models.ChamSocTaiTuc", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("GhiChu")
+                        .HasColumnType("text")
+                        .HasColumnName("ghi_chu");
+
+                    b.Property<Guid>("GhiDanhId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ghi_danh_id");
+
+                    b.Property<Guid?>("GhiDanhMoiId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ghi_danh_moi_id");
+
+                    b.Property<Guid>("HocVienId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("hoc_vien_id");
+
+                    b.Property<DateTimeOffset?>("LienHeLuc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("lien_he_luc");
+
+                    b.Property<Guid>("LopHocId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lop_hoc_id");
+
+                    b.Property<string>("LyDo")
+                        .HasColumnType("text")
+                        .HasColumnName("ly_do");
+
+                    b.Property<DateOnly?>("NgayHen")
+                        .HasColumnType("date")
+                        .HasColumnName("ngay_hen");
+
+                    b.Property<Guid?>("NguoiCapNhatId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_cap_nhat_id");
+
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("chua_lien_he")
+                        .HasColumnName("trang_thai");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("idx_cham_soc_tai_tuc_deleted_at");
+
+                    b.HasIndex("GhiDanhId")
+                        .IsUnique()
+                        .HasDatabaseName("idx_cham_soc_tai_tuc_ghi_danh_id");
+
+                    b.HasIndex("GhiDanhMoiId")
+                        .HasDatabaseName("idx_cham_soc_tai_tuc_ghi_danh_moi_id");
+
+                    b.HasIndex("HocVienId")
+                        .HasDatabaseName("idx_cham_soc_tai_tuc_hoc_vien_id");
+
+                    b.HasIndex("LopHocId")
+                        .HasDatabaseName("idx_cham_soc_tai_tuc_lop_hoc_id");
+
+                    b.HasIndex("NguoiCapNhatId")
+                        .HasDatabaseName("idx_cham_soc_tai_tuc_nguoi_cap_nhat_id");
+
+                    b.HasIndex("TrangThai")
+                        .HasDatabaseName("idx_cham_soc_tai_tuc_trang_thai");
+
+                    b.ToTable("cham_soc_tai_tuc", (string)null);
+                });
+
             modelBuilder.Entity("CodeDream.Shared.Models.CoSo", b =>
                 {
                     b.Property<Guid>("Id")
@@ -459,6 +687,54 @@ namespace CodeDream.Api.Data.Migrations
                         .HasFilter("deleted_at IS NULL");
 
                     b.ToTable("co_so", (string)null);
+                });
+
+            modelBuilder.Entity("CodeDream.Shared.Models.CotCongViec", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<bool>("LaCotXong")
+                        .HasColumnType("boolean")
+                        .HasColumnName("la_cot_xong");
+
+                    b.Property<string>("Mau")
+                        .HasMaxLength(7)
+                        .HasColumnType("character varying(7)")
+                        .HasColumnName("mau");
+
+                    b.Property<string>("Ten")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("ten");
+
+                    b.Property<int>("ThuTu")
+                        .HasColumnType("integer")
+                        .HasColumnName("thu_tu");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("idx_cot_cong_viec_deleted_at");
+
+                    b.HasIndex("ThuTu")
+                        .HasDatabaseName("idx_cot_cong_viec_thu_tu");
+
+                    b.ToTable("cot_cong_viec", (string)null);
                 });
 
             modelBuilder.Entity("CodeDream.Shared.Models.DanhGiaBuoi", b =>
@@ -728,6 +1004,129 @@ namespace CodeDream.Api.Data.Migrations
                     b.ToTable("don_bao_nghi", (string)null);
                 });
 
+            modelBuilder.Entity("CodeDream.Shared.Models.DonTu", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<DateOnly?>("DenNgay")
+                        .HasColumnType("date")
+                        .HasColumnName("den_ngay");
+
+                    b.Property<string>("GhiChu")
+                        .HasColumnType("text")
+                        .HasColumnName("ghi_chu");
+
+                    b.Property<string>("GhiChuDuyet")
+                        .HasColumnType("text")
+                        .HasColumnName("ghi_chu_duyet");
+
+                    b.Property<string>("Gio")
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)")
+                        .HasColumnName("gio");
+
+                    b.Property<string>("KieuGio")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("kieu_gio");
+
+                    b.Property<string>("Loai")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("loai");
+
+                    b.Property<string>("LoaiNghi")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("loai_nghi");
+
+                    b.Property<string>("LyDo")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("ly_do");
+
+                    b.Property<DateTimeOffset?>("NgayDuyet")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ngay_duyet");
+
+                    b.Property<Guid?>("NguoiBanGiaoId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_ban_giao_id");
+
+                    b.Property<Guid?>("NguoiDuyetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_duyet_id");
+
+                    b.Property<Guid>("NguoiTaoId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_tao_id");
+
+                    b.Property<string>("NuaNgay")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("nua_ngay");
+
+                    b.Property<decimal?>("SoTien")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("so_tien");
+
+                    b.Property<string>("Thang")
+                        .HasMaxLength(7)
+                        .HasColumnType("character varying(7)")
+                        .HasColumnName("thang");
+
+                    b.Property<string>("TieuDe")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("tieu_de");
+
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("cho_duyet")
+                        .HasColumnName("trang_thai");
+
+                    b.Property<DateOnly?>("TuNgay")
+                        .HasColumnType("date")
+                        .HasColumnName("tu_ngay");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("idx_don_tu_deleted_at");
+
+                    b.HasIndex("NguoiBanGiaoId")
+                        .HasDatabaseName("idx_don_tu_nguoi_ban_giao_id");
+
+                    b.HasIndex("NguoiDuyetId")
+                        .HasDatabaseName("idx_don_tu_nguoi_duyet_id");
+
+                    b.HasIndex("NguoiTaoId")
+                        .HasDatabaseName("idx_don_tu_nguoi_tao_id");
+
+                    b.HasIndex("TrangThai", "Loai")
+                        .HasDatabaseName("idx_don_tu_trang_thai_loai");
+
+                    b.ToTable("don_tu", (string)null);
+                });
+
             modelBuilder.Entity("CodeDream.Shared.Models.DonXinNghiGv", b =>
                 {
                     b.Property<Guid>("Id")
@@ -883,6 +1282,10 @@ namespace CodeDream.Api.Data.Migrations
                     b.Property<string>("GhiChu")
                         .HasColumnType("text")
                         .HasColumnName("ghi_chu");
+
+                    b.Property<decimal?>("HocPhiChot")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("hoc_phi_chot");
 
                     b.Property<Guid>("HocVienId")
                         .HasColumnType("uuid")
@@ -1087,6 +1490,104 @@ namespace CodeDream.Api.Data.Migrations
                         .HasFilter("deleted_at IS NULL");
 
                     b.ToTable("gv_vao_lop", (string)null);
+                });
+
+            modelBuilder.Entity("CodeDream.Shared.Models.HangDoiKhoNgoai", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("Kho")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("kho");
+
+                    b.Property<long>("KichThuoc")
+                        .HasColumnType("bigint")
+                        .HasColumnName("kich_thuoc");
+
+                    b.Property<DateTimeOffset>("LanThuTiep")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("lan_thu_tiep");
+
+                    b.Property<string>("Loai")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("loai");
+
+                    b.Property<string>("LoaiDanhGia")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("loai_danh_gia");
+
+                    b.Property<string>("LoiCuoi")
+                        .HasColumnType("text")
+                        .HasColumnName("loi_cuoi");
+
+                    b.Property<Guid>("LopHocId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lop_hoc_id");
+
+                    b.Property<Guid?>("NguonId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguon_id");
+
+                    b.Property<int>("SoLanThu")
+                        .HasColumnType("integer")
+                        .HasColumnName("so_lan_thu");
+
+                    b.Property<string>("TenFile")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("ten_file");
+
+                    b.Property<string>("TepTam")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("tep_tam");
+
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("cho")
+                        .HasColumnName("trang_thai");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("YeuCau")
+                        .HasColumnType("text")
+                        .HasColumnName("yeu_cau");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("idx_hang_doi_kho_ngoai_deleted_at");
+
+                    b.HasIndex("LopHocId")
+                        .HasDatabaseName("idx_hang_doi_kho_ngoai_lop_hoc_id");
+
+                    b.HasIndex("Kho", "LoaiDanhGia", "NguonId")
+                        .HasDatabaseName("idx_hang_doi_kho_ngoai_kho_loai_danh_gia_nguon_id");
+
+                    b.HasIndex("Kho", "TrangThai", "LanThuTiep")
+                        .HasDatabaseName("idx_hang_doi_kho_ngoai_kho_trang_thai_lan_thu_tiep");
+
+                    b.ToTable("hang_doi_kho_ngoai", (string)null);
                 });
 
             modelBuilder.Entity("CodeDream.Shared.Models.HocVien", b =>
@@ -1324,6 +1825,72 @@ namespace CodeDream.Api.Data.Migrations
                         .HasDatabaseName("idx_khoa_hoc_ten");
 
                     b.ToTable("khoa_hoc", (string)null);
+                });
+
+            modelBuilder.Entity("CodeDream.Shared.Models.KhoanCongLuong", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("Loai")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("thuong")
+                        .HasColumnName("loai");
+
+                    b.Property<string>("LyDo")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("ly_do");
+
+                    b.Property<Guid>("NguoiDungId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_dung_id");
+
+                    b.Property<Guid?>("NguoiTaoId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_tao_id");
+
+                    b.Property<decimal>("SoTien")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("so_tien");
+
+                    b.Property<string>("Thang")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .HasColumnType("character varying(7)")
+                        .HasColumnName("thang");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("idx_khoan_cong_luong_deleted_at");
+
+                    b.HasIndex("NguoiTaoId")
+                        .HasDatabaseName("idx_khoan_cong_luong_nguoi_tao_id");
+
+                    b.HasIndex("Thang")
+                        .HasDatabaseName("idx_khoan_cong_luong_thang");
+
+                    b.HasIndex("NguoiDungId", "Thang")
+                        .HasDatabaseName("idx_khoan_cong_luong_nguoi_dung_id_thang");
+
+                    b.ToTable("khoan_cong_luong", (string)null);
                 });
 
             modelBuilder.Entity("CodeDream.Shared.Models.KhoanTruLuong", b =>
@@ -2483,6 +3050,66 @@ namespace CodeDream.Api.Data.Migrations
                     b.ToTable("phu_huynh", (string)null);
                 });
 
+            modelBuilder.Entity("CodeDream.Shared.Models.TepDanhGiaKho", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("Kho")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("kho");
+
+                    b.Property<string>("LoaiDanhGia")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("loai_danh_gia");
+
+                    b.Property<Guid>("LopHocId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lop_hoc_id");
+
+                    b.Property<string>("MaTep")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("ma_tep");
+
+                    b.Property<Guid>("NguonId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguon_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("idx_tep_danh_gia_kho_deleted_at");
+
+                    b.HasIndex("LopHocId")
+                        .HasDatabaseName("idx_tep_danh_gia_kho_lop_hoc_id");
+
+                    b.HasIndex("Kho", "LoaiDanhGia", "NguonId")
+                        .IsUnique()
+                        .HasDatabaseName("idx_tep_danh_gia_kho_kho_loai_danh_gia_nguon_id")
+                        .HasFilter("deleted_at IS NULL");
+
+                    b.ToTable("tep_danh_gia_kho", (string)null);
+                });
+
             modelBuilder.Entity("CodeDream.Shared.Models.TepLuuTru", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2638,6 +3265,89 @@ namespace CodeDream.Api.Data.Migrations
                     b.ToTable("thanh_toan", (string)null);
                 });
 
+            modelBuilder.Entity("CodeDream.Shared.Models.TheCongViec", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("CotId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cot_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<DateOnly?>("HanChot")
+                        .HasColumnType("date")
+                        .HasColumnName("han_chot");
+
+                    b.Property<string>("MauNhan")
+                        .HasMaxLength(7)
+                        .HasColumnType("character varying(7)")
+                        .HasColumnName("mau_nhan");
+
+                    b.Property<string>("MoTa")
+                        .HasColumnType("text")
+                        .HasColumnName("mo_ta");
+
+                    b.Property<Guid?>("NguoiDuocGiaoId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_duoc_giao_id");
+
+                    b.Property<Guid>("NguoiTaoId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_tao_id");
+
+                    b.Property<string>("Nhan")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("nhan");
+
+                    b.Property<int>("ThuTu")
+                        .HasColumnType("integer")
+                        .HasColumnName("thu_tu");
+
+                    b.Property<string>("TieuDe")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("tieu_de");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("UuTien")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("trung_binh")
+                        .HasColumnName("uu_tien");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("idx_the_cong_viec_deleted_at");
+
+                    b.HasIndex("NguoiDuocGiaoId")
+                        .HasDatabaseName("idx_the_cong_viec_nguoi_duoc_giao_id");
+
+                    b.HasIndex("NguoiTaoId")
+                        .HasDatabaseName("idx_the_cong_viec_nguoi_tao_id");
+
+                    b.HasIndex("CotId", "ThuTu")
+                        .HasDatabaseName("idx_the_cong_viec_cot_id_thu_tu");
+
+                    b.ToTable("the_cong_viec", (string)null);
+                });
+
             modelBuilder.Entity("CodeDream.Shared.Models.ThietBi", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2755,6 +3465,153 @@ namespace CodeDream.Api.Data.Migrations
                         .HasDatabaseName("idx_thong_bao_trang_thai");
 
                     b.ToTable("thong_bao", (string)null);
+                });
+
+            modelBuilder.Entity("CodeDream.Shared.Models.ThuMucLopKho", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("Kho")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("kho");
+
+                    b.Property<string>("Loai")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("loai");
+
+                    b.Property<Guid>("LopHocId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lop_hoc_id");
+
+                    b.Property<string>("MaThuMuc")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("ma_thu_muc");
+
+                    b.Property<string>("TenNguon")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("ten_nguon");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("idx_thu_muc_lop_kho_deleted_at");
+
+                    b.HasIndex("Kho", "MaThuMuc")
+                        .HasDatabaseName("idx_thu_muc_lop_kho_kho_ma_thu_muc");
+
+                    b.HasIndex("Kho", "LopHocId", "Loai")
+                        .IsUnique()
+                        .HasDatabaseName("idx_thu_muc_lop_kho_kho_lop_hoc_id_loai")
+                        .HasFilter("deleted_at IS NULL");
+
+                    b.ToTable("thu_muc_lop_kho", (string)null);
+                });
+
+            modelBuilder.Entity("CodeDream.Shared.Models.TraLuong", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ChuTaiKhoan")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("chu_tai_khoan");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("NganHang")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("ngan_hang");
+
+                    b.Property<DateTimeOffset>("NgayTra")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ngay_tra");
+
+                    b.Property<Guid>("NguoiDungId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_dung_id");
+
+                    b.Property<Guid?>("NguoiTraId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("nguoi_tra_id");
+
+                    b.Property<string>("NoiDung")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("noi_dung");
+
+                    b.Property<string>("SoTaiKhoan")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("so_tai_khoan");
+
+                    b.Property<decimal>("SoTien")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("so_tien");
+
+                    b.Property<string>("TenNguoiTra")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("ten_nguoi_tra");
+
+                    b.Property<string>("Thang")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .HasColumnType("character varying(7)")
+                        .HasColumnName("thang");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("idx_tra_luong_deleted_at");
+
+                    b.HasIndex("NguoiTraId")
+                        .HasDatabaseName("idx_tra_luong_nguoi_tra_id");
+
+                    b.HasIndex("Thang")
+                        .HasDatabaseName("idx_tra_luong_thang");
+
+                    b.HasIndex("NguoiDungId", "Thang")
+                        .IsUnique()
+                        .HasDatabaseName("idx_traluong_nd_thang")
+                        .HasFilter("deleted_at IS NULL");
+
+                    b.ToTable("tra_luong", (string)null);
                 });
 
             modelBuilder.Entity("CodeDream.Shared.Models.VaiTro", b =>
@@ -3025,6 +3882,43 @@ namespace CodeDream.Api.Data.Migrations
                     b.Navigation("LopHoc");
                 });
 
+            modelBuilder.Entity("CodeDream.Shared.Models.BaoLuu", b =>
+                {
+                    b.HasOne("CodeDream.Shared.Models.GhiDanh", null)
+                        .WithMany()
+                        .HasForeignKey("GhiDanhId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeDream.Shared.Models.GhiDanh", null)
+                        .WithMany()
+                        .HasForeignKey("GhiDanhMoiId");
+
+                    b.HasOne("CodeDream.Shared.Models.HocVien", null)
+                        .WithMany()
+                        .HasForeignKey("HocVienId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeDream.Shared.Models.LopHoc", null)
+                        .WithMany()
+                        .HasForeignKey("LopHocId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeDream.Shared.Models.LopHoc", null)
+                        .WithMany()
+                        .HasForeignKey("LopMoiId");
+
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", null)
+                        .WithMany()
+                        .HasForeignKey("NguoiTaoId");
+
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", null)
+                        .WithMany()
+                        .HasForeignKey("NguoiXuLyId");
+                });
+
             modelBuilder.Entity("CodeDream.Shared.Models.BuoiHoc", b =>
                 {
                     b.HasOne("CodeDream.Shared.Models.NguoiDung", "GiaoVienThay")
@@ -3065,6 +3959,35 @@ namespace CodeDream.Api.Data.Migrations
                     b.Navigation("BuoiHoc");
 
                     b.Navigation("NguoiDung");
+                });
+
+            modelBuilder.Entity("CodeDream.Shared.Models.ChamSocTaiTuc", b =>
+                {
+                    b.HasOne("CodeDream.Shared.Models.GhiDanh", null)
+                        .WithMany()
+                        .HasForeignKey("GhiDanhId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeDream.Shared.Models.GhiDanh", null)
+                        .WithMany()
+                        .HasForeignKey("GhiDanhMoiId");
+
+                    b.HasOne("CodeDream.Shared.Models.HocVien", null)
+                        .WithMany()
+                        .HasForeignKey("HocVienId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeDream.Shared.Models.LopHoc", null)
+                        .WithMany()
+                        .HasForeignKey("LopHocId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", null)
+                        .WithMany()
+                        .HasForeignKey("NguoiCapNhatId");
                 });
 
             modelBuilder.Entity("CodeDream.Shared.Models.DanhGiaBuoi", b =>
@@ -3141,6 +4064,25 @@ namespace CodeDream.Api.Data.Migrations
                     b.Navigation("BuoiHoc");
 
                     b.Navigation("HocVien");
+                });
+
+            modelBuilder.Entity("CodeDream.Shared.Models.DonTu", b =>
+                {
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", null)
+                        .WithMany()
+                        .HasForeignKey("NguoiBanGiaoId");
+
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", null)
+                        .WithMany()
+                        .HasForeignKey("NguoiDuyetId");
+
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", "NguoiTao")
+                        .WithMany()
+                        .HasForeignKey("NguoiTaoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("NguoiTao");
                 });
 
             modelBuilder.Entity("CodeDream.Shared.Models.DonXinNghiGv", b =>
@@ -3248,6 +4190,19 @@ namespace CodeDream.Api.Data.Migrations
                         .WithMany()
                         .HasForeignKey("KhoaTienQuyetId")
                         .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("CodeDream.Shared.Models.KhoanCongLuong", b =>
+                {
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", null)
+                        .WithMany()
+                        .HasForeignKey("NguoiDungId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", null)
+                        .WithMany()
+                        .HasForeignKey("NguoiTaoId");
                 });
 
             modelBuilder.Entity("CodeDream.Shared.Models.KhoanTruLuong", b =>
@@ -3463,6 +4418,25 @@ namespace CodeDream.Api.Data.Migrations
                     b.Navigation("GhiDanh");
                 });
 
+            modelBuilder.Entity("CodeDream.Shared.Models.TheCongViec", b =>
+                {
+                    b.HasOne("CodeDream.Shared.Models.CotCongViec", null)
+                        .WithMany()
+                        .HasForeignKey("CotId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", null)
+                        .WithMany()
+                        .HasForeignKey("NguoiDuocGiaoId");
+
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", null)
+                        .WithMany()
+                        .HasForeignKey("NguoiTaoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("CodeDream.Shared.Models.ThongBao", b =>
                 {
                     b.HasOne("CodeDream.Shared.Models.NguoiDung", "NguoiNhan")
@@ -3472,6 +4446,19 @@ namespace CodeDream.Api.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("NguoiNhan");
+                });
+
+            modelBuilder.Entity("CodeDream.Shared.Models.TraLuong", b =>
+                {
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", null)
+                        .WithMany()
+                        .HasForeignKey("NguoiDungId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodeDream.Shared.Models.NguoiDung", null)
+                        .WithMany()
+                        .HasForeignKey("NguoiTraId");
                 });
 
             modelBuilder.Entity("CodeDream.Shared.Models.XacNhanLuong", b =>

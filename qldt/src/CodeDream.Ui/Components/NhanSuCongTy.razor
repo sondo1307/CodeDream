@@ -90,7 +90,7 @@ else
 
     private async Task Xoa(NguoiDung u)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa nhân sự \"{u.HoTen}\"? Tài khoản này sẽ không đăng nhập được nữa.")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Xóa nhân sự \"{u.HoTen}\"? Tài khoản này sẽ không đăng nhập được nữa.")) return;
         _loi = "";
         try
         {

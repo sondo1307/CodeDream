@@ -179,7 +179,7 @@
 
     private async Task HuyLienKet(ZaloGiaoVien g)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Hủy liên kết Zalo của {g.HoTen}?")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Hủy liên kết Zalo của {g.HoTen}?")) return;
         try
         {
             await Api.Del($"/zalo/giao-vien/{g.Id}/lien-ket");

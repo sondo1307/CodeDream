@@ -268,7 +268,7 @@
     /// <summary>Admin: thay link học của mọi lớp online bằng link lớp trên web học online (API sao lưu link cũ trước).</summary>
     private async Task GanLinkHocOnline()
     {
-        if (!await JS.InvokeAsync<bool>("confirm",
+        if (!await JS.InvokeAsync<bool>("cdXacNhan",
                 "Gán link học online cho tất cả lớp online?\n\nLink học hiện tại của các lớp online (và của các buổi chưa dạy đang dùng đúng link đó) " +
                 "sẽ được THAY bằng link lớp trên web học online của trung tâm. Link cũ được sao lưu ra file trên máy chủ để khôi phục khi cần. " +
                 "Lớp offline không bị đổi."))

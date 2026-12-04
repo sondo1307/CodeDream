@@ -151,7 +151,7 @@
 
     private async Task Chot(Guid id)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", "Chốt lead này thành học viên?")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", "Chốt lead này thành học viên?")) return;
         _loi = "";
         try
         {

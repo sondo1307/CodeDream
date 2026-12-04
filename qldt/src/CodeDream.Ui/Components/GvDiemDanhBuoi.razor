@@ -173,7 +173,7 @@
 
     private async Task Xoa(GvVaoLopBuoiItem g)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Xoá giờ vào lớp của {g.HoTen} ở buổi này? Khoản trừ vào lớp muộn đang áp dụng (nếu có) cũng bị xoá.")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Xoá giờ vào lớp của {g.HoTen} ở buổi này? Khoản trừ vào lớp muộn đang áp dụng (nếu có) cũng bị xoá.")) return;
         await Goi(() => Api.Del($"/buoi-hoc/{Buoi.Id}/gv-vao-lop/{g.NguoiDungId}"));
     }
 

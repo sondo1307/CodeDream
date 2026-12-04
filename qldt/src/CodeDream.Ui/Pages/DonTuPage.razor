@@ -1,0 +1,330 @@
+@page "/don-tu"
+@inject IJSRuntime JS
+
+<div>
+    <PageHeader Title="Đơn từ" Subtitle="Gửi đơn xin nghỉ, đi muộn/về sớm, tạm ứng lương, đề xuất mua sắm… và theo dõi kết quả duyệt." />
+
+    @* Nút to theo loại đơn: bấm là mở popup của đơn đó. *@
+    <div class="dt-nut-luoi">
+        @foreach (var n in NutHien)
+        {
+            <button type="button" class="dt-nut" @key="n.Loai" @onclick="() => MoTao(n.Loai)">
+                <span class="dt-nut-icon" style="background:@(n.Mau)1f;color:@n.Mau"><Icon Name="@n.Icon" /></span>
+                <span class="dt-nut-ten">@LoaiDonTu.Ten(n.Loai)</span>
+                <span class="dt-nut-mo-ta">@n.MoTa</span>
+            </button>
+        }
+    </div>
+
+    @if (CoTabNghiGv)
+    {
+        <ul class="nav nav-bordered flex-nowrap overflow-auto text-nowrap mb-3">
+            <li class="nav-item">
+                <button type="button" class="nav-link @(_tab == TabChung ? "active" : "")" @onclick="() => DoiTab(TabChung)">Đơn từ</button>
+            </li>
+            <li class="nav-item">
+                <button type="button" class="nav-link @(_tab == TabNghiGv ? "active" : "")" @onclick="() => DoiTab(TabNghiGv)">Xin nghỉ giáo viên</button>
+            </li>
+        </ul>
+    }
+
+    <div class="cv-loc">
+        @if (_tab == TabChung)
+        {
+            <select class="form-select" value="@_loai" aria-label="Lọc loại đơn" @onchange="e => DoiLoc(() => _loai = e.Value?.ToString() ?? string.Empty)">
+                <option value="">Tất cả loại đơn</option>
+                @foreach (var l in LoaiChung)
+                {
+                    <option @key="l" value="@l">@LoaiDonTu.Ten(l)</option>
+                }
+            </select>
+        }
+        <select class="form-select" value="@_trangThai" aria-label="Lọc trạng thái" @onchange="e => DoiLoc(() => _trangThai = e.Value?.ToString() ?? string.Empty)">
+            <option value="">Mọi trạng thái</option>
+            <option value="@DonNghiGvStatus.ChoDuyet">Chờ duyệt</option>
+            <option value="@DonNghiGvStatus.DaDuyet">Đã duyệt</option>
+            <option value="@DonNghiGvStatus.TuChoi">Từ chối</option>
+            <option value="@DonNghiGvStatus.DaHuy">Đã hủy</option>
+        </select>
+        @if (_tab == TabChung && LaNguoiDuyet)
+        {
+            <label class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" checked="@_cuaToi" @onchange="e => DoiLoc(() => _cuaToi = e.Value is true)" />
+                <span class="form-check-label">Chỉ đơn của tôi</span>
+            </label>
+        }
+    </div>
+
+    @if (_tb != "")
+    {
+        <div class="alert alert-success mb-3" role="alert">@_tb</div>
+    }
+
+    @if (_tab == TabNghiGv)
+    {
+        if (LaNguoiDay)
+        {
+            @if (LaNguoiDuyet)
+            {
+                <h3 class="mb-2">Đơn của tôi</h3>
+            }
+            @* Người duyệt: bộ lọc (mặc định chờ duyệt) dành cho danh sách cần duyệt; đơn của chính mình luôn hiện đủ *@
+            <div class="mb-4"><DonNghiGvDs CuaToi="true" TrangThai="@(LaNguoiDuyet ? "" : _trangThai)" LanTai="_lanTaiGv" /></div>
+        }
+        if (LaNguoiDuyet)
+        {
+            @if (LaNguoiDay)
+            {
+                <h3 class="mb-2">Đơn cần duyệt</h3>
+            }
+            <DonNghiGvDs CuaToi="false" TrangThai="@_trangThai" LanTai="_lanTaiGv" />
+        }
+    }
+    else
+    {
+        @if (_loi != "")
+        {
+            <div class="mb-3"><ErrorText Text="@_loi" /></div>
+        }
+        @if (_dangTai)
+        {
+            <Spinner />
+        }
+        else if (_ds.Count == 0)
+        {
+            <EmptyState>Không có đơn nào.</EmptyState>
+        }
+        else
+        {
+            <Table>
+                <Head>
+                    <tr>
+                        @if (HienNguoiGui)
+                        {
+                            <th>Người gửi</th>
+                        }
+                        <th>Loại đơn</th>
+                        <th>Nội dung</th>
+                        <th>Lý do</th>
+                        <th>Trạng thái</th>
+                        <th>Kết quả</th>
+                        <th>Gửi lúc</th>
+                        <th></th>
+                    </tr>
+                </Head>
+                <ChildContent>
+                    @foreach (var d in _ds)
+                    {
+                        <tr @key="d.Id">
+                            @if (HienNguoiGui)
+                            {
+                                <td class="fw-medium text-nowrap">@d.TenNguoiTao</td>
+                            }
+                            <td class="text-nowrap">@d.TenLoai</td>
+                            <td style="min-width:14rem">
+                                <div>@d.MoTa</div>
+                                @if (d.TenNguoiBanGiao is { } bg)
+                                {
+                                    <div class="small text-secondary">Bàn giao: @bg</div>
+                                }
+                                @if (!string.IsNullOrEmpty(d.GhiChu))
+                                {
+                                    <div class="small text-secondary text-break" style="white-space:pre-line">@d.GhiChu</div>
+                                }
+                            </td>
+                            <td class="text-break" style="min-width:12rem;white-space:pre-line">@d.LyDo</td>
+                            <td><Badge Tt="@d.TrangThai" /></td>
+                            <td class="small" style="min-width:10rem">
+                                @if (d.Loai == LoaiDonTu.TamUng && d.TrangThai == DonNghiGvStatus.DaDuyet)
+                                {
+                                    <div class="text-secondary">Chỉ ghi nhận, lương không tự thay đổi</div>
+                                }
+                                @if (!string.IsNullOrEmpty(d.GhiChuDuyet))
+                                {
+                                    <div class="text-break">@d.GhiChuDuyet</div>
+                                }
+                                @if (d.TenNguoiDuyet is not null)
+                                {
+                                    <div class="text-secondary">@d.TenNguoiDuyet · @Format.NgayGio(d.NgayDuyet)</div>
+                                }
+                            </td>
+                            <td class="text-nowrap text-secondary">@Format.NgayGio(d.CreatedAt)</td>
+                            <td class="text-end text-nowrap">
+                                @if (d.TrangThai == DonNghiGvStatus.ChoDuyet)
+                                {
+                                    @if (DuocDuyet(d))
+                                    {
+                                        <Button Class="btn-sm" OnClick="() => MoDuyet(d, true)">Duyệt</Button>
+                                        <Button Variant="secondary" Class="btn-sm ms-1" OnClick="() => MoDuyet(d, false)">Từ chối</Button>
+                                    }
+                                    @if (d.NguoiTaoId == Auth.User?.Id)
+                                    {
+                                        <Button Variant="secondary" Class="btn-sm ms-1" Disabled="_dangHuy" OnClick="() => Huy(d)">Hủy đơn</Button>
+                                    }
+                                }
+                            </td>
+                        </tr>
+                    }
+                </ChildContent>
+            </Table>
+        }
+    }
+
+    @if (_taoLoai == LoaiDonTu.NghiGv)
+    {
+        <TaoDonNghiModal OnClose="() => _taoLoai = null" OnDone="SauKhiTaoNghiGv" />
+    }
+    else if (_taoLoai is { } loai)
+    {
+        <TaoDonTuModal @key="loai" Loai="@loai" OnClose="() => _taoLoai = null" OnDone="SauKhiTao" />
+    }
+
+    @if (_dangDuyet is { } don)
+    {
+        <DuyetDonTuModal @key="don.Id" Don="don" DongY="_dongY" OnClose="() => _dangDuyet = null" OnDone="SauKhiDuyet" />
+    }
+</div>
+
+@code {
+    private sealed record NutDon(string Loai, string Icon, string Mau, string MoTa);
+
+    private const string TabChung = "chung";
+    private const string TabNghiGv = "nghi-gv";
+
+    private static readonly string[] LoaiChung = [LoaiDonTu.NghiNhanSu, LoaiDonTu.MuonSom, LoaiDonTu.TamUng, LoaiDonTu.MuaSam, LoaiDonTu.Khac];
+
+    [SupplyParameterFromQuery(Name = "tab")] public string? TabQ { get; set; }
+
+    private bool LaNguoiDay => Auth.CoVaiTro(Roles.GiaoVien) || Auth.CoVaiTro(Roles.TroGiang);
+    private bool LaNguoiDuyet => Auth.CoVaiTro(Roles.Admin) || Auth.CoVaiTro(Roles.QuanLy);
+    private bool CoTabNghiGv => LaNguoiDay || LaNguoiDuyet;
+    private bool HienNguoiGui => LaNguoiDuyet && !_cuaToi;
+
+    private IEnumerable<NutDon> NutHien =>
+        new[]
+        {
+            new NutDon(LoaiDonTu.NghiGv, "baonghi", "#7c3aed", "Nghỉ buổi dạy hoặc nghỉ hẳn lớp, quản lý xếp người dạy thay"),
+            new NutDon(LoaiDonTu.NghiNhanSu, "lich", "#2563eb", "Nghỉ phép, nghỉ không lương, nghỉ ốm"),
+            new NutDon(LoaiDonTu.MuonSom, "dong_ho", "#d97706", "Xin đến muộn hoặc về sớm trong ngày"),
+            new NutDon(LoaiDonTu.TamUng, "luong", "#059669", "Ứng trước một phần lương tháng"),
+            new NutDon(LoaiDonTu.MuaSam, "hocphi", "#db2777", "Đề xuất mua đồ dùng, thanh toán chi phí"),
+            new NutDon(LoaiDonTu.Khac, "noiquy", "#64748b", "Các đề nghị khác gửi quản lý"),
+        }.Where(n => n.Loai != LoaiDonTu.NghiGv || LaNguoiDay);
+
+    private string _tab = TabChung;
+    private string _loai = "";
+    private string _trangThai = "";
+    private bool _cuaToi;
+    private List<DonTuItem> _ds = [];
+    private bool _dangTai = true;
+    private bool _dangHuy;
+    private string _loi = "";
+    private string _tb = "";
+    private int _lanGoi;
+    private int _lanTaiGv;
+    private string? _taoLoai;
+    private DonTuItem? _dangDuyet;
+    private bool _dongY;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Auth.EnsureLoaded();
+        // Người duyệt mở trang thường để xử lý đơn chờ.
+        if (LaNguoiDuyet) _trangThai = DonNghiGvStatus.ChoDuyet;
+        if (TabQ == TabNghiGv && CoTabNghiGv) _tab = TabNghiGv;
+        await Tai();
+    }
+
+    private bool DuocDuyet(DonTuItem d) =>
+        LoaiDonTu.DuocDuyet(Auth.CoVaiTro(Roles.Admin), Auth.CoVaiTro(Roles.QuanLy), d.NguoiTaoId == Auth.User?.Id, d.Loai);
+
+    private Task DoiTab(string tab)
+    {
+        _tab = tab;
+        _tb = "";
+        return tab == TabChung ? Tai() : Task.CompletedTask;
+    }
+
+    private Task DoiLoc(Action dat)
+    {
+        dat();
+        _tb = "";
+        return _tab == TabChung ? Tai() : Task.CompletedTask;
+    }
+
+    private async Task Tai()
+    {
+        var lan = ++_lanGoi;
+        _dangTai = true;
+        _loi = "";
+        try
+        {
+            var ds = (await Api.Get<List<DonTuItem>>("/don-tu" + ApiClient.Qs(("loai", _loai), ("trang_thai", _trangThai), ("cua_toi", _cuaToi ? "1" : "")))).Data ?? [];
+            if (lan == _lanGoi) _ds = ds;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            if (lan == _lanGoi) _loi = e is ApiError ? e.Message : "Không tải được danh sách đơn";
+        }
+        finally
+        {
+            if (lan == _lanGoi) _dangTai = false;
+        }
+    }
+
+    private void MoTao(string loai)
+    {
+        _tb = "";
+        _taoLoai = loai;
+    }
+
+    private async Task SauKhiTao()
+    {
+        _tb = "Đã gửi đơn. Bạn sẽ nhận thông báo khi đơn được xử lý.";
+        _tab = TabChung;
+        await Tai();
+    }
+
+    private Task SauKhiTaoNghiGv()
+    {
+        _tb = "Đã gửi đơn xin nghỉ. Bạn sẽ nhận thông báo khi đơn được xử lý.";
+        _tab = TabNghiGv;
+        _lanTaiGv++;
+        return Task.CompletedTask;
+    }
+
+    private void MoDuyet(DonTuItem d, bool dongY)
+    {
+        _tb = "";
+        _dongY = dongY;
+        _dangDuyet = d;
+    }
+
+    private async Task SauKhiDuyet()
+    {
+        _tb = _dongY ? "Đã duyệt đơn." : "Đã từ chối đơn.";
+        await Tai();
+    }
+
+    private async Task Huy(DonTuItem d)
+    {
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Hủy {d.TenLoai.ToLowerInvariant()} này?")) return;
+        _loi = "";
+        _tb = "";
+        _dangHuy = true;
+        try
+        {
+            await Api.Put($"/don-tu/{d.Id}/huy");
+            _tb = "Đã hủy đơn.";
+            await Tai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dangHuy = false;
+        }
+    }
+}

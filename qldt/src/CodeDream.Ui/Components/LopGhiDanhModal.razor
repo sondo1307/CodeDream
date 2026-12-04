@@ -1,47 +1,83 @@
 @using System.Globalization
 @using System.Text
+@implements IDisposable
 
-<Modal OnClose="OnClose" Title="Ghi danh học viên" Size="lg">
+<Modal OnClose="Dong" Title="Ghi danh học viên" Size="lg">
     <Footer>
-        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
-        <Button OnClick="Submit" Disabled="@(_chon is null)">Ghi danh@(_chon is null ? "" : $": {_chon.HoTen}")</Button>
+        <Button Variant="secondary" OnClick="Dong">@(_ketQua is null ? "Hủy" : "Đóng")</Button>
+        <Button OnClick="Submit" Disabled="@(_chon.Count == 0 || _dangGhi)">
+            @(_dangGhi ? "Đang ghi danh…" : _chon.Count == 0 ? "Ghi danh" : _chon.Count == 1 ? $"Ghi danh: {TenMotEm}" : $"Ghi danh {_chon.Count} học viên")
+        </Button>
     </Footer>
     <ChildContent>
-        <Input Placeholder="Tìm theo tên (không cần gõ dấu), SĐT, email..." Value="@_tuKhoa" ValueChanged="v => _tuKhoa = v" />
-        <div class="small text-secondary mt-2 mb-2">
-            @(_dangTai ? "Đang tải…" : $"{Loc.Count} / {_hvs.Count} học viên chưa ở trong lớp")
+        @if (_ketQua is not null)
+        {
+            @if (_ketQua.SoThanhCong > 0)
+            {
+                <div class="alert alert-success mb-2" role="alert">Đã ghi danh @_ketQua.SoThanhCong học viên vào lớp.</div>
+            }
+            @if (_ketQua.SoLoi > 0)
+            {
+                <div class="alert alert-danger mb-3" role="alert">
+                    <div class="fw-medium mb-1">@_ketQua.SoLoi học viên chưa ghi danh được:</div>
+                    <ul class="mb-0 ps-3">
+                        @foreach (var x in _ketQua.KetQua.Where(x => !x.ThanhCong))
+                        {
+                            <li>@(x.HoTen != "" ? x.HoTen : x.HocVienId): @x.LyDo</li>
+                        }
+                    </ul>
+                </div>
+            }
+        }
+        <Input Placeholder="Tìm theo tên (không cần gõ dấu), SĐT, email..." Value="@_tuKhoa" ValueChanged="DoiTuKhoa" />
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-2 mb-2">
+            <div class="small text-secondary">
+                @(_dangTai ? "Đang tải…" : $"{Loc.Count} / {_hvs.Count} học viên chưa ở trong lớp · đã chọn {_chon.Count}")@(_dangTim ? " · đang tìm thêm…" : "")
+            </div>
+            @if (!_dangTai && Loc.Count > 0)
+            {
+                <div class="btn-list">
+                    <Button Variant="secondary" Class="btn-sm" OnClick="ChonHetDangLoc">Chọn tất cả@(_tuKhoa.Trim() == "" ? "" : " đang lọc")</Button>
+                    @if (_chon.Count > 0)
+                    {
+                        <Button Variant="secondary" Class="btn-sm" OnClick="() => _chon.Clear()">Bỏ chọn</Button>
+                    }
+                </div>
+            }
         </div>
         <div class="list-group ghi-danh-ds">
             @foreach (var h in Loc)
             {
                 var bo = Format.LayBo(h);
                 var me = Format.LayMe(h);
-                var chon = _chon?.Id == h.Id;
-                <button type="button" @key="h.Id"
-                        class="list-group-item list-group-item-action @(chon ? "active" : "")"
-                        @onclick="() => _chon = h">
+                var chon = _chon.Contains(h.Id);
+                <label @key="h.Id" class="list-group-item list-group-item-action @(chon ? "active" : "")" style="cursor: pointer">
                     <div class="d-flex justify-content-between align-items-start gap-2">
-                        <div>
-                            <div class="fw-medium">@h.HoTen</div>
-                            <div class="small @(chon ? "" : "text-secondary")">
-                                Ngày sinh: @Format.Ngay(h.NgaySinh)@(Format.NhanTuoi(h.NgaySinh) is { Length: > 0 } t ? $" ({t})" : "") · Ngày vào: @Format.Ngay(h.NgayVao)
-                                @if (!string.IsNullOrEmpty(h.Truong)) { <span> · Trường: @h.Truong</span> }
-                            </div>
-                            <div class="small @(chon ? "" : "text-secondary")">
-                                SĐT: @Format.Gach(h.SoDienThoai) · Email: @Format.Gach(h.Email) · TK học code: @Format.Gach(h.TaiKhoanHocCode)
-                            </div>
-                            @if (bo is not null || me is not null)
-                            {
+                        <div class="d-flex align-items-start gap-2">
+                            <input type="checkbox" class="form-check-input mt-1 flex-shrink-0" checked="@chon" @onchange="() => DaoChon(h)"
+                                   aria-label="@($"Chọn {h.HoTen}")" />
+                            <div>
+                                <div class="fw-medium">@h.HoTen</div>
                                 <div class="small @(chon ? "" : "text-secondary")">
-                                    @if (bo is not null) { <span>Bố: @bo.HoTen (@Format.Gach(bo.SoDienThoai))</span> }
-                                    @if (bo is not null && me is not null) { <span> · </span> }
-                                    @if (me is not null) { <span>Mẹ: @me.HoTen (@Format.Gach(me.SoDienThoai))</span> }
+                                    Ngày sinh: @Format.Ngay(h.NgaySinh)@(Format.NhanTuoi(h.NgaySinh) is { Length: > 0 } t ? $" ({t})" : "") · Ngày vào: @Format.Ngay(h.NgayVao)
+                                    @if (!string.IsNullOrEmpty(h.Truong)) { <span> · Trường: @h.Truong</span> }
                                 </div>
-                            }
+                                <div class="small @(chon ? "" : "text-secondary")">
+                                    SĐT: @Format.Gach(h.SoDienThoai) · Email: @Format.Gach(h.Email) · TK học code: @Format.Gach(h.TaiKhoanHocCode)
+                                </div>
+                                @if (bo is not null || me is not null)
+                                {
+                                    <div class="small @(chon ? "" : "text-secondary")">
+                                        @if (bo is not null) { <span>Bố: @bo.HoTen (@Format.Gach(bo.SoDienThoai))</span> }
+                                        @if (bo is not null && me is not null) { <span> · </span> }
+                                        @if (me is not null) { <span>Mẹ: @me.HoTen (@Format.Gach(me.SoDienThoai))</span> }
+                                    </div>
+                                }
+                            </div>
                         </div>
                         <Badge Tt="@h.TrangThai" />
                     </div>
-                </button>
+                </label>
             }
             @if (!_dangTai && Loc.Count == 0)
             {
@@ -66,10 +102,23 @@
     [Parameter] public EventCallback OnDone { get; set; }
 
     private List<HocVien> _hvs = [];
-    private HocVien? _chon;
+    /// <summary>Id học viên đang tick, giữ nguyên khi đổi từ khoá tìm kiếm.</summary>
+    private readonly HashSet<Guid> _chon = [];
+    private KetQuaGhiDanhNhieu? _ketQua;
     private string _tuKhoa = "";
     private string _loi = "";
     private bool _dangTai = true;
+    private bool _dangGhi;
+    private bool _dangTim;
+    /// <summary>Đã có em vào lớp trong lần mở này: báo trang cha tải lại lúc đóng hộp thoại
+    /// (tải lại ngay sẽ gỡ hộp thoại, mất báo cáo các em lỗi).</summary>
+    private bool _daCoEmVao;
+    private HashSet<Guid> _daCoIds = [];
+    /// <summary>Id các em máy chủ trả về cho từ khoá hiện tại (khớp cả tên/SĐT phụ huynh mà lọc tại chỗ không thấy).</summary>
+    private HashSet<Guid> _khopMayChu = [];
+    private CancellationTokenSource? _huyTim;
+
+    private string TenMotEm => _hvs.FirstOrDefault(h => _chon.Contains(h.Id))?.HoTen ?? "";
 
     private List<HocVien> Loc
     {
@@ -77,7 +126,8 @@
         {
             var k = BoDau(_tuKhoa.Trim());
             if (k == "") return _hvs;
-            return _hvs.Where(h => BoDau(h.HoTen).Contains(k)
+            return _hvs.Where(h => _khopMayChu.Contains(h.Id)
+                                   || BoDau(h.HoTen).Contains(k)
                                    || (h.SoDienThoai ?? "").Contains(k)
                                    || BoDau(h.Email ?? "").Contains(k)).ToList();
         }
@@ -97,23 +147,88 @@
         var ds = await Api.DsHoacNull<HocVien>("/hoc-vien" + ApiClient.Qs(("kich_thuoc", 200)));
         _dangTai = false;
         if (ds is null) return;
-        var daCoIds = DangCo.Select(g => g.HocVienId).ToHashSet();
-        _hvs = ds.Where(h => !daCoIds.Contains(h.Id)).OrderBy(h => BoDau(h.HoTen)).ToList();
+        _daCoIds = DangCo.Select(g => g.HocVienId).ToHashSet();
+        _hvs = ds.Where(h => !_daCoIds.Contains(h.Id)).OrderBy(h => BoDau(h.HoTen)).ToList();
+    }
+
+    /// <summary>Danh sách đầu chỉ có tối đa 200 em: gõ từ khoá thì hỏi thêm máy chủ (chờ 300ms sau phím cuối)
+    /// rồi gộp các em mới vào danh sách. Em đã tick vẫn giữ vì _hvs chỉ thêm, không bớt.</summary>
+    private async Task DoiTuKhoa(string v)
+    {
+        _tuKhoa = v;
+        _khopMayChu = [];
+        _huyTim?.Cancel();
+        var k = v.Trim();
+        if (k == "") { _dangTim = false; return; }
+        var huy = _huyTim = new CancellationTokenSource();
+        try { await Task.Delay(300, huy.Token); }
+        catch (TaskCanceledException) { return; }
+        _dangTim = true;
+        StateHasChanged();
+        var ds = await Api.DsHoacNull<HocVien>("/hoc-vien" + ApiClient.Qs(("tu_khoa", k), ("kich_thuoc", 200)));
+        if (huy.IsCancellationRequested) return;
+        _dangTim = false;
+        if (ds is null) return;
+        var moi = ds.Where(h => !_daCoIds.Contains(h.Id)).ToList();
+        _khopMayChu = moi.Select(h => h.Id).ToHashSet();
+        var daCo = _hvs.Select(h => h.Id).ToHashSet();
+        if (moi.Any(h => !daCo.Contains(h.Id)))
+            _hvs = _hvs.Concat(moi.Where(h => !daCo.Contains(h.Id))).OrderBy(h => BoDau(h.HoTen)).ToList();
+    }
+
+    private async Task Dong()
+    {
+        _huyTim?.Cancel();
+        await OnClose.InvokeAsync();
+        if (_daCoEmVao) await OnDone.InvokeAsync();
+    }
+
+    public void Dispose() => _huyTim?.Cancel();
+
+    private void DaoChon(HocVien h)
+    {
+        if (!_chon.Remove(h.Id)) _chon.Add(h.Id);
+    }
+
+    private void ChonHetDangLoc()
+    {
+        foreach (var h in Loc) _chon.Add(h.Id);
     }
 
     private async Task Submit()
     {
-        if (_chon is null) return;
+        if (_chon.Count == 0 || _dangGhi) return;
         _loi = "";
+        _dangGhi = true;
         try
         {
-            await Api.Post("/ghi-danh", new { hoc_vien_id = _chon.Id, lop_hoc_id = LopId });
-            await OnClose.InvokeAsync();
-            await OnDone.InvokeAsync();
+            // Gửi theo thứ tự đang hiển thị để khi lớp đầy, các em xếp trước được ưu tiên.
+            var ids = _hvs.Where(h => _chon.Contains(h.Id)).Select(h => h.Id.ToString()).ToList();
+            var r = await Api.Post<KetQuaGhiDanhNhieu>("/ghi-danh/nhieu",
+                new GhiDanhNhieuInput { LopHocId = LopId, HocVienIds = ids });
+            var kq = r.Data ?? new KetQuaGhiDanhNhieu();
+            if (kq.SoThanhCong > 0) _daCoEmVao = true;
+            if (kq.SoLoi == 0)
+            {
+                await Dong();
+                return;
+            }
+            // Có em lỗi: giữ hộp thoại để báo lý do; em đã vào lớp thì bỏ khỏi danh sách, em lỗi vẫn tick để sửa/ghi lại.
+            var daVao = kq.KetQua.Where(x => x.ThanhCong).Select(x => x.HocVienId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            _hvs = _hvs.Where(h => !daVao.Contains(h.Id.ToString())).ToList();
+            _chon.RemoveWhere(id => daVao.Contains(id.ToString()));
+            // Để lần tìm trên máy chủ sau không đưa lại các em vừa vào lớp.
+            foreach (var s in daVao) if (Guid.TryParse(s, out var g)) _daCoIds.Add(g);
+            _ketQua = kq;
+            // Chưa gọi OnDone: trang cha tải lại sẽ gỡ hộp thoại, mất báo cáo em lỗi; để đến lúc Đóng (Dong).
         }
-        catch (Exception e) when (e is ApiError or HttpRequestException)
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
         {
-            _loi = e is ApiError ? e.Message : "Lỗi";
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dangGhi = false;
         }
     }
 }

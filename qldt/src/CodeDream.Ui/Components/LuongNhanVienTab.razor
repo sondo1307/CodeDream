@@ -5,7 +5,7 @@
     <h2 class="h3 mb-1">Lương nhân viên</h2>
     }
     <p class="text-secondary mb-3">
-        @(TinhNang.Sale ? "Lương tháng của giáo viên (theo buổi dạy) và sale (theo lead chốt)." : "Lương tháng của giáo viên (theo buổi dạy).") Đơn giá đặt theo bậc ở mục <a href="bac-giao-vien">Bậc &amp; lương</a>.
+        @(TinhNang.Sale ? "Lương tháng của giáo viên (theo buổi dạy) và sale (theo lead chốt)." : "Lương tháng của giáo viên = theo buổi dạy + khoản cộng (thưởng / phụ cấp) − khoản trừ.") Đơn giá đặt theo bậc ở mục <a href="bac-giao-vien">Bậc &amp; lương</a>. Bấm <b>Thanh toán</b> để chuyển lương bằng mã QR (số tiền, nội dung điền sẵn).
     </p>
 
     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
@@ -21,15 +21,20 @@
                 <option value="sale">Sale</option>
             }
         </Select>
+        @if (_vaiTro != "sale")
+        {
+            <div class="ms-auto"><Button OnClick="() => MoThemCong(null)"><Icon Name="plus" /> Khoản cộng lương</Button></div>
+        }
     </div>
 
     @* Trong tab Lương giáo viên, tab cha đã có thẻ tổng của giáo viên: chỉ hiện thẻ ở đây khi xem cả sale. *@
     @if (!AnTieuDe || _vaiTro != "giao_vien")
     {
     <div class="row row-cards mb-3">
-        @TheSoLieu("Lương trước trừ", Tien(_ds.Sum(n => n.LuongTruocTru)), "", "Khối lượng × đơn giá")
+        @TheSoLieu("Lương theo buổi", Tien(_ds.Sum(n => n.LuongTruocTru)), "", "Khối lượng × đơn giá")
+        @TheSoLieu("Cộng thêm", "+" + Tien(_ds.Sum(n => n.TongCong)), "text-green", "Thưởng / phụ cấp / điều chỉnh")
         @TheSoLieu("Trừ lương", "-" + Tien(_ds.Sum(n => n.TongTru)), "text-red", "Thu từ trừ lương")
-        @TheSoLieu("Thực chi", Tien(_ds.Sum(n => n.Luong)), "text-primary", "Trước trừ − trừ lương")
+        @TheSoLieu("Thực chi", Tien(_ds.Sum(n => n.Luong)), "text-primary", "Theo buổi + cộng thêm − trừ lương")
         @if (TinhNang.Sale)
         {
         @TheSoLieu("Lương sale", Tien(_ds.Where(n => n.VaiTro == "sale").Sum(n => n.Luong)), "")
@@ -47,6 +52,12 @@
     }
     else
     {
+        @* Trả lương: tổng phải trả (lương thực nhận > 0, làm tròn đồng), đã trả, còn lại. *@
+        <div class="d-flex flex-wrap gap-3 align-items-center mb-2 small">
+            <span>Phải trả: <b>@Format.Tien(TongPhaiTra)</b></span>
+            <span>Đã trả: <b class="text-green">@Format.Tien(TongDaTra)</b> <span class="text-secondary">(@_ds.Count(n => n.DaTra is not null)/@_ds.Count(n => n.DaTra is not null || PhaiTra(n) > 0) người)</span></span>
+            <span>Còn lại: <b class="@(ConLai > 0 ? "text-orange" : "text-secondary")">@Format.Tien(ConLai)</b></span>
+        </div>
         <div class="card">
             <div class="table-responsive">
             <table class="table table-vcenter card-table">
@@ -56,9 +67,11 @@
                         <Th>Vai trò</Th>
                         <Th Class="text-end">Khối lượng</Th>
                         <Th Class="text-end">Đơn giá</Th>
-                        <Th Class="text-end">Trước trừ</Th>
+                        <Th Class="text-end">Theo buổi</Th>
+                        <Th Class="text-end">Cộng thêm</Th>
                         <Th Class="text-end">Trừ</Th>
                         <Th Class="text-end">Lương</Th>
+                        <Th Class="text-center">Thanh toán</Th>
                         <Th></Th>
                     </tr>
                 </thead>
@@ -77,10 +90,12 @@
                             <Td Class="text-end">@Format.So((decimal)n.SoLuong) @n.DonVi</Td>
                             <Td Class="text-end text-secondary">@Tien(n.DonGia)</Td>
                             <Td Class="text-end text-nowrap">@Tien(n.LuongTruocTru)</Td>
+                            <Td Class="text-end text-green text-nowrap">@(n.TongCong > 0 ? "+" + Tien(n.TongCong) : "")</Td>
                             <Td Class="text-end text-red text-nowrap">@(n.TongTru > 0 ? "-" + Tien(n.TongTru) : "")</Td>
                             <Td Class="@($"text-end fw-semibold {(n.Luong < 0 ? "text-red" : "text-primary")}")">@Tien(n.Luong)</Td>
+                            <Td Class="text-center text-nowrap">@NutThanhToan(n)</Td>
                             <Td Class="text-end">
-                                @if (chiTiet.Count > 0 || khoanTru.Count > 0)
+                                @if (n.VaiTro == "giao_vien" || chiTiet.Count > 0 || khoanTru.Count > 0)
                                 {
                                     <button type="button" @onclick="@(() => _moRong = moRong ? null : n.NguoiDungId)" class="btn btn-sm btn-outline-secondary">
                                         @(moRong ? "Ẩn" : "Chi tiết")
@@ -91,7 +106,25 @@
                         @if (moRong)
                         {
                             <tr>
-                                <td colspan="8">
+                                <td colspan="10">
+                                    @if (n.VaiTro == "giao_vien")
+                                    {
+                                        var khoanCong = n.KhoanCong ?? [];
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <span class="fw-semibold">Cộng thêm (thưởng / phụ cấp / điều chỉnh)</span>
+                                            <button type="button" class="btn btn-sm btn-outline-primary ms-auto" @onclick="() => MoThemCong(n.NguoiDungId)"><Icon Name="plus" /> Khoản cộng</button>
+                                        </div>
+                                        <div class="mb-3">
+                                            @if (khoanCong.Count > 0)
+                                            {
+                                                <BangKhoanCong Ds="khoanCong" QuanTri="true" DaDoi="SauDoi" />
+                                            }
+                                            else
+                                            {
+                                                <div class="small text-secondary">Chưa có khoản cộng tháng này.</div>
+                                            }
+                                        </div>
+                                    }
                                     @if (khoanTru.Count > 0)
                                     {
                                         <div class="fw-semibold mb-1">Phạt / trừ lương</div>
@@ -128,6 +161,50 @@
             </div>
         </div>
     }
+
+    @if (_traCho is { } tc)
+    {
+        <ThanhToanLuongModal NguoiDungId="@tc.NguoiDungId" HoTen="@tc.HoTen" Thang="@_thang" OnClose="() => _traCho = null" DaDoi="SauDoi" />
+    }
+
+    @* Khoản cộng lương: tiền cộng thêm vào lương thực nhận tháng đang xem (khác khoản trừ ở "Thu từ trừ lương"). *@
+    <Modal Open="_moCong" OnClose="() => _moCong = false" Title="@($"Thêm khoản cộng lương · tháng {ThangHienThi}")">
+        <Footer>
+            <Button Variant="secondary" OnClick="() => _moCong = false">Hủy</Button>
+            <Button OnClick="ThemCong" Disabled="@(_dangCong || string.IsNullOrEmpty(_fc.NguoiDungId) || _fc.SoTien <= 0 || string.IsNullOrWhiteSpace(_fc.LyDo))">@(_dangCong ? "Đang lưu..." : "Thêm")</Button>
+        </Footer>
+        <ChildContent>
+            <div class="row g-3">
+                <div class="col-12">
+                    <Select Label="Giáo viên *" @bind-Value="_fc.NguoiDungId">
+                        <option value="">— Chọn —</option>
+                        @foreach (var g in _dsGv)
+                        {
+                            <option value="@g.Id">@g.HoTen</option>
+                        }
+                    </Select>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <Select Label="Loại *" @bind-Value="_fc.Loai">
+                        @foreach (var (ma, ten) in LoaiKhoanCong.DanhMuc)
+                        {
+                            <option value="@ma">@ten</option>
+                        }
+                    </Select>
+                </div>
+                <div class="col-12 col-sm-6"><NumberInput TValue="decimal" Label="Số tiền cộng (₫) *" Min="0" Step="1000" @bind-Value="_fc.SoTien" /></div>
+                <div class="col-12"><Textarea Label="Lý do *" Rows="2" Placeholder="Lý do giáo viên sẽ thấy ở Lương của tôi" @bind-Value="_fc.LyDo" /></div>
+                @if (_fc.SoTien < 0)
+                {
+                    <div class="col-12 small text-red">Số tiền phải lớn hơn 0. Muốn trừ lương thì thêm ở "Thu từ trừ lương".</div>
+                }
+                @if (_loiCong != "")
+                {
+                    <div class="col-12"><ErrorText Text="@_loiCong" /></div>
+                }
+            </div>
+        </ChildContent>
+    </Modal>
 </div>
 
 @code {
@@ -163,6 +240,30 @@
 
     private static string Tien(double v) => Format.Tien((decimal)v);
 
+    /// <summary>Đang mở hộp thoại thanh toán cho người này.</summary>
+    private LuongNhanVien? _traCho;
+
+    /// <summary>Số tiền phải trả = lương thực nhận làm tròn đồng (âm → 0), như máy chủ (TraLuongService.SoTienTra).</summary>
+    private static decimal PhaiTra(LuongNhanVien n) => n.Luong <= 0 ? 0 : Math.Round((decimal)n.Luong, 0, MidpointRounding.AwayFromZero);
+
+    private decimal TongPhaiTra => _ds.Sum(n => n.DaTra?.SoTien ?? PhaiTra(n));
+    private decimal TongDaTra => _ds.Sum(n => n.DaTra?.SoTien ?? 0);
+    private decimal ConLai => _ds.Where(n => n.DaTra is null).Sum(PhaiTra);
+
+    private RenderFragment NutThanhToan(LuongNhanVien n) =>
+        n.DaTra is { } t
+            ? @<span>
+                <span title="@($"{Format.Tien(t.SoTien)} · {Format.NgayGio(t.NgayTra)} · {t.TenNguoiTra}")"><Badge Tt="da_thanh_toan" /></span>
+                <button type="button" class="btn btn-sm btn-ghost-secondary ms-1" @onclick="() => _traCho = n">Xem</button>
+                @if (t.SoTien != PhaiTra(n))
+                {
+                    <span class="small text-orange d-block" title="Lương tính lại sau khi đã trả (vd thêm / miễn khoản trừ, thêm / xoá khoản cộng)">Đã trả @Format.Tien(t.SoTien), lệch @Format.Tien(PhaiTra(n) - t.SoTien)</span>
+                }
+            </span>
+            : PhaiTra(n) > 0
+                ? @<button type="button" class="btn btn-sm btn-primary" @onclick="() => _traCho = n">Thanh toán</button>
+                : @<span class="text-secondary small">—</span>;
+
     protected override Task OnParametersSetAsync()
     {
         if (!_daKhoiTao)
@@ -190,6 +291,54 @@
     {
         _vaiTro = v;
         return Tai();
+    }
+
+    // ── Khoản cộng lương ──
+    private bool _moCong;
+    private bool _dangCong;
+    private string _loiCong = "";
+    private LuuKhoanCongInput _fc = new();
+    private List<GiaoVienChiTiet> _dsGv = [];
+
+    /// <summary>"2026-12" → "12/2026".</summary>
+    private string ThangHienThi => _thang.Length == 7 ? $"{_thang[5..]}/{_thang[..4]}" : _thang;
+
+    private async Task MoThemCong(string? nguoiDungId)
+    {
+        _fc = new LuuKhoanCongInput { NguoiDungId = nguoiDungId ?? "", Thang = _thang, Loai = LoaiKhoanCong.Thuong };
+        _loiCong = "";
+        _moCong = true;
+        if (_dsGv.Count > 0) return;
+        try
+        {
+            _dsGv = ((await Api.Get<List<GiaoVienChiTiet>>("/giao-vien")).Data ?? []).OrderBy(g => g.HoTen).ToList();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiCong = "Không tải được danh sách giáo viên.";
+        }
+    }
+
+    private async Task ThemCong()
+    {
+        _dangCong = true;
+        _loiCong = "";
+        try
+        {
+            _fc.Thang = _thang;
+            await Api.Post("/bao-cao/khoan-cong", _fc);
+            _moRong = _fc.NguoiDungId;
+            _moCong = false;
+            await SauDoi();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiCong = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dangCong = false;
+        }
     }
 
     private async Task Tai()

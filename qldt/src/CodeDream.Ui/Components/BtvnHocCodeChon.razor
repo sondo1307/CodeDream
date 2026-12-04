@@ -1,0 +1,378 @@
+@using System.Globalization
+@using System.Text
+@using System.Text.RegularExpressions
+
+@* Chọn bài BTVN trên web học code cho cả lớp: duyệt nhóm → chương → bài (chương của khoá học lên trước), tìm không dấu theo tên / mã,
+   tick nhiều bài, bài đã chọn thành thẻ (bấm × để bỏ); vẫn dán mã tay được. Dữ liệu vẫn là danh sách mã bài như cũ. *@
+
+<div class="btvn-hc">
+    <div class="d-flex flex-wrap align-items-center gap-1 mb-2">
+        @if (Value.Count == 0)
+        {
+            <span class="small text-secondary">Chưa giao bài nào trên web học code.</span>
+        }
+        @foreach (var ma in Value)
+        {
+            var b = _theoId.GetValueOrDefault(ma);
+            var la = DaTai && b is null;
+            <span @key="ma" class="badge @(la ? "bg-orange-lt" : "bg-purple-lt") btvn-hc-the"
+                  title="@(la ? "Không thấy mã bài này trên web học code" : b is null ? ma : TenChuongCua(b))">
+                @if (b is not null)
+                {
+                    <span>@b.TieuDe</span>
+                    <span class="font-monospace opacity-75 ms-1">@ma</span>
+                }
+                else
+                {
+                    <span class="font-monospace">@ma</span>
+                    @if (la) { <span class="ms-1">⚠</span> }
+                }
+                <button type="button" class="btn-close ms-1" aria-label="@($"Bỏ bài {ma}")" @onclick="() => Bo(ma)"></button>
+            </span>
+        }
+        @if (Value.Count > 1)
+        {
+            <button type="button" class="btn btn-link btn-sm p-0 ms-1" @onclick="BoHet">Bỏ hết</button>
+        }
+    </div>
+    @if (KhongCo.Count > 0)
+    {
+        <div class="small text-orange mb-2">
+            Không thấy trên web học code: <span class="font-monospace">@string.Join(", ", KhongCo)</span>. Kiểm tra lại mã bài (vẫn lưu được).
+        </div>
+    }
+
+    @if (_dangTai)
+    {
+        <div class="small text-secondary mb-2"><span class="spinner-border spinner-border-sm me-1" role="status"></span>Đang tải danh sách bài web học code…</div>
+    }
+    else if (_loiTai is not null)
+    {
+        <div class="alert alert-warning py-2 mb-2 small">
+            Không tải được danh sách bài: @_loiTai Vẫn dán / gõ mã bài bên dưới được.
+            <button type="button" class="btn btn-link btn-sm p-0 ms-1" @onclick="Tai">Thử lại</button>
+        </div>
+    }
+    else
+    {
+        <input class="form-control form-control-sm mb-1" placeholder="Tìm bài theo tên hoặc mã (không cần gõ dấu)…"
+               value="@_tuKhoa" @oninput="e => _tuKhoa = e.Value?.ToString() ?? string.Empty" aria-label="Tìm bài web học code" />
+        <div class="small text-secondary mb-1">
+            @if (TuKhoa != "")
+            {
+                @($"{Khop.Count} bài khớp" + (Khop.Count > SoKhopToiDa ? $" · hiện {SoKhopToiDa} bài đầu, gõ thêm để lọc" : ""))
+            }
+            else
+            {
+                @($"{_ds!.Bai.Count} bài · {_ds.Chuong.Count} chương")
+                @if (_ds.ChuongCuaKhoa is { } ck)
+                {
+                    @(ck.Count > 0 ? $" · chương của khoá {_ds.TenKhoa} ở trên cùng" : $" · khoá {_ds.TenKhoa} chưa mở chương nào trên web học code")
+                }
+            }
+            · đã chọn @Value.Count/@SoBaiToiDa
+        </div>
+        <div class="btvn-hc-ds border rounded mb-2">
+            @if (TuKhoa != "")
+            {
+                @if (Khop.Count == 0)
+                {
+                    <div class="text-secondary p-3 text-center small">Không có bài nào khớp "@_tuKhoa".</div>
+                }
+                @foreach (var nhomChuong in Khop.Take(SoKhopToiDa).GroupBy(b => b.Chuong))
+                {
+                    <div class="btvn-hc-chuong-tieu">@TieuDeChuong(nhomChuong.Key)</div>
+                    @foreach (var b in nhomChuong)
+                    {
+                        @DongBai(b)
+                    }
+                }
+            }
+            else
+            {
+                @foreach (var phan in Phan)
+                {
+                    @if (phan.TieuDe is not null)
+                    {
+                        <div class="btvn-hc-phan">@phan.TieuDe</div>
+                    }
+                    @foreach (var nhom in phan.Nhom)
+                    {
+                        var khoaNhom = phan.Ma + "|" + nhom.Ten;
+                        var moNhom = _moNhom.Contains(khoaNhom);
+                        <button type="button" class="btvn-hc-nhom" @onclick="() => Dao(_moNhom, khoaNhom)" aria-expanded="@(moNhom ? "true" : "false")">
+                            <span class="btvn-hc-mui">@(moNhom ? "▾" : "▸")</span> @nhom.Ten
+                            <span class="text-secondary fw-normal small ms-1">@nhom.Chuong.Count chương · @nhom.Chuong.Sum(c => SoBai(c.Id)) bài@(DemChon(nhom.Chuong) is > 0 and var k ? $" · đã chọn {k}" : "")</span>
+                        </button>
+                        @if (moNhom)
+                        {
+                            @foreach (var c in nhom.Chuong)
+                            {
+                                var moChuong = _moChuong.Contains(c.Id);
+                                <button type="button" class="btvn-hc-chuong" @onclick="() => Dao(_moChuong, c.Id)" aria-expanded="@(moChuong ? "true" : "false")">
+                                    <span class="btvn-hc-mui">@(moChuong ? "▾" : "▸")</span> @(c.Ten != "" ? c.Ten : c.TenDayDu)
+                                    <span class="text-secondary fw-normal small ms-1">@SoBai(c.Id) bài@(DemChon([c]) is > 0 and var kc ? $" · đã chọn {kc}" : "")</span>
+                                </button>
+                                @if (moChuong)
+                                {
+                                    @foreach (var b in BaiCua(c.Id))
+                                    {
+                                        @DongBai(b)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                @if (BaiLe.Count > 0)
+                {
+                    var moLe = _moNhom.Contains("|le");
+                    <button type="button" class="btvn-hc-nhom" @onclick="@(() => Dao(_moNhom, "|le"))" aria-expanded="@(moLe ? "true" : "false")">
+                        <span class="btvn-hc-mui">@(moLe ? "▾" : "▸")</span> Bài lẻ (không thuộc chương)
+                        <span class="text-secondary fw-normal small ms-1">@BaiLe.Count bài</span>
+                    </button>
+                    @if (moLe)
+                    {
+                        @foreach (var b in BaiLe)
+                        {
+                            @DongBai(b)
+                        }
+                    }
+                }
+            }
+        </div>
+    }
+
+    <div class="input-group input-group-sm">
+        <input class="form-control font-monospace" placeholder="Dán / gõ mã bài, cách nhau dấu phẩy — vd pnio1, pnio2" aria-label="Mã bài gõ tay"
+               value="@_dan" @oninput="e => _dan = e.Value?.ToString() ?? string.Empty" @onkeydown="PhimDan" />
+        <button type="button" class="btn" @onclick="ThemDan" disabled="@(_dan.Trim() == "")">Thêm mã</button>
+    </div>
+    @if (_loiDan != "")
+    {
+        <div class="small text-red mt-1">@_loiDan</div>
+    }
+</div>
+
+<style>
+    .btvn-hc-ds { max-height: min(360px, 50vh); overflow-y: auto; }
+    .btvn-hc-the { display: inline-flex; align-items: center; font-weight: 500; white-space: normal; text-align: left; }
+    .btvn-hc-the .btn-close { width: .5rem; height: .5rem; padding: .25rem; background-size: .5rem; }
+    .btvn-hc-phan { position: sticky; top: 0; z-index: 1; background: var(--tblr-bg-surface-secondary, #f6f8fb); font-size: .75rem; font-weight: 600;
+                    text-transform: uppercase; letter-spacing: .03em; padding: .35rem .75rem; color: var(--tblr-secondary, #667382); }
+    .btvn-hc-nhom, .btvn-hc-chuong { display: block; width: 100%; text-align: left; border: 0; background: none; padding: .35rem .75rem; font-weight: 600; }
+    .btvn-hc-chuong { padding-left: 1.75rem; font-weight: 500; }
+    .btvn-hc-nhom:hover, .btvn-hc-chuong:hover { background: var(--tblr-active-bg, rgba(0,0,0,.04)); }
+    .btvn-hc-mui { display: inline-block; width: 1rem; color: var(--tblr-secondary, #667382); }
+    .btvn-hc-chuong-tieu { font-size: .8rem; font-weight: 600; padding: .35rem .75rem .1rem; color: var(--tblr-secondary, #667382); }
+    .btvn-hc-bai { display: flex; align-items: center; gap: .5rem; padding: .2rem .75rem .2rem 3rem; cursor: pointer; margin: 0; }
+    .btvn-hc-ds .btvn-hc-chuong-tieu + .btvn-hc-bai, .btvn-hc-chuong-tieu ~ .btvn-hc-bai { padding-left: 1.25rem; }
+    .btvn-hc-bai:hover { background: var(--tblr-active-bg, rgba(0,0,0,.04)); }
+    .btvn-hc-bai.chon { background: var(--tblr-purple-lt, #f3ebfa); }
+</style>
+
+@code {
+    /// <summary>Buổi học: lấy danh sách bài qua GET /buoi-hoc/{id}/bai-hoc-code (kèm chương của khoá học của lớp).</summary>
+    [Parameter, EditorRequired] public Guid BuoiId { get; set; }
+    /// <summary>Mã bài đã giao (giữ thứ tự chọn).</summary>
+    [Parameter] public List<string> Value { get; set; } = [];
+    [Parameter] public EventCallback<List<string>> ValueChanged { get; set; }
+
+    /// <summary>Giống LuatNhac.SoBaiToiDa bên API.</summary>
+    private const int SoBaiToiDa = 50;
+    private const int SoKhopToiDa = 150;
+    private static readonly Regex MaHopLe = new(@"^[A-Za-z0-9._\-]{1,100}$");
+
+    private BaiHocCodeChonDto? _ds;
+    private string? _loiTai;
+    private bool _dangTai = true;
+    private string _tuKhoa = "";
+    private string _dan = "";
+    private string _loiDan = "";
+    private Dictionary<string, BaiHocCode> _theoId = [];
+    private Dictionary<string, ChuongHocCode> _chuong = [];
+    private ILookup<string?, BaiHocCode> _baiTheoChuong = Array.Empty<BaiHocCode>().ToLookup(b => b.Chuong);
+    /// <summary>Chữ tìm kiếm (bỏ dấu, chữ thường) của từng bài: tên, mã, mã gốc, tên chương.</summary>
+    private Dictionary<string, string> _chuTim = [];
+    private readonly HashSet<string> _moNhom = [];
+    private readonly HashSet<string> _moChuong = [];
+
+    private sealed record NhomChuong(string Ten, List<ChuongHocCode> Chuong);
+    private sealed record PhanDanhSach(string Ma, string? TieuDe, List<NhomChuong> Nhom);
+    private List<PhanDanhSach> Phan = [];
+
+    /// <summary>Đã có danh sách bài để đối chiếu mã gõ tay.</summary>
+    private bool DaTai => _ds is not null && _loiTai is null;
+
+    private List<string> KhongCo => DaTai ? Value.Where(m => !_theoId.ContainsKey(m)).ToList() : [];
+
+    private string TuKhoa => BoDau(_tuKhoa.Trim());
+
+    private (string Tu, List<BaiHocCode> Ds)? _khopNho;
+
+    /// <summary>Bài khớp mọi từ đã gõ (bỏ dấu); giữ kết quả theo từ khoá vì một lần vẽ dùng vài lần.</summary>
+    private List<BaiHocCode> Khop
+    {
+        get
+        {
+            var k = TuKhoa;
+            if (k == "" || _ds is null) return [];
+            if (_khopNho is { } n && n.Tu == k) return n.Ds;
+            var tu = k.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var ds = _ds.Bai.Where(b => _chuTim.TryGetValue(b.Id, out var s) && tu.All(s.Contains)).ToList();
+            _khopNho = (k, ds);
+            return ds;
+        }
+    }
+
+    private List<BaiHocCode> BaiLe => _baiTheoChuong[null].ToList();
+
+    protected override Task OnInitializedAsync() => Tai();
+
+    private async Task Tai()
+    {
+        _dangTai = true;
+        _loiTai = null;
+        try
+        {
+            var ds = (await Api.Get<BaiHocCodeChonDto>($"/buoi-hoc/{BuoiId}/bai-hoc-code")).Data ?? new BaiHocCodeChonDto { Loi = "Máy chủ không trả dữ liệu." };
+            _ds = ds;
+            _loiTai = ds.Loi;
+            DungChiMuc(ds);
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loiTai = e is ApiError ? e.Message : "Lỗi kết nối.";
+        }
+        finally
+        {
+            _dangTai = false;
+        }
+    }
+
+    private void DungChiMuc(BaiHocCodeChonDto ds)
+    {
+        _khopNho = null;
+        _chuong = ds.Chuong.GroupBy(c => c.Id).ToDictionary(g => g.Key, g => g.First());
+        _theoId = ds.Bai.GroupBy(b => b.Id).ToDictionary(g => g.Key, g => g.First());
+        _baiTheoChuong = ds.Bai.ToLookup(b => b.Chuong is { } c && _chuong.ContainsKey(c) ? c : null);
+        _chuTim = _theoId.Values.ToDictionary(b => b.Id, b =>
+            BoDau($"{b.TieuDe} {b.Id} {b.MaGoc} {(b.Chuong is { } c && _chuong.TryGetValue(c, out var ch) ? ch.TenDayDu : "")}"));
+
+        // Chương của khoá học lên trước (theo nhóm), rồi các nhóm khác. Khoá không giới hạn (null) = một danh sách chung.
+        var cuaKhoa = ds.ChuongCuaKhoa?.ToHashSet(StringComparer.Ordinal);
+        List<NhomChuong> TheoNhom(IEnumerable<ChuongHocCode> cs) =>
+            cs.GroupBy(c => c.Nhom == "" ? "Khác" : c.Nhom).Select(g => new NhomChuong(g.Key, g.ToList())).ToList();
+        Phan = cuaKhoa is { Count: > 0 }
+            ?
+            [
+                new("khoa", $"Chương của khoá {ds.TenKhoa}", TheoNhom(ds.Chuong.Where(c => cuaKhoa.Contains(c.Id)))),
+                new("khac", "Các chương khác", TheoNhom(ds.Chuong.Where(c => !cuaKhoa.Contains(c.Id)))),
+            ]
+            : [new("tat-ca", null, TheoNhom(ds.Chuong))];
+        Phan = Phan.Where(p => p.Nhom.Count > 0).ToList();
+
+        // Mở sẵn: nhóm của khoá; chương có bài đang giao (để thấy ngay bài đã chọn nằm đâu).
+        _moNhom.Clear();
+        _moChuong.Clear();
+        if (Phan.FirstOrDefault() is { Ma: "khoa" } dau)
+            foreach (var n in dau.Nhom) _moNhom.Add(dau.Ma + "|" + n.Ten);
+        foreach (var ma in Value)
+            if (_theoId.GetValueOrDefault(ma)?.Chuong is { } c && _chuong.TryGetValue(c, out var ch))
+            {
+                _moChuong.Add(c);
+                var phan = Phan.FirstOrDefault(p => p.Nhom.Any(n => n.Chuong.Contains(ch)));
+                if (phan is not null) _moNhom.Add(phan.Ma + "|" + (ch.Nhom == "" ? "Khác" : ch.Nhom));
+            }
+    }
+
+    private RenderFragment DongBai(BaiHocCode b) => __builder =>
+    {
+        var chon = Value.Contains(b.Id);
+        var het = !chon && Value.Count >= SoBaiToiDa;
+        <label @key="b.Id" class="btvn-hc-bai @(chon ? "chon" : "")" title="@(het ? $"Giao tối đa {SoBaiToiDa} bài mỗi buổi" : null)">
+            <input type="checkbox" class="form-check-input m-0 flex-shrink-0" checked="@chon" disabled="@het" @onchange="() => DaoBai(b.Id)"
+                   aria-label="@($"Chọn bài {b.TieuDe}")" />
+            @if (b.SoHienThi > 0)
+            {
+                <span class="text-secondary small" style="min-width:2rem">@b.SoHienThi.</span>
+            }
+            <span class="flex-grow-1">@b.TieuDe</span>
+            <span class="font-monospace small text-secondary">@b.Id</span>
+        </label>
+    };
+
+    private int SoBai(string chuongId) => _baiTheoChuong[chuongId].Count();
+    private IEnumerable<BaiHocCode> BaiCua(string chuongId) => _baiTheoChuong[chuongId];
+    private int DemChon(IEnumerable<ChuongHocCode> cs)
+    {
+        var ids = cs.Select(c => c.Id).ToHashSet();
+        return Value.Count(m => _theoId.GetValueOrDefault(m)?.Chuong is { } c && ids.Contains(c));
+    }
+
+    private string TieuDeChuong(string? chuongId) =>
+        chuongId is not null && _chuong.TryGetValue(chuongId, out var c) ? $"{c.Nhom} · {(c.Ten != "" ? c.Ten : c.TenDayDu)}" : "Bài lẻ";
+
+    private string TenChuongCua(BaiHocCode b) => b.Chuong is null ? b.Id : TieuDeChuong(b.Chuong);
+
+    private static void Dao(HashSet<string> tap, string khoa)
+    {
+        if (!tap.Remove(khoa)) tap.Add(khoa);
+    }
+
+    private Task DatGiaTri(List<string> moi)
+    {
+        Value = moi;
+        return ValueChanged.InvokeAsync(moi);
+    }
+
+    private Task DaoBai(string ma) =>
+        Value.Contains(ma) ? Bo(ma) : Value.Count >= SoBaiToiDa ? Task.CompletedTask : DatGiaTri([.. Value, ma]);
+
+    private Task Bo(string ma) => DatGiaTri(Value.Where(m => m != ma).ToList());
+
+    private Task BoHet() => DatGiaTri([]);
+
+    private async Task PhimDan(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter") await ThemDan();
+    }
+
+    /// <summary>Thêm mã gõ / dán tay (cách nhau dấu phẩy, chấm phẩy, khoảng trắng, xuống dòng), bỏ trùng; mã sai dạng giữ lại trong ô để sửa.</summary>
+    private async Task ThemDan()
+    {
+        _loiDan = "";
+        var ma = _dan.Split([',', ';', ' ', '\n', '\r', '\t'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (ma.Length == 0) return;
+        var sai = ma.Where(m => !MaHopLe.IsMatch(m)).Distinct().ToList();
+        var moi = Value.ToList();
+        foreach (var m in ma.Where(x => MaHopLe.IsMatch(x)))
+            if (!moi.Contains(m) && moi.Count < SoBaiToiDa) moi.Add(m);
+        var thua = ma.Where(m => MaHopLe.IsMatch(m)).Distinct().Count(m => !moi.Contains(m));
+        _dan = string.Join(", ", sai);
+        if (sai.Count > 0) _loiDan = $"Mã bài chỉ gồm chữ, số, dấu . _ - : {string.Join(", ", sai)}";
+        if (thua > 0) _loiDan = (_loiDan == "" ? "" : _loiDan + ". ") + $"Giao tối đa {SoBaiToiDa} bài mỗi buổi, bỏ bớt {thua} mã";
+        await DatGiaTri(moi);
+    }
+
+    /// <summary>
+    /// Gọi trước khi lưu đánh giá: mã còn gõ dở trong ô (chưa bấm Enter / Thêm mã) được đưa vào danh sách như bấm "Thêm mã",
+    /// để không bị bỏ qua lặng lẽ. Trả câu báo lỗi nếu còn mã sai dạng (không nên lưu), null nếu ổn.
+    /// </summary>
+    public async Task<string?> ChotMaDangGo()
+    {
+        if (_dan.Trim() == "") return null;
+        await ThemDan();
+        StateHasChanged();
+        return _dan.Trim() == "" ? null : $"Mã bài BTVN gõ tay chưa hợp lệ: {_dan}. Sửa hoặc xoá trong ô rồi lưu lại.";
+    }
+
+    /// <summary>Chữ thường, bỏ dấu tiếng Việt (kể cả đ) để gõ "tong hai so" vẫn ra "Tổng hai số".</summary>
+    public static string BoDau(string s)
+    {
+        var sb = new StringBuilder(s.Length);
+        foreach (var c in s.Normalize(NormalizationForm.FormD))
+            if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark) sb.Append(c);
+        return sb.ToString().Normalize(NormalizationForm.FormC).Replace('đ', 'd').Replace('Đ', 'D').ToLowerInvariant();
+    }
+}

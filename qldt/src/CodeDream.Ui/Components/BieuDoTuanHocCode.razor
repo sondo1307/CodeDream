@@ -1,0 +1,55 @@
+@* Biểu đồ cột SVG thuần (không thư viện): mỗi tuần hai cột "lượt nộp" (nhạt) và "bài đúng mới" (đậm), cùng một thang. *@
+@using System.Globalization
+
+@if (Tuan.Count == 0 || SoNop.Count != Tuan.Count || SoDungMoi.Count != Tuan.Count)
+{
+    <div class="text-secondary small">Chưa có số liệu theo tuần.</div>
+}
+else
+{
+    var max = Math.Max(1, Math.Max(SoNop.Max(), SoDungMoi.Max()));
+    var rong = Trai + Tuan.Count * Cot + 8;
+    <div class="d-flex flex-wrap gap-3 small mb-1">
+        <span><span class="d-inline-block rounded-1 me-1" style="width:10px;height:10px;background:var(--tblr-primary,#206bc4)"></span>Bài đúng mới</span>
+        <span><span class="d-inline-block rounded-1 me-1" style="width:10px;height:10px;background:var(--tblr-azure-lt,#d6e6f5)"></span>Lượt nộp</span>
+    </div>
+    <svg viewBox="0 0 @rong @Cao" width="100%" style="max-width:@(rong * 3 / 2)px" role="img"
+         aria-label="@($"Biểu đồ {Tuan.Count} tuần: bài đúng mới và lượt nộp trên web học code")">
+        <line x1="@Trai" y1="@Day" x2="@(rong - 4)" y2="@Day" stroke="currentColor" stroke-opacity=".25" />
+        @for (var i = 0; i < Tuan.Count; i++)
+        {
+            var x = Trai + i * Cot;
+            var hNop = ChieuCao(SoNop[i], max);
+            var hDung = ChieuCao(SoDungMoi[i], max);
+            var nhan = NhanNgan(Tuan[i]);
+            var tuanNay = i == Tuan.Count - 1;
+            <g>
+                <title>@($"Tuần {TienDoTuanCsv.NhanTuan(Tuan[i])}: {SoDungMoi[i]} bài đúng mới, {SoNop[i]} lượt nộp")</title>
+                <rect x="@So(x + 8)" y="@So(Day - hNop)" width="16" height="@So(hNop)" rx="2" style="fill:var(--tblr-azure-lt,#d6e6f5)" />
+                <rect x="@So(x + 26)" y="@So(Day - hDung)" width="16" height="@So(hDung)" rx="2" style="fill:var(--tblr-primary,#206bc4)" />
+                <text x="@So(x + 16)" y="@So(Day - hNop - 3)" font-size="9" text-anchor="middle" fill="currentColor" fill-opacity=".6">@SoNop[i]</text>
+                <text x="@So(x + 34)" y="@So(Day - hDung - 3)" font-size="9" text-anchor="middle" fill="currentColor" font-weight="600">@SoDungMoi[i]</text>
+                <text x="@So(x + 25)" y="@(Day + 14)" font-size="9" text-anchor="middle" fill="currentColor" fill-opacity="@(tuanNay ? "1" : ".6")"
+                      font-weight="@(tuanNay ? "600" : "400")">@(tuanNay ? "Tuần này" : nhan)</text>
+            </g>
+        }
+    </svg>
+}
+
+@code {
+    /// <summary>Thứ Hai đầu mỗi tuần ("yyyy-MM-dd"), cũ → mới.</summary>
+    [Parameter] public List<string> Tuan { get; set; } = [];
+    [Parameter] public List<int> SoNop { get; set; } = [];
+    [Parameter] public List<int> SoDungMoi { get; set; } = [];
+
+    private const int Trai = 4, Cot = 50, Cao = 150, Day = 126, CaoToiDa = 100;
+
+    private static double ChieuCao(int v, int max) => v <= 0 ? 0 : Math.Max(2, (double)v / max * CaoToiDa);
+
+    private static string So(double v) => v.ToString("0.#", CultureInfo.InvariantCulture);
+
+    /// <summary>"2026-11-30" → "30/11".</summary>
+    private static string NhanNgan(string tuan) =>
+        DateOnly.TryParseExact(tuan, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+            ? d.ToString("dd/MM", CultureInfo.InvariantCulture) : tuan;
+}

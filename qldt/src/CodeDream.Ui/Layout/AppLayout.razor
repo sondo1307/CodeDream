@@ -127,8 +127,14 @@ else if (Auth.User is { } user)
             new("/khoa-hoc", "Khóa học", "khoahoc", Modules.LopLich),
             new("/lop-hoc", "Lớp học", "lophoc", Modules.LopLich),
             new("/lich", "Lịch dạy", "lich", Modules.LopLich),
+            new("/bao-luu-tai-tuc", "Bảo lưu & tái tục", "hocvien", Modules.HocVien, Roles: [Roles.Admin, Roles.QuanLy, Roles.LeTanKeToan]),
             new(LinkHocCode, "Hỏi đáp học code", "phanhoi", Roles: [Roles.Admin, Roles.GiaoVien]),
-            new("/don-nghi-gv", "Đơn xin nghỉ GV", "baonghi", Roles: [Roles.Admin, Roles.QuanLy]),
+        ]),
+        // Đơn từ (gồm đơn xin nghỉ GV) và Công việc: mọi nhân sự.
+        new("Hành chính, vận hành", "baonghi",
+        [
+            new("/don-tu", "Đơn từ", "baonghi"),
+            new("/cong-viec", "Công việc", "congviec"),
         ]),
         new("Nhân sự", "nhansu",
         [
@@ -137,7 +143,6 @@ else if (Auth.User is { } user)
             new("/phan-bo-quan-ly", "Phân bổ quản lý", "phanbo", Roles: [Roles.Admin, Roles.QuanLy]),
             new("/bac-giao-vien", "Bậc & lương", "luong", Roles: [Roles.Admin]),
             new("/luong-cua-toi", "Lương của tôi", "luong", Roles: [Roles.GiaoVien]),
-            new("/xin-nghi", "Xin nghỉ", "baonghi", Roles: [Roles.GiaoVien, Roles.TroGiang]),
         ]),
         new("Tài chính", "taichinh",
         [

@@ -1,0 +1,157 @@
+@* Tab "Học code" ở chi tiết lớp: làm bài trên web học code theo tuần của học viên đang học (bài đúng mới / lượt nộp), xuất CSV. *@
+
+@if (_dangTai)
+{
+    <Spinner />
+}
+else if (_loi != "")
+{
+    <ErrorText Text="@_loi" />
+}
+else if (_kq is { } kq)
+{
+    @if (!string.IsNullOrEmpty(kq.Loi))
+    {
+        <div class="alert alert-warning mb-3">Chưa lấy được số liệu từ web học code: @kq.Loi</div>
+    }
+    @if (kq.HocVien.Count == 0)
+    {
+        <EmptyState>Lớp chưa có học viên đang học.</EmptyState>
+    }
+    else
+    {
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div class="text-secondary small">Mỗi ô: <b>bài đúng mới</b> / lượt nộp trong tuần (tuần tính từ thứ Hai, mọi bài trên web học code).</div>
+            <div class="d-flex gap-2 align-items-center">
+                <select class="form-select form-select-sm w-auto" value="@_soTuan" @onchange="DoiSoTuan" aria-label="Số tuần">
+                    @foreach (var n in new[] { 4, 8, 12, 26 })
+                    {
+                        <option value="@n">@n tuần</option>
+                    }
+                </select>
+                @if (kq.Tuan.Count > 0)
+                {
+                    <a class="btn btn-sm btn-outline-primary" href="@LinkCsv(kq)" download="@TenFile(kq)"><Icon Name="xuong" /> Xuất CSV</a>
+                }
+            </div>
+        </div>
+
+        @if (kq.Tuan.Count > 0)
+        {
+            <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title">Cả lớp</h3></div>
+                <div class="card-body">
+                    <BieuDoTuanHocCode Tuan="kq.Tuan" SoNop="kq.TongNop" SoDungMoi="kq.TongDungMoi" />
+                </div>
+            </div>
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table table-vcenter card-table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Học viên</th>
+                                @foreach (var t in kq.Tuan)
+                                {
+                                    <th class="text-center text-nowrap">@NhanNgan(t)</th>
+                                }
+                                <th class="text-center">Tổng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var hv in kq.HocVien)
+                            {
+                                var coSo = hv.SoNop.Count == kq.Tuan.Count;
+                                <tr @key="hv.HocVienId">
+                                    <td class="fw-medium text-nowrap">
+                                        @hv.HoTen
+                                        @if (!hv.CoTaiKhoan)
+                                        {
+                                            <span class="badge bg-secondary-lt ms-1">chưa có tài khoản</span>
+                                        }
+                                    </td>
+                                    @for (var i = 0; i < kq.Tuan.Count; i++)
+                                    {
+                                        <td class="text-center text-nowrap @(coSo && hv.SoNop[i] == 0 ? "text-secondary" : "")">
+                                            @if (coSo)
+                                            {
+                                                <b>@hv.SoDungMoi[i]</b>@($" / {hv.SoNop[i]}")
+                                            }
+                                            else
+                                            {
+                                                @("–")
+                                            }
+                                        </td>
+                                    }
+                                    <td class="text-center text-nowrap">@(coSo ? $"{hv.SoDungMoi.Sum()} / {hv.SoNop.Sum()}" : "–")</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr class="fw-semibold">
+                                <td>Cả lớp</td>
+                                @for (var i = 0; i < kq.Tuan.Count; i++)
+                                {
+                                    <td class="text-center text-nowrap" title="@($"{kq.SoHocVienCoNop[i]} học viên có nộp bài")">@kq.TongDungMoi[i] / @kq.TongNop[i]</td>
+                                }
+                                <td class="text-center text-nowrap">@kq.TongDungMoi.Sum() / @kq.TongNop.Sum()</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        }
+    }
+}
+
+@code {
+    [Parameter, EditorRequired] public Guid LopId { get; set; }
+
+    private TienDoTuanLop? _kq;
+    private bool _dangTai = true;
+    private string _loi = "";
+    private int _soTuan = 8;
+    private Guid _daTai;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_daTai == LopId) return;
+        _daTai = LopId;
+        await Tai();
+    }
+
+    private async Task DoiSoTuan(ChangeEventArgs e)
+    {
+        if (!int.TryParse(e.Value?.ToString(), out var n)) return;
+        _soTuan = n;
+        await Tai();
+    }
+
+    private async Task Tai()
+    {
+        _dangTai = true;
+        _loi = "";
+        try
+        {
+            _kq = (await Api.Get<TienDoTuanLop>($"/lop-hoc/{LopId}/hoc-code-tuan" + ApiClient.Qs(("so_tuan", _soTuan)))).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được tiến độ học code";
+        }
+        finally
+        {
+            _dangTai = false;
+        }
+    }
+
+    /// <summary>File CSV (UTF-8 có BOM, ô đã chặn công thức) dựng ngay trên trình duyệt từ số liệu đang xem.</summary>
+    private static string LinkCsv(TienDoTuanLop kq) => "data:text/csv;charset=utf-8;base64," + Convert.ToBase64String(TienDoTuanCsv.TaoFile(kq));
+
+    private static string TenFile(TienDoTuanLop kq)
+    {
+        var ten = new string(kq.TenLop.Select(c => char.IsLetterOrDigit(c) ? c : '-').ToArray()).Trim('-');
+        return $"hoc-code-theo-tuan-{(ten == "" ? "lop" : ten)}-{kq.Tuan.LastOrDefault()}.csv";
+    }
+
+    private static string NhanNgan(string tuan) => TienDoTuanCsv.NhanTuan(tuan) is var s && s.Length == 10 ? s[..5] : s;
+}

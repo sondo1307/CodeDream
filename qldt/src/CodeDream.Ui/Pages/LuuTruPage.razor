@@ -13,9 +13,15 @@
                 }
                 else if (_laAdmin)
                 {
+                    <Button Variant="secondary" OnClick="MoCauHinh" Title="Nơi lưu file đánh giá và file lớp (máy chủ / Google Drive)"><Icon Name="caidat" /> Cài đặt lưu</Button>
                     <Button Variant="secondary" OnClick="MoThungRac"><Icon Name="xoa" /> Thùng rác</Button>
                     <Button Variant="secondary" OnClick="MoTaoThuMuc"><Icon Name="thu_muc_moi" /> Thư mục mới</Button>
                     <label for="luu-tru-chon-file" class="btn btn-primary @(_dangTaiLen ? "disabled" : "")"><Icon Name="tai_len" /> Tải lên</label>
+                }
+                else if (_duocTaiLen)
+                {
+                    @* Người dạy / quản lý của lớp: tải ảnh, video vào thư mục "Video + ảnh" của lớp. *@
+                    <label for="luu-tru-chon-file" class="btn btn-primary @(_dangTaiLen ? "disabled" : "")"><Icon Name="tai_len" /> Tải ảnh / video lớp</label>
                 }
             </div>
         </Actions>
@@ -78,7 +84,7 @@
             </div>
         </div>
 
-        @if (_laAdmin)
+        @if (_laAdmin || _duocTaiLen)
         {
         <div class="vung-tha mb-3 @(_dangKeo ? "dang-keo" : "")" @ondragenter="() => _dangKeo = true" @ondragleave="() => _dangKeo = false" @ondrop="() => _dangKeo = false"
              @ondragover:preventDefault="_dangTaiLen" @ondrop:preventDefault="_dangTaiLen">
@@ -93,7 +99,7 @@
             else
             {
                 <Icon Name="tai_len" Class="text-secondary" />
-                <span class="ms-1">Kéo thả file vào đây hoặc bấm để chọn (nhiều file một lúc, tối đa @KichThuocDep(_toiDa) mỗi file)@(DangTim ? "; file sẽ vào Kho lưu trữ gốc" : "")</span>
+                <span class="ms-1">Kéo thả file vào đây hoặc bấm để chọn (nhiều file một lúc, tối đa @KichThuocDep(_toiDa) mỗi file)@(DangTim ? "; file sẽ vào Kho lưu trữ gốc" : "")@(TaiQuaLop ? "; chỉ ảnh, video hoặc PDF" : "")</span>
             }
         </div>
         }
@@ -207,6 +213,9 @@
             <div class="small text-secondary mt-2">Chỉ hiện 500 mục đầu tiên.</div>
         }
     }
+
+    @* Nơi lưu file đánh giá tự động và file lớp, Google Drive và hàng đợi gửi Drive (chỉ Admin). *@
+    <CaiDatLuuModal Open="_moCaiDat" OnClose="() => _moCaiDat = false" OnDaLuu="DaLuuCaiDat" />
 
     @* Tạo thư mục / đổi tên dùng chung một hộp nhập tên. *@
     <Modal Open="_moTen" OnClose="() => _moTen = false" Title="@(_doiTen is null ? "Thư mục mới" : _doiTen.LaThuMuc ? "Đổi tên thư mục" : "Đổi tên file")">
@@ -331,6 +340,30 @@
     private IJSObjectReference? _js;
 
     private bool _laAdmin;
+
+    /// <summary>Được tải file lên thư mục đang xem (admin; hoặc người của lớp ở thư mục "Video + ảnh").</summary>
+    private bool _duocTaiLen;
+
+    /// <summary>Thư mục đang xem là "Video + ảnh" của lớp này.</summary>
+    private Guid? _lopCuaThuMuc;
+
+    private bool TaiQuaLop => !_laAdmin && _lopCuaThuMuc is not null && !DangTim;
+
+    /// <summary>Hộp cài đặt nơi lưu (chế độ, Google Drive, hàng đợi gửi Drive).</summary>
+    private bool _moCaiDat;
+
+    private void MoCauHinh()
+    {
+        _loi = "";
+        _moCaiDat = true;
+    }
+
+    private void DaLuuCaiDat(string thongBao)
+    {
+        _moCaiDat = false;
+        _thongBao = thongBao;
+    }
+
     private Guid? ThuMucHienTai => Guid.TryParse(ThuMuc, out var g) ? g : null;
 
     protected override void OnInitialized()
@@ -358,6 +391,8 @@
                 _muc = kq?.Muc ?? [];
                 _duongDan = kq?.DuongDan ?? [];
                 if (kq?.ToiDaMoiFile > 0) _toiDa = kq.ToiDaMoiFile;
+                _duocTaiLen = kq?.DuocTaiLen == true;
+                _lopCuaThuMuc = kq?.ThuMucLop == ThuMucLop.VideoAnh ? kq.LopHocId : null;
             }
         }
         catch (Exception e) when (ApiClient.LaLoiGoi(e))
@@ -422,7 +457,10 @@
         _dangTaiLen = true;
         _tongTai = files.Count;
         _daTai = 0;
-        var url = Api.DiaChi("/luu-tru/tai-len" + ApiClient.Qs(("thu_muc_id", thuMucId)));
+        // Người không phải admin tải vào "Video + ảnh" của lớp qua API lưu file vào thư mục lớp (theo chế độ lưu, chỉ ảnh/video/PDF).
+        var url = TaiQuaLop
+            ? Api.DiaChi($"/lop-hoc/{_lopCuaThuMuc}/luu-tru/tai-len" + ApiClient.Qs(("thu_muc", ThuMucLop.VideoAnh)))
+            : Api.DiaChi("/luu-tru/tai-len" + ApiClient.Qs(("thu_muc_id", thuMucId)));
         using var dotnet = DotNetObjectReference.Create(this);
         for (var i = 0; i < files.Count; i++)
         {
@@ -563,7 +601,7 @@
     private async Task Xoa(MucLuuTru m)
     {
         var hoi = m.LaThuMuc ? $"Chuyển thư mục “{m.Ten}” và mọi thứ bên trong vào thùng rác?" : $"Chuyển file “{m.Ten}” vào thùng rác?";
-        if (!await JS.InvokeAsync<bool>("confirm", hoi)) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", hoi)) return;
         await ThucHien(() => Api.Del($"/luu-tru/{m.Id}"), $"Đã chuyển “{m.Ten}” vào thùng rác.");
     }
 
@@ -571,7 +609,7 @@
 
     private async Task XoaVinhVien(MucLuuTru m)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa vĩnh viễn “{m.Ten}”{(m.LaThuMuc ? " và mọi thứ bên trong" : "")}? Không thể hoàn tác.")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Xóa vĩnh viễn “{m.Ten}”{(m.LaThuMuc ? " và mọi thứ bên trong" : "")}? Không thể hoàn tác.")) return;
         await ThucHien(() => Api.Del($"/luu-tru/{m.Id}/vinh-vien"), $"Đã xóa vĩnh viễn “{m.Ten}”.");
     }
 

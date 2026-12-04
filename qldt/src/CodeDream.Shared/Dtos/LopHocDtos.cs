@@ -194,6 +194,38 @@ public class GhiDanhInput
     public string? GhiChu { get; set; }
 }
 
+/// <summary>Ghi danh nhiều học viên vào một lớp trong một lần (mỗi em theo đúng luật ghi danh đơn).</summary>
+public class GhiDanhNhieuInput
+{
+    /// <summary>Số học viên tối đa trong một lần ghi danh.</summary>
+    public const int ToiDa = 200;
+
+    [Required(AllowEmptyStrings = false), Uuid]
+    public string LopHocId { get; set; } = "";
+    public List<string> HocVienIds { get; set; } = [];
+    [JsonConverter(typeof(Rfc3339Converter))]
+    public DateTimeOffset? NgayGhiDanh { get; set; }
+    public string? GhiChu { get; set; }
+}
+
+/// <summary>Kết quả ghi danh của từng học viên trong một lần ghi danh nhiều em.</summary>
+public class KetQuaGhiDanhHocVien
+{
+    public string HocVienId { get; set; } = "";
+    public string HoTen { get; set; } = "";
+    public bool ThanhCong { get; set; }
+    /// <summary>Lý do không ghi danh được (rỗng khi thành công).</summary>
+    public string LyDo { get; set; } = "";
+    public Guid? GhiDanhId { get; set; }
+}
+
+public class KetQuaGhiDanhNhieu
+{
+    public int SoThanhCong { get; set; }
+    public int SoLoi { get; set; }
+    public List<KetQuaGhiDanhHocVien> KetQua { get; set; } = [];
+}
+
 /// <summary>Chuyển học viên sang lớp khác (FR-LH-03).</summary>
 public class ChuyenLopInput
 {

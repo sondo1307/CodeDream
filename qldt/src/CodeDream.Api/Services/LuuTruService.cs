@@ -206,6 +206,123 @@ public class LuuTruService(AppDb db, AppConfig cfg, ILogger<LuuTruService> log)
         foreach (var x in nhom.Where(x => x.KhoaLuu is not null)) XoaFileTrenDia(DuongDanTrenDia(x.KhoaLuu!));
     }
 
+    // ===== Thao tác của hệ thống (cây thư mục lớp, tự lưu file đánh giá) — xem KhoMayChu =====
+
+    /// <summary>Thư mục còn dùng (không trong thùng rác); null nếu không có.</summary>
+    public Task<TepLuuTru?> ThuMucDangDung(Guid id) =>
+        db.TepLuuTrus.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id && x.LaThuMuc && x.VaoThungRacLuc == null);
+
+    /// <summary>Các thư mục còn dùng trùng tên (không phân biệt hoa thường) trong một thư mục cha.</summary>
+    public async Task<List<TepLuuTru>> ThuMucTheoTen(Guid? chaId, string ten)
+    {
+        var thap = ChuanHoaTen(ten).ToLower();
+        return await db.TepLuuTrus.AsNoTracking()
+            .Where(x => x.LaThuMuc && x.VaoThungRacLuc == null && x.ThuMucChaId == chaId && x.Ten.ToLower() == thap)
+            .OrderBy(x => x.CreatedAt).ToListAsync();
+    }
+
+    /// <summary>Tạo thư mục do hệ thống đặt tên; trùng tên thì tự thêm " (1)", " (2)"…</summary>
+    public async Task<TepLuuTru> TaoThuMucHeThong(Guid? chaId, string ten)
+    {
+        await KiemTraThuMucCha(chaId);
+        ten = await TenChuaDung(ChuanHoaTen(ten), chaId, null);
+        var tm = new TepLuuTru { Ten = ten, TenKhongDau = KhongDau(ten), LaThuMuc = true, ThuMucChaId = chaId };
+        db.TepLuuTrus.Add(tm);
+        await db.SaveChangesAsync();
+        return tm;
+    }
+
+    /// <summary>Đổi tên mục do hệ thống đặt (vd đổi tên lớp); trùng tên trong thư mục thì tự thêm " (1)"…</summary>
+    public async Task<TepLuuTru> DoiTenHeThong(Guid id, string ten)
+    {
+        var muc = await DangDung(id);
+        ten = ChuanHoaTen(ten);
+        if (ten == muc.Ten) return muc;
+        muc.Ten = await TenChuaDung(ten, muc.ThuMucChaId, id);
+        muc.TenKhongDau = KhongDau(muc.Ten);
+        if (!muc.LaThuMuc) muc.LoaiNoiDung = LoaiNoiDung(muc.Ten);
+        await db.SaveChangesAsync();
+        return muc;
+    }
+
+    /// <summary>
+    /// Ghi một file do hệ thống tạo vào thư mục. <paramref name="idCu"/> là file đã ghi lần trước cho cùng nguồn
+    /// (vd cùng một đánh giá): còn dùng thì thay nội dung, đặt lại tên và đưa về đúng thư mục; không còn (đã xoá,
+    /// trong thùng rác) thì tạo file mới. Trùng tên với file khác thì tự thêm " (1)"…
+    /// </summary>
+    public async Task<TepLuuTru> GhiFileHeThong(Guid thuMucId, string ten, string? loaiNoiDung, Stream noiDung, Guid? idCu, Guid? nguoiId)
+    {
+        ten = ChuanHoaTen(ten);
+        await KiemTraThuMucCha(thuMucId);
+        var muc = idCu is { } c
+            ? await db.TepLuuTrus.FirstOrDefaultAsync(x => x.Id == c && !x.LaThuMuc && x.VaoThungRacLuc == null && x.KhoaLuu != null)
+            : null;
+        var moi = muc is null;
+        muc ??= new TepLuuTru { NguoiTaoId = nguoiId };
+        muc.KhoaLuu ??= muc.Id.ToString("N");
+        muc.Ten = await TenChuaDung(ten, thuMucId, moi ? null : muc.Id);
+        muc.TenKhongDau = KhongDau(muc.Ten);
+        muc.ThuMucChaId = thuMucId;
+        muc.LoaiNoiDung = string.IsNullOrEmpty(loaiNoiDung) ? LoaiNoiDung(muc.Ten) : loaiNoiDung;
+        muc.KichThuoc = await GhiNoiDung(muc.KhoaLuu, noiDung, ten);
+        if (moi) db.TepLuuTrus.Add(muc);
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch
+        {
+            if (moi) XoaFileTrenDia(DuongDanTrenDia(muc.KhoaLuu));
+            throw;
+        }
+        return muc;
+    }
+
+    /// <summary>Tên do hệ thống ghép (tên lớp, tên học viên…): thay ký tự cấm bằng "-", bỏ ký tự điều khiển, cắt còn 255 ký tự (giữ đuôi file).</summary>
+    public static string ChuanHoaTen(string? ten)
+    {
+        var sb = new StringBuilder();
+        foreach (var ch in (ten ?? "").Normalize(NormalizationForm.FormC))
+        {
+            if (char.IsControl(ch)) sb.Append(' ');
+            else sb.Append(Array.IndexOf(KyTuCam, ch) >= 0 ? '-' : ch);
+        }
+        var s = string.Join(' ', sb.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries)).Trim().TrimEnd('.');
+        if (s is "" or "." or "..") s = "Không tên";
+        if (s.Length > 200)
+        {
+            var duoi = Path.GetExtension(s);
+            if (duoi.Length > 10) duoi = "";
+            s = s[..(200 - duoi.Length)].TrimEnd() + duoi;
+        }
+        return s;
+    }
+
+    /// <summary>Ghi nội dung vào file trên đĩa theo khoá (ghi ra file tạm rồi thay, nên bản cũ còn nguyên nếu ghi lỗi). Trả về số byte.</summary>
+    private async Task<long> GhiNoiDung(string khoa, Stream noiDung, string ten)
+    {
+        var dich = DuongDanTrenDia(khoa);
+        Directory.CreateDirectory(Path.GetDirectoryName(dich)!);
+        var tam = dich + "." + Guid.NewGuid().ToString("N")[..8] + ".tai";
+        try
+        {
+            long dai;
+            await using (var ra = File.Create(tam))
+            {
+                await noiDung.CopyToAsync(ra);
+                dai = ra.Length;
+            }
+            if (dai == 0) throw ApiException.BadRequest($"File \"{ten}\" rỗng");
+            if (dai > cfg.LuuTruToiDaByte) throw ApiException.BadRequest($"File \"{ten}\" vượt quá {cfg.LuuTruToiDaByte / 1024 / 1024} MB");
+            File.Move(tam, dich, overwrite: true);
+            return dai;
+        }
+        finally
+        {
+            XoaFileTrenDia(tam);
+        }
+    }
+
     // ===== Hỗ trợ =====
 
     private async Task<TepLuuTru> DangDung(Guid id) =>
@@ -275,10 +392,10 @@ public class LuuTruService(AppDb db, AppConfig cfg, ILogger<LuuTruService> log)
             throw ApiException.BadRequest($"Thư mục này đã có mục tên \"{ten}\"");
     }
 
-    /// <summary>"a.pdf" → "a (1).pdf", "a (2).pdf"… nếu tên đã có trong thư mục.</summary>
-    private async Task<string> TenChuaDung(string ten, Guid? thuMucId)
+    /// <summary>"a.pdf" → "a (1).pdf", "a (2).pdf"… nếu tên đã có trong thư mục (không tính mục <paramref name="boQua"/>).</summary>
+    private async Task<string> TenChuaDung(string ten, Guid? thuMucId, Guid? boQua = null)
     {
-        var daCo = (await db.TepLuuTrus.Where(x => x.ThuMucChaId == thuMucId && x.VaoThungRacLuc == null)
+        var daCo = (await db.TepLuuTrus.Where(x => x.ThuMucChaId == thuMucId && x.VaoThungRacLuc == null && x.Id != boQua)
             .Select(x => x.Ten).ToListAsync()).Select(t => t.ToLower()).ToHashSet();
         if (!daCo.Contains(ten.ToLower())) return ten;
         var duoi = Path.GetExtension(ten);
@@ -312,6 +429,8 @@ public class LuuTruService(AppDb db, AppConfig cfg, ILogger<LuuTruService> log)
         }
         return sb.ToString().Normalize(NormalizationForm.FormC).Trim();
     }
+
+    public static string LoaiTheoTen(string ten) => LoaiNoiDung(ten);
 
     private static string LoaiNoiDung(string ten) =>
         LoaiTheoDuoi.TryGetContentType(ten, out var loai) ? loai : "application/octet-stream";

@@ -72,7 +72,7 @@ public class DashboardService(AppDb db)
 
         // Tổng công nợ = tổng học phí khóa (ghi danh đang học/bảo lưu) − đã thu ròng.
         var tongHp = F(await Q<decimal>("""
-            SELECT COALESCE(SUM(kh.hoc_phi),0) AS "Value" FROM ghi_danh gd
+            SELECT COALESCE(SUM(COALESCE(gd.hoc_phi_chot, kh.hoc_phi)),0) AS "Value" FROM ghi_danh gd
             JOIN lop_hoc lh ON lh.id = gd.lop_hoc_id
             JOIN khoa_hoc kh ON kh.id = lh.khoa_hoc_id
             WHERE gd.deleted_at IS NULL AND gd.trang_thai IN ({0}, {1})
@@ -85,7 +85,10 @@ public class DashboardService(AppDb db)
             """;
         var daThu = F(await Q<decimal>(tongTheoTrangThai, ThanhToanStatus.DaThanhToan));
         var daHoan = F(await Q<decimal>(tongTheoTrangThai, ThanhToanStatus.Hoan));
-        tq.TongCongNo = tongHp - (daThu - daHoan);
+        // Tiền bảo lưu chuyển giữa hai lớp: trong phạm vi một quản lý không bù trừ hết nên phải tính.
+        var chuyenDen = F(await Q<decimal>(tongTheoTrangThai, ThanhToanStatus.ChuyenDen));
+        var chuyenDi = F(await Q<decimal>(tongTheoTrangThai, ThanhToanStatus.ChuyenDi));
+        tq.TongCongNo = tongHp - (daThu - daHoan + chuyenDen - chuyenDi);
         if (tq.TongCongNo < 0) tq.TongCongNo = 0;
 
         // Lead (CRM) — toàn trung tâm (không gắn với lớp).

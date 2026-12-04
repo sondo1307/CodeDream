@@ -61,7 +61,9 @@ public static class NhanNhatKy
         ["don_xin_nghi_gv"] = "Đơn nghỉ GV", ["don_xin_nghi_gv_buoi"] = "Buổi nghỉ GV", ["phan_hoi_luong_lich_su"] = "Phản hồi lương",
         ["danh_gia_buoi"] = "Đánh giá buổi", ["cau_hinh"] = "Cấu hình",
         ["tep_luu_tru"] = "Lưu trữ file",
-        ["gv_vao_lop"] = "Giờ vào lớp GV", ["loi_tru_luong"] = "Cấu hình trừ lương", ["khoan_tru_luong"] = "Khoản trừ lương",
+        ["gv_vao_lop"] = "Giờ vào lớp GV", ["loi_tru_luong"] = "Cấu hình trừ lương", ["khoan_tru_luong"] = "Khoản trừ lương", ["tra_luong"] = "Trả lương", ["khoan_cong_luong"] = "Khoản cộng lương",
+        ["don_tu"] = "Đơn từ", ["cot_cong_viec"] = "Cột công việc", ["the_cong_viec"] = "Thẻ công việc",
+        ["bao_luu"] = "Bảo lưu", ["cham_soc_tai_tuc"] = "Chăm sóc tái tục",
     };
 
     public static readonly Dictionary<string, string> Cot = new()
@@ -76,6 +78,7 @@ public static class NhanNhatKy
         ["nguoi_dung_id"] = "Người", ["so_buoi"] = "Số buổi", ["deleted_at"] = "Đã xóa lúc",
         ["kich_hoat"] = "Kích hoạt", ["quan_he"] = "Quan hệ", ["zalo_user_id"] = "Zalo", ["zalo_lien_ket_luc"] = "Liên kết Zalo lúc",
         ["zalo_ma_lien_ket"] = "Mã liên kết Zalo", ["zalo_ma_het_han"] = "Mã Zalo hết hạn", ["phuong_thuc"] = "Phương thức",
+        ["loai"] = "Loại", ["thang"] = "Tháng",
     };
 
     public static readonly Dictionary<string, string> HanhDong = new() { ["tao"] = "Tạo", ["sua"] = "Sửa", ["xoa"] = "Xóa", ["khoi_phuc"] = "Khôi phục", ["dang_nhap"] = "Đăng nhập" };

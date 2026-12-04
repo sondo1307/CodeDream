@@ -52,6 +52,19 @@ public static class PhamVi
     }
 
     /// <summary>
+    /// Được lưu file (ảnh, video…) vào thư mục lớp: Admin, Quản lý của lớp, giáo viên hoặc trợ giảng của lớp
+    /// (như người ghi đánh giá cuối khoá). Lớp không tồn tại → false.
+    /// </summary>
+    public static async Task<bool> DuocGhiFileLop(this AppDb db, NguoiDung user, Guid lopId)
+    {
+        if (user.CoVaiTro(Roles.Admin)) return await db.LopHocs.AnyAsync(l => l.Id == lopId);
+        var lop = await db.LopHocs.AsNoTracking().Where(l => l.Id == lopId)
+            .Select(l => new { l.QuanLyId, l.GiaoVienId, l.TroGiangId }).FirstOrDefaultAsync();
+        if (lop is null) return false;
+        return (user.CoVaiTro(Roles.QuanLy) && lop.QuanLyId == user.Id) || lop.GiaoVienId == user.Id || lop.TroGiangId == user.Id;
+    }
+
+    /// <summary>
     /// Xem một lớp. Chỉ giới hạn tài khoản xem theo lớp mình dạy (<see cref="PhamViLop.GiaoVienId"/>):
     /// GV chính/trợ giảng của lớp xem cả lớp; người chỉ dạy thay vài buổi thì trả true (chỉ thấy các buổi của mình);
     /// còn lại 403. Lớp không tồn tại trả false để nơi gọi báo 404.

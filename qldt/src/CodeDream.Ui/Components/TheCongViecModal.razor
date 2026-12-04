@@ -1,0 +1,155 @@
+@* Xem / sửa một thẻ công việc. Admin, Quản lý sửa và xoá được; người được giao chỉ chuyển cột. *@
+@inject IJSRuntime JS
+
+<Modal OnClose="OnClose" Title="@(DuocQuanLy ? "Thẻ công việc" : The.TieuDe)" Size="lg">
+    <Footer>
+        @if (DuocQuanLy)
+        {
+            <Button Variant="danger" Class="me-auto" Disabled="_luu" OnClick="Xoa"><Icon Name="xoa" /> Xoá thẻ</Button>
+            <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+            <Button OnClick="Luu" Disabled="_luu">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+        }
+        else
+        {
+            <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Đóng</Button>
+        }
+    </Footer>
+    <ChildContent>
+        @if (DuocQuanLy)
+        {
+            <div class="row g-3">
+                <div class="col-12"><Input Label="Tiêu đề" @bind-Value="_tieuDe" /></div>
+                <div class="col-12"><Textarea Label="Mô tả" Rows="5" @bind-Value="_moTa" /></div>
+                <div class="col-12 col-sm-6">
+                    <Select Label="Người được giao" @bind-Value="_giao">
+                        <option value="">— Chưa giao —</option>
+                        @foreach (var n in NhanSu)
+                        {
+                            <option @key="n.Id" value="@n.Id">@n.HoTen</option>
+                        }
+                    </Select>
+                </div>
+                <div class="col-12 col-sm-6"><Input Type="date" Label="Hạn chót" @bind-Value="_han" /></div>
+                <div class="col-12 col-sm-6">
+                    <Select Label="Ưu tiên" @bind-Value="_uuTien">
+                        @foreach (var u in new[] { UuTienCongViec.Thap, UuTienCongViec.TrungBinh, UuTienCongViec.Cao })
+                        {
+                            <option @key="u" value="@u">@UuTienCongViec.Ten(u)</option>
+                        }
+                    </Select>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <span class="form-label">Nhãn (không bắt buộc)</span>
+                    <div class="d-flex gap-2">
+                        <input class="form-control" value="@_nhan" placeholder="Ví dụ: Tuyển sinh" @oninput="e => _nhan = e.Value?.ToString()" />
+                        <input type="color" class="form-control form-control-color" title="Màu nhãn" value="@(_mauNhan ?? "#7c3aed")" @onchange="e => _mauNhan = e.Value?.ToString()" />
+                    </div>
+                </div>
+                <div class="col-12 small text-secondary">
+                    Cột: <b>@TenCot</b> · Tạo bởi @(The.TenNguoiTao ?? "—") lúc @Format.NgayGio(The.CreatedAt)
+                </div>
+            </div>
+        }
+        else
+        {
+            @if (!string.IsNullOrEmpty(The.Nhan))
+            {
+                <span class="badge mb-2" style="background:@(The.MauNhan ?? "#7c3aed");color:#fff">@The.Nhan</span>
+            }
+            <dl class="row mb-0">
+                <dt class="col-4">Cột</dt><dd class="col-8">@TenCot</dd>
+                <dt class="col-4">Người được giao</dt><dd class="col-8">@(The.TenNguoiDuocGiao ?? "Chưa giao")</dd>
+                <dt class="col-4">Hạn chót</dt><dd class="col-8">@(The.HanChot?.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture) ?? "—")</dd>
+                <dt class="col-4">Ưu tiên</dt><dd class="col-8">@UuTienCongViec.Ten(The.UuTien)</dd>
+                <dt class="col-4">Người giao</dt><dd class="col-8">@(The.TenNguoiTao ?? "—")</dd>
+            </dl>
+            @if (!string.IsNullOrEmpty(The.MoTa))
+            {
+                <div class="mt-3 text-break" style="white-space:pre-line">@The.MoTa</div>
+            }
+            @if (DuocKeo)
+            {
+                <div class="mt-3" style="max-width:18rem">
+                    <Select Label="Chuyển sang cột" Value="@The.CotId.ToString()" ValueChanged="ChuyenCot" Disabled="_luu">
+                        @foreach (var c in Cots)
+                        {
+                            <option @key="c.Id" value="@c.Id">@c.Ten</option>
+                        }
+                    </Select>
+                </div>
+            }
+        }
+        @if (_loi != "")
+        {
+            <div class="mt-3"><ErrorText Text="@_loi" /></div>
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public TheCongViecDto The { get; set; } = default!;
+    [Parameter] public List<CotCongViecDto> Cots { get; set; } = [];
+    [Parameter] public List<NhanSuNgan> NhanSu { get; set; } = [];
+    [Parameter] public bool DuocQuanLy { get; set; }
+    /// <summary>Người xem được chuyển cột thẻ này (thẻ được giao cho mình).</summary>
+    [Parameter] public bool DuocKeo { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    /// <summary>Đã lưu / xoá / chuyển cột: trang tải lại bảng.</summary>
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private string? _tieuDe;
+    private string? _moTa;
+    private string? _giao;
+    private string? _han;
+    private string? _uuTien;
+    private string? _nhan;
+    private string? _mauNhan;
+    private bool _luu;
+    private string _loi = "";
+
+    private string TenCot => Cots.FirstOrDefault(c => c.Id == The.CotId)?.Ten ?? "—";
+
+    protected override void OnInitialized()
+    {
+        (_tieuDe, _moTa, _giao, _han, _uuTien, _nhan, _mauNhan) = (The.TieuDe, The.MoTa, The.NguoiDuocGiaoId?.ToString() ?? "",
+            The.HanChot?.ToString("yyyy-MM-dd"), The.UuTien, The.Nhan, The.MauNhan);
+    }
+
+    private async Task Chay(Func<Task> viec)
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            await viec();
+            await OnDone.InvokeAsync();
+            await OnClose.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+
+    private Task Luu() => Chay(() => Api.Put($"/cong-viec/the/{The.Id}", new LuuTheCongViecInput
+    {
+        TieuDe = _tieuDe, MoTa = _moTa, NguoiDuocGiaoId = _giao, UuTien = _uuTien, Nhan = _nhan,
+        MauNhan = string.IsNullOrWhiteSpace(_nhan) ? null : _mauNhan,
+        HanChot = DateOnly.TryParseExact(_han, "yyyy-MM-dd", out var d) ? d : null,
+    }));
+
+    private async Task Xoa()
+    {
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Xoá thẻ \"{The.TieuDe}\"?")) return;
+        await Chay(() => Api.Del($"/cong-viec/the/{The.Id}"));
+    }
+
+    // Chuyển cột từ popup (tiện trên điện thoại, nơi không kéo thả được): đưa xuống cuối cột.
+    private Task ChuyenCot(string cotId) =>
+        cotId == The.CotId.ToString() ? Task.CompletedTask
+            : Chay(() => Api.Put($"/cong-viec/the/{The.Id}/di-chuyen", new DiChuyenTheInput { CotId = cotId, ViTri = int.MaxValue }));
+}

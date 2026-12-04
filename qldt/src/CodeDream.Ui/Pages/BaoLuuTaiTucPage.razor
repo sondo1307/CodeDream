@@ -1,0 +1,339 @@
+@page "/bao-luu-tai-tuc"
+
+@* Bảo lưu & tái tục: danh sách học viên cần tái tục (chăm sóc, tái tục) và bảo lưu (học lại, gia hạn, huỷ).
+   Admin, Lễ tân/Kế toán xem mọi lớp; Quản lý chỉ lớp mình quản lý (API tự lọc). *@
+
+<div>
+    <PageHeader Title="Bảo lưu & tái tục" Subtitle="Chăm sóc học viên sắp/vừa học xong để tái tục, theo dõi học viên bảo lưu.">
+        <Actions>
+            @if (Auth.CoVaiTro(Roles.Admin))
+            {
+                <Button Variant="secondary" OnClick="MoCauHinh">Cấu hình</Button>
+            }
+        </Actions>
+    </PageHeader>
+
+    @if (_cauHinh is { } ch)
+    {
+        <Modal Title="Cấu hình bảo lưu & tái tục" OnClose="() => _cauHinh = null">
+            <Footer>
+                <Button Variant="secondary" OnClick="() => _cauHinh = null">Hủy</Button>
+                <Button OnClick="LuuCauHinh" Disabled="_luuCh">@(_luuCh ? "Đang lưu..." : "Lưu")</Button>
+            </Footer>
+            <ChildContent>
+                <div class="row g-3">
+                    <div class="col-sm-6"><NumberInput TValue="int" Label="Hạn bảo lưu mặc định (ngày)" @bind-Value="ch.HanMacDinhNgay" Min="1" /></div>
+                    <div class="col-sm-6"><NumberInput TValue="int" Label="Nhắc trước khi hết hạn (ngày)" @bind-Value="ch.NhacTruocNgay" Min="0" /></div>
+                    <div class="col-sm-6"><NumberInput TValue="int" Label="Cần tái tục khi lớp còn ≤ (buổi)" @bind-Value="ch.NguongBuoi" Min="0" /></div>
+                    <div class="col-sm-6"><NumberInput TValue="int" Label="Lớp vừa xong trong (ngày)" @bind-Value="ch.SoNgaySauKetThuc" Min="0" /></div>
+                    <div class="col-sm-6"><NumberInput TValue="int" Label="Kỳ tính tỉ lệ tái tục (ngày)" @bind-Value="ch.KyTyLeNgay" Min="1" /></div>
+                </div>
+            </ChildContent>
+        </Modal>
+    }
+
+    @if (_tk is { } tk)
+    {
+        <div class="row row-cards mb-3">
+            @The("Cần tái tục", tk.CanTaiTuc.ToString(), "", $"{tk.ChuaLienHe} chưa liên hệ · {tk.Hen} hẹn")
+            @The("Tỉ lệ tái tục", tk.TyLeTaiTuc is { } tl ? tl.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%" : "—", "text-green",
+                $"{tk.SoDaTaiTucKy}/{tk.SoKetThucKy} học viên, {tk.KyNgay} ngày qua")
+            @The("Đang bảo lưu", tk.DangBaoLuu.ToString(), "", "")
+            @The("Bảo lưu sắp / đã hết hạn", $"{tk.BaoLuuSapHetHan} / {tk.BaoLuuHetHan}", tk.BaoLuuHetHan > 0 ? "text-red" : "text-orange", "Cần liên hệ xếp lớp")
+        </div>
+    }
+
+    <ul class="nav nav-tabs mb-3">
+        <li class="nav-item">
+            <button type="button" class="nav-link @(_tab == "tai-tuc" ? "active" : "")" @onclick='() => DoiTab("tai-tuc")'>Cần tái tục</button>
+        </li>
+        <li class="nav-item">
+            <button type="button" class="nav-link @(_tab == "bao-luu" ? "active" : "")" @onclick='() => DoiTab("bao-luu")'>Bảo lưu</button>
+        </li>
+    </ul>
+
+    @if (_loi != "")
+    {
+        <div class="mb-3"><ErrorText Text="@_loi" /></div>
+    }
+
+    @if (_tab == "tai-tuc")
+    {
+        <div class="row mb-3">
+            <div class="col-auto">
+                <Select Value="@_locChamSoc" ValueChanged="DoiLocChamSoc">
+                    <option value="">Cần chăm sóc (trừ không tái tục)</option>
+                    <option value="chua_lien_he">Chưa liên hệ</option>
+                    <option value="da_lien_he">Đã liên hệ</option>
+                    <option value="hen">Hẹn</option>
+                    <option value="khong_tai_tuc">Không tái tục</option>
+                    <option value="tat_ca">Tất cả</option>
+                </Select>
+            </div>
+        </div>
+        @if (_dangTai)
+        {
+            <Spinner />
+        }
+        else if (_taiTuc.Count == 0)
+        {
+            <EmptyState>Không có học viên cần tái tục.</EmptyState>
+        }
+        else
+        {
+            <Table>
+                <Head>
+                    <tr><Th>Học viên</Th><Th>Lớp</Th><Th>Lý do</Th><Th>Chăm sóc</Th><Th></Th></tr>
+                </Head>
+                <ChildContent>
+                    @foreach (var d in _taiTuc)
+                    {
+                        <Tr @key="d.GhiDanhId">
+                            <Td>
+                                <a href="/hoc-vien/@d.HocVienId" class="fw-medium">@d.HoTen</a>
+                                @if (!string.IsNullOrEmpty(d.SoDienThoai))
+                                {
+                                    <div class="small text-secondary">@d.SoDienThoai</div>
+                                }
+                            </Td>
+                            <Td><div>@d.TenLop</div><div class="small text-secondary">@d.TenKhoa</div></Td>
+                            <Td>
+                                <Badge Tt="@d.LyDo" />
+                                <div class="small text-secondary">
+                                    @(d.LyDo == LyDoTaiTuc.SapKetThuc ? $"còn {d.SoBuoiConLai} buổi" : $"kết thúc {Format.Ngay(d.NgayKetThuc)}")
+                                </div>
+                            </Td>
+                            <Td>
+                                <Badge Tt="@d.TrangThaiChamSoc" />
+                                @if (d.NgayHen is { } h)
+                                {
+                                    <span class="small ms-1">@h.ToString("dd/MM/yyyy")</span>
+                                }
+                                @if (!string.IsNullOrEmpty(d.LyDoKhongTaiTuc) || !string.IsNullOrEmpty(d.GhiChuChamSoc))
+                                {
+                                    <div class="small text-secondary text-truncate" style="max-width:16rem" title="@(d.LyDoKhongTaiTuc ?? d.GhiChuChamSoc)">@(d.LyDoKhongTaiTuc ?? d.GhiChuChamSoc)</div>
+                                }
+                            </Td>
+                            <Td Class="text-end">
+                                <div class="btn-list justify-content-end flex-nowrap">
+                                    <Button Variant="secondary" Class="btn-sm" OnClick="() => _chamSoc = d">Chăm sóc</Button>
+                                    <Button Class="btn-sm" OnClick="() => _taiTucMo = d">Tái tục</Button>
+                                </div>
+                            </Td>
+                        </Tr>
+                    }
+                </ChildContent>
+            </Table>
+        }
+    }
+    else
+    {
+        <div class="row mb-3">
+            <div class="col-auto">
+                <Select Value="@_locBaoLuu" ValueChanged="DoiLocBaoLuu">
+                    <option value="">Đang bảo lưu (mọi hạn)</option>
+                    <option value="sap_het_han">Sắp hết hạn</option>
+                    <option value="het_han">Đã hết hạn</option>
+                    <option value="da_hoc_lai">Đã học lại</option>
+                    <option value="da_huy">Đã huỷ</option>
+                    <option value="tat_ca">Tất cả</option>
+                </Select>
+            </div>
+        </div>
+        @if (_dangTai)
+        {
+            <Spinner />
+        }
+        else if (_baoLuu.Count == 0)
+        {
+            <EmptyState>Không có bảo lưu.</EmptyState>
+        }
+        else
+        {
+            <Table>
+                <Head>
+                    <tr><Th>Học viên</Th><Th>Lớp</Th><Th>Thời gian</Th><Th Class="text-end">Buổi đã học / còn</Th><Th Class="text-end">Tiền bảo lưu</Th><Th>Trạng thái</Th><Th></Th></tr>
+                </Head>
+                <ChildContent>
+                    @foreach (var b in _baoLuu)
+                    {
+                        var mo = b.TrangThai == BaoLuuStatus.DangBaoLuu;
+                        <Tr @key="b.Id">
+                            <Td>
+                                <a href="/hoc-vien/@b.HocVienId" class="fw-medium">@b.HoTen</a>
+                                <div class="small text-secondary text-truncate" style="max-width:14rem" title="@b.LyDo">@b.LyDo</div>
+                            </Td>
+                            <Td><div>@b.TenLop</div><div class="small text-secondary">@b.TenKhoa</div></Td>
+                            <Td>
+                                @b.NgayBatDau.ToString("dd/MM/yyyy") → @b.HanBaoLuu.ToString("dd/MM/yyyy")
+                                @if (mo)
+                                {
+                                    <div class="small @(b.SoNgayConLai < 0 ? "text-red" : "text-secondary")">
+                                        @(b.SoNgayConLai < 0 ? $"quá hạn {-b.SoNgayConLai} ngày" : $"còn {b.SoNgayConLai} ngày")
+                                    </div>
+                                }
+                            </Td>
+                            <Td Class="text-end">@b.SoBuoiDaHoc / @b.SoBuoiConLai</Td>
+                            <Td Class="text-end fw-semibold">@Format.Tien(b.SoTienBaoLuu)</Td>
+                            <Td>
+                                <Badge Tt="@b.TrangThaiHieuLuc" />
+                                @if (b.TenLopMoi is not null)
+                                {
+                                    <div class="small text-secondary">→ @b.TenLopMoi</div>
+                                }
+                            </Td>
+                            <Td Class="text-end">
+                                @if (mo)
+                                {
+                                    <div class="btn-list justify-content-end flex-nowrap">
+                                        <Button Class="btn-sm" OnClick="() => _hocLai = b">Học lại</Button>
+                                        <Button Variant="secondary" Class="btn-sm" OnClick="() => (_sua, _huy) = (b, false)">Gia hạn / sửa</Button>
+                                        <Button Variant="secondary" Class="btn-sm" OnClick="() => (_sua, _huy) = (b, true)">Huỷ</Button>
+                                    </div>
+                                }
+                            </Td>
+                        </Tr>
+                    }
+                </ChildContent>
+            </Table>
+        }
+    }
+
+    @if (_chamSoc is { } cs)
+    {
+        <ChamSocModal Dong="cs" OnClose="() => _chamSoc = null" OnDone="TaiLai" />
+    }
+    @if (_taiTucMo is { } tt)
+    {
+        <TaiTucModal Dong="tt" OnClose="() => _taiTucMo = null" OnDone="TaiLai" />
+    }
+    @if (_hocLai is { } hl)
+    {
+        <HocLaiModal Bl="hl" OnClose="() => _hocLai = null" OnDone="TaiLai" />
+    }
+    @if (_sua is { } s)
+    {
+        <SuaBaoLuuModal Bl="s" Huy="_huy" OnClose="() => _sua = null" OnDone="TaiLai" />
+    }
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "tab")] public string? TabQ { get; set; }
+
+    private string _tab = "tai-tuc";
+    private ThongKeBaoLuuTaiTuc? _tk;
+    private List<TaiTucDong> _taiTuc = [];
+    private List<BaoLuuDong> _baoLuu = [];
+    private string _locChamSoc = "";
+    private string _locBaoLuu = "";
+    private bool _dangTai = true;
+    private string _loi = "";
+
+    private TaiTucDong? _chamSoc;
+    private TaiTucDong? _taiTucMo;
+    private BaoLuuDong? _hocLai;
+    private BaoLuuDong? _sua;
+    private bool _huy;
+
+    private RenderFragment The(string nhan, string giaTri, string mau, string phu) =>
+        @<div class="col-sm-6 col-lg-3">
+            <div class="card h-100 the-so-lieu">
+                <div class="card-body">
+                    <div class="subheader">@nhan</div>
+                    <div class="h1 mt-2 mb-1 text-nowrap @mau">@giaTri</div>
+                    @if (phu != "")
+                    {
+                        <div class="text-secondary">@phu</div>
+                    }
+                </div>
+            </div>
+        </div>;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Auth.CoVaiTro(Roles.Admin, Roles.QuanLy, Roles.LeTanKeToan) || !Auth.CoQuyen(Modules.HocVien, Actions.Update))
+        {
+            Nav.NavigateTo(Auth.TrangChinh(), replace: true);
+            return;
+        }
+        _tab = TabQ == "bao-luu" ? "bao-luu" : "tai-tuc";
+        await TaiLai();
+    }
+
+    private async Task TaiLai()
+    {
+        _dangTai = true;
+        _loi = "";
+        try
+        {
+            var tTk = Api.Get<ThongKeBaoLuuTaiTuc>("/tai-tuc/thong-ke");
+            if (_tab == "tai-tuc")
+                _taiTuc = (await Api.Get<List<TaiTucDong>>("/tai-tuc" + ApiClient.Qs(("cham_soc", _locChamSoc)))).Data ?? [];
+            else
+                _baoLuu = (await Api.Get<List<BaoLuuDong>>("/bao-luu" + ApiClient.Qs(("trang_thai", _locBaoLuu)))).Data ?? [];
+            _tk = (await tTk).Data;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được dữ liệu";
+        }
+        finally
+        {
+            _dangTai = false;
+        }
+    }
+
+    private Task DoiTab(string tab)
+    {
+        if (tab == _tab) return Task.CompletedTask;
+        _tab = tab;
+        Nav.NavigateTo(tab == "bao-luu" ? "/bao-luu-tai-tuc?tab=bao-luu" : "/bao-luu-tai-tuc", replace: true);
+        return TaiLai();
+    }
+
+    private Task DoiLocChamSoc(string v)
+    {
+        _locChamSoc = v;
+        return TaiLai();
+    }
+
+    private CauHinhBaoLuuTaiTuc? _cauHinh;
+    private bool _luuCh;
+
+    private async Task MoCauHinh()
+    {
+        try
+        {
+            _cauHinh = (await Api.Get<CauHinhBaoLuuTaiTuc>("/bao-luu-tai-tuc/cau-hinh")).Data ?? new();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+    }
+
+    private async Task LuuCauHinh()
+    {
+        _luuCh = true;
+        try
+        {
+            await Api.Put("/bao-luu-tai-tuc/cau-hinh", _cauHinh);
+            _cauHinh = null;
+            await TaiLai();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luuCh = false;
+        }
+    }
+
+    private Task DoiLocBaoLuu(string v)
+    {
+        _locBaoLuu = v;
+        return TaiLai();
+    }
+}

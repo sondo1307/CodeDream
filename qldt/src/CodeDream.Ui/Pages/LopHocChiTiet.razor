@@ -69,6 +69,13 @@ else
                         <div class="small text-secondary mt-1">Ghi chú: @lop.GhiChu</div>
                     }
                 </div>
+                @if (!ChiDayThay)
+                {
+                    @* Thư mục lớp trong Lưu trữ: file đánh giá tự lưu, và "Video + ảnh" để người dạy / quản lý tải ảnh, video của lớp. *@
+                    <div class="col-auto">
+                        <Button Variant="secondary" Disabled="_moThuMuc" OnClick="MoThuMucLop" Title="Lớp học / tên lớp trong Lưu trữ file"><Icon Name="luutru" /> Thư mục lớp</Button>
+                    </div>
+                }
                 @if (SuaLop)
                 {
                     <div class="col-auto">
@@ -122,6 +129,9 @@ else
                 <li class="nav-item">
                     <button @onclick="@(() => _tab = "ck")" class="nav-link @(_tab == "ck" ? "active" : "")">Đánh giá học sinh</button>
                 </li>
+                <li class="nav-item">
+                    <button @onclick="@(() => _tab = "hc")" class="nav-link @(_tab == "hc" ? "active" : "")">Học code theo tuần</button>
+                </li>
             }
         </ul>
 
@@ -172,6 +182,10 @@ else
         else if (_tab == "ck")
         {
             <LopDanhGiaCuoiKhoa Lop="lop" GhiDanhs="_ghiDanhs" OnDongLop="DaDongLop" />
+        }
+        else if (_tab == "hc" && !ChiDayThay)
+        {
+            <LopHocCodeTuanTab LopId="lop.Id" />
         }
         else
         {
@@ -490,7 +504,7 @@ else
         var lop = _lop!;
         var daHoc = _buois.Count(b => b.TrangThai == BuoiStatus.DaDay);
         var conLai = _buois.Count(b => b.TrangThai == BuoiStatus.TheoKeHoach && b.NgayGio > Now);
-        if (!await JS.InvokeAsync<bool>("confirm",
+        if (!await JS.InvokeAsync<bool>("cdXacNhan",
                 $"Đóng {(lop.LaHocThu ? "lớp học thử" : "lớp")} \"{lop.Ten}\"?\n\nĐã học {daHoc} buổi. {conLai} buổi theo kế hoạch chưa học sẽ bị bỏ, lớp chuyển sang \"Đã kết thúc\". Nên lưu đánh giá cuối khoá trước nếu cần."))
             return;
         _thongBao = "";
@@ -510,7 +524,7 @@ else
 
     private async Task MoLaiLop()
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Mở lại lớp \"{_lop!.Ten}\"? Lớp quay về \"Đang học\" và các buổi theo kế hoạch đã bỏ khi đóng được khôi phục.")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Mở lại lớp \"{_lop!.Ten}\"? Lớp quay về \"Đang học\" và các buổi theo kế hoạch đã bỏ khi đóng được khôi phục.")) return;
         _thongBao = "";
         _dangChuyen = true;
         try
@@ -548,7 +562,7 @@ else
     /// <summary>Lớp học thử đạt: chuyển sang lớp chính thức, các buổi đã học tính vào khoá và sinh tiếp phần còn lại.</summary>
     private async Task ChuyenChinhThuc()
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Chuyển \"{_lop!.Ten}\" sang lớp chính thức? Các buổi đã học được tính vào số buổi của khoá, các buổi còn lại sinh tiếp theo lịch lặp.")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Chuyển \"{_lop!.Ten}\" sang lớp chính thức? Các buổi đã học được tính vào số buổi của khoá, các buổi còn lại sinh tiếp theo lịch lặp.")) return;
         _thongBao = "";
         _dangChuyen = true;
         try
@@ -562,6 +576,25 @@ else
             _thongBao = e is ApiError ? e.Message : "Lỗi kết nối";
         }
         finally { _dangChuyen = false; }
+    }
+
+    private bool _moThuMuc;
+
+    /// <summary>Mở thư mục của lớp trong trang Lưu trữ (tạo "Lớp học / tên lớp / 4 thư mục con" nếu chưa có).</summary>
+    private async Task MoThuMucLop()
+    {
+        _thongBao = "";
+        _moThuMuc = true;
+        try
+        {
+            if ((await Api.Get<ThuMucLopDto>($"/lop-hoc/{Id}/thu-muc-luu-tru")).Data is { } tm)
+                Nav.NavigateTo($"luu-tru?thu_muc={tm.ThuMucLopId}");
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _thongBao = e is ApiError ? e.Message : "Không mở được thư mục lớp";
+        }
+        finally { _moThuMuc = false; }
     }
 
     private async Task SinhLich()

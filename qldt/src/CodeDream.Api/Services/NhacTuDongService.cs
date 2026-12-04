@@ -591,7 +591,7 @@ public class NhacTuDongService(AppDb db, ZaloService zalo, HocCodeClient hocCode
             if (!cfg.Bat || (!cfg.GuiPhuHuynh && !cfg.GuiHocSinh) || !await zalo.DaKetNoi()) return 0;
 
             var hs = await db.HocViens.AsNoTracking().Where(h => h.Id == hocVienId)
-                .Select(h => new { h.HoTen, h.ZaloUserId, Ph = h.PhuHuynhs!.Select(p => new { p.Id, p.ZaloUserId }).ToList() })
+                .Select(h => new { h.HoTen, h.ZaloUserId, h.UserId, Ph = h.PhuHuynhs!.Select(p => new { p.Id, p.ZaloUserId }).ToList() })
                 .FirstOrDefaultAsync();
             if (hs is null) return 0;
 
@@ -611,17 +611,26 @@ public class NhacTuDongService(AppDb db, ZaloService zalo, HocCodeClient hocCode
             }
             bien["tieu_de"] = tieuDe;
             bien["noi_dung"] = noiDung;
+            // Báo cáo tiến độ: thêm câu "Tuần này ... làm đúng N bài mới (tuần trước M)" từ web học code.
+            // hoc-code lỗi / chậm quá 5 giây / em không làm bài trên web học code thì gửi tin như cũ.
+            var cauTuan = "";
+            if (loai == HanhDongZalo.BaoTienDo && hs.UserId is { } uid)
+            {
+                var (tuan, _) = await hocCode.TienDoTheoTuan([uid], null, 2, HocCodeTuanService.ChoKhiGuiTin);
+                cauTuan = HocCodeTuanService.CauTuanNay(bien.GetValueOrDefault("ten") ?? "", tuan?.HocSinh.GetValueOrDefault(uid));
+            }
+            string Tin(string mau) => HocCodeTuanService.GhepTin(mau, bien, cauTuan);
 
             var dem = 0;
             var daGui = new HashSet<string>();
             if (cfg.GuiPhuHuynh)
             {
-                var nd = LuatNhac.Ghep(cfg.MauPhuHuynh, bien);
+                var nd = Tin(cfg.MauPhuHuynh);
                 foreach (var p in hs.Ph.Where(p => p.ZaloUserId is not null && daGui.Add(p.ZaloUserId)))
                     if ((await zalo.GuiTinToi(p.ZaloUserId!, nd, p.Id, null, loai)).Ok) dem++;
             }
             if (cfg.GuiHocSinh && hs.ZaloUserId is { } z && daGui.Add(z))
-                if ((await zalo.GuiTinToi(z, LuatNhac.Ghep(cfg.MauHocSinh, bien), null, hocVienId, loai)).Ok) dem++;
+                if ((await zalo.GuiTinToi(z, Tin(cfg.MauHocSinh), null, hocVienId, loai)).Ok) dem++;
             return dem;
         }
         catch (Exception e) when (e is not OperationCanceledException)

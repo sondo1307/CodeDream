@@ -113,6 +113,21 @@ bài), báo vắng học, báo cáo tiến độ (phụ huynh / học sinh) và 
 giờ gửi, người nhận, mẫu tin riêng. Tab "Liên kết": tạo mã Zalo cho học sinh, bố mẹ, giáo viên. Job nền quét mỗi phút, không gửi trùng.
 Chi tiết, biến môi trường (`HOC_CODE_PUBLIC_URL`, `NHAC_TU_DONG_TAT`) và giới hạn: `docs/nhac-tu-dong.md`.
 
+## Học code theo tuần
+
+Chi tiết lớp có tab **Học code theo tuần** (ai xem được lớp với quyền `lop_lich:view`; người chỉ dạy thay không thấy): mỗi học viên, mỗi tuần
+có số bài đúng mới / số lượt nộp trên web học code, dòng cộng cả lớp, biểu đồ, chọn 4 / 8 / 12 / 26 tuần, xuất CSV. Cổng phụ huynh,
+tab **Tiến độ** của con có biểu đồ tương tự. Tin Zalo báo cáo tiến độ kèm câu tuần (biến `{tien_do_tuan}`). Số liệu lấy từ hoc-code
+`POST /api/tich-hop/qldt/tien-do-tuan`; web học code lỗi thì trang vẫn mở, báo lỗi tại tab. Chi tiết: `docs/nhac-tu-dong.md`.
+
+## Bảo lưu & tái tục
+
+Trang **Đào tạo → Bảo lưu & tái tục** (Admin, Quản lý — lớp mình, Lễ tân/Kế toán) và nút **Bảo lưu…** ở panel lớp của học viên.
+Bảo lưu ghi lại số buổi đã học/còn lại và tiền học phí còn dư; học lại lớp khác thì tiền bảo lưu thành khoản đã đóng của ghi danh mới
+(không tính phí hai lần, không tính là doanh thu mới). Danh sách "Cần tái tục" (lớp còn ≤ 4 buổi hoặc vừa xong trong 60 ngày), ghi chăm sóc,
+tái tục theo khoá tiếp theo (khoá tiên quyết); thẻ số liệu trên Tổng quan; nhắc quản lý trong app khi bảo lưu sắp hết hạn.
+Chi tiết: `docs/bao-luu-tai-tuc.md`.
+
 ## API
 
 Prefix `/api/v1`, yêu cầu `Authorization: Bearer <token>` trừ `/health` và `/auth/login`; khai báo route & quyền ở `src/CodeDream.Api/Endpoints`. Response chuẩn: `{ success, message, data, phan_trang }`.

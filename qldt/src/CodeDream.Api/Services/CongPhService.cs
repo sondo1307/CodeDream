@@ -80,6 +80,13 @@ public class CongPhService(AppDb db, DiemDanhService diemDanh, TaiChinhService t
         return ds;
     }
 
+    /// <summary>Tiến độ học code theo tuần của con (biểu đồ 8 tuần ở tab Tiến độ).</summary>
+    public async Task<TienDoTuanCon> HocCodeTuanCon(Guid userId, Guid hvId, HocCodeTuanService tuan, int soTuan, CancellationToken ct = default)
+    {
+        await KiemTraQuyen(userId, hvId);
+        return await tuan.CuaHocVien(hvId, soTuan, ct);
+    }
+
     /// <summary>Công nợ học phí của con (FR-PH-04). Không có ghi danh → null (slice nil của Go).</summary>
     public async Task<List<CongNo>?> HocPhiCon(Guid userId, Guid hvId)
     {

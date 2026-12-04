@@ -156,7 +156,7 @@ else
 
     private async Task DongLop()
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Đóng lớp \"{Lop.Ten}\"? Lớp chuyển sang \"Đã kết thúc\", các buổi theo kế hoạch chưa học sẽ bị bỏ. Nên lưu đánh giá cuối khoá trước.")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Đóng lớp \"{Lop.Ten}\"? Lớp chuyển sang \"Đã kết thúc\", các buổi theo kế hoạch chưa học sẽ bị bỏ. Nên lưu đánh giá cuối khoá trước.")) return;
         _loi = _tb = "";
         _dang = true;
         try

@@ -288,7 +288,7 @@
 
     private async Task TinhLai()
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Tính lại khoản trừ lương cho các buổi từ {_tlTu} đến {_tlDen} theo cấu hình hiện tại?")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Tính lại khoản trừ lương cho các buổi từ {_tlTu} đến {_tlDen} theo cấu hình hiện tại?")) return;
         _tinhLai = true;
         _loiTinhLai = "";
         _kqTinhLai = null;

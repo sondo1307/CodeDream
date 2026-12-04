@@ -1,0 +1,58 @@
+/* Hành chính, vận hành: trang Đơn từ (nút to theo loại đơn) và Công việc (bảng kanban kéo thả). */
+
+/* ================= Đơn từ ================= */
+.dt-nut-luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.dt-nut {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px;
+  border: 1px solid var(--tblr-border-color); border-radius: 16px; background: var(--tblr-bg-surface);
+  color: var(--tblr-body-color); text-align: left; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.dt-nut:hover, .dt-nut:focus-visible { transform: translateY(-2px); border-color: var(--tblr-primary); box-shadow: 0 12px 28px -16px rgba(15, 23, 42, 0.4); }
+.dt-nut-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; }
+.dt-nut-icon .icon { width: 24px; height: 24px; }
+.dt-nut-ten { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.dt-nut-mo-ta { font-size: 12px; color: var(--tblr-secondary); line-height: 1.35; }
+
+/* ================= Công việc (kanban) ================= */
+.cv-loc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.cv-loc .form-select { width: auto; min-width: 180px; }
+.cv-bang { display: flex; align-items: flex-start; gap: 14px; overflow-x: auto; padding-bottom: 12px; min-height: 60vh; }
+.cv-cot {
+  flex: 0 0 290px; display: flex; flex-direction: column; max-height: calc(100vh - 220px);
+  border-radius: 14px; background: var(--tblr-bg-surface-secondary); border: 1px solid var(--tblr-border-color);
+}
+.cv-cot.keo-vao { outline: 2px dashed var(--tblr-primary); outline-offset: -2px; }
+.cv-cot.dang-keo-cot { opacity: 0.5; }
+.cv-cot-dau { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-weight: 700; }
+.cv-cot-dau[draggable="true"] { cursor: grab; }
+.cv-cot-mau { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; background: var(--tblr-secondary); }
+.cv-cot-dem { margin-left: auto; padding: 0 8px; border-radius: 999px; background: var(--tblr-bg-surface); font-size: 12px; font-weight: 600; color: var(--tblr-secondary); }
+.cv-cot-than { flex: 1; overflow-y: auto; padding: 4px 10px 8px; display: flex; flex-direction: column; gap: 8px; min-height: 40px; }
+.cv-the {
+  position: relative; padding: 10px 12px; border-radius: 10px; background: var(--tblr-bg-surface);
+  border: 1px solid var(--tblr-border-color); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); cursor: pointer;
+}
+.cv-the[draggable="true"] { cursor: grab; }
+.cv-the:hover { border-color: var(--tblr-primary); }
+.cv-the.dang-keo { opacity: 0.4; }
+.cv-the-nhan { display: block; height: 6px; width: 40px; border-radius: 4px; margin-bottom: 6px; }
+.cv-the-ten { font-weight: 600; line-height: 1.35; word-break: break-word; }
+.cv-the-chan { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: var(--tblr-secondary); flex-wrap: wrap; }
+.cv-han { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 6px; background: var(--tblr-bg-surface-secondary); }
+.cv-han .icon { width: 13px; height: 13px; }
+.cv-han.qua-han { background: #fee2e2; color: #b91c1c; font-weight: 600; }
+.cv-uu-tien { padding: 1px 6px; border-radius: 6px; font-weight: 600; }
+.cv-uu-tien.cao { background: #fee2e2; color: #b91c1c; }
+.cv-uu-tien.trung_binh { background: #fef3c7; color: #92400e; }
+.cv-uu-tien.thap { background: #e0f2fe; color: #075985; }
+.cv-avatar {
+  margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+  border-radius: 50%; background: var(--tblr-primary); color: #fff; font-size: 11px; font-weight: 700;
+}
+.cv-cho-tha { height: 4px; border-radius: 2px; background: var(--tblr-primary); }
+.cv-them { padding: 6px 10px 10px; }
+.cv-them .btn { width: 100%; justify-content: flex-start; }
+.cv-cot-moi { flex: 0 0 260px; }
+[data-bs-theme="dark"] .cv-han.qua-han, [data-bs-theme="dark"] .cv-uu-tien.cao { background: rgba(185, 28, 28, 0.25); color: #fca5a5; }
+[data-bs-theme="dark"] .cv-uu-tien.trung_binh { background: rgba(146, 64, 14, 0.3); color: #fcd34d; }
+[data-bs-theme="dark"] .cv-uu-tien.thap { background: rgba(7, 89, 133, 0.3); color: #7dd3fc; }

@@ -1,0 +1,119 @@
+@* Bảo lưu một ghi danh đang học: gợi ý số buổi đã học / còn lại và tiền học phí còn dư (sửa được nếu có quyền học phí). *@
+
+<Modal OnClose="OnClose" Size="lg" Title="@($"Bảo lưu — {TenHocVien}")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || _goiY is null)">@(_luu ? "Đang lưu..." : "Bảo lưu")</Button>
+    </Footer>
+    <ChildContent>
+        @if (_dangTai && _goiY is null)
+        {
+            <Spinner />
+        }
+        else if (_goiY is { } g)
+        {
+            <p class="text-secondary">Lớp <b>@g.TenLop</b> (@g.TenKhoa). Sau khi bảo lưu, học viên rời danh sách điểm danh, lớp online và web học code của lớp này.</p>
+            <div class="row g-3">
+                <div class="col-sm-6"><Input Label="Ngày bắt đầu bảo lưu" Type="date" Value="@_ngayBatDau" ValueChanged="DoiNgay" /></div>
+                <div class="col-sm-6"><Input Label="Hạn bảo lưu" Type="date" @bind-Value="_han" /></div>
+                <div class="col-12">
+                    <div class="row g-2 small">
+                        <div class="col-4"><div class="text-secondary">Tổng số buổi</div><div class="fw-semibold">@g.TongSoBuoi</div></div>
+                        <div class="col-4"><div class="text-secondary">Đã học</div><div class="fw-semibold">@g.SoBuoiDaHoc</div></div>
+                        <div class="col-4"><div class="text-secondary">Còn lại</div><div class="fw-semibold">@g.SoBuoiConLai</div></div>
+                        <div class="col-4"><div class="text-secondary">Học phí</div><div class="fw-semibold">@Format.Tien(g.HocPhi)</div></div>
+                        <div class="col-4"><div class="text-secondary">Đã đóng</div><div class="fw-semibold text-green">@Format.Tien(g.DaDongRong)</div></div>
+                        <div class="col-4"><div class="text-secondary">Giá trị đã học</div><div class="fw-semibold">@Format.Tien(g.GiaTriDaHoc)</div></div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <NumberInput TValue="decimal" Label="Số tiền bảo lưu (₫)" @bind-Value="_soTien" Disabled="@(!g.SuaDuocSoTien)" />
+                    <div class="form-hint">Gợi ý @Format.Tien(g.SoTienGoiY) = đã đóng − giá trị các buổi đã học. Khi học lại, số này thành khoản đã đóng của lớp mới.</div>
+                </div>
+                <div class="col-12"><Textarea Label="Lý do" @bind-Value="_lyDo" Rows="2" /></div>
+                <div class="col-12"><Textarea Label="Ghi chú" @bind-Value="_ghiChu" Rows="2" /></div>
+            </div>
+        }
+        @if (_loi != "")
+        {
+            <div class="mt-3"><ErrorText Text="@_loi" /></div>
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public Guid GhiDanhId { get; set; }
+    [Parameter] public string TenHocVien { get; set; } = "";
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private GoiYBaoLuu? _goiY;
+    private string _ngayBatDau = "";
+    private string _han = "";
+    private decimal _soTien;
+    private string _lyDo = "";
+    private string _ghiChu = "";
+    private string _loi = "";
+    private bool _dangTai = true;
+    private bool _luu;
+
+    protected override Task OnInitializedAsync() => TaiGoiY(null);
+
+    private async Task TaiGoiY(string? ngay)
+    {
+        _dangTai = true;
+        _loi = "";
+        try
+        {
+            var qs = ApiClient.Qs(("ghi_danh_id", GhiDanhId), ("ngay_bat_dau", ngay));
+            _goiY = (await Api.Get<GoiYBaoLuu>("/bao-luu/goi-y" + qs)).Data;
+            if (_goiY is { } g)
+            {
+                _ngayBatDau = g.NgayBatDau.ToString("yyyy-MM-dd");
+                _han = g.HanBaoLuu.ToString("yyyy-MM-dd");
+                _soTien = g.SoTienGoiY;
+            }
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dangTai = false;
+        }
+    }
+
+    private Task DoiNgay(string v)
+    {
+        _ngayBatDau = v;
+        return string.IsNullOrEmpty(v) ? Task.CompletedTask : TaiGoiY(v);
+    }
+
+    private static DateOnly? Ngay(string s) => DateOnly.TryParse(s, out var d) ? d : null;
+
+    private async Task Submit()
+    {
+        _loi = "";
+        if (string.IsNullOrWhiteSpace(_lyDo)) { _loi = "Vui lòng nhập lý do bảo lưu"; return; }
+        _luu = true;
+        try
+        {
+            await Api.Post("/bao-luu", new TaoBaoLuuInput
+            {
+                GhiDanhId = GhiDanhId.ToString(), NgayBatDau = Ngay(_ngayBatDau), HanBaoLuu = Ngay(_han), LyDo = _lyDo,
+                SoTienBaoLuu = _goiY?.SuaDuocSoTien == true ? _soTien : null, GhiChu = _ghiChu,
+            });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

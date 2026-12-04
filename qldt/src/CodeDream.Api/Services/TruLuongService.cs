@@ -180,7 +180,8 @@ public class TruLuongService(AppDb db, ThongBaoService thongBao, ILogger<TruLuon
     public async Task<DanhSachKhoanTru> DanhSach(NguoiDung user, string thang, string nguoiDungId, string lopHocId, string trangThai)
     {
         var (tu, den) = GoCompat.KhoangThang(thang);
-        var q = db.KhoanTruLuongs.AsNoTracking().Where(x => x.Ngay >= tu && x.Ngay < den);
+        // Khoản số tiền ≤ 0 (dữ liệu cũ nhập thẳng vào DB, vd "trừ âm" để cộng lương) không phải khoản trừ do lỗi: không hiện, không cộng.
+        var q = db.KhoanTruLuongs.AsNoTracking().Where(x => x.Ngay >= tu && x.Ngay < den && x.SoTien > 0);
         if (nguoiDungId != "")
         {
             if (!Guid.TryParse(nguoiDungId, out var id)) throw ApiException.BadRequest("nguoi_dung_id không hợp lệ");
@@ -209,12 +210,14 @@ public class TruLuongService(AppDb db, ThongBaoService thongBao, ILogger<TruLuon
         var lyDo = input.LyDo?.Trim() ?? "";
         if (lyDo == "") throw ApiException.BadRequest("Vui lòng nhập lý do");
         if (lyDo.Length > 500) throw ApiException.BadRequest("Lý do tối đa 500 ký tự");
-        if (input.SoTien <= 0) throw ApiException.BadRequest("Số tiền phải lớn hơn 0");
-        DbExtensions.KiemTraTien(input.SoTien);
+        // Làm tròn trước rồi mới kiểm: 0,4 làm tròn thành 0 cũng phải bị từ chối.
+        var soTien = decimal.Round(input.SoTien, 0, MidpointRounding.AwayFromZero);
+        if (soTien <= 0) throw ApiException.BadRequest("Số tiền phải lớn hơn 0");
+        DbExtensions.KiemTraTien(soTien);
 
         var k = new KhoanTruLuong
         {
-            NguoiDungId = nguoiId, MaLoi = MaLoiTruLuong.Khac, LyDo = lyDo, SoTien = decimal.Round(input.SoTien, 0, MidpointRounding.AwayFromZero),
+            NguoiDungId = nguoiId, MaLoi = MaLoiTruLuong.Khac, LyDo = lyDo, SoTien = soTien,
             TrangThai = TrangThaiKhoanTru.ApDung, Nguon = NguonKhoanTru.ThuCong, NguoiTaoId = user.Id,
         };
         if (!string.IsNullOrEmpty(input.BuoiHocId))

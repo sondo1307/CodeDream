@@ -18,6 +18,7 @@ public static class Routes
         api.MapLopHoc();
         api.MapBuoiHoc();
         api.MapGhiDanh();
+        api.MapBaoLuuTaiTuc();
         api.MapDanhGia();
         api.MapTaiChinh();
         if (CodeDream.Shared.TinhNang.Sale) api.MapCrm();
@@ -26,6 +27,8 @@ public static class Routes
         api.MapThongBao();
         api.MapCongPh();
         api.MapDonNghiGv();
+        api.MapDonTu();
+        api.MapCongViec();
         api.MapCoSo();
         api.MapBacGiaoVien();
         api.MapGiamSat();

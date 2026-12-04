@@ -1,0 +1,39 @@
+@* Trạng thái tự lưu file đánh giá vào thư mục lớp (Lưu trữ / Google Drive): báo nhẹ, lỗi thì có nút thử lại.
+   Không chặn việc lưu đánh giá: đánh giá đã lưu xong trước khi file được gửi. *@
+
+@if (DangLuu)
+{
+    <div class="small text-secondary mt-2"><span class="spinner-border spinner-border-sm me-1" role="status"></span>Đang lưu file vào thư mục lớp...</div>
+}
+else if (!string.IsNullOrEmpty(Loi))
+{
+    <div class="small text-warning mt-2 d-flex flex-wrap align-items-center gap-2">
+        <span>Chưa lưu được file vào thư mục lớp: @Loi</span>
+        <button type="button" class="btn btn-sm btn-outline-warning py-0" @onclick="() => OnThuLai.InvokeAsync()">Thử lại</button>
+    </div>
+}
+else if (KetQua is { } kq)
+{
+    <div class="small text-secondary mt-2">
+        <span class="text-success">@kq.ThongBao</span>
+        @if (kq.ThuMucId is { } tm)
+        {
+            <a class="ms-1" href="@($"luu-tru?thu_muc={tm}")" target="_blank" rel="noopener">(@kq.TenFile)</a>
+        }
+        else
+        {
+            <span class="ms-1">(@kq.TenFile)</span>
+        }
+        @if (!string.IsNullOrEmpty(kq.CanhBao))
+        {
+            <div class="text-warning">@kq.CanhBao</div>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public bool DangLuu { get; set; }
+    [Parameter] public string? Loi { get; set; }
+    [Parameter] public KetQuaLuuFileLop? KetQua { get; set; }
+    [Parameter] public EventCallback OnThuLai { get; set; }
+}

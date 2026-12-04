@@ -1,0 +1,405 @@
+@* Cài đặt nơi lưu file đánh giá / file lớp (chỉ Admin): chế độ lưu, kết nối Google Drive (folder id gốc, file khoá
+   tài khoản dịch vụ — chỉ gửi lên, máy chủ chỉ trả lại email), kiểm tra kết nối, và hàng đợi gửi Drive (gửi lại file lỗi). *@
+@inject IJSRuntime JS
+
+<Modal Open="Open" OnClose="Dong" Title="Cài đặt nơi lưu file đánh giá" Size="lg">
+    <Footer>
+        <Button Variant="secondary" OnClick="Dong">Đóng</Button>
+        <Button OnClick="Luu" Disabled="@(_luu || _cauHinh is null)">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+    </Footer>
+    <ChildContent>
+        @if (_cauHinh is not { } ch)
+        {
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <ErrorText Text="@_loi" />
+            }
+            else
+            {
+                <Spinner />
+            }
+        }
+        else
+        {
+            <p class="text-secondary small">
+                Khi lưu đánh giá cuối buổi, phiếu cuối khoá hoặc phiếu học thử, file (ảnh / PDF) tự lưu vào thư mục của lớp:
+                <b>Lớp học / &lt;tên lớp&gt; /</b> Đánh giá cuối giờ, Đánh giá định kì, Đánh giá học thử, Video + ảnh.
+            </p>
+            <div class="form-label">Lưu file vào</div>
+            @foreach (var cd in CheDoLuuTru.TatCa)
+            {
+                <label class="form-check" @key="cd">
+                    <input class="form-check-input" type="radio" name="che-do-luu" checked="@(_cheDo == cd)" @onchange="() => _cheDo = cd" />
+                    <span class="form-check-label">@CheDoLuuTru.Ten(cd)@(cd == CheDoLuuTru.MayChu ? " (mặc định)" : "")</span>
+                </label>
+            }
+            <div class="small text-secondary">
+                Cả hai: máy chủ lưu ngay, Google Drive gửi nền. Chỉ Google Drive: file giữ tạm trên máy chủ tới khi gửi xong.
+            </div>
+
+            <hr class="my-3" />
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                <div class="fw-medium">Google Drive</div>
+                <span class="badge @(ch.DriveSanSang ? "bg-green-lt" : "bg-secondary-lt")">@(ch.DriveSanSang ? "Đã cấu hình" : "Chưa sẵn sàng")</span>
+            </div>
+            @if (!ch.CoDrive)
+            {
+                <div class="small text-secondary">@ch.DriveMoTa</div>
+            }
+            else
+            {
+                <div class="small mb-2 @(ch.DriveSanSang ? "text-success" : "text-secondary")">@ch.DriveMoTa</div>
+                <div class="mb-3">
+                    <label class="form-label" for="drive-thu-muc-goc">Folder id thư mục gốc</label>
+                    <input id="drive-thu-muc-goc" class="form-control" placeholder="vd 1AbCdEf... (hoặc dán cả link thư mục)" @bind="_thuMucGoc" @bind:event="oninput" />
+                    <div class="form-hint">Thư mục trên Google Drive (hoặc Shared Drive) đã chia sẻ cho email tài khoản dịch vụ với quyền Người chỉnh sửa. "Lớp học" được tạo bên trong.</div>
+                </div>
+                <div class="mb-2">
+                    <div class="form-label">File khoá JSON của tài khoản dịch vụ</div>
+                    @if (!string.IsNullOrEmpty(ch.DriveEmail) && !_xoaKhoa)
+                    {
+                        <div class="small mb-1">Đã có khoá của <b>@ch.DriveEmail</b>. Khoá không bao giờ hiện lại; chọn file mới để thay.</div>
+                    }
+                    else if (_xoaKhoa)
+                    {
+                        <div class="small text-warning mb-1">Khoá sẽ bị xoá khi bấm Lưu.</div>
+                    }
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <InputFile @key="_lanChonKhoa" accept=".json,application/json" OnChange="ChonKhoa" class="form-control" style="max-width:24rem" />
+                        @if (!string.IsNullOrEmpty(ch.DriveEmail) && !_xoaKhoa)
+                        {
+                            <button type="button" class="btn btn-sm btn-ghost-danger" @onclick="() => { _xoaKhoa = true; _khoaJson = null; _lanChonKhoa++; }">Xoá khoá</button>
+                        }
+                    </div>
+                    @if (_tenFileKhoa is not null)
+                    {
+                        <div class="small text-secondary mt-1">Sẽ lưu khoá từ “@_tenFileKhoa” khi bấm Lưu.</div>
+                    }
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                    <Button Variant="secondary" OnClick="KiemTra" Disabled="@(_dangKiemTra || _luu)">@(_dangKiemTra ? "Đang kiểm tra..." : "Kiểm tra kết nối")</Button>
+                    @if (CoThayDoiDrive)
+                    {
+                        <span class="small text-secondary">Lưu cấu hình Drive rồi kiểm tra.</span>
+                    }
+                </div>
+                @if (!string.IsNullOrEmpty(_kiemTraOk))
+                {
+                    <div class="alert alert-success py-2 mt-2 mb-0 small">@_kiemTraOk</div>
+                }
+                @if (!string.IsNullOrEmpty(_kiemTraLoi))
+                {
+                    <div class="alert alert-danger py-2 mt-2 mb-0 small">@_kiemTraLoi</div>
+                }
+                @if (_cheDo != CheDoLuuTru.MayChu && !ch.DriveSanSang)
+                {
+                    <div class="alert alert-warning py-2 mt-2 mb-0 small">Google Drive chưa sẵn sàng: file vẫn được lưu trên máy chủ cho tới khi cấu hình xong.</div>
+                }
+
+                <hr class="my-3" />
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div>
+                        <span class="fw-medium">Hàng đợi gửi Google Drive:</span>
+                        <span class="ms-1">@ch.DriveSoCho đang chờ</span>
+                        @if (ch.DriveSoLoi > 0)
+                        {
+                            <span class="ms-1 text-danger">· @ch.DriveSoLoi lỗi</span>
+                        }
+                    </div>
+                    <div class="btn-list">
+                        @if (ch.DriveSoLoi > 0)
+                        {
+                            <Button Variant="secondary" OnClick="GuiLaiTatCa" Disabled="_dangLam"><Icon Name="khoi_phuc" /> Gửi lại tất cả file lỗi</Button>
+                        }
+                        <Button Variant="secondary" OnClick="XemHangDoi" Disabled="_dangLam">@(_hangDoi is null ? "Xem hàng đợi" : "Tải lại")</Button>
+                    </div>
+                </div>
+                @if (_hangDoi is { } hd)
+                {
+                    @if (hd.Count == 0)
+                    {
+                        <div class="small text-secondary mt-2">Không còn file nào chờ gửi.</div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive mt-2" style="max-height:20rem">
+                            <table class="table table-sm table-vcenter mb-0">
+                                <thead>
+                                    <tr><th>File</th><th>Trạng thái</th><th></th></tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var m in hd)
+                                    {
+                                        <tr @key="m.Id">
+                                            <td>
+                                                <div class="fw-medium" style="overflow-wrap:anywhere">@(m.Loai == LoaiViecKhoNgoai.DoiTenLop ? "Đổi tên thư mục lớp" : m.TenFile)</div>
+                                                <div class="small text-secondary">@Format.Gach(m.TenLop)@(m.ThuMuc is null ? "" : " / " + m.ThuMuc)</div>
+                                            </td>
+                                            <td class="small">
+                                                @if (m.TrangThai == TrangThaiHangDoi.Loi)
+                                                {
+                                                    <span class="text-danger">Đã dừng (@m.SoLanThu lần thử)</span>
+                                                }
+                                                else if (m.SoLanThu == 0)
+                                                {
+                                                    <span>Đang chờ gửi</span>
+                                                }
+                                                else
+                                                {
+                                                    <span>Thử lại lúc @Format.NgayGio(m.LanThuTiep) (đã thử @m.SoLanThu lần)</span>
+                                                }
+                                                @if (!string.IsNullOrEmpty(m.LoiCuoi))
+                                                {
+                                                    <div class="text-secondary">@m.LoiCuoi</div>
+                                                }
+                                            </td>
+                                            <td class="text-end text-nowrap">
+                                                <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary" title="Gửi lại ngay" aria-label="Gửi lại ngay" disabled="@_dangLam" @onclick="() => GuiLai(m)"><Icon Name="khoi_phuc" /></button>
+                                                @if (m.Loai == LoaiViecKhoNgoai.LuuFile)
+                                                {
+                                                    <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary" title="Lưu vào Lưu trữ trên máy chủ thay vì Drive" aria-label="Lưu vào máy chủ" disabled="@_dangLam" @onclick="() => LuuMayChu(m)"><Icon Name="luutru" /></button>
+                                                }
+                                                <NutIcon Loai="xoa" Title="Bỏ khỏi hàng đợi" OnClick="() => Bo(m)" />
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                }
+            }
+            @if (!string.IsNullOrEmpty(_thongBao))
+            {
+                <div class="alert alert-success py-2 mt-3 mb-0 small">@_thongBao</div>
+            }
+            @if (!string.IsNullOrEmpty(_loi))
+            {
+                <div class="mt-2"><ErrorText Text="@_loi" /></div>
+            }
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    /// <summary>Đã lưu cài đặt: câu báo cho trang.</summary>
+    [Parameter] public EventCallback<string> OnDaLuu { get; set; }
+
+    /// <summary>File khoá JSON tối đa 64 KB (khoá thật ~2–3 KB).</summary>
+    private const long KhoaToiDa = 64 * 1024;
+
+    private bool _daMo;
+    private CauHinhLuuTruDto? _cauHinh;
+    private string _cheDo = CheDoLuuTru.MayChu;
+    private string _thuMucGoc = "";
+    private string? _khoaJson;
+    private string? _tenFileKhoa;
+    private int _lanChonKhoa;
+    private bool _xoaKhoa;
+    private bool _luu;
+    private bool _dangKiemTra;
+    private bool _dangLam;
+    private string _loi = "";
+    private string _thongBao = "";
+    private string _kiemTraOk = "";
+    private string _kiemTraLoi = "";
+    private List<MucHangDoiDrive>? _hangDoi;
+
+    private bool CoThayDoiDrive => _cauHinh is { } ch
+        && (_khoaJson is not null || _xoaKhoa || _thuMucGoc.Trim() != (ch.DriveThuMucGoc ?? ""));
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Open && !_daMo)
+        {
+            _daMo = true;
+            await Tai();
+        }
+        else if (!Open) _daMo = false;
+    }
+
+    private async Task Tai()
+    {
+        _cauHinh = null;
+        _loi = _thongBao = _kiemTraOk = _kiemTraLoi = "";
+        _hangDoi = null;
+        BoKhoaDaChon();
+        _xoaKhoa = false;
+        try
+        {
+            NhanCauHinh((await Api.Get<CauHinhLuuTruDto>("/luu-tru/cau-hinh")).Data);
+            _cheDo = _cauHinh?.CheDo ?? CheDoLuuTru.MayChu;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được cài đặt lưu trữ.";
+        }
+    }
+
+    private void NhanCauHinh(CauHinhLuuTruDto? ch)
+    {
+        _cauHinh = ch;
+        _thuMucGoc = ch?.DriveThuMucGoc ?? "";
+    }
+
+    private void BoKhoaDaChon()
+    {
+        _khoaJson = null;
+        _tenFileKhoa = null;
+        _lanChonKhoa++;
+    }
+
+    private async Task ChonKhoa(InputFileChangeEventArgs e)
+    {
+        _loi = "";
+        var f = e.File;
+        if (f.Size > KhoaToiDa)
+        {
+            _loi = "File khoá quá lớn: hãy chọn đúng file .json tải từ Google Cloud.";
+            return;
+        }
+        try
+        {
+            await using var s = f.OpenReadStream(KhoaToiDa);
+            using var r = new StreamReader(s);
+            _khoaJson = await r.ReadToEndAsync();
+            _tenFileKhoa = f.Name;
+            _xoaKhoa = false;
+        }
+        catch (IOException)
+        {
+            _loi = "Không đọc được file, hãy thử lại";
+        }
+    }
+
+    /// <summary>Lưu cấu hình Drive nếu có thay đổi. Trả về false nếu lỗi (đã báo).</summary>
+    private async Task<bool> LuuDrive()
+    {
+        if (!CoThayDoiDrive) return true;
+        var input = new LuuCauHinhDriveInput { ThuMucGoc = _thuMucGoc.Trim(), KhoaJson = _khoaJson, XoaKhoa = _xoaKhoa };
+        try
+        {
+            NhanCauHinh((await Api.Put<CauHinhLuuTruDto>("/luu-tru/cau-hinh/drive", input)).Data);
+            BoKhoaDaChon();
+            _xoaKhoa = false;
+            return true;
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+            return false;
+        }
+    }
+
+    private async Task Luu()
+    {
+        _luu = true;
+        _loi = _thongBao = "";
+        try
+        {
+            if (_cauHinh?.CoDrive == true && !await LuuDrive()) return;
+            await Api.Put<CauHinhLuuTruDto>("/luu-tru/cau-hinh", new LuuCauHinhLuuTruInput { CheDo = _cheDo });
+            await OnDaLuu.InvokeAsync($"Đã lưu cài đặt lưu file đánh giá: {CheDoLuuTru.Ten(_cheDo)}.");
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+
+    private async Task KiemTra()
+    {
+        _dangKiemTra = true;
+        _loi = _kiemTraOk = _kiemTraLoi = "";
+        try
+        {
+            if (!await LuuDrive()) return;
+            var r = await Api.Post<CauHinhLuuTruDto>("/luu-tru/cau-hinh/drive/kiem-tra");
+            NhanCauHinh(r.Data ?? _cauHinh);
+            _kiemTraOk = r.Message ?? "Kết nối tốt.";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _kiemTraLoi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dangKiemTra = false;
+        }
+    }
+
+    private async Task XemHangDoi()
+    {
+        _dangLam = true;
+        _loi = "";
+        try
+        {
+            _hangDoi = (await Api.Get<List<MucHangDoiDrive>>("/luu-tru/hang-doi-drive")).Data ?? [];
+            if (_cauHinh is { } ch)
+            {
+                ch.DriveSoLoi = _hangDoi.Count(x => x.TrangThai == TrangThaiHangDoi.Loi);
+                ch.DriveSoCho = _hangDoi.Count(x => x.TrangThai == TrangThaiHangDoi.Cho);
+            }
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Không tải được hàng đợi.";
+        }
+        finally
+        {
+            _dangLam = false;
+        }
+    }
+
+    private Task GuiLaiTatCa() => LamRoiTaiLai(() => Api.Post<object>("/luu-tru/hang-doi-drive/gui-lai"));
+
+    private Task GuiLai(MucHangDoiDrive m) => LamRoiTaiLai(() => Api.Post<object>($"/luu-tru/hang-doi-drive/{m.Id}/gui-lai"));
+
+    private async Task LuuMayChu(MucHangDoiDrive m)
+    {
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Lưu “{m.TenFile}” vào Lưu trữ trên máy chủ và bỏ khỏi hàng đợi Google Drive?")) return;
+        await LamRoiTaiLai(() => Api.Post<object>($"/luu-tru/hang-doi-drive/{m.Id}/luu-may-chu"));
+    }
+
+    private async Task Bo(MucHangDoiDrive m)
+    {
+        var hoi = m.Loai == LoaiViecKhoNgoai.DoiTenLop
+            ? "Bỏ việc đổi tên thư mục lớp trên Google Drive? (lần gửi file sau vẫn tự đổi tên)"
+            : $"Bỏ “{m.TenFile}” khỏi hàng đợi? File này sẽ không lên Google Drive và bản tạm trên máy chủ bị xoá.";
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", hoi)) return;
+        await LamRoiTaiLai(() => Api.Del<object>($"/luu-tru/hang-doi-drive/{m.Id}"));
+    }
+
+    private async Task LamRoiTaiLai(Func<Task<ApiResponse<object>>> lam)
+    {
+        _dangLam = true;
+        _loi = _thongBao = "";
+        try
+        {
+            var r = await lam();
+            _thongBao = r.Message ?? "";
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dangLam = false;
+        }
+        await XemHangDoi();
+    }
+
+    private async Task Dong()
+    {
+        BoKhoaDaChon();
+        await OnClose.InvokeAsync();
+    }
+}

@@ -1,5 +1,5 @@
 @* Chi & Thu → "Lương giáo viên" (qldt/docs/tru-luong-gv.md §10): chỉ thu và chi liên quan tới lương GV.
-   Chi = lương trước trừ; thu = khoản trừ lương của GV (chỉ khoản tính vào lương); thực chi = chi − thu. *@
+   Chi = lương trước trừ (theo buổi + khoản cộng); thu = khoản trừ lương của GV (chỉ khoản tính vào lương, số tiền > 0); thực chi = chi − thu. *@
 <div>
     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
         <span class="text-secondary">Tháng:</span>
@@ -7,7 +7,7 @@
     </div>
 
     <div class="row row-cards mb-3">
-        @The("Tổng chi lương (trước trừ)", _tq is null ? "—" : Tien(_tq.ChiLuongTruocTru), "text-red", "Lương giáo viên theo buổi dạy")
+        @The("Tổng chi lương (trước trừ)", _tq is null ? "—" : Tien(_tq.ChiLuongTruocTru + _tq.ChiKhoanCong), "text-red", _tq is { ChiKhoanCong: > 0 } t ? $"Theo buổi dạy {Tien(t.ChiLuongTruocTru)} + cộng thêm {Tien(t.ChiKhoanCong)}" : "Lương giáo viên theo buổi dạy + khoản cộng")
         @The("Tổng thu trừ lương", _tq is null ? "—" : Tien(_tq.ThuTruLuong), "text-green", "Khoản trừ lương được tính trong tháng")
         @The("Thực chi", _tq is null ? "—" : Tien(_tq.TongChiLuong), "text-primary", "Chi lương − thu trừ lương")
     </div>

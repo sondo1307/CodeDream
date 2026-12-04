@@ -75,6 +75,31 @@ public class DanhGiaBuoiService(AppDb db)
         };
     }
 
+    /// <summary>
+    /// Bài trên web học code để chọn BTVN cho buổi này (người đánh giá được buổi: Admin, Quản lý của lớp, người dạy buổi),
+    /// kèm các chương khoá học của lớp được học để giao diện đưa lên trước. Web học code lỗi thì trả <see cref="BaiHocCodeChonDto.Loi"/>.
+    /// </summary>
+    public async Task<BaiHocCodeChonDto> BaiHocCode(NguoiDung user, Guid buoiId, HocCodeClient hocCode, CancellationToken ct = default)
+    {
+        var (_, lop) = await LayBuoi(user, buoiId, ghi: true);
+        var khoa = await db.KhoaHocs.AsNoTracking().IgnoreQueryFilters().Where(k => k.Id == lop.KhoaHocId)
+            .Select(k => new { k.Ten, k.MucHocCode }).FirstOrDefaultAsync(ct);
+        var (ds, loi) = await hocCode.LayDanhSachBai(ct);
+        return new BaiHocCodeChonDto
+        {
+            Chuong = ds?.Chuong ?? [], Bai = ds?.Bai ?? [], Loi = loi, TenKhoa = khoa?.Ten,
+            ChuongCuaKhoa = khoa is null ? [] : ChuongCuaKhoa(khoa.MucHocCode, ds?.Chuong ?? []),
+        };
+    }
+
+    /// <summary>Quyền học code của khoá (id chương hoặc tên nhóm) → id chương; null = khoá không giới hạn chương.</summary>
+    public static List<string>? ChuongCuaKhoa(List<string>? muc, IReadOnlyList<ChuongHocCode> chuong)
+    {
+        if (muc is null) return null;
+        var tap = muc.ToHashSet(StringComparer.Ordinal);
+        return chuong.Where(c => tap.Contains(c.Id) || tap.Contains(c.Nhom)).Select(c => c.Id).Distinct(StringComparer.Ordinal).ToList();
+    }
+
     private static DateTimeOffset HanGui(BuoiHoc b) => b.NgayGio.AddMinutes(b.ThoiLuong ?? 90).AddHours(SoGioHanGui);
 
     /// <summary>Người dạy hiệu lực của buổi: danh sách người dạy của buổi, rồi GV dạy thay, rồi GV của lớp.</summary>
@@ -104,6 +129,40 @@ public class DanhGiaBuoiService(AppDb db)
         if (string.IsNullOrEmpty(v)) return null;
         if (v.Length > DoDaiToiDa) throw ApiException.BadRequest($"Mục \"{ten}\" dài quá {DoDaiToiDa} ký tự");
         return v;
+    }
+
+    /// <summary>Ảnh đánh giá cuối buổi tối đa 30 MB (ảnh vẽ từ canvas thường dưới 5 MB).</summary>
+    public const long AnhToiDaByte = 30L * 1024 * 1024;
+
+    private static readonly byte[] DauPng = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+
+    /// <summary>
+    /// Tự lưu ảnh đánh giá cuối buổi (PNG trình duyệt vẽ bằng đúng hàm "Tải ảnh lớp") vào thư mục "Đánh giá cuối giờ" của lớp.
+    /// Quyền như lưu đánh giá; buổi phải đã có đánh giá. Lưu lại cùng buổi thì thay ảnh cũ.
+    /// </summary>
+    public async Task<KetQuaLuuFileLop> LuuAnh(NguoiDung user, Guid buoiId, Stream png, LuuFileLopService luuFile, CancellationToken ct = default)
+    {
+        var (buoi, lop) = await LayBuoi(user, buoiId, ghi: true);
+        if (!await db.DanhGiaBuois.AnyAsync(d => d.BuoiHocId == buoiId, ct))
+            throw ApiException.BadRequest("Buổi học chưa có đánh giá đã lưu");
+
+        using var ms = new MemoryStream();
+        var toiDa = Math.Min(AnhToiDaByte, luuFile.ToiDaMoiFile);
+        var buf = new byte[81920];
+        int n;
+        while ((n = await png.ReadAsync(buf, ct)) > 0)
+        {
+            ms.Write(buf, 0, n);
+            if (ms.Length > toiDa) throw ApiException.BadRequest($"Ảnh đánh giá vượt quá {toiDa / 1024 / 1024} MB");
+        }
+        if (ms.Length < DauPng.Length || !ms.GetBuffer().AsSpan(0, DauPng.Length).SequenceEqual(DauPng))
+            throw ApiException.BadRequest("Ảnh đánh giá phải là file PNG");
+        ms.Position = 0;
+
+        var thu = await db.BuoiHocs.CountAsync(b => b.LopHocId == buoi.LopHocId && b.TrangThai != BuoiStatus.Huy && b.NgayGio <= buoi.NgayGio, ct);
+        var ngay = buoi.NgayGio.ToOffset(Vn.Offset).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        var ten = $"{ngay} Buổi {Math.Max(thu, 1)} - {ThuMucLopService.TenThuMucLop(lop)}.png";
+        return await luuFile.Luu(new YeuCauLuuFileLop(lop.Id, ThuMucLop.CuoiGio, ten, "image/png", LoaiFileDanhGia.CuoiBuoi, buoiId, user.Id), ms, ct);
     }
 
     public async Task<DanhGiaBuoiKetQua> Luu(NguoiDung user, Guid buoiId, LuuDanhGiaBuoiInput input)

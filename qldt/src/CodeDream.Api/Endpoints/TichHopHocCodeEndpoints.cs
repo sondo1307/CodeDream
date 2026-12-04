@@ -79,62 +79,90 @@ public static class TichHopHocCodeEndpoints
         });
 
         // Lớp người dạy phụ trách (giáo viên, trợ giảng, quản lý) kèm danh sách học viên. Admin thấy mọi lớp đang mở.
+        // ?ca_ket_thuc=1: CHỈ với Admin, trả thêm lớp đã hoàn thành trong 365 ngày (web học code xem lại tiến độ lớp cũ).
+        // Người khác, hoặc không gửi tham số (hoc-online), thì như cũ.
         th.MapGet("/nguoi-day/{id}/lop", async (HttpContext c, AppDb db) =>
+            Api.Ok(await LopNguoiDay(db, c.RouteId(), c.Q("ca_ket_thuc") is "1" or "true", Vn.Now)));
+        ThemRouteKhac(th);
+    }
+
+    /// <summary>Số ngày nhìn lại khi Admin hỏi cả lớp đã hoàn thành (?ca_ket_thuc=1).</summary>
+    public const int SoNgayLopKetThuc = 365;
+
+    /// <summary>
+    /// Lớp chính của người dạy (GV / trợ giảng / quản lý; Admin = mọi lớp) chưa hoàn thành. <paramref name="caKetThuc"/> (chỉ bật cho Admin)
+    /// thêm lớp hoàn thành có ngày kết thúc (thiếu thì lấy lần sửa cuối) trong <see cref="SoNgayLopKetThuc"/> ngày trước <paramref name="bayGio"/>.
+    /// </summary>
+    public static async Task<List<Guid>> LopIdsCuaNguoiDay(AppDb db, Guid userId, bool laAdmin, bool caKetThuc, DateTimeOffset bayGio)
+    {
+        var moc = bayGio.AddDays(-SoNgayLopKetThuc);
+        return await db.LopHocs.AsNoTracking()
+            .Where(l => l.TrangThai != LopStatus.HoanThanh || caKetThuc && (l.NgayKetThuc ?? l.UpdatedAt) >= moc)
+            .Where(l => laAdmin || l.GiaoVienId == userId || l.TroGiangId == userId || l.QuanLyId == userId)
+            .Select(l => l.Id).ToListAsync();
+    }
+
+    /// <summary>
+    /// Thân GET /tich-hop/hoc-code/nguoi-day/{id}/lop. <paramref name="yeuCauCaKetThuc"/> chỉ có tác dụng khi người dùng là Admin.
+    /// Lớp đã hoàn thành (chỉ có khi được) liệt kê học viên đang học lúc đóng lớp hoặc đã hoàn thành khoá.
+    /// </summary>
+    public static async Task<List<object>> LopNguoiDay(AppDb db, Guid userId, bool yeuCauCaKetThuc, DateTimeOffset bayGio)
+    {
+        var user = await db.NguoiDungs.AsNoTracking().Include(u => u.VaiTros).FirstOrDefaultAsync(u => u.Id == userId)
+            ?? throw ApiException.NotFound("Không có người dùng này");
+        var laAdmin = user.VaiTros?.Any(v => v.Ma == Roles.Admin) == true;
+        var lopIds = await LopIdsCuaNguoiDay(db, userId, laAdmin, laAdmin && yeuCauCaKetThuc, bayGio);
+        // Lớp có buổi người này dạy thay / là người dạy của buổi, từ hôm qua tới hết ngày mai (lớp học online cho vào bằng quyền người dạy).
+        // day_thay_buoi: đúng những buổi đó (hoc-online chỉ cho điều khiển lớp trong các buổi này).
+        var buoiDayThay = new Dictionary<Guid, List<Guid>>();
+        if (!laAdmin)
         {
-            var userId = c.RouteId();
-            var user = await db.NguoiDungs.AsNoTracking().Include(u => u.VaiTros).FirstOrDefaultAsync(u => u.Id == userId)
-                ?? throw ApiException.NotFound("Không có người dùng này");
-            var laAdmin = user.VaiTros?.Any(v => v.Ma == Roles.Admin) == true;
-            var lopIds = await db.LopHocs.AsNoTracking()
-                .Where(l => l.TrangThai != LopStatus.HoanThanh)
-                .Where(l => laAdmin || l.GiaoVienId == userId || l.TroGiangId == userId || l.QuanLyId == userId)
-                .Select(l => l.Id).ToListAsync();
-            // Lớp có buổi người này dạy thay / là người dạy của buổi, từ hôm qua tới hết ngày mai (lớp học online cho vào bằng quyền người dạy).
-            // day_thay_buoi: đúng những buổi đó (hoc-online chỉ cho điều khiển lớp trong các buổi này).
-            var buoiDayThay = new Dictionary<Guid, List<Guid>>();
-            if (!laAdmin)
+            var tu = Vn.DauNgay(bayGio).AddDays(-1);
+            var den = tu.AddDays(3);
+            var dsBuoi = await db.BuoiHocs.AsNoTracking()
+                .Where(b => b.TrangThai != BuoiStatus.Huy && b.NgayGio >= tu && b.NgayGio < den)
+                .Where(b => b.GiaoVienThayId == userId || db.BuoiHocGiaoViens.Any(g => g.BuoiHocId == b.Id && g.NguoiDungId == userId))
+                .OrderBy(b => b.NgayGio).Select(b => new { b.Id, b.LopHocId }).ToListAsync();
+            foreach (var b in dsBuoi)
             {
-                var tu = Vn.DauNgay(Vn.Now).AddDays(-1);
-                var den = tu.AddDays(3);
-                var dsBuoi = await db.BuoiHocs.AsNoTracking()
-                    .Where(b => b.TrangThai != BuoiStatus.Huy && b.NgayGio >= tu && b.NgayGio < den)
-                    .Where(b => b.GiaoVienThayId == userId || db.BuoiHocGiaoViens.Any(g => g.BuoiHocId == b.Id && g.NguoiDungId == userId))
-                    .OrderBy(b => b.NgayGio).Select(b => new { b.Id, b.LopHocId }).ToListAsync();
-                foreach (var b in dsBuoi)
-                {
-                    if (!buoiDayThay.TryGetValue(b.LopHocId, out var ds)) buoiDayThay[b.LopHocId] = ds = [];
-                    ds.Add(b.Id);
-                }
-                var lopDayThay = buoiDayThay.Keys.ToList();
-                lopIds.AddRange(await db.LopHocs.AsNoTracking()
-                    .Where(l => lopDayThay.Contains(l.Id) && l.TrangThai != LopStatus.HoanThanh && !lopIds.Contains(l.Id))
-                    .Select(l => l.Id).ToListAsync());
+                if (!buoiDayThay.TryGetValue(b.LopHocId, out var ds)) buoiDayThay[b.LopHocId] = ds = [];
+                ds.Add(b.Id);
             }
-            var lop = await TomTatLop(db, lopIds);
+            var lopDayThay = buoiDayThay.Keys.ToList();
+            lopIds.AddRange(await db.LopHocs.AsNoTracking()
+                .Where(l => lopDayThay.Contains(l.Id) && l.TrangThai != LopStatus.HoanThanh && !lopIds.Contains(l.Id))
+                .Select(l => l.Id).ToListAsync());
+        }
+        var lop = await TomTatLop(db, lopIds);
 
-            var ghiDanh = await db.GhiDanhs.AsNoTracking()
-                .Where(g => lopIds.Contains(g.LopHocId) && g.TrangThai == GhiDanhStatus.DangHoc)
-                .Select(g => new { g.LopHocId, g.HocVienId }).ToListAsync();
-            var hvIds = ghiDanh.Select(g => g.HocVienId).Distinct().ToList();
-            var hocVien = await db.HocViens.AsNoTracking().Where(h => hvIds.Contains(h.Id))
-                .Select(h => new { h.Id, h.HoTen, h.UserId, h.NgaySinh, h.Truong, h.TaiKhoanHocCode, h.MatKhauHocCode }).ToDictionaryAsync(h => h.Id);
-            // Chương web học code của khoá học từng lớp: web học code chỉ tính tiến độ các bài thuộc khoá của lớp đó
-            // (học viên học hai lớp Python và SQL thì mỗi lớp chỉ thấy bài của môn mình). null = khoá mở mọi chương.
-            var mucCuaLop = await db.LopHocs.AsNoTracking().Where(l => lopIds.Contains(l.Id))
-                .Join(db.KhoaHocs.AsNoTracking(), l => l.KhoaHocId, k => k.Id, (l, k) => new { l.Id, k.MucHocCode })
-                .ToDictionaryAsync(x => x.Id, x => x.MucHocCode);
+        var lopKetThuc = lop.Where(l => l.TrangThai == LopStatus.HoanThanh).Select(l => l.Id).ToList();
+        var ghiDanh = await db.GhiDanhs.AsNoTracking()
+            .Where(g => lopIds.Contains(g.LopHocId) && (g.TrangThai == GhiDanhStatus.DangHoc
+                || g.TrangThai == GhiDanhStatus.HoanThanh && lopKetThuc.Contains(g.LopHocId)))
+            .Select(g => new { g.LopHocId, g.HocVienId }).Distinct().ToListAsync();
+        var hvIds = ghiDanh.Select(g => g.HocVienId).Distinct().ToList();
+        var hocVien = await db.HocViens.AsNoTracking().Where(h => hvIds.Contains(h.Id))
+            .Select(h => new { h.Id, h.HoTen, h.UserId, h.NgaySinh, h.Truong, h.TaiKhoanHocCode, h.MatKhauHocCode }).ToDictionaryAsync(h => h.Id);
+        // Chương web học code của khoá học từng lớp: web học code chỉ tính tiến độ các bài thuộc khoá của lớp đó
+        // (học viên học hai lớp Python và SQL thì mỗi lớp chỉ thấy bài của môn mình). null = khoá mở mọi chương.
+        var mucCuaLop = await db.LopHocs.AsNoTracking().Where(l => lopIds.Contains(l.Id))
+            .Join(db.KhoaHocs.AsNoTracking(), l => l.KhoaHocId, k => k.Id, (l, k) => new { l.Id, k.MucHocCode })
+            .ToDictionaryAsync(x => x.Id, x => x.MucHocCode);
 
-            return Api.Ok(lop.Select(l => new
-            {
-                l.Id, l.Ten, l.MaLop, l.TrangThai, l.KhoaHoc, l.GiaoVien, l.TroGiang, l.QuanLy, l.HinhThuc,
-                muc_hoc_code = mucCuaLop.GetValueOrDefault(l.Id),
-                day_thay = !laAdmin && l.GiaoVien?.Id != userId && l.TroGiang?.Id != userId && l.QuanLy?.Id != userId,
-                day_thay_buoi = buoiDayThay.TryGetValue(l.Id, out var dtb) ? dtb : [],
-                hoc_vien = ghiDanh.Where(g => g.LopHocId == l.Id && hocVien.ContainsKey(g.HocVienId))
-                    .Select(g => hocVien[g.HocVienId]).OrderBy(h => h.HoTen).ToList(),
-            }));
-        });
+        return lop.Select(l => (object)new
+        {
+            l.Id, l.Ten, l.MaLop, l.TrangThai, l.KhoaHoc, l.GiaoVien, l.TroGiang, l.QuanLy, l.HinhThuc,
+            muc_hoc_code = mucCuaLop.GetValueOrDefault(l.Id),
+            day_thay = !laAdmin && l.GiaoVien?.Id != userId && l.TroGiang?.Id != userId && l.QuanLy?.Id != userId,
+            day_thay_buoi = buoiDayThay.TryGetValue(l.Id, out var dtb) ? dtb : [],
+            hoc_vien = ghiDanh.Where(g => g.LopHocId == l.Id && hocVien.ContainsKey(g.HocVienId))
+                .Select(g => hocVien[g.HocVienId]).OrderBy(h => h.HoTen).ToList(),
+        }).ToList();
+    }
 
+    /// <summary>Các route còn lại của nhóm tích hợp web học code (tách khỏi MapTichHopHocCode cho gọn).</summary>
+    static void ThemRouteKhac(RouteGroupBuilder th)
+    {
         // Học sinh quên mật khẩu: đúng tên đăng nhập + SĐT bố hoặc mẹ trong hồ sơ thì đặt mật khẩu mới.
         th.MapPost("/hoc-sinh/dat-lai-mat-khau", async (HttpContext c, QuenMatKhauService svc) =>
         {

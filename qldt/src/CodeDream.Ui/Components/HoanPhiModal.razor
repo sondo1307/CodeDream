@@ -45,7 +45,7 @@
     private bool _xacNhan;
     private bool _luu;
 
-    private decimal DaThu => (decimal)(CongNo.DaThanhToan - CongNo.DaHoan);
+    private decimal DaThu => (decimal)(CongNo.DaThanhToan - CongNo.DaHoan + CongNo.DaChuyenBaoLuu);
 
     private void TiepTuc()
     {

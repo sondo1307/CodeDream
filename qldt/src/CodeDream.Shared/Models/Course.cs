@@ -383,6 +383,13 @@ public class GhiDanh : Base
     public string TrangThai { get; set; } = GhiDanhStatus.DangHoc;
     public string? GhiChu { get; set; }
 
+    /// <summary>
+    /// Học phí chốt riêng cho ghi danh này (khi bảo lưu: giá trị phần đã học); null = học phí của khoá.
+    /// Không trả ra JSON (học phí chỉ hiện ở API học phí / bảo lưu).
+    /// </summary>
+    [JsonIgnore]
+    public decimal? HocPhiChot { get; set; }
+
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<ThanhToan>? ThanhToans { get; set; }
 }

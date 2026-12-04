@@ -14,7 +14,7 @@ namespace CodeDream.Api.Data;
 /// </summary>
 public static class NhatKy
 {
-    private static readonly HashSet<Type> BoQua = [typeof(NhatKyThaoTac), typeof(ThongBao), typeof(ThietBi), typeof(ZaloTinNhan)];
+    private static readonly HashSet<Type> BoQua = [typeof(NhatKyThaoTac), typeof(ThongBao), typeof(ThietBi), typeof(ZaloTinNhan), typeof(HangDoiKhoNgoai)];
     private static readonly HashSet<string> TruongBoQua = [nameof(Base.CreatedAt), nameof(Base.UpdatedAt), nameof(Base.Id)];
     private static readonly string[] TruongTen = ["HoTen", "Ten", "TieuDe", "MaLop", "Ma"];
     private const string An = "••••••";

@@ -74,7 +74,10 @@ Migration: `20261125154857_NhacTuDongZalo`, `20261126032706_ZaloGiaoVien` (thêm
 ## Mẫu tin
 
 Mỗi hành động có danh sách biến riêng (hiện ngay dưới ô mẫu tin). Tin giáo viên có thêm `{nguoi_nhan}`, `{danh_xung}` (Thầy / Cô theo
-hồ sơ; họ tên đã kèm "Thầy/Cô/GV" thì để trống), `{si_so}`, và `{han_gui}` (nhắc đánh giá). Báo cáo tiến độ có `{tieu_de}`, `{noi_dung}`.
+hồ sơ; họ tên đã kèm "Thầy/Cô/GV" thì để trống), `{si_so}`, và `{han_gui}` (nhắc đánh giá). Báo cáo tiến độ có `{tieu_de}`, `{noi_dung}`,
+`{tien_do_tuan}` ("Tuần này {tên} làm đúng N bài mới trên web học code (tuần trước M)."): mẫu có biến thì thay tại chỗ, câu rỗng thì bỏ
+cả dòng chứa biến; mẫu cũ không có biến thì câu nối xuống cuối tin. Câu rỗng khi em chưa có tài khoản học code hoặc hai tuần không nộp bài
+nào; web học code lỗi / quá 5 giây thì gửi tin như cũ (`HocCodeTuanService.CauTuanNay`).
 Biến của nhắc học sinh: `{hoc_sinh} {ten} {lop} {ma_lop} {gio} {ngay} {thu} {dia_diem} {giao_vien}`; riêng BTVN thêm
 `{da_lam} {tong_bai} {con_lai} {tinh_trang} {bai_chua_xong} {link_btvn}` (danh sách đầy đủ: `BienMauNhac` trong
 `CodeDream.Shared/Dtos/NhacTuDongDtos.cs`). Biến gõ sai được giữ nguyên trong tin để dễ thấy.
@@ -100,6 +103,26 @@ Webhook `user_send_text`: mã khớp học sinh thì gắn Zalo cho học sinh, 
 Khoá `X-Tich-Hop-Key` (như `/api/tich-hop/qldt/chuong`). Body camelCase `{ "userIds": [QLĐT user id], "baiIds": ["pnio1", …] }`
 (≤ 500 tài khoản, ≤ 100 bài) → `[{ userId, xong, tong, bai: [{ baiId, tieuDe, trangThai: dung|sai|chua, lanCuoi }] }]`.
 "dung" = có ít nhất một lần nộp AC (kể cả trước khi được giao). Code: `hoc-code/src/CodeDream.HocCode/LienKet/TienDoBaiTichHop.cs`.
+
+### hoc-code: `POST /api/tich-hop/qldt/tien-do-tuan`
+
+Cùng khoá. Body `{ "userIds": [...], "baiIds": null, "soTuan": 8 }` (≤ 200 tài khoản, ≤ 500 bài, `baiIds` null = mọi bài, `soTuan` 1–26)
+→ `{ tuan: ["yyyy-MM-dd" thứ Hai, cũ → mới], hocSinh: { userId: [{ soNop, soDungMoi }] } }`. `soDungMoi` = số bài có lần AC đầu tiên trong
+tuần. QLĐT (`HocCodeClient.TienDoTheoTuan`) chia lô 200, chờ 8 giây, lỗi thì trả câu báo chứ không ném. Dùng cho tab "Học code theo tuần"
+ở chi tiết lớp (`GET /api/v1/lop-hoc/{id}/hoc-code-tuan`), biểu đồ ở cổng phụ huynh (`GET /api/v1/cong-ph/con/{hvId}/hoc-code-tuan`) và
+biến `{tien_do_tuan}`. Code: `hoc-code/src/CodeDream.HocCode/LienKet/TienDoTuanTichHop.cs`, `qldt/src/CodeDream.Api/Services/HocCodeTuanService.cs`.
+
+### Chọn bài BTVN: hoc-code `GET /api/tich-hop/qldt/bai`
+
+Cùng khoá `X-Tich-Hop-Key` → `{ chuong: [{ id, ten, tenDayDu, nhom, thuTu, soBai }], bai: [{ id, tieuDe, chuong, thuTu, soHienThi, maGoc }] }`:
+mọi bài trong kho (kể cả bài thêm / sửa ở trang Soạn bài), không kèm đề, test, lời giải; không có bài riêng của đề thi.
+Code: `hoc-code/src/CodeDream.HocCode/LienKet/BaiTichHop.cs`.
+
+QLĐT: `HocCodeClient.LayDanhSachBai` giữ danh sách 5 phút (web học code lỗi thì dùng tiếp bản cũ nếu có);
+`GET /api/v1/buoi-hoc/{id}/bai-hoc-code` (người đánh giá được buổi) trả danh sách kèm chương khoá học của lớp được học (`ChuongCuaKhoa`).
+Ô "BTVN trên web học code" ở bảng đánh giá buổi (`BtvnHocCodeChon.razor`): duyệt nhóm → chương → bài (chương của khoá lên trước),
+tìm không dấu theo tên / mã, tick nhiều bài, bài chọn thành thẻ; vẫn dán mã tay được, mã không có trên web học code thì cảnh báo nhẹ.
+Dữ liệu lưu vẫn là danh sách mã bài (`BuoiHoc.BtvnHocCode`).
 
 ## Cấu hình máy chủ
 

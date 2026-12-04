@@ -155,6 +155,41 @@ public class CuoiKhoaService(AppDb db, LopHocService lopSvc)
         return await LayPhieu(user, lopId, hvId, loai);
     }
 
+    /// <summary>
+    /// Tự lưu phiếu đã lưu thành PDF vào thư mục lớp: cuối khoá → "Đánh giá định kì", học thử → "Đánh giá học thử".
+    /// PDF dựng phía máy chủ (<see cref="PhieuDanhGiaPdf"/>) vì bản "Xuất PDF" trên trình duyệt chỉ mở hộp in.
+    /// Quyền như lưu phiếu. Lưu lại cùng phiếu thì thay file cũ.
+    /// </summary>
+    public async Task<KetQuaLuuFileLop> LuuFilePhieu(NguoiDung user, Guid lopId, Guid hvId, string loai, string? thuongHieu,
+        LuuFileLopService luuFile, CancellationToken ct = default)
+    {
+        if (!LoaiPhieuDanhGia.HopLe(loai)) throw ApiException.BadRequest("Loại phiếu không hợp lệ");
+        var lop = await LopDuocGhi(user, lopId);
+        var p = await db.PhieuDanhGias.AsNoTracking().FirstOrDefaultAsync(x => x.LopHocId == lopId && x.HocVienId == hvId && x.Loai == loai, ct)
+            ?? throw ApiException.BadRequest("Phiếu chưa được lưu");
+        var nd = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(p.NoiDung) ?? [];
+        var tenHv = await db.HocViens.AsNoTracking().IgnoreQueryFilters().Where(h => h.Id == hvId).Select(h => h.HoTen).FirstOrDefaultAsync(ct);
+        var tenCoSo = Guid.TryParse(nd.GetValueOrDefault(MauPhieuDanhGia.MaCoSo), out var csId)
+            ? await db.CoSos.AsNoTracking().IgnoreQueryFilters().Where(c => c.Id == csId).Select(c => c.Ten).FirstOrDefaultAsync(ct)
+            : null;
+
+        string GiaTri(OPhieu o)
+        {
+            var v = nd.GetValueOrDefault(o.Ma, "");
+            if (o.Ma == MauPhieuDanhGia.MaCoSo) return tenCoSo ?? v;
+            if (o.Kieu == "date" && DateOnly.TryParse(v, System.Globalization.CultureInfo.InvariantCulture, out var d)) return d.ToString("dd/MM/yyyy");
+            return v;
+        }
+
+        thuongHieu = string.IsNullOrWhiteSpace(thuongHieu) ? "Code Dream" : thuongHieu.Trim();
+        var pdf = PhieuDanhGiaPdf.Tao(thuongHieu.Length > 100 ? thuongHieu[..100] : thuongHieu, lop.Ten, loai, GiaTri, p.UpdatedAt);
+        var hoTen = string.IsNullOrWhiteSpace(tenHv) ? nd.GetValueOrDefault("hoc_sinh", "học viên") : tenHv;
+        var ten = $"{(loai == LoaiPhieuDanhGia.HocThu ? "Phiếu học thử" : "Phiếu cuối khoá")} - {hoTen}.pdf";
+        var loaiFile = LoaiFileDanhGia.TuPhieu(loai);
+        using var ms = new MemoryStream(pdf);
+        return await luuFile.Luu(new YeuCauLuuFileLop(lopId, LoaiFileDanhGia.ThuMuc(loaiFile), ten, "application/pdf", loaiFile, p.Id, user.Id), ms, ct);
+    }
+
     /// <summary>Đóng lớp: chuyển sang "hoàn thành", ghi ngày kết thúc, bỏ các buổi theo kế hoạch còn ở phía sau.</summary>
     public async Task<KetQuaThaoTacLop> DongLop(Guid lopId)
     {

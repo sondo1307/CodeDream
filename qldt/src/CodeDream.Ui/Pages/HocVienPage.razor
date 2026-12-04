@@ -178,7 +178,7 @@
 
     private async Task Xoa(HocVien hv)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa học viên \"{hv.HoTen}\"? Tài khoản web học code của học viên cũng sẽ bị khoá.")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Xóa học viên \"{hv.HoTen}\"? Tài khoản web học code của học viên cũng sẽ bị khoá.")) return;
         _loiXoa = "";
         try
         {

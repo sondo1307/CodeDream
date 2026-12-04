@@ -677,3 +677,12 @@ ENV_FILE=/private/tmp/claude-502/tl-design-qldt/mig/rong.env DB_PORT=55432 DB_NA
 
 Chỗ nối: hoc-online chỉ dựa vào A6 (§4); giao diện chỉ dựa vào JSON §5–§8. QLĐT đang chạy thật từ mã nguồn: build chỉ với
 `--artifacts-path /private/tmp/claude-502/tl-design-qldt`, không khởi động lại, không đụng DB thật / `.env*`; migration áp ở lần khởi động lại sau.
+
+## 13. Khoản cộng lương (thưởng / phụ cấp / điều chỉnh tăng)
+
+- Bảng `khoan_cong_luong` (`nguoi_dung_id`, `thang` yyyy-MM, `loai` ∈ thuong | phu_cap | dieu_chinh | khac, `ly_do`, `so_tien` > 0,
+  `nguoi_tao_id`, xoá mềm). API chỉ Admin: `GET/POST /bao-cao/khoan-cong`, `PUT/DELETE /bao-cao/khoan-cong/{id}` (nhật ký thao tác).
+- Lương thực nhận = lương theo buổi (trước trừ) + Σ khoản cộng của tháng − Σ khoản trừ; người chỉ có khoản cộng (0 buổi) vẫn có dòng lương.
+  Cùng số ở bảng Chi lương (cột "Cộng thêm"), mã QR trả lương, Lương của tôi, tổng quan tài chính (`chi_khoan_cong`, đã gồm trong `tong_chi_luong`).
+- Khoản trừ chỉ nhận số tiền > 0. Bản ghi trừ ≤ 0 còn trong DB (dữ liệu cũ, vd "trừ âm" để tạo lương thử) bị bỏ qua ở "Thu từ trừ lương",
+  tổng thu trừ lương và bảng lương. Muốn cộng lương thì dùng khoản cộng ở tab Chi lương.

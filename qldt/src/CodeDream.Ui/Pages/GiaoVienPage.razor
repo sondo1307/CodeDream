@@ -273,7 +273,7 @@
 
     private async Task Xoa(GiaoVienChiTiet g)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Xóa {Format.Nhan(g.VaiTro).ToLowerInvariant()} \"{g.HoTen}\"?")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Xóa {Format.Nhan(g.VaiTro).ToLowerInvariant()} \"{g.HoTen}\"?")) return;
         _loi = "";
         try
         {

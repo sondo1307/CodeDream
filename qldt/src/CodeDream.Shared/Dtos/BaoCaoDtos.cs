@@ -26,6 +26,9 @@ public class TongQuan
     public long LeadMoiThang { get; set; }
     public double TyLeChuyenDoi { get; set; }
     public long BuoiHomNay { get; set; }
+
+    /// <summary>Bảo lưu &amp; tái tục (theo phạm vi lớp như các số khác); null khi người xem không có quyền chăm sóc học viên.</summary>
+    public ThongKeBaoLuuTaiTuc? BaoLuuTaiTuc { get; set; }
 }
 
 /// <summary>Báo cáo tuyển sinh theo nguồn (FR-BC-03).</summary>
@@ -63,10 +66,19 @@ public class TongQuanTaiChinh
     public long SoGiaoDich { get; set; }
     public long SoBuoiDay { get; set; }
     // Thêm (qldt/docs/tru-luong-gv.md §10): lương GV tách thành chi trước trừ và thu từ trừ lương.
-    // TongChiLuong / TongChi giữ nghĩa cũ (thực chi = trước trừ − trừ), nên LoiNhuan không đổi:
-    // LoiNhuan = ThucThu − TongChi = ThucThu + ThuTruLuong − ChiLuongTruocTru.
+    // TongChiLuong / TongChi = thực chi (trước trừ + khoản cộng − trừ):
+    // LoiNhuan = ThucThu − TongChi = ThucThu + ThuTruLuong − ChiLuongTruocTru − ChiKhoanCong.
     /// <summary>Lương GV trước khi trừ (Σ LuongTruocTru).</summary>
     public double ChiLuongTruocTru { get; set; }
     /// <summary>Thu từ trừ lương GV: Σ khoản trừ tính vào lương tháng (tinh_vao_luong).</summary>
     public double ThuTruLuong { get; set; }
+    /// <summary>
+    /// Khoản cộng lương GV (thưởng / phụ cấp / điều chỉnh tăng) của tháng — là chi lương, đã gồm trong TongChiLuong / TongChi:
+    /// TongChiLuong = ChiLuongTruocTru + ChiKhoanCong − ThuTruLuong.
+    /// </summary>
+    public double ChiKhoanCong { get; set; }
+    /// <summary>Đã chuyển khoản trả lương tháng này (Σ bản ghi trả lương). Là tiền ra của khoản chi lương ở trên, không cộng thêm vào TongChi.</summary>
+    public double DaTraLuong { get; set; }
+    /// <summary>Lương GV còn phải trả = Σ lương thực nhận (làm tròn, âm tính 0) của các GV chưa được đánh dấu đã trả tháng này.</summary>
+    public double ConPhaiTraLuong { get; set; }
 }

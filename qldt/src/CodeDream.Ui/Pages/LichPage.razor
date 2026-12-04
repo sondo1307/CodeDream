@@ -127,7 +127,14 @@
                             @foreach (var b in _sort.Ap(hienThi, KhoaBuoi))
                             {
                                 <Tr @key="b.Id" OnClick="@(() => Nav.NavigateTo($"/lop-hoc/{b.LopHocId}"))">
-                                    <Td Class="text-nowrap">@Format.NgayGio(VnTime(b.NgayGio))</Td>
+                                    <Td Class="text-nowrap">
+                                        @Format.NgayGio(VnTime(b.NgayGio))
+                                        @{ var leDs = LeCua(NgayVn(b.NgayGio)); }
+                                        @if (leDs.Count > 0)
+                                        {
+                                            <span class="@LopNhanLe(leDs) ms-1" title="@TooltipLe(leDs)">@NhanLe(leDs)</span>
+                                        }
+                                    </Td>
                                     <Td Class="fw-medium">@Format.Gach(b.LopHoc?.Ten)</Td>
                                     <Td><KhoaTen Khoa="b.LopHoc?.KhoaHoc" /></Td>
                                     <Td>
@@ -164,14 +171,22 @@
                         {
                             var d = TuNgay.AddDays(i);
                             var ds = theoNgay.GetValueOrDefault(d, []);
-                            <div class="lich-thang-o @(d.Month != _ngay.Month ? "ngoai-thang" : "")" @key="d">
-                                <button type="button" class="lich-thang-so" title="Xem ngày này" @onclick="() => DatNgay(d, CheDoNgay)">
-                                    @if (d.Day == 1)
+                            var le = LeCua(d);
+                            <div class="lich-thang-o @(d.Month != _ngay.Month ? "ngoai-thang" : "") @LopNgayLe(le)" @key="d">
+                                @* Hàng đầu ô: nhãn ngày lễ bên trái (cắt bớt, rê chuột xem đủ), số ngày bên phải — không đè lên buổi học. *@
+                                <div class="lich-thang-dau-o">
+                                    @if (le.Count > 0)
                                     {
-                                        <span class="me-1">Th@(d.Month)</span>
+                                        <span class="@LopNhanLe(le)" title="@TooltipLe(le)">@NhanLe(le)</span>
                                     }
-                                    <span class="@(LaHomNay(d) ? "lich-so-homnay" : "")">@d.Day</span>
-                                </button>
+                                    <button type="button" class="lich-thang-so" title="Xem ngày này" @onclick="() => DatNgay(d, CheDoNgay)">
+                                        @if (d.Day == 1)
+                                        {
+                                            <span class="me-1">Th@(d.Month)</span>
+                                        }
+                                        <span class="@(LaHomNay(d) ? "lich-so-homnay" : "")">@d.Day</span>
+                                    </button>
+                                </div>
                                 @foreach (var b in ds.Take(ToiDaMoiO))
                                 {
                                     <button type="button" class="lich-thang-buoi @(b.TrangThai == "huy" ? "da-huy" : "") @(ThieuGv(b) ? "thieu-gv" : "")" @key="b.Id"
@@ -207,10 +222,15 @@
                             <div class="lich-cot-gio"></div>
                             @foreach (var d in cacNgay)
                             {
-                                <button type="button" class="lich-dau-ngay border-start py-2 text-center @(LaHomNay(d) ? "lich-homnay" : "")" @key="d"
-                                        title="Xem ngày này" @onclick="() => DatNgay(d, CheDoNgay)">
+                                var le = LeCua(d);
+                                <button type="button" class="lich-dau-ngay border-start py-2 text-center @(LaHomNay(d) ? "lich-homnay" : "") @LopNgayLe(le)" @key="d"
+                                        title="@(le.Count > 0 ? $"{TooltipLe(le)} — bấm để xem ngày này" : "Xem ngày này")" @onclick="() => DatNgay(d, CheDoNgay)">
                                     <span class="small fw-bold text-secondary me-1">@ThuNgan[ThuCua(d)]</span>
                                     <span class="fw-bold @(LaHomNay(d) ? "lich-so-homnay" : "")">@d.Day</span>
+                                    @if (le.Count > 0)
+                                    {
+                                        <span class="@LopNhanLe(le)">@NhanLe(le)</span>
+                                    }
                                 </button>
                             }
                         </div>
@@ -230,7 +250,7 @@
                             @for (var i = 0; i < cacNgay.Length; i++)
                             {
                                 var d = cacNgay[i];
-                                <div class="position-relative border-start @(LaHomNay(d) ? "lich-homnay" : "")" style="@($"height: {ChieuCaoLuoi}px")" @key="d">
+                                <div class="position-relative border-start @(LaHomNay(d) ? "lich-homnay" : "") @LopNgayLe(LeCua(d))" style="@($"height: {ChieuCaoLuoi}px")" @key="d">
                                     @* đường kẻ giờ *@
                                     @foreach (var g in GioLabels)
                                     {
@@ -489,6 +509,30 @@
             return ($"Tháng {giua.Month}", $"{giua.Year} · {Dm(TuNgay)} – {Dm(DenNgay.AddDays(-1))}");
         }
     }
+
+    // Ngày lễ trong khoảng đang xem, tính tại chỗ (âm lịch đổi trong CodeDream.Shared, không gọi API); đổi khoảng thì tính lại.
+    private Dictionary<DateOnly, IReadOnlyList<NgayLe>> _le = [];
+    private (DateOnly Tu, DateOnly Den) _leKhoang;
+
+    private IReadOnlyList<NgayLe> LeCua(DateOnly d)
+    {
+        var khoang = (TuNgay, DenNgay);
+        if (_leKhoang != khoang)
+        {
+            _le = NgayLeVn.TrongKhoang(khoang.TuNgay, khoang.DenNgay);
+            _leKhoang = khoang;
+        }
+        return _le.GetValueOrDefault(d) ?? [];
+    }
+
+    /// <summary>Nền nhạt cho cả ngày: đỏ nếu nghỉ lễ, tím nếu chỉ là ngày kỷ niệm.</summary>
+    private static string LopNgayLe(IReadOnlyList<NgayLe> ds) => ds.Count == 0 ? "" : ds[0].NghiLe ? "ngay-nghi-le" : "ngay-ky-niem";
+
+    private static string LopNhanLe(IReadOnlyList<NgayLe> ds) => ds.Count > 0 && ds[0].NghiLe ? "lich-le nghi" : "lich-le";
+
+    private static string NhanLe(IReadOnlyList<NgayLe> ds) => ds.Count > 1 ? $"{ds[0].Ten} +{ds.Count - 1}" : ds[0].Ten;
+
+    private static string TooltipLe(IReadOnlyList<NgayLe> ds) => string.Join(" · ", ds.Select(l => l.NghiLe ? $"{l.Ten} (nghỉ lễ)" : l.Ten));
 
     private static string TenThu(DateOnly d) => d.DayOfWeek == DayOfWeek.Sunday ? "Chủ nhật" : $"Thứ {(int)d.DayOfWeek + 1}";
     private static string Dm(DateOnly d) => d.ToString("dd/MM", CultureInfo.InvariantCulture);

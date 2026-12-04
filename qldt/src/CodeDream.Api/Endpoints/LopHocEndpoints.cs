@@ -4,6 +4,7 @@ using CodeDream.Api.Services;
 using CodeDream.Shared.Dtos;
 using CodeDream.Shared.Models;
 using CodeDream.Shared.Validation;
+using Microsoft.EntityFrameworkCore;
 
 namespace CodeDream.Api.Endpoints;
 
@@ -56,10 +57,12 @@ public static class LopHocEndpoints
             return Api.Ok(await svc.LayTheoId(id));
         }).Can(Modules.LopLich, Actions.View);
 
-        lh.MapPut("/{id}", async (HttpContext c, LopHocService svc) =>
+        lh.MapPut("/{id}", async (HttpContext c, LopHocService svc, LuuFileLopService luuFile) =>
         {
             var id = c.RouteId();
-            return Api.Ok(await svc.CapNhat(id, await c.Body<CapNhatLopHocInput>()));
+            var lop = await svc.CapNhat(id, await c.Body<CapNhatLopHocInput>());
+            await luuFile.DoiTenLop(id);   // đổi tên lớp → đổi tên thư mục lớp trong Lưu trữ (lỗi chỉ ghi log)
+            return Api.Ok(lop);
         }).Can(Modules.LopLich, Actions.Update);
 
         lh.MapDelete("/{id}", async (HttpContext c, LopHocService svc) =>
@@ -83,6 +86,46 @@ public static class LopHocEndpoints
             Api.Ok(await svc.LayPhieu(c.NguoiDung(), c.RouteId(), hvId, loai))).Can(Modules.LopLich, Actions.View);
         lh.MapPut("/{id}/phieu-danh-gia/{hvId:guid}", async (HttpContext c, Guid hvId, string loai, CuoiKhoaService svc) =>
             Api.Ok(await svc.LuuPhieu(c.NguoiDung(), c.RouteId(), hvId, loai, await c.Body<LuuPhieuDanhGiaInput>())));
+        // Tự lưu phiếu đã lưu thành PDF vào thư mục lớp (trình duyệt gọi ngay sau khi lưu phiếu; lỗi không ảnh hưởng phiếu).
+        lh.MapPost("/{id}/phieu-danh-gia/{hvId:guid}/luu-file", async (HttpContext c, Guid hvId, string loai, CuoiKhoaService svc, LuuFileLopService luuFile) =>
+            Api.Ok(await svc.LuuFilePhieu(c.NguoiDung(), c.RouteId(), hvId, loai, (await c.Body<LuuFilePhieuInput>()).TenThuongHieu, luuFile, c.RequestAborted)));
+
+        // Thư mục của lớp trong Lưu trữ trên máy chủ ("Lớp học / <tên lớp>" + 4 thư mục con), tạo nếu chưa có.
+        lh.MapGet("/{id}/thu-muc-luu-tru", async (HttpContext c, AppDb db, LuuFileLopService luuFile) =>
+        {
+            var id = c.RouteId();
+            if (!await db.LopHocs.AnyAsync(l => l.Id == id)) throw ApiException.NotFound("Không tìm thấy lớp");
+            await db.KiemTraXemLop(c.NguoiDung(), id);
+            return Api.Ok(await luuFile.ThuMucMayChu(id, c.RequestAborted));
+        }).Can(Modules.LopLich, Actions.View);
+
+        // Lưu file vào thư mục lớp (multipart, trường "files"), theo chế độ lưu (máy chủ / Google Drive / cả hai).
+        // thu_muc = video_anh (mặc định) cho người dạy / quản lý của lớp; Admin được ghi cả 3 thư mục đánh giá.
+        // Chỉ nhận ảnh, video, PDF; mỗi file không quá LUU_TRU_TOI_DA_MB.
+        lh.MapPost("/{id}/luu-tru/tai-len", async (HttpContext c, AppDb db, LuuFileLopService luuFile) =>
+        {
+            var id = c.RouteId();
+            var user = c.NguoiDung();
+            var thuMuc = c.Q("thu_muc") is { Length: > 0 } t ? t : ThuMucLop.VideoAnh;
+            if (!ThuMucLop.LaThuMucCon(thuMuc)) throw ApiException.BadRequest("Thư mục lớp không hợp lệ");
+            if (!await db.LopHocs.AnyAsync(l => l.Id == id)) throw ApiException.NotFound("Không tìm thấy lớp");
+            if (!await db.DuocGhiFileLop(user, id))
+                throw ApiException.Forbidden("Chỉ giáo viên, trợ giảng hoặc quản lý của lớp được lưu file vào thư mục lớp");
+            if (thuMuc != ThuMucLop.VideoAnh && !user.CoVaiTro(Roles.Admin))
+                throw ApiException.Forbidden("Thư mục đánh giá do hệ thống tự lưu, chỉ tải ảnh / video vào \"Video + ảnh\"");
+
+            var form = await LuuTruEndpoints.DocFormTaiLen(c, luuFile.ToiDaMoiFile);
+            var tens = form.Files.Select(f => luuFile.KiemTraFileTaiLen(f.FileName, f.Length)).ToList();   // kiểm tra hết trước khi lưu
+            var ds = new List<KetQuaLuuFileLop>();
+            for (var i = 0; i < form.Files.Count; i++)
+            {
+                var f = form.Files[i];
+                await using var noi = f.OpenReadStream();
+                ds.Add(await luuFile.Luu(new YeuCauLuuFileLop(id, thuMuc, tens[i], LuuTruService.LoaiTheoTen(tens[i]),
+                    NguoiId: user.Id), noi, c.RequestAborted));
+            }
+            return Api.Created(ds);
+        }).RequireLogin();
 
         lh.MapPost("/{id}/dong-lop", async (HttpContext c, CuoiKhoaService svc) =>
             Api.Ok(await svc.DongLop(c.RouteId()))).Can(Modules.LopLich, Actions.Update);
@@ -125,6 +168,14 @@ public static class LopHocEndpoints
             var id = c.RouteId();
             await db.KiemTraXemLop(c.NguoiDung(), id);
             return Api.Ok(await svc.DanhSachTheoLop(id));
+        }).Can(Modules.LopLich, Actions.View);
+
+        // Tóm tắt học code theo tuần của lớp (tab "Học code" ở chi tiết lớp; xuất CSV ở giao diện). Người chỉ dạy thay không xem.
+        lh.MapGet("/{id}/hoc-code-tuan", async (HttpContext c, HocCodeTuanService svc, AppDb db) =>
+        {
+            var id = c.RouteId();
+            if (await db.KiemTraXemLop(c.NguoiDung(), id)) throw ApiException.Forbidden("Bạn chỉ dạy thay một số buổi của lớp này");
+            return Api.Ok(await svc.CuaLop(id, CongPhEndpoints.SoTuan(c), c.RequestAborted));
         }).Can(Modules.LopLich, Actions.View);
 
         lh.MapGet("/{id}/chuyen-can", async (HttpContext c, DiemDanhService svc, AppDb db) =>
@@ -214,6 +265,21 @@ public static class LopHocEndpoints
         bh.MapPut("/{id}/danh-gia", async (HttpContext c, DanhGiaBuoiService svc) =>
             Api.OkMsg("Đã lưu đánh giá", await svc.Luu(c.NguoiDung(), c.RouteId(), await c.Body<LuuDanhGiaBuoiInput>())))
             .Can(Modules.DiemDanh, Actions.Update);
+
+        // Tự lưu ảnh đánh giá (PNG, thân request là ảnh) vào "Đánh giá cuối giờ" của lớp; trình duyệt gọi ngay sau khi lưu đánh giá.
+        bh.MapPost("/{id}/danh-gia/anh", async (HttpContext c, DanhGiaBuoiService svc, LuuFileLopService luuFile) =>
+        {
+            var toiDa = Math.Min(DanhGiaBuoiService.AnhToiDaByte, luuFile.ToiDaMoiFile);
+            if (c.Request.ContentLength > toiDa) throw ApiException.BadRequest($"Ảnh đánh giá vượt quá {toiDa / 1024 / 1024} MB");
+            if (c.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } gioiHan)
+                gioiHan.MaxRequestBodySize = toiDa + 1024;
+            return Api.Ok(await svc.LuuAnh(c.NguoiDung(), c.RouteId(), c.Request.Body, luuFile, c.RequestAborted));
+        }).Can(Modules.DiemDanh, Actions.Update);
+
+        // Danh sách bài web học code để chọn BTVN ở bảng đánh giá (chỉ người đánh giá được buổi); giữ 5 phút trong HocCodeClient.
+        bh.MapGet("/{id}/bai-hoc-code", async (HttpContext c, DanhGiaBuoiService svc, HocCodeClient hocCode) =>
+            Api.Ok(await svc.BaiHocCode(c.NguoiDung(), c.RouteId(), hocCode, c.RequestAborted)))
+            .Can(Modules.DiemDanh, Actions.Update);
     }
 
     public static void MapGhiDanh(this RouteGroupBuilder api)
@@ -222,6 +288,11 @@ public static class LopHocEndpoints
 
         gd.MapPost("", async (HttpContext c, GhiDanhService svc) =>
             Api.Created(await svc.Tao(await c.BodyHopLe<GhiDanhInput>())))
+            .Can(Modules.LopLich, Actions.Create);
+
+        // Ghi danh nhiều học viên một lần: trả kết quả từng em (thành công / lý do lỗi), cùng quyền với ghi danh đơn.
+        gd.MapPost("/nhieu", async (HttpContext c, GhiDanhService svc) =>
+            Api.Ok(await svc.TaoNhieu(await c.BodyHopLe<GhiDanhNhieuInput>())))
             .Can(Modules.LopLich, Actions.Create);
 
         gd.MapPost("/{id}/chuyen-lop", async (HttpContext c, GhiDanhService svc) =>

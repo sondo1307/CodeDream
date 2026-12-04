@@ -1,0 +1,159 @@
+@* Popup gửi một đơn từ (nghỉ nhân sự, đi muộn/về sớm, tạm ứng, mua sắm, khác). *@
+<Modal OnClose="OnClose" Title="@LoaiDonTu.Ten(Loai)" Size="lg">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Gui" Disabled="_luu">@(_luu ? "Đang gửi..." : "Gửi đơn")</Button>
+    </Footer>
+    <ChildContent>
+        <div class="row g-3">
+            @switch (Loai)
+            {
+                case LoaiDonTu.NghiNhanSu:
+                    <div class="col-12 col-sm-6"><Input Type="date" Label="Từ ngày" @bind-Value="_tuNgay" /></div>
+                    <div class="col-12 col-sm-6"><Input Type="date" Label="Đến ngày" @bind-Value="_denNgay" /></div>
+                    <div class="col-12">
+                        <span class="form-label">Thời gian nghỉ</span>
+                        <div>
+                            @foreach (var ma in new[] { NuaNgayNghi.CaNgay, NuaNgayNghi.Sang, NuaNgayNghi.Chieu })
+                            {
+                                <label @key="ma" class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="nua-ngay" checked="@(_nuaNgay == ma)" @onchange="() => _nuaNgay = ma" />
+                                    <span class="form-check-label">@NuaNgayNghi.Ten(ma)</span>
+                                </label>
+                            }
+                        </div>
+                        @if (_nuaNgay != NuaNgayNghi.CaNgay)
+                        {
+                            <div class="small text-secondary">Nghỉ nửa ngày: chỉ chọn một ngày (từ ngày = đến ngày).</div>
+                        }
+                    </div>
+                    <div class="col-12">
+                        <span class="form-label">Loại nghỉ</span>
+                        <div>
+                            @foreach (var ma in new[] { LoaiNghiNhanSu.Phep, LoaiNghiNhanSu.KhongLuong, LoaiNghiNhanSu.Om })
+                            {
+                                <label @key="ma" class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="loai-nghi" checked="@(_loaiNghi == ma)" @onchange="() => _loaiNghi = ma" />
+                                    <span class="form-check-label">@LoaiNghiNhanSu.Ten(ma)</span>
+                                </label>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-12"><Textarea Label="Lý do" @bind-Value="_lyDo" /></div>
+                    <div class="col-12">
+                        <Select Label="Người nhận bàn giao công việc" @bind-Value="_banGiao">
+                            <option value="">— Không bàn giao —</option>
+                            @foreach (var n in _nhanSu.Where(n => n.Id != Auth.User?.Id))
+                            {
+                                <option @key="n.Id" value="@n.Id">@n.HoTen</option>
+                            }
+                        </Select>
+                    </div>
+                    <div class="col-12"><Textarea Label="Nội dung bàn giao / ghi chú (không bắt buộc)" Rows="2" @bind-Value="_ghiChu" /></div>
+                    break;
+
+                case LoaiDonTu.MuonSom:
+                    <div class="col-12">
+                        <span class="form-label">Xin</span>
+                        <div>
+                            @foreach (var ma in new[] { KieuMuonSom.DiMuon, KieuMuonSom.VeSom })
+                            {
+                                <label @key="ma" class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="kieu-gio" checked="@(_kieuGio == ma)" @onchange="() => _kieuGio = ma" />
+                                    <span class="form-check-label">@KieuMuonSom.Ten(ma)</span>
+                                </label>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6"><Input Type="date" Label="Ngày" @bind-Value="_tuNgay" /></div>
+                    <div class="col-12 col-sm-6"><Input Type="time" Label="@(_kieuGio == KieuMuonSom.VeSom ? "Giờ về" : "Giờ đến")" @bind-Value="_gio" /></div>
+                    <div class="col-12"><Textarea Label="Lý do" @bind-Value="_lyDo" /></div>
+                    break;
+
+                case LoaiDonTu.TamUng:
+                    <div class="col-12 col-sm-6"><NumberInput TValue="decimal" Label="Số tiền (đồng)" Min="0" Step="100000" @bind-Value="_soTien" /></div>
+                    <div class="col-12 col-sm-6"><Input Type="month" Label="Tạm ứng lương tháng" @bind-Value="_thang" /></div>
+                    <div class="col-12"><Textarea Label="Lý do" @bind-Value="_lyDo" /></div>
+                    <div class="col-12">
+                        <div class="alert alert-info mb-0 small">Duyệt đơn chỉ ghi nhận việc tạm ứng, <b>không tự động trừ hay thay đổi lương</b>. Kế toán sẽ xử lý khoản tạm ứng khi tính lương.</div>
+                    </div>
+                    break;
+
+                case LoaiDonTu.MuaSam:
+                    <div class="col-12"><Input Label="Nội dung đề xuất" Placeholder="Ví dụ: Mua 2 bàn phím cho phòng học" @bind-Value="_tieuDe" /></div>
+                    <div class="col-12 col-sm-6"><NumberInput TValue="decimal" Label="Số tiền dự kiến (đồng)" Min="0" Step="10000" @bind-Value="_soTien" /></div>
+                    <div class="col-12"><Textarea Label="Lý do" @bind-Value="_lyDo" /></div>
+                    <div class="col-12"><Textarea Label="Link sản phẩm / ghi chú (không bắt buộc)" Rows="2" @bind-Value="_ghiChu" /></div>
+                    break;
+
+                default:
+                    <div class="col-12"><Input Label="Tiêu đề" @bind-Value="_tieuDe" /></div>
+                    <div class="col-12"><Textarea Label="Nội dung" Rows="5" @bind-Value="_lyDo" /></div>
+                    break;
+            }
+            @if (_loi != "")
+            {
+                <div class="col-12"><ErrorText Text="@_loi" /></div>
+            }
+        </div>
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public string Loai { get; set; } = LoaiDonTu.Khac;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private string? _tuNgay;
+    private string? _denNgay;
+    private string _nuaNgay = NuaNgayNghi.CaNgay;
+    private string _loaiNghi = LoaiNghiNhanSu.Phep;
+    private string _kieuGio = KieuMuonSom.DiMuon;
+    private string? _gio;
+    private decimal _soTien;
+    private string? _thang = DateTime.Now.ToString("yyyy-MM", System.Globalization.CultureInfo.InvariantCulture);
+    private string? _tieuDe;
+    private string? _lyDo;
+    private string? _ghiChu;
+    private string? _banGiao = "";
+    private List<NhanSuNgan> _nhanSu = [];
+    private bool _luu;
+    private string _loi = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Loai != LoaiDonTu.NghiNhanSu) return;
+        try { _nhanSu = (await Api.Get<List<NhanSuNgan>>("/don-tu/nhan-su")).Data ?? []; }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e)) { }
+    }
+
+    private static DateOnly? Ngay(string? s) =>
+        DateOnly.TryParseExact(s, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d) ? d : null;
+
+    private async Task Gui()
+    {
+        _loi = "";
+        var tu = Ngay(_tuNgay);
+        // Nghỉ một ngày thì không cần chọn "đến ngày".
+        var den = Loai == LoaiDonTu.NghiNhanSu ? Ngay(_denNgay) ?? tu : tu;
+        _luu = true;
+        try
+        {
+            await Api.Post("/don-tu", new TaoDonTuInput
+            {
+                Loai = Loai, TieuDe = _tieuDe, LyDo = _lyDo, TuNgay = tu, DenNgay = den, NuaNgay = _nuaNgay, LoaiNghi = _loaiNghi,
+                KieuGio = _kieuGio, Gio = _gio, SoTien = _soTien, Thang = _thang, NguoiBanGiaoId = _banGiao, GhiChu = _ghiChu,
+            });
+            await OnDone.InvokeAsync();
+            await OnClose.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

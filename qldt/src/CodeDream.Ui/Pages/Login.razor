@@ -1,6 +1,7 @@
 @page "/login"
 @layout BlankLayout
 @inject CauHinhUi CauHinh
+@inject NavigationManager Nav
 
 <div class="page page-center">
     <div class="container container-tight py-4">
@@ -48,6 +49,9 @@
                     </form>
                 }
             </div>
+            @* Chỉ hiện khi mở trên chính máy chủ (localhost): mở qua tên miền thì không lộ tài khoản test. *@
+            @if (new Uri(Nav.BaseUri).IsLoopback)
+            {
             <div class="hr-text mt-0 mb-3">Đăng nhập nhanh (test)</div>
             <div class="card-body pt-0">
                 <div class="row g-2">
@@ -61,6 +65,7 @@
                     }
                 </div>
             </div>
+            }
         </div>
     </div>
 </div>

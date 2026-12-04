@@ -444,6 +444,78 @@ body {
   .lich-thang-buoi .vach { width: 100%; height: 4px; }
 }
 
+/* Ngày lễ trên lịch dạy: nhãn nhỏ ở đầu ô/đầu cột (không đè buổi học), nền ngày nhuộm nhạt.
+   Đỏ = nghỉ lễ chính thức, tím = ngày kỷ niệm. */
+.lich-le {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--tblr-purple);
+  background: color-mix(in srgb, var(--tblr-purple) 14%, transparent);
+  cursor: default;
+}
+.lich-le.nghi {
+  color: var(--tblr-red);
+  background: color-mix(in srgb, var(--tblr-red) 14%, transparent);
+}
+td .lich-le { max-width: 12rem; }
+.lich-thang-dau-o {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  margin-bottom: 0.15rem;
+}
+.lich-thang-dau-o { align-items: flex-start; }
+/* Ô tháng hẹp: tên lễ xuống tối đa 2 dòng thay vì chỉ còn vài chữ. */
+.lich-thang-dau-o .lich-le {
+  flex: 0 1 auto;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.lich-thang-dau-o .lich-thang-so { flex-shrink: 0; margin: 0 0 0 auto; }
+.lich-dau-ngay .lich-le { display: block; max-width: calc(100% - 0.5rem); margin: 0.15rem auto 0; }
+.lich-thang-o.ngay-ky-niem,
+.lich-dau-ngay.ngay-ky-niem:not(.lich-homnay),
+.lich-khung .ngay-ky-niem:not(.lich-homnay) { background: color-mix(in srgb, var(--tblr-purple) 4%, transparent); }
+.lich-thang-o.ngay-nghi-le,
+.lich-dau-ngay.ngay-nghi-le:not(.lich-homnay),
+.lich-khung .ngay-nghi-le:not(.lich-homnay) { background: color-mix(in srgb, var(--tblr-red) 6%, transparent); }
+/* Header dính (sticky) cần nền đặc để lưới cuộn bên dưới không lộ qua. */
+.lich-dau .lich-dau-ngay.ngay-ky-niem:not(.lich-homnay) { background: color-mix(in srgb, var(--tblr-purple) 6%, var(--tblr-bg-surface)); }
+.lich-dau .lich-dau-ngay.ngay-nghi-le:not(.lich-homnay) { background: color-mix(in srgb, var(--tblr-red) 8%, var(--tblr-bg-surface)); }
+.lich-dau .lich-dau-ngay.ngay-nghi-le .fw-bold:not(.lich-so-homnay) { color: var(--tblr-red); }
+.lich-nho-ngay.co-le { position: relative; }
+.lich-nho-ngay.co-le::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--tblr-purple);
+}
+.lich-nho-ngay.nghi-le::after { background: var(--tblr-red); }
+.lich-nho-ngay.hom-nay.co-le::after { background: #fff; }
+@media (max-width: 767.98px) {
+  .lich-le { font-size: 0.62rem; padding: 0 0.25rem; }
+}
+
 /* Nhật ký thao tác */
 .cursor-pointer { cursor: pointer; }
 .nhat-ky-chi-tiet { background: var(--tblr-bg-surface-secondary); border-radius: 6px; }

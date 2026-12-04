@@ -11,7 +11,7 @@
     {
         <Spinner />
     }
-    else if (_luong is null || (_luong.SoLuong == 0 && (_luong.KhoanTru?.Count ?? 0) == 0))
+    else if (_luong is null || (_luong.SoLuong == 0 && (_luong.KhoanTru?.Count ?? 0) == 0 && (_luong.KhoanCong?.Count ?? 0) == 0))
     {
         <EmptyState>Tháng này bạn chưa có dữ liệu lương.</EmptyState>
     }
@@ -34,9 +34,19 @@
                 <Card Class="h-100">
                     <div class="subheader">Lương thực nhận</div>
                     <div class="@($"h1 mt-2 mb-0 text-nowrap {(_luong.Luong < 0 ? "text-red" : "text-green")}")">@Format.Tien((decimal)_luong.Luong)</div>
-                    @if (_luong.TongTru > 0)
+                    @if (_luong.TongTru > 0 || _luong.TongCong > 0)
                     {
-                        <div class="small text-secondary mt-1">Trước trừ @Format.Tien((decimal)_luong.LuongTruocTru) · Trừ <span class="text-red">-@Format.Tien((decimal)_luong.TongTru)</span></div>
+                        <div class="small text-secondary mt-1">
+                            Theo @(_luong.VaiTro == "sale" ? "lead" : "buổi dạy") @Format.Tien((decimal)_luong.LuongTruocTru)
+                            @if (_luong.TongCong > 0)
+                            {
+                                <span> · Cộng <span class="text-green">+@Format.Tien((decimal)_luong.TongCong)</span></span>
+                            }
+                            @if (_luong.TongTru > 0)
+                            {
+                                <span> · Trừ <span class="text-red">-@Format.Tien((decimal)_luong.TongTru)</span></span>
+                            }
+                        </div>
                     }
                 </Card>
             </div>
@@ -118,6 +128,14 @@
                 }
             </ChildContent>
         </Table>
+
+        @if (_luong.KhoanCong is { Count: > 0 } kc)
+        {
+            <h3 class="mt-4 mb-2">Thưởng / phụ cấp</h3>
+            <div class="card">
+                <BangKhoanCong Ds="kc" />
+            </div>
+        }
 
         @* Phạt / trừ lương (qldt/docs/tru-luong-gv.md §10) *@
         <h3 class="mt-4 mb-2">Phạt / trừ lương</h3>

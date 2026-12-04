@@ -98,6 +98,11 @@ public static class Format
         // thanh toán
         ["tien_mat"] = "Tiền mặt", ["chuyen_khoan"] = "Chuyển khoản", ["online"] = "Online",
         ["da_thanh_toan"] = "Đã thanh toán", ["cho_xu_ly"] = "Chờ xử lý", ["hoan"] = "Hoàn phí",
+        ["chuyen_di"] = "Chuyển bảo lưu đi", ["chuyen_den"] = "Chuyển từ bảo lưu",
+        // bảo lưu, tái tục
+        ["dang_bao_luu"] = "Đang bảo lưu", ["sap_het_han"] = "Sắp hết hạn", ["het_han"] = "Hết hạn", ["da_hoc_lai"] = "Đã học lại",
+        ["chua_lien_he"] = "Chưa liên hệ", ["da_lien_he"] = "Đã liên hệ", ["hen"] = "Hẹn", ["khong_tai_tuc"] = "Không tái tục", ["da_tai_tuc"] = "Đã tái tục",
+        ["sap_ket_thuc"] = "Sắp kết thúc", ["vua_ket_thuc"] = "Vừa kết thúc",
         // đơn xin nghỉ
         ["cho_duyet"] = "Chờ duyệt", ["da_duyet"] = "Đã duyệt", ["tu_choi"] = "Từ chối", ["da_huy"] = "Đã hủy",
         ["mot_buoi"] = "Nghỉ 1 buổi", ["nhieu_buoi"] = "Nghỉ nhiều buổi", ["nghi_lop"] = "Nghỉ hẳn lớp",

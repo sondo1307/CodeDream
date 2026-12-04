@@ -1,0 +1,90 @@
+@* Gia hạn / sửa bảo lưu đang mở, hoặc huỷ bảo lưu (Huy = true): ghi danh cũ học tiếp như chưa bảo lưu. *@
+
+<Modal OnClose="OnClose" Title="@((Huy ? "Huỷ bảo lưu — " : "Sửa bảo lưu — ") + Bl.HoTen)">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Đóng</Button>
+        @if (Huy)
+        {
+            <Button Variant="danger" OnClick="Submit" Disabled="_luu">@(_luu ? "Đang lưu..." : "Huỷ bảo lưu")</Button>
+        }
+        else
+        {
+            <Button OnClick="Submit" Disabled="_luu">@(_luu ? "Đang lưu..." : "Lưu")</Button>
+        }
+    </Footer>
+    <ChildContent>
+        @if (Huy)
+        {
+            <p>Huỷ bảo lưu lớp <b>@Bl.TenLop</b>? Học viên trở lại đang học ở lớp này, học phí tính như chưa bảo lưu.</p>
+            <Textarea Label="Lý do huỷ" @bind-Value="_lyDo" Rows="2" />
+        }
+        else
+        {
+            <div class="row g-3">
+                <div class="col-sm-6"><Input Label="Hạn bảo lưu" Type="date" @bind-Value="_han" /></div>
+                <div class="col-sm-6">
+                    <NumberInput TValue="decimal" Label="Số tiền bảo lưu (₫)" @bind-Value="_soTien" Disabled="@(!Auth.CoQuyen(Modules.HocPhi, Actions.Update))" />
+                    <div class="form-hint">Gợi ý lúc bảo lưu: @Format.Tien(Bl.SoTienGoiY)</div>
+                </div>
+                <div class="col-12"><Textarea Label="Lý do" @bind-Value="_lyDo" Rows="2" /></div>
+                <div class="col-12"><Textarea Label="Ghi chú" @bind-Value="_ghiChu" Rows="2" /></div>
+            </div>
+        }
+        @if (_loi != "")
+        {
+            <div class="mt-3"><ErrorText Text="@_loi" /></div>
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public BaoLuuDong Bl { get; set; } = default!;
+    [Parameter] public bool Huy { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private string _han = "";
+    private decimal _soTien;
+    private string _lyDo = "";
+    private string _ghiChu = "";
+    private string _loi = "";
+    private bool _luu;
+
+    protected override void OnInitialized()
+    {
+        _han = Bl.HanBaoLuu.ToString("yyyy-MM-dd");
+        _soTien = Bl.SoTienBaoLuu;
+        if (!Huy)
+        {
+            _lyDo = Bl.LyDo;
+            _ghiChu = Bl.GhiChu ?? "";
+        }
+    }
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            if (Huy)
+                await Api.Post($"/bao-luu/{Bl.Id}/huy", new HuyBaoLuuInput { LyDo = _lyDo });
+            else
+                await Api.Put($"/bao-luu/{Bl.Id}", new SuaBaoLuuInput
+                {
+                    HanBaoLuu = DateOnly.TryParse(_han, out var h) ? h : null, LyDo = _lyDo, GhiChu = _ghiChu,
+                    SoTienBaoLuu = Auth.CoQuyen(Modules.HocPhi, Actions.Update) ? _soTien : null,
+                });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

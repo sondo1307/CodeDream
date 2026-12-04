@@ -41,7 +41,7 @@ else
     private async Task CapLai()
     {
         if (Tk is null) return;
-        if (!await JS.InvokeAsync<bool>("confirm", $"Cấp mật khẩu mới cho \"{Ten}\"? Mật khẩu cũ sẽ không dùng được nữa.")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Cấp mật khẩu mới cho \"{Ten}\"? Mật khẩu cũ sẽ không dùng được nữa.")) return;
         _dang = true;
         _loi = "";
         try

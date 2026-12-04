@@ -60,6 +60,9 @@ public static class PhuongThucTT
     public const string TienMat = "tien_mat";
     public const string ChuyenKhoan = "chuyen_khoan";
     public const string Online = "online";
+
+    /// <summary>Chuyển tiền bảo lưu giữa hai ghi danh (không phải tiền thu mới).</summary>
+    public const string BaoLuu = "bao_luu";
 }
 
 /// <summary>Trạng thái thanh toán (SRS FR-TC-03).</summary>
@@ -68,6 +71,12 @@ public static class ThanhToanStatus
     public const string DaThanhToan = "da_thanh_toan";
     public const string ChoXuLy = "cho_xu_ly";
     public const string Hoan = "hoan";
+
+    /// <summary>Tiền bảo lưu chuyển khỏi ghi danh cũ khi học lại (giảm số đã đóng ròng, không phải hoàn tiền).</summary>
+    public const string ChuyenDi = "chuyen_di";
+
+    /// <summary>Tiền bảo lưu chuyển vào ghi danh mới khi học lại (tính là đã đóng, không phải doanh thu mới).</summary>
+    public const string ChuyenDen = "chuyen_den";
 }
 
 /// <summary>Ghi nhận thu học phí theo ghi danh (SRS mục 6).</summary>
@@ -292,6 +301,9 @@ public static class CauHinhMa
     public const string SoLopToiDaMoiQl = "so_lop_toi_da_moi_ql";
     public const int SoLopToiDaMoiQlMacDinh = 15;
 
+    /// <summary>Cấu hình bảo lưu &amp; tái tục (JSON của CauHinhBaoLuuTaiTuc): hạn bảo lưu mặc định, ngưỡng "cần tái tục".</summary>
+    public const string BaoLuuTaiTuc = "bao_luu_tai_tuc";
+
     // Zalo OA: thông tin app (admin nhập), token (tự cập nhật khi kết nối/làm mới), tùy chọn gửi.
     public const string ZaloAppId = "zalo_app_id";
     public const string ZaloAppSecret = "zalo_app_secret";
@@ -314,6 +326,21 @@ public static class CauHinhMa
     /// để "Xóa cấu hình Zalo" không xóa mất.
     /// </summary>
     public const string NhacTuDong = "nhac_tu_dong";
+
+    /// <summary>Chế độ lưu file đánh giá / file lớp (<see cref="CheDoLuuTru"/>); chưa có = chỉ trên máy chủ.</summary>
+    public const string LuuTruCheDo = "luu_tru_che_do";
+
+    /// <summary>Google Drive: folder id của thư mục gốc (chứa "Lớp học"), đã chia sẻ cho tài khoản dịch vụ.</summary>
+    public const string DriveThuMucGoc = "drive_thu_muc_goc";
+
+    /// <summary>
+    /// Google Drive: file khoá JSON của tài khoản dịch vụ, mã hoá bằng ASP.NET Data Protection. Không bao giờ trả ra API;
+    /// tên chứa "secret" để Nhật ký thao tác ẩn giá trị.
+    /// </summary>
+    public const string DriveKhoaSecret = "drive_khoa_secret";
+
+    /// <summary>Google Drive: email tài khoản dịch vụ (client_email trong file khoá), để hiện cho Admin.</summary>
+    public const string DriveEmail = "drive_email";
 }
 
 /// <summary>
@@ -749,4 +776,70 @@ public class KhoanTruLuong : Base
     public Guid? NguoiMienId { get; set; }
     public DateTimeOffset? NgayMien { get; set; }
     public string? LyDoMien { get; set; }
+}
+
+/// <summary>
+/// Đã trả lương tháng cho một nhân viên (người trả chuyển khoản theo mã VietQR rồi bấm "Đã thanh toán").
+/// Mỗi (nguoi_dung_id, thang) chỉ một bản ghi còn sống; huỷ đánh dấu = xoá mềm. Số tiền và tài khoản nhận là ảnh chụp lúc trả.
+/// </summary>
+public class TraLuong : Base
+{
+    public Guid NguoiDungId { get; set; }
+
+    /// <summary>YYYY-MM.</summary>
+    public string Thang { get; set; } = "";
+
+    /// <summary>Số tiền đã chuyển (đồng, làm tròn).</summary>
+    public decimal SoTien { get; set; }
+
+    public Guid? NguoiTraId { get; set; }
+
+    /// <summary>Tên người trả lúc ghi (hiện cả khi tài khoản người trả bị xoá).</summary>
+    public string TenNguoiTra { get; set; } = "";
+
+    public DateTimeOffset NgayTra { get; set; }
+
+    /// <summary>Nội dung chuyển khoản (không dấu) đã dùng trong mã QR.</summary>
+    public string NoiDung { get; set; } = "";
+
+    public string? NganHang { get; set; }
+    public string? SoTaiKhoan { get; set; }
+    public string? ChuTaiKhoan { get; set; }
+}
+
+/// <summary>Loại khoản cộng lương (thưởng / phụ cấp / điều chỉnh tăng / khác).</summary>
+public static class LoaiKhoanCong
+{
+    public const string Thuong = "thuong";
+    public const string PhuCap = "phu_cap";
+    public const string DieuChinh = "dieu_chinh";
+    public const string Khac = "khac";
+
+    public static readonly (string Ma, string Ten)[] DanhMuc =
+    [
+        (Thuong, "Thưởng"), (PhuCap, "Phụ cấp"), (DieuChinh, "Điều chỉnh tăng"), (Khac, "Khác"),
+    ];
+
+    public static bool HopLe(string? ma) => DanhMuc.Any(x => x.Ma == ma);
+
+    public static string Ten(string ma) => DanhMuc.FirstOrDefault(x => x.Ma == ma) is { Ten: { } t } ? t : ma;
+}
+
+/// <summary>
+/// Một khoản cộng thêm vào lương tháng của nhân viên (thưởng, phụ cấp, điều chỉnh tăng) do Admin nhập ở Chi &amp; Thu → Lương giáo viên.
+/// Lương thực nhận = lương theo buổi + Σ khoản cộng của tháng − Σ khoản trừ. Số tiền luôn &gt; 0 (khoản trừ là bảng riêng).
+/// </summary>
+public class KhoanCongLuong : Base
+{
+    public Guid NguoiDungId { get; set; }
+
+    /// <summary>YYYY-MM: tháng lương được cộng.</summary>
+    public string Thang { get; set; } = "";
+
+    /// <summary>Xem <see cref="LoaiKhoanCong"/>.</summary>
+    public string Loai { get; set; } = LoaiKhoanCong.Thuong;
+
+    public string LyDo { get; set; } = "";
+    public decimal SoTien { get; set; }
+    public Guid? NguoiTaoId { get; set; }
 }

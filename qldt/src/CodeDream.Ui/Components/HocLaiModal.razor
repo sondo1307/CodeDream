@@ -1,0 +1,88 @@
+@* Học lại từ bảo lưu: quay lại lớp cũ hoặc chọn lớp mới (cùng khoá hoặc khoá khác); tiền bảo lưu chuyển thành khoản đã đóng của lớp mới. *@
+
+<Modal OnClose="OnClose" Title="@($"Học lại — {Bl.HoTen}")">
+    <Footer>
+        <Button Variant="secondary" OnClick="() => OnClose.InvokeAsync()">Hủy</Button>
+        <Button OnClick="Submit" Disabled="@(_luu || _lop == "")">@(_luu ? "Đang lưu..." : "Học lại")</Button>
+    </Footer>
+    <ChildContent>
+        @if (Bl.TrangThaiHieuLuc == BaoLuuStatus.HetHan)
+        {
+            <div class="alert alert-warning p-2 small">Bảo lưu đã quá hạn @Format.Gach(Bl.HanBaoLuu.ToString("dd/MM/yyyy")); tiền bảo lưu vẫn giữ nguyên.</div>
+        }
+        <p class="text-secondary">
+            Bảo lưu từ lớp <b>@Bl.TenLop</b> (@Bl.TenKhoa) · còn @Bl.SoBuoiConLai buổi ·
+            tiền bảo lưu <b>@Format.Tien(Bl.SoTienBaoLuu)</b>.
+        </p>
+        @if (_lops is null)
+        {
+            <Spinner />
+        }
+        else
+        {
+            <Select Label="Lớp học lại" @bind-Value="_lop">
+                <option value="">— Chọn lớp —</option>
+                <option value="@Bl.LopHocId">@Bl.TenLop (lớp cũ — quay lại)</option>
+                @foreach (var l in _lops)
+                {
+                    <option @key="l.Id" value="@l.Id">@l.Ten · @(l.KhoaHoc?.Ten) (@Format.Nhan(l.TrangThai))</option>
+                }
+            </Select>
+            <div class="form-hint">
+                @if (_lop == Bl.LopHocId.ToString())
+                {
+                    <text>Quay lại lớp cũ: ghi danh cũ học tiếp, học phí như ban đầu.</text>
+                }
+                else if (_lop != "")
+                {
+                    <text>Tạo ghi danh mới ở lớp này; @Format.Tien(Bl.SoTienBaoLuu) tính là đã đóng, còn lại thu theo học phí khoá mới.</text>
+                }
+            </div>
+            <div class="mt-3"><Textarea Label="Ghi chú" @bind-Value="_ghiChu" Rows="2" /></div>
+        }
+        @if (_loi != "")
+        {
+            <div class="mt-3"><ErrorText Text="@_loi" /></div>
+        }
+    </ChildContent>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public BaoLuuDong Bl { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnDone { get; set; }
+
+    private List<LopHoc>? _lops;
+    private string _lop = "";
+    private string _ghiChu = "";
+    private string _loi = "";
+    private bool _luu;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var ds = await Api.DsHoacNull<LopHoc>("/lop-hoc" + ApiClient.Qs(("kich_thuoc", 200)));
+        // Lớp chưa kết thúc, không phải lớp học thử; lớp cùng khoá lên trước.
+        _lops = (ds ?? []).Where(l => l.TrangThai != LopStatus.HoanThanh && !l.LaHocThu && l.Id != Bl.LopHocId)
+            .OrderBy(l => l.KhoaHocId == Bl.KhoaHocId ? 0 : 1).ThenBy(l => l.Ten).ToList();
+    }
+
+    private async Task Submit()
+    {
+        _loi = "";
+        _luu = true;
+        try
+        {
+            await Api.Post($"/bao-luu/{Bl.Id}/hoc-lai", new HocLaiInput { LopHocId = _lop, GhiChu = _ghiChu });
+            await OnClose.InvokeAsync();
+            await OnDone.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _luu = false;
+        }
+    }
+}

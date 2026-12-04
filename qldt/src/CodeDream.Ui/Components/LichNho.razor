@@ -33,7 +33,10 @@
                     @for (var i = 0; i < 7; i++)
                     {
                         var ngay = dau.AddDays(i);
-                        <button type="button" class="lich-nho-ngay @(ngay.Month != _thang.Month ? "ngoai-thang" : "") @(ngay == HomNay ? "hom-nay" : ngay == NgayChon ? "ngay-chon" : "")" @onclick="() => OnChon.InvokeAsync(ngay)">@ngay.Day</button>
+                        var le = NgayLeVn.Cua(ngay);
+                        @* Ngày lễ: chấm nhỏ dưới số (đỏ = nghỉ lễ), rê chuột xem tên. *@
+                        <button type="button" class="lich-nho-ngay @(ngay.Month != _thang.Month ? "ngoai-thang" : "") @(ngay == HomNay ? "hom-nay" : ngay == NgayChon ? "ngay-chon" : "") @(le.Count == 0 ? "" : le[0].NghiLe ? "co-le nghi-le" : "co-le")"
+                                title="@(le.Count == 0 ? null : string.Join(" · ", le.Select(l => l.Ten)))" @onclick="() => OnChon.InvokeAsync(ngay)">@ngay.Day</button>
                     }
                 </div>
             }

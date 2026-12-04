@@ -17,6 +17,15 @@ else
         @TheSoLieu("Lớp đang học", data.LopDangHoc.ToString(), "", $"{data.BuoiHomNay} buổi hôm nay")
         @TheSoLieu("Doanh thu tháng này", Format.Tien((decimal)data.DoanhThuThang), "text-green")
         @TheSoLieu("Tổng công nợ", Format.Tien((decimal)data.TongCongNo), "text-red", "Học phí chưa thu")
+        @if (data.BaoLuuTaiTuc is { } bl)
+        {
+            @TheLienKet("/bao-luu-tai-tuc", "Cần tái tục", bl.CanTaiTuc.ToString(), "", $"{bl.ChuaLienHe} chưa liên hệ")
+            @TheLienKet("/bao-luu-tai-tuc", "Tỉ lệ tái tục",
+                bl.TyLeTaiTuc is { } tl ? tl.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%" : "—", "text-green",
+                $"{bl.KyNgay} ngày qua")
+            @TheLienKet("/bao-luu-tai-tuc?tab=bao-luu", "Bảo lưu sắp hết hạn", bl.BaoLuuSapHetHan.ToString(), bl.BaoLuuSapHetHan > 0 ? "text-orange" : "",
+                $"{bl.BaoLuuHetHan} đã hết hạn · {bl.DangBaoLuu} đang bảo lưu")
+        }
         @if (TinhNang.Sale)
         {
             @TheSoLieu("Lead mới tháng này", data.LeadMoiThang.ToString(), "")
@@ -41,6 +50,21 @@ else
                     }
                 </div>
             </div>
+        </div>;
+
+    /// <summary>Thẻ số liệu bấm được để mở trang chi tiết.</summary>
+    private RenderFragment TheLienKet(string href, string nhan, string giaTri, string mau, string? phu = null) =>
+        @<div class="col-sm-6 col-lg-3">
+            <a href="@href" class="card card-link h-100 the-so-lieu text-reset text-decoration-none">
+                <div class="card-body">
+                    <div class="subheader">@nhan</div>
+                    <div class="h1 mt-2 mb-1 text-nowrap @mau">@giaTri</div>
+                    @if (!string.IsNullOrEmpty(phu))
+                    {
+                        <div class="text-secondary">@phu</div>
+                    }
+                </div>
+            </a>
         </div>;
 
     protected override async Task OnInitializedAsync()

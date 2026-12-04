@@ -54,7 +54,7 @@
                         <Td Class="fw-medium">@c.HocVien</Td>
                         <Td>@c.LopHoc</Td>
                         <Td Class="text-end">@Format.Tien((decimal)c.HocPhi)</Td>
-                        <Td Class="text-end text-green">@Format.Tien((decimal)(c.DaThanhToan - c.DaHoan))</Td>
+                        <Td Class="text-end text-green">@Format.Tien((decimal)(c.DaThanhToan - c.DaHoan + c.DaChuyenBaoLuu))</Td>
                         <Td Class="@(c.ConNo > 0 ? "text-end fw-semibold text-red" : "text-end fw-semibold text-secondary")">@Format.Tien((decimal)c.ConNo)</Td>
                         <Td Class="text-end">
                             <div class="btn-list justify-content-end flex-nowrap">
@@ -62,7 +62,7 @@
                                 {
                                     <Button Variant="secondary" Class="btn-sm" OnClick="() => _thu = c">Thu phí</Button>
                                 }
-                                @if (DuocHoan && c.DaThanhToan - c.DaHoan > 0)
+                                @if (DuocHoan && c.DaThanhToan - c.DaHoan + c.DaChuyenBaoLuu > 0)
                                 {
                                     <Button Variant="secondary" Class="btn-sm" OnClick="() => _hoan = c">Hoàn phí</Button>
                                 }

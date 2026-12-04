@@ -2,6 +2,7 @@ using CodeDream.Api.Data;
 using CodeDream.Api.Endpoints;
 using CodeDream.Api.Infrastructure;
 using CodeDream.Api.Services;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 
 var cfg = AppConfig.Load();
@@ -26,6 +27,15 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
 builder.Services.AddAnLuongJson();
 builder.Services.AddAppServices();
 builder.Services.AddHostedService<NhacTuDongNen>();
+builder.Services.AddHostedService<BaoLuuNen>();
+builder.Services.AddHostedService<HangDoiDriveNen>();
+
+// Mã hoá bí mật lưu trong CSDL (khoá tài khoản dịch vụ Google Drive). Khoá Data Protection nằm ở KHOA_BAO_VE_DIR (ngoài git);
+// đặt tên ứng dụng cố định để chạy từ bin/Debug hay bin/Release vẫn giải mã được. Windows: khoá được bọc thêm bằng DPAPI của máy.
+var baoVe = builder.Services.AddDataProtection()
+    .SetApplicationName("CodeDream.Qldt")
+    .PersistKeysToFileSystem(new DirectoryInfo(cfg.KhoaBaoVeDir));
+if (OperatingSystem.IsWindows()) baoVe.ProtectKeysWithDpapi(protectToLocalMachine: true);
 
 var app = builder.Build();
 

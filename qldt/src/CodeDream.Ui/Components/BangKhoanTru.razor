@@ -38,7 +38,7 @@
                     <td>@Format.Gach(k.TenLop)</td>
                     <td class="text-nowrap">@k.TenLoi</td>
                     <td>@k.LyDo</td>
-                    <td class="@($"text-end text-nowrap {(k.TinhVaoLuong ? "text-red fw-medium" : ChoTru(k) ? "text-secondary" : "text-secondary text-decoration-line-through")}")">-@Format.Tien(k.SoTien)</td>
+                    <td class="@($"text-end text-nowrap {(k.TinhVaoLuong ? "text-red fw-medium" : ChoTru(k) ? "text-secondary" : "text-secondary text-decoration-line-through")}")">@Tru(k.SoTien)</td>
                     <td>
                         @if (k.BuoiHuy)
                         {
@@ -91,7 +91,7 @@
             <tfoot>
                 <tr>
                     <td colspan="@(4 + (HienNguoi ? 1 : 0))" class="fw-semibold">Tổng trừ</td>
-                    <td class="text-end text-nowrap fw-semibold text-red">-@Format.Tien(Ds.Where(k => k.TinhVaoLuong).Sum(k => k.SoTien))</td>
+                    <td class="text-end text-nowrap fw-semibold text-red">@Tru(Ds.Where(k => k.TinhVaoLuong).Sum(k => k.SoTien))</td>
                     <td colspan="@(1 + (HienNguon ? 1 : 0) + (QuanTri ? 1 : 0))"></td>
                 </tr>
             </tfoot>
@@ -111,7 +111,7 @@
     <ChildContent>
         @if (_mien is { } m)
         {
-            <p class="mb-2">@m.HoTen · @m.LyDo · <span class="text-red">-@Format.Tien(m.SoTien)</span></p>
+            <p class="mb-2">@m.HoTen · @m.LyDo · <span class="text-red">@Tru(m.SoTien)</span></p>
             <Textarea Label="Lý do miễn *" Rows="2" Placeholder="Ví dụ: mạng trung tâm lỗi, đã báo trước..." @bind-Value="_lyDoMien" />
             @if (_loiModal != "")
             {
@@ -122,6 +122,9 @@
 </Modal>
 
 @code {
+    /// <summary>Số tiền trừ hiện "-x₫" (một dấu trừ, kể cả khi dữ liệu cũ lưu số âm).</summary>
+    private static string Tru(decimal v) => "-" + Format.Tien(Math.Abs(v));
+
     /// <summary>Khoản áp dụng của buổi chưa ghi đã dạy: chưa trừ, sẽ trừ khi buổi được tính lương.</summary>
     private static bool ChoTru(KhoanTruItem k) => k.BuoiChuaDay && k.TrangThai == TrangThaiKhoanTru.ApDung;
 
@@ -174,7 +177,7 @@
 
     private async Task Xoa(KhoanTruItem k)
     {
-        if (!await JS.InvokeAsync<bool>("confirm", $"Xoá khoản trừ \"{k.LyDo}\" của {k.HoTen}?")) return;
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Xoá khoản trừ \"{k.LyDo}\" của {k.HoTen}?")) return;
         await Goi(() => Api.Del($"/tru-luong/khoan/{k.Id}"));
     }
 

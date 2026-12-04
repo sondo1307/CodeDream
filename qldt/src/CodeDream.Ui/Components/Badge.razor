@@ -5,11 +5,11 @@
 
     private string Color => Tt switch
     {
-        "dang_hoc" or "da_day" or "co_mat" or "chot" or "active" or "da_thanh_toan" or "da_duyet" => "bg-green-lt",
-        "hoan" or "nghi" or "vang" or "huy" or "mat" or "tu_choi" => "bg-red-lt",
-        "cho_xu_ly" or "tiem_nang" or "moi" or "sap_mo" or "cho_duyet" => "bg-yellow-lt",
-        "hoan_thanh" or "co_phep" => "bg-blue-lt",
-        "bao_luu" or "tre" => "bg-orange-lt",
+        "dang_hoc" or "da_day" or "co_mat" or "chot" or "active" or "da_thanh_toan" or "da_duyet" or "da_hoc_lai" or "da_tai_tuc" => "bg-green-lt",
+        "hoan" or "nghi" or "vang" or "huy" or "mat" or "tu_choi" or "het_han" or "khong_tai_tuc" => "bg-red-lt",
+        "cho_xu_ly" or "tiem_nang" or "moi" or "sap_mo" or "cho_duyet" or "sap_het_han" or "hen" => "bg-yellow-lt",
+        "hoan_thanh" or "co_phep" or "da_lien_he" => "bg-blue-lt",
+        "bao_luu" or "tre" or "dang_bao_luu" => "bg-orange-lt",
         _ => "bg-secondary-lt",
     };
 }

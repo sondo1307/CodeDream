@@ -1,0 +1,88 @@
+@* Bảng khoản cộng lương (thưởng / phụ cấp / điều chỉnh tăng): dùng ở Chi & Thu → Lương giáo viên → Chi lương (chi tiết một người) và Lương của tôi.
+   Khoản cộng là chi lương (cộng vào lương thực nhận), không liên quan "Thu từ trừ lương". *@
+@inject IJSRuntime JS
+
+<div class="table-responsive @(KhongVien ? "" : "border")">
+    <table class="table table-sm table-vcenter mb-0">
+        <thead>
+            <tr>
+                <th>Loại</th>
+                <th>Lý do</th>
+                <th class="text-end">Số tiền</th>
+                @if (QuanTri)
+                {
+                    <th>Người nhập</th>
+                    <th class="cot-thao-tac"></th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var k in Ds)
+            {
+                <tr @key="k.Id">
+                    <td class="text-nowrap">@k.TenLoai</td>
+                    <td>@k.LyDo</td>
+                    <td class="text-end text-nowrap text-green fw-medium">+@Format.Tien(k.SoTien)</td>
+                    @if (QuanTri)
+                    {
+                        <td class="text-nowrap small text-secondary">@Format.Gach(k.NguoiTao)</td>
+                        <td class="cot-thao-tac">
+                            <div class="btn-list justify-content-end flex-nowrap">
+                                <NutIcon Loai="xoa" Disabled="_dang" OnClick="() => Xoa(k)" />
+                            </div>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+        @if (Ds.Count > 1)
+        {
+            <tfoot>
+                <tr>
+                    <td colspan="2" class="fw-semibold">Tổng cộng thêm</td>
+                    <td class="text-end text-nowrap fw-semibold text-green">+@Format.Tien(Ds.Sum(k => k.SoTien))</td>
+                    @if (QuanTri)
+                    {
+                        <td colspan="2"></td>
+                    }
+                </tr>
+            </tfoot>
+        }
+    </table>
+</div>
+@if (_loi != "")
+{
+    <div class="mt-2"><ErrorText Text="@_loi" /></div>
+}
+
+@code {
+    [Parameter, EditorRequired] public List<KhoanCongItem> Ds { get; set; } = [];
+    /// <summary>Admin: cột người nhập + nút xoá.</summary>
+    [Parameter] public bool QuanTri { get; set; }
+    [Parameter] public bool KhongVien { get; set; }
+    /// <summary>Sau khi xoá (để trang tải lại).</summary>
+    [Parameter] public EventCallback DaDoi { get; set; }
+
+    private string _loi = "";
+    private bool _dang;
+
+    private async Task Xoa(KhoanCongItem k)
+    {
+        if (!await JS.InvokeAsync<bool>("cdXacNhan", $"Xoá khoản cộng \"{k.LyDo}\" ({Format.Tien(k.SoTien)}) của {k.HoTen}?")) return;
+        _dang = true;
+        _loi = "";
+        try
+        {
+            await Api.Del($"/bao-cao/khoan-cong/{k.Id}");
+            await DaDoi.InvokeAsync();
+        }
+        catch (Exception e) when (ApiClient.LaLoiGoi(e))
+        {
+            _loi = e is ApiError ? e.Message : "Lỗi kết nối";
+        }
+        finally
+        {
+            _dang = false;
+        }
+    }
+}
