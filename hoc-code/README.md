@@ -2,7 +2,7 @@
 
 Trang web dạy code cho học sinh, có trợ giảng AI "Robo". Robo gợi ý để học sinh tự sửa bài, không làm hộ. Bản thử nghiệm có 2 bài mẫu, làm được bằng Python, C++, C, Java, JavaScript, C# và Go.
 
-> **Tài liệu dự án** (BRD, URD, SRS, ma trận phân quyền, kiến trúc, API, kiểm thử, vận hành, bảo mật, quy trình phát triển): xem [`docs/`](docs/README.md). README này là hướng dẫn cài đặt nhanh.
+> **Tài liệu dự án** (BRD, URD, SRS, ma trận phân quyền, kiến trúc, API, kiểm thử, vận hành, bảo mật, quy trình phát triển): xem [`docs/`](../docs/README.md). README này là hướng dẫn cài đặt nhanh.
 
 ## Chạy
 
@@ -183,13 +183,14 @@ Cả bộ (QLĐT, web học code, Cloudflare Tunnel `hoccode.uk`, Funnel) dựng
 
 **Đang dùng (cập nhật 22/11/2026):**
 - Tên miền `hoccode.uk`, mua ở NameSilo (gia hạn khoảng 6,5 USD/năm, đã bật tự gia hạn), DNS ở Cloudflare (gói Free).
-- Cloudflare Tunnel tên `hoc-code`, chạy trên máy chủ, có 3 địa chỉ (bản ghi DNS đã tạo sẵn trên Cloudflare):
+- Cloudflare Tunnel tên `hoc-code`, chạy trên máy chủ, có các địa chỉ sau (bản ghi DNS đã tạo sẵn trên Cloudflare):
 
   | Địa chỉ | Vào | Cổng trên máy chủ |
   |---|---|---|
   | `https://codedream.hoccode.uk` | Web học code CodeDream | 3100 |
   | `https://deepcode.hoccode.uk` | Web học code DeepCode (khi gói có dữ liệu DeepCode) | 4100 |
   | `https://hoccode.uk` | Giống `codedream.hoccode.uk` | 3100 |
+  | `https://qldt.hoccode.uk` | Web quản lý đào tạo CodeDream; riêng `/api/` vào API QLĐT (8080) | 3000 (`/api/` → 8080) |
 - Funnel dự phòng: `https://<tên-máy>.<tailnet>.ts.net`, đổi theo tên máy chủ.
 
 #### Bước 1: trên máy cũ, đóng gói rồi tắt hết
@@ -247,7 +248,7 @@ Chọn tham số:
 Script làm hết những việc sau:
 - Cài phần mềm: .NET 10, Git, Docker, PostgreSQL 16, Tailscale; có `-Cloudflare` thì cài thêm `cloudflared` (Windows: `winget`, Linux: `apt` và kho chính thức của Cloudflare).
 - Build image chấm bài, nạp lại cơ sở dữ liệu và dữ liệu bài nộp từ gói.
-- Khôi phục khoá tunnel (Windows: `%USERPROFILE%\.cloudflared`, Linux: `/etc/cloudflared`, chỉ root đọc được) và tạo `config.yml`: `hoccode.uk`, `codedream.hoccode.uk` vào cổng 3100, `deepcode.hoccode.uk` vào cổng 4100.
+- Khôi phục khoá tunnel (Windows: `%USERPROFILE%\.cloudflared`, Linux: `/etc/cloudflared`, chỉ root đọc được) và tạo `config.yml`: `hoccode.uk`, `codedream.hoccode.uk` vào cổng 3100, `deepcode.hoccode.uk` vào cổng 4100, `qldt.hoccode.uk` vào web QLĐT 3000 (riêng `/api/` vào 8080).
 - Tạo phần tự bật cùng máy, cho cả CodeDream và (nếu gói có) DeepCode:
   - Windows: tác vụ **CodeDream server** bật QLĐT (8080, DeepCode 4080), web học code (3100, DeepCode 4100) và `cloudflared` mỗi khi đăng nhập Windows (`trien-khai/chay-server.ps1`, log ở `trien-khai/log`).
   - Linux: dịch vụ systemd `codedream-qldt`, `codedream-hoc-code`, `codedream-qldt-deepcode`, `codedream-hoc-code-deepcode`, `codedream-tunnel`, tự bật khi khởi động máy.
@@ -335,7 +336,7 @@ Trang chủ liệt kê bài theo chương dạng bảng: trạng thái (vòng tr
 
 ## Hệ thống DeepCode (cổng 4000 / 4100)
 
-CodeDream và DeepCode dùng **chung mã nguồn trong cùng repo**, chỉ khác cấu hình (xem [ADR-0007](docs/adr/0007-web-deepcode-cung-ma-nguon.md)). Không còn nhánh `deepcode` hay worktree riêng.
+CodeDream và DeepCode dùng **chung mã nguồn trong cùng repo**, chỉ khác cấu hình (xem [ADR-0007](../docs/adr/0007-web-deepcode-cung-ma-nguon.md)). Không còn nhánh `deepcode` hay worktree riêng.
 
 | | CodeDream | DeepCode |
 | --- | --- | --- |
@@ -416,7 +417,12 @@ Lệnh cũ `python3 hoc-code/trien-khai/deepcode-may-moi.py [--chay]` vẫn dùn
 | --- | --- | --- |
 | Học sinh (vai trò `hoc_sinh`) | Bấm "Hỏi thầy cô" (hoặc nút "Gửi câu này cho thầy cô" khi Robo chuyển), gửi câu hỏi kèm code, kết quả chấm và các gợi ý Robo đã đưa; chat tiếp với thầy cô trong tab "Thầy cô" | `/bai.html` |
 | Giáo viên, trợ giảng, quản lý lớp | Xem câu hỏi của các lớp mình phụ trách, xem code của em, trả lời, đánh dấu đã xong; xem danh sách lớp và học viên lấy từ QLĐT kèm **tài khoản, mật khẩu của từng em**; in hoặc tải CSV tài khoản cả lớp | `/thay-co/` |
-| Admin QLĐT | Như trên, với mọi lớp | `/thay-co/` |
+| Admin QLĐT | Như trên, với mọi lớp đang mở; bật ô **"Hiện cả lớp đã kết thúc"** để xem cả lớp đã kết thúc (có nhãn "Đã kết thúc"): tiến độ, lịch sử bài nộp, câu hỏi, kết quả đề thi của lớp đó (không giao đề mới cho lớp đã kết thúc). Danh sách dài thì có ô tìm lớp theo tên hoặc mã lớp | `/thay-co/` |
+| Giáo viên, trợ giảng, quản lý lớp, admin | **Soạn bài**: sửa bài có sẵn (đề, code khởi đầu, gợi ý soạn sẵn, test công khai và ẩn, lời giải mẫu), chạy thử lời giải với các test, thêm bài mới vào chương. Lưu ở `du-lieu/soan-bai/<mã bài>.json` (DeepCode: `du-lieu-deepcode/soan-bai/`), không sửa `Data/`; có hiệu lực ngay, không cần khởi động lại. Muốn đưa bản soạn vào repo thì chép phần `bai` của file sang `Data/chuong/<chương>/bai/` | `/thay-co/soan-bai.html` |
+| Giáo viên, trợ giảng, quản lý lớp, admin | **Đề thi, bài kiểm tra**: tạo đề (tên, mô tả, thời gian làm bài, giờ mở – giờ đóng), chọn bài từ ngân hàng bài hoặc **soạn bài riêng cho đề** (trang Soạn bài ở chế độ đề thi; bài riêng không hiện ở danh sách bài thường), đặt điểm từng bài, giao cho lớp mình phụ trách; xem kết quả từng em: điểm từng bài, tổng điểm, thời gian làm, code các lần nộp; tải CSV. Chỉ người tạo đề và admin sửa được đề; thầy cô lớp được giao xem đề và kết quả lớp mình. Ngân hàng đề: mỗi đề **riêng** (mặc định, chỉ người tạo và admin thấy) hoặc **công khai** (mọi thầy cô thấy, xem nội dung và thêm vào lớp mình dạy, không sửa được). Lưu ở `du-lieu/de-thi/` (DeepCode: `du-lieu-deepcode/de-thi/`): `<mã đề>.json` (kèm bài riêng, test ẩn, lời giải), `lam/<mã đề>/<tài khoản>.json` (lượt làm); xoá đề thì cất vào `de-thi/da-bo/` | `/thay-co/de-thi.html` |
+| Học sinh | **Bài kiểm tra** (mục ở thanh bên trang bài tập): thấy đề giao cho lớp mình; trong khung giờ mở bấm **Bắt đầu** thì máy chủ ghi giờ và đếm thời gian làm (không quá giờ đóng); chỉ xem được bài trong lúc làm; làm và nộp ở trang làm bài quen thuộc (`/bai.html?de=…`, Robo tạm ẩn); hết giờ hoặc bấm kết thúc thì không nộp được nữa. Mỗi bài tính điểm theo tỉ lệ test đúng, lấy lần nộp cao nhất; kết quả chấm không hiện dữ liệu test ẩn. Trong lúc thi, Robo và nộp bài kiểu thường bị khoá cho các bài của đề | `/de-thi.html` |
+| Học sinh | **Xếp hạng & huy hiệu** (mục ở thanh bên): bảng xếp hạng lớp mình (chọn lớp nếu học nhiều lớp), hai bảng **Tuần này** (số bài làm đúng lần đầu từ thứ Hai) và **Tổng** (số bài đúng; bằng điểm thì ai đạt trước xếp trên). Chỉ tính bài thuộc khoá của lớp. Thấy top 10 và hạng của mình, tên bạn khác dạng "An N.". Huy hiệu: bài đúng 1/10/50/100/200, đúng ngay lần nộp đầu, trọn chương, tự lực (không hỏi Robo), chuỗi ngày, số ngày thử thách; vừa đạt thì trang làm bài hiện thông báo nhỏ (một lần). Lưu `du-lieu/huy-hieu/<tài khoản>.json` | `/xep-hang.html` |
+| Giáo viên, trợ giảng, quản lý lớp, admin | **🏆 Xếp hạng** (nút trong từng lớp): bảng đầy đủ kèm họ tên và số huy hiệu, bấm một em để xem huy hiệu; công tắc **"Hiện bảng xếp hạng cho học sinh lớp này"** (lưu `du-lieu/xep-hang-an.json`) | `/thay-co/` |
 
 **Tài khoản học sinh do QLĐT tự cấp**, thầy cô không phải tạo: học viên được thêm vào trung tâm (thêm học viên, hoặc chốt lead) là có ngay tài khoản vai trò `hoc_sinh`. Tên đăng nhập là họ tên viết liền không dấu (`Nguyễn Văn An` → `nguyenvanan`, trùng thì `nguyenvanan2`), mật khẩu 6 chữ số ngẫu nhiên. Cả hai lưu trong hồ sơ học viên (cột `tai_khoan_hoc_code`, `mat_khau_hoc_code` của bảng `hoc_vien`) và hiện ở cột **TK học code** trong trang Học viên của QLĐT. Em quên mật khẩu thì bấm **Cấp lại mật khẩu** trong chi tiết học viên. Học viên nhập từ trước thì bấm **Cấp tài khoản học code cho học viên cũ** một lần ở trang Học viên.
 
@@ -434,8 +440,10 @@ API tích hợp bên QLĐT (`src/CodeDream.Api/Endpoints/TichHopHocCodeEndpoints
 | API | Dùng để |
 | --- | --- |
 | `GET /api/v1/tich-hop/hoc-code/hoc-sinh/{userId}` | Học viên gắn với tài khoản và các lớp đang học (kèm giáo viên, trợ giảng) |
-| `GET /api/v1/tich-hop/hoc-code/nguoi-day/{userId}/lop` | Lớp người đó dạy/trợ giảng/quản lý, kèm danh sách học viên |
+| `GET /api/v1/tich-hop/hoc-code/nguoi-day/{userId}/lop[?ca_ket_thuc=1]` | Lớp người đó dạy/trợ giảng/quản lý, kèm danh sách học viên. Admin: mọi lớp đang mở; web học code gửi `?ca_ket_thuc=1` (chỉ khi người gọi là admin) để lấy thêm lớp đã hoàn thành |
 | `POST /api/v1/tich-hop/hoc-code/thong-bao` | Gửi thông báo vào chuông QLĐT |
+
+API web học code cung cấp cho QLĐT (`src/CodeDream.HocCode/Program.cs`, cùng header `X-Tich-Hop-Key` = `Qldt.KhoaTichHop`, tên trường JSON camelCase): `GET /api/tich-hop/qldt/chuong`, `GET /api/tich-hop/qldt/bai`, `POST /api/tich-hop/qldt/tien-do-bai` (trạng thái từng bài BTVN) và `POST /api/tich-hop/qldt/tien-do-tuan` (`{userIds, baiIds?, soTuan?}` → `{tuan: [thứ Hai "yyyy-MM-dd"], hocSinh: {userId: [{soNop, soDungMoi}]}}`, tính theo giờ Việt Nam từ các lần nộp đã lưu).
 
 Câu hỏi và tin nhắn lưu ở `src/CodeDream.HocCode/du-lieu/hoi-dap.json` (không commit). Quy mô lớn nên chuyển sang database.
 

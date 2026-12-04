@@ -201,6 +201,12 @@ if ($Cloudflare) {
     "  - hostname: $TenMien", "    service: http://127.0.0.1:3100",
     "  - hostname: codedream.$TenMien", "    service: http://127.0.0.1:3100")
   if ($CoDeepCode) { $DongCauHinh += @("  - hostname: deepcode.$TenMien", "    service: http://127.0.0.1:4100") }
+  # Lớp học online (hoc-online/README.md "Cách đang dùng"): web lớp học 3300, tín hiệu LiveKit 7880 (đường hầm SSH tới VPS).
+  $DongCauHinh += @("  - hostname: online.$TenMien", "    service: http://127.0.0.1:3300",
+    "  - hostname: livekit.$TenMien", "    service: http://127.0.0.1:7880")
+  # Web QLĐT CodeDream: qldt.<tên miền> -> web 3000, riêng /api/ -> API 8080 (web gọi API trên cùng tên miền, xem CodeDream.Web/Program.cs).
+  $DongCauHinh += @("  - hostname: qldt.$TenMien", "    path: ^/api/", "    service: http://127.0.0.1:8080",
+    "  - hostname: qldt.$TenMien", "    service: http://127.0.0.1:3000")
   $DongCauHinh += "  - service: http_status:404"
   [IO.File]::WriteAllLines((Join-Path $CfDir "config.yml"), [string[]]$DongCauHinh)
   Write-Host "✓ Tunnel $TunnelId -> https://$TenMien, https://codedream.$TenMien$(if ($CoDeepCode) { ", https://deepcode.$TenMien (DeepCode)" })"

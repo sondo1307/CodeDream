@@ -62,6 +62,8 @@ hoc-online/src/CodeDream.HocOnline/du-lieu/
 hoc-online/src/CodeDream.HocOnline/bi-mat*.json
 # Khoá LiveKit (LIVEKIT_API_KEY/SECRET) do scripts/codedream.py sinh
 hoc-online/livekit/.env
+# Bản chép .env từ máy khác (cùng chứa khoá bí mật)
+hoc-online/livekit/env.txt
 # File ghi hình do LiveKit Egress ghi ra
 hoc-online/livekit/ghi-hinh/*
 !hoc-online/livekit/ghi-hinh/.gitkeep
@@ -78,3 +80,5 @@ hoc-online/src/CodeDream.HocOnline/wwwroot/lib/onnxruntime-web-*/
 hoc-online/src/CodeDream.HocOnline/wwwroot/lib/mo-hinh-man-hinh-*/
 hoc-online/nhan-dien-web/mo-hinh-thu/
 hoc-online/nhan-dien-web/danh-gia/ket-qua/
+# Bản Word xuất từ tài liệu .md (dotnet run docs/cong-cu/xuat-word.cs), tạo lại được bất cứ lúc nào
+tai-lieu-word/

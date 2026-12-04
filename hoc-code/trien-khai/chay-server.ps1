@@ -40,7 +40,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # Dừng bản đang chạy (nếu có) trên mọi cổng của cả hai thương hiệu: web QLĐT, API QLĐT, web học code.
-foreach ($cong in 3000, 8080, 3100, 4000, 4080, 4100) {
+foreach ($cong in 3000, 8080, 3100, 3300, 4000, 4080, 4100, 4300) {
   Get-NetTCPConnection -LocalPort $cong -State Listen -ErrorAction SilentlyContinue |
     ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
 }
@@ -78,6 +78,16 @@ Start-Process "dotnet" -ArgumentList "run --project `"$Web`" --no-launch-profile
   -RedirectStandardOutput (Join-Path $Log "qldt-web$Hau.log") -RedirectStandardError (Join-Path $Log "qldt-web$Hau-loi.log")
 Remove-Item Env:ASPNETCORE_ENVIRONMENT
 Write-Host "Đã bật $ThuongHieu`: web QLĐT $CongWeb, API QLĐT $CongApi, web học code $CongHoc. Log: $Log"
+
+# Lớp học online (CodeDream 3300, DeepCode 4300): chỉ bật khi máy đã có bi-mat.json (khoá QLĐT + LiveKit) và đã build Release.
+# LiveKit chạy trên VPS; máy này giữ đường hầm SSH (docker compose -p hoc-online-vps -f hoc-online\livekit\compose.vps.yaml up -d).
+$Online = Join-Path (Split-Path -Parent $HocCode) "hoc-online\src\CodeDream.HocOnline"
+$BiMat = Join-Path $Online $(if ($ThuongHieu -eq "deepcode") { "bi-mat.DeepCode.json" } else { "bi-mat.json" })
+$DllOnline = "bin\Release\net10.0\CodeDream.HocOnline.dll"
+if ((Test-Path $BiMat) -and (Test-Path (Join-Path $Online $DllOnline))) {
+  Bat $Online $DllOnline "hoc-online$Hau" $(if ($ThuongHieu -eq "deepcode") { "--environment DeepCode" } else { "" })
+  Write-Host "Đã bật lớp học online ($(if ($ThuongHieu -eq 'deepcode') { 4300 } else { 3300 }))."
+} else { Write-Host "Chưa bật lớp học online: thiếu $BiMat hoặc chưa build Release." }
 
 # Cloudflare Tunnel: tên miền của trung tâm -> web học code (CodeDream 3100, DeepCode 4100). Tắt bản cũ rồi bật lại.
 if ($Cloudflare) {
