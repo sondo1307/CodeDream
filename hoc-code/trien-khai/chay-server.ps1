@@ -73,8 +73,10 @@ $env:TruyCap__ChoFunnel = if ($ChoFunnel) { "true" } else { "false" }
 $env:TruyCap__ChoCloudflare = if ($Cloudflare) { "true" } else { "false" }
 Bat $App "bin\Release\net10.0\CodeDream.HocCode.dll" "hoc-code$Hau" $ThamSoHoc
 # Web QLĐT (Blazor) chạy như run.sh: máy chủ dev gửi môi trường qua header Blazor-Environment -> wwwroot/appsettings.<môi trường>.json.
+# Đã build Release thì chạy luôn bản đó (--no-build, bật trong vài giây như các web khác); chưa có thì dotnet run tự build (chậm 2-3 phút).
 $env:ASPNETCORE_ENVIRONMENT = $MoiTruongWeb
-Start-Process "dotnet" -ArgumentList "run --project `"$Web`" --no-launch-profile -- --urls http://localhost:$CongWeb" -WorkingDirectory $Web -WindowStyle Hidden `
+$ChayWeb = if (Test-Path (Join-Path $Web "bin\Release\net10.0\CodeDream.Web.dll")) { "run -c Release --no-build" } else { "run" }
+Start-Process "dotnet" -ArgumentList "$ChayWeb --project `"$Web`" --no-launch-profile -- --urls http://localhost:$CongWeb" -WorkingDirectory $Web -WindowStyle Hidden `
   -RedirectStandardOutput (Join-Path $Log "qldt-web$Hau.log") -RedirectStandardError (Join-Path $Log "qldt-web$Hau-loi.log")
 Remove-Item Env:ASPNETCORE_ENVIRONMENT
 Write-Host "Đã bật $ThuongHieu`: web QLĐT $CongWeb, API QLĐT $CongApi, web học code $CongHoc. Log: $Log"

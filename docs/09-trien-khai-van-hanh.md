@@ -56,7 +56,7 @@ Máy dev dùng chung CSDL thật: đặt `NHAC_TU_DONG_TAT=1` trong `.env` QLĐT
 | --- | --- | --- | --- | --- |
 | Web học code | 3100 | 4100 | `0.0.0.0` (mọi địa chỉ; web tự lọc theo Tailscale, mục 6) | `scripts/codedream.py:80-87`, `hoc-code/src/CodeDream.HocCode/appsettings.json:10`, `hoc-code/src/CodeDream.HocCode/appsettings.DeepCode.json:2` |
 | API QLĐT | 8080 | 4080 | `0.0.0.0:APP_PORT` | `scripts/codedream.py:80-87`, `qldt/src/CodeDream.Api/Program.cs:14` |
-| Web QLĐT (Blazor) | 3000 | 4000 | `http://localhost:<cổng>` (chỉ máy này) | `scripts/codedream.py:923-927`, `hoc-code/trien-khai/chay-server.ps1:77` |
+| Web QLĐT (Blazor) | 3000 | 4000 | `http://localhost:<cổng>` (chỉ máy này) | `scripts/codedream.py:923-927`, `hoc-code/trien-khai/chay-server.ps1:76-79`; qua Internet: `https://qldt.hoccode.uk` (mục 6.2) |
 | Lớp học online | 3300 | 4300 | `0.0.0.0` | `scripts/codedream.py:938-939`, `hoc-online/src/CodeDream.HocOnline/appsettings.json:10`, `hoc-online/src/CodeDream.HocOnline/appsettings.DeepCode.json:2` |
 | LiveKit (tín hiệu + API) | 7880 (dùng chung) | 7880 (dùng chung) | `127.0.0.1` (`LIVEKIT_BIND`) | `hoc-online/livekit/compose.yaml:29` |
 | LiveKit media | 7881/tcp, 7882/udp | (dùng chung) | mọi địa chỉ | `hoc-online/livekit/compose.yaml:30-31`, `hoc-online/livekit/livekit.yaml:5-7` |
@@ -172,11 +172,11 @@ Chạy trong PowerShell "Run as administrator": `hoc-code\trien-khai\cai-dat-win
 | Dừng mọi tiến trình nghe 8 cổng của cả hai thương hiệu | `hoc-code/trien-khai/chay-server.ps1:42-46` |
 | API QLĐT: `dotnet bin\Release\net10.0\CodeDream.Api.dll`, `ENV_FILE`; khoá tích hợp truyền qua biến `TICH_HOP_HOC_CODE_KEY` đọc từ `api-keys*.json` (biến môi trường thật được ưu tiên hơn `.env`) | `hoc-code/trien-khai/chay-server.ps1:66-69`, `qldt/src/CodeDream.Api/Infrastructure/AppConfig.cs:141-143` |
 | Web học code: dll Release, `TruyCap__ChoFunnel` (chỉ CodeDream), `TruyCap__ChoCloudflare` | `hoc-code/trien-khai/chay-server.ps1:71-74` |
-| Web QLĐT: **`dotnet run`** (máy chủ dev Blazor), không phải bản Release | `hoc-code/trien-khai/chay-server.ps1:75-79` |
+| Web QLĐT: máy chủ dev Blazor, `dotnet run -c Release --no-build` khi đã có bản Release; chưa build Release thì `dotnet run` (tự build, chậm 2–3 phút) | `hoc-code/trien-khai/chay-server.ps1:75-81` |
 | Lớp online: chỉ bật khi có `bi-mat*.json` và dll Release; LiveKit giả định chạy trên VPS qua đường hầm SSH (script không tự bật compose LiveKit) | `hoc-code/trien-khai/chay-server.ps1:82-90` |
 | `-Cloudflare`: tắt mọi `cloudflared` rồi `tunnel run` với `config.yml` | `hoc-code/trien-khai/chay-server.ps1:92-102` |
 
-Hệ quả vận hành: máy chủ Windows chạy **bản Release đã build sẵn** của API QLĐT, web học code và lớp online; script khởi động không build ba dự án này. Riêng web QLĐT được bật bằng `dotnet run` không có `--no-build` nên được build lại (cấu hình Debug mặc định) mỗi lần bật; lỗi build làm web QLĐT không lên (`hoc-code/trien-khai/chay-server.ps1:77`). Sau mỗi lần cập nhật code phải tự build Release ba dự án kia (mục 12).
+Hệ quả vận hành: máy chủ Windows chạy **bản Release đã build sẵn** của API QLĐT, web học code và lớp online; script khởi động không build ba dự án này. Web QLĐT cũng chạy bản Release đã build (`--no-build`); chỉ khi chưa có bản Release mới tự build lúc bật (`hoc-code/trien-khai/chay-server.ps1:78-79`). Sau mỗi lần cập nhật code phải tự build Release cả bốn dự án (mục 12).
 
 ### 4.3 Máy chủ Linux / WSL2: `hoc-code/trien-khai/cai-dat-linux.sh` (Đã làm)
 
@@ -298,10 +298,11 @@ Chi tiết API tích hợp: [07.4-API-tich-hop.md](07.4-API-tich-hop.md).
 | `<tên miền>`, `codedream.<tên miền>` | 3100 | 3100 |
 | `deepcode.<tên miền>` | 4100 (nếu có dữ liệu DeepCode) | 4100 (nếu có) |
 | `online.<tên miền>` | 3300 | không có |
+| `qldt.<tên miền>` | 3000 (web QLĐT); đường dẫn `/api/` → 8080 (API QLĐT) | không có |
 | `livekit.<tên miền>` | 7880 | không có |
-| Nguồn | `hoc-code/trien-khai/cai-dat-windows.ps1:197-207` | `hoc-code/trien-khai/cai-dat-linux.sh:230-245` |
+| Nguồn | `hoc-code/trien-khai/cai-dat-windows.ps1:197-210` | `hoc-code/trien-khai/cai-dat-linux.sh:230-245` |
 
-Web QLĐT (3000/4000) và lớp online DeepCode (4300) không có tên miền nào trong cả hai script. ⚠️ Cần xác nhận: giáo viên, nhân viên vào web QLĐT từ máy khác bằng cách nào (câu hỏi mở 7).
+Web QLĐT CodeDream vào từ máy khác qua `https://qldt.hoccode.uk`: web nhận ra mình không mở bằng localhost nên gọi API trên cùng tên miền (`qldt/src/CodeDream.Web/Program.cs:14-22`). Web QLĐT DeepCode (4000) và lớp online DeepCode (4300) chưa có tên miền.
 
 ### 6.3 Tường lửa
 
@@ -474,7 +475,7 @@ Gói có thương hiệu khác: `codedream.py` chỉ nhắc chạy thêm lệnh 
 | Robo ở chế độ thử | Không có key cho nhà cung cấp (cả `api-keys*.json`, `AI:NhaCungCap:<tên>:ApiKeys`, biến `<TÊN>_API_KEYS`) | Điền key, khởi động lại web học code | `hoc-code/src/CodeDream.HocCode/AI/ProviderRegistry.cs:26-30`, `scripts/codedream.py:521-523` |
 | Web học code dừng ngay lúc khởi động | `api-keys*.json` không phải JSON hợp lệ (web đọc file lúc đăng ký dịch vụ, không bắt lỗi) | Xem log lỗi, sửa file, khởi động lại; lệnh `cai` cũng báo "không phải JSON hợp lệ" | `hoc-code/src/CodeDream.HocCode/AI/ApiKeyFile.cs:87`, `hoc-code/src/CodeDream.HocCode/Program.cs:26`, `scripts/codedream.py:486-488` |
 | Thông báo không tới chuông QLĐT | Lỗi gọi QLĐT (chỉ ghi log) | Xem log cảnh báo | `hoc-code/src/CodeDream.HocCode/HoiDap/HoiDapService.cs:74` |
-| Lớp online không bật trên máy chủ Windows | Thiếu `bi-mat*.json` hoặc chưa build Release lớp online | Tạo file, `dotnet build -c Release` dự án lớp online | `hoc-code/trien-khai/chay-server.ps1:87-90` |
+| Lớp online không bật trên máy chủ Windows | Thiếu `bi-mat*.json` hoặc chưa build Release lớp online | Tạo file, `dotnet build -c Release` dự án lớp online | `hoc-code/trien-khai/chay-server.ps1:89-92` |
 | Lớp online thoát ngay | Khoá LiveKit thử ngoài Development | Đặt `LiveKit:ApiKey/ApiSecret` trùng `hoc-online/livekit/.env` | `hoc-online/src/CodeDream.HocOnline/Program.cs:112-121` |
 | Không vào được phòng / không ghi hình | LiveKit hoặc đường hầm VPS không chạy; cổng 7880/7881/7882 bị giữ | `docker compose … logs`; chế độ VPS: kiểm `LIVEKIT_VPS`, khoá SSH | `scripts/codedream.py:340-349`, `hoc-online/livekit/compose.vps.yaml:19-42` |
 | Máy học sinh báo "Máy chủ thiếu mô hình AI" | Chưa tải `wwwroot/lib` | Cài Node ≥ 18, chạy lại `cai` | `scripts/codedream.py:984-986` |
@@ -494,7 +495,7 @@ Gói có thương hiệu khác: `codedream.py` chỉ nhắc chạy thêm lệnh 
 | 3 | Trên máy chủ: sao lưu toàn bộ mục 8.1 | Đề xuất (chưa có script) | — |
 | 4 | `git fetch`, `git checkout <tag hoặc commit>` | Đề xuất | — |
 | 5 | Nếu đổi Dockerfile: build image với **tag mới** (vd. `codedream-cham:2`), đổi `ChayCode:ImageDocker`; giữ image cũ để quay lui | Đề xuất (tên image đọc từ cấu hình) | `hoc-code/src/CodeDream.HocCode/appsettings.json:55`, `scripts/codedream.py:294-298` |
-| 6 | Build **Release**: `dotnet build -c Release` cho `hoc-code/src/CodeDream.HocCode`, `qldt/src/CodeDream.Api`, `hoc-online/src/CodeDream.HocOnline` (máy chủ chạy dll trong `bin\Release\net10.0`) | Bắt buộc theo cách chạy hiện có | `hoc-code/trien-khai/chay-server.ps1:68`, `hoc-code/trien-khai/chay-server.ps1:74`, `hoc-code/trien-khai/chay-server.ps1:86`, `hoc-code/trien-khai/cai-dat-linux.sh:146` |
+| 6 | Build **Release**: `dotnet build -c Release` cho `hoc-code/src/CodeDream.HocCode`, `qldt/src/CodeDream.Api`, `hoc-online/src/CodeDream.HocOnline`, `qldt/src/CodeDream.Web` (máy chủ chạy bản trong `bin\Release\net10.0`) | Bắt buộc theo cách chạy hiện có | `hoc-code/trien-khai/chay-server.ps1:68`, `hoc-code/trien-khai/chay-server.ps1:74`, `hoc-code/trien-khai/chay-server.ps1:78`, `hoc-code/trien-khai/chay-server.ps1:88`, `hoc-code/trien-khai/cai-dat-linux.sh:146` |
 | 7 | Nếu đổi lược đồ CSDL QLĐT: API tự tạo CSDL nếu chưa có và migrate khi khởi động (script chờ API tối đa 300 giây) | Đã làm | `qldt/src/CodeDream.Api/Program.cs:11`, `qldt/src/CodeDream.Api/Program.cs:44`, `scripts/codedream.py:1088-1089` |
 | 8 | Khởi động lại: Windows `chay-server.ps1 -ThuongHieu <…> [-Cloudflare] [-Funnel]`; Linux `systemctl restart codedream-*` | Đã làm | `hoc-code/trien-khai/chay-server.ps1:13`, `hoc-code/trien-khai/cai-dat-linux.sh:173` |
 | 9 | Kiểm tra nhanh (mục 12.2) | Đề xuất | — |
@@ -506,7 +507,7 @@ Gói có thương hiệu khác: `codedream.py` chỉ nhắc chạy thêm lệnh 
 | --- | --- | --- |
 | 1 | Bản sao lưu CSDL + thư mục dữ liệu + bí mật trước khi cập nhật, đã kiểm mở được | ☐ |
 | 2 | `dotnet test` cả 3 dự án đạt (kết quả ghi trong [08-ke-hoach-kiem-thu.md](08-ke-hoach-kiem-thu.md)) | ☐ |
-| 3 | Đã build Release cả 3 dự án chạy nền trên máy chủ | ☐ |
+| 3 | Đã build Release cả 4 dự án chạy nền trên máy chủ (API QLĐT, web QLĐT, web học code, lớp online) | ☐ |
 | 4 | `python3 scripts/codedream.py kiem-tra --thuong-hieu <…>` không có ✗ (khoá tích hợp khớp ba bên) | ☐ |
 | 5 | `GET /health` của API QLĐT trả `ok` | ☐ |
 | 6 | Đăng nhập web học code, mở một bài, nộp C++ và SQL, hỏi Robo một câu, mở `/thay-co/` | ☐ |
@@ -551,7 +552,7 @@ Chỗ code và README/tài liệu cũ (hoặc giữa các script) nói khác nha
 | 4 | Thời hạn lưu dữ liệu học sinh (CSDL, bài nộp, ảnh kiểm tra, bằng chứng AI, file ghi hình, log, bản sao lưu)? Cần pháp chế xác nhận theo Luật Bảo vệ dữ liệu cá nhân 2025 và NĐ 13/2023/NĐ-CP | Chủ dự án + pháp chế | Mục 8.3, số bản sao lưu giữ lại |
 | 5 | Gói chuyển máy không mã hoá (chứa CSDL, khoá, dữ liệu học sinh): quy định giữ/xoá sau khi chuyển? | Chủ dự án | Mục 9; dữ liệu cá nhân |
 | 6 | Tác vụ Windows chỉ chạy khi người dùng đăng nhập (`-AtLogOn`): chấp nhận máy chủ không tự bật sau khi khởi động lại mà không ai đăng nhập? | Vận hành | Tính sẵn sàng |
-| 7 | Web QLĐT chạy bằng `dotnet run` (máy chủ dev), chỉ nghe `localhost`, và gọi API `http://localhost:8080` từ trình duyệt: giáo viên, nhân viên vào QLĐT từ máy khác bằng cách nào? Có kế hoạch publish bản Release? | Lập trình viên / vận hành | Mục 2.1, 6.2; hiệu năng, bảo mật |
+| 7 | Đã trả lời một phần: giáo viên, nhân viên vào QLĐT CodeDream qua `https://qldt.hoccode.uk` (mục 6.2); web QLĐT chạy bản Release bằng máy chủ dev Blazor (`--no-build`). Còn mở: có publish thành trang tĩnh không, và DeepCode (4000) vào từ máy khác bằng cách nào? | Lập trình viên / vận hành | Mục 2.1, 6.2; hiệu năng, bảo mật |
 | 8 | Cổng 3300/4300 (lớp online, nghe `0.0.0.0`), 3000/4000, 7881/7882 không có luật tường lửa trên Windows: có chủ ý? | Vận hành / bảo mật | Mục 6.3; bề mặt tấn công |
 | 9 | Máy chủ đã cài MySQL (`mysqld`) cho máy chấm SQL chưa? Không script cài nào cài MySQL | Vận hành | Bài SQL của CodeDream |
 | 10 | Có dùng Linux làm máy chủ không? Script Linux thiếu dịch vụ web QLĐT, lớp online, LiveKit và tên miền `online.`/`livekit.` | Chủ dự án | Mục 4.3 |
